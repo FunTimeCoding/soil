@@ -71,6 +71,12 @@ func (s *Server) registerAuthorities() {
 					"Permitted address ranges for an intermediate, in CIDR notation.",
 				),
 			),
+			mcp.WithArray(
+				constant.PermittedKindParameter,
+				mcp.Description(
+					"Leaf kinds an intermediate issues - server, client, code-signing - carried as its extended key usages. Absent, it issues every leaf kind.",
+				),
+			),
 			mcp.WithNumber(
 				constant.ValidYearParameter,
 				mcp.Description(

@@ -3,6 +3,7 @@ package silence
 import (
 	"github.com/funtimecoding/soil/pkg/console"
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
+	"github.com/funtimecoding/soil/pkg/errors"
 	monitorConstant "github.com/funtimecoding/soil/pkg/monitor/constant"
 	"github.com/funtimecoding/soil/pkg/prometheus"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert/advanced_option"
@@ -31,7 +32,9 @@ func Check(o *option.Silence) {
 	r := p.MustRules()
 
 	if o.Set != "" {
-		console.Format("Set: %s\n", c.MustSimpleSilence(o.Set, r))
+		s, e := c.SetSilence(o.Set, "", o.Duration, r)
+		errors.PanicOnError(e)
+		console.Format("Set: %s\n", s)
 	}
 
 	o2 := advanced_option.New()

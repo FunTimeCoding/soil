@@ -11,12 +11,14 @@ import (
 func refusal(message string) error {
 	switch {
 	case strings.HasPrefix(message, constant.FirefoxMatchedNothing),
-		strings.HasPrefix(message, constant.FirefoxNotFoundInTime):
+		strings.HasPrefix(message, constant.FirefoxNotFoundInTime),
+		strings.HasPrefix(message, constant.FirefoxPageNotLoaded):
 
 		return not_found.Format("%s", message)
 	case message == constant.FirefoxSelectorRequired,
 		message == constant.FirefoxExpressionRequired,
-		message == constant.FirefoxLocatorRequired:
+		message == constant.FirefoxLocatorRequired,
+		message == constant.FirefoxHostPermission:
 
 		return validation.New("%s", message)
 	}

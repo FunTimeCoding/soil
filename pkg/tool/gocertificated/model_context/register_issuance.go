@@ -20,7 +20,9 @@ func (s *Server) registerIssuance() {
 			mcp.WithString(
 				constant.KindParameter,
 				mcp.Required(),
-				mcp.Description("server or client."),
+				mcp.Description(
+					"server, client or code-signing. A code-signing certificate names no host.",
+				),
 			),
 			mcp.WithString(
 				constant.CommonNameParameter,
@@ -54,7 +56,9 @@ func (s *Server) registerIssuance() {
 			mcp.WithString(
 				constant.KindParameter,
 				mcp.Required(),
-				mcp.Description("server or client."),
+				mcp.Description(
+					"server, client or code-signing. A code-signing certificate names no host.",
+				),
 			),
 			mcp.WithString(
 				constant.RequestParameter,

@@ -38,6 +38,7 @@ func (e AuthorityKind) Valid() bool {
 // Defines values for CertificateKind.
 const (
 	CertificateKindClient       CertificateKind = "client"
+	CertificateKindCodeSigning  CertificateKind = "code-signing"
 	CertificateKindIntermediate CertificateKind = "intermediate"
 	CertificateKindRoot         CertificateKind = "root"
 	CertificateKindServer       CertificateKind = "server"
@@ -47,6 +48,8 @@ const (
 func (e CertificateKind) Valid() bool {
 	switch e {
 	case CertificateKindClient:
+		return true
+	case CertificateKindCodeSigning:
 		return true
 	case CertificateKindIntermediate:
 		return true
@@ -61,14 +64,17 @@ func (e CertificateKind) Valid() bool {
 
 // Defines values for LeafKind.
 const (
-	LeafKindClient LeafKind = "client"
-	LeafKindServer LeafKind = "server"
+	LeafKindClient      LeafKind = "client"
+	LeafKindCodeSigning LeafKind = "code-signing"
+	LeafKindServer      LeafKind = "server"
 )
 
 // Valid indicates whether the value is a known member of the LeafKind enum.
 func (e LeafKind) Valid() bool {
 	switch e {
 	case LeafKindClient:
+		return true
+	case LeafKindCodeSigning:
 		return true
 	case LeafKindServer:
 		return true
@@ -86,8 +92,11 @@ type AuthorityBody struct {
 	Organization     *string       `json:"organization,omitempty"`
 	PermittedAddress *[]string     `json:"permittedAddress,omitempty"`
 	PermittedDomain  *[]string     `json:"permittedDomain,omitempty"`
-	Province         *string       `json:"province,omitempty"`
-	ValidYear        *int          `json:"validYear,omitempty"`
+
+	// PermittedKind Leaf kinds an intermediate issues, carried as its extended key usages; absent, it issues every leaf kind.
+	PermittedKind *[]LeafKind `json:"permittedKind,omitempty"`
+	Province      *string     `json:"province,omitempty"`
+	ValidYear     *int        `json:"validYear,omitempty"`
 }
 
 // AuthorityKind defines model for AuthorityKind.
@@ -103,6 +112,7 @@ type AuthorityResponse struct {
 	NotBefore        time.Time     `json:"notBefore"`
 	PermittedAddress *[]string     `json:"permittedAddress,omitempty"`
 	PermittedDomain  *[]string     `json:"permittedDomain,omitempty"`
+	PermittedKind    *[]LeafKind   `json:"permittedKind,omitempty"`
 	Published        bool          `json:"published"`
 	Serial           string        `json:"serial"`
 }
@@ -1344,6 +1354,8 @@ type PostCertificateResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *CertificateResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *Error
 	// JSON500 the response for an HTTP 500 `application/json` response
@@ -1353,6 +1365,11 @@ type PostCertificateResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r PostCertificateResponse) GetJSON200() *CertificateResponse {
 	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PostCertificateResponse) GetJSON400() *Error {
+	return r.JSON400
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -1708,6 +1725,8 @@ type PostSigningRequestResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *CertificateResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *Error
 	// JSON500 the response for an HTTP 500 `application/json` response
@@ -1717,6 +1736,11 @@ type PostSigningRequestResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r PostSigningRequestResponse) GetJSON200() *CertificateResponse {
 	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PostSigningRequestResponse) GetJSON400() *Error {
+	return r.JSON400
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -2104,6 +2128,13 @@ func ParsePostCertificateResponse(rsp *http.Response) (*PostCertificateResponse,
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest Error
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -2362,6 +2393,13 @@ func ParsePostSigningRequestResponse(rsp *http.Response) (*PostSigningRequestRes
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest Error

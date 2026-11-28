@@ -59,7 +59,6 @@ ghjob
 ghpr
 goagent
 goagentd
-goalert
 goalertlog
 goalertlogd
 goalertmanagerd
@@ -72,6 +71,7 @@ goatlassiand
 goaudit
 gobandd
 gobatteryd
+gobserve
 gobuild
 gocertificated
 gochk
@@ -88,12 +88,10 @@ gofile
 gofirefoxd
 gofix
 goflightd
+goforge
 gogated
 gogenie
-goghjob
-goghpr
 gogithubd
-gogitlab
 gogitlabd
 gogitstatus
 gohabitica
@@ -106,7 +104,6 @@ gojira
 gokevt
 gokubernetesd
 golint
-goloki
 gomaintlog
 gomaintlogd
 gomattermost
@@ -141,7 +138,6 @@ gosecret
 gosecretd
 gosentry
 gosentryd
-gosilence
 gosource
 gosourced
 gosproutd

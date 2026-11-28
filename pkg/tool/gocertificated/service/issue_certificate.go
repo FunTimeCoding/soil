@@ -26,11 +26,16 @@ func (s *Service) IssueCertificate(
 	r.Host = slice(b.Host)
 	r.Start = s.clock()
 	r.ValidDay = validDay(b.ValidDay)
-	m := a.Issue(r)
-	result, f := s.save(m, r.Kind, "", b.Authority)
 
-	if f != nil {
+	if f := checkLeaf(a, b.Authority, r.Kind, r.Host); f != nil {
 		return nil, "", f
+	}
+
+	m := a.Issue(r)
+	result, g := s.save(m, r.Kind, "", b.Authority)
+
+	if g != nil {
+		return nil, "", g
 	}
 
 	return result, string(armor.MarshalKey(m.Key)), nil

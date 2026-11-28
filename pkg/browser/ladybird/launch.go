@@ -13,5 +13,7 @@ func (c *Client) launch() {
 	port, l := system.ClaimPort()
 	errors.PanicClose(l)
 	c.address = net.JoinHostPort(webConstant.Loopback, strconv.Itoa(port))
-	c.driver = run.New().Open(c.arguments(port)...)
+	r := run.New()
+	r.ProcessGroup()
+	c.driver = r.Open(c.arguments(port)...)
 }

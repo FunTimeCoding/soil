@@ -63,5 +63,11 @@ func CreateForm(
 			values.Get(constant.AddressParameter),
 		).
 		Placeholder("comma separated CIDR, intermediates only").
+		Text(
+			constant.PermittedKindParameter,
+			"Permitted kinds",
+			values.Get(constant.PermittedKindParameter),
+		).
+		Placeholder("server, client, code-signing - intermediates only").
 		Node()
 }

@@ -151,6 +151,14 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/CertificateResponse"
+        "400":
+          description: >
+            The authority does not issue that kind, or a code-signing
+            certificate names a host.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "404":
           description: The issuing authority does not exist.
           content:
@@ -237,6 +245,14 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/CertificateResponse"
+        "400":
+          description: >
+            The authority does not issue that kind, or a code-signing request
+            names a host.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "404":
           description: The issuing authority does not exist.
           content:
@@ -367,6 +383,13 @@ components:
           type: array
           items:
             type: string
+        permittedKind:
+          type: array
+          description: >
+            Leaf kinds an intermediate issues, carried as its extended key
+            usages; absent, it issues every leaf kind.
+          items:
+            $ref: "#/components/schemas/LeafKind"
         validYear:
           type: integer
     AuthorityResponse:
@@ -399,6 +422,10 @@ components:
           type: array
           items:
             type: string
+        permittedKind:
+          type: array
+          items:
+            $ref: "#/components/schemas/LeafKind"
         notBefore:
           type: string
           format: date-time
@@ -508,6 +535,7 @@ components:
       enum:
       - server
       - client
+      - code-signing
     CertificateKind:
       type: string
       enum:
@@ -515,6 +543,7 @@ components:
       - intermediate
       - server
       - client
+      - code-signing
     Error:
       type: object
       required:

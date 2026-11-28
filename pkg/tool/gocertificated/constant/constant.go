@@ -96,6 +96,7 @@ const (
 	OrganizationParameter  = "organization"
 	DomainParameter        = "permitted_domain"
 	AddressParameter       = "permitted_address"
+	PermittedKindParameter = "permitted_kind"
 	HostParameter          = "host"
 	SerialParameter        = "serial"
 	RequestParameter       = "request"
@@ -151,4 +152,8 @@ const (
 	FixtureImpostor           = "impostor"
 	FixtureAuthorityDirectory = "certificate"
 	FixtureSecretPath         = "manifest/authority-secret.yaml"
+	FixtureCodeAuthority      = "code"
+	FixtureCodeCommonName     = "Example Code Signing CA"
+	FixtureCodeDomain         = "invalid"
+	FixtureSignerCommonName   = "builder"
 )

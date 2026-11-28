@@ -26,5 +26,9 @@ func Authority(r *record.Record) *server.AuthorityResponse {
 		result.PermittedAddress = &a
 	}
 
+	if k := LeafKind(c.ExtKeyUsage); len(k) > 0 {
+		result.PermittedKind = &k
+	}
+
 	return result
 }

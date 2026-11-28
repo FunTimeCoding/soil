@@ -28,6 +28,10 @@ func (s *Service) SignRequest(
 	r.Start = s.clock()
 	r.ValidDay = validDay(b.ValidDay)
 
+	if f := checkLeaf(a, b.Authority, r.Kind, r.Host); f != nil {
+		return nil, f
+	}
+
 	return s.save(
 		material.New(a.Sign(r, q.PublicKey), nil),
 		r.Kind,

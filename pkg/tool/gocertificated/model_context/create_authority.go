@@ -24,6 +24,11 @@ func (s *Server) createAuthority(
 	optionalText(&b.Organization, a.Organization)
 	optionalSlice(&b.PermittedDomain, a.PermittedDomain)
 	optionalSlice(&b.PermittedAddress, a.PermittedAddress)
+
+	if len(a.PermittedKind) > 0 {
+		b.PermittedKind = new(convert.TextLeafKind(a.PermittedKind))
+	}
+
 	optionalNumber(&b.ValidYear, a.ValidYear)
 	result, e := s.service.CreateAuthority(b)
 

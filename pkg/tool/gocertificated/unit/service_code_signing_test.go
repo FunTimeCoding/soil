@@ -1,0 +1,108 @@
+package unit
+
+import (
+	"crypto/x509"
+	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/armor"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/authority"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/convert"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/generated/server"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/unit/authority_tester"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/unit/server_tester"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/unit/service_tester"
+	"testing"
+)
+
+func TestCodeSigningRequestVerifiesForCodeSigning(t *testing.T) {
+	v := service_tester.New(t).CodeChain()
+	r, e := v.SignRequest(
+		&server.SigningRequestBody{
+			Authority: constant.FixtureCodeAuthority,
+			Kind:      server.LeafKindCodeSigning,
+			Request: authority_tester.NewSignerRequest(
+				constant.FixtureSignerCommonName,
+			),
+		},
+	)
+	assert.FatalOnError(t, e)
+	root, f := v.Authority(constant.RootAuthority)
+	assert.FatalOnError(t, f)
+	code, g := v.Authority(constant.FixtureCodeAuthority)
+	assert.FatalOnError(t, g)
+	leaf := armor.DecodeCertificate([]byte(r.Certificate))
+	assert.Nil(
+		t,
+		authority_tester.VerifyCodeSigning(
+			authority.New(root.Material()),
+			authority.New(code.Material()),
+			leaf,
+		),
+	)
+	assert.True(t, leaf.KeyUsage == x509.KeyUsageDigitalSignature)
+}
+
+func TestCodeAuthorityRefusesServerKind(t *testing.T) {
+	_, e := service_tester.New(t).CodeChain().SignRequest(
+		&server.SigningRequestBody{
+			Authority: constant.FixtureCodeAuthority,
+			Kind:      server.LeafKindServer,
+			Request: authority_tester.NewSigningRequest(
+				constant.FixtureRequestHost,
+			),
+		},
+	)
+	assert.True(t, validation.Is(e))
+}
+
+func TestCodeSigningRequestNamingHostRefused(t *testing.T) {
+	_, e := service_tester.New(t).CodeChain().SignRequest(
+		&server.SigningRequestBody{
+			Authority: constant.FixtureCodeAuthority,
+			Kind:      server.LeafKindCodeSigning,
+			Request: authority_tester.NewSigningRequest(
+				constant.FixtureRequestHost,
+			),
+		},
+	)
+	assert.True(t, validation.Is(e))
+}
+
+func TestCodeAuthorityAnswersPermittedKind(t *testing.T) {
+	v := service_tester.New(t).CodeChain()
+	r, e := v.Authority(constant.FixtureCodeAuthority)
+	assert.FatalOnError(t, e)
+	k := convert.Authority(r).PermittedKind
+	assert.FatalNotNil(t, k)
+	assert.Count(t, 1, *k)
+	assert.String(t, "code-signing", string((*k)[0]))
+}
+
+func TestServerLeafUnderCodeAuthorityFailsVerification(t *testing.T) {
+	root := authority_tester.NewRoot()
+	code := authority_tester.NewCode(root)
+	leaf := authority_tester.NewLeaf(
+		code,
+		constant.FixtureCommonName,
+		[]string{constant.FixtureCodeDomain},
+	)
+	assert.Error(t, authority_tester.Verify(root, code, leaf.Certificate))
+}
+
+func TestRootRefusesPermittedKind(t *testing.T) {
+	b := server_tester.RootBody()
+	b.PermittedKind = &[]server.LeafKind{server.LeafKindServer}
+	_, e := service_tester.New(t).Service().CreateAuthority(b)
+	assert.True(t, validation.Is(e))
+}
+
+func TestIssueRefusesAuthorityKind(t *testing.T) {
+	b := server_tester.LeafBody(
+		constant.FixtureCommonName,
+		[]string{constant.FixtureHost},
+	)
+	b.Kind = server.LeafKind(constant.KindRoot)
+	_, _, e := service_tester.New(t).Chain().IssueCertificate(b)
+	assert.True(t, validation.Is(e))
+}

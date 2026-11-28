@@ -51,6 +51,9 @@ const (
 	LadybirdNoSuchFrame     = "no such frame"
 	LadybirdInvalidArgument = "invalid argument"
 	LadybirdUnknownCommand  = "unknown command"
+	LadybirdUnknownError    = "unknown error"
+
+	LadybirdNavigationFailed = "Navigation failed"
 
 	LadybirdNotConnected = "browser not connected"
 
@@ -63,5 +66,6 @@ const (
 
 	LadybirdDriverWait  = 20 * time.Second
 	LadybirdDriverPoll  = 100 * time.Millisecond
+	LadybirdDriverStop  = 5 * time.Second
 	LadybirdSendTimeout = 60 * time.Second
 )

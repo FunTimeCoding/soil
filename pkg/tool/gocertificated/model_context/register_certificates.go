@@ -19,7 +19,9 @@ func (s *Server) registerCertificates() {
 			),
 			mcp.WithString(
 				constant.KindParameter,
-				mcp.Description("root, intermediate, server or client."),
+				mcp.Description(
+					"root, intermediate, server, client or code-signing.",
+				),
 			),
 			mcp.WithString(
 				constant.ExpiresBeforeParameter,

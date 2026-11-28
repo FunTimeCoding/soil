@@ -9,9 +9,10 @@ func (c *Client) Navigate(
 	context string,
 	locator string,
 ) error {
-	_, e := c.send(
+	_, e := c.exchange(
 		constant.LadybirdNavigateMethod,
 		request.NewNavigate(context, locator),
+		navigationRefusal(locator),
 	)
 
 	return e

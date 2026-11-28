@@ -61,6 +61,17 @@ func TestExtensionRefusalsCarryClasses(t *testing.T) {
 	x.Refuse("download_file", constant.FirefoxLocatorRequired)
 	_, l := c.DownloadFile("", "")
 	assert.True(t, validation.Is(l))
+	x.Refuse("navigate", "page not loaded: https://host.invalid/: unknown host")
+	n := c.Navigate(1, "https://host.invalid/")
+	assert.True(t, not_found.Is(n))
+	assert.String(
+		t,
+		"navigate: page not loaded: https://host.invalid/: unknown host",
+		n.Error(),
+	)
+	x.Refuse("read_tab", constant.FirefoxHostPermission)
+	_, p := c.ReadTab(1, false)
+	assert.True(t, validation.Is(p))
 	x.Refuse("read_tab", "Invalid tab ID: 9")
 	_, h := c.ReadTab(9, false)
 	assert.True(t, classify.Reportable(h))

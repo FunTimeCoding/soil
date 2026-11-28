@@ -38,6 +38,7 @@ func IssueForm(
 				[]string{
 					string(server.LeafKindServer),
 					string(server.LeafKindClient),
+					string(server.LeafKindCodeSigning),
 				},
 			),
 			values.Get(constant.KindParameter),

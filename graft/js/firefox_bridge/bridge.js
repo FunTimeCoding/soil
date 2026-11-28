@@ -1,6 +1,7 @@
 const WAIT_TIMEOUT = 30000;
 const POLL_INTERVAL = 100;
 const NAVIGATION_GRACE = 1000;
+const LOAD_ABORTED = "Error code 2152398850";
 
 function delay(milliseconds) {
   return new Promise(function (resolve) {
@@ -235,12 +236,47 @@ async function closeTab(params) {
   return summary;
 }
 
+function watchLoadError(tabId) {
+  let failure = null;
+
+  function listen(details) {
+    if (
+      details.tabId === tabId &&
+      details.frameId === 0 &&
+      details.error !== LOAD_ABORTED
+    ) {
+      failure = details.error;
+    }
+  }
+
+  browser.webNavigation.onErrorOccurred.addListener(listen);
+
+  return {
+    stop: function () {
+      browser.webNavigation.onErrorOccurred.removeListener(listen);
+    },
+    failure: function () {
+      return failure;
+    },
+  };
+}
+
 async function navigate(params) {
   const tabId = params.tab_id;
+  const watch = watchLoadError(tabId);
   const settled = waitForNavigation(tabId, WAIT_TIMEOUT);
 
-  await browser.tabs.update(tabId, { url: params.url });
-  await settled;
+  try {
+    await browser.tabs.update(tabId, { url: params.url });
+    await settled;
+  } finally {
+    watch.stop();
+  }
+
+  if (watch.failure() !== null) {
+    throw new Error("page not loaded: " + params.url + ": " + watch.failure());
+  }
+
   const tab = await browser.tabs.get(tabId);
 
   return {

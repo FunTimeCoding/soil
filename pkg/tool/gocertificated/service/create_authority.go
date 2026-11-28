@@ -3,6 +3,7 @@ package service
 import (
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/authority"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/generated/server"
@@ -31,6 +32,15 @@ func (s *Service) CreateAuthority(
 	n.Province = text(b.Province)
 	n.Organization = text(b.Organization)
 	year := validYear(b.ValidYear, kind)
+	permitted, h := permittedKind(b.PermittedKind)
+
+	if h != nil {
+		return nil, h
+	}
+
+	if kind == constant.KindRoot && len(permitted) > 0 {
+		return nil, validation.New("a root issues no leaf kind")
+	}
 
 	if kind == constant.KindRoot {
 		return s.save(
@@ -57,6 +67,7 @@ func (s *Service) CreateAuthority(
 	r.Kind = kind
 	r.Name = n
 	r.Constraint = c
+	r.PermittedKind = permitted
 	r.Start = s.clock()
 	r.ValidYear = year
 

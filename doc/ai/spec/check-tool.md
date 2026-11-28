@@ -196,15 +196,19 @@ on the same instance in Main().
 
 ## Multi-Entity Domains
 
-Some domains have multiple entity types that each warrant their own check tool.
-Each entity gets a separate entrypoint and check package, sharing the domain
+Some domains have multiple entity types that each warrant their own check.
+The domain gets one entrypoint with a subcommand per entity (`entrypoint.md`,
+Subcommand Main), and each entity its own check package, sharing the domain
 client and constants.
 
 ```
-cmd/go<tool1>/
-└── main.go                             # Entrypoint for entity 1
-cmd/go<tool2>/
-└── main.go                             # Entrypoint for entity 2
+cmd/go<tool>/
+└── main.go                             # Entrypoint for the domain
+
+pkg/tool/go<tool>/
+├── main.go                             # Cobra root, one AddCommand per entity
+├── <entity1>_command.go                # Flags bound onto option.<Entity1>
+└── <entity2>_command.go
 
 pkg/<domain>/
 ├── client.go                           # Shared client
@@ -232,17 +236,23 @@ pkg/<domain>/check/<entity2>/
 Each check package follows the same structure as a single-entity tool. The key
 differences:
 
-- **Separate entrypoints**: one `cmd/go<tool>/` per entity type
+- **One entrypoint, a verb per entity**: the subcommand binds its flags
+  straight onto the entity's option struct (`result.Flags().BoolVar(&o.All,
+  ...)`) and calls `Check(o)` in `Run`; it registers its own `--notation`
 - **Separate check packages**: `check/<entity1>/` and `check/<entity2>/` are
   siblings
-- **Separate monitor items**: each entity has its own `collector.New()` entry
+- **Separate monitor items**: each entity has its own `collector.New()` entry,
+  its command the tool and the verb (`"gobserve alert"`) - gomonitor splits it
+  on spaces and appends `--notation`
 - **Shared domain**: client, constants, and format preset live in the parent
   domain package
 - **Separate option structs**: named after the entity (`Job`, `Request`,
   `Outdated`), not the domain
 
-Examples: `goghjob`/`goghpr` (GitHub jobs and pull requests),
-`goalert`/`gosilence` (Prometheus alerts and silences).
+Examples: `gobserve` (Alertmanager alerts and silences, Loki logs),
+`gomodule` (stale dependencies and licenses). Where the same entity recurs
+across systems, a verb per system holds the entity verbs: `goforge github job`,
+`goforge gitlab job`.
 
 ## No Relevant Output
 

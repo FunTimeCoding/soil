@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Browser Bridge",
-  "version": "1.0.3",
+  "version": "1.0.5",
   "description": "Bridge for MCP access to Firefox tabs and content",
   "permissions": [
     "tabs",
@@ -9,6 +9,7 @@
     "activeTab",
     "nativeMessaging",
     "downloads",
+    "webNavigation",
     "<all_urls>"
   ],
   "background": {

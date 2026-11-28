@@ -24,12 +24,13 @@ func newTemplate(r *issue_request.Request) *x509.Certificate {
 		t.KeyUsage = x509.KeyUsageCertSign | x509.KeyUsageCRLSign
 		t.MaxPathLen = 0
 		t.MaxPathLenZero = true
-	case constant.KindServer:
+		t.ExtKeyUsage = usage(r.PermittedKind)
+	case constant.KindServer, constant.KindClient:
 		t.KeyUsage = x509.KeyUsageDigitalSignature | x509.KeyUsageKeyEncipherment
-		t.ExtKeyUsage = []x509.ExtKeyUsage{x509.ExtKeyUsageServerAuth}
-	case constant.KindClient:
-		t.KeyUsage = x509.KeyUsageDigitalSignature | x509.KeyUsageKeyEncipherment
-		t.ExtKeyUsage = []x509.ExtKeyUsage{x509.ExtKeyUsageClientAuth}
+		t.ExtKeyUsage = usage([]constant.CertificateKind{r.Kind})
+	case constant.KindCodeSigning:
+		t.KeyUsage = x509.KeyUsageDigitalSignature
+		t.ExtKeyUsage = usage([]constant.CertificateKind{r.Kind})
 	}
 
 	for _, h := range r.Host {

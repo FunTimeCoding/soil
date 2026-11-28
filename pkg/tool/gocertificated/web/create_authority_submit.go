@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/errors/classify"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/generated/server"
 	"github.com/funtimecoding/soil/pkg/web/form"
 	"net/http"
@@ -32,6 +33,13 @@ func (s *Server) createAuthoritySubmit(
 		&b.PermittedAddress,
 		r.PostFormValue(constant.AddressParameter),
 	)
+	var kind *[]string
+	optionalList(&kind, r.PostFormValue(constant.PermittedKindParameter))
+
+	if kind != nil {
+		b.PermittedKind = new(convert.TextLeafKind(*kind))
+	}
+
 	_, e := s.service.CreateAuthority(b)
 
 	if e != nil && classify.Reportable(e) {

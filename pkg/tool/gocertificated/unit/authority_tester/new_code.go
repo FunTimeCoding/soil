@@ -1,0 +1,26 @@
+package authority_tester
+
+import (
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/authority"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/distinguished_name"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/issue_request"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/name_constraint"
+	"time"
+)
+
+func NewCode(root *authority.Authority) *authority.Authority {
+	n := distinguished_name.New()
+	n.CommonName = constant.FixtureCodeCommonName
+	c := name_constraint.New()
+	c.PermittedDomain = []string{constant.FixtureCodeDomain}
+	r := issue_request.New()
+	r.Kind = constant.KindIntermediate
+	r.Name = n
+	r.Constraint = c
+	r.PermittedKind = []constant.CertificateKind{constant.KindCodeSigning}
+	r.Start = time.Now()
+	r.ValidYear = constant.IntermediateValidityYear
+
+	return authority.New(root.Issue(r))
+}

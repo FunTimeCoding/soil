@@ -28,7 +28,7 @@ var (
 		DefaultSource,
 	)
 	GoAlert = collector.New(
-		"goalert",
+		"gobserve alert",
 		"alert",
 		"Prometheus alerts",
 		2*time.Minute,
@@ -56,21 +56,21 @@ var (
 		DefaultSource,
 	)
 	GoGitHubJob = collector.New(
-		"goghjob",
+		"goforge github job",
 		"ghjob",
 		"GitHub jobs",
 		5*time.Minute,
 		DefaultSource,
 	)
 	GoGitHubPullRequest = collector.New(
-		"goghpr",
+		"goforge github pull-request",
 		"ghpr",
 		"GitHub pull requests",
 		5*time.Minute,
 		DefaultSource,
 	)
 	GoGitLab = collector.New(
-		"gogitlab",
+		"goforge gitlab job",
 		"gitlab",
 		"GitLab jobs",
 		5*time.Minute,
@@ -119,7 +119,7 @@ var (
 		DefaultSource,
 	)
 	GoSilence = collector.New(
-		"gosilence",
+		"gobserve silence",
 		"silence",
 		"silences",
 		time.Minute,

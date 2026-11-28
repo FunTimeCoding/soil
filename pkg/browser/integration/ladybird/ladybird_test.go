@@ -4,13 +4,42 @@ package ladybird
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/browser/integration/ladybird/process_tester"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/ladybird_option"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/message"
+	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"testing"
 	"time"
 )
+
+func TestLadybirdCloseStopsBrowserOfStalledDriver(t *testing.T) {
+	c := ladybird.New(ladybird_option.New())
+	c.Open()
+	p := process_tester.New(t)
+	driver := p.Driver(c.Address())
+	browser := p.Browser(driver)
+	p.Stall(driver)
+	c.Close()
+	assert.False(t, p.Alive(browser))
+	assert.False(t, p.Alive(driver))
+}
+
+func TestLadybirdUnresolvableHostNotFound(t *testing.T) {
+	c := ladybird.New(ladybird_option.New())
+	c.Open()
+	t.Cleanup(c.Close)
+	contexts, e := c.Tree()
+	assert.FatalOnError(t, e)
+	e = c.Navigate(contexts[0].Identifier, "https://host.invalid/")
+	assert.True(t, not_found.Is(e))
+	assert.String(
+		t,
+		"browsingContext.navigate: page not loaded: https://host.invalid/",
+		e.Error(),
+	)
+}
 
 func TestLadybirdDrivesPage(t *testing.T) {
 	events := make(chan *message.Reply, 64)

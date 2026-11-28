@@ -63,6 +63,34 @@ func TestLadybirdInvalidArgumentValidation(t *testing.T) {
 	assert.True(t, validation.Is(l.Client.Navigate("c1", "not a locator")))
 }
 
+func TestLadybirdFailedNavigationNotFound(t *testing.T) {
+	l := ladybird_tester.New(t)
+	l.Server.Refuse(
+		constant.LadybirdNavigateMethod,
+		constant.LadybirdUnknownError,
+		constant.LadybirdNavigationFailed,
+	)
+	e := l.Client.Navigate("c1", "https://host.invalid/")
+	assert.True(t, not_found.Is(e))
+	assert.String(
+		t,
+		"browsingContext.navigate: page not loaded: https://host.invalid/",
+		e.Error(),
+	)
+}
+
+func TestLadybirdUnknownErrorOutsideNavigationUnexpected(t *testing.T) {
+	l := ladybird_tester.New(t)
+	l.Server.Refuse(
+		constant.LadybirdCaptureMethod,
+		constant.LadybirdUnknownError,
+		constant.LadybirdNavigationFailed,
+	)
+	_, e := l.Client.Screenshot("c1")
+	assert.True(t, unexpected.Is(e))
+	assert.False(t, not_found.Is(e))
+}
+
 func TestLadybirdUnknownCommandUnexpected(t *testing.T) {
 	_, e := ladybird_tester.New(t).Client.Screenshot("c1")
 	assert.True(t, unexpected.Is(e))
