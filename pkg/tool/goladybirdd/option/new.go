@@ -9,10 +9,10 @@ import (
 )
 
 func New() *Ladybird {
-	result := &Ladybird{Profile: constant.Profile, Headless: true}
+	result := &Ladybird{Headless: true, CleanDelay: constant.CleanDelay}
 	result.Client = func(events func(*message.Reply)) face.LadybirdClient {
 		o := ladybird_option.New()
-		o.Profile = result.Profile
+		o.ProfilePath = result.ProfilePath
 		o.Headless = result.Headless
 		o.Event = events
 		c := ladybird.New(o)

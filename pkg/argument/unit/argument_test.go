@@ -78,13 +78,15 @@ func TestLiteDefault(t *testing.T) {
 	a.Lite()
 	assert.Nil(t, a.ParseArguments(nil))
 	expected := filepath.Join(
-		system.StorageDirectory(name, false),
+		system.StorageDirectory(system.Home(), name, false),
 		join.Empty(name, soil.LiteExtension),
 	)
 	assert.String(t, expected, a.GetString(constant.Lite))
 	assert.False(
 		t,
-		system.DirectoryExists(system.StorageDirectory(name, false)),
+		system.DirectoryExists(
+			system.StorageDirectory(system.Home(), name, false),
+		),
 	)
 }
 

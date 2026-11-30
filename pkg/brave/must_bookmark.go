@@ -5,8 +5,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 )
 
-func MustBookmark(profile string) *bookmark.File {
-	result, e := Bookmark(profile)
+func MustBookmark(
+	settings string,
+	profile string,
+) *bookmark.File {
+	result, e := Bookmark(settings, profile)
 	errors.PanicOnError(e)
 
 	return result

@@ -2,6 +2,7 @@ package issue
 
 import (
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
+	"github.com/funtimecoding/soil/pkg/atlassian/jira"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/check/issue/option"
 	"github.com/funtimecoding/soil/pkg/console"
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
@@ -9,8 +10,11 @@ import (
 	monitorConstant "github.com/funtimecoding/soil/pkg/monitor/constant"
 )
 
-func Check(o *option.Issue) {
-	elements := collect()
+func Check(
+	o *option.Issue,
+	c *jira.Client,
+) {
+	elements := collect(c, o)
 
 	if o.Notation {
 		printNotation(elements, o)

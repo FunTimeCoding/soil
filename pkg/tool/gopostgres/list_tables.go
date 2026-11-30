@@ -9,7 +9,7 @@ import (
 )
 
 func listTables(
-	c *face.Client,
+	c face.Client,
 	t *terminal.Terminal,
 ) *cobra.Command {
 	var instance string
@@ -27,7 +27,7 @@ func listTables(
 				p.Schema = &schema
 			}
 
-			r, e := (*c).ListTables(context.Background(), p)
+			r, e := c.ListTables(context.Background(), p)
 			t.EmitValue(r, e)
 		},
 	}

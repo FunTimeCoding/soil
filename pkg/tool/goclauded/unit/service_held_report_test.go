@@ -4,7 +4,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude/session"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/coverage_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/permission_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/service_tester"
@@ -61,7 +60,6 @@ func TestPermissionsHoldReportUntilRefresh(t *testing.T) {
 }
 
 func TestCoverageHoldsReportUntilRefresh(t *testing.T) {
-	t.Setenv(constant.CoverageRootEnvironment, t.TempDir())
 	x := service_tester.New(t)
 	x.Client.AddSession(session.New("session-a"))
 	now := time.Now().Format(time.RFC3339Nano)

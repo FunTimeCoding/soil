@@ -2,6 +2,7 @@ package download
 
 import (
 	"context"
+	"fmt"
 	"github.com/funtimecoding/soil/pkg/console"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/errors"
@@ -13,15 +14,23 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/godownload/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godownload/download/option"
 	library "gitlab.com/gitlab-org/api/client-go/v3"
-	"os"
+	"path/filepath"
 )
 
-func Run(o *option.Download) {
-	validate(o)
+func Run(o *option.Download) error {
+	if e := validate(o); e != nil {
+		return e
+	}
+
 	g := gitlab.New(o.Host, o.Token)
 	defer g.Close()
 	x := context.Background()
-	project := common.FindProjectOrExit(x, g, o.Owner, o.Repository)
+	project, e := common.FindProject(x, g, o.Owner, o.Repository)
+
+	if e != nil {
+		return e
+	}
+
 	filtered := packages.FilterByName(
 		g.MustPackages(x, project.Identifier, false),
 		o.Package,
@@ -35,8 +44,7 @@ func Run(o *option.Download) {
 	}
 
 	if p == nil {
-		console.Format("package not found: %s\n", o.Package)
-		os.Exit(1)
+		return fmt.Errorf("package not found: %s", o.Package)
 	}
 
 	if o.PackageVersion != soil.LatestVersion &&
@@ -49,28 +57,32 @@ func Run(o *option.Download) {
 	)
 
 	if f == nil {
-		console.Format("architecture and system match not found")
-		os.Exit(1)
+		return fmt.Errorf("architecture and system match not found")
 	}
 
-	if !system.FileExists(o.Package) {
-		if !system.FileExists(f.FileName) {
+	binary := filepath.Join(o.Directory, o.Package)
+	archive := filepath.Join(o.Directory, f.FileName)
+
+	if !system.FileExists(binary) {
+		if !system.FileExists(archive) {
 			packages.Download(
 				packages.Link(o.Host, project, p, f, o.Verbose),
 				o.Token,
-				f.FileName,
+				archive,
 			)
 		}
 
-		system.ExtractZip(f.FileName, system.WorkDirectory())
-		system.DeleteFile(f.FileName)
+		system.ExtractZip(archive, o.Directory)
+		system.DeleteFile(archive)
 	} else {
 		console.Format("file already exists: %s\n", o.Package)
 	}
 
-	system.Executable(o.Package)
+	system.Executable(binary)
 
 	if o.Output != constant.DefaultOutput {
-		system.Move(o.Package, join.Absolute(o.Output, o.Package))
+		system.Move(binary, join.Absolute(o.Output, o.Package))
 	}
+
+	return nil
 }

@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 )
 
-func (t *Tool) InventoryPath() string {
+func (t *Tool) InventoryPath(home string) string {
 	return filepath.Join(
-		t.StorageDirectory(false),
+		t.StorageDirectory(home, false),
 		join.Empty(soil.InventoryName, soil.MarkupExtension),
 	)
 }

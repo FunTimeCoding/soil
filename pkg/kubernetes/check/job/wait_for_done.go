@@ -3,12 +3,12 @@ package job
 import (
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/kubernetes/client"
+	"github.com/funtimecoding/soil/pkg/kubernetes/face"
 	"time"
 )
 
 func waitForDone(
-	k *client.Client,
+	k face.KubernetesClient,
 	namespace string,
 	job string,
 ) {

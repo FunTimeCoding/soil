@@ -27,4 +27,5 @@ type Server struct {
 	reporter   face.Reporter
 	notifier   face.EventNotifier
 	view       *view.View
+	memoryBase string
 }

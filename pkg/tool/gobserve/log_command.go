@@ -4,15 +4,15 @@ import (
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
 	"github.com/funtimecoding/soil/pkg/prometheus/check/loki"
 	"github.com/funtimecoding/soil/pkg/prometheus/check/loki/option"
-	prometheusConstant "github.com/funtimecoding/soil/pkg/prometheus/constant"
-	"github.com/funtimecoding/soil/pkg/system/environment"
 	"github.com/funtimecoding/soil/pkg/tool/gobserve/constant"
 	"github.com/spf13/cobra"
 	"time"
 )
 
-func logCommand() *cobra.Command {
-	o := option.New()
+func logCommand(
+	c *Clients,
+	o *option.Loki,
+) *cobra.Command {
 	result := &cobra.Command{
 		Use:   constant.LogUsage,
 		Short: "Loki logs, a namespace overview or one namespace's entries",
@@ -25,13 +25,9 @@ func logCommand() *cobra.Command {
 				o.Namespace = arguments[0]
 			}
 
-			o.Namespaces = environment.Slice(
-				prometheusConstant.LokiNamespaceEnvironment,
-			)
-			o.Exclude = environment.Slice(
-				prometheusConstant.LokiExcludeEnvironment,
-			)
-			loki.Check(o)
+			l := c.Loki()
+			defer l.Close()
+			loki.Check(o, l)
 		},
 	}
 	f := result.Flags()

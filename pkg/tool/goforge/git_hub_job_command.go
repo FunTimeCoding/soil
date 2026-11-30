@@ -8,7 +8,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func gitHubJobCommand() *cobra.Command {
+func gitHubJobCommand(c *Clients) *cobra.Command {
 	o := option.New()
 	result := &cobra.Command{
 		Use:   constant.JobUsage,
@@ -18,7 +18,9 @@ func gitHubJobCommand() *cobra.Command {
 			_ *cobra.Command,
 			_ []string,
 		) {
-			job.Check(o)
+			h := c.GitHub()
+			defer h.Close()
+			job.Check(o, h)
 		},
 	}
 	f := result.Flags()

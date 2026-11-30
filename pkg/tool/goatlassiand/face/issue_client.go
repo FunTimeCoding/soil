@@ -11,6 +11,10 @@ type IssueClient interface {
 		query string,
 		limit *int,
 	) ([]*client.JiraIssue, error)
+	ListOpenIssues(
+		x context.Context,
+		project string,
+	) ([]*client.JiraIssue, error)
 	GetIssue(
 		x context.Context,
 		key string,

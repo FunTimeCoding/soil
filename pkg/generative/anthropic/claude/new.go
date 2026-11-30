@@ -5,8 +5,11 @@ import (
 	"path/filepath"
 )
 
-func New() *Client {
+func New(home string) *Client {
 	return NewDirectory(
-		filepath.Join(system.StorageDirectory("goclauded", false), "session"),
+		filepath.Join(
+			system.StorageDirectory(home, "goclauded", false),
+			"session",
+		),
 	)
 }

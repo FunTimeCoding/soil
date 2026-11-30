@@ -11,5 +11,6 @@ func (d *Daemon) Mount(
 	t face.Recorder,
 	g *guard.Mux,
 ) {
-	model_context.New(d.service, r, t).Mount(g)
+	model_context.New(d.browser, r, t).Mount(g)
+	d.web.Mount(g)
 }

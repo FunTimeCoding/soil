@@ -5,12 +5,12 @@ import (
 	"runtime"
 )
 
-func rawCredential() string {
+func rawCredential(home string) string {
 	switch runtime.GOOS {
 	case systemConstant.Darwin:
 		return keychainRaw()
 	case systemConstant.Linux:
-		return fileRaw()
+		return fileRaw(home)
 	default:
 		return ""
 	}

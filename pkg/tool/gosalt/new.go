@@ -6,14 +6,17 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func New(t *terminal.Terminal) *cobra.Command {
+func New(
+	work string,
+	t *terminal.Terminal,
+) *cobra.Command {
 	result := &cobra.Command{
 		Use:   constant.Identity.Usage(),
 		Short: constant.Identity.Description(),
 	}
-	result.AddCommand(orphans(t))
-	result.AddCommand(why(t))
-	result.AddCommand(trace(t))
+	result.AddCommand(orphans(work, t))
+	result.AddCommand(why(work, t))
+	result.AddCommand(trace(work, t))
 
 	return result
 }

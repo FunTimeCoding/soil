@@ -1,7 +1,26 @@
 package main
 
-import "github.com/funtimecoding/soil/pkg/tool/goforge"
+import (
+	"github.com/funtimecoding/soil/pkg/argument"
+	"github.com/funtimecoding/soil/pkg/github"
+	githubFace "github.com/funtimecoding/soil/pkg/github/face"
+	"github.com/funtimecoding/soil/pkg/gitlab"
+	gitlabFace "github.com/funtimecoding/soil/pkg/gitlab/face"
+	"github.com/funtimecoding/soil/pkg/instrument"
+	"github.com/funtimecoding/soil/pkg/tool/goforge"
+	goforgeConstant "github.com/funtimecoding/soil/pkg/tool/goforge/constant"
+)
 
 func main() {
-	goforge.Main()
+	s := instrument.NewCommandLine(goforgeConstant.Identity)
+	defer func() { s.Flush(recover()) }()
+	c := goforge.NewClients()
+	c.GitHub = func() githubFace.GitHubClient { return github.NewEnvironment() }
+	c.GitLab = func(o ...gitlab.Option) gitlabFace.GitLabClient {
+		return gitlab.NewEnvironment(o...)
+	}
+	o := goforge.New(c)
+	argument.CobraInstrument(o, s)
+	argument.CobraStamp(o, goforgeConstant.Identity)
+	argument.CobraExecute(o)
 }

@@ -23,7 +23,7 @@ func TestAddConcernRelativizesPath(t *testing.T) {
 }
 
 func TestAddConcernPreservesFields(t *testing.T) {
-	r := output.NewResults()
+	r := output.NewResultsWithDirectory("")
 	r.AddConcern(
 		concern.NewLine(
 			constant.BlankInsideFunctionKey,

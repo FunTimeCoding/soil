@@ -11,7 +11,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	monitorConstant "github.com/funtimecoding/soil/pkg/monitor/constant"
 	"github.com/funtimecoding/soil/pkg/monitor/item"
-	"github.com/funtimecoding/soil/pkg/system"
 	gomonitord "github.com/funtimecoding/soil/pkg/tool/gomonitord/client"
 	"github.com/funtimecoding/soil/pkg/tool/gomonitord/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gomonitord/unit/base"
@@ -21,13 +20,11 @@ import (
 func TestWindowReleasesItsClaimsOnItemsGone(t *testing.T) {
 	s := base.New(t)
 	monitor_tester.New(t).Connect(s.Served().Port)
-	m := monitor.New(true, memory.New())
+	w := gomonitord.NewEnvironment()
+	defer w.Close()
+	m := monitor.New(true, true, w, nil, "alfa", "bravo", memory.New())
 	defer m.Close()
-	owner := fmt.Sprintf(
-		monitorConstant.OwnerFormat,
-		system.User().Username,
-		system.Hostname(),
-	)
+	owner := fmt.Sprintf(monitorConstant.OwnerFormat, "alfa", "bravo")
 	d := gomonitord.NewEnvironment()
 	defer d.Close()
 	x := t.Context()

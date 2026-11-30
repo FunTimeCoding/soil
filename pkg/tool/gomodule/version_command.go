@@ -2,21 +2,20 @@ package gomodule
 
 import (
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
-	soil "github.com/funtimecoding/soil/pkg/constant"
-	gitConstant "github.com/funtimecoding/soil/pkg/git/constant"
 	"github.com/funtimecoding/soil/pkg/go_mod/check/version"
 	"github.com/funtimecoding/soil/pkg/go_mod/check/version/option"
-	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
 	"github.com/funtimecoding/soil/pkg/runtime"
 	"github.com/funtimecoding/soil/pkg/strings/split"
-	"github.com/funtimecoding/soil/pkg/system/environment"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gomodule/constant"
 	"github.com/spf13/cobra"
 )
 
-func versionCommand(t *terminal.Terminal) *cobra.Command {
-	o := option.New()
+func versionCommand(
+	directory string,
+	o *option.Version,
+	t *terminal.Terminal,
+) *cobra.Command {
 	var skip string
 	result := &cobra.Command{
 		Use:   constant.VersionUsage,
@@ -26,18 +25,11 @@ func versionCommand(t *terminal.Terminal) *cobra.Command {
 			_ *cobra.Command,
 			arguments []string,
 		) {
-			o.Path = environment.Fallback(
-				gitConstant.RepositoryRootEnvironment,
-				soil.CurrentDirectory,
-			)
-
 			if len(arguments) > 0 {
-				o.Path = arguments[0]
+				o.Path = argumentPath(directory, arguments)
 			}
 
-			if s := environment.Optional(goModConstant.VersionSkipEnvironment); s != "" {
-				o.Skip = split.Comma(s)
-			} else if skip != "" {
+			if len(o.Skip) == 0 && skip != "" {
 				o.Skip = split.Comma(skip)
 			}
 

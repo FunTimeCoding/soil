@@ -8,7 +8,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func silenceCommand() *cobra.Command {
+func silenceCommand(c *Clients) *cobra.Command {
 	o := option.New()
 	result := &cobra.Command{
 		Use:   constant.SilenceUsage,
@@ -18,7 +18,11 @@ func silenceCommand() *cobra.Command {
 			_ *cobra.Command,
 			_ []string,
 		) {
-			silence.Check(o)
+			a := c.Alertmanager()
+			defer a.Close()
+			p := c.Prometheus()
+			defer p.Close()
+			silence.Check(o, a, p)
 		},
 	}
 	f := result.Flags()

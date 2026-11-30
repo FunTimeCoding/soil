@@ -1,6 +1,10 @@
 package constant
 
 const (
+	FixtureAlfaRoot            = "alfa"
+	FixtureBravoRoot           = "bravo"
+	FixtureAlfaInstance        = "alfa"
+	FixtureBravoInstance       = "bravo"
 	FixtureFrontendNewSample   = "package web\n\nimport \"github.com/funtimecoding/soil/pkg/web/layout\"\n\nfunc New() *Server {\n\treturn &Server{view: view.New(layout.New(constant.Identity, theme.Straw, favicon).WithStyle(constant.Style).WithItems(a, b))}\n}\n"
 	FixtureFrontendPlainSample = "package web\n\nimport \"github.com/funtimecoding/soil/pkg/web/layout\"\n\nfunc New() *Server {\n\treturn &Server{view: view.New(layout.New(constant.Identity, \"\", nil))}\n}\n"
 	FixtureFrontendSignOnMount = "package web\n\nfunc (s *Server) Mount(g *guard.Mux) {\n\ts.authorization.Mount(g)\n}\n"

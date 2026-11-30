@@ -67,7 +67,7 @@ func TestUnusableAddressAnswersBadRequestQuietly(t *testing.T) {
 	assert.Count(t, 0, s.Reporter.Events())
 }
 
-func TestForeignKindAnswersBadRequestQuietly(t *testing.T) {
+func TestServerRequestUnderCodeAuthorityRestBadRequestUncaptured(t *testing.T) {
 	s := base.New(t)
 	c := s.GeneratedClient()
 	server_tester.New(t).PostAuthority(c, server_tester.RootBody())

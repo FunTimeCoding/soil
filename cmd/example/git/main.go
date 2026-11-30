@@ -1,8 +1,10 @@
 package main
 
 import (
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/git/example"
 	github "github.com/funtimecoding/soil/pkg/github/example"
+	gitlabClient "github.com/funtimecoding/soil/pkg/gitlab"
 	"github.com/funtimecoding/soil/pkg/gitlab/check/clean_job"
 	gitlab "github.com/funtimecoding/soil/pkg/gitlab/example"
 	"github.com/funtimecoding/soil/pkg/gitlab/example/graph_query"
@@ -14,7 +16,9 @@ func main() {
 	if false {
 		gitlab.Registry()
 		example.BuildInformation()
-		clean_job.Check()
+		c := gitlabClient.NewEnvironment()
+		defer c.Close()
+		errors.PanicOnError(clean_job.Check(c, ""))
 		gitlab.BranchRequest()
 		gitlab.CloneAll()
 		gitlab.Feature()

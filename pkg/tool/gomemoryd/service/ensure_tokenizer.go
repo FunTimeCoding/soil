@@ -7,7 +7,7 @@ func (s *Service) ensureTokenizer() error {
 		return nil
 	}
 
-	e, f := tokenizer.New()
+	e, f := tokenizer.New(s.home)
 
 	if f != nil {
 		return f

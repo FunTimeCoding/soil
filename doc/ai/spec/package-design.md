@@ -116,6 +116,6 @@ Package-level functions without a receiver are fine alongside the single type
 with methods. Constants live in the root's `<path>/constant/` package. Each
 function gets its own file.
 
-Tool entrypoint packages (`pkg/tool/go<name>/`) often have no type with
-methods at all - just `Main()`, `run()`, and orchestration functions.
+Tool packages (`pkg/tool/go<name>/`) often have no type with methods at all -
+just `New()` or `Run()`, the subcommands, and orchestration functions.
 This is normal. The rule applies when types with methods do appear.

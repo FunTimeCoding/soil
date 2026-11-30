@@ -8,11 +8,12 @@ import (
 )
 
 func headless(
+	root string,
 	v *virtual_file_system.System,
 	e []*scan.Service,
 	identityWarnings []*concern.Concern,
 ) *output.Results {
-	r := output.NewResults()
+	r := output.NewResultsWithDirectory(root)
 
 	for _, s := range e {
 		for _, c := range s.Concerns {

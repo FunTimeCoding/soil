@@ -14,6 +14,7 @@ func Run(o *option.Bundle) {
 	console.Format("Vendor: %s\n", o.Vendor)
 	console.Format("Version: %s\n", o.BundleVersion)
 	macos.CreateBundle(
+		o.Directory,
 		o.Name,
 		o.Path,
 		o.Executable,

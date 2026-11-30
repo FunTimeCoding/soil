@@ -39,9 +39,8 @@ func gofixStage(
 	f.Loaded = loaded
 	f.FileSet = set
 	f.Layer = parent
-	i := o.ModuleInventory()
-	f.Replacing = i.Replacing(o.Root)
-	f.Ours = i.ModulePaths()
+	f.Replacing = o.Inventory.Replacing(o.Root)
+	f.Ours = o.Inventory.ModulePaths()
 	r := output.NewResultsWithDirectory(o.Root)
 	r.Header = lint.HeaderLine(
 		gofixConstant.Identity.Name(),

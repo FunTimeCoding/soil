@@ -1,18 +1,17 @@
 package event
 
 import (
-	"github.com/funtimecoding/soil/pkg/kubernetes"
 	"github.com/funtimecoding/soil/pkg/kubernetes/check/event/option"
-	"github.com/funtimecoding/soil/pkg/kubernetes/client"
+	"github.com/funtimecoding/soil/pkg/kubernetes/face"
 	"time"
 )
 
 func cleanup(
-	k *client.Client,
+	k face.KubernetesClient,
 	o *option.Event,
 	age time.Duration,
 ) {
-	if !o.Clean && !kubernetes.AutoCleanup() {
+	if !o.Clean && !k.AutoCleanup() {
 		return
 	}
 

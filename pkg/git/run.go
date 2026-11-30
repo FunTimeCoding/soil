@@ -5,6 +5,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/system"
 )
 
-func Run(s ...string) {
-	system.Run(append([]string{constant.Command}, s...)...)
+func Run(
+	directory string,
+	s ...string,
+) string {
+	return system.RunDirectory(
+		directory,
+		append([]string{constant.Command}, s...)...,
+	)
 }

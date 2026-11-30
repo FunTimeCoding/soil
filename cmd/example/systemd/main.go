@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/ssh/command"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/system/linux/systemd"
+	"github.com/funtimecoding/soil/pkg/system/secure_shell"
 	"github.com/funtimecoding/soil/pkg/time"
 )
 
@@ -17,7 +18,9 @@ func main() {
 	service := a.RequiredPositional(1, "SERVICE")
 	console.Format("Host: %s\n", host)
 	console.Format("Service: %s\n", service)
-	s := ssh.New(system.User().Username, host, true).MustDial()
+	s := ssh.New(system.User().Username, host, true).WithKnownHosts(
+		secure_shell.KnownHostsPath(system.Home()),
+	).MustDial()
 	defer s.Close()
 	c := systemd.New(s)
 

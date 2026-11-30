@@ -7,6 +7,7 @@ import (
 )
 
 func Update(
+	directory string,
 	name string,
 	skipProxy bool,
 	continueOnError bool,
@@ -14,6 +15,7 @@ func Update(
 	console.Format("%s\n", name)
 	r := run.New()
 	r.Panic = false
+	r.Directory = directory
 
 	if skipProxy {
 		r.Environment(soil.Proxy, soil.Direct)
@@ -23,6 +25,7 @@ func Update(
 
 	if r.Error != nil && IsDeadTag(r.ErrorString) {
 		if recovered := recoverDeadTag(
+			directory,
 			name,
 			r.ErrorString,
 			skipProxy,

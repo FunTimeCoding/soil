@@ -16,6 +16,6 @@ func (p *Packager) CopyBinary() {
 	)
 	system.MakeDirectory(binDirectory)
 	destination := filepath.Join(binDirectory, p.ExecutableName)
-	copyFile(p.ExecutablePath, destination)
+	copyFile(system.ResolvePath(p.Directory, p.ExecutablePath), destination)
 	errors.PanicOnError(os.Chmod(destination, 0755))
 }

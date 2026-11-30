@@ -1,7 +1,6 @@
 package goaudit
 
 import (
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/lint"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/warm_tree"
@@ -10,14 +9,17 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/option"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/audit_configuration"
-	"os"
 	"path/filepath"
 )
 
-func Run(o *option.Audit) {
-	configuration := audit_configuration.Load(
-		system.FirstFile(constant.ConfigurationPaths...),
-	)
+func Run(o *option.Audit) bool {
+	var paths []string
+
+	for _, p := range constant.ConfigurationPaths {
+		paths = append(paths, filepath.Join(o.WorkDirectory, p))
+	}
+
+	configuration := audit_configuration.Load(system.FirstFile(paths...))
 	configuration.Daemon = configuration.Daemon || o.Daemon
 	failed := false
 
@@ -50,13 +52,11 @@ func Run(o *option.Audit) {
 
 	if !o.Web && !o.Table &&
 		output.PrintResults(
-			Permissions(soil.CurrentDirectory, configuration).Entries,
+			Permissions(o.WorkDirectory, configuration).Entries,
 			false,
 		) {
 		failed = true
 	}
 
-	if failed {
-		os.Exit(1)
-	}
+	return failed
 }

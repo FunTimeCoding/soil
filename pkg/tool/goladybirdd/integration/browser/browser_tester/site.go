@@ -21,6 +21,8 @@ func (b *Tester) Site() string {
 					switch q.URL.Path {
 					case "/next":
 						writer.Print(w, "%s", constant.FixtureNextPage)
+					case "/login":
+						writer.Print(w, "%s", constant.FixtureLoginPage)
 					case "/slow":
 						time.Sleep(500 * time.Millisecond)
 						writer.Print(w, "%s", constant.FixtureNextPage)

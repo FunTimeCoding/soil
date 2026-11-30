@@ -1,6 +1,7 @@
 package command_tester
 
 import (
+	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/terminal/terminal_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gosalt"
@@ -17,7 +18,7 @@ func Run(
 	return terminal_tester.Run(
 		t,
 		func(m *terminal.Terminal) *cobra.Command {
-			return gosalt.New(m)
+			return gosalt.New(system.WorkDirectory(), m)
 		},
 		arguments...,
 	)

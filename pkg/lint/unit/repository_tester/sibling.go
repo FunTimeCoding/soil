@@ -2,6 +2,7 @@ package repository_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/lint"
+	"github.com/funtimecoding/soil/pkg/lint/constant"
 	"github.com/funtimecoding/soil/pkg/lint/option"
 	"github.com/funtimecoding/soil/pkg/lint/repository"
 	"github.com/funtimecoding/soil/pkg/system"
@@ -12,7 +13,7 @@ import (
 func (o *Tester) Sibling() (*repository.Repository, string) {
 	o.t.Helper()
 	parent := o.t.TempDir()
-	root := filepath.Join(parent, "alfa")
+	root := filepath.Join(parent, constant.FixtureRootName)
 	sibling := filepath.Join(parent, "bravo")
 	system_tester.New(o.t).Write(
 		root,

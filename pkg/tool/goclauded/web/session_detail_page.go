@@ -22,7 +22,7 @@ func (s *Server) sessionDetailPage(
 		return
 	}
 
-	p := session_page.New(v)
+	p := session_page.New(v, s.memoryBase)
 	s.view.RenderLivePage(
 		w,
 		p.Title(),

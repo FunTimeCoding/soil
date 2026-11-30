@@ -2,10 +2,10 @@ package command_context
 
 import (
 	"github.com/funtimecoding/soil/pkg/terminal"
-	"github.com/funtimecoding/soil/pkg/tool/golinkaced/client"
+	"github.com/funtimecoding/soil/pkg/tool/golinkaced/face"
 )
 
 type Context struct {
-	client   *client.Client
+	client   face.Client
 	terminal *terminal.Terminal
 }

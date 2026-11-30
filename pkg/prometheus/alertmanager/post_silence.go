@@ -1,9 +1,9 @@
 package alertmanager
 
 import (
+	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/refusal"
 	"github.com/funtimecoding/soil/pkg/prometheus/constant"
-	"github.com/funtimecoding/soil/pkg/system"
 	soilTime "github.com/funtimecoding/soil/pkg/time"
 	"github.com/prometheus/alertmanager/api/v2/client/silence"
 	"github.com/prometheus/alertmanager/api/v2/models"
@@ -17,6 +17,10 @@ func (c *Client) PostSilence(
 	start time.Time,
 	end time.Time,
 ) (string, error) {
+	if c.author == "" {
+		return "", validation.New("silence author is required")
+	}
+
 	if comment == "" {
 		comment = constant.NoComment
 	}
@@ -26,7 +30,7 @@ func (c *Client) PostSilence(
 		ID: identifier,
 		Silence: models.Silence{
 			Comment:   &comment,
-			CreatedBy: new(system.User().Username),
+			CreatedBy: &c.author,
 			Matchers: []*models.Matcher{
 				{
 					Name:    new(constant.AlertnameLabel),

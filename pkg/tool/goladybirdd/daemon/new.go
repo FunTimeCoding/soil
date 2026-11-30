@@ -1,14 +1,27 @@
 package daemon
 
 import (
+	browserConstant "github.com/funtimecoding/soil/pkg/browser/constant"
+	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/message"
 	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/event/notifier"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/message_worker"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/navigation"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/option"
-	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/service"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/service/browser"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/service/cleaner"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/service/whitelist"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/store"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/tab_map"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/web"
+	"github.com/funtimecoding/soil/pkg/worker"
+	"time"
 )
 
 func New(
@@ -16,14 +29,46 @@ func New(
 	l *logger.Logger,
 	r face.Reporter,
 ) *Daemon {
+	d := relational.Open(l, o.PostgresLocator, o.LitePath)
+	migrate.AutoMigrate(d)
+	n := notifier.New()
+	v := whitelist.New(store.New(d), profileDatabase(o.ProfilePath), n)
+	cleanProfile(v, l, r)
 	w := navigation.New(constant.NavigationWindow, constant.NavigationLimit)
-	c := o.Client(w.Observe)
+	t := tab_map.New(o.CleanDelay, time.Now)
+	messages := make(chan *message.Reply, constant.CredentialQueue)
+	blocked := make(chan *message.Reply, constant.BlockedQueue)
+	c := o.Client(dispatch(w, t, messages, blocked))
 	errors.PanicOnError(c.Subscribe(navigation.Events()...))
-	g := peer.New(constant.LadybirdPeer, c.Address(), c, l, r)
+	errors.PanicOnError(
+		c.Subscribe(
+			browserConstant.LadybirdDestroyedEvent,
+			browserConstant.LadybirdRequestEvent,
+		),
+	)
+	secret := ""
 
-	return &Daemon{
-		client:  c,
-		guard:   g,
-		service: service.New(c, g, w, o.DownloadDirectory),
+	if o.Credential != nil {
+		secret = installCredential(c)
 	}
+
+	g := peer.New(constant.LadybirdPeer, c.Address(), c, l, r)
+	k := cleaner.New(c, g, v, t)
+	result := &Daemon{
+		database:  d,
+		client:    c,
+		guard:     g,
+		browser:   browser.New(c, g, w, o.DownloadDirectory),
+		whitelist: v,
+		web:       web.New(v, n, r),
+		blanks:    message_worker.New(blocked, k.AnswerBlocked, l, r),
+		sweeper:   worker.New(k.Sweep, l, r, constant.SweepInterval),
+		watcher:   worker.New(v.Watch, l, r, constant.ProfileWatchInterval),
+	}
+
+	if o.Credential != nil {
+		result.withCredential(o, secret, messages, l, r)
+	}
+
+	return result
 }

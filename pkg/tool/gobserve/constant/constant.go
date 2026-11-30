@@ -4,14 +4,22 @@ import "github.com/funtimecoding/soil/pkg/identity"
 
 var Identity = identity.New(
 	"gobserve",
-	"Observability checks: Alertmanager alerts and silences, Loki logs",
+	"Observability checks: Alertmanager alerts and silences, Loki logs, Sentry issues, Kubernetes events, Opsgenie alerts",
 	"gobserve <command> [flags]",
 )
 
 const (
-	AlertUsage   = "alert"
-	SilenceUsage = "silence"
-	LogUsage     = "log [namespace]"
+	AlertUsage        = "alert"
+	SilenceUsage      = "silence"
+	LogUsage          = "log [namespace]"
+	SentryUsage       = "sentry"
+	IssueUsage        = "issue [short identifier]"
+	ReleaseUsage      = "release"
+	KubernetesUsage   = "kubernetes"
+	EventUsage        = "event"
+	OpsgenieUsage     = "opsgenie"
+	AlertmanagerUsage = "alertmanager"
+	ContextUsage      = "context [name]"
 )
 
 const CopyableUsage = "Disable OSC8 links and add a copyable link instead"

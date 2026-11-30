@@ -7,11 +7,11 @@ import (
 	"strings"
 )
 
-func Command() tea.Cmd {
+func Command(collectors []string) tea.Cmd {
 	return func() tea.Msg {
 		result := Message{}
 
-		for _, c := range List() {
+		for _, c := range collectors {
 			if i := Run(c); len(i) > 0 {
 				result.Items = append(result.Items, i...)
 			}

@@ -5,11 +5,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/navigation"
-	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/service"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/service/browser"
 	"time"
 )
 
-func (o *Tester) Service() *service.Service {
+func (o *Tester) Service() *browser.Service {
 	o.t.Helper()
 
 	if o.service == nil {
@@ -23,7 +23,19 @@ func (o *Tester) Service() *service.Service {
 		o.t.Cleanup(g.Close)
 		w := navigation.New(50*time.Millisecond, 300*time.Millisecond)
 		o.Client.Listen(w.Observe)
-		o.service = service.New(o.Client, g, w, o.t.TempDir())
+		k := peer.New(
+			constant.CredentialPeer,
+			o.Credential.Address(),
+			o.Credential,
+			logger.New(o.t.Context()),
+			o.Reporter,
+		)
+		o.t.Cleanup(k.Close)
+		o.service = browser.New(o.Client, g, w, o.t.TempDir()).WithCredential(
+			o.Credential,
+			k,
+			constant.FixtureSecret,
+		)
 	}
 
 	return o.service

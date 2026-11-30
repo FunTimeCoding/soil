@@ -1,7 +1,13 @@
 package command_context
 
-import "github.com/funtimecoding/soil/pkg/terminal"
+import (
+	"github.com/funtimecoding/soil/pkg/terminal"
+	"github.com/funtimecoding/soil/pkg/tool/golinkaced/face"
+)
 
-func New(t *terminal.Terminal) *Context {
-	return &Context{terminal: t}
+func New(
+	c face.Client,
+	t *terminal.Terminal,
+) *Context {
+	return &Context{client: c, terminal: t}
 }

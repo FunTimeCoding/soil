@@ -43,15 +43,9 @@ func referencesThrough(
 		return
 	}
 
-	root := directory
-
-	if root == "" {
-		root = "."
-	}
-
 	errors.PanicOnError(
 		filepath.Walk(
-			root,
+			directory,
 			func(
 				path string,
 				i os.FileInfo,
@@ -69,10 +63,7 @@ func referencesThrough(
 					return nil
 				}
 
-				full, e := filepath.Abs(path)
-				errors.PanicOnError(e)
-
-				if loadedFiles[full] {
+				if loadedFiles[path] {
 					return nil
 				}
 

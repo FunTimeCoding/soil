@@ -3,7 +3,6 @@ package lab
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/console"
-	"github.com/funtimecoding/soil/pkg/git"
 	"github.com/funtimecoding/soil/pkg/gitlab/face"
 	"github.com/funtimecoding/soil/pkg/gitlab/project"
 	"github.com/funtimecoding/soil/pkg/gitlab/tag"
@@ -30,6 +29,4 @@ func Tag(
 		console.Format("Delete tag: %s\n", t.Name)
 		c.MustDeleteTag(x, p.Identifier, t.Name)
 	}
-
-	git.Fetch()
 }

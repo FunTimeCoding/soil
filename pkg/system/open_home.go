@@ -1,10 +1,10 @@
 package system
 
-import (
-	"github.com/funtimecoding/soil/pkg/system/join"
-	"os"
-)
+import "os"
 
-func OpenHome(subPath string) *os.File {
-	return Open(join.Absolute(Home(), subPath))
+func OpenHome(
+	home string,
+	subPath string,
+) *os.File {
+	return Open(HomePath(home, subPath))
 }

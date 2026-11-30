@@ -55,6 +55,51 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /api/jira/open:
+    get:
+      operationId: listOpenIssues
+      parameters:
+      - name: project
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Project key. Omit for the daemon's configured projects.
+      responses:
+        "200":
+          description: Open issues, newest first.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  nullable: true
+                  allOf:
+                  - $ref: "#/components/schemas/JiraIssue"
+        "400":
+          description: No project given and none configured, or Jira rejected the project.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: The service account may not read the project.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Jira is unavailable.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to list open issues.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
   /api/jira/issue/{key}:
     get:
       operationId: getIssue
@@ -1488,6 +1533,36 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /api/confluence/watched:
+    get:
+      operationId: listWatchedPages
+      description: Watched pages from the daemon's last refresh.
+      responses:
+        "200":
+          description: Watched pages.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  nullable: true
+                  allOf:
+                  - $ref: "#/components/schemas/ConfluencePage"
+  /api/confluence/favorites:
+    get:
+      operationId: listFavoritePages
+      description: Favourite pages from the daemon's last refresh.
+      responses:
+        "200":
+          description: Favourite pages.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  nullable: true
+                  allOf:
+                  - $ref: "#/components/schemas/ConfluencePage"
 components:
   schemas:
     JiraIssue:

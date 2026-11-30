@@ -7,7 +7,10 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func why(t *terminal.Terminal) *cobra.Command {
+func why(
+	work string,
+	t *terminal.Terminal,
+) *cobra.Command {
 	var directories []string
 	var environments []string
 	result := &cobra.Command{
@@ -20,7 +23,10 @@ func why(t *terminal.Terminal) *cobra.Command {
 			arguments []string,
 		) {
 			t.EmitValue(
-				state_tree.New(directories, environments).Why(arguments[0]),
+				state_tree.New(
+					resolved(work, directories),
+					environments,
+				).Why(arguments[0]),
 			)
 		},
 	}

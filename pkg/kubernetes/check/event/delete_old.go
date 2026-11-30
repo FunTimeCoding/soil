@@ -1,13 +1,13 @@
 package event
 
 import (
-	"github.com/funtimecoding/soil/pkg/kubernetes/client"
+	"github.com/funtimecoding/soil/pkg/kubernetes/face"
 	"github.com/funtimecoding/soil/pkg/kubernetes/types/native/event"
 	"time"
 )
 
 func deleteOld(
-	c *client.Client,
+	c face.KubernetesClient,
 	v *event.Event,
 	age time.Duration,
 ) bool {

@@ -38,7 +38,6 @@ pkg/tool/go<tool>d/
 ├── option/
 ├── unit/
 │   └── guard_test.go      # Guard battery over Mount - see testing/served.md
-├── main.go
 ├── mount.go               # Mount(deps..., g *guard.Mux) - the served surface
 └── run.go
 ```
@@ -196,11 +195,11 @@ func (c *Client) Items(x context.Context) ([]generated.Item, error) {
 `go:pkg/web/reachable_probe/Reach` - the probe a peer's start-up wait and
 guard use (`error-handling/infrastructure.md`, The probe route).
 
-The CLI builds the client once in `Main()`, defers its `Close`, and hands
-it to every subcommand. A subcommand prints what an operation returned
-with `terminal.EmitValue(value, error)` - the value as compact JSON, or
-the classified error as its exit - and an operation answering 204 with
-`terminal.EmitDone(error)`.
+The CLI builds the client once in `main()`, defers its `Close`, and hands
+it to `New`, which gives it to every subcommand. A subcommand prints what an
+operation returned with `terminal.EmitValue(value, error)` - the value as
+compact JSON, or the classified error as its exit - and an operation answering
+204 with `terminal.EmitDone(error)`.
 
 The line runs between results and documents. A result - a list, a state,
 counts, an entity - is JSON. Where a text view printed extras beside a
@@ -274,7 +273,7 @@ conflict on the same mux.
 ### The mux in run.go
 
 run.go builds its server with `server.New(constant.Identity, &o.Web, r, ...)`,
-which makes one `guard.Mux` from the service tokens `Main` read through
+which makes one `guard.Mux` from the service tokens `main` read through
 `o.Read(a)`, with sign-on when the option carries it, and hands it to
 `d.Mount`
 (`service-tool/README.md`, Run Function). `Mount` is the production surface

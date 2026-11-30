@@ -16,7 +16,7 @@ func New(
 	o ...Option,
 ) *Tester {
 	t.Helper()
-	result := &Tester{Reporter: memory.New(), now: time.Now}
+	result := &Tester{Reporter: memory.New(), now: time.Now, t: t}
 
 	for _, f := range o {
 		f(result)

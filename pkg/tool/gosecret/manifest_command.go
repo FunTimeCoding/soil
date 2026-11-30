@@ -3,12 +3,14 @@ package gosecret
 import (
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
 	soil "github.com/funtimecoding/soil/pkg/constant"
+	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gosecret/constant"
 	"github.com/spf13/cobra"
 )
 
 func manifestCommand(
+	work string,
 	t *terminal.Terminal,
 	use string,
 	short string,
@@ -23,7 +25,7 @@ func manifestCommand(
 			_ *cobra.Command,
 			_ []string,
 		) {
-			if e := Run(directory, mode); e != nil {
+			if e := Run(system.ResolvePath(work, directory), mode); e != nil {
 				t.Exitf("%v\n", e)
 			}
 		},

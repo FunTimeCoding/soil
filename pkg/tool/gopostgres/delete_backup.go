@@ -9,7 +9,7 @@ import (
 )
 
 func deleteBackup(
-	c *face.Client,
+	c face.Client,
 	t *terminal.Terminal,
 ) *cobra.Command {
 	var instance string
@@ -22,7 +22,7 @@ func deleteBackup(
 			arguments []string,
 		) {
 			t.EmitDone(
-				(*c).DeleteBackup(
+				c.DeleteBackup(
 					context.Background(),
 					arguments[0],
 					&client.DeleteBackupParams{

@@ -12,7 +12,6 @@ import (
 )
 
 func TestCoverageRowOpensItsToolsInPlace(t *testing.T) {
-	t.Setenv(constant.CoverageRootEnvironment, t.TempDir())
 	s := base.New(t)
 	s.Peers.Client.AddSession(session.New("session-a"))
 	s.Peers.Client.AddToolCall(

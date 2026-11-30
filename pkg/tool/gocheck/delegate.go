@@ -3,30 +3,17 @@ package gocheck
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
-	"github.com/funtimecoding/soil/pkg/system/environment"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/option"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/types/check_result"
-	gosourced "github.com/funtimecoding/soil/pkg/tool/gosourced/client"
-	gosourcedConstant "github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/generated/client"
-	"github.com/funtimecoding/soil/pkg/web/locator"
 )
 
 func Delegate(o *option.Check) (*check_result.Result, bool, error) {
-	token := environment.Optional(gosourcedConstant.TokenEnvironment)
-
-	if token == "" {
+	if o.SourceDaemon == nil {
 		return nil, false, nil
 	}
 
-	c := gosourced.New(
-		locator.Environment(
-			gosourcedConstant.HostEnvironment,
-			gosourcedConstant.PortEnvironment,
-			gosourcedConstant.InsecureEnvironment,
-		),
-		token,
-	)
+	c := o.SourceDaemon()
 	defer c.Close()
 	x := context.Background()
 

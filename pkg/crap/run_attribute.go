@@ -24,7 +24,12 @@ func RunAttribute(o *option.Attribute) int {
 		return 1
 	}
 
-	i := index.Load(o.Root, o.Patterns...)
+	i, okay := loadedIndex(o.Root, o.Patterns)
+
+	if !okay {
+		return 1
+	}
+
 	m := Attribute(
 		o.Root,
 		i,

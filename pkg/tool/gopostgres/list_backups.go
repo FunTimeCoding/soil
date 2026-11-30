@@ -9,7 +9,7 @@ import (
 )
 
 func listBackups(
-	c *face.Client,
+	c face.Client,
 	t *terminal.Terminal,
 ) *cobra.Command {
 	var instance string
@@ -20,7 +20,7 @@ func listBackups(
 			_ *cobra.Command,
 			_ []string,
 		) {
-			r, e := (*c).ListBackups(
+			r, e := c.ListBackups(
 				context.Background(),
 				&client.ListBackupsParams{Instance: instancePointer(instance)},
 			)

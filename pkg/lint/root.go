@@ -2,29 +2,35 @@ package lint
 
 import (
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
-	"github.com/funtimecoding/soil/pkg/git"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
+	gitConstant "github.com/funtimecoding/soil/pkg/git/constant"
 	"github.com/funtimecoding/soil/pkg/system"
+	"path/filepath"
 )
 
-func Root(flag string) (string, string) {
-	work := system.WorkDirectory()
-
+func Root(
+	flag string,
+	workDirectory string,
+) (string, string, error) {
 	if flag != "" {
-		root := system.AbsolutePath(flag)
+		root := flag
 
-		return root, root
+		if !filepath.IsAbs(root) {
+			root = filepath.Join(workDirectory, root)
+		}
+
+		return root, root, nil
 	}
 
-	repository := git.FindDirectory()
+	repository := system.FindDirectoryUp(workDirectory, gitConstant.Directory)
 
 	if repository == "" {
-		system.Exitf(
-			1,
-			"no repository found above %s, pass --%s\n",
-			work,
+		return "", "", validation.New(
+			"no repository found above %s, pass --%s",
+			workDirectory,
 			argumentConstant.Root,
 		)
 	}
 
-	return system.ModuleRoot(work, repository), work
+	return system.ModuleRoot(workDirectory, repository), workDirectory, nil
 }

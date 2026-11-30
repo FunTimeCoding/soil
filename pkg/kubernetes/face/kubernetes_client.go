@@ -22,6 +22,7 @@ import (
 )
 
 type KubernetesClient interface {
+	AutoCleanup() bool
 	CertificateRequests() (
 		[]certificate_request.CertificateRequest,
 		error,
@@ -29,7 +30,6 @@ type KubernetesClient interface {
 	Certificates() ([]certificate.Certificate, error)
 	Cluster() string
 	Configuration() *rest.Config
-	ConfigurationContexts(filterExtended bool) []string
 	CreateJobFromCron(
 		namespace string,
 		cron string,

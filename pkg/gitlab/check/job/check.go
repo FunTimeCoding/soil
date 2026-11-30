@@ -5,12 +5,16 @@ import (
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
 	"github.com/funtimecoding/soil/pkg/gitlab/check/job/option"
 	"github.com/funtimecoding/soil/pkg/gitlab/constant"
+	"github.com/funtimecoding/soil/pkg/gitlab/face"
 	"github.com/funtimecoding/soil/pkg/monitor"
 	monitorConstant "github.com/funtimecoding/soil/pkg/monitor/constant"
 )
 
-func Check(o *option.Job) {
-	elements := collect(o)
+func Check(
+	o *option.Job,
+	c face.GitLabClient,
+) {
+	elements := collect(c, o)
 
 	if o.Notation {
 		printNotation(elements, o)

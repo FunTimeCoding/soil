@@ -8,6 +8,7 @@ import (
 )
 
 func CreateBundle(
+	directory string,
 	name string,
 	path string,
 	executablePath string,
@@ -18,11 +19,8 @@ func CreateBundle(
 	lower := strings.ToLower(name)
 	identifier := fmt.Sprintf("%s.%s", vendor, lower)
 	content := join.Absolute(
-		join.Absolute(
-			system.WorkDirectory(),
-			path,
-			fmt.Sprintf("%s.app", name),
-		),
+		system.ResolvePath(directory, path),
+		fmt.Sprintf("%s.app", name),
 		"Contents",
 	)
 	macos := join.Absolute(content, "MacOS")
@@ -30,9 +28,12 @@ func CreateBundle(
 	executable := join.Absolute(macos, lower)
 	system.MakeDirectory(macos)
 	system.MakeDirectory(resource)
-	system.CopyFile(executablePath, executable)
+	system.CopyFile(system.ResolvePath(directory, executablePath), executable)
 	system.Executable(executable)
-	system.CopyFile(iconPath, join.Absolute(resource, "icon.icns"))
+	system.CopyFile(
+		system.ResolvePath(directory, iconPath),
+		join.Absolute(resource, "icon.icns"),
+	)
 	system.SaveFile(
 		join.Absolute(content, "Info.plist"),
 		fmt.Sprintf(

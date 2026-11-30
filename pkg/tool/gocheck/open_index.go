@@ -20,7 +20,7 @@ func openIndex(
 	}
 
 	return index.NewWithGraph(
-		o.IndexDirectory(),
+		o.Index,
 		o.Root,
 		graph,
 		goanalyze.Kinds()...,

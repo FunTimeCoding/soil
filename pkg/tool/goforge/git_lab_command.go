@@ -5,12 +5,12 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func gitLabCommand() *cobra.Command {
+func gitLabCommand(c *Clients) *cobra.Command {
 	result := &cobra.Command{
 		Use:   constant.GitLabUsage,
 		Short: "GitLab checks",
 	}
-	result.AddCommand(gitLabJobCommand())
+	result.AddCommand(gitLabJobCommand(c))
 
 	return result
 }

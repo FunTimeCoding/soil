@@ -12,6 +12,7 @@ func New(t *testing.T) *Client {
 		results:     make(map[string]json.RawMessage),
 		refusals:    make(map[string]error),
 		navigations: make(map[string][]*message.Reply),
+		intercepts:  make(map[string]string),
 		image:       []byte("png"),
 	}
 	t.Cleanup(result.Close)

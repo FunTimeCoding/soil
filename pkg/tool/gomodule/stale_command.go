@@ -2,14 +2,13 @@ package gomodule
 
 import (
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/go_mod/check/stale"
 	"github.com/funtimecoding/soil/pkg/go_mod/check/stale/option"
 	"github.com/funtimecoding/soil/pkg/tool/gomodule/constant"
 	"github.com/spf13/cobra"
 )
 
-func staleCommand() *cobra.Command {
+func staleCommand(directory string) *cobra.Command {
 	o := option.New()
 	result := &cobra.Command{
 		Use:   constant.StaleUsage,
@@ -19,12 +18,7 @@ func staleCommand() *cobra.Command {
 			_ *cobra.Command,
 			arguments []string,
 		) {
-			o.Path = soil.CurrentDirectory
-
-			if len(arguments) > 0 {
-				o.Path = arguments[0]
-			}
-
+			o.Path = argumentPath(directory, arguments)
 			stale.Check(o)
 		},
 	}

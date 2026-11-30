@@ -7,4 +7,5 @@ type Bundle struct {
 	Icon          string
 	Vendor        string
 	BundleVersion string
+	Directory     string
 }

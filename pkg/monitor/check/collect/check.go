@@ -9,15 +9,15 @@ import (
 func Check(
 	dryRun bool,
 	parallel bool,
+	collectors []string,
 ) {
 	if parallel {
-		collectors := fetch.List()
 		console.Format("Collectors: %s\n", join.Comma(collectors))
 
 		return
 	}
 
-	for _, s := range fetch.List() {
+	for _, s := range collectors {
 		console.Format("Command: %s\n", s)
 
 		if dryRun {

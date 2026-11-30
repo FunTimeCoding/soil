@@ -12,6 +12,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
+	"github.com/funtimecoding/soil/pkg/notation"
 	"testing"
 )
 
@@ -35,6 +36,90 @@ func TestLadybirdTreeDecodesContexts(t *testing.T) {
 	assert.String(t, "c1", contexts[0].Identifier)
 	assert.String(t, "about:blank", contexts[0].Locator)
 	assert.String(t, "browsingContext.getTree", l.Server.Last().Method)
+}
+
+func TestLadybirdPreloadCarriesChannel(t *testing.T) {
+	l := ladybird_tester.New(t)
+	l.Server.Answer(constant.LadybirdPreloadMethod, `{"script":"p1"}`)
+	assert.FatalOnError(t, l.Client.AddPreloadScript("(send) => {}", "alfa"))
+	r := l.Server.Last()
+	assert.String(t, "script.addPreloadScript", r.Method)
+	assert.String(
+		t,
+		`{"arguments":[{"type":"channel","value":{"channel":"alfa"}}],"functionDeclaration":"(send) => {}"}`,
+		notation.Encode(r.Parameters, false),
+	)
+}
+
+func TestLadybirdCreateTabInBackground(t *testing.T) {
+	l := ladybird_tester.New(t)
+	l.Server.Answer(constant.LadybirdCreateMethod, `{"context":"c9"}`)
+	context, e := l.Client.CreateTab(true)
+	assert.FatalOnError(t, e)
+	assert.String(t, "c9", context)
+	assert.String(
+		t,
+		`{"background":true,"type":"tab"}`,
+		notation.Encode(l.Server.Last().Parameters, false),
+	)
+}
+
+func TestLadybirdCloseTabNamesContext(t *testing.T) {
+	l := ladybird_tester.New(t)
+	l.Server.Answer(constant.LadybirdCloseMethod, `{}`)
+	assert.FatalOnError(t, l.Client.CloseTab("c9"))
+	assert.String(t, "browsingContext.close", l.Server.Last().Method)
+	assert.String(
+		t,
+		`{"context":"c9"}`,
+		notation.Encode(l.Server.Last().Parameters, false),
+	)
+}
+
+func TestLadybirdInterceptLimitedToTab(t *testing.T) {
+	l := ladybird_tester.New(t)
+	l.Server.Answer(constant.LadybirdAddInterceptMethod, `{"intercept":"i1"}`)
+	intercept, e := l.Client.AddIntercept("c9")
+	assert.FatalOnError(t, e)
+	assert.String(t, "i1", intercept)
+	assert.String(
+		t,
+		`{"contexts":["c9"],"phases":["beforeRequestSent"]}`,
+		notation.Encode(l.Server.Last().Parameters, false),
+	)
+	l.Server.Answer(constant.LadybirdRemoveInterceptMethod, `{}`)
+	assert.FatalOnError(t, l.Client.RemoveIntercept("i1"))
+	assert.String(
+		t,
+		`{"intercept":"i1"}`,
+		notation.Encode(l.Server.Last().Parameters, false),
+	)
+}
+
+func TestLadybirdProvideBlankAnswersRequest(t *testing.T) {
+	l := ladybird_tester.New(t)
+	l.Server.Answer(constant.LadybirdProvideMethod, `{}`)
+	assert.FatalOnError(t, l.Client.ProvideBlank("r7"))
+	assert.String(
+		t,
+		`{"body":{"type":"string","value":"<title>cleaning</title>"},"headers":[{"name":"Content-Type","value":{"type":"string","value":"text/html"}}],"reasonPhrase":"OK","request":"r7","statusCode":200}`,
+		notation.Encode(l.Server.Last().Parameters, false),
+	)
+}
+
+func TestLadybirdDeleteCookiesOnTab(t *testing.T) {
+	l := ladybird_tester.New(t)
+	assert.FatalOnError(t, l.Client.DeleteCookies("c9"))
+	assert.String(t, "c9", l.Server.Window())
+	assert.Integer(t, 1, l.Server.Clearings())
+}
+
+func TestLadybirdDeleteCookiesMissingWindowNotFound(t *testing.T) {
+	l := ladybird_tester.New(t)
+	l.Server.MissingWindow("gone")
+	e := l.Client.DeleteCookies("gone")
+	assert.True(t, not_found.Is(e))
+	assert.Integer(t, 0, l.Server.Clearings())
 }
 
 func TestLadybirdMissingFrameNotFound(t *testing.T) {

@@ -4,17 +4,23 @@ import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/project"
 	"github.com/funtimecoding/soil/pkg/system"
+	"path/filepath"
 )
 
-func updateGitLabFile(goVersion string) {
-	if !system.FileExists(soil.GitLabFile) {
+func updateGitLabFile(
+	directory string,
+	goVersion string,
+) {
+	path := filepath.Join(directory, soil.GitLabFile)
+
+	if !system.FileExists(path) {
 		return
 	}
 
 	system.SaveFile(
-		soil.GitLabFile,
+		path,
 		project.ReplaceGoImageVersion(
-			system.ReadFile(system.WorkDirectory(), soil.GitLabFile),
+			system.ReadFile(directory, soil.GitLabFile),
 			goVersion,
 		),
 	)

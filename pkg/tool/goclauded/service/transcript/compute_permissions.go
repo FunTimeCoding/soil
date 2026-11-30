@@ -53,13 +53,13 @@ func (s *Service) computePermissions(days int) (*permission.Report, error) {
 				continue
 			}
 
-			project, g := projectRules(rules, e.WorkDirectory)
+			project, g := projectRules(rules, s.home, e.WorkDirectory)
 
 			if g != nil {
 				return nil, g
 			}
 
-			scratchRoots, g := projectScratch(roots, e.WorkDirectory)
+			scratchRoots, g := projectScratch(roots, s.home, e.WorkDirectory)
 
 			if g != nil {
 				return nil, g

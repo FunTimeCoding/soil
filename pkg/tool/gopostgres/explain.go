@@ -9,7 +9,7 @@ import (
 )
 
 func explain(
-	c *face.Client,
+	c face.Client,
 	t *terminal.Terminal,
 ) *cobra.Command {
 	var instance string
@@ -22,7 +22,7 @@ func explain(
 			_ *cobra.Command,
 			arguments []string,
 		) {
-			r, e := (*c).Explain(
+			r, e := c.Explain(
 				context.Background(),
 				client.ExplainJSONRequestBody{
 					Instance: instancePointer(instance),

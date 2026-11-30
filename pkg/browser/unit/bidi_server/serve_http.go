@@ -26,6 +26,13 @@ func (s *Server) ServeHTTP(
 			constant.LadybirdFixtureSession,
 			fmt.Sprintf("ws://%s%s", q.Host, session),
 		)
+	case q.URL.Path == join.Slash([]string{session, constant.LadybirdWindowRoute}):
+		s.switchWindow(w, q)
+	case q.URL.Path == join.Slash([]string{session, constant.LadybirdCookieRoute}):
+		s.mutex.Lock()
+		s.clearings++
+		s.mutex.Unlock()
+		writer.Print(w, "%s", `{"value":null}`)
 	case q.URL.Path == session && q.Method == http.MethodDelete:
 		s.mutex.Lock()
 		s.deleted = true

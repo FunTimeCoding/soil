@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/call"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/message"
+	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/request"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/response"
 	"sync"
 	"sync/atomic"
@@ -19,6 +20,11 @@ type Client struct {
 	event       func(*message.Reply)
 	calls       []*call.Call
 	typed       []string
+	preloads    []*request.Preload
+	tabs        int
+	intercepts  map[string]string
+	provided    []string
+	cleared     []string
 	image       []byte
 	closed      atomic.Bool
 }

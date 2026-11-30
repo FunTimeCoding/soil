@@ -9,15 +9,17 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/index"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
+	"github.com/funtimecoding/soil/pkg/system"
 )
 
 func Report() {
-	root, _ := lint.Root("")
+	root, _, f := lint.Root("", system.WorkDirectory())
+	errors.PanicOnError(f)
 	all, _, e := resolve.LoadPackages(root, goModConstant.AllPackages)
 	errors.PanicOnError(e)
 	loaded := resolve.PreferTestVariants(all)
 	faces := face.NewWithIndex(
-		index.New(index.DefaultDirectory(), root, face.Kind()),
+		index.New(index.DefaultDirectory(system.Home()), root, face.Kind()),
 		loaded,
 	)
 	results := output.NewResultsWithDirectory(root)

@@ -9,7 +9,7 @@ func (c *Client) dial() (*ssh.Client, error) {
 		c.keyDirectory,
 		c.keyName,
 		true,
-	).NoPanic()
+	).WithKnownHosts(c.knownHosts).NoPanic()
 
 	if e := result.Dial(); e != nil {
 		return nil, e

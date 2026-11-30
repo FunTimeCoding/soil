@@ -1,3 +1,5 @@
 package service
 
-type Client struct{}
+type Client struct {
+	userAgents string
+}

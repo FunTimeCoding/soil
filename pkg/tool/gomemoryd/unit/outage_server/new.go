@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/option"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/client/mock_client"
@@ -25,6 +26,7 @@ func New(
 	o.LitePath = filepath.Join(t.TempDir(), "memory.db")
 	o.Query = func() face.Client { return q }
 	o.ReferenceRoot = t.TempDir()
+	o.Home = system.Home()
 	d := daemon.New(o, logger.New(t.Context()), r)
 	t.Cleanup(d.Close)
 	result := model_context_server.Mount(t, d, r)

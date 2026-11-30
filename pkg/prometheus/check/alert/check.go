@@ -4,17 +4,16 @@ import (
 	"github.com/funtimecoding/soil/pkg/console"
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
 	monitorConstant "github.com/funtimecoding/soil/pkg/monitor/constant"
-	"github.com/funtimecoding/soil/pkg/prometheus"
 	"github.com/funtimecoding/soil/pkg/prometheus/check/alert/option"
 	"github.com/funtimecoding/soil/pkg/prometheus/constant"
-	"github.com/funtimecoding/soil/pkg/tool/common"
+	"github.com/funtimecoding/soil/pkg/prometheus/face"
 )
 
-func Check(o *option.Alert) {
-	c := common.Alertmanager()
-	defer c.Close()
-	p := prometheus.NewEnvironment()
-	defer p.Close()
+func Check(
+	o *option.Alert,
+	c face.AlertmanagerClient,
+	p face.PrometheusClient,
+) {
 	m := p.MustRules()
 	alerts, statistic := collect(c, o, m)
 

@@ -1,7 +1,40 @@
 package main
 
-import "github.com/funtimecoding/soil/pkg/tool/gokubernetesd"
+import (
+	"github.com/funtimecoding/soil/pkg/argument"
+	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
+	"github.com/funtimecoding/soil/pkg/instrument"
+	"github.com/funtimecoding/soil/pkg/kubernetes/client/client_configuration"
+	"github.com/funtimecoding/soil/pkg/system"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/cluster"
+	gokubernetesdConstant "github.com/funtimecoding/soil/pkg/tool/gokubernetesd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/option"
+)
 
 func main() {
-	gokubernetesd.Main()
+	s := instrument.New(gokubernetesdConstant.Identity)
+	defer func() { s.Flush(recover()) }()
+	a := argument.NewInstance(gokubernetesdConstant.Identity)
+	a.Web()
+	a.Boolean(
+		argumentConstant.Arm,
+		false,
+		"Enable write operations against the clusters",
+	)
+	a.Database()
+	a.Parse()
+	o := option.New()
+	o.Read(a)
+	o.Arm = a.GetBoolean(argumentConstant.Arm)
+	o.PostgresLocator = a.GetString(argumentConstant.Postgres)
+	o.LitePath = a.GetString(argumentConstant.Lite)
+	path := client_configuration.Path(system.Home())
+	o.Clusters = func() map[string]*cluster.Cluster {
+		return option.BuildClusters(path)
+	}
+
+	if e := gokubernetesd.Run(o, s); e != nil {
+		system.Exitf(1, "%s\n", e)
+	}
 }

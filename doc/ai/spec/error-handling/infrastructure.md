@@ -76,7 +76,7 @@ other answer keeps going.
 
 The daemon decides which, per peer, where it builds the guard; it is a
 property of how the peer is used, so no flag or variable changes it. The
-environment decides only whether a peer exists: `Main` sets its factory
+environment decides only whether a peer exists: `main` sets its factory
 when the environment names it.
 
 `Run` waits for each required peer before the lifecycle starts, through the

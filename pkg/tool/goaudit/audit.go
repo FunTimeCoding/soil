@@ -16,7 +16,7 @@ func Audit(
 ) *output.Results {
 	v := scan.Tree(t)
 	services := scan.Services(v, filepath.Base(t.Root()), configuration)
-	r := headless(v, services, scan.IdentityWarnings(v, services))
+	r := headless(t.Root(), v, services, scan.IdentityWarnings(v, services))
 	r.Header = lint.HeaderLine(constant.Identity.Name(), t.Root(), "")
 
 	return r

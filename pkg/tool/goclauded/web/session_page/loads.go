@@ -28,7 +28,7 @@ func (p *Page) loads() gomponents.Node {
 	}
 
 	var rows []gomponents.Node
-	base := memoryBase()
+	base := p.memoryBase
 
 	for _, entry := range collapseSearches(p.view.Loads) {
 		rows = append(

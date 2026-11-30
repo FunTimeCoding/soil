@@ -26,6 +26,7 @@ func TestDelegatedCheckMatchesLocalRun(t *testing.T) {
 	assert.FatalOnError(t, e)
 	remote := option.New()
 	remote.Root = root
+	remote.SourceDaemon = c.SourceDaemon()
 	actual, delegated, f := gocheck.Delegate(remote)
 	assert.FatalOnError(t, f)
 	assert.True(t, delegated)
@@ -41,6 +42,7 @@ func TestDelegatedFixCommitsThroughDaemon(t *testing.T) {
 	o := option.New()
 	o.Root = root
 	o.Fix = true
+	o.SourceDaemon = c.SourceDaemon()
 	actual, delegated, e := gocheck.Delegate(o)
 	assert.FatalOnError(t, e)
 	assert.True(t, delegated)
@@ -58,6 +60,7 @@ func TestDelegatedCheckSeesChangeBetweenChecks(t *testing.T) {
 	c.ServeSource(base.WithModule("example", root))
 	first := option.New()
 	first.Root = root
+	first.SourceDaemon = c.SourceDaemon()
 	before, _, e := gocheck.Delegate(first)
 	assert.FatalOnError(t, e)
 	assert.True(t, check_tester.Changes(before, "pkg/spacing/alfa.go"))
@@ -68,6 +71,7 @@ func TestDelegatedCheckSeesChangeBetweenChecks(t *testing.T) {
 	)
 	second := option.New()
 	second.Root = root
+	second.SourceDaemon = c.SourceDaemon()
 	after, _, f := gocheck.Delegate(second)
 	assert.FatalOnError(t, f)
 	assert.False(t, check_tester.Changes(after, "pkg/spacing/alfa.go"))
@@ -78,6 +82,7 @@ func TestDelegateDeclinesRootOutsideInventory(t *testing.T) {
 	c.ServeSource()
 	o := option.New()
 	o.Root = c.StackModule()
+	o.SourceDaemon = c.SourceDaemon()
 	_, delegated, e := gocheck.Delegate(o)
 	assert.FatalOnError(t, e)
 	assert.False(t, delegated)
@@ -93,6 +98,7 @@ func TestDelegateDeclinesWithoutDaemon(t *testing.T) {
 	t.Setenv(gosourcedConstant.TokenEnvironment, "alfa")
 	o := option.New()
 	o.Root = t.TempDir()
+	o.SourceDaemon = check_tester.New(t).SourceDaemon()
 	_, delegated, e := gocheck.Delegate(o)
 	assert.FatalOnError(t, e)
 	assert.False(t, delegated)

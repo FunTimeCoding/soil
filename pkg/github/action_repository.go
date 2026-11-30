@@ -19,8 +19,17 @@ func (c *Client) ActionRepository() ([]*repository.Repository, error) {
 		return nil, f
 	}
 
+	seen := map[int64]bool{}
+
 	for _, o := range codes {
-		result = append(result, repository.New(o.Raw.Repository))
+		r := o.Raw.Repository
+
+		if seen[r.GetID()] {
+			continue
+		}
+
+		seen[r.GetID()] = true
+		result = append(result, repository.New(r))
 	}
 
 	return result, nil

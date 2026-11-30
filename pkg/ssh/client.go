@@ -12,6 +12,7 @@ type Client struct {
 	host         string
 	port         int
 	secure       bool
+	knownHosts   string
 	authenticate func() (ssh.AuthMethod, io.Closer, error)
 	client       *ssh.Client
 	sftp         *sftp.Client

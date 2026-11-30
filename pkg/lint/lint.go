@@ -3,14 +3,13 @@ package lint
 import (
 	"github.com/funtimecoding/soil/pkg/lint/option"
 	"github.com/funtimecoding/soil/pkg/lint/output"
-	"os"
 )
 
 func Lint(
 	name string,
 	root string,
 	o *option.Lint,
-) {
+) bool {
 	r := Report(name, root, o)
 	hasBlocked := output.Print(r, o.Summary)
 
@@ -18,7 +17,5 @@ func Lint(
 		output.PrintUnchecked(r.Unchecked)
 	}
 
-	if hasBlocked {
-		os.Exit(1)
-	}
+	return hasBlocked
 }

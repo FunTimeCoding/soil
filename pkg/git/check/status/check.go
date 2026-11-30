@@ -8,13 +8,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/git/repository"
 	"github.com/funtimecoding/soil/pkg/monitor"
 	monitorConstant "github.com/funtimecoding/soil/pkg/monitor/constant"
-	"github.com/funtimecoding/soil/pkg/system/environment"
 )
 
 func Check(o *option.Status) {
 	elements := repository.Filter(
 		monitor.OnlyConcerns(collect(o.Path, o.Depth), o.All),
-		environment.Slice(constant.RepositoryExcludeEnvironment),
+		o.Exclude,
 		o.All,
 	)
 

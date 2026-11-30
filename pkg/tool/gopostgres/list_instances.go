@@ -8,7 +8,7 @@ import (
 )
 
 func listInstances(
-	c *face.Client,
+	c face.Client,
 	t *terminal.Terminal,
 ) *cobra.Command {
 	return &cobra.Command{
@@ -18,7 +18,7 @@ func listInstances(
 			_ *cobra.Command,
 			_ []string,
 		) {
-			r, e := (*c).ListInstances(context.Background())
+			r, e := c.ListInstances(context.Background())
 			t.EmitValue(r, e)
 		},
 	}

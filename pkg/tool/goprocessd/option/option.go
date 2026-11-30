@@ -7,4 +7,5 @@ type Option struct {
 	Local        option.Web
 	ProcfilePath string
 	EnvrcPath    string
+	Home         string
 }

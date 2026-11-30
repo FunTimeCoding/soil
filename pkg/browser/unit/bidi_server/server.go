@@ -16,4 +16,7 @@ type Server struct {
 	connection *websocket.Conn
 	received   []*message.Request
 	deleted    bool
+	window     string
+	missing    string
+	clearings  int
 }

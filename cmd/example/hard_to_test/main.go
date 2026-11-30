@@ -27,13 +27,13 @@ func main() {
 		return
 	}
 
-	build.DebianPackages()
+	build.DebianPackages(system.WorkDirectory())
 	unexpected.Float(0)
 	markup.ToNotation("")
 	system.TransmissionSocket("")
 	system.SignalCancelContext(nil)
 	system.RunDirectory("", "")
-	system.OpenHome("")
+	system.OpenHome("", "")
 	system.ReadLink("")
 	system.MustLookup("")
 	system.TarWrite(nil, nil)
@@ -57,10 +57,10 @@ func main() {
 	gitlab.NewGitLabCom("")
 	git.MustModifiedFiles("")
 	secure_shell.Listen(nil, "")
-	client.MustNewContext("")
+	client.MustNewContext("", "")
 	client.NewInCluster("")
 	chromium.NewCombined("")
-	brave.OpenProfileLink("", "")
+	brave.OpenProfileLink("", "", "")
 	page.PrintBody(response.Body{})
 	strings.PrintTrim("")
 	mattermost_notifier.New(nil, "", "")

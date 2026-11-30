@@ -9,7 +9,7 @@ import (
 )
 
 func restoreBackup(
-	c *face.Client,
+	c face.Client,
 	t *terminal.Terminal,
 ) *cobra.Command {
 	var instance string
@@ -30,7 +30,7 @@ func restoreBackup(
 				b.Target = &target
 			}
 
-			r, e := (*c).RestoreBackup(context.Background(), arguments[0], b)
+			r, e := c.RestoreBackup(context.Background(), arguments[0], b)
 			t.EmitValue(r, e)
 		},
 	}

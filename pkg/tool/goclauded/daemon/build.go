@@ -64,6 +64,8 @@ func (d *Daemon) build(
 		o.Harbor,
 		o.Sources,
 		o.SessionExportDirectory,
+		o.CoverageRoot,
+		o.Home,
 		o.Clock,
 		l,
 		r,
@@ -101,6 +103,7 @@ func (d *Daemon) build(
 		d.search,
 		n,
 		r,
+		o.MemoryBase,
 	)
 	d.gauge = gauge.New(d.roster.Findings, constant.FindingInterval, l, y, r)
 	d.watcher = watcher.New(

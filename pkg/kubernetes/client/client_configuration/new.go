@@ -6,8 +6,8 @@ import (
 	"k8s.io/client-go/tools/clientcmd"
 )
 
-func New() *rest.Config {
-	result, e := clientcmd.BuildConfigFromFlags("", path())
+func New(path string) *rest.Config {
+	result, e := clientcmd.BuildConfigFromFlags("", path)
 	errors.PanicOnError(e)
 
 	return result

@@ -2,13 +2,10 @@ package clean
 
 import (
 	"context"
+	"fmt"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/git"
 	"github.com/funtimecoding/soil/pkg/git/remote"
-	"github.com/funtimecoding/soil/pkg/gitlab"
-	gitlabConstant "github.com/funtimecoding/soil/pkg/gitlab/constant"
-	"github.com/funtimecoding/soil/pkg/system"
-	"github.com/funtimecoding/soil/pkg/system/environment"
 	"github.com/funtimecoding/soil/pkg/tool/goclean/clean/lab"
 	"github.com/funtimecoding/soil/pkg/tool/goclean/clean/option"
 )
@@ -16,20 +13,15 @@ import (
 func Lab(
 	o *option.Clean,
 	origin *remote.Remote,
-) {
+) error {
 	remoteLocator := git.ParseLocator(origin.Locator)
 
 	if remoteLocator == nil {
-		system.Exitf(1, "could not parse remote locator: %s\n", origin.Locator)
-
-		return
+		return fmt.Errorf("could not parse remote locator: %s", origin.Locator)
 	}
 
 	namespace, repository := git.ParseProject(remoteLocator.Path)
-	c := gitlab.New(
-		o.GitLabHost,
-		environment.Required(gitlabConstant.TokenEnvironment),
-	)
+	c := o.GitLab(o.GitLabHost)
 	defer c.Close()
 	x := context.Background()
 	p := c.MustProjectByName(x, namespace, repository)
@@ -42,4 +34,7 @@ func Lab(
 	lab.Registry(x, c, p)
 	lab.Package(x, c, p)
 	lab.Tag(x, c, p)
+	git.Fetch(o.Directory)
+
+	return nil
 }

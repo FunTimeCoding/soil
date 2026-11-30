@@ -1,30 +1,26 @@
 package hub
 
 import (
+	"fmt"
 	"github.com/funtimecoding/soil/pkg/console"
-	"github.com/funtimecoding/soil/pkg/git"
 	"github.com/funtimecoding/soil/pkg/github/face"
 	"github.com/funtimecoding/soil/pkg/github/tag"
-	"github.com/funtimecoding/soil/pkg/system"
 )
 
 func Tag(
 	c face.GitHubClient,
 	namespace string,
 	repository string,
-) {
+) error {
 	tags := c.MustTags(namespace, repository)
 	latestTag := tag.Latest(tags)
 
 	if latestTag == nil {
-		system.Exitf(
-			1,
-			"could not find latest tag for %s/%s\n",
+		return fmt.Errorf(
+			"could not find latest tag for %s/%s",
 			namespace,
 			repository,
 		)
-
-		return
 	}
 
 	for _, t := range tags {
@@ -36,5 +32,5 @@ func Tag(
 		c.MustDeleteTag(namespace, repository, *t.Name)
 	}
 
-	git.Fetch()
+	return nil
 }

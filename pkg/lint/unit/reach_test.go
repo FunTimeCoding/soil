@@ -17,7 +17,7 @@ func TestReachReadsEditToolPaths(t *testing.T) {
 		transcript_tester.Write(
 			t,
 			transcript_tester.ToolUse(
-				"alfa",
+				constant.FixtureToolUseIdentifier,
 				"Edit",
 				map[string]any{"file_path": "/repository/alfa/alfa.go"},
 			),
@@ -47,7 +47,7 @@ func TestReachResolvesSourceResultsAgainstChosenModule(t *testing.T) {
 		transcript_tester.Write(
 			t,
 			transcript_tester.ToolUse(
-				"alfa",
+				constant.FixtureToolUseIdentifier,
 				constant.SourceUseModule,
 				map[string]any{"module": "delta"},
 			),
@@ -76,12 +76,12 @@ func TestReachSkipsDryRunSourceResults(t *testing.T) {
 		transcript_tester.Write(
 			t,
 			transcript_tester.ToolUse(
-				"alfa",
+				constant.FixtureToolUseIdentifier,
 				"mcp__source__rename_symbol",
 				map[string]any{"dry_run": true},
 			),
 			transcript_tester.ToolResult(
-				"alfa",
+				constant.FixtureToolUseIdentifier,
 				"/delta/echo.go:3: Echo → Golf",
 			),
 		),
@@ -96,7 +96,7 @@ func TestReachResolvesAndCountsBashWritesFromLineDirectory(t *testing.T) {
 		transcript_tester.Write(
 			t,
 			transcript_tester.BashUse(
-				"alfa",
+				constant.FixtureToolUseIdentifier,
 				"/repository",
 				"git mv alfa.go bravo/alfa.go",
 			),

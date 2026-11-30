@@ -14,7 +14,7 @@ func (m *Model) tickEvent(_ tick.Message) (*Model, tea.Cmd) {
 	var result tea.BatchMsg
 
 	if m.second%60 == 0 && (m.second == 0 || m.auto) {
-		result = append(result, fetch.Command())
+		result = append(result, fetch.Command(m.collectors))
 	}
 
 	f := consoleConstant.ExtendedColorFormat.Copy()

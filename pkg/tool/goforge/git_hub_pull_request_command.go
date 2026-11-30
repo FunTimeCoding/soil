@@ -8,7 +8,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func gitHubPullRequestCommand() *cobra.Command {
+func gitHubPullRequestCommand(c *Clients) *cobra.Command {
 	o := option.New()
 	result := &cobra.Command{
 		Use:   constant.PullRequestUsage,
@@ -18,7 +18,9 @@ func gitHubPullRequestCommand() *cobra.Command {
 			_ *cobra.Command,
 			_ []string,
 		) {
-			pull_request.Check(o)
+			h := c.GitHub()
+			defer h.Close()
+			pull_request.Check(o, h)
 		},
 	}
 	f := result.Flags()

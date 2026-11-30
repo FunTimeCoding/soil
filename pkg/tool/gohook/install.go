@@ -16,7 +16,7 @@ func Install(c *configuration.Configuration) {
 	directory := c.HooksDirectory()
 
 	if p := git.HooksPath(c.Root); p != "" &&
-		system.AbsolutePath(filepath.Join(c.Root, p)) != directory {
+		system.ResolvePath(c.Root, p) != directory {
 		panic(fmt.Sprintf(constant.HooksPathRedirected, p, directory))
 	}
 

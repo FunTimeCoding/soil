@@ -9,7 +9,7 @@ import (
 )
 
 func createBackup(
-	c *face.Client,
+	c face.Client,
 	t *terminal.Terminal,
 ) *cobra.Command {
 	var instance string
@@ -20,7 +20,7 @@ func createBackup(
 			_ *cobra.Command,
 			_ []string,
 		) {
-			r, e := (*c).CreateBackup(
+			r, e := c.CreateBackup(
 				context.Background(),
 				client.CreateBackupJSONRequestBody{
 					Instance: instancePointer(instance),

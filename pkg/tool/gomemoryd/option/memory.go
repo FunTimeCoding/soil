@@ -11,6 +11,7 @@ type Memory struct {
 	LitePath      string
 	HiddenTag     string
 	ReferenceRoot string
+	Home          string
 	Clock         func() time.Time
 	Query         func() face.Client
 }

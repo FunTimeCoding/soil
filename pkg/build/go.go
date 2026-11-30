@@ -30,8 +30,7 @@ func Go(o *option.Build) {
 		)
 	}
 
-	output, e := filepath.Abs(p.Output)
-	errors.PanicOnError(e)
+	p.Output = system.ResolvePath(p.WorkDirectory, p.Output)
 	console.Format("Name: %s\n", p.Name)
 	console.Format("Output: %s\n", p.Output)
 	path := filepath.Dir(p.Output)
@@ -43,7 +42,7 @@ func Go(o *option.Build) {
 		soil.TagsArgument,
 		Tags(p.BuildTags),
 		soil.OutputArgument,
-		output,
+		p.Output,
 		target(&p),
 	}
 	r := run.New()
@@ -67,11 +66,7 @@ func Go(o *option.Build) {
 	if p.CopyToBin &&
 		runtime.GOOS == p.OperatingSystem &&
 		runtime.GOARCH == p.Architecture {
-		destination := join.Absolute(
-			system.Home(),
-			systemConstant.Binary,
-			p.Name,
-		)
+		destination := system.HomePath(p.Home, systemConstant.Binary, p.Name)
 		console.Format("Source: %s\n", p.Output)
 		console.Format("Destination: %s\n", destination)
 		system.ReplaceFile(p.Output, destination)

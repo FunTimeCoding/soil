@@ -1,29 +1,34 @@
 package download
 
-import "github.com/funtimecoding/soil/pkg/tool/godownload/download/option"
+import (
+	"fmt"
+	"github.com/funtimecoding/soil/pkg/tool/godownload/download/option"
+)
 
-func validate(o *option.Download) {
+func validate(o *option.Download) error {
 	if o.Host == "" {
-		panic("host required")
+		return fmt.Errorf("host required")
 	}
 
 	if o.Token == "" {
-		panic("token required")
+		return fmt.Errorf("token required")
 	}
 
 	if o.Owner == "" {
-		panic("owner required")
+		return fmt.Errorf("owner required")
 	}
 
 	if o.Repository == "" {
-		panic("repository required")
+		return fmt.Errorf("repository required")
 	}
 
 	if o.PackageVersion == "" {
-		panic("package version required")
+		return fmt.Errorf("package version required")
 	}
 
 	if o.Package == "" {
-		panic("package required")
+		return fmt.Errorf("package required")
 	}
+
+	return nil
 }

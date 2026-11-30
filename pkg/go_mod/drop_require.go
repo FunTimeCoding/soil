@@ -6,8 +6,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/system"
 )
 
-func dropRequire(mod string) {
-	system.Run(
+func dropRequire(
+	directory string,
+	mod string,
+) {
+	system.RunDirectory(
+		directory,
 		soil.Go,
 		soil.Mod,
 		soil.Edit,

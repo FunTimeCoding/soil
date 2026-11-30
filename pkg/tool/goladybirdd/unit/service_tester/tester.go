@@ -1,15 +1,17 @@
 package service_tester
 
 import (
-	"github.com/funtimecoding/soil/pkg/browser/ladybird/mock_client"
+	ladybirdMock "github.com/funtimecoding/soil/pkg/browser/ladybird/mock_client"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
-	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/service"
+	gocredentialdMock "github.com/funtimecoding/soil/pkg/tool/gocredentiald/client/mock_client"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/service/browser"
 	"testing"
 )
 
 type Tester struct {
-	Client   *mock_client.Client
-	Reporter *memory.Memory
-	service  *service.Service
-	t        *testing.T
+	Client     *ladybirdMock.Client
+	Credential *gocredentialdMock.Client
+	Reporter   *memory.Memory
+	service    *browser.Service
+	t          *testing.T
 }

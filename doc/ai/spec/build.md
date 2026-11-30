@@ -112,7 +112,7 @@ tmp/<name>/
 
 ## Entry Point
 
-See `entrypoint.md` for the `Main()` convention. `main` passes nothing; the
+See `entrypoint.md` for the `main` convention. Nothing is linked in; the
 stamp comes from `stamp.New()`.
 
 `gobuild` locates the entry point via `build.GuessMainPath(name)`, which looks
@@ -122,9 +122,9 @@ target is the file's package (`build.Package`).
 ## Packages
 
 ```
-cmd/gobuild/main.go               # entry point
+cmd/gobuild/main.go               # main(): builds the root, fails without a verb
 pkg/tool/gobuild/
-  main.go                         # Main(): cobra root, fails without a verb
+  new.go                          # New(): the cobra root and its verbs
   build_command.go                # build verb, target flags
   install_command.go              # install verb, host architecture
   stale_command.go                # stale verb

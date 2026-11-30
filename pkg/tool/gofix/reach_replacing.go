@@ -32,7 +32,7 @@ func reachReplacing(
 	var result []*ReachedModule
 
 	for _, other := range o.Replacing {
-		m, e := reachModule(o.IndexDirectory(), other, renames)
+		m, e := reachModule(o.Index, other, renames)
 
 		if e != nil {
 			r.AddConcern(

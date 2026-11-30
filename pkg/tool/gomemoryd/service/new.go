@@ -14,6 +14,7 @@ func New(
 	g *peer.Guard,
 	hiddenTag string,
 	referenceRoot string,
+	home string,
 	clock func() time.Time,
 	r face.Reporter,
 ) *Service {
@@ -24,6 +25,7 @@ func New(
 		guard:         g,
 		hiddenTag:     hiddenTag,
 		referenceRoot: referenceRoot,
+		home:          home,
 		clock:         clock,
 	}
 }

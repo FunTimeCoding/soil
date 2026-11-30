@@ -15,7 +15,11 @@ func resolve(
 	result := environment.Fallback(
 		override,
 		filepath.Join(
-			system.StorageDirectory(constant.CertificateName, false),
+			system.StorageDirectory(
+				system.Home(),
+				constant.CertificateName,
+				false,
+			),
 			name,
 		),
 	)

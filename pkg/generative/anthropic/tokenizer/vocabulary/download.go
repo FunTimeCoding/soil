@@ -12,7 +12,7 @@ import (
 	"path/filepath"
 )
 
-func download() ([]byte, error) {
+func download(home string) ([]byte, error) {
 	p := stall_client.New().Build()
 	defer p.Close()
 	r, e := p.Client().Get(constant.AnthropicVocabularyLink)
@@ -33,7 +33,7 @@ func download() ([]byte, error) {
 		return nil, e
 	}
 
-	path := cachePath()
+	path := cachePath(home)
 	system.MakeDirectory(filepath.Dir(path))
 	errors.PanicOnError(os.WriteFile(path, content, 0o644))
 

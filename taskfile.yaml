@@ -55,6 +55,8 @@ tasks:
     - cd pkg/tool/gocertificated/generated/server && oapi-codegen --config config.yaml openapi.yaml
     - cd pkg/tool/goclauded/generated/client && oapi-codegen --config config.yaml ../server/openapi.yaml
     - cd pkg/tool/goclauded/generated/server && oapi-codegen --config config.yaml openapi.yaml
+    - cd pkg/tool/gocredentiald/generated/client && oapi-codegen --config config.yaml ../server/openapi.yaml
+    - cd pkg/tool/gocredentiald/generated/server && oapi-codegen --config config.yaml openapi.yaml
     - cd pkg/tool/godirectoryd/generated/client && oapi-codegen --config config.yaml ../server/openapi.yaml
     - cd pkg/tool/godirectoryd/generated/server && oapi-codegen --config config.yaml openapi.yaml
     - cd pkg/tool/goflightd/generated/client && oapi-codegen --config config.yaml ../server/openapi.yaml

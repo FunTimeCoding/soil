@@ -135,18 +135,26 @@ func TestParseCommandWithColons(t *testing.T) {
 }
 
 func TestPathDeterministic(t *testing.T) {
-	a := socket.Path("/tmp/project/Procfile")
-	b := socket.Path("/tmp/project/Procfile")
+	a := socket.Path("/home/alfa", "/tmp/project/Procfile")
+	b := socket.Path("/home/alfa", "/tmp/project/Procfile")
 	assert.String(t, a, b)
 }
 
 func TestPathDifferentDirectories(t *testing.T) {
-	a := socket.Path("/tmp/alfa/Procfile")
-	b := socket.Path("/tmp/bravo/Procfile")
+	a := socket.Path("/home/alfa", "/tmp/alfa/Procfile")
+	b := socket.Path("/home/alfa", "/tmp/bravo/Procfile")
 	assert.True(t, a != b)
 }
 
 func TestPathEndsWith(t *testing.T) {
-	result := socket.Path("/tmp/project/Procfile")
+	result := socket.Path("/home/alfa", "/tmp/project/Procfile")
 	assert.True(t, strings.HasSuffix(result, ".sock"))
+}
+
+func TestPathUnderHome(t *testing.T) {
+	result := socket.Path("/home/alfa", "/tmp/project/Procfile")
+	assert.True(
+		t,
+		strings.HasPrefix(result, "/home/alfa/.local/share/goprocessd/"),
+	)
 }

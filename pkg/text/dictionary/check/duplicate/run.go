@@ -5,8 +5,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/text/dictionary"
 )
 
-func Run() {
-	categories := dictionary.Read(dictionary.ResolvePath())
+func Run(path string) {
+	categories := dictionary.Read(path)
 	occurrences := make(map[string][]dictionary.WordLocation)
 	total := 0
 

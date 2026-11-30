@@ -41,6 +41,7 @@ func New(t *testing.T) *Tester {
 	result := &Tester{
 		Peers:          d,
 		Store:          s,
+		Home:           t.TempDir(),
 		t:              t,
 		Index:          search_index.New(x),
 		searchDatabase: x,
@@ -104,6 +105,8 @@ func New(t *testing.T) *Tester {
 		d.Harbor,
 		sources,
 		t.TempDir(),
+		t.TempDir(),
+		result.Home,
 		s.Clock(),
 		l,
 		d.Reporter,

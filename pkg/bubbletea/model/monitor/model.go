@@ -15,6 +15,7 @@ type Model struct {
 	width          int
 	height         int
 	auto           bool
+	collectors     []string
 	topBar         string
 	table          *table.Model
 	items          []*item.Item

@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/utilization"
 	"github.com/funtimecoding/soil/pkg/generative/constant"
+	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"time"
 )
@@ -16,7 +17,7 @@ func Utilization() {
 		return
 	}
 
-	c := utilization.ReadCredential()
+	c := utilization.ReadCredential(system.Home())
 
 	if c == nil {
 		console.Line("no credential found")

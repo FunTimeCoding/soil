@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/lint/constant"
 	"github.com/funtimecoding/soil/pkg/lint/installed"
 	"github.com/funtimecoding/soil/pkg/lint/unit/installed_tester"
 	"github.com/funtimecoding/soil/pkg/stamp"
@@ -53,17 +54,22 @@ func TestRepositoryWithoutTagsLeavesNothingStale(t *testing.T) {
 
 func TestCommandInDownstreamCheckoutBelongsToDownstream(t *testing.T) {
 	o := installed_tester.New(t)
-	upstream := o.Checkout("upstream", "example.com/upstream", nil, "alfa")
+	upstream := o.Checkout(
+		"upstream",
+		"example.com/upstream",
+		nil,
+		constant.FixtureCommandName,
+	)
 	o.Checkout(
 		"downstream",
 		"example.com/downstream",
 		[]string{"example.com/upstream"},
-		"alfa",
+		constant.FixtureCommandName,
 	)
 	assert.String(
 		t,
 		"example.com/downstream",
-		installed.OwnerOf(upstream, "alfa"),
+		installed.OwnerOf(upstream, constant.FixtureCommandName),
 	)
 }
 

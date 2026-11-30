@@ -5,12 +5,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude/example/common"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude/pricing"
+	"github.com/funtimecoding/soil/pkg/system"
 	"sort"
 	"time"
 )
 
 func Debug() {
-	c := claude.New()
+	c := claude.New(system.Home())
 	sessions := c.Sessions()
 	var all []*common.Timestamped
 

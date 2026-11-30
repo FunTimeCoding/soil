@@ -3,6 +3,7 @@ package string_constant
 import (
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/string_constant"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/testutil"
+	"github.com/funtimecoding/soil/pkg/lint/constant"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
 	"path/filepath"
 	"testing"
@@ -26,7 +27,7 @@ func TestFlagged(t *testing.T) {
 
 func TestFlaggedFromOwnConstantFile(t *testing.T) {
 	directory := t.TempDir()
-	testutil.WriteModFile(t, directory, "alfa")
+	testutil.WriteModFile(t, directory, constant.FixtureModuleName)
 	system_tester.New(t).Write(
 		directory,
 		"constant.go",
@@ -49,7 +50,7 @@ func TestFlaggedFromOwnConstantFile(t *testing.T) {
 
 func TestFlaggedFromParentConstantDirectory(t *testing.T) {
 	directory := t.TempDir()
-	testutil.WriteModFile(t, directory, "alfa")
+	testutil.WriteModFile(t, directory, constant.FixtureModuleName)
 	system_tester.New(t).Write(
 		directory,
 		"pkg/constant/constant.go",

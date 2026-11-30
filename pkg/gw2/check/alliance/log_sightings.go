@@ -8,7 +8,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/gw2/log_manager/log"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/system"
-	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	timeConstant "github.com/funtimecoding/soil/pkg/time/constant"
 	"slices"
 	"sort"
@@ -66,7 +65,7 @@ func logSightings(s *allianceLog) {
 	}
 
 	console.Format("Useless exceptions: %d\n", len(uselessException))
-	s.guildReport = guilds.Parse(systemConstant.Temporary)
+	s.guildReport = guilds.Parse(s.temporary)
 	sort.Strings(foundExceptions)
 	console.Format(
 		"Exceptions (%d): %s\n",

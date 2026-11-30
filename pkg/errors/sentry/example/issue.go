@@ -5,6 +5,8 @@ import (
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
 	"github.com/funtimecoding/soil/pkg/errors/constant"
 	"github.com/funtimecoding/soil/pkg/errors/sentry"
+	"github.com/funtimecoding/soil/pkg/strings/split"
+	"github.com/funtimecoding/soil/pkg/system/environment"
 )
 
 func Issue() {
@@ -12,7 +14,11 @@ func Issue() {
 	defer c.Close()
 	f := consoleConstant.ColorFormat.Copy()
 
-	for _, i := range c.MustIssuesSimple(true) {
+	for _, i := range c.MustIssuesSimple(
+		environment.Required(constant.OrganizationEnvironment),
+		split.Comma(environment.Required(constant.ProjectEnvironment)),
+		true,
+	) {
 		console.Format("Issue: %s\n", i.Format(f))
 	}
 

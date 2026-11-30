@@ -227,16 +227,19 @@ WantedBy=multi-user.target
 }
 
 func TestDebianPackager(t *testing.T) {
+	d := t.TempDir()
 	actual := packager.New(
+		d,
 		"goexample",
 		soil.DefaultVersion,
 		"John Doe",
 		"john.doe@example.org",
 	)
-	root := filepath.Join(system.WorkDirectory(), "goexample_1.0.0-1_amd64")
+	root := filepath.Join(d, "goexample_1.0.0-1_amd64")
 	assert.Any(
 		t,
 		&packager.Packager{
+			Directory:         d,
 			ExecutablePath:    "goexample",
 			ExecutableName:    "goexample",
 			PackageName:       "goexample_1.0.0-1_amd64",
@@ -261,16 +264,19 @@ func TestDebianPackager(t *testing.T) {
 }
 
 func TestSubPath(t *testing.T) {
+	d := t.TempDir()
 	actual := packager.New(
+		d,
 		"tmp/goexample",
 		soil.DefaultVersion,
 		"John Doe",
 		"john.doe@example.org",
 	)
-	root := filepath.Join(system.WorkDirectory(), "goexample_1.0.0-1_amd64")
+	root := filepath.Join(d, "goexample_1.0.0-1_amd64")
 	assert.Any(
 		t,
 		&packager.Packager{
+			Directory:         d,
 			ExecutablePath:    "tmp/goexample",
 			ExecutableName:    "goexample",
 			PackageName:       "goexample_1.0.0-1_amd64",
@@ -299,7 +305,32 @@ func TestMoveBinaryAbsolutePath(t *testing.T) {
 	source := filepath.Join(directory, "goexample")
 	system.WriteFile(source, []byte("binary"), 0755)
 	p := packager.New(
+		directory,
 		source,
+		soil.DefaultVersion,
+		"John Doe",
+		"john.doe@example.org",
+	)
+	p.BinaryRoot = filepath.Join(
+		directory,
+		constant.Resources,
+		constant.Local,
+		constant.Binary,
+	)
+	p.MoveBinary()
+	assert.True(t, system.FileExists(filepath.Join(p.BinaryRoot, "goexample")))
+}
+
+func TestMoveBinaryRelativePath(t *testing.T) {
+	directory := t.TempDir()
+	system.WriteFile(
+		filepath.Join(directory, "goexample"),
+		[]byte("binary"),
+		0755,
+	)
+	p := packager.New(
+		directory,
+		"goexample",
 		soil.DefaultVersion,
 		"John Doe",
 		"john.doe@example.org",

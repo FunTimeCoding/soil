@@ -6,8 +6,7 @@ import (
 	"sort"
 )
 
-func Run() {
-	f := dictionary.ResolvePath()
+func Run(f string) {
 	c := dictionary.Read(f)
 
 	for i := range c {

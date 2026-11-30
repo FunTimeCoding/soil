@@ -9,7 +9,7 @@ import (
 )
 
 func tableSizes(
-	c *face.Client,
+	c face.Client,
 	t *terminal.Terminal,
 ) *cobra.Command {
 	var instance string
@@ -27,7 +27,7 @@ func tableSizes(
 				p.Schema = &schema
 			}
 
-			r, e := (*c).TableSizes(context.Background(), p)
+			r, e := c.TableSizes(context.Background(), p)
 			t.EmitValue(r, e)
 		},
 	}

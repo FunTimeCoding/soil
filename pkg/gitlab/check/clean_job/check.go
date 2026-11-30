@@ -2,46 +2,43 @@ package clean_job
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/argument"
+	"fmt"
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
 	"github.com/funtimecoding/soil/pkg/console"
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
-	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/gitlab"
 	"github.com/funtimecoding/soil/pkg/gitlab/constant"
-	"os"
+	"github.com/funtimecoding/soil/pkg/gitlab/face"
 )
 
-func Check() {
-	a := argument.NewSimple("clean-job")
-	a.String(argumentConstant.Match, "", "Description match")
-	a.ParseSimple()
-	g := gitlab.NewEnvironment()
-	defer g.Close()
+func Check(
+	g face.GitLabClient,
+	match string,
+) error {
 	x := context.Background()
 	f := constant.Format.Copy().Tag(consoleConstant.TagDense)
-	m := a.GetString(argumentConstant.Match)
 
-	if m == "" {
-		console.Format(
-			"--%s must match a runner description\n",
-			argumentConstant.Match,
-		)
-
+	if match == "" {
 		for _, r := range g.MustRunners(x, true) {
 			console.Line(r.Format(f))
 		}
 
-		os.Exit(1)
+		return fmt.Errorf(
+			"--%s must match a runner description",
+			argumentConstant.Match,
+		)
 	}
 
-	r, found, e := g.FindRunnerByDescription(x, m)
-	errors.PanicOnError(e)
+	r, found, e := g.FindRunnerByDescription(x, match)
+
+	if e != nil {
+		return e
+	}
 
 	if !found {
-		console.Line("No runner match")
-		os.Exit(1)
+		return fmt.Errorf("no runner match")
 	}
 
 	RunnerWay(x, g, r, f)
+
+	return nil
 }

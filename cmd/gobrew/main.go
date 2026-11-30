@@ -1,7 +1,30 @@
 package main
 
-import "github.com/funtimecoding/soil/pkg/tool/gobrew"
+import (
+	"github.com/funtimecoding/soil/pkg/argument"
+	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
+	"github.com/funtimecoding/soil/pkg/instrument"
+	"github.com/funtimecoding/soil/pkg/system/macos/check/brew/outdated"
+	"github.com/funtimecoding/soil/pkg/system/macos/check/brew/outdated/option"
+	gobrewConstant "github.com/funtimecoding/soil/pkg/tool/gobrew/constant"
+)
 
 func main() {
-	gobrew.Main()
+	s := instrument.NewCommandLine(gobrewConstant.Identity)
+	defer func() { s.Flush(recover()) }()
+	a := argument.NewInstance(gobrewConstant.Identity)
+	a.Instrument(s)
+	a.Boolean(
+		argumentConstant.Copyable,
+		false,
+		"Disable OSC8 links and add a copyable link instead",
+	)
+	a.Boolean(argumentConstant.Notation, false, "JSON output")
+	a.Boolean(argumentConstant.All, false, "Include filtered in output")
+	a.Parse()
+	o := option.New()
+	o.Copyable = a.GetBoolean(argumentConstant.Copyable)
+	o.Notation = a.GetBoolean(argumentConstant.Notation)
+	o.All = a.GetBoolean(argumentConstant.All)
+	outdated.Check(o)
 }

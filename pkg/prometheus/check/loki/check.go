@@ -6,9 +6,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/prometheus/loki"
 )
 
-func Check(o *option.Loki) {
-	c := loki.NewEnvironment(false)
-	defer c.Close()
+func Check(
+	o *option.Loki,
+	c *loki.Client,
+) {
 	f := consoleConstant.ColorFormat.Copy()
 
 	if o.Copyable {

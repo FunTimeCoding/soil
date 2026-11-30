@@ -55,7 +55,8 @@ func TestScopedLoadHandedToFixServesScopedAnalysis(t *testing.T) {
 	analyze.Patterns = patterns
 	analyze.Index = directory
 	shared := goanalyze.AnalyzeLoaded(analyze, remembered, reported, handle)
-	fresh := goanalyze.Analyze(analyze)
+	fresh, h := goanalyze.Analyze(analyze)
+	assert.FatalOnError(t, h)
 	testutil.AssertBlockedContains(
 		t,
 		shared,

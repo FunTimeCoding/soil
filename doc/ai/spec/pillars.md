@@ -12,10 +12,10 @@ graceful degradation, and usage insight.
 
 | Pillar | Where constructed | Where threaded |
 |--------|-------------------|----------------|
-| Reporter | `Main()` via `instrument.New` (the reporter half) | `Run()` pulls `i.Reporter()` -> workers, recovery middleware, model_context |
+| Reporter | `main()` via `instrument.New` (the reporter half) | `Run()` pulls `i.Reporter()` -> workers, recovery middleware, model_context |
 | Logger | `Run()` via `logger.New(ctx)` | Workers, lifecycle |
 | Recovery | `Run()` via middleware + `recovery.New` | HTTP servers, worker loops |
-| Telemetry | `Main()` via `instrument.New` (the recorder half) | `Run()` pulls `i.Recorder()` -> `Mount()` recording middleware, MCP recorder hook |
+| Telemetry | `main()` via `instrument.New` (the recorder half) | `Run()` pulls `i.Recorder()` -> `Mount()` recording middleware, MCP recorder hook |
 
 ## Vigilance
 
@@ -30,7 +30,7 @@ deployment mistake, not an operating mode.
 
 ## Wiring Order
 
-`Main()` creates the instrument unconditionally - `instrument.New`
+`main()` creates the instrument unconditionally - `instrument.New`
 bundles the reporter and recorder behind one constructor and one
 exit defer (see `entrypoint.md`). Empty Sentry locator produces
 noop behavior - no branching, no nil. `Run()` receives it as
@@ -39,7 +39,7 @@ configuration, not constructed dependencies), pulls the halves
 where it wires them, and creates the logger.
 
 ```go
-func Main() {
+func main() {
     s := instrument.New(constant.Identity)
     defer func() { s.Flush(recover()) }()
     a := argument.NewInstance(constant.Identity)
@@ -47,7 +47,7 @@ func Main() {
     a.Parse()
     o := option.New()
     // ... populate option fields
-    Run(o, s)
+    go<tool>d.Run(o, s)
 }
 ```
 
@@ -76,7 +76,7 @@ func Run(o *option.Config, i face.Instrument) {
 
 Three layers, from outermost to innermost:
 
-1. **Entrypoint** (`Main()`): `defer func() { r.RecoverFlush(recover()) }()`
+1. **Entrypoint** (`main()`): `defer func() { r.RecoverFlush(recover()) }()`
    catches panics from the entire program. See `entrypoint.md`.
 
 2. **HTTP middleware** (`web.RecoveryMiddleware`): wraps the HTTP mux.

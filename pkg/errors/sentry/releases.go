@@ -18,7 +18,7 @@ func (c *Client) Releases(
 	}
 
 	if limit > 0 {
-		q["limit"] = strconv.Itoa(limit)
+		q["per_page"] = strconv.Itoa(limit)
 	}
 
 	var result []response.Release

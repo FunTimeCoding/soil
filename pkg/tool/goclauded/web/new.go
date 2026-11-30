@@ -31,6 +31,7 @@ func New(
 	searchService *search.Service,
 	n face.EventNotifier,
 	f face.Reporter,
+	memoryBase string,
 ) *Server {
 	v := view.New(
 		layout.New(constant.Identity, webConstant.ThemeHearth, favicon).
@@ -85,5 +86,6 @@ func New(
 		reporter:   f,
 		notifier:   n,
 		view:       v,
+		memoryBase: memoryBase,
 	}
 }

@@ -7,10 +7,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
 )
 
-func NewLocal(procfilePath string) *Client {
+func NewLocal(
+	home string,
+	procfilePath string,
+) *Client {
 	return build(
 		locator.New(constant.Identity.Name()).Insecure(),
 		"",
-		stall_client.New().Traced().Socket(socket.Path(procfilePath)).Build(),
+		stall_client.New().Traced().Socket(
+			socket.Path(home, procfilePath),
+		).Build(),
 	)
 }

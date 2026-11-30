@@ -1,7 +1,6 @@
 package goanalyze
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"golang.org/x/tools/go/packages"
 )
@@ -10,11 +9,18 @@ func load(
 	directory string,
 	reportedPatterns []string,
 	loadedPatterns []string,
-) ([]*packages.Package, map[string]bool) {
+) ([]*packages.Package, map[string]bool, error) {
 	reported, e := resolve.ListPackages(directory, reportedPatterns...)
-	errors.PanicOnError(e)
-	result, _, e := resolve.LoadPackages(directory, loadedPatterns...)
-	resolve.ExitOnLoadFailure(e)
 
-	return result, reported
+	if e != nil {
+		return nil, nil, e
+	}
+
+	result, _, f := resolve.LoadPackages(directory, loadedPatterns...)
+
+	if f != nil {
+		return nil, nil, f
+	}
+
+	return result, reported, nil
 }

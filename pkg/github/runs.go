@@ -2,7 +2,6 @@ package github
 
 import (
 	"github.com/funtimecoding/soil/pkg/console"
-	"github.com/funtimecoding/soil/pkg/forge"
 	"github.com/funtimecoding/soil/pkg/github/constant"
 	"github.com/funtimecoding/soil/pkg/github/run"
 )
@@ -12,7 +11,7 @@ func (c *Client) Runs(
 	verbose bool,
 ) ([]*run.Run, error) {
 	var result []*run.Run
-	cleanup := forge.AutoCleanup()
+	cleanup := c.autoCleanup
 	f := constant.Format
 	u, e := c.User()
 
@@ -40,7 +39,7 @@ func (c *Client) Runs(
 
 		for i, r := range runs {
 			if i > 0 {
-				if cleanup {
+				if cleanup && r.Status == constant.CompletedStatus {
 					if deleteFail := c.DeleteRun(
 						owner,
 						a.Name,

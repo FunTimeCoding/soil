@@ -12,7 +12,6 @@ import (
 
 func New() *Security {
 	return &Security{
-		CacheDirectory:    constant.Identity.StorageDirectory(false),
 		StaleAfter:        constant.StaleAfter,
 		TrackerStaleAfter: constant.TrackerStaleAfter,
 		Clock:             time.Now,

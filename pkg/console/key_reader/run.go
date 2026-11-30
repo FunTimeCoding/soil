@@ -6,5 +6,5 @@ import (
 )
 
 func (r *Reader) Run() {
-	bubbletea.Run(model.New(r), false)
+	bubbletea.Run(model.New(r))
 }

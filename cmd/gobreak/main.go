@@ -1,7 +1,44 @@
 package main
 
-import "github.com/funtimecoding/soil/pkg/tool/gobreak"
+import (
+	"github.com/funtimecoding/soil/pkg/argument"
+	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
+	"github.com/funtimecoding/soil/pkg/instrument"
+	"github.com/funtimecoding/soil/pkg/system"
+	"github.com/funtimecoding/soil/pkg/terminal"
+	"github.com/funtimecoding/soil/pkg/tool/gobreak"
+	gobreakConstant "github.com/funtimecoding/soil/pkg/tool/gobreak/constant"
+)
 
 func main() {
-	gobreak.Main()
+	s := instrument.NewCommandLine(gobreakConstant.Identity)
+	defer func() { s.Flush(recover()) }()
+	a := argument.NewInstance(gobreakConstant.Identity)
+	a.Instrument(s)
+	a.Boolean(argumentConstant.Notation, false, "Print the results as JSON")
+	a.Parse()
+	t := terminal.New(s)
+	results, passed, e := gobreak.Run(
+		system.ResolvePath(
+			system.WorkDirectory(),
+			a.RequiredPositional(
+				gobreakConstant.BreakFile,
+				gobreakConstant.BreakFileUsage,
+			),
+		),
+	)
+
+	if e != nil {
+		t.Exitf(gobreakConstant.ProblemFormat, e)
+	}
+
+	missed := gobreak.Report(
+		results,
+		passed,
+		a.GetBoolean(argumentConstant.Notation),
+	)
+
+	if missed > 0 {
+		t.Exitf(gobreakConstant.MissedFormat, missed)
+	}
 }

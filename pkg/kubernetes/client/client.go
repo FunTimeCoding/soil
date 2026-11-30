@@ -16,5 +16,6 @@ type Client struct {
 	client        kubernetes.Interface
 	metric        *versioned.Clientset
 	dynamic       dynamic.Interface
+	autoCleanup   bool
 	Verbose       bool
 }

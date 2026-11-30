@@ -5,9 +5,12 @@ import (
 	"strings"
 )
 
-func Expand(path string) string {
+func Expand(
+	home string,
+	path string,
+) string {
 	if strings.HasPrefix(path, constant.Tilde) {
-		return strings.Replace(path, constant.Tilde, Home(), 1)
+		return HomePath(home, strings.TrimPrefix(path, constant.Tilde))
 	}
 
 	return path

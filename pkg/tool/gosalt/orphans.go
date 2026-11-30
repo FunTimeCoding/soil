@@ -8,7 +8,10 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func orphans(t *terminal.Terminal) *cobra.Command {
+func orphans(
+	work string,
+	t *terminal.Terminal,
+) *cobra.Command {
 	var directories []string
 	var environments []string
 	var pillar []string
@@ -21,8 +24,10 @@ func orphans(t *terminal.Terminal) *cobra.Command {
 			_ *cobra.Command,
 			_ []string,
 		) {
-			s := state_tree.New(directories, environments)
-			s.Cite(state_tree.New(pillar, environments).Served())
+			s := state_tree.New(resolved(work, directories), environments)
+			s.Cite(
+				state_tree.New(resolved(work, pillar), environments).Served(),
+			)
 			t.EmitValue(orphan_report.New(s.Analyze()), nil)
 		},
 	}

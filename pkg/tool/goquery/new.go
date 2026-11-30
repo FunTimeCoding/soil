@@ -8,6 +8,8 @@ import (
 )
 
 func New(
+	work string,
+	home string,
 	c face.Client,
 	t *terminal.Terminal,
 ) *cobra.Command {
@@ -18,7 +20,7 @@ func New(
 	result.AddCommand(search(c, t))
 	result.AddCommand(list(c, t))
 	result.AddCommand(index(c, t))
-	result.AddCommand(addCollection(c, t))
+	result.AddCommand(addCollection(work, c, t))
 	result.AddCommand(deleteCollection(c, t))
 	result.AddCommand(embed(c, t))
 	result.AddCommand(addContext(c, t))
@@ -29,7 +31,7 @@ func New(
 	result.AddCommand(status(c, t))
 	result.AddCommand(oversize(c, t))
 	result.AddCommand(failed(c, t))
-	result.AddCommand(chunk(c, t))
+	result.AddCommand(chunk(work, home, c, t))
 	result.AddCommand(rechunk(c, t))
 
 	return result

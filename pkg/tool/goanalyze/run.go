@@ -3,13 +3,14 @@ package goanalyze
 import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/tool/goanalyze/option"
-	"os"
 )
 
-func Run(o *option.Analyze) {
-	results := Analyze(o)
+func Run(o *option.Analyze) (bool, error) {
+	r, e := Analyze(o)
 
-	if output.PrintResults(results.Entries, o.Summary) {
-		os.Exit(1)
+	if e != nil {
+		return false, e
 	}
+
+	return output.PrintResults(r.Entries, o.Summary), nil
 }

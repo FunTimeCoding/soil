@@ -9,7 +9,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/option"
-	"github.com/funtimecoding/soil/pkg/web"
 	"github.com/funtimecoding/soil/pkg/web/guard"
 )
 
@@ -31,6 +30,6 @@ func Run(
 			func(g *guard.Mux) {
 				d.Mount(r, s.Recorder(), g)
 			},
-		).WithMiddleware(web.RecoveryMiddleware(r)),
+		).WithMiddleware(d.Recovery(r)),
 	).RunUntilSignal()
 }

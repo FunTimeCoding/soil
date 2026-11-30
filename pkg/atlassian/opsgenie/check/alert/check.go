@@ -2,6 +2,7 @@ package alert
 
 import (
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
+	"github.com/funtimecoding/soil/pkg/atlassian/opsgenie"
 	"github.com/funtimecoding/soil/pkg/atlassian/opsgenie/check/alert/option"
 	"github.com/funtimecoding/soil/pkg/console"
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
@@ -9,8 +10,11 @@ import (
 	monitorConstant "github.com/funtimecoding/soil/pkg/monitor/constant"
 )
 
-func Check(o *option.Alert) {
-	elements := collect()
+func Check(
+	o *option.Alert,
+	c *opsgenie.Client,
+) {
+	elements := collect(c)
 
 	if o.Notation {
 		printNotation(elements, o)

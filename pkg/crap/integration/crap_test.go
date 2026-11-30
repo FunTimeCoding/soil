@@ -37,7 +37,8 @@ func TestNothing(t *testing.T) {}
 	)
 	packages := coverage.TestPackages(root, constant.AllPackages)
 	assert.Strings(t, []string{"example.test/m/pkg/a/unit"}, packages)
-	i := index.Load(root, constant.AllPackages)
+	i, e := index.Load(root, constant.AllPackages)
+	assert.FatalOnError(t, e)
 	m := crap.Attribute(root, i, packages, []string{constant.AllPackages})
 	assert.Strings(
 		t,
@@ -85,11 +86,9 @@ func TestCoverageEndToEnd(t *testing.T) {
 	root := crap_tester.New(t).Module()
 	profile := coverage.Run(root, "", constant.AllPackages)
 	assert.True(t, system.FileExists(profile))
-	r := crap.Build(
-		index.Load(root, constant.AllPackages),
-		coverage.Functions(root, profile),
-		constant.Pessimistic,
-	)
+	i, e := index.Load(root, constant.AllPackages)
+	assert.FatalOnError(t, e)
+	r := crap.Build(i, coverage.Functions(root, profile), constant.Pessimistic)
 	assert.Count(t, 3, r.Entries)
 	byName := map[string]float64{}
 	missing := map[string]bool{}
@@ -108,7 +107,8 @@ func TestCoverageEndToEnd(t *testing.T) {
 
 func TestIndexLoad(t *testing.T) {
 	root := crap_tester.New(t).Module()
-	i := index.Load(root, constant.AllPackages)
+	i, e := index.Load(root, constant.AllPackages)
+	assert.FatalOnError(t, e)
 	assert.Count(t, 3, i.Functions)
 	half := i.ByKey(function.NewKey("example.test/m/pkg/a", "half.go", 3))
 	assert.NotNil(t, half)

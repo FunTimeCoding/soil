@@ -2,12 +2,16 @@ package gomodule
 
 import (
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
+	githubConstant "github.com/funtimecoding/soil/pkg/github/constant"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gomodule/constant"
 	"github.com/spf13/cobra"
 )
 
-func updateCommand(t *terminal.Terminal) *cobra.Command {
+func updateCommand(
+	directory string,
+	t *terminal.Terminal,
+) *cobra.Command {
 	var continueOnError bool
 	var exclusives []string
 	var downgrades []string
@@ -19,7 +23,14 @@ func updateCommand(t *terminal.Terminal) *cobra.Command {
 			_ *cobra.Command,
 			_ []string,
 		) {
-			update(t, exclusives, downgrades, continueOnError)
+			update(
+				t,
+				directory,
+				exclusives,
+				downgrades,
+				continueOnError,
+				t.Required(githubConstant.TokenEnvironment),
+			)
 		},
 	}
 	f := result.Flags()

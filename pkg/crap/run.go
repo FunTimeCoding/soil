@@ -5,7 +5,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/crap/baseline"
 	"github.com/funtimecoding/soil/pkg/crap/constant"
 	"github.com/funtimecoding/soil/pkg/crap/coverage"
-	"github.com/funtimecoding/soil/pkg/crap/index"
 	"github.com/funtimecoding/soil/pkg/crap/mutation_report"
 	"github.com/funtimecoding/soil/pkg/crap/option"
 	"github.com/funtimecoding/soil/pkg/crap/score"
@@ -13,7 +12,12 @@ import (
 )
 
 func Run(o *option.Report) int {
-	i := index.Load(o.Root, o.Patterns...)
+	i, okay := loadedIndex(o.Root, o.Patterns)
+
+	if !okay {
+		return 1
+	}
+
 	profile := o.Profile
 
 	if profile == "" {

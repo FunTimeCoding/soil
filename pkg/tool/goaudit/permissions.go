@@ -10,7 +10,7 @@ func Permissions(
 	base string,
 	configuration *audit_configuration.Configuration,
 ) *output.Results {
-	r := output.NewResults()
+	r := output.NewResultsWithDirectory(base)
 
 	for _, c := range scan.ModelContextPermissions(base, configuration) {
 		r.AddConcern(c)

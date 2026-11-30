@@ -1,5 +1,6 @@
 package option
 
 type Ceph struct {
-	Command string
+	Command   string
+	Directory string
 }

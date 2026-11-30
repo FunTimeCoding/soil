@@ -2,11 +2,11 @@ package sed
 
 import (
 	"context"
+	"fmt"
 	"github.com/funtimecoding/soil/pkg/gitlab/face"
 	"github.com/funtimecoding/soil/pkg/strings/base64"
 	"github.com/funtimecoding/soil/pkg/tool/gosed/sed/option"
 	"gitlab.com/gitlab-org/api/client-go/v3"
-	"log"
 )
 
 func runActions(
@@ -14,11 +14,17 @@ func runActions(
 	c face.GitLabClient,
 	project int64,
 	o *option.Sed,
-) {
+) error {
 	actions := make([]*Action, len(o.RawActions))
 
 	for i, raw := range o.RawActions {
-		actions[i] = ParseAction(raw)
+		a, e := ParseAction(raw)
+
+		if e != nil {
+			return e
+		}
+
+		actions[i] = a
 	}
 
 	grouped := make(map[string][]*Action)
@@ -39,7 +45,7 @@ func runActions(
 		f := c.MustFile(x, project, o.Branch, path)
 
 		if f == nil {
-			log.Panicf("file does not exist: %s", path)
+			return fmt.Errorf("file does not exist: %s", path)
 		}
 
 		replaces := make(map[string]string)
@@ -59,4 +65,6 @@ func runActions(
 	}
 
 	c.MustCommitActions(x, project, o.Branch, o.Message, commitActions)
+
+	return nil
 }

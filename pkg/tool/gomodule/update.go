@@ -13,9 +13,11 @@ import (
 
 func update(
 	t *terminal.Terminal,
+	directory string,
 	exclusives []string,
 	downgrades []string,
 	continueOnError bool,
+	token string,
 ) {
 	if len(exclusives) > 0 {
 		console.Format("Exclusive matches: %s\n", join.Comma(exclusives))
@@ -25,9 +27,9 @@ func update(
 		console.Format("Downgrades: %s\n", join.Comma(downgrades))
 	}
 
-	go_mod.UpdateDirectDependencies(exclusives, continueOnError)
-	go_mod.DowngradeDependencies(downgrades)
-	go_mod.Tidy()
+	go_mod.UpdateDirectDependencies(directory, exclusives, continueOnError)
+	go_mod.DowngradeDependencies(directory, downgrades)
+	go_mod.Tidy(directory)
 	v := runtime.ExecutableVersion()
 
 	if v == nil {
@@ -36,12 +38,13 @@ func update(
 		return
 	}
 
-	system.Run(
+	system.RunDirectory(
+		directory,
 		soil.Go,
 		soil.Mod,
 		soil.Edit,
 		key_value.Equals(soil.VersionArgument, v.String()),
 	)
-	updateContainerFile(v)
-	updateGitLabFile(v.String())
+	updateContainerFile(directory, v, token)
+	updateGitLabFile(directory, v.String())
 }

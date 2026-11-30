@@ -27,6 +27,7 @@ import (
 type Tester struct {
 	*peer_tester.Peers
 	Store          *store_tester.Tester
+	Home           string
 	t              *testing.T
 	Roster         *roster.Service
 	Session        *session.Service

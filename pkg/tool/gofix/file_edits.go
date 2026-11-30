@@ -1,7 +1,6 @@
 package gofix
 
 import (
-	"github.com/funtimecoding/soil/pkg/system"
 	"go/token"
 	"strings"
 )
@@ -12,18 +11,13 @@ func fileEdits(
 	directory string,
 ) map[string][]FileEdit {
 	result := make(map[string][]FileEdit)
-	workingDirectory := directory
-
-	if workingDirectory == "" {
-		workingDirectory = system.WorkDirectory()
-	}
 
 	for _, e := range edits {
 		position := fileSet.Position(e.position)
 		endPosition := fileSet.Position(e.end)
 		path := position.Filename
 
-		if !strings.HasPrefix(path, workingDirectory) {
+		if !strings.HasPrefix(path, directory) {
 			continue
 		}
 

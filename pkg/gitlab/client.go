@@ -12,6 +12,7 @@ type Client struct {
 	mutex        sync.Mutex
 	user         *gitlab.User
 	verbose      bool
+	autoCleanup  bool
 	insecure     bool
 	retryMax     *int
 	groups       []int64

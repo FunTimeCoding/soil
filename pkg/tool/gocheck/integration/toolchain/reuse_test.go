@@ -46,7 +46,8 @@ func TestAnalysisOverCleanFixLoadMatchesFreshAnalysis(t *testing.T) {
 	analyze.Patterns = patterns
 	analyze.Index = directory
 	shared := goanalyze.AnalyzeLoaded(analyze, loaded, reported, handle)
-	fresh := goanalyze.Analyze(analyze)
+	fresh, g := goanalyze.Analyze(analyze)
+	assert.FatalOnError(t, g)
 	testutil.AssertBlockedContains(
 		t,
 		shared,

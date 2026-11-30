@@ -9,9 +9,6 @@ import (
 func Load(
 	directory string,
 	patterns []string,
-) ([]*packages.Package, *token.FileSet) {
-	result, set, e := resolve.LoadPackages(directory, patterns...)
-	resolve.ExitOnLoadFailure(e)
-
-	return result, set
+) ([]*packages.Package, *token.FileSet, error) {
+	return resolve.LoadPackages(directory, patterns...)
 }

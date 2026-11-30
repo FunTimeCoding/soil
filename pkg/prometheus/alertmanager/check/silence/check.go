@@ -5,20 +5,21 @@ import (
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
 	"github.com/funtimecoding/soil/pkg/errors"
 	monitorConstant "github.com/funtimecoding/soil/pkg/monitor/constant"
-	"github.com/funtimecoding/soil/pkg/prometheus"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert/advanced_option"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert_filter"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/check/silence/matcher"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/check/silence/option"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/silence"
 	"github.com/funtimecoding/soil/pkg/prometheus/constant"
-	"github.com/funtimecoding/soil/pkg/tool/common"
+	"github.com/funtimecoding/soil/pkg/prometheus/face"
 	"time"
 )
 
-func Check(o *option.Silence) {
-	c := common.Alertmanager()
-	defer c.Close()
+func Check(
+	o *option.Silence,
+	c face.AlertmanagerClient,
+	p face.PrometheusClient,
+) {
 	silences := collect(c)
 
 	if o.Notation {
@@ -27,8 +28,6 @@ func Check(o *option.Silence) {
 		return
 	}
 
-	p := prometheus.NewEnvironment()
-	defer p.Close()
 	r := p.MustRules()
 
 	if o.Set != "" {

@@ -7,19 +7,16 @@ import (
 	"github.com/funtimecoding/soil/pkg/prometheus/constant"
 	"github.com/funtimecoding/soil/pkg/strings/split/key_value"
 	"github.com/funtimecoding/soil/pkg/system"
-	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/system/join"
 	"github.com/funtimecoding/soil/pkg/system/run"
 	"slices"
 	"strings"
 )
 
-func Run(selected string) {
-	base := join.Absolute(
-		system.Home(),
-		systemConstant.ConfigurationPath,
-		constant.AmtoolPath,
-	)
+func Run(
+	base string,
+	selected string,
+) {
 	tool := join.Absolute(base, constant.AmtoolConfiguration)
 
 	if !run.CommandExists(constant.AmtoolCommand) {

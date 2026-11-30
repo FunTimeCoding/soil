@@ -13,6 +13,7 @@ import (
 type Client struct {
 	client      *client.AlertmanagerAPI
 	link        *locator.Locator
+	author      string
 	enricher    *alert_enricher.Enricher
 	changer     *field_changer.Changer
 	nameFilter  *name_filter.Filter

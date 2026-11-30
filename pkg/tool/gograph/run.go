@@ -3,16 +3,11 @@ package gograph
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/console"
-	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/microsoft/graph"
-	"github.com/funtimecoding/soil/pkg/system"
 	"golang.org/x/oauth2"
 )
 
-func Run() {
-	c := graph.NewEnvironment()
-	defer c.Close()
+func Run(c *graph.Client) error {
 	e := c.Login(
 		context.Background(),
 		func(a *oauth2.DeviceAuthResponse) {
@@ -24,11 +19,11 @@ func Run() {
 		},
 	)
 
-	if validation.Is(e) {
-		c.Close()
-		system.Exitf(1, "%s\n", e)
+	if e != nil {
+		return e
 	}
 
-	errors.PanicOnError(e)
 	console.Format("Signed in; the token is in the Keychain.\n")
+
+	return nil
 }

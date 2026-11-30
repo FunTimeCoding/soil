@@ -5,8 +5,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/tokenizer/vocabulary"
 )
 
-func New() (*Encoder, error) {
-	v, e := vocabulary.Load()
+func New(home string) (*Encoder, error) {
+	v, e := vocabulary.Load(home)
 
 	if e != nil {
 		return nil, e

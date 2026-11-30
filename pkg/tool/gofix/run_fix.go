@@ -13,7 +13,7 @@ func runFix(
 	o *option.Fix,
 	w *workspace.Workspace,
 	r *output.Results,
-) {
+) error {
 	patterns := o.Patterns
 
 	if len(patterns) == 0 {
@@ -23,13 +23,19 @@ func runFix(
 	reported := o.Reported
 
 	if reported == nil {
-		reported = listReported(o.Root, patterns)
+		listed, e := listReported(o.Root, patterns)
+
+		if e != nil {
+			return e
+		}
+
+		reported = listed
 	}
 
 	if o.Full || resolve.CoversMainModule(patterns) {
 		fixModule(o, patterns, reported, nil, w, r)
 
-		return
+		return nil
 	}
 
 	loaded, fileSet := loadThrough(o.Root, patterns, w)
@@ -38,14 +44,16 @@ func runFix(
 	violations := FindViolations(loaded, reported, faces)
 
 	if len(violations) == 0 {
-		return
+		return nil
 	}
 
 	if anyExported(violations) {
 		targetedFix(o, patterns, reported, faces, violations, handle, w, r)
 
-		return
+		return nil
 	}
 
 	applyNaming(fileSet, loaded, violations, o, w, r, nil)
+
+	return nil
 }

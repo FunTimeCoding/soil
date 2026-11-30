@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/armor"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/authority"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
@@ -150,6 +151,16 @@ func TestIntermediateInheritsRootUnderService(t *testing.T) {
 	assert.FatalOnError(t, e)
 	c := cluster.Material().Certificate
 	assert.String(t, "Example Root CA", c.Issuer.CommonName)
+}
+
+func TestIntermediateWithoutPermittedDomainRefused(t *testing.T) {
+	v := service_tester.New(t).Chain()
+	b := server_tester.CodeBody()
+	b.PermittedDomain = nil
+	_, e := v.CreateAuthority(b)
+	assert.True(t, validation.Is(e))
+	_, f := v.Authority(constant.FixtureCodeAuthority)
+	assert.True(t, not_found.Is(f))
 }
 
 func TestSecondRootConflicts(t *testing.T) {

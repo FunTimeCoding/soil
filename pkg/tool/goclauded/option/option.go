@@ -17,6 +17,9 @@ type Option struct {
 	Metric                 option.Web
 	LitePath               string
 	SessionExportDirectory string
+	CoverageRoot           string
+	Home                   string
+	MemoryBase             string
 	Harbor                 string
 	MonitorUsage           bool
 	UtilizationFallback    bool

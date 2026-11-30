@@ -2,8 +2,11 @@ package client
 
 import "github.com/funtimecoding/soil/pkg/errors"
 
-func MustNewContext(cluster string) *Client {
-	result, e := NewContext(cluster)
+func MustNewContext(
+	configurationPath string,
+	cluster string,
+) *Client {
+	result, e := NewContext(configurationPath, cluster)
 	errors.PanicOnError(e)
 
 	return result

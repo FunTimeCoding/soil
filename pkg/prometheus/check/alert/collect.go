@@ -1,17 +1,17 @@
 package alert
 
 import (
-	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert/advanced_option"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert/statistic"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert_filter"
 	"github.com/funtimecoding/soil/pkg/prometheus/check/alert/option"
+	"github.com/funtimecoding/soil/pkg/prometheus/face"
 	"github.com/funtimecoding/soil/pkg/prometheus/rule/rule_list"
 )
 
 func collect(
-	c *alertmanager.Client,
+	c face.AlertmanagerClient,
 	o *option.Alert,
 	r *rule_list.List,
 ) ([]*alert.Alert, *statistic.Statistic) {

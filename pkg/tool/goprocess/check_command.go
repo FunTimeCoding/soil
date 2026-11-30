@@ -2,13 +2,17 @@ package goprocess
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/procfile"
 	"github.com/spf13/cobra"
 	"sort"
 )
 
-func checkCommand(t *terminal.Terminal) *cobra.Command {
+func checkCommand(
+	work string,
+	t *terminal.Terminal,
+) *cobra.Command {
 	return &cobra.Command{
 		Use:   "check",
 		Short: "Validate Procfile and show entries",
@@ -18,7 +22,7 @@ func checkCommand(t *terminal.Terminal) *cobra.Command {
 		) {
 			procfilePath, e := m.Flags().GetString("file")
 			errors.PanicOnError(e)
-			entries, f := procfile.Parse(procfilePath)
+			entries, f := procfile.Parse(system.ResolvePath(work, procfilePath))
 
 			if f != nil {
 				t.EmitDone(f)

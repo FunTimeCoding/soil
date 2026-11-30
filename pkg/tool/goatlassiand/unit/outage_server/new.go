@@ -15,7 +15,11 @@ func New(
 	peer string,
 ) (*model_context_server.Server, func() error) {
 	t.Helper()
-	o := service_tester.New(t, service_tester.WithReporter(r))
+	o := service_tester.New(
+		t,
+		service_tester.WithReporter(r),
+		service_tester.WithProject([]string{"ALFA"}),
+	)
 
 	switch peer {
 	case constant.JiraPeer:

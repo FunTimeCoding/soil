@@ -15,10 +15,9 @@ background workers.
 
 ```
 cmd/go<tool>/
-└── main.go                         # delegates to Main()
+└── main.go                         # main(): register flags, parse, build option, call Run()
 
 pkg/tool/go<tool>/
-├── main.go                         # Main(): register flags, parse, build option, call Run()
 ├── run.go                          # Run(o, i): builds the daemon, wires lifecycle, signal block
 ├── option/
 │   ├── <name>.go                   # Option struct (named after tool/domain, not "Option")
@@ -67,7 +66,7 @@ goaudit holds a daemon with `<path>/daemon/` to this layout on every run
 
 ## Entry Point
 
-See `entrypoint.md` for `main`, `Main()`, and sentry setup.
+See `entrypoint.md` for `main` and sentry setup.
 
 Every serving daemon registers the common web parameters through the
 argument instance - one call, same everywhere:
@@ -122,7 +121,7 @@ Credentials travel via environment, not argv.
 ## Run Function
 
 `Run(o, i)` builds the daemon and wires lifecycle. It receives the
-instrument from `Main()` as `face.Instrument` - not on the option struct -
+instrument from `main()` as `face.Instrument` - not on the option struct -
 and pulls the reporter and recorder where it wires them (see
 `entrypoint.md`). See `pillars.md` for the full wiring rationale.
 

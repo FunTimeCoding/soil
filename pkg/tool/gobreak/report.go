@@ -2,18 +2,17 @@ package gobreak
 
 import (
 	"github.com/funtimecoding/soil/pkg/notation"
-	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/system/writer"
 	"github.com/funtimecoding/soil/pkg/tool/gobreak/break_result"
 	"github.com/funtimecoding/soil/pkg/tool/gobreak/constant"
 	"os"
 )
 
-func report(
+func Report(
 	results []*break_result.Result,
 	passed int,
 	asNotation bool,
-) {
+) int {
 	missed := 0
 
 	for _, r := range results {
@@ -43,7 +42,5 @@ func report(
 		)
 	}
 
-	if missed > 0 {
-		system.Exitf(1, constant.MissedFormat, missed)
-	}
+	return missed
 }

@@ -39,7 +39,7 @@ func Run(
 			&o.Local,
 			r,
 			func(g *guard.Mux) { d.MountLocal(r, t, g) },
-		).WithListener(socket.Listen(socket.Path(o.ProcfilePath))).
+		).WithListener(socket.Listen(socket.Path(o.Home, o.ProcfilePath))).
 			WithMiddleware(web.RecoveryMiddleware(r)),
 	)
 	l.Run()

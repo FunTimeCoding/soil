@@ -8,15 +8,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/navigation"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/option"
-	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/service"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/service/browser"
 )
 
-func (b *Tester) Service() *service.Service {
+func (b *Tester) Service() *browser.Service {
 	b.t.Helper()
 
 	if b.service == nil {
 		o := option.New()
-		o.Profile = ""
+		o.ProfilePath = ""
 		w := navigation.New(constant.NavigationWindow, constant.NavigationLimit)
 		c := o.Client(w.Observe)
 		b.t.Cleanup(c.Close)
@@ -29,7 +29,7 @@ func (b *Tester) Service() *service.Service {
 			memory.New(),
 		)
 		b.t.Cleanup(g.Close)
-		b.service = service.New(c, g, w, b.t.TempDir())
+		b.service = browser.New(c, g, w, b.t.TempDir())
 	}
 
 	return b.service

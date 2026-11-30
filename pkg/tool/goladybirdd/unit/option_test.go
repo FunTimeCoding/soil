@@ -6,9 +6,9 @@ import (
 	"testing"
 )
 
-func TestOptionDefaults(t *testing.T) {
+func TestOptionDefaultsReachNoRealProfile(t *testing.T) {
 	o := option.New()
-	assert.String(t, "goladybirdd", o.Profile)
+	assert.String(t, "", o.ProfilePath)
 	assert.True(t, o.Headless)
 	assert.NotNil(t, o.Client)
 }

@@ -4,11 +4,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
-	"github.com/funtimecoding/soil/pkg/kubernetes/client"
+	"github.com/funtimecoding/soil/pkg/kubernetes/face"
 )
 
 func deleteJob(
-	k *client.Client,
+	k face.KubernetesClient,
 	namespace string,
 	name string,
 ) {

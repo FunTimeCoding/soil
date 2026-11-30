@@ -13,10 +13,6 @@ import (
 )
 
 func collect(o *option.Version) []*project.Project {
-	if o.Path == "" {
-		o.Path = system.WorkDirectory()
-	}
-
 	var result []*project.Project
 	errors.PanicOnError(
 		filepath.Walk(

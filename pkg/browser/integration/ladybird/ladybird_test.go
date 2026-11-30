@@ -4,12 +4,17 @@ package ladybird
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/browser/constant"
+	"github.com/funtimecoding/soil/pkg/browser/integration/ladybird/cookie_server"
+	"github.com/funtimecoding/soil/pkg/browser/integration/ladybird/intercept_tester"
 	"github.com/funtimecoding/soil/pkg/browser/integration/ladybird/process_tester"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/ladybird_option"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/message"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
+	"github.com/funtimecoding/soil/pkg/system"
+	"path/filepath"
 	"testing"
 	"time"
 )
@@ -24,6 +29,72 @@ func TestLadybirdCloseStopsBrowserOfStalledDriver(t *testing.T) {
 	c.Close()
 	assert.False(t, p.Alive(browser))
 	assert.False(t, p.Alive(driver))
+}
+
+func TestLadybirdCleanerTabDeletesUnseen(t *testing.T) {
+	site := cookie_server.New(t)
+	o := intercept_tester.New(t)
+	first := o.FirstTab()
+	assert.FatalOnError(t, o.Client.Navigate(first, site.Locator("/set")))
+	cleaner := o.CleanerTab()
+	assert.FatalOnError(t, o.Client.CloseTab(first))
+	mark := len(site.Seen())
+	o.DeleteAt(cleaner, site.Locator("/"))
+	o.Release()
+	assert.Strings(t, []string{}, site.Seen()[mark:])
+	assert.FatalOnError(t, o.Client.Navigate(cleaner, site.Locator("/check")))
+	seen := site.Seen()
+	assert.String(t, "/check cookie=[]", seen[len(seen)-1])
+}
+
+func TestLadybirdCleanerTabDeletesPathCookieAtItsPath(t *testing.T) {
+	site := cookie_server.New(t)
+	o := intercept_tester.New(t)
+	first := o.FirstTab()
+	assert.FatalOnError(t, o.Client.Navigate(first, site.Locator("/deep/set")))
+	assert.FatalOnError(
+		t,
+		o.Client.Navigate(first, site.Locator("/deep/check")),
+	)
+	seen := site.Seen()
+	assert.String(t, "/deep/check cookie=[deep=3]", seen[len(seen)-1])
+	cleaner := o.CleanerTab()
+	assert.FatalOnError(t, o.Client.CloseTab(first))
+	o.DeleteAt(cleaner, site.Locator("/deep"))
+	o.Release()
+	assert.FatalOnError(
+		t,
+		o.Client.Navigate(cleaner, site.Locator("/deep/check")),
+	)
+	seen = site.Seen()
+	assert.String(t, "/deep/check cookie=[]", seen[len(seen)-1])
+}
+
+func TestLadybirdFailedOpenStopsDriver(t *testing.T) {
+	o := ladybird_option.New()
+	o.ProfilePath = "/dev/null/profile"
+	c := ladybird.New(o)
+	defer c.Close()
+	assert.Panic(t, c.Open)
+	assert.True(t, process_tester.New(t).Absent(c.Address()))
+}
+
+func TestLadybirdProfilePathHoldsDatabase(t *testing.T) {
+	o := ladybird_option.New()
+	o.ProfilePath = filepath.Join(t.TempDir(), "profile")
+	c := ladybird.New(o)
+	c.Open()
+	c.Close()
+	assert.True(
+		t,
+		system.FileExists(
+			filepath.Join(
+				o.ProfilePath,
+				constant.LadybirdStorageDirectory,
+				constant.LadybirdDatabaseFile,
+			),
+		),
+	)
 }
 
 func TestLadybirdUnresolvableHostNotFound(t *testing.T) {

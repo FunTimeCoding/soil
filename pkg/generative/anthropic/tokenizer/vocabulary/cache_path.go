@@ -5,9 +5,9 @@ import (
 	"path/filepath"
 )
 
-func cachePath() string {
+func cachePath(home string) string {
 	return filepath.Join(
-		system.StorageDirectory("soil", false),
+		system.StorageDirectory(home, "soil", false),
 		"anthropic",
 		"tokenizer.json",
 	)

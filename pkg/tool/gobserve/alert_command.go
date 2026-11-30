@@ -8,7 +8,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func alertCommand() *cobra.Command {
+func alertCommand(c *Clients) *cobra.Command {
 	o := option.New()
 	result := &cobra.Command{
 		Use:   constant.AlertUsage,
@@ -18,7 +18,11 @@ func alertCommand() *cobra.Command {
 			_ *cobra.Command,
 			_ []string,
 		) {
-			alert.Check(o)
+			a := c.Alertmanager()
+			defer a.Close()
+			p := c.Prometheus()
+			defer p.Close()
+			alert.Check(o, a, p)
 		},
 	}
 	f := result.Flags()

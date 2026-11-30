@@ -1,37 +1,42 @@
 package commit
 
-import "github.com/funtimecoding/soil/pkg/tool/gocommit/commit/option"
+import (
+	"fmt"
+	"github.com/funtimecoding/soil/pkg/tool/gocommit/commit/option"
+)
 
-func validate(o *option.Commit) {
+func validate(o *option.Commit) error {
 	if o.Host == "" {
-		panic("host required")
+		return fmt.Errorf("host required")
 	}
 
 	if o.Token == "" {
-		panic("token required")
+		return fmt.Errorf("token required")
 	}
 
 	if o.Owner == "" {
-		panic("owner required")
+		return fmt.Errorf("owner required")
 	}
 
 	if o.Repository == "" {
-		panic("repository required")
+		return fmt.Errorf("repository required")
 	}
 
 	if o.Branch == "" {
-		panic("branch required")
+		return fmt.Errorf("branch required")
 	}
 
 	if o.Path == "" {
-		panic("path required")
+		return fmt.Errorf("path required")
 	}
 
 	if o.Template == "" {
-		panic("template required")
+		return fmt.Errorf("template required")
 	}
 
 	if o.Message == "" {
-		panic("message required")
+		return fmt.Errorf("message required")
 	}
+
+	return nil
 }

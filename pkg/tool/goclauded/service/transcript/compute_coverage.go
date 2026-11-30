@@ -13,7 +13,7 @@ import (
 )
 
 func (s *Service) computeCoverage() []*coverage.Server {
-	root := coverageRoot()
+	root := s.coverageRoot
 	var configurationPaths []string
 
 	for _, p := range goauditConstant.ConfigurationPaths {

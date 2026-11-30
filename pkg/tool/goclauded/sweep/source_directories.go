@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 )
 
-func SourceDirectories() []string {
-	base := sourcePath()
+func SourceDirectories(home string) []string {
+	base := sourcePath(home)
 	entries, e := os.ReadDir(base)
 
 	if e != nil {

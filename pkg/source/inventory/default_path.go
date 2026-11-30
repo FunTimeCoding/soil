@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 )
 
-func DefaultPath() string {
+func DefaultPath(home string) string {
 	return filepath.Join(
-		system.StorageDirectory(constant.StorageName, false),
+		system.StorageDirectory(home, constant.StorageName, false),
 		"gosourced.yaml",
 	)
 }

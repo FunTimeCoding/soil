@@ -8,7 +8,8 @@ import (
 )
 
 func Profile() {
-	profiles, e := brave.Profiles()
+	s := settings()
+	profiles, e := brave.Profiles(s)
 	errors.PanicOnError(e)
 
 	for _, p := range profiles {
@@ -16,7 +17,7 @@ func Profile() {
 
 		if false {
 			if p.Profile == constant.Profile2 {
-				brave.OpenProfile(p.Profile)
+				brave.OpenProfile(s, p.Profile)
 			}
 		}
 	}

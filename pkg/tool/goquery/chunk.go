@@ -10,6 +10,8 @@ import (
 )
 
 func chunk(
+	work string,
+	home string,
 	c face.Client,
 	t *terminal.Terminal,
 ) *cobra.Command {
@@ -22,16 +24,16 @@ func chunk(
 			_ *cobra.Command,
 			arguments []string,
 		) {
-			path := arguments[0]
+			path := system.ResolvePath(work, arguments[0])
 			body := system.ReadFile(filepath.Dir(path), filepath.Base(path))
 			failed := printPreview(c, t, filepath.Base(path), body) > 0
 
 			if snapshot {
-				system.SaveFile(snapshotPath(path, true), body)
+				system.SaveFile(snapshotPath(home, path, true), body)
 			}
 
 			if compare || restructure {
-				changed := compareSnapshot(t, path, body)
+				changed := compareSnapshot(t, home, path, body)
 
 				if restructure && changed > 0 {
 					failed = true

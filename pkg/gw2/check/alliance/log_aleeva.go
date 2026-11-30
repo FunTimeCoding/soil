@@ -6,13 +6,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/gw2/check/alliance/aleeva_report"
 	"github.com/funtimecoding/soil/pkg/strings/contains"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"slices"
 )
 
 func logAleeva(s *allianceLog) {
 	for _, r := range aleeva_report.Parse(
-		systemConstant.Temporary,
+		s.temporary,
 		s.aleevaFile,
 	) {
 		if len(r.WvwTeams) == 0 || len(r.Gw2Accounts) == 0 {

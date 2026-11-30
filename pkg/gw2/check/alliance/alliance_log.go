@@ -8,6 +8,7 @@ import (
 
 type allianceLog struct {
 	path               string
+	temporary          string
 	currentTeam        string
 	matchUpStart       time.Time
 	members            []string

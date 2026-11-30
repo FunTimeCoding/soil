@@ -121,11 +121,12 @@ func TestSign(t *testing.T) {
 }
 
 func TestAlpinePackager(t *testing.T) {
-	actual := packager.New("goexample", soil.DefaultVersion)
+	actual := packager.New("/alfa", "goexample", soil.DefaultVersion)
 	packager_tester.StripTemporaryPrefix(actual)
 	assert.Any(
 		t,
 		&packager.Packager{
+			Directory:        "/alfa",
 			ExecutablePath:   "goexample",
 			ExecutableName:   "goexample",
 			PackageName:      "goexample-1.0.0-r1.apk",
@@ -133,7 +134,7 @@ func TestAlpinePackager(t *testing.T) {
 			WorkDirectory:    "/gopackageapk-goexample",
 			ControlDirectory: "/gopackageapk-goexample/control",
 			ArchiveDirectory: "/gopackageapk-goexample/data",
-			OutputFile:       "goexample-1.0.0-r1.apk",
+			OutputFile:       "/alfa/goexample-1.0.0-r1.apk",
 		},
 		actual,
 	)
@@ -151,7 +152,7 @@ echo "Hello from Alpine package!"
 		),
 		0755,
 	)
-	p := packager.New(scriptPath, soil.DefaultVersion)
+	p := packager.New(d, scriptPath, soil.DefaultVersion)
 	assert.String(t, "hello-1.0.0-r1.apk", p.PackageName)
 	p.WorkDirectory = filepath.Join(d, "workspace")
 	p.ControlDirectory = filepath.Join(

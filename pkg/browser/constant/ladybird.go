@@ -5,13 +5,18 @@ import "time"
 const (
 	LadybirdDriverPath = "/Applications/Ladybird.app/Contents/MacOS/WebDriver"
 
-	LadybirdListenFlag   = "--listen-address"
-	LadybirdPortFlag     = "--port"
-	LadybirdProfileFlag  = "--profile"
-	LadybirdHeadlessFlag = "--headless"
+	LadybirdListenFlag      = "--listen-address"
+	LadybirdPortFlag        = "--port"
+	LadybirdProfilePathFlag = "--profile-path"
+	LadybirdHeadlessFlag    = "--headless"
+
+	LadybirdStorageDirectory = "data"
+	LadybirdDatabaseFile     = "Ladybird.db"
 
 	LadybirdStatusRoute  = "/status"
 	LadybirdSessionRoute = "/session"
+	LadybirdWindowRoute  = "window"
+	LadybirdCookieRoute  = "cookie"
 
 	LadybirdWebSocketCapability = "webSocketUrl"
 )
@@ -22,9 +27,15 @@ const (
 	LadybirdCaptureMethod     = "browsingContext.captureScreenshot"
 	LadybirdEvaluateMethod    = "script.evaluate"
 	LadybirdCallMethod        = "script.callFunction"
+	LadybirdPreloadMethod     = "script.addPreloadScript"
 	LadybirdActionsMethod     = "input.performActions"
 	LadybirdReleaseMethod     = "input.releaseActions"
 	LadybirdSubscribeMethod   = "session.subscribe"
+	LadybirdCreateMethod      = "browsingContext.create"
+	LadybirdCloseMethod       = "browsingContext.close"
+	LadybirdAddInterceptMethod    = "network.addIntercept"
+	LadybirdRemoveInterceptMethod = "network.removeIntercept"
+	LadybirdProvideMethod         = "network.provideResponse"
 	LadybirdCompleteReadiness = "complete"
 	LadybirdExceptionResult   = "exception"
 
@@ -34,12 +45,23 @@ const (
 	LadybirdNavigationAbortedEvent = "browsingContext.navigationAborted"
 	LadybirdFragmentNavigatedEvent = "browsingContext.fragmentNavigated"
 	LadybirdHistoryUpdatedEvent    = "browsingContext.historyUpdated"
+	LadybirdMessageEvent           = "script.message"
+	LadybirdDestroyedEvent         = "browsingContext.contextDestroyed"
+	LadybirdRequestEvent           = "network.beforeRequestSent"
+
+	LadybirdTabType            = "tab"
+	LadybirdBeforeRequestPhase = "beforeRequestSent"
+	LadybirdBlankPageType      = "text/html"
+	LadybirdBlankPage          = "<title>cleaning</title>"
+	LadybirdBlankLocator       = "about:blank"
 
 	LadybirdKeySource      = "key"
 	LadybirdKeyboardSource = "keyboard"
 	LadybirdKeyDown        = "keyDown"
 	LadybirdKeyUp          = "keyUp"
 	LadybirdStringValue    = "string"
+	LadybirdChannelValue   = "channel"
+	LadybirdArrayValue     = "array"
 )
 
 const (
@@ -49,6 +71,7 @@ const (
 
 	LadybirdNoSuchNode      = "no such node"
 	LadybirdNoSuchFrame     = "no such frame"
+	LadybirdNoSuchWindow    = "no such window"
 	LadybirdInvalidArgument = "invalid argument"
 	LadybirdUnknownCommand  = "unknown command"
 	LadybirdUnknownError    = "unknown error"

@@ -44,7 +44,11 @@ type SentryClient interface {
 		projectIdentifier string,
 		period string,
 	) ([]*issue.Issue, error)
-	IssuesSimple(verbose bool) ([]*issue.Issue, error)
+	IssuesSimple(
+		organization string,
+		projects []string,
+		verbose bool,
+	) ([]*issue.Issue, error)
 	LatestEvent(
 		organization string,
 		issueIdentifier string,
@@ -58,7 +62,11 @@ type SentryClient interface {
 		projectIdentifier string,
 		period string,
 	) []*issue.Issue
-	MustIssuesSimple(verbose bool) []*issue.Issue
+	MustIssuesSimple(
+		organization string,
+		projects []string,
+		verbose bool,
+	) []*issue.Issue
 	MustLatestEvent(
 		organization string,
 		issueIdentifier string,

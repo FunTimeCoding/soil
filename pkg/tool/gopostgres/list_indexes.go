@@ -10,7 +10,7 @@ import (
 )
 
 func listIndexes(
-	c *face.Client,
+	c face.Client,
 	t *terminal.Terminal,
 ) *cobra.Command {
 	var instance string
@@ -32,7 +32,7 @@ func listIndexes(
 				p.Schema = &schema
 			}
 
-			r, e := (*c).ListIndexes(context.Background(), p)
+			r, e := c.ListIndexes(context.Background(), p)
 			t.EmitValue(r, e)
 		},
 	}

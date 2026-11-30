@@ -1,18 +1,26 @@
 package pull_request
 
 import (
-	"github.com/funtimecoding/soil/pkg/github/check/pull_request/option"
 	"github.com/funtimecoding/soil/pkg/github/face"
-	"github.com/funtimecoding/soil/pkg/github/run"
-	"github.com/funtimecoding/soil/pkg/monitor"
+	"github.com/funtimecoding/soil/pkg/github/pull_request"
 )
 
 func collect(
 	c face.GitHubClient,
-	o *option.Request,
-) []*run.Run {
-	return monitor.OnlyConcerns(
-		c.MustRuns(true, o.Verbose && !o.Notation),
-		o.All,
-	)
+	owner string,
+) []*pull_request.Request {
+	var result []*pull_request.Request
+
+	for _, r := range c.MustRepositories(owner) {
+		if r.GetArchived() {
+			continue
+		}
+
+		result = append(
+			result,
+			pull_request.NewSlice(c.MustPullRequests(owner, r.GetName()))...,
+		)
+	}
+
+	return result
 }

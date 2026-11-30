@@ -10,10 +10,10 @@ import (
 	"strings"
 )
 
-func runReport(
+func RunReport(
 	directory string,
 	patterns []string,
-) {
+) error {
 	if len(patterns) == 0 {
 		patterns = []string{goModConstant.AllPackages}
 	}
@@ -21,7 +21,11 @@ func runReport(
 	known := knownWords(directory)
 	counts := make(map[string]int)
 	examples := make(map[string][]string)
-	all, _ := Load(directory, patterns)
+	all, _, e := Load(directory, patterns)
+
+	if e != nil {
+		return e
+	}
 
 	for _, p := range all {
 		generated := buildGeneratedSet(p)
@@ -61,4 +65,6 @@ func runReport(
 	}
 
 	printReport(counts, examples)
+
+	return nil
 }

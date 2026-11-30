@@ -11,14 +11,21 @@ func RunDefault(
 	r *output.Results,
 ) (w *workspace.Workspace, e error) {
 	w = workspaceFor(o)
-	defer func() { e = recoveredLoadFailure(recover()) }()
+	defer func() {
+		if v := recover(); v != nil {
+			e = recoveredLoadFailure(v)
+		}
+	}()
 	w.BeforeCommit(o.BeforeCommit)
 
 	if o.Loaded != nil && !o.Full {
 		w.Remember(loadKey(o.Root, o.Patterns), o.Loaded, o.FileSet)
 	}
 
-	runFix(o, w, r)
+	if f := runFix(o, w, r); f != nil {
+		return w, f
+	}
+
 	parameterThrough(o.Patterns, o.Root, w, r)
 	aliasThrough(
 		o.Patterns,

@@ -1,6 +1,7 @@
 package command_tester
 
 import (
+	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/terminal/terminal_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goprocess"
@@ -18,7 +19,11 @@ func (o *Tester) Run(
 	return terminal_tester.Run(
 		o.t,
 		func(m *terminal.Terminal) *cobra.Command {
-			return goprocess.New(func(string) face.Client { return c }, m)
+			return goprocess.New(
+				system.WorkDirectory(),
+				func(string) face.Client { return c },
+				m,
+			)
 		},
 		arguments...,
 	)

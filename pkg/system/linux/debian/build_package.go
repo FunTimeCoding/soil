@@ -6,13 +6,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/system/constant"
 )
 
-func BuildPackage(packageName string) {
+func BuildPackage(root string) {
 	console.Line(
 		system.Run(
 			constant.DpkgDeb,
 			constant.DebianBuildArgument,
 			constant.DebianRootOwnerGroup,
-			packageName,
+			root,
 		),
 	)
 }

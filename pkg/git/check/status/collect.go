@@ -15,10 +15,6 @@ func collect(
 	root string,
 	depth int,
 ) []*repository.Repository {
-	if root == "" {
-		root = system.WorkDirectory()
-	}
-
 	var result []*repository.Repository
 	errors.PanicOnError(
 		filepath.Walk(

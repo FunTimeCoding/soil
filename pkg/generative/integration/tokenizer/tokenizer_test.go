@@ -5,11 +5,12 @@ package tokenizer
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/tokenizer"
+	"github.com/funtimecoding/soil/pkg/system"
 	"testing"
 )
 
 func TestCount(t *testing.T) {
-	e, f := tokenizer.New()
+	e, f := tokenizer.New(system.Home())
 	assert.FatalOnError(t, f)
 	assert.Integer(t, 3, e.Count("Hello world!"))
 	assert.Integer(t, 2, e.Count("The fox"))
@@ -20,7 +21,7 @@ func TestCount(t *testing.T) {
 }
 
 func TestTokens(t *testing.T) {
-	e, f := tokenizer.New()
+	e, f := tokenizer.New(system.Home())
 	assert.FatalOnError(t, f)
 	tokens := e.Tokens("Hello world!")
 	assert.Count(t, 3, tokens)

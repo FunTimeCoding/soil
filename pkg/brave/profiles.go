@@ -1,15 +1,13 @@
 package brave
 
 import (
-	"github.com/funtimecoding/soil/pkg/brave/helper"
 	"github.com/funtimecoding/soil/pkg/brave/preference"
 	"github.com/funtimecoding/soil/pkg/brave/profile"
 	"os"
 )
 
-func Profiles() ([]*profile.Profile, error) {
-	p := helper.SettingsPath()
-	entries, e := os.ReadDir(p)
+func Profiles(settings string) ([]*profile.Profile, error) {
+	entries, e := os.ReadDir(settings)
 
 	if e != nil {
 		return nil, e
@@ -22,7 +20,7 @@ func Profiles() ([]*profile.Profile, error) {
 			continue
 		}
 
-		r, g := preference.Parse(f.Name())
+		r, g := preference.Parse(settings, f.Name())
 
 		if g != nil {
 			return nil, g
@@ -32,7 +30,7 @@ func Profiles() ([]*profile.Profile, error) {
 			continue
 		}
 
-		parsed, h := profile.Parse(p, f.Name(), r.Cookie.Accounts)
+		parsed, h := profile.Parse(settings, f.Name(), r.Cookie.Accounts)
 
 		if h != nil {
 			return nil, h

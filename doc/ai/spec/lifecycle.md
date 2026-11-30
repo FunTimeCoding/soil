@@ -161,10 +161,10 @@ Close happens in reverse: the server shuts down before the worker closes.
 
 ## What Stays Outside Lifecycle
 
-- **Sentry** - lives in `Main()`, not `Run()`. See `entrypoint.md`. The
-  `recover()` defer in `Main()` catches panics from `Run()`.
+- **Sentry** - lives in `main()`, not `Run()`. See `entrypoint.md`. The
+  `recover()` defer in `main()` catches panics from `Run()`.
 - **App-specific setup** - database connections and client construction
-  happen in the daemon, configuration parsing in `Main`. `Run` builds the
+  happen in the daemon, configuration parsing in `main`. `Run` builds the
   daemon before `lifecycle.New()`, registers the workers it hands over -
   guards first, then clocks - and defers its `Close` (`service-tool/daemon.md`).
 
@@ -191,7 +191,7 @@ func Run(o *option.Config, r face.Reporter) {
 When registration depends on a condition, keep the lifecycle in a variable
 and add to it; `RunUntilSignal` closes it either way.
 
-See `pillars.md` for the full wiring pattern including Main()
+See `pillars.md` for the full wiring pattern including `main()`
 reporter creation.
 
 ## Adapting Existing Types

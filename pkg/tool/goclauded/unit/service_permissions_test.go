@@ -145,10 +145,8 @@ func TestPermissionsRankBlockersOfLastWeek(t *testing.T) {
 }
 
 func TestPermissionsMergeEverySettingsFile(t *testing.T) {
-	home := t.TempDir()
-	permission_tester.New(t).Settings(home, "settings.json", "Bash(sort:*)")
-	t.Setenv(soil.HomeEnvironment, home)
 	x := service_tester.New(t)
+	permission_tester.New(t).Settings(x.Home, "settings.json", "Bash(sort:*)")
 	project := t.TempDir()
 	permission_tester.New(t).Settings(
 		project,

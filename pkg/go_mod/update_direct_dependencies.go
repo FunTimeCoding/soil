@@ -3,12 +3,13 @@ package go_mod
 import "strings"
 
 func UpdateDirectDependencies(
+	directory string,
 	exclusiveMatches []string,
 	continueOnError bool,
 ) {
 	hasExclusive := len(exclusiveMatches) > 0
 
-	for _, d := range Read().Require {
+	for _, d := range ReadDirectory(directory).Require {
 		if d.Indirect {
 			continue
 		}
@@ -29,6 +30,6 @@ func UpdateDirectDependencies(
 			}
 		}
 
-		Update(d.Mod.Path, hasExclusive, continueOnError)
+		Update(directory, d.Mod.Path, hasExclusive, continueOnError)
 	}
 }

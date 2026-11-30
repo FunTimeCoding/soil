@@ -1,7 +1,62 @@
 package main
 
-import "github.com/funtimecoding/soil/pkg/tool/gosecurityd"
+import (
+	"github.com/funtimecoding/soil/pkg/argument"
+	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
+	"github.com/funtimecoding/soil/pkg/instrument"
+	"github.com/funtimecoding/soil/pkg/provision/client"
+	"github.com/funtimecoding/soil/pkg/provision/face"
+	"github.com/funtimecoding/soil/pkg/system"
+	"github.com/funtimecoding/soil/pkg/system/environment"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd"
+	gosecuritydConstant "github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/option"
+	"github.com/funtimecoding/soil/pkg/web/locator"
+)
 
 func main() {
-	gosecurityd.Main()
+	s := instrument.New(gosecuritydConstant.Identity)
+	defer func() { s.Flush(recover()) }()
+	a := argument.NewInstance(gosecuritydConstant.Identity)
+	a.Web()
+	a.Database()
+	a.Duration(
+		gosecuritydConstant.StaleArgument,
+		gosecuritydConstant.StaleAfter,
+		gosecuritydConstant.StaleUsage,
+	)
+	a.Duration(
+		gosecuritydConstant.TrackerStaleArgument,
+		gosecuritydConstant.TrackerStaleAfter,
+		gosecuritydConstant.TrackerStaleUsage,
+	)
+	a.Parse()
+	o := option.New()
+	o.Read(a)
+	o.CacheDirectory = gosecuritydConstant.Identity.StorageDirectory(
+		system.Home(),
+		false,
+	)
+	o.PostgresLocator = a.GetString(argumentConstant.Postgres)
+	o.LitePath = a.GetString(argumentConstant.Lite)
+	o.StaleAfter = a.GetDuration(gosecuritydConstant.StaleArgument)
+	o.TrackerStaleAfter = a.GetDuration(
+		gosecuritydConstant.TrackerStaleArgument,
+	)
+
+	if environment.Exists(gosecuritydConstant.AnsibleHostEnvironment) {
+		l := locator.Environment(
+			gosecuritydConstant.AnsibleHostEnvironment,
+			gosecuritydConstant.AnsiblePortEnvironment,
+			gosecuritydConstant.AnsibleInsecureEnvironment,
+		)
+		token := environment.Required(
+			gosecuritydConstant.AnsibleTokenEnvironment,
+		)
+		o.Ansible = func() face.Client {
+			return client.New(l, token)
+		}
+	}
+
+	gosecurityd.Run(o, s)
 }

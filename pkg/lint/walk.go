@@ -18,8 +18,7 @@ func Walk(
 	root string,
 	o *option.Lint,
 ) (*repository.Repository, []string) {
-	absolute := system.AbsolutePath(root)
-	t := o.Trees.Tree(absolute)
+	t := o.Trees.Tree(root)
 	v := virtual_file_system.New()
 	var empty []string
 	var nested []string
@@ -50,7 +49,7 @@ func Walk(
 					join.Empty(relative, stringsConstant.Slash),
 				) &&
 					len(t.Children(relative)) == 0 &&
-					system.IsEmptyDirectory(filepath.Join(absolute, relative)) {
+					system.IsEmptyDirectory(filepath.Join(root, relative)) {
 					empty = append(empty, relative)
 				}
 

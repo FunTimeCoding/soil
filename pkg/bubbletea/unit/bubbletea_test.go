@@ -13,6 +13,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/bubbletea/table/item"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gomonitord/client/mock_client"
 	"testing"
 )
 
@@ -21,8 +22,16 @@ func TestStyle(t *testing.T) {
 }
 
 func TestConstructors(t *testing.T) {
-	assert.NotNil(t, fetch.Command())
-	owned := monitor.New(false, memory.New())
+	assert.NotNil(t, fetch.Command(nil))
+	owned := monitor.New(
+		false,
+		true,
+		mock_client.New(t),
+		nil,
+		"alfa",
+		"bravo",
+		memory.New(),
+	)
 	defer owned.Close()
 	assert.NotNil(t, owned)
 	assert.NotNil(t, tick.Command())

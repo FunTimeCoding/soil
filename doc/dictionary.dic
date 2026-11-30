@@ -79,7 +79,6 @@ gochromed
 goclaude
 goclauded
 goclean
-gocontainer
 godashboardd
 godockerhub
 godownload
@@ -90,18 +89,14 @@ gofix
 goflightd
 goforge
 gogated
-gogenie
 gogithubd
 gogitlabd
 gogitstatus
 gohabitica
 gohabiticad
 gohw
-goimage
 goitermd
 gojellyfind
-gojira
-gokevt
 gokubernetesd
 golint
 gomaintlog
@@ -116,8 +111,6 @@ gomonitord
 gonetbox
 gonetboxd
 gooutpostd
-gopackageapk
-gopackagedeb
 gopnsense
 gopnsensed
 gopostgres
@@ -146,7 +139,6 @@ gosublimed
 gotelemetry
 gotelemetryd
 goterraformd
-govolume
 gowait
 kevt
 maintlog

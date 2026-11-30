@@ -7,7 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/cluster"
 )
 
-func BuildClusters() map[string]*cluster.Cluster {
+func BuildClusters(configurationPath string) map[string]*cluster.Cluster {
 	result := make(map[string]*cluster.Cluster)
 
 	if c, e := client.TryInCluster(kubernetesConstant.InCluster); e == nil {
@@ -19,7 +19,7 @@ func BuildClusters() map[string]*cluster.Cluster {
 		)
 	}
 
-	contexts, e := client_configuration.Contexts()
+	contexts, e := client_configuration.Contexts(configurationPath)
 
 	if e != nil {
 		return result
@@ -30,7 +30,7 @@ func BuildClusters() map[string]*cluster.Cluster {
 			continue
 		}
 
-		c, f := client.NewContext(name)
+		c, f := client.NewContext(configurationPath, name)
 
 		if f != nil {
 			continue

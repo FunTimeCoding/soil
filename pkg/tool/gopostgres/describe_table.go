@@ -9,7 +9,7 @@ import (
 )
 
 func describeTable(
-	c *face.Client,
+	c face.Client,
 	t *terminal.Terminal,
 ) *cobra.Command {
 	var instance string
@@ -30,7 +30,7 @@ func describeTable(
 				p.Schema = &schema
 			}
 
-			r, e := (*c).DescribeTable(context.Background(), arguments[0], p)
+			r, e := c.DescribeTable(context.Background(), arguments[0], p)
 			t.EmitValue(r, e)
 		},
 	}

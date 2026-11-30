@@ -2,11 +2,11 @@ package vocabulary
 
 import "encoding/json"
 
-func Load() (*Vocabulary, error) {
-	content, e := readCached()
+func Load(home string) (*Vocabulary, error) {
+	content, e := readCached(home)
 
 	if e != nil {
-		content, e = download()
+		content, e = download(home)
 
 		if e != nil {
 			return nil, e

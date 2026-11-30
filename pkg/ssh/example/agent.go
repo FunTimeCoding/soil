@@ -6,10 +6,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/ssh"
 	"github.com/funtimecoding/soil/pkg/system"
+	"github.com/funtimecoding/soil/pkg/system/secure_shell"
 )
 
 func Agent(host string) {
-	s := ssh.New(system.User().Username, host, true)
+	s := ssh.New(system.User().Username, host, true).WithKnownHosts(
+		secure_shell.KnownHostsPath(system.Home()),
+	)
 
 	if e := s.Dial(); e != nil {
 		console.Format("Dial: %v\n", e)

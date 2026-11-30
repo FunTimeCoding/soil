@@ -9,7 +9,10 @@ import (
 	"runtime"
 )
 
-func installCommand() *cobra.Command {
+func installCommand(
+	directory string,
+	home string,
+) *cobra.Command {
 	o := option.New()
 	result := &cobra.Command{
 		Use:   join.Space(constant.InstallCommand, "name..."),
@@ -20,6 +23,8 @@ func installCommand() *cobra.Command {
 			arguments []string,
 		) error {
 			o.Names = arguments
+			o.Directory = directory
+			o.Home = home
 			o.Install = true
 			o.Targets = []string{
 				build.SystemArchitecture(runtime.GOOS, runtime.GOARCH),

@@ -62,7 +62,7 @@ func (s *Server) registerAuthorities() {
 			mcp.WithArray(
 				constant.DomainParameter,
 				mcp.Description(
-					"Permitted DNS subtrees for an intermediate. Each entry covers itself and every name to its left.",
+					"Permitted DNS subtrees, required for an intermediate. Each entry covers itself and every name to its left; reserved invalid names nothing.",
 				),
 			),
 			mcp.WithArray(

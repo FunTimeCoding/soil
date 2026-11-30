@@ -7,11 +7,10 @@ systems.
 
 ```
 cmd/go<tool>/
-└── main.go                         # delegates to Main()
+└── main.go                         # main(): register arguments, parse, build option, call Check
 
 pkg/tool/go<tool>/
-├── main.go                         # Main(): register arguments, parse, build option, call Check
-└── ...
+└── ...                             # New(): the verbs, when the tool has several
 
 pkg/<domain>/check/<entity>/
 ├── check.go                        # Check(o): orchestrates collect → filter → format → print
@@ -33,9 +32,9 @@ pkg/argument/
 
 ## Entry Point
 
-See `entrypoint.md` for `main`, `Main()`, and sentry setup.
+See `entrypoint.md` for `main` and sentry setup.
 
-After the standard entrypoint setup, `Main()` registers check-specific flags
+After the standard entrypoint setup, `main()` registers check-specific flags
 (copyable, notation, all) on the argument instance, builds the option struct,
 and calls `Check()`.
 
@@ -192,7 +191,7 @@ instance. Flag name constants live in `pkg/argument/constant/`.
 | `constant.Verbose`   | `--verbose`  | Verbose output                                     |
 
 Domain-specific flags (e.g., `--critical`, `--set`) are registered
-on the same instance in Main().
+on the same instance in `main()`.
 
 ## Multi-Entity Domains
 
@@ -250,9 +249,10 @@ differences:
   `Outdated`), not the domain
 
 Examples: `gobserve` (Alertmanager alerts and silences, Loki logs),
-`gomodule` (stale dependencies and licenses). Where the same entity recurs
-across systems, a verb per system holds the entity verbs: `goforge github job`,
-`goforge gitlab job`.
+`gomodule` (stale dependencies and licenses). The system's name joins the path
+when the bare entity noun does not say which system it means: `goforge github
+job` beside `goforge gitlab job`, `gobserve sentry issue` beside the flat
+`gobserve alert`. A tool may mix both depths.
 
 ## No Relevant Output
 

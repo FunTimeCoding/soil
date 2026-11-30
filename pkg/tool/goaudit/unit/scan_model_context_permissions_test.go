@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/inventory/unit/instance_tester"
 	"github.com/funtimecoding/soil/pkg/notation"
 	"github.com/funtimecoding/soil/pkg/strings/join"
+	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/audit_configuration"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/unit/scan_tester"
@@ -147,7 +148,10 @@ func TestModelContextPermissionsCoverEveryInstanceToolRegistration(
 ) {
 	s := server.NewMCPServer("test", "0")
 	instance_tool.New(
-		instance_tester.Inventory("alfa", "bravo"),
+		instance_tester.Inventory(
+			constant.FixtureAlfaInstance,
+			constant.FixtureBravoInstance,
+		),
 		selection.New(),
 		memory.New(),
 	).Register(s)

@@ -411,7 +411,7 @@ model_context.New(s, r, t, version).Mount(g)
 ```
 
 The `model_context` package is imported without alias. The
-recorder comes from the instrument in `Main()` (`i.Recorder()`,
+recorder comes from the instrument in `main()` (`i.Recorder()`,
 see `entrypoint.md`) - same recorder for both MCP baseline and
 REST baseline.
 

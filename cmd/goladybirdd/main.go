@@ -1,7 +1,48 @@
 package main
 
-import "github.com/funtimecoding/soil/pkg/tool/goladybirdd"
+import (
+	"github.com/funtimecoding/soil/pkg/argument"
+	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
+	"github.com/funtimecoding/soil/pkg/instrument"
+	"github.com/funtimecoding/soil/pkg/system"
+	"github.com/funtimecoding/soil/pkg/system/environment"
+	"github.com/funtimecoding/soil/pkg/tool/gocredentiald/client"
+	gocredentialdConstant "github.com/funtimecoding/soil/pkg/tool/gocredentiald/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gocredentiald/face"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd"
+	goladybirddConstant "github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/option"
+	"path/filepath"
+)
 
 func main() {
-	goladybirdd.Main()
+	s := instrument.New(goladybirddConstant.Identity)
+	defer func() { s.Flush(recover()) }()
+	a := argument.NewInstance(goladybirddConstant.Identity)
+	a.Web()
+	a.Database()
+	a.Boolean(
+		goladybirddConstant.VisibleArgument,
+		false,
+		"Show the browser window instead of running headless",
+	)
+	a.Parse()
+	o := option.New()
+	o.Read(a)
+	o.Headless = !a.GetBoolean(goladybirddConstant.VisibleArgument)
+	o.PostgresLocator = a.GetString(argumentConstant.Postgres)
+	o.LitePath = a.GetString(argumentConstant.Lite)
+	o.ProfilePath = filepath.Join(
+		goladybirddConstant.Identity.StorageDirectory(system.Home(), false),
+		goladybirddConstant.ProfileDirectory,
+	)
+	o.DownloadDirectory = environment.Required(
+		goladybirddConstant.DownloadDirectoryEnvironment,
+	)
+
+	if environment.Exists(gocredentialdConstant.TokenEnvironment) {
+		o.Credential = func() face.Client { return client.NewEnvironment() }
+	}
+
+	goladybirdd.Run(o, s)
 }

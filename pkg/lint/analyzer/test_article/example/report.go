@@ -7,10 +7,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/test_article"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
+	"github.com/funtimecoding/soil/pkg/system"
 )
 
 func Report() {
-	root, _ := lint.Root("")
+	root, _, f := lint.Root("", system.WorkDirectory())
+	errors.PanicOnError(f)
 	all, _, e := resolve.LoadPackages(root, goModConstant.AllPackages)
 	errors.PanicOnError(e)
 	results := output.NewResultsWithDirectory(root)

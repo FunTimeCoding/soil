@@ -24,6 +24,8 @@ type Service struct {
 	harbor            string
 	sources           func() []string
 	exportPath        string
+	coverageRoot      string
+	home              string
 	clock             func() time.Time
 	logger            *logger.Logger
 	reporter          soilFace.Reporter

@@ -17,5 +17,6 @@ type Service struct {
 	tokenizer     *tokenizer.Encoder
 	hiddenTag     string
 	referenceRoot string
+	home          string
 	clock         func() time.Time
 }

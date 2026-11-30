@@ -1,6 +1,7 @@
 package packager
 
 type Packager struct {
+	Directory        string
 	ExecutablePath   string
 	ExecutableName   string
 	PackageVersion   string

@@ -6,10 +6,10 @@ import (
 	"strings"
 )
 
-func DebianPackages() []string {
+func DebianPackages(directory string) []string {
 	var result []string
 
-	for _, d := range system.Files(system.WorkDirectory()) {
+	for _, d := range system.Files(directory) {
 		if !strings.HasSuffix(d, systemConstant.DebianPackageExtension) {
 			continue
 		}

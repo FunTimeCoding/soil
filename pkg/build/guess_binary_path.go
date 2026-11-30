@@ -3,21 +3,21 @@ package build
 import (
 	"github.com/funtimecoding/soil/pkg/system"
 	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
-	"github.com/funtimecoding/soil/pkg/system/join"
+	"path/filepath"
 )
 
 func GuessBinaryPath(
+	directory string,
 	name string,
 	systemArchitecture string,
 ) string {
-	if s := join.Relative(
+	if s := filepath.Join(
+		directory,
 		systemConstant.Temporary,
 		name,
 		systemArchitecture,
 		name,
-	); system.FileExists(
-		s,
-	) {
+	); system.FileExists(s) {
 		return s
 	}
 

@@ -4,6 +4,7 @@ import (
 	"errors"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/notation"
+	"github.com/funtimecoding/soil/pkg/tool/goatlassian/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassian/unit/command_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/client/mock_client"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/generated/client"
@@ -47,7 +48,13 @@ func TestFailedWriteExitsWithItsMessage(t *testing.T) {
 func TestSearchIssuesEmitsIssues(t *testing.T) {
 	c := mock_client.New(t)
 	c.Found = []*client.JiraIssue{{Key: "ALFA-1"}}
-	output, _, code := command_tester.Run(t, c, "search-issues", "bravo")
+	output, _, code := command_tester.Run(
+		t,
+		c,
+		constant.JiraUsage,
+		"search-issues",
+		"bravo",
+	)
 	assert.Integer(t, 0, code)
 	var found []client.JiraIssue
 	notation.MustDecode(output, &found, false)

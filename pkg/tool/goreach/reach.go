@@ -8,12 +8,13 @@ import (
 
 func Reach(
 	trees *warm_forest.Forest,
+	i *inventory.Inventory,
 	root string,
 	transcript string,
 ) (*reach.Reach, *reach.Edits, []string, error) {
 	modules := map[string]string{}
 
-	for _, m := range inventory.LoadOptional(inventory.DefaultPath()).Modules {
+	for _, m := range i.Modules {
 		modules[m.Name] = m.Directory
 	}
 

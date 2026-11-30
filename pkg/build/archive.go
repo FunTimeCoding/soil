@@ -7,19 +7,20 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/system"
 	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
-	"github.com/funtimecoding/soil/pkg/system/join"
+	"path/filepath"
 )
 
 func Archive(
+	directory string,
 	name string,
 	systemArchitecture string,
 ) {
-	sourceFile := GuessBinaryPath(name, systemArchitecture)
+	sourceFile := GuessBinaryPath(directory, name, systemArchitecture)
 	console.Format("Source file: %s\n", sourceFile)
 	archiveName := fmt.Sprintf("%s-%s.zip", name, systemArchitecture)
 	console.Format("Archive name: %s\n", archiveName)
 	archive := system.Create(
-		join.Relative(systemConstant.Temporary, archiveName),
+		filepath.Join(directory, systemConstant.Temporary, archiveName),
 	)
 	defer errors.PanicClose(archive)
 	w := zip.NewWriter(archive)

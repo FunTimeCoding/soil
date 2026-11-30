@@ -128,3 +128,15 @@ func TestDroppedColumnAndTableAreGone(t *testing.T) {
 	schema.DropTable(d, constant.FixtureOldTable)
 	assert.False(t, d.Migrator().HasTable(constant.FixtureOldTable))
 }
+
+func TestSequenceRenamePassesOverStoreWithoutSequences(t *testing.T) {
+	d := lite.NewMemory()
+	errors.PanicOnError(d.Exec(constant.FixtureCreateNotes).Error)
+	schema.RenameSequences(
+		d,
+		map[string]string{
+			constant.FixtureOldSequence: constant.FixtureNewSequence,
+		},
+	)
+	assert.True(t, d.Migrator().HasTable(constant.FixtureOldTable))
+}

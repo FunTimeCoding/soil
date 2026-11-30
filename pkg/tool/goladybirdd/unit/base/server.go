@@ -9,7 +9,9 @@ import (
 
 type Server struct {
 	*service_tester.Tester
-	daemon *daemon.Daemon
-	served *model_context_server.Server
-	t      *testing.T
+	credential bool
+	profile    string
+	daemon     *daemon.Daemon
+	served     *model_context_server.Server
+	t          *testing.T
 }

@@ -8,7 +8,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func buildCommand() *cobra.Command {
+func buildCommand(directory string) *cobra.Command {
 	o := option.New()
 	targets := map[string]*bool{}
 	result := &cobra.Command{
@@ -19,6 +19,7 @@ func buildCommand() *cobra.Command {
 			arguments []string,
 		) error {
 			o.Names = arguments
+			o.Directory = directory
 			o.Targets = selectedTargets(targets)
 
 			if e := Validate(o); e != nil {

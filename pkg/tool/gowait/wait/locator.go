@@ -2,9 +2,9 @@ package wait
 
 import (
 	"context"
+	"fmt"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/gowait/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gowait/wait/option"
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
@@ -14,9 +14,9 @@ import (
 	"time"
 )
 
-func Locator(o *option.Wait) {
+func Locator(o *option.Wait) error {
 	if o.Contains == "" {
-		system.Exitf(1, "flag empty: contains\n")
+		return fmt.Errorf("flag empty: contains")
 	}
 
 	x, cancel := context.WithTimeout(context.Background(), o.Timeout)
@@ -64,7 +64,7 @@ func Locator(o *option.Wait) {
 				if strings.Contains(content, o.Contains) {
 					console.Line("Found")
 
-					return
+					return nil
 				}
 			} else if o.Verbose {
 				console.Format("Status: %d\n", result.StatusCode)

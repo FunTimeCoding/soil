@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/source/index"
 	"github.com/funtimecoding/soil/pkg/source/inventory"
+	"github.com/funtimecoding/soil/pkg/system"
 	gomemorydConstant "github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/face"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
@@ -31,7 +32,7 @@ func fromParts(
 	l := logger.New(t.Context())
 	g := peer.New(gomemorydConstant.Identity.Name(), m.Address(), m, l, r)
 	t.Cleanup(g.Close)
-	w := workspace.New(index.DefaultDirectory())
+	w := workspace.New(index.DefaultDirectory(system.Home()))
 	c := commit.New(i, w, m, g, r)
 	u := module.New(i, c)
 

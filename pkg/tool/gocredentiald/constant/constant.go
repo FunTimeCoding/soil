@@ -13,6 +13,13 @@ var Identity = identity.New(
 const (
 	RevealedFieldEnvironment = "CREDENTIAL_REVEALED_FIELD"
 
+	HostEnvironment     = "GOCREDENTIAL_HOST"
+	PortEnvironment     = "GOCREDENTIAL_PORT"
+	InsecureEnvironment = "GOCREDENTIAL_INSECURE"
+	TokenEnvironment    = "GOCREDENTIAL_TOKEN"
+
+	HostForbidden = "/:@?# "
+
 	ListEntries    = "list_entries"
 	GetEntry       = "get_entry"
 	RevealPassword = "reveal_password"

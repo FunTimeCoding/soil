@@ -2,7 +2,6 @@ package missing
 
 import (
 	"github.com/funtimecoding/soil/pkg/console"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/text/constant"
 	"github.com/funtimecoding/soil/pkg/text/dictionary"
@@ -10,11 +9,14 @@ import (
 	"path/filepath"
 )
 
-func Run() {
+func Run(
+	path string,
+	root string,
+) {
 	usage := make(map[string]*dictionary.WordUsage)
 	total := 0
 
-	for _, c := range dictionary.Read(dictionary.ResolvePath()) {
+	for _, c := range dictionary.Read(path) {
 		for _, w := range c.Words {
 			usage[w] = dictionary.NewWordUsage(w, c.Name, false)
 			total++
@@ -25,9 +27,9 @@ func Run() {
 	scanned := 0
 	errors.PanicOnError(
 		filepath.WalkDir(
-			soil.CurrentDirectory,
+			root,
 			func(
-				path string,
+				file string,
 				d fs.DirEntry,
 				e error,
 			) error {
@@ -47,7 +49,7 @@ func Run() {
 					return nil
 				}
 
-				dictionary.ScanFile(path, usage)
+				dictionary.ScanFile(file, usage)
 				scanned++
 
 				return nil

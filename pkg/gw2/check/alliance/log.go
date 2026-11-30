@@ -6,10 +6,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/gw2"
 	"github.com/funtimecoding/soil/pkg/gw2/check/alliance/exceptions"
+	"github.com/funtimecoding/soil/pkg/gw2/check/alliance/option"
 	"github.com/funtimecoding/soil/pkg/gw2/constant"
 	"github.com/funtimecoding/soil/pkg/system"
-	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
-	"github.com/funtimecoding/soil/pkg/system/environment"
 	"github.com/funtimecoding/soil/pkg/system/join"
 	soilTime "github.com/funtimecoding/soil/pkg/time"
 	timeConstant "github.com/funtimecoding/soil/pkg/time/constant"
@@ -17,19 +16,14 @@ import (
 )
 
 func Log(
-	path string,
-	tag string,
+	c *gw2.Client,
+	o *option.Log,
 ) {
-	if tag == "" {
-		tag = environment.Required(constant.AllianceEnvironment)
-	}
-
-	atRiskCutOff := environment.Required(constant.AtRiskCutOffEnvironment)
-	currentTeam := environment.Required(constant.TeamEnvironment)
-	start := soilTime.Parse(
-		timeConstant.DateYear,
-		environment.Required(constant.LinkStartDateEnvironment),
-	)
+	path := o.Path
+	tag := o.Tag
+	atRiskCutOff := o.AtRiskCutOff
+	currentTeam := o.Team
+	start := soilTime.Parse(timeConstant.DateYear, o.LinkStartDate)
 	matchUpStart := time.Date(
 		start.Year(),
 		start.Month(),
@@ -47,8 +41,8 @@ func Log(
 	console.Format("Alliance tag: %s\n", tag)
 	console.Format("Team: %s\n", currentTeam)
 	console.Format("At-risk cut-off member: %s\n", atRiskCutOff)
-	gw2.ImportAleevaFiles()
-	members := gw2.GuildMembers(gw2.NewEnvironment(), tag)
+	gw2.ImportAleevaFiles(o.Home, o.Temporary)
+	members := gw2.GuildMembers(c, tag)
 	console.Format("Members count: %d\n", len(members))
 	var atRisk []string
 
@@ -61,15 +55,15 @@ func Log(
 	}
 
 	aleevaFile := gw2.LatestAleevaFile(
-		system.FilesMatching(systemConstant.Temporary, constant.AleevaPrefix),
+		system.FilesMatching(o.Temporary, constant.AleevaPrefix),
 	)
 	console.Format(
 		"Latest Aleeva file: %s\n",
-		join.Absolute(systemConstant.Temporary, aleevaFile),
+		join.Absolute(o.Temporary, aleevaFile),
 	)
 	var exceptionNames []string
 
-	for _, e := range exceptions.Parse(systemConstant.Temporary) {
+	for _, e := range exceptions.Parse(o.Temporary) {
 		exceptionNames = append(exceptionNames, e.Name)
 	}
 
@@ -83,6 +77,7 @@ func Log(
 	)
 	s := &allianceLog{
 		path:           path,
+		temporary:      o.Temporary,
 		currentTeam:    currentTeam,
 		matchUpStart:   matchUpStart,
 		members:        members,

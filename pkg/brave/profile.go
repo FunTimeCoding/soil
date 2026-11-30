@@ -5,8 +5,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 )
 
-func Profile(name string) (*profile.Profile, error) {
-	all, e := Profiles()
+func Profile(
+	settings string,
+	name string,
+) (*profile.Profile, error) {
+	all, e := Profiles(settings)
 
 	if e != nil {
 		return nil, e

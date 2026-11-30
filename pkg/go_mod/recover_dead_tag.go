@@ -7,6 +7,7 @@ import (
 )
 
 func recoverDeadTag(
+	directory string,
 	name string,
 	stderr string,
 	skipProxy bool,
@@ -18,10 +19,11 @@ func recoverDeadTag(
 	}
 
 	console.Format("Dead tag: %s@%s - recovering\n", mod, version)
-	dropRequire(mod)
-	cleanSum(mod, version)
+	dropRequire(directory, mod)
+	cleanSum(directory, mod, version)
 	r := run.New()
 	r.Panic = false
+	r.Directory = directory
 
 	if skipProxy {
 		r.Environment(soil.Proxy, soil.Direct)

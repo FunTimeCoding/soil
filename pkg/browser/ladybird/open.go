@@ -10,6 +10,7 @@ import (
 func (c *Client) Open() {
 	if c.address == "" {
 		c.launch()
+		defer c.stopOnPanic()
 	}
 
 	c.waitDriver()

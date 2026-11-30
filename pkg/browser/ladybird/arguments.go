@@ -15,8 +15,12 @@ func (c *Client) arguments(port int) []string {
 		strconv.Itoa(port),
 	}
 
-	if c.option.Profile != "" {
-		result = append(result, constant.LadybirdProfileFlag, c.option.Profile)
+	if c.option.ProfilePath != "" {
+		result = append(
+			result,
+			constant.LadybirdProfilePathFlag,
+			c.option.ProfilePath,
+		)
 	}
 
 	if c.option.Headless {

@@ -17,9 +17,10 @@ import (
 func TestFix(t *testing.T) {
 	directory := module_tester.New(t).Fix()
 	r := output.NewResultsWithDirectory(directory)
-	all, fileSet := gofix.Load(directory, []string{"./..."})
-	reported, e := resolve.ListPackages(directory, "./...")
+	all, fileSet, e := gofix.Load(directory, []string{"./..."})
 	assert.FatalOnError(t, e)
+	reported, f := resolve.ListPackages(directory, "./...")
+	assert.FatalOnError(t, f)
 	violations := gofix.FindViolations(all, reported, face.New(all))
 	edits := gofix.BuildAllEdits(fileSet, all, violations, r)
 	gofix.ApplyEdits(fileSet, edits, directory, false, r)

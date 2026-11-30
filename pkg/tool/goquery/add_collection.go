@@ -2,6 +2,7 @@ package goquery
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/generated/client"
@@ -9,6 +10,7 @@ import (
 )
 
 func addCollection(
+	work string,
 	c face.Client,
 	t *terminal.Terminal,
 ) *cobra.Command {
@@ -23,7 +25,7 @@ func addCollection(
 		) {
 			body := client.PostCollectionJSONRequestBody{
 				Name: arguments[0],
-				Path: arguments[1],
+				Path: system.ResolvePath(work, arguments[1]),
 			}
 
 			if pattern != "" {

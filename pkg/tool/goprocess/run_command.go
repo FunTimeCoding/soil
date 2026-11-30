@@ -2,6 +2,7 @@ package goprocess
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/face"
 	"github.com/spf13/cobra"
@@ -9,6 +10,7 @@ import (
 )
 
 func runCommand(
+	work string,
 	open func(procfile string) face.Client,
 	t *terminal.Terminal,
 ) *cobra.Command {
@@ -40,7 +42,7 @@ Commands:
 		) {
 			procfilePath, e := m.Flags().GetString("file")
 			errors.PanicOnError(e)
-			c := open(procfilePath)
+			c := open(system.ResolvePath(work, procfilePath))
 			defer c.Close()
 			Dispatch(c, t, arguments[0], arguments[1:])
 		},

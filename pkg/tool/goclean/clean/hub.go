@@ -1,26 +1,34 @@
 package clean
 
 import (
+	"fmt"
 	"github.com/funtimecoding/soil/pkg/git"
 	"github.com/funtimecoding/soil/pkg/git/remote"
-	"github.com/funtimecoding/soil/pkg/github"
-	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/goclean/clean/hub"
+	"github.com/funtimecoding/soil/pkg/tool/goclean/clean/option"
 )
 
-func Hub(r *remote.Remote) {
+func Hub(
+	o *option.Clean,
+	r *remote.Remote,
+) error {
 	l := git.ParseLocator(r.Locator)
 
 	if l == nil {
-		system.Exitf(1, "could not parse remote locator: %s\n", r.Locator)
-
-		return
+		return fmt.Errorf("could not parse remote locator: %s", r.Locator)
 	}
 
 	namespace, repository := git.ParseProject(l.Path)
-	c := github.NewEnvironment()
+	c := o.GitHub()
 	defer c.Close()
-	hub.Tag(c, namespace, repository)
+
+	if e := hub.Tag(c, namespace, repository); e != nil {
+		return e
+	}
+
+	git.Fetch(o.Directory)
 	hub.Run(c, namespace, repository)
 	hub.Image(c, namespace, repository)
+
+	return nil
 }

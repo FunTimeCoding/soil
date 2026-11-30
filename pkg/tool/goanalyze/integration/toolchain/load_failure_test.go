@@ -4,15 +4,22 @@ import (
 	"bytes"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/testutil"
+	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/tool/goanalyze"
 	"github.com/funtimecoding/soil/pkg/tool/goanalyze/unit/scope_tester"
+	"os"
 	"path/filepath"
 	"testing"
 )
 
 func TestBrokenAnalyzedPackageAnswersThatItDoesNotLoad(t *testing.T) {
 	if o := scope_tester.ChildOptions("./caller/..."); o != nil {
-		goanalyze.Run(o)
+		found, e := goanalyze.Run(o)
+		resolve.ExitOnLoadFailure(e)
+
+		if found {
+			os.Exit(1)
+		}
 
 		return
 	}
@@ -53,7 +60,7 @@ func TestBrokenReachedPackageIsSkippedWithNotice(t *testing.T) {
 	var notice bytes.Buffer
 	o := s.Options(application, true, "./caller/...")
 	o.Notice = &notice
-	testutil.AssertBlockedContains(t, goanalyze.Analyze(o), "s is never closed")
+	testutil.AssertBlockedContains(t, s.Analyze(o), "s is never closed")
 	assert.String(
 		t,
 		"facts skipped: helper.example/helper does not load\n",

@@ -3,16 +3,17 @@ package job
 import (
 	"github.com/funtimecoding/soil/pkg/console"
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
-	"github.com/funtimecoding/soil/pkg/github"
 	"github.com/funtimecoding/soil/pkg/github/check/job/option"
 	"github.com/funtimecoding/soil/pkg/github/constant"
+	"github.com/funtimecoding/soil/pkg/github/face"
 	"github.com/funtimecoding/soil/pkg/monitor"
 	monitorConstant "github.com/funtimecoding/soil/pkg/monitor/constant"
 )
 
-func Check(o *option.Job) {
-	c := github.NewEnvironment()
-	defer c.Close()
+func Check(
+	o *option.Job,
+	c face.GitHubClient,
+) {
 	elements := collect(c, o)
 
 	if o.Notation {

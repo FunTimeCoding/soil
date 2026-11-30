@@ -1,25 +1,17 @@
 package job
 
 import (
-	"github.com/funtimecoding/soil/pkg/argument"
-	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
-	"github.com/funtimecoding/soil/pkg/kubernetes/client"
 	"github.com/funtimecoding/soil/pkg/kubernetes/constant"
+	"github.com/funtimecoding/soil/pkg/kubernetes/face"
 )
 
-func Run() {
-	a := argument.NewSimple("kubernetes-job")
-	a.Boolean(constant.TrivyArgument, false, "Run Trivy job")
-	a.Boolean(constant.LabArgument, false, "Renovate GitLab")
-	a.Boolean(constant.HubArgument, false, "Renovate GitHub")
-	a.Boolean(argumentConstant.Wait, false, "Wait for job to complete")
-	a.ParseSimple()
-	trivy := a.GetBoolean(constant.TrivyArgument)
-	lab := a.GetBoolean(constant.LabArgument)
-	hub := a.GetBoolean(constant.HubArgument)
-	wait := a.GetBoolean(argumentConstant.Wait)
-	k := client.NewEnvironment()
-
+func Run(
+	k face.KubernetesClient,
+	trivy bool,
+	lab bool,
+	hub bool,
+	wait bool,
+) {
 	if !trivy && !lab && !hub {
 		trivy = true
 		lab = true

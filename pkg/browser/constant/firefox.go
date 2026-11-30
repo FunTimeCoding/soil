@@ -12,6 +12,7 @@ const (
 	FirefoxExpressionRequired = "expression is required"
 	FirefoxLocatorRequired    = "url is required"
 	FirefoxTabsRequired       = "tab_ids is required"
+	FirefoxTabKind            = "tab"
 	FirefoxMatchedNothing     = "selector matched nothing: "
 	FirefoxNotFoundInTime     = "selector not found within timeout: "
 	FirefoxPageNotLoaded      = "page not loaded: "

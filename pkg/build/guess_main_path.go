@@ -5,16 +5,16 @@ import (
 	"github.com/funtimecoding/soil/pkg/system"
 	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/system/join"
+	"path/filepath"
 )
 
-func GuessMainPath(name string) string {
-	if s := join.Relative(
-		systemConstant.CommandPath,
-		name,
-		soil.MainFile,
-	); system.FileExists(
-		s,
-	) {
+func GuessMainPath(
+	directory string,
+	name string,
+) string {
+	s := join.Relative(systemConstant.CommandPath, name, soil.MainFile)
+
+	if system.FileExists(filepath.Join(directory, s)) {
 		return s
 	}
 

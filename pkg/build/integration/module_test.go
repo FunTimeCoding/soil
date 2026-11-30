@@ -14,32 +14,34 @@ import (
 )
 
 func TestModuleBuildsEverySelectedArchitecture(t *testing.T) {
-	t.Chdir(t.TempDir())
+	d := t.TempDir()
 	o := option.New()
 	o.Name = "gosed"
 	o.Module = "github.com/funtimecoding/soil"
 	o.Version = "v0.11.190"
 	o.Targets = []string{"linux-amd64", "darwin-arm64"}
+	o.WorkDirectory = d
 	assert.FatalOnError(t, build.Module(o))
 	assert.True(
 		t,
 		system.FileExists(
-			filepath.Join("tmp", "gosed", "linux-amd64", "gosed"),
+			filepath.Join(d, "tmp", "gosed", "linux-amd64", "gosed"),
 		),
 	)
 	assert.True(
 		t,
 		system.FileExists(
-			filepath.Join("tmp", "gosed", "darwin-arm64", "gosed"),
+			filepath.Join(d, "tmp", "gosed", "darwin-arm64", "gosed"),
 		),
 	)
 	assert.False(
 		t,
 		system.FileExists(
-			filepath.Join("tmp", "gosed", "darwin-amd64", "gosed"),
+			filepath.Join(d, "tmp", "gosed", "darwin-amd64", "gosed"),
 		),
 	)
 	native := filepath.Join(
+		d,
 		"tmp",
 		"gosed",
 		build.SystemArchitecture(runtime.GOOS, runtime.GOARCH),
@@ -56,21 +58,21 @@ func TestModuleBuildsEverySelectedArchitecture(t *testing.T) {
 }
 
 func TestModuleRefusesUnknownVersion(t *testing.T) {
-	t.Chdir(t.TempDir())
 	o := option.New()
 	o.Name = "gosed"
 	o.Module = "github.com/funtimecoding/soil"
 	o.Version = "v0.0.0-not-a-version"
 	o.Targets = []string{"linux-amd64"}
+	o.WorkDirectory = t.TempDir()
 	assert.NotNil(t, build.Module(o))
 }
 
 func TestModuleRefusesMissingCommand(t *testing.T) {
-	t.Chdir(t.TempDir())
 	o := option.New()
 	o.Name = "gonotatool"
 	o.Module = "github.com/funtimecoding/soil"
 	o.Version = "v0.11.190"
 	o.Targets = []string{"linux-amd64"}
+	o.WorkDirectory = t.TempDir()
 	assert.NotNil(t, build.Module(o))
 }

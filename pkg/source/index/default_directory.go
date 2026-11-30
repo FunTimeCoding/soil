@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 )
 
-func DefaultDirectory() string {
+func DefaultDirectory(home string) string {
 	return filepath.Join(
-		system.StorageDirectory(constant.StorageName, true),
+		system.StorageDirectory(home, constant.StorageName, true),
 		constant.IndexDirectory,
 	)
 }

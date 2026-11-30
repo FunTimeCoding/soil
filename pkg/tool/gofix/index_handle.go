@@ -11,5 +11,5 @@ func indexHandle(o *option.Fix) *index.Workspace {
 		return o.Handle
 	}
 
-	return index.New(o.IndexDirectory(), o.Root, face.Kind())
+	return index.New(o.Index, o.Root, face.Kind())
 }

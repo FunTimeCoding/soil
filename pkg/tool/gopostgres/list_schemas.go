@@ -9,7 +9,7 @@ import (
 )
 
 func listSchemas(
-	c *face.Client,
+	c face.Client,
 	t *terminal.Terminal,
 ) *cobra.Command {
 	var instance string
@@ -20,7 +20,7 @@ func listSchemas(
 			_ *cobra.Command,
 			_ []string,
 		) {
-			r, e := (*c).ListSchemas(
+			r, e := c.ListSchemas(
 				context.Background(),
 				&client.ListSchemasParams{Instance: instancePointer(instance)},
 			)

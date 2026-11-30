@@ -8,10 +8,11 @@ import (
 
 func compareSnapshot(
 	t *terminal.Terminal,
+	home string,
 	path string,
 	body string,
 ) int {
-	stored := snapshotPath(path, false)
+	stored := snapshotPath(home, path, false)
 
 	if !system.FileExists(stored) {
 		t.Exitf(

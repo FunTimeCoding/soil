@@ -5,6 +5,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gooutpostd/service"
 )
 
-func New() *Daemon {
-	return &Daemon{service: service.New(system.New())}
+func New(home string) *Daemon {
+	return &Daemon{service: service.New(system.New(home))}
 }

@@ -1,6 +1,7 @@
 package git
 
 import (
+	"fmt"
 	"github.com/go-git/go-git/v5"
 	"path/filepath"
 )
@@ -15,13 +16,11 @@ func worktreeScope(
 		return "", e
 	}
 
-	absolute, f := filepath.Abs(path)
-
-	if f != nil {
-		return "", f
+	if !filepath.IsAbs(path) {
+		return "", fmt.Errorf("worktree path is not absolute: %s", path)
 	}
 
-	directory, g := filepath.EvalSymlinks(absolute)
+	directory, g := filepath.EvalSymlinks(path)
 
 	if g != nil {
 		return "", g

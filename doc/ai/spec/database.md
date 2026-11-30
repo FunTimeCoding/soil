@@ -39,7 +39,7 @@ One sqlite driver per access style, both pure Go:
 
 ## Openers
 
-Six constructors, each returning what its consumer actually uses:
+Seven constructors, each returning what its consumer actually uses:
 
 - `lite.New(l, path) *gorm.DB` - sqlite; logs the backend; WAL and
   foreign_keys arrive as DSN `_pragma` parameters, so every pooled
@@ -50,6 +50,10 @@ Six constructors, each returning what its consumer actually uses:
   a named shared-cache database, because raw query-while-iterating
   patterns deadlock on a pinned single connection and a plain
   `:memory:` is one database per pooled connection
+- `connection.NewForeign(path) *sql.DB` - another program's sqlite file,
+  left as found: no backend log, no directory created, no pragma but a busy
+  timeout, and none of the rewriting `connection.New` does on a first open;
+  `mode=rw`, so a missing file is refused rather than created
 - `lite.NewMemory() *gorm.DB` - in-memory sqlite for tests;
   `foreign_keys = ON`, pool pinned to one connection (a pooled second
   connection would open its own empty database), no WAL
@@ -123,7 +127,7 @@ postgres` or `database: sqlite`) - the witness line is emitted where
 the connection is born, never maintained by hand at call sites. The
 log is the witness when a deployment forgets its locator.
 
-Wiring in `Main()` - `a.Database()` registers `--lite` (chain:
+Wiring in `main()` - `a.Database()` registers `--lite` (chain:
 `LITE_PATH` env > `Identity.LitePath()`) and `--postgres` (chain:
 `POSTGRES_LOCATOR` env > empty):
 
@@ -213,10 +217,13 @@ when the column itself has to change, rename it in the same change as the
 tag.
 
 Schema changes go through `go:pkg/relational/schema`: `RenameColumns`,
-`RenameTable`, `RenameIndexes`, `DropColumns` and `DropTable`. A table rename
-leaves gorm's `idx_<table>_<column>` indexes under the old table's name, and
-AutoMigrate then builds the new names beside them, so the indexes are renamed
-in the same step. Each acts only while there
+`RenameTable`, `RenameIndexes`, `RenameSequences`, `DropColumns` and
+`DropTable`. A table rename leaves gorm's `idx_<table>_<column>` indexes under
+the old table's name, and AutoMigrate then builds the new names beside them, so
+the indexes are renamed in the same step. On Postgres it also leaves the
+`<table>_pkey` index and the `<table>_<column>_seq` sequence behind an
+auto-increment key; `RenameIndexes` takes the first and `RenameSequences`, which
+passes over any other dialect, the second. Each acts only while there
 is something to act on, so it runs on every start and passes over a store
 that is already migrated, and each fails loudly - a rename onto a name that
 already exists panics rather than leaving the data behind. A rename runs

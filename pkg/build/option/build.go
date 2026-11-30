@@ -8,6 +8,8 @@ type Build struct {
 	Module          string
 	Version         string
 	Directory       string
+	WorkDirectory   string
+	Home            string
 	CopyToBin       bool
 	Native          bool
 	OperatingSystem string

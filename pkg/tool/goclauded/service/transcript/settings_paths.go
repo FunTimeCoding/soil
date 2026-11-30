@@ -6,7 +6,10 @@ import (
 	"path/filepath"
 )
 
-func settingsPaths(project string) []string {
+func settingsPaths(
+	home string,
+	project string,
+) []string {
 	return []string{
 		filepath.Join(
 			project,
@@ -18,8 +21,8 @@ func settingsPaths(project string) []string {
 			generativeConstant.SettingsDirectory,
 			generativeConstant.SharedSettingsFile,
 		),
-		filepath.Join(
-			system.Home(),
+		system.HomePath(
+			home,
 			generativeConstant.SettingsDirectory,
 			generativeConstant.SharedSettingsFile,
 		),

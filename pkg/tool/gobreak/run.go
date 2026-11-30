@@ -10,8 +10,7 @@ import (
 	"path/filepath"
 )
 
-func Run(path string) ([]*break_result.Result, int, error) {
-	file := system.AbsolutePath(path)
+func Run(file string) ([]*break_result.Result, int, error) {
 	root := system.FindDirectoryUp(filepath.Dir(file), gitConstant.Directory)
 
 	if root == "" {

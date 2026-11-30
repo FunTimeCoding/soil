@@ -3,14 +3,13 @@ package gitlab
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/console"
-	"github.com/funtimecoding/soil/pkg/forge"
 	"github.com/funtimecoding/soil/pkg/gitlab/constant"
 	"github.com/funtimecoding/soil/pkg/gitlab/job"
 )
 
 func (c *Client) Jobs(x context.Context) ([]*job.Job, error) {
 	var result []*job.Job
-	cleanup := forge.AutoCleanup()
+	cleanup := c.autoCleanup
 	f := constant.Format
 	projects, e := c.PipelineProjects(x)
 

@@ -1,15 +1,14 @@
 package collect
 
 import (
-	"github.com/funtimecoding/soil/pkg/bubbletea/model/monitor/fetch"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/system"
 	"time"
 )
 
-func LoopIndividual() {
-	console.Format("Commands: %s\n", join.Comma(fetch.List()))
+func LoopIndividual(collectors []string) {
+	console.Format("Commands: %s\n", join.Comma(collectors))
 	byName := make(map[string]*LastRun)
 	tick(byName, time.Now())
 	ticker := time.NewTicker(1 * time.Second)

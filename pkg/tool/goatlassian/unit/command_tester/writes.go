@@ -1,11 +1,13 @@
 package command_tester
 
+import "github.com/funtimecoding/soil/pkg/tool/goatlassian/constant"
+
 func Writes() [][]string {
 	return [][]string{
-		{"delete-comment", "ALFA-1", "12"},
-		{"delete-link", "12"},
-		{"delete-page", "12"},
-		{"link-issues", "ALFA-1", "ALFA-2"},
-		{"update-comment", "ALFA-1", "12", "bravo"},
+		{constant.JiraUsage, "delete-comment", "ALFA-1", "12"},
+		{constant.JiraUsage, "delete-link", "12"},
+		{constant.ConfluenceUsage, "delete-page", "12"},
+		{constant.JiraUsage, "link-issues", "ALFA-1", "ALFA-2"},
+		{constant.JiraUsage, "update-comment", "ALFA-1", "12", "bravo"},
 	}
 }

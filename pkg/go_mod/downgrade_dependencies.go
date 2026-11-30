@@ -6,13 +6,16 @@ import (
 	"github.com/funtimecoding/soil/pkg/system"
 )
 
-func DowngradeDependencies(v []string) {
+func DowngradeDependencies(
+	directory string,
+	v []string,
+) {
 	for _, e := range v {
 		console.Format("Downgrade: %s\n", e)
-		system.Run(soil.Go, soil.Get, e)
+		system.RunDirectory(directory, soil.Go, soil.Get, e)
 	}
 
 	if len(v) > 0 {
-		Tidy()
+		Tidy(directory)
 	}
 }

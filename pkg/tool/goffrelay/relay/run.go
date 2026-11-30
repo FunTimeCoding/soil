@@ -2,22 +2,21 @@ package relay
 
 import (
 	"context"
+	"fmt"
 	"github.com/coder/websocket"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goffrelay/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goffrelay/relay/option"
 	"log"
-	"os"
 )
 
 func Run(
 	o *option.Relay,
 	caller string,
-) {
+) error {
 	if caller != "" && caller != o.Extension {
-		errors.Printf("firefox relay: refused caller %s\n", caller)
-		os.Exit(1)
+		return fmt.Errorf("firefox relay: refused caller %s", caller)
 	}
 
 	x, cancel := context.WithCancel(context.Background())
@@ -25,8 +24,7 @@ func Run(
 	c, _, e := websocket.Dial(x, join.Empty(constant.Scheme, o.Host), nil)
 
 	if e != nil {
-		errors.Printf("firefox relay: dial %s: %v\n", o.Host, e)
-		os.Exit(1)
+		return fmt.Errorf("firefox relay: dial %s: %w", o.Host, e)
 	}
 
 	defer func() { errors.LogOnError(c.CloseNow()) }()
@@ -36,4 +34,6 @@ func Run(
 	go forwardReply(x, c, closed)
 	go forwardRequest(x, c, closed)
 	<-closed
+
+	return nil
 }

@@ -19,7 +19,7 @@ escalation) lives in `../naming.md`.
 
 Three recovery layers wrap all program execution:
 
-**Entrypoint** (`Main()`): `defer func() { r.RecoverFlush(recover()) }()`
+**Entrypoint** (`main()`): `defer func() { r.RecoverFlush(recover()) }()`
 captures panics from the entire program. See `entrypoint.md`.
 
 **HTTP middleware** (`web.RecoveryMiddleware`): wraps the HTTP mux. Panics from
@@ -35,7 +35,7 @@ not killed).
 w.recovery.Run(w.poll)
 ```
 
-The reporter is never nil - `Main()` always creates one. Empty locator
+The reporter is never nil - `main()` always creates one. Empty locator
 produces noop behavior. No nil-guards needed.
 
 ## When to Use Each Strategy

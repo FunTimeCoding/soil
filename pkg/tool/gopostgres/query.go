@@ -9,7 +9,7 @@ import (
 )
 
 func query(
-	c *face.Client,
+	c face.Client,
 	t *terminal.Terminal,
 ) *cobra.Command {
 	var instance string
@@ -21,7 +21,7 @@ func query(
 			_ *cobra.Command,
 			arguments []string,
 		) {
-			r, e := (*c).Query(
+			r, e := c.Query(
 				context.Background(),
 				client.QueryJSONRequestBody{
 					Instance: instancePointer(instance),

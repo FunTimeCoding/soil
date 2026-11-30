@@ -5,16 +5,17 @@ import (
 	"github.com/funtimecoding/soil/pkg/console/age_scale"
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
 	"github.com/funtimecoding/soil/pkg/errors/constant"
-	"github.com/funtimecoding/soil/pkg/errors/sentry"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/check/issue/option"
+	"github.com/funtimecoding/soil/pkg/errors/sentry/face"
 	"github.com/funtimecoding/soil/pkg/monitor"
 	monitorConstant "github.com/funtimecoding/soil/pkg/monitor/constant"
 )
 
-func Check(o *option.Issue) {
-	c := sentry.NewEnvironment()
-	defer c.Close()
-	elements := c.MustIssuesSimple(o.Verbose)
+func Check(
+	o *option.Issue,
+	c face.SentryClient,
+) {
+	elements := c.MustIssuesSimple(o.Organization, o.Projects, o.Verbose)
 
 	if o.Notation {
 		printNotation(elements, o)

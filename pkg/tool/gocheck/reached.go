@@ -7,7 +7,12 @@ import (
 )
 
 func reached(o *option.Check) (*reach.Reach, string, error) {
-	r, edits, files, e := goreach.Reach(o.Trees, o.Root, o.Transcript)
+	r, edits, files, e := goreach.Reach(
+		o.Trees,
+		o.Inventory,
+		o.Root,
+		o.Transcript,
+	)
 
 	if e != nil {
 		return nil, "", e

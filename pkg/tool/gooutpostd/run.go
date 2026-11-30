@@ -19,7 +19,7 @@ func Run(
 ) {
 	r := i.Reporter()
 	t := i.Recorder()
-	d := daemon.New()
+	d := daemon.New(o.Home)
 	lifecycle.New(logger.New(context.Background())).WithServer(
 		server.New(
 			constant.Identity,

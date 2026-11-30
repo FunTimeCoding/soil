@@ -5,7 +5,10 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func staleCommand() *cobra.Command {
+func staleCommand(
+	directory string,
+	home string,
+) *cobra.Command {
 	return &cobra.Command{
 		Use:   constant.StaleCommand,
 		Short: "Rebuild every stale binary on the PATH into the binary directory",
@@ -14,7 +17,7 @@ func staleCommand() *cobra.Command {
 			_ *cobra.Command,
 			_ []string,
 		) {
-			rebuildStale()
+			rebuildStale(directory, home)
 		},
 	}
 }

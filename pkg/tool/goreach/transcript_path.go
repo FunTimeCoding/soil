@@ -6,23 +6,17 @@ import (
 	lintConstant "github.com/funtimecoding/soil/pkg/lint/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/system"
-	"github.com/funtimecoding/soil/pkg/system/environment"
-	goclaudeConstant "github.com/funtimecoding/soil/pkg/tool/goclaude/constant"
-	"os"
-	"path/filepath"
 )
 
 func TranscriptPath(
 	flag string,
 	positionals []string,
+	identifier string,
+	home string,
 ) (string, error) {
 	if flag != "" {
 		return flag, nil
 	}
-
-	identifier := environment.Optional(
-		goclaudeConstant.SessionIdentifierEnvironment,
-	)
 
 	if len(positionals) > 0 {
 		resolved, e := resolveSession(positionals[0])
@@ -40,14 +34,8 @@ func TranscriptPath(
 		)
 	}
 
-	home, e := os.UserHomeDir()
-
-	if e != nil {
-		return "", e
-	}
-
 	matches := system.Glob(
-		filepath.Join(
+		system.HomePath(
 			home,
 			lintConstant.ProjectsDirectory,
 			"*",

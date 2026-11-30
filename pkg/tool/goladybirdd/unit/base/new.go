@@ -5,8 +5,16 @@ import (
 	"testing"
 )
 
-func New(t *testing.T) *Server {
+func New(
+	t *testing.T,
+	o ...Option,
+) *Server {
 	t.Helper()
+	result := &Server{Tester: service_tester.New(t), t: t}
 
-	return &Server{Tester: service_tester.New(t), t: t}
+	for _, f := range o {
+		f(result)
+	}
+
+	return result
 }

@@ -34,13 +34,6 @@ var (
 		2*time.Minute,
 		DefaultSource,
 	)
-	GoContainer = collector.New(
-		"gocontainer",
-		"podman-container",
-		"Podman containers",
-		5*time.Minute,
-		DefaultSource,
-	)
 	GoFile = collector.New(
 		"gofile",
 		"file",
@@ -49,7 +42,7 @@ var (
 		DefaultSource,
 	)
 	GoGenie = collector.New(
-		"gogenie",
+		"gobserve opsgenie alert",
 		"opsgenie",
 		"Opsgenie alerts",
 		time.Minute,
@@ -83,22 +76,15 @@ var (
 		10*time.Minute,
 		DefaultSource,
 	)
-	GoImage = collector.New(
-		"goimage",
-		"podman-image",
-		"Podman images",
-		10*time.Minute,
-		DefaultSource,
-	)
 	GoJira = collector.New(
-		"gojira",
+		"goatlassian jira list-open-issues",
 		"jira",
 		"Jira issues",
 		5*time.Minute,
 		DefaultSource,
 	)
 	GoKevt = collector.New(
-		"gokevt",
+		"gobserve kubernetes event",
 		"event",
 		"Kubernetes events",
 		5*time.Minute,
@@ -112,7 +98,7 @@ var (
 		DefaultSource,
 	)
 	GoSentry = collector.New(
-		"gosentry",
+		"gobserve sentry issue",
 		"sentry",
 		"Sentry issues",
 		time.Minute,
@@ -139,30 +125,22 @@ var (
 		10*time.Minute,
 		DefaultSource,
 	)
-	GoVolume = collector.New(
-		"govolume",
-		"podman-volume",
-		"Podman volumes",
-		10*time.Minute,
-		DefaultSource,
-	)
 )
 
 var Collectors = []*collector.Collector{
 	GoBrew,
 	GoAlert,
-	GoContainer,
 	GoFile,
 	GoGenie,
 	GoGitHubJob,
+	GoGitHubPullRequest,
 	GoGitLab,
 	GoGitStatus,
-	GoImage,
 	GoJira,
 	GoKevt,
 	GoLicense,
 	GoSentry,
 	GoSilence,
+	GoStale,
 	GoVersion,
-	GoVolume,
 }

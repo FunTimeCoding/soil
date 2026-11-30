@@ -39,6 +39,7 @@ func New(
 		result.guard,
 		o.HiddenTag,
 		o.ReferenceRoot,
+		o.Home,
 		o.Clock,
 		r,
 	)

@@ -36,7 +36,7 @@ func Run(o *option.Check) (*check_result.Result, error) {
 		graph = r.Graph
 	}
 
-	replacing := o.ModuleInventory().Replacing(o.Root)
+	replacing := o.Inventory.Replacing(o.Root)
 	fixes := layer.New(
 		layer.New(nil, slices.Concat([]string{o.Root}, replacing)...),
 	)

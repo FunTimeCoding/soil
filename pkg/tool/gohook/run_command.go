@@ -10,7 +10,11 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func runCommand(t *terminal.Terminal) *cobra.Command {
+func runCommand(
+	root string,
+	input func() string,
+	t *terminal.Terminal,
+) *cobra.Command {
 	o := option.New()
 	result := &cobra.Command{
 		Use:   constant.RunUsage,
@@ -22,9 +26,9 @@ func runCommand(t *terminal.Terminal) *cobra.Command {
 		) {
 			o.Hook = arguments[0]
 			o.Arguments = arguments[1:]
-			o.Input = standardInput()
+			o.Input = input()
 
-			if c := Run(configuration.Load(root(t)), o); c != 0 {
+			if c := Run(configuration.Load(root), o); c != 0 {
 				t.Exit(c)
 			}
 		},

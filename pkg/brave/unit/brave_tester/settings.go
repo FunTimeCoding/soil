@@ -11,18 +11,15 @@ func Settings(
 	t *testing.T,
 	preferences string,
 	bookmarks string,
-) {
+) string {
 	t.Helper()
-	profile := filepath.Join(
-		system_tester.New(t).Home(),
-		constant.BraveSettings,
-		constant.DefaultProfile,
-	)
+	result := t.TempDir()
+	profile := filepath.Join(result, constant.DefaultProfile)
 	system_tester.New(t).Write(profile, constant.PreferencesFile, preferences)
 
-	if bookmarks == "" {
-		return
+	if bookmarks != "" {
+		system_tester.New(t).Write(profile, constant.BookmarksFile, bookmarks)
 	}
 
-	system_tester.New(t).Write(profile, constant.BookmarksFile, bookmarks)
+	return result
 }

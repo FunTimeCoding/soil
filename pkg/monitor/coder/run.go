@@ -16,12 +16,12 @@ import (
 	"time"
 )
 
-func Run() error {
-	if len(os.Args) < 2 {
+func Run(address string) error {
+	if address == "" {
 		return not_configured.Format("listen address missing")
 	}
 
-	l, listenFail := net.Listen(systemConstant.Transmission, os.Args[1])
+	l, listenFail := net.Listen(systemConstant.Transmission, address)
 	errors.PanicOnError(listenFail)
 	log.Printf(
 		"listen on %s",

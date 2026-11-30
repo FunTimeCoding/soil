@@ -25,7 +25,7 @@ func typedStages(
 		handle,
 		parent,
 		configuration.Load(o.Root).Comment,
-		o.ModuleInventory().ModulePaths(),
+		o.Inventory.ModulePaths(),
 	)
 	changed := changedDirectories(o.Root, parent.Changes())
 	units := patternUnits(graph, o.Root, patterns)

@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 )
 
-func (t *Tool) LitePath() string {
+func (t *Tool) LitePath(home string) string {
 	return filepath.Join(
-		t.StorageDirectory(false),
+		t.StorageDirectory(home, false),
 		join.Empty(t.name, soil.LiteExtension),
 	)
 }

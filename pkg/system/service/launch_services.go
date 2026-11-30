@@ -21,7 +21,7 @@ func (c *Client) launchServices() ([]*service.Service, error) {
 	for _, directory := range []string{
 		constant.LaunchDaemonDirectory,
 		constant.LaunchAgentDirectory,
-		filepath.Join(system.Home(), constant.UserLaunchAgents),
+		c.userAgents,
 	} {
 		if !system.DirectoryExists(directory) {
 			continue

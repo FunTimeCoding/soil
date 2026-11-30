@@ -5,6 +5,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/system"
 )
 
-func Tidy() {
-	system.Run(soil.Go, soil.Mod, soil.Tidy)
+func Tidy(directory string) {
+	system.RunDirectory(directory, soil.Go, soil.Mod, soil.Tidy)
 }

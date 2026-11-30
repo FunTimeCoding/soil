@@ -8,17 +8,23 @@ import (
 	"strings"
 )
 
-func Run(o *option.Clean) {
+func Run(o *option.Clean) error {
 	o.GitLabHost = strings.TrimPrefix(o.GitLabHost, webConstant.SecurePrefix)
 	m := providerMap(o)
-	r := originRemote(o, m)
+	r, e := originRemote(o, m)
+
+	if e != nil {
+		return e
+	}
 
 	switch r.Provider {
 	case gitConstant.GitHubProvider:
-		Hub(r)
+		return Hub(o, r)
 	case gitConstant.GitLabProvider:
-		Lab(o, r)
+		return Lab(o, r)
 	case gitConstant.UnknownProvider:
 		console.Line("Unknown provider, nothing to clean")
 	}
+
+	return nil
 }

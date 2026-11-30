@@ -8,6 +8,7 @@ import (
 )
 
 func New(
+	directory string,
 	pathToExecutable string,
 	version string,
 ) *Packager {
@@ -20,6 +21,7 @@ func New(
 	)
 
 	return &Packager{
+		Directory:        directory,
 		ExecutablePath:   pathToExecutable,
 		ExecutableName:   executableName,
 		PackageVersion:   packageVersion,
@@ -27,6 +29,6 @@ func New(
 		WorkDirectory:    work,
 		ControlDirectory: filepath.Join(work, constant.AlpineControlDirectory),
 		ArchiveDirectory: filepath.Join(work, "data"),
-		OutputFile:       packageName,
+		OutputFile:       filepath.Join(directory, packageName),
 	}
 }

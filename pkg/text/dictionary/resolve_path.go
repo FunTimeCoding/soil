@@ -8,16 +8,20 @@ import (
 	"path/filepath"
 )
 
-func ResolvePath() string {
+func ResolvePath(directory string) (string, error) {
 	candidates := []string{
-		constant.DictionaryFile,
-		filepath.Join(systemConstant.DocumentPath, constant.DictionaryFile),
+		filepath.Join(directory, constant.DictionaryFile),
+		filepath.Join(
+			directory,
+			systemConstant.DocumentPath,
+			constant.DictionaryFile,
+		),
 	}
 	result := system.FirstFile(candidates...)
 
 	if result == "" {
-		panic(fmt.Sprintf("dictionary not found: %v", candidates))
+		return "", fmt.Errorf("dictionary not found: %v", candidates)
 	}
 
-	return result
+	return result, nil
 }

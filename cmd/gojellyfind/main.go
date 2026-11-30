@@ -1,7 +1,20 @@
 package main
 
-import "github.com/funtimecoding/soil/pkg/tool/gojellyfind"
+import (
+	"github.com/funtimecoding/soil/pkg/argument"
+	"github.com/funtimecoding/soil/pkg/instrument"
+	"github.com/funtimecoding/soil/pkg/tool/gojellyfind"
+	gojellyfindConstant "github.com/funtimecoding/soil/pkg/tool/gojellyfind/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gojellyfind/option"
+)
 
 func main() {
-	gojellyfind.Main()
+	s := instrument.New(gojellyfindConstant.Identity)
+	defer func() { s.Flush(recover()) }()
+	a := argument.NewInstance(gojellyfindConstant.Identity)
+	a.Web()
+	a.Parse()
+	o := option.New()
+	o.Read(a)
+	gojellyfind.Run(o, s)
 }

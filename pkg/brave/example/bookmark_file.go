@@ -8,7 +8,7 @@ import (
 )
 
 func BookmarkFile() {
-	b := brave.MustBookmark(constant.DefaultProfile)
+	b := brave.MustBookmark(settings(), constant.DefaultProfile)
 	f := constant.Format
 	var all []*file.Node
 	file.Walk(

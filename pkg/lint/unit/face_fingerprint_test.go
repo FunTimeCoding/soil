@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/lint/constant"
 	"github.com/funtimecoding/soil/pkg/lint/face"
 	"github.com/funtimecoding/soil/pkg/lint/fact"
 	"testing"
@@ -9,7 +10,7 @@ import (
 
 func TestFaceFingerprintIgnoresOrder(t *testing.T) {
 	alfa := fact.NewInterface(
-		"alfa",
+		constant.FixtureInterfaceName,
 		"Bravo",
 		map[string]string{"Charlie": "func()"},
 	)
@@ -30,7 +31,7 @@ func TestFaceFingerprintMovesWithSignature(t *testing.T) {
 	first.Add(
 		[]*fact.Interface{
 			fact.NewInterface(
-				"alfa",
+				constant.FixtureInterfaceName,
 				"Bravo",
 				map[string]string{"Charlie": "func()"},
 			),
@@ -40,7 +41,7 @@ func TestFaceFingerprintMovesWithSignature(t *testing.T) {
 	second.Add(
 		[]*fact.Interface{
 			fact.NewInterface(
-				"alfa",
+				constant.FixtureInterfaceName,
 				"Bravo",
 				map[string]string{"Charlie": "func() error"},
 			),

@@ -2,11 +2,11 @@ package job
 
 import (
 	"github.com/funtimecoding/soil/pkg/console"
-	"github.com/funtimecoding/soil/pkg/kubernetes/client"
+	"github.com/funtimecoding/soil/pkg/kubernetes/face"
 )
 
 func printJobs(
-	k *client.Client,
+	k face.KubernetesClient,
 	namespace string,
 ) {
 	console.Format("Jobs in %s:\n", namespace)

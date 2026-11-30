@@ -9,11 +9,12 @@ import (
 )
 
 func snapshotPath(
+	home string,
 	file string,
 	create bool,
 ) string {
 	directory := join.Join(
-		constant.Identity.StorageDirectory(create),
+		constant.Identity.StorageDirectory(home, create),
 		constant.SnapshotDirectory,
 	)
 
@@ -21,7 +22,7 @@ func snapshotPath(
 		system.MakeDirectory(directory)
 	}
 
-	sum := sha256.Sum256([]byte(system.AbsolutePath(file)))
+	sum := sha256.Sum256([]byte(file))
 
 	return join.Join(directory, hex.EncodeToString(sum[:]))
 }

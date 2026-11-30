@@ -32,7 +32,7 @@ variables - so each instance authenticates independently.
   package, so the rest of the daemon writes `*instance.Inventory`.
 
 Rules that span instances - goproxmoxd's unique `Index` per instance - are
-daemon-side functions over the inventory, called in `Main` after `Load`.
+daemon-side functions over the inventory, called in `main` after `Load`.
 
 ## The Inventory File
 

@@ -2,14 +2,13 @@ package gomodule
 
 import (
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/go_mod/check/license"
 	"github.com/funtimecoding/soil/pkg/go_mod/check/license/option"
 	"github.com/funtimecoding/soil/pkg/tool/gomodule/constant"
 	"github.com/spf13/cobra"
 )
 
-func licenseCommand() *cobra.Command {
+func licenseCommand(directory string) *cobra.Command {
 	o := option.New()
 	result := &cobra.Command{
 		Use:   constant.LicenseUsage,
@@ -19,12 +18,7 @@ func licenseCommand() *cobra.Command {
 			_ *cobra.Command,
 			arguments []string,
 		) {
-			o.Path = soil.CurrentDirectory
-
-			if len(arguments) > 0 {
-				o.Path = arguments[0]
-			}
-
+			o.Path = argumentPath(directory, arguments)
 			license.Check(o)
 		},
 	}

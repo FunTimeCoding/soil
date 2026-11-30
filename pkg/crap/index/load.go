@@ -12,9 +12,13 @@ import (
 func Load(
 	root string,
 	patterns ...string,
-) *Index {
+) (*Index, error) {
 	loaded, set, e := resolve.LoadPackages(root, patterns...)
-	resolve.ExitOnLoadFailure(e)
+
+	if e != nil {
+		return nil, e
+	}
+
 	result := New(root)
 	seen := map[string]bool{}
 
@@ -51,5 +55,5 @@ func Load(
 		}
 	}
 
-	return result
+	return result, nil
 }

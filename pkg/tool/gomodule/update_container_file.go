@@ -8,35 +8,36 @@ import (
 	"github.com/funtimecoding/soil/pkg/project"
 	semverTrim "github.com/funtimecoding/soil/pkg/semver"
 	"github.com/funtimecoding/soil/pkg/system"
-	"os"
+	"path/filepath"
 )
 
-func updateContainerFile(v *semver.Version) {
-	file := containerFileName()
+func updateContainerFile(
+	directory string,
+	v *semver.Version,
+	token string,
+) {
+	file := containerFileName(directory)
 
 	if file == "" {
 		return
 	}
 
 	d := project.ReplaceGoFromVersion(
-		system.ReadFile(system.WorkDirectory(), file),
+		system.ReadFile(directory, file),
 		v.String(),
 	)
+	c := github.New(token)
+	defer c.Close()
 
-	if token := os.Getenv(githubConstant.TokenEnvironment); token != "" {
-		c := github.New(token)
-		defer c.Close()
-
-		if r := release.LatestCompatible(
-			c.MustReleases(
-				githubConstant.DelveNamespace,
-				githubConstant.DelveRepository,
-			),
-			v,
-		); r != nil {
-			d = project.ReplaceDelveVersion(d, semverTrim.Trim(r.Name))
-		}
+	if r := release.LatestCompatible(
+		c.MustReleases(
+			githubConstant.DelveNamespace,
+			githubConstant.DelveRepository,
+		),
+		v,
+	); r != nil {
+		d = project.ReplaceDelveVersion(d, semverTrim.Trim(r.Name))
 	}
 
-	system.SaveFile(file, d)
+	system.SaveFile(filepath.Join(directory, file), d)
 }

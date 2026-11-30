@@ -10,8 +10,10 @@ func constraint(
 	domain []string,
 	address []string,
 ) (*name_constraint.Constraint, error) {
-	if len(domain) == 0 && len(address) == 0 {
-		return nil, nil
+	if len(domain) == 0 {
+		return nil, validation.New(
+			"an intermediate names its permitted domains",
+		)
 	}
 
 	result := name_constraint.New()

@@ -5,8 +5,8 @@ import (
 	"sort"
 )
 
-func Contexts() ([]string, error) {
-	c, e := clientcmd.LoadFromFile(path())
+func Contexts(path string) ([]string, error) {
+	c, e := clientcmd.LoadFromFile(path)
 
 	if e != nil {
 		return nil, e

@@ -10,7 +10,10 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func scoreCommand(t *terminal.Terminal) *cobra.Command {
+func scoreCommand(
+	root string,
+	t *terminal.Terminal,
+) *cobra.Command {
 	o := option.New()
 	result := &cobra.Command{
 		Use:   constant.ScoreUsage,
@@ -20,7 +23,7 @@ func scoreCommand(t *terminal.Terminal) *cobra.Command {
 			_ *cobra.Command,
 			arguments []string,
 		) {
-			o.Root = root()
+			o.Root = root
 			o.Patterns = patterns(arguments)
 
 			if c := crap.Run(o); c != 0 {

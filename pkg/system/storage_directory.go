@@ -1,15 +1,13 @@
 package system
 
-import (
-	"github.com/funtimecoding/soil/pkg/system/constant"
-	"path/filepath"
-)
+import "github.com/funtimecoding/soil/pkg/system/constant"
 
 func StorageDirectory(
+	home string,
 	name string,
 	create bool,
 ) string {
-	result := filepath.Join(Home(), constant.StoragePath, name)
+	result := HomePath(home, constant.StoragePath, name)
 
 	if create {
 		MakeDirectory(result)

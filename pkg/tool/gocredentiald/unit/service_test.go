@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
 	keepassConstant "github.com/funtimecoding/soil/pkg/keepass/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gocredentiald/constant"
@@ -101,6 +102,35 @@ func TestAudit(t *testing.T) {
 	report := s.Audit(3)
 	assert.Count(t, 1, report.Stale)
 	assert.String(t, "Ancient", report.Stale[0].Title)
+}
+
+func TestHostEntriesMatchExactHost(t *testing.T) {
+	v := service_tester.New(t, database_tester.New(t).Write())
+	v.Entry("Gate", "https://Gate.Example/sign-in")
+	v.Entry("Bare", "gate.example")
+	v.Entry("Parent", "example")
+	v.Entry("Other", "https://other.example")
+	entries, e := v.Service().HostEntries("GATE.example")
+	assert.FatalOnError(t, e)
+	assert.Count(t, 2, entries)
+	assert.String(t, "Gate", entries[0].Title)
+	assert.String(t, "Bare", entries[1].Title)
+}
+
+func TestHostEntriesWithoutMatchEmpty(t *testing.T) {
+	s := service_tester.New(t, database_tester.New(t).Write()).Service()
+	entries, e := s.HostEntries("nothing.example")
+	assert.FatalOnError(t, e)
+	assert.NotNil(t, entries)
+	assert.Count(t, 0, entries)
+}
+
+func TestHostEntriesLocatorValidation(t *testing.T) {
+	s := service_tester.New(t, database_tester.New(t).Write()).Service()
+	_, e := s.HostEntries("https://forge.example")
+	assert.True(t, validation.Is(e))
+	_, f := s.HostEntries("")
+	assert.True(t, validation.Is(f))
 }
 
 func TestLoadGroup(t *testing.T) {

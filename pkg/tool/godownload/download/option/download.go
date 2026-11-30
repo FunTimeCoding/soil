@@ -9,4 +9,5 @@ type Download struct {
 	Output         string
 	Verbose        bool
 	Package        string
+	Directory      string
 }

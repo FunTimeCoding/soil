@@ -4,12 +4,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
-	"github.com/funtimecoding/soil/pkg/kubernetes/client"
+	"github.com/funtimecoding/soil/pkg/kubernetes/face"
 	"github.com/funtimecoding/soil/pkg/kubernetes/filter"
 )
 
 func printLog(
-	k *client.Client,
+	k face.KubernetesClient,
 	namespace string,
 	job string,
 ) {

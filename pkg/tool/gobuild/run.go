@@ -13,7 +13,7 @@ func Run(o *option.Build) error {
 	names := o.Names
 
 	if len(names) == 0 {
-		names = programs()
+		names = programs(o.Directory)
 	}
 
 	for _, n := range names {
@@ -24,6 +24,9 @@ func Run(o *option.Build) error {
 		p.Native = o.Native
 		p.CopyToBin = o.Install
 		p.Targets = o.Targets
+		p.Directory = o.Directory
+		p.WorkDirectory = o.Directory
+		p.Home = o.Home
 
 		if o.Module != "" {
 			p.Module = o.Module
@@ -39,7 +42,7 @@ func Run(o *option.Build) error {
 		p.MainPath = o.Main
 
 		if p.MainPath == "" {
-			if p.MainPath = build.GuessMainPath(n); p.MainPath == "" {
+			if p.MainPath = build.GuessMainPath(o.Directory, n); p.MainPath == "" {
 				return fmt.Errorf(
 					"no %s/%s/main.go",
 					systemConstant.CommandPath,

@@ -1,9 +1,9 @@
 package job
 
-import "github.com/funtimecoding/soil/pkg/kubernetes/client"
+import "github.com/funtimecoding/soil/pkg/kubernetes/face"
 
 func start(
-	k *client.Client,
+	k face.KubernetesClient,
 	wait bool,
 	namespace string,
 	cron string,

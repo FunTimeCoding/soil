@@ -2,7 +2,7 @@ package gokubernetesd
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/errors"
+	"fmt"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
@@ -12,21 +12,20 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/option"
 	"github.com/funtimecoding/soil/pkg/web"
 	"github.com/funtimecoding/soil/pkg/web/guard"
-	"os"
 )
 
 func Run(
 	o *option.Server,
 	i face.Instrument,
-) {
+) error {
 	r := i.Reporter()
 	l := logger.New(context.Background())
 	d := daemon.New(o, l, r)
 
 	if !d.HasClusters() {
 		d.Close()
-		errors.Println("no kubernetes clusters available")
-		os.Exit(1)
+
+		return fmt.Errorf("no kubernetes clusters available")
 	}
 
 	defer d.Close()
@@ -42,4 +41,6 @@ func Run(
 			},
 		).WithMiddleware(web.RecoveryMiddleware(r)),
 	).RunUntilSignal()
+
+	return nil
 }

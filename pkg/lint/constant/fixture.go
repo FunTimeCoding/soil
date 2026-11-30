@@ -2,6 +2,14 @@ package constant
 
 import "github.com/funtimecoding/soil/pkg/lint/types/restriction"
 
+const (
+	FixtureRootName          = "alfa"
+	FixtureModuleName        = "alfa"
+	FixtureInterfaceName     = "alfa"
+	FixtureCommandName       = "alfa"
+	FixtureToolUseIdentifier = "alfa"
+)
+
 var FixtureRestrictions = []restriction.Restriction{
 	{
 		Package:   "example/fakegorm",

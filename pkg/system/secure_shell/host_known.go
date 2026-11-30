@@ -9,8 +9,11 @@ import (
 	"net"
 )
 
-func HostKnown(host string) bool {
-	callback := KnownHosts()
+func HostKnown(
+	knownHostsPath string,
+	host string,
+) bool {
+	callback := KnownHosts(knownHostsPath)
 	address := knownhosts.Normalize(host)
 
 	if _, _, e := net.SplitHostPort(address); e != nil {

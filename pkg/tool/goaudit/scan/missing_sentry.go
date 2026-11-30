@@ -29,13 +29,7 @@ func MissingSentry(v *virtual_file_system.System) []*concern.Concern {
 	}
 
 	for name := range programs {
-		toolDirectory := filepath.Join(
-			constant.PackageDirectory,
-			constant.ToolDirectory,
-			name,
-		)
-
-		if hasSentryReporter(v, toolDirectory) {
+		if hasSentryReporter(v, filepath.Join("cmd", name)) {
 			programs[name] = true
 		}
 	}

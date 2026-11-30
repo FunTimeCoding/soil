@@ -24,14 +24,14 @@ A daemon is never handed a finished client, in a parameter or an option
 function: whoever closes a handed client closes something it did not
 build. A client enters as a factory on the option - a function returning
 the client's face, set in `option.New()` to the real constructor, or set
-in `Main` when the environment decides whether there is one. The daemon
+in `main` when the environment decides whether there is one. The daemon
 calls it once and closes what it returns when that has a `Close`. A client
 the environment may leave out - a factory returning nil, a configuration
 that is off - the daemon builds only when present; the services that use
 it then answer `not_configured`, and a surface asks the service rather
 than testing a field for nil. A pooled client's factory takes the
 instance - `func(*instance.Instance) (face.<Name>Source, error)` - the
-build function `pool.New` takes. An option holds what `Main` decides once:
+build function `pool.New` takes. An option holds what `main` decides once:
 addresses, tokens, a parsed inventory, and factories, which own nothing
 until the daemon calls them. Nothing live sits on an option.
 

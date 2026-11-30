@@ -6,8 +6,11 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-func NewContext(cluster string) (*Client, error) {
-	c, e := client_configuration.NewContext(cluster)
+func NewContext(
+	configurationPath string,
+	cluster string,
+) (*Client, error) {
+	c, e := client_configuration.NewContext(configurationPath, cluster)
 
 	if e != nil {
 		return nil, e

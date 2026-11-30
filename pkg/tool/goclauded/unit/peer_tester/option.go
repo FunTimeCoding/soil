@@ -2,6 +2,7 @@ package peer_tester
 
 import (
 	soilFace "github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/generative/anthropic/utilization/credential"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/face"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/option"
 	memoryd "github.com/funtimecoding/soil/pkg/tool/gomemoryd/face"
@@ -16,6 +17,8 @@ func (s *Peers) Option(
 	result := option.New()
 	result.LitePath = litePath
 	result.SessionExportDirectory = s.t.TempDir()
+	result.CoverageRoot = s.t.TempDir()
+	result.Home = s.t.TempDir()
 	result.Harbor = s.Harbor
 	result.Clock = clock
 	result.Claude = func() face.ClaudeSource { return s.Client }
@@ -23,6 +26,7 @@ func (s *Peers) Option(
 	result.Query = func() queryd.Client { return s.Query }
 	result.Notifier = func() soilFace.EventNotifier { return s.Notifier }
 	result.Sources = func() []string { return []string{s.Source} }
+	result.Credential = func() *credential.Credential { return nil }
 	result.ChannelAlways = s.ChannelAlways
 
 	return result

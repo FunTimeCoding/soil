@@ -3,8 +3,14 @@ package instrument
 import telemetryConstant "github.com/funtimecoding/soil/pkg/telemetry/constant"
 
 func (i *Instrument) Flush(v any) {
-	if v != nil && i.command != "" {
-		i.record(i.command, telemetryConstant.Error)
+	if i.command != "" {
+		outcome := telemetryConstant.Success
+
+		if v != nil {
+			outcome = telemetryConstant.Error
+		}
+
+		i.record(i.command, outcome)
 	}
 
 	i.recorder.Flush()

@@ -56,7 +56,7 @@ func CreateForm(
 			"Permitted domains",
 			values.Get(constant.DomainParameter),
 		).
-		Placeholder("comma separated, intermediates only").
+		Placeholder("comma separated, required for intermediates").
 		Text(
 			constant.AddressParameter,
 			"Permitted addresses",

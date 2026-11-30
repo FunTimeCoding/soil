@@ -8,6 +8,7 @@ import (
 )
 
 func New(
+	work string,
 	open func(procfile string) face.Client,
 	t *terminal.Terminal,
 ) *cobra.Command {
@@ -22,8 +23,8 @@ func New(
 		"Procfile",
 		"path to Procfile",
 	)
-	result.AddCommand(checkCommand(t))
-	result.AddCommand(runCommand(open, t))
+	result.AddCommand(checkCommand(work, t))
+	result.AddCommand(runCommand(work, open, t))
 
 	return result
 }

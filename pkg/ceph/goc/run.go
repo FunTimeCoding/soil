@@ -6,13 +6,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/strings/split"
 	"github.com/funtimecoding/soil/pkg/system"
-	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/system/environment"
 	"github.com/funtimecoding/soil/pkg/system/join"
 	"slices"
 )
 
 func Run(
+	base string,
 	selected string,
 	verbose bool,
 ) {
@@ -20,15 +20,6 @@ func Run(
 
 	if verbose {
 		console.Format("File: %s\n", file)
-	}
-
-	base := join.Absolute(
-		system.Home(),
-		systemConstant.ConfigurationPath,
-		constant.CephPath,
-	)
-
-	if verbose {
 		console.Format("Base: %s\n", base)
 	}
 

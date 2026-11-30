@@ -5,13 +5,13 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func gitHubCommand() *cobra.Command {
+func gitHubCommand(c *Clients) *cobra.Command {
 	result := &cobra.Command{
 		Use:   constant.GitHubUsage,
 		Short: "GitHub checks",
 	}
-	result.AddCommand(gitHubJobCommand())
-	result.AddCommand(gitHubPullRequestCommand())
+	result.AddCommand(gitHubJobCommand(c))
+	result.AddCommand(gitHubPullRequestCommand(c))
 
 	return result
 }

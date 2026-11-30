@@ -7,7 +7,8 @@ import (
 )
 
 type Client struct {
-	client  *github.Client
-	context context.Context
-	pool    *pool.Pool
+	client      *github.Client
+	context     context.Context
+	pool        *pool.Pool
+	autoCleanup bool
 }

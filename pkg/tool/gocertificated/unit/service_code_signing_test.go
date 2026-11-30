@@ -43,7 +43,7 @@ func TestCodeSigningRequestVerifiesForCodeSigning(t *testing.T) {
 	assert.True(t, leaf.KeyUsage == x509.KeyUsageDigitalSignature)
 }
 
-func TestCodeAuthorityRefusesServerKind(t *testing.T) {
+func TestServerRequestUnderCodeAuthorityRefused(t *testing.T) {
 	_, e := service_tester.New(t).CodeChain().SignRequest(
 		&server.SigningRequestBody{
 			Authority: constant.FixtureCodeAuthority,
@@ -69,7 +69,7 @@ func TestCodeSigningRequestNamingHostRefused(t *testing.T) {
 	assert.True(t, validation.Is(e))
 }
 
-func TestCodeAuthorityAnswersPermittedKind(t *testing.T) {
+func TestCodeAuthorityPermittedKindRoundTrip(t *testing.T) {
 	v := service_tester.New(t).CodeChain()
 	r, e := v.Authority(constant.FixtureCodeAuthority)
 	assert.FatalOnError(t, e)
@@ -90,14 +90,14 @@ func TestServerLeafUnderCodeAuthorityFailsVerification(t *testing.T) {
 	assert.Error(t, authority_tester.Verify(root, code, leaf.Certificate))
 }
 
-func TestRootRefusesPermittedKind(t *testing.T) {
+func TestPermittedKindOnRootRefused(t *testing.T) {
 	b := server_tester.RootBody()
 	b.PermittedKind = &[]server.LeafKind{server.LeafKindServer}
 	_, e := service_tester.New(t).Service().CreateAuthority(b)
 	assert.True(t, validation.Is(e))
 }
 
-func TestIssueRefusesAuthorityKind(t *testing.T) {
+func TestIssuingAuthorityKindRefused(t *testing.T) {
 	b := server_tester.LeafBody(
 		constant.FixtureCommonName,
 		[]string{constant.FixtureHost},

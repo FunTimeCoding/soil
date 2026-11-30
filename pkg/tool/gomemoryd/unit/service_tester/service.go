@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational/lite/connection"
+	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store"
 	goquerydConstant "github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
@@ -34,6 +35,7 @@ func (o *Tester) Service() *service.Service {
 		g,
 		o.hiddenTag,
 		o.referenceRoot,
+		system.Home(),
 		o.clock,
 		o.Reporter,
 	)

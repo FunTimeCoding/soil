@@ -1,0 +1,106 @@
+---
+openapi: "3.0.0"
+info:
+  title: gocredentiald
+  version: 1.0.0
+paths:
+  /api/entries:
+    get:
+      operationId: listHostEntries
+      parameters:
+      - name: host
+        in: query
+        description: The bare host name an entry's URL must name exactly.
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Every entry whose URL names the host, without its secrets.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Entry"
+        "400":
+          description: The host is not a bare host name.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to list the entries for the host.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /api/entries/{identifier}/password:
+    get:
+      operationId: getEntryPassword
+      parameters:
+      - name: identifier
+        in: path
+        description: The entry's UUID, as the entry listing answers it.
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: The entry's password.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Password"
+        "404":
+          description: No entry carries the identifier.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  schemas:
+    Entry:
+      type: object
+      required:
+      - identifier
+      - path
+      - title
+      - user
+      - locator
+      - modified_at
+      properties:
+        identifier:
+          type: string
+        path:
+          type: string
+        title:
+          type: string
+        user:
+          type: string
+        locator:
+          type: string
+        modified_at:
+          type: string
+          format: date-time
+    Password:
+      type: object
+      required:
+      - password
+      properties:
+        password:
+          type: string
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+    ErrorResponse:
+      type: object
+      required: [error, event_identifier]
+      properties:
+        error:
+          type: string
+        event_identifier:
+          type: string

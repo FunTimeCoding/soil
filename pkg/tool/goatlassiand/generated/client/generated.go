@@ -272,6 +272,12 @@ type GetCreateMetaParams struct {
 	Expand *string `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
+// ListOpenIssuesParams defines parameters for ListOpenIssues.
+type ListOpenIssuesParams struct {
+	// Project Project key. Omit for the daemon's configured projects.
+	Project *string `form:"project,omitempty" json:"project,omitempty"`
+}
+
 // SearchIssuesParams defines parameters for SearchIssues.
 type SearchIssuesParams struct {
 	// Query JQL query string.
@@ -400,6 +406,11 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 // The interface specification for the client above.
 type ClientInterface interface {
 
+	// ListFavoritePages performs a GET /api/confluence/favorites (the `ListFavoritePages` operationId) request.
+	//
+	// Favourite pages from the daemon's last refresh.
+	ListFavoritePages(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CreatePageWithBody performs a POST /api/confluence/page (the `CreatePage` operationId) request,
 	// with any type of body and a specified content type.
 	CreatePageWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -460,6 +471,11 @@ type ClientInterface interface {
 
 	// ListSpaces performs a GET /api/confluence/spaces (the `ListSpaces` operationId) request.
 	ListSpaces(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListWatchedPages performs a GET /api/confluence/watched (the `ListWatchedPages` operationId) request.
+	//
+	// Watched pages from the daemon's last refresh.
+	ListWatchedPages(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateIssueWithBody performs a POST /api/jira/issue (the `CreateIssue` operationId) request,
 	// with any type of body and a specified content type.
@@ -552,6 +568,9 @@ type ClientInterface interface {
 	// GetCreateMeta performs a GET /api/jira/meta (the `GetCreateMeta` operationId) request.
 	GetCreateMeta(ctx context.Context, params *GetCreateMetaParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListOpenIssues performs a GET /api/jira/open (the `ListOpenIssues` operationId) request.
+	ListOpenIssues(ctx context.Context, params *ListOpenIssuesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListProjects performs a GET /api/jira/projects (the `ListProjects` operationId) request.
 	ListProjects(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -560,6 +579,21 @@ type ClientInterface interface {
 
 	// SearchUsers performs a GET /api/jira/users (the `SearchUsers` operationId) request.
 	SearchUsers(ctx context.Context, params *SearchUsersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+}
+
+// ListFavoritePages performs a GET /api/confluence/favorites (the `ListFavoritePages` operationId) request.
+//
+// Favourite pages from the daemon's last refresh.
+func (c *Client) ListFavoritePages(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListFavoritePagesRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
 }
 
 // CreatePageWithBody performs a POST /api/confluence/page (the `CreatePage` operationId) request,
@@ -783,6 +817,21 @@ func (c *Client) SearchPages(ctx context.Context, params *SearchPagesParams, req
 // ListSpaces performs a GET /api/confluence/spaces (the `ListSpaces` operationId) request.
 func (c *Client) ListSpaces(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListSpacesRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListWatchedPages performs a GET /api/confluence/watched (the `ListWatchedPages` operationId) request.
+//
+// Watched pages from the daemon's last refresh.
+func (c *Client) ListWatchedPages(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListWatchedPagesRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -1134,6 +1183,19 @@ func (c *Client) GetCreateMeta(ctx context.Context, params *GetCreateMetaParams,
 	return c.Client.Do(req)
 }
 
+// ListOpenIssues performs a GET /api/jira/open (the `ListOpenIssues` operationId) request.
+func (c *Client) ListOpenIssues(ctx context.Context, params *ListOpenIssuesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListOpenIssuesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListProjects performs a GET /api/jira/projects (the `ListProjects` operationId) request.
 func (c *Client) ListProjects(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListProjectsRequest(c.Server)
@@ -1171,6 +1233,33 @@ func (c *Client) SearchUsers(ctx context.Context, params *SearchUsersParams, req
 		return nil, err
 	}
 	return c.Client.Do(req)
+}
+
+// NewListFavoritePagesRequest constructs an http.Request for the ListFavoritePages method
+func NewListFavoritePagesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/confluence/favorites")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
 }
 
 // NewCreatePageRequest calls the generic CreatePage builder with application/json body
@@ -1686,6 +1775,33 @@ func NewListSpacesRequest(server string) (*http.Request, error) {
 	}
 
 	operationPath := fmt.Sprintf("/api/confluence/spaces")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListWatchedPagesRequest constructs an http.Request for the ListWatchedPages method
+func NewListWatchedPagesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/confluence/watched")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2469,6 +2585,60 @@ func NewGetCreateMetaRequest(server string, params *GetCreateMetaParams) (*http.
 	return req, nil
 }
 
+// NewListOpenIssuesRequest constructs an http.Request for the ListOpenIssues method
+func NewListOpenIssuesRequest(server string, params *ListOpenIssuesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/jira/open")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Project != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project", *params.Project, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListProjectsRequest constructs an http.Request for the ListProjects method
 func NewListProjectsRequest(server string) (*http.Request, error) {
 	var err error
@@ -2652,6 +2822,13 @@ func WithBaseURL(baseURL string) ClientOption {
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
 
+	// ListFavoritePagesWithResponse performs a GET /api/confluence/favorites (the `ListFavoritePages` operationId) request.
+	//
+	// Favourite pages from the daemon's last refresh.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListFavoritePagesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListFavoritePagesResponse, error)
+
 	// CreatePageWithBodyWithResponse performs a POST /api/confluence/page (the `CreatePage` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -2736,6 +2913,13 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ListSpacesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListSpacesResponse, error)
+
+	// ListWatchedPagesWithResponse performs a GET /api/confluence/watched (the `ListWatchedPages` operationId) request.
+	//
+	// Watched pages from the daemon's last refresh.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListWatchedPagesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListWatchedPagesResponse, error)
 
 	// CreateIssueWithBodyWithResponse performs a POST /api/jira/issue (the `CreateIssue` operationId) request,
 	// with any type of body and a specified content type.
@@ -2862,6 +3046,11 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	GetCreateMetaWithResponse(ctx context.Context, params *GetCreateMetaParams, reqEditors ...RequestEditorFn) (*GetCreateMetaResponse, error)
 
+	// ListOpenIssuesWithResponse performs a GET /api/jira/open (the `ListOpenIssues` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListOpenIssuesWithResponse(ctx context.Context, params *ListOpenIssuesParams, reqEditors ...RequestEditorFn) (*ListOpenIssuesResponse, error)
+
 	// ListProjectsWithResponse performs a GET /api/jira/projects (the `ListProjects` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -2876,6 +3065,47 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	SearchUsersWithResponse(ctx context.Context, params *SearchUsersParams, reqEditors ...RequestEditorFn) (*SearchUsersResponse, error)
+}
+
+type ListFavoritePagesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]*ConfluencePage
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListFavoritePagesResponse) GetJSON200() *[]*ConfluencePage {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListFavoritePagesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListFavoritePagesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListFavoritePagesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListFavoritePagesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
 }
 
 type CreatePageResponse struct {
@@ -3686,6 +3916,47 @@ func (r ListSpacesResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListSpacesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListWatchedPagesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]*ConfluencePage
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListWatchedPagesResponse) GetJSON200() *[]*ConfluencePage {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListWatchedPagesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListWatchedPagesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListWatchedPagesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListWatchedPagesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -4886,6 +5157,75 @@ func (r GetCreateMetaResponse) ContentType() string {
 	return ""
 }
 
+type ListOpenIssuesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]*JiraIssue
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListOpenIssuesResponse) GetJSON200() *[]*JiraIssue {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListOpenIssuesResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListOpenIssuesResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListOpenIssuesResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r ListOpenIssuesResponse) GetJSON503() *Error {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r ListOpenIssuesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListOpenIssuesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListOpenIssuesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListOpenIssuesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListProjectsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -5079,6 +5419,19 @@ func (r SearchUsersResponse) ContentType() string {
 	return ""
 }
 
+// ListFavoritePagesWithResponse performs a GET /api/confluence/favorites (the `ListFavoritePages` operationId) request.
+//
+// Favourite pages from the daemon's last refresh.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListFavoritePagesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListFavoritePagesResponse, error) {
+	rsp, err := c.ListFavoritePages(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListFavoritePagesResponse(rsp)
+}
+
 // CreatePageWithBodyWithResponse performs a POST /api/confluence/page (the `CreatePage` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -5264,6 +5617,19 @@ func (c *ClientWithResponses) ListSpacesWithResponse(ctx context.Context, reqEdi
 		return nil, err
 	}
 	return ParseListSpacesResponse(rsp)
+}
+
+// ListWatchedPagesWithResponse performs a GET /api/confluence/watched (the `ListWatchedPages` operationId) request.
+//
+// Watched pages from the daemon's last refresh.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListWatchedPagesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListWatchedPagesResponse, error) {
+	rsp, err := c.ListWatchedPages(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListWatchedPagesResponse(rsp)
 }
 
 // CreateIssueWithBodyWithResponse performs a POST /api/jira/issue (the `CreateIssue` operationId) request,
@@ -5541,6 +5907,17 @@ func (c *ClientWithResponses) GetCreateMetaWithResponse(ctx context.Context, par
 	return ParseGetCreateMetaResponse(rsp)
 }
 
+// ListOpenIssuesWithResponse performs a GET /api/jira/open (the `ListOpenIssues` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListOpenIssuesWithResponse(ctx context.Context, params *ListOpenIssuesParams, reqEditors ...RequestEditorFn) (*ListOpenIssuesResponse, error) {
+	rsp, err := c.ListOpenIssues(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListOpenIssuesResponse(rsp)
+}
+
 // ListProjectsWithResponse performs a GET /api/jira/projects (the `ListProjects` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -5572,6 +5949,32 @@ func (c *ClientWithResponses) SearchUsersWithResponse(ctx context.Context, param
 		return nil, err
 	}
 	return ParseSearchUsersResponse(rsp)
+}
+
+// ParseListFavoritePagesResponse parses an HTTP response from a ListFavoritePagesWithResponse call
+func ParseListFavoritePagesResponse(rsp *http.Response) (*ListFavoritePagesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListFavoritePagesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []*ConfluencePage
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
 }
 
 // ParseCreatePageResponse parses an HTTP response from a CreatePageWithResponse call
@@ -6208,6 +6611,32 @@ func ParseListSpacesResponse(rsp *http.Response) (*ListSpacesResponse, error) {
 			return nil, err
 		}
 		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListWatchedPagesResponse parses an HTTP response from a ListWatchedPagesWithResponse call
+func ParseListWatchedPagesResponse(rsp *http.Response) (*ListWatchedPagesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListWatchedPagesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []*ConfluencePage
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	}
 
@@ -7151,6 +7580,60 @@ func ParseGetCreateMetaResponse(rsp *http.Response) (*GetCreateMetaResponse, err
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListOpenIssuesResponse parses an HTTP response from a ListOpenIssuesWithResponse call
+func ParseListOpenIssuesResponse(rsp *http.Response) (*ListOpenIssuesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListOpenIssuesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []*JiraIssue
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ErrorResponse

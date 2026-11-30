@@ -11,7 +11,7 @@ import (
 	"testing"
 )
 
-func TestRevisionFilesAcceptRelativePath(t *testing.T) {
+func TestRevisionFilesRefuseRelativePath(t *testing.T) {
 	r := repository_tester.New(t)
 	r.Write("alfa.go", "package alfa\n")
 	r.Commit("alfa")
@@ -19,11 +19,6 @@ func TestRevisionFilesAcceptRelativePath(t *testing.T) {
 	assert.FatalOnError(t, e)
 	relative, f := filepath.Rel(work, r.Clone)
 	assert.FatalOnError(t, f)
-	files, g := git.RevisionFiles(
-		relative,
-		constant.HeadReference,
-		system.IsGoFile,
-	)
-	assert.FatalOnError(t, g)
-	assert.Any(t, map[string][]byte{"alfa.go": []byte("package alfa\n")}, files)
+	_, g := git.RevisionFiles(relative, constant.HeadReference, system.IsGoFile)
+	assert.NotNil(t, g)
 }

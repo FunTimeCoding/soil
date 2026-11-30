@@ -11,7 +11,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/integration/check_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/option"
-	goclaudeConstant "github.com/funtimecoding/soil/pkg/tool/goclaude/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gofix"
 	gofixOption "github.com/funtimecoding/soil/pkg/tool/gofix/option"
 	"path/filepath"
@@ -29,8 +28,7 @@ func TestRunPrintsNothing(t *testing.T) {
 }
 
 func TestReachWithoutSessionIsErrorNotExit(t *testing.T) {
-	t.Setenv(goclaudeConstant.SessionIdentifierEnvironment, "")
-	_, e := gocheck.Transcript(constant.OwnSession)
+	_, e := gocheck.Transcript(constant.OwnSession, "", t.TempDir())
 	assert.True(t, not_selected.Is(e))
 }
 

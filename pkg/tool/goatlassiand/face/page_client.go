@@ -66,4 +66,6 @@ type PageClient interface {
 		space string,
 		status string,
 	) ([]*client.ConfluencePage, error)
+	ListWatchedPages(x context.Context) ([]*client.ConfluencePage, error)
+	ListFavoritePages(x context.Context) ([]*client.ConfluencePage, error)
 }

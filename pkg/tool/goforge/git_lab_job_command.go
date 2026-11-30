@@ -2,13 +2,14 @@ package goforge
 
 import (
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
+	"github.com/funtimecoding/soil/pkg/gitlab"
 	"github.com/funtimecoding/soil/pkg/gitlab/check/job"
 	"github.com/funtimecoding/soil/pkg/gitlab/check/job/option"
 	"github.com/funtimecoding/soil/pkg/tool/goforge/constant"
 	"github.com/spf13/cobra"
 )
 
-func gitLabJobCommand() *cobra.Command {
+func gitLabJobCommand(c *Clients) *cobra.Command {
 	o := option.New()
 	result := &cobra.Command{
 		Use:   constant.JobUsage,
@@ -18,7 +19,9 @@ func gitLabJobCommand() *cobra.Command {
 			_ *cobra.Command,
 			_ []string,
 		) {
-			job.Check(o)
+			l := c.GitLab(gitlab.WithVerbose(o.Verbose))
+			defer l.Close()
+			job.Check(o, l)
 		},
 	}
 	f := result.Flags()

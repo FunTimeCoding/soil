@@ -1,44 +1,51 @@
 package sed
 
-import "github.com/funtimecoding/soil/pkg/tool/gosed/sed/option"
+import (
+	"fmt"
+	"github.com/funtimecoding/soil/pkg/tool/gosed/sed/option"
+)
 
-func validate(o *option.Sed) {
+func validate(o *option.Sed) error {
 	if o.Host == "" {
-		panic("host required")
+		return fmt.Errorf("host required")
 	}
 
 	if o.Token == "" {
-		panic("token required")
+		return fmt.Errorf("token required")
 	}
 
 	if o.Owner == "" {
-		panic("owner required")
+		return fmt.Errorf("owner required")
 	}
 
 	if o.Repository == "" {
-		panic("repository required")
+		return fmt.Errorf("repository required")
 	}
 
 	if o.Branch == "" {
-		panic("branch required")
+		return fmt.Errorf("branch required")
 	}
 
 	if o.Message == "" {
-		panic("message required")
+		return fmt.Errorf("message required")
 	}
 
 	hasPath := o.Path != ""
 	hasActions := len(o.RawActions) > 0
 
 	if hasPath && hasActions {
-		panic("cannot mix --path with --action")
+		return fmt.Errorf("cannot mix --path with --action")
 	}
 
 	if !hasPath && !hasActions {
-		panic("either --path with --replace or --action is required")
+		return fmt.Errorf(
+			"either --path with --replace or --action is required",
+		)
 	}
 
 	if hasPath && len(o.Replaces) == 0 {
-		panic("at least one replace required")
+		return fmt.Errorf("at least one replace required")
 	}
+
+	return nil
 }

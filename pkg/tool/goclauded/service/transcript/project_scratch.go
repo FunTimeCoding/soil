@@ -9,6 +9,7 @@ import (
 
 func projectScratch(
 	cache map[string][]string,
+	home string,
 	project string,
 ) ([]string, error) {
 	if roots, okay := cache[project]; okay {
@@ -17,7 +18,7 @@ func projectScratch(
 
 	var directories []string
 
-	for _, path := range settingsPaths(project) {
+	for _, path := range settingsPaths(home, project) {
 		f, e := setting.Read(path)
 
 		if errors.Is(e, fs.ErrNotExist) {

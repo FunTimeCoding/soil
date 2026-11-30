@@ -5,4 +5,5 @@ type Client struct {
 	host         string
 	keyDirectory string
 	keyName      string
+	knownHosts   string
 }

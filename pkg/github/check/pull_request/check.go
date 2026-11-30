@@ -3,25 +3,25 @@ package pull_request
 import (
 	"github.com/funtimecoding/soil/pkg/console"
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
-	"github.com/funtimecoding/soil/pkg/github"
 	"github.com/funtimecoding/soil/pkg/github/check/pull_request/option"
 	"github.com/funtimecoding/soil/pkg/github/constant"
+	"github.com/funtimecoding/soil/pkg/github/face"
 	"github.com/funtimecoding/soil/pkg/monitor"
 	monitorConstant "github.com/funtimecoding/soil/pkg/monitor/constant"
 )
 
-func Check(o *option.Request) {
-	c := github.NewEnvironment()
-	defer c.Close()
-	elements := collect(c, o)
+func Check(
+	o *option.Request,
+	c face.GitHubClient,
+) {
+	owner := c.MustUser().Name
+	elements := collect(c, owner)
 
 	if o.Notation {
 		printNotation(elements, o)
 
 		return
 	}
-
-	owner := c.MustUser().Name
 
 	if o.Verbose {
 		console.Format("Owner: %s\n", owner)

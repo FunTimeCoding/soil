@@ -278,6 +278,12 @@ type GetCreateMetaParams struct {
 	Expand *string `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
+// ListOpenIssuesParams defines parameters for ListOpenIssues.
+type ListOpenIssuesParams struct {
+	// Project Project key. Omit for the daemon's configured projects.
+	Project *string `form:"project,omitempty" json:"project,omitempty"`
+}
+
 // SearchIssuesParams defines parameters for SearchIssues.
 type SearchIssuesParams struct {
 	// Query JQL query string.
@@ -335,6 +341,9 @@ type UpdateIssueJSONRequestBody = UpdateIssueRequest
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
 
+	// (GET /api/confluence/favorites)
+	ListFavoritePages(w http.ResponseWriter, r *http.Request)
+
 	// (POST /api/confluence/page)
 	CreatePage(w http.ResponseWriter, r *http.Request)
 
@@ -370,6 +379,9 @@ type ServerInterface interface {
 
 	// (GET /api/confluence/spaces)
 	ListSpaces(w http.ResponseWriter, r *http.Request)
+
+	// (GET /api/confluence/watched)
+	ListWatchedPages(w http.ResponseWriter, r *http.Request)
 
 	// (POST /api/jira/issue)
 	CreateIssue(w http.ResponseWriter, r *http.Request)
@@ -422,6 +434,9 @@ type ServerInterface interface {
 	// (GET /api/jira/meta)
 	GetCreateMeta(w http.ResponseWriter, r *http.Request, params GetCreateMetaParams)
 
+	// (GET /api/jira/open)
+	ListOpenIssues(w http.ResponseWriter, r *http.Request, params ListOpenIssuesParams)
+
 	// (GET /api/jira/projects)
 	ListProjects(w http.ResponseWriter, r *http.Request)
 
@@ -440,6 +455,20 @@ type ServerInterfaceWrapper struct {
 }
 
 type MiddlewareFunc func(http.Handler) http.Handler
+
+// ListFavoritePages operation middleware
+func (siw *ServerInterfaceWrapper) ListFavoritePages(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListFavoritePages(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
 
 // CreatePage operation middleware
 func (siw *ServerInterfaceWrapper) CreatePage(w http.ResponseWriter, r *http.Request) {
@@ -763,6 +792,20 @@ func (siw *ServerInterfaceWrapper) ListSpaces(w http.ResponseWriter, r *http.Req
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ListSpaces(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListWatchedPages operation middleware
+func (siw *ServerInterfaceWrapper) ListWatchedPages(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListWatchedPages(w, r)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -1284,6 +1327,39 @@ func (siw *ServerInterfaceWrapper) GetCreateMeta(w http.ResponseWriter, r *http.
 	handler.ServeHTTP(w, r)
 }
 
+// ListOpenIssues operation middleware
+func (siw *ServerInterfaceWrapper) ListOpenIssues(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListOpenIssuesParams
+
+	// ------------- Optional query parameter "project" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "project", r.URL.Query(), &params.Project, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "project"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "project", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListOpenIssues(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListProjects operation middleware
 func (siw *ServerInterfaceWrapper) ListProjects(w http.ResponseWriter, r *http.Request) {
 
@@ -1498,6 +1574,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	}
 
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/jira/search", wrapper.SearchIssues)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/jira/open", wrapper.ListOpenIssues)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/jira/issue/{key}", wrapper.GetIssue)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/jira/issue/{key}/transitions", wrapper.GetTransitions)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/jira/issue/{key}/transition", wrapper.TransitionIssue)
@@ -1529,8 +1606,31 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/confluence/page/{identifier}/status", wrapper.SetPageStatus)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/confluence/page/{identifier}/edit", wrapper.EditPage)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/confluence/pages", wrapper.ListPages)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/confluence/watched", wrapper.ListWatchedPages)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/confluence/favorites", wrapper.ListFavoritePages)
 
 	return m
+}
+
+type ListFavoritePagesRequestObject struct {
+}
+
+type ListFavoritePagesResponseObject interface {
+	VisitListFavoritePagesResponse(w http.ResponseWriter) error
+}
+
+type ListFavoritePages200JSONResponse []*ConfluencePage
+
+func (response ListFavoritePages200JSONResponse) VisitListFavoritePagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
 }
 
 type CreatePageRequestObject struct {
@@ -2457,6 +2557,27 @@ func (response ListSpaces503JSONResponse) VisitListSpacesResponse(w http.Respons
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListWatchedPagesRequestObject struct {
+}
+
+type ListWatchedPagesResponseObject interface {
+	VisitListWatchedPagesResponse(w http.ResponseWriter) error
+}
+
+type ListWatchedPages200JSONResponse []*ConfluencePage
+
+func (response ListWatchedPages200JSONResponse) VisitListWatchedPagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -3889,6 +4010,84 @@ func (response GetCreateMeta503JSONResponse) VisitGetCreateMetaResponse(w http.R
 	return err
 }
 
+type ListOpenIssuesRequestObject struct {
+	Params ListOpenIssuesParams
+}
+
+type ListOpenIssuesResponseObject interface {
+	VisitListOpenIssuesResponse(w http.ResponseWriter) error
+}
+
+type ListOpenIssues200JSONResponse []*JiraIssue
+
+func (response ListOpenIssues200JSONResponse) VisitListOpenIssuesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListOpenIssues400JSONResponse Error
+
+func (response ListOpenIssues400JSONResponse) VisitListOpenIssuesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListOpenIssues403JSONResponse Error
+
+func (response ListOpenIssues403JSONResponse) VisitListOpenIssuesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListOpenIssues500JSONResponse ErrorResponse
+
+func (response ListOpenIssues500JSONResponse) VisitListOpenIssuesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListOpenIssues503JSONResponse Error
+
+func (response ListOpenIssues503JSONResponse) VisitListOpenIssuesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ListProjectsRequestObject struct {
 }
 
@@ -4097,6 +4296,9 @@ func (response SearchUsers503JSONResponse) VisitSearchUsersResponse(w http.Respo
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
 
+	// (GET /api/confluence/favorites)
+	ListFavoritePages(ctx context.Context, request ListFavoritePagesRequestObject) (ListFavoritePagesResponseObject, error)
+
 	// (POST /api/confluence/page)
 	CreatePage(ctx context.Context, request CreatePageRequestObject) (CreatePageResponseObject, error)
 
@@ -4132,6 +4334,9 @@ type StrictServerInterface interface {
 
 	// (GET /api/confluence/spaces)
 	ListSpaces(ctx context.Context, request ListSpacesRequestObject) (ListSpacesResponseObject, error)
+
+	// (GET /api/confluence/watched)
+	ListWatchedPages(ctx context.Context, request ListWatchedPagesRequestObject) (ListWatchedPagesResponseObject, error)
 
 	// (POST /api/jira/issue)
 	CreateIssue(ctx context.Context, request CreateIssueRequestObject) (CreateIssueResponseObject, error)
@@ -4184,6 +4389,9 @@ type StrictServerInterface interface {
 	// (GET /api/jira/meta)
 	GetCreateMeta(ctx context.Context, request GetCreateMetaRequestObject) (GetCreateMetaResponseObject, error)
 
+	// (GET /api/jira/open)
+	ListOpenIssues(ctx context.Context, request ListOpenIssuesRequestObject) (ListOpenIssuesResponseObject, error)
+
 	// (GET /api/jira/projects)
 	ListProjects(ctx context.Context, request ListProjectsRequestObject) (ListProjectsResponseObject, error)
 
@@ -4231,6 +4439,30 @@ type strictHandler struct {
 	ssi         StrictServerInterface
 	middlewares []StrictMiddlewareFunc
 	options     StrictHTTPServerOptions
+}
+
+// ListFavoritePages operation middleware
+func (sh *strictHandler) ListFavoritePages(w http.ResponseWriter, r *http.Request) {
+	var request ListFavoritePagesRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListFavoritePages(ctx, request.(ListFavoritePagesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListFavoritePages")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListFavoritePagesResponseObject); ok {
+		if err := validResponse.VisitListFavoritePagesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
 }
 
 // CreatePage operation middleware
@@ -4570,6 +4802,30 @@ func (sh *strictHandler) ListSpaces(w http.ResponseWriter, r *http.Request) {
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ListSpacesResponseObject); ok {
 		if err := validResponse.VisitListSpacesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListWatchedPages operation middleware
+func (sh *strictHandler) ListWatchedPages(w http.ResponseWriter, r *http.Request) {
+	var request ListWatchedPagesRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListWatchedPages(ctx, request.(ListWatchedPagesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListWatchedPages")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListWatchedPagesResponseObject); ok {
+		if err := validResponse.VisitListWatchedPagesResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -5077,6 +5333,32 @@ func (sh *strictHandler) GetCreateMeta(w http.ResponseWriter, r *http.Request, p
 	}
 }
 
+// ListOpenIssues operation middleware
+func (sh *strictHandler) ListOpenIssues(w http.ResponseWriter, r *http.Request, params ListOpenIssuesParams) {
+	var request ListOpenIssuesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListOpenIssues(ctx, request.(ListOpenIssuesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListOpenIssues")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListOpenIssuesResponseObject); ok {
+		if err := validResponse.VisitListOpenIssuesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ListProjects operation middleware
 func (sh *strictHandler) ListProjects(w http.ResponseWriter, r *http.Request) {
 	var request ListProjectsRequestObject
@@ -5158,56 +5440,59 @@ func (sh *strictHandler) SearchUsers(w http.ResponseWriter, r *http.Request, par
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
-	"7znUKBpXEep0jKkH6/X/AwAA//8=",
+	"7F1db9s60v4rhN4XOLuAG6enPTe567anixTpJtukuxcHRcBYY5uNRKok5TQo/N8X/NCXTUq2k0h04qs2",
+	"FkUOh/M8M8Mv/YomLM0YBSpFdPIrEpM5pFj/9/0cJrcJEfJUQqp+yDjLgEsC+vFEPYZY/VfeZxCdRDeM",
+	"JYBptBxFhMbws/aIUAkz4OqRhJ+y9kRITugsWi5HEYcfOeGqyr9sBbb0qGzs26h4j918h4lUFZZyXsFP",
+	"+QV+5CDkuribNatLORthaQrUX/0Ni+/VvzGICSeZJIxGJ8VbSD1Fqu6jaNQhga7ILQGdJjnQCVzgGaxL",
+	"QGKgkkwJcEc3R1FC6K3zgZBY5sL5SBKZgPuJ/qFzECuRisq6e/YBJCaJX8Nrsuzc8QxP4LT9ZZ8GHtrR",
+	"S9X2eh8b1uMQZ85SyPCsS+oOjdyCW5EUp4822qoNW6NTExywhFMhcvBCCscxUZrAyfWUQBKv/HhRKyx5",
+	"Do5WsBBkRsHdqS5dEyXctafroyjBN5AY4ElIRYveIsw5vld/Z5xp0ZzWmKcp5vfdai4qaUhYve/X9meQ",
+	"+F2SsDtD2luxxwIn+bYmYN5pl+ejGljH0Bsxr3UVTSX/P4dpdBL937jyW2PrtMbr/XQMwtbWX3XQ5elM",
+	"292q0dUXuCgflO/71aQ4cUu3o15BE0al8j2EohTz25jdUYf3GUUZ5kBlk1FWq1MlkCIedPrBWYmDS5t1",
+	"aMJDpx+QZGii+4XkHEydxC1Yyb2Ozuln3c50VSxHb4t2Rn7P+2dMZOsoxBxPpds8UhDCuut1i4O7a09Y",
+	"MopYEvsfbuiWyjpqbTk7yDnj692C4uf2Vkwxb71fQGSMCti8/lEEC6DyupWTnEI43nTJpVnn/RxTVxyF",
+	"p9JDgjcwZdw9lNOCx9qlNMXKmka2MZeM2jd+zWIs4QuIPJGuCFz1YHN6rHfbQYzanXTV8YlwrEVb5379",
+	"q6sr6h0bCTvUncu5xwq8EZ8hkHiX2CfXGo23dGVWSCtSJYCvt6eFKlf62haPTIyGmsOJk+R8Gp381T0o",
+	"hYKX30YRzZME3yiGUIGRY6jbFNgVF8U5bBVV7hIoeWP2jBPGibzfNpPxR1fe6HYLWzFOvWijFMRW7TOS",
+	"iyoa3C4L8Grap7UHBvYdsbzqyxXHVJBC4q1CS79w7NI3oG1YbZXzqwCHo8OTCcu7HM4owhNJFuD28zER",
+	"WYLvr729gdRmte1dcYiyUnkph6uPZ4TeesMUZR/+hEZiPgN57Tau1WmSqqxPiivbzoot0DvM4+3sgOXS",
+	"85I7xLZtVC+6RFTxnDEvr7rEhtZny7laqWDhn5cqi7SFz1VFKoaecpYiNQDVy6I7GHa25JLaRB1BJ+e7",
+	"OBXKrmMynbrxyyFj3Bf4tebmHvU9ddpWSyyatfwHuFB2YuOJp0qtOrKmpZ4EnjKtM9NaNGNYJmrYMVXw",
+	"XBhBo5Po9dHx0bGGegYUZyQ6id7on1S+JudaZWOckfGknEAbT/FCRQJGnzOQ6735iBcsV0V0likMalTS",
+	"GWNIGf1NoAQLiThMOYi56rEaImwAEp1EZ0TIj7YVpRmhE3eTzOhWfz8+1mG4GTENgCxLyERXMf4ujO1W",
+	"EwRbRnUrE74bBHbLVeSs6uBIlVmO1pSZFTPKzFhrUxHVPISdugAh/2EteOPOd8/b1BGzbJqb7e2K9l8/",
+	"ngCuGWiHOo2gsVbmkTLYt8dvHk0Ik4U7Wr2aAxLAF2QCyMYHKMX3iDJZzKUYCydU27ee9bDivX168czU",
+	"DuMoq80TKdmmLKexluOPLZHSKUc5qeC0eZJAXJtoKkfrjz5Gq7IlRATKKV5gokHbBr7xryrgWxoqS0DC",
+	"OhY/6N8tFjPMcQoSuNBk4iBzM11H1N+KSYvw+KQZMjeB1jqnudqKkcfQKsdT5beEBBwjNjUTfPlNQsS8",
+	"xIwV5kcO/L6SxkygORouPbRivxX4v/U4MKO6OAx8xpV+aqTRAyovgkGhVUFIKBwVEUMTXP8EORiyvj0w",
+	"uHgM92bhox6jOyLnZt3aihAGnrjilpeMphnIwKCU5Q4oVUnQcGh6/EB1PbXbKFDtH8lG0JACVTOZ+qKh",
+	"a1Wwb+HoeDInScyB1jJtp998X5TrRPzqenI4bnSAHF2rrczPDz42DB9bGP1+IbW2yuqcynkXxxqpttwz",
+	"cs0rGzQ38stv/Ts2cRyHkkLaQUWMvmhQ4jiu5rT3CJPl5qA21/nBToC84LxTJ5w5rSaMzHyS3eSC2AJ4",
+	"gkl8cJFBpaFmlPYKkBCTFg9ZbPZ7Tr5xdQNjoEmrVqneEYcyzCXBCVJjZeF1/PTGdZ7E+pTGCsQOufPw",
+	"fKMMYf8y52oLiZtsLo33vyz2iz0bxlnfXhM+55jBsgFHf6RzShc4IbFt/kA4gRCOKAKc2riESzvCm2Cc",
+	"ESGL3Sut9GKW8Ssa8a3V6t0FD1s0vqj0iqYkkS2NFcz4rGb8Lny7NULJagbZQRIE7BMiZG0uNkzEC8B8",
+	"MvdC/lI/3gj07/99hjTkkMGT3saTYGWa9rSyC5XFn896Wt6ANMVyMleKUbDQ/Q4DqsYEGpY6kJtckyNI",
+	"xCiGaXeSl6bIUIZqToTvZKnvkgQtiCA3iWXuQKJIzaU1gYak9IYYIVronSIac9jIuZv5v+b5A/Yy2xr2",
+	"dStzQwENLX4nHI/L04tte5jNubyn3MTcODXR8y7m+tlM79Zlraf+s1ur8aA2TWtVlHG4vVehx1zXNDhC",
+	"+gCNirxyATyondOVsfRCmsqA2+iyAvr41y3cL9tW1Qqot4a/uhC6hXv0NziaHaGLL+efXr3+/c3fPZNs",
+	"K7c3bJ/5ntJJksdmZkV35DdRLGoKX7RdHgzecn/0cT/EYnRodo0GlsbWua4HQBtNBLM8Fzh4x5Pi3q42",
+	"GJeXe20M5UeCbt8Za+OytR33kdkqkG77gMVAsKhVUBr78IAc+feGNa1wCMQ9QVzuuh7wCVajhgS8WcAq",
+	"jl+/8Oi+tnjVM+lUA2JC+nD2zTVcwz7EBONf+gbQDc5CDspZawH+OYVXN1ioRFtCinQnfCv29orTztbK",
+	"y1P3OigxHKXH8sBRIXCUNtCQToiGxlKeo21/xkS+ONI5xGW7c16/mxgPfBc83+nNjPsbk40lm82SlsWW",
+	"K/38EJjtE0mZMT3Q1IGmSpoyJrFHRLXB6UfNMxsef9yXCa6nO/l43A8cixOORBgUCjvW4R2+fLmz2IMc",
+	"v9yVAra8TmsgPhj5IOjYhP1EZz1beCDUa7TqRtgjCBkvuSCoOZNQINl6D9CLAljwHt7ea37w8ZZcdDp+",
+	"oJbVe4rC9/bFhffuaP+M0Fut4M5TEOfmonAT3YUf8Ncved+VC4xikNJg30yg2kRKVSFygRGuiPRFf1Tw",
+	"jlrzu8MilKNQ9LauhjA5QDa/POGej6xuvt9qV2jYNLD+cYFdyaD2dQEtTt+MUI1hQQlmbnDK+FrWPTA/",
+	"1ER92fMBjTELe6Np7SsZbVtNr2rFnvdm05Uv9ux26KzQfc0SRIiIPexA1bvBG5+KCRaqJvXwe/Lap2me",
+	"iRd3fGyn56tS1r806L1QGHFdwNzVZvY42vvZDguHAy0cfgzv8JhVRohhgcppXilkt0YCxffLHu+YbFc6",
+	"r7+WtpXXNclimUuHdNxjRagBnd6aJCHZ4ZaLVMpMunzemU7Zh1w90hKEunSktN4fM2tVhLRWVHY/HByk",
+	"IHHr8b/yi+6dt+OZ09SNgG/lIG315fyHnODVvKunL1W1vrYa3+Z/4IoVfiVA9V1CXBwswSkIvZPwZ4Zp",
+	"jOz38pH5Xr5PJlM4qMu0yuHVYcyOO9nMWXVlSjGW2KgouKv0B7pdQEWGpGaywVyv3xy0wGiJZS1fuzgj",
+	"Qp5nQDdbW6rzEjpPiSznSMqrWyaMTsks5xAXZiK6KSyoySR7OcAu6FWatKsMI0ThDvTpOS563DH/L1bo",
+	"Hc3IAihSlEoZhdrIjBSQtO1wUCXBBesQyWbIS5dYNbaBAbzAWfu1mUWh/gFVfBv+wfeBVYQSzI1gDZEG",
+	"veaxKUgotrnR7Y6bOZ9PK9c7Pt6FjmuB6mf8k6R5imie3gBHbGrnCkXN6+Ek8UmQkJQ43dpgZywe6Nfs",
+	"BovG/ZHlcPTn29ZdVkCXWGqHdTfHshLMpDYB3GgZpNvKhcZ5KzN81WU6iEEVKnpqDWJPr3pVelO92Q2l",
+	"nwt4as2GgYobzu4E1CQaFgh1OYbEwXL5vwAAAP//",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

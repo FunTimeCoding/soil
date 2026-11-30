@@ -6,5 +6,5 @@ import (
 )
 
 func Run(o *option.Ceph) {
-	goc.Run(o.Command, false)
+	goc.Run(o.Directory, o.Command, false)
 }

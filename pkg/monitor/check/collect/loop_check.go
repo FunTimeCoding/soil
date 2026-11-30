@@ -6,7 +6,10 @@ import (
 	"time"
 )
 
-func loopCheck(t time.Time) {
+func loopCheck(
+	t time.Time,
+	collectors []string,
+) {
 	console.Format("Time: %s\n", t.Format(timeConstant.DateMinute))
-	Check(false, false)
+	Check(false, false, collectors)
 }

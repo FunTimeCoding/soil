@@ -7,7 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goanalyze/option"
 )
 
-func Analyze(o *option.Analyze) *output.Results {
+func Analyze(o *option.Analyze) (*output.Results, error) {
 	patterns := analyzedPatterns(o)
 	loadedPatterns := patterns
 
@@ -15,18 +15,16 @@ func Analyze(o *option.Analyze) *output.Results {
 		loadedPatterns = resolve.WithMainModule(patterns)
 	}
 
-	directory := o.Index
+	raw, reported, e := load(o.Root, patterns, loadedPatterns)
 
-	if directory == "" {
-		directory = index.DefaultDirectory()
+	if e != nil {
+		return nil, e
 	}
-
-	raw, reported := load(o.Root, patterns, loadedPatterns)
 
 	return AnalyzeLoaded(
 		o,
 		raw,
 		reported,
-		index.New(directory, o.Root, Kinds()...),
-	)
+		index.New(o.Index, o.Root, Kinds()...),
+	), nil
 }

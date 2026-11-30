@@ -29,7 +29,7 @@ func (m *Model) keyEvent(g tea.KeyMsg) (tea.Model, tea.Cmd) {
 		system.OpenBrowser(m.selectedItem().Link)
 	case constant.KeyR:
 		if !m.auto {
-			return m, fetch.Command()
+			return m, fetch.Command(m.collectors)
 		}
 	case constant.KeyM:
 		if m.auto {

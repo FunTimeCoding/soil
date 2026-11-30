@@ -5,7 +5,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/types/sibling_walk"
 	"github.com/funtimecoding/soil/pkg/markup/heading"
 	"github.com/funtimecoding/soil/pkg/source/warm_forest"
-	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 )
 
@@ -15,7 +14,7 @@ func NewWithForest(
 	trees *warm_forest.Forest,
 ) *Repository {
 	result := &Repository{
-		Root:           system.AbsolutePath(root),
+		Root:           root,
 		Files:          files,
 		trees:          trees,
 		contents:       map[string][]string{},

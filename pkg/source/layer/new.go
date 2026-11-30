@@ -1,10 +1,6 @@
 package layer
 
-import (
-	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/source/snapshot"
-	"path/filepath"
-)
+import "github.com/funtimecoding/soil/pkg/source/snapshot"
 
 func New(
 	parent *Layer,
@@ -26,12 +22,7 @@ func New(
 		return result
 	}
 
-	for _, r := range roots {
-		a, e := filepath.Abs(r)
-		errors.PanicOnError(e)
-		result.roots = append(result.roots, a)
-	}
-
+	result.roots = append(result.roots, roots...)
 	result.before = snapshot.Take(result.roots...)
 
 	return result

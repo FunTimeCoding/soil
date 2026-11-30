@@ -6,4 +6,5 @@ type Status struct {
 	Verbose  bool
 	Path     string
 	Depth    int
+	Exclude  []string
 }

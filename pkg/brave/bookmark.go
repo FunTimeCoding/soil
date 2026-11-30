@@ -7,8 +7,11 @@ import (
 	"path/filepath"
 )
 
-func Bookmark(profile string) (*bookmark.File, error) {
-	p, e := Profile(profile)
+func Bookmark(
+	settings string,
+	profile string,
+) (*bookmark.File, error) {
+	p, e := Profile(settings, profile)
 
 	if e != nil {
 		return nil, e

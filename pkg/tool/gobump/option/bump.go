@@ -1,5 +1,6 @@
 package option
 
 type Bump struct {
-	Increase string
+	Increase  string
+	Directory string
 }

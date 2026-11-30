@@ -9,7 +9,10 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func attributeCommand(t *terminal.Terminal) *cobra.Command {
+func attributeCommand(
+	root string,
+	t *terminal.Terminal,
+) *cobra.Command {
 	o := option.NewAttribute()
 	result := &cobra.Command{
 		Use:   constant.AttributeUsage,
@@ -19,7 +22,7 @@ func attributeCommand(t *terminal.Terminal) *cobra.Command {
 			_ *cobra.Command,
 			arguments []string,
 		) {
-			o.Root = root()
+			o.Root = root
 			o.Patterns = patterns(arguments)
 
 			if c := crap.RunAttribute(o); c != 0 {

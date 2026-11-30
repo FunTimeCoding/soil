@@ -9,8 +9,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/system/join"
 )
 
-func ImportAleevaFiles() {
-	downloads := join.Absolute(system.Home(), systemConstant.DownloadsPath)
+func ImportAleevaFiles(
+	home string,
+	temporary string,
+) {
+	downloads := system.HomePath(home, systemConstant.DownloadsPath)
 
 	for _, file := range system.FilesMatching(
 		downloads,
@@ -18,7 +21,7 @@ func ImportAleevaFiles() {
 	) {
 		source := join.Absolute(downloads, file)
 		destination := join.Absolute(
-			systemConstant.Temporary,
+			temporary,
 			fmt.Sprintf(
 				"%s%s%s",
 				constant.AleevaPrefix,

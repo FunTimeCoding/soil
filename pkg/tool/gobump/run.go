@@ -1,6 +1,7 @@
 package gobump
 
 import (
+	"fmt"
 	"github.com/coreos/go-semver/semver"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/git"
@@ -11,26 +12,28 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobump/option"
 )
 
-func Run(o *option.Bump) {
-	d := system.WorkDirectory()
+func Run(o *option.Bump) error {
+	d := o.Directory
 
-	if r := git.FindDirectory(); r != "" && system.ModuleRoot(d, r) != r {
-		system.Exitf(
-			1,
-			"%s is a nested module, its version line is not supported yet\n",
+	if r := system.FindDirectoryUp(
+		d,
+		gitConstant.Directory,
+	); r != "" && system.ModuleRoot(d, r) != r {
+		return fmt.Errorf(
+			"%s is a nested module, its version line is not supported yet",
 			system.ModuleRoot(d, r),
 		)
 	}
 
-	if !git.IsCleanCommand() {
+	if !git.IsCleanCommand(d) {
 		s := git.Status(d)
 
 		if !git.IsClean(s, false) {
-			system.Exitf(1, "not clean:\n%s\n", s.String())
+			return fmt.Errorf("not clean:\n%s", s.String())
 		}
 	}
 
-	git.Fetch()
+	git.Fetch(d)
 	var next *semver.Version
 
 	if versions := git.Versions(d); len(versions) == 0 {
@@ -47,11 +50,13 @@ func Run(o *option.Bump) {
 	case constant.Major:
 		next.BumpMajor()
 	default:
-		system.Exitf(1, "unexpected increase: %s\n", o.Increase)
+		return fmt.Errorf("unexpected increase: %s", o.Increase)
 	}
 
 	nextString := key_value.Empty(gitConstant.VersionPrefix, next.String())
 	console.Format("Tag: %s\n", nextString)
-	git.Tag(nextString)
-	git.Push()
+	git.Tag(d, nextString)
+	git.Push(d)
+
+	return nil
 }
