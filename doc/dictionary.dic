@@ -38,8 +38,8 @@ technitium
 trivy
 
 # Go
-GOPROXY
 GOFLAGS
+GOPROXY
 errcheck
 goanalyze
 golangci

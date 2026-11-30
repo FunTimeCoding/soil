@@ -1817,6 +1817,99 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /api/choice-sets/{name}/choices/{choice}:
+    put:
+      operationId: addChoiceSetChoice
+      parameters:
+      - name: name
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Choice set name.
+      - name: choice
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Choice value.
+      responses:
+        "200":
+          description: Choice present. Returns the choice set, unchanged when it already held the choice.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChoiceSet"
+        "400":
+          description: NetBox refused the request.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No choice set by that name.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to add choice.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: NetBox is unreachable.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      operationId: removeChoiceSetChoice
+      parameters:
+      - name: name
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Choice set name.
+      - name: choice
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Choice value.
+      responses:
+        "200":
+          description: Choice absent. Returns the choice set, unchanged when it did not hold the choice.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChoiceSet"
+        "400":
+          description: NetBox refused the request, as it does while objects still hold the choice.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No choice set by that name.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to remove choice.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: NetBox is unreachable.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /api/custom-fields:
     get:
       operationId: listCustomFields

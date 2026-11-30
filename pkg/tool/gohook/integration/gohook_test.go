@@ -107,7 +107,7 @@ func TestInstallAndUninstall(t *testing.T) {
 	assert.StringContains(
 		t,
 		"exec gohook run pre-push",
-		system.ReadFileUnsafe(stub),
+		system.MustReadFileUnsafe(stub),
 	)
 	assert.True(t, system.IsExecutable(stub))
 	gohook.Uninstall(c)
@@ -150,7 +150,7 @@ func TestRunCommitMessagePassesArgument(t *testing.T) {
 	assert.String(
 		t,
 		"subject\n",
-		system.ReadFileUnsafe(filepath.Join(clone, "seen-message")),
+		system.MustReadFileUnsafe(filepath.Join(clone, "seen-message")),
 	)
 }
 

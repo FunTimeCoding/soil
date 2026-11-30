@@ -7,7 +7,7 @@ import (
 
 func Load(path string) *Report {
 	var result Report
-	notation.MustDecodeBytes(system.ReadBytesUnsafe(path), &result, false)
+	notation.MustDecodeBytes(system.MustReadBytesUnsafe(path), &result, false)
 
 	return &result
 }

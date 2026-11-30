@@ -1,8 +1,8 @@
 package warm_tree
 
 import (
+	"github.com/funtimecoding/soil/pkg/system"
 	"io/fs"
-	"os"
 	"path"
 	"path/filepath"
 )
@@ -23,7 +23,7 @@ func (t *Tree) Read(p string) ([]byte, error) {
 		return cached, nil
 	}
 
-	b, f := os.ReadFile(filepath.Join(t.root, filepath.FromSlash(clean)))
+	b, f := system.ReadBytes(t.root, filepath.FromSlash(clean))
 
 	if f != nil {
 		return nil, f

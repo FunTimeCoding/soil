@@ -6,6 +6,11 @@ import (
 )
 
 type CustomizationClient interface {
+	AddChoiceSetChoice(
+		x context.Context,
+		name string,
+		choice string,
+	) (client.ChoiceSet, error)
 	CreateChoiceSet(
 		x context.Context,
 		name string,
@@ -50,6 +55,11 @@ type CustomizationClient interface {
 	ListCustomFields(
 		x context.Context,
 	) ([]*client.CustomField, error)
+	RemoveChoiceSetChoice(
+		x context.Context,
+		name string,
+		choice string,
+	) (client.ChoiceSet, error)
 	UpdateChoiceSet(
 		x context.Context,
 		name string,

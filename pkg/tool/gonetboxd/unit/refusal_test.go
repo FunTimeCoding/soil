@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
@@ -18,6 +19,33 @@ func TestRejectedCreateIsBadRequestWithoutSentry(t *testing.T) {
 	status, events := refusal_tester.Create(t, validation.New("slug: exists"))
 	assert.Integer(t, http.StatusBadRequest, status)
 	assert.Integer(t, 0, events)
+}
+
+func TestRefusedChoiceRemovalBadRequestWithoutSentry(t *testing.T) {
+	s := base.New(
+		t,
+		service_tester.WithClient(
+			refusing_source.New(
+				t,
+				validation.New(
+					"non_field_errors: Cannot remove choice alfa as there are device objects which reference it.",
+				),
+			),
+		),
+	)
+	response, e := s.GeneratedClient().RemoveChoiceSetChoiceWithResponse(
+		context.Background(),
+		"bravo",
+		"alfa",
+	)
+	assert.FatalOnError(t, e)
+	assert.Integer(t, http.StatusBadRequest, response.StatusCode())
+	assert.StringContains(
+		t,
+		"Cannot remove choice alfa",
+		response.JSON400.Error,
+	)
+	assert.Count(t, 0, s.Reporter.Events())
 }
 
 func TestRefusedTokenIsCaptured(t *testing.T) {

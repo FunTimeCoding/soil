@@ -11,7 +11,7 @@ import (
 
 func (c *Client) loadCredential() *oauth2.Config {
 	result, e := google.ConfigFromJSON(
-		system.ReadBytes(c.directory, constant.CredentialFile),
+		system.MustReadBytes(c.directory, constant.CredentialFile),
 		gmail.GmailReadonlyScope,
 	)
 	errors.PanicOnError(e)

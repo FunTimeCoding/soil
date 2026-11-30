@@ -1,8 +1,6 @@
 package dictionary
 
 import (
-	"bufio"
-	"github.com/funtimecoding/soil/pkg/errors"
 	soilStrings "github.com/funtimecoding/soil/pkg/strings"
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
 	"github.com/funtimecoding/soil/pkg/system"
@@ -10,21 +8,11 @@ import (
 )
 
 func ScanFile(
-	path string,
+	base string,
+	name string,
 	w map[string]*WordUsage,
 ) {
-	f := system.Open(path)
-	defer errors.LogClose(f)
-	b := strings.Builder{}
-	s := bufio.NewScanner(f)
-
-	for s.Scan() {
-		b.WriteString(s.Text())
-		b.WriteString(stringsConstant.Unix)
-	}
-
-	errors.PanicOnError(s.Err())
-	raw := b.String()
+	raw := system.MustReadFile(base, name)
 	token := map[string]bool{}
 	tokenize(strings.ToLower(raw), token)
 	tokenize(

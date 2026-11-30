@@ -18,7 +18,7 @@ func TestReadBytesLeavesNoHandleOpen(t *testing.T) {
 	before := fixture.OpenHandles(t)
 
 	for range 200 {
-		assert.String(t, "bravo", string(system.ReadBytes(base, "alfa")))
+		assert.String(t, "bravo", string(system.MustReadBytes(base, "alfa")))
 	}
 
 	assert.True(t, fixture.OpenHandles(t)-before < 50)

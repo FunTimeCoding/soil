@@ -5,12 +5,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/gw2"
 	gw2Constant "github.com/funtimecoding/soil/pkg/gw2/constant"
 	"github.com/funtimecoding/soil/pkg/gw2/log_manager/log"
-	"os"
-	"path/filepath"
+	"github.com/funtimecoding/soil/pkg/system"
 )
 
 func (s *Service) SyncLogCache(x context.Context) []error {
-	b, e := os.ReadFile(filepath.Join(s.logCachePath, gw2Constant.LogFile))
+	b, e := system.ReadBytes(s.logCachePath, gw2Constant.LogFile)
 
 	if e != nil {
 		return []error{e}

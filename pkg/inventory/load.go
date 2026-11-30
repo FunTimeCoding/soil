@@ -9,7 +9,9 @@ import (
 
 func Load[T any, P face.Entry[T]](path string) *Inventory[T, P] {
 	result := &Inventory[T, P]{}
-	errors.PanicOnError(yaml.Unmarshal(system.ReadBytesUnsafe(path), result))
+	errors.PanicOnError(
+		yaml.Unmarshal(system.MustReadBytesUnsafe(path), result),
+	)
 	errors.PanicOnError(result.Validate())
 
 	return result

@@ -9,7 +9,9 @@ import (
 
 func Load(path string) *Board {
 	result := &Board{}
-	errors.PanicOnError(yaml.Unmarshal(system.ReadBytesUnsafe(path), result))
+	errors.PanicOnError(
+		yaml.Unmarshal(system.MustReadBytesUnsafe(path), result),
+	)
 
 	if result.Tail.Columns == 0 {
 		result.Tail.Columns = constant.DefaultTailColumns

@@ -27,6 +27,8 @@ func addCatalogCommands(
 	o.AddCommand(getChoiceSet(c, t))
 	o.AddCommand(createChoiceSet(c, t))
 	o.AddCommand(updateChoiceSet(c, t))
+	o.AddCommand(addChoiceSetChoice(c, t))
+	o.AddCommand(removeChoiceSetChoice(c, t))
 	o.AddCommand(deleteChoiceSet(c, t))
 	o.AddCommand(listCustomFields(c, t))
 	o.AddCommand(createCustomField(c, t))

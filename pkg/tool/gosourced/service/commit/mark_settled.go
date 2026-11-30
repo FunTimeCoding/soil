@@ -3,6 +3,7 @@ package commit
 import (
 	"github.com/funtimecoding/soil/pkg/errors/load_failure"
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
+	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"golang.org/x/mod/modfile"
 	"os"
@@ -21,7 +22,7 @@ func MarkSettled(
 		return e
 	}
 
-	b, f := os.ReadFile(filepath.Join(directory, goModConstant.ModFile))
+	b, f := system.ReadBytes(directory, goModConstant.ModFile)
 
 	if f != nil {
 		return e

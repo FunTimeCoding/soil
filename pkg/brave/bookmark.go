@@ -3,8 +3,7 @@ package brave
 import (
 	"github.com/funtimecoding/soil/pkg/brave/bookmark"
 	"github.com/funtimecoding/soil/pkg/brave/constant"
-	"os"
-	"path/filepath"
+	"github.com/funtimecoding/soil/pkg/system"
 )
 
 func Bookmark(
@@ -17,7 +16,7 @@ func Bookmark(
 		return nil, e
 	}
 
-	b, f := os.ReadFile(filepath.Join(p.Path, constant.BookmarksFile))
+	b, f := system.ReadBytes(p.Path, constant.BookmarksFile)
 
 	if f != nil {
 		return nil, f

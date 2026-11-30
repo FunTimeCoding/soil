@@ -160,7 +160,7 @@ func TestSyncRemovesStaleIndexLock(t *testing.T) {
 	assert.String(
 		t,
 		"after lock",
-		system.ReadFile(s.CloneDirectory, "tracked.txt"),
+		system.MustReadFile(s.CloneDirectory, "tracked.txt"),
 	)
 }
 
@@ -180,7 +180,11 @@ func TestSyncHealsLocalDrift(t *testing.T) {
 	result = s.Sync()
 	assert.True(t, result.Changed)
 	assert.Nil(t, result.Error)
-	assert.String(t, "second", system.ReadFile(s.CloneDirectory, "tracked.txt"))
+	assert.String(
+		t,
+		"second",
+		system.MustReadFile(s.CloneDirectory, "tracked.txt"),
+	)
 }
 
 func TestSyncHealsCorruptRepository(t *testing.T) {

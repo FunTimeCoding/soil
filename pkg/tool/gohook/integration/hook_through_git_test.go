@@ -41,7 +41,7 @@ func TestPreCommitThroughGitRefusesFixer(t *testing.T) {
 	assert.String(
 		t,
 		"package a // fixed\n",
-		system.ReadFileUnsafe(filepath.Join(clone, "a.go")),
+		system.MustReadFileUnsafe(filepath.Join(clone, "a.go")),
 	)
 	repository_tester.Command(clone, "add", "a.go")
 	assert.Integer(

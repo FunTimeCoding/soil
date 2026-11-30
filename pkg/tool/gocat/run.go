@@ -31,7 +31,7 @@ func Run(directory string) {
 	var codeLines []string
 
 	for _, file := range files {
-		lines := split.NewLine(system.ReadFileUnsafe(file))
+		lines := split.NewLine(system.MustReadFileUnsafe(file))
 		inImportBlock := false
 		skipEmptyLines := true
 

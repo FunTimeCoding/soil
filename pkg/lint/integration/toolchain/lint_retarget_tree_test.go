@@ -34,7 +34,7 @@ func TestRetargetTreeRewritesOnlyWhatMentionsMove(t *testing.T) {
 		documents[0].Content,
 	)
 	assert.Count(t, 1, documents[0].Changes)
-	assert.String(t, note, system.ReadFile(d, "doc/note.md"))
+	assert.String(t, note, system.MustReadFile(d, "doc/note.md"))
 }
 
 func TestRetargetFilesSkipsDocumentDeletedAfterWalk(t *testing.T) {

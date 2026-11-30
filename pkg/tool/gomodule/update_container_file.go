@@ -23,7 +23,7 @@ func updateContainerFile(
 	}
 
 	d := project.ReplaceGoFromVersion(
-		system.ReadFile(directory, file),
+		system.MustReadFile(directory, file),
 		v.String(),
 	)
 	c := github.New(token)

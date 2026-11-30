@@ -10,7 +10,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/audit_configuration"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/claude_settings"
-	"os"
 	"path/filepath"
 	"sort"
 	"strings"
@@ -24,7 +23,7 @@ func ModelContextPermissions(
 		return nil
 	}
 
-	b, e := os.ReadFile(filepath.Join(base, constant.ClaudeSettingsPath))
+	b, e := system.ReadBytes(base, constant.ClaudeSettingsPath)
 
 	if e != nil {
 		return nil

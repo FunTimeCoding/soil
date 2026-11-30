@@ -2,6 +2,7 @@ package configuration
 
 import (
 	"fmt"
+	"github.com/funtimecoding/soil/pkg/errors"
 	gitConstant "github.com/funtimecoding/soil/pkg/git/constant"
 	"github.com/funtimecoding/soil/pkg/markup"
 	"github.com/funtimecoding/soil/pkg/strings/join"
@@ -28,8 +29,10 @@ func Load(root string) *Configuration {
 		)
 	}
 
+	relative, e := filepath.Rel(root, path)
+	errors.PanicOnError(e)
 	result := New(root, path)
-	markup.MustDecode(system.ReadFileUnsafe(path), &result.Hooks)
+	markup.MustDecode(system.MustReadFile(root, relative), &result.Hooks)
 
 	for hook, jobs := range result.Hooks {
 		if !slices.Contains(gitConstant.Hooks, hook) {

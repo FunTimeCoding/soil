@@ -13,5 +13,5 @@ func PackageBytes(t *testing.T) []byte {
 	path := filepath.Join(directory, "test.apk")
 	package_server_tester.CreateTestPackage(directory, path)
 
-	return system.ReadBytesUnsafe(path)
+	return system.MustReadBytesUnsafe(path)
 }

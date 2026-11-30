@@ -74,7 +74,7 @@ func (c *Client) Packer(
 		preseedPath,
 		fmt.Sprintf(
 			"%s\nd-i base-installer/install-recommends boolean false\nd-i grub-installer/bootdev string default\ntasksel tasksel/skip-tasks string standard\ntasksel tasksel/first multiselect ssh-server\nd-i pkgsel/include string sudo\nd-i passwd/root-password password %s\nd-i passwd/root-password-again password %s\nd-i passwd/user-fullname string %s\nd-i passwd/username string %s\nd-i passwd/user-password password %s\nd-i passwd/user-password-again password %s\nd-i preseed/late_command string \\\n  %s\n",
-			system.ReadFile(c.workDirectory, preseedName),
+			system.MustReadFile(c.workDirectory, preseedName),
 			rootPassword,
 			rootPassword,
 			userFullName,

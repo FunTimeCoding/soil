@@ -30,7 +30,7 @@ func TestGenerateMovesReportOutUnderItsDate(t *testing.T) {
 	assert.String(
 		t,
 		"report",
-		system.ReadFile(filepath.Dir(v.Path), filepath.Base(v.Path)),
+		system.MustReadFile(filepath.Dir(v.Path), filepath.Base(v.Path)),
 	)
 	assert.True(t, p.Workdir() != "")
 	assert.False(t, system.DirectoryExists(p.Workdir()))

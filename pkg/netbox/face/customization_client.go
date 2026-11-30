@@ -15,6 +15,10 @@ import (
 )
 
 type CustomizationClient interface {
+	AddChoiceSetChoice(
+		name string,
+		choice string,
+	) (*choice_set.Set, error)
 	Bookmarks() ([]*bookmark.Bookmark, error)
 	ChoiceSet(n string) (*choice_set.Set, error)
 	ChoiceSets() ([]*choice_set.Set, error)
@@ -30,6 +34,10 @@ type CustomizationClient interface {
 	CustomFields() ([]*custom_field.Field, error)
 	DeleteChoiceSet(name string) error
 	DeleteCustomField(name string) error
+	RemoveChoiceSetChoice(
+		name string,
+		choice string,
+	) (*choice_set.Set, error)
 	SetChoiceSetChoices(
 		name string,
 		choices []string,

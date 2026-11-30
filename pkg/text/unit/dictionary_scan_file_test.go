@@ -2,9 +2,11 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/text/dictionary"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -28,12 +30,31 @@ func TestScanFileSplitsIdentifiers(t *testing.T) {
 		"absent":       dictionary.NewWordUsage("absent", "Test", false),
 		"naïve":        dictionary.NewWordUsage("naïve", "Test", false),
 	}
-	dictionary.ScanFile(filepath.Join(d, "sample.go"), usage)
+	dictionary.ScanFile(d, "sample.go", usage)
 	assert.True(t, usage["match"].Used)
 	assert.True(t, usage["banner"].Used)
 	assert.True(t, usage["aquasecurity"].Used)
 	assert.True(t, usage["naïve"].Used)
 	assert.False(t, usage["aquasec"].Used)
+	assert.False(t, usage["absent"].Used)
+}
+
+func TestScanFileReadsLineBeyondScannerLimit(t *testing.T) {
+	d := t.TempDir()
+	assert.FatalOnError(
+		t,
+		os.WriteFile(
+			filepath.Join(d, "minified.json"),
+			[]byte(join.Empty(strings.Repeat("a ", 40000), "beyond")),
+			0644,
+		),
+	)
+	usage := map[string]*dictionary.WordUsage{
+		"beyond": dictionary.NewWordUsage("beyond", "Test", false),
+		"absent": dictionary.NewWordUsage("absent", "Test", false),
+	}
+	dictionary.ScanFile(d, "minified.json", usage)
+	assert.True(t, usage["beyond"].Used)
 	assert.False(t, usage["absent"].Used)
 }
 
@@ -53,7 +74,7 @@ func TestScanFileSplitsDigits(t *testing.T) {
 		"qcow":   dictionary.NewWordUsage("qcow", "Test", false),
 		"absent": dictionary.NewWordUsage("absent", "Test", false),
 	}
-	dictionary.ScanFile(filepath.Join(d, "sample.md"), usage)
+	dictionary.ScanFile(d, "sample.md", usage)
 	assert.True(t, usage["aarch"].Used)
 	assert.True(t, usage["microk"].Used)
 	assert.True(t, usage["qcow"].Used)

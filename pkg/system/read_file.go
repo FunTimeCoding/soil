@@ -3,6 +3,8 @@ package system
 func ReadFile(
 	base string,
 	name string,
-) string {
-	return string(ReadBytes(base, name))
+) (string, error) {
+	result, e := ReadBytes(base, name)
+
+	return string(result), e
 }

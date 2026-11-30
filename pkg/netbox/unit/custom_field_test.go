@@ -62,3 +62,79 @@ func TestSelectionFieldTargetsDevicesAndVirtualMachines(t *testing.T) {
 	assert.String(t, "alfa", v.ChoiceSet)
 	assert.String(t, "multiselect", v.Kind)
 }
+
+func TestAddedChoiceSetChoiceSentWithWholeList(t *testing.T) {
+	r := fixture.NewRecorder()
+	s := fixture.NewServer(r)
+	defer s.Close()
+	c := netbox.New(
+		locator.New("netbox.example.org"),
+		"token",
+		netbox.WithServer(s.URL),
+	)
+	defer c.Close()
+	_, e := c.AddChoiceSetChoice("alfa", "delta")
+	assert.FatalOnError(t, e)
+	assert.Any(
+		t,
+		map[string]any{
+			"extra_choices": []any{
+				[]any{"bravo", "bravo"},
+				[]any{"charlie", "charlie"},
+				[]any{"delta", "delta"},
+			},
+		},
+		r.Patched,
+	)
+}
+
+func TestPresentChoiceSetChoiceAddedWithoutWrite(t *testing.T) {
+	r := fixture.NewRecorder()
+	s := fixture.NewServer(r)
+	defer s.Close()
+	c := netbox.New(
+		locator.New("netbox.example.org"),
+		"token",
+		netbox.WithServer(s.URL),
+	)
+	defer c.Close()
+	v, e := c.AddChoiceSetChoice("alfa", "bravo")
+	assert.FatalOnError(t, e)
+	assert.Nil(t, r.Patched)
+	assert.Strings(t, []string{"bravo", "charlie"}, v.Choices)
+}
+
+func TestRemovedChoiceSetChoiceSentWithRestOfList(t *testing.T) {
+	r := fixture.NewRecorder()
+	s := fixture.NewServer(r)
+	defer s.Close()
+	c := netbox.New(
+		locator.New("netbox.example.org"),
+		"token",
+		netbox.WithServer(s.URL),
+	)
+	defer c.Close()
+	_, e := c.RemoveChoiceSetChoice("alfa", "bravo")
+	assert.FatalOnError(t, e)
+	assert.Any(
+		t,
+		map[string]any{"extra_choices": []any{[]any{"charlie", "charlie"}}},
+		r.Patched,
+	)
+}
+
+func TestAbsentChoiceSetChoiceRemovedWithoutWrite(t *testing.T) {
+	r := fixture.NewRecorder()
+	s := fixture.NewServer(r)
+	defer s.Close()
+	c := netbox.New(
+		locator.New("netbox.example.org"),
+		"token",
+		netbox.WithServer(s.URL),
+	)
+	defer c.Close()
+	v, e := c.RemoveChoiceSetChoice("alfa", "delta")
+	assert.FatalOnError(t, e)
+	assert.Nil(t, r.Patched)
+	assert.Strings(t, []string{"bravo", "charlie"}, v.Choices)
+}

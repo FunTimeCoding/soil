@@ -24,7 +24,7 @@ func TestReplaceAppliesEveryBlock(t *testing.T) {
 			&out,
 		),
 	)
-	assert.String(t, "ALPHA\nbeta\nGAMMA\n", system.ReadFileUnsafe(path))
+	assert.String(t, "ALPHA\nbeta\nGAMMA\n", system.MustReadFileUnsafe(path))
 	assert.StringContains(t, "@@ block 2, line 3\n-gamma\n+GAMMA", out.String())
 	assert.StringContains(t, "2 blocks applied", out.String())
 }
@@ -41,7 +41,7 @@ func TestReplaceDryRunWritesNothing(t *testing.T) {
 			&out,
 		),
 	)
-	assert.String(t, "alpha\nbeta\n", system.ReadFileUnsafe(path))
+	assert.String(t, "alpha\nbeta\n", system.MustReadFileUnsafe(path))
 	assert.StringContains(t, "would apply (dry run", out.String())
 }
 
@@ -54,7 +54,7 @@ func TestReplaceWritesNothingWhenOneBlockFails(t *testing.T) {
 		&bytes.Buffer{},
 	)
 	assert.StringContains(t, "block 2: search not found", assert.Failure(t, e))
-	assert.String(t, "alpha\nbeta\n", system.ReadFileUnsafe(path))
+	assert.String(t, "alpha\nbeta\n", system.MustReadFileUnsafe(path))
 }
 
 func TestReplaceRefusesAmbiguousSearch(t *testing.T) {
@@ -109,7 +109,7 @@ func TestReplaceDeletesWholeLine(t *testing.T) {
 			&bytes.Buffer{},
 		),
 	)
-	assert.String(t, "alpha\ngamma\n", system.ReadFileUnsafe(path))
+	assert.String(t, "alpha\ngamma\n", system.MustReadFileUnsafe(path))
 }
 
 func TestReplaceHintsAtWhitespace(t *testing.T) {
@@ -201,7 +201,7 @@ func TestSpanUntilDeletesSectionAndKeepsEnd(t *testing.T) {
 			&out,
 		),
 	)
-	assert.String(t, "# a\n\n## Bravo\nz\n", system.ReadFileUnsafe(path))
+	assert.String(t, "# a\n\n## Bravo\nz\n", system.MustReadFileUnsafe(path))
 	assert.StringContains(
 		t,
 		"@@ block 1, line 3\n-## Alfa\n-x\n-y\n-\n",
@@ -225,7 +225,11 @@ func TestSpanUntilKeepsEndOnItsOwnLine(t *testing.T) {
 			&bytes.Buffer{},
 		),
 	)
-	assert.String(t, "## Alfa\nnew\n## Bravo\n", system.ReadFileUnsafe(path))
+	assert.String(
+		t,
+		"## Alfa\nnew\n## Bravo\n",
+		system.MustReadFileUnsafe(path),
+	)
 }
 
 func TestSpanThroughRemovesEnd(t *testing.T) {
@@ -244,7 +248,7 @@ func TestSpanThroughRemovesEnd(t *testing.T) {
 			&bytes.Buffer{},
 		),
 	)
-	assert.String(t, "a X tail\n", system.ReadFileUnsafe(path))
+	assert.String(t, "a X tail\n", system.MustReadFileUnsafe(path))
 }
 
 func TestSpanToEndReplacesRest(t *testing.T) {
@@ -263,7 +267,7 @@ func TestSpanToEndReplacesRest(t *testing.T) {
 			&bytes.Buffer{},
 		),
 	)
-	assert.String(t, "keep\n## Echo\nnone\n", system.ReadFileUnsafe(path))
+	assert.String(t, "keep\n## Echo\nnone\n", system.MustReadFileUnsafe(path))
 }
 
 func TestSpanTakesFirstEndAfterStart(t *testing.T) {
@@ -285,7 +289,11 @@ func TestSpanTakesFirstEndAfterStart(t *testing.T) {
 			&bytes.Buffer{},
 		),
 	)
-	assert.String(t, "## End\n## End\ny\n## End\n", system.ReadFileUnsafe(path))
+	assert.String(
+		t,
+		"## End\n## End\ny\n## End\n",
+		system.MustReadFileUnsafe(path),
+	)
 }
 
 func TestSpanRefusesMissingEnd(t *testing.T) {
@@ -306,7 +314,7 @@ func TestSpanRefusesMissingEnd(t *testing.T) {
 		"block 1: end not found after the start at line 2",
 		assert.Failure(t, e),
 	)
-	assert.String(t, "## Bravo\n## Alfa\nx\n", system.ReadFileUnsafe(path))
+	assert.String(t, "## Bravo\n## Alfa\nx\n", system.MustReadFileUnsafe(path))
 }
 
 func TestSpanRefusesMissingClosing(t *testing.T) {
@@ -358,7 +366,7 @@ func TestAfterInsertsBelowAnchorLine(t *testing.T) {
 	assert.String(
 		t,
 		"| a | 1 |\n| c | 3 |\n| b | 2 |\n",
-		system.ReadFileUnsafe(path),
+		system.MustReadFileUnsafe(path),
 	)
 	assert.StringContains(t, "@@ block 1, line 1\n+| c | 3 |\n", out.String())
 }
@@ -374,7 +382,7 @@ func TestAfterLastLineWithoutNewline(t *testing.T) {
 			&bytes.Buffer{},
 		),
 	)
-	assert.String(t, "alpha\nbeta\ngamma", system.ReadFileUnsafe(path))
+	assert.String(t, "alpha\nbeta\ngamma", system.MustReadFileUnsafe(path))
 }
 
 func TestBeforeInsertsAboveAnchorLine(t *testing.T) {
@@ -395,7 +403,7 @@ func TestBeforeInsertsAboveAnchorLine(t *testing.T) {
 	assert.String(
 		t,
 		"alpha\nbeta\n| **Foxtrot** | | |\n",
-		system.ReadFileUnsafe(path),
+		system.MustReadFileUnsafe(path),
 	)
 }
 
@@ -418,7 +426,7 @@ func TestInsertAtSpanStartIsNoOverlap(t *testing.T) {
 			&bytes.Buffer{},
 		),
 	)
-	assert.String(t, "a\nb\n## T\n## E\n", system.ReadFileUnsafe(path))
+	assert.String(t, "a\nb\n## T\n## E\n", system.MustReadFileUnsafe(path))
 }
 
 func TestInsertRefusesAnchorSpanRemoves(t *testing.T) {
@@ -437,7 +445,7 @@ func TestInsertRefusesAnchorSpanRemoves(t *testing.T) {
 		"block 2: its anchor at line 2 is inside block 1",
 		assert.Failure(t, e),
 	)
-	assert.String(t, "## S\nx\n## E\n", system.ReadFileUnsafe(path))
+	assert.String(t, "## S\nx\n## E\n", system.MustReadFileUnsafe(path))
 }
 
 func TestAfterRefusesMultilineAnchor(t *testing.T) {

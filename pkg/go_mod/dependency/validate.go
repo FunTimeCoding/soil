@@ -23,7 +23,7 @@ func (d *Dependency) Validate() {
 	}
 
 	for _, f := range d.Files {
-		for _, i := range license.Scan(system.ReadFile(d.Directory, f)) {
+		for _, i := range license.Scan(system.MustReadFile(d.Directory, f)) {
 			if !slices.Contains(d.Identifiers, i) {
 				d.Identifiers = append(d.Identifiers, i)
 			}

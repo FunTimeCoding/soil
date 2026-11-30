@@ -15,8 +15,8 @@ func (o *Tester) ArchiveTar(
 	archivePath string,
 ) {
 	o.t.Helper()
-	archiveSum := sha256.Sum256(system.ReadBytesUnsafe(archivePath))
-	assert.String(o.t,declaredHash, hex.EncodeToString(archiveSum[:]))
+	archiveSum := sha256.Sum256(system.MustReadBytesUnsafe(archivePath))
+	assert.String(o.t, declaredHash, hex.EncodeToString(archiveSum[:]))
 	archiveFile := system.Open(archivePath)
 	defer errors.PanicClose(archiveFile)
 	gzr := system.GnuZipReader(archiveFile)

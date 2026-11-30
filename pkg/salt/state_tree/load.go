@@ -20,11 +20,11 @@ func (t *Tree) load() {
 				relative,
 				join.Empty("/", constant.InitName, constant.StateExtension),
 			),
-			string(system.ReadBytesUnsafe(t.files[relative])),
+			string(system.MustReadBytesUnsafe(t.files[relative])),
 		)
 	}
 
 	if path, exists := t.files[constant.TopFile]; exists {
-		t.parseTop(string(system.ReadBytesUnsafe(path)))
+		t.parseTop(string(system.MustReadBytesUnsafe(path)))
 	}
 }

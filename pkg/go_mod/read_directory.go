@@ -10,7 +10,7 @@ import (
 func ReadDirectory(path string) *modfile.File {
 	result, e := modfile.Parse(
 		constant.ModFile,
-		system.ReadBytes(path, constant.ModFile),
+		system.MustReadBytes(path, constant.ModFile),
 		nil,
 	)
 	errors.PanicOnError(e)

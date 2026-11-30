@@ -52,7 +52,7 @@ spec:
   dataFrom:
   - extract: {key: alfa/example-secret}
 `,
-		system.ReadFile(filepath.Dir(path), filepath.Base(path)),
+		system.MustReadFile(filepath.Dir(path), filepath.Base(path)),
 	)
 }
 
@@ -107,7 +107,7 @@ func TestMigrateLeavesManifestWhenStoreDisagrees(t *testing.T) {
 	assert.StringContains(
 		t,
 		"kind: Secret",
-		system.ReadFile(filepath.Dir(path), filepath.Base(path)),
+		system.MustReadFile(filepath.Dir(path), filepath.Base(path)),
 	)
 }
 

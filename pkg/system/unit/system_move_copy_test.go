@@ -13,7 +13,7 @@ func TestMoveCopyMovesContentAndRemovesSource(t *testing.T) {
 	source := join.Absolute(d, "source")
 	system.SaveFile(source, "content")
 	system.MoveCopy(source, join.Absolute(d, "destination"))
-	assert.String(t, "content", system.ReadFile(d, "destination"))
+	assert.String(t, "content", system.MustReadFile(d, "destination"))
 	assert.False(t, system.FileExists(source))
 }
 

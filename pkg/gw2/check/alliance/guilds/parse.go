@@ -9,7 +9,7 @@ import (
 func Parse(path string) map[string][]string {
 	var result map[string][]string
 	notation.MustDecode(
-		system.ReadFile(path, constant.GuildFile),
+		system.MustReadFile(path, constant.GuildFile),
 		&result,
 		true,
 	)

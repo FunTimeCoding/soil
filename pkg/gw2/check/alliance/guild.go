@@ -9,7 +9,7 @@ import (
 
 func Guild(path string) {
 	for _, guild := range gw2.ParseGuilds(
-		system.ReadFile(path, constant.RemoteFile),
+		system.MustReadFile(path, constant.RemoteFile),
 	) {
 		console.Format("Guild: %s\n", guild.Name)
 	}

@@ -998,6 +998,12 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	UpdateChoiceSet(ctx context.Context, name string, body UpdateChoiceSetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// RemoveChoiceSetChoice performs a DELETE /api/choice-sets/{name}/choices/{choice} (the `RemoveChoiceSetChoice` operationId) request.
+	RemoveChoiceSetChoice(ctx context.Context, name string, choice string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddChoiceSetChoice performs a PUT /api/choice-sets/{name}/choices/{choice} (the `AddChoiceSetChoice` operationId) request.
+	AddChoiceSetChoice(ctx context.Context, name string, choice string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListClusterTypes performs a GET /api/cluster-types (the `ListClusterTypes` operationId) request.
 	ListClusterTypes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -1657,6 +1663,32 @@ func (c *Client) UpdateChoiceSetWithBody(ctx context.Context, name string, conte
 // Takes a body of the `application/json` content type.
 func (c *Client) UpdateChoiceSet(ctx context.Context, name string, body UpdateChoiceSetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateChoiceSetRequest(c.Server, name, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RemoveChoiceSetChoice performs a DELETE /api/choice-sets/{name}/choices/{choice} (the `RemoveChoiceSetChoice` operationId) request.
+func (c *Client) RemoveChoiceSetChoice(ctx context.Context, name string, choice string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRemoveChoiceSetChoiceRequest(c.Server, name, choice)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddChoiceSetChoice performs a PUT /api/choice-sets/{name}/choices/{choice} (the `AddChoiceSetChoice` operationId) request.
+func (c *Client) AddChoiceSetChoice(ctx context.Context, name string, choice string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddChoiceSetChoiceRequest(c.Server, name, choice)
 	if err != nil {
 		return nil, err
 	}
@@ -3789,6 +3821,88 @@ func NewUpdateChoiceSetRequestWithBody(server string, name string, contentType s
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRemoveChoiceSetChoiceRequest constructs an http.Request for the RemoveChoiceSetChoice method
+func NewRemoveChoiceSetChoiceRequest(server string, name string, choice string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "choice", choice, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/choice-sets/%s/choices/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAddChoiceSetChoiceRequest constructs an http.Request for the AddChoiceSetChoice method
+func NewAddChoiceSetChoiceRequest(server string, name string, choice string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "choice", choice, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/choice-sets/%s/choices/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -7234,6 +7348,16 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	UpdateChoiceSetWithResponse(ctx context.Context, name string, body UpdateChoiceSetJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateChoiceSetResponse, error)
 
+	// RemoveChoiceSetChoiceWithResponse performs a DELETE /api/choice-sets/{name}/choices/{choice} (the `RemoveChoiceSetChoice` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	RemoveChoiceSetChoiceWithResponse(ctx context.Context, name string, choice string, reqEditors ...RequestEditorFn) (*RemoveChoiceSetChoiceResponse, error)
+
+	// AddChoiceSetChoiceWithResponse performs a PUT /api/choice-sets/{name}/choices/{choice} (the `AddChoiceSetChoice` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AddChoiceSetChoiceWithResponse(ctx context.Context, name string, choice string, reqEditors ...RequestEditorFn) (*AddChoiceSetChoiceResponse, error)
+
 	// ListClusterTypesWithResponse performs a GET /api/cluster-types (the `ListClusterTypes` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -8593,6 +8717,144 @@ func (r UpdateChoiceSetResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateChoiceSetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RemoveChoiceSetChoiceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ChoiceSet
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RemoveChoiceSetChoiceResponse) GetJSON200() *ChoiceSet {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r RemoveChoiceSetChoiceResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r RemoveChoiceSetChoiceResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r RemoveChoiceSetChoiceResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r RemoveChoiceSetChoiceResponse) GetJSON503() *Error {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r RemoveChoiceSetChoiceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RemoveChoiceSetChoiceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RemoveChoiceSetChoiceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RemoveChoiceSetChoiceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AddChoiceSetChoiceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ChoiceSet
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AddChoiceSetChoiceResponse) GetJSON200() *ChoiceSet {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AddChoiceSetChoiceResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AddChoiceSetChoiceResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AddChoiceSetChoiceResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r AddChoiceSetChoiceResponse) GetJSON503() *Error {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r AddChoiceSetChoiceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AddChoiceSetChoiceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AddChoiceSetChoiceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AddChoiceSetChoiceResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -14060,6 +14322,28 @@ func (c *ClientWithResponses) UpdateChoiceSetWithResponse(ctx context.Context, n
 	return ParseUpdateChoiceSetResponse(rsp)
 }
 
+// RemoveChoiceSetChoiceWithResponse performs a DELETE /api/choice-sets/{name}/choices/{choice} (the `RemoveChoiceSetChoice` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) RemoveChoiceSetChoiceWithResponse(ctx context.Context, name string, choice string, reqEditors ...RequestEditorFn) (*RemoveChoiceSetChoiceResponse, error) {
+	rsp, err := c.RemoveChoiceSetChoice(ctx, name, choice, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveChoiceSetChoiceResponse(rsp)
+}
+
+// AddChoiceSetChoiceWithResponse performs a PUT /api/choice-sets/{name}/choices/{choice} (the `AddChoiceSetChoice` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AddChoiceSetChoiceWithResponse(ctx context.Context, name string, choice string, reqEditors ...RequestEditorFn) (*AddChoiceSetChoiceResponse, error) {
+	rsp, err := c.AddChoiceSetChoice(ctx, name, choice, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddChoiceSetChoiceResponse(rsp)
+}
+
 // ListClusterTypesWithResponse performs a GET /api/cluster-types (the `ListClusterTypes` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -15952,6 +16236,114 @@ func ParseUpdateChoiceSetResponse(rsp *http.Response) (*UpdateChoiceSetResponse,
 	}
 
 	response := &UpdateChoiceSetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ChoiceSet
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRemoveChoiceSetChoiceResponse parses an HTTP response from a RemoveChoiceSetChoiceWithResponse call
+func ParseRemoveChoiceSetChoiceResponse(rsp *http.Response) (*RemoveChoiceSetChoiceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RemoveChoiceSetChoiceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ChoiceSet
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAddChoiceSetChoiceResponse parses an HTTP response from a AddChoiceSetChoiceWithResponse call
+func ParseAddChoiceSetChoiceResponse(rsp *http.Response) (*AddChoiceSetChoiceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AddChoiceSetChoiceResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}

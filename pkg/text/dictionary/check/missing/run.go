@@ -49,7 +49,13 @@ func Run(
 					return nil
 				}
 
-				dictionary.ScanFile(file, usage)
+				relative, f := filepath.Rel(root, file)
+
+				if f != nil {
+					return f
+				}
+
+				dictionary.ScanFile(root, relative, usage)
 				scanned++
 
 				return nil

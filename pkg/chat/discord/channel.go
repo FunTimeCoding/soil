@@ -1,16 +1,13 @@
 package discord
 
 import (
-	"github.com/bwmarrin/discordgo"
-	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/disgoorg/disgo/discord"
+	"github.com/disgoorg/disgo/rest"
+	"github.com/disgoorg/snowflake/v2"
 )
 
-func (c *Client) Channel(
-	s *discordgo.Session,
-	channel string,
-) *discordgo.Channel {
-	result, e := s.Channel(channel)
-	errors.PanicOnError(e)
+func (c *Client) Channel(identifier snowflake.ID) (discord.Channel, error) {
+	result, e := c.client.GetChannel(identifier, rest.WithCtx(c.context))
 
-	return result
+	return result, wrapError(e)
 }

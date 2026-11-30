@@ -25,7 +25,7 @@ func chunk(
 			arguments []string,
 		) {
 			path := system.ResolvePath(work, arguments[0])
-			body := system.ReadFile(filepath.Dir(path), filepath.Base(path))
+			body := system.MustReadFile(filepath.Dir(path), filepath.Base(path))
 			failed := printPreview(c, t, filepath.Base(path), body) > 0
 
 			if snapshot {

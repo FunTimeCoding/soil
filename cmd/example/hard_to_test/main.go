@@ -32,7 +32,6 @@ func main() {
 	markup.ToNotation("")
 	system.TransmissionSocket("")
 	system.SignalCancelContext(nil)
-	system.RunDirectory("", "")
 	system.OpenHome("", "")
 	system.ReadLink("")
 	system.MustLookup("")

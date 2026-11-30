@@ -10,7 +10,7 @@ func Read(
 	name string,
 ) *Option {
 	c := &Option{}
-	content := system.ReadFile(base, name)
+	content := system.MustReadFile(base, name)
 	markup.MustDecode(content, &c)
 
 	return c

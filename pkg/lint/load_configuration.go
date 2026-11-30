@@ -4,14 +4,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/lint/constant"
 	"github.com/funtimecoding/soil/pkg/markup"
+	"github.com/funtimecoding/soil/pkg/system"
 	"io/fs"
-	"os"
-	"path/filepath"
 )
 
 func loadConfiguration(root string) *Configuration {
 	result := &Configuration{}
-	b, e := os.ReadFile(filepath.Join(root, constant.ConfigurationPath))
+	b, e := system.ReadBytes(root, constant.ConfigurationPath)
 
 	if errors.Is(e, fs.ErrNotExist) {
 		return result

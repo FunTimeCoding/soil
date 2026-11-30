@@ -29,7 +29,10 @@ func Run(o *option.Commit) error {
 		o.Branch,
 		o.Message,
 		o.Path,
-		strings.ReplaceAllSlice(system.ReadFileUnsafe(o.Template), o.Replace),
+		strings.ReplaceAllSlice(
+			system.MustReadFileUnsafe(o.Template),
+			o.Replace,
+		),
 		c.MustFileExists(x, p, o.Branch, o.Path),
 	)
 

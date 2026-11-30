@@ -2,13 +2,13 @@ package inventory
 
 import (
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
+	"github.com/funtimecoding/soil/pkg/system"
 	"golang.org/x/mod/modfile"
-	"os"
 	"path/filepath"
 )
 
 func (i *Inventory) Replacing(directory string) []string {
-	active, e := os.ReadFile(filepath.Join(directory, goModConstant.ModFile))
+	active, e := system.ReadBytes(directory, goModConstant.ModFile)
 
 	if e != nil {
 		return nil
@@ -25,7 +25,7 @@ func (i *Inventory) Replacing(directory string) []string {
 			continue
 		}
 
-		content, f := os.ReadFile(filepath.Join(other, goModConstant.ModFile))
+		content, f := system.ReadBytes(other, goModConstant.ModFile)
 
 		if f != nil {
 			continue

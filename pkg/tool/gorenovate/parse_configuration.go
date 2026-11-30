@@ -8,14 +8,16 @@ import (
 )
 
 func parseConfiguration(directory string) *Configuration {
-	path := filepath.Join(directory, constant.RenovateFile)
-
-	if !system.FileExists(path) {
+	if !system.FileExists(filepath.Join(directory, constant.RenovateFile)) {
 		return nil
 	}
 
 	var result Configuration
-	notation.MustDecodeBytes(system.ReadBytesUnsafe(path), &result, false)
+	notation.MustDecodeBytes(
+		system.MustReadBytes(directory, constant.RenovateFile),
+		&result,
+		false,
+	)
 
 	return &result
 }

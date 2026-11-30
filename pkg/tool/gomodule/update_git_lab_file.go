@@ -20,7 +20,7 @@ func updateGitLabFile(
 	system.SaveFile(
 		path,
 		project.ReplaceGoImageVersion(
-			system.ReadFile(directory, soil.GitLabFile),
+			system.MustReadFile(directory, soil.GitLabFile),
 			goVersion,
 		),
 	)

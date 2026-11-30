@@ -7,9 +7,12 @@ import (
 )
 
 func main() {
-	mattermost.Since()
+	example.Status()
 
 	if false {
+		example.Post()
+		example.Latest()
+		mattermost.Since()
 		mattermost.DeleteTwice()
 		mattermost.Paging()
 		mattermost.Latest()

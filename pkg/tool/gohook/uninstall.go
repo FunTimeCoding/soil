@@ -20,7 +20,10 @@ func Uninstall(c *configuration.Configuration) {
 			continue
 		}
 
-		if !strings.Contains(system.ReadFileUnsafe(path), constant.StubMarker) {
+		if !strings.Contains(
+			system.MustReadFile(directory, name),
+			constant.StubMarker,
+		) {
 			console.Format(constant.Kept, path)
 
 			continue

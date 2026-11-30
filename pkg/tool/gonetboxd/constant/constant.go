@@ -14,6 +14,7 @@ var Identity = identity.New(
 )
 
 const (
+	AddChoiceSetChoice             = "add_choice_set_choice"
 	AddDeviceJournalEntry          = "add_device_journal_entry"
 	AddDeviceTag                   = "add_device_tag"
 	AddVirtualJournalEntry         = "add_virtual_journal_entry"
@@ -74,6 +75,7 @@ const (
 	ListVirtualJournalEntries      = "list_virtual_journal_entries"
 	ListVirtualLabels              = "list_virtual_labels"
 	ListVirtualMachines            = "list_virtual_machines"
+	RemoveChoiceSetChoice          = "remove_choice_set_choice"
 	RemoveDeviceLabel              = "remove_device_label"
 	RemoveDeviceTag                = "remove_device_tag"
 	RemoveVirtualLabel             = "remove_virtual_label"
@@ -164,6 +166,7 @@ const (
 
 	VirtualMachineRole = "virtual_machine_role"
 
+	Choice    = "choice"
 	Choices   = "choices"
 	ChoiceSet = "choice_set"
 	Field     = "field"

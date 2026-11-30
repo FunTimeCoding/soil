@@ -8,7 +8,7 @@ import (
 
 func Load(path string) *Baseline {
 	var r report.Report
-	notation.MustDecodeBytes(system.ReadBytesUnsafe(path), &r, false)
+	notation.MustDecodeBytes(system.MustReadBytesUnsafe(path), &r, false)
 
 	return New(&r)
 }

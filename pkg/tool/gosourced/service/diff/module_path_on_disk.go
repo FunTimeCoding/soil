@@ -2,13 +2,12 @@ package diff
 
 import (
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
+	"github.com/funtimecoding/soil/pkg/system"
 	"golang.org/x/mod/modfile"
-	"os"
-	"path/filepath"
 )
 
 func modulePathOnDisk(directory string) string {
-	b, e := os.ReadFile(filepath.Join(directory, goModConstant.ModFile))
+	b, e := system.ReadBytes(directory, goModConstant.ModFile)
 
 	if e != nil {
 		return ""

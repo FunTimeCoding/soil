@@ -15,8 +15,12 @@ In `pkg/system/`:
 | `system.Create(path)` | `os.Create` | |
 | `system.MakeDirectory(path)` | `os.MkdirAll` | |
 | `system.ReadDirectory(path)` | `os.ReadDir` | Returns `[]os.DirEntry` |
-| `system.ReadBytes(base, name)` | `fs.ReadFile` via embed | Takes base + name, not full path |
+| `system.ReadBytes(base, name)` | `os.Root.ReadFile` | Returns the error; `name` cannot leave `base` |
 | `system.ReadFile(base, name)` | Same, returns `string` | |
+| `system.MustReadBytes(base, name)` | Same | Panics on the error |
+| `system.MustReadFile(base, name)` | Same, returns `string` | |
+| `system.MustReadBytesUnsafe(path)` | `os.ReadFile` | Any path, no root; for a path the caller was handed |
+| `system.MustReadFileUnsafe(path)` | Same, returns `string` | |
 | `system.ReadLine(r)` | `r.ReadString('\n')` | |
 | `system.ReadAll(reader)` | `io.ReadAll` | Generic readers; HTTP response bodies go through `web.ReadBytes` (panics typed `unreadable_body`) |
 | `system.Stat(path)` | `os.Stat` | Returns `os.FileInfo` |

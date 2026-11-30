@@ -21,7 +21,7 @@ func cleanSum(
 		return
 	}
 
-	content := system.ReadFile(directory, constant.SumFile)
+	content := system.MustReadFile(directory, constant.SumFile)
 	prefix := fmt.Sprintf("%s %s", mod, version)
 	var lines []string
 

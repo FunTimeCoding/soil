@@ -3,18 +3,15 @@ package utilization
 import (
 	"github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/system"
+	"path/filepath"
 )
 
 func fileRaw(home string) string {
-	path := system.HomePath(
-		home,
-		constant.ClaudeDirectory,
-		constant.ClaudeCredentialFile,
-	)
+	directory := system.HomePath(home, constant.ClaudeDirectory)
 
-	if !system.FileExists(path) {
+	if !system.FileExists(filepath.Join(directory, constant.ClaudeCredentialFile)) {
 		return ""
 	}
 
-	return system.ReadFileUnsafe(path)
+	return system.MustReadFile(directory, constant.ClaudeCredentialFile)
 }

@@ -15,7 +15,7 @@ func (c *Client) Import(
 	base string,
 	name string,
 ) (*page.Page, error) {
-	f := page_file.Decode(system.ReadFile(base, name))
+	f := page_file.Decode(system.MustReadFile(base, name))
 	s, e := c.Space(space)
 
 	if e != nil {

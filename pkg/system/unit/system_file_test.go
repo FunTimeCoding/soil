@@ -15,7 +15,7 @@ func TestFile(t *testing.T) {
 	assert.String(
 		t,
 		"test content",
-		system.ReadFile(system.WorkDirectory(), "test.txt"),
+		system.MustReadFile(system.WorkDirectory(), "test.txt"),
 	)
 	system.DeleteFile("test.txt")
 }

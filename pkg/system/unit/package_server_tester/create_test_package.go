@@ -43,7 +43,7 @@ func CreateTestPackage(
 	system.MakeDirectory(binDirectory)
 	system.WriteFile(
 		filepath.Join(binDirectory, "test-binary"),
-		system.ReadBytesUnsafe(scriptPath),
+		system.MustReadBytesUnsafe(scriptPath),
 		0755,
 	)
 	archiveHash := CreateArchive(p.WorkDirectory, p.ArchiveDirectory)

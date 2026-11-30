@@ -33,7 +33,11 @@ func Run(
 			console.Format("Archive: %s\n", file)
 			l := packages.UploadLink(locator, project, name, tag, file)
 			console.Format("Link: %s\n", l)
-			status, body := web.PutFile(l, headers, system.ReadBytesUnsafe(p))
+			status, body := web.PutFile(
+				l,
+				headers,
+				system.MustReadBytesUnsafe(p),
+			)
 
 			if status != http.StatusCreated {
 				return fmt.Errorf("upload failed: %d %s", status, body)

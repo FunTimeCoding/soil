@@ -16,7 +16,7 @@ func (r *Repository) Headings(path string) ([]*heading.Heading, bool) {
 		return nil, false
 	}
 
-	result := heading.Parse(system.ReadFileUnsafe(full))
+	result := heading.Parse(system.MustReadFileUnsafe(full))
 	r.headings[path] = result
 
 	return result, true

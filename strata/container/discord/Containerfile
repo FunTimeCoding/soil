@@ -1,0 +1,3 @@
+FROM alpine:3.24.4
+COPY tmp/godiscordd/linux-amd64/godiscordd /usr/local/bin
+ENTRYPOINT ["godiscordd"]

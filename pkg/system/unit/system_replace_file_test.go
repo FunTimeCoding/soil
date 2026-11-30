@@ -15,7 +15,7 @@ func TestReplaceFile(t *testing.T) {
 	system.Executable(source)
 	system.SaveFile(destination, "old")
 	system.ReplaceFile(source, destination)
-	assert.String(t, "new", system.ReadFile(d, "destination"))
+	assert.String(t, "new", system.MustReadFile(d, "destination"))
 	assert.True(t, system.IsExecutable(destination))
 }
 
@@ -25,5 +25,5 @@ func TestReplaceFileCreatesDestination(t *testing.T) {
 	destination := join.Absolute(d, "destination")
 	system.SaveFile(source, "content")
 	system.ReplaceFile(source, destination)
-	assert.String(t, "content", system.ReadFile(d, "destination"))
+	assert.String(t, "content", system.MustReadFile(d, "destination"))
 }

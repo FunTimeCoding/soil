@@ -43,6 +43,33 @@ func (s *Server) registerChoiceSets() {
 		),
 		mcp.NewTypedToolHandler(s.UpdateChoiceSet),
 	)
+	choice := mcp.WithString(
+		constant.Choice,
+		mcp.Required(),
+		mcp.Description("Choice value"),
+	)
+	s.server.AddTool(
+		mcp.NewTool(
+			constant.AddChoiceSetChoice,
+			mcp.WithDescription(
+				"Add one choice to a NetBox choice set, keeping the others; nothing changes when the set already holds it",
+			),
+			name,
+			choice,
+		),
+		mcp.NewTypedToolHandler(s.AddChoiceSetChoice),
+	)
+	s.server.AddTool(
+		mcp.NewTool(
+			constant.RemoveChoiceSetChoice,
+			mcp.WithDescription(
+				"Remove one choice from a NetBox choice set, keeping the others; NetBox refuses while objects still hold it",
+			),
+			name,
+			choice,
+		),
+		mcp.NewTypedToolHandler(s.RemoveChoiceSetChoice),
+	)
 	s.server.AddTool(
 		mcp.NewTool(
 			constant.DeleteChoiceSet,

@@ -17,7 +17,7 @@ func (c *Client) transport() (*tls.Config, error) {
 
 	pool := x509.NewCertPool()
 
-	if !pool.AppendCertsFromPEM(system.ReadBytesUnsafe(c.authority)) {
+	if !pool.AppendCertsFromPEM(system.MustReadBytesUnsafe(c.authority)) {
 		return nil, not_configured.Format(
 			"%s authority holds no certificate: %s",
 			constant.Subject,

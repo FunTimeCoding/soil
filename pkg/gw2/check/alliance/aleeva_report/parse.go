@@ -10,7 +10,7 @@ func Parse(
 	name string,
 ) []*Report {
 	var result []*Report
-	notation.MustDecode(system.ReadFile(base, name), &result, false)
+	notation.MustDecode(system.MustReadFile(base, name), &result, false)
 
 	return result
 }

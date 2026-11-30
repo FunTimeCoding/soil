@@ -2,6 +2,7 @@ package installed
 
 import (
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
+	"github.com/funtimecoding/soil/pkg/system"
 	"golang.org/x/mod/modfile"
 	"os"
 	"path/filepath"
@@ -21,7 +22,7 @@ func modules(parent string) map[string]string {
 		}
 
 		directory := filepath.Join(parent, entry.Name())
-		b, f := os.ReadFile(filepath.Join(directory, goModConstant.ModFile))
+		b, f := system.ReadBytes(directory, goModConstant.ModFile)
 
 		if f != nil {
 			continue

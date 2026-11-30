@@ -16,7 +16,7 @@ func Runbook() {
 
 	for _, n := range system.Files(base) {
 		console.Format("File: %s\n", n)
-		source := system.ReadBytes(base, n)
+		source := system.MustReadBytes(base, n)
 
 		if false {
 			markdown.Print(source, f)

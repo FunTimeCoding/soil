@@ -9,7 +9,7 @@ import (
 func Parse(path string) []*Exception {
 	var result []*Exception
 	notation.MustDecode(
-		system.ReadFile(path, constant.ExceptionFile),
+		system.MustReadFile(path, constant.ExceptionFile),
 		&result,
 		true,
 	)

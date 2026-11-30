@@ -16,7 +16,7 @@ import (
 func logSightings(s *allianceLog) {
 	console.Format("Members: %s\n", join.Comma(s.members))
 	s.logs = log.NewSlice(
-		gw2.ParseLogs(system.ReadBytes(s.path, constant.LogFile), false),
+		gw2.ParseLogs(system.MustReadBytes(s.path, constant.LogFile), false),
 	)
 	var unverified []string
 

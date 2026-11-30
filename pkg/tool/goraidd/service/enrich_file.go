@@ -4,8 +4,7 @@ import (
 	gw2Constant "github.com/funtimecoding/soil/pkg/gw2/constant"
 	"github.com/funtimecoding/soil/pkg/notation"
 	"github.com/funtimecoding/soil/pkg/raid/elite"
-	"os"
-	"path/filepath"
+	"github.com/funtimecoding/soil/pkg/system"
 	"strings"
 )
 
@@ -17,7 +16,7 @@ func (s *Service) EnrichFile(
 		return nil
 	}
 
-	b, e := os.ReadFile(filepath.Join(base, name))
+	b, e := system.ReadBytes(base, name)
 
 	if e != nil {
 		return e

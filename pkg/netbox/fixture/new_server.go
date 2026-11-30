@@ -95,6 +95,10 @@ func NewServer(r *Recorder) *httptest.Server {
 					respond(w, constant.FixtureConfigurationContext)
 				case path == "/api/extras/config-contexts/":
 					respond(w, constant.FixtureConfigurationContextList)
+				case path == "/api/extras/custom-field-choice-sets/1/" &&
+					q.Method == http.MethodPatch:
+					r.Patched = decodeBody(q)
+					respond(w, constant.FixtureChoiceSet)
 				case path == "/api/extras/custom-field-choice-sets/" &&
 					q.Method == http.MethodPost:
 					r.Created = decodeBody(q)

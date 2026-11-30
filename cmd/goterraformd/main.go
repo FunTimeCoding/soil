@@ -38,7 +38,7 @@ func main() {
 
 	if system.FileExists(kubernetesConstant.NamespacePath) {
 		o.Namespace = strings.TrimSpace(
-			system.ReadFileUnsafe(kubernetesConstant.NamespacePath),
+			system.MustReadFileUnsafe(kubernetesConstant.NamespacePath),
 		)
 	}
 

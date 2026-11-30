@@ -10,8 +10,8 @@ import (
 func Read(directory string) *material.Material {
 	return material.New(
 		armor.DecodeCertificate(
-			system.ReadBytes(directory, constant.CertificateFile),
+			system.MustReadBytes(directory, constant.CertificateFile),
 		),
-		armor.DecodeKey(system.ReadBytes(directory, constant.KeyFile)),
+		armor.DecodeKey(system.MustReadBytes(directory, constant.KeyFile)),
 	)
 }
