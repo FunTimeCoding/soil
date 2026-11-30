@@ -74,6 +74,12 @@ type MergeRequestForge interface {
 		identifier int64,
 		body string,
 	) (*note.Note, error)
+	MergeMergeRequest(
+		x context.Context,
+		project int64,
+		identifier int64,
+		sha string,
+	) (*merge_request_detail.Detail, error)
 	AssignedReviews(
 		x context.Context,
 		all bool,

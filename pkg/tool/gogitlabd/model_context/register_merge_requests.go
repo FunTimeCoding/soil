@@ -180,4 +180,30 @@ func (s *Server) registerMergeRequests() {
 		),
 		mcp.NewTypedToolHandler(s.ReplyToMergeRequestDiscussion),
 	)
+	s.server.AddTool(
+		mcp.NewTool(
+			constant.MergeMergeRequest,
+			mcp.WithDescription(
+				"Merge a merge request, only at the head commit that was reviewed. Squash and source branch removal follow the merge request's settings",
+			),
+			mcp.WithString(
+				argumentConstant.Project,
+				mcp.Required(),
+				mcp.Description("Project path (owner/repo) or ID"),
+			),
+			mcp.WithNumber(
+				"merge_request",
+				mcp.Required(),
+				mcp.Description("Merge request IID"),
+			),
+			mcp.WithString(
+				"sha",
+				mcp.Required(),
+				mcp.Description(
+					"Head commit SHA that was reviewed (get_merge_request's sha); GitLab refuses the merge when the source branch moved past it",
+				),
+			),
+		),
+		mcp.NewTypedToolHandler(s.MergeMergeRequest),
+	)
 }

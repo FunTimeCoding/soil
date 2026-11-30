@@ -117,6 +117,7 @@ const (
 	MergeRequestDiscussions = "mr_discussions"
 	CreateMergeRequestNote  = "create_merge_request_note"
 	ReplyToDiscussion       = "reply_to_merge_request_discussion"
+	MergeMergeRequest       = "merge_merge_request"
 	SubscribeMergeRequest   = "subscribe_merge_request"
 	UnsubscribeMergeRequest = "unsubscribe_merge_request"
 	ListSubscriptions       = "list_subscriptions"
