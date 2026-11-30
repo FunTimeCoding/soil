@@ -64,7 +64,7 @@ require (
 	github.com/netbox-community/go-netbox/v4 v4.3.0
 	github.com/nwaples/rardecode/v2 v2.4.6
 	github.com/oapi-codegen/runtime v1.9.1
-	github.com/ollama/ollama v0.40.18
+	github.com/ollama/ollama v0.40.19
 	github.com/openai/openai-go/v3 v3.108.0
 	github.com/openbao/openbao/api/auth/kubernetes/v2 v2.7.0
 	github.com/openbao/openbao/api/v2 v2.7.1
