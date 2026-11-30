@@ -6,6 +6,10 @@ func (c *Client) CallToolRaw(
 	name string,
 	arguments map[string]any,
 ) (*mcp.CallToolResult, error) {
+	if arguments == nil {
+		arguments = map[string]any{}
+	}
+
 	return c.session.CallTool(
 		c.context,
 		&mcp.CallToolParams{Name: name, Arguments: arguments},
