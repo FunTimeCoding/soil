@@ -1,7 +1,13 @@
 package vocabulary
 
-import "os"
+import (
+	"github.com/funtimecoding/soil/pkg/generative/constant"
+	"github.com/funtimecoding/soil/pkg/system"
+)
 
 func readCached(home string) ([]byte, error) {
-	return os.ReadFile(cachePath(home))
+	return system.ReadBytes(
+		cacheDirectory(home),
+		constant.AnthropicVocabularyFile,
+	)
 }

@@ -3,7 +3,6 @@ package model_context_server
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/web"
 	"io"
 	"testing"
 )
@@ -13,8 +12,7 @@ func (s *Server) Body(
 	target string,
 ) string {
 	t.Helper()
-	r, e := s.pool.Client().Do(web.NewGet(s.Address(target)))
-	assert.FatalOnError(t, e)
+	r := s.exchange(t, s.UnsignedRequester(t), s.Target(target))
 	defer errors.PanicClose(r.Body)
 	b, f := io.ReadAll(r.Body)
 	assert.FatalOnError(t, f)

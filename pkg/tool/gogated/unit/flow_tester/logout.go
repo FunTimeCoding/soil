@@ -3,26 +3,19 @@ package flow_tester
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"net/http"
 )
 
 func (o *Tester) Logout(authenticationCookie *http.Cookie) {
 	o.t.Helper()
-	request, e := http.NewRequest(
-		http.MethodPost,
-		join.Empty(o.server.BaseLocator(), constant.LogoutPath),
-		nil,
-	)
-	assert.FatalOnError(o.t, e)
+	q := o.Target(constant.LogoutPath).WithMethod(http.MethodPost)
 
 	if authenticationCookie != nil {
-		request.AddCookie(authenticationCookie)
+		q.WithCookie(authenticationCookie)
 	}
 
-	response, e := o.client.Do(request)
-	assert.FatalOnError(o.t, e)
+	response := o.Exchange(q)
 	errors.PanicClose(response.Body)
 	assert.Integer(o.t, http.StatusOK, response.StatusCode)
 }

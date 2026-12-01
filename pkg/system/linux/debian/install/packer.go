@@ -52,7 +52,7 @@ func (c *Client) Packer(
 	c.DownloadImage(r, architecture)
 	preseedName := preseed.Name(n)
 	preseedPath := join.Absolute(c.workDirectory, preseedName)
-	preseed.Download(n, preseedPath)
+	preseed.Download(n, c.workDirectory)
 	imageName := image.Name(v, architecture)
 	sum, found := checksum.Map(c.workDirectory)[imageName]
 

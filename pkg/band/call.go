@@ -1,13 +1,8 @@
 package band
 
 import (
-	"bytes"
-	"encoding/xml"
 	"github.com/funtimecoding/soil/pkg/band/constant"
-	"github.com/funtimecoding/soil/pkg/band/response"
-	"github.com/funtimecoding/soil/pkg/digest"
-	"github.com/funtimecoding/soil/pkg/strings/join"
-	"io"
+	"github.com/funtimecoding/soil/pkg/web/requester/request"
 	"net/http"
 )
 
@@ -17,87 +12,12 @@ func (c *Client) call(
 	selectors string,
 	inner string,
 ) ([]byte, error) {
-	envelope := c.envelope(action, resource, selectors, inner)
-	address := join.Empty(c.base, constant.Path)
-	first, e := http.NewRequest(
-		http.MethodPost,
-		address,
-		bytes.NewBufferString(envelope),
+	return c.requester.Bytes(
+		request.New(http.MethodPost, constant.Path).
+			WithBody(
+				constant.ContentType,
+				[]byte(c.envelope(action, resource, selectors, inner)),
+			).
+			WithRefusal(refusing(resource)),
 	)
-
-	if e != nil {
-		return nil, e
-	}
-
-	first.Header.Set("Content-Type", constant.ContentType)
-	challenge, f := c.client.Do(first)
-
-	if f != nil {
-		return nil, transport(f)
-	}
-
-	if challenge.StatusCode == http.StatusOK {
-		return read(challenge)
-	}
-
-	if g := drain(challenge); g != nil {
-		return nil, g
-	}
-
-	if challenge.StatusCode != http.StatusUnauthorized {
-		return nil, refused(
-			resource,
-			challenge.StatusCode,
-			join.Space("expected digest challenge, got", challenge.Status),
-		)
-	}
-
-	second, g := http.NewRequest(
-		http.MethodPost,
-		address,
-		bytes.NewBufferString(envelope),
-	)
-
-	if g != nil {
-		return nil, g
-	}
-
-	second.Header.Set("Content-Type", constant.ContentType)
-	second.Header.Set(
-		"Authorization",
-		digest.Authorization(
-			challenge.Header.Get("WWW-Authenticate"),
-			http.MethodPost,
-			constant.Path,
-			c.user,
-			c.password,
-		),
-	)
-	r, h := c.client.Do(second)
-
-	if h != nil {
-		return nil, transport(h)
-	}
-
-	body, i := io.ReadAll(r.Body)
-
-	if j := r.Body.Close(); j != nil {
-		return nil, j
-	}
-
-	if i != nil {
-		return nil, i
-	}
-
-	if r.StatusCode >= http.StatusBadRequest {
-		var fault response.Fault
-
-		if xml.Unmarshal(body, &fault) == nil && fault.Text != "" {
-			return nil, faulted(resource, fault)
-		}
-
-		return nil, refused(resource, r.StatusCode, r.Status)
-	}
-
-	return body, nil
 }

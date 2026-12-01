@@ -6,6 +6,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/event/notifier"
 	"github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/layout"
+	"github.com/funtimecoding/soil/pkg/web/requester/request"
+	"github.com/funtimecoding/soil/pkg/web/unit/requester_tester"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -23,7 +25,9 @@ func TestServerSideEventOpensWithoutWrites(t *testing.T) {
 		),
 	)
 	defer server.Close()
-	response, e := server.Client().Get(server.URL)
+	response, e := requester_tester.New(t, server.URL).
+		WithClient(server.Client()).
+		Exchange(request.Get(constant.RootPath))
 	errors.PanicOnError(e)
 	defer errors.PanicClose(response.Body)
 	assert.Integer(t, http.StatusOK, response.StatusCode)

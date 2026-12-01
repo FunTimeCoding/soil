@@ -12,4 +12,5 @@ func (d *Daemon) Mount(
 	g *guard.Mux,
 ) {
 	model_context.New(d.service, r, t).Mount(g)
+	d.web.Mount(g)
 }

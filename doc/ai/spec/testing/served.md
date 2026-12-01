@@ -32,6 +32,16 @@ it lives in the consumer.
   deferred after the lifecycle's `Close`, so it runs first.
 - On an `httptest.Server`: its own `Client()`, which `Close` takes care of.
 
+A test's request matches the side the code under test sits on. Code that sends
+is reached through the requester: `Bytes` or `Notation` for an answer the test
+expects to succeed, `Exchange` to read whatever status comes back, and
+`StopAtRedirect()` on the request to see a redirect itself rather than where it
+leads. Code that receives - a handler, a request decorator - gets
+`httptest.NewRequest`. A test whose subject is the client itself - the stall
+pool's transports - uses it raw. On `generative/model_context_server`,
+`Requester(t)` carries the test token, `UnsignedRequester(t)` carries none, and
+`Target(path)` builds the request for a path on the server.
+
 ## Guard Battery
 
 Every guarded daemon has `<path>/unit/guard_test.go` (package

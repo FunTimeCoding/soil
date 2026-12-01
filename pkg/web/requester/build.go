@@ -2,15 +2,29 @@ package requester
 
 import (
 	"bytes"
+	"github.com/funtimecoding/soil/pkg/errors/unexpected"
+	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
+	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/requester/request"
 	"net/http"
 )
 
 func (r *Requester) build(q *request.Request) (*http.Request, error) {
+	if q.Method == http.MethodGet && len(q.Body) > 0 {
+		return nil, unexpected.Format(
+			"GET with a %d-byte body: set the request's method",
+			len(q.Body),
+		)
+	}
+
 	target := q.Locator
 
 	if target == "" {
+		if r.base == nil {
+			return nil, unexpected.Format("%s %s: no base", q.Method, q.Path)
+		}
+
 		target = r.base.Copy().Path(q.Path).String()
 	}
 
@@ -25,15 +39,19 @@ func (r *Requester) build(q *request.Request) (*http.Request, error) {
 		return nil, e
 	}
 
-	v := result.URL.Query()
+	result.Close = q.Close
 
-	for k, values := range q.Parameters {
-		for _, value := range values {
-			v.Add(k, value)
+	if len(q.Parameters) > 0 {
+		if result.URL.RawQuery == "" {
+			result.URL.RawQuery = q.Parameters.Encode()
+		} else {
+			result.URL.RawQuery = join.Empty(
+				result.URL.RawQuery,
+				stringsConstant.Ampersand,
+				q.Parameters.Encode(),
+			)
 		}
 	}
-
-	result.URL.RawQuery = v.Encode()
 
 	if q.ContentType != "" {
 		result.Header.Set(constant.ContentType, q.ContentType)
@@ -56,6 +74,10 @@ func (r *Requester) build(q *request.Request) (*http.Request, error) {
 
 	for k, v := range q.Header {
 		result.Header.Set(k, v)
+	}
+
+	for _, c := range q.Cookies {
+		result.AddCookie(c)
 	}
 
 	if r.authorizer != nil && result.URL.Host == r.ownHost() {

@@ -6,8 +6,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/gitlab/packages"
 	"github.com/funtimecoding/soil/pkg/system"
-	"github.com/funtimecoding/soil/pkg/web"
-	"net/http"
 	"path/filepath"
 )
 
@@ -33,14 +31,13 @@ func Run(
 			console.Format("Archive: %s\n", file)
 			l := packages.UploadLink(locator, project, name, tag, file)
 			console.Format("Link: %s\n", l)
-			status, body := web.PutFile(
+
+			if e := upload(
 				l,
 				headers,
 				system.MustReadBytesUnsafe(p),
-			)
-
-			if status != http.StatusCreated {
-				return fmt.Errorf("upload failed: %d %s", status, body)
+			); e != nil {
+				return e
 			}
 		}
 	}

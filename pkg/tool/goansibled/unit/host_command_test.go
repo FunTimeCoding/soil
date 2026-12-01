@@ -41,7 +41,7 @@ func TestHostCommandRunsModuleOnGroupMember(t *testing.T) {
 	)
 	callback, found := o.Captured(constant.FixtureCallback)
 	assert.True(t, found)
-	assert.String(t, "ansible.posix.json 1\n", callback)
+	assert.String(t, "goansibled_jsonl 1\n", callback)
 	stored, f := o.Service().Find(result.Record.Identifier)
 	errors.PanicOnError(f)
 	assert.String(t, "success", stored.Status)

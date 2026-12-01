@@ -1,6 +1,7 @@
 package model_context
 
 import (
+	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godiscordd/constant"
 	"github.com/mark3labs/mcp-go/mcp"
 )
@@ -18,7 +19,7 @@ func (s *Server) registerWriting() {
 				mcp.Description("Channel identifier"),
 			),
 			mcp.WithString(
-				"message",
+				generativeConstant.ParameterMessage,
 				mcp.Required(),
 				mcp.Description("Message text"),
 			),
@@ -42,7 +43,7 @@ func (s *Server) registerWriting() {
 				mcp.Description("Identifier of the message to reply to"),
 			),
 			mcp.WithString(
-				"message",
+				generativeConstant.ParameterMessage,
 				mcp.Required(),
 				mcp.Description("Reply text"),
 			),
@@ -85,7 +86,7 @@ func (s *Server) registerWriting() {
 				mcp.Description("User identifier"),
 			),
 			mcp.WithString(
-				"message",
+				generativeConstant.ParameterMessage,
 				mcp.Required(),
 				mcp.Description("Message text"),
 			),

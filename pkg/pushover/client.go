@@ -1,9 +1,9 @@
 package pushover
 
-import "github.com/funtimecoding/soil/pkg/web/stall_client/pool"
+import "github.com/funtimecoding/soil/pkg/web/requester"
 
 type Client struct {
-	user  string
-	token string
-	pool  *pool.Pool
+	user      string
+	token     string
+	requester *requester.Requester
 }

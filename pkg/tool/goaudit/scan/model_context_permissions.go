@@ -4,15 +4,13 @@ import (
 	"fmt"
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
-	"github.com/funtimecoding/soil/pkg/notation"
 	"github.com/funtimecoding/soil/pkg/source/warm_tree"
+	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/audit_configuration"
-	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/claude_settings"
 	"path/filepath"
 	"sort"
-	"strings"
 )
 
 func ModelContextPermissions(
@@ -23,37 +21,7 @@ func ModelContextPermissions(
 		return nil
 	}
 
-	b, e := system.ReadBytes(base, constant.ClaudeSettingsPath)
-
-	if e != nil {
-		return nil
-	}
-
-	var s claude_settings.Settings
-
-	if e := notation.DecodeBytes(b, &s); e != nil {
-		return nil
-	}
-
-	servers := make(map[string][]string)
-
-	for _, entry := range permissionEntries(&s) {
-		rest := strings.TrimPrefix(
-			entry,
-			generativeConstant.ModelContextToolPrefix,
-		)
-		server, tool, found := strings.Cut(
-			rest,
-			generativeConstant.ModelContextToolSeparator,
-		)
-
-		if !found {
-			continue
-		}
-
-		servers[server] = append(servers[server], tool)
-	}
-
+	servers, source := permittedTools(base)
 	keys := make([]string, 0, len(servers))
 
 	for server := range servers {
@@ -95,19 +63,18 @@ func ModelContextPermissions(
 				continue
 			}
 
+			entry := join.Empty(
+				generativeConstant.ModelContextToolPrefix,
+				server,
+				generativeConstant.ModelContextToolSeparator,
+				tool,
+			)
 			result = append(
 				result,
 				concern.NewPackage(
 					constant.StaleToolPermissionKey,
-					fmt.Sprintf(
-						"%s%s%s%s not registered by %s",
-						generativeConstant.ModelContextToolPrefix,
-						server,
-						generativeConstant.ModelContextToolSeparator,
-						tool,
-						path,
-					),
-					constant.ClaudeSettingsPath,
+					fmt.Sprintf("%s not registered by %s", entry, path),
+					source[entry],
 				),
 			)
 		}

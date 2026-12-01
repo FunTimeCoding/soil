@@ -1,10 +1,18 @@
 package n8n
 
-import "github.com/funtimecoding/soil/pkg/web/stall_client"
+import (
+	"github.com/funtimecoding/soil/pkg/generative/constant"
+	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester"
+)
 
 func New(
 	host string,
 	token string,
 ) *Client {
-	return &Client{host: host, token: token, pool: stall_client.New().Build()}
+	return &Client{
+		requester: requester.New(
+			locator.New(host).Base(constant.N8nBase),
+		).WithHeader(constant.N8nTokenHeader, token),
+	}
 }

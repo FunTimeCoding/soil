@@ -2,11 +2,12 @@ package service_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
-	"github.com/funtimecoding/soil/pkg/provision/migrate"
 	"github.com/funtimecoding/soil/pkg/provision/store"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/system/reaper"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/event_store"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/runner"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/service"
 	"github.com/prometheus/client_golang/prometheus"
@@ -23,12 +24,13 @@ func (o *Tester) Service() *service.Service {
 	l := logger.New(o.t.Context())
 	m := relational.Open(l, p.PostgresLocator, p.LitePath)
 	o.t.Cleanup(func() { relational.CloseMapper(m) })
-	migrate.AutoMigrate(m, constant.RunsTable)
+	migrate.AutoMigrate(m)
 	s := store.New(m, constant.RunsTable)
 	k := reaper.New(o.Reporter, prometheus.NewRegistry())
 	k.Start()
 	o.t.Cleanup(k.Close)
-	r := runner.New(p, s, l, o.Reporter, k)
+	v := event_store.New(m)
+	r := runner.New(p, s, v, l, o.Reporter, k)
 
 	if p.Inventory != nil {
 		c := p.Inventory()
@@ -44,7 +46,7 @@ func (o *Tester) Service() *service.Service {
 		},
 	)
 	o.runner = r
-	o.service = service.New(s, r)
+	o.service = service.New(s, v, r)
 
 	return o.service
 }

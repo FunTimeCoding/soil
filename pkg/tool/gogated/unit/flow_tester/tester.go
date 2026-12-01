@@ -2,12 +2,12 @@ package flow_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gogated/unit/base"
-	"net/http"
+	"github.com/funtimecoding/soil/pkg/web/requester"
 	"testing"
 )
 
 type Tester struct {
-	server *base.Server
-	client *http.Client
-	t      *testing.T
+	server    *base.Server
+	requester *requester.Requester
+	t         *testing.T
 }

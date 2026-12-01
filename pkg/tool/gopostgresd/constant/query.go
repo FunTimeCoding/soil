@@ -42,7 +42,7 @@ WHERE schemaname = $1 AND tablename = $2
 ORDER BY indexname`
 	TableSizesQuery = `
 SELECT
-    relname AS table_name,
+    c.relname AS table_name,
     n_live_tup AS row_count,
     pg_total_relation_size(c.oid) AS total_bytes,
     pg_size_pretty(pg_total_relation_size(c.oid)) AS total_size

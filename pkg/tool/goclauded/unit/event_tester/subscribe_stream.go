@@ -2,14 +2,11 @@ package event_tester
 
 import (
 	"bufio"
-	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
-	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/base"
-	"github.com/funtimecoding/soil/pkg/web"
 	"strings"
 )
 
@@ -19,13 +16,11 @@ func (o *Tester) SubscribeStream(
 	kinds string,
 ) (<-chan Event, func()) {
 	o.t.Helper()
-	r := web.NewGet(
-		s.Address(
-			fmt.Sprintf("/event-stream?subscriber=%s&kinds=%s", name, kinds),
-		),
+	response, e := s.Requester(o.t).Exchange(
+		s.Target(constant.EventStreamPath).
+			WithParameter(constant.Subscriber, name).
+			WithParameter(constant.Kinds, kinds),
 	)
-	web.Bearer(r, generativeConstant.ModelContextTestToken)
-	response, e := s.Server.Client().Do(r)
 	assert.FatalOnError(o.t, e)
 	events := make(chan Event, 50)
 	go func() {

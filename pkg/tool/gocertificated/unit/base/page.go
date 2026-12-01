@@ -2,20 +2,20 @@ package base
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
-	"github.com/funtimecoding/soil/pkg/web"
+	"github.com/funtimecoding/soil/pkg/errors"
+	"io"
 	"net/http"
 )
 
 func (s *Server) Page(path string) string {
 	s.t.Helper()
 	v := s.Served()
-	r, e := http.NewRequest(http.MethodGet, v.Address(path), nil)
+	r, e := v.Requester(s.t).Exchange(v.Target(path))
 	assert.FatalOnError(s.t, e)
-	web.Bearer(r, generativeConstant.ModelContextTestToken)
-	result, f := v.Client().Do(r)
+	defer errors.PanicClose(r.Body)
+	assert.Integer(s.t, http.StatusOK, r.StatusCode)
+	b, f := io.ReadAll(r.Body)
 	assert.FatalOnError(s.t, f)
-	assert.Integer(s.t, http.StatusOK, result.StatusCode)
 
-	return web.ReadString(result)
+	return string(b)
 }

@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/godiscordd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godiscordd/option"
 	"github.com/funtimecoding/soil/pkg/tool/godiscordd/service"
+	"github.com/funtimecoding/soil/pkg/tool/godiscordd/web"
 )
 
 func New(
@@ -16,6 +17,7 @@ func New(
 ) *Daemon {
 	d := o.Discord()
 	g := peer.New(constant.DiscordPeer, d.Host(), d, l, r)
+	v := service.New(d, g)
 
-	return &Daemon{discord: d, guard: g, service: service.New(d, g)}
+	return &Daemon{discord: d, guard: g, service: v, web: web.New(v, r)}
 }

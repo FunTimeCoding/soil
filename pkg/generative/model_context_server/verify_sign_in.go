@@ -3,7 +3,6 @@ package model_context_server
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/web"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"net/http"
 	"testing"
@@ -11,8 +10,11 @@ import (
 
 func (s *Server) VerifySignIn(t *testing.T) {
 	t.Helper()
-	r, e := s.pool.Halting().Do(web.NewGet(s.Address(webConstant.SignInPath)))
-	assert.FatalOnError(t, e)
+	r := s.exchange(
+		t,
+		s.UnsignedRequester(t),
+		s.Target(webConstant.SignInPath).StopAtRedirect(),
+	)
 	defer errors.PanicClose(r.Body)
 	assert.Integer(t, http.StatusFound, r.StatusCode)
 

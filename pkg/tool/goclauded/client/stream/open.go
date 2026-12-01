@@ -4,27 +4,21 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/web"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/refusal"
+	"github.com/funtimecoding/soil/pkg/web/requester/request"
 	"io"
 	"net/http"
 )
 
 func (s *Stream) Open(x context.Context) error {
-	q, e := http.NewRequestWithContext(x, http.MethodGet, s.locator, nil)
-
-	if e != nil {
-		return e
-	}
-
-	web.Bearer(q, s.token)
+	q := request.Absolute(s.locator).WithContext(x)
 
 	if s.last != "" {
-		q.Header.Set(webConstant.LastEvent, s.last)
+		q.WithHeader(webConstant.LastEvent, s.last)
 	}
 
-	r, e := s.pool.Client().Do(q)
+	r, e := s.requester.Exchange(q)
 
 	if e != nil {
 		return e

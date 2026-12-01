@@ -44,12 +44,6 @@ func main() {
 		errors.PanicOnError(e)
 	}
 
-	web.Post(nil, "", "")
-	web.Patch(nil, "", "")
-	web.PostBytes(nil, "", nil)
-	web.Download("", "")
-	web.PostFile("", "", "", "")
-	web.WriteBytesSafe(nil, 0, nil)
 	web.DefaultServer(nil)
 	push.Send(nil)
 	relational.NewEnvironment()

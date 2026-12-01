@@ -3,8 +3,10 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/web"
+	"github.com/funtimecoding/soil/pkg/web/constant"
+	"github.com/funtimecoding/soil/pkg/web/requester/request"
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
+	"github.com/funtimecoding/soil/pkg/web/unit/requester_tester"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -37,10 +39,12 @@ func TestConnectionReuse(t *testing.T) {
 	defer s.Close()
 	p := stall_client.New().Build()
 	defer p.Close()
-	c := p.Client()
+	r := requester_tester.New(t, s.URL).WithClient(p.Client())
 
 	for range 4 {
-		assert.String(t, "connection-reuse-payload", web.GetString(c, s.URL))
+		b, e := r.Bytes(request.Get(constant.RootPath))
+		assert.FatalOnError(t, e)
+		assert.String(t, "connection-reuse-payload", string(b))
 	}
 
 	assert.Integer(t, int64(1), opened.Load())

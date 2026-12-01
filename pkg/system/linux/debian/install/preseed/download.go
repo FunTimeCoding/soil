@@ -3,20 +3,24 @@ package preseed
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/system"
-	"github.com/funtimecoding/soil/pkg/web"
+	"github.com/funtimecoding/soil/pkg/system/join"
+	"github.com/funtimecoding/soil/pkg/web/file_download"
 )
 
 func Download(
 	release string,
-	configurationPath string,
+	workDirectory string,
 ) {
-	if system.FileExists(configurationPath) {
-		fmt.Printf("Configuration exists: %s\n", configurationPath)
+	name := Name(release)
+	path := join.Absolute(workDirectory, name)
+
+	if system.FileExists(path) {
+		fmt.Printf("Configuration exists: %s\n", path)
 
 		return
 	}
 
 	l := Link(release)
 	fmt.Printf("Locator: %s\n", l)
-	web.Download(l, configurationPath)
+	file_download.New(l).MustTo(workDirectory, name)
 }

@@ -4,12 +4,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
-	"github.com/funtimecoding/soil/pkg/provision/migrate"
 	"github.com/funtimecoding/soil/pkg/provision/store"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/system/reaper"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/event_store"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/option"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/runner"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/service"
@@ -23,14 +24,15 @@ func New(
 	y *prometheus.Registry,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
-	migrate.AutoMigrate(d, constant.RunsTable)
+	migrate.AutoMigrate(d)
 	s := store.New(d, constant.RunsTable)
 	s.AbandonRunning()
 	p := reaper.New(r, y)
+	v := event_store.New(d)
 	result := &Daemon{
 		database: d,
 		reaper:   p,
-		runner:   runner.New(o, s, l, r, p),
+		runner:   runner.New(o, s, v, l, r, p),
 	}
 
 	if o.Inventory != nil {
@@ -46,7 +48,7 @@ func New(
 		result.runner.WithInventory(guardedInventory(c, result.inventoryGuard))
 	}
 
-	result.service = service.New(s, result.runner)
+	result.service = service.New(s, v, result.runner)
 
 	return result
 }

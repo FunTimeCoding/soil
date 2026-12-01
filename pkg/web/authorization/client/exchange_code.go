@@ -22,14 +22,14 @@ func (c *Client) exchangeCode(
 		"client_secret": {c.secret},
 		"code_verifier": {verifier},
 	}
-	q := request.Absolute(join.Empty(c.issuer, "/token")).WithBody(
-		constant.FormEncoded,
-		[]byte(form.Encode()),
-	)
-	q.Method = http.MethodPost
 	var result response.Token
 
-	if e := c.requester.Notation(q, &result); e != nil {
+	if e := c.requester.Notation(
+		request.Absolute(join.Empty(c.issuer, "/token")).
+			WithMethod(http.MethodPost).
+			WithBody(constant.FormEncoded, []byte(form.Encode())),
+		&result,
+	); e != nil {
 		return nil, e
 	}
 

@@ -5,6 +5,7 @@ import "regexp"
 const (
 	AnthropicTokenEnvironment = "ANTHROPIC_TOKEN"
 	AnthropicVocabularyLink   = "https://raw.githubusercontent.com/rohangpta/ctoc/main/vocab.json"
+	AnthropicVocabularyFile   = "tokenizer.json"
 
 	ClaudeRecentMessageLimit = 50
 	ClaudePendingCallLimit   = 64

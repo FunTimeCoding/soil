@@ -12,5 +12,9 @@ func New(
 	t.Helper()
 	s := base.New(t, o...)
 
-	return &Tester{server: s, client: s.Served().Halting(), t: t}
+	return &Tester{
+		server:    s,
+		requester: s.Served().UnsignedRequester(t),
+		t:         t,
+	}
 }

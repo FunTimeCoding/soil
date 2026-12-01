@@ -13,12 +13,12 @@ func (c *Client) DownloadNetboot(
 	architecture string,
 ) {
 	inputArchive := join.Absolute(c.workDirectory, netboot.Name(r.Codename))
-	netboot.Download(r.Codename, architecture, inputArchive)
+	netboot.Download(r.Codename, architecture, c.workDirectory)
 	inputConfiguration := join.Absolute(
 		c.workDirectory,
 		preseed.Name(r.Codename),
 	)
-	preseed.Download(r.Codename, inputConfiguration)
+	preseed.Download(r.Codename, c.workDirectory)
 	temporary := join.Absolute(c.workDirectory, "patched_netboot")
 
 	if system.FileExists(temporary) {

@@ -23,7 +23,7 @@ func TestSingleSignOnSkipsLoginForm(t *testing.T) {
 		r.ClientIdentifier,
 		"http://localhost/callback",
 		first.AuthenticationCookie,
-		"",
+		nil,
 	)
 	errors.PanicClose(response.Body)
 	location := response.Header.Get("Location")
@@ -50,7 +50,7 @@ func TestSingleSignOnWithoutCookieRendersForm(t *testing.T) {
 		r.ClientIdentifier,
 		"http://localhost/callback",
 		nil,
-		"",
+		nil,
 	)
 	errors.PanicClose(response.Body)
 	assert.Integer(t, http.StatusOK, response.StatusCode)
@@ -65,7 +65,7 @@ func TestPromptLoginForcesReauthentication(t *testing.T) {
 		r.ClientIdentifier,
 		"http://localhost/callback",
 		first.AuthenticationCookie,
-		"&prompt=login",
+		url.Values{constant.PromptParameter: {constant.PromptLogin}},
 	)
 	errors.PanicClose(response.Body)
 	assert.Integer(t, http.StatusOK, response.StatusCode)

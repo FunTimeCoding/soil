@@ -1,12 +1,12 @@
 package flow_tester
 
 import (
-	"bytes"
 	"encoding/json"
-	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/types/register"
+	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
+	"net/http"
 )
 
 func (o *Tester) Register(redirectLocators []string) *register.Response {
@@ -24,13 +24,11 @@ func (o *Tester) Register(redirectLocators []string) *register.Response {
 		},
 	)
 	assert.FatalOnError(o.t, e)
-	r, e := o.client.Post(
-		fmt.Sprintf("%s/register", o.server.BaseLocator()),
-		"application/json",
-		bytes.NewReader(body),
+	r := o.Exchange(
+		o.Target("/register").
+			WithMethod(http.MethodPost).
+			WithBody(webConstant.Object, body),
 	)
-	assert.FatalOnError(o.t, e)
-
 	defer errors.PanicClose(r.Body)
 	assert.Integer(o.t, 201, r.StatusCode)
 	var result register.Response

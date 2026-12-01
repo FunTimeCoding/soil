@@ -20,7 +20,11 @@ func TestUnknownViewIsNotFound(t *testing.T) {
 	)
 	_, e := sublime_tester.New(t, s.URL).View(7)
 	assert.True(t, not_found.Is(e))
-	assert.String(t, "read view: view not found", e.Error())
+	assert.String(
+		t,
+		"read view: sublime plugin status: 404: view not found",
+		e.Error(),
+	)
 }
 
 func TestMissingStringIsValidation(t *testing.T) {
@@ -48,7 +52,7 @@ func TestAmbiguousEditIsConflict(t *testing.T) {
 	assert.True(t, conflict.Is(e))
 	assert.String(
 		t,
-		"edit view: old_string matches multiple times; use replace_all",
+		"edit view: sublime plugin status: 409: old_string matches multiple times; use replace_all",
 		e.Error(),
 	)
 }

@@ -32,7 +32,11 @@ func TestKeyToUnknownSessionIsNotFound(t *testing.T) {
 		`{"error": "session not found"}`,
 	).SendKey("bravo", "enter")
 	assert.True(t, not_found.Is(e))
-	assert.String(t, "send key: session not found", e.Error())
+	assert.String(
+		t,
+		"send key: iterm bridge status: 404: session not found",
+		e.Error(),
+	)
 }
 
 func TestTabWithoutWindowIsUnavailable(t *testing.T) {
@@ -42,7 +46,11 @@ func TestTabWithoutWindowIsUnavailable(t *testing.T) {
 		`{"error": "no window"}`,
 	).CreateTab()
 	assert.True(t, unavailable.Is(e))
-	assert.String(t, "create tab: no window", e.Error())
+	assert.String(
+		t,
+		"create tab: iterm bridge status: 503: no window",
+		e.Error(),
+	)
 }
 
 func TestMalformedRequestIsFault(t *testing.T) {
@@ -52,5 +60,9 @@ func TestMalformedRequestIsFault(t *testing.T) {
 		`{"error": "invalid JSON"}`,
 	).SendKey("bravo", "enter")
 	assert.True(t, unexpected.Is(e))
-	assert.String(t, "send key: 400: invalid JSON", e.Error())
+	assert.String(
+		t,
+		"send key: iterm bridge status: 400: invalid JSON",
+		e.Error(),
+	)
 }

@@ -1,11 +1,9 @@
 package iterm
 
 import (
-	"bytes"
-	"encoding/json"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
-	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
+	"github.com/funtimecoding/soil/pkg/web/requester/request"
 	"net/http"
 )
 
@@ -15,29 +13,18 @@ func (c *Client) SetTabColor(
 	green int,
 	blue int,
 ) error {
-	body, e := json.Marshal(
-		map[string]int{"red": red, "green": green, "blue": blue},
+	r, e := c.requester.Send(
+		request.New(
+			http.MethodPost,
+			fmt.Sprintf("/sessions/%s/color", sessionIdentifier),
+		).WithNotation(map[string]int{"red": red, "green": green, "blue": blue}),
 	)
 
 	if e != nil {
 		return fmt.Errorf("set tab color: %w", e)
 	}
 
-	r, f := c.client.Post(
-		c.base.Copy().Path("/sessions/%s/color", sessionIdentifier).String(),
-		webConstant.Object,
-		bytes.NewReader(body),
-	)
-
-	if f != nil {
-		return fmt.Errorf("set tab color: %w", f)
-	}
-
-	defer errors.LogClose(r.Body)
-
-	if r.StatusCode != http.StatusOK {
-		return statusError("set tab color", r)
-	}
+	errors.LogClose(r.Body)
 
 	return nil
 }

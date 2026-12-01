@@ -3,7 +3,6 @@ package requester
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/web/constant"
-	"github.com/funtimecoding/soil/pkg/web/requester/face"
 	"github.com/funtimecoding/soil/pkg/web/requester/request"
 	"io"
 	"net/http"
@@ -24,7 +23,7 @@ func (r *Requester) Send(q *request.Request) (*http.Response, error) {
 			return nil, e
 		}
 
-		response, e := r.client.Do(h)
+		response, e := r.clientFor(q).Do(h)
 		retry := q.Idempotent() && attempt < constant.Retries &&
 			q.Context.Err() == nil
 
@@ -51,17 +50,19 @@ func (r *Requester) Send(q *request.Request) (*http.Response, error) {
 		}
 
 		errors.LogClose(response.Body)
-		renewable, canRenew := r.authorizer.(face.Renewable)
 
-		if response.StatusCode == http.StatusUnauthorized && canRenew &&
-			!renewed {
-			if f := renewable.Renew(); f != nil {
+		if response.StatusCode == http.StatusUnauthorized && !renewed {
+			again, f := r.renew(h, response)
+
+			if f != nil {
 				return nil, f
 			}
 
-			renewed = true
+			if again {
+				renewed = true
 
-			continue
+				continue
+			}
 		}
 
 		if retry && transient(response.StatusCode) {

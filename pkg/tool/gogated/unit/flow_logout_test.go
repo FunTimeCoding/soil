@@ -3,7 +3,6 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/unit/flow_tester"
 	"net/http"
@@ -29,7 +28,7 @@ func TestLogoutRevokesSessionAcrossRelyingParties(t *testing.T) {
 		r.ClientIdentifier,
 		"http://localhost/callback",
 		first.AuthenticationCookie,
-		"",
+		nil,
 	)
 	errors.PanicClose(response.Body)
 	assert.Integer(t, http.StatusOK, response.StatusCode)
@@ -40,22 +39,16 @@ func TestLogoutGetDoesNotRevoke(t *testing.T) {
 	o := flow_tester.New(t)
 	r := o.Register([]string{"http://localhost/callback"})
 	first := o.Authorize(r.ClientIdentifier, "http://localhost/callback")
-	request, e := http.NewRequest(
-		http.MethodGet,
-		join.Empty(o.BaseLocator(), constant.LogoutPath),
-		nil,
+	confirm := o.Exchange(
+		o.Target(constant.LogoutPath).WithCookie(first.AuthenticationCookie),
 	)
-	assert.FatalOnError(t, e)
-	request.AddCookie(first.AuthenticationCookie)
-	confirm, e := o.Do(request)
-	assert.FatalOnError(t, e)
 	errors.PanicClose(confirm.Body)
 	assert.Integer(t, http.StatusOK, confirm.StatusCode)
 	response := o.ResumeAuthorize(
 		r.ClientIdentifier,
 		"http://localhost/callback",
 		first.AuthenticationCookie,
-		"",
+		nil,
 	)
 	errors.PanicClose(response.Body)
 	location := response.Header.Get("Location")

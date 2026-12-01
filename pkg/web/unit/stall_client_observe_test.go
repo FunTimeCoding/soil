@@ -4,9 +4,11 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/web"
+	"github.com/funtimecoding/soil/pkg/web/constant"
+	"github.com/funtimecoding/soil/pkg/web/requester/request"
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
 	"github.com/funtimecoding/soil/pkg/web/unit/observation_tester"
+	"github.com/funtimecoding/soil/pkg/web/unit/requester_tester"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -48,9 +50,13 @@ func TestStallClientObservesDefaultPort(t *testing.T) {
 	defer p.Close()
 	x, cancel := context.WithCancel(context.Background())
 	cancel()
-	_, e := p.Client().Do(web.NewGet("https://charlie.example/").WithContext(x))
+	_, e := requester_tester.New(t, "https://charlie.example/").
+		WithClient(p.Client()).
+		Exchange(request.Get(constant.RootPath).WithContext(x))
 	assert.True(t, e != nil)
-	_, e = p.Client().Do(web.NewGet("http://charlie.example/").WithContext(x))
+	_, e = requester_tester.New(t, "http://charlie.example/").
+		WithClient(p.Client()).
+		Exchange(request.Get(constant.RootPath).WithContext(x))
 	assert.True(t, e != nil)
 	assert.Strings(
 		t,
@@ -76,11 +82,12 @@ func TestStallClientObservesTimeoutAndCancel(t *testing.T) {
 	defer p.Close()
 	x, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
 	defer cancel()
-	_, e := p.Client().Do(web.NewGet(s.URL).WithContext(x))
+	r := requester_tester.New(t, s.URL).WithClient(p.Client())
+	_, e := r.Exchange(request.Get(constant.RootPath).WithContext(x))
 	assert.True(t, e != nil)
 	y, stop := context.WithCancel(context.Background())
 	time.AfterFunc(100*time.Millisecond, stop)
-	_, e = p.Client().Do(web.NewGet(s.URL).WithContext(y))
+	_, e = r.Exchange(request.Get(constant.RootPath).WithContext(y))
 	assert.True(t, e != nil)
 	assert.Any(
 		t,

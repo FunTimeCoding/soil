@@ -1,12 +1,9 @@
 package sublime
 
 import (
-	"bytes"
-	"encoding/json"
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/sublime/view"
-	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
+	"github.com/funtimecoding/soil/pkg/web/requester/request"
 	"net/http"
 )
 
@@ -16,45 +13,20 @@ func (c *Client) EditView(
 	new string,
 	all bool,
 ) (*view.View, error) {
-	body, e := json.Marshal(
-		map[string]any{
-			"old_string":  old,
-			"new_string":  new,
-			"replace_all": all,
-		},
-	)
-
-	if e != nil {
-		return view.Stub(), fmt.Errorf("edit view: %w", e)
-	}
-
-	q, f := http.NewRequest(
-		http.MethodPut,
-		c.base.Copy().Path("/views/%d", identifier).String(),
-		bytes.NewReader(body),
-	)
-
-	if f != nil {
-		return view.Stub(), fmt.Errorf("edit view: %w", f)
-	}
-
-	q.Header.Set(webConstant.ContentType, webConstant.Object)
-	r, g := c.client.Do(q)
-
-	if g != nil {
-		return view.Stub(), fmt.Errorf("edit view: %w", g)
-	}
-
-	defer errors.LogClose(r.Body)
-
-	if r.StatusCode != http.StatusOK {
-		return view.Stub(), statusError("edit view", r)
-	}
-
 	var result *view.View
 
-	if h := json.NewDecoder(r.Body).Decode(&result); h != nil {
-		return view.Stub(), fmt.Errorf("edit view: %w", h)
+	if e := c.requester.Notation(
+		request.New(http.MethodPut, fmt.Sprintf("/views/%d", identifier)).
+			WithNotation(
+				map[string]any{
+					"old_string":  old,
+					"new_string":  new,
+					"replace_all": all,
+				},
+			),
+		&result,
+	); e != nil {
+		return view.Stub(), fmt.Errorf("edit view: %w", e)
 	}
 
 	return result, nil

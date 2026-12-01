@@ -4,32 +4,17 @@ import (
 	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"net/http"
+	"github.com/funtimecoding/soil/pkg/web/requester/request"
 )
 
 func (c *Client) Reachable(x context.Context) error {
-	q, e := http.NewRequestWithContext(
-		x,
-		http.MethodGet,
-		c.base.Copy().Path("/views").String(),
-		nil,
-	)
+	r, e := c.requester.Send(request.Get("/views").WithContext(x))
 
 	if e != nil {
-		return e
+		return fmt.Errorf("reach plugin: %w", e)
 	}
 
-	r, f := c.client.Do(q)
-
-	if f != nil {
-		return fmt.Errorf("reach plugin: %w", f)
-	}
-
-	defer errors.LogClose(r.Body)
-
-	if r.StatusCode != http.StatusOK {
-		return statusError("reach plugin", r)
-	}
+	errors.LogClose(r.Body)
 
 	return nil
 }

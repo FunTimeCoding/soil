@@ -2,10 +2,11 @@ package flow_tester
 
 import (
 	"encoding/json"
-	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/types/result"
+	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
+	"net/http"
 	"net/url"
 )
 
@@ -21,12 +22,11 @@ func (o *Tester) RefreshToken(
 		"client_id":     {clientIdentifier},
 		"client_secret": {clientSecret},
 	}
-	r, e := o.client.PostForm(
-		fmt.Sprintf("%s/token", o.server.BaseLocator()),
-		form,
+	r := o.Exchange(
+		o.Target("/token").
+			WithMethod(http.MethodPost).
+			WithBody(webConstant.FormEncoded, []byte(form.Encode())),
 	)
-	assert.FatalOnError(o.t, e)
-
 	defer errors.PanicClose(r.Body)
 
 	if r.StatusCode != 200 {

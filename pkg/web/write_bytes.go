@@ -1,9 +1,6 @@
 package web
 
-import (
-	"github.com/funtimecoding/soil/pkg/errors"
-	"net/http"
-)
+import "net/http"
 
 func WriteBytes(
 	w http.ResponseWriter,
@@ -12,7 +9,7 @@ func WriteBytes(
 ) int {
 	w.WriteHeader(code)
 	result, e := w.Write(b)
-	errors.PanicOnError(e)
+	PanicOnWriteError(e)
 
 	return result
 }

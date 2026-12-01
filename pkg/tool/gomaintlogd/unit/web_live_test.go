@@ -10,7 +10,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/unit/base"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
-	"net/http"
 	"testing"
 	"time"
 )
@@ -19,22 +18,11 @@ func TestLiveDashboardHearsWrite(t *testing.T) {
 	s := base.New(t)
 	x, cancel := context.WithTimeout(t.Context(), 10*time.Second)
 	defer cancel()
-	q, e := http.NewRequestWithContext(
-		x,
-		http.MethodGet,
-		s.Address(
-			join.Empty(
-				webConstant.LivePath,
-				"?",
-				webConstant.ParameterSubscribe,
-				"=",
-				constant.EventRecent,
-			),
-		),
-		nil,
+	r, f := s.UnsignedRequester(t).Exchange(
+		s.Target(webConstant.LivePath).
+			WithParameter(webConstant.ParameterSubscribe, constant.EventRecent).
+			WithContext(x),
 	)
-	assert.FatalOnError(t, e)
-	r, f := s.Client().Do(q)
 	assert.FatalOnError(t, f)
 	defer errors.PanicClose(r.Body)
 	stream := bufio.NewReader(r.Body)

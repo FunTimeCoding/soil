@@ -19,3 +19,10 @@ const (
 	ExternalAction  = "X_AVM-DE_GetExternalIPv6Address"
 	PrefixAction    = "X_AVM-DE_GetIPv6Prefix"
 )
+
+const (
+	ContentType    = `text/xml; charset="utf-8"`
+	ActionHeader   = "SOAPACTION"
+	ActionFormat   = `"%s#%s"`
+	EnvelopeFormat = `<?xml version="1.0" encoding="utf-8"?><s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" s:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"><s:Body><u:%s xmlns:u="%s"/></s:Body></s:Envelope>`
+)

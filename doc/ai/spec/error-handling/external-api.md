@@ -140,8 +140,8 @@ a per-package sentinel for the same class:
   (`Count`, `Integer`, ...).
 - `unreadable_body` - a response arrived but reading its body
   failed. `New(wrapped, format, ...)` keeps the cause chain;
-  `web.ReadBytes` panics with it, so the panic path classifies
-  too. An upstream's own well-formed error message is neither
+  `requester.Bytes` returns it for a body that breaks off mid-read.
+  An upstream's own well-formed error message is neither
   this nor `unexpected` - pass it through.
 
 A sentinel moving to a shared class moves every branch testing it in

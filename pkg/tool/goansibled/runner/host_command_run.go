@@ -5,6 +5,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/provision/types/command_run"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/event_writer"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/host_report"
 	"path/filepath"
 	"time"
 )
@@ -44,10 +46,12 @@ func (r *Runner) hostCommandRun(
 	record.GitHead = r.provision.CurrentHead()
 	r.store.Create(record)
 	start := time.Now()
+	w := event_writer.New(r.events, r.reporter, record.Identifier)
 	c := r.newRun().NoPanic()
 	c.Directory = directory
-	c.Environment(constant.CallbackEnvironment, constant.NotationCallback)
+	c.Environment(constant.CallbackEnvironment, constant.EventCallback)
 	c.Environment(constant.LoadCallbackEnvironment, constant.LoadCallback)
+	c.Writers(w, nil)
 	c.Start(
 		adHoc(
 			inventoryDirectory,
@@ -58,6 +62,7 @@ func (r *Runner) hostCommandRun(
 			d.Arguments,
 		)...,
 	)
+	w.Flush()
 	record.DurationMillisecond = time.Since(start).Milliseconds()
 	record.Output = c.OutputString
 	record.ErrorOutput = c.ErrorString
@@ -68,6 +73,11 @@ func (r *Runner) hostCommandRun(
 	}
 
 	r.store.Update(record)
+	events, h := r.events.Events(record.Identifier)
 
-	return command_run.New(record, report(c.OutputString)), nil
+	if h != nil {
+		return nil, h
+	}
+
+	return command_run.New(record, host_report.Results(events)), nil
 }

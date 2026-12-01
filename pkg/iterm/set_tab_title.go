@@ -1,11 +1,9 @@
 package iterm
 
 import (
-	"bytes"
-	"encoding/json"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
-	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
+	"github.com/funtimecoding/soil/pkg/web/requester/request"
 	"net/http"
 )
 
@@ -13,27 +11,18 @@ func (c *Client) SetTabTitle(
 	tabIdentifier string,
 	title string,
 ) error {
-	body, e := json.Marshal(map[string]string{"title": title})
+	r, e := c.requester.Send(
+		request.New(
+			http.MethodPost,
+			fmt.Sprintf("/tabs/%s/title", tabIdentifier),
+		).WithNotation(map[string]string{"title": title}),
+	)
 
 	if e != nil {
 		return fmt.Errorf("set tab title: %w", e)
 	}
 
-	r, f := c.client.Post(
-		c.base.Copy().Path("/tabs/%s/title", tabIdentifier).String(),
-		webConstant.Object,
-		bytes.NewReader(body),
-	)
-
-	if f != nil {
-		return fmt.Errorf("set tab title: %w", f)
-	}
-
-	defer errors.LogClose(r.Body)
-
-	if r.StatusCode != http.StatusOK {
-		return statusError("set tab title", r)
-	}
+	errors.LogClose(r.Body)
 
 	return nil
 }

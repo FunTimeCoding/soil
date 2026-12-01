@@ -1,7 +1,5 @@
 package constant
 
-import "net/http"
-
 const (
 	Success       = "success"
 	Unauthorized  = "unauthorized"
@@ -24,8 +22,6 @@ const (
 
 	Pico = "https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
 )
-
-var OkayStatusCodes = []int{http.StatusOK, http.StatusCreated}
 
 const LoginAddressEnvironment = "LOGIN_ADDRESS"
 const (

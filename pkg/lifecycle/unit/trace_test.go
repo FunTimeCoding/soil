@@ -6,8 +6,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/lifecycle/unit/trace_tester"
 	"github.com/funtimecoding/soil/pkg/system/writer"
-	"github.com/funtimecoding/soil/pkg/web"
 	"github.com/funtimecoding/soil/pkg/web/guard"
+	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester"
+	"github.com/funtimecoding/soil/pkg/web/requester/request"
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
 	"github.com/getsentry/sentry-go"
 	"net/http"
@@ -57,6 +59,8 @@ func TestOutgoingRequestCarriesIncomingTrace(t *testing.T) {
 	defer d.Close()
 	o := stall_client.New().Traced().Build()
 	defer o.Close()
+	call := requester.New(locator.NewOrigin(d.URL)).WithClient(o.Client())
+	defer call.Close()
 	p := trace_tester.New(t).Serve(
 		func(g *guard.Mux) {
 			g.Open(
@@ -65,8 +69,8 @@ func TestOutgoingRequestCarriesIncomingTrace(t *testing.T) {
 					_ http.ResponseWriter,
 					q *http.Request,
 				) {
-					r, e := o.Client().Do(
-						web.NewGet(d.URL).WithContext(q.Context()),
+					r, e := call.Exchange(
+						request.Absolute(d.URL).WithContext(q.Context()),
 					)
 					errors.PanicOnError(e)
 					errors.PanicClose(r.Body)

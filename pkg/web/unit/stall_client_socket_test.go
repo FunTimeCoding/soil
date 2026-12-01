@@ -2,8 +2,10 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/web"
+	"github.com/funtimecoding/soil/pkg/web/constant"
+	"github.com/funtimecoding/soil/pkg/web/requester/request"
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
+	"github.com/funtimecoding/soil/pkg/web/unit/requester_tester"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -35,5 +37,9 @@ func TestStallClientSocketDialsPath(t *testing.T) {
 	defer s.Close()
 	p := stall_client.New().Socket(path).Build()
 	defer p.Close()
-	assert.String(t, "bravo", web.GetString(p.Client(), "http://goprocessd/"))
+	b, g := requester_tester.New(t, "http://goprocessd/").
+		WithClient(p.Client()).
+		Bytes(request.Get(constant.RootPath))
+	assert.FatalOnError(t, g)
+	assert.String(t, "bravo", string(b))
 }

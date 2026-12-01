@@ -3,7 +3,6 @@ package base
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/web"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"io"
 	"net/http"
@@ -16,17 +15,14 @@ func (s *Server) Send(
 ) (int, string) {
 	s.t.Helper()
 	v := s.Served()
-	var q *http.Request
+	q := v.Target(target).WithHeader(webConstant.ExtendedRequest, "true")
 
-	if values == nil {
-		q = web.NewGet(v.Address(target))
-	} else {
-		q = web.NewPost(v.Address(target), values.Encode())
-		q.Header.Set(webConstant.ContentType, webConstant.FormEncoded)
+	if values != nil {
+		q.WithMethod(http.MethodPost).
+			WithBody(webConstant.FormEncoded, []byte(values.Encode()))
 	}
 
-	q.Header.Set(webConstant.ExtendedRequest, "true")
-	r, e := v.Client().Do(q)
+	r, e := v.Requester(s.t).Exchange(q)
 	assert.FatalOnError(s.t, e)
 	defer errors.PanicClose(r.Body)
 	b, f := io.ReadAll(r.Body)

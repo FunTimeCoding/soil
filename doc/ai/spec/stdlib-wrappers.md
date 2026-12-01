@@ -22,7 +22,7 @@ In `pkg/system/`:
 | `system.MustReadBytesUnsafe(path)` | `os.ReadFile` | Any path, no root; for a path the caller was handed |
 | `system.MustReadFileUnsafe(path)` | Same, returns `string` | |
 | `system.ReadLine(r)` | `r.ReadString('\n')` | |
-| `system.ReadAll(reader)` | `io.ReadAll` | Generic readers; HTTP response bodies go through `web.ReadBytes` (panics typed `unreadable_body`) |
+| `system.ReadAll(reader)` | `io.ReadAll` | Generic readers; HTTP response bodies go through `requester.Bytes` (a body that breaks off returns typed `unreadable_body`) |
 | `system.Stat(path)` | `os.Stat` | Returns `os.FileInfo` |
 | `system.FileStat(f)` | `f.Stat()` on `*os.File` | |
 | `system.RelativePath(base, target)` | `filepath.Rel` | |

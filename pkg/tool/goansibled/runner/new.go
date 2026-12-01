@@ -6,18 +6,21 @@ import (
 	"github.com/funtimecoding/soil/pkg/provision/runner"
 	"github.com/funtimecoding/soil/pkg/provision/store"
 	"github.com/funtimecoding/soil/pkg/provision/types/runner_option"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/event_store"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/option"
 )
 
 func New(
 	o *option.Ansible,
 	s *store.Store,
+	v *event_store.Store,
 	l *logger.Logger,
 	r face.Reporter,
 	registry face.ProcessRegistry,
 ) *Runner {
 	result := &Runner{
 		store:            s,
+		events:           v,
 		playbook:         o.Playbook,
 		site:             o.Site,
 		cloneDirectory:   o.CloneDirectory,
@@ -34,7 +37,7 @@ func New(
 			ToolPath:            o.AnsibleDirectory,
 			ApplyFunction:       result.apply,
 			HostCommandFunction: result.hostCommandRun,
-			CleanupFunction:     s.Cleanup,
+			CleanupFunction:     result.cleanup,
 			Registry:            registry,
 		},
 		l,

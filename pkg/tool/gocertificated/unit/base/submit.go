@@ -2,12 +2,11 @@ package base
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
-	"github.com/funtimecoding/soil/pkg/web"
+	"github.com/funtimecoding/soil/pkg/errors"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
+	"io"
 	"net/http"
 	"net/url"
-	"strings"
 )
 
 func (s *Server) Submit(
@@ -16,16 +15,15 @@ func (s *Server) Submit(
 ) string {
 	s.t.Helper()
 	v := s.Served()
-	r, e := http.NewRequest(
-		http.MethodPost,
-		v.Address(path),
-		strings.NewReader(values.Encode()),
+	r, e := v.Requester(s.t).Exchange(
+		v.Target(path).
+			WithMethod(http.MethodPost).
+			WithBody(webConstant.FormEncoded, []byte(values.Encode())),
 	)
 	assert.FatalOnError(s.t, e)
-	r.Header.Set(webConstant.ContentType, webConstant.FormEncoded)
-	web.Bearer(r, generativeConstant.ModelContextTestToken)
-	result, e := v.Client().Do(r)
-	assert.FatalOnError(s.t, e)
+	defer errors.PanicClose(r.Body)
+	b, f := io.ReadAll(r.Body)
+	assert.FatalOnError(s.t, f)
 
-	return web.ReadString(result)
+	return string(b)
 }

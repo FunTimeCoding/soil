@@ -2,12 +2,10 @@ package iterm
 
 import (
 	"github.com/funtimecoding/soil/pkg/web/locator"
-	"github.com/funtimecoding/soil/pkg/web/stall_client/pool"
-	"net/http"
+	"github.com/funtimecoding/soil/pkg/web/requester"
 )
 
 type Client struct {
-	base   *locator.Locator
-	client *http.Client
-	pool   *pool.Pool
+	base      *locator.Locator
+	requester *requester.Requester
 }

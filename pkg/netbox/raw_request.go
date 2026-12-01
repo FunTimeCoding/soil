@@ -1,13 +1,10 @@
 package netbox
 
 import (
-	"bytes"
 	"encoding/json"
-	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"io"
-	"net/http"
+	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
+	"github.com/funtimecoding/soil/pkg/web/requester/request"
 )
 
 func (c *Client) rawRequest(
@@ -16,8 +13,12 @@ func (c *Client) rawRequest(
 	body any,
 	result any,
 ) error {
-	configuration := c.client.GetConfig()
-	var reader io.Reader
+	q := request.Absolute(
+		join.Empty(c.client.GetConfig().Servers[0].URL, path),
+	).
+		WithMethod(method).
+		WithHeader(webConstant.ContentType, webConstant.Object).
+		WithContext(c.context)
 
 	if body != nil {
 		encoded, e := json.Marshal(body)
@@ -26,40 +27,13 @@ func (c *Client) rawRequest(
 			return e
 		}
 
-		reader = bytes.NewReader(encoded)
+		q.WithBody(webConstant.Object, encoded)
 	}
 
-	q, e := http.NewRequestWithContext(
-		c.context,
-		method,
-		join.Empty(configuration.Servers[0].URL, path),
-		reader,
-	)
+	content, e := c.requester.Bytes(q)
 
 	if e != nil {
 		return e
-	}
-
-	for k, v := range configuration.DefaultHeader {
-		q.Header.Set(k, v)
-	}
-
-	q.Header.Set("Content-Type", "application/json")
-	r, e := configuration.HTTPClient.Do(q)
-
-	if e != nil {
-		return e
-	}
-
-	defer errors.PanicClose(r.Body)
-	content, e := io.ReadAll(r.Body)
-
-	if e != nil {
-		return e
-	}
-
-	if r.StatusCode >= http.StatusBadRequest {
-		return refusal.Response(r.StatusCode, content)
 	}
 
 	if result == nil || len(content) == 0 {

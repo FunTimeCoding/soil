@@ -7,12 +7,14 @@ import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/gitlab"
+	gitlabConstant "github.com/funtimecoding/soil/pkg/gitlab/constant"
 	"github.com/funtimecoding/soil/pkg/gitlab/packages"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/system/join"
 	"github.com/funtimecoding/soil/pkg/tool/common"
 	"github.com/funtimecoding/soil/pkg/tool/godownload/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godownload/download/option"
+	"github.com/funtimecoding/soil/pkg/web/file_download"
 	library "gitlab.com/gitlab-org/api/client-go/v3"
 	"path/filepath"
 )
@@ -65,11 +67,14 @@ func Run(o *option.Download) error {
 
 	if !system.FileExists(binary) {
 		if !system.FileExists(archive) {
-			packages.Download(
+			if h := file_download.New(
 				packages.Link(o.Host, project, p, f, o.Verbose),
+			).WithHeader(
+				gitlabConstant.PrivateTokenHeader,
 				o.Token,
-				archive,
-			)
+			).To(o.Directory, f.FileName); h != nil {
+				return h
+			}
 		}
 
 		system.ExtractZip(archive, o.Directory)

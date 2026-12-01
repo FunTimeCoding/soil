@@ -2,6 +2,9 @@ package band
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/digest"
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
 )
 
@@ -16,10 +19,10 @@ func New(
 	p := stall_client.New().Insecure().Build()
 
 	return &Client{
-		base:     address,
-		user:     user,
-		password: password,
-		client:   p.Client(),
-		pool:     p,
+		base: address,
+		requester: requester.New(locator.NewOrigin(address)).
+			WithClient(p.Client()).
+			WithAuthorizer(digest.New(user, password)),
+		pool: p,
 	}
 }

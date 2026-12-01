@@ -10,4 +10,5 @@ type channelPayload struct {
 	Guild      snowflake.ID        `json:"guild_id"`
 	Name       string              `json:"name"`
 	Type       discord.ChannelType `json:"type"`
+	Parent     *snowflake.ID       `json:"parent_id,omitempty"`
 }

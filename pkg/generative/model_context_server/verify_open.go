@@ -3,7 +3,6 @@ package model_context_server
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/web"
 	"net/http"
 	"testing"
 )
@@ -13,9 +12,7 @@ func (s *Server) VerifyOpen(
 	path string,
 ) {
 	t.Helper()
-	q := web.NewGet(s.Address(path))
-	r, e := s.pool.Client().Do(q)
-	assert.FatalOnError(t, e)
+	r := s.exchange(t, s.UnsignedRequester(t), s.Target(path))
 	defer errors.PanicClose(r.Body)
 	assert.True(t, r.StatusCode != http.StatusUnauthorized)
 }

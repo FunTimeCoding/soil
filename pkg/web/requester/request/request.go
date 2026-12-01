@@ -2,6 +2,7 @@ package request
 
 import (
 	"context"
+	"net/http"
 	"net/url"
 	"time"
 )
@@ -21,4 +22,7 @@ type Request struct {
 	) error
 	Statuses map[int]string
 	Since    time.Time
+	Close    bool
+	Halting  bool
+	Cookies  []*http.Cookie
 }

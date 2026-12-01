@@ -21,8 +21,8 @@ func TestDeleteHashRendersOnDetailPage(t *testing.T) {
 		map[string]any{"turn_count": 4, "lines": 20},
 	)
 	hash := s.Store.GetSession(identifier).DeleteHash()
-	response, e := s.Server.Client().Get(
-		s.Address(fmt.Sprintf("/sessions/%s", identifier)),
+	response, e := s.UnsignedRequester(t).Exchange(
+		s.Target(fmt.Sprintf("/sessions/%s", identifier)),
 	)
 	assert.FatalOnError(t, e)
 

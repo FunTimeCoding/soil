@@ -6,7 +6,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/model/usage_event"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/unit/base"
-	"github.com/funtimecoding/soil/pkg/web"
 	"testing"
 	"time"
 )
@@ -27,7 +26,7 @@ func TestHeatmapWindowRunsOnServiceClock(t *testing.T) {
 		),
 	)
 	s := b.Served()
-	r, e := s.Client().Get(s.Address(constant.HeatmapPath))
+	heatmap, e := s.Requester(t).Bytes(s.Target(constant.HeatmapPath))
 	assert.FatalOnError(t, e)
-	assert.StringContains(t, "clocked_tool", web.ReadString(r))
+	assert.StringContains(t, "clocked_tool", string(heatmap))
 }

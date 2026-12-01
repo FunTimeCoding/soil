@@ -1,5 +1,5 @@
 package sublime
 
 func (c *Client) Close() {
-	c.pool.Close()
+	c.requester.Close()
 }

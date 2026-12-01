@@ -4,32 +4,17 @@ import (
 	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"net/http"
+	"github.com/funtimecoding/soil/pkg/web/requester/request"
 )
 
 func (c *Client) Reachable(x context.Context) error {
-	q, e := http.NewRequestWithContext(
-		x,
-		http.MethodGet,
-		c.base.Copy().Path("/sessions").String(),
-		nil,
-	)
+	r, e := c.requester.Send(request.Get("/sessions").WithContext(x))
 
 	if e != nil {
-		return e
+		return fmt.Errorf("reach bridge: %w", e)
 	}
 
-	r, f := c.client.Do(q)
-
-	if f != nil {
-		return fmt.Errorf("reach bridge: %w", f)
-	}
-
-	defer errors.LogClose(r.Body)
-
-	if r.StatusCode != http.StatusOK {
-		return statusError("reach bridge", r)
-	}
+	errors.LogClose(r.Body)
 
 	return nil
 }

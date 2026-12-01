@@ -5,12 +5,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/provision/runner"
 	"github.com/funtimecoding/soil/pkg/provision/store"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/event_store"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 )
 
 type Runner struct {
 	provision        *runner.Runner
 	store            *store.Store
+	events           *event_store.Store
 	playbook         []string
 	site             string
 	cloneDirectory   string

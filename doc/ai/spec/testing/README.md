@@ -19,17 +19,13 @@ test files live is `test-placement.md`.
 - **No defensive programming in tests** - "should work or blow up".
   Extract logic into helpers that panic instead of returning errors;
   helpers return only success values.
-- **A new test is proven by breaking what it guards** - break the code
-  path, not its inputs, keep it compiling, watch the test fail, restore.
-  `go test -overlay` breaks without touching the tree; `gobreak` runs a file
-  of breaks. One break at a time: a panicking break aborts the package and
-  hides every other result. Run the suite green first, then read which
-  assertion fails - a red from a build error, a setup step or a test already
-  failing proves nothing. `no tests to run`, or a break whose pattern no
-  longer matches, reads green while breaking nothing. A break the test
-  survives names a branch no test reaches, or code nothing needs. Break, run
-  and restore go one after another, never as parallel tool calls: a run
-  beside its edit can read the tree before the edit lands.
+- **A change to logic is proven by breaking the logic it changed** - mutation
+  testing aimed at the change, not the suite. Break what the change decided -
+  an order, a threshold, a filter, a branch, an error path - and see that some
+  test fails; logging, pass-throughs and moved code are left alone. `gobreak`
+  runs the breaks through `go test -overlay` without touching the tree
+  (`gobreak --help`). A break the tests survive names a branch no test
+  reaches, or code nothing needs.
 - **A split makes wiring a thing to break** - splitting a type turns wiring it
   held implicitly into constructor arguments that can be handed wrong, and the
   tests written before the split could not have made that mistake. Break each

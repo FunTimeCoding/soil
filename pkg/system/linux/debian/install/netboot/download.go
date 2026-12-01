@@ -3,21 +3,25 @@ package netboot
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/system"
-	"github.com/funtimecoding/soil/pkg/web"
+	"github.com/funtimecoding/soil/pkg/system/join"
+	"github.com/funtimecoding/soil/pkg/web/file_download"
 )
 
 func Download(
 	release string,
 	architecture string,
-	archivePath string,
+	workDirectory string,
 ) {
-	if system.FileExists(archivePath) {
-		fmt.Printf("Archive exists: %s\n", archivePath)
+	name := Name(release)
+	path := join.Absolute(workDirectory, name)
+
+	if system.FileExists(path) {
+		fmt.Printf("Archive exists: %s\n", path)
 
 		return
 	}
 
 	l := Link(release, architecture)
 	fmt.Printf("Locator: %s\n", l)
-	web.Download(l, archivePath)
+	file_download.New(l).MustTo(workDirectory, name)
 }

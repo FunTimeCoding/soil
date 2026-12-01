@@ -1,11 +1,9 @@
 package iterm
 
 import (
-	"bytes"
-	"encoding/json"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
-	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
+	"github.com/funtimecoding/soil/pkg/web/requester/request"
 	"net/http"
 )
 
@@ -13,24 +11,18 @@ func (c *Client) SendKey(
 	identifier string,
 	key string,
 ) error {
-	l := c.base.Copy().Path("/sessions/%s/key", identifier).String()
-	body, e := json.Marshal(map[string]string{"key": key})
+	r, e := c.requester.Send(
+		request.New(
+			http.MethodPost,
+			fmt.Sprintf("/sessions/%s/key", identifier),
+		).WithNotation(map[string]string{"key": key}),
+	)
 
 	if e != nil {
 		return fmt.Errorf("send key: %w", e)
 	}
 
-	r, f := c.client.Post(l, webConstant.Object, bytes.NewReader(body))
-
-	if f != nil {
-		return fmt.Errorf("send key: %w", f)
-	}
-
-	defer errors.LogClose(r.Body)
-
-	if r.StatusCode != http.StatusOK {
-		return statusError("send key", r)
-	}
+	errors.LogClose(r.Body)
 
 	return nil
 }

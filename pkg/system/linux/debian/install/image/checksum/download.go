@@ -4,7 +4,8 @@ import (
 	"fmt"
 	"github.com/coreos/go-semver/semver"
 	"github.com/funtimecoding/soil/pkg/system"
-	"github.com/funtimecoding/soil/pkg/web"
+	"github.com/funtimecoding/soil/pkg/system/constant"
+	"github.com/funtimecoding/soil/pkg/web/file_download"
 )
 
 func Download(
@@ -22,5 +23,5 @@ func Download(
 
 	l := Link(v, architecture)
 	fmt.Printf("Check sum link: %s\n", l)
-	web.Download(l, path)
+	file_download.New(l).MustTo(workDirectory, constant.ChecksumFile)
 }

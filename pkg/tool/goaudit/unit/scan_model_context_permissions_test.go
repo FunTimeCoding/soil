@@ -49,6 +49,29 @@ func TestModelContextPermissionsStale(t *testing.T) {
 	)
 }
 
+func TestModelContextPermissionsSharedSettingsStale(t *testing.T) {
+	base := t.TempDir()
+	scan_tester.WriteAlfaService(
+		base,
+		`{"permissions":{"allow":["mcp__alfa__alfa_search"]}}`,
+	)
+	scan_tester.WriteSharedSettings(
+		base,
+		`{"permissions":{"allow":["mcp__alfa__old_name"]}}`,
+	)
+	result := scan.ModelContextPermissions(
+		base,
+		scan_tester.AlfaConfiguration(),
+	)
+	assert.Integer(t, 1, len(result))
+	assert.String(t, ".claude/settings.json", result[0].Path)
+	assert.String(
+		t,
+		"mcp__alfa__old_name not registered by pkg/tool/goalfad",
+		result[0].Text,
+	)
+}
+
 func TestModelContextPermissionsDenyAndAsk(t *testing.T) {
 	base := t.TempDir()
 	scan_tester.WriteAlfaService(

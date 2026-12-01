@@ -2,29 +2,29 @@ package install
 
 import (
 	"fmt"
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/strings"
 	"github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/system/linux/debian/install/image"
-	"github.com/funtimecoding/soil/pkg/web"
 	"github.com/funtimecoding/soil/pkg/web/locator"
-	"github.com/funtimecoding/soil/pkg/web/stall_client"
+	"github.com/funtimecoding/soil/pkg/web/requester"
+	"github.com/funtimecoding/soil/pkg/web/requester/request"
 )
 
 func CheckLatestImage() {
-	p := stall_client.New().Build()
-	defer p.Close()
-	c := p.Client()
-
-	for _, i := range strings.DeleteDuplicates(
-		image.FindNames(
-			web.GetString(
-				c,
-				locator.New(constant.DebianImage).Path(
-					"/cdimage/release/current/arm64/iso-cd",
-				).Trail().String(),
-			),
+	base := locator.New(constant.DebianImage)
+	r := requester.New(base)
+	defer r.Close()
+	listing, e := r.Bytes(
+		request.Absolute(
+			base.Copy().Path("/cdimage/release/current/arm64/iso-cd").
+				Trail().
+				String(),
 		),
-	) {
+	)
+	errors.PanicOnError(e)
+
+	for _, i := range strings.DeleteDuplicates(image.FindNames(string(listing))) {
 		fmt.Printf("Image: %s\n", i)
 	}
 }

@@ -35,10 +35,10 @@ func TestApplyRunsAgainstStaticAndNetboxInventory(t *testing.T) {
 			},
 		),
 	)
-	o.Service()
-	r := o.WaitForRun()
-	assert.String(t, "success", r.Status)
-	assert.String(t, "bravo.yaml", r.Scope)
+	runs := o.Apply()
+	assert.Count(t, 1, runs)
+	assert.String(t, "success", runs[0].Status)
+	assert.String(t, "bravo.yaml", runs[0].Scope)
 	arguments, okay := o.Captured(constant.FixtureArguments)
 	assert.True(t, okay)
 	a := strings.Split(strings.TrimSpace(arguments), "\n")

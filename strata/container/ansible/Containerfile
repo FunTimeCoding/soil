@@ -1,3 +1,4 @@
 FROM docker.io/willhallonline/ansible:2.21.6-alpine-3.22
 COPY tmp/goansibled/linux-amd64/goansibled /usr/local/bin
+COPY graft/py/goansibled_jsonl/goansibled_jsonl.py /usr/share/ansible/plugins/callback/
 ENTRYPOINT ["goansibled"]

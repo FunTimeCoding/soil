@@ -11,9 +11,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/system"
-	"github.com/funtimecoding/soil/pkg/web"
 	"github.com/funtimecoding/soil/pkg/web/guard"
+	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/option"
+	"github.com/funtimecoding/soil/pkg/web/requester"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
+	"github.com/funtimecoding/soil/pkg/web/requester/request"
 	"github.com/funtimecoding/soil/pkg/web/route"
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
 	"net/http"
@@ -45,14 +48,15 @@ func TestServerTakesItsAddressAndTokensFromWebOption(t *testing.T) {
 	o := stall_client.New().Build()
 	defer o.Close()
 	assert.Listen(t, p)
-	locator := fmt.Sprintf("http://localhost:%d/alfa", p)
-	bare, e := o.Client().Do(web.NewGet(locator))
+	target := fmt.Sprintf("http://localhost:%d/alfa", p)
+	r := requester.New(locator.NewOrigin(target)).WithClient(o.Client())
+	defer r.Close()
+	bare, e := r.Exchange(request.Absolute(target))
 	assert.FatalOnError(t, e)
 	defer errors.PanicClose(bare.Body)
 	assert.Integer(t, http.StatusUnauthorized, bare.StatusCode)
-	q := web.NewGet(locator)
-	web.Bearer(q, "token")
-	signed, f := o.Client().Do(q)
+	signed, f := r.WithAuthorizer(bearer.New("token")).
+		Exchange(request.Absolute(target))
 	assert.FatalOnError(t, f)
 	defer errors.PanicClose(signed.Body)
 	assert.Integer(t, http.StatusNoContent, signed.StatusCode)

@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/provision/model/run"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/event_writer"
 	"path/filepath"
 	"time"
 )
@@ -50,9 +51,13 @@ func (r *Runner) apply(
 		r.store.Create(record)
 		r.logger.Structured("playbook_start", constant.Playbook, p)
 		start := time.Now()
+		w := event_writer.New(r.events, r.reporter, record.Identifier)
 		c := r.newRun().NoPanic()
 		c.Directory = directory
+		c.Environment(constant.CallbackEnvironment, constant.EventCallback)
+		c.Writers(w, nil)
 		c.Start(command(inventoryDirectory, p, hosts)...)
+		w.Flush()
 		record.DurationMillisecond = time.Since(start).Milliseconds()
 		record.Output = c.OutputString
 		record.ErrorOutput = c.ErrorString

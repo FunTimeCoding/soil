@@ -3,8 +3,10 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/web"
+	"github.com/funtimecoding/soil/pkg/web/constant"
+	"github.com/funtimecoding/soil/pkg/web/requester/request"
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
+	"github.com/funtimecoding/soil/pkg/web/unit/requester_tester"
 	"github.com/funtimecoding/soil/pkg/web/upstream_server"
 	"net/http"
 	"net/http/httptest"
@@ -64,8 +66,11 @@ func TestStallClientCloseDropsIdleConnections(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer("counted"))
 	p := stall_client.New().Build()
 	defer p.Close()
-	assert.String(t, "counted", web.GetString(p.Client(), s.URL))
+	r := requester_tester.New(t, s.URL).WithClient(p.Client())
+	_, e := r.Bytes(request.Get(constant.RootPath))
+	assert.FatalOnError(t, e)
 	p.Close()
-	assert.String(t, "counted", web.GetString(p.Client(), s.URL))
+	_, f := r.Bytes(request.Get(constant.RootPath))
+	assert.FatalOnError(t, f)
 	assert.Integer(t, 2, s.Opened())
 }

@@ -3,8 +3,6 @@ package model_context_server
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/generative/constant"
-	"github.com/funtimecoding/soil/pkg/web"
 	"net/http"
 	"testing"
 )
@@ -14,14 +12,14 @@ func (s *Server) VerifySession(
 	path string,
 ) {
 	t.Helper()
-	bare, e := s.pool.Halting().Do(web.NewGet(s.Address(path)))
-	assert.FatalOnError(t, e)
+	bare := s.exchange(
+		t,
+		s.UnsignedRequester(t),
+		s.Target(path).StopAtRedirect(),
+	)
 	errors.PanicClose(bare.Body)
 	assert.Integer(t, http.StatusFound, bare.StatusCode)
-	q := web.NewGet(s.Address(path))
-	web.Bearer(q, constant.ModelContextTestToken)
-	r, f := s.pool.Halting().Do(q)
-	assert.FatalOnError(t, f)
+	r := s.exchange(t, s.Requester(t), s.Target(path).StopAtRedirect())
 	defer errors.PanicClose(r.Body)
 	assert.Integer(t, http.StatusOK, r.StatusCode)
 }

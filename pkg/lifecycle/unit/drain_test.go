@@ -16,7 +16,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/web/guard"
+	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/option"
+	"github.com/funtimecoding/soil/pkg/web/requester"
+	"github.com/funtimecoding/soil/pkg/web/requester/request"
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
 	"net/http"
 	"testing"
@@ -136,10 +139,11 @@ func TestServerShutdownCountsAgainstGrace(t *testing.T) {
 	o := stall_client.New().Build()
 	defer o.Close()
 	assert.Listen(t, p)
+	target := fmt.Sprintf("http://localhost:%d/hold", p)
+	r := requester.New(locator.NewOrigin(target)).WithClient(o.Client())
+	defer r.Close()
 	go func() {
-		response, e := o.Client().Get(
-			fmt.Sprintf("http://localhost:%d/hold", p),
-		)
+		response, e := r.Exchange(request.Absolute(target))
 
 		if e != nil {
 			return
