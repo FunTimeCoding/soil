@@ -3,9 +3,9 @@ package mock_client
 import "github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
 
 func (c *Client) SearchLimit(
-	int,
-	string,
-	...any,
+	limit int,
+	_ string,
+	_ ...any,
 ) ([]*issue.Issue, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
@@ -15,5 +15,5 @@ func (c *Client) SearchLimit(
 		return nil, e
 	}
 
-	return nil, nil
+	return c.first(limit), nil
 }

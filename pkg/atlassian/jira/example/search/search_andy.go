@@ -2,13 +2,13 @@ package search
 
 import (
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
-	"github.com/funtimecoding/soil/pkg/atlassian/jira"
+	"github.com/funtimecoding/soil/pkg/atlassian/face"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/console/status/option"
 )
 
 func searchAndy(
-	j *jira.Client,
+	j face.JiraClient,
 	p string,
 	f *option.Format,
 ) {

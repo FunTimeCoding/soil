@@ -2,12 +2,12 @@ package search
 
 import (
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
-	"github.com/funtimecoding/soil/pkg/atlassian/jira"
+	"github.com/funtimecoding/soil/pkg/atlassian/face"
 	"github.com/funtimecoding/soil/pkg/console"
 )
 
 func searchOwn(
-	j *jira.Client,
+	j face.JiraClient,
 	p string,
 ) {
 	if true {

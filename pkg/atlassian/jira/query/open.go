@@ -1,13 +1,13 @@
 package query
 
 import (
-	"github.com/funtimecoding/soil/pkg/atlassian/jira"
+	"github.com/funtimecoding/soil/pkg/atlassian/face"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 )
 
 func Open(
-	c *jira.Client,
+	c face.JiraClient,
 	project string,
 ) []*issue.Issue {
 	return c.MustSearchFull(

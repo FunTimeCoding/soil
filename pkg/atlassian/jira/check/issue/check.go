@@ -2,7 +2,7 @@ package issue
 
 import (
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
-	"github.com/funtimecoding/soil/pkg/atlassian/jira"
+	"github.com/funtimecoding/soil/pkg/atlassian/face"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/check/issue/option"
 	"github.com/funtimecoding/soil/pkg/console"
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
@@ -12,7 +12,7 @@ import (
 
 func Check(
 	o *option.Issue,
-	c *jira.Client,
+	c face.JiraClient,
 ) {
 	elements := collect(c, o)
 
