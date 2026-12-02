@@ -24,7 +24,9 @@ func (s *Server) registerSeeds() {
 			mcp.WithString(
 				constant.NameParameter,
 				mcp.Required(),
-				mcp.Description("Seed name"),
+				mcp.Description(
+					"Seed name, or its path as list_seeds shows it where several seeds share the name",
+				),
 			),
 			mcp.WithNumber(
 				"position",

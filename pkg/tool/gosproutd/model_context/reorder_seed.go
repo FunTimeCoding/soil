@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
+	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gosproutd/model_context/argument"
 	"github.com/funtimecoding/soil/pkg/tool/gosproutd/store/seed"
 	"github.com/mark3labs/mcp-go/mcp"
@@ -15,21 +16,40 @@ func (s *Server) reorderSeed(
 	a argument.ReorderSeed,
 ) (*mcp.CallToolResult, error) {
 	seeds := s.service.Seeds()
-	var target *seed.Seed
+	var matches []seed.Seed
 
 	for _, v := range seeds {
-		if v.Name == a.Name {
-			found := v
-			target = &found
+		if v.Path == a.Name {
+			matches = []seed.Seed{v}
 
 			break
 		}
+
+		if v.Name == a.Name {
+			matches = append(matches, v)
+		}
 	}
 
-	if target == nil {
+	if len(matches) == 0 {
 		return response.Fail("seed not found: %s", a.Name)
 	}
 
+	if len(matches) > 1 {
+		var paths []string
+
+		for _, v := range matches {
+			paths = append(paths, v.Path)
+		}
+
+		return response.Fail(
+			"%s names %d seeds - give one by its path: %s",
+			a.Name,
+			len(matches),
+			join.CommaSpace(paths),
+		)
+	}
+
+	target := matches[0]
 	position := int(a.Position)
 
 	if position < 1 {
