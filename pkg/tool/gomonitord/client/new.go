@@ -27,8 +27,7 @@ func New(
 		requester: requester.New(l).
 			WithClient(p.Client()).
 			WithAuthorizer(bearer.New(token)),
-		base:  l,
-		token: token,
-		pool:  p,
+		base: l,
+		pool: p,
 	}
 }

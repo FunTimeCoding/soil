@@ -2,6 +2,7 @@ package model_context
 
 import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
+	errorsConstant "github.com/funtimecoding/soil/pkg/errors/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosentryd/constant"
 	"github.com/mark3labs/mcp-go/mcp"
 )
@@ -23,7 +24,10 @@ func (s *Server) registerIssues() {
 				"limit",
 				mcp.Description("Maximum number of results"),
 			),
-			mcp.WithString("cursor", mcp.Description("Pagination cursor")),
+			mcp.WithString(
+				errorsConstant.Cursor,
+				mcp.Description(constant.CursorDescription),
+			),
 		),
 		mcp.NewTypedToolHandler(s.SearchIssues),
 	)

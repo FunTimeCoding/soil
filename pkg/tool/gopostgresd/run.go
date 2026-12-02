@@ -9,7 +9,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/option"
-	"github.com/funtimecoding/soil/pkg/web"
 	"github.com/funtimecoding/soil/pkg/web/guard"
 )
 
@@ -31,6 +30,6 @@ func Run(
 			func(g *guard.Mux) {
 				d.Mount(r, i.Recorder(), g)
 			},
-		).WithMiddleware(web.RecoveryMiddleware(r)),
+		).WithMiddleware(d.Recovery(r)),
 	).RunUntilSignal()
 }

@@ -11,7 +11,7 @@ import (
 )
 
 func TestCapturedConnectionFailureGroupsByKindAndHost(t *testing.T) {
-	h, transport := sentry_tester.RecordingHub(t)
+	h, transport := sentry_tester.New(t).RecordingHub()
 	defer transport.Close()
 	h.CaptureException(connection_tester.Refused())
 	event := transport.Events()[0]
@@ -37,7 +37,7 @@ func TestCapturedConnectionFailureGroupsByKindAndHost(t *testing.T) {
 }
 
 func TestRecoveredConnectionFailureGroupsToo(t *testing.T) {
-	h, transport := sentry_tester.RecordingHub(t)
+	h, transport := sentry_tester.New(t).RecordingHub()
 	defer transport.Close()
 	h.Recover(connection_tester.Refused())
 	event := transport.Events()[0]
@@ -53,14 +53,14 @@ func TestRecoveredConnectionFailureGroupsToo(t *testing.T) {
 }
 
 func TestOtherErrorsKeepDefaultGrouping(t *testing.T) {
-	h, transport := sentry_tester.RecordingHub(t)
+	h, transport := sentry_tester.New(t).RecordingHub()
 	defer transport.Close()
 	h.CaptureException(errors.New("bad request"))
 	assert.Count(t, 0, transport.Events()[0].Fingerprint)
 }
 
 func TestWrappedConnectionFailureLosesQuery(t *testing.T) {
-	h, transport := sentry_tester.RecordingHub(t)
+	h, transport := sentry_tester.New(t).RecordingHub()
 	defer transport.Close()
 	h.CaptureException(fmt.Errorf("search: %w", connection_tester.Refused()))
 	event := transport.Events()[0]

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/constant"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
+	"github.com/funtimecoding/soil/pkg/errors/sentry/page"
 	"net/url"
 	"strconv"
 )
@@ -14,7 +15,7 @@ func (c *Client) SearchEvents(
 	project string,
 	limit int,
 	cursor string,
-) ([]response.EventRow, error) {
+) (*page.Page[response.EventRow], error) {
 	q := url.Values{}
 
 	for _, f := range constant.EventFields {
@@ -36,18 +37,19 @@ func (c *Client) SearchEvents(
 	}
 
 	if cursor != "" {
-		q.Set("cursor", cursor)
+		q.Set(constant.Cursor, cursor)
 	}
 
-	var result response.EventSearch
-
-	if e := c.basic.GetValues(
+	var answer response.EventSearch
+	next, e := c.basic.GetPage(
 		fmt.Sprintf("organizations/%s/events", organization),
 		q,
-		&result,
-	); e != nil {
+		&answer,
+	)
+
+	if e != nil {
 		return nil, e
 	}
 
-	return result.Rows, nil
+	return &page.Page[response.EventRow]{Items: answer.Rows, Next: next}, nil
 }

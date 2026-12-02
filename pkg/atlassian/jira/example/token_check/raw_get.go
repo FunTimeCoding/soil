@@ -3,26 +3,26 @@ package token_check
 import (
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/web/stall_client"
+	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/basic"
+	"github.com/funtimecoding/soil/pkg/web/requester/request"
 	"io"
-	"net/http"
 )
 
 func rawGet(
-	locator string,
+	target string,
 	user string,
 	token string,
 ) {
-	r, e := http.NewRequest(http.MethodGet, locator, nil)
+	r := requester.New(locator.NewOrigin(target)).
+		WithAuthorizer(basic.New(user, token))
+	defer r.Close()
+	response, e := r.Exchange(request.Absolute(target))
 	errors.PanicOnError(e)
-	r.SetBasicAuth(user, token)
-	p := stall_client.New().Build()
-	defer p.Close()
-	response, f := p.Client().Do(r)
-	errors.PanicOnError(f)
 	defer errors.PanicClose(response.Body)
-	body, g := io.ReadAll(response.Body)
-	errors.PanicOnError(g)
+	body, f := io.ReadAll(response.Body)
+	errors.PanicOnError(f)
 	console.Format("  Status: %d\n", response.StatusCode)
 	console.Format("  Body (first 500): %.500s\n", body)
 }

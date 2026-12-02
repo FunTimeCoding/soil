@@ -27,3 +27,9 @@ const (
 	FixtureEventNote        = "SELECT note FROM event WHERE note IS NOT NULL"
 	FixtureEventTime        = "SELECT happened_at FROM event WHERE name = ?"
 )
+
+const (
+	FixtureCreateParent = "CREATE TABLE parent (identifier integer PRIMARY KEY)"
+	FixtureCreateChild  = "CREATE TABLE child (parent integer REFERENCES parent(identifier))"
+	FixtureOrphanChild  = "INSERT INTO child (parent) VALUES (7)"
+)

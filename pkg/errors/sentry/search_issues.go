@@ -3,6 +3,8 @@ package sentry
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
+	"github.com/funtimecoding/soil/pkg/errors/sentry/page"
+	"net/url"
 	"strconv"
 )
 
@@ -12,34 +14,25 @@ func (c *Client) SearchIssues(
 	project string,
 	limit int,
 	cursor string,
-) ([]response.Issue, error) {
-	q := map[string]string{}
+) (*page.Page[response.Issue], error) {
+	q := url.Values{}
 
 	if query != "" {
-		q["query"] = query
+		q.Set("query", query)
 	}
 
 	if project != "" {
-		q["project"] = project
+		q.Set("project", project)
 	}
 
 	if limit > 0 {
-		q["limit"] = strconv.Itoa(limit)
+		q.Set("limit", strconv.Itoa(limit))
 	}
 
-	if cursor != "" {
-		q["cursor"] = cursor
-	}
-
-	var result []response.Issue
-
-	if e := c.basic.Get(
+	return readPage[response.Issue](
+		c.basic,
 		fmt.Sprintf("organizations/%s/issues", organization),
 		q,
-		&result,
-	); e != nil {
-		return nil, e
-	}
-
-	return result, nil
+		cursor,
+	)
 }

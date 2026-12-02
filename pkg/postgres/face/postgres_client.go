@@ -2,7 +2,7 @@ package face
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/postgres/types/result"
+	"github.com/funtimecoding/soil/pkg/relational/types/result"
 )
 
 type PostgresClient interface {

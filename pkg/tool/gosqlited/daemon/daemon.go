@@ -1,0 +1,22 @@
+package daemon
+
+import (
+	"github.com/funtimecoding/soil/pkg/generative/model_context/selection"
+	"github.com/funtimecoding/soil/pkg/inventory/pool"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/face"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/backup"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/catalog"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/query"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/web"
+)
+
+type Daemon struct {
+	inventory *instance.Inventory
+	pool      *pool.Pool[instance.Instance, *instance.Instance, face.Connection]
+	selection *selection.Selection
+	catalog   *catalog.Service
+	query     *query.Service
+	backup    *backup.Service
+	web       *web.Server
+}

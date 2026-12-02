@@ -2,8 +2,10 @@ package model_context
 
 import (
 	"context"
+	errorsConstant "github.com/funtimecoding/soil/pkg/errors/constant"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
+	"github.com/funtimecoding/soil/pkg/tool/gosentryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosentryd/model_context/argument"
 	"github.com/mark3labs/mcp-go/mcp"
 )
@@ -23,5 +25,10 @@ func (s *Server) SearchEvents(
 		return s.answer(x, e)
 	}
 
-	return response.SuccessAny(result)
+	return response.SuccessAny(
+		map[string]any{
+			constant.EventsKey:    result.Items,
+			errorsConstant.Cursor: result.Next,
+		},
+	)
 }

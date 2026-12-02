@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/postgres/refusal"
-	"github.com/funtimecoding/soil/pkg/postgres/types/result"
+	"github.com/funtimecoding/soil/pkg/relational/types/result"
 )
 
 func (c *Client) Query(

@@ -11,6 +11,7 @@ WHERE datname = current_database()
   AND application_name NOT LIKE $1
 ORDER BY backend_start`
 	DatabaseExistsQuery     = `SELECT 1 FROM pg_database WHERE datname = $1`
+	DatabaseSizeQuery       = `SELECT pg_database_size(current_database())`
 	CreateDatabaseStatement = "CREATE DATABASE %s"
 	OwnApplicationPattern   = "%s%%"
 )

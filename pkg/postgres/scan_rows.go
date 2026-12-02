@@ -2,7 +2,7 @@ package postgres
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/postgres/types/result"
+	"github.com/funtimecoding/soil/pkg/relational/types/result"
 	"github.com/jackc/pgx/v5"
 )
 

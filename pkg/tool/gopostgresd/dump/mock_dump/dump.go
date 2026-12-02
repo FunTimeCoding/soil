@@ -2,7 +2,7 @@ package mock_dump
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
+	relationalConstant "github.com/funtimecoding/soil/pkg/relational/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/inventory/instance"
 	"os"
 )
@@ -17,7 +17,7 @@ func (p *Program) Dump(
 	if e := os.WriteFile(
 		path,
 		[]byte(i.Database),
-		constant.BackupFileMode,
+		relationalConstant.BackupFileMode,
 	); e != nil {
 		return e
 	}

@@ -152,7 +152,8 @@ client a daemon uses toward its upstream is a different thing, at
 `pkg/<domain>/` (`service-tool/client.md`).
 
 `client.Client` is the struct, the package's one receiver: it wraps the
-generated client on a pool it owns, which `Close` closes. `New(locator,
+generated client and a requester for the guard's own routes, both on a pool it
+owns, which `Close` closes after the requester. `New(locator,
 token)` builds it; `NewEnvironment()` resolves the tool's env family -
 `GO<TOOL>_HOST` falling back to localhost, `GO<TOOL>_PORT` optional,
 `GO<TOOL>_INSECURE` switching to http, `GO<TOOL>_TOKEN` required - with
@@ -192,8 +193,10 @@ func (c *Client) Items(x context.Context) ([]generated.Item, error) {
 ```
 
 `Reachable` calls `route:/api/reachable` through
-`go:pkg/web/reachable_probe/Reach` - the probe a peer's start-up wait and
-guard use (`error-handling/infrastructure.md`, The probe route).
+`go:pkg/web/reachable_probe/Probe` on that requester - the probe a peer's
+start-up wait and guard use (`error-handling/infrastructure.md`, The probe
+route). It asks once, never retrying, so a guard sees an outage at once
+(`TestProbeAsksOnceWhenUnavailable`).
 
 The CLI builds the client once in `main()`, defers its `Close`, and hands
 it to `New`, which gives it to every subcommand. A subcommand prints what an

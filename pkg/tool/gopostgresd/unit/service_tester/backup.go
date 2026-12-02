@@ -1,8 +1,9 @@
 package service_tester
 
 import (
+	backupStore "github.com/funtimecoding/soil/pkg/relational/backup"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/service/backup"
-	backupStore "github.com/funtimecoding/soil/pkg/tool/gopostgresd/store/backup"
 )
 
 func (o *Tester) Backup() *backup.Service {
@@ -12,7 +13,7 @@ func (o *Tester) Backup() *backup.Service {
 		o.backup = backup.New(
 			o.Inventory(),
 			o.peers(),
-			backupStore.New(o.Directory),
+			backupStore.New(o.Directory, constant.BackupExtension),
 			o.Dump,
 			Now,
 		)

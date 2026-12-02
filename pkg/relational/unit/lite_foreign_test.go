@@ -46,6 +46,61 @@ func TestForeignDatabaseLeftAsFound(t *testing.T) {
 	assert.Integer(t, 0, count)
 }
 
+func TestForeignDatabaseLeavesForeignKeysUnchecked(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "foreign.db")
+	assert.FatalOnError(t, os.WriteFile(path, nil, 0o600))
+	d := connection.NewForeign(path)
+	defer errors.PanicClose(d)
+	_, e := d.Exec(constant.FixtureCreateParent)
+	assert.FatalOnError(t, e)
+	_, e = d.Exec(constant.FixtureCreateChild)
+	assert.FatalOnError(t, e)
+	_, e = d.Exec(constant.FixtureOrphanChild)
+	assert.FatalOnError(t, e)
+}
+
+func TestForeignCheckedDatabaseRefusesOrphan(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "foreign.db")
+	assert.FatalOnError(t, os.WriteFile(path, nil, 0o600))
+	d := connection.NewForeignChecked(path)
+	defer errors.PanicClose(d)
+	_, e := d.Exec(constant.FixtureCreateParent)
+	assert.FatalOnError(t, e)
+	_, e = d.Exec(constant.FixtureCreateChild)
+	assert.FatalOnError(t, e)
+	_, e = d.Exec(constant.FixtureOrphanChild)
+	assert.FatalNotNil(t, e)
+	assert.StringContains(t, "FOREIGN KEY constraint failed", e.Error())
+}
+
+func TestForeignReadingDatabaseRefusesWrite(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "foreign.db")
+	assert.FatalOnError(t, os.WriteFile(path, nil, 0o600))
+	w := connection.NewForeign(path)
+	_, e := w.Exec(constant.FixtureCreateParent)
+	assert.FatalOnError(t, e)
+	errors.PanicClose(w)
+	d := connection.NewForeignReading(path)
+	defer errors.PanicClose(d)
+	var count int
+	assert.FatalOnError(
+		t,
+		d.QueryRow(constant.LiteTableExistsQuery, "parent").Scan(&count),
+	)
+	assert.Integer(t, 1, count)
+	_, e = d.Exec(constant.FixtureCreateChild)
+	assert.FatalNotNil(t, e)
+	assert.StringContains(t, "readonly", e.Error())
+}
+
+func TestForeignCheckedDatabaseMissingRefused(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "missing.db")
+	d := connection.NewForeignChecked(path)
+	defer errors.PanicClose(d)
+	assert.Error(t, d.Ping())
+	assert.False(t, system.FileExists(path))
+}
+
 func TestForeignDatabaseMissingRefused(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "missing.db")
 	d := connection.NewForeign(path)

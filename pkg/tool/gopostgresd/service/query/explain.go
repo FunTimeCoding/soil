@@ -2,7 +2,7 @@ package query
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/postgres/types/result"
+	"github.com/funtimecoding/soil/pkg/relational/types/result"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
 )

@@ -6,11 +6,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/model_context/selection"
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	backupStore "github.com/funtimecoding/soil/pkg/relational/backup"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/backup_role"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/option"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/service/backup"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/service/catalog"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/service/query"
-	backupStore "github.com/funtimecoding/soil/pkg/tool/gopostgresd/store/backup"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/web"
 )
 
 func New(
@@ -25,18 +28,21 @@ func New(
 		errors.PanicOnError(e)
 	}
 
+	b := backup.New(
+		o.Inventory,
+		p,
+		backupStore.New(o.BackupDirectory, constant.BackupExtension),
+		o.Dump,
+		o.Clock,
+	)
+
 	return &Daemon{
 		inventory: o.Inventory,
 		pool:      p,
 		selection: selection.New(),
 		catalog:   catalog.New(p),
 		query:     query.New(p),
-		backup: backup.New(
-			o.Inventory,
-			p,
-			backupStore.New(o.BackupDirectory),
-			o.Dump,
-			o.Clock,
-		),
+		backup:    b,
+		web:       web.New(backup_role.New(b, o.Inventory), r),
 	}
 }

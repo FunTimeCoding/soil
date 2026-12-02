@@ -26,6 +26,13 @@ const (
 	DeleteIssue       = "delete_issue"
 )
 
+const (
+	IssuesKey = "issues"
+	EventsKey = "events"
+
+	CursorDescription = "The previous answer's cursor, for its next page; empty on the last page"
+)
+
 const SentryPeer = "sentry upstream"
 const (
 	UnresolvedStatus = "unresolved"

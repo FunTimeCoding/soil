@@ -19,6 +19,7 @@ const (
 	IfModifiedSince   = "If-Modified-Since"
 	LastEvent         = "Last-Event-ID"
 	LastModified      = "Last-Modified"
+	Link              = "Link"
 	NotificationItem  = "Notification-Item"
 	ForwardedProtocol = "X-Forwarded-Proto"
 	RealAddress       = "X-Real-Ip"

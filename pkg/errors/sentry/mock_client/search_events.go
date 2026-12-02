@@ -1,6 +1,9 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
+import (
+	"github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
+	"github.com/funtimecoding/soil/pkg/errors/sentry/page"
+)
 
 func (c *Client) SearchEvents(
 	_ string,
@@ -8,8 +11,12 @@ func (c *Client) SearchEvents(
 	project string,
 	_ int,
 	_ string,
-) ([]response.EventRow, error) {
+) (*page.Page[response.EventRow], error) {
 	c.eventSearchProject = project
 
-	return nil, c.Failure
+	if c.Failure != nil {
+		return nil, c.Failure
+	}
+
+	return &page.Page[response.EventRow]{}, nil
 }

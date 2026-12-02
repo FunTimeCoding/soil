@@ -38,7 +38,12 @@ func (o *Tester) Serve(
 	d := daemon.New(p, logger.New(o.t.Context()), memory.New())
 	o.t.Cleanup(d.Close)
 	r := memory.New()
-	s := model_context_server.Mount(o.t, d, r)
+	s := model_context_server.Mount(
+		o.t,
+		d,
+		r,
+		model_context_server.WithSignOn(),
+	)
 	result, e := client.NewClientWithResponses(
 		s.Address(webConstant.RootPath),
 		client.WithHTTPClient(s.Client()),

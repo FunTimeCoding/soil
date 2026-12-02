@@ -47,14 +47,10 @@ const (
 	RestoreBackup = "restore_backup"
 	DeleteBackup  = "delete_backup"
 
-	BackupKind              = "backup"
 	BackupParameter         = "backup"
 	BackupDirectoryArgument = "backup-directory"
 	BackupDirectoryUsage    = "Directory holding each instance's backups"
-	BackupNameLayout        = "2006-01-02T15-04-05"
 	BackupExtension         = ".dump"
-	ChecksumExtension       = ".sha256"
-	ChecksumLine            = "%s  %s\n"
 	RestoreSuffix           = "_restore_"
 	TableContentMarker      = " TABLE DATA "
 
@@ -71,14 +67,17 @@ const (
 	RestoreTimeout      = 60 * time.Minute
 	BackupWriteDeadline = RestoreTimeout + time.Minute
 
-	BackupDirectoryMode = 0o750
-	BackupFileMode      = 0o640
+	DatabaseTaken      = "database %q exists and is not the instance's own"
+	SessionsConnected  = "restore in place refused, other sessions are connected: %s"
+	SessionDescription = "%s (%s@%s since %s)"
+	UnnamedApplication = "(no application name)"
+	BackupDeleted      = "backup %s of %s deleted"
+	SizeUnreadable     = "database size of %s unreadable: %v"
+)
 
-	BackupNameRefused    = "backup name %q is not a %s timestamp"
-	DatabaseTaken        = "database %q exists and is not the instance's own"
-	SessionsConnected    = "restore in place refused, other sessions are connected: %s"
-	SessionDescription   = "%s (%s@%s since %s)"
-	UnnamedApplication   = "(no application name)"
-	BackupDirectoryUnset = "backup directory is not configured"
-	BackupDeleted        = "backup %s of %s deleted"
+const (
+	RestoreBesideLabel   = "Restore beside"
+	RestoreBesideConfirm = "Restore %s from backup %s into a new database beside it? The live database is left alone."
+	RestoreInPlaceLabel  = "Restore in place"
+	RestoreInPlaceConfirm = "Restore %s from backup %s in place? This replaces the live database; it is refused while other sessions are connected."
 )

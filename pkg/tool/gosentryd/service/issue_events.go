@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
+	"github.com/funtimecoding/soil/pkg/errors/sentry/page"
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
@@ -11,11 +12,11 @@ func (s *Service) IssueEvents(
 	query string,
 	limit int,
 	cursor string,
-) ([]response.Event, error) {
+) (*page.Page[response.Event], error) {
 	return peer.Guarded(
 		context.Background(),
 		s.guard,
-		func(context.Context) ([]response.Event, error) {
+		func(context.Context) (*page.Page[response.Event], error) {
 			return s.client.IssueEvents(
 				s.organization,
 				identifier,

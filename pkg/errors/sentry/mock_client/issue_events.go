@@ -1,6 +1,9 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
+import (
+	"github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
+	"github.com/funtimecoding/soil/pkg/errors/sentry/page"
+)
 
 func (c *Client) IssueEvents(
 	_ string,
@@ -8,6 +11,10 @@ func (c *Client) IssueEvents(
 	_ string,
 	_ int,
 	_ string,
-) ([]response.Event, error) {
-	return nil, c.Failure
+) (*page.Page[response.Event], error) {
+	if c.Failure != nil {
+		return nil, c.Failure
+	}
+
+	return &page.Page[response.Event]{}, nil
 }

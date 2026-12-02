@@ -279,6 +279,14 @@ method calls the page method in a loop. MCP tools use page
 methods with offset-to-page conversion. REST endpoints pass
 the page number through directly.
 
+An API that pages by cursor has no page numbers to fill, so
+its page carries the items and the next cursor -
+`Page[T]{Items, Next}` (`pkg/errors/sentry/page/page.go`),
+`Next` empty on the last page. The fetch-all loop follows
+`Next` and refuses a cursor that does not advance; an MCP
+tool answers its rows with the cursor, which the caller
+passes back for the page after.
+
 ### Client Method
 
 `pkg/gitlab/project_jobs.go`:

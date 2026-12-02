@@ -4,15 +4,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/requester"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/header"
 )
 
 func New(
-	host string,
+	base *locator.Locator,
 	token string,
 ) *Client {
 	return &Client{
-		requester: requester.New(
-			locator.New(host).Base(constant.N8nBase),
-		).WithHeader(constant.N8nTokenHeader, token),
+		requester: requester.New(base).
+			WithAuthorizer(header.New(constant.N8nTokenHeader, token)),
 	}
 }

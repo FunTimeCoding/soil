@@ -6,15 +6,9 @@ import (
 )
 
 func (c *Client) OrganizationProjects(organization string) ([]response.Project, error) {
-	var result []response.Project
-
-	if e := c.basic.Get(
+	return readAll[response.Project](
+		c.basic,
 		fmt.Sprintf("organizations/%s/projects", organization),
 		nil,
-		&result,
-	); e != nil {
-		return nil, e
-	}
-
-	return result, nil
+	)
 }

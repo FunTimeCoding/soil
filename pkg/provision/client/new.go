@@ -6,6 +6,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/provision/generated/client"
 	"github.com/funtimecoding/soil/pkg/web"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
 )
 
@@ -13,7 +15,7 @@ func New(
 	l *locator.Locator,
 	token string,
 ) *Client {
-	p := stall_client.New().Build()
+	p := stall_client.New().Traced().Build()
 	c, e := client.NewClientWithResponses(
 		l.String(),
 		client.WithHTTPClient(p.Client()),
@@ -24,8 +26,10 @@ func New(
 	return &Client{
 		context: context.Background(),
 		client:  c,
-		pool:    p,
-		base:    l,
-		token:   token,
+		requester: requester.New(l).
+			WithClient(p.Client()).
+			WithAuthorizer(bearer.New(token)),
+		pool: p,
+		base: l,
 	}
 }

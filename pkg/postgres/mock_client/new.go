@@ -1,7 +1,7 @@
 package mock_client
 
 import (
-	"github.com/funtimecoding/soil/pkg/postgres/types/result"
+	"github.com/funtimecoding/soil/pkg/relational/types/result"
 	"testing"
 )
 

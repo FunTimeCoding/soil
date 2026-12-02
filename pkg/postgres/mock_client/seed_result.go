@@ -1,6 +1,6 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/postgres/types/result"
+import "github.com/funtimecoding/soil/pkg/relational/types/result"
 
 func (c *Client) SeedResult(
 	sql string,

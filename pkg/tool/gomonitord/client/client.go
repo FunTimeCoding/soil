@@ -11,6 +11,5 @@ type Client struct {
 	client    *client.ClientWithResponses
 	requester *requester.Requester
 	base      *locator.Locator
-	token     string
 	pool      *pool.Pool
 }

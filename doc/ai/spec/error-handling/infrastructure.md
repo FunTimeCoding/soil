@@ -93,7 +93,7 @@ mounts it behind the token, it answers 204 and touches nothing - no
 upstream, no store, no browser. It is the token guard's route, not the
 daemon's, so no OpenAPI spec declares it. A peer's `face.Reachable` is
 one call to it with the caller's token, through
-`go:pkg/web/reachable_probe/Reach`, so the wait and the guard prove the
+`go:pkg/web/reachable_probe/Probe`, so the wait and the guard prove the
 peer accepts this daemon, not only that it runs. A 401 there is the
 peer refusing the token: the wait fails with it at start-up, and later
 the outage tracker reports it once as a refusal.

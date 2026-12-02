@@ -3,8 +3,9 @@ package backup
 import (
 	"context"
 	"errors"
+	relationalConstant "github.com/funtimecoding/soil/pkg/relational/constant"
+	"github.com/funtimecoding/soil/pkg/relational/types/backup"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/backup"
 )
 
 func (s *Service) Create(
@@ -18,7 +19,7 @@ func (s *Service) Create(
 	}
 
 	at := s.clock().UTC()
-	name := at.Format(constant.BackupNameLayout)
+	name := at.Format(relationalConstant.BackupNameLayout)
 	path, f := s.store.Prepare(instance, name)
 
 	if f != nil {

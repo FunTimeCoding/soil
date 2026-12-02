@@ -4,11 +4,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/sentry"
 	sentry1 "github.com/getsentry/sentry-go"
-	"testing"
 )
 
-func RecordingHub(t *testing.T) (*sentry1.Hub, *sentry1.MockTransport) {
-	t.Helper()
+func (o *Tester) RecordingHub() (*sentry1.Hub, *sentry1.MockTransport) {
+	o.t.Helper()
 	transport := &sentry1.MockTransport{}
 	client, e := sentry1.NewClient(
 		sentry1.ClientOptions{
@@ -17,8 +16,8 @@ func RecordingHub(t *testing.T) (*sentry1.Hub, *sentry1.MockTransport) {
 			BeforeSend: sentry.Enrich,
 		},
 	)
-	assert.FatalOnError(t, e)
-	t.Cleanup(client.Close)
+	assert.FatalOnError(o.t, e)
+	o.t.Cleanup(client.Close)
 
 	return sentry1.NewHub(client, sentry1.NewScope()), transport
 }

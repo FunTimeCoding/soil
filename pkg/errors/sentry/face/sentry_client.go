@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/issue"
+	"github.com/funtimecoding/soil/pkg/errors/sentry/page"
 )
 
 type SentryClient interface {
@@ -32,7 +33,7 @@ type SentryClient interface {
 		query string,
 		limit int,
 		cursor string,
-	) ([]response.Event, error)
+	) (*page.Page[response.Event], error)
 	IssueTagValues(
 		organization string,
 		identifier string,
@@ -97,14 +98,14 @@ type SentryClient interface {
 		project string,
 		limit int,
 		cursor string,
-	) ([]response.EventRow, error)
+	) (*page.Page[response.EventRow], error)
 	SearchIssues(
 		organization string,
 		query string,
 		project string,
 		limit int,
 		cursor string,
-	) ([]response.Issue, error)
+	) (*page.Page[response.Issue], error)
 	Teams(organization string) ([]response.Team, error)
 	TrackedIssues() ([]*issue.Issue, error)
 	UpdateIssue(

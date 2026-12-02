@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
+	"github.com/funtimecoding/soil/pkg/errors/sentry/page"
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
@@ -11,7 +12,7 @@ func (s *Service) SearchEvents(
 	project string,
 	limit int,
 	cursor string,
-) ([]response.EventRow, error) {
+) (*page.Page[response.EventRow], error) {
 	identifier, e := s.resolveProject(project)
 
 	if e != nil {
@@ -21,7 +22,7 @@ func (s *Service) SearchEvents(
 	return peer.Guarded(
 		context.Background(),
 		s.guard,
-		func(context.Context) ([]response.EventRow, error) {
+		func(context.Context) (*page.Page[response.EventRow], error) {
 			return s.client.SearchEvents(
 				s.organization,
 				query,

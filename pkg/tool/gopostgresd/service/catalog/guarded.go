@@ -2,7 +2,7 @@ package catalog
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/postgres/types/result"
+	"github.com/funtimecoding/soil/pkg/relational/types/result"
 )
 
 func (s *Service) guarded(

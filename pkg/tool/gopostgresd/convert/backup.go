@@ -1,8 +1,8 @@
 package convert
 
 import (
+	"github.com/funtimecoding/soil/pkg/relational/types/backup"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/backup"
 )
 
 func Backup(b *backup.Backup) server.Backup {

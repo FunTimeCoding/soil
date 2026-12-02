@@ -1,0 +1,27 @@
+package main
+
+import (
+	"github.com/funtimecoding/soil/pkg/argument"
+	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
+	"github.com/funtimecoding/soil/pkg/instrument"
+	"github.com/funtimecoding/soil/pkg/inventory"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited"
+	gosqlitedConstant "github.com/funtimecoding/soil/pkg/tool/gosqlited/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/option"
+)
+
+func main() {
+	s := instrument.New(gosqlitedConstant.Identity)
+	defer func() { s.Flush(recover()) }()
+	a := argument.NewInstance(gosqlitedConstant.Identity)
+	gosqlited.Arguments(a)
+	a.Parse()
+	o := option.New()
+	o.Read(a)
+	o.Inventory = inventory.Load[instance.Instance](
+		a.GetString(argumentConstant.Inventory),
+	)
+	o.BackupDirectory = a.GetString(gosqlitedConstant.BackupDirectoryArgument)
+	gosqlited.Run(o, s)
+}

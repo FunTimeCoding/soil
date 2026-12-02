@@ -29,8 +29,8 @@ func TestDeletedIssueIsNotFound(t *testing.T) {
 	assert.True(t, not_found.Is(e))
 	remaining, f := s.SearchIssues("", "", 0, "")
 	assert.FatalOnError(t, f)
-	assert.Count(t, 1, remaining)
-	assert.String(t, "200", remaining[0].Identifier)
+	assert.Count(t, 1, remaining.Items)
+	assert.String(t, "200", remaining.Items[0].Identifier)
 }
 
 func TestUpdatingMissingIssueIsNotFound(t *testing.T) {

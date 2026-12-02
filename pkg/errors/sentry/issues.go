@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/issue"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/validate"
+	"net/url"
 )
 
 func (c *Client) Issues(
@@ -14,22 +15,21 @@ func (c *Client) Issues(
 	period string,
 ) ([]*issue.Issue, error) {
 	validate.Contains(constant.Periods, period)
-	query := map[string]string{
-		"project": projectIdentifier,
-		"query":   constant.UnresolvedFilter,
-	}
+	query := url.Values{}
+	query.Set("project", projectIdentifier)
+	query.Set("query", constant.UnresolvedFilter)
 
 	if period != "" {
-		query["statsPeriod"] = period
+		query.Set("statsPeriod", period)
 	}
 
-	var result []response.Issue
-
-	if e := c.basic.Get(
+	result, e := readAll[response.Issue](
+		c.basic,
 		fmt.Sprintf("organizations/%s/issues", organization),
 		query,
-		&result,
-	); e != nil {
+	)
+
+	if e != nil {
 		return nil, e
 	}
 
