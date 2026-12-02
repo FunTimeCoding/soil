@@ -79,7 +79,7 @@ require (
 	github.com/refraction-networking/utls v1.8.2
 	github.com/sashabaranov/go-openai v1.44.0
 	github.com/sergi/go-diff v1.4.5
-	github.com/shirou/gopsutil/v4 v4.26.10
+	github.com/shirou/gopsutil/v4 v4.26.11
 	github.com/sirupsen/logrus v1.10.2
 	github.com/slok/go-http-metrics v0.13.0
 	github.com/spf13/cobra v1.10.2
