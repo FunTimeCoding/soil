@@ -77,6 +77,7 @@ const (
 	InventoryContext  = "ansible"
 
 	MultipleSelection    = "multiselect"
+	SelectionValue       = "value"
 	DeviceObject         = "dcim.device"
 	VirtualMachineObject = "virtualization.virtualmachine"
 

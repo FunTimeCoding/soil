@@ -55,6 +55,44 @@ func TestAnsibleInventoryGroupsHostsByField(t *testing.T) {
 	)
 }
 
+func TestAnsibleInventoryGroupsHostsBySelectionValue(t *testing.T) {
+	m := netbox.NewVirtualMachineWithConfigContextWithDefaults()
+	m.SetName("alfa")
+	m.SetCustomFields(
+		map[string]any{
+			"ansible_playbook": []any{
+				map[string]any{"value": "echo", "label": "Echo"},
+				map[string]any{"value": "foxtrot", "label": "Foxtrot"},
+			},
+		},
+	)
+	d := netbox.NewDeviceWithConfigContextWithDefaults()
+	d.SetName("bravo")
+	d.SetCustomFields(
+		map[string]any{
+			"ansible_playbook": []any{map[string]any{"label": "Echo"}},
+		},
+	)
+	assert.String(
+		t,
+		`all:
+    children:
+        echo:
+            hosts:
+                alfa: {}
+        foxtrot:
+            hosts:
+                alfa: {}
+`,
+		ansible_inventory.New(
+			"ansible_playbook",
+			map[string]string{},
+			[]*virtual_machine.Machine{virtual_machine.New(m)},
+			[]*device.Device{device.New(d)},
+		).Markup(),
+	)
+}
+
 func TestAnsibleInventoryCarriesContextVariables(t *testing.T) {
 	m := netbox.NewVirtualMachineWithConfigContextWithDefaults()
 	m.SetName("alfa")

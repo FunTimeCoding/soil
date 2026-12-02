@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational/constant"
 	"github.com/funtimecoding/soil/pkg/relational/types/backup"
 	"github.com/funtimecoding/soil/pkg/relational/types/restore_target"
+	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/layout"
 	"maragu.dev/gomponents"
 	"maragu.dev/gomponents/html"
@@ -43,6 +44,11 @@ func backupRow(
 	return html.Tr(
 		layout.TimeCell(b.Time),
 		html.Td(gomponents.Text(humanize.Bytes(uint64(b.Size)))),
-		html.Td(gomponents.Group(actions)),
+		html.Td(
+			html.Div(
+				html.Class(webConstant.ActionRowClass),
+				gomponents.Group(actions),
+			),
+		),
 	)
 }

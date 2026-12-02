@@ -1,5 +1,7 @@
 package ansible_inventory
 
+import "github.com/funtimecoding/soil/pkg/netbox/constant"
+
 func selected(
 	fields map[string]any,
 	field string,
@@ -11,8 +13,13 @@ func selected(
 		result = v
 	case []any:
 		for _, e := range v {
-			if s, okay := e.(string); okay {
-				result = append(result, s)
+			switch c := e.(type) {
+			case string:
+				result = append(result, c)
+			case map[string]any:
+				if s, okay := c[constant.SelectionValue].(string); okay {
+					result = append(result, s)
+				}
 			}
 		}
 	}
