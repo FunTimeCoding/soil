@@ -14,5 +14,7 @@ func dynamicPattern(text string) *regexp.Regexp {
 		pieces[i] = regexp.QuoteMeta(p)
 	}
 
-	return regexp.MustCompile(join.Empty("^", strings.Join(pieces, ".*"), "$"))
+	return regexp.MustCompile(
+		join.Empty("^", strings.Join(pieces, constant.AnyExpression), "$"),
+	)
 }

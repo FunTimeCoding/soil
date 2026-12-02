@@ -6,17 +6,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/terminal/terminal_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gosalt"
 	"github.com/spf13/cobra"
-	"testing"
 )
 
-func Run(
-	t *testing.T,
-	arguments ...string,
-) (string, string, int) {
-	t.Helper()
+func (s *Tester) Run(arguments ...string) (string, string, int) {
+	s.t.Helper()
 
 	return terminal_tester.Run(
-		t,
+		s.t,
 		func(m *terminal.Terminal) *cobra.Command {
 			return gosalt.New(system.WorkDirectory(), m)
 		},

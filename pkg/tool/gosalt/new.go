@@ -17,6 +17,8 @@ func New(
 	result.AddCommand(orphans(work, t))
 	result.AddCommand(why(work, t))
 	result.AddCommand(trace(work, t))
+	result.AddCommand(compare(work, t))
+	result.AddCommand(owned(work, t))
 
 	return result
 }

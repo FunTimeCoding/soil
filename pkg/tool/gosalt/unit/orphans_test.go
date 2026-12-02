@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/assert/fixture"
 	"github.com/funtimecoding/soil/pkg/notation"
+	"github.com/funtimecoding/soil/pkg/salt/types/dangling"
 	"github.com/funtimecoding/soil/pkg/salt/types/orphan_report"
 	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosalt/unit/command_tester"
@@ -11,8 +12,7 @@ import (
 )
 
 func TestOrphansReportsLiveEnvironments(t *testing.T) {
-	output, _, code := command_tester.Run(
-		t,
+	output, _, code := command_tester.New(t).Run(
 		"orphans",
 		"--directory",
 		fixture.Path(systemConstant.SaltPath, "state"),
@@ -40,9 +40,31 @@ func TestOrphansReportsLiveEnvironments(t *testing.T) {
 	assert.Integer(t, 2, r.Summary.UnreachedFiles)
 }
 
-func TestOrphansCountsPillarFiles(t *testing.T) {
-	output, _, code := command_tester.Run(
+func TestOrphansReportsDanglingReferencesFromUnreachedStates(t *testing.T) {
+	output, _, code := command_tester.New(t).Run(
+		"orphans",
+		"--directory",
+		fixture.Path(systemConstant.SaltPath, "dangling"),
+	)
+	assert.Integer(t, 0, code)
+	var r orphan_report.Report
+	notation.MustDecode(output, &r, false)
+	assert.Count(t, 0, r.Missing)
+	assert.Strings(t, []string{"leftover", "stale"}, r.Unreached)
+	assert.Any(
 		t,
+		[]*dangling.Dangling{dangling.New("stale", "vanished")},
+		r.DanglingStates,
+	)
+	assert.Any(
+		t,
+		[]*dangling.Dangling{dangling.New("stale", "gone/gone.conf")},
+		r.DanglingFiles,
+	)
+}
+
+func TestOrphansCountsPillarFiles(t *testing.T) {
+	output, _, code := command_tester.New(t).Run(
 		"orphans",
 		"--directory",
 		fixture.Path(systemConstant.SaltPath, "state"),
@@ -56,8 +78,7 @@ func TestOrphansCountsPillarFiles(t *testing.T) {
 }
 
 func TestOrphansMergesDirectories(t *testing.T) {
-	output, _, code := command_tester.Run(
-		t,
+	output, _, code := command_tester.New(t).Run(
 		"orphans",
 		"--directory",
 		fixture.Path(systemConstant.SaltPath, "secret"),
@@ -72,8 +93,7 @@ func TestOrphansMergesDirectories(t *testing.T) {
 }
 
 func TestOrphansHonoursEnvironmentFlag(t *testing.T) {
-	output, _, code := command_tester.Run(
-		t,
+	output, _, code := command_tester.New(t).Run(
 		"orphans",
 		"--directory",
 		fixture.Path(systemConstant.SaltPath, "state"),

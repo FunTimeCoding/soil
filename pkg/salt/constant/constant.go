@@ -8,8 +8,10 @@ const (
 	StateExtension = ".sls"
 	StateSeparator = "."
 	PrivatePrefix  = "_"
+	AreaSuffix     = ".*"
 )
 
+const AnyExpression = ".*"
 const (
 	StatusReached   = "reached"
 	StatusPossible  = "possible"

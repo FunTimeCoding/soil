@@ -6,4 +6,6 @@ type Summary struct {
 	Unreached      int `json:"unreached"`
 	Missing        int `json:"missing"`
 	UnreachedFiles int `json:"unreached_files"`
+	DanglingStates int `json:"dangling_states"`
+	DanglingFiles  int `json:"dangling_files"`
 }

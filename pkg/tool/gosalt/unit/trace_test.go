@@ -11,8 +11,7 @@ import (
 )
 
 func TestTraceReportsSummary(t *testing.T) {
-	output, _, code := command_tester.Run(
-		t,
+	output, _, code := command_tester.New(t).Run(
 		"trace",
 		"web*",
 		"--directory",
@@ -29,8 +28,7 @@ func TestTraceReportsSummary(t *testing.T) {
 }
 
 func TestTraceUnknownTargetExits(t *testing.T) {
-	_, failure, code := command_tester.Run(
-		t,
+	_, failure, code := command_tester.New(t).Run(
 		"trace",
 		"nothing*",
 		"--directory",

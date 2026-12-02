@@ -36,6 +36,8 @@ func (t *Tree) Analyze() *analysis.Analysis {
 	result.Missing = sortedKeys(missing)
 	result.UnreachedFiles = sortedKeys(unusedFiles)
 	result.DeadEnvironments = sortedKeys(t.dead)
+	result.DanglingStates = t.danglingStates()
+	result.DanglingFiles = t.danglingFiles()
 
 	return result
 }

@@ -11,8 +11,7 @@ import (
 )
 
 func TestWhyReportsChains(t *testing.T) {
-	output, _, code := command_tester.Run(
-		t,
+	output, _, code := command_tester.New(t).Run(
 		"why",
 		"common.child",
 		"--directory",
@@ -28,8 +27,7 @@ func TestWhyReportsChains(t *testing.T) {
 }
 
 func TestWhyHonoursEnvironmentFlag(t *testing.T) {
-	output, _, code := command_tester.Run(
-		t,
+	output, _, code := command_tester.New(t).Run(
 		"why",
 		"stagingonly",
 		"--directory",
@@ -45,8 +43,7 @@ func TestWhyHonoursEnvironmentFlag(t *testing.T) {
 }
 
 func TestWhyUnknownStateExits(t *testing.T) {
-	_, failure, code := command_tester.Run(
-		t,
+	_, failure, code := command_tester.New(t).Run(
 		"why",
 		"nonexistent",
 		"--directory",
