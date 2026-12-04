@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/forbidden"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/ssh"
-	"github.com/funtimecoding/soil/pkg/ssh/unit/server_tester"
+	"github.com/funtimecoding/soil/pkg/ssh/ssh_server"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
 	"os"
 	"path/filepath"
@@ -15,7 +15,7 @@ import (
 )
 
 func TestFileRoundTripsOverSftp(t *testing.T) {
-	c := server_tester.New(t).Dial()
+	c := ssh_server.New(t).Dial()
 	directory := t.TempDir()
 	path := filepath.Join(directory, "alfa.yaml")
 	assert.FatalOnError(t, c.WriteFile(path, []byte("#cloud-config")))
@@ -33,7 +33,7 @@ func TestFileRoundTripsOverSftp(t *testing.T) {
 }
 
 func TestMissingFileIsNotFound(t *testing.T) {
-	c := server_tester.New(t).Dial()
+	c := ssh_server.New(t).Dial()
 	path := filepath.Join(t.TempDir(), "alfa.yaml")
 	_, e := c.ReadFile(path)
 	assert.True(t, not_found.Is(e))
@@ -43,7 +43,7 @@ func TestMissingFileIsNotFound(t *testing.T) {
 }
 
 func TestRefusedWriteIsForbidden(t *testing.T) {
-	c := server_tester.New(t).Dial()
+	c := ssh_server.New(t).Dial()
 	directory := t.TempDir()
 	system_tester.New(t).ReadOnly(directory)
 	e := c.WriteFile(filepath.Join(directory, "alfa.yaml"), []byte("bravo"))
@@ -51,7 +51,7 @@ func TestRefusedWriteIsForbidden(t *testing.T) {
 }
 
 func TestLostConnectionIsDropped(t *testing.T) {
-	s := server_tester.New(t)
+	s := ssh_server.New(t)
 	c := s.Dial()
 	path := filepath.Join(t.TempDir(), "alfa.yaml")
 	assert.FatalOnError(t, c.WriteFile(path, []byte("bravo")))
@@ -68,7 +68,7 @@ func TestUndialledClientAnswersError(t *testing.T) {
 }
 
 func TestConcurrentCallsShareOneSftpSession(t *testing.T) {
-	c := server_tester.New(t).Dial()
+	c := ssh_server.New(t).Dial()
 	path := filepath.Join(t.TempDir(), "alfa.yaml")
 	assert.FatalOnError(t, os.WriteFile(path, []byte("bravo"), 0600))
 	var group sync.WaitGroup

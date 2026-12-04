@@ -3,6 +3,7 @@ package store
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/refresh_token"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/types/token_session"
 	"github.com/ory/fosite"
 )
 
@@ -23,6 +24,7 @@ func (s *Store) CreateRefreshTokenSession(
 			signature,
 			requestIdentifier,
 			clientIdentifier,
+			token_session.AuthenticationSessionOf(q.GetSession()),
 			scopes,
 			grantedScopes,
 			session,

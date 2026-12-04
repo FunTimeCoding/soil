@@ -9,7 +9,9 @@ func citedTree(
 	environments []string,
 ) *state_tree.Tree {
 	result := state_tree.New(resolved(work, directories), environments)
-	result.Cite(state_tree.New(resolved(work, pillar), environments).Served())
+	p := state_tree.New(resolved(work, pillar), environments)
+	result.Cite(p.Served())
+	result.CiteFailures(p.Blocking())
 
 	return result
 }

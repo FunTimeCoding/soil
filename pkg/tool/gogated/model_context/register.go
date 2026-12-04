@@ -20,7 +20,7 @@ func (s *Server) register() {
 		mcp.NewTool(
 			constant.CreateClient,
 			mcp.WithDescription(
-				"Register a relying party with this fleet's shape - authorization_code and refresh_token grants, client_secret_post, openid and offline scopes. The secret is returned once. For RFC 7591 dynamic registration with protocol defaults, POST /register instead.",
+				"Register a relying party with this fleet's shape - authorization_code and refresh_token grants, client_secret_post, openid, offline, profile and email scopes. The secret is returned once. For RFC 7591 dynamic registration with protocol defaults, POST /register instead.",
 			),
 			mcp.WithString(
 				"redirect_locator",
@@ -32,7 +32,7 @@ func (s *Server) register() {
 			mcp.WithString(
 				"scope",
 				mcp.Description(
-					"Space-separated scopes; defaults to 'openid offline', which is what relying parties request",
+					"Space-separated scopes; defaults to 'openid offline profile email', which covers what soil's sign-in client requests",
 				),
 			),
 		),

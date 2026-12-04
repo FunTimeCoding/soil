@@ -38,6 +38,10 @@ func (t *Tree) Analyze() *analysis.Analysis {
 	result.DeadEnvironments = sortedKeys(t.dead)
 	result.DanglingStates = t.danglingStates()
 	result.DanglingFiles = t.danglingFiles()
+	result.DanglingRequisites = t.danglingRequisites()
+	result.Unparsed = t.unparsedStates()
+	result.Blocking = t.blockingFailures(live)
+	t.unrendered(result, reached, possible)
 
 	return result
 }

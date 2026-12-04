@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/web/authorization/authorization_tester"
+	"github.com/funtimecoding/soil/pkg/web/authorization/client"
 	"github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/option"
 	"github.com/funtimecoding/soil/pkg/web/web_tester"
@@ -13,7 +14,9 @@ import (
 
 func TestGuardMountsSignOnOnlyWhenOptionCarriesIt(t *testing.T) {
 	signed := option.New("", "token")
-	signed.Authorization = authorization_tester.Client
+	signed.Authorization = func() *client.Client {
+		return authorization_tester.Client(t, "https://service.test/callback")
+	}
 	m := http.NewServeMux()
 	g, release := signed.Guard(m, memory.New())
 	t.Cleanup(release)

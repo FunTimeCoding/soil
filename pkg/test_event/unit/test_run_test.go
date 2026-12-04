@@ -39,6 +39,32 @@ func TestRunPanicked(t *testing.T) {
 	)
 }
 
+func TestRunTimedOut(t *testing.T) {
+	assert.Strings(
+		t,
+		[]string{"TestHang"},
+		test_event_tester.Run(constant.FixtureTimeoutStream).TimedOut(),
+	)
+	assert.Count(
+		t,
+		0,
+		test_event_tester.Run(constant.FixtureMixedStream).TimedOut(),
+	)
+}
+
+func TestRunLongestPackage(t *testing.T) {
+	assert.String(
+		t,
+		"1.312s",
+		test_event_tester.Run(constant.FixtureTimeoutStream).LongestPackage().String(),
+	)
+	assert.String(
+		t,
+		"170ms",
+		test_event_tester.Run(constant.FixtureMixedStream).LongestPackage().String(),
+	)
+}
+
 func TestRunBuildOutputCarriesCompilerLine(t *testing.T) {
 	assert.Strings(
 		t,

@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/directory/face"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/store"
+	"time"
 )
 
 func New(
@@ -26,5 +27,6 @@ func New(
 		superUserMail:  superUserMail,
 		directory:      d,
 		directoryGuard: directoryGuard,
+		clock:          time.Now,
 	}
 }

@@ -5,41 +5,44 @@ import (
 	"github.com/funtimecoding/soil/pkg/system/writer"
 	"github.com/funtimecoding/soil/pkg/tool/gobreak/break_result"
 	"github.com/funtimecoding/soil/pkg/tool/gobreak/constant"
-	"os"
+	"io"
 )
 
 func Report(
+	w io.Writer,
 	results []*break_result.Result,
 	passed int,
 	asNotation bool,
 ) int {
 	missed := 0
+	timed := 0
 
 	for _, r := range results {
 		if r.Missed() {
 			missed++
 		}
+
+		if r.Status == constant.StatusTimedOut {
+			timed++
+		}
 	}
 
 	if asNotation {
-		writer.Print(
-			os.Stdout,
-			constant.LinePrint,
-			notation.Encode(results, false),
-		)
-	} else {
-		writer.Print(os.Stdout, constant.BaselinePassed, passed)
+		writer.Print(w, constant.LinePrint, notation.Encode(results, false))
 
-		for _, r := range results {
-			writer.Print(os.Stdout, constant.LinePrint, r.Line())
-		}
+		return missed
+	}
 
-		writer.Print(
-			os.Stdout,
-			constant.Summary,
-			len(results),
-			len(results)-missed,
-		)
+	writer.Print(w, constant.BaselinePassed, passed)
+
+	for _, r := range results {
+		writer.Print(w, constant.LinePrint, r.Line())
+	}
+
+	writer.Print(w, constant.Summary, len(results), len(results)-missed)
+
+	if timed > 0 {
+		writer.Print(w, constant.TimedOutSummary, timed)
 	}
 
 	return missed

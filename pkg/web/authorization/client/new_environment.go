@@ -21,5 +21,10 @@ func NewEnvironment() *Client {
 				constant.AuthorizationEncryptionSecretEnvironment,
 			),
 		),
+	).WithScope(
+		environment.Fallback(
+			constant.AuthorizationScopeEnvironment,
+			constant.AuthorizationDefaultScope,
+		),
 	)
 }

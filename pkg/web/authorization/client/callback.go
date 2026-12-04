@@ -1,12 +1,12 @@
 package client
 
 import (
-	"context"
 	"encoding/json"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/web/authorization/client/types/flow_state"
 	"github.com/funtimecoding/soil/pkg/web/constant"
 	"net/http"
+	"time"
 )
 
 func (c *Client) Callback(
@@ -47,6 +47,12 @@ func (c *Client) Callback(
 		return
 	}
 
+	if e = c.ensureProvider(); e != nil {
+		c.fail(w, e, constant.ProviderDiscoveryFailed)
+
+		return
+	}
+
 	tokens, e := c.exchangeCode(code, flow.Verifier, flow.CallbackLocator)
 
 	if e != nil {
@@ -67,13 +73,7 @@ func (c *Client) Callback(
 		return
 	}
 
-	if e = c.ensureProvider(); e != nil {
-		c.fail(w, e, constant.ProviderDiscoveryFailed)
-
-		return
-	}
-
-	verified, e := c.verifier.Verify(context.Background(), identifierToken)
+	verified, e := c.verifier.Verify(r.Context(), identifierToken)
 
 	if e != nil {
 		http.Error(w, "token verification failed", http.StatusUnauthorized)
@@ -81,14 +81,37 @@ func (c *Client) Callback(
 		return
 	}
 
-	http.SetCookie(w, c.SubjectCookie(verified.Subject))
+	if verified.Nonce != flow.Nonce {
+		http.Error(w, "nonce mismatch", http.StatusUnauthorized)
+
+		return
+	}
+
+	u, e := signedUser(verified, time.Now())
+
+	if e != nil {
+		http.Error(w, "unreadable identifier token", http.StatusUnauthorized)
+
+		return
+	}
+
+	if c.signedIn != nil {
+		if f := c.signedIn(u); f != nil {
+			c.refuseSignIn(w, f)
+
+			return
+		}
+	}
+
+	http.SetCookie(w, c.UserCookie(u))
 	http.SetCookie(
 		w,
 		&http.Cookie{
 			Name:   constant.AuthorizationFlowCookie,
 			MaxAge: -1,
-			Path:   "/",
+			Path:   constant.RootPath,
+			Secure: c.secure,
 		},
 	)
-	http.Redirect(w, r, flow.ReturnPath, http.StatusFound)
+	http.Redirect(w, r, localPath(flow.ReturnPath), http.StatusFound)
 }

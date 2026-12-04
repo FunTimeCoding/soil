@@ -1,0 +1,7 @@
+web1.host.example release = grains['osrelease'] | float ; release >= 12
+db12.host release = grains.get('osrelease', '0') | float ; release >= 12
+web2.host.example codename = grains['oscodename'] ; codename == 'bullseye'
+db12.host codename = grains['osrelease'] ; codename is defined
+db12.host codename = grains['osrelease'] ; codename == 'noble'
+web1.host.example roles = grains['roles'] ; 'proxy' in roles
+web1.host.example virtual = grains['virtual'] ; virtual == 'kvm'

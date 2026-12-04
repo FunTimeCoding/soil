@@ -61,6 +61,7 @@ func TestTraceDeadTarget(t *testing.T) {
 			{
 				Environment: "staging",
 				Target:      "st*",
+				Match:       "compound",
 				State:       "stagingonly",
 				Live:        false,
 			},

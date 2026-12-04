@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobreak/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobreak/overlay"
 	"golang.org/x/tools/cover"
+	"time"
 )
 
 func runBreak(
@@ -16,6 +17,7 @@ func runBreak(
 	k *break_file.Break,
 	directory string,
 	profiles []*cover.Profile,
+	timeout time.Duration,
 ) *break_result.Result {
 	system.MakeDirectory(directory)
 	result := break_result.New(k.Name, k.Expect, constant.StatusUnmatched)
@@ -29,7 +31,14 @@ func runBreak(
 	}
 
 	result.Classify(
-		runTests(root, f, constant.OverlayFlag, o.Write()),
+		runTests(
+			root,
+			f,
+			constant.OverlayFlag,
+			o.Write(),
+			constant.TimeoutFlag,
+			timeout.String(),
+		),
 		spans,
 		profiles,
 	)

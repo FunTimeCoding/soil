@@ -28,6 +28,7 @@ func runBreaks(
 
 	profiles := coverProfiles(profile)
 	modulePath := go_mod.ReadDirectory(root).Module.Mod.Path
+	timeout := Limit(b)
 	var result []*break_result.Result
 
 	for i, k := range f.Breaks {
@@ -40,6 +41,7 @@ func runBreaks(
 				k,
 				filepath.Join(directory, strconv.Itoa(i)),
 				profiles,
+				timeout,
 			),
 		)
 	}

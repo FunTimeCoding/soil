@@ -1,7 +1,6 @@
 package client
 
 import (
-	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/web/authorization/client/response"
 	"github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/requester/request"
@@ -25,7 +24,7 @@ func (c *Client) exchangeCode(
 	var result response.Token
 
 	if e := c.requester.Notation(
-		request.Absolute(join.Empty(c.issuer, "/token")).
+		request.Absolute(c.provider.Endpoint().TokenURL).
 			WithMethod(http.MethodPost).
 			WithBody(constant.FormEncoded, []byte(form.Encode())),
 		&result,

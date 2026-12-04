@@ -30,7 +30,7 @@ func (s *Server) authorizeGet(
 	}
 
 	if row != nil && !requiresReauthentication(r, row.AuthenticatedAt) {
-		allowed, f := s.service.DirectoryAllows(row.UserIdentifier)
+		u, f := s.service.AllowedUser(row.UserIdentifier)
 
 		switch {
 		case unavailable.Is(f):
@@ -40,13 +40,14 @@ func (s *Server) authorizeGet(
 			s.view.Answer(w, r, s.reporter, f)
 
 			return
-		case allowed:
+		case u != nil:
 			setAuthenticationCookie(w, row.Identifier)
 			s.issueCode(
 				w,
 				r,
 				authorizeRequest,
-				row.UserIdentifier,
+				u,
+				row.Identifier,
 				row.AuthenticatedAt,
 				time.Now(),
 			)

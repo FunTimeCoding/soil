@@ -2,7 +2,6 @@ package client
 
 import (
 	"encoding/json"
-	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/web/authorization/client/types/flow_state"
 	"github.com/funtimecoding/soil/pkg/web/constant"
@@ -15,17 +14,23 @@ func (c *Client) SignIn(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	verifier := generateVerifier()
-	challenge := computeChallenge(verifier)
-	state := uuid.New().String()
-	returnPath := r.URL.Query().Get("return")
+	if e := c.ensureProvider(); e != nil {
+		c.fail(w, e, constant.ProviderDiscoveryFailed)
 
-	if returnPath == "" {
-		returnPath = "/"
+		return
 	}
 
+	verifier := generateVerifier()
+	state := uuid.New().String()
+	nonce := uuid.New().String()
 	b, e := json.Marshal(
-		flow_state.New(verifier, state, returnPath, c.callbackLocator),
+		flow_state.New(
+			verifier,
+			state,
+			nonce,
+			localPath(r.URL.Query().Get(constant.ReturnParameter)),
+			c.callbackLocator,
+		),
 	)
 	errors.PanicOnError(e)
 	encrypted, e := c.encrypt(b)
@@ -36,19 +41,28 @@ func (c *Client) SignIn(
 			Name:     constant.AuthorizationFlowCookie,
 			Value:    encrypted,
 			HttpOnly: true,
-			Secure:   true,
-			Path:     "/",
+			Secure:   c.secure,
+			Path:     constant.RootPath,
 			SameSite: http.SameSiteLaxMode,
 		},
 	)
-	authorizeLocator := fmt.Sprintf(
-		"%s/authorize?response_type=code&client_id=%s&redirect_uri=%s&scope=%s&state=%s&code_challenge=%s&code_challenge_method=S256",
-		c.issuer,
-		url.QueryEscape(c.identifier),
-		url.QueryEscape(c.callbackLocator),
-		url.QueryEscape(constant.AuthorizationDefaultScope),
-		url.QueryEscape(state),
-		url.QueryEscape(challenge),
-	)
-	http.Redirect(w, r, authorizeLocator, http.StatusFound)
+	authorize, e := url.Parse(c.provider.Endpoint().AuthURL)
+
+	if e != nil {
+		c.fail(w, e, constant.ProviderDiscoveryFailed)
+
+		return
+	}
+
+	q := authorize.Query()
+	q.Set("response_type", constant.CodeParameter)
+	q.Set("client_id", c.identifier)
+	q.Set("redirect_uri", c.callbackLocator)
+	q.Set(constant.ScopeField, c.scope)
+	q.Set("state", state)
+	q.Set(constant.NonceParameter, nonce)
+	q.Set("code_challenge", computeChallenge(verifier))
+	q.Set("code_challenge_method", "S256")
+	authorize.RawQuery = q.Encode()
+	http.Redirect(w, r, authorize.String(), http.StatusFound)
 }

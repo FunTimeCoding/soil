@@ -47,8 +47,8 @@ pool's transports - uses it raw. On `generative/model_context_server`,
 Every guarded daemon has `<path>/unit/guard_test.go` (package
 `unit`): it starts the production `Mount` on a dynamic port via
 `generative/model_context_server.New(t, setup)` - with `WithSignOn()` for a
-daemon that signs on - and asserts the full
-auth contract with the battery methods, mirroring the mount surface:
+daemon that signs on, against an Entra fake started per test - and asserts the
+full auth contract with the battery methods, mirroring the mount surface:
 
 - `VerifyBase` — health and version open, and `route:/api/reachable` 401
   bare and 204 with the test token: the token guard and the peer probe
@@ -60,6 +60,11 @@ auth contract with the battery methods, mirroring the mount surface:
 - `VerifySession(path)` — a session page redirects a bare request to sign-on,
   reported by the server's `Halting()` client without following, and serves
   the test token
+- `SignedTarget(t, path)` — a request as the signed-in test user (the
+  server's `User`), for a session page whose answer depends on who is signed
+  in
+- `SignIn(t)` — a real sign-in through the Entra fake, the user cookie
+  returned, for a daemon whose `Mount` registers a sign-in hook
 - `VerifyModelContext` — 401 bare on `route:/mcp` and `route:/sse`, handshake
   with the test token
 - `VerifyStatus(path, status)` — exact status for a bare request,

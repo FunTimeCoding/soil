@@ -22,12 +22,13 @@ func owned(
 			_ *cobra.Command,
 			arguments []string,
 		) {
-			t.EmitValue(
-				citedTree(work, directories, pillar, environments).Owned(
-					arguments,
-				),
-				nil,
-			)
+			s := citedTree(work, directories, pillar, environments)
+
+			if analysisRefusal(t, "", s.Blocking()) {
+				return
+			}
+
+			t.EmitValue(s.Owned(arguments), nil)
 		},
 	}
 	treeFlags(result, &directories, &environments)

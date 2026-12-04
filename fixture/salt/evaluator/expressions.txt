@@ -1,0 +1,111 @@
+web1.host.example grains['os'] == 'Debian'
+web2.host.example grains['oscodename'] == 'bookworm'
+web1.host.example grains['oscodename'] != 'stretch'
+web1.host.example grains['os'] == 'Debian' and grains['oscodename'] == 'bookworm'
+web2.host.example grains['oscodename'] in ['jessie', 'stretch', 'bullseye']
+web1.host.example grains['oscodename'] not in ['jessie', 'stretch']
+web1.host.example 'proxy' in grains['roles']
+web2.host.example 'proxy' in grains['roles']
+db12.host grains['osrelease']
+db12.host grains['osrelease'] | float >= 12
+db12.host grains['osrelease'] is defined
+db12.host grains.get('osrelease')
+db12.host grains.get('osrelease', '0') | float
+web1.host.example grains['osrelease'] | float >= 12
+web2.host.example grains['osrelease'] | float > 11
+web1.host.example grains['osrelease_info'][0] >= 9
+web1.host.example grains['osrelease_info'][0]
+web1.host.example grains['virtual']
+web1.host.example grains['virtual'] == 'kvm'
+web1.host.example grains['os'] == 'Debian' or grains['virtual'] == 'kvm'
+web1.host.example grains['os'] == 'Ubuntu' and grains['virtual'] == 'kvm'
+web1.host.example grains['virtual'] == 'kvm' and grains['os'] == 'Ubuntu'
+db12.host grains['roles']
+db1.host.example 'web' in grains['roles']
+db1.host.example grains['roles'][0] == 'Database'
+web1.host.example grains['site.tier'] == 'front'
+web1.host.example salt['grains.get']('site.tier')
+db1.host.example salt['grains.get']('cluster:name')
+db1.host.example salt['grains.get']('cluster:zone')
+db1.host.example salt['grains.get']('disks:1:name')
+db12.host salt['grains.get']('osrelease', 'none')
+db1.host.example salt['grains.get']('cluster', default='x')
+web1.host.example salt['pillar.get']('zone') == 'alfa'
+web2.host.example salt['pillar.get']('stage', 'base')
+web1.host.example pillar['stage'] == 'production'
+web2.host.example pillar['stage'] == 'production'
+web2.host.example pillar['stage'] is defined
+db12.host pillar['zone']
+web1.host.example pillar['other_key']
+web1.host.example pillar.get('stage') == 'production'
+web2.host.example pillar.get('stage', 'base')
+web1.host.example grains['oscodename'].startswith('book')
+web2.host.example grains['oscodename'].startswith(('jessie', 'stretch'))
+web1.host.example grains['os'].lower() == 'debian'
+web1.host.example grains['os'] | lower
+db12.host grains['os'] | upper
+web1.host.example grains['roles'] | length
+db12.host grains['roles'] | length > 0
+db12.host grains['osrelease'] | default('none')
+db12.host grains['roles'] | default(['x'], true)
+web1.host.example grains['osrelease'] | int
+web1.host.example '12.7' | int
+web1.host.example 'abc' | float
+web1.host.example 'abc' | int(5)
+web1.host.example grains['os'] is match('Deb')
+web1.host.example grains['oscodename'] is match('.*worm$')
+db12.host grains['osrelease'] is none
+web1.host.example grains['os'] is none
+web1.host.example grains.os == 'Debian'
+db12.host grains.osrelease
+web1.host.example 1 < 2 < 3
+web1.host.example 3 < 2 < grains['virtual']
+web1.host.example grains['os'] ~ '-' ~ grains['osrelease']
+web1.host.example grains['osrelease_info'][0] ~ ''
+web1.host.example grains['osrelease_info'][0] + 1
+web1.host.example 7 / 2
+web1.host.example 7 // 2
+web1.host.example -7 % 3
+web1.host.example 2 ** 10
+web1.host.example 'a' if grains['os'] == 'Debian' else 'b'
+web2.host.example 'a' if grains['os'] == 'Ubuntu'
+db12.host not grains['osrelease']
+web1.host.example not grains['virtual']
+web1.host.example grains['os'] == 1
+web1.host.example grains['os'] > 1
+web1.host.example true == 1
+web1.host.example 'Deb' in grains['os']
+web1.host.example 'os' in grains
+web1.host.example 'virtual' in grains
+db12.host 'osrelease' in grains
+web1.host.example grains['roles'] == ['web', 'proxy']
+web1.host.example {'a': 1}['a']
+web1.host.example grains['os'] == 'Debian' and salt['cmd.run']('x') == 'y'
+db12.host grains['osrelease'] == '12' or true
+db12.host true or grains['osrelease'] == '12'
+web1.host.example grains['os'] | float
+db1.host.example grains['cluster']['name'] == 'north'
+db1.host.example grains['cluster'].name
+db1.host.example grains['cluster']['missing']
+db1.host.example grains['disks'][5]
+db1.host.example grains['disks'][-1]['name']
+web1.host.example grains['roles'][0] | upper
+web1.host.example [grains['os'], 1]
+db12.host [grains['osrelease']] | length
+web1.host.example none is none
+web1.host.example grains['os'] is defined
+web1.host.example grains['virtual'] is defined
+web1.host.example something_unset == 1
+db12.host grains['osrelease'] in ['12']
+db12.host 'x' in grains['osrelease']
+db12.host grains['osrelease'] in []
+db12.host grains['osrelease']['x']
+db1.host.example grains['disks'][2]
+db1.host.example salt['grains.get']('cluster:missing', default='x')
+web1.host.example grains['osrelease_info'][0] | float
+web1.host.example grains['os'] is match('ebian')
+web1.host.example 1 < 3 < 2
+web1.host.example grains['roles'] == ['web', 'other']
+web1.host.example 'bian' in grains['os']
+db12.host pillar['other_key'][grains['osrelease']]
+db12.host {'a': 1}[grains['osrelease']]

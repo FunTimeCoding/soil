@@ -13,6 +13,7 @@ func why(
 ) *cobra.Command {
 	var directories []string
 	var environments []string
+	var snapshots []string
 	result := &cobra.Command{
 		Use:   "why [state]",
 		Short: "Show how top.sls reaches a state",
@@ -22,15 +23,18 @@ func why(
 			_ *cobra.Command,
 			arguments []string,
 		) {
-			t.EmitValue(
-				state_tree.New(
-					resolved(work, directories),
-					environments,
-				).Why(arguments[0]),
-			)
+			s := state_tree.New(resolved(work, directories), environments)
+			s.Target(loadedFacts(work, snapshots))
+
+			if analysisRefusal(t, "", s.Blocking()) {
+				return
+			}
+
+			t.EmitValue(s.Why(arguments[0]))
 		},
 	}
 	treeFlags(result, &directories, &environments)
+	factsFlag(result, &snapshots)
 
 	return result
 }

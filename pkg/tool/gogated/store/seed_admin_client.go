@@ -33,7 +33,12 @@ func (s *Store) SeedAdminClient(
 				constant.GrantRefreshToken,
 			),
 			constant.ResponseCode,
-			join.Space(constant.ScopeOpenIdentity, constant.ScopeOffline),
+			join.Space(
+				constant.ScopeOpenIdentity,
+				constant.ScopeOffline,
+				constant.ScopeProfile,
+				constant.ScopeEmail,
+			),
 			false,
 			constant.AuthMethodClientSecretPost,
 		),

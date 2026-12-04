@@ -24,11 +24,7 @@ func (s *Store) GetRefreshTokenSession(
 		return nil, e
 	}
 
-	if !row.Active {
-		return nil, fosite.ErrInactiveToken
-	}
-
-	return fromRequester(
+	result, f := fromRequester(
 		row.RequestIdentifier,
 		row.ClientIdentifier,
 		row.Scopes,
@@ -41,4 +37,14 @@ func (s *Store) GetRefreshTokenSession(
 			return s.getClientInternal(identifier)
 		},
 	)
+
+	if f != nil {
+		return nil, f
+	}
+
+	if !row.Active {
+		return result, fosite.ErrInactiveToken
+	}
+
+	return result, nil
 }

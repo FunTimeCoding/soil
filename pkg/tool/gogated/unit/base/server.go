@@ -8,13 +8,18 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gogated/service"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/store"
 	"gorm.io/gorm"
+	"net"
 	"testing"
+	"time"
 )
 
 type Server struct {
 	Reporter  *memory.Memory
 	directory face.DirectoryClient
+	clock     func() time.Time
 	litePath  string
+	port      int
+	listener  net.Listener
 	daemon    *daemon.Daemon
 	database  *gorm.DB
 	store     *store.Store

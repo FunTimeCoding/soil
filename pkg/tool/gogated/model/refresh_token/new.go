@@ -6,6 +6,7 @@ func New(
 	signature string,
 	requestIdentifier string,
 	clientIdentifier string,
+	authenticationSession string,
 	scopes string,
 	grantedScopes string,
 	session string,
@@ -13,14 +14,15 @@ func New(
 	requestedAt time.Time,
 ) *RefreshToken {
 	return &RefreshToken{
-		Signature:         signature,
-		RequestIdentifier: requestIdentifier,
-		ClientIdentifier:  clientIdentifier,
-		Scopes:            scopes,
-		GrantedScopes:     grantedScopes,
-		Session:           session,
-		Form:              form,
-		Active:            true,
-		RequestedAt:       requestedAt,
+		Signature:             signature,
+		RequestIdentifier:     requestIdentifier,
+		ClientIdentifier:      clientIdentifier,
+		AuthenticationSession: authenticationSession,
+		Scopes:                scopes,
+		GrantedScopes:         grantedScopes,
+		Session:               session,
+		Form:                  form,
+		Active:                true,
+		RequestedAt:           requestedAt,
 	}
 }

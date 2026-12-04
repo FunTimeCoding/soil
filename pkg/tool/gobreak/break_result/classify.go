@@ -21,6 +21,13 @@ func (v *Result) Classify(
 		return
 	}
 
+	if timed := r.TimedOut(); len(timed) > 0 {
+		v.Status = constant.StatusTimedOut
+		v.Tests = timed
+
+		return
+	}
+
 	if panicked := r.Panicked(); len(panicked) > 0 {
 		v.Status = constant.StatusPanic
 		v.Tests = panicked

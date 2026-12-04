@@ -1,0 +1,34 @@
+package unit
+
+import (
+	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/screen"
+	"github.com/funtimecoding/soil/pkg/ssh"
+	"github.com/funtimecoding/soil/pkg/ssh/constant"
+	"github.com/funtimecoding/soil/pkg/ssh/ssh_server"
+	"testing"
+)
+
+func TestShell(t *testing.T) {
+	c := ssh_server.New(t).Dial()
+	s := screen.New(constant.TerminalHeight, constant.TerminalWidth)
+	h, e := c.Shell(s)
+	assert.FatalOnError(t, e)
+	defer h.Close()
+	assert.FatalOnError(t, h.Send([]byte("alfa\r\n")))
+	assert.Eventually(t, func() bool { return s.Lines()[0] == "alfa" })
+}
+
+func TestKeyExchanges(t *testing.T) {
+	s := ssh_server.New(t, "diffie-hellman-group14-sha1")
+	refused := ssh.NewWithPassword("alfa", "127.0.0.1", s.Password, false).
+		WithPort(s.Port).
+		WithKeyExchanges("diffie-hellman-group14-sha256")
+	defer refused.Close()
+	assert.Error(t, refused.Dial())
+	accepted := ssh.NewWithPassword("alfa", "127.0.0.1", s.Password, false).
+		WithPort(s.Port).
+		WithKeyExchanges("diffie-hellman-group14-sha1")
+	assert.FatalOnError(t, accepted.Dial())
+	accepted.Close()
+}

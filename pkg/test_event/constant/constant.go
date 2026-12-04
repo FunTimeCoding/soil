@@ -11,5 +11,6 @@ const (
 const (
 	ObjectOpening = "{"
 	PanicPrefix   = "panic: "
+	TimeoutPrefix = "panic: test timed out"
 	PackageHeader = "# "
 )

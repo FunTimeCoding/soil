@@ -38,6 +38,10 @@ func (c *Client) Dial() error {
 		configuration.HostKeyAlgorithms = hostKeyAlgorithms(callback, address)
 	}
 
+	if len(c.keyExchanges) > 0 {
+		configuration.KeyExchanges = c.keyExchanges
+	}
+
 	result, g := ssh.Dial(systemConstant.Transmission, address, configuration)
 
 	if g != nil {

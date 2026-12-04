@@ -7,7 +7,12 @@ func NewFleetRequest(
 	scopes []string,
 ) *Request {
 	if len(scopes) == 0 {
-		scopes = []string{constant.ScopeOpenIdentity, constant.ScopeOffline}
+		scopes = []string{
+			constant.ScopeOpenIdentity,
+			constant.ScopeOffline,
+			constant.ScopeProfile,
+			constant.ScopeEmail,
+		}
 	}
 
 	return NewRequest(

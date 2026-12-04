@@ -1,0 +1,56 @@
+{
+  "master": "first",
+  "taken": "2026-01-05T09:30:00Z",
+  "collected": [
+    "os",
+    "oscodename",
+    "osrelease",
+    "osrelease_info",
+    "roles",
+    "cluster",
+    "site.tier",
+    "disks"
+  ],
+  "grains": {
+    "web1.host.example": {
+      "os": "Debian",
+      "oscodename": "bookworm",
+      "osrelease": "12",
+      "osrelease_info": [12, 4],
+      "roles": ["web", "proxy"],
+      "site.tier": "front"
+    },
+    "web2.host.example": {
+      "os": "Debian",
+      "oscodename": "bullseye",
+      "osrelease": "11",
+      "osrelease_info": [11, 9],
+      "roles": ["web"]
+    },
+    "db1.host.example": {
+      "os": "Debian",
+      "oscodename": "bookworm",
+      "osrelease": "12",
+      "osrelease_info": [12, 4],
+      "roles": ["Database"],
+      "cluster": {"name": "north", "zone[1]": "a"},
+      "disks": [{"name": "sda"}, {"name": "sdb"}]
+    },
+    "db12.host": {
+      "os": "Ubuntu",
+      "oscodename": "noble",
+      "roles": []
+    }
+  },
+  "pillar_collected": ["zone", "stage"],
+  "pillar": {
+    "web1.host.example": {
+      "zone": "alfa",
+      "stage": "production"
+    },
+    "web2.host.example": {
+      "zone": "alfa"
+    },
+    "db1.host.example": {}
+  }
+}

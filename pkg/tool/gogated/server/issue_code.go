@@ -1,8 +1,9 @@
 package server
 
 import (
+	"github.com/funtimecoding/soil/pkg/tool/gogated/model/user"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/types/token_session"
 	"github.com/ory/fosite"
-	"github.com/ory/fosite/handler/openid"
 	"github.com/ory/fosite/token/jwt"
 	"net/http"
 	"time"
@@ -12,7 +13,8 @@ func (s *Server) issueCode(
 	w http.ResponseWriter,
 	r *http.Request,
 	authorizeRequest fosite.AuthorizeRequester,
-	subject string,
+	u *user.User,
+	authenticationSession string,
 	authenticatedAt time.Time,
 	requestedAt time.Time,
 ) {
@@ -23,14 +25,17 @@ func (s *Server) issueCode(
 	authorizeResponse, e := s.service.NewAuthorizeResponse(
 		r,
 		authorizeRequest,
-		&openid.DefaultSession{
-			Claims: &jwt.IDTokenClaims{
-				Subject:     subject,
+		token_session.New(
+			authenticationSession,
+			&jwt.IDTokenClaims{
+				Subject:     u.Identifier,
 				AuthTime:    authenticatedAt,
 				RequestedAt: requestedAt,
+				Extra: u.IdentityClaims(
+					authorizeRequest.GetGrantedScopes(),
+				),
 			},
-			Subject: subject,
-		},
+		),
 	)
 
 	if e != nil {

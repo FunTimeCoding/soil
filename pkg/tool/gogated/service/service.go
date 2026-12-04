@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/store"
 	"github.com/ory/fosite"
+	"time"
 )
 
 type Service struct {
@@ -17,4 +18,5 @@ type Service struct {
 	superUserMail  string
 	directory      face.DirectoryClient
 	directoryGuard *peer.Guard
+	clock          func() time.Time
 }

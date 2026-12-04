@@ -3,6 +3,7 @@ package option
 import (
 	"github.com/funtimecoding/soil/pkg/directory/face"
 	"github.com/funtimecoding/soil/pkg/web/option"
+	"time"
 )
 
 type Option struct {
@@ -16,4 +17,5 @@ type Option struct {
 	AdminClientIdentifier string
 	AdminClientSecret     string
 	Directory             func() face.DirectoryClient
+	Clock                 func() time.Time
 }

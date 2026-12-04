@@ -1,6 +1,9 @@
 package constant
 
-import "github.com/funtimecoding/soil/pkg/identity"
+import (
+	"github.com/funtimecoding/soil/pkg/identity"
+	"time"
+)
 
 var Identity = identity.New(
 	"gobreak",
@@ -16,6 +19,7 @@ const (
 const (
 	StatusKilled       = "killed"
 	StatusPanic        = "panic"
+	StatusTimedOut     = "timed out"
 	StatusNoCoverage   = "no coverage"
 	StatusSurvived     = "survived"
 	StatusUnmatched    = "unmatched"
@@ -33,6 +37,12 @@ const (
 	OverlayFlag  = "-overlay"
 	CoverFlag    = "-coverprofile"
 	CoverageFlag = "-coverpkg"
+	TimeoutFlag  = "-timeout"
+)
+
+const (
+	TimeoutFactor = 10
+	TimeoutFloor  = 10 * time.Second
 )
 
 const (
@@ -59,5 +69,7 @@ const (
 	LineFormat       = "%s  %s  %s%s"
 	LinePrint        = "%s\n"
 	Summary          = "%d breaks, %d as expected\n"
+	TimedOutSummary  = "%d caught only by a timeout\n"
+	UnchangedEdit    = "block %d: replace equals find, the edit changes nothing"
 	MissedFormat     = "%d breaks missed their expectation\n"
 )

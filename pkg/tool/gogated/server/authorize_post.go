@@ -115,7 +115,8 @@ func (s *Server) authorizePost(
 		w,
 		r,
 		authorizeRequest,
-		u.Identifier,
+		u,
+		authenticationIdentifier,
 		authenticatedAt,
 		session.CreatedAt,
 	)

@@ -1,22 +1,11 @@
 package client
 
-import (
-	"github.com/funtimecoding/soil/pkg/web/constant"
-	"net/http"
-)
+import "net/http"
 
 func (c *Client) Subject(r *http.Request) string {
-	cookie, e := r.Cookie(constant.AuthorizationSubjectCookie)
-
-	if e != nil {
-		return ""
+	if u := c.User(r); u != nil {
+		return u.Subject
 	}
 
-	b, e := c.decrypt(cookie.Value)
-
-	if e != nil {
-		return ""
-	}
-
-	return string(b)
+	return ""
 }

@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gobreak"
 	gobreakConstant "github.com/funtimecoding/soil/pkg/tool/gobreak/constant"
+	"os"
 )
 
 func main() {
@@ -33,6 +34,7 @@ func main() {
 	}
 
 	missed := gobreak.Report(
+		os.Stdout,
 		results,
 		passed,
 		a.GetBoolean(argumentConstant.Notation),

@@ -14,17 +14,15 @@ func (t *Tree) load() {
 	}
 
 	for name, relative := range t.states {
-		t.parseState(
-			name,
-			strings.HasSuffix(
-				relative,
-				join.Empty("/", constant.InitName, constant.StateExtension),
-			),
-			string(system.MustReadBytesUnsafe(t.files[relative])),
+		initFile := strings.HasSuffix(
+			relative,
+			join.Empty("/", constant.InitName, constant.StateExtension),
 		)
+		text := string(system.MustReadBytesUnsafe(t.files[relative]))
+		t.readState(name, initFile, text)
 	}
 
 	if path, exists := t.files[constant.TopFile]; exists {
-		t.parseTop(string(system.MustReadBytesUnsafe(path)))
+		t.readTop(string(system.MustReadBytesUnsafe(path)))
 	}
 }

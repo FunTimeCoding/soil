@@ -25,10 +25,29 @@ func (t *Tree) Why(state string) (*why_report.Report, error) {
 	var chains []*chain.Chain
 
 	for _, e := range t.entries {
-		if c := t.shortestChain(e.State, state); c != nil {
-			chains = append(chains, chain.New(e, c))
+		states := t.shortestChain(e.State, state)
+
+		if states == nil {
+			continue
 		}
+
+		c := chain.New(e, states)
+
+		if len(t.minions) > 0 {
+			c.Idle = e.Live && !t.rendered(e)
+			c.NeverFires = t.silentSteps(states, t.coverage())
+			c.Fails = failingSteps(states, t.coverage())
+		}
+
+		chains = append(chains, c)
 	}
 
-	return why_report.New(state, status, chains), nil
+	result := why_report.New(state, status, chains)
+
+	if len(t.minions) > 0 {
+		minions := t.coverage().Rendered[state]
+		result.Minions = &minions
+	}
+
+	return result, nil
 }

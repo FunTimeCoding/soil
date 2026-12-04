@@ -22,12 +22,13 @@ func trace(
 			_ *cobra.Command,
 			arguments []string,
 		) {
-			t.EmitValue(
-				state_tree.New(
-					resolved(work, directories),
-					environments,
-				).Trace(arguments[0]),
-			)
+			s := state_tree.New(resolved(work, directories), environments)
+
+			if analysisRefusal(t, "", s.Blocking()) {
+				return
+			}
+
+			t.EmitValue(s.Trace(arguments[0]))
 		},
 	}
 	treeFlags(result, &directories, &environments)

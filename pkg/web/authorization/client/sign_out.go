@@ -12,9 +12,10 @@ func (c *Client) SignOut(
 	http.SetCookie(
 		w,
 		&http.Cookie{
-			Name:   constant.AuthorizationSubjectCookie,
+			Name:   constant.AuthorizationUserCookie,
 			MaxAge: -1,
 			Path:   constant.RootPath,
+			Secure: c.secure,
 		},
 	)
 	locator := c.endSessionLocator()

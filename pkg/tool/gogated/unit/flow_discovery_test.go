@@ -1,15 +1,30 @@
 package unit
 
 import (
+	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/unit/flow_tester"
 	"testing"
 )
 
-func TestDiscoveryReturnsIssuer(t *testing.T) {
+func TestDiscoveryNamesServedAddressAsIssuer(t *testing.T) {
 	o := flow_tester.New(t)
 	d := o.Discovery()
-	assert.String(t, "http://localhost", d.Issuer)
+	assert.String(t, fmt.Sprintf("http://localhost:%d", o.Port()), d.Issuer)
+}
+
+func TestDiscoveryAdvertisesProfileAndMail(t *testing.T) {
+	d := flow_tester.New(t).Discovery()
+	assert.Strings(
+		t,
+		[]string{"openid", "offline_access", "profile", "email"},
+		d.ScopesSupported,
+	)
+	assert.Contains(
+		t,
+		[]string{"name", "preferred_username", "email", "email_verified"},
+		d.ClaimsSupported,
+	)
 }
 
 func TestDiscoveryIncludesEndpoints(t *testing.T) {

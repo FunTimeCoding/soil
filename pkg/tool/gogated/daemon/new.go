@@ -61,7 +61,7 @@ func New(
 		o.SuperUserMail,
 		result.directory,
 		result.directoryGuard,
-	)
+	).WithClock(o.Clock)
 	result.web = web.New(result.service, result.authorization, r)
 
 	return result

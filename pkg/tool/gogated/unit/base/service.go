@@ -58,7 +58,7 @@ func (s *Server) Service() *service.Service {
 		o.SuperUserMail,
 		s.directory,
 		g,
-	)
+	).WithClock(o.Clock)
 
 	return s.service
 }

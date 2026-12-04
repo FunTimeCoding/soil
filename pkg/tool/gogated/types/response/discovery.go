@@ -14,4 +14,5 @@ type Discovery struct {
 	IdentifierTokenSigningAlgValuesSupported []string `json:"id_token_signing_alg_values_supported"`
 	TokenEndpointAuthMethodsSupported        []string `json:"token_endpoint_auth_methods_supported"`
 	CodeChallengeMethodsSupported            []string `json:"code_challenge_methods_supported"`
+	ClaimsSupported                          []string `json:"claims_supported"`
 }

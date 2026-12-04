@@ -17,6 +17,25 @@ func TestBreakResultLineNamesTests(t *testing.T) {
 	assert.String(t, "high_bound  killed  TestGradeHigh TestGradeLow", r.Line())
 }
 
+func TestBreakResultEmptyExpectMeansKilled(t *testing.T) {
+	assert.True(
+		t,
+		break_result.New("absent_text", "", constant.StatusUnmatched).Missed(),
+	)
+	assert.True(
+		t,
+		break_result.New("unused_local", "", constant.StatusCompileError).Missed(),
+	)
+	assert.False(
+		t,
+		break_result.New("high_bound", "", constant.StatusKilled).Missed(),
+	)
+	assert.False(
+		t,
+		break_result.New("endless_ratio", "", constant.StatusTimedOut).Missed(),
+	)
+}
+
 func TestBreakResultLineMarksMissedExpectation(t *testing.T) {
 	r := break_result.New(
 		"absent_text",

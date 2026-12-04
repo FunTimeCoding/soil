@@ -8,7 +8,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
 	"github.com/funtimecoding/soil/pkg/log/logger"
-	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/web/guard"
 	"github.com/funtimecoding/soil/pkg/web/option"
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
@@ -22,7 +21,7 @@ func serve(
 	setup func(*guard.Mux),
 ) {
 	t.Helper()
-	p, n := system.ClaimPort()
+	p, n := s.claim()
 	b := lifecycle.New(logger.New(context.Background())).WithServer(
 		server.New(identity.Example(), w, memory.New(), setup).WithListener(n),
 	)

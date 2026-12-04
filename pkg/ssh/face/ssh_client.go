@@ -3,6 +3,7 @@ package face
 import (
 	"github.com/funtimecoding/soil/pkg/ssh/command"
 	"github.com/funtimecoding/soil/pkg/system/result"
+	"io"
 	"io/fs"
 )
 
@@ -17,5 +18,6 @@ type SSHClient interface {
 	ReadFile(path string) ([]byte, error)
 	ListDirectory(path string) ([]fs.FileInfo, error)
 	RemoveFile(path string) error
+	Shell(output io.Writer) (SSHShell, error)
 	Close()
 }

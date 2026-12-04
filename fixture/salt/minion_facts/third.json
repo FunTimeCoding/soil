@@ -1,0 +1,15 @@
+{
+  "master": "third",
+  "taken": "2026-01-05T10:00:00Z",
+  "collected": ["os", "oscodename", "osrelease", "roles", "virtual"],
+  "grains": {
+    "db12.host": {
+      "os": "Debian",
+      "oscodename": "bookworm",
+      "osrelease": "12",
+      "roles": [],
+      "virtual": "physical"
+    }
+  },
+  "pillar": {}
+}

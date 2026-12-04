@@ -17,6 +17,7 @@ import (
 
 func AutoMigrate(d *gorm.DB) {
 	errors.PanicOnError(d.AutoMigrate(client.Stub()))
+	backfillClientScopes(d)
 	errors.PanicOnError(d.AutoMigrate(authorization_code.Stub()))
 	errors.PanicOnError(d.AutoMigrate(access_token.Stub()))
 	errors.PanicOnError(d.AutoMigrate(refresh_token.Stub()))

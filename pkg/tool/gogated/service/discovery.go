@@ -14,7 +14,12 @@ func (s *Service) Discovery() *response.Discovery {
 	d.SigningKeysLocator = fmt.Sprintf("%s/jwks", s.issuer)
 	d.RegistrationEndpoint = fmt.Sprintf("%s/register", s.issuer)
 	d.EndSessionEndpoint = fmt.Sprintf("%s%s", s.issuer, constant.LogoutPath)
-	d.ScopesSupported = []string{constant.ScopeOpenIdentity}
+	d.ScopesSupported = []string{
+		constant.ScopeOpenIdentity,
+		constant.ScopeOfflineAccess,
+		constant.ScopeProfile,
+		constant.ScopeEmail,
+	}
 	d.ResponseTypesSupported = []string{constant.ResponseCode}
 	d.GrantTypesSupported = []string{
 		constant.GrantAuthorizationCode,
@@ -30,6 +35,19 @@ func (s *Service) Discovery() *response.Discovery {
 		constant.AuthMethodNone,
 	}
 	d.CodeChallengeMethodsSupported = []string{constant.ChallengeMethodS256}
+	d.ClaimsSupported = []string{
+		"sub",
+		"iss",
+		"aud",
+		"exp",
+		"iat",
+		"auth_time",
+		"nonce",
+		"name",
+		constant.ClaimPreferredUsername,
+		constant.ClaimEmail,
+		constant.ClaimEmailVerified,
+	}
 
 	return d
 }

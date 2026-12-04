@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/web/authorization/signed_user"
 	"github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/guard"
 	"github.com/funtimecoding/soil/pkg/web/web_tester"
@@ -89,6 +90,17 @@ func TestSessionWithoutMiddlewarePanics(t *testing.T) {
 			guard.New(http.NewServeMux(), []string{"alfa"}).Session(
 				"GET /target",
 				web_tester.Serve,
+			)
+		},
+	)
+}
+
+func TestSignedInHookWithoutSignOnPanics(t *testing.T) {
+	assert.Panic(
+		t,
+		func() {
+			guard.New(http.NewServeMux(), []string{"alfa"}).SignedIn(
+				func(*signed_user.User) error { return nil },
 			)
 		},
 	)

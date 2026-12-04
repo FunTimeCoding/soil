@@ -85,8 +85,9 @@ Every serving daemon's option struct embeds soil's `option.Web`
 read as its own fields. `Read` fills the listen address from `a.Address()` and
 the tokens from `SERVICE_TOKEN`. A daemon with sign-on defaults
 `Authorization` to `client.NewEnvironment` in `option.New()`; the client reads
-`AUTHORIZATION_ISSUER`, its identifier, secret and encryption secret, and
-`PUBLIC_LOCATOR` itself.
+`AUTHORIZATION_ISSUER`, its identifier, secret and encryption secret, the
+optional `AUTHORIZATION_SCOPE`, and `PUBLIC_LOCATOR` itself
+(`doc/ai/design/sign-on.md`).
 
 Every lifecycle server takes the one shape
 `server.New(identity, &o.Web, r, setup)`, and the option's values decide the

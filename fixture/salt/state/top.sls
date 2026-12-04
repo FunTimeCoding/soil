@@ -12,6 +12,6 @@ prod:
     - conditional
 {% endif %}
 
-staging:
+'staging':
   'st*':
     - stagingonly

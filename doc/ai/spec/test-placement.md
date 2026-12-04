@@ -89,7 +89,7 @@ A helper package is named for the role it plays in a test:
   parts
 - `<peer>_server` is a fake network peer the subject talks to - type
   `Server`, `New(t, ...)`, and accessors for what it received
-  (`proxmox_server`, `issuer_server`, `upstream_server`)
+  (`proxmox_server`, `identity_server`, `upstream_server`)
 - `mock_<face>` implements a client's whole face, beside the face
   (`testing/double.md`)
 - `<behaviour>_<role>` is an in-process stand-in whose point is one

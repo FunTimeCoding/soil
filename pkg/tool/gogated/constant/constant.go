@@ -80,6 +80,12 @@ const (
 	MaxAgeParameter             = "max_age"
 	ScopeOpenIdentity           = "openid"
 	ScopeOffline                = "offline"
+	ScopeOfflineAccess          = "offline_access"
+	ScopeProfile                = "profile"
+	ScopeEmail                  = "email"
+	ClaimEmail                  = "email"
+	ClaimEmailVerified          = "email_verified"
+	ClaimPreferredUsername      = "preferred_username"
 	AuthMethodClientSecretPost  = "client_secret_post"
 	AuthMethodClientSecretBasic = "client_secret_basic"
 	AuthMethodNone              = "none"
@@ -97,7 +103,6 @@ const InlineStyle = `
 
 const (
 	FixtureSecret      = "test-secret-at-least-32-bytes!xy"
-	FixtureIssuer      = "http://localhost"
 	FixtureMail        = "admin@test.internal"
 	FixturePassword    = "password"
 	FixtureAdminClient = "gogated-admin"

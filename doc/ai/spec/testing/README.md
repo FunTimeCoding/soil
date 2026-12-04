@@ -24,7 +24,7 @@ test files live is `test-placement.md`.
   an order, a threshold, a filter, a branch, an error path - and see that some
   test fails; logging, pass-throughs and moved code are left alone. `gobreak`
   runs the breaks through `go test -overlay` without touching the tree
-  (`gobreak --help`). A break the tests survive names a branch no test
+  (Break files, below). A break the tests survive names a branch no test
   reaches, or code nothing needs.
 - **A split makes wiring a thing to break** - splitting a type turns wiring it
   held implicitly into constructor arguments that can be handed wrong, and the
@@ -34,6 +34,33 @@ test files live is `test-placement.md`.
   directly - a filter dropping everything passes a test asserting only
   the drop, and a read that deletes what it filters hides a missing
   cleanup.
+
+## Break files
+
+A break file lists `packages` (and optionally `tags` and a `tests`
+pattern) and its `breaks`, each a `name`, an `expect` and `edits` of
+`file`, `find` and `replace`. A find occurs exactly once in its file and
+differs from its replace; otherwise the break is `unmatched` and no test
+runs.
+
+- **`expect` defaults to `killed`:** a break exists to be caught. A
+  `killed`, `panic` or `timed out` status meets it; `unmatched`,
+  `compile error`, `runtime error`, `survived` and `no coverage` miss it.
+  `expect: survived` records a known gap, met by `survived` or `no
+  coverage`. A missed break fails the run (exit 1).
+- **Each break run is bounded** by ten times the longest package in the
+  baseline run (the `Elapsed` of its `go test -json` package events: the
+  test binary's run, without compiling), and at least 10 seconds.
+  - A break run executes the baseline's tests with one edit, so a run
+    ten times the slowest baseline package is a stall rather than a
+    slower path. The baseline runs with coverage and is slower than a
+    break run, which widens the margin.
+  - The floor keeps a package whose baseline takes milliseconds from
+    timing out on process start and scheduling noise.
+  - Without the bound, a hang runs into Go's 10-minute default.
+- **A stall reads `timed out`:** it counts as caught, since the suite
+  did not pass, and the summary counts these separately, because a test
+  that only a timeout stops is weaker evidence than an assertion.
 
 ## Test names
 

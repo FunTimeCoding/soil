@@ -3,7 +3,10 @@ package model_context_server
 import (
 	"github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/web/authorization/authorization_tester"
+	"github.com/funtimecoding/soil/pkg/web/authorization/client"
+	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/guard"
+	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/option"
 	"testing"
 )
@@ -23,7 +26,19 @@ func New(
 	w := option.New("", constant.ModelContextTestToken)
 
 	if result.signOn {
-		w.Authorization = authorization_tester.Client
+		var port int
+		port, result.listener = result.claim()
+		t.Cleanup(result.release)
+		result.signer = authorization_tester.Client(
+			t,
+			locator.New(webConstant.Localhost).
+				Insecure().
+				Port(port).
+				Path(webConstant.CallbackPath).
+				String(),
+		)
+		result.User = authorization_tester.User()
+		w.Authorization = func() *client.Client { return result.signer }
 	}
 
 	serve(t, result, w, setup)

@@ -1,5 +1,7 @@
 package constant
 
+import "time"
+
 const (
 	ProtectedResource = "/.well-known/oauth-protected-resource"
 	ProtectedMethods  = "GET, OPTIONS"
@@ -10,15 +12,19 @@ const (
 	AuthorizationClientIdentifierEnvironment = "AUTHORIZATION_CLIENT_IDENTIFIER"
 	AuthorizationClientSecretEnvironment     = "AUTHORIZATION_CLIENT_SECRET"
 	AuthorizationEncryptionSecretEnvironment = "AUTHORIZATION_ENCRYPTION_SECRET"
+	AuthorizationScopeEnvironment            = "AUTHORIZATION_SCOPE"
 
 	SignInPath   = "/sign-in"
 	CallbackPath = "/callback"
 	SignOutPath  = "/sign-out"
 	SignOutTitle = "Sign out"
 
-	AuthorizationFlowCookie    = "authorization_flow"
-	AuthorizationSubjectCookie = "authorization_subject"
-	AuthorizationDefaultScope  = "openid offline"
+	AuthorizationFlowCookie     = "authorization_flow"
+	AuthorizationUserCookie     = "authorization_user"
+	AuthorizationDefaultScope   = "openid profile email"
+	AuthorizationSessionCeiling = 24 * time.Hour
+	NonceParameter              = "nonce"
+	ReturnParameter             = "return"
 
 	ServiceTokenEnvironment = "SERVICE_TOKEN"
 )
@@ -31,4 +37,5 @@ const (
 const (
 	TokenExchangeFailed     = "token exchange failed"
 	ProviderDiscoveryFailed = "identity provider discovery failed"
+	SignInRecordFailed      = "sign-in could not be recorded"
 )

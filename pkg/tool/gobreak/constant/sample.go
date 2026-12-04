@@ -129,9 +129,32 @@ breaks:
       - file: shape/shape.go
         find: ''
         replace: anything
+
+  - name: default_expect
+    edits:
+      - file: shape/shape.go
+        find: nothing like this either
+        replace: anything
+
+  - name: same_text
+    expect: killed
+    edits:
+      - file: shape/shape.go
+        find: 'const Ceiling = 100'
+        replace: 'const Ceiling = 100'
 `
 
-const FixtureNoTestsBreaks = `packages: [./shape]
+const FixtureHangBreaks = `packages: [./shape]
+
+breaks:
+  - name: endless_ratio
+    edits:
+      - file: shape/shape.go
+        find: return a / b
+        replace: "for {\n\t}"
+`
+
+const FixtureNoTestsBreaks =`packages: [./shape]
 tests: Nothing
 `
 
