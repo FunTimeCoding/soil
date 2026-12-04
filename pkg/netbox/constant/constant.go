@@ -95,6 +95,7 @@ const (
 	InterfaceFastEthernet = "100base-tx"
 	Interface1000BaseT    = "1000base-t"
 	Interface2500BaseT    = "2.5gbase-t"
+	InterfaceLag          = "lag"
 
 	RackActiveLabel     = "Active"
 	RackDeprecatedLabel = "Deprecated"
@@ -125,6 +126,7 @@ var (
 		InterfaceFastEthernet,
 		Interface1000BaseT,
 		Interface2500BaseT,
+		InterfaceLag,
 	}
 
 	ObjectTypeAlias = map[string]string{
