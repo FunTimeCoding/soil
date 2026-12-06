@@ -16,6 +16,7 @@ func (t *Tester) holdSocket(
 		return
 	}
 
+	t.countAccepted()
 	u := websocket.Upgrader{}
 	c, e := u.Upgrade(w, q, nil)
 
