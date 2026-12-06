@@ -1,18 +1,16 @@
 package register_client
 
-import "github.com/funtimecoding/soil/pkg/tool/gogated/constant"
+import (
+	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
+	"slices"
+)
 
 func NewFleetRequest(
 	redirectLocators []string,
 	scopes []string,
 ) *Request {
 	if len(scopes) == 0 {
-		scopes = []string{
-			constant.ScopeOpenIdentity,
-			constant.ScopeOffline,
-			constant.ScopeProfile,
-			constant.ScopeEmail,
-		}
+		scopes = slices.Clone(constant.FleetScopes)
 	}
 
 	return NewRequest(

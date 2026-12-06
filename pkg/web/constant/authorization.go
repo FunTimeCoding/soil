@@ -25,6 +25,8 @@ const (
 	AuthorizationSessionCeiling = 24 * time.Hour
 	NonceParameter              = "nonce"
 	ReturnParameter             = "return"
+	ClientIdentifierParameter   = "client_id"
+	PostLogoutLocatorParameter  = "post_logout_redirect_uri"
 
 	ServiceTokenEnvironment = "SERVICE_TOKEN"
 )

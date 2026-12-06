@@ -3,7 +3,7 @@ package openai
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/generative/openai/refusal"
-	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v4"
 )
 
 func (c *Client) Embed(
@@ -14,7 +14,10 @@ func (c *Client) Embed(
 		x,
 		openai.EmbeddingNewParams{
 			Model: c.model,
-			Input: openai.EmbeddingNewParamsInputUnion{OfArrayOfStrings: v},
+			Input: openai.EmbeddingNewParamsInputUnion{
+				OfArrayOfStrings: v,
+			},
+			EncodingFormat: openai.EmbeddingNewParamsEncodingFormatFloat,
 		},
 	)
 
@@ -25,9 +28,9 @@ func (c *Client) Embed(
 	result := make([][]float32, len(response.Data))
 
 	for _, d := range response.Data {
-		vector := make([]float32, len(d.Embedding))
+		vector := make([]float32, len(d.Embedding.OfFloatArray))
 
-		for i, value := range d.Embedding {
+		for i, value := range d.Embedding.OfFloatArray {
 			vector[i] = float32(value)
 		}
 

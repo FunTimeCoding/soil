@@ -3,6 +3,7 @@ package client
 import (
 	"github.com/funtimecoding/soil/pkg/web/constant"
 	"net/http"
+	"net/url"
 )
 
 func (c *Client) SignOut(
@@ -18,13 +19,17 @@ func (c *Client) SignOut(
 			Secure: c.secure,
 		},
 	)
-	locator := c.endSessionLocator()
+	end, e := url.Parse(c.endSessionLocator())
 
-	if locator == "" {
+	if e != nil || end.String() == "" {
 		http.Redirect(w, r, constant.RootPath, http.StatusFound)
 
 		return
 	}
 
-	http.Redirect(w, r, locator, http.StatusFound)
+	q := end.Query()
+	q.Set(constant.ClientIdentifierParameter, c.identifier)
+	q.Set(constant.PostLogoutLocatorParameter, c.postLogoutLocator())
+	end.RawQuery = q.Encode()
+	http.Redirect(w, r, end.String(), http.StatusFound)
 }

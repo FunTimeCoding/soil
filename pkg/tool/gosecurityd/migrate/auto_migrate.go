@@ -11,7 +11,6 @@ import (
 )
 
 func AutoMigrate(d *gorm.DB) {
-	migrateFlagSubject(d)
 	errors.PanicOnError(
 		d.AutoMigrate(
 			flag.Stub(),

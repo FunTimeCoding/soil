@@ -28,6 +28,22 @@ func TestOpenAIClientSendsItsModel(t *testing.T) {
 	assert.String(t, "nomic-embed-text-v1.5.f16", embedding_tester.Model(s))
 }
 
+func TestOpenAIClientRequestsFloatVectors(t *testing.T) {
+	s := upstream_server.New(
+		t,
+		upstream_server.WithAnswer(
+			`{"object":"list","data":[{"object":"embedding","index":0,"embedding":[0.5]}]}`,
+		),
+		upstream_server.WithObject(),
+	)
+	c := openai.NewBase(join.Empty(s.URL, "/v1"), "nomic-embed-text-v1.5.f16")
+	defer c.Close()
+	v, e := c.Embed(t.Context(), []string{"alfa"})
+	assert.FatalOnError(t, e)
+	assert.String(t, "float", embedding_tester.EncodingFormat(s))
+	assert.Any(t, [][]float32{{0.5}}, v)
+}
+
 func TestOllamaClientSendsItsModel(t *testing.T) {
 	s := upstream_server.New(
 		t,

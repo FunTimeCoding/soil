@@ -3,6 +3,7 @@ package server
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
+	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"net/http"
 )
 
@@ -24,5 +25,17 @@ func (s *Server) logoutPost(
 			Path:   "/",
 		},
 	)
-	s.renderLogoutForm(w, "You are signed out.")
+	back, f := s.service.PostLogoutLocator(
+		r.FormValue(webConstant.ClientIdentifierParameter),
+		r.FormValue(webConstant.PostLogoutLocatorParameter),
+	)
+	errors.PanicOnError(f)
+
+	if back != "" {
+		http.Redirect(w, r, back, http.StatusSeeOther)
+
+		return
+	}
+
+	s.renderSignedOut(w, "You are signed out.")
 }

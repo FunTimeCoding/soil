@@ -1,0 +1,42 @@
+package service
+
+import (
+	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"net/url"
+	"strings"
+)
+
+func (s *Service) PostLogoutLocator(
+	clientIdentifier string,
+	locator string,
+) (string, error) {
+	if clientIdentifier == "" || locator == "" {
+		return "", nil
+	}
+
+	back, e := url.Parse(locator)
+
+	if e != nil {
+		return "", nil
+	}
+
+	row, f := s.store.ClientRow(clientIdentifier)
+
+	if not_found.Is(f) {
+		return "", nil
+	}
+
+	if f != nil {
+		return "", f
+	}
+
+	for _, registered := range strings.Split(row.RedirectLocators, "\n") {
+		u, g := url.Parse(registered)
+
+		if g == nil && u.Scheme == back.Scheme && u.Host == back.Host {
+			return locator, nil
+		}
+	}
+
+	return "", nil
+}

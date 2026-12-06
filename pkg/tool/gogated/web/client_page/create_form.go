@@ -15,7 +15,7 @@ func CreateForm(
 	scopes := values.Get(constant.ScopesField)
 
 	if scopes == "" {
-		scopes = join.Space(constant.ScopeOpenIdentity, constant.ScopeOffline)
+		scopes = join.Space(constant.FleetScopes...)
 	}
 
 	return entry.New(constant.CreatePath, "Create").

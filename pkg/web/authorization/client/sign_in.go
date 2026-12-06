@@ -56,7 +56,7 @@ func (c *Client) SignIn(
 
 	q := authorize.Query()
 	q.Set("response_type", constant.CodeParameter)
-	q.Set("client_id", c.identifier)
+	q.Set(constant.ClientIdentifierParameter, c.identifier)
 	q.Set("redirect_uri", c.callbackLocator)
 	q.Set(constant.ScopeField, c.scope)
 	q.Set("state", state)

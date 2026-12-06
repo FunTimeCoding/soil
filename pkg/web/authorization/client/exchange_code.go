@@ -17,7 +17,7 @@ func (c *Client) exchangeCode(
 		"grant_type":    {"authorization_code"},
 		"code":          {code},
 		"redirect_uri":  {callbackLocator},
-		"client_id":     {c.identifier},
+		constant.ClientIdentifierParameter: {c.identifier},
 		"client_secret": {c.secret},
 		"code_verifier": {verifier},
 	}

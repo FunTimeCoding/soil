@@ -5,6 +5,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/unit/flow_tester"
+	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
+	"io"
 	"net/http"
 	"net/url"
 	"testing"
@@ -33,6 +35,103 @@ func TestLogoutRevokesSessionAcrossRelyingParties(t *testing.T) {
 	errors.PanicClose(response.Body)
 	assert.Integer(t, http.StatusOK, response.StatusCode)
 	assert.String(t, "", response.Header.Get("Location"))
+}
+
+func TestLogoutReturnsToRegisteredOrigin(t *testing.T) {
+	o := flow_tester.New(t)
+	r := o.Register([]string{"http://localhost/callback"})
+	first := o.Authorize(r.ClientIdentifier, "http://localhost/callback")
+	response := o.Exchange(
+		o.Target(constant.LogoutPath).
+			WithMethod(http.MethodPost).
+			WithCookie(first.AuthenticationCookie).
+			WithBody(
+				webConstant.FormEncoded,
+				[]byte(
+					flow_tester.LogoutForm(
+						r.ClientIdentifier,
+						"http://localhost/",
+					).
+						Encode(),
+				),
+			),
+	)
+	errors.PanicClose(response.Body)
+	assert.Integer(t, http.StatusSeeOther, response.StatusCode)
+	assert.String(t, "http://localhost/", response.Header.Get("Location"))
+}
+
+func TestLogoutToForeignOriginStaysSignedOutWithoutButton(t *testing.T) {
+	o := flow_tester.New(t)
+	r := o.Register([]string{"http://localhost/callback"})
+	first := o.Authorize(r.ClientIdentifier, "http://localhost/callback")
+	response := o.Exchange(
+		o.Target(constant.LogoutPath).
+			WithMethod(http.MethodPost).
+			WithCookie(first.AuthenticationCookie).
+			WithBody(
+				webConstant.FormEncoded,
+				[]byte(
+					flow_tester.LogoutForm(
+						r.ClientIdentifier,
+						"http://elsewhere.example/",
+					).
+						Encode(),
+				),
+			),
+	)
+	defer errors.PanicClose(response.Body)
+	assert.Integer(t, http.StatusOK, response.StatusCode)
+	page, e := io.ReadAll(response.Body)
+	assert.FatalOnError(t, e)
+	assert.StringContains(t, "You are signed out.", string(page))
+	assert.StringNotContains(t, `type="submit"`, string(page))
+}
+
+func TestLogoutFormCarriesReturn(t *testing.T) {
+	o := flow_tester.New(t)
+	r := o.Register([]string{"http://localhost/callback"})
+	first := o.Authorize(r.ClientIdentifier, "http://localhost/callback")
+	response := o.Exchange(
+		o.Target(constant.LogoutPath).
+			WithCookie(first.AuthenticationCookie).
+			WithParameter(
+				webConstant.ClientIdentifierParameter,
+				r.ClientIdentifier,
+			).
+			WithParameter(
+				webConstant.PostLogoutLocatorParameter,
+				"http://localhost/",
+			),
+	)
+	defer errors.PanicClose(response.Body)
+	page, e := io.ReadAll(response.Body)
+	assert.FatalOnError(t, e)
+	assert.StringContains(
+		t,
+		`<input type="hidden" name="post_logout_redirect_uri" value="http://localhost/">`,
+		string(page),
+	)
+	assert.StringContains(t, r.ClientIdentifier, string(page))
+}
+
+func TestSignedOutLogoutReturnsAtOnce(t *testing.T) {
+	o := flow_tester.New(t)
+	r := o.Register([]string{"http://localhost/callback"})
+	response := o.Exchange(
+		o.Target(constant.LogoutPath).
+			WithParameter(
+				webConstant.ClientIdentifierParameter,
+				r.ClientIdentifier,
+			).
+			WithParameter(
+				webConstant.PostLogoutLocatorParameter,
+				"http://localhost/",
+			),
+	)
+	errors.PanicClose(response.Body)
+	assert.Integer(t, http.StatusFound, response.StatusCode)
+	assert.String(t, "http://localhost/", response.Header.Get("Location"))
 }
 
 func TestLogoutGetDoesNotRevoke(t *testing.T) {

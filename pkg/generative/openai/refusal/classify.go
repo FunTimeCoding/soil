@@ -7,7 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/web/refusal"
-	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v4"
 	"net/http"
 )
 

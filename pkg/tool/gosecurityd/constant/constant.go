@@ -68,11 +68,7 @@ const (
 	TrackerStaleUsage    = "Tracker age after which no system on it reads clean"
 )
 const FlagKind = "flag"
-const (
-	FlagSubjectColumn = "subject"
-	FlagEarlierColumn = "vulnerability"
-	FlagEarlierIndex  = "idx_security_flags_vulnerability"
-)
+const FlagSubjectColumn = "subject"
 const (
 	RemediationVulnerability = "vulnerability"
 	RemediationUpgrade       = "upgrade"

@@ -22,6 +22,19 @@ func TestOpenAIServerListingModelsReachable(t *testing.T) {
 	assert.String(t, "/v1/models", s.Last().URL.Path)
 }
 
+func TestBaseClientRequestWithoutEnvironmentKey(t *testing.T) {
+	t.Setenv("OPENAI_API_KEY", "alfa-key")
+	s := upstream_server.New(
+		t,
+		upstream_server.WithAnswer(`{"object":"list","data":[]}`),
+		upstream_server.WithObject(),
+	)
+	c := openai.NewBase(join.Empty(s.URL, "/v1"), constant.OpenAIEmbedModel)
+	defer c.Close()
+	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.String(t, "", s.Last().Header.Get("Authorization"))
+}
+
 func TestUnauthorizedOpenAIServerUnreachable(t *testing.T) {
 	s := upstream_server.New(
 		t,

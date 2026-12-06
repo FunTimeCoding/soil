@@ -3,16 +3,13 @@ package dictionary
 import (
 	soilStrings "github.com/funtimecoding/soil/pkg/strings"
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
-	"github.com/funtimecoding/soil/pkg/system"
 	"strings"
 )
 
-func ScanFile(
-	base string,
-	name string,
+func ScanContent(
+	raw string,
 	w map[string]*WordUsage,
 ) {
-	raw := system.MustReadFile(base, name)
 	token := map[string]bool{}
 	tokenize(strings.ToLower(raw), token)
 	tokenize(

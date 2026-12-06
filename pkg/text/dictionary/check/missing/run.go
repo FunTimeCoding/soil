@@ -2,11 +2,10 @@ package missing
 
 import (
 	"github.com/funtimecoding/soil/pkg/console"
-	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/text/constant"
+	"github.com/funtimecoding/soil/pkg/source/warm_tree"
 	"github.com/funtimecoding/soil/pkg/text/dictionary"
-	"io/fs"
-	"path/filepath"
+	"maps"
+	"slices"
 )
 
 func Run(
@@ -24,45 +23,7 @@ func Run(
 	}
 
 	console.Format("Check %d words\n", total)
-	scanned := 0
-	errors.PanicOnError(
-		filepath.WalkDir(
-			root,
-			func(
-				file string,
-				d fs.DirEntry,
-				e error,
-			) error {
-				if e != nil {
-					return e
-				}
-
-				if d.IsDir() {
-					if constant.DictionarySkip[d.Name()] {
-						return filepath.SkipDir
-					}
-
-					return nil
-				}
-
-				if !dictionary.IncludeFile(d.Name()) {
-					return nil
-				}
-
-				relative, f := filepath.Rel(root, file)
-
-				if f != nil {
-					return f
-				}
-
-				dictionary.ScanFile(root, relative, usage)
-				scanned++
-
-				return nil
-			},
-		),
-	)
-	console.Format("Scanned %d files\n", scanned)
+	console.Format("Scanned %d files\n", Scan(warm_tree.New(root), usage))
 	unused := make(map[string][]string)
 	used := 0
 
@@ -95,7 +56,9 @@ func Run(
 
 	console.Line("Unused words by category:")
 
-	for c, words := range unused {
+	for _, c := range slices.Sorted(maps.Keys(unused)) {
+		words := unused[c]
+		slices.Sort(words)
 		console.Format("\n# %s (%d unused):\n", c, len(words))
 
 		for _, w := range words {

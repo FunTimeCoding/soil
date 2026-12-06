@@ -123,13 +123,23 @@ func TestSignOutClearsSubjectAndLeavesForProvider(t *testing.T) {
 	o := sign_on_tester.New(t)
 	out := o.VisitParty(constant.SignOutPath)
 	assert.Integer(t, http.StatusFound, out.Status)
+	end, e := url.Parse(out.Location)
+	assert.FatalOnError(t, e)
+	query := end.Query()
+	end.RawQuery = ""
 	assert.String(
 		t,
 		join.Empty(
 			strings.TrimSuffix(o.Provider.Issuer(), "/v2.0"),
 			"/oauth2/v2.0/logout",
 		),
-		out.Location,
+		end.String(),
+	)
+	assert.Integer(t, 36, len(query.Get(constant.ClientIdentifierParameter)))
+	assert.String(
+		t,
+		o.Party.Address("/"),
+		query.Get(constant.PostLogoutLocatorParameter),
 	)
 	assert.Count(t, 1, out.Cookies)
 	assert.Integer(t, -1, out.Cookies[0].MaxAge)
