@@ -7,6 +7,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/warm_tree"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
+	"github.com/go-git/go-billy/v5/osfs"
+	"github.com/go-git/go-git/v5/plumbing/format/gitignore"
 	"os"
 	"path/filepath"
 	"testing"
@@ -89,6 +91,22 @@ func TestWarmTreeRefreshNamesWhatChanged(t *testing.T) {
 	assert.Strings(t, nil, tree.Refresh())
 }
 
+func TestWarmTreeIgnoreMatcherAnchoredAndDirectory(t *testing.T) {
+	root := t.TempDir()
+	system_tester.New(t).Write(root, ".gitignore", "/.claude/notes\ntmp/\n")
+	ignored := warm_tree.New(root).IgnoreMatcher()
+	assert.True(t, ignored(".claude/notes"))
+	assert.True(t, ignored(".claude/notes/alfa.md"))
+	assert.True(t, ignored("tmp/report.json"))
+	assert.Boolean(t, false, ignored(".claude/skills/bravo/SKILL.md"))
+	assert.Boolean(t, false, ignored("doc/charlie.md"))
+}
+
+func TestWarmTreeIgnoreMatcherWithoutRules(t *testing.T) {
+	ignored := warm_tree.New(t.TempDir()).IgnoreMatcher()
+	assert.Boolean(t, false, ignored("doc/charlie.md"))
+}
+
 func TestWarmTreeIgnoreMatcherAgreesWithGit(t *testing.T) {
 	root := t.TempDir()
 	system_tester.New(t).Write(root, ".gitignore", "build/\n*.log\n!keep.log\n")
@@ -110,7 +128,9 @@ func TestWarmTreeIgnoreMatcherAgreesWithGit(t *testing.T) {
 		"keep.log",
 		"local/secret.txt",
 	}
-	disk := git.IgnoreMatcher(root)
+	patterns, e := gitignore.ReadPatterns(osfs.New(root), nil)
+	assert.FatalOnError(t, e)
+	disk := git.PatternMatcher(patterns)
 	warm := warm_tree.New(root).IgnoreMatcher()
 	var expected []string
 	var actual []string

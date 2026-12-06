@@ -19,7 +19,7 @@ func markupFiles(
 			continue
 		}
 
-		if Skipped(o.Skips, p) {
+		if o.Skipped(p) {
 			if o.Verbose {
 				writer.Print(o.Trace, "Skip markup file: %s\n", p)
 			}

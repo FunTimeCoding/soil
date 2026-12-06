@@ -44,7 +44,7 @@ func ConstantPlacement(v *virtual_file_system.System) []*concern.Concern {
 
 			directories[join.Slash(segments[:i+1])] = true
 
-			if last-i > 1 && !isTestHome(segments[i+1]) {
+			if last-i > 1 && !source.IsTestHome(segments[i+1]) {
 				nested[join.Slash(segments[:i+2])] = true
 			}
 		}

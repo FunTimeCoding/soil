@@ -18,7 +18,7 @@ func scopeDetail(
 	count := 0
 
 	for _, p := range v.Files() {
-		if InScope(o, p) && !Skipped(o.Skips, p) {
+		if InScope(o, p) && !o.Skipped(p) {
 			count++
 		}
 	}

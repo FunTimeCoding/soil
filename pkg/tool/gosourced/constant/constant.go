@@ -174,9 +174,6 @@ const (
 	UsageLostCallers   = "callers"
 	UsageLostTables    = "tables"
 	PackageScope       = "<package scope>"
-	TestFileSuffix     = "_test.go"
-	UnitSegment        = "unit"
-	IntegrationSegment = "integration"
 	UsageTypeParameter = "type"
 )
 

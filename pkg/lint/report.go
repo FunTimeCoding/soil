@@ -48,7 +48,7 @@ func Report(
 	var removals []string
 
 	for _, p := range repo.Files.Files() {
-		if !InScope(o, p) || Skipped(o.Skips, p) {
+		if !InScope(o, p) || o.Skipped(p) {
 			continue
 		}
 

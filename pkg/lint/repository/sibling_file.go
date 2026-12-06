@@ -1,7 +1,6 @@
 package repository
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"strings"
@@ -10,20 +9,24 @@ import (
 func (r *Repository) siblingFile(
 	sibling string,
 	relative string,
-) string {
+) (string, bool) {
 	if cached, found := r.siblingContent[relative]; found {
-		return cached
+		return cached, true
 	}
 
-	b, e := r.trees.Tree(r.Absolute(sibling)).Read(
+	b, present := r.trees.Tree(r.Absolute(sibling)).Content(
 		strings.TrimPrefix(
 			relative,
 			join.Empty(sibling, stringsConstant.Slash),
 		),
 	)
-	errors.PanicOnError(e)
+
+	if !present {
+		return "", false
+	}
+
 	result := string(b)
 	r.siblingContent[relative] = result
 
-	return result
+	return result, true
 }

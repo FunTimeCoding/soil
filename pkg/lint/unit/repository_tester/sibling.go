@@ -1,6 +1,7 @@
 package repository_tester
 
 import (
+	"fmt"
 	"github.com/funtimecoding/soil/pkg/lint"
 	"github.com/funtimecoding/soil/pkg/lint/constant"
 	"github.com/funtimecoding/soil/pkg/lint/option"
@@ -27,6 +28,20 @@ func (o *Tester) Sibling() (*repository.Repository, string) {
 		"package charlie\n\nconst Charlie = \"delta echo\"\n",
 	)
 	system.MakeDirectory(filepath.Join(sibling, "pkg/empty"))
+	system_tester.New(o.t).Write(sibling, ".gitignore", "scratch/\n")
+
+	for path, name := range map[string]string{
+		"pkg/charlie/unit/charlie_test.go": "TestCharlieKept",
+		".hidden/hidden_test.go":           "TestHiddenSkipped",
+		"scratch/scratch_test.go":          "TestScratchSkipped",
+	} {
+		system_tester.New(o.t).Write(
+			sibling,
+			path,
+			fmt.Sprintf("package unit\n\nfunc %s(t *testing.T) {}\n", name),
+		)
+	}
+
 	repo, _ := lint.Walk(root, option.New("", false))
 
 	return repo, sibling

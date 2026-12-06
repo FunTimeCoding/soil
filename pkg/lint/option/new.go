@@ -3,17 +3,16 @@ package option
 import (
 	"fmt"
 	soil "github.com/funtimecoding/soil/pkg/constant"
+	"github.com/funtimecoding/soil/pkg/git"
 	gitConstant "github.com/funtimecoding/soil/pkg/git/constant"
 	"github.com/funtimecoding/soil/pkg/lint/document_cache"
 	"github.com/funtimecoding/soil/pkg/source/warm_forest"
-	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/strings/split"
 	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/system/writer"
 	"os"
 	"slices"
-	"strings"
 )
 
 func New(
@@ -28,14 +27,7 @@ func New(
 	}
 
 	if raw != "" {
-		for _, skip := range split.Comma(raw) {
-			if !strings.Contains(skip, stringsConstant.Dot) &&
-				!strings.HasSuffix(skip, stringsConstant.Slash) {
-				skip = join.Empty(skip, stringsConstant.Slash)
-			}
-
-			result.Skips = append(result.Skips, skip)
-		}
+		result.Skips = append(result.Skips, split.Comma(raw)...)
 	}
 
 	for _, skip := range []string{
@@ -54,6 +46,8 @@ func New(
 	if !slices.Contains(result.Skips, soil.GeneratedFile) {
 		result.Skips = append(result.Skips, soil.GeneratedFile)
 	}
+
+	result.Skipped = git.PatternMatcher(git.ParseLines(result.Skips))
 
 	if verbose {
 		writer.Print(

@@ -1,7 +1,7 @@
 package usage
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
+	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/usage/reading"
 	"go/ast"
 	"go/types"
@@ -22,7 +22,7 @@ func declarations(
 	for _, f := range p.Syntax {
 		file := filepath.Base(p.Fset.Position(f.Pos()).Filename)
 
-		if strings.HasSuffix(file, constant.TestFileSuffix) {
+		if strings.HasSuffix(file, soil.TestSuffix) {
 			continue
 		}
 

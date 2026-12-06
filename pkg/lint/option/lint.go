@@ -15,6 +15,7 @@ type Lint struct {
 	Resolved     *pointer_cache.Cache
 	Trace        io.Writer
 	Skips        []string
+	Skipped      func(string) bool
 	ReflowSkips  []string
 	Scopes       []string
 	Registries   []string

@@ -2,7 +2,7 @@ package rename_test_homes
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
+	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/example/offline_service"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/packages"
 	"os"
@@ -22,7 +22,7 @@ func RenameTestHomes() {
 	s := packages.New(w, c)
 
 	for _, relative := range testHomeDirectories(directory, "unit_test") {
-		renameTestHome(s, directory, module, relative, constant.UnitSegment)
+		renameTestHome(s, directory, module, relative, systemConstant.UnitPath)
 	}
 
 	for _, relative := range testHomeDirectories(
@@ -35,7 +35,7 @@ func RenameTestHomes() {
 				directory,
 				module,
 				relative,
-				constant.IntegrationSegment,
+				systemConstant.IntegrationPath,
 			)
 
 			continue

@@ -2,12 +2,10 @@ package lint
 
 import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
-	"github.com/funtimecoding/soil/pkg/errors"
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
 	"github.com/funtimecoding/soil/pkg/lint/option"
 	"github.com/funtimecoding/soil/pkg/lint/repository"
-	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
-	"github.com/funtimecoding/soil/pkg/strings/join"
+	"github.com/funtimecoding/soil/pkg/source/types/tree_entry"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"path"
@@ -23,56 +21,48 @@ func Walk(
 	var empty []string
 	var nested []string
 	directories := map[string]bool{soil.CurrentDirectory: true}
-	var visit func(string)
-	visit = func(directory string) {
-		for _, name := range t.Children(directory) {
-			relative := path.Join(directory, name)
-			e, _ := t.Stat(relative)
-
-			if e.Directory {
-				if e.Linked {
-					directories[relative] = true
-
-					continue
-				}
-
-				if t.IsFile(path.Join(relative, goModConstant.ModFile)) {
-					nested = append(nested, relative)
-
-					continue
-				}
-
+	t.Visit(
+		func(
+			relative string,
+			e *tree_entry.Entry,
+		) bool {
+			if e.Linked {
 				directories[relative] = true
 
-				if !Skipped(
-					o.Skips,
-					join.Empty(relative, stringsConstant.Slash),
-				) &&
-					len(t.Children(relative)) == 0 &&
-					system.IsEmptyDirectory(filepath.Join(root, relative)) {
-					empty = append(empty, relative)
-				}
-
-				visit(relative)
-
-				continue
+				return false
 			}
 
-			if o.Metadata || Skipped(
-				o.Skips,
-				join.Empty(path.Dir(relative), stringsConstant.Slash),
-			) {
+			if t.IsFile(path.Join(relative, goModConstant.ModFile)) {
+				nested = append(nested, relative)
+
+				return false
+			}
+
+			directories[relative] = true
+
+			if !o.Skipped(relative) &&
+				len(t.Children(relative)) == 0 &&
+				system.IsEmptyDirectory(filepath.Join(root, relative)) {
+				empty = append(empty, relative)
+			}
+
+			return true
+		},
+		func(
+			relative string,
+			e *tree_entry.Entry,
+		) {
+			if o.Metadata || o.Skipped(path.Dir(relative)) {
 				v.AddMetadata(relative, e.Size, e.Modified)
 
-				continue
+				return
 			}
 
-			b, f := t.Read(relative)
-			errors.PanicOnError(f)
-			v.AddFile(relative, b, e.Modified)
-		}
-	}
-	visit(soil.CurrentDirectory)
+			if b, present := t.Content(relative); present {
+				v.AddFile(relative, b, e.Modified)
+			}
+		},
+	)
 	result := repository.NewWithForest(root, v, o.Trees)
 	result.NestedModules = nested
 	result.Directories = directories

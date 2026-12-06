@@ -14,6 +14,7 @@ func (r *Repository) walkSibling(sibling string) *sibling_walk.Walk {
 
 	result := sibling_walk.New()
 	t := r.trees.Tree(r.Absolute(sibling))
+	ignored := t.IgnoreMatcher()
 	result.Directories[path.Clean(sibling)] = true
 
 	for _, p := range t.Paths() {
@@ -22,7 +23,7 @@ func (r *Repository) walkSibling(sibling string) *sibling_walk.Walk {
 
 		if e.Directory {
 			result.Directories[relative] = true
-		} else if !strings.HasSuffix(p, soil.MarkdownExtension) {
+		} else if !strings.HasSuffix(p, soil.MarkdownExtension) && !ignored(p) {
 			result.Files = append(result.Files, relative)
 		}
 	}

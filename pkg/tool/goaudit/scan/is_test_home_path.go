@@ -21,7 +21,7 @@ func isTestHomePath(path string) bool {
 	}
 
 	for i, s := range segments {
-		if isTestHome(s) && i+1 <= limit {
+		if source.IsTestHome(s) && i+1 <= limit {
 			return true
 		}
 	}

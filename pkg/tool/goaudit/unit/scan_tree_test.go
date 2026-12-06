@@ -64,3 +64,34 @@ func TestTreeSkipsLinkedDirectories(t *testing.T) {
 		scan.Tree(warm_tree.New(base)).Files(),
 	)
 }
+
+func TestTreeVanishedFileAbsent(t *testing.T) {
+	base := t.TempDir()
+	scan_tester.WriteSource(base, "pkg/alfa/alfa_test.go")
+	scan_tester.WriteSource(base, "pkg/bravo/bravo_test.go")
+	tree := warm_tree.New(base)
+	assert.FatalOnError(
+		t,
+		os.Remove(
+			filepath.Join(base, filepath.FromSlash("pkg/bravo/bravo_test.go")),
+		),
+	)
+	assert.Strings(
+		t,
+		[]string{"pkg/alfa/alfa_test.go"},
+		scan.Tree(tree).Files(),
+	)
+}
+
+func TestTreeSkipsGoExcludedDirectories(t *testing.T) {
+	base := t.TempDir()
+	scan_tester.WriteSource(base, "pkg/alfa/alfa_test.go")
+	scan_tester.WriteSource(base, "vendor/bravo/bravo.go")
+	scan_tester.WriteSource(base, "pkg/charlie/testdata/charlie_test.go")
+	scan_tester.WriteSource(base, ".github/delta/delta.go")
+	assert.Strings(
+		t,
+		[]string{"pkg/alfa/alfa_test.go"},
+		scan.Tree(warm_tree.New(base)).Files(),
+	)
+}

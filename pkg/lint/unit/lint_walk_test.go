@@ -95,3 +95,32 @@ func TestWalkReadsForestTreeNotDisk(t *testing.T) {
 	repo, _ := lint.Walk(root, o)
 	assert.String(t, "bravo\n", repo.Files.ReadString("alfa.md"))
 }
+
+func TestWalkVanishedFileAbsent(t *testing.T) {
+	root := t.TempDir()
+	system_tester.New(t).Write(root, "doc/alfa.md", "# Alfa\n")
+	system_tester.New(t).Write(root, "doc/bravo.md", "# Bravo\n")
+	o := option.New("", false)
+	o.Trees.Tree(root)
+	assert.FatalOnError(t, os.Remove(filepath.Join(root, "doc", "bravo.md")))
+	repo, _ := lint.Walk(root, o)
+	assert.String(t, "# Alfa\n", repo.Files.ReadString("doc/alfa.md"))
+	assert.Boolean(t, false, repo.Files.Has("doc/bravo.md"))
+}
+
+func TestWalkNestedSkippedTreeKnownNotRead(t *testing.T) {
+	root := t.TempDir()
+	system_tester.New(t).Write(root, "pkg/alfa/tmp/note.txt", "draft\n")
+	repo, _ := lint.Walk(root, option.New("", false))
+	assert.True(t, repo.Files.Has("pkg/alfa/tmp/note.txt"))
+	assert.String(t, "", repo.Files.ReadString("pkg/alfa/tmp/note.txt"))
+}
+
+func TestWalkAnchoredSkipOnlyAtRoot(t *testing.T) {
+	root := t.TempDir()
+	system_tester.New(t).Write(root, "doc/alfa.md", "# Alfa\n")
+	system_tester.New(t).Write(root, "pkg/doc/bravo.md", "# Bravo\n")
+	repo, _ := lint.Walk(root, option.New("/doc", false))
+	assert.String(t, "", repo.Files.ReadString("doc/alfa.md"))
+	assert.String(t, "# Bravo\n", repo.Files.ReadString("pkg/doc/bravo.md"))
+}

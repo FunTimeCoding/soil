@@ -3,8 +3,8 @@ package toolchain
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/testutil"
+	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/integration/toolchain/rewrite_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/unit/service_tester"
 	"os"
@@ -98,7 +98,7 @@ func TestRenamePackageClauseReportsTestOnlyPackage(t *testing.T) {
 		t.Context(),
 		o.Directory,
 		"example/pkg/alfa",
-		constant.UnitSegment,
+		systemConstant.UnitPath,
 		false,
 	)
 	assert.FatalOnError(t, e)

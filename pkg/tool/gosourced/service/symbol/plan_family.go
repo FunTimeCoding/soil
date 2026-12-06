@@ -65,7 +65,7 @@ func (s *Service) planFamily(
 		refusals,
 		outside,
 		familyCollisions(all, members, n.NewName),
-		familyGenerated(set, members),
+		familyGenerated(all, set, members),
 	)
 
 	for _, note := range dropped {

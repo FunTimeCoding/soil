@@ -2,24 +2,37 @@ package symbol
 
 import (
 	"fmt"
+	"github.com/funtimecoding/soil/pkg/lint"
+	"github.com/funtimecoding/soil/pkg/source"
 	"go/token"
 	"go/types"
-	"path/filepath"
+	"golang.org/x/tools/go/packages"
 	"slices"
-	"strings"
 )
 
 func familyGenerated(
+	all []*packages.Package,
 	set *token.FileSet,
 	members []*types.Func,
 ) []string {
 	var result []string
 
 	for _, f := range members {
-		position := set.Position(f.Pos())
-		segments := strings.Split(filepath.Dir(position.Filename), "/")
+		i := slices.IndexFunc(
+			all,
+			func(p *packages.Package) bool {
+				return p.Types == f.Pkg()
+			},
+		)
+		var generated bool
 
-		if !slices.Contains(segments, "generated") {
+		if i >= 0 {
+			generated = lint.IsGeneratedPosition(all[i], f.Pos())
+		} else {
+			generated = source.IsGeneratedFile(set.Position(f.Pos()).Filename)
+		}
+
+		if !generated {
 			continue
 		}
 

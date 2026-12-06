@@ -1,6 +1,7 @@
 package scan
 
 import (
+	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/audit_configuration"
@@ -34,7 +35,7 @@ func scanService(
 	)
 	s.Worker = v.DirectoryExists(filepath.Join(path, constant.WorkerDirectory))
 	s.IntegrationTests = v.DirectoryExists(
-		filepath.Join(path, constant.IntegrationDirectory),
+		filepath.Join(path, systemConstant.IntegrationPath),
 	)
 	s.Option = v.DirectoryExists(filepath.Join(path, "option"))
 	s.Run = v.Has(filepath.Join(path, "run.go"))

@@ -1,10 +1,10 @@
 package scan
 
-import "strings"
+import (
+	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
+	"strings"
+)
 
 func isExcludedDirectory(name string) bool {
-	return name == "tool" ||
-		name == "generated" ||
-		name == "testdata" ||
-		strings.HasPrefix(name, "mock_")
+	return name == constant.ToolDirectory || strings.HasPrefix(name, "mock_")
 }

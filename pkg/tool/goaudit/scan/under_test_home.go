@@ -11,5 +11,5 @@ func underTestHome(path string) bool {
 		return false
 	}
 
-	return slices.ContainsFunc(strings.Split(path, "/"), isTestHome)
+	return slices.ContainsFunc(strings.Split(path, "/"), source.IsTestHome)
 }

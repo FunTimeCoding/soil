@@ -15,10 +15,7 @@ func (r *Repository) testNames() map[string]map[string]bool {
 	}
 
 	for _, sibling := range r.Siblings {
-		for _, path := range siblingTests(
-			r.Absolute(sibling),
-			r.siblingIgnored[sibling],
-		) {
+		for _, path := range r.siblingTests(sibling) {
 			addTestNames(result, path)
 		}
 	}

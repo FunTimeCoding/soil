@@ -1,6 +1,7 @@
 package lint
 
 import (
+	"github.com/funtimecoding/soil/pkg/git"
 	"github.com/funtimecoding/soil/pkg/lint/constant"
 	"github.com/funtimecoding/soil/pkg/lint/option"
 	"github.com/funtimecoding/soil/pkg/lint/output"
@@ -71,7 +72,10 @@ func Check(
 				join.Comma(
 					append([]string{constant.StepReflow}, o.ReflowSkips...),
 				),
-				Unless(o.ReflowSkips, Reflow),
+				Unless(
+					git.PatternMatcher(git.ParseLines(o.ReflowSkips)),
+					Reflow,
+				),
 				true,
 			),
 			checker_step.New(

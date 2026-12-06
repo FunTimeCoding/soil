@@ -11,16 +11,20 @@ func (r *Repository) siblingLiterals(directory string) []string {
 	clean := path.Clean(directory)
 	s, found := r.siblingOf(clean)
 
-	if !found || clean == s || InGitDirectory(clean) {
-		return siblingContents(r.Absolute(directory))
+	if !found {
+		s = clean
 	}
 
 	prefix := join.Empty(clean, stringsConstant.Slash)
 	var result []string
 
 	for _, f := range r.walkSibling(s).Files {
-		if f == clean || strings.HasPrefix(f, prefix) {
-			result = append(result, r.siblingFile(s, f))
+		if f != clean && !strings.HasPrefix(f, prefix) {
+			continue
+		}
+
+		if content, present := r.siblingFile(s, f); present {
+			result = append(result, content)
 		}
 	}
 

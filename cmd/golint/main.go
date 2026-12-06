@@ -27,7 +27,11 @@ func main() {
 		false,
 		"List every unchecked markdown reference sorted by reason, with counts",
 	)
-	a.String(argumentConstant.Skip, "", "Directories to skip, comma separated")
+	a.String(
+		argumentConstant.Skip,
+		"",
+		"Additional .gitignore lines to skip, comma separated",
+	)
 	a.String(
 		argumentConstant.Root,
 		"",

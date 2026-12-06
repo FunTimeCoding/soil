@@ -1,6 +1,7 @@
 package scan
 
 import (
+	"github.com/funtimecoding/soil/pkg/source"
 	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/audit_configuration"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/matrix"
@@ -15,8 +16,10 @@ func findClients(
 	configuration *audit_configuration.Configuration,
 ) []*matrix.Client {
 	var result []*matrix.Client
+	file := filepath.Join(current, "client.go")
 
-	if v.Has(filepath.Join(current, "client.go")) &&
+	if v.Has(file) &&
+		!source.IsGeneratedHeader(v.ReadString(file)) &&
 		!isExcluded(root, current, configuration) {
 		c := scanClient(v, root, current, repo)
 		result = append(result, c)

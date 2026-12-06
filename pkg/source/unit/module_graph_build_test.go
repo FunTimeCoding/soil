@@ -33,6 +33,18 @@ func TestBuildStopsAtNestedModule(t *testing.T) {
 	)
 }
 
+func TestBuildHoldsRootPackage(t *testing.T) {
+	root := t.TempDir()
+	testutil.WriteModFile(t, root, "example.org/alfa")
+	system_tester.New(t).Write(root, "alfa.go", "package alfa\n")
+	system_tester.New(t).Write(root, "bravo/bravo.go", "package bravo\n")
+	assert.Strings(
+		t,
+		[]string{"example.org/alfa", "example.org/alfa/bravo"},
+		slices.Sorted(maps.Keys(module_graph.Build(root).Nodes)),
+	)
+}
+
 func TestBuildForestReadsTreeNotDisk(t *testing.T) {
 	root := t.TempDir()
 	testutil.WriteModFile(t, root, "example.org/alfa")

@@ -23,7 +23,7 @@ func TestScanSkipByNameEverywhere(t *testing.T) {
 	assert.String(t, filepath.Join(root, "pkg/keep.go"), r.Files[0].Path)
 }
 
-func TestScanSkipByPathPrefixOnly(t *testing.T) {
+func TestScanSkipDirectoryEverywhere(t *testing.T) {
 	root := t.TempDir()
 	system_tester.New(t).Write(root, "tmp/a.go", "package a\n")
 	system_tester.New(t).Write(root, "pkg/tmp/b.go", "package b\n")
@@ -31,6 +31,20 @@ func TestScanSkipByPathPrefixOnly(t *testing.T) {
 	o := option.New()
 	o.Paths = []string{root}
 	o.Skips = []string{"tmp/"}
+	r := measure.Scan(o, registry.NewDefault())
+	v := r.ByPath()
+	assert.Count(t, 1, v)
+	assert.String(t, filepath.Join(root, "tmpfile.go"), v[0].Path)
+}
+
+func TestScanSkipAnchoredAtRoot(t *testing.T) {
+	root := t.TempDir()
+	system_tester.New(t).Write(root, "tmp/a.go", "package a\n")
+	system_tester.New(t).Write(root, "pkg/tmp/b.go", "package b\n")
+	system_tester.New(t).Write(root, "tmpfile.go", "package c\n")
+	o := option.New()
+	o.Paths = []string{root}
+	o.Skips = []string{"/tmp/"}
 	r := measure.Scan(o, registry.NewDefault())
 	v := r.ByPath()
 	assert.Count(t, 2, v)

@@ -69,6 +69,41 @@ func TestRepositoryLiteralInSiblingFromOneWalk(t *testing.T) {
 	)
 }
 
+func TestRepositoryLiteralInSiblingVanishedFileAbsent(t *testing.T) {
+	repo, sibling := repository_tester.New(t).Sibling()
+	assert.FatalOnError(
+		t,
+		os.Remove(
+			filepath.Join(sibling, filepath.FromSlash("pkg/charlie/charlie.go")),
+		),
+	)
+	assert.Boolean(t, false, repo.Literal("../bravo/pkg", "delta echo"))
+}
+
+func TestRepositoryKnowsSiblingTestNames(t *testing.T) {
+	repo, _ := repository_tester.New(t).Sibling()
+	assert.True(t, repo.Tests("TestCharlieKept"))
+	assert.Boolean(t, false, repo.Tests("TestHiddenSkipped"))
+	assert.Boolean(t, false, repo.Tests("TestScratchSkipped"))
+}
+
+func TestRepositoryLiteralInSiblingSkipsIgnoredFiles(t *testing.T) {
+	repo, _ := repository_tester.New(t).Sibling()
+	assert.True(t, repo.Literal("../bravo", "TestCharlieKept"))
+	assert.Boolean(t, false, repo.Literal("../bravo", "TestScratchSkipped"))
+}
+
+func TestRepositoryLiteralInUnknownParentDirectory(t *testing.T) {
+	repo, sibling := repository_tester.New(t).Sibling()
+	system_tester.New(t).Write(
+		filepath.Join(filepath.Dir(sibling), "charlie"),
+		"pkg/foxtrot.go",
+		"package foxtrot\n\nconst Route = \"/golf\"\n",
+	)
+	assert.True(t, repo.Literal("../charlie", "/golf"))
+	assert.Boolean(t, false, repo.Literal("../charlie", "/hotel"))
+}
+
 func TestRepositoryExistsIntoNestedModule(t *testing.T) {
 	root := t.TempDir()
 	system_tester.New(t).Write(root, "go.mod", "module alfa\n")

@@ -25,7 +25,7 @@ func main() {
 	a.String(
 		argumentConstant.Skip,
 		"",
-		"Additional directory or file names to skip, comma separated",
+		"Additional .gitignore lines to skip, comma separated",
 	)
 	a.String(
 		argumentConstant.Language,

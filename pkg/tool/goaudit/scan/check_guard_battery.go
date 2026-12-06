@@ -1,6 +1,7 @@
 package scan
 
 import (
+	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"path/filepath"
@@ -17,7 +18,7 @@ func (s *Service) checkGuardBattery(
 	if v.Has(
 		filepath.Join(
 			path,
-			constant.UnitDirectory,
+			systemConstant.UnitPath,
 			constant.GuardTestFile,
 		),
 	) {

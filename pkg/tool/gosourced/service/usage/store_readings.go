@@ -1,6 +1,7 @@
 package usage
 
 import (
+	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/load"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/usage/reading"
@@ -44,7 +45,7 @@ func storeReadings(
 			for _, f := range p.Syntax {
 				file := filepath.Base(p.Fset.Position(f.Pos()).Filename)
 
-				if strings.HasSuffix(file, constant.TestFileSuffix) {
+				if strings.HasSuffix(file, soil.TestSuffix) {
 					continue
 				}
 

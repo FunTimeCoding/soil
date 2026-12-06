@@ -1,6 +1,7 @@
 package measure
 
 import (
+	"github.com/funtimecoding/soil/pkg/git"
 	"github.com/funtimecoding/soil/pkg/measure/classifier"
 	"github.com/funtimecoding/soil/pkg/measure/constant"
 	"github.com/funtimecoding/soil/pkg/measure/file"
@@ -8,7 +9,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/measure/registry"
 	"github.com/funtimecoding/soil/pkg/measure/result"
 	"github.com/funtimecoding/soil/pkg/source"
-	"os"
+	"github.com/funtimecoding/soil/pkg/source/warm_tree"
+	"path/filepath"
 )
 
 func Scan(
@@ -16,11 +18,18 @@ func Scan(
 	r *registry.Registry,
 ) *result.Result {
 	out := result.New()
-	skips := append(append([]string{}, constant.DefaultSkips...), o.Skips...)
+	skipped := git.PatternMatcher(
+		git.ParseLines(
+			append(append([]string{}, constant.DefaultSkips...), o.Skips...),
+		),
+	)
 
 	for _, root := range o.Paths {
-		for _, path := range walk(root, skips) {
-			b, e := os.ReadFile(path)
+		t := warm_tree.New(root)
+
+		for _, relative := range files(t, skipped) {
+			path := filepath.Join(root, filepath.FromSlash(relative))
+			b, e := t.Read(relative)
 
 			if e != nil || isBinary(b) {
 				out.AddSkipped(path)

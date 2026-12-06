@@ -3,7 +3,7 @@ package toolchain
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/testutil"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
+	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/unit/service_tester"
 	"os"
 	"path/filepath"
@@ -16,7 +16,7 @@ func TestRenamePackageTestHome(t *testing.T) {
 		t.Context(),
 		o.Directory,
 		"example/pkg/alfa/unit_test",
-		constant.UnitSegment,
+		systemConstant.UnitPath,
 		false,
 	)
 	assert.FatalOnError(t, e)

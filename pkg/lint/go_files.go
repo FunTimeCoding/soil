@@ -20,7 +20,7 @@ func goFiles(
 			continue
 		}
 
-		if Skipped(o.Skips, p) {
+		if o.Skipped(p) {
 			if o.Verbose {
 				writer.Print(o.Trace, "Skip go file: %s\n", p)
 			}

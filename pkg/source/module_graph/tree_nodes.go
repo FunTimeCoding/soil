@@ -4,6 +4,7 @@ import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
 	"github.com/funtimecoding/soil/pkg/source"
+	"github.com/funtimecoding/soil/pkg/source/types/tree_entry"
 	"github.com/funtimecoding/soil/pkg/source/warm_tree"
 	"go/build"
 	"path"
@@ -17,8 +18,7 @@ func treeNodes(
 ) (map[string]*Node, map[string]*Node) {
 	result := make(map[string]*Node)
 	units := make(map[string]*Node)
-	var visit func(string)
-	visit = func(relative string) {
+	add := func(relative string) {
 		p := module
 
 		if relative != soil.CurrentDirectory {
@@ -38,18 +38,28 @@ func treeNodes(
 		for _, u := range directoryUnits {
 			units[u.Path] = u
 		}
-
-		for _, name := range t.Children(relative) {
-			child := path.Join(relative, name)
-			e, _ := t.Stat(child)
-
-			if e.Directory && !source.IsExcludedDirectory(name) &&
-				!t.IsFile(path.Join(child, goModConstant.ModFile)) {
-				visit(child)
-			}
-		}
 	}
-	visit(soil.CurrentDirectory)
+	add(soil.CurrentDirectory)
+	t.Visit(
+		func(
+			relative string,
+			_ *tree_entry.Entry,
+		) bool {
+			if source.IsExcludedDirectory(path.Base(relative)) ||
+				t.IsFile(path.Join(relative, goModConstant.ModFile)) {
+				return false
+			}
+
+			add(relative)
+
+			return true
+		},
+		func(
+			string,
+			*tree_entry.Entry,
+		) {
+		},
+	)
 
 	return result, units
 }
