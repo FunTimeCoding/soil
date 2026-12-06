@@ -3,6 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude/session"
+	"github.com/funtimecoding/soil/pkg/system/system_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/coverage_tester"
@@ -54,4 +55,28 @@ func TestCoverageRowOpensItsToolsInPlace(t *testing.T) {
 		"template tr",
 		"hx-swap-oob",
 	)
+}
+
+func TestCoverageRegisteredToolsLeaveTestdataOut(t *testing.T) {
+	s := base.New(t)
+	root := s.CoverageRoot()
+	files := system_tester.New(t)
+	files.Write(
+		root,
+		".goaudit.yaml",
+		"model_context:\n  alfa: pkg/tool/goalfad\n",
+	)
+	files.Write(
+		root,
+		"pkg/tool/goalfad/model_context/register.go",
+		"package model_context\n\nfunc register() {\n\tadd(mcp.NewTool(\"alfa_search\"))\n}\n",
+	)
+	files.Write(
+		root,
+		"pkg/tool/goalfad/model_context/testdata/register.go",
+		"package model_context\n\nfunc register() {\n\tadd(mcp.NewTool(\"alfa_fixture\"))\n}\n",
+	)
+	opened := s.Body(t, "/coverage/open?server=alfa")
+	assert.StringContains(t, "search", opened)
+	assert.StringNotContains(t, "fixture", opened)
 }

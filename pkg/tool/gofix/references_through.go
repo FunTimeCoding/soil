@@ -2,12 +2,12 @@ package gofix
 
 import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
-	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/lint/segment"
+	"github.com/funtimecoding/soil/pkg/source/types/tree_entry"
+	"github.com/funtimecoding/soil/pkg/source/warm_tree"
 	"github.com/funtimecoding/soil/pkg/tool/gofix/workspace"
 	"go/ast"
-	"os"
 	"path/filepath"
 	"strings"
 )
@@ -43,34 +43,28 @@ func referencesThrough(
 		return
 	}
 
-	errors.PanicOnError(
-		filepath.Walk(
-			directory,
-			func(
-				path string,
-				i os.FileInfo,
-				e error,
-			) error {
-				if e != nil {
-					return nil
-				}
+	t := warm_tree.New(directory)
+	ignored := t.IgnoreMatcher()
+	t.Visit(
+		func(
+			relative string,
+			_ *tree_entry.Entry,
+		) bool {
+			return !ignored(relative)
+		},
+		func(
+			relative string,
+			_ *tree_entry.Entry,
+		) {
+			path := filepath.Join(directory, filepath.FromSlash(relative))
 
-				if i.IsDir() {
-					return nil
-				}
+			if !strings.HasSuffix(relative, soil.GoExtension) ||
+				ignored(relative) ||
+				loadedFiles[path] {
+				return
+			}
 
-				if !strings.HasSuffix(path, soil.GoExtension) {
-					return nil
-				}
-
-				if loadedFiles[path] {
-					return nil
-				}
-
-				fixFileReferences(path, renames, r, w)
-
-				return nil
-			},
-		),
+			fixFileReferences(path, renames, r, w)
+		},
 	)
 }

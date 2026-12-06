@@ -2,8 +2,8 @@ package transcript
 
 import (
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude/tool_call"
+	"github.com/funtimecoding/soil/pkg/source/warm_tree"
 	"github.com/funtimecoding/soil/pkg/system"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	goauditConstant "github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/audit_configuration"
@@ -33,7 +33,7 @@ func (s *Service) computeCoverage() []*coverage.Server {
 		}
 
 		names, _ := scan.RegisteredTools(
-			virtual_file_system.From(resolved),
+			scan.Tree(warm_tree.New(resolved)),
 			path,
 		)
 		registered[server] = names

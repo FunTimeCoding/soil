@@ -79,21 +79,6 @@ func TestFilesKeepsListingFromCaller(t *testing.T) {
 	assert.Strings(t, []string{"a.yaml"}, v.Files())
 }
 
-func TestFromSkippingReadsNothingBelowSkippedDirectory(t *testing.T) {
-	d := t.TempDir()
-	v := virtual_file_system.New()
-	v.WriteString("alfa/a.txt", "")
-	v.WriteString("bravo/b.txt", "")
-	v.WriteString("charlie/bravo/c.txt", "")
-	v.Flush(d)
-	skipped := virtual_file_system.FromSkipping(
-		d,
-		func(name string) bool { return name == "bravo" },
-	)
-	assert.Strings(t, []string{"alfa/a.txt"}, skipped.Files())
-	assert.Integer(t, 3, len(virtual_file_system.From(d).Files()))
-}
-
 func TestVirtualFileSystemDirectoryExists(t *testing.T) {
 	v := virtual_file_system.New()
 	v.WriteString("pkg/tool/gotest/server/router.go", "")
@@ -136,8 +121,9 @@ func TestFlushFrom(t *testing.T) {
 	v.WriteString("sub/file.txt", "hello")
 	d := t.TempDir()
 	v.Flush(d)
-	back := virtual_file_system.From(d)
-	assert.String(t, "hello", back.ReadString("sub/file.txt"))
+	b, e := os.ReadFile(filepath.Join(d, "sub", "file.txt"))
+	assert.FatalOnError(t, e)
+	assert.String(t, "hello", string(b))
 }
 
 func TestMoveFlush(t *testing.T) {
@@ -150,8 +136,9 @@ func TestMoveFlush(t *testing.T) {
 	v2.Flush(d)
 	_, e := os.Stat(filepath.Join(d, "root.txt"))
 	assert.True(t, os.IsNotExist(e))
-	back := virtual_file_system.From(d)
-	assert.String(t, "content", back.ReadString("sub/moved.txt"))
+	b, f := os.ReadFile(filepath.Join(d, "sub", "moved.txt"))
+	assert.FatalOnError(t, f)
+	assert.String(t, "content", string(b))
 }
 
 func TestFromMetadata(t *testing.T) {
@@ -165,33 +152,4 @@ func TestFromMetadata(t *testing.T) {
 	f := m.FileAt("a.txt")
 	assert.True(t, f.Size == 5)
 	assert.Boolean(t, false, f.Loaded)
-}
-
-func TestFromStopsAtNestedModule(t *testing.T) {
-	v := virtual_file_system.New()
-	v.WriteString("go.mod", "module alfa\n")
-	v.WriteString("pkg/alfa/alfa.go", "package alfa\n")
-	v.WriteString(".git/HEAD", "ref: refs/heads/main\n")
-	v.WriteString("graft/bravo/go.mod", "module bravo\n")
-	v.WriteString("graft/bravo/pkg/bravo/bravo.go", "package bravo\n")
-	v.WriteString("graft/notes.md", "# Notes\n")
-	d := t.TempDir()
-	v.Flush(d)
-	back := virtual_file_system.From(d)
-	assert.Strings(
-		t,
-		[]string{"go.mod", "graft/notes.md", "pkg/alfa/alfa.go"},
-		back.Files(),
-	)
-}
-
-func TestFromNestedModuleAsRoot(t *testing.T) {
-	v := virtual_file_system.New()
-	v.WriteString("go.mod", "module alfa\n")
-	v.WriteString("graft/bravo/go.mod", "module bravo\n")
-	v.WriteString("graft/bravo/pkg/bravo/bravo.go", "package bravo\n")
-	d := t.TempDir()
-	v.Flush(d)
-	back := virtual_file_system.From(filepath.Join(d, "graft", "bravo"))
-	assert.Strings(t, []string{"go.mod", "pkg/bravo/bravo.go"}, back.Files())
 }

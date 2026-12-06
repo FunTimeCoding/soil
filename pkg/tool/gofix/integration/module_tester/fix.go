@@ -78,5 +78,18 @@ func (o *Tester) Fix() string {
 			"pkg/errs/triple.go",
 			"package errs\n\nimport \"fmt\"\n\nfunc Triple() {\n\te := fmt.Errorf(\"first\")\n\tf := fmt.Errorf(\"second\")\n\terr := fmt.Errorf(\"third\")\n\t_ = e\n\t_ = f\n\t_ = err\n}\n",
 		).
+		File(".gitignore", "tmp/\n!tmp/_session/probe/use.go\nlocal.go\n").
+		File(
+			"pkg/sentinel/testdata/local.go",
+			"package use\n\nimport \"testmodule/pkg/sentinel\"\n\nvar _ = sentinel.ErrQuit\n",
+		).
+		File(
+			"pkg/sentinel/testdata/use.go",
+			"package use\n\nimport \"testmodule/pkg/sentinel\"\n\nvar _ = sentinel.ErrQuit\n",
+		).
+		File(
+			"tmp/_session/probe/use.go",
+			"package probe\n\nimport \"testmodule/pkg/sentinel\"\n\nvar _ = sentinel.ErrQuit\n",
+		).
 		Directory()
 }

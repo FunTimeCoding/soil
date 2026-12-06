@@ -238,6 +238,49 @@ func TestFix(t *testing.T) {
 		},
 	)
 	t.Run(
+		"TextPassRenamesTestdata",
+		func(t *testing.T) {
+			assert.String(
+				t,
+				"package use\n\nimport \"testmodule/pkg/sentinel\"\n\nvar _ = sentinel.ErrorQuit\n",
+				testutil.ReadFile(
+					t,
+					filepath.Join(
+						directory,
+						filepath.FromSlash("pkg/sentinel/testdata/use.go"),
+					),
+				),
+			)
+		},
+	)
+	t.Run(
+		"TextPassLeavesIgnoredScratch",
+		func(t *testing.T) {
+			assert.String(
+				t,
+				"package probe\n\nimport \"testmodule/pkg/sentinel\"\n\nvar _ = sentinel.ErrQuit\n",
+				testutil.ReadFile(
+					t,
+					filepath.Join(
+						directory,
+						filepath.FromSlash("tmp/_session/probe/use.go"),
+					),
+				),
+			)
+			assert.String(
+				t,
+				"package use\n\nimport \"testmodule/pkg/sentinel\"\n\nvar _ = sentinel.ErrQuit\n",
+				testutil.ReadFile(
+					t,
+					filepath.Join(
+						directory,
+						filepath.FromSlash("pkg/sentinel/testdata/local.go"),
+					),
+				),
+			)
+		},
+	)
+	t.Run(
 		"ResultEntries",
 		func(t *testing.T) {
 			applied := fix_tester.Applied(r.Entries)
