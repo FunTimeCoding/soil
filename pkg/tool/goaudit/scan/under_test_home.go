@@ -1,22 +1,15 @@
 package scan
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
+	"github.com/funtimecoding/soil/pkg/source"
+	"slices"
 	"strings"
 )
 
 func underTestHome(path string) bool {
-	result := false
-
-	for _, s := range strings.Split(path, "/") {
-		if s == constant.TestdataDirectory {
-			return false
-		}
-
-		if isTestHome(s) {
-			result = true
-		}
+	if source.IsTestdataPath(path) {
+		return false
 	}
 
-	return result
+	return slices.ContainsFunc(strings.Split(path, "/"), isTestHome)
 }

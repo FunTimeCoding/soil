@@ -35,6 +35,19 @@ const (
 )
 
 const (
+	ActorKindUser    = "user"
+	ActorKindSession = "session"
+	ActorKindNone    = "none"
+)
+
+const (
+	KnownUserTable         = "known_users"
+	KnownUserSubjectColumn = "subject"
+	KnownUserNameColumn    = "name"
+	KnownUserSeenColumn    = "seen_at"
+)
+
+const (
 	TokenExchangeFailed     = "token exchange failed"
 	ProviderDiscoveryFailed = "identity provider discovery failed"
 	SignInRecordFailed      = "sign-in could not be recorded"

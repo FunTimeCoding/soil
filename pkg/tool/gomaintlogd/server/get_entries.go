@@ -20,8 +20,8 @@ func (s *Server) GetEntries(
 		f.Service = *r.Params.Service
 	}
 
-	if r.Params.User != nil {
-		f.User = *r.Params.User
+	if r.Params.Actor != nil {
+		f.Actor = *r.Params.Actor
 	}
 
 	if r.Params.Since != nil {

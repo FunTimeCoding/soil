@@ -19,7 +19,7 @@ func (s *Server) entries(
 	f := filter.New()
 	f.System = q.Get(constant.System)
 	f.Service = q.Get(constant.Service)
-	f.User = q.Get(constant.User)
+	f.Actor = q.Get(constant.Actor)
 
 	if t, e := time.Parse(
 		constant.FilterFormat,

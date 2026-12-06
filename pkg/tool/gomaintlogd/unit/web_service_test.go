@@ -19,7 +19,7 @@ func TestWebService(t *testing.T) {
 		x,
 		client.PostEntryJSONRequestBody{
 			Action:      "restarted web server",
-			User:        "jdoe",
+			Actor:       "jdoe",
 			System:      &system,
 			Service:     &service,
 			Description: &description,
@@ -29,7 +29,7 @@ func TestWebService(t *testing.T) {
 	assert.Integer(t, http.StatusOK, create.StatusCode())
 	assert.NotNil(t, create.JSON200)
 	assert.String(t, "restarted web server", create.JSON200.Action)
-	assert.String(t, "jdoe", create.JSON200.User)
+	assert.String(t, "jdoe", create.JSON200.Actor)
 	identifier := create.JSON200.Id
 	status, e := c.GetStatusWithResponse(x)
 	assert.FatalOnError(t, e)
@@ -45,7 +45,6 @@ func TestWebService(t *testing.T) {
 		identifier,
 		client.UpdateEntryJSONRequestBody{
 			Action:      newAction,
-			User:        "jdoe",
 			System:      &system,
 			Service:     &service,
 			Description: &description,

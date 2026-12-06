@@ -22,8 +22,6 @@ func EditRow(
 			Alert(alert).
 			Text(constant.Action, "Action", e.Action).
 			Required().
-			Text(constant.User, "User", e.User).
-			Required().
 			DateTime(
 				constant.Timestamp,
 				"Timestamp",

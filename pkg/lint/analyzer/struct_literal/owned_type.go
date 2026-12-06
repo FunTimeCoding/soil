@@ -44,15 +44,7 @@ func ownedType(
 		return nil
 	}
 
-	filename := p.Fset.Position(typeName.Pos()).Filename
-
-	for _, file := range p.Syntax {
-		if p.Fset.File(file.Pos()).Name() == filename && ast.IsGenerated(file) {
-			return nil
-		}
-	}
-
-	if lint.IsGeneratedFile(filename) {
+	if lint.IsGeneratedPosition(p, typeName.Pos()) {
 		return nil
 	}
 

@@ -19,9 +19,10 @@ values: `g.Open(route.Get("/alerts"), s.alerts)`. Sign-on is in the guard before
 `Mount` runs: with `Authorization` set, `o.Web.Guard` installs the client's
 session check and opens the auth trio, and protected routes register with
 `g.Session`, which puts the signed-in user on the request (`guard.User`, its
-`sub` as `guard.Subject`; `doc/ai/design/sign-on.md`). A service that keeps
-something about who signed in registers its hook in `Mount` too,
-`g.SignedIn(s.service.RememberSignedIn)`, beside its session routes. A service
+`sub` as `guard.Subject`; `pkg/web/authorization/client`). A daemon that keeps
+who signed in registers the hook in its own `Mount`, beside its surfaces:
+`g.SignedIn(d.knownUsers.Record)` with `pkg/web/authorization/known_user`'s
+store, which the daemon owns, so no surface touches a store. A service
 whose session check differs, like gogated's admin check, calls `g.WithSession`
 itself. A
 session route also answers to the service bearer token - in the `Authorization`

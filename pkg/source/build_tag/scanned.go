@@ -2,6 +2,7 @@ package build_tag
 
 import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
+	"github.com/funtimecoding/soil/pkg/source"
 	"path/filepath"
 	"strings"
 )
@@ -25,7 +26,7 @@ func Scanned(
 	}
 
 	for _, name := range strings.Split(relative, string(filepath.Separator)) {
-		if skipped(name) {
+		if source.IsExcludedDirectory(name) {
 			return false
 		}
 	}

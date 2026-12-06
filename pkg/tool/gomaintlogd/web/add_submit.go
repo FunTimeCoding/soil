@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/store/entry"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/web/entry_page"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
+	"github.com/funtimecoding/soil/pkg/web/guard"
 	"net/http"
 	"net/url"
 )
@@ -19,14 +20,18 @@ func (s *Server) addSubmit(
 	errors.PanicOnError(r.ParseForm())
 	e := entry.Stub()
 	e.Action = r.FormValue(constant.Action)
-	e.User = r.FormValue(constant.User)
+	e.Actor = *guard.Actor(r, r.FormValue(constant.Actor))
 	e.System = r.FormValue(constant.System)
 	e.Service = r.FormValue(constant.Service)
 	e.Description = r.FormValue(constant.Description)
 	f := s.service.Add(e)
+	signed := guard.Subject(r) != ""
 
 	if validation.Is(f) {
-		s.view.RenderFragment(w, entry_page.AddForm(r.PostForm, f.Error()))
+		s.view.RenderFragment(
+			w,
+			entry_page.AddForm(r.PostForm, f.Error(), signed),
+		)
 
 		return
 	}
@@ -39,8 +44,8 @@ func (s *Server) addSubmit(
 
 	s.view.RenderStatusFragment(
 		w,
-		entry_page.AddForm(url.Values{}, ""),
-		fmt.Sprintf("Entry added: %s by %s", e.Action, e.User),
+		entry_page.AddForm(url.Values{}, "", signed),
+		fmt.Sprintf("Entry added: %s by %s", e.Action, e.ActorName),
 		webConstant.LayoutStatusSuccess,
 	)
 }

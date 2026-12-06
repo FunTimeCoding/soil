@@ -2,7 +2,9 @@ package service
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
+	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/store/entry"
+	"strings"
 )
 
 func check(e *entry.Entry) error {
@@ -10,8 +12,8 @@ func check(e *entry.Entry) error {
 		return validation.New("action is required")
 	}
 
-	if e.User == "" {
-		return validation.New("user is required")
+	if strings.TrimSpace(e.Actor.Identifier) == "" {
+		return validation.New(constant.ActorRequired)
 	}
 
 	return nil

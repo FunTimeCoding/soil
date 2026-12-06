@@ -49,30 +49,11 @@ Design and coding specs live in `doc/ai/spec/`:
 
 Read the relevant spec before working in that area.
 
-## Design Docs
-
-How one system works, its decisions and how it is checked, live in
-`doc/ai/design/`:
-
-- `salt-parser.md` - salt state parser (`pkg/salt`): Jinja lexer and parser,
-  the state reader with guards, requisite and top matching, guard evaluation
-  per minion, the gosalt reports, testing against real salt
-- `sign-on.md` - OpenID Connect sign-in for daemon pages
-  (`pkg/web/authorization/client`): the flow, the cookies, the signed-in user
-  and the hook, what it leaves to the provider, configuration, testing
-  against gogated and an Entra fake
-- `gogated.md` - soil's authorization server (`pkg/tool/gogated`): protocol
-  routes, sign-in sources and sessions, the ID token's claims, refresh and
-  revocation, clients, administration, configuration, testing
-
-Read the system's design doc before working on it.
-
 ## Project Structure
 
 - `cmd/` - service entry points
 - `pkg/` - library and service packages
 - `doc/ai/spec/` - design and coding specs
-- `doc/ai/design/` - design docs, one per system
 - `.claude-plugin/` - Claude Code plugin manifest and marketplace catalog
 - `strata/plugin/soil/skills/` - plugin skills, invoked as `/soil:<name>` from
   consuming repositories

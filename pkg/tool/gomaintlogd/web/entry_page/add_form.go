@@ -12,17 +12,24 @@ import (
 func AddForm(
 	values url.Values,
 	alert string,
+	signed bool,
 ) gomponents.Node {
-	return entry.New(constant.AddEntryPath, constant.AddEntryTitle).
+	form := entry.New(constant.AddEntryPath, constant.AddEntryTitle).
 		Identifier(constant.AddFormMark).
 		Swap(join.Empty("#", constant.AddFormMark), webConstant.SwapOuter).
 		Alert(alert).
 		Text(constant.Action, "Action (required)", values.Get(constant.Action)).
 		Required().
-		Placeholder("e.g. restarted web server").
-		Text(constant.User, "User (required)", values.Get(constant.User)).
-		Required().
-		Placeholder("e.g. jdoe").
+		Placeholder("e.g. restarted web server")
+
+	if !signed {
+		form = form.
+			Text(constant.Actor, "Who (required)", values.Get(constant.Actor)).
+			Required().
+			Placeholder("e.g. jdoe")
+	}
+
+	return form.
 		Text(constant.System, "System", values.Get(constant.System)).
 		Placeholder("e.g. worker1").
 		Text(constant.Service, "Service", values.Get(constant.Service)).

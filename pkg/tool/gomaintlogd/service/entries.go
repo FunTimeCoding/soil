@@ -6,5 +6,21 @@ import (
 )
 
 func (s *Service) Entries(f *filter.Filter) ([]entry.Entry, error) {
-	return s.store.List(f)
+	result, e := s.store.List(f)
+
+	if e != nil {
+		return nil, e
+	}
+
+	named := make([]*entry.Entry, 0, len(result))
+
+	for i := range result {
+		named = append(named, &result[i])
+	}
+
+	if g := s.name(named...); g != nil {
+		return nil, g
+	}
+
+	return result, nil
 }

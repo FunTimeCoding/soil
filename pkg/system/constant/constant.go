@@ -37,6 +37,7 @@ const (
 	HypertextPath               = "hypertext"
 	TestdataPath                = "testdata"
 	TestPath                    = "test"
+	VendorPath                  = "vendor"
 	IdeaPath                    = ".idea"
 	KubernetesConfigurationPath = ".kube/config"
 	LicensePath                 = "license"

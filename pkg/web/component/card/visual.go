@@ -18,7 +18,7 @@ func (c *Card) visual() gomponents.Node {
 				html.Loading("lazy"),
 			),
 		)
-	case c.emblem != "":
+	case c.emblem != nil:
 		return html.Div(
 			html.Class(
 				join.Space(
@@ -26,7 +26,7 @@ func (c *Card) visual() gomponents.Node {
 					constant.CardFallbackClass,
 				),
 			),
-			gomponents.Text(c.emblem),
+			c.emblem,
 		)
 	default:
 		return nil

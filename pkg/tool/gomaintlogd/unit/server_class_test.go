@@ -22,7 +22,7 @@ func TestEntryWithoutActionIsAnsweredBadRequest(t *testing.T) {
 	s := base.New(t)
 	r, e := s.GeneratedClient().PostEntryWithResponse(
 		t.Context(),
-		client.PostEntryJSONRequestBody{User: "alice"},
+		client.PostEntryJSONRequestBody{Actor: "alice"},
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, http.StatusBadRequest, r.StatusCode())

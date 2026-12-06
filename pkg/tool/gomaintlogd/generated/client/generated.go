@@ -20,13 +20,15 @@ import (
 // EntryResponse defines model for EntryResponse.
 type EntryResponse struct {
 	Action      string     `json:"action"`
+	Actor       string     `json:"actor"`
+	ActorKind   string     `json:"actor_kind"`
+	ActorName   string     `json:"actor_name"`
 	CreatedAt   *time.Time `json:"created_at,omitempty"`
 	Description *string    `json:"description,omitempty"`
 	Id          int        `json:"id"`
 	Service     *string    `json:"service,omitempty"`
 	System      *string    `json:"system,omitempty"`
 	Timestamp   time.Time  `json:"timestamp"`
-	User        string     `json:"user"`
 }
 
 // Error defines model for Error.
@@ -43,11 +45,11 @@ type ErrorResponse struct {
 // PostEntryRequest defines model for PostEntryRequest.
 type PostEntryRequest struct {
 	Action      string     `json:"action"`
+	Actor       string     `json:"actor"`
 	Description *string    `json:"description,omitempty"`
 	Service     *string    `json:"service,omitempty"`
 	System      *string    `json:"system,omitempty"`
 	Timestamp   *time.Time `json:"timestamp,omitempty"`
-	User        string     `json:"user"`
 }
 
 // StatusResponse defines model for StatusResponse.
@@ -55,11 +57,20 @@ type StatusResponse struct {
 	TotalEntries int `json:"totalEntries"`
 }
 
+// UpdateEntryRequest defines model for UpdateEntryRequest.
+type UpdateEntryRequest struct {
+	Action      string     `json:"action"`
+	Description *string    `json:"description,omitempty"`
+	Service     *string    `json:"service,omitempty"`
+	System      *string    `json:"system,omitempty"`
+	Timestamp   *time.Time `json:"timestamp,omitempty"`
+}
+
 // GetEntriesParams defines parameters for GetEntries.
 type GetEntriesParams struct {
 	System  *string    `form:"system,omitempty" json:"system,omitempty"`
 	Service *string    `form:"service,omitempty" json:"service,omitempty"`
-	User    *string    `form:"user,omitempty" json:"user,omitempty"`
+	Actor   *string    `form:"actor,omitempty" json:"actor,omitempty"`
 	Since   *time.Time `form:"since,omitempty" json:"since,omitempty"`
 	Until   *time.Time `form:"until,omitempty" json:"until,omitempty"`
 	Limit   *int       `form:"limit,omitempty" json:"limit,omitempty"`
@@ -69,7 +80,7 @@ type GetEntriesParams struct {
 type PostEntryJSONRequestBody = PostEntryRequest
 
 // UpdateEntryJSONRequestBody defines body for UpdateEntry for application/json ContentType.
-type UpdateEntryJSONRequestBody = PostEntryRequest
+type UpdateEntryJSONRequestBody = UpdateEntryRequest
 
 // RequestEditorFn is the function signature for the RequestEditor callback function
 type RequestEditorFn func(ctx context.Context, req *http.Request) error
@@ -318,9 +329,9 @@ func NewGetEntriesRequest(server string, params *GetEntriesParams) (*http.Reques
 
 		}
 
-		if params.User != nil {
+		if params.Actor != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user", *params.User, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "actor", *params.Actor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {

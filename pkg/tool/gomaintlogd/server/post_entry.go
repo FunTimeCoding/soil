@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/store/entry"
+	"github.com/funtimecoding/soil/pkg/web/authorization/actor"
 )
 
 func (s *Server) PostEntry(
@@ -13,7 +14,7 @@ func (s *Server) PostEntry(
 ) (server.PostEntryResponseObject, error) {
 	e := entry.Stub()
 	e.Action = r.Body.Action
-	e.User = r.Body.User
+	e.Actor = *actor.NewSession(r.Body.Actor)
 
 	if r.Body.System != nil {
 		e.System = *r.Body.System

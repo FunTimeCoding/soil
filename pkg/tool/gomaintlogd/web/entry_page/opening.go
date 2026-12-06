@@ -17,7 +17,7 @@ func opening(e *entry.Entry) *opening_row.OpeningRow {
 	).Cells(
 		layout.TimeCell(e.Timestamp),
 		layout.WrapCell(e.Action),
-		html.Td(gomponents.Text(e.User)),
+		html.Td(gomponents.Text(e.ActorName)),
 		layout.WrapCell(e.System),
 	)
 }

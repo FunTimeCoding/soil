@@ -2,7 +2,7 @@ package store
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/lint"
+	"github.com/funtimecoding/soil/pkg/source"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/index"
 	"strings"
 	"time"
@@ -27,7 +27,7 @@ func (s *Store) Index(collection string) *index.Index {
 			continue
 		}
 
-		if lint.IsGeneratedHeader(content) {
+		if source.IsGeneratedHeader(content) {
 			continue
 		}
 

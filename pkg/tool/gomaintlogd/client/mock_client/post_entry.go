@@ -13,5 +13,5 @@ func (c *Client) PostEntry(
 		return nil, c.Failure
 	}
 
-	return &client.EntryResponse{Action: b.Action, User: b.User}, nil
+	return &client.EntryResponse{Action: b.Action, Actor: b.Actor}, nil
 }

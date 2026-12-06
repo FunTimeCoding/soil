@@ -1,6 +1,7 @@
 package module_graph
 
 import (
+	"github.com/funtimecoding/soil/pkg/source"
 	"github.com/funtimecoding/soil/pkg/system"
 	"path/filepath"
 )
@@ -13,6 +14,6 @@ func Excluded(
 		return false
 	}
 
-	return excludedName(filepath.Base(directory)) ||
+	return source.IsExcludedDirectory(filepath.Base(directory)) ||
 		system.NestedModule(root, directory)
 }

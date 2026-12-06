@@ -3,6 +3,7 @@ package lint
 import (
 	"github.com/funtimecoding/soil/pkg/lint/constant"
 	"github.com/funtimecoding/soil/pkg/lint/file_report"
+	"github.com/funtimecoding/soil/pkg/source"
 	"io"
 	"strings"
 )
@@ -35,7 +36,7 @@ func FixtureDirective(
 		}
 
 		if rule, okay := parseFixtureRule(line); okay {
-			if !testdataPath(path) {
+			if !source.IsTestdataPath(path) {
 				s.AddConcern(
 					constant.FixtureKey,
 					constant.FixtureOutsideTestdataText,

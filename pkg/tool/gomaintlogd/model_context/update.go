@@ -26,10 +26,6 @@ func (s *Server) update(
 		c.Action = &v
 	}
 
-	if v := r.GetString(constant.User, ""); v != "" {
-		c.User = &v
-	}
-
 	if v := r.GetString(constant.System, ""); v != "" {
 		c.System = &v
 	}

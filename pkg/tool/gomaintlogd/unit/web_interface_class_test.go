@@ -31,7 +31,7 @@ func TestWebInterfaceAnswersUnknownEntryQuietly(t *testing.T) {
 		s.PostStatus(
 			t,
 			"/edit?id=9999",
-			url.Values{constant.Action: {"x"}, constant.User: {"y"}},
+			url.Values{constant.Action: {"x"}, constant.Actor: {"y"}},
 		),
 	)
 	assert.Integer(
@@ -42,11 +42,11 @@ func TestWebInterfaceAnswersUnknownEntryQuietly(t *testing.T) {
 	assert.Integer(t, 0, s.Captured())
 }
 
-func TestWebInterfaceRefusesEntryWithoutUser(t *testing.T) {
+func TestWebInterfaceRefusesEntryWithoutWhoActed(t *testing.T) {
 	s := base.New(t)
 	assert.StringContains(
 		t,
-		"user is required",
+		"who acted is required",
 		s.PostBody(
 			t,
 			constant.AddEntryPath,

@@ -2,6 +2,7 @@ package scan
 
 import (
 	"github.com/funtimecoding/soil/pkg/lint/concern"
+	"github.com/funtimecoding/soil/pkg/source"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
@@ -17,7 +18,7 @@ func ConstantPlacement(v *virtual_file_system.System) []*concern.Concern {
 	for _, path := range v.Files() {
 		segments := strings.Split(path, "/")
 
-		if isTestdataPath(segments) {
+		if source.IsTestdataPath(path) {
 			continue
 		}
 

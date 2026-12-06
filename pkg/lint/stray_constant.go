@@ -3,6 +3,7 @@ package lint
 import (
 	"github.com/funtimecoding/soil/pkg/lint/constant"
 	"github.com/funtimecoding/soil/pkg/lint/file_report"
+	"github.com/funtimecoding/soil/pkg/source"
 	"io"
 	"strings"
 )
@@ -49,7 +50,7 @@ func StrayConstant(
 		rule, okay := parseFixtureRule(line)
 		exempted = okay &&
 			rule == constant.StrayConstantRule &&
-			testdataPath(path)
+			source.IsTestdataPath(path)
 
 		for _, c := range line {
 			switch c {

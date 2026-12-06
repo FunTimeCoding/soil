@@ -3,6 +3,7 @@ package build_tag
 import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/source"
 	"io/fs"
 	"path/filepath"
 	"strings"
@@ -23,7 +24,7 @@ func scan(directory string) map[string][]string {
 				}
 
 				if n.IsDir() {
-					if skipped(n.Name()) {
+					if source.IsExcludedDirectory(n.Name()) {
 						return filepath.SkipDir
 					}
 

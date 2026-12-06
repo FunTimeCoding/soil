@@ -6,9 +6,8 @@ import (
 )
 
 const (
-	GeneratedMarker = "// Code generated"
-	GeneratedSuffix = "DO NOT EDIT."
-	GeneratedProbe  = 10
+	GeneratedMarker = "// Code generated "
+	GeneratedSuffix = " DO NOT EDIT."
 	GeneratedBytes  = 512
 )
 

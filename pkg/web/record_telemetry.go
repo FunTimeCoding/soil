@@ -21,7 +21,7 @@ func RecordTelemetry(
 		record.NewBaseline(
 			operation,
 			telemetryConstant.WebService,
-			"user",
+			telemetryConstant.User,
 			outcome,
 		),
 	)

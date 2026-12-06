@@ -23,7 +23,7 @@ func commandPalette(endpoint string) gomponents.Node {
 				extended.Trigger(constant.TriggerType),
 				extended.Target("#palette-results"),
 				extended.Swap(constant.SwapOuter),
-				gomponents.Attr("name", "q"),
+				html.Name("q"),
 			),
 			html.Div(
 				html.ID("palette-results"),

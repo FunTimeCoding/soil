@@ -25,13 +25,11 @@ func (s *Server) editSubmit(
 
 	errors.PanicOnError(r.ParseForm())
 	action := r.FormValue(constant.Action)
-	user := r.FormValue(constant.User)
 	system := r.FormValue(constant.System)
 	service := r.FormValue(constant.Service)
 	description := r.FormValue(constant.Description)
 	c := change.New()
 	c.Action = &action
-	c.User = &user
 	c.System = &system
 	c.Service = &service
 	c.Description = &description

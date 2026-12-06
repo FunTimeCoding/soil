@@ -29,5 +29,10 @@ func (d *Daemon) Mount(
 		),
 	)
 	model_context.New(d.service, r, t).Mount(g)
+
+	if g.HasSession() {
+		g.SignedIn(d.service.RecordKnownUser)
+	}
+
 	d.web.Mount(g)
 }

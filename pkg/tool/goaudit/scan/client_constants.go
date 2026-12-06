@@ -2,6 +2,7 @@ package scan
 
 import (
 	"github.com/funtimecoding/soil/pkg/lint/concern"
+	"github.com/funtimecoding/soil/pkg/source"
 	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"maps"
@@ -16,7 +17,7 @@ func ClientConstants(v *virtual_file_system.System) []*concern.Concern {
 	for _, path := range v.Files() {
 		segments := strings.Split(path, "/")
 
-		if isTestdataPath(segments) || len(segments) < 2 {
+		if source.IsTestdataPath(path) || len(segments) < 2 {
 			continue
 		}
 

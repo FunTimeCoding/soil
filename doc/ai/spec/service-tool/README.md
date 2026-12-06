@@ -86,8 +86,7 @@ read as its own fields. `Read` fills the listen address from `a.Address()` and
 the tokens from `SERVICE_TOKEN`. A daemon with sign-on defaults
 `Authorization` to `client.NewEnvironment` in `option.New()`; the client reads
 `AUTHORIZATION_ISSUER`, its identifier, secret and encryption secret, the
-optional `AUTHORIZATION_SCOPE`, and `PUBLIC_LOCATOR` itself
-(`doc/ai/design/sign-on.md`).
+optional `AUTHORIZATION_SCOPE`, and `PUBLIC_LOCATOR` itself.
 
 Every lifecycle server takes the one shape
 `server.New(identity, &o.Web, r, setup)`, and the option's values decide the

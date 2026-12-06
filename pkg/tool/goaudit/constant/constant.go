@@ -31,7 +31,6 @@ const (
 	IntegrationDirectory  = "integration"
 	ModelContextDirectory = "model_context"
 	PackageDirectory      = "pkg"
-	TestdataDirectory     = "testdata"
 	ToolDirectory         = "tool"
 	UnitDirectory         = "unit"
 )

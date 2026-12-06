@@ -3,6 +3,7 @@ package gomaintlog
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
+	"github.com/funtimecoding/soil/pkg/tool/gomaintlog/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/face"
 	"github.com/spf13/cobra"
 )
@@ -23,6 +24,12 @@ func add(
 		},
 	}
 	entryFlags(result)
+	result.Flags().String(
+		constant.ActorFlag,
+		"",
+		"who did it, your session name",
+	)
+	cobra.CheckErr(result.MarkFlagRequired(constant.ActorFlag))
 
 	return result
 }

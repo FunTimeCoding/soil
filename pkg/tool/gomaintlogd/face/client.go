@@ -17,7 +17,7 @@ type Client interface {
 	UpdateEntry(
 		x context.Context,
 		identifier int,
-		b client.PostEntryRequest,
+		b client.UpdateEntryRequest,
 	) (*client.EntryResponse, error)
 	DeleteEntry(
 		x context.Context,

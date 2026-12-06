@@ -25,6 +25,10 @@ func (s *Service) Update(
 		return nil, f
 	}
 
+	if f := s.name(result); f != nil {
+		return nil, f
+	}
+
 	s.notifier.Notify()
 
 	return result, nil

@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/imports"
+	"go/ast"
 	"go/token"
 	"golang.org/x/tools/go/packages"
 	"strings"
@@ -21,7 +22,7 @@ func findImportAliasEdits(
 
 	for _, p := range all {
 		for _, file := range p.Syntax {
-			if isGenerated(file) {
+			if ast.IsGenerated(file) {
 				continue
 			}
 

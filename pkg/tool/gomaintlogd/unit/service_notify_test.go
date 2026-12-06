@@ -22,12 +22,12 @@ func TestServiceNotifiesOnUpdateAndDelete(t *testing.T) {
 	assert.FatalOnError(t, s.Add(v))
 	c := o.Notifier.Subscribe()
 	defer o.Notifier.Unsubscribe(c)
-	user := "bob"
+	system := "bravo"
 	h := change.New()
-	h.User = &user
+	h.System = &system
 	result, e := s.Update(v.Identifier, h)
 	assert.FatalOnError(t, e)
-	assert.String(t, user, result.User)
+	assert.String(t, system, result.System)
 	assert.Signalled(t, c)
 	assert.FatalOnError(t, s.Delete(v.Identifier))
 	assert.Signalled(t, c)

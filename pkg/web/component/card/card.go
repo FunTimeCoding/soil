@@ -6,7 +6,7 @@ type Card struct {
 	name       string
 	link       string
 	portrait   string
-	emblem     string
+	emblem     gomponents.Node
 	treatment  string
 	size       string
 	task       bool

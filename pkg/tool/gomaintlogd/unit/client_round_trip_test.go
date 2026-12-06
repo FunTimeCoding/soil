@@ -17,19 +17,21 @@ func TestClientRoundTripsEntry(t *testing.T) {
 		x,
 		client.PostEntryRequest{
 			Action: "restart",
-			User:   "alice",
+			Actor:  "alice",
 			System: &system,
 		},
 	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "restart", created.Action)
+	assert.String(t, "session", created.ActorKind)
+	assert.String(t, "alice", created.ActorName)
 	listed, f := c.GetEntries(x, &client.GetEntriesParams{System: &system})
 	assert.FatalOnError(t, f)
 	assert.Count(t, 1, listed)
 	updated, g := c.UpdateEntry(
 		x,
 		created.Id,
-		client.PostEntryRequest{Action: "reboot", User: "alice"},
+		client.UpdateEntryRequest{Action: "reboot"},
 	)
 	assert.FatalOnError(t, g)
 	assert.String(t, "reboot", updated.Action)
@@ -43,12 +45,8 @@ func TestClientClassifiesRefusals(t *testing.T) {
 	c := base.New(t).MaintenanceClient()
 	x := t.Context()
 	assert.True(t, not_found.Is(c.DeleteEntry(x, 9999)))
-	_, e := c.UpdateEntry(
-		x,
-		9999,
-		client.PostEntryRequest{Action: "x", User: "y"},
-	)
+	_, e := c.UpdateEntry(x, 9999, client.UpdateEntryRequest{Action: "x"})
 	assert.True(t, not_found.Is(e))
-	_, f := c.PostEntry(x, client.PostEntryRequest{User: "alice"})
+	_, f := c.PostEntry(x, client.PostEntryRequest{Actor: "alice"})
 	assert.True(t, validation.Is(f))
 }

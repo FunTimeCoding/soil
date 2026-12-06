@@ -3,6 +3,7 @@ package lint
 import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/lint/option"
+	"github.com/funtimecoding/soil/pkg/source"
 	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/system/writer"
 	"strings"
@@ -31,7 +32,7 @@ func goFiles(
 			continue
 		}
 
-		if IsGeneratedHeader(v.ReadString(p)) {
+		if source.IsGeneratedHeader(v.ReadString(p)) {
 			if o.Verbose {
 				writer.Print(o.Trace, "Skip generated file: %s\n", p)
 			}

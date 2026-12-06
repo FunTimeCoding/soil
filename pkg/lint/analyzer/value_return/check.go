@@ -2,6 +2,7 @@ package value_return
 
 import (
 	"fmt"
+	"github.com/funtimecoding/soil/pkg/lint"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"go/ast"
@@ -68,7 +69,8 @@ func Check(
 						continue
 					}
 
-					if isGeneratedType(p, named) || isValueType(p, named) {
+					if lint.IsGeneratedPosition(p, named.Obj().Pos()) ||
+						isValueType(p, named) {
 						continue
 					}
 

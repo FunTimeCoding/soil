@@ -23,21 +23,21 @@ func TestFilterWebService(t *testing.T) {
 	for _, b := range []client.PostEntryJSONRequestBody{
 		{
 			Action:      "restart",
-			User:        user1,
+			Actor:       user1,
 			System:      &system1,
 			Service:     &service1,
 			Description: &desc,
 		},
 		{
 			Action:      "backup",
-			User:        user2,
+			Actor:       user2,
 			System:      &system2,
 			Service:     &service2,
 			Description: &desc,
 		},
 		{
 			Action:      "deploy",
-			User:        user1,
+			Actor:       user1,
 			System:      &system2,
 			Service:     &service1,
 			Description: &desc,
@@ -65,13 +65,13 @@ func TestFilterWebService(t *testing.T) {
 	assert.Count(t, 2, *bySys2.JSON200)
 	byAlice, e := c.GetEntriesWithResponse(
 		x,
-		&client.GetEntriesParams{User: &user1},
+		&client.GetEntriesParams{Actor: &user1},
 	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 2, *byAlice.JSON200)
 	byBob, e := c.GetEntriesWithResponse(
 		x,
-		&client.GetEntriesParams{User: &user2},
+		&client.GetEntriesParams{Actor: &user2},
 	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, *byBob.JSON200)
@@ -90,14 +90,14 @@ func TestFilterWebService(t *testing.T) {
 	assert.Count(t, 1, *bySvc2.JSON200)
 	byAliceSys2, e := c.GetEntriesWithResponse(
 		x,
-		&client.GetEntriesParams{User: &user1, System: &system2},
+		&client.GetEntriesParams{Actor: &user1, System: &system2},
 	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, *byAliceSys2.JSON200)
 	assert.String(t, "deploy", (*byAliceSys2.JSON200)[0].Action)
 	byNobody, e := c.GetEntriesWithResponse(
 		x,
-		&client.GetEntriesParams{User: new("nobody")},
+		&client.GetEntriesParams{Actor: new("nobody")},
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, http.StatusOK, byNobody.StatusCode())

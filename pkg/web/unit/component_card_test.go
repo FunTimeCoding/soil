@@ -50,6 +50,26 @@ func TestCardWithoutPortraitFallsBackToItsEmblem(t *testing.T) {
 	)
 }
 
+func TestCardEmblemNodeFillsFallback(t *testing.T) {
+	assert.StringContains(
+		t,
+		`<div class="card-visual card-fallback"><svg viewBox="0 0 24 24"></svg></div>`,
+		web_tester.New(t).Render(
+			card.New("Echo").
+				EmblemNode(gomponents.Raw(`<svg viewBox="0 0 24 24"></svg>`)).
+				Node(),
+		),
+	)
+}
+
+func TestEmptyEmblemLeavesCardWithoutVisual(t *testing.T) {
+	assert.String(
+		t,
+		`<article class="card"><div class="card-body"><header class="card-head"><h4>Foxtrot</h4></header></div></article>`,
+		web_tester.New(t).Render(card.New("Foxtrot").Emblem("").Node()),
+	)
+}
+
 func TestTaskCardMarksItselfBesideItsSize(t *testing.T) {
 	assert.StringContains(
 		t,

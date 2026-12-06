@@ -9,12 +9,12 @@ import (
 func request(o *cobra.Command) client.PostEntryRequest {
 	action, e := o.Flags().GetString(constant.ActionFlag)
 	cobra.CheckErr(e)
-	user, f := o.Flags().GetString(constant.UserFlag)
+	declared, f := o.Flags().GetString(constant.ActorFlag)
 	cobra.CheckErr(f)
 
 	return client.PostEntryRequest{
 		Action:      action,
-		User:        user,
+		Actor:       declared,
 		System:      optional(o, constant.SystemFlag),
 		Service:     optional(o, constant.ServiceFlag),
 		Description: optional(o, constant.DescriptionFlag),

@@ -2,7 +2,7 @@ package constant
 
 const (
 	ActionFlag      = "action"
-	UserFlag        = "user"
+	ActorFlag       = "actor"
 	SystemFlag      = "system"
 	ServiceFlag     = "service"
 	DescriptionFlag = "description"

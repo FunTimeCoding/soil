@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/notation"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/store/entry"
+	"github.com/funtimecoding/soil/pkg/web/authorization/actor"
 	"github.com/mark3labs/mcp-go/mcp"
 	"time"
 )
@@ -20,15 +21,15 @@ func (s *Server) add(
 		return response.Fail("action is required: %v", f)
 	}
 
-	user, g := r.RequireString(constant.User)
+	declared, g := r.RequireString(constant.Actor)
 
 	if g != nil {
-		return response.Fail("user is required: %v", g)
+		return response.Fail("actor is required: %v", g)
 	}
 
 	e := entry.Stub()
 	e.Action = action
-	e.User = user
+	e.Actor = *actor.NewSession(declared)
 
 	if y := r.GetString(constant.System, ""); y != "" {
 		e.System = y

@@ -7,10 +7,6 @@ func (c *Change) Apply(e *entry.Entry) {
 		e.Action = *c.Action
 	}
 
-	if c.User != nil {
-		e.User = *c.User
-	}
-
 	if c.System != nil {
 		e.System = *c.System
 	}

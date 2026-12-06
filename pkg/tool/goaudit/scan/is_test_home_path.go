@@ -1,11 +1,16 @@
 package scan
 
 import (
+	"github.com/funtimecoding/soil/pkg/source"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"strings"
 )
 
 func isTestHomePath(path string) bool {
+	if source.IsTestdataPath(path) {
+		return true
+	}
+
 	segments := strings.Split(path, "/")
 	limit := 3
 
@@ -16,15 +21,7 @@ func isTestHomePath(path string) bool {
 	}
 
 	for i, s := range segments {
-		if s == constant.TestdataDirectory {
-			return true
-		}
-
-		if !isTestHome(s) {
-			continue
-		}
-
-		if i+1 <= limit {
+		if isTestHome(s) && i+1 <= limit {
 			return true
 		}
 	}

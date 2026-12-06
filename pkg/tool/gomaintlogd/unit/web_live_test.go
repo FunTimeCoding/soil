@@ -29,7 +29,7 @@ func TestLiveDashboardHearsWrite(t *testing.T) {
 	s.AwaitLine(stream, join.Empty("event: ", constant.EventRecent))
 	_, g := s.MaintenanceClient().PostEntry(
 		x,
-		client.PostEntryRequest{Action: "restart", User: "zulu"},
+		client.PostEntryRequest{Action: "restart", Actor: "zulu"},
 	)
 	assert.FatalOnError(t, g)
 	s.AwaitLine(stream, "zulu")

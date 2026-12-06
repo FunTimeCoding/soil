@@ -18,7 +18,7 @@ paths:
         required: false
         schema:
           type: string
-      - name: user
+      - name: actor
         in: query
         required: false
         schema:
@@ -96,7 +96,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PostEntryRequest"
+              $ref: "#/components/schemas/UpdateEntryRequest"
       responses:
         "200":
           description: Entry updated successfully.
@@ -169,7 +169,9 @@ components:
       - id
       - timestamp
       - action
-      - user
+      - actor
+      - actor_kind
+      - actor_name
       properties:
         id:
           type: integer
@@ -178,7 +180,11 @@ components:
           format: date-time
         action:
           type: string
-        user:
+        actor:
+          type: string
+        actor_kind:
+          type: string
+        actor_name:
           type: string
         system:
           type: string
@@ -193,11 +199,27 @@ components:
       type: object
       required:
       - action
-      - user
+      - actor
       properties:
         action:
           type: string
-        user:
+        actor:
+          type: string
+        system:
+          type: string
+        service:
+          type: string
+        description:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+    UpdateEntryRequest:
+      type: object
+      required:
+      - action
+      properties:
+        action:
           type: string
         system:
           type: string

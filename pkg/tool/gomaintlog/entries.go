@@ -24,7 +24,7 @@ func entries(
 			p := &client.GetEntriesParams{
 				System:  optional(o, constant.SystemFlag),
 				Service: optional(o, constant.ServiceFlag),
-				User:    optional(o, constant.UserFlag),
+				Actor:   optional(o, constant.ActorFlag),
 			}
 			limit, e := o.Flags().GetInt(constant.LimitFlag)
 			cobra.CheckErr(e)
@@ -46,7 +46,7 @@ func entries(
 		"",
 		"only entries for this service",
 	)
-	result.Flags().String(constant.UserFlag, "", "only entries by this user")
+	result.Flags().String(constant.ActorFlag, "", "only entries by this actor")
 	result.Flags().Int(constant.LimitFlag, 0, "at most this many entries")
 
 	return result

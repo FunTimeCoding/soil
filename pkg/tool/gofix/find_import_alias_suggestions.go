@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	sourceConstant "github.com/funtimecoding/soil/pkg/source/constant"
 	"github.com/funtimecoding/soil/pkg/source/imports"
+	"go/ast"
 	"go/token"
 	"golang.org/x/tools/go/packages"
 )
@@ -20,7 +21,7 @@ func findImportAliasSuggestions(
 
 	for _, p := range all {
 		for _, file := range p.Syntax {
-			if isGenerated(file) {
+			if ast.IsGenerated(file) {
 				continue
 			}
 

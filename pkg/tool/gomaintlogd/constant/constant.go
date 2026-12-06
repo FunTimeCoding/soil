@@ -23,7 +23,12 @@ const (
 	System      = "system"
 	Timestamp   = "timestamp"
 	Until       = "until"
-	User        = "user"
+	Actor       = "actor"
+
+	UserColumn      = "user"
+	ActorColumn     = "actor"
+	ActorKindColumn = "actor_kind"
+	ActorRequired   = "who acted is required"
 
 	DashboardTitle = "Dashboard"
 	DashboardPath  = "/"

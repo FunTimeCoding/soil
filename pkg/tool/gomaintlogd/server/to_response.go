@@ -13,7 +13,9 @@ func toResponse(entries []entry.Entry) []server.EntryResponse {
 			Id:        int(e.Identifier),
 			Timestamp: e.Timestamp,
 			Action:    e.Action,
-			User:      e.User,
+			Actor:     e.Actor.Identifier,
+			ActorKind: e.Actor.Kind,
+			ActorName: e.ActorName,
 			CreatedAt: &e.CreatedAt,
 		}
 

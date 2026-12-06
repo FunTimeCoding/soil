@@ -10,18 +10,21 @@ import (
 	"testing"
 )
 
-func New(t *testing.T) *Server {
+func New(
+	t *testing.T,
+	o ...model_context_server.Option,
+) *Server {
 	t.Helper()
-	o := option.New()
-	o.LitePath = filepath.Join(t.TempDir(), "maintenance.db")
+	l := option.New()
+	l.LitePath = filepath.Join(t.TempDir(), "maintenance.db")
 	r := memory.New()
-	d := daemon.New(o, logger.New(t.Context()), r)
+	d := daemon.New(l, logger.New(t.Context()), r)
 	t.Cleanup(d.Close)
 	result := &Server{
 		Reporter: r,
-		LitePath: o.LitePath,
+		LitePath: l.LitePath,
 		t:        t,
-		Server:   model_context_server.Mount(t, d, r),
+		Server:   model_context_server.Mount(t, d, r, o...),
 	}
 	t.Cleanup(result.Close)
 

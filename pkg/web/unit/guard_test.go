@@ -83,6 +83,25 @@ func TestSessionWithWrongBearerStillNeedsSignIn(t *testing.T) {
 	assert.Integer(t, http.StatusFound, web_tester.New(t).Request(m, "bravo"))
 }
 
+func TestSessionOrOpenNeedsSignInWhereThereIsSignOn(t *testing.T) {
+	m := http.NewServeMux()
+	guard.New(m, []string{"alfa"}).WithSession(web_tester.Refuse).SessionOrOpen(
+		"GET /target",
+		web_tester.Serve,
+	)
+	assert.Integer(t, http.StatusFound, web_tester.New(t).Request(m, ""))
+	assert.Integer(t, http.StatusOK, web_tester.New(t).Request(m, "alfa"))
+}
+
+func TestSessionOrOpenIsOpenWithoutSignOn(t *testing.T) {
+	m := http.NewServeMux()
+	guard.New(m, []string{"alfa"}).SessionOrOpen(
+		"GET /target",
+		web_tester.Serve,
+	)
+	assert.Integer(t, http.StatusOK, web_tester.New(t).Request(m, ""))
+}
+
 func TestSessionWithoutMiddlewarePanics(t *testing.T) {
 	assert.Panic(
 		t,

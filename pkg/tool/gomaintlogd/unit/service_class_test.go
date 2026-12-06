@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/types/change"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/unit/service_tester"
+	"github.com/funtimecoding/soil/pkg/web/authorization/actor"
 	"testing"
 )
 
@@ -23,7 +24,7 @@ func TestServiceRefusesEntryWithoutAction(t *testing.T) {
 	assert.NotSignalled(t, c)
 }
 
-func TestServiceRefusesUpdateClearingUser(t *testing.T) {
+func TestServiceRefusesUpdateClearingAction(t *testing.T) {
 	o := service_tester.New(t)
 	s := o.Service
 	v := service_tester.Sample()
@@ -32,11 +33,32 @@ func TestServiceRefusesUpdateClearingUser(t *testing.T) {
 	defer o.Notifier.Unsubscribe(c)
 	empty := ""
 	h := change.New()
-	h.User = &empty
+	h.Action = &empty
 	_, e := s.Update(v.Identifier, h)
 	assert.True(t, validation.Is(e))
 	assert.NotSignalled(t, c)
 	stored, f := s.Entry(v.Identifier)
 	assert.FatalOnError(t, f)
-	assert.String(t, "alice", stored.User)
+	assert.String(t, "restart", stored.Action)
+}
+
+func TestServiceUpdateKeepsWhoActed(t *testing.T) {
+	o := service_tester.New(t)
+	s := o.Service
+	v := service_tester.Sample()
+	assert.FatalOnError(t, s.Add(v))
+	action := "reboot"
+	h := change.New()
+	h.Action = &action
+	result, e := s.Update(v.Identifier, h)
+	assert.FatalOnError(t, e)
+	assert.Any(t, *actor.NewSession("alice"), result.Actor)
+	assert.String(t, "alice", result.ActorName)
+}
+
+func TestServiceRefusesEntryWithoutWhoActed(t *testing.T) {
+	s := service_tester.New(t).Service
+	v := service_tester.Sample()
+	v.Actor = *actor.NewNone()
+	assert.True(t, validation.Is(s.Add(v)))
 }

@@ -12,7 +12,7 @@ func fields(e *entry.Entry) gomponents.Node {
 	return fact.New().
 		Row("Timestamp", time.FormatCompact(e.Timestamp)).
 		Row("Action", e.Action).
-		Row("User", e.User).
+		Row("Who", e.ActorName).
 		Row("System", e.System).
 		Row("Service", e.Service).
 		RowNode("Description", html.Pre(gomponents.Text(e.Description))).

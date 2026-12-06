@@ -8,12 +8,5 @@ import (
 
 func (v *View) Mount(g *guard.Mux) {
 	g.Open(route.Get(constant.FaviconPath), v.Favicon)
-
-	if g.HasSession() {
-		g.Session(route.Get(constant.PalettePath), v.Palette)
-
-		return
-	}
-
-	g.Open(route.Get(constant.PalettePath), v.Palette)
+	g.SessionOrOpen(route.Get(constant.PalettePath), v.Palette)
 }

@@ -15,7 +15,7 @@ func TestEntryRowOpensClosesSavesAndDeletesInPlace(t *testing.T) {
 		constant.AddEntryPath,
 		url.Values{
 			constant.Action:      {"restarted web server"},
-			constant.User:        {"jdoe"},
+			constant.Actor:       {"jdoe"},
 			constant.System:      {"worker1"},
 			constant.Service:     {"nginx"},
 			constant.Description: {"nginx was unresponsive"},
@@ -64,7 +64,7 @@ func TestEntryRowOpensClosesSavesAndDeletesInPlace(t *testing.T) {
 		"/edit?id=1",
 		url.Values{
 			constant.Action:      {"cleared and documented"},
-			constant.User:        {"jdoe"},
+			constant.Actor:       {"jdoe"},
 			constant.System:      {"worker1"},
 			constant.Service:     {"nginx"},
 			constant.Description: {"documented"},
@@ -92,7 +92,7 @@ func TestEntryRowDetailLeavesOutEmptyFields(t *testing.T) {
 		constant.AddEntryPath,
 		url.Values{
 			constant.Action: {"rotated the token"},
-			constant.User:   {"jdoe"},
+			constant.Actor:  {"jdoe"},
 		},
 	)
 	opened := s.Body(t, "/detail?id=1")

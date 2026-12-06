@@ -26,13 +26,15 @@ import (
 // EntryResponse defines model for EntryResponse.
 type EntryResponse struct {
 	Action      string     `json:"action"`
+	Actor       string     `json:"actor"`
+	ActorKind   string     `json:"actor_kind"`
+	ActorName   string     `json:"actor_name"`
 	CreatedAt   *time.Time `json:"created_at,omitempty"`
 	Description *string    `json:"description,omitempty"`
 	Id          int        `json:"id"`
 	Service     *string    `json:"service,omitempty"`
 	System      *string    `json:"system,omitempty"`
 	Timestamp   time.Time  `json:"timestamp"`
-	User        string     `json:"user"`
 }
 
 // Error defines model for Error.
@@ -49,11 +51,11 @@ type ErrorResponse struct {
 // PostEntryRequest defines model for PostEntryRequest.
 type PostEntryRequest struct {
 	Action      string     `json:"action"`
+	Actor       string     `json:"actor"`
 	Description *string    `json:"description,omitempty"`
 	Service     *string    `json:"service,omitempty"`
 	System      *string    `json:"system,omitempty"`
 	Timestamp   *time.Time `json:"timestamp,omitempty"`
-	User        string     `json:"user"`
 }
 
 // StatusResponse defines model for StatusResponse.
@@ -61,11 +63,20 @@ type StatusResponse struct {
 	TotalEntries int `json:"totalEntries"`
 }
 
+// UpdateEntryRequest defines model for UpdateEntryRequest.
+type UpdateEntryRequest struct {
+	Action      string     `json:"action"`
+	Description *string    `json:"description,omitempty"`
+	Service     *string    `json:"service,omitempty"`
+	System      *string    `json:"system,omitempty"`
+	Timestamp   *time.Time `json:"timestamp,omitempty"`
+}
+
 // GetEntriesParams defines parameters for GetEntries.
 type GetEntriesParams struct {
 	System  *string    `form:"system,omitempty" json:"system,omitempty"`
 	Service *string    `form:"service,omitempty" json:"service,omitempty"`
-	User    *string    `form:"user,omitempty" json:"user,omitempty"`
+	Actor   *string    `form:"actor,omitempty" json:"actor,omitempty"`
 	Since   *time.Time `form:"since,omitempty" json:"since,omitempty"`
 	Until   *time.Time `form:"until,omitempty" json:"until,omitempty"`
 	Limit   *int       `form:"limit,omitempty" json:"limit,omitempty"`
@@ -75,7 +86,7 @@ type GetEntriesParams struct {
 type PostEntryJSONRequestBody = PostEntryRequest
 
 // UpdateEntryJSONRequestBody defines body for UpdateEntry for application/json ContentType.
-type UpdateEntryJSONRequestBody = PostEntryRequest
+type UpdateEntryJSONRequestBody = UpdateEntryRequest
 
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
@@ -140,15 +151,15 @@ func (siw *ServerInterfaceWrapper) GetEntries(w http.ResponseWriter, r *http.Req
 		return
 	}
 
-	// ------------- Optional query parameter "user" -------------
+	// ------------- Optional query parameter "actor" -------------
 
-	err = runtime.BindQueryParameterWithOptions("form", true, false, "user", r.URL.Query(), &params.User, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "actor", r.URL.Query(), &params.Actor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
-			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "user"})
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "actor"})
 		} else {
-			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "user", Err: err})
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "actor", Err: err})
 		}
 		return
 	}
@@ -845,19 +856,19 @@ func (sh *strictHandler) GetStatus(w http.ResponseWriter, r *http.Request) {
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"5FZNbxMxEP0r1sBxSQKUS46IgjggISpOVVWZ9exmql3btWcjraL8d2Q7H03ibZvSUlB76cbrmXme9/x2",
-	"FlCa1hqNmj1MF+DLGbYyPp5qdv0P9NZoj2HBOmPRMWF8LUsmo8MT9xZhCp4d6RqWBZQOJaO6lBxeV8a1",
-	"4QmUZHzD1CIUhzEKfenIDuYkdWOZNGONLqx7dHMqMRvje8/YZl8FGJ5la++PsPPoMrmWBTi87sihgul5",
-	"wHkze7Hu0yr+YpPY/LrCkkPiU+eMO2wwrpdvL5i2DeYdJnAofwE4R82XpFAzVYT3BpGJzOH6bjyvxHXd",
-	"oeejtHWXTv41PdxN/xlL7vwwT2xYNqFf6997d2Cv4M72w3phO+nKxEzETXhXm1aS5sbUQbxzdD52F96O",
-	"JqNJgGgsamkJpvA+LhVgJc8imrG0NMYtuhojn+EAMpz8q4IpfEFeIwqhTrbI6DxMzxdAodJ1h66HArRs",
-	"Yy8TUcXKjrJdHohc0f+A0EjQQ0qS3it4H/0MotBMzaNla6glzh1qq56LIJ+kvUjgu8kk/CuNZtSRS2lt",
-	"Q2Vkc3zl073bJiTGNga+dljBFF6Nt1+U8epzMt79liw3+KVzsk+i3LnY8C0IErXUJYrG1GKlMNFKLmek",
-	"a8EzFDXNUYuKmiCmUUj74Ujwt2Lesc8Mxs+SGlSCjYhdX2Mcpb3W+MxN2HgfpFuLnj8a1T8a6ANvXe76",
-	"A7sOl3/I+BFEHzYtbhBSKVTCd2WJ3ldd0/SRvpPHpm8YgcOq86gKIcW6O6IibJQgL7C13D+noKRSUU59",
-	"FNOy2LHZ8YLUMhRT2CDjocg+xfW1zHJ+G+x76xJxZtnVyJGWcZLgHLY5QcxSffK3qNaGRWU6rZ6T0dSI",
-	"G6QWYLuMQfy0weafmLsX6ztd7O5/4Twv7YIkajKu5+N8fNtsmSZoeEJ57c3omYOcpcFTJLTPP4xscMS/",
-	"3wEAAP//",
+	"5FdRb9MwEP4rluExtAXGSx8RA/GAhJh4mqbJxJf0RmJ79qVSVPW/I9tN27ROWUdHh9jLUp99/vJ9352d",
+	"Bc91bbQCRY5PF9zlM6hFeLxUZNtv4IxWDvyAsdqAJYQQFjmhVv6JWgN8yh1ZVCVfZj6k7XDk9icqeSCs",
+	"RA3JcG5BEMhbQT5caFv7Jy4FwSvCGni2v0aCyy2aQay4jQQVQQnWjzuwc8zTOFzrCOpkyMNwJGrzUITL",
+	"jFu4b9CC5NNrD2c7SdbR3JHao7BH2M06tf5xBzl5NJfWRiH60kE3fBhLnDaYd9gaQ/kzDnNQdIsSFGGB",
+	"8GAQiZUpXF+1o5Vt7xtwdCLX/s5DZ/LKjjVShFyRoMYNK0WaROUZ637v1MHOjr3pqf2+Gw//0RI8b6L3",
+	"X9hPRFXosCtS5WOlrgUqqnTpC3QO1oW34a9Hk9HEo9EGlDDIp/xtGMq4ETQL1IyFwTFs5Cgh8OfZEx7C",
+	"Z8mn/BNQJ4FfakUNBNbx6fWCo9/pvgHb8ozHPtoRk616e7LkBlau6H7E0q5bHb8nqp0dHyZYOlujCKuT",
+	"ZauwRkq91KZebrxzYrUFBd9MJv5frhWBCmIKYyrMg5zjOxeNvkmIBHVY+NJCwaf8xXhzPo9Xh/O4fzIv",
+	"1/iFtaKNruxVEv/iHQlKqBxYpUu2shirBeUzVCWjGbAS56BYgZV308infXck+IOYe0dGAuNHgRVIRpoF",
+	"1juMozjXaJcohXW/57FgwdF7LduTgd47T5b91kC2geUfKn6E0PukhQlMSAmSuSbPwbmiqao2yHdxavmG",
+	"EVgoGgcyY4J17LACoZIMHYPaUHtOQwkpg53aYKZl1uuz4wXKpd9MQgUE+yb7EMY7m6Uaru/fmy4RrnB9",
+	"jxzZMi4inH2aI8Sk1Bd/S2qliRW6UfKcikYitkTNuGkSDWLrPvJ02p2+7ySuUc+z8zQB6D/Re/63EonS",
+	"JPqeC98Eh66X8auBP6G9dr5LEi9yFe+eLKI9/3VkjSP8/QoAAP//",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

@@ -19,11 +19,11 @@ func (s *Server) Mount(g *guard.Mux) {
 		),
 		s.entryPage,
 	)
-	g.Open(route.Get(constant.AddEntryPath), s.add)
-	g.Open(route.Post(constant.AddEntryPath), s.addSubmit)
+	g.SessionOrOpen(route.Get(constant.AddEntryPath), s.add)
+	g.SessionOrOpen(route.Post(constant.AddEntryPath), s.addSubmit)
 	g.Open(route.Get(constant.DetailPath), s.detail)
 	g.Open(route.Get(constant.ClosePath), s.close)
-	g.Open(route.Get(constant.EditPath), s.edit)
-	g.Open(route.Post(constant.EditPath), s.editSubmit)
-	g.Open(route.Post(constant.DeletePath), s.delete)
+	g.SessionOrOpen(route.Get(constant.EditPath), s.edit)
+	g.SessionOrOpen(route.Post(constant.EditPath), s.editSubmit)
+	g.SessionOrOpen(route.Post(constant.DeletePath), s.delete)
 }

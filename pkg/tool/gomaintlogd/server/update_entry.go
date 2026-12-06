@@ -15,7 +15,6 @@ func (s *Server) UpdateEntry(
 ) (server.UpdateEntryResponseObject, error) {
 	c := change.New()
 	c.Action = &r.Body.Action
-	c.User = &r.Body.User
 	c.System = r.Body.System
 	c.Service = r.Body.Service
 	c.Description = r.Body.Description

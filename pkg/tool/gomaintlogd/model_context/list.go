@@ -25,8 +25,8 @@ func (s *Server) list(
 		filter.Service = v
 	}
 
-	if u := r.GetString(constant.User, ""); u != "" {
-		filter.User = u
+	if u := r.GetString(constant.Actor, ""); u != "" {
+		filter.Actor = u
 	}
 
 	if since := r.GetString(constant.Since, ""); since != "" {

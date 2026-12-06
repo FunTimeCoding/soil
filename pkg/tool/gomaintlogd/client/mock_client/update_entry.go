@@ -8,15 +8,11 @@ import (
 func (c *Client) UpdateEntry(
 	_ context.Context,
 	identifier int,
-	b client.PostEntryRequest,
+	b client.UpdateEntryRequest,
 ) (*client.EntryResponse, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}
 
-	return &client.EntryResponse{
-		Id:     identifier,
-		Action: b.Action,
-		User:   b.User,
-	}, nil
+	return &client.EntryResponse{Id: identifier, Action: b.Action}, nil
 }

@@ -1,31 +1,19 @@
 package source
 
-import (
-	"github.com/funtimecoding/soil/pkg/source/constant"
-	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
-	"strings"
-)
+import "go/token"
 
 func IsGeneratedHeader(content string) bool {
-	for _, line := range strings.SplitN(
-		content,
-		stringsConstant.Unix,
-		constant.GeneratedProbe,
-	) {
-		trimmed := strings.TrimSpace(line)
+	s := headerScanner([]byte(content))
 
-		if !strings.HasPrefix(
-			trimmed,
-			stringsConstant.DoubleSlash,
-		) && trimmed != "" {
+	for {
+		_, t, literal := s.Scan()
+
+		if t != token.COMMENT {
 			return false
 		}
 
-		if strings.HasPrefix(trimmed, constant.GeneratedMarker) &&
-			strings.HasSuffix(trimmed, constant.GeneratedSuffix) {
+		if generatedComment(literal) {
 			return true
 		}
 	}
-
-	return false
 }

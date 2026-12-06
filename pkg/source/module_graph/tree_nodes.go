@@ -3,6 +3,7 @@ package module_graph
 import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
+	"github.com/funtimecoding/soil/pkg/source"
 	"github.com/funtimecoding/soil/pkg/source/warm_tree"
 	"go/build"
 	"path"
@@ -42,7 +43,7 @@ func treeNodes(
 			child := path.Join(relative, name)
 			e, _ := t.Stat(child)
 
-			if e.Directory && !excludedName(name) &&
+			if e.Directory && !source.IsExcludedDirectory(name) &&
 				!t.IsFile(path.Join(child, goModConstant.ModFile)) {
 				visit(child)
 			}

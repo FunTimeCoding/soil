@@ -23,7 +23,7 @@ func SearchFragment(
 			extended.Trigger(constant.TriggerType),
 			extended.Target("#palette-search-results"),
 			extended.Swap(constant.SwapOuter),
-			gomponents.Attr("name", "q"),
+			html.Name("q"),
 			gomponents.Attr("autofocus", ""),
 		),
 		html.Div(html.ID("palette-search-results")),

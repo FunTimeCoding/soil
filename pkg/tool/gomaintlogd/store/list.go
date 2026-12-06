@@ -2,6 +2,7 @@ package store
 
 import (
 	"fmt"
+	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/store/entry"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/types/filter"
 )
@@ -18,8 +19,8 @@ func (s *Store) List(f *filter.Filter) ([]entry.Entry, error) {
 			q = q.Where(map[string]any{"service": f.Service})
 		}
 
-		if f.User != "" {
-			q = q.Where(map[string]any{"user": f.User})
+		if f.Actor != "" {
+			q = q.Where(map[string]any{constant.ActorColumn: f.Actor})
 		}
 
 		if start, started := f.Window.Start(); started {

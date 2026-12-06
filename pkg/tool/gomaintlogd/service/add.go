@@ -11,6 +11,10 @@ func (s *Service) Add(e *entry.Entry) error {
 		return f
 	}
 
+	if f := s.name(e); f != nil {
+		return f
+	}
+
 	s.notifier.Notify()
 
 	return nil

@@ -17,7 +17,7 @@ func TestFilterWebInterface(t *testing.T) {
 		constant.AddEntryPath,
 		url.Values{
 			"action":      {"restart"},
-			"user":        {"alice"},
+			"actor":       {"alice"},
 			"system":      {"worker1"},
 			"service":     {"nginx"},
 			"description": {"test"},
@@ -28,7 +28,7 @@ func TestFilterWebInterface(t *testing.T) {
 		constant.AddEntryPath,
 		url.Values{
 			"action":      {"backup"},
-			"user":        {"bob"},
+			"actor":       {"bob"},
 			"system":      {"worker2"},
 			"service":     {"nginx"},
 			"description": {"test"},
@@ -40,12 +40,12 @@ func TestFilterWebInterface(t *testing.T) {
 	assert.StringContains(
 		t,
 		"backup",
-		s.Body(t, fmt.Sprintf("/entries?user=%s", "bob")),
+		s.Body(t, fmt.Sprintf("/entries?actor=%s", "bob")),
 	)
 	assert.StringContains(
 		t,
 		"restart",
-		s.Body(t, fmt.Sprintf("/entries?user=%s", "alice")),
+		s.Body(t, fmt.Sprintf("/entries?actor=%s", "alice")),
 	)
 	assert.StringContains(
 		t,
@@ -84,7 +84,7 @@ func TestWebInterface(t *testing.T) {
 		constant.AddEntryPath,
 		url.Values{
 			"action":      {"restarted web server"},
-			"user":        {"jdoe"},
+			"actor":       {"jdoe"},
 			"system":      {"worker1"},
 			"service":     {"nginx"},
 			"description": {"nginx was unresponsive, restarted"},
@@ -124,7 +124,6 @@ func TestWebInterface(t *testing.T) {
 		"/edit?id=1",
 		url.Values{
 			"action":      {"cleared and documented"},
-			"user":        {"jdoe"},
 			"system":      {"worker1"},
 			"service":     {"nginx"},
 			"description": {"nginx was unresponsive, restarted and documented"},

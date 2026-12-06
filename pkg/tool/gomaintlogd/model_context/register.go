@@ -19,10 +19,10 @@ func (s *Server) register() {
 				),
 			),
 			mcp.WithString(
-				constant.User,
+				constant.Actor,
 				mcp.Required(),
 				mcp.Description(
-					"Who performed the action (username, email, or identifier)",
+					"Who performed the action - sessions pass their session name, kept as a session",
 				),
 			),
 			mcp.WithString(
@@ -66,7 +66,12 @@ func (s *Server) register() {
 				constant.Service,
 				mcp.Description("Filter by service identifier"),
 			),
-			mcp.WithString(constant.User, mcp.Description("Filter by user")),
+			mcp.WithString(
+				constant.Actor,
+				mcp.Description(
+					"Filter by who acted - a session name or a sign-on subject",
+				),
+			),
 			mcp.WithString(
 				constant.Since,
 				mcp.Description("Show entries since this time (RFC3339 format)"),
@@ -97,7 +102,6 @@ func (s *Server) register() {
 				constant.Action,
 				mcp.Description("Updated action description"),
 			),
-			mcp.WithString(constant.User, mcp.Description("Updated user")),
 			mcp.WithString(
 				constant.System,
 				mcp.Description("Updated system identifier"),

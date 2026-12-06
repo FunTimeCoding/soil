@@ -23,7 +23,11 @@ func update(
 			identifier, e := strconv.Atoi(a[0])
 			cobra.CheckErr(e)
 			t.EmitValue(
-				c.UpdateEntry(context.Background(), identifier, request(o)),
+				c.UpdateEntry(
+					context.Background(),
+					identifier,
+					updateRequest(o),
+				),
 			)
 		},
 	}

@@ -9,7 +9,7 @@ import (
 func (c *Client) UpdateEntry(
 	x context.Context,
 	identifier int,
-	b client.PostEntryRequest,
+	b client.UpdateEntryRequest,
 ) (*client.EntryResponse, error) {
 	r, e := c.client.UpdateEntryWithResponse(x, identifier, b)
 
