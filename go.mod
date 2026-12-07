@@ -67,7 +67,7 @@ require (
 	github.com/nwaples/rardecode/v2 v2.4.6
 	github.com/oapi-codegen/runtime v1.10.0
 	github.com/ollama/ollama v0.40.21
-	github.com/openai/openai-go/v4 v4.1.0
+	github.com/openai/openai-go/v4 v4.2.0
 	github.com/openbao/openbao/api/auth/kubernetes/v2 v2.7.0
 	github.com/openbao/openbao/api/v2 v2.7.1
 	github.com/openvex/go-vex v0.2.9
