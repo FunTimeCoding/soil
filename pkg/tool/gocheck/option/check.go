@@ -16,7 +16,9 @@ type Check struct {
 	Index        string
 	Inventory    *inventory.Inventory
 	Transcript   string
+	Paths        []string
 	Fresh        bool
+	Comment      bool
 	Trees        *warm_forest.Forest
 	Documents    *document_cache.Cache
 	Resolved     *pointer_cache.Cache

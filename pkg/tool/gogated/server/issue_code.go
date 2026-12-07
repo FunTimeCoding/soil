@@ -27,6 +27,7 @@ func (s *Server) issueCode(
 		authorizeRequest,
 		token_session.New(
 			authenticationSession,
+			authorizeRequest.GetClient().GetID(),
 			&jwt.IDTokenClaims{
 				Subject:     u.Identifier,
 				AuthTime:    authenticatedAt,

@@ -31,8 +31,10 @@ const (
 
 	ListClient   = "list_client"
 	CreateClient = "create_client"
-	UpdateClient = "update_client"
-	DeleteClient = "delete_client"
+
+	CreateMachineClient = "create_machine_client"
+	UpdateClient        = "update_client"
+	DeleteClient        = "delete_client"
 
 	SourceField     = "source"
 	SourceLocal     = "local"
@@ -50,6 +52,10 @@ const (
 	CleanInterval          = time.Minute
 	DirectoryPeer          = "directory"
 	RedirectRequired       = "at least one redirect locator is required"
+	AudienceRequired       = "a machine token names the daemon it opens in audience"
+	MachineNameRequired    = "a machine client needs a name"
+	AudiencesRequired      = "a machine client needs at least one daemon to call"
+	ClientTaken            = "client %s already exists"
 	CleanFailed            = "clean deferred: %v"
 
 	AuthenticationIdleTimeToLive     = 7 * 24 * time.Hour
@@ -74,6 +80,7 @@ const (
 
 	GrantAuthorizationCode      = "authorization_code"
 	GrantRefreshToken           = "refresh_token"
+	GrantClientCredentials      = "client_credentials"
 	ResponseCode                = "code"
 	PromptParameter             = "prompt"
 	PromptLogin                 = "login"

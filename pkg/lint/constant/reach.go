@@ -29,7 +29,6 @@ const (
 	InPlaceFlag            = "-i"
 	InPlaceLongFlag        = "--in-place"
 	FixFlag                = "--fix"
-	DiffFlag               = "--diff"
 	WriteFlag              = "-w"
 )
 

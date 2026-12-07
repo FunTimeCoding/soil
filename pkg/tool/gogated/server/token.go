@@ -20,6 +20,12 @@ func (s *Server) token(
 		return
 	}
 
+	if e = s.service.GrantMachine(accessRequest); e != nil {
+		s.service.WriteAccessError(r, w, e)
+
+		return
+	}
+
 	accessResponse, e := s.service.NewAccessResponse(r, accessRequest)
 
 	if e != nil {

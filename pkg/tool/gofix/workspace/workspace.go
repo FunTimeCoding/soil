@@ -11,6 +11,7 @@ type Workspace struct {
 	stacked      bool
 	roots        []string
 	layer        *layer.Layer
+	allowed      func(string) bool
 	loadedKey    string
 	loadedWrites int
 	loaded       []*packages.Package

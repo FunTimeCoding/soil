@@ -13,5 +13,6 @@ func (s *Session) Clone() fosite.Session {
 	return &Session{
 		DefaultSession:        *s.DefaultSession.Clone().(*openid.DefaultSession),
 		AuthenticationSession: s.AuthenticationSession,
+		ClientIdentifier:      s.ClientIdentifier,
 	}
 }

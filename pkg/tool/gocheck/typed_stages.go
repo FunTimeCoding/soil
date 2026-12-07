@@ -7,7 +7,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/layer"
 	"github.com/funtimecoding/soil/pkg/source/module_graph"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
-	"github.com/funtimecoding/soil/pkg/tool/goanalyze/configuration"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/clean_cache"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/option"
@@ -24,7 +23,7 @@ func typedStages(
 	cache := clean_cache.New(
 		handle,
 		parent,
-		configuration.Load(o.Root).Comment,
+		commentSetting(o),
 		o.Inventory.ModulePaths(),
 	)
 	changed := changedDirectories(o.Root, parent.Changes())

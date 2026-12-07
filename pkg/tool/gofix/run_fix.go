@@ -43,6 +43,21 @@ func runFix(
 	faces := face.FromWorkspace(handle, loaded)
 	violations := FindViolations(loaded, reported, faces)
 
+	if len(o.Scopes) > 0 {
+		violations = containedViolations(
+			o,
+			patterns,
+			reported,
+			faces,
+			fileSet,
+			loaded,
+			violations,
+			handle,
+			w,
+			r,
+		)
+	}
+
 	if len(violations) == 0 {
 		return nil
 	}

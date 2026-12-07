@@ -22,12 +22,13 @@ session check and opens the auth trio, and protected routes register with
 `sub` as `guard.Subject`; `pkg/web/authorization/client`). A daemon that keeps
 who signed in registers the hook in its own `Mount`, beside its surfaces:
 `g.SignedIn(d.knownUsers.Record)` with `pkg/web/authorization/known_user`'s
-store, which the daemon owns, so no surface touches a store. A service
-whose session check differs, like gogated's admin check, calls `g.WithSession`
-itself. A
-session route also answers to the service bearer token - in the `Authorization`
-header only, never a cookie or a query string - and such a request carries no
-user. The `route_guard` analyzer flags a bare `m.HandleFunc` in a web package.
+store, which the daemon owns, so no surface touches a store. A service whose
+session check differs, like gogated's admin check, calls `g.WithSession` itself.
+A session route also answers to a bearer in the `Authorization` header only,
+never a cookie or a query string: the service token, which carries no user, or
+gogated's access token, which carries its principal (`guard.Principal`) and is
+verified wherever `AUTHORIZATION_ISSUER` is set. The `route_guard` analyzer
+flags a bare `m.HandleFunc` in a web package.
 
 ## Recovery
 

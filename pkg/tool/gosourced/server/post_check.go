@@ -16,9 +16,14 @@ func (s *Server) PostCheck(
 	o.Root = r.Body.Root
 	o.Fix = r.Body.Fix != nil && *r.Body.Fix
 	o.Fresh = r.Body.Fresh != nil && *r.Body.Fresh
+	o.Comment = r.Body.Comment != nil && *r.Body.Comment
 
 	if r.Body.Transcript != nil {
 		o.Transcript = *r.Body.Transcript
+	}
+
+	if r.Body.Paths != nil {
+		o.Paths = *r.Body.Paths
 	}
 
 	c, e := s.check.Check(x, o)

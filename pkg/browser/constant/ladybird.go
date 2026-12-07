@@ -3,7 +3,7 @@ package constant
 import "time"
 
 const (
-	LadybirdDriverPath = "/Applications/Ladybird.app/Contents/MacOS/WebDriver"
+	LadybirdDriverPath = "/Applications/Ladybird.app/Contents/MacOS/ladybird-driver"
 
 	LadybirdListenFlag      = "--listen-address"
 	LadybirdPortFlag        = "--port"

@@ -55,18 +55,23 @@ rest apart: operands built from variables or loops, fixer runs (their
 own run is their check) and scripts.
 `go test $(goreach)` tests the same reach.
 
-Run the full pipeline once per completed code scope - it covers
-the whole repository and takes minutes. For doc-only edits, run
-`golint <path>` on the changed files instead - the header says
-which repository and scope it selected, a path that doesn't exist
-exits non-zero, and the whole repository is still loaded so the
-markdown pointer checks stay exact. `--root` points it at another
-repository from wherever you stand, and `GOLINT_CONFIGURATION` (or
-`--configuration`) names an optional YAML with repository-private
-vocabulary such as container registries. Comment-only and other
-lint-inert edits need no run at all. `golint --unchecked` reports the
-markdown references the pointer check left unchecked, sorted by reason with
-a count per reason; `--verbose` is the per-file trace.
+Run the full pipeline once per completed code scope - it covers the whole
+repository and takes minutes. For a few files - a document edit, a package you
+touched - run `gocheck <path>` on them instead, with `--fix` to apply: every
+stage that applies to the paths runs, a document only golint's checks, a Go file
+gofix and goanalyze on its package too, and only findings in the paths are
+reported. Without `--fix` it is the preview: it prints the diff of what golint's
+and gofix's fixes would change.
+`--fix` writes only inside the paths; a rename that would also change
+a file outside them is reported rather than applied. The headers say which
+repository and scope it selected, a path that doesn't exist exits non-zero, and
+the whole repository is still loaded so the markdown pointer checks stay exact.
+`--root` points it at another repository from wherever you stand, and an
+optional YAML at `go:pkg/lint/constant.ConfigurationPath` in the repository
+holds private vocabulary such as container registries. Comment-only and other
+lint-inert edits need no run at all. `gocheck unchecked [path...]` reports the
+markdown references the pointer check left unchecked, sorted by reason with a
+count per reason.
 
 Markdown front matter anchors the pointer check: `base:` names the
 package a document's short paths and `route:` spans resolve
@@ -116,10 +121,9 @@ same value and different names (`conventions/constants.md`).
 constant reaches every file under the directory owning its
 `<path>/constant/` package - one directly under `pkg` reaches the
 whole repository. Grep the value inside that subtree before extracting. The
-findings converge over two or three rounds, and they show in
-goanalyze while a scoped golint reports nothing, so check with
-goanalyze between rounds. Findings in files you never opened, inside
-that subtree, are yours.
+findings converge over two or three rounds, and they show in goanalyze's
+stage, so check that subtree with `gocheck <directory>` between rounds.
+Findings in files you never opened, inside that subtree, are yours.
 
 ### What the fixers and analyzers do to new code
 
@@ -136,10 +140,9 @@ that subtree, are yours.
   `string_constant`, and goaudit allows `<path>/constant/` only directly
   under `pkg/<domain>` or `pkg/tool/<name>`, so a test package's values
   stay literals
-- Against another repository, golint, gofix and goanalyze take
-  `--root` and goaudit takes the root as an argument. `goaudit --daemon`
-  (or `daemon: true`) also arms `missing_daemon`, listing the daemons
-  not yet on `<path>/daemon/`
+- Against another repository, `gocheck` and its verbs take `--root`.
+  `gocheck audit --daemon` (or `daemon: true`) also arms `missing_daemon`,
+  listing the daemons not yet on `<path>/daemon/`
 
 ### Changing a check
 
@@ -160,9 +163,9 @@ fault in the new one.
 
 ### After a large refactor
 
-Run `task lint` to catch naming drift,
-unused imports, spacing violations. Run `goaudit` to catch structural
-drift.
+Run `task lint` to catch naming drift, unused imports, spacing violations
+and, through its goaudit stage, structural drift; `gocheck audit --table`
+shows the structure it judged.
 
 After a repo-wide auto-fix, run `go vet ./...` or the tests: `go build ./...`
 skips test files, so a fix that breaks one builds green.

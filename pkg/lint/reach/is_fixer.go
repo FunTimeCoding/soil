@@ -10,10 +10,8 @@ func isFixer(
 	flags []*syntax.Word,
 ) bool {
 	switch name {
-	case "golint", "golangci-lint":
+	case "golangci-lint", "gocheck":
 		return hasFlag(flags, constant.FixFlag)
-	case "gofix":
-		return !hasFlag(flags, constant.DiffFlag)
 	case "gofmt", "goimports":
 		return hasFlag(flags, constant.WriteFlag)
 	case "task":

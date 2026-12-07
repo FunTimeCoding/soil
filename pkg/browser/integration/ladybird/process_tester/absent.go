@@ -2,8 +2,10 @@ package process_tester
 
 import (
 	"fmt"
+	"github.com/funtimecoding/soil/pkg/browser/constant"
 	"github.com/funtimecoding/soil/pkg/system/run"
 	"net"
+	"path/filepath"
 )
 
 func (p *Tester) Absent(address string) bool {
@@ -18,7 +20,11 @@ func (p *Tester) Absent(address string) bool {
 	r.Start(
 		"pgrep",
 		"-f",
-		fmt.Sprintf("MacOS/WebDriver .*--port %s( |$)", port),
+		fmt.Sprintf(
+			"%s .*--port %s( |$)",
+			filepath.Base(constant.LadybirdDriverPath),
+			port,
+		),
 	)
 
 	return r.Error != nil

@@ -81,7 +81,21 @@ func TestReachCommandLeavesVariableOperandUnresolved(t *testing.T) {
 	assert.True(t, w.Unresolved)
 }
 
-func TestReachCommandNamesFixerRunButNotItsDiff(t *testing.T) {
-	assert.True(t, reach.ResolveCommand("/alfa", "gofix ./...").Fixer)
-	assert.False(t, reach.ResolveCommand("/alfa", "gofix --diff ./...").Fixer)
+func TestReachCommandNamesLinterFixerOnlyWithFix(t *testing.T) {
+	assert.True(
+		t,
+		reach.ResolveCommand("/alfa", "golangci-lint run --fix ./...").Fixer,
+	)
+	assert.False(
+		t,
+		reach.ResolveCommand("/alfa", "golangci-lint run ./...").Fixer,
+	)
+}
+
+func TestReachCommandNamesCheckFixerOnlyWithFix(t *testing.T) {
+	assert.True(
+		t,
+		reach.ResolveCommand("/alfa", "gocheck --fix doc/bravo.md").Fixer,
+	)
+	assert.False(t, reach.ResolveCommand("/alfa", "gocheck doc/bravo.md").Fixer)
 }

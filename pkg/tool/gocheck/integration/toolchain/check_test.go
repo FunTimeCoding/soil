@@ -29,7 +29,7 @@ func TestAuditReadsConfigurationFromRootNotWorkingDirectory(t *testing.T) {
 	o.Root = root
 	o.Index = t.TempDir()
 	printed := testutil.CaptureStdout(
-		func() { gocheck.Print(check_tester.New(t).Run(o)) },
+		func() { gocheck.Print(check_tester.New(t).Run(o), false) },
 	)
 	assert.StringContains(t, "mapped service has no model_context/", printed)
 }
@@ -63,7 +63,7 @@ func TestLaterStagesReportAfterEarlierStageFinds(t *testing.T) {
 	o.Index = t.TempDir()
 	blocked := false
 	printed := testutil.CaptureStdout(
-		func() { blocked = gocheck.Print(check_tester.New(t).Run(o)) },
+		func() { blocked = gocheck.Print(check_tester.New(t).Run(o), false) },
 	)
 	assert.True(t, blocked)
 	assert.StringContains(

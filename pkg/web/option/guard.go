@@ -2,6 +2,7 @@ package option
 
 import (
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/web/authorization/access_token"
 	"github.com/funtimecoding/soil/pkg/web/guard"
 	"net/http"
 )
@@ -9,15 +10,26 @@ import (
 func (w *Web) Guard(
 	m *http.ServeMux,
 	r face.Reporter,
+	audience string,
 ) (*guard.Mux, func()) {
 	result := guard.New(m, w.ServiceTokens)
+	var release []func()
 
-	if w.Authorization == nil {
-		return result, func() {}
+	if w.Issuer != "" {
+		v := access_token.New(w.Issuer, audience)
+		result.WithVerifier(v)
+		release = append(release, v.Close)
 	}
 
-	c := w.Authorization().WithReporter(r)
-	c.Mount(result)
+	if w.Authorization != nil {
+		c := w.Authorization().WithReporter(r)
+		c.Mount(result)
+		release = append(release, c.Close)
+	}
 
-	return result, c.Close
+	return result, func() {
+		for _, f := range release {
+			f()
+		}
+	}
 }

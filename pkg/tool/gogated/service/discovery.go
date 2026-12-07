@@ -24,6 +24,7 @@ func (s *Service) Discovery() *response.Discovery {
 	d.GrantTypesSupported = []string{
 		constant.GrantAuthorizationCode,
 		constant.GrantRefreshToken,
+		constant.GrantClientCredentials,
 	}
 	d.SubjectTypesSupported = []string{constant.SubjectTypePublic}
 	d.IdentifierTokenSigningAlgValuesSupported = []string{

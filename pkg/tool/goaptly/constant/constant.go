@@ -11,6 +11,7 @@ var Identity = identity.New(
 const (
 	RepositoryFlag     = "repository"
 	ForceFlag          = "force"
+	SkipHeldFlag       = "skip-held"
 	DistributionFlag   = "distribution"
 	PassphraseFileFlag = "passphrase-file"
 

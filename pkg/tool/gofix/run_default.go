@@ -18,6 +18,12 @@ func RunDefault(
 	}()
 	w.BeforeCommit(o.BeforeCommit)
 
+	if len(o.Scopes) > 0 {
+		w.Limit(
+			func(path string) bool { return inScopes(o.Root, o.Scopes, path) },
+		)
+	}
+
 	if o.Loaded != nil && !o.Full {
 		w.Remember(loadKey(o.Root, o.Patterns), o.Loaded, o.FileSet)
 	}

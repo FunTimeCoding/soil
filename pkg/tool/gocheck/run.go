@@ -3,6 +3,7 @@ package gocheck
 import (
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/lint/reach"
 	"github.com/funtimecoding/soil/pkg/source/layer"
 	"github.com/funtimecoding/soil/pkg/source/module_graph"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/option"
@@ -11,10 +12,19 @@ import (
 )
 
 func Run(o *option.Check) (*check_result.Result, error) {
+	if f := refused(o); f != nil {
+		return nil, f
+	}
+
 	result := check_result.New(o.Root)
 	patterns := []string{goModConstant.AllPackages}
 	var scopes []string
 	var graph *module_graph.Graph
+
+	if len(o.Paths) > 0 {
+		patterns = reach.PathPackages(o.Root, o.Paths)
+		scopes = o.Paths
+	}
 
 	if o.Transcript != "" {
 		r, announcement, e := reached(o)
@@ -51,6 +61,10 @@ func Run(o *option.Check) (*check_result.Result, error) {
 	}
 
 	finishStack(o, top, result)
+
+	if len(o.Paths) > 0 {
+		keepGiven(result, o.Paths)
+	}
 
 	return result, nil
 }

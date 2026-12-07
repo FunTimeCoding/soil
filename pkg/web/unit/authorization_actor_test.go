@@ -34,6 +34,12 @@ func TestActorDeclaredNothingIsNone(t *testing.T) {
 	assert.Any(t, actor.NewNone(), actor.NewDeclared(""))
 }
 
+func TestActorDeclaredServiceNamesService(t *testing.T) {
+	assert.String(t, "service", actor.NewDeclaredService("alfa").Kind)
+	assert.String(t, "alfa", actor.NewDeclaredService("alfa").Identifier)
+	assert.Any(t, actor.NewNone(), actor.NewDeclaredService(""))
+}
+
 func TestActorUnknownUserShownBySubject(t *testing.T) {
 	assert.String(
 		t,

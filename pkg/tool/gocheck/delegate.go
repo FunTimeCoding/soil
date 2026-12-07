@@ -28,6 +28,8 @@ func Delegate(o *option.Check) (*check_result.Result, bool, error) {
 			Fix:        new(o.Fix),
 			Fresh:      new(o.Fresh),
 			Transcript: new(o.Transcript),
+			Paths:      new(o.Paths),
+			Comment:    new(o.Comment),
 		},
 	)
 

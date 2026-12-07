@@ -10,6 +10,7 @@ import (
 type Fix struct {
 	Root         string
 	Patterns     []string
+	Scopes       []string
 	Diff         bool
 	Full         bool
 	Ours         []string

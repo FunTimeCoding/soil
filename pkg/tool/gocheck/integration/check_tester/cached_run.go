@@ -21,7 +21,7 @@ func (o *Tester) CachedRun(
 	printed := testutil.CaptureStdout(
 		func() {
 			result = o.Run(p)
-			gocheck.Print(result)
+			gocheck.Print(result, false)
 		},
 	)
 

@@ -11,5 +11,6 @@ type Client struct {
 	Scopes                  string    `gorm:"column:scopes"`
 	Public                  bool      `gorm:"column:public"`
 	TokenEndpointAuthMethod string    `gorm:"column:token_endpoint_auth_method"`
+	Audiences               string    `gorm:"column:audiences;not null;default:''"`
 	CreatedAt               time.Time `gorm:"column:created_at"`
 }

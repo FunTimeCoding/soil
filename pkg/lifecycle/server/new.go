@@ -21,7 +21,7 @@ func New(
 		release:  func() {},
 	}
 	result.Setup = func(m *http.ServeMux) {
-		g, release := w.Guard(m, r)
+		g, release := w.Guard(m, r, i.Name())
 		result.release = release
 		setup(g)
 	}

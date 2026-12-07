@@ -2,7 +2,7 @@ package requester
 
 import (
 	"github.com/funtimecoding/soil/pkg/web/constant"
-	"github.com/funtimecoding/soil/pkg/web/requester/face"
+	"github.com/funtimecoding/soil/pkg/web/face"
 	"net/http"
 )
 

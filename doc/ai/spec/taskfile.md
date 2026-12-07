@@ -33,7 +33,7 @@ tasks:
 
 | Task | Command | Purpose |
 |------|---------|---------|
-| `lint` | `golint --fix` + `golangci-lint run --build-tags "$(goreach --tags)"` + `gofix ./...` + `goanalyze ./...` + `goaudit .` | Lint with auto-fix, static analysis, AST fix and check, then compliance audit |
+| `lint` | `golangci-lint run --fix --build-tags "$(goreach --tags)"` + `gocheck --fix` | golangci-lint, then gocheck's golint, goaudit, gofix and goanalyze stages in one run, applying what they fix |
 | `test` | `gotestsum --format dots -- --tags local ./...` | Run tests (including local-tagged) with minimal output |
 | `build` | `go run cmd/gobuild/main.go build` | Cross-compile all binaries via gobuild |
 | `check` | `gosec -fmt=json ...` | Security scan |

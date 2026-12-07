@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/testutil"
 	"github.com/funtimecoding/soil/pkg/lint/constant"
 	"github.com/funtimecoding/soil/pkg/lint/reach"
@@ -102,7 +103,7 @@ func TestReachResolvesAndCountsBashWritesFromLineDirectory(t *testing.T) {
 			),
 			transcript_tester.BashUse("bravo", "/repository", "ls -la"),
 			transcript_tester.BashUse("charlie", "/repository", "rm $f"),
-			transcript_tester.BashUse("delta", "/repository", "golint --fix"),
+			transcript_tester.BashUse("delta", "/repository", "gocheck --fix"),
 			transcript_tester.BashUse("echo", "/repository", "python3 run.py"),
 			transcript_tester.BashUse("foxtrot", "/repository", "rm *.md"),
 		),
@@ -192,4 +193,42 @@ func TestReachCarriesGraphItWidenedThrough(t *testing.T) {
 		[]string{filepath.Join(root, "doc/bravo.md")},
 	)
 	assert.Nil(t, documents.Graph)
+}
+
+func TestReachPathsTakeOwnPackagesWithoutImporters(t *testing.T) {
+	root := t.TempDir()
+	testutil.WriteModFile(t, root, "example.org/reach")
+	system_tester.New(t).Write(root, soil.MainFile, "package main\n")
+	system_tester.New(t).Write(
+		root,
+		"alfa/alfa.go",
+		"package alfa\n\nfunc Alfa() {}\n",
+	)
+	system_tester.New(t).Write(
+		root,
+		"bravo/bravo.go",
+		"package bravo\n\nimport \"example.org/reach/alfa\"\n\nfunc Bravo() { alfa.Alfa() }\n",
+	)
+	system_tester.New(t).Write(
+		root,
+		"charlie/testdata/charlie.go",
+		"package charlie\n",
+	)
+	system_tester.New(t).Write(root, "delta/echo/echo.go", "package echo\n")
+	system_tester.New(t).Write(root, "doc/foxtrot.md", "# Foxtrot\n")
+	assert.Strings(
+		t,
+		[]string{".", "./alfa", "./delta/..."},
+		reach.PathPackages(
+			root,
+			[]string{
+				soil.MainFile,
+				"alfa/alfa.go",
+				"charlie",
+				"charlie/testdata/charlie.go",
+				"delta",
+				"doc",
+			},
+		),
+	)
 }

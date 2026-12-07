@@ -25,7 +25,10 @@ const (
 	AuthorizationSessionCeiling = 24 * time.Hour
 	NonceParameter              = "nonce"
 	ReturnParameter             = "return"
+	TokenTypeHeader             = "typ"
+	AccessTokenType             = "at+jwt"
 	ClientIdentifierParameter   = "client_id"
+	ClientIdentifierClaim       = "client_id"
 	PostLogoutLocatorParameter  = "post_logout_redirect_uri"
 
 	ServiceTokenEnvironment = "SERVICE_TOKEN"
@@ -39,6 +42,7 @@ const (
 const (
 	ActorKindUser    = "user"
 	ActorKindSession = "session"
+	ActorKindService = "service"
 	ActorKindNone    = "none"
 )
 

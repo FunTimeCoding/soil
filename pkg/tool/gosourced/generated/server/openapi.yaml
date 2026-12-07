@@ -180,6 +180,16 @@ components:
           description: >-
             A session's transcript, whose changes scope the check; the whole
             repository when empty.
+        paths:
+          type: array
+          items:
+            type: string
+          description: >-
+            Files and directories relative to the root; the check reports
+            findings in them only. Not with a transcript.
+        comment:
+          type: boolean
+          description: Include the stray_comment lint, beside the repository's setting.
     CheckResponse:
       type: object
       required:

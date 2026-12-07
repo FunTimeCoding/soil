@@ -11,7 +11,7 @@ import (
 	"os"
 )
 
-func Print(r *check_result.Result) bool {
+func Print(r *check_result.Result, summary bool) bool {
 	if r.Announcement != "" {
 		writer.Print(os.Stderr, "%s\n", r.Announcement)
 	}
@@ -29,7 +29,7 @@ func Print(r *check_result.Result) bool {
 	blocked := false
 
 	for _, s := range r.Sections {
-		if output.Print(s, false) {
+		if output.Print(s, summary) {
 			blocked = true
 		}
 	}

@@ -8,13 +8,18 @@ import (
 	"testing"
 )
 
-func TestOptionalSignOnIsOffWithoutIssuer(t *testing.T) {
-	t.Setenv(constant.AuthorizationIssuerEnvironment, "")
-	assert.FatalOnError(t, os.Unsetenv(constant.AuthorizationIssuerEnvironment))
+func TestOptionalSignOnIsOffWithIssuerAlone(t *testing.T) {
+	t.Setenv(constant.AuthorizationIssuerEnvironment, "https://issuer.example")
+	t.Setenv(constant.AuthorizationClientIdentifierEnvironment, "")
+	assert.FatalOnError(
+		t,
+		os.Unsetenv(constant.AuthorizationClientIdentifierEnvironment),
+	)
 	assert.True(t, client.OptionalEnvironment() == nil)
 }
 
-func TestOptionalSignOnIsOnWithIssuer(t *testing.T) {
+func TestOptionalSignOnIsOnWithClient(t *testing.T) {
 	t.Setenv(constant.AuthorizationIssuerEnvironment, "https://issuer.example")
+	t.Setenv(constant.AuthorizationClientIdentifierEnvironment, "alfa")
 	assert.True(t, client.OptionalEnvironment() != nil)
 }

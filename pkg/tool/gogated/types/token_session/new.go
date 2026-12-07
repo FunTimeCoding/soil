@@ -7,6 +7,7 @@ import (
 
 func New(
 	authenticationSession string,
+	clientIdentifier string,
 	claims *jwt.IDTokenClaims,
 ) *Session {
 	return &Session{
@@ -15,5 +16,6 @@ func New(
 			Subject: claims.Subject,
 		},
 		AuthenticationSession: authenticationSession,
+		ClientIdentifier:      clientIdentifier,
 	}
 }

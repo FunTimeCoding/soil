@@ -18,7 +18,7 @@ func TestGuardMountsSignOnOnlyWhenOptionCarriesIt(t *testing.T) {
 		return authorization_tester.Client(t, "https://service.test/callback")
 	}
 	m := http.NewServeMux()
-	g, release := signed.Guard(m, memory.New())
+	g, release := signed.Guard(m, memory.New(), "")
 	t.Cleanup(release)
 	assert.True(t, g.HasSession())
 	assert.Integer(
@@ -27,7 +27,7 @@ func TestGuardMountsSignOnOnlyWhenOptionCarriesIt(t *testing.T) {
 		web_tester.Served(m, constant.SignInPath).Code,
 	)
 	plain := http.NewServeMux()
-	p, done := option.New("", "token").Guard(plain, memory.New())
+	p, done := option.New("", "token").Guard(plain, memory.New(), "")
 	t.Cleanup(done)
 	assert.False(t, p.HasSession())
 	assert.Integer(

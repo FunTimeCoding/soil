@@ -32,6 +32,7 @@ func gofixStage(
 	f := gofixOption.New()
 	f.Root = o.Root
 	f.Patterns = patterns
+	f.Scopes = o.Paths
 	f.Diff = !o.Fix
 	f.Index = o.Index
 	f.Reported = reported

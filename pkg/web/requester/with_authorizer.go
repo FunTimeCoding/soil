@@ -1,6 +1,6 @@
 package requester
 
-import "github.com/funtimecoding/soil/pkg/web/requester/face"
+import "github.com/funtimecoding/soil/pkg/web/face"
 
 func (r *Requester) WithAuthorizer(a face.Authorizer) *Requester {
 	r.authorizer = a

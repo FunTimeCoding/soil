@@ -357,7 +357,7 @@ recovery middleware.
 ### Direct exits and the reporter
 
 `main` exits directly for expected conditions - a parse error, a check that
-found something (`goaudit` exits 1 when `Run` reports findings) - and the exit
+found something (`gocheck` exits 1 when a stage reports findings) - and the exit
 bypasses the reporter defer on purpose: these are not crashes and should not be
 reported as errors. The reporter covers unexpected panics only.
 

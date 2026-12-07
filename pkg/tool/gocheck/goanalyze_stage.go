@@ -7,7 +7,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/index"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/tool/goanalyze"
-	"github.com/funtimecoding/soil/pkg/tool/goanalyze/configuration"
 	goanalyzeConstant "github.com/funtimecoding/soil/pkg/tool/goanalyze/constant"
 	goanalyzeOption "github.com/funtimecoding/soil/pkg/tool/goanalyze/option"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/option"
@@ -32,7 +31,7 @@ func goanalyzeStage(
 	a.Root = o.Root
 	a.Patterns = patterns
 	a.Index = o.Index
-	a.Comment = configuration.Load(o.Root).Comment
+	a.Comment = commentSetting(o)
 	loaded, okay := gofix.RememberedLoad(w, o.Root, patterns)
 
 	if !okay {

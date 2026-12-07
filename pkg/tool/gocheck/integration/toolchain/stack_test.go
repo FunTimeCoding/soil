@@ -27,7 +27,7 @@ func TestFixRefusalWithholdsEveryStagesWrites(t *testing.T) {
 	}
 	blocked := false
 	printed := testutil.CaptureStdout(
-		func() { blocked = gocheck.Print(c.Run(o)) },
+		func() { blocked = gocheck.Print(c.Run(o), false) },
 	)
 	assert.True(t, blocked)
 	assert.String(
@@ -61,7 +61,7 @@ func TestFixCommitsEveryStageTogetherThroughEachOther(t *testing.T) {
 			testutil.ReadFile(t, filepath.Join(root, "pkg/spacing/alfa.go")),
 		)
 	}
-	testutil.CaptureStdout(func() { gocheck.Print(c.Run(o)) })
+	testutil.CaptureStdout(func() { gocheck.Print(c.Run(o), false) })
 	assert.String(
 		t,
 		"package both\n\nimport \"fmt\"\n\nfunc Golf() int {\n\thotel := 1\n\n\treturn hotel\n}\n\nfunc India() {\n\tjulietMessage := \"x\"\n\tfmt.Println(\n\t\t\"echo foxtrot golf hotel india\",\n\t\t\"juliett kilo lima mike november oscar\",\n\t\tjulietMessage,\n\t)\n}\n",
@@ -80,7 +80,7 @@ func TestReportModeShowsOneDiffForEveryStage(t *testing.T) {
 	o := option.New()
 	o.Root = root
 	o.Index = t.TempDir()
-	printed := testutil.CaptureStdout(func() { gocheck.Print(c.Run(o)) })
+	printed := testutil.CaptureStdout(func() { gocheck.Print(c.Run(o), false) })
 	assert.StringContains(
 		t,
 		filepath.Join(root, "pkg/spacing/alfa.go"),

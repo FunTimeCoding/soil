@@ -1,9 +1,9 @@
 package requester
 
 import (
+	"github.com/funtimecoding/soil/pkg/web/face"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/refusal"
-	"github.com/funtimecoding/soil/pkg/web/requester/face"
 	"golang.org/x/time/rate"
 	"net/http"
 	"time"

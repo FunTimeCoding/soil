@@ -22,6 +22,7 @@ func provider(
 		RefreshTokenLifespan:  30 * 24 * time.Hour,
 		AuthorizeCodeLifespan: 10 * time.Minute,
 		IDTokenIssuer:         issuer,
+		AccessTokenIssuer:     issuer,
 		EnforcePKCE:           true,
 		ScopeStrategy:         fosite.WildcardScopeStrategy,
 	}
@@ -33,7 +34,11 @@ func provider(
 		c,
 		s,
 		&compose.CommonStrategy{
-			CoreStrategy: compose.NewOAuth2HMACStrategy(c),
+			CoreStrategy: compose.NewOAuth2JWTStrategy(
+				keyGetter,
+				compose.NewOAuth2HMACStrategy(c),
+				c,
+			),
 			OpenIDConnectTokenStrategy: compose.NewOpenIDConnectStrategy(
 				keyGetter,
 				c,
@@ -43,6 +48,7 @@ func provider(
 		compose.OAuth2AuthorizeExplicitFactory,
 		compose.OAuth2PKCEFactory,
 		compose.OAuth2RefreshTokenGrantFactory,
+		compose.OAuth2ClientCredentialsGrantFactory,
 		compose.OpenIDConnectExplicitFactory,
 	)
 }

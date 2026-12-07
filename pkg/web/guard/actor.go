@@ -13,5 +13,9 @@ func Actor(
 		return actor.NewUser(subject)
 	}
 
+	if p := Principal(q); p != nil {
+		return p
+	}
+
 	return actor.NewDeclared(declared)
 }

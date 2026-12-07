@@ -35,7 +35,7 @@ open work in a seed of its own. An item leaves this seed when it is done.
    it, is flagged unless the tester registers the release again. How the
    analyzer learns which type owns is not worked out; a case goes into the
    `unclosed_resource` testdata when it is
-4. `goaudit --daemon` lists no daemon here, but no repository's
+4. `gocheck audit --daemon` lists no daemon here, but no repository's
    `goaudit.yaml` sets `daemon: true`, so the check runs only when asked
 5. goaudit's `error_response_on_non_500` allows 503 too, so its name no
    longer says what it checks; `missing_capture_fail` is met by

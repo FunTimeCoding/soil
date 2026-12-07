@@ -40,7 +40,7 @@ func TestPackageThatDoesNotLoadIsFindingNotExit(t *testing.T) {
 	o.Index = t.TempDir()
 	blocked := false
 	printed := testutil.CaptureStdout(
-		func() { blocked = gocheck.Print(check_tester.New(t).Run(o)) },
+		func() { blocked = gocheck.Print(check_tester.New(t).Run(o), false) },
 	)
 	assert.True(t, blocked)
 	assert.StringContains(

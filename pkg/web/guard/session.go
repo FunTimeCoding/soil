@@ -22,8 +22,8 @@ func (g *Mux) Session(
 			w http.ResponseWriter,
 			q *http.Request,
 		) {
-			if bearerAuthorized(q, g.tokens) {
-				serve(w, q)
+			if authorized, okay := g.authorize(q); okay {
+				serve(w, authorized)
 
 				return
 			}

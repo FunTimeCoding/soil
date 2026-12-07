@@ -7,6 +7,10 @@ import (
 )
 
 func Check(o *option.Check) (*check_result.Result, error) {
+	if f := refused(o); f != nil {
+		return nil, f
+	}
+
 	r, delegated, e := Delegate(o)
 
 	if e != nil || delegated {

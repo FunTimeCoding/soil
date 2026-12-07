@@ -40,6 +40,27 @@ func (s *Server) register() {
 	)
 	s.server.AddTool(
 		mcp.NewTool(
+			constant.CreateMachineClient,
+			mcp.WithDescription(
+				"Register a machine client - a daemon or scheduled job calling other daemons with the client_credentials grant, under its own name. Its tokens name it as subject and open only the daemons listed as its audience. The secret is returned once.",
+			),
+			mcp.WithString(
+				"name",
+				mcp.Required(),
+				mcp.Description("the caller's identity name, e.g. goatlasd"),
+			),
+			mcp.WithString(
+				"audience",
+				mcp.Required(),
+				mcp.Description(
+					"identity names of the daemons it may call, separated by spaces, e.g. gonetboxd gopnsensed",
+				),
+			),
+		),
+		mcp.NewTypedToolHandler(s.createMachineClient),
+	)
+	s.server.AddTool(
+		mcp.NewTool(
 			constant.UpdateClient,
 			mcp.WithDescription(
 				"Change a registered client. Omitted fields are left untouched. Use this to conform a client created through RFC 7591 registration, whose protocol defaults differ from this fleet's.",

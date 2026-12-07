@@ -1,0 +1,29 @@
+package model_context
+
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/generative/mark/response"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/model_context/argument"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/types/credential"
+	"github.com/mark3labs/mcp-go/mcp"
+	"strings"
+)
+
+func (s *Server) createMachineClient(
+	x context.Context,
+	_ mcp.CallToolRequest,
+	a argument.CreateMachineClient,
+) (*mcp.CallToolResult, error) {
+	result, e := s.service.RegisterMachineClient(
+		a.Name,
+		strings.Fields(a.Audience),
+	)
+
+	if e != nil {
+		return s.answer(x, e)
+	}
+
+	return response.SuccessAny(
+		credential.New(result.ClientIdentifier, result.ClientSecret),
+	)
+}

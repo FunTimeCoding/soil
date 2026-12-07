@@ -11,6 +11,18 @@ const (
 
 	DebianPackageExtension = ".deb"
 
+	DebianArchiveMagic        = "!<arch>\n"
+	DebianControlMemberPrefix = "control.tar"
+	DebianContentMemberPrefix = "data.tar"
+	DebianGnuZipExtension     = ".gz"
+	DebianXzExtension         = ".xz"
+	DebianPackageField        = "Package"
+	DebianVersionField        = "Version"
+	DebianArchiveHeaderLength = 60
+	DebianArchiveNameLength   = 16
+	DebianArchiveSizeOffset   = 48
+	DebianArchiveSizeLength   = 10
+
 	DebianWeb   = "www.debian.org"
 	DebianImage = "cdimage.debian.org"
 )

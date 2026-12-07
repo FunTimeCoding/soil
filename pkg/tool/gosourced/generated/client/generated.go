@@ -38,11 +38,17 @@ type CheckConcern struct {
 
 // CheckRequest defines model for CheckRequest.
 type CheckRequest struct {
+	// Comment Include the stray_comment lint, beside the repository's setting.
+	Comment *bool `json:"comment,omitempty"`
+
 	// Fix Apply what golint and gofix can fix.
 	Fix *bool `json:"fix,omitempty"`
 
 	// Fresh Check every package again, ignoring the clean cache.
 	Fresh *bool `json:"fresh,omitempty"`
+
+	// Paths Files and directories relative to the root; the check reports findings in them only. Not with a transcript.
+	Paths *[]string `json:"paths,omitempty"`
 
 	// Root Absolute directory of the repository to check.
 	Root string `json:"root"`

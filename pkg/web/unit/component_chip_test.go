@@ -18,11 +18,11 @@ func TestChipIsSpanLinkOrButton(t *testing.T) {
 	)
 	assert.String(
 		t,
-		`<a href="/bravo" class="chip service" style="--chip-color: #3d9970">bravo<small>healthy</small></a>`,
+		`<a href="/bravo" class="chip charlie" style="--chip-color: #3d9970">bravo<small>healthy</small></a>`,
 		web_tester.New(t).Render(
 			chip.New("bravo").
 				Link("/bravo").
-				Kind("service").
+				Kind("charlie").
 				Color("#3d9970").
 				Content(html.Small(gomponents.Text("healthy"))).
 				Node(),

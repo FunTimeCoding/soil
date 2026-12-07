@@ -8,7 +8,11 @@ var Identity = identity.New(
 	"gofix [flags] [pattern...]",
 )
 
-const ConcernConcurrentWrite = "concurrent_write"
+const (
+	ConcernConcurrentWrite = "concurrent_write"
+	ConcernOutsideScopes   = "outside_scopes"
+	OutsideScopesText      = "renaming %s → %s would also change %s - fix it with --reach or on the whole tree"
+)
 const (
 	MaxSingleParameterLength = 80
 	MaxFormatPasses          = 10

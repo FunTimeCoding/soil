@@ -17,7 +17,7 @@ func TestFixModeAnalysisSkipsWhatFixFixed(t *testing.T) {
 	o.Root = root
 	o.Fix = true
 	o.Index = t.TempDir()
-	printed := testutil.CaptureStdout(func() { gocheck.Print(c.Run(o)) })
+	printed := testutil.CaptureStdout(func() { gocheck.Print(c.Run(o), false) })
 	assert.StringNotContains(t, "pkg/format/delta.go:6: call exceeds", printed)
 }
 
@@ -32,7 +32,7 @@ func TestReportModeMarksFindingOnRewrittenLine(t *testing.T) {
 	o := option.New()
 	o.Root = root
 	o.Index = t.TempDir()
-	printed := testutil.CaptureStdout(func() { gocheck.Print(c.Run(o)) })
+	printed := testutil.CaptureStdout(func() { gocheck.Print(c.Run(o), false) })
 	assert.StringContains(t, "pkg/format/delta.go:6: ", printed)
 	assert.StringContains(t, " - on a line the fixes rewrite\n", printed)
 }
@@ -48,7 +48,7 @@ func TestReportModeAnalysisNamesLineOnDisk(t *testing.T) {
 	o := option.New()
 	o.Root = root
 	o.Index = t.TempDir()
-	printed := testutil.CaptureStdout(func() { gocheck.Print(c.Run(o)) })
+	printed := testutil.CaptureStdout(func() { gocheck.Print(c.Run(o), false) })
 	assert.StringContains(
 		t,
 		"pkg/response/types.go:8: struct LinkResponse repeats the bag's name response - rename it Link\n",

@@ -16,13 +16,15 @@ func (g *Mux) Token(
 			w http.ResponseWriter,
 			q *http.Request,
 		) {
-			if !bearerAuthorized(q, g.tokens) {
+			authorized, okay := g.authorize(q)
+
+			if !okay {
 				http.Error(w, constant.Unauthorized, http.StatusUnauthorized)
 
 				return
 			}
 
-			serve(w, q)
+			serve(w, authorized)
 		},
 	)
 }
