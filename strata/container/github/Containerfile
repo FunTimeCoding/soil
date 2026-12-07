@@ -1,3 +1,3 @@
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 COPY tmp/gogithubd/linux-amd64/gogithubd /usr/local/bin
 ENTRYPOINT ["gogithubd"]
