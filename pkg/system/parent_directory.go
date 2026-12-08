@@ -8,7 +8,7 @@ import (
 func ParentDirectory(levels int) string {
 	var dots []string
 
-	for i := 0; i < levels; i++ {
+	for range levels {
 		dots = append(dots, soil.ParentDirectory)
 	}
 

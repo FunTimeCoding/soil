@@ -14,7 +14,7 @@ func pathLookup(
 ) *value.Value {
 	current := root
 
-	for _, part := range strings.Split(key, delimiter) {
+	for part := range strings.SplitSeq(key, delimiter) {
 		switch current.Kind {
 		case constant.ValueKindDictionary:
 			current = current.Lookup(part)

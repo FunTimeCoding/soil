@@ -6,9 +6,7 @@ func childScopeContains(
 	scope *types.Scope,
 	name string,
 ) bool {
-	for i := range scope.NumChildren() {
-		child := scope.Child(i)
-
+	for child := range scope.Children() {
 		if child.Lookup(name) != nil {
 			return true
 		}

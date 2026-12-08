@@ -2,6 +2,7 @@ package environment
 
 import (
 	"github.com/funtimecoding/soil/pkg/strings/join/key_value"
+	"maps"
 	"strings"
 )
 
@@ -18,9 +19,7 @@ func (e *Environment) Build() []string {
 		}
 	}
 
-	for key, value := range e.overlay {
-		merged[key] = value
-	}
+	maps.Copy(merged, e.overlay)
 
 	for key := range e.deleted {
 		delete(merged, key)

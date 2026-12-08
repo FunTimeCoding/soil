@@ -19,7 +19,7 @@ func (s *Server) getMany(
 ) (*mcp.CallToolResult, error) {
 	var result []any
 
-	for _, part := range strings.Split(raw, stringsConstant.Comma) {
+	for part := range strings.SplitSeq(raw, stringsConstant.Comma) {
 		identifier, e := strconv.ParseInt(strings.TrimSpace(part), 10, 64)
 
 		if e != nil {

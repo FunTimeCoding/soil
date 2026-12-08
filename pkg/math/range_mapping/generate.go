@@ -25,7 +25,7 @@ func Generate(
 	maximum := f[len(f)-1]
 	perRange := maximum / float64(rangeCount)
 
-	for i := 0; i < rangeCount; i++ {
+	for i := range rangeCount {
 		m := New()
 		m.Range = ranges.Range{
 			L: float64(i) * perRange,

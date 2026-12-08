@@ -6,8 +6,8 @@ func fieldTypes(n *types.Named) map[string]bool {
 	result := map[string]bool{}
 	s := n.Underlying().(*types.Struct)
 
-	for i := range s.NumFields() {
-		if f := named(s.Field(i).Type()); f != nil {
+	for field := range s.Fields() {
+		if f := named(field.Type()); f != nil {
 			result[qualified(f)] = true
 		}
 	}

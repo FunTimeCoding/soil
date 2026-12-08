@@ -30,7 +30,7 @@ func (s *Store) TagMembership() (map[string][]int64, error) {
 			return nil, f
 		}
 
-		for _, one := range strings.Split(joined, stringsConstant.Comma) {
+		for one := range strings.SplitSeq(joined, stringsConstant.Comma) {
 			identifier, f := strconv.ParseInt(one, 10, 64)
 
 			if f == nil {

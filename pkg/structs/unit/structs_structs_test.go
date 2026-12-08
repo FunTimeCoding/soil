@@ -12,11 +12,10 @@ func TestPrimary(t *testing.T) {
 	type Test struct {
 		Name string `json:"name" gorm:"primaryKey"`
 	}
-	v := reflect.TypeOf(Test{})
+	v := reflect.TypeFor[Test]()
 	assert.Integer(t, 1, v.NumField())
 
-	for i := 0; i < v.NumField(); i++ {
-		f := v.Field(i)
+	for f := range v.Fields() {
 		n := notation_tag.FromField(f)
 		assert.String(t, "name", n.Key())
 		assert.False(t, n.OmitEmpty())
@@ -30,11 +29,10 @@ func TestOmit(t *testing.T) {
 	type Test struct {
 		Age int `json:"age,omitempty" gorm:"not null"` // goanalyze:ignore omit_empty_zero
 	}
-	v := reflect.TypeOf(Test{})
+	v := reflect.TypeFor[Test]()
 	assert.Integer(t, 1, v.NumField())
 
-	for i := 0; i < v.NumField(); i++ {
-		f := v.Field(i)
+	for f := range v.Fields() {
 		n := notation_tag.FromField(f)
 		assert.String(t, "age", n.Key())
 		assert.True(t, n.OmitEmpty())
@@ -48,11 +46,10 @@ func TestOmitZero(t *testing.T) {
 	type Test struct {
 		Age int `json:"age,omitzero" gorm:"not null"`
 	}
-	v := reflect.TypeOf(Test{})
+	v := reflect.TypeFor[Test]()
 	assert.Integer(t, 1, v.NumField())
 
-	for i := 0; i < v.NumField(); i++ {
-		f := v.Field(i)
+	for f := range v.Fields() {
 		n := notation_tag.FromField(f)
 		assert.String(t, "age", n.Key())
 		assert.False(t, n.OmitEmpty())
@@ -64,11 +61,10 @@ func TestNotNullDefault(t *testing.T) {
 	type Test struct {
 		Mail string `json:"mail" gorm:"not null;default:jdoe@example.org"`
 	}
-	v := reflect.TypeOf(Test{})
+	v := reflect.TypeFor[Test]()
 	assert.Integer(t, 1, v.NumField())
 
-	for i := 0; i < v.NumField(); i++ {
-		f := v.Field(i)
+	for f := range v.Fields() {
 		n := notation_tag.FromField(f)
 		assert.String(t, "mail", n.Key())
 		assert.False(t, n.OmitEmpty())
@@ -83,10 +79,10 @@ func TestSkip(t *testing.T) {
 	type Test struct {
 		Unknown string `json:"-"`
 	}
-	v := reflect.TypeOf(Test{})
+	v := reflect.TypeFor[Test]()
 	assert.Integer(t, 1, v.NumField())
 
-	for i := 0; i < v.NumField(); i++ {
-		assert.Nil(t, notation_tag.FromField(v.Field(i)))
+	for field := range v.Fields() {
+		assert.Nil(t, notation_tag.FromField(field))
 	}
 }

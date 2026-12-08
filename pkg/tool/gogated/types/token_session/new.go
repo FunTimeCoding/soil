@@ -1,9 +1,6 @@
 package token_session
 
-import (
-	"github.com/ory/fosite/handler/openid"
-	"github.com/ory/fosite/token/jwt"
-)
+import "github.com/ory/fosite/token/jwt"
 
 func New(
 	authenticationSession string,
@@ -11,10 +8,8 @@ func New(
 	claims *jwt.IDTokenClaims,
 ) *Session {
 	return &Session{
-		DefaultSession: openid.DefaultSession{
-			Claims:  claims,
-			Subject: claims.Subject,
-		},
+		Claims:                claims,
+		Subject:               claims.Subject,
 		AuthenticationSession: authenticationSession,
 		ClientIdentifier:      clientIdentifier,
 	}

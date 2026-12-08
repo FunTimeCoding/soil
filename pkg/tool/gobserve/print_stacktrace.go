@@ -3,6 +3,7 @@ package gobserve
 import (
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
+	"slices"
 )
 
 func printStacktrace(s *response.Stacktrace) {
@@ -10,9 +11,7 @@ func printStacktrace(s *response.Stacktrace) {
 		return
 	}
 
-	for i := len(s.Frames) - 1; i >= 0; i-- {
-		f := s.Frames[i]
-
+	for _, f := range slices.Backward(s.Frames) {
 		if !f.InApp {
 			continue
 		}

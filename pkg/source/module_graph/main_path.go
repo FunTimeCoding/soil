@@ -24,7 +24,7 @@ func mainPath(
 
 	current := root
 
-	for _, name := range strings.Split(relative, string(filepath.Separator)) {
+	for name := range strings.SplitSeq(relative, string(filepath.Separator)) {
 		current = filepath.Join(current, name)
 
 		if Excluded(root, current) {

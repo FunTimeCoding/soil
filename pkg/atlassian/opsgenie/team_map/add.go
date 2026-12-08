@@ -10,7 +10,8 @@ func (m *Map) Add(
 ) {
 	t := team.New(
 		&rawTeam.ListedTeams{
-			TeamMeta:    rawTeam.TeamMeta{Id: identifier, Name: name},
+			Id:          identifier,
+			Name:        name,
 			Description: description,
 		},
 	)

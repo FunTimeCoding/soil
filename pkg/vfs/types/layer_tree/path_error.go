@@ -10,9 +10,7 @@ func pathError(
 	name string,
 	e error,
 ) error {
-	var inner *fs.PathError
-
-	if errors.As(e, &inner) {
+	if inner, okay := errors.AsType[*fs.PathError](e); okay {
 		e = inner.Err
 	}
 

@@ -23,8 +23,8 @@ func rewritePath(
 
 	result := moved
 
-	if strings.HasSuffix(target, normalized) {
-		implicit := strings.TrimSuffix(target, normalized)
+	if before, okay := strings.CutSuffix(target, normalized); okay {
+		implicit := before
 
 		if implicit != "" {
 			head, _ := apply(
@@ -33,8 +33,8 @@ func rewritePath(
 			)
 			prefix := join.Empty(head, stringsConstant.Slash)
 
-			if strings.HasPrefix(moved, prefix) {
-				result = strings.TrimPrefix(moved, prefix)
+			if after, okay := strings.CutPrefix(moved, prefix); okay {
+				result = after
 			}
 		}
 	} else if relative, e := filepath.Rel(path.Dir(source), moved); e == nil {

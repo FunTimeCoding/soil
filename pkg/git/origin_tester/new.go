@@ -12,9 +12,7 @@ func New(t *testing.T) *Origin {
 	directory := t.TempDir()
 	r, e := git.PlainInitWithOptions(
 		directory,
-		&git.PlainInitOptions{
-			InitOptions: git.InitOptions{DefaultBranch: plumbing.Main},
-		},
+		&git.PlainInitOptions{DefaultBranch: plumbing.Main},
 	)
 	assert.FatalOnError(t, e)
 	result := &Origin{Directory: directory, repository: r, t: t}

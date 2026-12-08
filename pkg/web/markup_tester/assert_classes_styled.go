@@ -31,7 +31,7 @@ func (o *Tester) AssertClassesStyled(body string) {
 		) {
 			value, _ := s.Attr("class")
 
-			for _, c := range strings.Fields(value) {
+			for c := range strings.FieldsSeq(value) {
 				if !styled[c] && !reported[c] {
 					reported[c] = true
 					o.t.Errorf("class %q has no rule and is not Pico's", c)

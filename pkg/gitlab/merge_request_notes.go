@@ -21,10 +21,8 @@ func (c *Client) MergeRequestNotes(
 			project,
 			identifier,
 			&gitlab.ListMergeRequestNotesOptions{
-				ListOptions: gitlab.ListOptions{
-					Page:    page + 1,
-					PerPage: constant.NotePageSize,
-				},
+				Page:    page + 1,
+				PerPage: constant.NotePageSize,
 				OrderBy: new(constant.CreatedOrder),
 				Sort:    new(constant.Descending),
 			},

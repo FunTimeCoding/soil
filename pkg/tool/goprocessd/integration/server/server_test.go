@@ -249,19 +249,18 @@ func TestStatusDuringReloadProcfile(t *testing.T) {
 	s.Wait(t, "alfa,bravo", s.Running)
 	stop := make(chan struct{})
 	var group sync.WaitGroup
-	group.Add(1)
-	go func() {
-		defer group.Done()
-
-		for {
-			select {
-			case <-stop:
-				return
-			default:
-				s.Running()
+	group.Go(
+		func() {
+			for {
+				select {
+				case <-stop:
+					return
+				default:
+					s.Running()
+				}
 			}
-		}
-	}()
+		},
+	)
 
 	for i := range 20 {
 		if i%2 == 0 {

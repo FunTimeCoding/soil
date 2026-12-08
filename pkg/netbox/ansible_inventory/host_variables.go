@@ -1,5 +1,7 @@
 package ansible_inventory
 
+import "maps"
+
 import "github.com/funtimecoding/soil/pkg/netbox/constant"
 
 func hostVariables(
@@ -16,9 +18,7 @@ func hostVariables(
 	}
 
 	if c, okay := configuration[constant.InventoryContext].(map[string]any); okay {
-		for k, v := range c {
-			result[k] = v
-		}
+		maps.Copy(result, c)
 	}
 
 	return result

@@ -15,7 +15,7 @@ func (c *Client) UpdateChannelHeader(
 	var header []string
 	found := false
 
-	for _, s := range strings.Split(h.Header, separator) {
+	for s := range strings.SplitSeq(h.Header, separator) {
 		if strings.HasPrefix(strings.TrimSpace(s), prefix) {
 			header = append(header, fmt.Sprintf(" %s ", text))
 			found = true

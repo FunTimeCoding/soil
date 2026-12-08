@@ -9,7 +9,7 @@ func sections(output string) map[string][]string {
 	result := map[string][]string{}
 	current := ""
 
-	for _, line := range strings.Split(output, "\n") {
+	for line := range strings.SplitSeq(output, "\n") {
 		line = strings.TrimRight(line, "\r")
 
 		if strings.HasPrefix(line, constant.SectionPrefix) {

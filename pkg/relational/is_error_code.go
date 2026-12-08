@@ -9,9 +9,7 @@ func IsErrorCode(
 	e error,
 	code string,
 ) bool {
-	var f *pgconn.PgError
-
-	if errors.As(e, &f) {
+	if f, okay := errors.AsType[*pgconn.PgError](e); okay {
 		return f.Code == code
 	}
 

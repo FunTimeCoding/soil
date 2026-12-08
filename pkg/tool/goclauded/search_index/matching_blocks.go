@@ -14,7 +14,7 @@ func (x *Index) MatchingBlocks(
 	result := map[string]bool{}
 	kinds = kindsOrDefault(kinds)
 
-	for _, term := range strings.Fields(query) {
+	for term := range strings.FieldsSeq(query) {
 		condition, argument := termCondition(term)
 		arguments := []any{argument, session}
 

@@ -5,7 +5,7 @@ type Uninstall struct {
 	LoginItem       string          `json:"login_item,omitempty"`
 	PackageUtility  any             `json:"pkgutil,omitempty"`
 	LaunchControl   any             `json:"launchctl,omitempty"`
-	Script          UninstallScript `json:"script,omitempty"`
+	Script          UninstallScript `json:"script"`
 	Delete          any             `json:"delete,omitempty"`
 	RemoveDirectory string          `json:"rmdir,omitempty"`
 	Signal          []string        `json:"signal,omitempty"`

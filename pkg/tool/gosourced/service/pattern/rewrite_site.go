@@ -137,8 +137,8 @@ func rewriteSite(
 				return false
 			case anchor:
 				if anchor != nil {
-					for i := len(assignments) - 1; i >= 0; i-- {
-						c.InsertAfter(assignments[i])
+					for _, assignment := range slices.Backward(assignments) {
+						c.InsertAfter(assignment)
 					}
 				}
 			}

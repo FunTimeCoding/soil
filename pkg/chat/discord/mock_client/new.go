@@ -13,9 +13,7 @@ func New(
 ) *Client {
 	t.Helper()
 	result := &Client{
-		me: &discord.OAuth2User{
-			User: discord.User{ID: identifier, Username: username},
-		},
+		me:       &discord.OAuth2User{ID: identifier, Username: username},
 		channels: map[snowflake.ID][]discord.GuildChannel{},
 		messages: map[snowflake.ID][]discord.Message{},
 		members:  map[snowflake.ID][]discord.Member{},

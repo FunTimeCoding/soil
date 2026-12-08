@@ -80,8 +80,8 @@ const (
 	GoFormatKey  = "go_format"
 	GoFormatText = "Not formatted as gofmt formats it"
 
-	BlankInsideFunctionKey  = "blank_inside_function"
-	BlankInsideFunctionText = "Blank line between statements inside function body"
+	BlankInsideBlockKey  = "blank_inside_block"
+	BlankInsideBlockText = "Blank line inside a block"
 
 	MissingBlankBeforeDeclarationKey  = "missing_blank_before_declaration"
 	MissingBlankBeforeDeclarationText = "Missing blank line before declaration"

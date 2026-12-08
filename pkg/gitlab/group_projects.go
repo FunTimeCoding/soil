@@ -21,10 +21,8 @@ func (c *Client) GroupProjects(
 			page, _, e := c.client.Groups.ListGroupProjects(
 				i,
 				&gitlab.ListGroupProjectsOptions{
-					ListOptions: gitlab.ListOptions{
-						PerPage: constant.PerPage100,
-						Page:    number,
-					},
+					PerPage:  constant.PerPage100,
+					Page:     number,
 					Archived: ptr.Bool(false),
 				},
 				gitlab.WithContext(x),

@@ -9,7 +9,7 @@ func pathLookup(
 ) (any, bool) {
 	var current any = values
 
-	for _, part := range strings.Split(key, delimiter) {
+	for part := range strings.SplitSeq(key, delimiter) {
 		var found bool
 
 		switch level := current.(type) {

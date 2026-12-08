@@ -13,7 +13,7 @@ func (s *Tester) Evaluated(name string) []string {
 	s.t.Helper()
 	var result []string
 
-	for _, line := range strings.Split(
+	for line := range strings.SplitSeq(
 		strings.TrimSpace(fixture.Read(systemConstant.SaltPath, "evaluator", name)),
 		"\n",
 	) {

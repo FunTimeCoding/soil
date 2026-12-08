@@ -15,7 +15,7 @@ func (o *Tester) Cycle(s *base.Stack) {
 	assert.StringContains(o.t, "quiet", s.Body(identifier))
 	assert.FatalOnError(o.t, s.Client.CloseTab(identifier))
 
-	for i := 0; i < 50; i++ {
+	for range 50 {
 		if !s.TabAlive(identifier) {
 			return
 		}

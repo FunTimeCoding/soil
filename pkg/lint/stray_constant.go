@@ -31,8 +31,8 @@ func StrayConstant(
 		line, number := s.Text()
 		trimmed := strings.TrimSpace(line)
 
-		if strings.HasPrefix(line, "package ") {
-			packageConstant = strings.TrimPrefix(line, "package ") == "constant"
+		if after, found := strings.CutPrefix(line, "package "); found {
+			packageConstant = after == "constant"
 		}
 
 		if !packageConstant && !exempted && depth == 0 &&

@@ -5,7 +5,7 @@ import "strings"
 func Segments(name string) []string {
 	var result []string
 
-	for _, part := range strings.Split(name, "_") {
+	for part := range strings.SplitSeq(name, "_") {
 		r := []rune(part)
 		start := 0
 

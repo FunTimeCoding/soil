@@ -14,9 +14,7 @@ func (c *Client) Packages(
 ) ([]*gitlab.Package, error) {
 	result, r, e := c.client.Packages.ListProjectPackages(
 		project,
-		&gitlab.ListProjectPackagesOptions{
-			ListOptions: gitlab.ListOptions{PerPage: constant.PerPage1000},
-		},
+		&gitlab.ListProjectPackagesOptions{PerPage: constant.PerPage1000},
 		gitlab.WithContext(x),
 	)
 

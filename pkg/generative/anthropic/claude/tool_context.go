@@ -107,11 +107,7 @@ func (c *Client) ToolContext(
 
 		for _, toolName := range uses {
 			r := tool_context_result.Result{ToolName: toolName}
-			start := i - surroundCount
-
-			if start < 0 {
-				start = 0
-			}
+			start := max(i-surroundCount, 0)
 
 			for j := start; j < i; j++ {
 				if messages[j].IsMeta {
@@ -121,11 +117,7 @@ func (c *Client) ToolContext(
 				r.Before = append(r.Before, messages[j])
 			}
 
-			end := i + surroundCount + 1
-
-			if end > len(messages) {
-				end = len(messages)
-			}
+			end := min(i+surroundCount+1, len(messages))
 
 			for j := i + 1; j < end; j++ {
 				if messages[j].IsMeta {

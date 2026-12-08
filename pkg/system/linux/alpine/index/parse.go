@@ -9,7 +9,7 @@ func parse(content string) []*Entry {
 	var result []*Entry
 	current := &Entry{}
 
-	for _, line := range strings.Split(content, "\n") {
+	for line := range strings.SplitSeq(content, "\n") {
 		if line == "" {
 			if current.Name != "" {
 				result = append(result, current)

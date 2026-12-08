@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/settings_file"
 	"os"
+	"slices"
 )
 
 func allowsLabel(path string) bool {
@@ -20,11 +21,8 @@ func allowsLabel(path string) bool {
 		return false
 	}
 
-	for _, rule := range s.Permissions.Allow {
-		if constant.LabelToolAllowance.MatchString(rule) {
-			return true
-		}
-	}
-
-	return false
+	return slices.ContainsFunc(
+		s.Permissions.Allow,
+		constant.LabelToolAllowance.MatchString,
+	)
 }

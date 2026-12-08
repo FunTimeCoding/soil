@@ -53,5 +53,5 @@ type InstalledFormula struct {
 	TapGitHead                    string                `json:"tap_git_head"`
 	RubySourcePath                string                `json:"ruby_source_path"`
 	RubySourceChecksum            RubySourceChecksum    `json:"ruby_source_checksum"`
-	HeadDependencies              HeadDependencies      `json:"head_dependencies,omitempty"`
+	HeadDependencies              HeadDependencies      `json:"head_dependencies"`
 }

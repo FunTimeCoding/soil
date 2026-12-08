@@ -36,9 +36,7 @@ func findMember(
 		return interfaceMethod(i, p, symbol, receiver)
 	}
 
-	for i := range named.NumMethods() {
-		m := named.Method(i)
-
+	for m := range named.Methods() {
 		if m.Name() == symbol {
 			return m, p, nil
 		}

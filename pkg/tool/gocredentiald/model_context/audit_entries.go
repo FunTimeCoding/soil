@@ -44,17 +44,8 @@ func (s *Server) auditEntries(
 		limit = constant.AuditPageLimit
 	}
 
-	offset := int(a.Offset)
-
-	if offset > len(bucket) {
-		offset = len(bucket)
-	}
-
-	end := offset + limit
-
-	if end > len(bucket) {
-		end = len(bucket)
-	}
+	offset := min(int(a.Offset), len(bucket))
+	end := min(offset+limit, len(bucket))
 
 	return response.SuccessAny(
 		map[string]any{

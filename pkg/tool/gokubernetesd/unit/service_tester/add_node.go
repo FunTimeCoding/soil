@@ -14,7 +14,7 @@ func (t *Tester) AddNode(
 	_, e := t.Clientset.CoreV1().Nodes().Create(
 		t.context(),
 		&core.Node{
-			ObjectMeta: meta.ObjectMeta{Name: name},
+			Name: name,
 			Status: core.NodeStatus{
 				Allocatable: core.ResourceList{
 					core.ResourceCPU: *resource.NewMilliQuantity(

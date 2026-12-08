@@ -12,10 +12,8 @@ func (f *Filter) Options(page int64) *gitlab.ListProjectMergeRequestsOptions {
 		Sort:         new(constant.Descending),
 		UpdatedAfter: f.UpdatedAfter,
 		Draft:        f.Draft,
-		ListOptions: gitlab.ListOptions{
-			Page:    page,
-			PerPage: int64(f.Limit),
-		},
+		Page:         page,
+		PerPage:      int64(f.Limit),
 	}
 
 	if f.Author != "" {

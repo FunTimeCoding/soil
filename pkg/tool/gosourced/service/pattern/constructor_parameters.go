@@ -12,8 +12,8 @@ func constructorParameters(
 ) ([]*types.Var, error) {
 	var result []*types.Var
 
-	for i := range structure.NumFields() {
-		if f := structure.Field(i); slices.Contains(names, f.Name()) {
+	for f := range structure.Fields() {
+		if slices.Contains(names, f.Name()) {
 			result = append(result, f)
 		}
 	}

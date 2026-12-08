@@ -20,3 +20,5 @@ const (
 	DefaultDepth  = 3
 	DefaultMonths = 12
 )
+
+const ConfigurationPath = "strata/tool/gomodule.yaml"

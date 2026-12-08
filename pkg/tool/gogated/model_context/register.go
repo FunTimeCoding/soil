@@ -82,6 +82,12 @@ func (s *Server) register() {
 					"Normally client_secret_post - the soil authorization client sends credentials in the form body",
 				),
 			),
+			mcp.WithString(
+				"audience",
+				mcp.Description(
+					"Replacement identity names of the daemons it may call, separated by spaces; also gives it the client_credentials grant",
+				),
+			),
 		),
 		mcp.NewTypedToolHandler(s.updateClient),
 	)

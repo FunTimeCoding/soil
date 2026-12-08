@@ -13,7 +13,7 @@ func Words(s *Section) []string {
 			continue
 		}
 
-		for _, w := range strings.Fields(b.Text) {
+		for w := range strings.FieldsSeq(b.Text) {
 			if t := strings.Trim(w, constant.MarkupCharacters); t != "" {
 				result = append(result, t)
 			}

@@ -13,6 +13,6 @@ func NewFromMatchers(
 	return &Silence{
 		Start: start,
 		End:   end,
-		Raw:   &models.GettableSilence{Silence: models.Silence{Matchers: m}},
+		Raw:   &models.GettableSilence{Matchers: m},
 	}
 }

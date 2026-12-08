@@ -12,8 +12,8 @@ func StructField(
 		return nil
 	}
 
-	for i := range structure.NumFields() {
-		if f := structure.Field(i); f.Name() == name {
+	for f := range structure.Fields() {
+		if f.Name() == name {
 			return f
 		}
 	}

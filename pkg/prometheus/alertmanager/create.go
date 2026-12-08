@@ -23,14 +23,12 @@ func (c *Client) Create(
 	p.Alerts = append(
 		p.Alerts,
 		&models.PostableAlert{
-			Alert: models.Alert{
-				Labels: models.LabelSet{
-					constant.AlertnameLabel: name,
-					constant.SeverityLabel:  constant.CriticalSeverity,
-					constant.InstanceLabel:  instance,
-				},
-				GeneratorURL: strfmt.URI(generator),
+			Labels: models.LabelSet{
+				constant.AlertnameLabel: name,
+				constant.SeverityLabel:  constant.CriticalSeverity,
+				constant.InstanceLabel:  instance,
 			},
+			GeneratorURL: strfmt.URI(generator),
 			Annotations: map[string]string{
 				constant.SummaryLabel:     summary,
 				constant.DescriptionLabel: description,

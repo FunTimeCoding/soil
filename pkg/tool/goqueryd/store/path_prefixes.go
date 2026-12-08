@@ -11,7 +11,7 @@ func pathPrefixes(p string) map[string]bool {
 	result := map[string]bool{stringsConstant.Slash: true}
 	current := stringsConstant.Slash
 
-	for _, segment := range strings.Split(
+	for segment := range strings.SplitSeq(
 		path.Clean(p),
 		stringsConstant.Slash,
 	) {

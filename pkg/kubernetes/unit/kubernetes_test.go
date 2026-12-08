@@ -14,7 +14,6 @@ import (
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
 	core "k8s.io/api/core/v1"
 	events "k8s.io/api/events/v1"
-	meta "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/client-go/rest"
 	"testing"
@@ -55,47 +54,21 @@ func TestToUnstructured(t *testing.T) {
 func TestEvent(t *testing.T) {
 	assert.NotNil(
 		t,
-		event.New(
-			&events.Event{
-				ObjectMeta: meta.ObjectMeta{Name: stringsConstant.UpperAlfa},
-			},
-			"",
-		),
+		event.New(&events.Event{Name: stringsConstant.UpperAlfa}, ""),
 	)
 }
 
 func TestNamespace(t *testing.T) {
 	assert.NotNil(
 		t,
-		namespace.New(
-			&core.Namespace{
-				ObjectMeta: meta.ObjectMeta{Name: stringsConstant.UpperAlfa},
-			},
-			"",
-		),
+		namespace.New(&core.Namespace{Name: stringsConstant.UpperAlfa}, ""),
 	)
 }
 
 func TestNode(t *testing.T) {
-	assert.NotNil(
-		t,
-		node.New(
-			&core.Node{
-				ObjectMeta: meta.ObjectMeta{Name: stringsConstant.UpperAlfa},
-			},
-			"",
-		),
-	)
+	assert.NotNil(t, node.New(&core.Node{Name: stringsConstant.UpperAlfa}, ""))
 }
 
 func TestPod(t *testing.T) {
-	assert.NotNil(
-		t,
-		pod.New(
-			&core.Pod{
-				ObjectMeta: meta.ObjectMeta{Name: stringsConstant.UpperAlfa},
-			},
-			"",
-		),
-	)
+	assert.NotNil(t, pod.New(&core.Pod{Name: stringsConstant.UpperAlfa}, ""))
 }

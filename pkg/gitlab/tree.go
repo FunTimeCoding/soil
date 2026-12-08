@@ -18,9 +18,7 @@ func (c *Client) Tree(
 		limit = 100
 	}
 
-	o := &gitlab.ListTreeOptions{
-		ListOptions: gitlab.ListOptions{PerPage: limit},
-	}
+	o := &gitlab.ListTreeOptions{PerPage: limit}
 
 	if path != "" {
 		o.Path = &path

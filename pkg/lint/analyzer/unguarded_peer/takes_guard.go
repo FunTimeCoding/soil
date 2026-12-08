@@ -3,8 +3,8 @@ package unguarded_peer
 import "go/types"
 
 func takesGuard(s *types.Signature) bool {
-	for i := range s.Params().Len() {
-		if isGuard(s.Params().At(i).Type()) {
+	for v := range s.Params().Variables() {
+		if isGuard(v.Type()) {
 			return true
 		}
 	}

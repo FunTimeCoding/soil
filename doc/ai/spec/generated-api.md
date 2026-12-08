@@ -39,11 +39,13 @@ would be a second client, so neither is written. The client toward an
 upstream API is a different thing (`service-tool/client.md`).
 
 `client.Client` wraps the generated client and a requester on a pool it owns
-and closes. `New(locator, token)` builds it, and `NewEnvironment()` reads
-`GO<TOOL>_HOST`, `_PORT`, `_INSECURE` and the required `_TOKEN` through
-`locator.Environment`. A daemon calling as itself swaps the token with
-`WithAuthorizer(client_credentials.NewEnvironment(<tool identity name>))`; a
-client gains it as its callers move, and its `_TOKEN` turns optional then.
+and closes, both built by a private `newAuthorized(locator, authorizer)`.
+`New(locator, token)` hands it a bearer; `NewEnvironment()` reads
+`GO<TOOL>_HOST`, `_PORT` and `_INSECURE` through `locator.Environment` and
+hands it `authorizer.Environment(<_TOKEN variable>, <tool identity name>)`:
+the token when set, else the caller's own gate client, so a deployment
+chooses by the credential it carries and one without gate keeps its token
+(`go:pkg/tool/gonetboxd/client.NewEnvironment`).
 Its interface is `face.Client`: the operations,
 `face.Reachable` and `Close`. The pool is built `Traced()`, so a call made
 inside a request carries its Sentry trace to the peer. A client toward an

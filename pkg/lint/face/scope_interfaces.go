@@ -27,8 +27,8 @@ func scopeInterfaces(
 
 		methods := make(map[string]string, f.NumMethods())
 
-		for i := range f.NumMethods() {
-			methods[f.Method(i).Name()] = index.Signature(f.Method(i))
+		for method := range f.Methods() {
+			methods[method.Name()] = index.Signature(method)
 		}
 
 		result = append(result, fact.NewInterface(path, name, methods))

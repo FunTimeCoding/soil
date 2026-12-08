@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/web/constant"
 	"io"
+	"maps"
 	"net/http"
 )
 
@@ -28,10 +29,7 @@ func (s *Server) serve(
 		return
 	}
 
-	for k, v := range s.header {
-		w.Header()[k] = v
-	}
-
+	maps.Copy(w.Header(), s.header)
 	w.WriteHeader(status)
 
 	if !bodyAllowed(status) {

@@ -3,6 +3,7 @@ package resource
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+	"slices"
 )
 
 func ExtractPodStatus(u *unstructured.Unstructured) string {
@@ -22,8 +23,8 @@ func ExtractPodStatus(u *unstructured.Unstructured) string {
 	)
 	errors.PanicOnError(g)
 
-	for i := len(containers) - 1; i >= 0; i-- {
-		c, okay := containers[i].(map[string]any)
+	for _, container := range slices.Backward(containers) {
+		c, okay := container.(map[string]any)
 
 		if !okay {
 			continue

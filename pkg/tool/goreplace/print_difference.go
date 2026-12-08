@@ -24,7 +24,7 @@ func printDifference(
 		}
 
 		if m.Length > 0 {
-			for _, line := range strings.Split(removed, "\n") {
+			for line := range strings.SplitSeq(removed, "\n") {
 				write(out, "%s%s", constant.RemovedPrefix, line)
 			}
 		}
@@ -33,7 +33,7 @@ func printDifference(
 			continue
 		}
 
-		for _, line := range strings.Split(added, "\n") {
+		for line := range strings.SplitSeq(added, "\n") {
 			write(out, "%s%s", constant.AddedPrefix, line)
 		}
 	}

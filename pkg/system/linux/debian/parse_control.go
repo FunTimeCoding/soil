@@ -8,7 +8,7 @@ import (
 func parseControl(text string) *Control {
 	result := &Control{}
 
-	for _, line := range strings.Split(text, "\n") {
+	for line := range strings.SplitSeq(text, "\n") {
 		key, value, found := strings.Cut(line, ":")
 
 		if !found {

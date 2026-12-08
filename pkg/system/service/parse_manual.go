@@ -8,7 +8,7 @@ import (
 func ParseManual(output string) map[string]bool {
 	result := make(map[string]bool)
 
-	for _, line := range strings.Split(output, stringsConstant.Unix) {
+	for line := range strings.SplitSeq(output, stringsConstant.Unix) {
 		if name := strings.TrimSpace(line); name != "" {
 			result[name] = true
 		}

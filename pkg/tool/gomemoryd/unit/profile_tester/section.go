@@ -11,13 +11,13 @@ func Section(
 	document string,
 	heading string,
 ) string {
-	start := strings.Index(document, heading)
+	_, after, okay := strings.Cut(document, heading)
 
-	if start < 0 {
+	if !okay {
 		return ""
 	}
 
-	rest := document[start+len(heading):]
+	rest := after
 	next := strings.Index(
 		rest,
 		join.Empty(stringsConstant.Unix, constant.SectionPrefix),

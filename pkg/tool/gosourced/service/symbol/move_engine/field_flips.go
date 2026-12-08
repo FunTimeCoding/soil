@@ -23,9 +23,7 @@ func FieldFlips(
 
 	var result []*relocation.FieldFlip
 
-	for i := range structure.NumFields() {
-		field := structure.Field(i)
-
+	for field := range structure.Fields() {
 		if field.Exported() {
 			continue
 		}

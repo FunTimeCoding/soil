@@ -25,8 +25,7 @@ func UnmarshalUnknown(
 	e := reflect.ValueOf(a).Elem()
 	t := e.Type()
 
-	for i := 0; i < t.NumField(); i++ {
-		f := t.Field(i)
+	for f := range t.Fields() {
 		j := f.Tag.Get(structsConstant.NotationKey)
 
 		if j != "" && j != "-" {

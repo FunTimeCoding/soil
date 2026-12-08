@@ -22,12 +22,7 @@ func Cost(
 		outputRate = 15.0
 	}
 
-	unknown := t.CacheCreation - t.Cache5Minute - t.Cache1Hour
-
-	if unknown < 0 {
-		unknown = 0
-	}
-
+	unknown := max(t.CacheCreation-t.Cache5Minute-t.Cache1Hour, 0)
 	fiveMinute := unknown + t.Cache5Minute
 
 	return float64(t.Input)/1_000_000*inputRate +

@@ -5,7 +5,7 @@ import "fmt"
 func orPairs(count int) string {
 	var result string
 
-	for i := 0; i < count; i++ {
+	for i := range count {
 		if i > 0 {
 			result = fmt.Sprintf("%s OR ", result)
 		}

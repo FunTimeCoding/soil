@@ -10,5 +10,5 @@ func TestPrintField(t *testing.T) {
 	type Test struct {
 		Name string `json:"name"`
 	}
-	structs.PrintField(reflect.TypeOf(Test{}).Field(0))
+	structs.PrintField(reflect.TypeFor[Test]().Field(0))
 }

@@ -1,7 +1,9 @@
 package service
 
 import (
+	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/client"
+	"slices"
 	"strings"
 )
 
@@ -12,6 +14,7 @@ func (s *Service) UpdateClient(
 	grantTypes []string,
 	responseTypes []string,
 	tokenEndpointAuthMethod string,
+	audiences []string,
 ) (*client.Client, error) {
 	row, e := s.store.ClientRow(identifier)
 
@@ -37,6 +40,18 @@ func (s *Service) UpdateClient(
 
 	if tokenEndpointAuthMethod != "" {
 		row.TokenEndpointAuthMethod = tokenEndpointAuthMethod
+	}
+
+	if len(audiences) > 0 {
+		row.Audiences = strings.Join(audiences, " ")
+		grants := strings.Fields(row.GrantTypes)
+
+		if !slices.Contains(grants, constant.GrantClientCredentials) {
+			row.GrantTypes = strings.Join(
+				append(grants, constant.GrantClientCredentials),
+				" ",
+			)
+		}
 	}
 
 	if e = s.store.UpdateClient(row); e != nil {

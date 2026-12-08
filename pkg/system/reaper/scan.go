@@ -37,13 +37,13 @@ func (r *Reaper) scan() map[int]zombie_detail.Detail {
 
 		detail := zombie_detail.Detail{}
 
-		for _, line := range strings.Split(content, "\n") {
-			if strings.HasPrefix(line, "Name:\t") {
-				detail.Comm = strings.TrimPrefix(line, "Name:\t")
+		for line := range strings.SplitSeq(content, "\n") {
+			if after, okay := strings.CutPrefix(line, "Name:\t"); okay {
+				detail.Comm = after
 			}
 
-			if strings.HasPrefix(line, "PPid:\t") {
-				v, f := strconv.Atoi(strings.TrimPrefix(line, "PPid:\t"))
+			if after, okay := strings.CutPrefix(line, "PPid:\t"); okay {
+				v, f := strconv.Atoi(after)
 
 				if f == nil {
 					detail.Ppid = v

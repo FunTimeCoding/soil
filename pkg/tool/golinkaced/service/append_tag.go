@@ -1,5 +1,7 @@
 package service
 
+import "slices"
+
 import "github.com/funtimecoding/soil/pkg/linkace/link"
 
 func (s *Service) AppendTag(
@@ -18,10 +20,8 @@ func (s *Service) AppendTag(
 		return nil, f
 	}
 
-	for _, v := range existing.TagIdentifiers {
-		if v == tagIdentifier {
-			return existing, nil
-		}
+	if slices.Contains(existing.TagIdentifiers, tagIdentifier) {
+		return existing, nil
 	}
 
 	ids := append(existing.TagIdentifiers, tagIdentifier)

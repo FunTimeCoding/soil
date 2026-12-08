@@ -41,11 +41,11 @@ func Run(
 	for _, f := range files {
 		name, _ := key_value.Dot(f)
 
-		if strings.HasPrefix(name, constant.AmtoolConfigurationPrefix) {
-			context := strings.TrimPrefix(
-				name,
-				constant.AmtoolConfigurationPrefix,
-			)
+		if after, okay := strings.CutPrefix(
+			name,
+			constant.AmtoolConfigurationPrefix,
+		); okay {
+			context := after
 
 			if !slices.Contains(contexts, context) {
 				contexts = append(contexts, context)

@@ -21,6 +21,7 @@ func (s *Server) updateClient(
 		strings.Fields(a.GrantType),
 		strings.Fields(a.ResponseType),
 		a.TokenEndpointAuthMethod,
+		strings.Fields(a.Audience),
 	)
 
 	if e != nil {

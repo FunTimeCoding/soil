@@ -17,7 +17,7 @@ func (s *Server) GetCreateMeta(
 	var expand []string
 
 	if r.Params.Expand != nil {
-		for _, v := range strings.Split(*r.Params.Expand, ",") {
+		for v := range strings.SplitSeq(*r.Params.Expand, ",") {
 			expand = append(expand, strings.TrimSpace(v))
 		}
 	}

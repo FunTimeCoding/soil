@@ -10,7 +10,7 @@ func splitTags(raw string) ([]string, bool) {
 	var result []string
 	stripped := false
 
-	for _, one := range strings.Split(raw, stringsConstant.Comma) {
+	for one := range strings.SplitSeq(raw, stringsConstant.Comma) {
 		clean := strings.Trim(one, constant.TagCutset)
 
 		if clean != strings.TrimSpace(one) {

@@ -18,9 +18,7 @@ func (c *Client) Pipelines(
 		limit = constant.PerPage1000
 	}
 
-	o := &gitlab.ListProjectPipelinesOptions{
-		ListOptions: gitlab.ListOptions{PerPage: limit},
-	}
+	o := &gitlab.ListProjectPipelinesOptions{PerPage: limit}
 
 	if reference != "" {
 		o.Ref = &reference

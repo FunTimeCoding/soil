@@ -40,7 +40,7 @@ func JoinBlock(source []byte) []byte {
 
 		var lines []string
 
-		for _, line := range strings.Split(block, "\n") {
+		for line := range strings.SplitSeq(block, "\n") {
 			if trimmed := strings.TrimSpace(line); trimmed != "" {
 				lines = append(lines, trimmed)
 			}

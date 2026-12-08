@@ -1,5 +1,7 @@
 package service
 
+import "slices"
+
 import "github.com/funtimecoding/soil/pkg/linkace/link"
 
 func (s *Service) AppendList(
@@ -18,10 +20,8 @@ func (s *Service) AppendList(
 		return nil, f
 	}
 
-	for _, v := range existing.ListIdentifiers {
-		if v == listIdentifier {
-			return existing, nil
-		}
+	if slices.Contains(existing.ListIdentifiers, listIdentifier) {
+		return existing, nil
 	}
 
 	ids := append(existing.ListIdentifiers, listIdentifier)

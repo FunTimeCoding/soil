@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/load"
 	"go/token"
 	"golang.org/x/tools/go/packages"
+	"slices"
 	"strings"
 )
 
@@ -45,12 +46,8 @@ func (v *View) SubtreeLoad(
 			continue
 		}
 
-		for _, i := range u.Imports {
-			if inside(i) {
-				patterns = append(patterns, u.Directory)
-
-				break
-			}
+		if slices.ContainsFunc(u.Imports, inside) {
+			patterns = append(patterns, u.Directory)
 		}
 	}
 

@@ -27,7 +27,7 @@ func Expand(c *Candidate) []*Candidate {
 
 	var result []*Candidate
 
-	for _, alternative := range strings.Split(inner, stringsConstant.Comma) {
+	for alternative := range strings.SplitSeq(inner, stringsConstant.Comma) {
 		result = append(
 			result,
 			Expand(

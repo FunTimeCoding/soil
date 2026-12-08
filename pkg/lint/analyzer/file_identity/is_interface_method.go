@@ -45,8 +45,8 @@ func isInterfaceMethod(
 				continue
 			}
 
-			for i := range face.NumMethods() {
-				if face.Method(i).Name() != methodName {
+			for method := range face.Methods() {
+				if method.Name() != methodName {
 					continue
 				}
 

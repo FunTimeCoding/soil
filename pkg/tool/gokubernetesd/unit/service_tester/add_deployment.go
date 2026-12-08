@@ -51,7 +51,8 @@ func (t *Tester) AddDeployment(
 	_, f := t.Clientset.AppsV1().Deployments(namespace).Create(
 		t.context(),
 		&apps.Deployment{
-			ObjectMeta: meta.ObjectMeta{Name: name, Namespace: namespace},
+			Name:      name,
+			Namespace: namespace,
 			Spec: apps.DeploymentSpec{
 				Replicas: &r,
 				Selector: &meta.LabelSelector{

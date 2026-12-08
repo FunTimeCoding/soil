@@ -1,5 +1,7 @@
 package variable_naming
 
+import "slices"
+
 import "go/ast"
 
 func enclosingBlock(
@@ -18,8 +20,8 @@ func enclosingBlock(
 			}
 
 			if n == ident {
-				for i := len(ancestors) - 1; i >= 0; i-- {
-					b, okay := ancestors[i].(*ast.BlockStmt)
+				for _, ancestor := range slices.Backward(ancestors) {
+					b, okay := ancestor.(*ast.BlockStmt)
 
 					if okay {
 						found = b

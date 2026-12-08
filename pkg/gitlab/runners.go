@@ -18,10 +18,8 @@ func (c *Client) Runners(
 		var page []*gitlab.Runner
 		var e error
 		options := &gitlab.ListRunnersOptions{
-			ListOptions: gitlab.ListOptions{
-				PerPage: constant.PerPage100,
-				Page:    number,
-			},
+			PerPage: constant.PerPage100,
+			Page:    number,
 		}
 
 		if all {

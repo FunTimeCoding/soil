@@ -19,13 +19,11 @@ func (t *Tester) AddEvent(
 	_, e := t.Clientset.CoreV1().Events(namespace).Create(
 		t.context(),
 		&core.Event{
-			ObjectMeta: meta.ObjectMeta{
-				Name:      fmt.Sprintf("%s-%s", reason, involvedName),
-				Namespace: namespace,
-			},
-			Reason:  reason,
-			Message: message,
-			Type:    eventType,
+			Name:      fmt.Sprintf("%s-%s", reason, involvedName),
+			Namespace: namespace,
+			Reason:    reason,
+			Message:   message,
+			Type:      eventType,
 			InvolvedObject: core.ObjectReference{
 				Kind: involvedKind,
 				Name: involvedName,

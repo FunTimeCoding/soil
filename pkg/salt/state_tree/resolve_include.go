@@ -21,12 +21,7 @@ func resolveInclude(
 	}
 
 	rest := strings.TrimLeft(item, constant.StateSeparator)
-	up := len(item) - len(rest) - 1
-
-	if up > len(parts) {
-		up = len(parts)
-	}
-
+	up := min(len(item)-len(rest)-1, len(parts))
 	parts = parts[:len(parts)-up]
 
 	return strings.Join(append(parts, rest), constant.StateSeparator)

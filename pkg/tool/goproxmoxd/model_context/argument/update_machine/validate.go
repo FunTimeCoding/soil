@@ -34,7 +34,7 @@ func (m *Machine) Validate() error {
 	}
 
 	if m.Delete != "" {
-		for _, field := range strings.Split(m.Delete, ",") {
+		for field := range strings.SplitSeq(m.Delete, ",") {
 			if setNames[strings.TrimSpace(field)] {
 				return validation.New("cannot set and delete the same field")
 			}

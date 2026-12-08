@@ -20,12 +20,10 @@ func (c *Client) CreateJobFromCron(
 	result, f := c.client.BatchV1().Jobs(namespace).Create(
 		c.context,
 		&batch.Job{
-			ObjectMeta: meta.ObjectMeta{
-				Name:      name,
-				Namespace: namespace,
-				Labels:    map[string]string{"created-by": "manual-trigger"},
-			},
-			Spec: j.Raw.Spec.JobTemplate.Spec,
+			Name:      name,
+			Namespace: namespace,
+			Labels:    map[string]string{"created-by": "manual-trigger"},
+			Spec:      j.Raw.Spec.JobTemplate.Spec,
 		},
 		meta.CreateOptions{},
 	)

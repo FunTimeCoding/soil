@@ -14,7 +14,7 @@ func barePaths(
 ) []*Finding {
 	var result []*Finding
 
-	for _, field := range strings.Fields(text) {
+	for field := range strings.FieldsSeq(text) {
 		word := strings.TrimRight(
 			strings.TrimSuffix(
 				strings.TrimRight(

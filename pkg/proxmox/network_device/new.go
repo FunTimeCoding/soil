@@ -14,7 +14,7 @@ func New(
 ) *Device {
 	result := &Device{Name: name}
 
-	for _, p := range strings.Split(value, stringsConstant.Comma) {
+	for p := range strings.SplitSeq(value, stringsConstant.Comma) {
 		k, v, okay := strings.Cut(p, stringsConstant.Equals)
 
 		if !okay {

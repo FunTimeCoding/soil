@@ -4,14 +4,15 @@ import (
 	"go/ast"
 	"go/types"
 	"golang.org/x/tools/go/packages"
+	"slices"
 )
 
 func enclosing(
 	p *packages.Package,
 	stack []ast.Node,
 ) types.Object {
-	for i := len(stack) - 1; i >= 0; i-- {
-		if f, okay := stack[i].(*ast.FuncDecl); okay {
+	for _, s := range slices.Backward(stack) {
+		if f, okay := s.(*ast.FuncDecl); okay {
 			return p.TypesInfo.Defs[f.Name]
 		}
 	}

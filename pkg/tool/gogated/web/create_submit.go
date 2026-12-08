@@ -24,7 +24,7 @@ func (s *Server) createSubmit(
 	scopes := r.FormValue(constant.ScopesField)
 	var redirectLocators []string
 
-	for _, line := range strings.Split(rawLocators, "\n") {
+	for line := range strings.SplitSeq(rawLocators, "\n") {
 		trimmed := strings.TrimSpace(line)
 
 		if trimmed != "" {

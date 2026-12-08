@@ -1,5 +1,7 @@
 package layer
 
+import "maps"
+
 func (l *Layer) writtenPaths() map[string][]byte {
 	result := map[string][]byte{}
 
@@ -8,9 +10,7 @@ func (l *Layer) writtenPaths() map[string][]byte {
 			delete(result, path)
 		}
 
-		for path, b := range c.written {
-			result[path] = b
-		}
+		maps.Copy(result, c.written)
 
 		for path := range c.renamed {
 			result[path] = nil

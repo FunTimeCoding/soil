@@ -11,17 +11,15 @@ func (o *Tester) SeedWatched() *gitlab.MergeRequest {
 	o.t.Helper()
 	at := time.Now()
 	result := &gitlab.MergeRequest{
-		BasicMergeRequest: gitlab.BasicMergeRequest{
-			ProjectID:           constant.FixtureProject,
-			IID:                 constant.FixtureRequest,
-			Title:               "watched change",
-			State:               gitlabConstant.OpenedState,
-			DetailedMergeStatus: "mergeable",
-			SHA:                 "aaaa1111bbbb2222",
-			UpdatedAt:           &at,
-			References: &gitlab.IssueReferences{
-				Full: constant.FixtureReference,
-			},
+		ProjectID:           constant.FixtureProject,
+		IID:                 constant.FixtureRequest,
+		Title:               "watched change",
+		State:               gitlabConstant.OpenedState,
+		DetailedMergeStatus: "mergeable",
+		SHA:                 "aaaa1111bbbb2222",
+		UpdatedAt:           &at,
+		References: &gitlab.IssueReferences{
+			Full: constant.FixtureReference,
 		},
 		HeadPipeline: &gitlab.Pipeline{ID: 10, Status: "running"},
 	}

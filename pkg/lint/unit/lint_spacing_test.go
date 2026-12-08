@@ -215,8 +215,8 @@ func TestSpacingExtraneousBlanks(t *testing.T) {
 				Fixed:    true,
 			},
 			{
-				Key:      constant.BlankInsideFunctionKey,
-				Text:     constant.BlankInsideFunctionText,
+				Key:      constant.BlankInsideBlockKey,
+				Text:     constant.BlankInsideBlockText,
 				Path:     "Delta",
 				Type:     constant.ConcernLine,
 				Line:     5,
@@ -369,8 +369,8 @@ func TestSpacingBlankBetweenAssignments(t *testing.T) {
 		true,
 		[]*concern.Concern{
 			{
-				Key:      constant.BlankInsideFunctionKey,
-				Text:     constant.BlankInsideFunctionText,
+				Key:      constant.BlankInsideBlockKey,
+				Text:     constant.BlankInsideBlockText,
 				Path:     "Alfa",
 				Type:     constant.ConcernLine,
 				Line:     5,
@@ -395,8 +395,8 @@ func TestSpacingBlankAtStartOfFunction(t *testing.T) {
 		true,
 		[]*concern.Concern{
 			{
-				Key:      constant.BlankInsideFunctionKey,
-				Text:     constant.BlankInsideFunctionText,
+				Key:      constant.BlankInsideBlockKey,
+				Text:     constant.BlankInsideBlockText,
 				Path:     "Alfa",
 				Type:     constant.ConcernLine,
 				Line:     4,
@@ -421,8 +421,8 @@ func TestSpacingBlankAtEndOfFunction(t *testing.T) {
 		true,
 		[]*concern.Concern{
 			{
-				Key:      constant.BlankInsideFunctionKey,
-				Text:     constant.BlankInsideFunctionText,
+				Key:      constant.BlankInsideBlockKey,
+				Text:     constant.BlankInsideBlockText,
 				Path:     "Alfa",
 				Type:     constant.ConcernLine,
 				Line:     5,
@@ -447,8 +447,8 @@ func TestSpacingBlankBeforeReturnFirstInBlock(t *testing.T) {
 		true,
 		[]*concern.Concern{
 			{
-				Key:      constant.BlankInsideFunctionKey,
-				Text:     constant.BlankInsideFunctionText,
+				Key:      constant.BlankInsideBlockKey,
+				Text:     constant.BlankInsideBlockText,
 				Path:     "Alfa",
 				Type:     constant.ConcernLine,
 				Line:     4,
@@ -473,8 +473,8 @@ func TestSpacingBlankBetweenAssignmentsInNestedBlock(t *testing.T) {
 		true,
 		[]*concern.Concern{
 			{
-				Key:      constant.BlankInsideFunctionKey,
-				Text:     constant.BlankInsideFunctionText,
+				Key:      constant.BlankInsideBlockKey,
+				Text:     constant.BlankInsideBlockText,
 				Path:     "Alfa",
 				Type:     constant.ConcernLine,
 				Line:     6,
@@ -531,8 +531,8 @@ func TestSpacingBlankInFunctionLiteral(t *testing.T) {
 		true,
 		[]*concern.Concern{
 			{
-				Key:      constant.BlankInsideFunctionKey,
-				Text:     constant.BlankInsideFunctionText,
+				Key:      constant.BlankInsideBlockKey,
+				Text:     constant.BlankInsideBlockText,
 				Path:     "Alfa",
 				Type:     constant.ConcernLine,
 				Line:     6,
@@ -752,8 +752,8 @@ func TestSpacingBlankAfterCommentRemoved(t *testing.T) {
 		true,
 		[]*concern.Concern{
 			{
-				Key:      constant.BlankInsideFunctionKey,
-				Text:     constant.BlankInsideFunctionText,
+				Key:      constant.BlankInsideBlockKey,
+				Text:     constant.BlankInsideBlockText,
 				Path:     "aftercomment",
 				Type:     constant.ConcernLine,
 				Line:     5,

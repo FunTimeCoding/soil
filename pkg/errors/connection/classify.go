@@ -7,9 +7,7 @@ func Classify(e error) *Failure {
 		return nil
 	}
 
-	var existing *Failure
-
-	if errors.As(e, &existing) {
+	if existing, okay := errors.AsType[*Failure](e); okay {
 		return existing
 	}
 

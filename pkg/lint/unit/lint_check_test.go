@@ -250,7 +250,7 @@ func TestCheckResultBlankLineRemoved(t *testing.T) {
 	lint_tester.New(t).Concern(
 		true,
 		"pkg/foo/foo.go",
-		constant.BlankInsideFunctionText,
+		constant.BlankInsideBlockText,
 		r.Entries,
 	)
 }

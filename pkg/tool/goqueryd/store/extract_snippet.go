@@ -22,18 +22,8 @@ func ExtractSnippet(
 
 	if chunkPosition > 0 {
 		padding := 100
-		start := chunkPosition - padding
-
-		if start < 0 {
-			start = 0
-		}
-
-		end := chunkPosition + constant.ChunkSize + padding
-
-		if end > len(body) {
-			end = len(body)
-		}
-
+		start := max(chunkPosition-padding, 0)
+		end := min(chunkPosition+constant.ChunkSize+padding, len(body))
 		start = soilStrings.AlignRuneStart(body, start)
 		end = soilStrings.AlignRuneStart(body, end)
 		searchBody = body[start:end]
@@ -64,18 +54,8 @@ func ExtractSnippet(
 		}
 	}
 
-	start := bestLine - 2
-
-	if start < 0 {
-		start = 0
-	}
-
-	end := bestLine + 3
-
-	if end > len(lines) {
-		end = len(lines)
-	}
-
+	start := max(bestLine-2, 0)
+	end := min(bestLine+3, len(lines))
 	snippet := strings.Join(lines[start:end], stringsConstant.Unix)
 
 	if len(snippet) > constant.SnippetMaxLength {

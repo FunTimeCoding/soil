@@ -38,9 +38,9 @@ func (s *Server) SearchChannels(
 		displayName := c.DisplayName
 
 		if c.Type == model.ChannelTypeDirect && displayName == "" {
-			parts := strings.Split(c.Name, "__")
+			parts := strings.SplitSeq(c.Name, "__")
 
-			for _, p := range parts {
+			for p := range parts {
 				if p != me.Id {
 					other, f := s.service.User(p)
 

@@ -10,7 +10,7 @@ func heavyPage() string {
 	var b strings.Builder
 	b.WriteString(constant.ChromiumFixtureHeavyPagePrefix)
 
-	for i := 0; i < constant.ChromiumFixtureHeavyRowCount; i++ {
+	for i := range constant.ChromiumFixtureHeavyRowCount {
 		writer.Print(&b, constant.ChromiumFixtureHeavyRowFormat, i)
 	}
 

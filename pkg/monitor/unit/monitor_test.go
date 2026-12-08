@@ -37,7 +37,7 @@ func TestServer(t *testing.T) {
 		errors.LogOnError(c.CloseNow())
 	}()
 
-	for i := 0; i < 5; i++ {
+	for i := range 5 {
 		assert.FatalOnError(t, wsjson.Write(x, c, map[string]int{"i": i}))
 		v := map[string]int{}
 		assert.FatalOnError(t, wsjson.Read(x, c, &v))

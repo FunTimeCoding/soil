@@ -16,10 +16,8 @@ func SyncReplaces(
 	}
 
 	block := &modfile.LineBlock{
-		Comments: modfile.Comments{
-			Before: []modfile.Comment{{Token: constant.ManagedMarker}},
-		},
-		Token: []string{constant.ReplaceKeyword},
+		Before: []modfile.Comment{{Token: constant.ManagedMarker}},
+		Token:  []string{constant.ReplaceKeyword},
 	}
 
 	for _, r := range managed {

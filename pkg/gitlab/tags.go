@@ -13,9 +13,7 @@ func (c *Client) Tags(
 ) ([]*tag.Tag, error) {
 	result, _, e := c.client.Tags.ListTags(
 		project,
-		&gitlab.ListTagsOptions{
-			ListOptions: gitlab.ListOptions{PerPage: constant.PerPage1000},
-		},
+		&gitlab.ListTagsOptions{PerPage: constant.PerPage1000},
 		gitlab.WithContext(x),
 	)
 

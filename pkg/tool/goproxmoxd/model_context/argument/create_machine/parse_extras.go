@@ -12,7 +12,7 @@ func parseExtras(s string) []proxmox.VirtualMachineOption {
 
 	var result []proxmox.VirtualMachineOption
 
-	for _, pair := range strings.Split(s, ",") {
+	for pair := range strings.SplitSeq(s, ",") {
 		parts := strings.SplitN(pair, "=", 2)
 
 		if len(parts) == 2 {

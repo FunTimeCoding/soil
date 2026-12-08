@@ -1,11 +1,7 @@
 package shell_script
 
-func (s *Script) Any(match func(*Call) bool) bool {
-	for _, c := range s.Calls {
-		if match(c) {
-			return true
-		}
-	}
+import "slices"
 
-	return false
+func (s *Script) Any(match func(*Call) bool) bool {
+	return slices.ContainsFunc(s.Calls, match)
 }

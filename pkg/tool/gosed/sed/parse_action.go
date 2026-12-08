@@ -7,14 +7,14 @@ import (
 )
 
 func ParseAction(raw string) (*Action, error) {
-	colon := strings.IndexByte(raw, ':')
+	before, after, okay := strings.Cut(raw, ":")
 
-	if colon < 0 {
+	if !okay {
 		return nil, fmt.Errorf("action missing colon separator: %s", raw)
 	}
 
-	path := raw[:colon]
-	remainder := raw[colon+1:]
+	path := before
+	remainder := after
 	prefix, value := key_value.Equals(remainder)
 
 	return &Action{Path: path, Prefix: prefix, Value: value}, nil

@@ -26,7 +26,7 @@ func provider(
 		EnforcePKCE:           true,
 		ScopeStrategy:         fosite.WildcardScopeStrategy,
 	}
-	keyGetter := func(context.Context) (interface{}, error) {
+	keyGetter := func(context.Context) (any, error) {
 		return signingKey, nil
 	}
 

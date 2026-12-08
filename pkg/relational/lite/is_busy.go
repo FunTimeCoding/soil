@@ -8,9 +8,7 @@ import (
 )
 
 func IsBusy(e error) bool {
-	var f *sqlite.Error
-
-	if errors.As(e, &f) {
+	if f, okay := errors.AsType[*sqlite.Error](e); okay {
 		return f.Code()&constant.LitePrimaryCodeMask == sqlite3.SQLITE_BUSY
 	}
 

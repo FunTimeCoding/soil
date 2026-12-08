@@ -12,12 +12,7 @@ func chunkMarkdown(content string) []Chunk {
 	var result []Chunk
 
 	for position < len(content) {
-		target := position + constant.ChunkSize
-
-		if target > len(content) {
-			target = len(content)
-		}
-
+		target := min(position+constant.ChunkSize, len(content))
 		target = strings.AlignRuneStart(content, target)
 		end := target
 

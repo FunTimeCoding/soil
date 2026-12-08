@@ -18,10 +18,8 @@ func (c *Client) Variables(
 		page, r, e := c.client.ProjectVariables.ListVariables(
 			project,
 			&gitlab.ListProjectVariablesOptions{
-				ListOptions: gitlab.ListOptions{
-					PerPage: constant.PerPage100,
-					Page:    number,
-				},
+				PerPage: constant.PerPage100,
+				Page:    number,
 			},
 			gitlab.WithContext(x),
 		)

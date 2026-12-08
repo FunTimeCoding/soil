@@ -43,8 +43,8 @@ func Fingerprint(
 			set = types.NewMethodSet(typeName.Type())
 		}
 
-		for i := range set.Len() {
-			if f, okay := set.At(i).Obj().(*types.Func); okay && f.Exported() {
+		for method := range set.Methods() {
+			if f, okay := method.Obj().(*types.Func); okay && f.Exported() {
 				lines = append(lines, join.Space(name, f.Name(), Signature(f)))
 				mentionType(f.Type(), p, mentioned, seen)
 			}

@@ -16,7 +16,7 @@ func (c *Client) BranchRequest(
 		project,
 		&gitlab.ListProjectMergeRequestsOptions{
 			SourceBranch: new(branch),
-			ListOptions:  gitlab.ListOptions{PerPage: 1},
+			PerPage:      1,
 		},
 		gitlab.WithContext(x),
 	)

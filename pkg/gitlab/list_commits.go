@@ -16,9 +16,7 @@ func (c *Client) ListCommits(
 		limit = 20
 	}
 
-	o := &gitlab.ListCommitsOptions{
-		ListOptions: gitlab.ListOptions{PerPage: limit},
-	}
+	o := &gitlab.ListCommitsOptions{PerPage: limit}
 
 	if reference != "" {
 		o.RefName = &reference

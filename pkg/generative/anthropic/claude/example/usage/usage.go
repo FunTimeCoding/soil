@@ -64,12 +64,7 @@ func Usage() {
 
 	costLimit := 140.0
 	percentage := (totalCost / costLimit) * 100
-	remaining := activeBlock.end.Sub(now())
-
-	if remaining < 0 {
-		remaining = 0
-	}
-
+	remaining := max(activeBlock.end.Sub(now()), 0)
 	console.Format(
 		"5h block: %s - %s  (%s remaining)\n\n",
 		activeBlock.start.Format("15:04"),

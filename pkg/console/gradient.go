@@ -14,7 +14,7 @@ func Gradient(
 	r2, g2, b2 := parseHex(endHex)
 	result := make([]face.SprintFunction, n)
 
-	for i := 0; i < n; i++ {
+	for i := range n {
 		r := int(
 			float64(r1) +
 				float64(i)*(float64(r2)-float64(r1))/float64(n-1),

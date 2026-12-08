@@ -1,0 +1,26 @@
+---
+acknowledged:
+- identifier: GO-2025-3557
+  module: github.com/ollama/ollama
+  reason: no fixed version released; only the api client is imported, for embeddings
+- identifier: GO-2025-3558
+  module: github.com/ollama/ollama
+  reason: no fixed version released; only the api client is imported, for embeddings
+- identifier: GO-2025-3559
+  module: github.com/ollama/ollama
+  reason: no fixed version released; only the api client is imported, for embeddings
+- identifier: GO-2025-3582
+  module: github.com/ollama/ollama
+  reason: no fixed version released; only the api client is imported, for embeddings
+- identifier: GO-2025-3689
+  module: github.com/ollama/ollama
+  reason: no fixed version released; only the api client is imported, for embeddings
+- identifier: GO-2025-3695
+  module: github.com/ollama/ollama
+  reason: no fixed version released; only the api client is imported, for embeddings
+- identifier: GO-2025-3824
+  module: github.com/ollama/ollama
+  reason: no fixed version released; only the api client is imported, for embeddings
+- identifier: GO-2025-4251
+  module: github.com/ollama/ollama
+  reason: no fixed version released; only the api client is imported, for embeddings

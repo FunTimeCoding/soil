@@ -6,7 +6,7 @@ func listed(
 	output string,
 	host string,
 ) bool {
-	for _, l := range strings.Split(output, "\n") {
+	for l := range strings.SplitSeq(output, "\n") {
 		if strings.TrimSpace(l) == host {
 			return true
 		}

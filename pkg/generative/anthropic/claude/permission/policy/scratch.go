@@ -18,7 +18,7 @@ func (w *Walk) scratch(word *syntax.Word) bool {
 	if i := strings.IndexAny(path, constant.GlobCharacters); i >= 0 {
 		directory := path[:strings.LastIndex(path[:i], "/")+1]
 
-		for _, segment := range strings.Split(path[len(directory):], "/") {
+		for segment := range strings.SplitSeq(path[len(directory):], "/") {
 			if strings.HasPrefix(segment, constant.HiddenSegmentPrefix) {
 				return false
 			}

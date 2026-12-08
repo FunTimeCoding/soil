@@ -8,7 +8,7 @@ import (
 func ParseSearch(output string) map[string]string {
 	result := make(map[string]string)
 
-	for _, line := range strings.Split(output, stringsConstant.Unix) {
+	for line := range strings.SplitSeq(output, stringsConstant.Unix) {
 		name, path, okay := strings.Cut(line, stringsConstant.Colon)
 
 		if !okay {

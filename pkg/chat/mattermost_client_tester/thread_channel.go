@@ -58,9 +58,7 @@ func ThreadChannel(
 
 				collapsed := q.URL.Query().Get("collapsedThreads") == "true"
 
-				for i := len(live) - 1; i >= 0; i-- {
-					p := live[i]
-
+				for _, p := range slices.Backward(live) {
 					if collapsed && p.RootId != "" {
 						continue
 					}

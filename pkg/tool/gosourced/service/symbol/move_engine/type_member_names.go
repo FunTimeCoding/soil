@@ -10,8 +10,8 @@ func TypeMemberNames(typeObject types.Object) map[string]bool {
 		return result
 	}
 
-	for i := range named.NumMethods() {
-		result[named.Method(i).Name()] = true
+	for method := range named.Methods() {
+		result[method.Name()] = true
 	}
 
 	structure, okay := named.Underlying().(*types.Struct)
@@ -20,8 +20,8 @@ func TypeMemberNames(typeObject types.Object) map[string]bool {
 		return result
 	}
 
-	for i := range structure.NumFields() {
-		result[structure.Field(i).Name()] = true
+	for field := range structure.Fields() {
+		result[field.Name()] = true
 	}
 
 	return result

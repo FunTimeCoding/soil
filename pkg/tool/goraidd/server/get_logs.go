@@ -47,12 +47,7 @@ func (s *Server) GetLogs(
 		offset = total
 	}
 
-	end := offset + limit
-
-	if end > total {
-		end = total
-	}
-
+	end := min(offset+limit, total)
 	page := fights[offset:end]
 	result := make([]server.LogResponse, 0, len(page))
 

@@ -24,8 +24,8 @@ func Parse(entries []string) []*Rule {
 			constant.RuleColonWildcard,
 			constant.RuleSpaceWildcard,
 		} {
-			if strings.HasSuffix(body, wildcard) {
-				body = strings.TrimSuffix(body, wildcard)
+			if before, okay := strings.CutSuffix(body, wildcard); okay {
+				body = before
 				prefix = true
 
 				break

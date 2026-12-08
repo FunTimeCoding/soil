@@ -7,7 +7,7 @@ import (
 )
 
 func isHidden(path string) bool {
-	for _, segment := range strings.Split(path, string(filepath.Separator)) {
+	for segment := range strings.SplitSeq(path, string(filepath.Separator)) {
 		if strings.HasPrefix(segment, stringsConstant.Dot) {
 			return true
 		}

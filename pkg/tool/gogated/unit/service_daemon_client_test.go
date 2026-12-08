@@ -73,3 +73,52 @@ func TestDaemonClientNeedsRedirectOrDaemon(t *testing.T) {
 	)
 	assert.True(t, validation.Is(e))
 }
+
+func TestUpdateAudienceGivesSignInClientCredentials(t *testing.T) {
+	b := base.New(t)
+	_, e := b.Service().RegisterClient(
+		register_client.NewFleetRequest(
+			"alfa",
+			[]string{"https://alfa.example/callback"},
+			nil,
+			nil,
+		),
+	)
+	assert.FatalOnError(t, e)
+	row, f := b.Service().UpdateClient(
+		"alfa",
+		nil,
+		nil,
+		nil,
+		nil,
+		"",
+		[]string{"bravo"},
+	)
+	assert.FatalOnError(t, f)
+	assert.String(
+		t,
+		"authorization_code refresh_token client_credentials",
+		row.GrantTypes,
+	)
+	assert.String(t, "bravo", row.Audiences)
+}
+
+func TestUpdateAudienceReplacesList(t *testing.T) {
+	b := base.New(t)
+	_, e := b.Service().RegisterClient(
+		register_client.NewFleetRequest("alfa", nil, []string{"bravo"}, nil),
+	)
+	assert.FatalOnError(t, e)
+	row, f := b.Service().UpdateClient(
+		"alfa",
+		nil,
+		nil,
+		nil,
+		nil,
+		"",
+		[]string{"charlie", "delta"},
+	)
+	assert.FatalOnError(t, f)
+	assert.String(t, "client_credentials", row.GrantTypes)
+	assert.String(t, "charlie delta", row.Audiences)
+}

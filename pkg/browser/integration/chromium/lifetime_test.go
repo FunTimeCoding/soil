@@ -127,7 +127,7 @@ func TestPruneReleasesTargetGoroutines(t *testing.T) {
 	time.Sleep(constant.ChromiumFixtureCloseSettlePeriod)
 	before := runtime.NumGoroutine()
 
-	for i := 0; i < constant.ChromiumFixtureSharedCycleCount; i++ {
+	for range constant.ChromiumFixtureSharedCycleCount {
 		w.Cycle(s)
 	}
 
@@ -145,7 +145,7 @@ func TestReconnectReleasesAbandonedTargetGoroutines(t *testing.T) {
 	time.Sleep(constant.ChromiumFixtureCloseSettlePeriod)
 	before := runtime.NumGoroutine()
 
-	for i := 0; i < constant.ChromiumFixtureSharedCycleCount; i++ {
+	for range constant.ChromiumFixtureSharedCycleCount {
 		errors.LogOnError(chromedp.Cancel(s.Client.Context()))
 		assert.StringContains(t, "quiet", s.Body(identifier))
 	}
@@ -162,7 +162,7 @@ func TestSharedClientReuseKeepsTab(t *testing.T) {
 	s := base.New(t)
 	identifier := s.OpenTab(constant.ChromiumFixtureQuietRoute)
 
-	for i := 0; i < constant.ChromiumFixtureSharedCycleCount; i++ {
+	for range constant.ChromiumFixtureSharedCycleCount {
 		assert.StringContains(t, "quiet", s.Body(identifier))
 	}
 

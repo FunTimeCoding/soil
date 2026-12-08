@@ -10,13 +10,13 @@ func TypeMembers(o types.Object) []types.Object {
 		return result
 	}
 
-	for i := range named.NumMethods() {
-		result = append(result, named.Method(i))
+	for method := range named.Methods() {
+		result = append(result, method)
 	}
 
 	if structure, isStruct := named.Underlying().(*types.Struct); isStruct {
-		for i := range structure.NumFields() {
-			result = append(result, structure.Field(i))
+		for field := range structure.Fields() {
+			result = append(result, field)
 		}
 	}
 

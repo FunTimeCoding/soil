@@ -11,9 +11,7 @@ func (c *Client) LatestRuns(owner, repo string) ([]*run.Run, error) {
 		c.context,
 		owner,
 		repo,
-		&github.ListWorkflowRunsOptions{
-			ListOptions: github.ListOptions{PerPage: 100},
-		},
+		&github.ListWorkflowRunsOptions{PerPage: 100},
 	)
 
 	if e != nil {

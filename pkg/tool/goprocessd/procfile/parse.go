@@ -15,7 +15,7 @@ func Parse(path string) ([]Entry, error) {
 
 	var result []Entry
 
-	for _, line := range strings.Split(string(content), "\n") {
+	for line := range strings.SplitSeq(string(content), "\n") {
 		tokens := strings.SplitN(line, ":", 2)
 
 		if len(tokens) != 2 || len(tokens[0]) == 0 || tokens[0][0] == '#' {

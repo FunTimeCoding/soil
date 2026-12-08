@@ -35,7 +35,7 @@ func ExportTestHelpers() {
 	defer closeService()
 	s := symbol.New(w, c)
 
-	for _, line := range strings.Split(string(content), "\n") {
+	for line := range strings.SplitSeq(string(content), "\n") {
 		name := strings.TrimSpace(line)
 
 		if name == "" {

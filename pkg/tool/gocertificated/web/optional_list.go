@@ -15,7 +15,7 @@ func optionalList(
 
 	var result []string
 
-	for _, item := range strings.Split(value, stringsConstant.Comma) {
+	for item := range strings.SplitSeq(value, stringsConstant.Comma) {
 		if trimmed := strings.TrimSpace(item); trimmed != "" {
 			result = append(result, trimmed)
 		}

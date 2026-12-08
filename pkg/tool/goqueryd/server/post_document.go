@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/timeout"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/generated/server"
+	"maps"
 )
 
 func (s *Server) PostDocument(
@@ -14,9 +15,7 @@ func (s *Server) PostDocument(
 	metadata := map[string][]string{}
 
 	if r.Body.Metadata != nil {
-		for key, value := range *r.Body.Metadata {
-			metadata[key] = value
-		}
+		maps.Copy(metadata, *r.Body.Metadata)
 	}
 
 	if r.Body.SourceType != nil && *r.Body.SourceType != "" {

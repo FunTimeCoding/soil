@@ -1,5 +1,7 @@
 package scan
 
+import "slices"
+
 func isSuppressed(
 	suppress map[string][]string,
 	operationIdentifier string,
@@ -11,11 +13,5 @@ func isSuppressed(
 		return false
 	}
 
-	for _, k := range keys {
-		if k == concernKey {
-			return true
-		}
-	}
-
-	return false
+	return slices.Contains(keys, concernKey)
 }

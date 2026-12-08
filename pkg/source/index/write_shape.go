@@ -23,8 +23,7 @@ func writeShape(
 
 		seen[t] = true
 
-		for i := range t.NumField() {
-			f := t.Field(i)
+		for f := range t.Fields() {
 			b.WriteString(join.Empty(f.Name, " `", string(f.Tag), "` "))
 			writeShape(b, f.Type, seen)
 		}

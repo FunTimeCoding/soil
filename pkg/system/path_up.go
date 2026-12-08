@@ -8,7 +8,7 @@ func PathUp(
 ) string {
 	result := path
 
-	for i := 0; i < levels; i++ {
+	for range levels {
 		result = filepath.Dir(result)
 	}
 

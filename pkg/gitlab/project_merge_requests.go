@@ -21,11 +21,9 @@ func (c *Client) ProjectMergeRequests(
 
 	for {
 		o := &gitlab.ListProjectMergeRequestsOptions{
-			State: &state,
-			ListOptions: gitlab.ListOptions{
-				PerPage: constant.PerPage100,
-				Page:    number,
-			},
+			State:   &state,
+			PerPage: constant.PerPage100,
+			Page:    number,
 		}
 		page, _, e := c.client.MergeRequests.ListProjectMergeRequests(
 			project,

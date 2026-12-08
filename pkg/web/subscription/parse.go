@@ -15,7 +15,7 @@ func Parse(r *http.Request) Subscription {
 
 	result := Subscription{}
 
-	for _, s := range strings.Split(value, ",") {
+	for s := range strings.SplitSeq(value, ",") {
 		result[s] = true
 	}
 

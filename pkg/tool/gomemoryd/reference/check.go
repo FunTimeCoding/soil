@@ -18,7 +18,7 @@ func Check(
 ) []*Finding {
 	declared, result := declare(bases, r)
 
-	for _, line := range strings.Split(content, stringsConstant.Unix) {
+	for line := range strings.SplitSeq(content, stringsConstant.Unix) {
 		parts := strings.Split(line, string(lintConstant.Backtick))
 
 		for i, part := range parts {

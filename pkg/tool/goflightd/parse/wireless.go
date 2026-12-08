@@ -10,7 +10,7 @@ func Wireless(text string) map[string]string {
 	result := make(map[string]string)
 	section := ""
 
-	for _, l := range strings.Split(text, "\n") {
+	for l := range strings.SplitSeq(text, "\n") {
 		trimmed := strings.TrimSpace(l)
 
 		if trimmed == "" || strings.Trim(trimmed, "—-=") == "" {

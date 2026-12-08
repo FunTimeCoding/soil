@@ -2,6 +2,7 @@ package form
 
 import (
 	"github.com/funtimecoding/soil/pkg/web/constant"
+	"maps"
 	"net/http"
 	"net/url"
 )
@@ -15,10 +16,6 @@ func IdentifierRedirect(
 	values url.Values,
 ) {
 	carried := url.Values{constant.FormParameter: {identifier}}
-
-	for k, list := range values {
-		carried[k] = list
-	}
-
+	maps.Copy(carried, values)
 	Redirect(w, r, path, message, carried)
 }

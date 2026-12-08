@@ -24,8 +24,8 @@ func checkMemberCollision(
 		return nil
 	}
 
-	for i := range named.NumMethods() {
-		if named.Method(i).Name() == targetName {
+	for method := range named.Methods() {
+		if method.Name() == targetName {
 			return conflict.Format(
 				"method %s already exists on %s in %s",
 				targetName,

@@ -6,6 +6,7 @@ import (
 	"github.com/dave/dst/decorator"
 	"github.com/funtimecoding/soil/pkg/source/imports"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
+	"maps"
 )
 
 func Restored(
@@ -16,11 +17,7 @@ func Restored(
 ) ([]byte, error) {
 	r := decorator.NewRestorerWithImports(packagePath, resolver)
 	f := r.FileRestorer()
-
-	for importPath, alias := range aliases {
-		f.Alias[importPath] = alias
-	}
-
+	maps.Copy(f.Alias, aliases)
 	var buffer bytes.Buffer
 
 	if e := f.Fprint(&buffer, file); e != nil {

@@ -32,8 +32,8 @@ func literalFields(
 
 	var result []string
 
-	for i := range structure.NumFields() {
-		if name := structure.Field(i).Name(); set[name] {
+	for field := range structure.Fields() {
+		if name := field.Name(); set[name] {
 			result = append(result, name)
 		}
 	}

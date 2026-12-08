@@ -2,6 +2,7 @@ package convert
 
 import (
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert"
+	"maps"
 	"time"
 )
 
@@ -13,10 +14,7 @@ func Alert(a *alert.Alert) *SlimAlert {
 	}
 
 	labels := make(map[string]string, len(a.Remaining))
-
-	for k, v := range a.Remaining {
-		labels[k] = v
-	}
+	maps.Copy(labels, a.Remaining)
 
 	return &SlimAlert{
 		Name:        a.Name,

@@ -9,8 +9,8 @@ func answersError(o types.Object) bool {
 	r := o.Type().(*types.Signature).Results()
 	failure := types.Universe.Lookup(constant.ErrorType).Type()
 
-	for i := range r.Len() {
-		if types.Identical(r.At(i).Type(), failure) {
+	for v := range r.Variables() {
+		if types.Identical(v.Type(), failure) {
 			return true
 		}
 	}

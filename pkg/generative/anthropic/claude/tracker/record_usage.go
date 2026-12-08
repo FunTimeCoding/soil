@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude/pricing"
 	"github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
+	"slices"
 )
 
 func (s *State) recordUsage(
@@ -14,10 +15,8 @@ func (s *State) recordUsage(
 	if m.Identifier != "" {
 		key := join.Empty(m.Identifier, request)
 
-		for _, seen := range s.RecentMessages {
-			if seen == key {
-				return
-			}
+		if slices.Contains(s.RecentMessages, key) {
+			return
 		}
 
 		s.RecentMessages = append(s.RecentMessages, key)

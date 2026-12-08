@@ -36,7 +36,7 @@ func TestGaugePublishesEveryKind(t *testing.T) {
 func TestGaugeCountsItemsNotFindings(t *testing.T) {
 	s := service_tester.New(t)
 
-	for i := 0; i < 3; i++ {
+	for range 3 {
 		assert.FatalOnError(
 			t,
 			s.Store.Store.PushQueue(

@@ -19,9 +19,7 @@ func (c *Client) CommitDiff(
 	result, _, e := c.client.Commits.GetCommitDiff(
 		project,
 		sha,
-		&gitlab.GetCommitDiffOptions{
-			ListOptions: gitlab.ListOptions{PerPage: limit},
-		},
+		&gitlab.GetCommitDiffOptions{PerPage: limit},
 		gitlab.WithContext(x),
 	)
 

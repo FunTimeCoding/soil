@@ -25,17 +25,14 @@ func (o *Tester) Subscribe(s *base.Server) (<-chan Event, func()) {
 		for scanner.Scan() {
 			line := scanner.Text()
 
-			if strings.HasPrefix(line, "event: ") {
-				name = strings.TrimPrefix(line, "event: ")
+			if after, okay := strings.CutPrefix(line, "event: "); okay {
+				name = after
 				lines = nil
-			} else if strings.HasPrefix(
+			} else if after, okay := strings.CutPrefix(
 				line,
 				constant.StreamPayloadPrefix,
-			) {
-				lines = append(
-					lines,
-					strings.TrimPrefix(line, constant.StreamPayloadPrefix),
-				)
+			); okay {
+				lines = append(lines, after)
 			} else if line == "" && name != "" {
 				events <- Event{Name: name, Payload: join.NewLine(lines)}
 				name = ""

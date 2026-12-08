@@ -9,7 +9,7 @@ import (
 func ParseUnits(output string) map[string]string {
 	result := make(map[string]string)
 
-	for _, line := range strings.Split(output, stringsConstant.Unix) {
+	for line := range strings.SplitSeq(output, stringsConstant.Unix) {
 		fields := strings.Fields(line)
 
 		if len(fields) < 4 || fields[1] != constant.UnitLoaded ||

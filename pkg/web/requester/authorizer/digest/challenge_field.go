@@ -10,18 +10,18 @@ func challengeField(
 	name string,
 ) string {
 	marker := join.Empty(name, `="`)
-	start := strings.Index(challenge, marker)
+	_, after, okay := strings.Cut(challenge, marker)
 
-	if start < 0 {
+	if !okay {
 		return ""
 	}
 
-	rest := challenge[start+len(marker):]
-	end := strings.Index(rest, `"`)
+	rest := after
+	before0, _, ok0 := strings.Cut(rest, `"`)
 
-	if end < 0 {
+	if !ok0 {
 		return ""
 	}
 
-	return rest[:end]
+	return before0
 }

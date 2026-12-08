@@ -20,10 +20,8 @@ func (c *Client) RegistryRepositories(
 		page, r, e := c.client.ContainerRegistry.ListProjectRegistryRepositories(
 			project,
 			&gitlab.ListProjectRegistryRepositoriesOptions{
-				ListOptions: gitlab.ListOptions{
-					PerPage: constant.PerPage100,
-					Page:    number,
-				},
+				PerPage: constant.PerPage100,
+				Page:    number,
 			},
 			gitlab.WithContext(x),
 		)

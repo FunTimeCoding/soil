@@ -4,8 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/kubernetes/constant"
 	"github.com/funtimecoding/soil/pkg/kubernetes/types/native/pod"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	core "k8s.io/api/core/v1"
-	meta "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/api/core/v1"
 )
 
 func (c *Client) Pod(
@@ -25,9 +24,7 @@ func (c *Client) Pod(
 	}
 
 	return pod.New(
-		&core.Pod{
-			ObjectMeta: meta.ObjectMeta{Namespace: namespace, Name: name},
-		},
+		&v1.Pod{Namespace: namespace, Name: name},
 		constant.InCluster,
 	), nil
 }

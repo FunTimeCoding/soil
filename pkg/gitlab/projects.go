@@ -34,10 +34,8 @@ func (c *Client) Projects(x context.Context) ([]*project.Project, error) {
 	for {
 		page, _, e := c.client.Projects.ListProjects(
 			&gitlab.ListProjectsOptions{
-				ListOptions: gitlab.ListOptions{
-					PerPage: constant.PerPage100,
-					Page:    number,
-				},
+				PerPage: constant.PerPage100,
+				Page:    number,
 			},
 			gitlab.WithContext(x),
 		)

@@ -64,12 +64,10 @@ func (t *Tester) AddPod(p *pod.Pod) {
 	_, f := t.Clientset.CoreV1().Pods(p.Namespace).Create(
 		t.context(),
 		&core.Pod{
-			ObjectMeta: meta.ObjectMeta{
-				Name:      p.Name,
-				Namespace: p.Namespace,
-				Labels:    p.Labels,
-			},
-			Status: core.PodStatus{Phase: core.PodPhase(p.Phase)},
+			Name:      p.Name,
+			Namespace: p.Namespace,
+			Labels:    p.Labels,
+			Status:    core.PodStatus{Phase: core.PodPhase(p.Phase)},
 		},
 		meta.CreateOptions{},
 	)

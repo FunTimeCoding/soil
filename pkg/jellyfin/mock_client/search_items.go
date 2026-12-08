@@ -48,11 +48,7 @@ func (c *Client) SearchItems(
 		return nil, total, nil
 	}
 
-	end := start + perPage
-
-	if end > total {
-		end = total
-	}
+	end := min(start+perPage, total)
 
 	return matched[start:end], total, nil
 }

@@ -27,20 +27,18 @@ func (c *Client) PostSilence(
 
 	p := silence.NewPostSilencesParams()
 	p.Silence = &models.PostableSilence{
-		ID: identifier,
-		Silence: models.Silence{
-			Comment:   &comment,
-			CreatedBy: &c.author,
-			Matchers: []*models.Matcher{
-				{
-					Name:    new(constant.AlertnameLabel),
-					Value:   &alert,
-					IsRegex: new(false),
-				},
+		ID:        identifier,
+		Comment:   &comment,
+		CreatedBy: &c.author,
+		Matchers: []*models.Matcher{
+			{
+				Name:    new(constant.AlertnameLabel),
+				Value:   &alert,
+				IsRegex: new(false),
 			},
-			StartsAt: new(soilTime.Scan(start)),
-			EndsAt:   new(soilTime.Scan(end)),
 		},
+		StartsAt: new(soilTime.Scan(start)),
+		EndsAt:   new(soilTime.Scan(end)),
 	}
 	r, e := c.client.Silence.PostSilences(p)
 

@@ -7,12 +7,11 @@ import (
 	netboxClient "github.com/funtimecoding/soil/pkg/tool/gonetboxd/client"
 	netbox "github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	authorization "github.com/funtimecoding/soil/pkg/web/authorization/client"
-	"github.com/funtimecoding/soil/pkg/web/option"
 )
 
 func New() *Atlas {
 	return &Atlas{
-		Web: option.Web{Authorization: authorization.NewEnvironment},
+		Authorization: authorization.NewEnvironment,
 		Netbox: func() netbox.Client {
 			return netboxClient.NewEnvironment()
 		},

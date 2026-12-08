@@ -75,12 +75,7 @@ func sessionPrint(c *command_context.Context) *cobra.Command {
 			}
 
 			if tail > 0 {
-				from = turn - tail + 1
-
-				if from < 1 {
-					from = 1
-				}
-
+				from = max(turn-tail+1, 1)
 				to = turn
 			}
 

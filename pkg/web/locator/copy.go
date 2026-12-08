@@ -1,19 +1,14 @@
 package locator
 
+import "maps"
+
 import "net/url"
 
 func (l *Locator) Copy() *Locator {
 	value := url.Values{}
-
-	for k, v := range l.value {
-		value[k] = v
-	}
-
+	maps.Copy(value, l.value)
 	fragmentValue := url.Values{}
-
-	for k, v := range l.fragmentValue {
-		fragmentValue[k] = v
-	}
+	maps.Copy(fragmentValue, l.fragmentValue)
 
 	return &Locator{
 		scheme:        l.scheme,

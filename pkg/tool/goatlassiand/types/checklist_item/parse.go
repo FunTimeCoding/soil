@@ -5,7 +5,7 @@ import "strings"
 func Parse(value string) []*Item {
 	var result []*Item
 
-	for _, line := range strings.Split(value, "\n") {
+	for line := range strings.SplitSeq(value, "\n") {
 		line = strings.TrimSpace(line)
 
 		if line == "" {

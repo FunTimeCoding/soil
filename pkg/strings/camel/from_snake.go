@@ -9,7 +9,7 @@ import (
 func FromSnake(s string) string {
 	var b strings.Builder
 
-	for _, word := range strings.Split(s, constant.Underscore) {
+	for word := range strings.SplitSeq(s, constant.Underscore) {
 		if word == "" {
 			continue
 		}

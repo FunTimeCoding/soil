@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/prometheus/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/prometheus/alertmanager/api/v2/models"
+	"maps"
 	"slices"
 )
 
@@ -18,10 +19,7 @@ func New(
 
 	if v.Labels != nil {
 		remaining = make(models.LabelSet, len(v.Labels))
-
-		for k, v := range v.Labels {
-			remaining[k] = v
-		}
+		maps.Copy(remaining, v.Labels)
 	}
 
 	state := *v.Status.State

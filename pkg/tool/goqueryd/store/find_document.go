@@ -12,31 +12,31 @@ import (
 func (s *Store) FindDocument(reference string) (*result.Document, bool, error) {
 	var collection, path string
 
-	if strings.HasPrefix(reference, "qmd://") {
-		trimmed := strings.TrimPrefix(reference, "qmd://")
-		slash := strings.Index(trimmed, stringsConstant.Slash)
+	if after, okay := strings.CutPrefix(reference, "qmd://"); okay {
+		trimmed := after
+		before, after, okay := strings.Cut(trimmed, stringsConstant.Slash)
 
-		if slash == -1 {
+		if !okay {
 			return nil, false, validation.New(
 				"reference must be collection/path: %s",
 				reference,
 			)
 		}
 
-		collection = trimmed[:slash]
-		path = trimmed[slash+1:]
+		collection = before
+		path = after
 	} else {
-		slash := strings.Index(reference, stringsConstant.Slash)
+		before, after, okay := strings.Cut(reference, stringsConstant.Slash)
 
-		if slash == -1 {
+		if !okay {
 			return nil, false, validation.New(
 				"reference must be collection/path: %s",
 				reference,
 			)
 		}
 
-		collection = reference[:slash]
-		path = reference[slash+1:]
+		collection = before
+		path = after
 	}
 
 	row := s.database.QueryRow(

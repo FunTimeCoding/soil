@@ -38,7 +38,7 @@ func TestAcquireTargetDoesNotCloseTab(t *testing.T) {
 	t.Run(
 		"cached context survives repeated use",
 		func(t *testing.T) {
-			for i := 0; i < 5; i++ {
+			for i := range 5 {
 				done := make(chan error, 1)
 				go func() {
 					_, f := chromedp.Run(cached, chromedp.Title())

@@ -25,7 +25,7 @@ func (c *Client) SearchItems(
 	var types []string
 
 	if p.Types != nil {
-		for _, t := range strings.Split(*p.Types, ",") {
+		for t := range strings.SplitSeq(*p.Types, ",") {
 			types = append(types, strings.TrimSpace(t))
 		}
 	}

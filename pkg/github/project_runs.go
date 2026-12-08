@@ -12,9 +12,7 @@ func (c *Client) ProjectRuns(
 	name string,
 ) ([]*run.Run, error) {
 	var result []*run.Run
-	o := &github.ListWorkflowRunsOptions{
-		ListOptions: github.ListOptions{PerPage: constant.MaximumPerPage},
-	}
+	o := &github.ListWorkflowRunsOptions{PerPage: constant.MaximumPerPage}
 
 	for {
 		page, r, e := c.client.Actions.ListRepositoryWorkflowRuns(

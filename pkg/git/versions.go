@@ -10,11 +10,8 @@ func Versions(path string) semver.Versions {
 	var result semver.Versions
 
 	for _, t := range Tags(path) {
-		if strings.HasPrefix(t, constant.VersionPrefix) {
-			result = append(
-				result,
-				semver.New(strings.TrimPrefix(t, constant.VersionPrefix)),
-			)
+		if after, okay := strings.CutPrefix(t, constant.VersionPrefix); okay {
+			result = append(result, semver.New(after))
 		}
 	}
 

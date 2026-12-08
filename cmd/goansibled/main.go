@@ -11,7 +11,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/client"
 	gonetboxdConstant "github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
-	"github.com/funtimecoding/soil/pkg/web/locator"
 )
 
 func main() {
@@ -35,13 +34,7 @@ func main() {
 	o.LitePath = a.GetString(argumentConstant.Lite)
 
 	if environment.Exists(gonetboxdConstant.HostEnvironment) {
-		l := locator.Environment(
-			gonetboxdConstant.HostEnvironment,
-			gonetboxdConstant.PortEnvironment,
-			gonetboxdConstant.InsecureEnvironment,
-		)
-		token := environment.Required(gonetboxdConstant.TokenEnvironment)
-		o.Inventory = func() face.Client { return client.New(l, token) }
+		o.Inventory = func() face.Client { return client.NewEnvironment() }
 	}
 
 	goansibled.Run(o, s)

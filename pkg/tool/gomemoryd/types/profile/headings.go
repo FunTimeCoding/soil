@@ -14,7 +14,7 @@ func Headings(
 	var result []*Heading
 	inside := false
 
-	for _, line := range strings.Split(text, stringsConstant.Unix) {
+	for line := range strings.SplitSeq(text, stringsConstant.Unix) {
 		if slices.Contains(constant.SectionHeadings, line) {
 			inside = line == section
 

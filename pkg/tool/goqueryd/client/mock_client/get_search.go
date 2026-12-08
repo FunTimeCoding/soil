@@ -37,7 +37,7 @@ func (c *Client) GetSearch(
 
 		body := strings.ToLower(*d.Body)
 
-		for _, word := range strings.Fields(strings.ToLower(p.Query)) {
+		for word := range strings.FieldsSeq(strings.ToLower(p.Query)) {
 			if strings.Contains(body, word) {
 				d.Score = 1
 				found = append(found, d)

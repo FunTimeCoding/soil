@@ -5,8 +5,8 @@ import "go/types"
 func (o *Tester) Method(name string) types.Object {
 	o.t.Helper()
 
-	for i := range o.model.NumMethods() {
-		if m := o.model.Method(i); m.Name() == name {
+	for m := range o.model.Methods() {
+		if m.Name() == name {
 			return m
 		}
 	}

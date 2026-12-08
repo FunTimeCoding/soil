@@ -6,12 +6,12 @@ import (
 )
 
 func TrimScheme(s string) string {
-	if strings.HasPrefix(s, constant.SecurePrefix) {
-		return strings.TrimPrefix(s, constant.SecurePrefix)
+	if after, okay := strings.CutPrefix(s, constant.SecurePrefix); okay {
+		return after
 	}
 
-	if strings.HasPrefix(s, constant.InsecurePrefix) {
-		return strings.TrimPrefix(s, constant.InsecurePrefix)
+	if after, okay := strings.CutPrefix(s, constant.InsecurePrefix); okay {
+		return after
 	}
 
 	return s

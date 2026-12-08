@@ -37,7 +37,7 @@ func (o *Tester) ControlTar(controlTarPath string) string {
 			assert.StringContains(o.t, "size = ", content)
 			assert.StringContains(o.t, "datahash =", content)
 
-			for _, line := range strings.Split(content, "\n") {
+			for line := range strings.SplitSeq(content, "\n") {
 				if value, found := strings.CutPrefix(
 					line,
 					"datahash = ",

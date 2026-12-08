@@ -8,7 +8,7 @@ import (
 func upperCamel(name string) string {
 	var result []string
 
-	for _, s := range strings.Split(name, "_") {
+	for s := range strings.SplitSeq(name, "_") {
 		if s != "" {
 			result = append(result, upperFirst(s))
 		}

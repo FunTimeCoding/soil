@@ -36,7 +36,7 @@ func (w *Worker) record(r *reading.Reading) {
 		}
 	}
 
-	for _, flag := range strings.Fields(r.Variables[constant.StatusVariable]) {
+	for flag := range strings.FieldsSeq(r.Variables[constant.StatusVariable]) {
 		w.status.WithLabelValues(r.Server, r.Battery, statusWord(flag)).Set(1)
 	}
 

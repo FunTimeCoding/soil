@@ -11,11 +11,11 @@ func toSingleLine(lines []string) string {
 	}
 
 	first := lines[0]
-	open := strings.Index(first, "{")
+	before, _, okay := strings.Cut(first, "{")
 
-	if open == -1 {
+	if !okay {
 		return first
 	}
 
-	return fmt.Sprintf("%s {}", strings.TrimSpace(first[:open]))
+	return fmt.Sprintf("%s {}", strings.TrimSpace(before))
 }

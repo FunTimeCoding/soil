@@ -26,8 +26,8 @@ func (s *Spacing) decideHeldBlank(h *spacing_shape.Shape) bool {
 
 	if h.PastOpensBlock {
 		s.concern(
-			constant.BlankInsideFunctionKey,
-			constant.BlankInsideFunctionText,
+			constant.BlankInsideBlockKey,
+			constant.BlankInsideBlockText,
 			s.pendingBlankLine,
 			"",
 		)
@@ -38,8 +38,8 @@ func (s *Spacing) decideHeldBlank(h *spacing_shape.Shape) bool {
 		s.report.ChangedLine("")
 	} else {
 		s.concern(
-			constant.BlankInsideFunctionKey,
-			constant.BlankInsideFunctionText,
+			constant.BlankInsideBlockKey,
+			constant.BlankInsideBlockText,
 			s.pendingBlankLine,
 			"",
 		)

@@ -21,7 +21,7 @@ func (s *Service) ChannelDisplayName(c *model.Channel) string {
 		return c.Name
 	}
 
-	for _, p := range strings.Split(c.Name, "__") {
+	for p := range strings.SplitSeq(c.Name, "__") {
 		if p != me.Id {
 			other, f := s.User(p)
 

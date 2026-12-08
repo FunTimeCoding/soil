@@ -1,5 +1,7 @@
 package jinja_parser
 
+import "slices"
+
 import "github.com/funtimecoding/soil/pkg/salt/constant"
 
 func (p *Parser) tupleEnd(ends []string) bool {
@@ -10,11 +12,5 @@ func (p *Parser) tupleEnd(ends []string) bool {
 		return true
 	}
 
-	for _, e := range ends {
-		if p.isName(e) {
-			return true
-		}
-	}
-
-	return false
+	return slices.ContainsFunc(ends, p.isName)
 }

@@ -38,7 +38,7 @@ func rewrap(
 
 	longest := 0
 
-	for _, line := range strings.Split(string(source[start:last.Stop]), "\n") {
+	for line := range strings.SplitSeq(string(source[start:last.Stop]), "\n") {
 		longest = max(longest, utf8.RuneCountInString(line))
 	}
 

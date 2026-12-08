@@ -5,13 +5,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/godiscordd/constant"
 	"maragu.dev/gomponents"
 	"maragu.dev/gomponents/html"
+	"slices"
 )
 
 func MessageList(messages []*message.Message) gomponents.Node {
 	var rows []gomponents.Node
 
-	for i := len(messages) - 1; i >= 0; i-- {
-		rows = append(rows, messageRow(messages[i]))
+	for _, message := range slices.Backward(messages) {
+		rows = append(rows, messageRow(message))
 	}
 
 	return html.Div(

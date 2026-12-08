@@ -10,9 +10,9 @@ func packageNameOf(
 	v fs.FS,
 	path string,
 ) string {
-	for _, line := range strings.Split(vfs.ReadString(v, path), "\n") {
-		if strings.HasPrefix(line, "package ") {
-			return strings.TrimPrefix(line, "package ")
+	for line := range strings.SplitSeq(vfs.ReadString(v, path), "\n") {
+		if after, okay := strings.CutPrefix(line, "package "); okay {
+			return after
 		}
 	}
 

@@ -17,9 +17,7 @@ func closableReleases(
 
 	result := map[string]bool{}
 
-	for i := range s.NumFields() {
-		f := s.Field(i)
-
+	for f := range s.Fields() {
 		if !carriesObligation(f.Type()) {
 			continue
 		}

@@ -14,14 +14,12 @@ import (
 func TestSilence(t *testing.T) {
 	actual := silence.New(
 		&models.GettableSilence{
-			ID:     new(stringsConstant.UpperAlfa),
-			Status: &models.SilenceStatus{State: new(constant.ActiveState)},
-			Silence: models.Silence{
-				CreatedBy: new(stringsConstant.UpperBravo),
-				Comment:   new(stringsConstant.UpperCharlie),
-				StartsAt:  new(time.Scan(assert.NewMinute(0))),
-				EndsAt:    new(time.Scan(assert.NewMinute(10))),
-			},
+			ID:        new(stringsConstant.UpperAlfa),
+			Status:    &models.SilenceStatus{State: new(constant.ActiveState)},
+			CreatedBy: new(stringsConstant.UpperBravo),
+			Comment:   new(stringsConstant.UpperCharlie),
+			StartsAt:  new(time.Scan(assert.NewMinute(0))),
+			EndsAt:    new(time.Scan(assert.NewMinute(10))),
 		},
 		locator.New(stringsConstant.UpperDelta),
 	)

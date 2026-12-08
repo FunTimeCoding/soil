@@ -17,7 +17,7 @@ func notFound(
 		return fmt.Sprintf(constant.HintFormat, result, constant.WhitespaceOnly)
 	}
 
-	first := strings.SplitN(b.Search, "\n", 2)[0]
+	first, _, _ := strings.Cut(b.Search, "\n")
 	var lines []string
 
 	for i, line := range strings.Split(content, "\n") {

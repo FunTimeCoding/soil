@@ -12,11 +12,7 @@ func Run(
 	image string,
 ) {
 	tags := c.MustTags(image)
-	limit := len(tags)
-
-	if limit > constant.MaxDisplay {
-		limit = constant.MaxDisplay
-	}
+	limit := min(len(tags), constant.MaxDisplay)
 
 	for _, t := range tags[:limit] {
 		updated := ""

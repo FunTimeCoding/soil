@@ -19,9 +19,9 @@ func (c *Client) BranchRequest(
 		owner,
 		repository,
 		&github.PullRequestListOptions{
-			State:       constant.All,
-			Head:        join.Colon(owner, branch),
-			ListOptions: github.ListOptions{PerPage: 1},
+			State:   constant.All,
+			Head:    join.Colon(owner, branch),
+			PerPage: 1,
 		},
 	)
 

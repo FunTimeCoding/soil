@@ -6,11 +6,11 @@ import (
 )
 
 func resetText(s string) string {
-	i := strings.Index(s, constant.UsageResetMarker)
+	_, after, okay := strings.Cut(s, constant.UsageResetMarker)
 
-	if i < 0 {
+	if !okay {
 		return ""
 	}
 
-	return strings.TrimSpace(s[i+len(constant.UsageResetMarker):])
+	return strings.TrimSpace(after)
 }

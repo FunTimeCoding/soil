@@ -7,8 +7,8 @@ import (
 
 func trimPlatformSuffix(stem string) string {
 	for _, suffix := range constant.PlatformSuffixes {
-		if strings.HasSuffix(stem, suffix) {
-			return strings.TrimSuffix(stem, suffix)
+		if before, okay := strings.CutSuffix(stem, suffix); okay {
+			return before
 		}
 	}
 

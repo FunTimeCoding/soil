@@ -30,7 +30,7 @@ func (s *Service) PostLogoutLocator(
 		return "", f
 	}
 
-	for _, registered := range strings.Split(row.RedirectLocators, "\n") {
+	for registered := range strings.SplitSeq(row.RedirectLocators, "\n") {
 		u, g := url.Parse(registered)
 
 		if g == nil && u.Scheme == back.Scheme && u.Host == back.Host {

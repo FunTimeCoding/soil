@@ -19,10 +19,8 @@ func (c *Client) RunnerJobs(
 		page, _, e := c.client.Runners.ListRunnerJobs(
 			runner,
 			&gitlab.ListRunnerJobsOptions{
-				ListOptions: gitlab.ListOptions{
-					PerPage: constant.PerPage100,
-					Page:    number,
-				},
+				PerPage: constant.PerPage100,
+				Page:    number,
 				OrderBy: new(constant.Identifier),
 				Sort:    new(constant.Descending),
 			},

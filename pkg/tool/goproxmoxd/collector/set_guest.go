@@ -34,7 +34,7 @@ func (c *Collector) SetGuest(
 	c.guest.DiskRead.WithLabelValues(label...).Set(float64(r.DiskRead))
 	c.guest.DiskWritten.WithLabelValues(label...).Set(float64(r.DiskWrite))
 
-	for _, tag := range strings.Split(r.Tags, ",") {
+	for tag := range strings.SplitSeq(r.Tags, ",") {
 		if tag == "" {
 			continue
 		}

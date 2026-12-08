@@ -1,10 +1,7 @@
 package option
 
-import (
-	"github.com/funtimecoding/soil/pkg/web/authorization/client"
-	"github.com/funtimecoding/soil/pkg/web/option"
-)
+import "github.com/funtimecoding/soil/pkg/web/authorization/client"
 
 func New() *Log {
-	return &Log{Web: option.Web{Authorization: client.OptionalEnvironment()}}
+	return &Log{Authorization: client.OptionalEnvironment()}
 }

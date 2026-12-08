@@ -14,7 +14,7 @@ func parse(
 	result := []*holder.Holder{}
 	var current *holder.Holder
 
-	for _, line := range strings.Split(output, "\n") {
+	for line := range strings.SplitSeq(output, "\n") {
 		if line == "" {
 			continue
 		}

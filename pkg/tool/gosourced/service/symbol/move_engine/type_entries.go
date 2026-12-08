@@ -25,8 +25,8 @@ func TypeEntries(
 
 	objects := []types.Object{typeObject}
 
-	for i := range named.NumMethods() {
-		objects = append(objects, named.Method(i))
+	for method := range named.Methods() {
+		objects = append(objects, method)
 	}
 
 	var result []*relocation.Entry

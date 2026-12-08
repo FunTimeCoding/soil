@@ -2,6 +2,7 @@ package lifecycle
 
 import (
 	"github.com/funtimecoding/soil/pkg/lifecycle/constant"
+	"slices"
 	"time"
 )
 
@@ -12,8 +13,8 @@ func (l *Lifecycle) Close() {
 		w.Close()
 	}
 
-	for i := len(l.component) - 1; i >= 0; i-- {
-		l.component[i].Close()
+	for _, v := range slices.Backward(l.component) {
+		v.Close()
 	}
 
 	for _, w := range l.drainer {

@@ -5,7 +5,7 @@ import "strings"
 func (p *Page) terms() []string {
 	var result []string
 
-	for _, word := range strings.Fields(p.query) {
+	for word := range strings.FieldsSeq(p.query) {
 		if strings.HasPrefix(word, "-") {
 			continue
 		}

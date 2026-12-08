@@ -19,9 +19,8 @@ func DeleteTwice() {
 	m.MustDeletePost(p)
 	e := m.DeletePost(p)
 	console.Format("Second delete error: %v\n", e)
-	var f *model.AppError
 
-	if errors.As(e, &f) {
+	if f, okay := errors.AsType[*model.AppError](e); okay {
 		console.Format("AppError identifier %s status %d\n", f.Id, f.StatusCode)
 	}
 }

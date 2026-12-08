@@ -12,7 +12,7 @@ func ParsePolicy(output string) map[string]*service_policy.Policy {
 	var name string
 	var installed bool
 
-	for _, line := range strings.Split(output, stringsConstant.Unix) {
+	for line := range strings.SplitSeq(output, stringsConstant.Unix) {
 		trimmed := strings.TrimSpace(line)
 
 		if trimmed == "" {

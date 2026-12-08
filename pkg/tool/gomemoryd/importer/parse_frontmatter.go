@@ -6,7 +6,7 @@ func parseFrontmatter(
 	block string,
 	m *ParsedMemory,
 ) {
-	for _, line := range strings.Split(block, "\n") {
+	for line := range strings.SplitSeq(block, "\n") {
 		line = strings.TrimSpace(line)
 
 		if k, v, okay := strings.Cut(line, ":"); okay {

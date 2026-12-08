@@ -70,12 +70,7 @@ func sessionPeek(c *command_context.Context) *cobra.Command {
 				return
 			}
 
-			head := n
-
-			if head > total {
-				head = total
-			}
-
+			head := min(n, total)
 			tail := n
 
 			if head+tail > total {
@@ -87,11 +82,7 @@ func sessionPeek(c *command_context.Context) *cobra.Command {
 			samples := 0
 
 			if remaining > 0 && middle > 0 {
-				samples = remaining / 2
-
-				if samples > middle {
-					samples = middle
-				}
+				samples = min(remaining/2, middle)
 			}
 
 			for _, entry := range p.Entries[:head] {
