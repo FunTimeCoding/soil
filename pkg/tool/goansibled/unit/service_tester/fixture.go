@@ -13,6 +13,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/client"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -80,7 +81,7 @@ func fixture(
 		host, port := network.SplitHostPort(s.Listener.Addr().String())
 		l := locator.New(host).Port(port).Insecure()
 		o.Inventory = func() face.Client {
-			return client.New(l, constant.FixtureToken)
+			return client.New(l, bearer.New(constant.FixtureToken))
 		}
 	}
 

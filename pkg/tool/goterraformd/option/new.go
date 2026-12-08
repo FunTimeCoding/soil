@@ -9,6 +9,7 @@ import (
 	provisionFace "github.com/funtimecoding/soil/pkg/provision/face"
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 )
 
 func New() *Terraform {
@@ -27,7 +28,7 @@ func New() *Terraform {
 				clients,
 				provisionClient.New(
 					locator.New(host).Port(port).Insecure(),
-					result.DownstreamToken,
+					bearer.New(result.DownstreamToken),
 				))
 		}
 

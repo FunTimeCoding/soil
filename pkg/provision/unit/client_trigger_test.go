@@ -22,6 +22,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/web"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"testing"
 )
 
@@ -30,7 +31,7 @@ func TestClientTriggerQueuesRunWithChanges(t *testing.T) {
 	s := runner_tester.Mount(t, n, memory.New())
 	c := provision.New(
 		locator.New(webConstant.Localhost).Port(s.Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	assert.FatalOnError(
@@ -68,7 +69,7 @@ func TestClientTriggerReachingNoHostSendsEmptyHosts(t *testing.T) {
 	s := runner_tester.Mount(t, n, memory.New())
 	c := provision.New(
 		locator.New(webConstant.Localhost).Port(s.Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	assert.FatalOnError(t, c.PostTrigger(change.New([]string{"alfa"}, nil)))
@@ -105,7 +106,7 @@ func TestClientTriggerWithoutTokenIsRefused(t *testing.T) {
 	s := runner_tester.Mount(t, n, memory.New())
 	c := provision.New(
 		locator.New(webConstant.Localhost).Port(s.Port).Insecure(),
-		"bravo",
+		bearer.New("bravo"),
 	)
 	defer c.Close()
 	e := c.PostTrigger(change.New([]string{"alfa"}, nil))
@@ -117,7 +118,7 @@ func TestClientTriggerWithoutTokenIsRefused(t *testing.T) {
 func TestClientTriggerToNobodyIsConnectionFailure(t *testing.T) {
 	c := provision.New(
 		locator.New(webConstant.Localhost).Port(1).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	e := c.PostTrigger(change.New([]string{"alfa"}, nil))
@@ -134,7 +135,7 @@ func TestClientTriggerReportsQueuedRunAsConflict(t *testing.T) {
 	)
 	c := provision.New(
 		locator.New(webConstant.Localhost).Port(s.Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	e := c.PostTrigger(change.New([]string{"alfa"}, nil))
@@ -152,7 +153,7 @@ func TestClientTriggerOnStoppedRunnerIsUnavailable(t *testing.T) {
 	)
 	c := provision.New(
 		locator.New(webConstant.Localhost).Port(s.Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	e := c.PostTrigger(change.New([]string{"alfa"}, nil))
@@ -170,7 +171,7 @@ func TestClientTriggerFailureIsCaptured(t *testing.T) {
 	)
 	c := provision.New(
 		locator.New(webConstant.Localhost).Port(s.Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	e := c.PostTrigger(change.New([]string{"alfa"}, nil))

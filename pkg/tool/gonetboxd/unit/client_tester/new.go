@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/unit/service_tester"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"testing"
 )
 
@@ -20,7 +21,7 @@ func New(
 		locator.New(webConstant.Localhost).Insecure().Port(
 			base.New(t, service_tester.WithClient(s)).Served().Port,
 		),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	t.Cleanup(result.Close)
 

@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"reflect"
 	"strings"
 	"testing"
@@ -39,7 +40,7 @@ func TestClientCoversEveryOperation(t *testing.T) {
 func TestClientAndItsMockKeepFace(t *testing.T) {
 	c := client.New(
 		locator.New(webConstant.Localhost).Port(1).Insecure(),
-		"alfa",
+		bearer.New("alfa"),
 	)
 	m := mock_client.New(t, "bravo")
 	clients := []face.Client{c, m}

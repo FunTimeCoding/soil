@@ -15,6 +15,7 @@ import (
 	goprocessdConstant "github.com/funtimecoding/soil/pkg/tool/goprocessd/constant"
 	process "github.com/funtimecoding/soil/pkg/tool/goprocessd/face"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer"
 )
 
 func peers(o *option.Atlas) {
@@ -35,9 +36,8 @@ func peers(o *option.Atlas) {
 	}
 
 	hosts := environment.Optional(goatlasdConstant.OutpostHostsEnvironment)
-	token := environment.Optional(gooutpostdConstant.TokenEnvironment)
 
-	if hosts == "" || token == "" {
+	if hosts == "" {
 		return
 	}
 
@@ -55,6 +55,12 @@ func peers(o *option.Atlas) {
 			u.Insecure()
 		}
 
-		return outpostClient.New(u, token)
+		return outpostClient.New(
+			u,
+			authorizer.Environment(
+				gooutpostdConstant.TokenEnvironment,
+				gooutpostdConstant.Identity.Name(),
+			),
+		)
 	}
 }

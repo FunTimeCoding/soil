@@ -15,6 +15,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goagentd/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/goagentd/unit/service_tester"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"testing"
 )
 
@@ -57,7 +58,7 @@ func TestRefusedTokenIsError(t *testing.T) {
 }
 
 func TestClientAndItsMockKeepFace(t *testing.T) {
-	r := client.New(locator.New("localhost").Insecure(), "quebec")
+	r := client.New(locator.New("localhost").Insecure(), bearer.New("quebec"))
 	m := mock_client.New(t)
 	clients := []face.Client{r, m}
 

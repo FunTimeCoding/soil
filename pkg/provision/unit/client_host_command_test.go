@@ -17,6 +17,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/provision/unit/runner_tester"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"github.com/funtimecoding/soil/pkg/web/upstream_server"
 	"testing"
 )
@@ -26,7 +27,7 @@ func TestClientHostCommandReturnsRun(t *testing.T) {
 	s := runner_tester.Mount(t, n, memory.New())
 	c := provision.New(
 		locator.New(webConstant.Localhost).Port(s.Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	result, e := c.PostHostCommand(t.Context(), "alfa", "bravo", "charlie")
@@ -62,7 +63,7 @@ func TestClientHostCommandWithoutHostSendsNone(t *testing.T) {
 	host, port := upstream_server.HostPort(t, s.URL)
 	c := provision.New(
 		locator.New(host).Port(port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	_, e := c.PostHostCommand(t.Context(), "alfa", "", "charlie")
@@ -79,7 +80,7 @@ func TestClientHostCommandUnknownNotFound(t *testing.T) {
 	)
 	c := provision.New(
 		locator.New(webConstant.Localhost).Port(s.Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	_, e := c.PostHostCommand(t.Context(), "alfa", "bravo", "charlie")
@@ -96,7 +97,7 @@ func TestClientHostCommandOutsideGroupInvalid(t *testing.T) {
 	)
 	c := provision.New(
 		locator.New(webConstant.Localhost).Port(s.Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	_, e := c.PostHostCommand(t.Context(), "alfa", "bravo", "charlie")
@@ -113,7 +114,7 @@ func TestClientHostCommandStoppedRunnerUnavailable(t *testing.T) {
 	)
 	c := provision.New(
 		locator.New(webConstant.Localhost).Port(s.Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	_, e := c.PostHostCommand(t.Context(), "alfa", "bravo", "charlie")
@@ -130,7 +131,7 @@ func TestClientHostCommandFaultCaptured(t *testing.T) {
 	)
 	c := provision.New(
 		locator.New(webConstant.Localhost).Port(s.Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	_, e := c.PostHostCommand(t.Context(), "alfa", "bravo", "charlie")

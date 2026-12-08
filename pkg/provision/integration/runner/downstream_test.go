@@ -18,6 +18,7 @@ import (
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/guard"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"testing"
 )
 
@@ -32,7 +33,7 @@ func TestApplyWithChangesTriggersDownstream(t *testing.T) {
 	defer v.Close()
 	c := client.New(
 		locator.New(webConstant.Localhost).Port(v.Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	s := runner_tester.New(t, runner_tester.WithDownstream(c))
@@ -76,7 +77,7 @@ func TestRefusedDownstreamIsCaptured(t *testing.T) {
 	defer v.Close()
 	c := client.New(
 		locator.New(webConstant.Localhost).Port(v.Port).Insecure(),
-		"bravo",
+		bearer.New("bravo"),
 	)
 	defer c.Close()
 	s := runner_tester.New(t, runner_tester.WithDownstream(c))

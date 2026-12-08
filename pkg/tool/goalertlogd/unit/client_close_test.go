@@ -8,6 +8,7 @@ import (
 	generated "github.com/funtimecoding/soil/pkg/tool/goalertlogd/generated/client"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -43,7 +44,7 @@ func TestClientCloseDropsIdleConnections(t *testing.T) {
 		locator.New("127.0.0.1").Port(
 			s.Listener.Addr().(*net.TCPAddr).Port,
 		).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	p := &generated.GetAlertsParams{Name: "HighMemory"}

@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/unit/base"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"testing"
 )
 
@@ -20,7 +21,7 @@ func TestRefusedTokenIsNotReachable(t *testing.T) {
 	s.SeedAlerts()
 	c := client.New(
 		locator.New(webConstant.Localhost).Insecure().Port(s.Served().Port),
-		"wrong-token",
+		bearer.New("wrong-token"),
 	)
 	t.Cleanup(c.Close)
 	assert.True(t, c.Reachable(t.Context()) != nil)

@@ -7,7 +7,7 @@ import (
 )
 
 func NewEnvironment() *Client {
-	return newAuthorized(
+	return New(
 		locator.Environment(
 			constant.HostEnvironment,
 			constant.PortEnvironment,

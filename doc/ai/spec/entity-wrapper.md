@@ -43,11 +43,6 @@ Fallback values for missing data, such as `JobNoUser`, belong to the domain's
 `<path>/constant/` package in an entity-prefixed file like `constant/job.go`,
 where goaudit expects them, not inside the entity package.
 
-A command that reaches the upstream through a daemon receives the daemon's
-generated types instead. `FromDaemon(v, host)` and `FromDaemonSlice` map them
-back onto the entity so `Format` still works, and the host lets the links stay
-clickable (`pkg/linkace/link/from_daemon.go`).
-
 ## Paging
 
 An upstream that pages gets a generic `page.Page[T]` and client methods in

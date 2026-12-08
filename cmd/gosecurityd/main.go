@@ -12,6 +12,7 @@ import (
 	gosecuritydConstant "github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/option"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 )
 
 func main() {
@@ -54,7 +55,7 @@ func main() {
 			gosecuritydConstant.AnsibleTokenEnvironment,
 		)
 		o.Ansible = func() face.Client {
-			return client.New(l, token)
+			return client.New(l, bearer.New(token))
 		}
 	}
 
