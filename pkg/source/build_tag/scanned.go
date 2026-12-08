@@ -4,6 +4,7 @@ import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/source"
 	"path/filepath"
+	"slices"
 	"strings"
 )
 
@@ -25,11 +26,8 @@ func Scanned(
 		return true
 	}
 
-	for _, name := range strings.Split(relative, string(filepath.Separator)) {
-		if source.IsExcludedDirectory(name) {
-			return false
-		}
-	}
-
-	return true
+	return !slices.ContainsFunc(
+		strings.Split(relative, string(filepath.Separator)),
+		source.IsExcludedDirectory,
+	)
 }

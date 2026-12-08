@@ -20,13 +20,13 @@ func (s *Server) query(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	v, e := s.service.Query(x, instance, a.Query)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.SuccessAny(convert.QueryResult(v))

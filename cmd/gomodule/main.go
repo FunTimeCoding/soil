@@ -15,7 +15,7 @@ import (
 )
 
 func main() {
-	s := instrument.NewCommandLine(gomoduleConstant.Identity)
+	s := instrument.NewOptionalCommandLine(gomoduleConstant.Identity)
 	defer func() { s.Flush(recover()) }()
 	directory := system.WorkDirectory()
 	v := option.New()

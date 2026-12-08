@@ -11,7 +11,7 @@ func ToStrings(a any) []string {
 
 	if v.Kind() == reflect.Slice {
 		for i := 0; i < v.Len(); i++ {
-			if s, okay := v.Index(i).Interface().(fmt.Stringer); okay {
+			if s, okay := reflect.TypeAssert[fmt.Stringer](v.Index(i)); okay {
 				result = append(result, s.String())
 			}
 		}

@@ -37,7 +37,11 @@ func hasSentryReporter(
 			}
 		}
 
-		for _, name := range []string{"New", "NewCommandLine"} {
+		for _, name := range []string{
+			"New",
+			"NewCommandLine",
+			"NewOptionalCommandLine",
+		} {
 			if parse.HasCall(
 				f,
 				"github.com/funtimecoding/soil/pkg/instrument",

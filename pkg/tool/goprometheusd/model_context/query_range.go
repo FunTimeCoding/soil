@@ -25,7 +25,7 @@ func (s *Server) queryRange(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	step := 60 * time.Second
@@ -37,7 +37,7 @@ func (s *Server) queryRange(
 	v, f := s.service.QueryRange(x, instance, a.Query, a.Start, a.End, step)
 
 	if f != nil {
-		return s.captureDetail(x, f)
+		return s.answer(x, f)
 	}
 
 	return response.SuccessAny(convert.QueryResult(v))

@@ -6,8 +6,8 @@ import (
 )
 
 func sessionSlug(path string) string {
-	if i := strings.LastIndex(path, stringsConstant.Slash); i >= 0 {
-		return path[:i]
+	if before, _, okay := strings.CutLast(path, stringsConstant.Slash); okay {
+		return before
 	}
 
 	return path

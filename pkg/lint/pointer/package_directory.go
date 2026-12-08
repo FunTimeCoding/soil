@@ -13,9 +13,12 @@ func PackageDirectory(s string) string {
 	directory := ""
 	base := trimmed
 
-	if i := strings.LastIndex(trimmed, stringsConstant.Slash); i != -1 {
-		directory = trimmed[:i]
-		base = trimmed[i+1:]
+	if before, after, okay := strings.CutLast(
+		trimmed,
+		stringsConstant.Slash,
+	); okay {
+		directory = before
+		base = after
 	}
 
 	if base == "" || unicode.IsUpper(rune(base[0])) {

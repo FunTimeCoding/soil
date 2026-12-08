@@ -22,7 +22,7 @@ func (s *Server) labelValues(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	var matches []string
@@ -46,7 +46,7 @@ func (s *Server) labelValues(
 	v, e := s.service.LabelValues(x, instance, a.Label, matches, span)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.SuccessAny(convert.LabelResult(v))

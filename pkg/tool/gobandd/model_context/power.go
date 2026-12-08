@@ -16,7 +16,7 @@ func (s *Server) power(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	change, f := s.service.Power(instance, operation, force)
@@ -26,7 +26,7 @@ func (s *Server) power(
 	}
 
 	if f != nil {
-		return s.captureDetail(x, f)
+		return s.answer(x, f)
 	}
 
 	return response.Success(

@@ -64,6 +64,17 @@ func TestMissingSentryWithCommandLineInstrument(t *testing.T) {
 	assert.Integer(t, 0, len(result))
 }
 
+func TestMissingSentryWithOptionalCommandLineInstrument(t *testing.T) {
+	v := fstest.MapFS{}
+	v["cmd/gotest/main.go"] = &fstest.MapFile{
+		Data: []byte(
+			"package main\n\nimport \"github.com/funtimecoding/soil/pkg/instrument\"\n\nfunc main() {\n\ts := instrument.NewOptionalCommandLine(constant.Identity)\n}\n",
+		),
+	}
+	result := scan.MissingSentry(v)
+	assert.Integer(t, 0, len(result))
+}
+
 func TestMissingSentryIgnoresToolPackage(t *testing.T) {
 	v := fstest.MapFS{}
 	v["cmd/gotest/main.go"] = &fstest.MapFile{

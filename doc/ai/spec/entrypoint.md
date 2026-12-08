@@ -111,11 +111,13 @@ stays nil. A package that can't know all its consumers offers `NewOptional`,
 keyed on the variable that has no sensible default, such as goclauded's token.
 
 A binary started by something whose environment we don't control uses
-`NewOptional` - `gobuild` on GitHub runners, `goffrelay` started by the
-browser. Those environments are nearly empty, and a required read there exits
-before doing anything, with an error nobody sees. Where we set the environment
-ourselves - hooks, launchd plists, our CI - the binary keeps `NewEnvironment`,
-and the variable goes where that invoker reads it from.
+`NewOptional` - `gobuild` and `gomodule` on GitHub runners, `goffrelay` started
+by the browser; a command-line tool's instrument comes from
+`go:pkg/instrument.NewOptionalCommandLine` then. Those environments are nearly
+empty, and a required read there exits before doing anything, with an error
+nobody sees. Where we set the environment ourselves - hooks, launchd plists, our
+CI - the binary keeps `NewEnvironment`, and the variable goes where that invoker
+reads it from.
 
 A daemon reads its required variables only in the serve path, so its import and
 install modes run without them.

@@ -4,5 +4,5 @@
 version: '2'
 run: {allow-serial-runners: true}
 linters:
-  disable: [unused]
+  enable: [modernize]
   settings: {errcheck: {check-blank: true}}

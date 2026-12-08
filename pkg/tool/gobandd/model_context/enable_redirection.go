@@ -16,13 +16,13 @@ func (s *Server) enableRedirection(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	enabled, f := s.service.EnableRedirection(instance)
 
 	if f != nil {
-		return s.captureDetail(x, f)
+		return s.answer(x, f)
 	}
 
 	if len(enabled) == 0 {
