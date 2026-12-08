@@ -20,7 +20,7 @@ func TestLoadSourceReadsOverlayBeforeDisk(t *testing.T) {
 	assert.FatalOnError(t, e)
 	assert.String(t, "package alfa\n\nvar Charlie = 1\n", string(b))
 	_, f := s.Read(bravo)
-	assert.NotNil(t, f)
+	assert.Error(t, f)
 }
 
 func TestLoadSourceNamesJoinOverlayAndDisk(t *testing.T) {

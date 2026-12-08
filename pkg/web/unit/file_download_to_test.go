@@ -74,7 +74,7 @@ func TestFileDownloadBrokenBodyLeavesNoFile(t *testing.T) {
 func TestFileDownloadRefusesEscapingName(t *testing.T) {
 	s := upstream_server.New(t)
 	parent := t.TempDir()
-	assert.NotNil(
+	assert.Error(
 		t,
 		file_download.New(s.URL).To(
 			filepath.Join(parent, "base"),

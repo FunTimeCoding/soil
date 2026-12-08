@@ -50,7 +50,7 @@ func TestRefusedCredentialIsNoOutage(t *testing.T) {
 	)
 	c := utilization_tester.New(t, s.URL)
 	_, e := c.Read(t.Context(), "expired")
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 	assert.False(t, unavailable.Is(e))
 	assert.FatalOnError(t, c.Reachable(t.Context()))
 }

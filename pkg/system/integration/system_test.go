@@ -18,14 +18,14 @@ func TestRunStart(t *testing.T) {
 	assert.True(t, r1.Panic)
 	r1.Panic = false
 	r1.Start("echo", constant.FixtureEchoText)
-	assert.True(t, r1.Error == nil)
+	assert.FatalOnError(t, r1.Error)
 	assert.String(t, "test", r1.OutputString)
 	assert.String(t, "", r1.ErrorString)
 	assert.Integer(t, 0, r1.Exit)
 	r2 := run.New()
 	r2.Panic = false
 	r2.Start("nonexistent")
-	assert.True(t, r2.Error != nil)
+	assert.Error(t, r2.Error)
 	assert.String(t, "", r2.OutputString)
 	assert.String(t, "", r2.ErrorString)
 
@@ -49,7 +49,7 @@ func TestStartFailureCarriesCommandError(t *testing.T) {
 	assert.WindowsSkip(t)
 	c := run.New().NoPanic()
 	c.Start(constant.Shell, constant.ShellCommand, "echo oops >&2; exit 3")
-	assert.NotNil(t, c.Error)
+	assert.Error(t, c.Error)
 	assert.Integer(t, 3, c.Exit)
 	assert.True(t, command.Is(c.Error))
 	failure := c.Error.(*command.CommandError)
@@ -110,7 +110,7 @@ func TestRunInput(t *testing.T) {
 	r := run.New()
 	r.Input = strings.NewReader("first\nsecond\n")
 	output := r.Start("cat")
-	assert.True(t, r.Error == nil)
+	assert.FatalOnError(t, r.Error)
 	assert.String(t, "first\nsecond", output)
 	assert.String(t, "first\nsecond", r.OutputString)
 }
@@ -123,7 +123,7 @@ func TestRunInputWithWriters(t *testing.T) {
 	r.Input = strings.NewReader("banana\napple\ncherry\n")
 	r.Writers(nil, &stderr)
 	output := r.Start("sort")
-	assert.True(t, r.Error == nil)
+	assert.FatalOnError(t, r.Error)
 	assert.String(t, "apple\nbanana\ncherry", output)
 	assert.String(t, "", stderr.String())
 }
@@ -170,6 +170,6 @@ func TestRunWritersStderr(t *testing.T) {
 func TestProcessKillIsNotError(t *testing.T) {
 	assert.WindowsSkip(t)
 	p := run.New().Open("sleep", "30")
-	assert.Nil(t, p.Kill())
+	assert.FatalOnError(t, p.Kill())
 	assert.Integer(t, -1, p.ExitCode())
 }

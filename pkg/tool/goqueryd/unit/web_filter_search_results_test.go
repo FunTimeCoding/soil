@@ -42,7 +42,7 @@ func TestFilterSearchResultsFacetsFollowFilter(t *testing.T) {
 		map[string]string{constant.FixtureAuthorKey: "one"},
 	)
 	author := store_tester.FindFacet(facets, constant.FixtureAuthorKey)
-	assert.NotNil(t, author)
+	assert.FatalNotNil(t, author)
 	assert.Integer(t, 1, author.Distinct)
 	assert.Integer(t, 2, author.Values["one"])
 	assert.Nil(t, store_tester.FindFacet(facets, constant.FixtureTagKey))

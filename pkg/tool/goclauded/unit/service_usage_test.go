@@ -15,14 +15,14 @@ func TestNoUsageYetIsAbsentNotFailure(t *testing.T) {
 	result, found, e := s.Usage.FindUsage()
 	assert.FatalOnError(t, e)
 	assert.False(t, found)
-	assert.True(t, result == nil)
+	assert.Nil(t, result)
 }
 
 func TestFailedUsageReadIsFailureNotAbsence(t *testing.T) {
 	s := service_tester.New(t)
 	s.Close()
 	_, found, e := s.Usage.FindUsage()
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 	assert.False(t, found)
 }
 

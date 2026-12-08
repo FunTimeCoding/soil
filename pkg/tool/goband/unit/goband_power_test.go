@@ -30,7 +30,7 @@ func TestDryRunSaysWhenShutdownWouldBeRefused(t *testing.T) {
 	var p plan.Power
 	notation.MustDecode(output, &p, false)
 	assert.String(t, "alfa", p.Instance)
-	assert.NotNil(t, p.Refusal)
+	assert.FatalNotNil(t, p.Refusal)
 	assert.String(
 		t,
 		"off soft graceful not offered: LMS on the host registers it; force cuts power instead",

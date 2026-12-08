@@ -36,9 +36,9 @@ func TestPrefixAddressesNameWhatHoldsEach(t *testing.T) {
 	assert.String(t, "alfa", *v[0].Device)
 	assert.String(t, "vip", *v[0].Role)
 	assert.String(t, "bravo.example.org", *v[0].DomainName)
-	assert.True(t, v[0].VirtualMachine == nil)
+	assert.Nil(t, v[0].VirtualMachine)
 	assert.String(t, "charlie", *v[1].VirtualMachine)
-	assert.True(t, v[1].Device == nil)
+	assert.Nil(t, v[1].Device)
 }
 
 func TestPrefixAddressesRefuseNonCidrBeforeNetBox(t *testing.T) {

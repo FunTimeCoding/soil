@@ -7,7 +7,7 @@ import (
 )
 
 func NewOptional() face.Client {
-	if !environment.Exists(goclaudeConstant.TokenEnvironment) {
+	if !environment.Exists(goclaudeConstant.HostEnvironment) {
 		return nil
 	}
 

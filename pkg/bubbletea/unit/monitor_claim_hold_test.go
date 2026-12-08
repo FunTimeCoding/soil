@@ -24,7 +24,7 @@ func TestWindowReceivesClaimsThroughHold(t *testing.T) {
 		generativeConstant.ModelContextTestToken,
 		memory.New(),
 	)
-	assert.Nil(t, g.Error)
+	assert.FatalOnError(t, g.Error)
 }
 
 func TestClosingWindowReleasesNoticeNobodyReads(t *testing.T) {

@@ -16,7 +16,7 @@ func TestNewLine(t *testing.T) {
 		stringsConstant.UpperCharlie,
 		false,
 	)
-	assert.NotNil(t, c)
+	assert.FatalNotNil(t, c)
 	assert.String(t, "line", c.Type)
 	assert.Integer(t, 1, c.Line)
 }
@@ -28,7 +28,7 @@ func TestNewFile(t *testing.T) {
 		stringsConstant.UpperCharlie,
 		false,
 	)
-	assert.NotNil(t, c)
+	assert.FatalNotNil(t, c)
 	assert.String(t, "file", c.Type)
 	assert.Integer(t, 0, c.Line)
 }
@@ -39,7 +39,7 @@ func TestNewPackage(t *testing.T) {
 		stringsConstant.UpperBravo,
 		stringsConstant.UpperCharlie,
 	)
-	assert.NotNil(t, c)
+	assert.FatalNotNil(t, c)
 	assert.String(t, "package", c.Type)
 	assert.Boolean(t, false, c.Fixed)
 }

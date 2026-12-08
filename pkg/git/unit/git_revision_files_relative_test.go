@@ -20,5 +20,5 @@ func TestRevisionFilesRefuseRelativePath(t *testing.T) {
 	relative, f := filepath.Rel(work, r.Clone)
 	assert.FatalOnError(t, f)
 	_, g := git.RevisionFiles(relative, constant.HeadReference, system.IsGoFile)
-	assert.NotNil(t, g)
+	assert.Error(t, g)
 }

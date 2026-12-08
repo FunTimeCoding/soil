@@ -10,9 +10,9 @@ import (
 func TestStampTurnEndRecordsBoundary(t *testing.T) {
 	s := store_tester.New(t)
 	s.EnsureSession("session-1")
-	assert.True(t, s.GetSession("session-1").LastTurnEndAt == nil)
+	assert.Nil(t, s.GetSession("session-1").LastTurnEndAt)
 	assert.FatalOnError(t, s.Store.StampTurnEnd("session-1", time.Now()))
-	assert.True(t, s.GetSession("session-1").LastTurnEndAt != nil)
+	assert.NotNil(t, s.GetSession("session-1").LastTurnEndAt)
 }
 
 func TestTurnEndBeforePromptMeansWorking(t *testing.T) {

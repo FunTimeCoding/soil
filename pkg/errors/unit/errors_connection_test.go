@@ -106,6 +106,6 @@ func TestLostHttp2ConnectionIsDropped(t *testing.T) {
 }
 
 func TestConnectionLeavesOtherErrorsAlone(t *testing.T) {
-	assert.True(t, connection.Classify(errors.New("bad request")) == nil)
-	assert.True(t, connection.Classify(nil) == nil)
+	assert.Nil(t, connection.Classify(errors.New("bad request")))
+	assert.Nil(t, connection.Classify(nil))
 }

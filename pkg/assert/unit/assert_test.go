@@ -62,7 +62,7 @@ func TestInteger64(t *testing.T) {
 }
 
 func TestNil(t *testing.T) {
-	assert.Nil(t, nil)
+	assert.FatalOnError(t, nil)
 }
 
 func TestNotEmpty(t *testing.T) {

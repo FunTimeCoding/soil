@@ -17,7 +17,7 @@ import (
 func TestStallClientPlain(t *testing.T) {
 	p := stall_client.New().Build()
 	defer p.Close()
-	assert.True(t, p.Transport().TLSClientConfig == nil)
+	assert.Nil(t, p.Transport().TLSClientConfig)
 	assert.Duration(t, 30*time.Second, p.Transport().ResponseHeaderTimeout)
 	assert.Duration(t, 0, p.Client().Timeout)
 }

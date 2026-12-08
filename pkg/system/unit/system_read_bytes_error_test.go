@@ -44,5 +44,5 @@ func TestReadBytesRefusesEscapingName(t *testing.T) {
 		base,
 		filepath.Join(soil.ParentDirectory, "outside"),
 	)
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 }

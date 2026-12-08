@@ -54,7 +54,7 @@ func TestRefusedTokenIsError(t *testing.T) {
 	_, e := c.GetStatus(t.Context())
 	assert.True(t, unexpected.Is(e))
 	assert.StringContains(t, "status status: 401", e.Error())
-	assert.NotNil(t, c.Reachable(t.Context()))
+	assert.Error(t, c.Reachable(t.Context()))
 }
 
 func TestClientAndItsMockKeepFace(t *testing.T) {

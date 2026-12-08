@@ -13,7 +13,7 @@ func NewLocal(
 ) *Client {
 	return build(
 		locator.New(constant.Identity.Name()).Insecure(),
-		"",
+		nil,
 		stall_client.New().Traced().Socket(
 			socket.Path(home, procfilePath),
 		).Build(),

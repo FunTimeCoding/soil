@@ -24,7 +24,7 @@ func TestMigrateAddsMessageIdentifierToQueue(t *testing.T) {
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, drained)
 	assert.String(t, "Ash: an answer", drained[0].Body)
-	assert.True(t, drained[0].MessageIdentifier == nil)
+	assert.Nil(t, drained[0].MessageIdentifier)
 }
 
 func TestMigrateMessageIsIdempotent(t *testing.T) {

@@ -21,9 +21,9 @@ func TestReadAccumulatesUsage(t *testing.T) {
 		claude_tester.AssistantUsageLine("m1", "r1", "claude-fable-5", fable),
 	)
 	s := tracker.New()
-	assert.Nil(t, claude_tester.TrackerRead(path, s))
+	assert.FatalOnError(t, claude_tester.TrackerRead(path, s))
 	tokens := s.Usage["fable"]
-	assert.NotNil(t, tokens)
+	assert.FatalNotNil(t, tokens)
 	assert.Integer(t, 1, tokens.Count)
 	assert.Integer(t, 10, tokens.Input)
 	assert.Integer(t, 100, tokens.Output)
@@ -40,12 +40,12 @@ func TestReadAccumulatesUsage(t *testing.T) {
 		path,
 		claude_tester.AssistantUsageLine("m2", "r2", "claude-opus-4-8", opus),
 	)
-	assert.Nil(t, claude_tester.TrackerRead(path, s))
+	assert.FatalOnError(t, claude_tester.TrackerRead(path, s))
 	tokens = s.Usage["fable"]
 	assert.Integer(t, 1, tokens.Count)
 	assert.Integer(t, 10, tokens.Input)
 	second := s.Usage["opus"]
-	assert.NotNil(t, second)
+	assert.FatalNotNil(t, second)
 	assert.Integer(t, 1, second.Count)
 	assert.Integer(t, 7, second.Input)
 	assert.Integer(t, 400, second.CacheCreation)
@@ -61,7 +61,7 @@ func TestReadTakesSlugArrivingAfterFirstRead(t *testing.T) {
 		claude_tester.AssistantUsageLine("m1", "r1", "claude-fable-5", fable),
 	)
 	s := tracker.New()
-	assert.Nil(t, claude_tester.TrackerRead(path, s))
+	assert.FatalOnError(t, claude_tester.TrackerRead(path, s))
 	assert.String(t, "", s.Slug)
 	claude_tester.New(t).AppendFile(
 		path,
@@ -73,7 +73,7 @@ func TestReadTakesSlugArrivingAfterFirstRead(t *testing.T) {
 		`{"type":"system","subtype":"turn_duration","slug":"loud-folding-heron"}
 `,
 	)
-	assert.Nil(t, claude_tester.TrackerRead(path, s))
+	assert.FatalOnError(t, claude_tester.TrackerRead(path, s))
 	assert.String(t, "quiet-folding-heron", s.Slug)
 }
 
@@ -89,7 +89,7 @@ func TestReadResetsOnShrink(t *testing.T) {
 		claude_tester.AssistantUsageLine("m2", "r2", "claude-fable-5", fable),
 	)
 	s := tracker.New()
-	assert.Nil(t, claude_tester.TrackerRead(path, s))
+	assert.FatalOnError(t, claude_tester.TrackerRead(path, s))
 	assert.Integer(t, 2, s.Usage["fable"].Count)
 
 	if e := os.WriteFile(
@@ -107,7 +107,7 @@ func TestReadResetsOnShrink(t *testing.T) {
 		t.Fatalf("rewrite %s: %v", path, e)
 	}
 
-	assert.Nil(t, claude_tester.TrackerRead(path, s))
+	assert.FatalOnError(t, claude_tester.TrackerRead(path, s))
 	assert.Integer(t, 1, s.Usage["fable"].Count)
 	assert.Integer(t, 1, s.Lines)
 }

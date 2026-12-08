@@ -21,7 +21,7 @@ func TestGetResource(t *testing.T) {
 			Namespace:    "default",
 		},
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.NotNil(t, result.Object)
 }
 
@@ -37,7 +37,7 @@ func TestGetResourceFiltered(t *testing.T) {
 			Namespace:    "default",
 		},
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	metadata, _ := result.Object["metadata"].(map[string]any)
 	_, hasManagedFields := metadata["managedFields"]
 	assert.False(t, hasManagedFields)
@@ -56,7 +56,7 @@ func TestGetResourceUnfiltered(t *testing.T) {
 			Unfiltered:   true,
 		},
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.NotNil(t, result.Object)
 	assert.Count(t, 0, result.Filtered)
 }
@@ -72,5 +72,5 @@ func TestGetResourceNotFound(t *testing.T) {
 			Namespace:    "default",
 		},
 	)
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 }

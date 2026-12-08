@@ -70,7 +70,7 @@ func TestUpstreamFailureIsNotNotFound(t *testing.T) {
 		"alfa",
 		&client.GetChannelPostsParams{Since: time.Time{}},
 	)
-	assert.True(t, e != nil)
+	assert.Error(t, e)
 	assert.False(t, not_found.Is(e))
 	assert.StringContains(t, "Invalid or expired session.", e.Error())
 }

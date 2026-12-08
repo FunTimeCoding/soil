@@ -200,14 +200,14 @@ func TestTranscriptCacheGrownFile(t *testing.T) {
 	c := transcript_cache.New(claude.NewDirectory(base))
 	assert.Integer(t, 1, len(c.ToolCalls("alfa")))
 	f, e := os.OpenFile(path, os.O_APPEND|os.O_WRONLY, 0644)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	_, e = f.WriteString(
 		coverage_tester.TranscriptLine(
 			constant.ReadTool,
 			"2026-08-20T11:00:00Z",
 		),
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	errors.PanicClose(f)
 	assert.Integer(t, 2, len(c.ToolCalls("alfa")))
 }

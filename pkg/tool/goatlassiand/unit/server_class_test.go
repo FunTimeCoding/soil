@@ -29,6 +29,6 @@ func TestFaultIsCaptured(t *testing.T) {
 	m, e := client_tester.New(t).GetIssue(
 		errors.Format("unexpected answer", "ALFA"),
 	)
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 	assert.Count(t, 1, m.Events())
 }

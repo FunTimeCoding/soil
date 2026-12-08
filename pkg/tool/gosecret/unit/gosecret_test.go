@@ -47,7 +47,7 @@ func TestEncodeSecret(t *testing.T) {
 func TestEncodeSecretWithoutDecoded(t *testing.T) {
 	s, e := gosecret.EncodeSecret(secret_tester.New(t).Manifest())
 	errors.PanicOnError(e)
-	assert.True(t, s == nil)
+	assert.Nil(t, s)
 }
 
 func TestCheckSyncAfterDecode(t *testing.T) {

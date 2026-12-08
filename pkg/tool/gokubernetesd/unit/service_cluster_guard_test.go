@@ -63,7 +63,7 @@ func TestClusterThatFailsDiscoveryRecoversOnNextCall(t *testing.T) {
 		nil,
 	)
 	_, _, e := c.ResolveResource("pod")
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 	_, namespaced, f := c.ResolveResource("pod")
 	assert.FatalOnError(t, f)
 	assert.True(t, namespaced)

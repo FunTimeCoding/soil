@@ -17,7 +17,7 @@ func TestCallsignReleasedAfterSevenDays(t *testing.T) {
 	s.Store.Advance(8 * 24 * time.Hour)
 	assert.Count(t, 0, s.Roster.RunTimeoutSweep())
 	e := s.Store.GetSession("session-1")
-	assert.True(t, e.Callsign == nil)
+	assert.Nil(t, e.Callsign)
 	assert.String(t, callsign, e.Name)
 }
 
@@ -28,7 +28,7 @@ func TestCallsignNotReleasedBeforeSevenDays(t *testing.T) {
 	s.Store.Advance(6 * 24 * time.Hour)
 	assert.Count(t, 0, s.Roster.RunTimeoutSweep())
 	e := s.Store.GetSession("session-1")
-	assert.True(t, e.Callsign != nil)
+	assert.NotNil(t, e.Callsign)
 }
 
 func TestCallsignRecycledAfterSweepRelease(t *testing.T) {

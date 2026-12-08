@@ -12,10 +12,10 @@ func TestCheckConsistencyDiscoversUnregistered(t *testing.T) {
 	s.Transcript.PopulateCache()
 	s.Transcript.CheckConsistency()
 	e := s.Store.GetSession("jsonl-only")
-	assert.True(t, e != nil)
+	assert.FatalNotNil(t, e)
 	assert.String(t, "test-session", e.Slug)
 	assert.True(t, e.Lines == 2)
-	assert.True(t, e.Callsign == nil)
+	assert.Nil(t, e.Callsign)
 	assert.String(t, "", e.Name)
 }
 
@@ -26,7 +26,7 @@ func TestCheckConsistencySkipsExisting(t *testing.T) {
 	s.Transcript.PopulateCache()
 	s.Transcript.CheckConsistency()
 	e := s.Store.GetSession("registered")
-	assert.True(t, e.Callsign != nil)
+	assert.NotNil(t, e.Callsign)
 }
 
 func TestBackfillSessionsEnriches(t *testing.T) {

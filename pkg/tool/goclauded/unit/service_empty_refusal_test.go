@@ -14,7 +14,7 @@ func TestEmptyRefusalAcceptsHusk(t *testing.T) {
 	r := s.Store.GetSession("husk")
 	result, e := s.Session.EmptyRefusal(r)
 	assert.FatalOnError(t, e)
-	assert.True(t, result == nil)
+	assert.Nil(t, result)
 }
 
 func TestEmptyRefusalNamesTurns(t *testing.T) {
@@ -118,5 +118,5 @@ func TestEmptyRefusalIgnoresLifecycleEvents(t *testing.T) {
 	r := s.Store.GetSession("husk")
 	result, e := s.Session.EmptyRefusal(r)
 	assert.FatalOnError(t, e)
-	assert.True(t, result == nil)
+	assert.Nil(t, result)
 }

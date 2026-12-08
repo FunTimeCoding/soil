@@ -44,7 +44,7 @@ func TestSelectionClearForgetsSession(t *testing.T) {
 
 func TestSelectionRefusesContextWithoutSession(t *testing.T) {
 	s := selection.New()
-	assert.NotNil(t, s.Select(t.Context(), "delta"))
+	assert.Error(t, s.Select(t.Context(), "delta"))
 	_, e := s.Active(t.Context())
 	assert.StringContains(t, "no model context session", e.Error())
 }

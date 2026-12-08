@@ -41,7 +41,7 @@ func TestFailedDumpLeavesNoFile(t *testing.T) {
 	s := service_tester.New(t)
 	s.Dump.Failure = unexpected.Format("pg_dump: connection refused")
 	_, e := s.Backup().Create(t.Context(), "alfa")
-	assert.True(t, e != nil)
+	assert.Error(t, e)
 	listed, f := s.Backup().List("alfa")
 	assert.FatalOnError(t, f)
 	assert.Count(t, 0, listed)

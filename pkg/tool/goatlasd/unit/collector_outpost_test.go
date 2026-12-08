@@ -169,5 +169,5 @@ func TestOutpostFailsWhenEveryTargetFails(t *testing.T) {
 		context.Background(),
 		gazetteer_tester.NewGazetteer(),
 	)
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 }

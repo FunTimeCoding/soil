@@ -12,7 +12,7 @@ func TestArgocdApplications(t *testing.T) {
 	s.AddArgoApp("sentry", "sentry", "Synced", "Healthy")
 	s.AddArgoApp("bot", "bot", "OutOfSync", "Degraded")
 	result, e := s.Service().ArgocdApplications(context.Background(), "test")
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Count(t, 2, result)
 	assert.String(t, "bot", result[0].Name)
 	assert.String(t, "OutOfSync", result[0].Sync)
@@ -30,6 +30,6 @@ func TestArgocdApplicationDetail(t *testing.T) {
 		"model-context",
 		false,
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.NotNil(t, result.Application)
 }

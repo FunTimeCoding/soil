@@ -7,19 +7,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/tool/goanalyze"
 	"github.com/funtimecoding/soil/pkg/tool/goanalyze/unit/scope_tester"
-	"os"
 	"path/filepath"
 	"testing"
 )
 
 func TestBrokenAnalyzedPackageAnswersThatItDoesNotLoad(t *testing.T) {
 	if o := scope_tester.ChildOptions("./caller/..."); o != nil {
-		found, e := goanalyze.Run(o)
+		_, e := goanalyze.Analyze(o)
 		resolve.ExitOnLoadFailure(e)
-
-		if found {
-			os.Exit(1)
-		}
 
 		return
 	}

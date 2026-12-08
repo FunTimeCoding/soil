@@ -23,12 +23,12 @@ func TestInventoryAcceptsDistinctIndexes(t *testing.T) {
 		instance.Instance{Name: "first", Index: 0},
 		instance.Instance{Name: "second", Index: 1},
 	)
-	assert.Nil(t, instance.ValidateIndexes(i))
+	assert.FatalOnError(t, instance.ValidateIndexes(i))
 	assert.Integer(t, 1, instance.Index(i, "second"))
 }
 
 func TestInventorySingleInstanceNeedsNoIndex(t *testing.T) {
-	assert.Nil(
+	assert.FatalOnError(
 		t,
 		instance.ValidateIndexes(
 			inventory.New[instance.Instance](instance.Instance{Name: "only"}),

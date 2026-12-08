@@ -20,7 +20,7 @@ func TestFindReferences(t *testing.T) {
 	)
 	assert.FatalOnError(t, e)
 	testutil.AssertBlocked(t, r, 0)
-	assert.NotNil(t, references)
+	assert.FatalNotNil(t, references)
 	assert.String(t, "Used", references.Symbol)
 	assert.Integer(t, 1, references.Total)
 	assert.Integer(t, 1, len(references.Locations))
@@ -42,7 +42,7 @@ func TestFindReferencesMethod(t *testing.T) {
 	)
 	assert.FatalOnError(t, e)
 	testutil.AssertBlocked(t, r, 0)
-	assert.NotNil(t, references)
+	assert.FatalNotNil(t, references)
 	assert.Integer(t, 1, references.Total)
 	assert.String(t, "pkg/caller/run.go", references.Locations[0].File)
 }
@@ -59,7 +59,7 @@ func TestFindReferencesUnknownSymbol(t *testing.T) {
 		"",
 	)
 	assert.FatalOnError(t, e)
-	assert.True(t, references == nil)
+	assert.Nil(t, references)
 	testutil.AssertBlockedContains(t, r, "Missing")
 }
 
@@ -75,7 +75,7 @@ func TestFileReferences(t *testing.T) {
 	)
 	assert.FatalOnError(t, e)
 	testutil.AssertBlocked(t, r, 0)
-	assert.NotNil(t, references)
+	assert.FatalNotNil(t, references)
 	assert.String(t, "pkg/target/constant/constant.go", references.File)
 	assert.Integer(t, 2, len(references.Symbols))
 	assert.String(t, "Used", references.Symbols[0].Symbol)
@@ -96,7 +96,7 @@ func TestFileReferencesMethods(t *testing.T) {
 	)
 	assert.FatalOnError(t, e)
 	testutil.AssertBlocked(t, r, 0)
-	assert.NotNil(t, references)
+	assert.FatalNotNil(t, references)
 	assert.Integer(t, 2, len(references.Symbols))
 	assert.String(t, "Thing", references.Symbols[0].Symbol)
 	assert.Integer(t, 1, references.Symbols[0].Total)
@@ -115,6 +115,6 @@ func TestFileReferencesUnknownFile(t *testing.T) {
 		"pkg/target/missing.go",
 	)
 	assert.FatalOnError(t, e)
-	assert.True(t, references == nil)
+	assert.Nil(t, references)
 	testutil.AssertBlockedContains(t, r, "missing.go")
 }

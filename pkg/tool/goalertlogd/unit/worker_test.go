@@ -24,7 +24,7 @@ func TestPollSavesNewAlert(t *testing.T) {
 	assert.Count(t, 1, records)
 	assert.String(t, "abc123", records[0].Fingerprint)
 	assert.String(t, "critical", records[0].Severity)
-	assert.True(t, records[0].End == nil)
+	assert.Nil(t, records[0].End)
 }
 
 func TestPollResolvesRemovedAlert(t *testing.T) {
@@ -42,7 +42,7 @@ func TestPollResolvesRemovedAlert(t *testing.T) {
 	o.Worker.Poll()
 	records := o.Alerts("HighMemory")
 	assert.Count(t, 1, records)
-	assert.True(t, records[0].End != nil)
+	assert.NotNil(t, records[0].End)
 }
 
 func TestPollIgnoresDuplicateFiring(t *testing.T) {
@@ -99,7 +99,7 @@ func TestRestartPollKeepsFiringOpen(t *testing.T) {
 	assert.Integer(t, 1, fresh.Firing())
 	records := fresh.Alerts("HighMemory")
 	assert.Count(t, 1, records)
-	assert.True(t, records[0].End == nil)
+	assert.Nil(t, records[0].End)
 }
 
 func TestRestartPollResolvesGone(t *testing.T) {
@@ -119,7 +119,7 @@ func TestRestartPollResolvesGone(t *testing.T) {
 	assert.Integer(t, 0, fresh.Firing())
 	records := fresh.Alerts("HighMemory")
 	assert.Count(t, 1, records)
-	assert.True(t, records[0].End != nil)
+	assert.NotNil(t, records[0].End)
 }
 
 func TestPollPrunesOldRecords(t *testing.T) {

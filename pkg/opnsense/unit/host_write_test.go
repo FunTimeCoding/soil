@@ -30,7 +30,7 @@ func TestDeleteHostAcceptsDeleted(t *testing.T) {
 		upstream_server.WithTLS(),
 		upstream_server.WithAnswer(`{"result":"deleted"}`),
 	)
-	assert.Nil(t, opnsense_tester.New(t, s.URL).DeleteHost("abc"))
+	assert.FatalOnError(t, opnsense_tester.New(t, s.URL).DeleteHost("abc"))
 }
 
 func TestAddHostRejectionIsValidation(t *testing.T) {
@@ -98,6 +98,6 @@ func TestAddHostReturnsIdentifier(t *testing.T) {
 		upstream_server.WithAnswer(`{"result":"saved","uuid":"a-b-c"}`),
 	)
 	result, e := opnsense_tester.New(t, s.URL).AddHost(request.New())
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.String(t, "a-b-c", result)
 }

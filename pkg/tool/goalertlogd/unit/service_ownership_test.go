@@ -74,7 +74,7 @@ func TestFailedRecordStillStampsAndNotifies(t *testing.T) {
 	s.Alertmanager.Fail(errors.Format("alertmanager refused", "test"))
 	v := s.Service()
 	_, e := v.Record()
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 	assert.False(t, v.LastPoll().IsZero())
 	assert.Integer(t, 1, len(changes))
 }

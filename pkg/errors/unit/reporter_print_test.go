@@ -23,7 +23,7 @@ func TestPrintingReporterStillSendsToSentry(t *testing.T) {
 		join.Empty("http://key@", strings.TrimPrefix(s.URL, "http://"), "/1"),
 		&b,
 	)
-	assert.NotNil(t, r.Hub())
+	assert.FatalNotNil(t, r.Hub())
 	r.CaptureException(fmt.Errorf("embed refused"))
 	assert.True(t, r.Hub().Flush(2*time.Second))
 	assert.StringContains(t, "/api/1/envelope/", s.Last().URL.Path)

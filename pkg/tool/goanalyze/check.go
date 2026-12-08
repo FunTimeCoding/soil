@@ -13,6 +13,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/forbidden_import"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/forwarding_function"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/naming"
+	"github.com/funtimecoding/soil/pkg/lint/analyzer/nil_assertion"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/nil_dependency"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/omit_empty_zero"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/redundant_type_name"
@@ -68,6 +69,7 @@ func check(
 	tester_receiver.Check(p, results)
 	tester_function.Check(p, results)
 	test_article.Check(p, results)
+	nil_assertion.Check(p, results)
 	stub_constructor.Check(p, results)
 	unchecked_print_write.Check(p, results)
 	anonymous_struct.Check(p, results)

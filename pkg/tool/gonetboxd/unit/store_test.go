@@ -25,7 +25,7 @@ func TestStoreRoundTrip(t *testing.T) {
 	assert.String(t, "backup", labels[0].Key)
 	assert.String(t, "operations", labels[1].Value)
 	errors.PanicOnError(s.RemoveLabel("dcim.device", 7, "backup"))
-	assert.NotNil(t, s.RemoveLabel("dcim.device", 7, "backup"))
+	assert.Error(t, s.RemoveLabel("dcim.device", 7, "backup"))
 	labels, e = s.Labels("dcim.device", 7)
 	errors.PanicOnError(e)
 	assert.Integer(t, 1, len(labels))

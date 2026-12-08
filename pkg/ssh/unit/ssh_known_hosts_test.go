@@ -42,7 +42,7 @@ func TestSecureDialRefusesUnknownHost(t *testing.T) {
 		WithPort(s.Port).
 		WithKnownHosts(filepath.Join(d, "known_hosts"))
 	defer c.Close()
-	assert.NotNil(t, c.Dial())
+	assert.Error(t, c.Dial())
 }
 
 func TestSecureDialRefusesMissingKnownHostsPath(t *testing.T) {
@@ -50,5 +50,5 @@ func TestSecureDialRefusesMissingKnownHostsPath(t *testing.T) {
 	c := ssh.NewWithPassword("alfa", "127.0.0.1", s.Password, true).
 		WithPort(s.Port)
 	defer c.Close()
-	assert.NotNil(t, c.Dial())
+	assert.Error(t, c.Dial())
 }

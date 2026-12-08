@@ -22,7 +22,7 @@ func TestBookmarkFileIsReadFromItsProfile(t *testing.T) {
 
 func TestMissingSettingsAreError(t *testing.T) {
 	_, e := brave.Bookmark(t.TempDir(), constant.DefaultProfile)
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 }
 
 func TestUnknownProfileIsNotFound(t *testing.T) {
@@ -38,13 +38,13 @@ func TestUnknownProfileIsNotFound(t *testing.T) {
 func TestMissingBookmarkFileIsError(t *testing.T) {
 	s := brave_tester.Settings(t, constant.FixtureSignedIn, "")
 	_, e := brave.Bookmark(s, constant.DefaultProfile)
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 }
 
 func TestBrokenBookmarkFileIsError(t *testing.T) {
 	s := brave_tester.Settings(t, constant.FixtureSignedIn, "{roots")
 	_, e := brave.Bookmark(s, constant.DefaultProfile)
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 }
 
 func TestUndecodableAccountsAreError(t *testing.T) {
@@ -54,5 +54,5 @@ func TestUndecodableAccountsAreError(t *testing.T) {
 		constant.FixtureBookmarkBar,
 	)
 	_, e := brave.Profiles(s)
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 }

@@ -64,7 +64,7 @@ func TestModuleRefusesUnknownVersion(t *testing.T) {
 	o.Version = "v0.0.0-not-a-version"
 	o.Targets = []string{"linux-amd64"}
 	o.WorkDirectory = t.TempDir()
-	assert.NotNil(t, build.Module(o))
+	assert.Error(t, build.Module(o))
 }
 
 func TestModuleRefusesMissingCommand(t *testing.T) {
@@ -74,5 +74,5 @@ func TestModuleRefusesMissingCommand(t *testing.T) {
 	o.Version = "v0.11.190"
 	o.Targets = []string{"linux-amd64"}
 	o.WorkDirectory = t.TempDir()
-	assert.NotNil(t, build.Module(o))
+	assert.Error(t, build.Module(o))
 }

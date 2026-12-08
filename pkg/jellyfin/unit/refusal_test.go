@@ -16,7 +16,7 @@ func TestDeadTokenFailsProbe(t *testing.T) {
 		upstream_server.WithStatus(http.StatusUnauthorized),
 	)
 	e := jellyfin_tester.New(t, s.URL).Reachable(t.Context())
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 	assert.String(t, "/System/Info", s.Last().URL.Path)
 }
 

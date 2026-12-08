@@ -55,5 +55,5 @@ func TestUploadSendsMultipart(t *testing.T) {
 func TestMissingUploadFileIsError(t *testing.T) {
 	s := upstream_server.New(t)
 	e := aptly_tester.New(t, s.URL).Upload("golf", "/nonexistent/hotel.deb")
-	assert.True(t, e != nil)
+	assert.Error(t, e)
 }

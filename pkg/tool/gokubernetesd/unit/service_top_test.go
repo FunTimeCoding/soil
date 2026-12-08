@@ -14,7 +14,7 @@ func TestTopNodes(t *testing.T) {
 	s.AddNode(stringsConstant.UpperAlfa, 2, 8)
 	s.AddNodeMetrics(stringsConstant.UpperAlfa, "500m", "4Gi")
 	result, e := s.Service().TopNodes(context.Background(), "test")
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Count(t, 1, result)
 	assert.String(t, "Alfa", result[0].Name)
 	assert.String(t, "500m", result[0].CPU)
@@ -41,7 +41,7 @@ func TestTopPods(t *testing.T) {
 		"test",
 		request.Top{Namespace: "default"},
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Count(t, 2, result)
 	assert.String(t, "redis", result[0].Name)
 	assert.String(t, "nginx", result[1].Name)
@@ -62,7 +62,7 @@ func TestTopPodContainers(t *testing.T) {
 		"test",
 		request.Top{Namespace: "default"},
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Count(t, 2, result)
 	assert.String(t, "app", result[0].Container)
 	assert.String(t, "sidecar", result[1].Container)

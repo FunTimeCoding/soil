@@ -60,7 +60,7 @@ func TestIdentitySignInIssuesVerifiableToken(t *testing.T) {
 	assert.String(t, "nonce-alfa", c.Nonce)
 	assert.String(t, "Alfa Bravo", c.Name)
 	assert.String(t, "alfa.bravo@example.org", c.PreferredUsername)
-	assert.True(t, c.Email != nil)
+	assert.FatalNotNil(t, c.Email)
 	assert.String(t, "alfa.bravo@example.org", *c.Email)
 	assert.String(t, "3d1e9b7a-5c2f-4e8d-9a6b-1f0c7e2d4a58", c.Object)
 	assert.String(t, "7f5c2a5e-0a1b-4c3d-8e9f-a0b1c2d3e4f5", c.Tenant)
@@ -103,7 +103,7 @@ func TestIdentityLeavesProfileOutWithoutScope(t *testing.T) {
 	c := o.Verify(r.Identifier, reply.IdentifierToken)
 	assert.String(t, "", c.Name)
 	assert.String(t, "", c.PreferredUsername)
-	assert.True(t, c.Email == nil)
+	assert.Nil(t, c.Email)
 }
 
 func TestIdentityLeavesEmailOutForUserWithoutOne(t *testing.T) {
@@ -126,7 +126,7 @@ func TestIdentityLeavesEmailOutForUserWithoutOne(t *testing.T) {
 	)
 	c := o.Verify(r.Identifier, reply.IdentifierToken)
 	assert.String(t, "Charlie Delta", c.Name)
-	assert.True(t, c.Email == nil)
+	assert.Nil(t, c.Email)
 }
 
 func TestIdentityHandsRefreshTokenForOfflineAccess(t *testing.T) {

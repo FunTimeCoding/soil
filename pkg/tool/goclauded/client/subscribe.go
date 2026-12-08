@@ -18,7 +18,7 @@ func (c *Client) Subscribe(
 	events := make(chan *stream_event.Event, constant.StreamBuffer)
 	h := hold.New(
 		c.base,
-		stream.New(c.pool, c.streamLocator(name, kinds), c.token, events),
+		stream.New(c.pool, c.streamLocator(name, kinds), c.authorizer, events),
 		l,
 		r,
 	)

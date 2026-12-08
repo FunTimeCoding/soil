@@ -11,7 +11,7 @@ func TestInstrumentedParseBeginsToolCommand(t *testing.T) {
 	a := argument_tester.New(t).Instance()
 	r := command_recorder.New()
 	a.Instrument(r)
-	assert.Nil(t, a.ParseArguments(nil))
+	assert.FatalOnError(t, a.ParseArguments(nil))
 	assert.Strings(t, []string{"begin gotest"}, r.Entries)
 }
 
@@ -19,6 +19,6 @@ func TestFailedParseBeginsNothing(t *testing.T) {
 	a := argument_tester.New(t).Instance()
 	r := command_recorder.New()
 	a.Instrument(r)
-	assert.NotNil(t, a.ParseArguments([]string{"--unknown"}))
+	assert.Error(t, a.ParseArguments([]string{"--unknown"}))
 	assert.Count(t, 0, r.Entries)
 }

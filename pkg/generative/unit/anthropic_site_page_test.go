@@ -14,7 +14,7 @@ func TestPageParse(t *testing.T) {
 	result := page.Parse(
 		fixture.Read(systemConstant.ClaudePath, "usage-page.html"),
 	)
-	assert.NotNil(t, result)
+	assert.FatalNotNil(t, result)
 	assert.True(t, result.SessionSeen)
 	assert.Integer(t, 7, result.SessionPercent)
 	assert.String(t, "at 4:15 AM", result.SessionReset)

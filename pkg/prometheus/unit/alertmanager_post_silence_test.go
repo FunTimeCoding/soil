@@ -33,6 +33,6 @@ func TestPostSilenceRefusesMissingAuthor(t *testing.T) {
 		assert.NewMinute(0),
 		assert.NewMinute(10),
 	)
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 	assert.Integer(t, 0, s.Count())
 }

@@ -37,5 +37,5 @@ func TestRefusedTokenIsError(t *testing.T) {
 	_, e := c.GetReports(t.Context())
 	assert.True(t, unexpected.Is(e))
 	assert.StringContains(t, "reports status: 401", e.Error())
-	assert.NotNil(t, c.Reachable(t.Context()))
+	assert.Error(t, c.Reachable(t.Context()))
 }

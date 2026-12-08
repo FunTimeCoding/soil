@@ -111,7 +111,7 @@ func TestIndexLoad(t *testing.T) {
 	assert.FatalOnError(t, e)
 	assert.Count(t, 3, i.Functions)
 	half := i.ByKey(function.NewKey("example.test/m/pkg/a", "half.go", 3))
-	assert.NotNil(t, half)
+	assert.FatalNotNil(t, half)
 	assert.String(t, "Half", half.Name)
 	assert.Integer(t, 2, half.Complexity)
 	assert.String(t, "example.test/m/pkg/a", half.Package)

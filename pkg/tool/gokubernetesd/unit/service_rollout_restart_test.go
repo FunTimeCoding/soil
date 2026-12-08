@@ -18,13 +18,13 @@ func TestRolloutRestart(t *testing.T) {
 		"nginx",
 		"default",
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	deployment, f := s.Clientset.AppsV1().Deployments("default").Get(
 		context.Background(),
 		"nginx",
 		v1.GetOptions{},
 	)
-	assert.Nil(t, f)
+	assert.FatalOnError(t, f)
 	annotations := deployment.Spec.Template.Annotations
 	_, hasRestart := annotations["kubectl.kubernetes.io/restartedAt"]
 	assert.True(t, hasRestart)
@@ -39,5 +39,5 @@ func TestRolloutRestartUnsupportedType(t *testing.T) {
 		"nginx",
 		"default",
 	)
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 }

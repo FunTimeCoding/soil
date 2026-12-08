@@ -24,7 +24,7 @@ func TestListAndSearch(t *testing.T) {
 func TestGetMasksPassword(t *testing.T) {
 	s := service_tester.New(t, database_tester.New(t).Write()).Service()
 	entry := s.Get(s.Search("forge")[0].Identifier)
-	assert.NotNil(t, entry)
+	assert.FatalNotNil(t, entry)
 	assert.String(t, "•••", entry.Fields[constant.PasswordKey])
 	assert.String(t, "•••", entry.Fields[constant.NotesKey])
 	assert.String(t, "•••", entry.Fields["Extra"])

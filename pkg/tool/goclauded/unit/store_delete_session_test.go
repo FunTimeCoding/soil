@@ -10,9 +10,9 @@ import (
 func TestDeleteSession(t *testing.T) {
 	s := store_tester.New(t)
 	s.EnsureSession("session-1")
-	assert.True(t, s.GetSession("session-1") != nil)
+	assert.NotNil(t, s.GetSession("session-1"))
 	assert.FatalOnError(t, s.Store.DeleteSession("session-1"))
-	assert.True(t, s.GetSession("session-1") == nil)
+	assert.Nil(t, s.GetSession("session-1"))
 }
 
 func TestDeleteSessionCascadesChildRecords(t *testing.T) {
@@ -61,7 +61,7 @@ func TestDeleteSessionCascadesChildRecords(t *testing.T) {
 	assert.FatalOnError(t, i)
 	assert.True(t, eventCount > 0)
 	assert.FatalOnError(t, s.Store.DeleteSession("session-1"))
-	assert.True(t, s.GetSession("session-1") == nil)
+	assert.Nil(t, s.GetSession("session-1"))
 	completions = s.SessionCompletions("session-1")
 	assert.Count(t, 0, completions)
 	summary = s.SessionSummary("session-1")

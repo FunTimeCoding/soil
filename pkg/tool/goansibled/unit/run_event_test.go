@@ -101,5 +101,5 @@ func TestRunnerEventWithoutTaskProjectsNothing(t *testing.T) {
 
 func TestMalformedRunEventLineRefused(t *testing.T) {
 	_, e := run_event.Parse([]byte(constant.ViewRecap))
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 }

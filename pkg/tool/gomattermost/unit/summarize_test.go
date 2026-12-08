@@ -71,6 +71,6 @@ func TestFailedThreadListAsksModelNothing(t *testing.T) {
 	c.Failure = errors.New("foxtrot")
 	o := ollamaMock.New(t)
 	_, e := gomattermost.Summarize(c, o, "juliett", time.Now())
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 	assert.Count(t, 0, o.Prompts)
 }

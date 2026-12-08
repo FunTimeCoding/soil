@@ -22,5 +22,5 @@ func TestDeletingSessionWithTranscriptNeedsConfirmation(t *testing.T) {
 		"session has a transcript, confirmation required",
 		r.JSON409.Error,
 	)
-	assert.True(t, s.Store.GetSession("doomed") != nil)
+	assert.NotNil(t, s.Store.GetSession("doomed"))
 }

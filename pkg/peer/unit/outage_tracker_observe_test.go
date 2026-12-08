@@ -15,12 +15,12 @@ import (
 func TestObserveClassifiesTransportFailure(t *testing.T) {
 	r := outage_tracker.New(memory.New())
 	e := r.Observe("sentry", syscall.ECONNREFUSED)
-	assert.NotNil(t, e)
+	assert.FatalNotNil(t, e)
 	assert.True(t, e.Down)
 	assert.String(t, "connection refused", e.Reason)
 	assert.Nil(t, r.Observe("sentry", syscall.ECONNREFUSED))
 	up := r.Observe("sentry", nil)
-	assert.NotNil(t, up)
+	assert.FatalNotNil(t, up)
 	assert.False(t, up.Down)
 }
 
@@ -39,18 +39,18 @@ func TestTriageHandsBackWhatIsNotOutage(t *testing.T) {
 	r := outage_tracker.New(memory.New())
 	down, real := r.Triage("sentry", syscall.ECONNREFUSED)
 	assert.NotNil(t, down)
-	assert.Nil(t, real)
+	assert.FatalOnError(t, real)
 	again, quiet := r.Triage("sentry", syscall.ECONNREFUSED)
 	assert.Nil(t, again)
-	assert.Nil(t, quiet)
+	assert.FatalOnError(t, quiet)
 	refused := not_found.New("issue", "GO-1")
 	none, back := r.Triage("sentry", refused)
 	assert.Nil(t, none)
 	assert.True(t, back == refused)
 	up, clean := r.Triage("sentry", nil)
-	assert.NotNil(t, up)
+	assert.FatalNotNil(t, up)
 	assert.False(t, up.Down)
-	assert.Nil(t, clean)
+	assert.FatalOnError(t, clean)
 }
 
 func TestTriageHandsBackRemediableOverItsConnectionCause(t *testing.T) {

@@ -14,7 +14,7 @@ func TestUserAndSpacesRead(t *testing.T) {
 	defer c.Close()
 	u, e := c.User()
 	assert.FatalOnError(t, e)
-	assert.True(t, u != nil)
+	assert.NotNil(t, u)
 	spaces, f := c.Spaces()
 	assert.FatalOnError(t, f)
 	assert.NotEmpty(t, spaces)

@@ -107,7 +107,7 @@ func TestTokenLeavesProfileOutWithoutScope(t *testing.T) {
 	)
 	c := o.IdentityClaims(r.ClientIdentifier, token.IdentityToken)
 	assert.String(t, "", c.Name)
-	assert.True(t, c.Email == nil)
+	assert.Nil(t, c.Email)
 }
 
 func TestSingleSignOnTokenCarriesProfile(t *testing.T) {

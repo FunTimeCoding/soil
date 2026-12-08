@@ -104,7 +104,7 @@ func TestStoreRoundTrip(t *testing.T) {
 	assert.Integer(t, 1, len(s.MustChannels()))
 	assert.Integer(t, 1, len(s.MustUsers()))
 	h := s.MustChannelByName("announcements")
-	assert.NotNil(t, h)
+	assert.FatalNotNil(t, h)
 	assert.Integer(t, -100, h.Identifier)
-	assert.True(t, s.MustChannelByName("missing") == nil)
+	assert.Nil(t, s.MustChannelByName("missing"))
 }

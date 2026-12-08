@@ -55,14 +55,8 @@ func TestIgnoreStubOverlayHidesMovedFile(t *testing.T) {
 		byPath[p.PkgPath] = p
 	}
 
-	assert.True(
-		t,
-		byPath["example/alfa"].Types.Scope().Lookup("Charlie") == nil,
-	)
-	assert.True(
-		t,
-		byPath["example/delta"].Types.Scope().Lookup("Charlie") != nil,
-	)
+	assert.Nil(t, byPath["example/alfa"].Types.Scope().Lookup("Charlie"))
+	assert.NotNil(t, byPath["example/delta"].Types.Scope().Lookup("Charlie"))
 }
 
 func TestIgnoreStubOverlayOnWholePackage(t *testing.T) {

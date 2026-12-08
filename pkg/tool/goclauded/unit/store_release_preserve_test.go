@@ -12,9 +12,9 @@ func TestReleasePreservesSession(t *testing.T) {
 	r := s.EnsureSession("session-1")
 	assert.FatalOnError(t, s.Store.ReleaseCallsign(r.Callsign))
 	e := s.GetSession("session-1")
-	assert.True(t, e != nil)
+	assert.FatalNotNil(t, e)
 	assert.String(t, r.Callsign, e.Name)
-	assert.True(t, e.Callsign == nil)
+	assert.Nil(t, e.Callsign)
 }
 
 func TestReleaseFreesCallsign(t *testing.T) {

@@ -9,7 +9,7 @@ import (
 func TestMuteEvent(t *testing.T) {
 	s := service_tester.New(t)
 	e := s.Service().MuteEvent("DNSConfigForming", "", "")
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	rules := s.MuteRules()
 	assert.Count(t, 1, rules)
 	assert.String(t, "DNSConfigForming", rules[0].Reason)
@@ -28,7 +28,7 @@ func TestUnmuteEvent(t *testing.T) {
 	s.Mute("DNSConfigForming", "", "")
 	rules := s.MuteRules()
 	e := s.Service().UnmuteEvent(rules[0].Identifier)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Count(t, 0, s.MuteRules())
 }
 

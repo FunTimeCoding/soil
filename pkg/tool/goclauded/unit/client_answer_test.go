@@ -13,7 +13,7 @@ func TestClientAnswersFailedUsageReadAsFailure(t *testing.T) {
 	s := base.New(t)
 	s.CloseDaemon()
 	_, found, e := s.Client().GetUsage(t.Context())
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 	assert.False(t, found)
 	assert.Count(t, 1, s.Reporter.Events())
 }
@@ -23,7 +23,7 @@ func TestClientAnswersNoUsageAsAbsent(t *testing.T) {
 	r, found, e := s.Client().GetUsage(t.Context())
 	assert.FatalOnError(t, e)
 	assert.False(t, found)
-	assert.True(t, r == nil)
+	assert.Nil(t, r)
 }
 
 func TestClientReadsRecordedUsage(t *testing.T) {
@@ -49,7 +49,7 @@ func TestClientAnswersReleasedCallsignHoldAsAbsent(t *testing.T) {
 	)
 	assert.FatalOnError(t, e)
 	assert.False(t, found)
-	assert.True(t, r == nil)
+	assert.Nil(t, r)
 }
 
 func TestClientReturnsMatchesOfAmbiguousQuery(t *testing.T) {
@@ -61,7 +61,7 @@ func TestClientReturnsMatchesOfAmbiguousQuery(t *testing.T) {
 		&client.GetResolveParams{Query: "abc"},
 	)
 	assert.FatalOnError(t, e)
-	assert.True(t, r == nil)
+	assert.Nil(t, r)
 	assert.Count(t, 2, matches)
 }
 

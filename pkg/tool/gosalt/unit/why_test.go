@@ -88,7 +88,7 @@ func TestWhyFactsLeaveDeadEntriesUnmarked(t *testing.T) {
 
 func TestWhyWithoutFactsCountsNoMinions(t *testing.T) {
 	r := command_tester.New(t).Why("evaluation", "jessie")
-	assert.True(t, r.Minions == nil)
+	assert.Nil(t, r.Minions)
 	assert.Count(t, 0, r.Chains[0].NeverFires)
 }
 

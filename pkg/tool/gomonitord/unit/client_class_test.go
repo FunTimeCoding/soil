@@ -28,7 +28,7 @@ func TestProbeRefusesUnknownToken(t *testing.T) {
 		"bogus",
 	)
 	defer c.Close()
-	assert.NotNil(t, c.Reachable(t.Context()))
+	assert.Error(t, c.Reachable(t.Context()))
 }
 
 func TestClaimWithoutOwnerIsValidation(t *testing.T) {

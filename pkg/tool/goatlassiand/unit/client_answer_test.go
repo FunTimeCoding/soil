@@ -43,9 +43,9 @@ func TestClientSeesOutageAsNeitherNotFoundNorEmpty(t *testing.T) {
 		"project = CHARLIE",
 		nil,
 	)
-	assert.True(t, e != nil)
+	assert.Error(t, e)
 	assert.False(t, not_found.Is(e))
-	assert.True(t, result == nil)
+	assert.Nil(t, result)
 }
 
 func TestClientReachesGoatlassiand(t *testing.T) {

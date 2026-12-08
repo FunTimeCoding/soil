@@ -9,10 +9,10 @@ import (
 func TestMarkClosed(t *testing.T) {
 	s := store_tester.New(t)
 	s.EnsureSession("session-1")
-	assert.True(t, s.GetSession("session-1").ClosedAt == nil)
+	assert.Nil(t, s.GetSession("session-1").ClosedAt)
 	assert.FatalOnError(t, s.Store.MarkClosed("session-1", "prompt_input_exit"))
 	r := s.GetSession("session-1")
-	assert.True(t, r.ClosedAt != nil)
+	assert.NotNil(t, r.ClosedAt)
 	assert.String(t, "prompt_input_exit", r.ClosedReason)
 }
 
@@ -20,9 +20,9 @@ func TestActivityClearsClosedMark(t *testing.T) {
 	s := store_tester.New(t)
 	s.EnsureSession("session-1")
 	assert.FatalOnError(t, s.Store.MarkClosed("session-1", "logout"))
-	assert.True(t, s.GetSession("session-1").ClosedAt != nil)
+	assert.NotNil(t, s.GetSession("session-1").ClosedAt)
 	s.EnsureSession("session-1")
 	r := s.GetSession("session-1")
-	assert.True(t, r.ClosedAt == nil)
+	assert.Nil(t, r.ClosedAt)
 	assert.String(t, "", r.ClosedReason)
 }

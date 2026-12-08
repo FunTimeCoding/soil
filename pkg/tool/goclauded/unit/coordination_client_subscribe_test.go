@@ -12,6 +12,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/event_tester"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"testing"
 )
 
@@ -92,9 +93,8 @@ func TestClientSubscribeClosesItsChannelOnStop(t *testing.T) {
 func TestClientSubscribeReportsRefusedTokenOnce(t *testing.T) {
 	s := base.New(t)
 	c := client.New(
-		locator.New(webConstant.Localhost).Insecure().Port(s.Port).String(),
-		false,
-		"bogus",
+		locator.New(webConstant.Localhost).Insecure().Port(s.Port),
+		bearer.New("bogus"),
 	)
 	defer c.Close()
 	r := memory.New()

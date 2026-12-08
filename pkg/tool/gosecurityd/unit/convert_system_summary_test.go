@@ -18,7 +18,7 @@ func TestSummaryCarriesAges(t *testing.T) {
 	s := convert.SystemSummary(v)
 	assert.True(t, s.Stale)
 	assert.True(t, s.TrackerStale)
-	assert.NotNil(t, s.TrackerVerified)
+	assert.FatalNotNil(t, s.TrackerVerified)
 	assert.Time(t, verified, *s.TrackerVerified)
 	assert.Nil(
 		t,

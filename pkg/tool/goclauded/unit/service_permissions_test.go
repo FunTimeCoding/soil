@@ -318,7 +318,7 @@ func TestPermissionsRefuseUnreadableSettingsFile(t *testing.T) {
 	)
 	x.Store.AdvanceTo(permission_tester.Now())
 	_, e := x.Transcript.Permissions(7)
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 }
 
 func TestPermissionsBreakReasonTieAlphabetically(t *testing.T) {

@@ -32,7 +32,7 @@ func TestRefusedPowerRequestRecordsNothing(t *testing.T) {
 	v := o.Service()
 	o.Alfa().SetPower(bandConstant.PowerOn, service_tester.HardStates()...)
 	_, e := v.Power("alfa", constant.OperationShutdown, false)
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 	assert.Count(t, 0, o.Netbox.Updated)
 }
 

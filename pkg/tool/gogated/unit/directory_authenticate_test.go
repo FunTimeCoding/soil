@@ -21,7 +21,7 @@ func TestLocalUserNeverReachesDirectory(t *testing.T) {
 		constant.SourceLocal,
 	)
 	assert.FatalOnError(t, e)
-	assert.NotNil(t, row)
+	assert.FatalNotNil(t, row)
 	assert.String(t, "local", row.Source)
 }
 
@@ -35,7 +35,7 @@ func TestDirectoryUserShadowCreated(t *testing.T) {
 		constant.SourceDirectory,
 	)
 	assert.FatalOnError(t, e)
-	assert.NotNil(t, row)
+	assert.FatalNotNil(t, row)
 	assert.String(t, "directory", row.Source)
 	assert.String(t, "member", row.Account)
 	assert.String(t, "unique-1", *row.DirectoryIdentifier)
@@ -51,7 +51,7 @@ func TestDirectoryUserByAccount(t *testing.T) {
 		constant.SourceDirectory,
 	)
 	assert.FatalOnError(t, e)
-	assert.NotNil(t, row)
+	assert.FatalNotNil(t, row)
 	assert.String(t, "member", row.Account)
 }
 
@@ -191,6 +191,6 @@ func TestWithoutDirectoryIgnoresSource(t *testing.T) {
 		constant.SourceDirectory,
 	)
 	assert.FatalOnError(t, e)
-	assert.NotNil(t, row)
+	assert.FatalNotNil(t, row)
 	assert.String(t, "local", row.Source)
 }

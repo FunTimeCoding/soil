@@ -12,7 +12,7 @@ func TestUtilizationParse(t *testing.T) {
 	result := utilization.Parse(
 		[]byte(fixture.Read(systemConstant.ClaudePath, "utilization.json")),
 	)
-	assert.NotNil(t, result)
+	assert.FatalNotNil(t, result)
 	assert.True(t, result.SessionSeen)
 	assert.Integer(t, 4, result.SessionPercent)
 	assert.String(
@@ -40,7 +40,7 @@ func TestUtilizationParseUnusedFable(t *testing.T) {
 			),
 		),
 	)
-	assert.NotNil(t, result)
+	assert.FatalNotNil(t, result)
 	assert.Integer(t, 3, result.SessionPercent)
 	assert.Integer(t, 0, result.FablePercent)
 	assert.True(t, result.FableSeen)
@@ -74,7 +74,7 @@ func TestUtilizationParseCredential(t *testing.T) {
 	result := utilization.ParseCredential(
 		fixture.Read(systemConstant.ClaudePath, "credentials.json"),
 	)
-	assert.NotNil(t, result)
+	assert.FatalNotNil(t, result)
 	assert.String(t, "sk-ant-access-placeholder", result.AccessToken)
 	assert.String(t, "team", result.SubscriptionType)
 	assert.String(t, "default_raven", result.RateLimitTier)

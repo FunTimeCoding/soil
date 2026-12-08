@@ -36,5 +36,5 @@ func TestLibraryClientsStillAnswer(t *testing.T) {
 	defer owned.Close()
 	u, e := owned.User()
 	assert.FatalOnError(t, e)
-	assert.True(t, u != nil)
+	assert.NotNil(t, u)
 }

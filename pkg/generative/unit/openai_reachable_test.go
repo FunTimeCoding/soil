@@ -43,5 +43,5 @@ func TestUnauthorizedOpenAIServerUnreachable(t *testing.T) {
 	)
 	c := openai.NewBase(join.Empty(s.URL, "/v1"), constant.OpenAIEmbedModel)
 	defer c.Close()
-	assert.NotNil(t, c.Reachable(t.Context()))
+	assert.Error(t, c.Reachable(t.Context()))
 }

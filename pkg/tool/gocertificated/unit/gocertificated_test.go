@@ -52,7 +52,10 @@ func TestPermittedDomainVerifies(t *testing.T) {
 		constant.FixtureCommonName,
 		[]string{constant.FixtureHost},
 	)
-	assert.Nil(t, authority_tester.Verify(root, cluster, leaf.Certificate))
+	assert.FatalOnError(
+		t,
+		authority_tester.Verify(root, cluster, leaf.Certificate),
+	)
 }
 
 func TestPermittedLocalDomainVerifies(t *testing.T) {
@@ -63,7 +66,10 @@ func TestPermittedLocalDomainVerifies(t *testing.T) {
 		constant.FixtureCommonName,
 		[]string{constant.FixtureLocalHost},
 	)
-	assert.Nil(t, authority_tester.Verify(root, cluster, leaf.Certificate))
+	assert.FatalOnError(
+		t,
+		authority_tester.Verify(root, cluster, leaf.Certificate),
+	)
 }
 
 func TestForeignDomainFailsVerification(t *testing.T) {
@@ -96,7 +102,10 @@ func TestPermittedAddressVerifies(t *testing.T) {
 		constant.FixtureCommonName,
 		[]string{constant.FixturePermittedHost},
 	)
-	assert.Nil(t, authority_tester.Verify(root, cluster, leaf.Certificate))
+	assert.FatalOnError(
+		t,
+		authority_tester.Verify(root, cluster, leaf.Certificate),
+	)
 }
 
 func TestCertificateSurvivesArmorRoundTrip(t *testing.T) {
@@ -119,7 +128,10 @@ func TestKeySignsAfterArmorRoundTrip(t *testing.T) {
 		constant.FixtureCommonName,
 		[]string{constant.FixtureHost},
 	)
-	assert.Nil(t, authority_tester.Verify(restored, cluster, leaf.Certificate))
+	assert.FatalOnError(
+		t,
+		authority_tester.Verify(restored, cluster, leaf.Certificate),
+	)
 }
 
 func TestKeystoreRoundTripPreservesSubject(t *testing.T) {
@@ -178,10 +190,10 @@ func TestIssuedLeafVerifiesAgainstChain(t *testing.T) {
 			[]string{constant.FixtureHost},
 		),
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.StringContains(t, "PRIVATE KEY", key)
 	root, cluster := service_tester.ChainOf(v)
-	assert.Nil(
+	assert.FatalOnError(
 		t,
 		authority_tester.Verify(
 			root,
@@ -199,7 +211,7 @@ func TestIssuedLeafKeyIsNotStored(t *testing.T) {
 			[]string{constant.FixtureHost},
 		),
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	stored, f := v.BySerial(r.Serial)
 	assert.FatalOnError(t, f)
 	assert.String(t, "", stored.Key)
@@ -213,7 +225,7 @@ func TestForeignNameStillFailsThroughService(t *testing.T) {
 			[]string{constant.FixtureForeignDomain},
 		),
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	root, cluster := service_tester.ChainOf(v)
 	assert.Error(
 		t,
@@ -236,10 +248,10 @@ func TestSignedRequestVerifiesAndStoresNoKey(t *testing.T) {
 			),
 		},
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.String(t, "", r.Key)
 	root, cluster := service_tester.ChainOf(v)
-	assert.Nil(
+	assert.FatalOnError(
 		t,
 		authority_tester.Verify(
 			root,
@@ -257,15 +269,15 @@ func TestRevocationListCarriesRevokedSerial(t *testing.T) {
 			[]string{constant.FixtureHost},
 		),
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	revoked, h := v.Revoke(r.Serial)
 	assert.FatalOnError(t, h)
 	assert.NotNil(t, revoked)
 	b, f := v.RevocationList(constant.FixtureClusterAuthority)
-	assert.Nil(t, f)
+	assert.FatalOnError(t, f)
 	block, _ := pem.Decode(b)
 	list, g := x509.ParseRevocationList(block.Bytes)
-	assert.Nil(t, g)
+	assert.FatalOnError(t, g)
 	assert.Integer(t, 1, len(list.RevokedCertificateEntries))
 	assert.String(
 		t,
@@ -289,7 +301,10 @@ func TestAuthorityRoundTripKeepsSigningKey(t *testing.T) {
 		constant.FixtureCommonName,
 		[]string{constant.FixtureHost},
 	)
-	assert.Nil(t, authority_tester.Verify(restored, cluster, leaf.Certificate))
+	assert.FatalOnError(
+		t,
+		authority_tester.Verify(restored, cluster, leaf.Certificate),
+	)
 }
 
 func TestMissingAuthorityIsNotFound(t *testing.T) {

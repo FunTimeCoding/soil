@@ -14,7 +14,7 @@ type alfa interface {
 func TestFailureReachesOnlyMethodItNames(t *testing.T) {
 	f := failure_tester.New()
 	f.Fail(f.Bravo, errors.New("bravo refused"))
-	assert.Nil(t, f.Alfa())
+	assert.FatalOnError(t, f.Alfa())
 	assert.String(t, "bravo refused", f.Bravo().Error())
 }
 
@@ -22,7 +22,7 @@ func TestFailureSetOnOneMockReachesNoOther(t *testing.T) {
 	f := failure_tester.New()
 	g := failure_tester.New()
 	f.Fail(f.Alfa, errors.New("alfa refused"))
-	assert.Nil(t, g.Alfa())
+	assert.FatalOnError(t, g.Alfa())
 }
 
 func TestMethodThroughInterfaceIsRefused(t *testing.T) {

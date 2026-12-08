@@ -220,7 +220,7 @@ func TestDeliveredPairSatisfiesGosecret(t *testing.T) {
 		),
 	)
 	result, e := gosecret.EncodeSecret(manifest)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.True(t, result.InSync)
 }
 

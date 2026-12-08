@@ -16,7 +16,7 @@ func TestEvents(t *testing.T) {
 		"test",
 		request.Events{Namespace: "default", Limit: 50},
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Count(t, 1, result)
 	assert.String(t, "Pulled", result[0].Reason)
 }
@@ -45,7 +45,7 @@ func TestEventsMutedFiltered(t *testing.T) {
 		"test",
 		request.Events{Namespace: "kube-system", Limit: 50},
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Count(t, 1, result)
 	assert.String(t, "Pulled", result[0].Reason)
 }
@@ -78,6 +78,6 @@ func TestEventsMutedIncluded(t *testing.T) {
 			IncludeMuted: true,
 		},
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Count(t, 2, result)
 }

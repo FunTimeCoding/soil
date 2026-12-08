@@ -17,10 +17,10 @@ func TestOptionalSignOnIsOffForCallingClient(t *testing.T) {
 		t,
 		os.Unsetenv(constant.AuthorizationEncryptionSecretEnvironment),
 	)
-	assert.True(t, client.OptionalEnvironment() == nil)
+	assert.Nil(t, client.OptionalEnvironment())
 }
 
 func TestOptionalSignOnIsOnWithCookieKey(t *testing.T) {
 	t.Setenv(constant.AuthorizationEncryptionSecretEnvironment, "charlie")
-	assert.True(t, client.OptionalEnvironment() != nil)
+	assert.NotNil(t, client.OptionalEnvironment())
 }

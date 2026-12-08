@@ -17,7 +17,7 @@ func TestLockDetailParsesAnnotation(t *testing.T) {
 			},
 		),
 	)
-	assert.NotNil(t, d)
+	assert.FatalNotNil(t, d)
 	assert.String(t, "11111111-2222-4333-8444-555555555555", d.Identifier)
 	assert.String(t, "OperationTypePlan", d.Operation)
 	assert.String(t, "user@host.example", d.Who)

@@ -38,7 +38,7 @@ func TestExtractFunctionFileNotFound(t *testing.T) {
 		"Something",
 		false,
 	)
-	assert.True(t, e != nil)
+	assert.Error(t, e)
 }
 
 func TestExtractFunctionTargetExists(t *testing.T) {

@@ -37,7 +37,7 @@ func TestAptlyMockServesSeededVersions(t *testing.T) {
 	c := mock_client.New(t)
 	c.SeedVersions("stable", "foxtrot", "1.2.5", "1.2.3", "1.2.0")
 	v, e := c.Versions("stable", "foxtrot")
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Count(t, 3, v)
 	assert.String(t, "1.2.5", v[0])
 }
@@ -46,14 +46,14 @@ func TestAptlyMockLatestVersionTakesFirst(t *testing.T) {
 	c := mock_client.New(t)
 	c.SeedVersions("stable", "foxtrot", "1.2.5", "1.2.3")
 	v, e := c.LatestVersion("stable", "foxtrot")
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.String(t, "1.2.5", v)
 }
 
 func TestAptlyMockReportsAbsentPackage(t *testing.T) {
 	c := mock_client.New(t)
 	v, e := c.LatestVersion("stable", "absent")
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.String(t, "", v)
 }
 
@@ -61,7 +61,7 @@ func TestAptlyMockPropagatesFailure(t *testing.T) {
 	c := mock_client.New(t)
 	c.Fail(errors.New("repository unreachable"))
 	_, e := c.Versions("stable", "foxtrot")
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 }
 
 func TestPackageVersionsReadsAptlyKeyFormat(t *testing.T) {

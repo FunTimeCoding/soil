@@ -4,19 +4,18 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
 	"github.com/funtimecoding/soil/pkg/web"
+	"github.com/funtimecoding/soil/pkg/web/face"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/requester"
-	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
 )
 
 func New(
-	base string,
-	untrusted bool,
-	token string,
+	l *locator.Locator,
+	a face.Authorizer,
 	o ...Option,
 ) *Client {
-	result := &Client{base: base, token: token}
+	result := &Client{base: l.String(), authorizer: a}
 
 	for _, f := range o {
 		f(result)
@@ -28,21 +27,21 @@ func New(
 		b.Long()
 	}
 
-	if untrusted {
+	if result.untrusted {
 		b.Insecure()
 	}
 
 	result.pool = b.Build()
 	generated, e := client.NewClientWithResponses(
-		base,
+		result.base,
 		client.WithHTTPClient(result.pool.Client()),
-		client.WithRequestEditorFn(web.BearerEditor(token)),
+		client.WithRequestEditorFn(web.AuthorizerEditor(a)),
 	)
 	errors.PanicOnError(e)
 	result.generated = generated
-	result.requester = requester.New(locator.NewOrigin(base)).
+	result.requester = requester.New(l).
 		WithClient(result.pool.Client()).
-		WithAuthorizer(bearer.New(token))
+		WithAuthorizer(a)
 
 	return result
 }

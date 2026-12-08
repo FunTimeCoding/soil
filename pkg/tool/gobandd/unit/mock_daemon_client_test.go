@@ -47,6 +47,6 @@ func TestMockRecordsPowerRequestsUntilTold(t *testing.T) {
 		context.Background(),
 		client.PowerRequest{Instance: new("alfa"), Operation: "start"},
 	)
-	assert.NotNil(t, f)
+	assert.Error(t, f)
 	assert.Count(t, 1, m.Requested)
 }

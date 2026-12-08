@@ -24,5 +24,5 @@ func TestRefusedTokenIsNotReachable(t *testing.T) {
 		bearer.New("wrong-token"),
 	)
 	t.Cleanup(c.Close)
-	assert.True(t, c.Reachable(t.Context()) != nil)
+	assert.Error(t, c.Reachable(t.Context()))
 }

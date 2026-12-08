@@ -108,7 +108,7 @@ func TestSynchronousTrigger(t *testing.T) {
 	response := make(chan *trigger.Result, 1)
 	s.Trigger(trigger.Request{Response: response})
 	result := <-response
-	assert.Nil(t, result.Error)
+	assert.FatalOnError(t, result.Error)
 	assert.NotNil(t, result.Value)
 }
 
@@ -144,7 +144,7 @@ func TestSyncNoChanges(t *testing.T) {
 	s.WaitForApply(1)
 	result := s.Sync()
 	assert.False(t, result.Changed)
-	assert.Nil(t, result.Error)
+	assert.FatalOnError(t, result.Error)
 }
 
 func TestSyncRemovesStaleIndexLock(t *testing.T) {
@@ -155,7 +155,7 @@ func TestSyncRemovesStaleIndexLock(t *testing.T) {
 	s.PushCommit("tracked.txt", "after lock")
 	result := s.Sync()
 	assert.True(t, result.Changed)
-	assert.Nil(t, result.Error)
+	assert.FatalOnError(t, result.Error)
 	assert.False(t, system.FileExists(lock))
 	assert.String(
 		t,
@@ -170,7 +170,7 @@ func TestSyncHealsLocalDrift(t *testing.T) {
 	s.PushCommit("tracked.txt", "first")
 	result := s.Sync()
 	assert.True(t, result.Changed)
-	assert.Nil(t, result.Error)
+	assert.FatalOnError(t, result.Error)
 	system.WriteFile(
 		filepath.Join(s.CloneDirectory, "tracked.txt"),
 		[]byte("drift"),
@@ -179,7 +179,7 @@ func TestSyncHealsLocalDrift(t *testing.T) {
 	s.PushCommit("tracked.txt", "second")
 	result = s.Sync()
 	assert.True(t, result.Changed)
-	assert.Nil(t, result.Error)
+	assert.FatalOnError(t, result.Error)
 	assert.String(
 		t,
 		"second",
@@ -202,7 +202,7 @@ func TestSyncHealsCorruptRepository(t *testing.T) {
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, quarantined)
 	second := s.Sync()
-	assert.Nil(t, second.Error)
+	assert.FatalOnError(t, second.Error)
 }
 
 func TestRepeatedFetchFailureForcesCloneOnValidRepository(t *testing.T) {
@@ -219,7 +219,7 @@ func TestRepeatedFetchFailureForcesCloneOnValidRepository(t *testing.T) {
 	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, quarantined)
-	assert.Nil(t, s.Sync().Error)
+	assert.FatalOnError(t, s.Sync().Error)
 }
 
 func TestQuarantinePrunesThoseOlderThanItsRetention(t *testing.T) {

@@ -130,7 +130,7 @@ func TestPostThatHangsEndsWithItsContext(t *testing.T) {
 
 	select {
 	case e := <-posted:
-		assert.NotNil(t, e)
+		assert.Error(t, e)
 	case <-time.After(10 * time.Second):
 		t.Fatal("the post did not end with its context")
 	}

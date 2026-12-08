@@ -251,7 +251,7 @@ func TestStatusLineRateSnapshotDedupe(t *testing.T) {
 	c.StatusLine(body)
 	first, e := s.Store.Store.LatestRateSnapshot()
 	assert.FatalOnError(t, e)
-	assert.NotNil(t, first)
+	assert.FatalNotNil(t, first)
 	assert.Integer(t, 31, first.FiveHourPercent)
 	assert.Integer(t, 1, first.SevenDayPercent)
 	c.StatusLine(body)
@@ -264,9 +264,9 @@ func TestTurnEndThroughHookCommand(t *testing.T) {
 	s := base.New(t)
 	c := console_tester.New(t, s.Client())
 	c.Register("session-1")
-	assert.True(t, s.Store.GetSession("session-1").LastTurnEndAt == nil)
+	assert.Nil(t, s.Store.GetSession("session-1").LastTurnEndAt)
 	c.TurnEnd("session-1")
-	assert.True(t, s.Store.GetSession("session-1").LastTurnEndAt != nil)
+	assert.NotNil(t, s.Store.GetSession("session-1").LastTurnEndAt)
 }
 
 func TestHookCommandOrderingDecidesIdle(t *testing.T) {

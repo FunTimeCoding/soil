@@ -40,7 +40,7 @@ func TestAptlyPublishRefusesWhatAptlyRefused(t *testing.T) {
 			`{"error":"unable to update: unable to sign: gpg: signing failed"}`,
 		),
 	)
-	assert.NotNil(
+	assert.Error(
 		t,
 		aptly_tester.New(t, s.URL).UpdatePublish(
 			"rolling",

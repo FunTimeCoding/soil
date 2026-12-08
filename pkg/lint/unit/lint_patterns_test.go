@@ -12,14 +12,14 @@ import (
 func TestPatternsNone(t *testing.T) {
 	root := lint_tester.New(t).ScopeTree()
 	patterns, e := lint.Patterns(root, root, nil)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Strings(t, nil, patterns)
 }
 
 func TestPatternsWholeFromRoot(t *testing.T) {
 	root := lint_tester.New(t).ScopeTree()
 	patterns, e := lint.Patterns(root, root, []string{"./..."})
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Strings(t, []string{"./..."}, patterns)
 }
 
@@ -30,7 +30,7 @@ func TestPatternsWholeFromSubdirectory(t *testing.T) {
 		filepath.Join(root, constant.PackageDirectory, "lint"),
 		[]string{"./...", ".", "../lint"},
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Strings(
 		t,
 		[]string{"./pkg/lint/...", "./pkg/lint", "./pkg/lint"},
@@ -45,7 +45,7 @@ func TestPatternsImportPath(t *testing.T) {
 		filepath.Join(root, constant.PackageDirectory),
 		[]string{"github.com/example/module/...", "std"},
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Strings(
 		t,
 		[]string{"github.com/example/module/...", "std"},

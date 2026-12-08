@@ -17,16 +17,16 @@ func TestWebService(t *testing.T) {
 	status, e := c.GetStatusWithResponse(x)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, http.StatusOK, status.StatusCode())
-	assert.NotNil(t, status.JSON200)
+	assert.FatalNotNil(t, status.JSON200)
 	assert.Integer(t, 2, status.JSON200.TotalRecords)
-	assert.True(t, status.JSON200.LastPoll != nil)
+	assert.NotNil(t, status.JSON200.LastPoll)
 	alerts, e := c.GetAlertsWithResponse(
 		x,
 		&client.GetAlertsParams{Name: "HighMemory"},
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, http.StatusOK, alerts.StatusCode())
-	assert.NotNil(t, alerts.JSON200)
+	assert.FatalNotNil(t, alerts.JSON200)
 	assert.Count(t, 1, *alerts.JSON200)
 	assert.String(t, "fp1", (*alerts.JSON200)[0].Fingerprint)
 	assert.String(t, "firing", string((*alerts.JSON200)[0].Status))
@@ -58,7 +58,7 @@ func TestWebServiceResolve(t *testing.T) {
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, *alerts.JSON200)
 	assert.String(t, "resolved", string((*alerts.JSON200)[0].Status))
-	assert.True(t, (*alerts.JSON200)[0].End != nil)
+	assert.NotNil(t, (*alerts.JSON200)[0].End)
 	status, e := c.GetStatusWithResponse(x)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 2, status.JSON200.TotalRecords)

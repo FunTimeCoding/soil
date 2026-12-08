@@ -18,7 +18,7 @@ func TestAnswerFailsUncapturedClassQuietly(t *testing.T) {
 		m,
 		not_found.Format("post not found: 8"),
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.True(t, r.IsError)
 	assert.String(t, "post not found: 8", r.Content[0].(mcp.TextContent).Text)
 	assert.Count(t, 0, m.Events())
@@ -31,7 +31,7 @@ func TestAnswerCapturesCapturedClassWithItsMessage(t *testing.T) {
 		m,
 		not_configured.Format("no instance configured"),
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.True(t, r.IsError)
 	assert.StringContains(
 		t,
@@ -44,7 +44,7 @@ func TestAnswerCapturesCapturedClassWithItsMessage(t *testing.T) {
 func TestAnswerCapturesUnclassifiedWithItsText(t *testing.T) {
 	m := memory.New()
 	r, e := response.Answer(t.Context(), m, errors.New("disk full"))
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.StringContains(
 		t,
 		`"error": "disk full"`,
@@ -61,7 +61,7 @@ func TestAnswerWithPutsContextBeforeQuietClass(t *testing.T) {
 		not_found.Format("post not found: 8"),
 		"load post",
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.String(
 		t,
 		"load post: post not found: 8",
@@ -78,7 +78,7 @@ func TestAnswerWithPutsContextBeforeFault(t *testing.T) {
 		errors.New("disk full"),
 		"load post",
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.StringContains(
 		t,
 		`"error": "load post: disk full"`,

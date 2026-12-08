@@ -26,7 +26,7 @@ func TestAnsweredAtTakesInjectedClock(t *testing.T) {
 		"narrow",
 	)
 	answered := s.Store.Decisions(stringsConstant.LowerAlfa)[0].AnsweredAt
-	assert.True(t, answered != nil)
+	assert.FatalNotNil(t, answered)
 	assert.True(t, !answered.After(s.Clock()()))
 	assert.True(t, answered.Equal(s.Clock()()))
 }
@@ -43,6 +43,6 @@ func TestDismissTakesInjectedClock(t *testing.T) {
 	s.Advance(90 * time.Minute)
 	s.Store.Dismiss(d.Identifier, constant.StatePostponed)
 	answered := s.Store.Decisions(stringsConstant.LowerAlfa)[0].AnsweredAt
-	assert.True(t, answered != nil)
+	assert.FatalNotNil(t, answered)
 	assert.True(t, answered.Equal(s.Clock()()))
 }

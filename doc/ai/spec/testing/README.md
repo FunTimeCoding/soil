@@ -17,6 +17,14 @@ assertion goes through `pkg/assert`, with the argument order
 either works or blows up, so test helpers panic rather than return errors and
 hand back only the values that succeeded.
 
+A nil check goes through its helper, never a comparison inside `assert.True`.
+An error expected nil takes `assert.FatalOnError`, one expected present
+`assert.Error`; anything else takes `assert.Nil` or `assert.NotNil`, a concrete
+error type included, since its nil pointer is a non-nil error to the error
+helpers. A value read after its check takes `assert.FatalNotNil`, so a failure
+stops the test instead of panicking on the next line. The `nil_assertion`
+analyzer holds all four.
+
 A change to logic is proven by breaking the logic it changed - mutation testing
 aimed at the change, not the whole suite. Break what the change decided, such
 as an order, a threshold, a filter, a branch or an error path, and see that

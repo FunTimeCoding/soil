@@ -5,10 +5,10 @@ import "github.com/funtimecoding/soil/pkg/assert"
 func (o *Tester) RefusalFor(identifier string) string {
 	o.t.Helper()
 	r := o.Store.GetSession(identifier)
-	assert.True(o.t, r != nil)
+	assert.FatalNotNil(o.t, r)
 	result, e := o.Session.EmptyRefusal(r)
 	assert.FatalOnError(o.t, e)
-	assert.True(o.t, result != nil)
+	assert.FatalNotNil(o.t, result)
 
 	return result.Error()
 }

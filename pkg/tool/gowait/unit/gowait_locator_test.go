@@ -22,5 +22,5 @@ func TestLocatorFindsContainedText(t *testing.T) {
 func TestLocatorWantsText(t *testing.T) {
 	o := option.New()
 	o.Locator = "http://localhost"
-	assert.NotNil(t, wait.Locator(o))
+	assert.Error(t, wait.Locator(o))
 }

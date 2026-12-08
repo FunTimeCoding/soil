@@ -17,7 +17,7 @@ func TestSucceedsFirstAttempt(t *testing.T) {
 			return nil
 		},
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Integer(t, 1, r.Attempts)
 	assert.True(t, r.Elapsed >= 0)
 }
@@ -37,7 +37,7 @@ func TestSucceedsAfterRetries(t *testing.T) {
 			return nil
 		},
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Integer(t, 3, r.Attempts)
 	assert.True(t, r.Elapsed >= 2*time.Millisecond)
 }
@@ -58,7 +58,7 @@ func TestUntilReturnsOnceProbeSucceeds(t *testing.T) {
 			return nil
 		},
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Integer(t, 3, r.Attempts)
 	assert.True(t, r.Elapsed >= 2*time.Millisecond)
 }

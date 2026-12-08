@@ -17,7 +17,7 @@ func TestSendNotificationRefusesCallsignNobodyHolds(t *testing.T) {
 		"a file landed",
 		constant.DeliveryQueued,
 	)
-	assert.True(t, e != nil)
+	assert.Error(t, e)
 	assert.True(t, not_found.Is(e))
 	assert.StringContains(t, "Nobody", e.Error())
 }

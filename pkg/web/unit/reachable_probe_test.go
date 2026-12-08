@@ -33,7 +33,7 @@ func TestProbeFailsOnWrongToken(t *testing.T) {
 		WithAuthorizer(bearer.New("bravo"))
 	t.Cleanup(r.Close)
 	e := reachable_probe.Probe(context.Background(), r)
-	assert.True(t, e != nil)
+	assert.Error(t, e)
 	assert.StringContains(t, "401", e.Error())
 }
 
@@ -41,7 +41,7 @@ func TestProbeFailsWithoutToken(t *testing.T) {
 	s := guarded_server.New(t)
 	r := requester.New(locator.NewOrigin(s.URL)).WithClient(s.Client())
 	t.Cleanup(r.Close)
-	assert.True(t, reachable_probe.Probe(context.Background(), r) != nil)
+	assert.Error(t, reachable_probe.Probe(context.Background(), r))
 }
 
 func TestProbeAsksOnceWhenUnavailable(t *testing.T) {

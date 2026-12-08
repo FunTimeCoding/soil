@@ -30,7 +30,7 @@ func TestLoadPackagesDiscoversBuildTags(t *testing.T) {
 	l := option.New(directory, build_tag.Discover(os.DirFS(directory)))
 	l.Strict = true
 	result, _, e := resolve.Load(l, "./...")
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	var found bool
 
 	for _, p := range result {
@@ -57,7 +57,7 @@ func TestLoadPackagesTagOnlyTestPackage(t *testing.T) {
 	l := option.New(directory, build_tag.Discover(os.DirFS(directory)))
 	l.Strict = true
 	_, _, e := resolve.Load(l, "./...")
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 }
 
 func TestLoadRecordsWhatItParsed(t *testing.T) {

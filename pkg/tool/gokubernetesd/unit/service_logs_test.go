@@ -19,7 +19,7 @@ func TestLogsDirectPod(t *testing.T) {
 		"test",
 		request.Logs{Name: "nginx-abc123", Namespace: "default"},
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 }
 
 func TestLogsAmbiguousPods(t *testing.T) {
@@ -33,7 +33,7 @@ func TestLogsAmbiguousPods(t *testing.T) {
 		"test",
 		request.Logs{Name: "deployment/nginx", Namespace: "default"},
 	)
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 	var ap *ambiguous_pods.AmbiguousPods
 	assert.True(t, errors.As(e, &ap))
 	assert.Count(t, 2, ap.Pods)
@@ -49,5 +49,5 @@ func TestLogsSinglePodDeployment(t *testing.T) {
 		"test",
 		request.Logs{Name: "deployment/redis", Namespace: "default"},
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 }

@@ -18,7 +18,7 @@ func TestMatchPatternSpreadHoleType(t *testing.T) {
 		"func pattern(c *client.Client, x []int) {\n\tif c.Client(x...) {\n\t}\n}",
 	)
 	assert.FatalOnError(t, e)
-	assert.True(t, match == nil)
+	assert.Nil(t, match)
 	testutil.AssertBlockedContains(t, r, "[]any")
 }
 
@@ -30,6 +30,6 @@ func TestListCallsUnknownRegion(t *testing.T) {
 		0,
 	)
 	assert.FatalOnError(t, e)
-	assert.True(t, inventory == nil)
+	assert.Nil(t, inventory)
 	testutil.AssertBlockedContains(t, r, constant.MissingPackage)
 }

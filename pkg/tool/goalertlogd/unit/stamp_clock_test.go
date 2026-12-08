@@ -38,7 +38,7 @@ func TestResolveEndRunsOnServiceClock(t *testing.T) {
 	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "fp1", all[0].Fingerprint)
-	assert.NotNil(t, all[0].End)
+	assert.FatalNotNil(t, all[0].End)
 	end, f := time.Parse(constant.DateFormat, *all[0].End)
 	assert.FatalOnError(t, f)
 	assert.String(t, "2026-08-16T20:00:00Z", end.UTC().Format(time.RFC3339))

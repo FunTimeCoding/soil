@@ -17,7 +17,7 @@ func TestUpstreamsOwnRefusalsHaveNoClass(t *testing.T) {
 		http.StatusForbidden,
 		http.StatusUnprocessableEntity,
 	} {
-		assert.Nil(t, refusal.Status(status, "alfa"))
+		assert.FatalOnError(t, refusal.Status(status, "alfa"))
 	}
 }
 
@@ -66,5 +66,5 @@ func TestGatewayTimeoutIsUnavailable(t *testing.T) {
 }
 
 func TestUnknownStatusHasNoClass(t *testing.T) {
-	assert.Nil(t, refusal.Status(http.StatusTeapot, "short and stout"))
+	assert.FatalOnError(t, refusal.Status(http.StatusTeapot, "short and stout"))
 }

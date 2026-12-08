@@ -67,8 +67,8 @@ func TestMirrorMockRefusesUnrelated(t *testing.T) {
 func TestMirrorMockFailsAndRefuses(t *testing.T) {
 	m := mock_client.New()
 	m.Failure = errors.New("unreachable")
-	assert.True(t, m.Sync(t.Context()) != nil)
-	assert.True(t, m.Fetch(t.Context()) != nil)
+	assert.Error(t, m.Sync(t.Context()))
+	assert.Error(t, m.Fetch(t.Context()))
 	m.Failure = nil
 	m.Refusal = conflict.Format(constant.MirrorChangedFormat, "alfa")
 	assert.True(t, conflict.Is(m.Sync(t.Context())))

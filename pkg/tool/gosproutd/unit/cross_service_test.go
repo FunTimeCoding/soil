@@ -57,8 +57,8 @@ func TestCoordinatorReportsWorkingAfterPrompt(t *testing.T) {
 	defer a.Close()
 	a.CheckLive()
 	target := s.Target(a.UUID)
-	assert.True(t, target.LastPromptAt != nil)
-	assert.True(t, target.LastTurnEndAt == nil)
+	assert.NotNil(t, target.LastPromptAt)
+	assert.Nil(t, target.LastTurnEndAt)
 }
 
 func TestCoordinatorReportsIdleAfterTurnEnd(t *testing.T) {
@@ -69,7 +69,7 @@ func TestCoordinatorReportsIdleAfterTurnEnd(t *testing.T) {
 	s.Goclauded.Store.Advance(time.Minute)
 	s.EndTurn(a.UUID)
 	target := s.Target(a.UUID)
-	assert.True(t, target.LastTurnEndAt != nil)
+	assert.FatalNotNil(t, target.LastTurnEndAt)
 	assert.True(t, target.LastTurnEndAt.After(*target.LastPromptAt))
 }
 
@@ -78,7 +78,7 @@ func TestSessionWithoutHookReportsUnknown(t *testing.T) {
 	a := s.Goclauded.NewSession()
 	defer a.Close()
 	a.CheckLive()
-	assert.True(t, s.Target(a.UUID).LastTurnEndAt == nil)
+	assert.Nil(t, s.Target(a.UUID).LastTurnEndAt)
 }
 
 func TestSproutReachesCoordinator(t *testing.T) {
@@ -112,11 +112,11 @@ func TestQueueAndCoordinatorKeepSeparateClocks(t *testing.T) {
 		nil,
 		nil,
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	s.Advance(time.Hour)
 	s.Service.Answer(d.Identifier, constant.AnswerKindChoice, "narrow")
 	answered := s.Service.Decisions(stringsConstant.LowerAlfa)[0].AnsweredAt
-	assert.True(t, answered != nil)
+	assert.FatalNotNil(t, answered)
 	assert.True(
 		t,
 		s.Goclauded.Store.GetSession(a.UUID).LastSeen.Before(*answered),

@@ -37,7 +37,7 @@ func TestRunPutsArchiveWithHeaders(t *testing.T) {
 
 func TestRunRefusesUploadNotCreated(t *testing.T) {
 	s := upstream_server.New(t)
-	assert.NotNil(
+	assert.Error(
 		t,
 		goupload.Run(
 			archive_tester.Directory(t),

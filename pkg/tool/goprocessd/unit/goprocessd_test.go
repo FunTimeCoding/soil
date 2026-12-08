@@ -124,7 +124,7 @@ func TestParseTrimsWhitespace(t *testing.T) {
 func TestParseEmptyFileReturnsError(t *testing.T) {
 	path := procfile_tester.Write(t, "")
 	_, e := procfile.Parse(path)
-	assert.True(t, e != nil)
+	assert.Error(t, e)
 }
 
 func TestParseCommandWithColons(t *testing.T) {

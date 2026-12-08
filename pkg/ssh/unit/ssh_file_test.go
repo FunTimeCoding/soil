@@ -64,7 +64,7 @@ func TestUndialledClientAnswersError(t *testing.T) {
 	c := ssh.NewWithPassword("alfa", "localhost", "", false)
 	defer c.Close()
 	_, e := c.ReadFile("/alfa")
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 }
 
 func TestConcurrentCallsShareOneSftpSession(t *testing.T) {

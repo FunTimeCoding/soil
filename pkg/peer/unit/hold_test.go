@@ -127,7 +127,7 @@ func TestServingHoldIsAvailable(t *testing.T) {
 	h.Start()
 	defer h.Close()
 	assert.Signalled(t, p.Served())
-	assert.Nil(t, h.Unavailable())
+	assert.FatalOnError(t, h.Unavailable())
 }
 
 func TestAdapterHoldsThreeFunctions(t *testing.T) {

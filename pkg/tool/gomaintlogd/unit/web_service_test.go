@@ -27,7 +27,7 @@ func TestWebService(t *testing.T) {
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, http.StatusOK, create.StatusCode())
-	assert.NotNil(t, create.JSON200)
+	assert.FatalNotNil(t, create.JSON200)
 	assert.String(t, "restarted web server", create.JSON200.Action)
 	assert.String(t, "jdoe", create.JSON200.Actor)
 	identifier := create.JSON200.Id

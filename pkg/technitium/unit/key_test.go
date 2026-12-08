@@ -52,5 +52,5 @@ func TestKeyFindByName(t *testing.T) {
 		`{"tsigKeys":[{"keyName":"alfa","sharedSecret":"YWxmYQ==","algorithmName":"hmac-sha256"}]}`,
 	).Keys
 	assert.String(t, "YWxmYQ==", key.Find(v, "alfa").Secret)
-	assert.True(t, key.Find(v, "bravo") == nil)
+	assert.Nil(t, key.Find(v, "bravo"))
 }

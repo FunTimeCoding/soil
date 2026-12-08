@@ -15,7 +15,7 @@ func TestRunOutlivingItsContextIsStopped(t *testing.T) {
 	began := time.Now()
 	r := run.New().NoPanic().WithContext(x)
 	r.Start("sleep", "5")
-	assert.True(t, r.Error != nil)
+	assert.Error(t, r.Error)
 	assert.True(t, time.Since(began) < 4*time.Second)
 }
 
@@ -25,5 +25,5 @@ func TestRunWithinItsContextFinishes(t *testing.T) {
 	defer cancel()
 	r := run.New().NoPanic().WithContext(x)
 	assert.String(t, "ready", r.Start("echo", "ready"))
-	assert.True(t, r.Error == nil)
+	assert.FatalOnError(t, r.Error)
 }

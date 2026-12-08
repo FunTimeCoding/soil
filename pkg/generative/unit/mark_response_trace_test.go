@@ -17,7 +17,7 @@ func TestAnswerWithCarriesTraceOfItsContext(t *testing.T) {
 		errors.New("disk full"),
 		"load post",
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Count(t, 1, m.Events())
 	assert.StringContains(
 		t,
@@ -34,7 +34,7 @@ func TestCaptureFailCarriesTraceOfItsContext(t *testing.T) {
 		errors.New("disk full"),
 		"load post",
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Count(t, 1, m.Events())
 	assert.StringContains(
 		t,

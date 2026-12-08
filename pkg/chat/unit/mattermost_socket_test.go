@@ -28,7 +28,7 @@ func TestMockWithoutSocketRefusesToOpenOne(t *testing.T) {
 	s := socket.New(m, func(*model.WebSocketEvent) {})
 	defer s.Close()
 	assert.True(t, unavailable.Is(s.Open(context.Background())))
-	assert.True(t, m.WebSocket() == nil)
+	assert.Nil(t, m.WebSocket())
 }
 
 func TestClosedMockRefusesSocket(t *testing.T) {

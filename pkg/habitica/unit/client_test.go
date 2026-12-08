@@ -32,9 +32,9 @@ func TestRefusedUserReadReturnsError(t *testing.T) {
 	defer c.Close()
 	g, e := c.UserGear()
 	assert.True(t, unexpected.Is(e))
-	assert.True(t, g == nil)
+	assert.Nil(t, g)
 	v, f := c.UserStats()
 	assert.True(t, unexpected.Is(f))
-	assert.True(t, v == nil)
+	assert.Nil(t, v)
 	assert.True(t, unexpected.Is(c.Reachable(t.Context())))
 }

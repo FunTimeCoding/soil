@@ -35,7 +35,7 @@ func TestFromConfiguration(t *testing.T) {
 		"test",
 	)
 	assert.FatalOnError(t, e)
-	assert.Nil(t, c.Validate())
+	assert.FatalOnError(t, c.Validate())
 	assert.String(t, "test", c.Cluster())
 }
 

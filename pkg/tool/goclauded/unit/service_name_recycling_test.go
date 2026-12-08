@@ -33,7 +33,7 @@ func TestReleasedSessionKeepsName(t *testing.T) {
 	callsign := r.Callsign
 	s.Release("session-1", callsign)
 	e := s.Store.GetSession("session-1")
-	assert.True(t, e != nil)
+	assert.FatalNotNil(t, e)
 	assert.String(t, callsign, e.Name)
-	assert.True(t, e.Callsign == nil)
+	assert.Nil(t, e.Callsign)
 }

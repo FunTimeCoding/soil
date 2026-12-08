@@ -31,7 +31,7 @@ func TestSubscribeIsIdempotent(t *testing.T) {
 func TestSubscriptionByNameUnknown(t *testing.T) {
 	s := store_tester.New(t)
 	_, e := s.Store.Subscription("nobody")
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 }
 
 func TestSetSubscriptionPositionAdvances(t *testing.T) {
@@ -57,7 +57,7 @@ func TestSetSubscriptionPositionAllowsReplay(t *testing.T) {
 
 func TestSetSubscriptionPositionUnknown(t *testing.T) {
 	s := store_tester.New(t)
-	assert.NotNil(t, s.Store.SetSubscriptionPosition("nobody", 1))
+	assert.Error(t, s.Store.SetSubscriptionPosition("nobody", 1))
 }
 
 func TestSubscribeWithoutKinds(t *testing.T) {

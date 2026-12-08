@@ -68,5 +68,5 @@ func TestSessionByNameNotFound(t *testing.T) {
 	s := store_tester.New(t)
 	result, e := s.Store.CallsignSession("nonexistent")
 	assert.FatalOnError(t, e)
-	assert.True(t, result == nil)
+	assert.Nil(t, result)
 }

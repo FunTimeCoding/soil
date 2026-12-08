@@ -25,7 +25,7 @@ func TestCertificates(t *testing.T) {
 		true,
 	)
 	result, e := s.Service().Certificates(context.Background(), "test")
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Count(t, 2, result)
 	assert.String(t, "sentry-tls", result[0].Name)
 	assert.String(t, "gate-tls", result[1].Name)
@@ -55,7 +55,7 @@ func TestCertificatesSortedByExpiry(t *testing.T) {
 		true,
 	)
 	result, e := s.Service().Certificates(context.Background(), "test")
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.String(t, "expiring-soon", result[0].Name)
 	assert.String(t, "medium", result[1].Name)
 	assert.String(t, "long-lived", result[2].Name)

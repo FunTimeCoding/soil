@@ -27,7 +27,7 @@ func TestWebService(t *testing.T) {
 	tasks, e := c.GetTasksWithResponse(x, &client.GetTasksParams{})
 	assert.FatalOnError(t, e)
 	assert.Integer(t, http.StatusOK, tasks.StatusCode())
-	assert.NotNil(t, tasks.JSON200)
+	assert.FatalNotNil(t, tasks.JSON200)
 	assert.Count(t, 1, *tasks.JSON200)
 	tags, e := c.GetTagsWithResponse(x)
 	assert.FatalOnError(t, e)

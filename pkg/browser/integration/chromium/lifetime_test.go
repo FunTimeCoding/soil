@@ -58,7 +58,7 @@ func TestClientCloseLeavesAcquiredContextUncancelled(t *testing.T) {
 	assert.FatalOnError(t, f)
 	assert.StringContains(t, "quiet", s.Body(identifier))
 	s.Client.Close()
-	assert.Nil(t, x.Err())
+	assert.FatalOnError(t, x.Err())
 	s.AssertTabAlive(identifier)
 }
 
@@ -254,7 +254,7 @@ func TestEvaluateTimeoutKeepsTabUsable(t *testing.T) {
 	var result any
 	hung := p.EvaluatePromise(constant.ChromiumFixtureHungPromise, &result)
 	assert.True(t, timeout.Is(hung))
-	assert.True(t, connection.Classify(hung) == nil)
+	assert.Nil(t, connection.Classify(hung))
 	assert.StringContains(t, "browser tab: did not answer within", hung.Error())
 	s.AssertTabAlive(identifier)
 	var sum int

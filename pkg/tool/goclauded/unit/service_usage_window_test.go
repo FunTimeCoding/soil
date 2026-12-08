@@ -24,7 +24,7 @@ func TestUsageWindowNowRunsOnServiceClock(t *testing.T) {
 		),
 	)
 	w := s.Usage.UsageWindow()
-	assert.NotNil(t, w)
+	assert.FatalNotNil(t, w)
 	assert.String(t, "2026-11-09T12:00:00Z", w.Now.UTC().Format(time.RFC3339))
 }
 

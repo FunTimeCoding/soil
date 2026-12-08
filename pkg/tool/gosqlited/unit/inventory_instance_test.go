@@ -15,5 +15,5 @@ func TestInstanceWithRelativePathRefused(t *testing.T) {
 }
 
 func TestInstanceWithAbsolutePathValid(t *testing.T) {
-	assert.Nil(t, instance.New("alfa", "/var/alfa.sqlite").Validate())
+	assert.FatalOnError(t, instance.New("alfa", "/var/alfa.sqlite").Validate())
 }

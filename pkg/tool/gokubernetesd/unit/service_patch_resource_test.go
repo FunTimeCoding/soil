@@ -23,7 +23,7 @@ func TestPatchResource(t *testing.T) {
 			Type:         types.MergePatchType,
 		},
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	result, f := s.Service().GetResource(
 		context.Background(),
 		"test",
@@ -34,7 +34,7 @@ func TestPatchResource(t *testing.T) {
 			Unfiltered:   true,
 		},
 	)
-	assert.Nil(t, f)
+	assert.FatalOnError(t, f)
 	metadata, _ := result.Object["metadata"].(map[string]any)
 	labels, _ := metadata["labels"].(map[string]any)
 	assert.String(t, "true", labels["patched"].(string))

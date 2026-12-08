@@ -6,6 +6,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/client"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/base"
+	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"testing"
 )
 
@@ -16,7 +18,10 @@ func TestClientReachesServer(t *testing.T) {
 
 func TestClientReachableRefusesWrongToken(t *testing.T) {
 	s := base.New(t)
-	c := client.New(fmt.Sprintf("http://localhost:%d", s.Port), false, "wrong")
+	c := client.New(
+		locator.NewOrigin(fmt.Sprintf("http://localhost:%d", s.Port)),
+		bearer.New("wrong"),
+	)
 	defer c.Close()
 	assert.Error(t, c.Reachable(context.Background()))
 }

@@ -23,5 +23,5 @@ func TestDeadKeyFailsProbe(t *testing.T) {
 		upstream_server.WithTLS(),
 		upstream_server.WithStatus(http.StatusUnauthorized),
 	)
-	assert.NotNil(t, opnsense_tester.New(t, s.URL).Reachable(t.Context()))
+	assert.Error(t, opnsense_tester.New(t, s.URL).Reachable(t.Context()))
 }

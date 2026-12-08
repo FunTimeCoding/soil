@@ -58,7 +58,7 @@ func TestListenReportsUnreachableDaemon(t *testing.T) {
 	x, cancel := context.WithTimeout(context.Background(), time.Second)
 	t.Cleanup(cancel)
 	_, e := c.Listen(x)
-	assert.True(t, connection.Classify(e) != nil)
+	assert.NotNil(t, connection.Classify(e))
 }
 
 func TestListenRefusesUnknownToken(t *testing.T) {

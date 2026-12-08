@@ -12,14 +12,14 @@ import (
 func TestScopesNone(t *testing.T) {
 	root := t.TempDir()
 	scopes, e := lint.Scopes(root, root, nil)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Strings(t, nil, scopes)
 }
 
 func TestScopesFromRoot(t *testing.T) {
 	root := lint_tester.New(t).ScopeTree()
 	scopes, e := lint.Scopes(root, root, []string{"doc/ai/spec/naming.md"})
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Strings(t, []string{"doc/ai/spec/naming.md"}, scopes)
 }
 
@@ -30,7 +30,7 @@ func TestScopesFromSubdirectory(t *testing.T) {
 		filepath.Join(root, "doc", "ai"),
 		[]string{"spec", "../../pkg"},
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Strings(t, []string{"doc/ai/spec", "pkg"}, scopes)
 }
 
@@ -41,14 +41,14 @@ func TestScopesAbsolute(t *testing.T) {
 		t.TempDir(),
 		[]string{filepath.Join(root, constant.PackageDirectory)},
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Strings(t, []string{"pkg"}, scopes)
 }
 
 func TestScopesRootItself(t *testing.T) {
 	root := lint_tester.New(t).ScopeTree()
 	scopes, e := lint.Scopes(root, root, []string{"."})
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Strings(t, nil, scopes)
 }
 

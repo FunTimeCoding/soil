@@ -35,7 +35,7 @@ func TestStallClientObservesResponseAndRefusal(t *testing.T) {
 	errors.PanicClose(v.Body)
 	s.Close()
 	_, e = p.Client().Get(s.URL)
-	assert.True(t, e != nil)
+	assert.Error(t, e)
 	assert.Any(
 		t,
 		map[string]uint64{"418 GET": 1, "unreachable GET": 1},
@@ -53,11 +53,11 @@ func TestStallClientObservesDefaultPort(t *testing.T) {
 	_, e := requester_tester.New(t, "https://charlie.example/").
 		WithClient(p.Client()).
 		Exchange(request.Get(constant.RootPath).WithContext(x))
-	assert.True(t, e != nil)
+	assert.Error(t, e)
 	_, e = requester_tester.New(t, "http://charlie.example/").
 		WithClient(p.Client()).
 		Exchange(request.Get(constant.RootPath).WithContext(x))
-	assert.True(t, e != nil)
+	assert.Error(t, e)
 	assert.Strings(
 		t,
 		[]string{"charlie.example:443", "charlie.example:80"},
@@ -84,11 +84,11 @@ func TestStallClientObservesTimeoutAndCancel(t *testing.T) {
 	defer cancel()
 	r := requester_tester.New(t, s.URL).WithClient(p.Client())
 	_, e := r.Exchange(request.Get(constant.RootPath).WithContext(x))
-	assert.True(t, e != nil)
+	assert.Error(t, e)
 	y, stop := context.WithCancel(context.Background())
 	time.AfterFunc(100*time.Millisecond, stop)
 	_, e = r.Exchange(request.Get(constant.RootPath).WithContext(y))
-	assert.True(t, e != nil)
+	assert.Error(t, e)
 	assert.Any(
 		t,
 		map[string]uint64{"timeout GET": 1, "canceled GET": 1},
@@ -115,6 +115,6 @@ func TestStallClientObservesDroppedConnection(t *testing.T) {
 	p := stall_client.New().Observe(o.Histogram).Build()
 	defer p.Close()
 	_, e := p.Client().Get(s.URL)
-	assert.True(t, e != nil)
+	assert.Error(t, e)
 	assert.Any(t, map[string]uint64{"dropped GET": 1}, o.Codes())
 }

@@ -116,7 +116,7 @@ func TestCollectionFacetsCountEachValue(t *testing.T) {
 	s := store_tester.New(t).TaggedStore()
 	facets := s.CollectionFacets("test", nil, 20, constant.FixtureTagKey)
 	tag := store_tester.FindFacet(facets, constant.FixtureTagKey)
-	assert.NotNil(t, tag)
+	assert.FatalNotNil(t, tag)
 	assert.Integer(t, 2, tag.Distinct)
 	assert.Integer(t, 2, tag.Values[constant.FixtureBuildValue])
 	assert.Integer(t, 2, tag.Values["groom"])

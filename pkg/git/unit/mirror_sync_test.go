@@ -81,8 +81,8 @@ func TestMirrorFailsOnUnreachableRemote(t *testing.T) {
 	assert.FatalOnError(t, m.Sync(t.Context()))
 	before := m.Revision()
 	assert.FatalOnError(t, os.RemoveAll(o.Directory))
-	assert.True(t, m.Sync(t.Context()) != nil)
-	assert.True(t, m.Fetch(t.Context()) != nil)
+	assert.Error(t, m.Sync(t.Context()))
+	assert.Error(t, m.Fetch(t.Context()))
 	assert.String(t, before, m.Revision())
 }
 

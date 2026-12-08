@@ -13,14 +13,14 @@ import (
 func TestTurnEndRecordsBoundary(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	assert.True(t, s.Store.GetSession(a.UUID).LastTurnEndAt == nil)
+	assert.Nil(t, s.Store.GetSession(a.UUID).LastTurnEndAt)
 	response, e := s.RESTClient().PostTurnEndWithResponse(
 		context.Background(),
 		client.PostTurnEndJSONRequestBody{Session: a.UUID},
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 200, response.StatusCode())
-	assert.True(t, s.Store.GetSession(a.UUID).LastTurnEndAt != nil)
+	assert.NotNil(t, s.Store.GetSession(a.UUID).LastTurnEndAt)
 }
 
 func TestTurnEndAfterPromptReadsIdle(t *testing.T) {

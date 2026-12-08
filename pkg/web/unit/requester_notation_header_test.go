@@ -41,5 +41,5 @@ func TestNotationHeaderRefusesAnswerThatIsNotNotation(t *testing.T) {
 		&out,
 	)
 	assert.True(t, unexpected.Is(e))
-	assert.True(t, h == nil)
+	assert.Nil(t, h)
 }

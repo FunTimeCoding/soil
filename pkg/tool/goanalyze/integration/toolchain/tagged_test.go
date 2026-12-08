@@ -10,7 +10,7 @@ import (
 	"testing"
 )
 
-func TestStandaloneRunLoadsTaggedFiles(t *testing.T) {
+func TestStandaloneAnalyzeLoadsTaggedFiles(t *testing.T) {
 	root, e := filepath.EvalSymlinks(t.TempDir())
 	assert.FatalOnError(t, e)
 	testutil.WriteModFile(t, root, "example")

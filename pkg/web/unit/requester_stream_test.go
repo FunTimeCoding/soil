@@ -83,6 +83,6 @@ func TestSaveFailedRenameLeavesNoPart(t *testing.T) {
 			return int64(n), f
 		},
 	)
-	assert.NotNil(t, e)
+	assert.Error(t, e)
 	assert.Count(t, 1, system.ReadDirectory(base))
 }

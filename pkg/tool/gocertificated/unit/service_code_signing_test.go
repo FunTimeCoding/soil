@@ -32,7 +32,7 @@ func TestCodeSigningRequestVerifiesForCodeSigning(t *testing.T) {
 	code, g := v.Authority(constant.FixtureCodeAuthority)
 	assert.FatalOnError(t, g)
 	leaf := armor.DecodeCertificate([]byte(r.Certificate))
-	assert.Nil(
+	assert.FatalOnError(
 		t,
 		authority_tester.VerifyCodeSigning(
 			authority.New(root.Material()),

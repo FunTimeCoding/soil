@@ -62,7 +62,7 @@ func TestUninitializedStoreFailsProbe(t *testing.T) {
 }
 
 func TestDeadLoginFailsProbe(t *testing.T) {
-	assert.NotNil(
+	assert.Error(
 		t,
 		openbao_tester.New(t, openbao_server.New(t), "bravo-jwt").Reachable(
 			t.Context(),

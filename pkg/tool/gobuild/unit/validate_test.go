@@ -11,7 +11,7 @@ func TestValidateAcceptsNamesAndTargets(t *testing.T) {
 	o := option.New()
 	o.Names = []string{"gosed", "golint"}
 	o.Targets = []string{"linux-amd64"}
-	assert.Nil(t, gobuild.Validate(o))
+	assert.FatalOnError(t, gobuild.Validate(o))
 }
 
 func TestValidateRefusesCommaList(t *testing.T) {
@@ -30,7 +30,7 @@ func TestValidateSplitsModuleAndVersion(t *testing.T) {
 	o := option.New()
 	o.Names = []string{"gosed"}
 	o.Module = "github.com/funtimecoding/soil@v0.11.190"
-	assert.Nil(t, gobuild.Validate(o))
+	assert.FatalOnError(t, gobuild.Validate(o))
 	assert.String(t, "github.com/funtimecoding/soil", o.Module)
 	assert.String(t, "v0.11.190", o.Version)
 }
@@ -39,7 +39,7 @@ func TestValidateLeavesModuleWithoutVersionToLatest(t *testing.T) {
 	o := option.New()
 	o.Names = []string{"gosed"}
 	o.Module = "github.com/funtimecoding/soil"
-	assert.Nil(t, gobuild.Validate(o))
+	assert.FatalOnError(t, gobuild.Validate(o))
 	assert.String(t, "", o.Version)
 }
 

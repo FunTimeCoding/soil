@@ -109,5 +109,5 @@ func TestPortForwardThatFailsBeforeReadyAnswersAtOnce(t *testing.T) {
 func TestReadyPortForwardAnswersWithoutError(t *testing.T) {
 	ready := make(chan struct{})
 	close(ready)
-	assert.Nil(t, port_forward.AwaitReady(ready, make(chan error)))
+	assert.FatalOnError(t, port_forward.AwaitReady(ready, make(chan error)))
 }

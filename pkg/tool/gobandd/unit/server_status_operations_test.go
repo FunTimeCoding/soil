@@ -25,7 +25,7 @@ func TestStatusSaysWhyGracefulShutdownWouldBeRefused(t *testing.T) {
 		}
 
 		assert.String(t, "off soft graceful", o.State)
-		assert.NotNil(t, o.Refusal)
+		assert.FatalNotNil(t, o.Refusal)
 		assert.StringContains(t, "not offered", *o.Refusal)
 	}
 }
@@ -42,7 +42,7 @@ func TestStatusLeavesAcceptedForcedShutdownWithoutRefusal(t *testing.T) {
 	for _, o := range r.JSON200.Operations {
 		if string(o.Name) == "shutdown" && o.Force {
 			assert.String(t, "off soft", o.State)
-			assert.True(t, o.Refusal == nil)
+			assert.Nil(t, o.Refusal)
 		}
 	}
 }

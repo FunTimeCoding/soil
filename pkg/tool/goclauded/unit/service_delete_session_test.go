@@ -12,12 +12,12 @@ func TestDeleteSessionClearsTrackerState(t *testing.T) {
 	s.WriteSessionFile("doomed", "some-slug")
 	s.Transcript.PopulateCache()
 	s.Transcript.CheckConsistency()
-	assert.True(t, s.Store.GetSession("doomed") != nil)
+	assert.NotNil(t, s.Store.GetSession("doomed"))
 	_, e := s.Session.DeleteSession("doomed", s.Session.DeleteHash("doomed"))
 	errors.PanicOnError(e)
 	_, tracked := s.Store.Store.TrackerStates()["doomed"]
 	assert.False(t, tracked)
 	s.Transcript.PopulateCache()
 	s.Transcript.CheckConsistency()
-	assert.True(t, s.Store.GetSession("doomed") == nil)
+	assert.Nil(t, s.Store.GetSession("doomed"))
 }

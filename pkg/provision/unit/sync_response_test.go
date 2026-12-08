@@ -19,7 +19,7 @@ func TestQueuedSyncIsAnsweredQuietly(t *testing.T) {
 		nil,
 		conflict.Format("sync already queued"),
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.String(t, "sync already queued", r.Content[0].(mcp.TextContent).Text)
 	assert.Count(t, 0, m.Events())
 }
@@ -32,7 +32,7 @@ func TestUnexpectedSyncErrorIsCaptured(t *testing.T) {
 		nil,
 		errors.New("channel closed"),
 	)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.Count(t, 1, m.Events())
 }
 
@@ -41,7 +41,7 @@ func TestFailedSyncIsNotCapturedTwice(t *testing.T) {
 	result := update.NewResult()
 	result.Error = errors.New("sync failed")
 	r, e := model_context.SyncResponse(t.Context(), m, result, nil)
-	assert.Nil(t, e)
+	assert.FatalOnError(t, e)
 	assert.String(t, "sync failed", r.Content[0].(mcp.TextContent).Text)
 	assert.Count(t, 0, m.Events())
 }

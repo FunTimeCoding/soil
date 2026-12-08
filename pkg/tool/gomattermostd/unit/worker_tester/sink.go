@@ -7,6 +7,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/types/notify_sink"
 	"github.com/funtimecoding/soil/pkg/web"
+	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"net/http"
 	"net/http/httptest"
 )
@@ -28,7 +30,7 @@ func (o *Tester) Sink() (*notify_sink.Sink, *goclauded.Client) {
 		),
 	)
 	o.t.Cleanup(server.Close)
-	c := goclauded.New(server.URL, false, "")
+	c := goclauded.New(locator.NewOrigin(server.URL), bearer.New(""))
 	o.t.Cleanup(c.Close)
 
 	return result, c

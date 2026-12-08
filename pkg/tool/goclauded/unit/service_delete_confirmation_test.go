@@ -14,7 +14,7 @@ func TestDeleteEmptySessionNeedsNoConfirmation(t *testing.T) {
 	r, e := s.Session.DeleteSession("husk", "")
 	assert.FatalOnError(t, e)
 	assert.String(t, "husk", r.Identifier)
-	assert.True(t, s.Store.GetSession("husk") == nil)
+	assert.Nil(t, s.Store.GetSession("husk"))
 }
 
 func TestDeleteRefusesWithoutConfirmation(t *testing.T) {
@@ -23,13 +23,13 @@ func TestDeleteRefusesWithoutConfirmation(t *testing.T) {
 	s.Transcript.PopulateCache()
 	s.Transcript.CheckConsistency()
 	_, e := s.Session.DeleteSession("doomed", "")
-	assert.True(t, e != nil)
+	assert.Error(t, e)
 	assert.String(
 		t,
 		"session has a transcript, confirmation required",
 		e.Error(),
 	)
-	assert.True(t, s.Store.GetSession("doomed") != nil)
+	assert.NotNil(t, s.Store.GetSession("doomed"))
 }
 
 func TestDeleteRejectsStaleConfirmation(t *testing.T) {
@@ -40,9 +40,9 @@ func TestDeleteRejectsStaleConfirmation(t *testing.T) {
 	stale := s.Session.DeleteHash("doomed")
 	s.Store.EnsureSession("doomed")
 	_, e := s.Session.DeleteSession("doomed", stale)
-	assert.True(t, e != nil)
+	assert.Error(t, e)
 	assert.String(t, "confirmation does not match this session", e.Error())
-	assert.True(t, s.Store.GetSession("doomed") != nil)
+	assert.NotNil(t, s.Store.GetSession("doomed"))
 }
 
 func TestDeleteRejectsForeignConfirmation(t *testing.T) {
@@ -52,9 +52,9 @@ func TestDeleteRejectsForeignConfirmation(t *testing.T) {
 	s.Transcript.PopulateCache()
 	s.Transcript.CheckConsistency()
 	_, e := s.Session.DeleteSession("doomed", s.Session.DeleteHash("bystander"))
-	assert.True(t, e != nil)
+	assert.Error(t, e)
 	assert.String(t, "confirmation does not match this session", e.Error())
-	assert.True(t, s.Store.GetSession("doomed") != nil)
+	assert.NotNil(t, s.Store.GetSession("doomed"))
 }
 
 func TestDeletionResultCountsWhatWentAway(t *testing.T) {
@@ -99,7 +99,7 @@ func TestDeletionResultCountsWhatWentAway(t *testing.T) {
 	assert.Integer(t, 1, result.Summaries)
 	assert.Integer(t, 1, result.Labels)
 	assert.Integer(t, 1, result.Pulses)
-	assert.True(t, s.Store.GetSession("rich") == nil)
+	assert.Nil(t, s.Store.GetSession("rich"))
 }
 
 func TestDeleteClearsCallsignQueueWindow(t *testing.T) {

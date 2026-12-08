@@ -9,6 +9,8 @@ import (
 	goclaudedConstant "github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/unit/worker_tester"
 	"github.com/funtimecoding/soil/pkg/watch/notifier"
+	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"github.com/funtimecoding/soil/pkg/web/upstream_server"
 	"net/http"
 	"testing"
@@ -33,11 +35,11 @@ func TestNotifierNotify(t *testing.T) {
 
 func TestNotifierNotifySkipsEmptyCallsign(t *testing.T) {
 	s := upstream_server.New(t)
-	c := client.New(s.URL, false, "")
+	c := client.New(locator.NewOrigin(s.URL), bearer.New(""))
 	t.Cleanup(c.Close)
 	r := memory.New()
 	n := notifier.New(c, "mattermost", worker_tester.New(t).RosterGuard(c, r))
-	assert.Nil(
+	assert.FatalOnError(
 		t,
 		n.Notify("", "first message", goclaudedConstant.DeliveryImmediate),
 	)
@@ -49,7 +51,7 @@ func TestNotifierAnswersFailureForItsCallerToReport(t *testing.T) {
 		t,
 		upstream_server.WithStatus(http.StatusInternalServerError),
 	)
-	c := client.New(s.URL, false, "")
+	c := client.New(locator.NewOrigin(s.URL), bearer.New(""))
 	t.Cleanup(c.Close)
 	r := memory.New()
 	n := notifier.New(c, "mattermost", worker_tester.New(t).RosterGuard(c, r))
@@ -63,7 +65,7 @@ func TestGoclaudedOutageHoldsNextDigestOff(t *testing.T) {
 		t,
 		upstream_server.WithStatus(http.StatusServiceUnavailable),
 	)
-	c := client.New(s.URL, false, "")
+	c := client.New(locator.NewOrigin(s.URL), bearer.New(""))
 	t.Cleanup(c.Close)
 	r := memory.New()
 	n := notifier.New(c, "mattermost", worker_tester.New(t).RosterGuard(c, r))

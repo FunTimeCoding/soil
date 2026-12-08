@@ -12,17 +12,17 @@ func TestSweepRemovesClosedEmptySessionAtOnce(t *testing.T) {
 	s.Store.EnsureSession("husk")
 	assert.FatalOnError(t, s.Roster.CloseSession("husk", "prompt_input_exit"))
 	assert.Count(t, 0, s.Roster.RunTimeoutSweep())
-	assert.True(t, s.Store.GetSession("husk") == nil)
+	assert.Nil(t, s.Store.GetSession("husk"))
 }
 
 func TestSweepKeepsUnmarkedEmptySessionUntilCutoff(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("husk")
 	assert.Count(t, 0, s.Roster.RunTimeoutSweep())
-	assert.True(t, s.Store.GetSession("husk") != nil)
+	assert.NotNil(t, s.Store.GetSession("husk"))
 	s.Store.Advance(25 * time.Hour)
 	assert.Count(t, 0, s.Roster.RunTimeoutSweep())
-	assert.True(t, s.Store.GetSession("husk") == nil)
+	assert.Nil(t, s.Store.GetSession("husk"))
 }
 
 func TestSweepKeepsClosedSessionWithContent(t *testing.T) {
@@ -33,7 +33,7 @@ func TestSweepKeepsClosedSessionWithContent(t *testing.T) {
 	assert.FatalOnError(t, s.Roster.CloseSession("spoken", "logout"))
 	s.Store.Advance(25 * time.Hour)
 	assert.Count(t, 0, s.Roster.RunTimeoutSweep())
-	assert.True(t, s.Store.GetSession("spoken") != nil)
+	assert.NotNil(t, s.Store.GetSession("spoken"))
 }
 
 func TestSweepKeepsMetadataGhost(t *testing.T) {
@@ -45,7 +45,7 @@ func TestSweepKeepsMetadataGhost(t *testing.T) {
 	)
 	s.Store.Advance(25 * time.Hour)
 	assert.Count(t, 0, s.Roster.RunTimeoutSweep())
-	assert.True(t, s.Store.GetSession("ghost") != nil)
+	assert.NotNil(t, s.Store.GetSession("ghost"))
 }
 
 func TestSweepKeepsDescribedSession(t *testing.T) {
@@ -57,7 +57,7 @@ func TestSweepKeepsDescribedSession(t *testing.T) {
 	)
 	s.Store.Advance(25 * time.Hour)
 	assert.Count(t, 0, s.Roster.RunTimeoutSweep())
-	assert.True(t, s.Store.GetSession("described") != nil)
+	assert.NotNil(t, s.Store.GetSession("described"))
 }
 
 func TestSweptSessionReregistersOnResume(t *testing.T) {
@@ -65,11 +65,11 @@ func TestSweptSessionReregistersOnResume(t *testing.T) {
 	first := s.Store.EnsureSession("husk")
 	assert.FatalOnError(t, s.Roster.CloseSession("husk", "logout"))
 	assert.Count(t, 0, s.Roster.RunTimeoutSweep())
-	assert.True(t, s.Store.GetSession("husk") == nil)
+	assert.Nil(t, s.Store.GetSession("husk"))
 	second := s.Store.EnsureSession("husk")
 	r := s.Store.GetSession("husk")
-	assert.True(t, r != nil)
-	assert.True(t, r.ClosedAt == nil)
+	assert.FatalNotNil(t, r)
+	assert.Nil(t, r.ClosedAt)
 	assert.Integer(t, 0, r.TurnCount)
 	assert.True(t, first.Callsign != "")
 	assert.True(t, second.Callsign != "")

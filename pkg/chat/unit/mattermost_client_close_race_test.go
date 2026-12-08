@@ -23,5 +23,5 @@ func TestCloseAndRefreshDoNotRace(t *testing.T) {
 	r.Client.Close()
 	w.Wait()
 	assert.Error(t, r.Client.RefreshSocket(t.Context()))
-	assert.True(t, r.Client.WebSocket() == nil)
+	assert.Nil(t, r.Client.WebSocket())
 }

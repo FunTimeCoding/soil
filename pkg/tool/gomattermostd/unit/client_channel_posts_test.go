@@ -81,7 +81,7 @@ func TestChannelPosts(t *testing.T) {
 	assert.Any(t, 3, len(posts))
 	assert.Any(t, "bravo", posts[0].Identifier)
 	assert.Any(t, "echo", posts[0].Username)
-	assert.True(t, posts[0].Root == nil)
+	assert.Nil(t, posts[0].Root)
 	assert.Any(t, "charlie", posts[1].Identifier)
 	assert.Any(t, "bravo", *posts[1].Root)
 	assert.Any(t, "foxtrot", posts[2].Identifier)

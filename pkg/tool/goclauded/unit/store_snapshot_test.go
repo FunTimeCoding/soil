@@ -13,12 +13,12 @@ func TestSnapshotTablesIsolated(t *testing.T) {
 	s.Store.SaveFableSnapshot(34, "Wed 8:59 PM", nil)
 	rate, e := s.Store.LatestRateSnapshot()
 	assert.FatalOnError(t, e)
-	assert.NotNil(t, rate)
+	assert.FatalNotNil(t, rate)
 	assert.Integer(t, 26, rate.FiveHourPercent)
 	assert.Integer(t, 20, rate.SevenDayPercent)
 	fable, f := s.Store.LatestFableSnapshot()
 	assert.FatalOnError(t, f)
-	assert.NotNil(t, fable)
+	assert.FatalNotNil(t, fable)
 	assert.Integer(t, 34, fable.Percent)
 	assert.String(t, "Wed 8:59 PM", fable.Reset)
 }
@@ -29,8 +29,8 @@ func TestFableSnapshotResetAt(t *testing.T) {
 	s.Store.SaveFableSnapshot(34, "", &at)
 	fable, e := s.Store.LatestFableSnapshot()
 	assert.FatalOnError(t, e)
-	assert.NotNil(t, fable)
-	assert.NotNil(t, fable.ResetAt)
+	assert.FatalNotNil(t, fable)
+	assert.FatalNotNil(t, fable.ResetAt)
 	assert.String(t, "", fable.Reset)
 	assert.True(t, at.Equal(*fable.ResetAt))
 }
@@ -42,6 +42,6 @@ func TestLatestRateSurvivesFableWrite(t *testing.T) {
 	s.Store.SaveFableSnapshot(35, "Wed 8:59 PM", nil)
 	rate, e := s.Store.LatestRateSnapshot()
 	assert.FatalOnError(t, e)
-	assert.NotNil(t, rate)
+	assert.FatalNotNil(t, rate)
 	assert.Integer(t, 26, rate.FiveHourPercent)
 }

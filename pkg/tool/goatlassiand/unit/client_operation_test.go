@@ -36,6 +36,6 @@ func TestClientRefusesFailedWrite(t *testing.T) {
 		"ALFA-1",
 		"bravo",
 	)
-	assert.True(t, e != nil)
+	assert.Error(t, e)
 	assert.StringContains(t, "Transition is not valid", e.Error())
 }

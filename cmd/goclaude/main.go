@@ -10,6 +10,7 @@ import (
 	goclaudeConstant "github.com/funtimecoding/soil/pkg/tool/goclaude/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/client"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 )
 
 func main() {
@@ -17,16 +18,23 @@ func main() {
 	defer func() { s.Flush(recover()) }()
 	t := terminal.New(s)
 	token := t.Required(goclaudeConstant.TokenEnvironment)
-	base := locator.Environment(
+	l := locator.Environment(
 		goclaudeConstant.HostEnvironment,
 		goclaudeConstant.PortEnvironment,
 		goclaudeConstant.InsecureEnvironment,
-	).String()
-	untrusted := environment.Exists(goclaudeConstant.UntrustedEnvironment)
+	)
+	short := []client.Option{}
+	long := []client.Option{client.WithLong()}
+
+	if environment.Exists(goclaudeConstant.UntrustedEnvironment) {
+		short = append(short, client.WithUntrusted())
+		long = append(long, client.WithUntrusted())
+	}
+
 	c := command_context.New(
 		t,
-		client.New(base, untrusted, token),
-		client.New(base, untrusted, token, client.WithLong()),
+		client.New(l, bearer.New(token), short...),
+		client.New(l, bearer.New(token), long...),
 	)
 	defer c.Close()
 	o := goclaude.New(c, s.Reporter())
