@@ -1,13 +1,14 @@
 package scan
 
 import (
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"path/filepath"
 )
 
 func (s *Service) checkServiceMount(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 ) {
 	if !s.guarded() {
@@ -19,13 +20,14 @@ func (s *Service) checkServiceMount(
 	if daemon := filepath.Join(
 		path,
 		constant.DaemonDirectory,
-	); v.DirectoryExists(
+	); vfs.DirectoryExists(
+		v,
 		daemon,
 	) {
 		owner = daemon
 	}
 
-	if !v.Has(filepath.Join(owner, constant.MountFileName)) {
+	if !vfs.Exists(v, filepath.Join(owner, constant.MountFileName)) {
 		s.addConcern(
 			constant.MissingServiceMountKey,
 			constant.MissingServiceMountText,

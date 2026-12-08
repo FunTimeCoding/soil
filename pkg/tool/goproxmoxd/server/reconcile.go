@@ -14,7 +14,7 @@ func (s *Server) Reconcile(
 	x context.Context,
 	r server.ReconcileRequestObject,
 ) (server.ReconcileResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.Reconcile404JSONResponse(*clientError(e)), nil

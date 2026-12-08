@@ -1,6 +1,7 @@
 package web
 
 import (
+	"github.com/funtimecoding/soil/pkg/event/stream_event"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/web/board_page"
 	"github.com/funtimecoding/soil/pkg/web/layout"
 	"net/http"
@@ -12,6 +13,7 @@ func (s *Server) event() http.HandlerFunc {
 		func(
 			w http.ResponseWriter,
 			f http.Flusher,
+			_ *stream_event.Event,
 		) {
 			p := board_page.New(s.board, s.service.Values())
 

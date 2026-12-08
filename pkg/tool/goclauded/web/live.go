@@ -1,6 +1,7 @@
 package web
 
 import (
+	"github.com/funtimecoding/soil/pkg/event/stream_event"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/web/session_page"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/web/usage_page"
@@ -17,6 +18,7 @@ func (s *Server) live() http.HandlerFunc {
 			w http.ResponseWriter,
 			f http.Flusher,
 			q *http.Request,
+			_ *stream_event.Event,
 		) {
 			subs := subscription.Parse(q)
 

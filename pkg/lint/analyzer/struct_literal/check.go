@@ -3,6 +3,7 @@ package struct_literal
 import (
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/assert_call"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/source/types/load_source"
 	"go/ast"
 	"go/token"
 	"golang.org/x/tools/go/packages"
@@ -11,6 +12,7 @@ import (
 func Check(
 	p *packages.Package,
 	results *output.Results,
+	s *load_source.Source,
 ) {
 	if p.Module == nil {
 		return
@@ -35,11 +37,11 @@ func Check(
 				case *ast.UnaryExpr:
 					if node.Op == token.AND &&
 						!inExpectedArgument(expected, node.Pos()) {
-						checkUnary(p, results, node, module)
+						checkUnary(p, results, node, module, s)
 					}
 				case *ast.CallExpr:
 					if !inExpectedArgument(expected, node.Pos()) {
-						checkNew(p, results, node, module)
+						checkNew(p, results, node, module, s)
 					}
 				}
 

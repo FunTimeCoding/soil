@@ -2,9 +2,9 @@ package service
 
 import (
 	"context"
+	directoryConstant "github.com/funtimecoding/soil/pkg/directory/constant"
 	"github.com/funtimecoding/soil/pkg/directory/types/search_record"
 	"github.com/funtimecoding/soil/pkg/peer"
-	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/types/group"
 )
 
@@ -14,11 +14,11 @@ func (s *Service) Groups() ([]*group.Group, error) {
 		s.guard,
 		func(context.Context) ([]*search_record.Record, error) {
 			return s.directory.Search(
-				constant.GroupFilter,
+				directoryConstant.GroupFilter,
 				[]string{
-					constant.NameAttribute,
-					constant.GroupNumberAttribute,
-					constant.MemberAttribute,
+					directoryConstant.NameAttribute,
+					directoryConstant.GroupNumberAttribute,
+					directoryConstant.MemberAttribute,
 				},
 			)
 		},
@@ -34,9 +34,9 @@ func (s *Service) Groups() ([]*group.Group, error) {
 		result = append(
 			result,
 			group.New(
-				first(record, constant.NameAttribute),
+				first(record, directoryConstant.NameAttribute),
 				groupNumber(record),
-				record.Attributes[constant.MemberAttribute],
+				record.Attributes[directoryConstant.MemberAttribute],
 				record.DistinguishedName,
 			),
 		)

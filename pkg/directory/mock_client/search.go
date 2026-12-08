@@ -1,6 +1,7 @@
 package mock_client
 
 import (
+	"github.com/funtimecoding/soil/pkg/directory/constant"
 	"github.com/funtimecoding/soil/pkg/directory/types/search_record"
 	"maps"
 	"slices"
@@ -24,7 +25,7 @@ func (c *Client) Search(
 	for _, name := range c.order {
 		attributes := c.records[name]
 
-		if slices.Contains(attributes["objectClass"], class) {
+		if slices.Contains(attributes[constant.ClassAttribute], class) {
 			result = append(
 				result,
 				search_record.New(name, maps.Clone(attributes)),

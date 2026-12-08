@@ -4,13 +4,14 @@ import (
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
 	"github.com/funtimecoding/soil/pkg/source/build_tag"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"go/build"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 	"maps"
 	"path/filepath"
 	"slices"
 )
 
 func Update(
+	trees *warm_forest.Forest,
 	previous *Graph,
 	root string,
 	changed []string,
@@ -18,10 +19,11 @@ func Update(
 	for _, p := range changed {
 		if name := filepath.Base(p); name == goModConstant.ModFile ||
 			name == goModConstant.SumFile {
-			return Build(root)
+			return Build(trees, root)
 		}
 	}
 
+	module, requirements, replaced := readModule(trees, root)
 	fileTags := maps.Clone(previous.FileTags)
 
 	for _, p := range changed {
@@ -29,7 +31,15 @@ func Update(
 			continue
 		}
 
-		if tags := build_tag.Extract(p); len(tags) > 0 {
+		var content []byte
+
+		if t, relative, found := trees.FindTree(p); found {
+			if b, e := t.ReadFile(relative); e == nil {
+				content = b
+			}
+		}
+
+		if tags := build_tag.ExtractContent(content); len(tags) > 0 {
 			fileTags[p] = tags
 		} else {
 			delete(fileTags, p)
@@ -37,12 +47,11 @@ func Update(
 	}
 
 	if !slices.Equal(build_tag.Union(fileTags), previous.Tags) {
-		return Build(root)
+		return Build(trees, root)
 	}
 
-	c := build.Default
+	c := forestContext(trees)
 	c.BuildTags = previous.Tags
-	module, requirements, replaced := readModule(root)
 	nodes := maps.Clone(previous.Nodes)
 	units := maps.Clone(previous.Units)
 	directories := make(map[string]bool)

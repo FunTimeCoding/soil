@@ -3,6 +3,7 @@ package web
 import (
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
 	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/event/stream_event"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/web/board_page"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/web/pipeline_page"
@@ -19,6 +20,7 @@ func (s *Server) event() http.HandlerFunc {
 			w http.ResponseWriter,
 			f http.Flusher,
 			r *http.Request,
+			_ *stream_event.Event,
 		) {
 			subs := subscription.Parse(r)
 			entries := s.service.Entries()

@@ -3,6 +3,7 @@ package repository
 import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/system"
+	"github.com/funtimecoding/soil/pkg/vfs"
 	"path"
 	"strings"
 )
@@ -12,7 +13,7 @@ func (r *Repository) Exists(p string) bool {
 		return false
 	}
 
-	if r.Files.Has(p) {
+	if vfs.Exists(r.Files, p) {
 		return true
 	}
 
@@ -29,7 +30,7 @@ func (r *Repository) Exists(p string) bool {
 		}
 	}
 
-	if r.Files.DirectoryExists(p) || system.DirectoryExists(r.Absolute(p)) {
+	if vfs.DirectoryExists(r.Files, p) || system.DirectoryExists(r.Absolute(p)) {
 		return true
 	}
 

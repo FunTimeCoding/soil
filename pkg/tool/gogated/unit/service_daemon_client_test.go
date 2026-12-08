@@ -1,0 +1,75 @@
+package unit
+
+import (
+	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/errors/conflict"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/types/register_client"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/unit/base"
+	"testing"
+)
+
+func TestDaemonClientCallingKeepsItsName(t *testing.T) {
+	b := base.New(t)
+	r, e := b.Service().RegisterClient(
+		register_client.NewFleetRequest("alfa", nil, []string{"bravo"}, nil),
+	)
+	assert.FatalOnError(t, e)
+	assert.String(t, "alfa", r.ClientIdentifier)
+	row, f := b.Store().ClientRow("alfa")
+	assert.FatalOnError(t, f)
+	assert.String(t, "client_credentials", row.GrantTypes)
+	assert.String(t, "bravo", row.Audiences)
+	assert.String(t, "", row.RedirectLocators)
+}
+
+func TestDaemonClientSignsInAndCalls(t *testing.T) {
+	b := base.New(t)
+	_, e := b.Service().RegisterClient(
+		register_client.NewFleetRequest(
+			"alfa",
+			[]string{"https://alfa.example/callback"},
+			[]string{"bravo", "charlie"},
+			nil,
+		),
+	)
+	assert.FatalOnError(t, e)
+	row, f := b.Store().ClientRow("alfa")
+	assert.FatalOnError(t, f)
+	assert.String(
+		t,
+		"authorization_code refresh_token client_credentials",
+		row.GrantTypes,
+	)
+	assert.String(t, "code", row.ResponseTypes)
+	assert.String(t, "https://alfa.example/callback", row.RedirectLocators)
+	assert.String(t, "bravo charlie", row.Audiences)
+}
+
+func TestDaemonClientNameTakenRefused(t *testing.T) {
+	b := base.New(t)
+	_, e := b.Service().RegisterClient(
+		register_client.NewFleetRequest("alfa", nil, []string{"bravo"}, nil),
+	)
+	assert.FatalOnError(t, e)
+	_, f := b.Service().RegisterClient(
+		register_client.NewFleetRequest("alfa", nil, []string{"charlie"}, nil),
+	)
+	assert.True(t, conflict.Is(f))
+}
+
+func TestDaemonClientCallingNeedsName(t *testing.T) {
+	b := base.New(t)
+	_, e := b.Service().RegisterClient(
+		register_client.NewFleetRequest("", nil, []string{"bravo"}, nil),
+	)
+	assert.True(t, validation.Is(e))
+}
+
+func TestDaemonClientNeedsRedirectOrDaemon(t *testing.T) {
+	b := base.New(t)
+	_, e := b.Service().RegisterClient(
+		register_client.NewFleetRequest("alfa", nil, nil, nil),
+	)
+	assert.True(t, validation.Is(e))
+}

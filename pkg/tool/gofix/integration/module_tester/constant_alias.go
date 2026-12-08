@@ -5,7 +5,7 @@ import "github.com/funtimecoding/soil/pkg/tool/gofix/integration/module_tester/m
 func (o *Tester) ConstantAlias() string {
 	o.t.Helper()
 
-	return module.New(o.t,"testmodule").
+	return module.New(o.t, "testmodule").
 		File(
 			"pkg/alfa/constant/constant.go",
 			"package constant\n\nconst Alfa = \"alfa\"\n",

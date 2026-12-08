@@ -5,7 +5,7 @@ import (
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
-	"go/token"
+	"github.com/funtimecoding/soil/pkg/source/resolve/option"
 	"golang.org/x/tools/go/packages"
 	"testing"
 )
@@ -15,13 +15,10 @@ func loadVariants(
 	directory string,
 ) ([]*packages.Package, *output.Results) {
 	t.Helper()
-	configuration := &packages.Config{
-		Mode:  packages.LoadSyntax | packages.NeedModule,
-		Fset:  token.NewFileSet(),
-		Dir:   directory,
-		Tests: true,
-	}
-	all, e := packages.Load(configuration, goModConstant.AllPackages)
+	all, _, e := resolve.Load(
+		option.New(directory, nil),
+		goModConstant.AllPackages,
+	)
 
 	if e != nil {
 		t.Fatalf("load: %s", e)

@@ -7,6 +7,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/index"
 	"github.com/funtimecoding/soil/pkg/source/index/xref"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
+	"github.com/funtimecoding/soil/pkg/source/resolve/option"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 	"go/token"
 	"slices"
 	"strings"
@@ -14,10 +16,12 @@ import (
 
 func reachModule(
 	indexDirectory string,
+	trees *warm_forest.Forest,
 	directory string,
 	renames map[string]Violation,
 ) (*ReachedModule, error) {
-	i := index.New(indexDirectory, directory).References()
+	snapshot := index.New(indexDirectory, trees, directory)
+	i := snapshot.References()
 
 	if unindexed := i.Unindexed(); len(unindexed) > 0 {
 		return nil, fmt.Errorf(
@@ -42,7 +46,9 @@ func reachModule(
 	}
 
 	patterns = slices.Compact(slices.Sorted(slices.Values(patterns)))
-	all, set, e := resolve.LoadPackages(directory, patterns...)
+	o := option.New(directory, snapshot.Graph().Tags)
+	o.Strict = true
+	all, set, e := resolve.Load(o, patterns...)
 
 	if e != nil {
 		return nil, e

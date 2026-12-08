@@ -4,8 +4,6 @@ import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/browser/chromium/tab"
 	"github.com/funtimecoding/soil/pkg/tool/gochromed/types/saved"
-	"os"
-	"path/filepath"
 )
 
 func (s *Service) save(
@@ -13,14 +11,9 @@ func (s *Service) save(
 	extension string,
 	content []byte,
 ) (*saved.Saved, error) {
-	path := filepath.Join(
-		s.downloadDirectory,
+	return s.write(
+		t,
 		fmt.Sprintf("chrome_%s.%s", t.Identifier, extension),
+		content,
 	)
-
-	if e := os.WriteFile(path, content, 0644); e != nil {
-		return nil, fmt.Errorf("write file: %w", e)
-	}
-
-	return saved.New(path, t.Title, len(content)), nil
 }

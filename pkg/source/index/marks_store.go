@@ -5,10 +5,10 @@ import (
 	"path"
 )
 
-func (w *Workspace) marksStore(name string) string {
+func (s *Snapshot) marksStore(name string) string {
 	return path.Join(
 		constant.IndexBuildDirectory,
-		buildName(w.build),
+		buildName(s.build),
 		constant.IndexMarksKind,
 		name,
 	)

@@ -2,23 +2,21 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/unit/scan_tester"
 	"testing"
+	"testing/fstest"
 )
 
 func TestFrontendsReadsLayout(t *testing.T) {
-	v := virtual_file_system.New()
-	v.WriteString(
-		"pkg/tool/gotestd/web/new.go",
-		constant.FixtureFrontendNewSample,
-	)
-	v.WriteString(
-		"pkg/tool/gotestd/web/mount.go",
-		constant.FixtureFrontendMountSample,
-	)
-	v.WriteString("pkg/tool/gotestd/web/favicon.png", "png")
+	v := fstest.MapFS{}
+	v["pkg/tool/gotestd/web/new.go"] = &fstest.MapFile{
+		Data: []byte(constant.FixtureFrontendNewSample),
+	}
+	v["pkg/tool/gotestd/web/mount.go"] = &fstest.MapFile{
+		Data: []byte(constant.FixtureFrontendMountSample),
+	}
+	v["pkg/tool/gotestd/web/favicon.png"] = &fstest.MapFile{Data: []byte("png")}
 	f := scan_tester.Frontends(v)
 	assert.Integer(t, 1, len(f))
 	assert.String(t, "Straw", f[0].Theme)
@@ -32,20 +30,18 @@ func TestFrontendsReadsLayout(t *testing.T) {
 }
 
 func TestFrontendsSkipsNonLayoutWebPackage(t *testing.T) {
-	v := virtual_file_system.New()
-	v.WriteString(
-		"pkg/tool/gotestd/web/new.go",
-		"package web\n\nfunc Get() {}\n",
-	)
+	v := fstest.MapFS{}
+	v["pkg/tool/gotestd/web/new.go"] = &fstest.MapFile{
+		Data: []byte("package web\n\nfunc Get() {}\n"),
+	}
 	assert.Integer(t, 0, len(scan_tester.Frontends(v)))
 }
 
 func TestFrontendsReportsMissingRoutes(t *testing.T) {
-	v := virtual_file_system.New()
-	v.WriteString(
-		"pkg/tool/gotestd/web/new.go",
-		constant.FixtureFrontendNewSample,
-	)
+	v := fstest.MapFS{}
+	v["pkg/tool/gotestd/web/new.go"] = &fstest.MapFile{
+		Data: []byte(constant.FixtureFrontendNewSample),
+	}
 	f := scan_tester.Frontends(v)
 	assert.Integer(t, 1, len(f))
 	assert.Boolean(t, true, f[0].Palette)
@@ -55,11 +51,10 @@ func TestFrontendsReportsMissingRoutes(t *testing.T) {
 }
 
 func TestFrontendWithNothingToListHasNoPalette(t *testing.T) {
-	v := virtual_file_system.New()
-	v.WriteString(
-		"pkg/tool/gotestd/web/new.go",
-		constant.FixtureFrontendPlainSample,
-	)
+	v := fstest.MapFS{}
+	v["pkg/tool/gotestd/web/new.go"] = &fstest.MapFile{
+		Data: []byte(constant.FixtureFrontendPlainSample),
+	}
 	f := scan_tester.Frontends(v)
 	assert.Integer(t, 1, len(f))
 	assert.Boolean(t, false, f[0].Palette)
@@ -67,15 +62,13 @@ func TestFrontendWithNothingToListHasNoPalette(t *testing.T) {
 }
 
 func TestOnlyViewsMountServesIconAndPalette(t *testing.T) {
-	v := virtual_file_system.New()
-	v.WriteString(
-		"pkg/tool/gotestd/web/new.go",
-		constant.FixtureFrontendNewSample,
-	)
-	v.WriteString(
-		"pkg/tool/gotestd/web/mount.go",
-		constant.FixtureFrontendSignOnMount,
-	)
+	v := fstest.MapFS{}
+	v["pkg/tool/gotestd/web/new.go"] = &fstest.MapFile{
+		Data: []byte(constant.FixtureFrontendNewSample),
+	}
+	v["pkg/tool/gotestd/web/mount.go"] = &fstest.MapFile{
+		Data: []byte(constant.FixtureFrontendSignOnMount),
+	}
 	f := scan_tester.Frontends(v)
 	assert.Boolean(t, false, f[0].PaletteRoute)
 	assert.Boolean(t, false, f[0].FaviconRoute)

@@ -1,18 +1,48 @@
 package build_tag
 
-import "maps"
+import (
+	soil "github.com/funtimecoding/soil/pkg/constant"
+	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/source"
+	"io/fs"
+	"strings"
+)
 
-func Files(directory string) map[string][]string {
-	if !memoizing.Load() {
-		return scan(directory)
-	}
+func Files(system fs.FS) map[string][]string {
+	result := make(map[string][]string)
+	errors.PanicOnError(
+		fs.WalkDir(
+			system,
+			soil.CurrentDirectory,
+			func(
+				p string,
+				d fs.DirEntry,
+				e error,
+			) error {
+				if e != nil {
+					return nil
+				}
 
-	if cached, okay := discovered.Load(directory); okay {
-		return maps.Clone(cached.(map[string][]string))
-	}
+				if d.IsDir() {
+					if source.IsExcludedDirectory(d.Name()) {
+						return fs.SkipDir
+					}
 
-	result := scan(directory)
-	discovered.Store(directory, result)
+					return nil
+				}
 
-	return maps.Clone(result)
+				if !strings.HasSuffix(p, soil.GoExtension) {
+					return nil
+				}
+
+				if tags := header(system, p); len(tags) > 0 {
+					result[p] = tags
+				}
+
+				return nil
+			},
+		),
+	)
+
+	return result
 }

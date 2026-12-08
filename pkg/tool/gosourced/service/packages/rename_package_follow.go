@@ -6,18 +6,20 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 	"path"
 )
 
 func (s *Service) renamePackageFollow(
+	v *view.View,
 	directory string,
 	packagePath string,
 	newName string,
 	out *sink.Sink,
 ) (*output.Results, error) {
 	r := output.NewResultsWithDirectory(directory)
-	all, set, e := s.workspace.ImportersLoad(directory, packagePath, true)
+	all, set, e := v.ImportersLoad(directory, packagePath, true)
 
 	if e != nil {
 		return nil, e

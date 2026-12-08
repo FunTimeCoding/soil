@@ -5,6 +5,7 @@ import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/strings/join"
+	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"os"
 	"path/filepath"
 )
@@ -20,7 +21,7 @@ func (o *Tester) WriteTranscript(
 				o.Harbor,
 				join.Empty(identifier, soil.NotationLogExtension),
 			),
-			[]byte(fixture.Read("claude", name)),
+			[]byte(fixture.Read(systemConstant.ClaudePath, name)),
 			0o644,
 		),
 	)

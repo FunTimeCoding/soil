@@ -4,10 +4,10 @@ import (
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/lint/reach"
-	"github.com/funtimecoding/soil/pkg/source/layer"
 	"github.com/funtimecoding/soil/pkg/source/module_graph"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/option"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/types/check_result"
+	"github.com/funtimecoding/soil/pkg/vfs/layer"
 	"slices"
 )
 
@@ -47,8 +47,8 @@ func Run(o *option.Check) (*check_result.Result, error) {
 	}
 
 	replacing := o.Inventory.Replacing(o.Root)
-	fixes := layer.New(
-		layer.New(nil, slices.Concat([]string{o.Root}, replacing)...),
+	fixes := layer.Over(
+		layer.New(o.Trees, slices.Concat([]string{o.Root}, replacing)...),
 	)
 	result.Sections = append(result.Sections, golintStage(o, scopes, fixes))
 	result.Sections = append(result.Sections, goauditStage(o)...)

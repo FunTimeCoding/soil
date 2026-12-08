@@ -15,7 +15,7 @@ func (s *Server) ListIndexes(
 	x context.Context,
 	r server.ListIndexesRequestObject,
 ) (server.ListIndexesResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.ListIndexes404JSONResponse(*clientError(e)), nil

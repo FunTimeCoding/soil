@@ -7,7 +7,7 @@ func (c *Cache) list(directory string) []string {
 		return cached
 	}
 
-	result := string_constant.DirectorySources(directory)
+	result := string_constant.DirectorySources(c.source, directory)
 	c.listed[directory] = result
 
 	return result

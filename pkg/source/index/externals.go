@@ -6,7 +6,7 @@ import (
 )
 
 func Externals[T any](
-	w *Workspace,
+	w *Snapshot,
 	k *kind.Kind,
 ) []T {
 	if k.External == nil && k.ExternalSyntax == nil {

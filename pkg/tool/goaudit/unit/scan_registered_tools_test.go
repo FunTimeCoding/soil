@@ -2,21 +2,23 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan"
 	"testing"
+	"testing/fstest"
 )
 
 func TestRegisteredToolsResolvesConstants(t *testing.T) {
-	v := virtual_file_system.New()
-	v.WriteString(
-		"constant/constant.go",
-		"package constant\n\nconst (\n\tAlfaSearch = \"alfa_search\"\n\tAlfaPost   = \"alfa_post\"\n)\n",
-	)
-	v.WriteString(
-		"model_context/register.go",
-		"package model_context\n\nfunc register() {\n\tadd(mcp.NewTool(constant.AlfaSearch))\n\tadd(mcp.NewTool(constant.AlfaPost))\n\tadd(mcp.NewTool(\"alfa_direct\"))\n}\n",
-	)
+	v := fstest.MapFS{}
+	v["constant/constant.go"] = &fstest.MapFile{
+		Data: []byte(
+			"package constant\n\nconst (\n\tAlfaSearch = \"alfa_search\"\n\tAlfaPost   = \"alfa_post\"\n)\n",
+		),
+	}
+	v["model_context/register.go"] = &fstest.MapFile{
+		Data: []byte(
+			"package model_context\n\nfunc register() {\n\tadd(mcp.NewTool(constant.AlfaSearch))\n\tadd(mcp.NewTool(constant.AlfaPost))\n\tadd(mcp.NewTool(\"alfa_direct\"))\n}\n",
+		),
+	}
 	names, concerns := scan.RegisteredTools(v, "pkg/tool/goalfad")
 	assert.Integer(t, 0, len(concerns))
 	assert.Integer(t, 3, len(names))
@@ -26,15 +28,15 @@ func TestRegisteredToolsResolvesConstants(t *testing.T) {
 }
 
 func TestRegisteredToolsSplitFiles(t *testing.T) {
-	v := virtual_file_system.New()
-	v.WriteString(
-		"constant/constant.go",
-		"package constant\n\nconst AlfaList = \"alfa_list\"\n",
-	)
-	v.WriteString(
-		"model_context/alfa_list_tool.go",
-		"package model_context\n\nfunc AlfaListTool() mcp.Tool {\n\treturn mcp.NewTool(constant.AlfaList)\n}\n",
-	)
+	v := fstest.MapFS{}
+	v["constant/constant.go"] = &fstest.MapFile{
+		Data: []byte("package constant\n\nconst AlfaList = \"alfa_list\"\n"),
+	}
+	v["model_context/alfa_list_tool.go"] = &fstest.MapFile{
+		Data: []byte(
+			"package model_context\n\nfunc AlfaListTool() mcp.Tool {\n\treturn mcp.NewTool(constant.AlfaList)\n}\n",
+		),
+	}
 	names, concerns := scan.RegisteredTools(v, "pkg/tool/goalfad")
 	assert.Integer(t, 0, len(concerns))
 	assert.Integer(t, 1, len(names))
@@ -42,15 +44,15 @@ func TestRegisteredToolsSplitFiles(t *testing.T) {
 }
 
 func TestRegisteredToolsSubpackage(t *testing.T) {
-	v := virtual_file_system.New()
-	v.WriteString(
-		"constant/constant.go",
-		"package constant\n\nconst AlfaAdd = \"alfa_add\"\n",
-	)
-	v.WriteString(
-		"model_context/tool/add.go",
-		"package tool\n\nfunc Add() mcp.Tool {\n\treturn mcp.NewTool(constant.AlfaAdd)\n}\n",
-	)
+	v := fstest.MapFS{}
+	v["constant/constant.go"] = &fstest.MapFile{
+		Data: []byte("package constant\n\nconst AlfaAdd = \"alfa_add\"\n"),
+	}
+	v["model_context/tool/add.go"] = &fstest.MapFile{
+		Data: []byte(
+			"package tool\n\nfunc Add() mcp.Tool {\n\treturn mcp.NewTool(constant.AlfaAdd)\n}\n",
+		),
+	}
 	names, concerns := scan.RegisteredTools(v, "pkg/tool/goalfad")
 	assert.Integer(t, 0, len(concerns))
 	assert.Integer(t, 1, len(names))
@@ -58,8 +60,8 @@ func TestRegisteredToolsSubpackage(t *testing.T) {
 }
 
 func TestRegisteredToolsMissingModelContext(t *testing.T) {
-	v := virtual_file_system.New()
-	v.WriteString("run.go", "package goalfad\n")
+	v := fstest.MapFS{}
+	v["run.go"] = &fstest.MapFile{Data: []byte("package goalfad\n")}
 	names, concerns := scan.RegisteredTools(v, "pkg/tool/goalfad")
 	assert.Integer(t, 0, len(names))
 	assert.Integer(t, 1, len(concerns))
@@ -68,11 +70,12 @@ func TestRegisteredToolsMissingModelContext(t *testing.T) {
 }
 
 func TestRegisteredToolsUnresolvedName(t *testing.T) {
-	v := virtual_file_system.New()
-	v.WriteString(
-		"model_context/register.go",
-		"package model_context\n\nfunc register() {\n\tadd(mcp.NewTool(constant.Unknown))\n}\n",
-	)
+	v := fstest.MapFS{}
+	v["model_context/register.go"] = &fstest.MapFile{
+		Data: []byte(
+			"package model_context\n\nfunc register() {\n\tadd(mcp.NewTool(constant.Unknown))\n}\n",
+		),
+	}
 	names, concerns := scan.RegisteredTools(v, "pkg/tool/goalfad")
 	assert.Integer(t, 0, len(names))
 	assert.Integer(t, 1, len(concerns))

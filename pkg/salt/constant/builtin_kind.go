@@ -60,7 +60,7 @@ var (
 		"upper":      BuiltinUpper,
 		"strip":      BuiltinStrip,
 	}
-	MutatingMethods   = []string{
+	MutatingMethods = []string{
 		"append",
 		"extend",
 		"insert",

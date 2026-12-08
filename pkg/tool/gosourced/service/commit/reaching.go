@@ -1,8 +1,12 @@
 package commit
 
-import "slices"
+import (
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
+	"slices"
+)
 
 func (s *Service) reaching(
+	v *view.View,
 	directory string,
 	packagePaths []string,
 ) []string {
@@ -13,9 +17,9 @@ func (s *Service) reaching(
 	}
 
 	for _, other := range s.inventory.Replacing(directory) {
-		w := s.workspace.Workspace(other)
+		snapshot := v.Snapshot(other)
 
-		if slices.ContainsFunc(packagePaths, w.Reaches) {
+		if slices.ContainsFunc(packagePaths, snapshot.Reaches) {
 			result = append(result, other)
 		}
 	}

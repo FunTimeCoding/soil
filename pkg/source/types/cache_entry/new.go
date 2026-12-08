@@ -1,14 +1,11 @@
 package cache_entry
 
-import (
-	"github.com/funtimecoding/soil/pkg/source/index"
-	"github.com/funtimecoding/soil/pkg/source/snapshot"
-)
+import "github.com/funtimecoding/soil/pkg/source/index"
 
 func New(
 	trees []string,
-	snapshot *snapshot.Snapshot,
-	workspace *index.Workspace,
+	generation uint64,
+	snapshot *index.Snapshot,
 ) *Entry {
-	return &Entry{Trees: trees, Snapshot: snapshot, Workspace: workspace}
+	return &Entry{Trees: trees, Generation: generation, Snapshot: snapshot}
 }

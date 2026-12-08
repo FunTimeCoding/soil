@@ -14,7 +14,7 @@ func (s *Server) GetStatus(
 	x context.Context,
 	r server.GetStatusRequestObject,
 ) (server.GetStatusResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.GetStatus404JSONResponse(*clientError(e)), nil

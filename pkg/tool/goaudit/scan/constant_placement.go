@@ -4,18 +4,19 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/source"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"sort"
 	"strings"
 )
 
-func ConstantPlacement(v *virtual_file_system.System) []*concern.Concern {
+func ConstantPlacement(v fs.FS) []*concern.Concern {
 	var result []*concern.Concern
 	directories := make(map[string]bool)
 	nested := make(map[string]bool)
 
-	for _, path := range v.Files() {
+	for _, path := range vfs.Files(v) {
 		segments := strings.Split(path, "/")
 
 		if source.IsTestdataPath(path) {

@@ -10,25 +10,22 @@ import (
 	"slices"
 )
 
-func (w *Workspace) ClosureKey(
+func (s *Snapshot) ClosureKey(
 	path string,
 	k *kind.Kind,
 ) (string, bool) {
-	w.lock.Lock()
-	defer w.lock.Unlock()
-	w.ensure()
-	values, registered := w.facts[k.Name]
+	s.lock.Lock()
+	defer s.lock.Unlock()
+	s.ensure()
+	values, registered := s.facts[k.Name]
 
 	if !registered {
 		panic(
-			fmt.Sprintf(
-				"kind %s is not registered with this workspace",
-				k.Name,
-			),
+			fmt.Sprintf("kind %s is not registered with this snapshot", k.Name),
 		)
 	}
 
-	u, found := w.graph.Units[path]
+	u, found := s.graph.Units[path]
 
 	if !found {
 		return "", false
@@ -40,7 +37,7 @@ func (w *Workspace) ClosureKey(
 	for len(queue) > 0 {
 		p := queue[0]
 		queue = queue[1:]
-		n, workspace := w.graph.Nodes[p]
+		n, workspace := s.graph.Nodes[p]
 
 		if !workspace || closure[p] {
 			continue
@@ -65,7 +62,7 @@ func (w *Workspace) ClosureKey(
 		h.Write([]byte{0})
 		h.Write([]byte(p))
 		h.Write([]byte{0})
-		h.Write(w.factDigest(k.Name, p, v))
+		h.Write(s.factDigest(k.Name, p, v))
 	}
 
 	return hex.EncodeToString(h.Sum(nil)), true

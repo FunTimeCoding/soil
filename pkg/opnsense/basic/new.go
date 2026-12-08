@@ -19,7 +19,7 @@ func New(
 		WithHeader(webConstant.Accept, webConstant.Object)
 
 	if untrusted {
-		result.WithClient(stall_client.New().Insecure().Build().Client())
+		result.WithPool(stall_client.New().Insecure().Build())
 	}
 
 	return &Client{requester: result}

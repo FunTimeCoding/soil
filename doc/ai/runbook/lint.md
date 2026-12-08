@@ -87,8 +87,8 @@ no declaration, and other schemes are only counted in the unchecked report.
 Read these before fixing lint issues or adding analyzers, relative
 to the plugin root:
 
-- `doc/ai/spec/conventions/` - formatting, file structure,
-  constants, and import rules that lint enforces
+- `doc/ai/spec/conventions/` - style, constant and import rules beside
+  what lint enforces
 - `doc/ai/spec/naming.md` - variable names, error
   progression, package names, constants
 - `doc/ai/spec/error-handling/` - PanicOnError

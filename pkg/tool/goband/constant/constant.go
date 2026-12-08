@@ -9,10 +9,8 @@ var Identity = identity.New(
 )
 
 const (
-	InstanceArgument = "instance"
-	InstanceUsage    = "Management engine name (optional when only one is configured)"
-	YesArgument      = "yes"
-	ForceArgument    = "force"
+	YesArgument   = "yes"
+	ForceArgument = "force"
 )
 
 const (

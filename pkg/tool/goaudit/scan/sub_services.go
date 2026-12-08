@@ -1,17 +1,18 @@
 package scan
 
 import (
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"path/filepath"
 )
 
 func subServices(
-	v *virtual_file_system.System,
+	v fs.FS,
 	directory string,
 ) []string {
 	var result []string
 
-	for _, name := range v.MustReadDirectory(directory) {
+	for _, name := range vfs.MustNames(v, directory) {
 		child := filepath.Join(directory, name)
 
 		for _, path := range sourceFiles(v, child) {

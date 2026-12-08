@@ -1,7 +1,8 @@
 package service
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/constant"
+	"github.com/funtimecoding/soil/pkg/directory"
+	directoryConstant "github.com/funtimecoding/soil/pkg/directory/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/types/user"
 )
 
@@ -13,23 +14,26 @@ func (s *Service) CreateUser(
 	password string,
 ) (*user.User, error) {
 	attributes := map[string][]string{
-		constant.ClassAttribute:   {constant.PersonClass},
-		constant.AccountAttribute: {account},
-		constant.NameAttribute:    {name},
-		constant.SurnameAttribute: {surname},
+		directoryConstant.ClassAttribute:   {directoryConstant.PersonClass},
+		directoryConstant.AccountAttribute: {account},
+		directoryConstant.NameAttribute:    {name},
+		directoryConstant.SurnameAttribute: {surname},
 	}
 
 	if mail != "" {
-		attributes[constant.MailAttribute] = []string{mail}
+		attributes[directoryConstant.MailAttribute] = []string{mail}
 	}
 
 	if password != "" {
-		attributes[constant.PasswordAttribute] = []string{password}
+		attributes[directoryConstant.PasswordAttribute] = []string{password}
 	}
 
 	if e := s.attempt(
 		func() error {
-			return s.directory.Add(s.userName(account), attributes)
+			return s.directory.Add(
+				directory.UserName(s.directory.Base(), account),
+				attributes,
+			)
 		},
 	); e != nil {
 		return nil, e

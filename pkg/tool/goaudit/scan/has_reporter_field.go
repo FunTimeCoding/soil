@@ -2,21 +2,22 @@ package scan
 
 import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"path/filepath"
 	"strings"
 )
 
 func hasReporterField(
-	v *virtual_file_system.System,
+	v fs.FS,
 	serverPath string,
 ) bool {
-	for _, name := range v.MustReadDirectory(serverPath) {
+	for _, name := range vfs.MustNames(v, serverPath) {
 		if !strings.HasSuffix(name, soil.GoExtension) {
 			continue
 		}
 
-		content := v.ReadString(filepath.Join(serverPath, name))
+		content := vfs.ReadString(v, filepath.Join(serverPath, name))
 
 		if strings.Contains(content, "reporter") {
 			return true

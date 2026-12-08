@@ -1,6 +1,6 @@
 package gofix
 
-import "github.com/funtimecoding/soil/pkg/source/types/layer_change"
+import "github.com/funtimecoding/soil/pkg/vfs/types/layer_change"
 
 func PrintChanges(changes []*layer_change.Change) {
 	for _, c := range changes {

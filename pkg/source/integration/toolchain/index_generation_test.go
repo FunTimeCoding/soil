@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/constant"
 	"github.com/funtimecoding/soil/pkg/source/index"
 	"github.com/funtimecoding/soil/pkg/source/unit/kind_tester"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -18,7 +19,10 @@ func TestIndexStoresEverythingUnderOneGeneration(t *testing.T) {
 	store := t.TempDir()
 	var extracted, external int
 	alfa := kind_tester.Counting("alfa", &extracted, &external)
-	index.Facts[*string](index.New(store, directory, alfa), alfa)
+	index.Facts[*string](
+		index.New(store, warm_forest.New(), directory, alfa),
+		alfa,
+	)
 	entries, e := os.ReadDir(store)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, entries)
@@ -31,11 +35,15 @@ func TestIndexKeepsEachBuildApartInsideItsGeneration(t *testing.T) {
 	var extracted, external int
 	alfa := kind_tester.Counting("alfa", &extracted, &external)
 	index.Facts[*string](
-		index.New(store, directory, alfa).WithFingerprint("first"),
+		index.New(store, warm_forest.New(), directory, alfa).WithFingerprint(
+			"first",
+		),
 		alfa,
 	)
 	index.Facts[*string](
-		index.New(store, directory, alfa).WithFingerprint("second"),
+		index.New(store, warm_forest.New(), directory, alfa).WithFingerprint(
+			"second",
+		),
 		alfa,
 	)
 	generations, e := os.ReadDir(store)
@@ -70,7 +78,10 @@ func TestIndexLeavesForeignFileInItsRoot(t *testing.T) {
 	assert.FatalOnError(t, os.WriteFile(foreign, nil, 0644))
 	old := time.Now().Add(-30 * 24 * time.Hour)
 	assert.FatalOnError(t, os.Chtimes(foreign, old, old))
-	index.Facts[*string](index.New(store, directory, alfa), alfa)
+	index.Facts[*string](
+		index.New(store, warm_forest.New(), directory, alfa),
+		alfa,
+	)
 	index.Prune(store)
 	_, e := os.Stat(foreign)
 	assert.FatalOnError(t, e)
@@ -85,7 +96,10 @@ func TestIndexRemovesFlatLayoutPastRetention(t *testing.T) {
 	assert.FatalOnError(t, os.MkdirAll(flat, 0755))
 	old := time.Now().Add(-4 * 24 * time.Hour)
 	assert.FatalOnError(t, os.Chtimes(flat, old, old))
-	index.Facts[*string](index.New(store, directory, alfa), alfa)
+	index.Facts[*string](
+		index.New(store, warm_forest.New(), directory, alfa),
+		alfa,
+	)
 	_, e := os.Stat(flat)
 	assert.True(t, os.IsNotExist(e))
 }
@@ -99,7 +113,10 @@ func TestIndexPruneLeavesOnlyCurrentGeneration(t *testing.T) {
 		t,
 		os.MkdirAll(filepath.Join(store, "go1.0-0123456789ab"), 0755),
 	)
-	index.Facts[*string](index.New(store, directory, alfa), alfa)
+	index.Facts[*string](
+		index.New(store, warm_forest.New(), directory, alfa),
+		alfa,
+	)
 	assert.Any(t, []string{"go1.0-0123456789ab"}, index.Prune(store))
 	entries, e := os.ReadDir(store)
 	assert.FatalOnError(t, e)

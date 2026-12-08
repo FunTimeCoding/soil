@@ -6,14 +6,14 @@ import (
 	"os"
 )
 
-func (w *Workspace) sumOf(path string) ([32]byte, bool) {
+func (s *Snapshot) sumOf(path string) ([32]byte, bool) {
 	i, e := os.Stat(path)
 
 	if e != nil {
 		return [32]byte{}, false
 	}
 
-	if cached := w.sums[path]; cached != nil &&
+	if cached := s.sums[path]; cached != nil &&
 		cached.Size == i.Size() &&
 		cached.Modified.Equal(i.ModTime()) {
 		return cached.Sum, true
@@ -26,7 +26,7 @@ func (w *Workspace) sumOf(path string) ([32]byte, bool) {
 	}
 
 	result := sha256.Sum256(content)
-	w.sums[path] = file_sum.New(i.Size(), i.ModTime(), result)
+	s.sums[path] = file_sum.New(i.Size(), i.ModTime(), result)
 
 	return result, true
 }

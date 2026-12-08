@@ -7,5 +7,5 @@ func (s *Service) SetPosition(
 	s.mutex.Lock()
 	defer s.mutex.Unlock()
 	s.store.SetPosition(identifier, target)
-	s.notifier.Notify()
+	s.notifier.NotifyDebounced()
 }

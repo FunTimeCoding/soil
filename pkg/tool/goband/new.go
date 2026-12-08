@@ -1,6 +1,7 @@
 package goband
 
 import (
+	inventoryConstant "github.com/funtimecoding/soil/pkg/inventory/constant"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goband/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/face"
@@ -16,6 +17,12 @@ func New(
 		Use:   constant.Identity.Usage(),
 		Short: constant.Identity.Description(),
 	}
+	result.PersistentFlags().StringVar(
+		&x.Instance,
+		inventoryConstant.InstanceFlag,
+		"",
+		inventoryConstant.InstanceUsage,
+	)
 	result.AddCommand(listInstances(x))
 	result.AddCommand(status(x))
 	result.AddCommand(start(x))

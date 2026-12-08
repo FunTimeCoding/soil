@@ -3,10 +3,13 @@ package unit
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/source/module_graph"
 	"github.com/funtimecoding/soil/pkg/source/unit/module_graph_tester"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 )
 
@@ -175,5 +178,42 @@ func TestUpdateIgnoresWhatModuleDoesNotBuild(t *testing.T) {
 				"package fixture\n",
 			)
 		},
+	)
+}
+
+func TestUpdateReadsThroughForest(t *testing.T) {
+	_, user := module_graph_tester.New(t).Replaced()
+	f := warm_forest.New()
+	previous := module_graph.Build(f, user)
+	system_tester.New(t).Write(
+		user,
+		"extra/extra.go",
+		"package extra\n\nfunc Extra() string {\n\treturn \"extra\"\n}\n",
+	)
+	system_tester.New(t).Write(
+		user,
+		"user/user.go",
+		"package user\n\nimport (\n\t\"example/extra\"\n\t\"other.test/lib\"\n)\n\nfunc Use() string {\n\treturn lib.Name() + extra.Extra()\n}\n",
+	)
+	f.Refresh()
+	_, e := f.Tree(user).ReadFile("user/user.go")
+	assert.FatalOnError(t, e)
+	system_tester.New(t).Write(
+		user,
+		"user/user.go",
+		"package user\n\nimport \"other.test/lib\"\n\nfunc Use() string {\n\treturn lib.Name()\n}\n",
+	)
+	updated := module_graph.Update(
+		f,
+		previous,
+		user,
+		[]string{
+			filepath.Join(user, "extra", "extra.go"),
+			filepath.Join(user, "user", "user.go"),
+		},
+	)
+	assert.True(
+		t,
+		slices.Contains(updated.Nodes["example/user"].Imports, "example/extra"),
 	)
 }

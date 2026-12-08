@@ -2,30 +2,24 @@ package string_constant
 
 import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
-	"os"
+	"github.com/funtimecoding/soil/pkg/source/types/load_source"
 	"path/filepath"
 	"strings"
 )
 
-func DirectorySources(directory string) []string {
-	entries, e := os.ReadDir(directory)
-
-	if e != nil {
-		return nil
-	}
-
+func DirectorySources(
+	s *load_source.Source,
+	directory string,
+) []string {
 	var result []string
 
-	for _, n := range entries {
-		if n.IsDir() || !strings.HasSuffix(n.Name(), soil.GoExtension) {
+	for _, name := range s.Names(directory) {
+		if !strings.HasSuffix(name, soil.GoExtension) ||
+			strings.HasSuffix(name, soil.TestSuffix) {
 			continue
 		}
 
-		if strings.HasSuffix(n.Name(), soil.TestSuffix) {
-			continue
-		}
-
-		result = append(result, filepath.Join(directory, n.Name()))
+		result = append(result, filepath.Join(directory, name))
 	}
 
 	return result

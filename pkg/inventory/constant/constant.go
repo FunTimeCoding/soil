@@ -3,6 +3,8 @@ package constant
 const (
 	InstanceKind      = "instance"
 	InstanceParameter = "instance"
+	InstanceFlag      = "instance"
+	InstanceUsage     = "Instance name (optional when only one instance is configured)"
 
 	ListInstances = "list_instances"
 	UseInstance   = "use_instance"

@@ -16,7 +16,7 @@ func (s *Server) CloneMachine(
 	x context.Context,
 	r server.CloneMachineRequestObject,
 ) (server.CloneMachineResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.CloneMachine404JSONResponse(*clientError(e)), nil

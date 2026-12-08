@@ -1,7 +1,8 @@
 package service
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/constant"
+	"github.com/funtimecoding/soil/pkg/directory"
+	directoryConstant "github.com/funtimecoding/soil/pkg/directory/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/types/user"
 )
 
@@ -14,15 +15,15 @@ func (s *Service) ModifyUser(
 	attributes := map[string][]string{}
 
 	if name != "" {
-		attributes[constant.NameAttribute] = []string{name}
+		attributes[directoryConstant.NameAttribute] = []string{name}
 	}
 
 	if surname != "" {
-		attributes[constant.SurnameAttribute] = []string{surname}
+		attributes[directoryConstant.SurnameAttribute] = []string{surname}
 	}
 
 	if mail != "" {
-		attributes[constant.MailAttribute] = []string{mail}
+		attributes[directoryConstant.MailAttribute] = []string{mail}
 	}
 
 	if len(attributes) == 0 {
@@ -31,7 +32,10 @@ func (s *Service) ModifyUser(
 
 	if e := s.attempt(
 		func() error {
-			return s.directory.Modify(s.userName(account), attributes)
+			return s.directory.Modify(
+				directory.UserName(s.directory.Base(), account),
+				attributes,
+			)
 		},
 	); e != nil {
 		return nil, e

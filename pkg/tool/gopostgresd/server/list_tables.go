@@ -15,7 +15,7 @@ func (s *Server) ListTables(
 	x context.Context,
 	r server.ListTablesRequestObject,
 ) (server.ListTablesResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.ListTables404JSONResponse(*clientError(e)), nil

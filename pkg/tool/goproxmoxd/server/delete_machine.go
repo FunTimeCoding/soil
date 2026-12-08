@@ -15,7 +15,7 @@ func (s *Server) DeleteMachine(
 	x context.Context,
 	r server.DeleteMachineRequestObject,
 ) (server.DeleteMachineResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.DeleteMachine404JSONResponse(*clientError(e)), nil

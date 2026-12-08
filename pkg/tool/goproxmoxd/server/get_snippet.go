@@ -13,7 +13,7 @@ func (s *Server) GetSnippet(
 	x context.Context,
 	r server.GetSnippetRequestObject,
 ) (server.GetSnippetResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.GetSnippet404JSONResponse(*clientError(e)), nil

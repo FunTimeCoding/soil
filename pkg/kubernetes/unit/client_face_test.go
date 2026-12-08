@@ -19,10 +19,3 @@ func TestClientAndItsMockShareFace(t *testing.T) {
 	faces := []face.KubernetesClient{c, mock_client.New()}
 	assert.Count(t, 2, faces)
 }
-
-func TestMockServesRawClients(t *testing.T) {
-	m := mock_client.New()
-	assert.NotNil(t, m.Nested())
-	assert.NotNil(t, m.Dynamic())
-	assert.NotNil(t, m.Configuration())
-}

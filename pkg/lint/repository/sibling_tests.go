@@ -2,7 +2,7 @@ package repository
 
 import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
-	"github.com/funtimecoding/soil/pkg/source/types/tree_entry"
+	"github.com/funtimecoding/soil/pkg/vfs/types/tree_entry"
 	"path"
 	"path/filepath"
 	"strings"

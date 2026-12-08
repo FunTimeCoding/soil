@@ -2,6 +2,7 @@ package web
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/types/register_client"
@@ -17,7 +18,9 @@ func (s *Server) createSubmit(
 	r *http.Request,
 ) {
 	errors.PanicOnError(r.ParseForm())
+	name := strings.TrimSpace(r.FormValue(constant.DaemonField))
 	rawLocators := r.FormValue(constant.LocatorsField)
+	audiences := r.FormValue(constant.AudiencesField)
 	scopes := r.FormValue(constant.ScopesField)
 	var redirectLocators []string
 
@@ -29,19 +32,20 @@ func (s *Server) createSubmit(
 		}
 	}
 
-	var scopeSlice []string
-
-	if scopes != "" {
-		scopeSlice = strings.Fields(scopes)
-	}
-
 	result, e := s.service.RegisterClient(
-		register_client.NewFleetRequest(redirectLocators, scopeSlice),
+		register_client.NewFleetRequest(
+			name,
+			redirectLocators,
+			strings.Fields(audiences),
+			strings.Fields(scopes),
+		),
 	)
 
-	if validation.Is(e) {
+	if validation.Is(e) || conflict.Is(e) {
 		preserve := url.Values{}
+		preserve.Set(constant.DaemonField, name)
 		preserve.Set(constant.LocatorsField, rawLocators)
+		preserve.Set(constant.AudiencesField, audiences)
 		preserve.Set(constant.ScopesField, scopes)
 		form.Redirect(w, r, constant.CreatePath, e.Error(), preserve)
 

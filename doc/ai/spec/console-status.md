@@ -1,262 +1,89 @@
----
-hosts:
-- jira.example.com
-- grafana.example.com
----
-
 # Console Status Spec
 
-Fluent builder for structured single-line console output with optional detail
-lines.
+How entities render for the command line: one line of pipe-separated values,
+built with `pkg/console/status`, with optional indented detail lines below.
+Read it before writing an entity's `Format` or a command's output. The
+example is `pkg/gitlab/job/`.
 
-## Output Format
+## Entities
 
-A status line has a **header** of pipe-separated bubbles, optionally followed by
-indented **detail lines**:
-
-```
-bubble1 | bubble2 | bubble3
-  detail line 1
-  detail line 2
-```
-
-With indentation (each level = 2 spaces):
-
-```
-  bubble1 | bubble2 | bubble3
-    detail line 1
-```
-
-## Status Builder
-
-`status.New(f *option.Format) *Status` builds it, and `Format() string`
-renders it in this order:
-
-1. Header: `[indent][bubble1 | bubble2 | ...]`
-2. Tag lines: only those whose tag is in `format.Tags`
-3. Extended lines: only when `format.ShowExtended`
-
-### Bubble Methods (header values, pipe-separated)
-
-All return `*Status` for chaining.
-
-- `String(v ...string)` - string bubbles (empty strings skipped)
-- `Integer(v ...int)` - integer bubbles
-- `Integer32(v ...int32)` - int32 bubbles
-- `Integer64(v ...int64)` - int64 bubbles
-- `Boolean(v ...bool)` - boolean bubbles
-
-### Detail Line Methods
-
-- `Line(format, a...)` - extended line (shown when `ShowExtended`)
-- `Lines(v ...string)` - multiple extended lines (each indented with `"  "`)
-- `TagLine(tag, format, a...)` - line grouped by tag (shown when tag is in
-  `format.Tags`)
-- `DetailLink(url, label, prefix)` - link with format-aware rendering (see Link
-  Rendering below)
-
-`ShowExtended` controls whether `Line`/`Lines` detail lines are included. When
-off, only the bubble header renders - useful for dense list views. `TagLine` and
-`DetailLink` are independent of `ShowExtended`; they have their own visibility
-rules (tags and link mode respectively).
-
-Debug lines, shown when `ShowRaw`:
-
-- `Raw(a, title)` - `"  {title}: {%+v}"` (magenta when color)
-- `RawList(a)` - `Raw(a, "RawList")`
-- `RawDetail(a)` - `Raw(a, "RawDetail")`
-
-## Format Option
-
-`option.New() *Format`
-
-Fluent builder methods (all return `*Format`):
-
-| Method            | Field          | Effect                                            |
-|-------------------|----------------|---------------------------------------------------|
-| `Color()`         | `UseColor`     | Enable ANSI color                                 |
-| `Compact()`       | `UseCompact`   | Use short names/acronyms                          |
-| `Extended()`      | `ShowExtended` | Show extended detail lines                        |
-| `Raw()`           | `ShowRaw`      | Show debug `%+v` output                           |
-| `Tag(v...)`       | `Tags`         | Add tag filters                                   |
-| `RemoveTag(v...)` | `Tags`         | Remove tag filters                                |
-| `Indent(i)`       | `Indentation`  | Indentation level (each = 2 spaces)               |
-| `Filter(k, v)`    | `Filters`      | Add key-value pair filter                         |
-| `Copy()`          | -              | Shallow copy (for customization without mutation) |
-
-Query methods: `HasTag(v)`, `HasFilter(k, v)`, `HasFilterKey(k)`.
-
-Presets:
+Every entity renders itself with `Format(f *option.Format) string` in
+`format.go`, composing one private formatter per field, each in its own
+`format_<field>.go`. From `pkg/gitlab/job/format.go`:
 
 ```go
-option.Color         = New().Color()
-option.ExtendedColor = New().Extended().Color()
-```
+func (j *Job) Format(f *option.Format) string {
+	s := status.New(f)
 
-## Tags
+	if f.HasTag(consoleConstant.TagIdentifier) {
+		s.Integer64(j.Identifier)
+	}
 
-Constants in `pkg/gitlab/tag/`:
+	s.String(j.formatName(f))
 
-```
-Age, Assignee, Category, Changes, Cluster, Comment, Concerns, Copyable,
-Dense, Description, Emoji, Filter, Fingerprint, Graph, Host, Identifier,
-Instance, Investigate, Key, Labels, Markdown, Name, Project, Runbook,
-Score, State, Status, Timestamp, Type, Usage, Wiki
-```
+	if f.HasTag(consoleConstant.TagProject) {
+		s.String(j.formatProject())
+	}
 
-Tags serve two purposes:
+	s.String(j.formatUser(), j.formatDate(f), j.formatConcern(f))
+	s.DetailLink(j.Link, "GitLab", "")
 
-1. **Display toggles** - `TagLine` content only renders when its tag is active.
-   Example: `s.TagLine(tag.Comment, "  %s", comment)` only shows when
-   `tag.Comment` is in the format.
-2. **Semantic hints** - checked in rendering methods to switch output mode.
-   `tag.Markdown` selects Markdown links, `tag.Copyable` selects plain-text
-   links.
-
-## Link Rendering
-
-`DetailLink(url, label, prefix)` renders a link based on active tags:
-
-- **Default (no tag)** - OSC8 hyperlink as a bubble: `label` (clickable, no
-  color, terminal provides underline). Dense.
-- **`tag.Markdown`** - Markdown detail line: `[label](url)` or
-  `prefix: [label](url)`
-- **`tag.Copyable`** - plain URL detail line: `url` or `prefix: url`
-
-Parameters:
-
-- `url` - the URL (no-op if empty)
-- `label` - short clickable text for OSC8/markdown (defaults to `"Link"` if
-  empty)
-- `prefix` - annotation prepended in copyable/markdown mode (omitted in OSC8
-  mode, ignored if empty)
-
-### Examples
-
-```
-# Default (OSC8) - url="https://jira.example.com/PROJ-123", label="Jira", prefix=""
-123 | open | Fix auth bug | 3d | Jira
-
-# Markdown - same params
-123 | open | Fix auth bug | 3d
-  [Jira](https://jira.example.com/PROJ-123)
-
-# Copyable - same params
-123 | open | Fix auth bug | 3d
-  https://jira.example.com/PROJ-123
-
-# Copyable with prefix - url="https://grafana.example.com/...", label="Grafana", prefix="Prometheus 24h graph"
-alert-name | firing | 2h
-  Prometheus 24h graph: https://grafana.example.com/...
-
-# Markdown with prefix - same params
-alert-name | firing | 2h
-  Prometheus 24h graph: [Grafana](https://grafana.example.com/...)
-```
-
-## Formattable Interface
-
-```go
-// face/formattable.go
-type Formattable interface {
-    Format(f *option.Format) string
-    Meta() *description.Description
+	return s.RawList(j.Raw).Format()
 }
 ```
 
-Every domain entity implements this interface.
-
-## Entity Format Convention
-
-### Structure
-
-Each entity has:
-
-- `format.go` - main `Format(f)` method, builds status line
-- `format_<field>.go` - private per-field formatter reading `f.UseColor`,
-  `f.UseCompact`, `f.HasTag()`
-- Fallback display values live in the service's `<path>/constant/` as an
-  entity-prefixed concept file (`<path>/constant/job.go` - see
-  `entity-wrapper.md`), never in the entity package
-
-### Typical Format Method
+A field formatter colors only when `f.UseColor`, shortens when `f.UseCompact`,
+and checks `f.HasTag(...)` for the parts that are optional:
 
 ```go
-func (r *Request) Format(f *option.Format) string {
-    s := status.New(f).Integer64(
-        r.Project,
-        r.Identifier,
-    ).String(
-        r.formatState(f),
-        r.formatTitle(f),
-        r.formatAge(f),
-    ).RawList(r.Raw)
+func (j *Job) formatName(f *option.Format) string {
+	if f.UseColor {
+		return consoleConstant.Cyan("%s", j.Name)
+	}
 
-    s.DetailLink(r.Link, "GitLab", "")
-
-    return s.Format()
+	return j.Name
 }
 ```
 
-### Typical Field Formatter
+A missing value renders its fallback constant, in yellow when colored so the
+reader sees the data is missing. Fallbacks live in the domain's
+`<path>/constant/` (`entity-wrapper.md`). An entity printed through
+`console.Print` also implements `Meta()`, which completes `face.Formattable`.
+
+## Building the line
+
+`status.New(f)` starts the line, and `String`, `Integer` and their siblings add
+its values, skipping empty strings. `TagLine(tag, ...)` adds a detail line
+shown only when that tag is on; `Line` and `Lines` add extended lines, shown
+only when the format is `Extended()`. `RawList(entity.Raw)` ends the line and
+shows the upstream object when the format asks for raw output.
+
+Every link goes through `DetailLink(url, label, prefix)`, which renders it to
+suit the format:
+
+| Format | Link renders as |
+|--------|-----------------|
+| default | the short label, clickable in the terminal |
+| `TagMarkdown` | a Markdown link on its own line, after the prefix |
+| `TagCopyable` | the plain URL on its own line, after the prefix |
+
+## Formats
+
+Tags are the `Tag*` constants in `pkg/console/constant`. They switch tag lines
+on and select modes such as `TagMarkdown` and `TagCopyable`.
+
+A domain's base format lives in its `<path>/constant/` package, built from
+`consoleConstant.ColorFormat` or `ExtendedColorFormat`:
 
 ```go
-func (r *Request) formatState(f *option.Format) string {
-    result := r.State
-
-    if f.UseColor {
-        if result == OpenAlias {
-            return console.Yellow("%s", result)
-        }
-
-        if result == constant.ClosedState {
-            return console.Green("%s", result)
-        }
-    }
-
-    return result
-}
+Format      = consoleConstant.ColorFormat.Copy()
+CheckFormat = Format.Copy().Tag(consoleConstant.TagProject)
 ```
 
-Pattern: check `f.UseColor`, apply ANSI color. Check empty value, return
-fallback constant (yellow when colored to signal missing data).
+A command copies a format before changing it -
+`constant.Format.Copy().Tag(consoleConstant.TagDense)` - because the
+domain's format is shared by every caller.
 
-### Field Formatter with Fallback
-
-```go
-func (b *Book) formatPages(f *option.Format) string {
-    if b.Pages == "" {
-        if f.UseColor {
-            return console.Yellow("%s", NoPages)
-        }
-
-        return NoPages
-    }
-
-    return b.Pages
-}
-```
-
-## Domain Format Presets
-
-Each domain defines a base format in its `<path>/constant/constant.go`:
-
-```go
-var (
-    Format      = option.Color.Copy()
-    CheckFormat = Format.Copy().Tag(tag.Project)
-)
-```
-
-CLI entry points copy and customize:
-
-```go
-f := option.ExtendedColor.Copy().Tag(tag.Identifier)
-```
-
-## Format Threading
-
-`*option.Format` is passed as a function argument through the entire rendering
-chain. It is never stored on entities - only on `constant` package vars and
-CLI-level variables. The format flows: CLI entry point -> `entity.Format(f)` ->
-`entity.format*(f)`.
+The format travels as an argument, from the command through `Format(f)` to
+each field formatter, and is not stored on an entity; only `constant`
+variables and command-level variables hold one.

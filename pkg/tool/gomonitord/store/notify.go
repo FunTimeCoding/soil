@@ -5,5 +5,5 @@ func (s *Store) notify() {
 		return
 	}
 
-	s.notifier.Notify()
+	s.notifier.NotifyDebounced()
 }

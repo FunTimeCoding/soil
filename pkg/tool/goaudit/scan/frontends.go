@@ -1,12 +1,12 @@
 package scan
 
 import (
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/matrix"
+	"io/fs"
 )
 
 func Frontends(
-	v *virtual_file_system.System,
+	v fs.FS,
 	services []*Service,
 ) []*matrix.Frontend {
 	var result []*matrix.Frontend

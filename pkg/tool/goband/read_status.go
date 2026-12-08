@@ -5,17 +5,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/generated/client"
 )
 
-func readStatus(
-	x *Context,
-	instance string,
-) *client.Status {
-	p := &client.GetStatusParams{}
-
-	if instance != "" {
-		p.Instance = &instance
-	}
-
-	result, e := x.Client.GetStatus(context.Background(), p)
+func readStatus(x *Context) *client.Status {
+	result, e := x.Client.GetStatus(
+		context.Background(),
+		&client.GetStatusParams{Instance: &x.Instance},
+	)
 
 	if e != nil {
 		x.Terminal.Exitln(e)

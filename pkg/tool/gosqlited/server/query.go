@@ -14,7 +14,7 @@ func (s *Server) Query(
 	x context.Context,
 	r server.QueryRequestObject,
 ) (server.QueryResponseObject, error) {
-	instance, e := s.resolveInstance(r.Body.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Body.Instance)
 
 	if not_found.Is(e) {
 		return server.Query404JSONResponse(*clientError(e)), nil

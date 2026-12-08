@@ -10,6 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/generative/face"
 	"github.com/funtimecoding/soil/pkg/generative/unit/utilization_tester"
+	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/outage_tester"
@@ -21,7 +22,9 @@ import (
 func TestUtilizationClientReadsWithBearer(t *testing.T) {
 	s := upstream_server.New(
 		t,
-		upstream_server.WithAnswer(fixture.Read("claude", "utilization.json")),
+		upstream_server.WithAnswer(
+			fixture.Read(systemConstant.ClaudePath, "utilization.json"),
+		),
 	)
 	r, e := utilization_tester.New(t, s.URL).Read(t.Context(), "alfa-token")
 	assert.FatalOnError(t, e)

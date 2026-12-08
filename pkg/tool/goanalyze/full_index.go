@@ -14,16 +14,16 @@ import (
 func fullIndex(
 	root string,
 	raw []*packages.Package,
-	handle *index.Workspace,
+	snapshot *index.Snapshot,
 	notice io.Writer,
 ) ([]*packages.Package, *face.Set, *unclosed_resource.Summaries) {
 	loaded := resolve.PreferTestVariants(raw)
-	reached := loadReached(root, loaded, notice)
+	reached := loadReached(root, snapshot.Graph().Tags, loaded, notice)
 
 	return loaded,
-		face.NewWithIndex(handle, loaded),
+		face.NewWithIndex(snapshot, loaded),
 		unclosed_resource.NewSummaries(
 			slices.Concat(loaded, reached),
-			index.Externals[*fact.Summary](handle, unclosed_resource.Kind())...,
+			index.Externals[*fact.Summary](snapshot, unclosed_resource.Kind())...,
 		)
 }

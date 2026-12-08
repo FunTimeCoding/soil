@@ -14,13 +14,13 @@ const (
 )
 
 const (
-	SettingsDirectory       = ".claude"
-	SettingsFile            = "settings.local.json"
-	SharedSettingsFile      = "settings.json"
-	ProjectScratchDirectory = "tmp"
+	SettingsDirectory        = ".claude"
+	SettingsFile             = "settings.local.json"
+	SharedSettingsFile       = "settings.json"
+	ProjectScratchDirectory  = "tmp"
 	SystemTemporaryDirectory = "/tmp"
 	ScratchPrefixSeparator   = "-"
-	NullDevice              = "/dev/null"
+	NullDevice               = "/dev/null"
 )
 
 const (

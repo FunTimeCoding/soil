@@ -28,7 +28,7 @@ func (s *Service) Refresh() []error {
 	s.mutex.Lock()
 	s.values = result
 	s.mutex.Unlock()
-	s.notifier.Notify()
+	s.notifier.NotifyDebounced()
 
 	return failed
 }

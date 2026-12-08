@@ -9,7 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/measure/registry"
 	"github.com/funtimecoding/soil/pkg/measure/result"
 	"github.com/funtimecoding/soil/pkg/source"
-	"github.com/funtimecoding/soil/pkg/source/warm_tree"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_tree"
 	"path/filepath"
 )
 
@@ -29,7 +29,7 @@ func Scan(
 
 		for _, relative := range files(t, skipped) {
 			path := filepath.Join(root, filepath.FromSlash(relative))
-			b, e := t.Read(relative)
+			b, e := t.ReadFile(relative)
 
 			if e != nil || isBinary(b) {
 				out.AddSkipped(path)

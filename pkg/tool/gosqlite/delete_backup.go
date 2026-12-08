@@ -2,17 +2,12 @@ package gosqlite
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/terminal"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/face"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlite/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/generated/client"
 	"github.com/spf13/cobra"
 )
 
-func deleteBackup(
-	c face.Client,
-	t *terminal.Terminal,
-	instance *string,
-) *cobra.Command {
+func deleteBackup(x *command_context.Context) *cobra.Command {
 	return &cobra.Command{
 		Use:   "delete-backup [backup]",
 		Short: "Delete a backup of a store",
@@ -21,12 +16,12 @@ func deleteBackup(
 			_ *cobra.Command,
 			arguments []string,
 		) {
-			e := c.DeleteBackup(
+			e := x.Client().DeleteBackup(
 				context.Background(),
 				arguments[0],
-				&client.DeleteBackupParams{Instance: instancePointer(instance)},
+				&client.DeleteBackupParams{Instance: x.Instance()},
 			)
-			t.EmitValue(arguments[0], e)
+			x.Terminal().EmitValue(arguments[0], e)
 		},
 	}
 }

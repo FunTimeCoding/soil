@@ -6,11 +6,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/git"
 	gitConstant "github.com/funtimecoding/soil/pkg/git/constant"
 	"github.com/funtimecoding/soil/pkg/lint/document_cache"
-	"github.com/funtimecoding/soil/pkg/source/warm_forest"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/strings/split"
 	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/system/writer"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 	"os"
 	"slices"
 )

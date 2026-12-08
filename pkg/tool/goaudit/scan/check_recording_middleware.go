@@ -1,13 +1,13 @@
 package scan
 
 import (
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"go/ast"
+	"io/fs"
 )
 
 func (s *Service) checkRecordingMiddleware(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 ) {
 	for _, name := range mountFiles(path) {

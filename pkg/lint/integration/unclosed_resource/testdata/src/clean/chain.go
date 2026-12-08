@@ -63,3 +63,31 @@ func (h *Holder) View() *Chained {
 func DerivedFromHeld(h *Holder) {
 	h.View().Work()
 }
+
+type Builder struct{}
+
+func newBuilder() *Builder {
+	return &Builder{}
+}
+
+func (b *Builder) Build() *Chained {
+	return &Chained{}
+}
+
+func ClosedBuild() {
+	newBuilder().Build().Close()
+}
+
+func ReturnedBuild() *Chained {
+	return newBuilder().Build()
+}
+
+var current = newChained()
+
+func Current() *Chained {
+	return current
+}
+
+func UsedCurrent() {
+	Current().Work()
+}

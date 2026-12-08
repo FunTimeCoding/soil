@@ -15,7 +15,7 @@ func (s *Server) ShutdownMachine(
 	x context.Context,
 	r server.ShutdownMachineRequestObject,
 ) (server.ShutdownMachineResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.ShutdownMachine404JSONResponse(*clientError(e)), nil

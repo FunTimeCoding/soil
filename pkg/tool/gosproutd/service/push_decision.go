@@ -33,7 +33,7 @@ func (s *Service) PushDecision(
 	s.mutex.Lock()
 	defer s.mutex.Unlock()
 	d := s.store.PushDecision(session, question, defaultAction, labels, frames)
-	s.notifier.Notify()
+	s.notifier.NotifyDebounced()
 
 	return d, nil
 }

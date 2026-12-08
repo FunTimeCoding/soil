@@ -30,6 +30,7 @@ const (
 	ClientIdentifierParameter   = "client_id"
 	ClientIdentifierClaim       = "client_id"
 	PostLogoutLocatorParameter  = "post_logout_redirect_uri"
+	AudienceParameter           = "audience"
 
 	ServiceTokenEnvironment = "SERVICE_TOKEN"
 )

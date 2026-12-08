@@ -1,23 +1,21 @@
 package scan
 
 import (
-	"fmt"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/source"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
-	"path/filepath"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"strings"
 )
 
 func treeSourceFiles(
-	v *virtual_file_system.System,
+	v fs.FS,
 	directory string,
 ) []string {
 	var result []string
-	prefix := fmt.Sprintf("%s%c", directory, filepath.Separator)
 
-	for _, f := range v.Files() {
-		if !strings.HasPrefix(f, prefix) ||
+	for _, f := range vfs.FilesBeneath(v, directory) {
+		if f == directory ||
 			!strings.HasSuffix(f, soil.GoExtension) ||
 			strings.HasSuffix(f, soil.TestSuffix) ||
 			source.IsTestdataPath(f) {

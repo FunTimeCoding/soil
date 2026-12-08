@@ -5,7 +5,8 @@ const (
 	ChromiumPortEnvironment = "CHROMIUM_PORT"
 	ChromiumDefaultPort     = 9222
 
-	ChromiumBodySelector = "body"
+	ChromiumBodySelector         = "body"
+	ChromiumReadyStateExpression = "document.readyState"
 
 	ChromiumPageTabType   = "page"
 	ChromiumIframeTabType = "iframe"
@@ -15,5 +16,7 @@ const (
 
 	ChromiumTabNotFound = "tab not found"
 	ChromiumBrowserTab  = "browser tab"
-	ChromiumAsleep      = "did not answer within %s - a sleeping tab answers once activated"
+	ChromiumTimedOut    = "did not answer within %s"
+	ChromiumAsleep      = "a sleeping tab answers once activated"
+	ChromiumWakeRemedy  = "wake_tab"
 )

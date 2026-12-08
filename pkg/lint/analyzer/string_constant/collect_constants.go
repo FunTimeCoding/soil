@@ -1,18 +1,26 @@
 package string_constant
 
-import "path/filepath"
+import (
+	"github.com/funtimecoding/soil/pkg/source/types/load_source"
+	"path/filepath"
+)
 
-func collectConstants(packageDirectory string) map[string][]KnownConstant {
+func collectConstants(
+	s *load_source.Source,
+	packageDirectory string,
+) map[string][]KnownConstant {
 	result := make(map[string][]KnownConstant)
 
-	for _, path := range ConstantFiles(packageDirectory) {
+	for _, path := range ConstantFiles(s, packageDirectory) {
 		qualifier := "constant"
 
 		if filepath.Dir(path) == packageDirectory {
 			qualifier = ""
 		}
 
-		parseConstants(result, path, qualifier)
+		if file := s.Syntax(path); file != nil {
+			parseConstants(result, file, qualifier)
+		}
 	}
 
 	return result

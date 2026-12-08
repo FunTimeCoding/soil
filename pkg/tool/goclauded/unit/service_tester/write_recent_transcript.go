@@ -5,6 +5,7 @@ import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/strings/join"
+	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"os"
 	"path/filepath"
@@ -29,7 +30,7 @@ func (o *Tester) WriteRecentTranscript(
 			),
 			[]byte(
 				constant.FixtureTimestamp.ReplaceAllString(
-					fixture.Read("claude", name),
+					fixture.Read(systemConstant.ClaudePath, name),
 					stamp,
 				),
 			),

@@ -2,17 +2,12 @@ package gosqlite
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/terminal"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/face"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlite/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/generated/client"
 	"github.com/spf13/cobra"
 )
 
-func listBackups(
-	c face.Client,
-	t *terminal.Terminal,
-	instance *string,
-) *cobra.Command {
+func listBackups(x *command_context.Context) *cobra.Command {
 	return &cobra.Command{
 		Use:   "list-backups",
 		Short: "List a store's backups, newest first",
@@ -20,11 +15,11 @@ func listBackups(
 			_ *cobra.Command,
 			_ []string,
 		) {
-			r, e := c.ListBackups(
+			r, e := x.Client().ListBackups(
 				context.Background(),
-				&client.ListBackupsParams{Instance: instancePointer(instance)},
+				&client.ListBackupsParams{Instance: x.Instance()},
 			)
-			t.EmitValue(r, e)
+			x.Terminal().EmitValue(r, e)
 		},
 	}
 }

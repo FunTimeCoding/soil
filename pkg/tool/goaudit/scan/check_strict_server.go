@@ -1,20 +1,21 @@
 package scan
 
 import (
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/strict_server"
+	"github.com/funtimecoding/soil/pkg/vfs"
 	"go.yaml.in/yaml/v4"
+	"io/fs"
 	"path/filepath"
 )
 
 func (s *Service) checkStrictServer(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 ) {
 	specFile := filepath.Join(path, "generated", "server", "openapi.yaml")
 
-	if !v.Has(specFile) {
+	if !vfs.Exists(v, specFile) {
 		return
 	}
 
@@ -25,7 +26,7 @@ func (s *Service) checkStrictServer(
 		"config.yaml",
 	)
 
-	if !v.Has(configurationFile) {
+	if !vfs.Exists(v, configurationFile) {
 		s.addConcern(
 			constant.MissingStrictServerKey,
 			constant.MissingStrictServerText,
@@ -37,7 +38,7 @@ func (s *Service) checkStrictServer(
 
 	var c strict_server.Configuration
 
-	if yaml.Unmarshal(v.Read(configurationFile), &c) != nil {
+	if yaml.Unmarshal(vfs.Read(v, configurationFile), &c) != nil {
 		s.addConcern(
 			constant.MissingStrictServerKey,
 			constant.MissingStrictServerText,

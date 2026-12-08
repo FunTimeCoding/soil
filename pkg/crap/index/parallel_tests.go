@@ -2,8 +2,11 @@ package index
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/source/build_tag"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
+	"github.com/funtimecoding/soil/pkg/source/resolve/option"
 	"go/ast"
+	"os"
 	"slices"
 	"sort"
 )
@@ -12,7 +15,9 @@ func ParallelTests(
 	root string,
 	patterns ...string,
 ) []string {
-	loaded, _, e := resolve.LoadPackages(root, patterns...)
+	o := option.New(root, build_tag.Discover(os.DirFS(root)))
+	o.Strict = true
+	loaded, _, e := resolve.Load(o, patterns...)
 	errors.PanicOnError(e)
 	var result []string
 

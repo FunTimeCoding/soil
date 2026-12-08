@@ -1,7 +1,7 @@
 package mock_client
 
 import (
-	"fmt"
+	"github.com/funtimecoding/soil/pkg/directory"
 	"github.com/funtimecoding/soil/pkg/directory/types/entry"
 )
 
@@ -19,7 +19,7 @@ func (c *Client) AddEntry(
 			account,
 			mail,
 			account,
-			fmt.Sprintf("uid=%s,ou=people", account),
+			directory.UserName(c.base, account),
 		),
 	)
 	c.passwords[account] = password

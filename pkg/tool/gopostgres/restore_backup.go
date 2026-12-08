@@ -2,17 +2,12 @@ package gopostgres
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/terminal"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/face"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgres/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/generated/client"
 	"github.com/spf13/cobra"
 )
 
-func restoreBackup(
-	c face.Client,
-	t *terminal.Terminal,
-) *cobra.Command {
-	var instance string
+func restoreBackup(x *command_context.Context) *cobra.Command {
 	var target string
 	result := &cobra.Command{
 		Use:   "restore-backup [backup]",
@@ -22,24 +17,20 @@ func restoreBackup(
 			_ *cobra.Command,
 			arguments []string,
 		) {
-			b := client.RestoreBackupJSONRequestBody{
-				Instance: instancePointer(instance),
-			}
+			b := client.RestoreBackupJSONRequestBody{Instance: x.Instance()}
 
 			if target != "" {
 				b.Target = &target
 			}
 
-			r, e := c.RestoreBackup(context.Background(), arguments[0], b)
-			t.EmitValue(r, e)
+			r, e := x.Client().RestoreBackup(
+				context.Background(),
+				arguments[0],
+				b,
+			)
+			x.Terminal().EmitValue(r, e)
 		},
 	}
-	result.Flags().StringVar(
-		&instance,
-		"instance",
-		"",
-		"Instance name (optional when only one instance is configured)",
-	)
 	result.Flags().StringVar(
 		&target,
 		"target",

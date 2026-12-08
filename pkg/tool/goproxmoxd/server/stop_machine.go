@@ -15,7 +15,7 @@ func (s *Server) StopMachine(
 	x context.Context,
 	r server.StopMachineRequestObject,
 ) (server.StopMachineResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.StopMachine404JSONResponse(*clientError(e)), nil

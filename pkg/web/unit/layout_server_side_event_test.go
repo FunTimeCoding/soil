@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/event/notifier"
+	"github.com/funtimecoding/soil/pkg/event/stream_event"
 	"github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/layout"
 	"github.com/funtimecoding/soil/pkg/web/requester/request"
@@ -20,6 +21,7 @@ func TestServerSideEventOpensWithoutWrites(t *testing.T) {
 			func(
 				http.ResponseWriter,
 				http.Flusher,
+				*stream_event.Event,
 			) {
 			},
 		),

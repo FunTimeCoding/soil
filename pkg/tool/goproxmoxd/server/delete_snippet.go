@@ -13,7 +13,7 @@ func (s *Server) DeleteSnippet(
 	x context.Context,
 	r server.DeleteSnippetRequestObject,
 ) (server.DeleteSnippetResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.DeleteSnippet404JSONResponse(*clientError(e)), nil

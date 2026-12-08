@@ -3,13 +3,15 @@ package index
 import (
 	"github.com/funtimecoding/soil/pkg/source/module_graph"
 	"github.com/funtimecoding/soil/pkg/system"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 	"maps"
 )
 
 func Next(
-	previous *Workspace,
+	trees *warm_forest.Forest,
+	previous *Snapshot,
 	changed []string,
-) *Workspace {
+) *Snapshot {
 	previous.lock.Lock()
 	sums := maps.Clone(previous.sums)
 	memo := maps.Clone(previous.memo)
@@ -21,9 +23,14 @@ func Next(
 		}
 	}
 
-	return &Workspace{
-		root:  previous.root,
-		graph: module_graph.Update(previous.graph, previous.root, changed),
+	return &Snapshot{
+		root: previous.root,
+		graph: module_graph.Update(
+			trees,
+			previous.graph,
+			previous.root,
+			changed,
+		),
 		store: previous.store,
 		kinds: previous.kinds,
 		sums:  sums,

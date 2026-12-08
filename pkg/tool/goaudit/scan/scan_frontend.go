@@ -2,14 +2,15 @@ package scan
 
 import (
 	"github.com/funtimecoding/soil/pkg/parse"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/matrix"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"path/filepath"
 )
 
 func scanFrontend(
-	v *virtual_file_system.System,
+	v fs.FS,
 	s *Service,
 ) *matrix.Frontend {
 	web := filepath.Join(s.Path, constant.WebDirectory)
@@ -24,7 +25,7 @@ func scanFrontend(
 		s.Name,
 		s.Repo,
 		constant.UnknownTheme,
-		v.Has(filepath.Join(web, constant.FaviconFile)),
+		vfs.Exists(v, filepath.Join(web, constant.FaviconFile)),
 	)
 	name, _ := parse.ImportName(construct, constant.LayoutImport)
 	layouts := parse.FindCalls(construct, name, "New")

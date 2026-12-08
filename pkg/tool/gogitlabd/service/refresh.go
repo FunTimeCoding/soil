@@ -39,7 +39,7 @@ func (s *Service) Refresh(x context.Context) []error {
 	}
 
 	if changed {
-		s.notifier.Notify()
+		s.notifier.NotifyDebounced()
 	}
 
 	return failures

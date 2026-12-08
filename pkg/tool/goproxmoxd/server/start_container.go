@@ -15,7 +15,7 @@ func (s *Server) StartContainer(
 	x context.Context,
 	r server.StartContainerRequestObject,
 ) (server.StartContainerResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.StartContainer404JSONResponse(*clientError(e)), nil

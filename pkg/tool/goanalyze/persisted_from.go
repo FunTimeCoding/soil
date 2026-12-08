@@ -10,11 +10,11 @@ import (
 
 func persistedFrom(
 	raw []*packages.Package,
-	handle *index.Workspace,
+	handle *index.Snapshot,
 ) ([]*packages.Package, *face.Set, *unclosed_resource.Summaries) {
 	loaded := resolve.PreferTestVariants(raw)
 
 	return loaded,
-		face.FromWorkspace(handle, loaded),
-		unclosed_resource.FromWorkspace(handle, loaded)
+		face.FromSnapshot(handle, loaded),
+		unclosed_resource.FromSnapshot(handle, loaded)
 }

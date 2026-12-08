@@ -3,14 +3,15 @@ package scan
 import (
 	"fmt"
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"path/filepath"
 	"strings"
 )
 
 func (s *Service) checkDaemonShape(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 ) {
 	s.checkServiceLayout(v, path)
@@ -41,7 +42,8 @@ func (s *Service) checkDaemonShape(
 		)
 	}
 
-	if v.Has(
+	if vfs.Exists(
+		v,
 		filepath.Join(path, constant.DaemonDirectory, constant.DaemonCloseFile),
 	) && callsPackage(f, constant.DaemonPackage) && !defersClose(f) {
 		s.addConcern(

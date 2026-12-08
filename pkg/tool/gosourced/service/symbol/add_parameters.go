@@ -3,6 +3,7 @@ package symbol
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/addition"
 )
@@ -26,10 +27,11 @@ func (s *Service) AddParameters(
 		paths,
 		dryRun,
 		func(
+			v *view.View,
 			d string,
 			out *sink.Sink,
 		) (*output.Results, error) {
-			return s.addParametersThrough(d, additions, imports, out)
+			return s.addParametersThrough(v, d, additions, imports, out)
 		},
 	)
 }

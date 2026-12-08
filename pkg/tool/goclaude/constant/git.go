@@ -99,8 +99,8 @@ var (
 		"--exec",
 	}
 	DirectoryCommands = []string{"cd", "pushd", "popd"}
-	GitTagListOptions   = []string{"-l", "--list", "-v", "--verify"}
-	GitTagReadOptions   = []string{
+	GitTagListOptions = []string{"-l", "--list", "-v", "--verify"}
+	GitTagReadOptions = []string{
 		"-i",
 		"--ignore-case",
 		"--column",

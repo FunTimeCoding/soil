@@ -4,9 +4,9 @@ import "github.com/funtimecoding/soil/pkg/directory/constant"
 
 func Attributes(account string) map[string][]string {
 	return map[string][]string{
-		"objectClass":             {"inetOrgPerson"},
+		constant.ClassAttribute:   {constant.PersonClass},
 		constant.AccountAttribute: {account},
 		constant.NameAttribute:    {account},
-		"sn":                      {account},
+		constant.SurnameAttribute: {account},
 	}
 }

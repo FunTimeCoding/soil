@@ -12,6 +12,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/identifier"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/move_engine"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/relocation"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 	"go/token"
 	"go/types"
@@ -19,6 +20,7 @@ import (
 )
 
 func (s *Service) extractTypeThrough(
+	v *view.View,
 	directory string,
 	packagePath string,
 	typeName string,
@@ -36,7 +38,7 @@ func (s *Service) extractTypeThrough(
 		)
 	}
 
-	all, set, e := s.workspace.ReferenceLoad(
+	all, set, e := v.ReferenceLoad(
 		directory,
 		packagePath,
 		targetPackagePath,

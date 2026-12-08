@@ -9,25 +9,6 @@ var Identity = identity.New(
 )
 
 const (
-	UserContainer  = "ou=people"
-	GroupContainer = "ou=groups"
-
-	PersonClass = "inetOrgPerson"
-	GroupClass  = "posixGroup"
-
-	AccountAttribute     = "uid"
-	NameAttribute        = "cn"
-	SurnameAttribute     = "sn"
-	MailAttribute        = "mail"
-	PasswordAttribute    = "userPassword"
-	ClassAttribute       = "objectClass"
-	UniqueAttribute      = "entryUUID"
-	MemberAttribute      = "memberUid"
-	GroupNumberAttribute = "gidNumber"
-
-	PersonFilter = "(objectClass=inetOrgPerson)"
-	GroupFilter  = "(objectClass=posixGroup)"
-
 	UserKind  = "directory user"
 	GroupKind = "directory group"
 

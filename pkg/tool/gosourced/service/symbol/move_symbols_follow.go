@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/move_engine"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/relocation"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 	"go/token"
 	"go/types"
@@ -17,6 +18,7 @@ import (
 )
 
 func (s *Service) moveSymbolsFollow(
+	v *view.View,
 	directory string,
 	packagePath string,
 	symbols []string,
@@ -38,12 +40,7 @@ func (s *Service) moveSymbolsFollow(
 			filePath,
 		)
 	}
-	all, set, e := s.workspace.ReferenceLoad(
-		directory,
-		packagePath,
-		"",
-		objects,
-	)
+	all, set, e := v.ReferenceLoad(directory, packagePath, "", objects)
 
 	if e != nil {
 		return nil, e

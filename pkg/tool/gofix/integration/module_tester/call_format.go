@@ -5,7 +5,7 @@ import "github.com/funtimecoding/soil/pkg/tool/gofix/integration/module_tester/m
 func (o *Tester) CallFormat() string {
 	o.t.Helper()
 
-	return module.New(o.t,"example").
+	return module.New(o.t, "example").
 		File(
 			"long_single_line.go",
 			"package example\n\nfunc LongSingleLine() {\n\ttwoArgs(\"something-long-enough\", \"to-push-this-well-past-the-eighty-character-column-limit\")\n}\n\nfunc twoArgs(a, b string) {}\n",

@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/face"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/refusal"
+	"github.com/funtimecoding/soil/pkg/web/stall_client/pool"
 	"golang.org/x/time/rate"
 	"net/http"
 	"time"
@@ -11,6 +12,7 @@ import (
 
 type Requester struct {
 	base       *locator.Locator
+	pool       *pool.Pool
 	client     *http.Client
 	userAgent  string
 	header     map[string]string

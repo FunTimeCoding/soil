@@ -12,7 +12,7 @@ func (s *Server) CreateBackup(
 	x context.Context,
 	r server.CreateBackupRequestObject,
 ) (server.CreateBackupResponseObject, error) {
-	instance, e := s.resolveInstance(r.Body.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Body.Instance)
 
 	if not_selected.Is(e) {
 		return server.CreateBackup400JSONResponse(*clientError(e)), nil

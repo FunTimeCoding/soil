@@ -15,7 +15,7 @@ func (s *Service) Add(e *entry.Entry) error {
 		return f
 	}
 
-	s.notifier.Notify()
+	s.notifier.NotifyDebounced()
 
 	return nil
 }

@@ -3,8 +3,9 @@ package scan
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"maps"
 	"path/filepath"
 	"slices"
@@ -12,12 +13,12 @@ import (
 )
 
 func clientConstantConcerns(
-	v *virtual_file_system.System,
+	v fs.FS,
 	directory string,
 ) []*concern.Concern {
 	values := make(map[string]bool)
 
-	for _, name := range v.MustReadDirectory(directory) {
+	for _, name := range vfs.MustNames(v, directory) {
 		f := parseWebFile(v, filepath.Join(directory, name))
 
 		if f == nil {

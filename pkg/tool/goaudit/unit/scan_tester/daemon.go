@@ -1,20 +1,22 @@
 package scan_tester
 
-import "github.com/funtimecoding/soil/pkg/system/virtual_file_system"
+import "testing/fstest"
 
-func Daemon(run string) *virtual_file_system.System {
-	result := virtual_file_system.New()
-	result.WriteString("pkg/tool/gotestd/option/o.go", "package option\n")
-	result.WriteString("pkg/tool/gotestd/run.go", run)
-	result.WriteString("pkg/tool/gotestd/store/store.go", "package store\n")
-	result.WriteString(
-		"pkg/tool/gotestd/daemon/daemon.go",
-		"package daemon\n\ntype Daemon struct{}\n",
-	)
-	result.WriteString(
-		"pkg/tool/gotestd/service/service.go",
-		"package service\n\ntype Service struct{}\n",
-	)
+func Daemon(run string) fstest.MapFS {
+	result := fstest.MapFS{}
+	result["pkg/tool/gotestd/option/o.go"] = &fstest.MapFile{
+		Data: []byte("package option\n"),
+	}
+	result["pkg/tool/gotestd/run.go"] = &fstest.MapFile{Data: []byte(run)}
+	result["pkg/tool/gotestd/store/store.go"] = &fstest.MapFile{
+		Data: []byte("package store\n"),
+	}
+	result["pkg/tool/gotestd/daemon/daemon.go"] = &fstest.MapFile{
+		Data: []byte("package daemon\n\ntype Daemon struct{}\n"),
+	}
+	result["pkg/tool/gotestd/service/service.go"] = &fstest.MapFile{
+		Data: []byte("package service\n\ntype Service struct{}\n"),
+	}
 
 	return result
 }

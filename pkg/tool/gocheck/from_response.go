@@ -1,9 +1,9 @@
 package gocheck
 
 import (
-	"github.com/funtimecoding/soil/pkg/source/types/layer_change"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/types/check_result"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/generated/client"
+	"github.com/funtimecoding/soil/pkg/vfs/types/layer_change"
 )
 
 func fromResponse(r client.CheckResponse) *check_result.Result {

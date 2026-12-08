@@ -2,75 +2,72 @@
 
 ## Specs
 
-Design and coding specs live in `doc/ai/spec/`:
+The coding specs live in `doc/ai/spec/`. Before the first edit, read the ones
+for the work at hand.
 
-- `doc/ai/spec/conventions/` - coding style (README index; leaves: style,
-  formatting, files, constants, constructors, imports, interfaces)
-- `comments.md` - when a comment earns its place: what to delete, graduate,
-  refactor away, or keep
-- `naming.md` - banned identifier segments, replacement patterns, type/field
-  naming rules
-- `entrypoint.md` - main, Main(), sentry setup (shared by all cmd/ programs)
-- `service-tool/` - long-running service tool pattern (Run, lifecycle wiring,
-  routes; the daemon, clients, the web package)
-- `check-tool.md` - CLI check tool pattern (fetch, filter, format, print)
-- `lifecycle.md` - lifecycle manager for servers and workers
-- `entity-wrapper.md` - entity wrapper pattern
-- `console-status.md` - fluent status line builder
-- `database.md` - service persistence (storage paths, sqlite/postgres openers,
-  lite-as-default selection)
-- `http-client.md` - outbound HTTP (stall_client builder, pool views, who
-  owns and closes a client, the named exceptions)
-- `testing/` - integration testing patterns (mocks, served surfaces, outages,
-  store)
-- `test-placement.md` - where test files live (unit/ and integration/ homes,
-  the process-boundary line, black-box rule)
+Any Go code:
+
+- `conventions/` - style, constants, constructors, imports, interfaces; the
+  README indexes the leaves
+- `naming.md` - banned identifier segments and their replacements, type and
+  field names
+- `comments.md` - which comments to delete, move to a design doc, or keep
+- `error-handling/` - the principle in the README, a leaf per boundary: mcp,
+  rest, external-api, infrastructure
+- `stdlib-wrappers.md` - the PanicOnError wrappers for filesystem, JSON and
+  time calls
+- `locator.md` - the fluent URL builder, for every URL
+- `package-design.md` - one type with methods per package, and when to split
+- `package-taxonomy.md` - package roles and dependency direction as a service
+  tool grows
+
+A service or daemon:
+
+- `entrypoint.md` - `main`, the environment, the instrument and exits, for
+  every `cmd/` program
+- `service-tool/` - the long-running tool: Run, lifecycle wiring, routes; the
+  daemon, external API clients, the web package
+- `lifecycle.md` - the lifecycle manager for servers and workers
+- `pillars.md` - reporter, logger, recovery and telemetry wiring
+- `database.md` - storage paths, the sqlite and postgres openers, sqlite as
+  the default
+- `http-client.md` - outbound HTTP: the stall_client builder, pool views, who
+  owns and closes a client
+- `model-context.md` - MCP tools from a `<path>/model_context/` subpackage
+- `multi-instance.md` - several backends of one type on `pkg/inventory`
+- `generated-api.md` - REST through oapi-codegen, and the daemon's one client
+
+A command-line tool:
+
+- `check-tool.md` - fetch, filter, format, print
+- `entity-wrapper.md` - wrapping an external system's entity for rendering
+- `console-status.md` - how entities render on the command line
+
+Tests and examples:
+
+- `testing/` - doubles, served surfaces, outage tables
+- `test-placement.md` - the unit/ and integration/ homes, the process
+  boundary, black-box tests
+- `fixture.md` - the `fixture/` directory and its helpers
+- `example.md` - `<path>/example/` and `cmd/example/`
+
+Build and CI:
+
 - `build.md` - gobuild cross-compilation and the build information stamp
-- `taskfile.md` - task runner, git hooks, CI pipeline
-- `locator.md` - fluent URL builder (`pkg/web/locator`)
-- `generated-api.md` - OpenAPI codegen pattern (generated/, client/, server/
-  structure)
-- `doc/ai/spec/error-handling/` - error handling strategies (README for
-  principle + strategy, leaves: mcp, rest, external-api, infrastructure)
-- `pillars.md` - unified service wiring: reporter, logger, recovery, telemetry
-- `stdlib-wrappers.md` - PanicOnError wrappers for filesystem, JSON, and time
-  stdlib calls
-- `example.md` - example code conventions (pkg/<domain>/example/, cmd/example/)
-- `fixture.md` - test fixture patterns (fixture/ at repo root, helpers,
-  constants)
-- `model-context.md` - MCP tool exposure pattern (model_context/ subpackage,
-  HTTP transport)
-- `multi-instance.md` - multi-backend services on the shared `pkg/inventory`
-  (instance type, resolution, pools, sessions)
-- `package-design.md` - one struct with receivers per package rule (when to
-  extract sub-packages)
-- `package-taxonomy.md` - package roles, dependency direction, and promotion
-  criteria for growing service tools
+- `taskfile.md` - the task runner, git hooks, the pipeline
 
-Read the relevant spec before working in that area.
+## Commands
 
-## Project Structure
+- `task lint` - golangci-lint, then gocheck, applying its fixes;
+  `task lint-check` reports without writing
+- `task test` - the suite, with the `local` build tag
 
-- `cmd/` - service entry points
-- `pkg/` - library and service packages
-- `doc/ai/spec/` - design and coding specs
-- `.claude-plugin/` - Claude Code plugin manifest and marketplace catalog
-- `strata/plugin/soil/skills/` - plugin skills, invoked as `/soil:<name>` from
-  consuming repositories
-- `strata/container/` - Containerfiles, one directory per image
+## Layout
+
+- `strata/container/` - one Containerfile directory per image
+- `strata/plugin/soil/skills/` - skills other repositories invoke as
+  `/soil:<name>`; general-purpose only, a skill tied to one consumer's
+  infrastructure stays in that consumer
 - `graft/` - code in languages other than Go, one directory per language
-- `doc/ai/runbook/` - operational runbooks backing the skills
-- `doc/ai/seed/` - seeds for work in progress across sessions (daemon
-  ownership: the open work)
-
-## Claude Code plugin
-
-This repository is a Claude Code plugin named `soil` and its own
-marketplace. General-purpose skills (session lifecycle, lint, commit
-messages) live here; skills specific to a consumer's infrastructure
-stay in that consumer's repository. Skills reference runbooks via
-`${CLAUDE_PLUGIN_ROOT}` so paths resolve from any consuming repository.
-
-- `/plugin marketplace add <path-or-url-to-this-repo>` registers it
-- `/plugin install soil@soil` installs the plugin
-- `/reload-plugins` picks up local edits during development
+- `doc/ai/runbook/` - the runbooks behind the plugin skills
+- `doc/ai/seed/` - open work across sessions

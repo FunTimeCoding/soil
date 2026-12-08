@@ -2,19 +2,20 @@ package scan
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"path/filepath"
 	"strings"
 )
 
 func (s *Service) checkServiceLayout(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 ) {
 	directory := filepath.Join(path, constant.ServiceDirectory)
 
-	if !v.DirectoryExists(directory) {
+	if !vfs.DirectoryExists(v, directory) {
 		s.addConcern(
 			constant.MissingServiceKey,
 			constant.MissingServiceText,

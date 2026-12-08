@@ -15,7 +15,7 @@ func (s *Server) DeleteMachineSnapshot(
 	x context.Context,
 	r server.DeleteMachineSnapshotRequestObject,
 ) (server.DeleteMachineSnapshotResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.DeleteMachineSnapshot404JSONResponse(*clientError(e)), nil

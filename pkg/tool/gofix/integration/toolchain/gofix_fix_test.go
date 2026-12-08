@@ -6,10 +6,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/testutil"
 	"github.com/funtimecoding/soil/pkg/lint/face"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/source/build_tag"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/tool/gofix"
 	"github.com/funtimecoding/soil/pkg/tool/gofix/integration/fix_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gofix/integration/module_tester"
+	"os"
 	"path/filepath"
 	"testing"
 )
@@ -19,7 +21,11 @@ func TestFix(t *testing.T) {
 	r := output.NewResultsWithDirectory(directory)
 	all, fileSet, e := gofix.Load(directory, []string{"./..."})
 	assert.FatalOnError(t, e)
-	reported, f := resolve.ListPackages(directory, "./...")
+	reported, f := resolve.ListPackages(
+		directory,
+		build_tag.Discover(os.DirFS(directory)),
+		"./...",
+	)
 	assert.FatalOnError(t, f)
 	violations := gofix.FindViolations(all, reported, face.New(all))
 	edits := gofix.BuildAllEdits(fileSet, all, violations, r)

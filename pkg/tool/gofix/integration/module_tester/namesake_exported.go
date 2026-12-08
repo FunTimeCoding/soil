@@ -5,7 +5,7 @@ import "github.com/funtimecoding/soil/pkg/tool/gofix/integration/module_tester/m
 func (o *Tester) NamesakeExported() string {
 	o.t.Helper()
 
-	return module.New(o.t,"testmodule").
+	return module.New(o.t, "testmodule").
 		File(
 			"alfa/send.go",
 			"package alfa\n\nfunc SendMsg() string {\n\treturn \"x\"\n}\n",

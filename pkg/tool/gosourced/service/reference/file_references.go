@@ -20,6 +20,7 @@ func (s *Service) FileReferences(
 	packagePath string,
 	filePath string,
 ) (*output.Results, *result.FileReferences, error) {
+	v := s.workspace.Refresh()
 	r := output.NewResultsWithDirectory(directory)
 	pattern := packagePath
 
@@ -27,7 +28,7 @@ func (s *Service) FileReferences(
 		pattern = goModConstant.AllPackages
 	}
 
-	all, set, e := load.Packages(directory, pattern)
+	all, set, e := load.Packages(directory, v.Tags(directory), pattern)
 
 	if e != nil {
 		return nil, nil, e
@@ -88,7 +89,7 @@ func (s *Service) FileReferences(
 	var i *xref.Index
 
 	if !s.workspace.Full() {
-		i = s.workspace.Workspace(directory).References()
+		i = v.Snapshot(directory).References()
 	}
 
 	for _, q := range symbols {

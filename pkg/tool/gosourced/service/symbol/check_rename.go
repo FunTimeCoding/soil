@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/source/index"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
@@ -16,8 +17,8 @@ import (
 	"unicode"
 )
 
-func (s *Service) checkRename(
-	directory string,
+func checkRename(
+	snapshot *index.Snapshot,
 	all []*packages.Package,
 	set *token.FileSet,
 	packagePath string,
@@ -65,7 +66,7 @@ func (s *Service) checkRename(
 	}
 
 	before := len(r.Entries)
-	s.checkRenamedMethod(directory, all, set, declaration, r)
+	checkRenamedMethod(snapshot, all, set, declaration, r)
 
 	if len(r.Entries) > before {
 		return nil

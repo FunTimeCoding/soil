@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/backrest/mock_client"
 	"github.com/funtimecoding/soil/pkg/errors/command"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
+	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"testing"
 )
 
@@ -20,7 +21,7 @@ func TestStanzasDecodesBackups(t *testing.T) {
 		"sh",
 		"-c",
 		`cat "$0"`,
-		fixture.Path("backrest", "backed_up.json"),
+		fixture.Path(systemConstant.BackrestPath, "backed_up.json"),
 	).Stanzas(t.Context())
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, s)
@@ -38,7 +39,7 @@ func TestStanzasDecodesMissingStanza(t *testing.T) {
 		"sh",
 		"-c",
 		`cat "$0"`,
-		fixture.Path("backrest", "missing_stanza.json"),
+		fixture.Path(systemConstant.BackrestPath, "missing_stanza.json"),
 	).Stanzas(t.Context())
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 1, s[0].Status.Code)

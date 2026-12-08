@@ -5,7 +5,7 @@ import "github.com/funtimecoding/soil/pkg/tool/gofix/integration/module_tester/m
 func (o *Tester) ImportAliasSuggestion() string {
 	o.t.Helper()
 
-	return module.New(o.t,"testmodule").
+	return module.New(o.t, "testmodule").
 		File(
 			"pkg/time/time.go",
 			"package time\n\nfunc Stamp() string { return \"stamp\" }\n",

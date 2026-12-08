@@ -7,17 +7,17 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/lint/repository"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"path/filepath"
 	"strings"
 	"testing"
+	"testing/fstest"
 )
 
 func TestCheckReflowSkipsConfiguredDirectory(t *testing.T) {
 	long := join.Empty(strings.Repeat("word ", 17), "end\n")
-	v := virtual_file_system.New()
-	v.WriteString("pkg/runbook/Alert.md", long)
-	v.WriteString("doc/prose.md", long)
+	v := fstest.MapFS{}
+	v["pkg/runbook/Alert.md"] = &fstest.MapFile{Data: []byte(long)}
+	v["doc/prose.md"] = &fstest.MapFile{Data: []byte(long)}
 	var r output.Results
 	o := option.New("", false)
 	o.ReflowSkips = []string{"pkg/runbook/"}
@@ -33,8 +33,8 @@ func TestCheckReflowSkipsConfiguredDirectory(t *testing.T) {
 
 func TestCheckReflowRunsEverywhereWithoutSkips(t *testing.T) {
 	long := join.Empty(strings.Repeat("word ", 17), "end\n")
-	v := virtual_file_system.New()
-	v.WriteString("pkg/runbook/Alert.md", long)
+	v := fstest.MapFS{}
+	v["pkg/runbook/Alert.md"] = &fstest.MapFile{Data: []byte(long)}
 	var r output.Results
 	root := t.TempDir()
 	fixes := lint.Check(repository.New(root, v), option.New("", false), &r)

@@ -5,7 +5,7 @@ import "github.com/funtimecoding/soil/pkg/tool/gofix/integration/module_tester/m
 func (o *Tester) VariableNaming() string {
 	o.t.Helper()
 
-	return module.New(o.t,"example").
+	return module.New(o.t, "example").
 		File(
 			"wrong_single.go",
 			"package example\n\nimport \"fmt\"\n\nfunc WrongSingle() {\n\tx := fmt.Errorf(\"test\")\n\t_ = x\n}\n",

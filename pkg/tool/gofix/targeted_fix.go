@@ -16,11 +16,11 @@ func targetedFix(
 	reported map[string]bool,
 	faces *face.Set,
 	violations []Violation,
-	handle *index.Workspace,
+	snapshot *index.Snapshot,
 	w *workspace.Workspace,
 	r *output.Results,
 ) {
-	i := handle.References()
+	i := snapshot.References()
 
 	if len(i.Unindexed()) > 0 {
 		fixModule(o, patterns, reported, faces, w, r)
@@ -56,6 +56,6 @@ func targetedFix(
 	again := FindViolations(all, reported, faces)
 
 	if len(again) > 0 {
-		applyNaming(fileSet, all, again, o, w, r, handle.UnitFiles())
+		applyNaming(fileSet, all, again, o, w, r, snapshot.UnitFiles())
 	}
 }

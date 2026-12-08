@@ -4,12 +4,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/lint"
 	"github.com/funtimecoding/soil/pkg/lint/output"
-	"github.com/funtimecoding/soil/pkg/source/layer"
 	"github.com/funtimecoding/soil/pkg/source/module_graph"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
+	resolveOption "github.com/funtimecoding/soil/pkg/source/resolve/option"
+	"github.com/funtimecoding/soil/pkg/source/types/load_source"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/clean_cache"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/option"
+	"github.com/funtimecoding/soil/pkg/vfs/layer"
 )
 
 func typedStages(
@@ -18,11 +20,11 @@ func typedStages(
 	parent *layer.Layer,
 	graph *module_graph.Graph,
 ) (*layer.Layer, []*output.Results, []string) {
-	handle := openIndex(o, graph)
-	graph = handle.Graph()
+	snapshot := openIndex(o, graph)
+	graph = snapshot.Graph()
 	cache := clean_cache.New(
-		handle,
-		parent,
+		snapshot,
+		load_source.New(parent.Overlay()),
 		commentSetting(o),
 		o.Inventory.ModulePaths(),
 	)
@@ -60,12 +62,10 @@ func typedStages(
 		work = directoryPatterns(dirty)
 	}
 
-	loaded, set, e := resolve.LoadPackagesTagged(
-		o.Root,
-		graph.Tags,
-		parent.Overlay(),
-		work...,
-	)
+	l := resolveOption.New(o.Root, graph.Tags)
+	l.Overlay = parent.Overlay()
+	l.Source = load_source.New(l.Overlay)
+	loaded, set, e := resolve.Load(l, work...)
 	errors.PanicOnError(e)
 
 	if failures := loadFailures(o.Root, loaded); len(failures.Entries) > 0 {
@@ -84,9 +84,10 @@ func typedStages(
 		work,
 		patterns,
 		reported,
-		handle,
+		snapshot,
 		loaded,
 		set,
+		l.Source,
 		parent,
 	)
 
@@ -96,7 +97,7 @@ func typedStages(
 
 	sections := []*output.Results{
 		fixed,
-		goanalyzeStage(o, work, patterns, reported, handle, w),
+		goanalyzeStage(o, work, patterns, reported, snapshot, w),
 	}
 	markClean(cache, o.Root, checked, keys, sections, w.Layer().Changes())
 

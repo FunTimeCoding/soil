@@ -5,6 +5,7 @@ import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
+	"github.com/funtimecoding/soil/pkg/source/resolve/option"
 	"go/token"
 	"golang.org/x/tools/go/packages"
 	"testing"
@@ -16,13 +17,9 @@ func LoadDirectory(
 ) (*packages.Package, *output.Results) {
 	t.Helper()
 	fileSet := token.NewFileSet()
-	configuration := &packages.Config{
-		Mode:  packages.LoadSyntax | packages.NeedModule,
-		Fset:  fileSet,
-		Dir:   directory,
-		Tests: true,
-	}
-	loaded, e := packages.Load(configuration, soil.CurrentDirectory)
+	o := option.New(directory, nil)
+	o.FileSet = fileSet
+	loaded, _, e := resolve.Load(o, soil.CurrentDirectory)
 
 	if e != nil {
 		t.Fatalf("load: %s", e)

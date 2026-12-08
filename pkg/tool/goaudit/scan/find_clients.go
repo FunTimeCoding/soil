@@ -2,14 +2,15 @@ package scan
 
 import (
 	"github.com/funtimecoding/soil/pkg/source"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/audit_configuration"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/matrix"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"path/filepath"
 )
 
 func findClients(
-	v *virtual_file_system.System,
+	v fs.FS,
 	root string,
 	current string,
 	repo string,
@@ -18,8 +19,8 @@ func findClients(
 	var result []*matrix.Client
 	file := filepath.Join(current, "client.go")
 
-	if v.Has(file) &&
-		!source.IsGeneratedHeader(v.ReadString(file)) &&
+	if vfs.Exists(v, file) &&
+		!source.IsGeneratedHeader(vfs.ReadString(v, file)) &&
 		!isExcluded(root, current, configuration) {
 		c := scanClient(v, root, current, repo)
 		result = append(result, c)
@@ -27,14 +28,14 @@ func findClients(
 		return result
 	}
 
-	for _, n := range v.MustReadDirectory(current) {
+	for _, n := range vfs.MustNames(v, current) {
 		if isExcludedDirectory(n) {
 			continue
 		}
 
 		c := filepath.Join(current, n)
 
-		if !v.DirectoryExists(c) {
+		if !vfs.DirectoryExists(v, c) {
 			continue
 		}
 

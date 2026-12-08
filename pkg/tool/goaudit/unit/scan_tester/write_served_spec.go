@@ -1,13 +1,21 @@
 package scan_tester
 
-import "github.com/funtimecoding/soil/pkg/system/virtual_file_system"
+import "testing/fstest"
 
 func WriteServedSpec(
-	v *virtual_file_system.System,
+	v fstest.MapFS,
 	spec string,
 ) {
-	v.WriteString("pkg/tool/gotestd/option/o.go", "package option\n")
-	v.WriteString("pkg/tool/gotestd/run.go", "package gotestd\n")
-	v.WriteString("pkg/tool/gotestd/server/server.go", "package server\n")
-	v.WriteString("pkg/tool/gotestd/generated/server/openapi.yaml", spec)
+	v["pkg/tool/gotestd/option/o.go"] = &fstest.MapFile{
+		Data: []byte("package option\n"),
+	}
+	v["pkg/tool/gotestd/run.go"] = &fstest.MapFile{
+		Data: []byte("package gotestd\n"),
+	}
+	v["pkg/tool/gotestd/server/server.go"] = &fstest.MapFile{
+		Data: []byte("package server\n"),
+	}
+	v["pkg/tool/gotestd/generated/server/openapi.yaml"] = &fstest.MapFile{
+		Data: []byte(spec),
+	}
 }

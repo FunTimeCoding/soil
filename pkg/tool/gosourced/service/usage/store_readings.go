@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/load"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/usage/reading"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"go/ast"
 	"go/types"
 	"path/filepath"
@@ -12,6 +13,7 @@ import (
 )
 
 func storeReadings(
+	v *view.View,
 	directory string,
 	module string,
 	keys map[string]bool,
@@ -33,7 +35,10 @@ func storeReadings(
 			loaded[path] = true
 		}
 
-		all, broken, _, e := load.Lenient(directory, paths...)
+		all, broken, _, e := load.Lenient(
+			directory,
+			v.Tags(directory),
+			paths...)
 
 		if e != nil {
 			return nil, e

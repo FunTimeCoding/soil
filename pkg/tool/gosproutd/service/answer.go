@@ -10,5 +10,5 @@ func (s *Service) Answer(
 	s.mutex.Lock()
 	defer s.mutex.Unlock()
 	s.store.Answer(identifier, kind, constant.AnswerChannelQueue, value)
-	s.notifier.Notify()
+	s.notifier.NotifyDebounced()
 }

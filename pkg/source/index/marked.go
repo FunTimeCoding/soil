@@ -1,8 +1,8 @@
 package index
 
-func (w *Workspace) Marked(
+func (s *Snapshot) Marked(
 	name string,
 	key string,
 ) bool {
-	return w.store.Has(w.marksStore(name), key)
+	return s.store.Has(s.marksStore(name), key)
 }

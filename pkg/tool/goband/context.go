@@ -8,4 +8,5 @@ import (
 type Context struct {
 	Client   face.Client
 	Terminal *terminal.Terminal
+	Instance string
 }

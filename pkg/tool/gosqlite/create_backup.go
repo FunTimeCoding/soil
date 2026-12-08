@@ -2,17 +2,12 @@ package gosqlite
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/terminal"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/face"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlite/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/generated/client"
 	"github.com/spf13/cobra"
 )
 
-func createBackup(
-	c face.Client,
-	t *terminal.Terminal,
-	instance *string,
-) *cobra.Command {
+func createBackup(x *command_context.Context) *cobra.Command {
 	return &cobra.Command{
 		Use:   "create-backup",
 		Short: "Back up a store while its owner keeps running",
@@ -20,13 +15,11 @@ func createBackup(
 			_ *cobra.Command,
 			_ []string,
 		) {
-			r, e := c.CreateBackup(
+			r, e := x.Client().CreateBackup(
 				context.Background(),
-				client.CreateBackupJSONRequestBody{
-					Instance: instancePointer(instance),
-				},
+				client.CreateBackupJSONRequestBody{Instance: x.Instance()},
 			)
-			t.EmitValue(r, e)
+			x.Terminal().EmitValue(r, e)
 		},
 	}
 }

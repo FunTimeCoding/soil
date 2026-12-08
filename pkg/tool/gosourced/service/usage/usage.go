@@ -14,10 +14,8 @@ func (s *Service) Usage(
 	packagePath string,
 	typeName string,
 ) (*result.Usage, error) {
-	loaded, broken, _, e := s.workspace.LenientDependentPackages(
-		directory,
-		packagePath,
-	)
+	v := s.workspace.Refresh()
+	loaded, broken, _, e := v.LenientDependentPackages(directory, packagePath)
 
 	if e != nil {
 		return nil, e
@@ -59,13 +57,13 @@ func (s *Service) Usage(
 		}
 	}
 
-	stores, f := storeReadings(directory, module, keys, missing)
+	stores, f := storeReadings(v, directory, module, keys, missing)
 
 	if f != nil {
 		return nil, f
 	}
 
-	tables, g := tableNames(directory, stores, missing)
+	tables, g := tableNames(v, directory, stores, missing)
 
 	if g != nil {
 		return nil, g

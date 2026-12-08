@@ -2,17 +2,12 @@ package gopostgres
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/terminal"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/face"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgres/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/generated/client"
 	"github.com/spf13/cobra"
 )
 
-func describeTable(
-	c face.Client,
-	t *terminal.Terminal,
-) *cobra.Command {
-	var instance string
+func describeTable(x *command_context.Context) *cobra.Command {
 	var schema string
 	result := &cobra.Command{
 		Use:   "describe-table [table]",
@@ -22,24 +17,20 @@ func describeTable(
 			_ *cobra.Command,
 			arguments []string,
 		) {
-			p := &client.DescribeTableParams{
-				Instance: instancePointer(instance),
-			}
+			p := &client.DescribeTableParams{Instance: x.Instance()}
 
 			if schema != "" {
 				p.Schema = &schema
 			}
 
-			r, e := c.DescribeTable(context.Background(), arguments[0], p)
-			t.EmitValue(r, e)
+			r, e := x.Client().DescribeTable(
+				context.Background(),
+				arguments[0],
+				p,
+			)
+			x.Terminal().EmitValue(r, e)
 		},
 	}
-	result.Flags().StringVar(
-		&instance,
-		"instance",
-		"",
-		"Instance name (optional when only one instance is configured)",
-	)
 	result.Flags().StringVar(
 		&schema,
 		"schema",

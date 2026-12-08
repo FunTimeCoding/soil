@@ -4,8 +4,11 @@ import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/crap/complexity"
 	"github.com/funtimecoding/soil/pkg/crap/function"
+	"github.com/funtimecoding/soil/pkg/source/build_tag"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
+	"github.com/funtimecoding/soil/pkg/source/resolve/option"
 	"go/ast"
+	"os"
 	"strings"
 )
 
@@ -13,7 +16,9 @@ func Load(
 	root string,
 	patterns ...string,
 ) (*Index, error) {
-	loaded, set, e := resolve.LoadPackages(root, patterns...)
+	o := option.New(root, build_tag.Discover(os.DirFS(root)))
+	o.Strict = true
+	loaded, set, e := resolve.Load(o, patterns...)
 
 	if e != nil {
 		return nil, e

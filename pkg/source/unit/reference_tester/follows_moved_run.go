@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/testutil"
 	"github.com/funtimecoding/soil/pkg/source/index"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 )
 
 func (o *Tester) FollowsMovedRun(
@@ -25,8 +26,8 @@ func (o *Tester) FollowsMovedRun(
 	assert.Strings(
 		o.t,
 		[]string{"example/charlie"},
-		index.New(store, directory).References().Referencing(
-			o.Target(directory,"Outer", "Run"),
+		index.New(store, warm_forest.New(), directory).References().Referencing(
+			o.Target(directory, "Outer", "Run"),
 		),
 	)
 	system_tester.New(o.t).Write(
@@ -37,8 +38,8 @@ func (o *Tester) FollowsMovedRun(
 	assert.Strings(
 		o.t,
 		[]string{"example/charlie"},
-		index.New(store, directory).References().Referencing(
-			o.Target(directory,"Outer", "Run"),
+		index.New(store, warm_forest.New(), directory).References().Referencing(
+			o.Target(directory, "Outer", "Run"),
 		),
 	)
 }

@@ -4,9 +4,8 @@ import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/lint/segment"
-	"github.com/funtimecoding/soil/pkg/source/types/tree_entry"
-	"github.com/funtimecoding/soil/pkg/source/warm_tree"
 	"github.com/funtimecoding/soil/pkg/tool/gofix/workspace"
+	"github.com/funtimecoding/soil/pkg/vfs/types/tree_entry"
 	"go/ast"
 	"path/filepath"
 	"strings"
@@ -43,7 +42,7 @@ func referencesThrough(
 		return
 	}
 
-	t := warm_tree.New(directory)
+	t := w.Layer().Trees().Tree(directory)
 	ignored := t.IgnoreMatcher()
 	t.Visit(
 		func(

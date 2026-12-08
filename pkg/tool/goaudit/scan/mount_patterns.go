@@ -1,12 +1,12 @@
 package scan
 
 import (
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"go/ast"
+	"io/fs"
 )
 
 func mountPatterns(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 	constants map[string]string,
 ) []string {

@@ -15,7 +15,7 @@ func (s *Server) DeleteContainerSnapshot(
 	x context.Context,
 	r server.DeleteContainerSnapshotRequestObject,
 ) (server.DeleteContainerSnapshotResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.DeleteContainerSnapshot404JSONResponse(*clientError(e)), nil

@@ -203,11 +203,5 @@ var GormWriteVerbs = []string{
 	"FirstOrCreate",
 }
 
-const (
-	OperationWrite         = "write"
-	OperationRemove        = "remove"
-	OperationMakeDirectory = "make_directory"
-	OperationRename        = "rename"
-)
-
+const OperationRename = "rename"
 const FixtureModule = "test"

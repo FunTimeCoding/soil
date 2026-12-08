@@ -14,12 +14,12 @@ func (c *Client) exchangeCode(
 	callbackLocator string,
 ) (*response.Token, error) {
 	form := url.Values{
-		"grant_type":    {"authorization_code"},
-		"code":          {code},
-		"redirect_uri":  {callbackLocator},
+		"grant_type":                       {"authorization_code"},
+		"code":                             {code},
+		"redirect_uri":                     {callbackLocator},
 		constant.ClientIdentifierParameter: {c.identifier},
-		"client_secret": {c.secret},
-		"code_verifier": {verifier},
+		"client_secret":                    {c.secret},
+		"code_verifier":                    {verifier},
 	}
 	var result response.Token
 

@@ -3,6 +3,7 @@ package symbol
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 )
 
@@ -22,11 +23,13 @@ func (s *Service) ExtractType(
 		[]string{packagePath},
 		dryRun,
 		func(
+			v *view.View,
 			d string,
 			out *sink.Sink,
 		) (*output.Results, error) {
 			if d != directory {
 				return s.moveSymbolsFollow(
+					v,
 					d,
 					packagePath,
 					[]string{typeName},
@@ -37,6 +40,7 @@ func (s *Service) ExtractType(
 			}
 
 			return s.extractTypeThrough(
+				v,
 				d,
 				packagePath,
 				typeName,

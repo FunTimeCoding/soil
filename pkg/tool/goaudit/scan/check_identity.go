@@ -1,9 +1,9 @@
 package scan
 
-import "github.com/funtimecoding/soil/pkg/system/virtual_file_system"
+import "io/fs"
 
 func (s *Service) checkIdentity(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 ) {
 	if !s.ConstantDirectory {

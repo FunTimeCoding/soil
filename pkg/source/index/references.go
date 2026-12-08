@@ -2,22 +2,22 @@ package index
 
 import "github.com/funtimecoding/soil/pkg/source/index/xref"
 
-func (w *Workspace) References() *xref.Index {
-	w.lock.Lock()
-	defer w.lock.Unlock()
+func (s *Snapshot) References() *xref.Index {
+	s.lock.Lock()
+	defer s.lock.Unlock()
 
-	if w.references != nil {
-		return w.references
+	if s.references != nil {
+		return s.references
 	}
 
-	w.ensure()
-	directories := make(map[string]string, len(w.graph.Units))
+	s.ensure()
+	directories := make(map[string]string, len(s.graph.Units))
 
-	for path, u := range w.graph.Units {
+	for path, u := range s.graph.Units {
 		directories[path] = u.Directory
 	}
 
-	w.references = xref.New(w.refreshReferences(), directories)
+	s.references = xref.New(s.refreshReferences(), directories)
 
-	return w.references
+	return s.references
 }

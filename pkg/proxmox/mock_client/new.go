@@ -9,7 +9,7 @@ import (
 func New(t *testing.T) *Client {
 	t.Helper()
 	result := &Client{
-		nodes:             make(map[string]*proxmox.Node),
+		nodes:              make(map[string]*proxmox.Node),
 		nodeStatuses:       make(map[string]*node_status.Status),
 		machines:           make(map[string]map[int]*proxmox.VirtualMachine),
 		containers:         make(map[string]map[int]*proxmox.Container),

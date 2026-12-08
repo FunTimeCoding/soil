@@ -24,7 +24,7 @@ func containedViolations(
 	fileSet *token.FileSet,
 	loaded []*packages.Package,
 	violations []Violation,
-	handle *index.Workspace,
+	snapshot *index.Snapshot,
 	w *workspace.Workspace,
 	r *output.Results,
 ) []Violation {
@@ -48,7 +48,7 @@ func containedViolations(
 						reported,
 						faces,
 						one,
-						handle,
+						snapshot,
 						w,
 						scratch,
 					)

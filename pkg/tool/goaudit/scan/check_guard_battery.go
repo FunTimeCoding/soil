@@ -2,20 +2,22 @@ package scan
 
 import (
 	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"path/filepath"
 )
 
 func (s *Service) checkGuardBattery(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 ) {
 	if !s.guarded() {
 		return
 	}
 
-	if v.Has(
+	if vfs.Exists(
+		v,
 		filepath.Join(
 			path,
 			systemConstant.UnitPath,

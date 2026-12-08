@@ -3,9 +3,10 @@ package commit
 import (
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
-	"github.com/funtimecoding/soil/pkg/source/snapshot"
 	"github.com/funtimecoding/soil/pkg/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/vfs/layer"
 )
 
 func (s *Service) attempt(
@@ -13,24 +14,26 @@ func (s *Service) attempt(
 	packagePaths []string,
 	dryRun bool,
 	operation func(
+		*view.View,
 		string,
 		*sink.Sink,
 	) (*output.Results, error),
 ) (*output.Results, error) {
+	v := s.workspace.Refresh()
 	candidates := []string{directory}
 
 	if len(packagePaths) > 0 {
 		candidates = append(candidates, s.inventory.Replacing(directory)...)
 	}
 
-	before := snapshot.Take(candidates...)
+	l := layer.New(s.workspace.Trees(), candidates...)
 	roots := []string{directory}
 	var captures []*sink.Sink
 	var reached []*concern.Concern
 
-	for _, other := range s.reaching(directory, packagePaths) {
-		capture := sink.New(other)
-		r, e := operation(other, capture)
+	for _, other := range s.reaching(v, directory, packagePaths) {
+		capture := sink.New(other, l)
+		r, e := operation(v, other, capture)
 
 		if e != nil {
 			return nil, e
@@ -56,8 +59,8 @@ func (s *Service) attempt(
 		captures = append(captures, capture)
 	}
 
-	out := sink.New(directory)
-	r, e := operation(directory, out)
+	out := sink.New(directory, l)
+	r, e := operation(v, directory, out)
 
 	if e != nil || HasUnfixed(r) {
 		return r, e
@@ -73,6 +76,7 @@ func (s *Service) attempt(
 
 	outs := s.retargetDocuments(
 		directory,
+		l,
 		append([]*sink.Sink{out}, captures...),
 		r,
 	)
@@ -84,7 +88,7 @@ func (s *Service) attempt(
 		return r, nil
 	}
 
-	committed, e := s.commit(directory, before, roots, packagePaths, outs, r)
+	committed, e := s.commit(v, l, directory, roots, packagePaths, outs, r)
 
 	if e != nil || HasUnfixed(committed) {
 		return committed, e

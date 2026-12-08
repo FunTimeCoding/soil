@@ -15,7 +15,7 @@ func (s *Server) ListMachineSnapshots(
 	x context.Context,
 	r server.ListMachineSnapshotsRequestObject,
 ) (server.ListMachineSnapshotsResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.ListMachineSnapshots404JSONResponse(*clientError(e)), nil

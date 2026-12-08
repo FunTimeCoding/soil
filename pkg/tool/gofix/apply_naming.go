@@ -17,7 +17,7 @@ func applyNaming(
 	r *output.Results,
 	covered map[string]bool,
 ) {
-	reached, okay := reachReplacing(o, violations, r)
+	reached, okay := reachReplacing(o, w.Layer().Trees(), violations, r)
 
 	if !okay {
 		return

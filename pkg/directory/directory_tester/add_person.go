@@ -3,6 +3,7 @@ package directory_tester
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/directory"
+	"github.com/funtimecoding/soil/pkg/directory/constant"
 )
 
 func addPerson(
@@ -12,14 +13,16 @@ func addPerson(
 ) {
 	add(
 		c,
-		fmt.Sprintf("uid=%s,ou=people,%s", account, c.Base()),
+		directory.UserName(c.Base(), account),
 		map[string][]string{
-			"objectClass":  {"inetOrgPerson"},
-			"uid":          {account},
-			"cn":           {name},
-			"sn":           {"Person"},
-			"mail":         {fmt.Sprintf("%s@example.test", account)},
-			"userPassword": {fmt.Sprintf("%spassword", account)},
+			constant.ClassAttribute:   {constant.PersonClass},
+			constant.AccountAttribute: {account},
+			constant.NameAttribute:    {name},
+			constant.SurnameAttribute: {"Person"},
+			constant.MailAttribute: {
+				fmt.Sprintf("%s@example.test", account),
+			},
+			constant.PasswordAttribute: {fmt.Sprintf("%spassword", account)},
 		},
 	)
 }

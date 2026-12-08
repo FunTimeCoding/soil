@@ -5,17 +5,21 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/constant"
 	"github.com/funtimecoding/soil/pkg/source/index/record"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
+	"github.com/funtimecoding/soil/pkg/source/resolve/option"
+	"github.com/funtimecoding/soil/pkg/source/types/load_source"
 	"golang.org/x/tools/go/packages"
 )
 
-func (w *Workspace) compute(
+func (s *Snapshot) compute(
 	paths []string,
-	files map[string]string,
 	done map[string]bool,
 	failed map[string]bool,
 ) {
-	g := w.graph
-	loaded, e := resolve.LoadBase(w.root, paths...)
+	g := s.graph
+	o := option.New(s.root, s.graph.Tags)
+	o.Tests = false
+	o.Source = load_source.New(nil)
+	loaded, _, e := resolve.Load(o, paths...)
 	errors.PanicOnError(e)
 	byPath := make(map[string]*packages.Package, len(loaded))
 
@@ -37,36 +41,47 @@ func (w *Workspace) compute(
 		if len(p.Errors) > 0 || p.Types == nil || !ready(
 			g,
 			path,
-			w.fingerprints,
+			s.fingerprints,
 		) {
 			failed[path] = true
 
 			continue
 		}
 
-		k := key(g, g.Nodes[path], files[path], w.fingerprints)
-		fingerprint := Fingerprint(p, w.fingerprints)
-		w.keep(
-			constant.IndexPackageKind,
-			path,
-			k,
-			record.NewPackage(fingerprint),
-		)
-		w.fingerprints[path] = fingerprint
+		parsed := s.parsedHash(o.Source, g.Nodes[path].Files)
+		k := key(g, g.Nodes[path], parsed, s.fingerprints)
+		persist := !s.importsMoved(path)
+		fingerprint := Fingerprint(p, s.fingerprints)
 
-		for _, kind := range w.kinds {
-			if _, known := w.facts[kind.Name][path]; known {
+		if persist {
+			s.keep(
+				constant.IndexPackageKind,
+				path,
+				k,
+				record.NewPackage(fingerprint),
+			)
+		}
+
+		s.fingerprints[path] = fingerprint
+		s.basis[path] = parsed
+
+		for _, kind := range s.kinds {
+			if _, known := s.facts[kind.Name][path]; known {
 				continue
 			}
 
 			v := kind.Extract(p)
-			w.keep(
-				w.kindStore(constant.IndexFactsKind, kind),
-				path,
-				w.kindKey(k, kind),
-				v,
-			)
-			w.facts[kind.Name][path] = v
+
+			if persist {
+				s.keep(
+					s.kindStore(constant.IndexFactsKind, kind),
+					path,
+					s.kindKey(k, kind),
+					v,
+				)
+			}
+
+			s.facts[kind.Name][path] = v
 		}
 
 		done[path] = true

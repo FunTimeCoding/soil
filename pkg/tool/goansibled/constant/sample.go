@@ -56,8 +56,8 @@ printf '{"_event":"v2_runner_on_unreachable",%s,"hosts":{"delta":{"unreachable":
 printf '{"_event":"v2_runner_on_ok",%s,"hosts":{"charlie":{"rc":0,"stdout":"echo restarted","stderr":""}}}\n' "$task"
 exit 4
 `
-	FixtureHold           = "hold"
-	FixtureScript         = `#!/bin/sh
+	FixtureHold   = "hold"
+	FixtureScript = `#!/bin/sh
 while [ -e "$GOANSIBLED_CAPTURE/hold" ]; do sleep 0.05; done
 printf '%s\n' "$@" > "$GOANSIBLED_CAPTURE/arguments"
 for a in "$@"; do

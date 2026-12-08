@@ -2,17 +2,12 @@ package gosqlite
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/terminal"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/face"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlite/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/generated/client"
 	"github.com/spf13/cobra"
 )
 
-func query(
-	c face.Client,
-	t *terminal.Terminal,
-	instance *string,
-) *cobra.Command {
+func query(x *command_context.Context) *cobra.Command {
 	return &cobra.Command{
 		Use:   "query [sql]",
 		Short: "Run SQL against a store, writes included; the last statement's rows answer",
@@ -21,14 +16,14 @@ func query(
 			_ *cobra.Command,
 			arguments []string,
 		) {
-			r, e := c.Query(
+			r, e := x.Client().Query(
 				context.Background(),
 				client.QueryJSONRequestBody{
-					Instance: instancePointer(instance),
+					Instance: x.Instance(),
 					Sql:      arguments[0],
 				},
 			)
-			t.EmitValue(r, e)
+			x.Terminal().EmitValue(r, e)
 		},
 	}
 }

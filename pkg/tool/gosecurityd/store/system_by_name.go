@@ -1,8 +1,6 @@
 package store
 
 import (
-	"fmt"
-	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
@@ -10,17 +8,14 @@ import (
 
 func (s *Store) SystemByName(name string) (*system.System, error) {
 	var result system.System
-	found, e := relational.FindOne(
+
+	if e := relational.FetchOne(
 		s.database.Where(map[string]any{"name": name}),
 		&result,
-	)
-
-	if e != nil {
-		return nil, fmt.Errorf("find system: %w", e)
-	}
-
-	if !found {
-		return nil, not_found.New(constant.SystemKind, name)
+		constant.SystemKind,
+		name,
+	); e != nil {
+		return nil, e
 	}
 
 	return &result, nil

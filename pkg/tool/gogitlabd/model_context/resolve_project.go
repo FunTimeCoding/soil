@@ -6,7 +6,7 @@ func (s *Server) resolveProject(
 	x context.Context,
 	identifier string,
 ) (string, int64, error) {
-	instance, e := s.resolveInstance(x)
+	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
 		return "", 0, e

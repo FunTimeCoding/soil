@@ -1,98 +1,87 @@
 # HTTP Client
 
-Convention for outbound HTTP: every client is built by `stall_client`,
-owned by exactly one holder, and closed by it. No process-wide transport,
-no `http.DefaultClient`.
+How outbound HTTP clients are built and who closes them. Read it before giving
+code an HTTP client, or when goanalyze refuses a raw `http` call or literal.
+Every client comes from `stall_client`, has exactly one owner and is closed by
+it; nothing uses `http.DefaultClient` or a process-wide transport.
 
 ## Building
 
-`stall_client.New()` returns a builder; `Build()` returns a
-`stall_client/pool.Pool`, which owns one `*http.Transport` and hands out
-views over it:
+`stall_client.New()` is a builder, and `Build()` returns a `pool.Pool` that
+owns one `*http.Transport` and hands out clients over it. From
+`pkg/band/new.go`:
 
 ```go
-p := stall_client.New().Insecure().Long().Timeout(5 * time.Second).Build()
-defer p.Close()
-c := p.Client()
+p := stall_client.New().Insecure().Build()
+
+return &Client{
+	requester: requester.New(locator.NewOrigin(address)).
+		WithClient(p.Client()).
+		WithAuthorizer(digest.New(user, password)),
+	pool: p,
+}
 ```
 
-- `Insecure()` - skip TLS verification
-- `Long()` - wait thirty minutes for response headers instead of thirty
-  seconds; bodies are never bounded
-- `Timeout(d)` - an overall client timeout, on every view
-- `Verbose()` - log each request and response
-- `BasicAuth(user, password)` - add basic authentication
-- `BearerAuth(token)` - add a bearer token
-- `Ping(send, wait)` - the HTTP/2 health check below, with other durations
-- `Observe(o)` - record every request's duration, labelled `host`, `code`
-  and `method`, into `metric.Upstream(identity)`, the daemon's slice of the
-  shared `upstream_request_duration_seconds`
+| Builder | Does |
+|---------|------|
+| `Insecure()` | skips TLS verification |
+| `Long()` | waits 30 minutes for response headers instead of 30 seconds |
+| `Timeout(d)` | bounds each whole request |
+| `Traced()` | sends the Sentry trace along (`generated-api.md`) |
+| `BasicAuth(u, p)`, `BearerAuth(token)` | adds the credentials |
+| `Observe(o)` | records durations, `o` from the daemon's `Metric.Upstream` |
+| `Verbose()` | logs each request and response, without the credentials |
+| `Socket(path)` | dials a Unix socket instead of the network |
+| `Browser()` | sends a Chrome TLS hello, over HTTP/1.1 |
+| `Ping(send, wait)` | changes the HTTP/2 ping durations |
 
-`code` is the response status, or, when no response arrived, the
-`connection.Classify` kind - `timeout`, `unreachable`, `dropped` - then
-`canceled` when the caller gave up and `error` for the rest. Prometheus's own
-round-tripper instrumentation records none of these. `host` comes from each
-request, always with a port - the scheme's default when the locator leaves it
-out, so a public and an in-cluster address both read `host:port`. Observe only
-clients with a fixed set of hosts: a client that
-follows arbitrary links would grow a series per site.
+Observe only a client with a fixed set of hosts, since the host is a label: a
+client that follows arbitrary links would grow a series per site.
 
-`Verbose` always wraps outside `BasicAuth` and `BearerAuth`, so the log never
-carries the credentials.
+Every transport pings an HTTP/2 connection that has been silent for thirty
+seconds, and closes it when the ping goes fifteen unanswered. Without that, a
+silent connection stays in the pool and every later request multiplexed onto
+it times out in turn (`TestStallClientDropsSilentConnection`).
 
-Every transport checks its HTTP/2 connections: a connection that has received
-nothing for thirty seconds gets a ping, and one whose ping goes unanswered for
-fifteen is closed. Without it, a connection whose path went silent stays in the
-pool, `ResponseHeaderTimeout` cancels only the request, and every later request
-is multiplexed onto the dead connection and times out in turn
-(`TestStallClientDropsSilentConnection`).
-
-The transport is the resource: it holds the connections. A client is a
-policy view over it - `Client()` follows redirects, `Halting()` stops at
-the first one and returns it. An SDK that builds its own wrapper and takes a
-base round-tripper gets `p.Client().Transport`, so the switches still apply;
-go-jira's auth transport and gowebdav take it that way, and oauth2 takes
-`p.Client()` through its context. `Transport()` is the bare transport
-underneath.
+`p.Client()` follows redirects and `p.Halting()` stops at the first one and
+returns it; both are views over the one transport, which holds the
+connections. An SDK that takes a base round-tripper gets `p.Client().Transport`,
+so the builder's switches still apply, and oauth2 takes `p.Client()` through
+its context.
 
 ## Owning
 
-Whoever builds a pool owns it and closes it; whoever is given a client
-never closes it.
+Whoever builds a pool owns it and closes it; whoever is given a client leaves
+it open.
 
-- A type that builds a client keeps the pool, or the type wrapping it, and
-  has a `Close()` that closes everything it built. A wrapper around a
-  generated client builds its pool in `New` and passes `p.Client()` through
-  `WithHTTPClient`.
-- A function that would hand out a bare generated or SDK client takes an
-  `*http.Client` from its caller instead, so the caller owns it.
-- A daemon's outermost owner is its service: it builds the clients from
-  factories on the option, and `Run` builds it and defers its `Close()`
-  (`service-tool/daemon.md`). A CLI's `main` builds its clients itself
-  and defers their `Close()`. A one-shot function owns a local pool for
-  the length of its call.
+A type that builds a client keeps the pool, or the type wrapping it, and its
+`Close()` closes everything it built. A wrapper around a generated client
+builds its pool in `New` and passes `p.Client()` through `WithHTTPClient`. A
+function that would hand out a bare generated or SDK client takes an
+`*http.Client` from its caller instead, so the caller owns it.
 
-Closing drops idle connections only; a client closed twice, or used again
-after `Close`, simply dials again.
+A requester owns the pool `requester.New` builds, or one handed over with
+`WithPool(stall_client.New()....Build())`, and closes it in `Close`; a client
+given with `WithClient(p.Client())` is borrowed, and its pool's owner closes
+it. A pool built inline and dropped, `stall_client.New().Build().Client()`,
+can never be closed.
 
-## Enforcement
+A daemon's outermost owner is the daemon itself, which builds the clients from
+factories on the option; `Run` builds the daemon and defers its `Close()`
+(`service-tool/daemon.md`, The daemon). A command-line tool's `main` builds
+its clients and defers their `Close()`, and a one-shot function owns a local
+pool for the length of its call.
 
-goanalyze's `restricted_call` refuses `http.Get`, `Post`, `Head`,
-`PostForm`, `DefaultClient` and `DefaultTransport`; `restricted_literal`
-refuses `http.Client` and `http.Transport` literals outside `stall_client`.
-`unclosed_resource` follows ownership: an owner held in a local that is
-never closed, a holder whose `Close` never reaches a field it built, and a
-value handed to a function that only borrows it - the fixtures in
-`pkg/lint/integration/unclosed_resource/` show what it derives.
+Closing drops idle connections only, so a client closed twice, or used after
+`Close`, dials again.
 
 ## Exceptions
 
-- `generative/model_context_client` wraps the test server's transport in a
-  bearer round-tripper.
-- gokubernetesd's port-forward uses client-go's SPDY upgrade transport, and
-  client-go builds its transport from `rest.Config`, cluster TLS and auth
-  plugins included.
-- A test that needs a transport the builder cannot express - a failing
-  dialer - marks its literal `goanalyze:ignore restricted_literal`.
+- `generative/model_context_client` wraps the transport it is given in a bearer
+  round-tripper.
+- gokubernetesd's port-forward and exec use client-go's SPDY transport, built
+  from `rest.Config`.
+- A test that needs a transport the builder can't express, such as a failing
+  dialer, marks its literal `goanalyze:ignore restricted_literal`.
 
-Test servers own their client too; `testing/served.md` covers that side.
+Test servers own their clients too (`testing/served.md`).

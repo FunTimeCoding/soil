@@ -2,17 +2,12 @@ package gosqlite
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/terminal"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/face"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlite/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/generated/client"
 	"github.com/spf13/cobra"
 )
 
-func listIndexes(
-	c face.Client,
-	t *terminal.Terminal,
-	instance *string,
-) *cobra.Command {
+func listIndexes(x *command_context.Context) *cobra.Command {
 	return &cobra.Command{
 		Use:   "list-indexes [table]",
 		Short: "List indexes on a table",
@@ -21,14 +16,14 @@ func listIndexes(
 			_ *cobra.Command,
 			arguments []string,
 		) {
-			r, e := c.ListIndexes(
+			r, e := x.Client().ListIndexes(
 				context.Background(),
 				&client.ListIndexesParams{
-					Instance: instancePointer(instance),
+					Instance: x.Instance(),
 					Table:    arguments[0],
 				},
 			)
-			t.EmitValue(r, e)
+			x.Terminal().EmitValue(r, e)
 		},
 	}
 }

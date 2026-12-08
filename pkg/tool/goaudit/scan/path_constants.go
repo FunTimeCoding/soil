@@ -2,17 +2,18 @@ package scan
 
 import (
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
+	"github.com/funtimecoding/soil/pkg/vfs"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"go/ast"
 	"go/token"
+	"io/fs"
 	"path/filepath"
 	"strconv"
 )
 
 func pathConstants(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 ) map[string]string {
 	result := map[string]string{
@@ -32,11 +33,11 @@ func pathConstants(
 	}
 	directory := filepath.Join(path, constant.ConstantDirectory)
 
-	if !v.DirectoryExists(directory) {
+	if !vfs.DirectoryExists(v, directory) {
 		return result
 	}
 
-	for _, name := range v.MustReadDirectory(directory) {
+	for _, name := range vfs.MustNames(v, directory) {
 		f := parseWebFile(v, filepath.Join(directory, name))
 
 		if f == nil {

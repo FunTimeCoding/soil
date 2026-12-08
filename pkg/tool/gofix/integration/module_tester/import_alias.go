@@ -8,7 +8,7 @@ import (
 func (o *Tester) ImportAlias() string {
 	o.t.Helper()
 
-	return module.New(o.t,"testmodule").
+	return module.New(o.t, "testmodule").
 		File(
 			"pkg/helper/helper.go",
 			"package helper\n\nfunc Value() string { return \"hello\" }\n",

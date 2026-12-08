@@ -3,23 +3,15 @@ package string_constant
 import (
 	"github.com/funtimecoding/soil/pkg/lint/constant"
 	"go/ast"
-	"go/parser"
 	"go/token"
 	"strings"
 )
 
 func parseConstants(
 	result map[string][]KnownConstant,
-	path string,
+	file *ast.File,
 	p string,
 ) {
-	set := token.NewFileSet()
-	file, e := parser.ParseFile(set, path, nil, 0)
-
-	if e != nil {
-		return
-	}
-
 	if p == "" {
 		p = file.Name.Name
 	}

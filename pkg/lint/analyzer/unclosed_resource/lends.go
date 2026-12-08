@@ -15,7 +15,7 @@ func lends(
 	indices := parameterIndices(o)
 	results := o.Signature().Results()
 
-	if len(indices) == 0 || results.Len() == 0 {
+	if results.Len() == 0 {
 		return false
 	}
 
@@ -49,6 +49,12 @@ func lends(
 				}
 
 				for i, e := range v.Results {
+					if sharedValue(p, e) {
+						found = true
+
+						continue
+					}
+
 					if !mayCarry(results.At(i).Type()) ||
 						isZeroValue(p, f.Body, e) {
 						continue

@@ -1,6 +1,7 @@
 package workspace
 
 import (
+	"github.com/funtimecoding/soil/pkg/source/types/load_source"
 	"go/token"
 	"golang.org/x/tools/go/packages"
 )
@@ -8,13 +9,14 @@ import (
 func (w *Workspace) Remembered(key string) (
 	[]*packages.Package,
 	*token.FileSet,
+	*load_source.Source,
 	bool,
 ) {
 	if w.loaded == nil ||
 		w.loadedKey != key ||
 		w.loadedWrites != w.layer.Writes() {
-		return nil, nil, false
+		return nil, nil, nil, false
 	}
 
-	return w.loaded, w.loadedSet, true
+	return w.loaded, w.loadedSet, w.loadedSource, true
 }

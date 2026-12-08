@@ -17,7 +17,9 @@ func (s *Server) createClient(
 ) (*mcp.CallToolResult, error) {
 	result, e := s.service.RegisterClient(
 		register_client.NewFleetRequest(
+			a.Name,
 			strings.Fields(a.RedirectLocator),
+			strings.Fields(a.Audience),
 			strings.Fields(a.Scope),
 		),
 	)

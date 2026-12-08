@@ -8,8 +8,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/repository"
 	"github.com/funtimecoding/soil/pkg/lint/spacing"
 	"github.com/funtimecoding/soil/pkg/lint/types/checker_step"
-	"github.com/funtimecoding/soil/pkg/source/layer"
 	"github.com/funtimecoding/soil/pkg/strings/join"
+	"github.com/funtimecoding/soil/pkg/vfs/layer"
 )
 
 func Check(
@@ -20,13 +20,13 @@ func Check(
 	fixes := o.Layer
 
 	if fixes == nil {
-		fixes = layer.New(nil)
+		fixes = layer.New(o.Trees)
 	}
 
 	runCheckers(
 		repo,
 		fixes,
-		goFiles(repo.Files, o),
+		goFiles(repo.Files, repo.Paths, o),
 		[]*checker_step.Step{
 			checker_step.New(constant.StepImport, Import, true),
 			checker_step.New(constant.StepFunction, Function, true),
@@ -51,7 +51,7 @@ func Check(
 	runCheckers(
 		repo,
 		fixes,
-		markupFiles(repo.Files, o),
+		markupFiles(repo.Paths, o),
 		[]*checker_step.Step{
 			checker_step.New(constant.StepMarkup, Markup, true),
 		},
@@ -61,7 +61,7 @@ func Check(
 	runCheckers(
 		repo,
 		fixes,
-		markdownFiles(repo.Files, o),
+		markdownFiles(repo.Paths, o),
 		[]*checker_step.Step{
 			checker_step.New(
 				constant.StepPointers,

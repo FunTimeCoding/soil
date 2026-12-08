@@ -3,7 +3,7 @@ package whitelist_entry
 import "time"
 
 type Entry struct {
-	Identifier uint      `gorm:"primaryKey;column:id"`
-	Domain     string    `gorm:"not null;uniqueIndex"`
+	Identifier uint   `gorm:"primaryKey;column:id"`
+	Domain     string `gorm:"not null;uniqueIndex"`
 	CreatedAt  time.Time
 }

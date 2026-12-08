@@ -17,7 +17,7 @@ func TestChartStepPath(t *testing.T) {
 		Add(start.Add(48*time.Hour), 20)
 	markup := web_tester.New(t).Render(
 		chart.New(start, end).
-			WithNow(start.Add(72*time.Hour)).
+			WithNow(start.Add(72 * time.Hour)).
 			WithSeries(weekly).
 			WithGuide().
 			WithProjection().
@@ -40,7 +40,7 @@ func TestChartProjectionCapped(t *testing.T) {
 		Add(start.Add(24*time.Hour), 80)
 	markup := web_tester.New(t).Render(
 		chart.New(start, end).
-			WithNow(start.Add(24*time.Hour)).
+			WithNow(start.Add(24 * time.Hour)).
 			WithSeries(weekly).
 			WithProjection().
 			Render(),

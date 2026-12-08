@@ -35,6 +35,7 @@ const (
 	MediaHintPrefix      = "if a media type, write "
 
 	PluginRootPrefix = "${CLAUDE_PLUGIN_ROOT}/"
+	PluginManifest   = ".claude-plugin/plugin.json"
 
 	SchemeGo    = "go:"
 	SchemePath  = "path:"

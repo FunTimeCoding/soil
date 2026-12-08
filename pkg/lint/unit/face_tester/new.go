@@ -4,17 +4,23 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
 	"github.com/funtimecoding/soil/pkg/lint/face"
+	"github.com/funtimecoding/soil/pkg/source/build_tag"
 	"github.com/funtimecoding/soil/pkg/source/index"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
+	"github.com/funtimecoding/soil/pkg/source/resolve/option"
 	"github.com/funtimecoding/soil/pkg/source/unit/kind_tester"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 	"go/types"
+	"os"
 	"testing"
 )
 
 func New(t *testing.T) *Tester {
 	t.Helper()
 	directory := kind_tester.New(t).ImporterModule()
-	result, _, e := resolve.LoadPackages(directory, goModConstant.AllPackages)
+	o := option.New(directory, build_tag.Discover(os.DirFS(directory)))
+	o.Strict = true
+	result, _, e := resolve.Load(o, goModConstant.AllPackages)
 	errors.PanicOnError(e)
 	loaded := resolve.PreferTestVariants(result)
 	var model *types.Named
@@ -30,9 +36,14 @@ func New(t *testing.T) *Tester {
 	}
 
 	return &Tester{
-		Loaded:    loaded,
-		Workspace: index.New(t.TempDir(), directory, face.Kind()),
-		model:     model,
-		t:         t,
+		Loaded: loaded,
+		Workspace: index.New(
+			t.TempDir(),
+			warm_forest.New(),
+			directory,
+			face.Kind(),
+		),
+		model: model,
+		t:     t,
 	}
 }

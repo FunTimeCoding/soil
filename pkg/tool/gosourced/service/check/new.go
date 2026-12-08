@@ -4,7 +4,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/lint/document_cache"
 	"github.com/funtimecoding/soil/pkg/source/inventory"
-	"github.com/funtimecoding/soil/pkg/source/warm_forest"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace"
@@ -32,7 +31,6 @@ func New(
 		workspace:      w,
 		indexDirectory: indexDirectory,
 		turns:          turn.New(constant.CheckBound),
-		trees:          warm_forest.New(),
 		documents:      document_cache.New(),
 		resolved:       resolvedCache(r),
 		source:         source,

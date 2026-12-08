@@ -28,5 +28,5 @@ func (s *Service) Clear(
 	}
 
 	s.store.Clear(identifier, line, resolution)
-	s.notifier.Notify()
+	s.notifier.NotifyDebounced()
 }

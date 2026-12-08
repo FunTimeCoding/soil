@@ -10,13 +10,13 @@ import (
 func openIndex(
 	o *option.Check,
 	graph *module_graph.Graph,
-) *index.Workspace {
-	if o.Workspace != nil {
-		return o.Workspace(o.Root)
+) *index.Snapshot {
+	if o.Snapshot != nil {
+		return o.Snapshot(o.Root)
 	}
 
 	if graph == nil {
-		graph = module_graph.BuildForest(o.Trees, o.Root)
+		graph = module_graph.Build(o.Trees, o.Root)
 	}
 
 	return index.NewWithGraph(

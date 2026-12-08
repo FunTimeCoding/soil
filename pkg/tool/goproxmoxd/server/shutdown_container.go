@@ -15,7 +15,7 @@ func (s *Server) ShutdownContainer(
 	x context.Context,
 	r server.ShutdownContainerRequestObject,
 ) (server.ShutdownContainerResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.ShutdownContainer404JSONResponse(*clientError(e)), nil

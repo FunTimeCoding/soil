@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/testutil"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/source/build_tag"
 	"github.com/funtimecoding/soil/pkg/source/index"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
@@ -12,6 +13,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gofix"
 	gofixOption "github.com/funtimecoding/soil/pkg/tool/gofix/option"
 	"github.com/funtimecoding/soil/pkg/tool/gofix/workspace"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
+	"os"
 	"path/filepath"
 	"testing"
 )
@@ -27,25 +30,32 @@ func TestAnalysisOverCleanFixLoadMatchesFreshAnalysis(t *testing.T) {
 	)
 	patterns := []string{"./..."}
 	directory := t.TempDir()
-	reported, f := resolve.ListPackages(root, patterns...)
+	reported, f := resolve.ListPackages(
+		root,
+		build_tag.Discover(os.DirFS(root)),
+		patterns...)
 	assert.FatalOnError(t, f)
-	handle := index.New(directory, root, goanalyze.Kinds()...)
+	handle := index.New(
+		directory,
+		warm_forest.New(),
+		root,
+		goanalyze.Kinds()...)
 	fix := gofixOption.New()
 	fix.Root = root
 	fix.Patterns = patterns
 	fix.Diff = true
 	fix.Index = directory
 	fix.Reported = reported
-	fix.Handle = handle
+	fix.Snapshot = handle
 	w, failed := gofix.RunDefault(fix, output.NewResultsWithDirectory(root))
 	assert.FatalOnError(t, failed)
-	loaded, okay := gofix.RememberedLoad(w, root, patterns)
+	loaded, source, okay := gofix.RememberedLoad(w, root, patterns)
 	assert.True(t, okay)
 	analyze := goanalyzeOption.New()
 	analyze.Root = root
 	analyze.Patterns = patterns
 	analyze.Index = directory
-	shared := goanalyze.AnalyzeLoaded(analyze, loaded, reported, handle)
+	shared := goanalyze.AnalyzeLoaded(analyze, loaded, source, reported, handle)
 	fresh, g := goanalyze.Analyze(analyze)
 	assert.FatalOnError(t, g)
 	testutil.AssertBlockedContains(
@@ -78,6 +88,6 @@ func TestFixThatRewritesLeavesNoLoadToReuse(t *testing.T) {
 		},
 	)
 	assert.FatalOnError(t, f)
-	_, okay := gofix.RememberedLoad(w, root, fix.Patterns)
+	_, _, okay := gofix.RememberedLoad(w, root, fix.Patterns)
 	assert.False(t, okay)
 }

@@ -1,8 +1,8 @@
 package measure
 
 import (
-	"github.com/funtimecoding/soil/pkg/source/types/tree_entry"
-	"github.com/funtimecoding/soil/pkg/source/warm_tree"
+	"github.com/funtimecoding/soil/pkg/vfs/types/tree_entry"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_tree"
 )
 
 func files(

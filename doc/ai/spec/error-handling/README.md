@@ -1,206 +1,128 @@
 # Error Handling
 
+How errors are handled and answered across soil's code. Read it before writing
+any code that can fail; the leaves at the end cover each surface and boundary.
+
 ## Principle
 
-Minimize `error` returns and `if e != nil` comparisons. Prefer
-`errors.PanicOnError` and rely on recovery chains to capture unexpected
-failures. Explicit error handling is reserved for cases where it is structurally
-required.
+Errors panic by default, and a recovery layer catches them:
+`errors.PanicOnError(s.store.Save(record))`. Code that a recovery layer covers -
+web handlers, workers, route handlers - writes no `if e != nil` and doesn't
+return the error up. This departs from idiomatic Go, where nearly everything
+returns `(T, error)`, and from the habit of threading errors up the stack; when
+in doubt, `PanicOnError`. Variable names for errors are in `../naming.md`,
+Local variables.
 
-The same posture for closing: prefer `errors.PanicClose` over checking
-close errors; use `LogClose` only in loops or uncertain contexts (e.g.
-validation), and `LogReclose` for a value handed to something that may
-already have closed it - a file or pipe given to an HTTP request, a
-listener a server shuts down. Eliminate error variables entirely when possible:
-`errors.PanicOnError(someCall())`. Error variable naming (`e`/`f`/`g`
-escalation) lives in `../naming.md`.
+Closing follows the same posture. Use `errors.PanicClose`; `LogClose` in a loop
+or where a failure is uncertain; and `LogReclose` for a value handed to
+something that may already have closed it, such as a body given to a request or
+a listener a server shuts down.
 
-## Recovery Chain
+## Recovery layers
 
-Three recovery layers wrap all program execution:
+Four layers catch what panics. `main`'s deferred flush catches the whole
+program (`entrypoint.md`, The instrument). The server's recovery middleware
+turns a handler panic into a reported 500 (`infrastructure.md`). The MCP server
+builder recovers every tool and answers with an error the model can read
+(`mcp.md`, Panics). A worker runs each iteration through `recovery.Recovery`,
+which reports the panic and keeps the loop going.
 
-**Entrypoint** (`main()`): `defer func() { r.RecoverFlush(recover()) }()`
-captures panics from the entire program. See `entrypoint.md`.
+The reporter is always there - a daemon's is required at startup, and the
+optional one does nothing without a locator - so code never checks it for nil.
 
-**HTTP middleware** (`web.RecoveryMiddleware`): wraps the HTTP mux. Panics from
-web handlers are caught, reported via `r.Recover(v)`, and converted to 500
-responses.
+## Returning an error
 
-**Worker goroutines**: per-iteration work runs through the shared
-`recovery.Recovery` component (`pkg/errors/sentry/recovery`). Panics are
-reported via the reporter and the worker continues running (the loop is
-not killed).
-
-```go
-w.recovery.Run(w.poll)
-```
-
-The reporter is never nil - `main()` always creates one. Empty locator
-produces noop behavior. No nil-guards needed.
-
-## When to Use Each Strategy
-
-### Default: panic on error
-
-Use everywhere covered by a recovery layer - web handlers, workers, REST route
-handlers. Do not return the error to the caller. Do not write `if e != nil`.
-
-```go
-errors.PanicOnError(s.store.Save(record))
-```
-
-### Flow control exception: return the error
-
-Use when the error outcome changes what happens next - not just "something went
-wrong" but "this specific failure path has distinct handling." The canonical
-example is a job worker marking status transitions: a failed status update means
-the job must be skipped, which requires the caller to act differently.
-
-```go
-if e := w.store.UpdateStatus(job.ID, "processing"); e != nil {
-    w.logger.Plain("failed to mark job %d processing: %v", job.ID, e)
-
-    return
-}
-```
-
-### Multi-context exception: return error for caller to decide
-
-When a function is called from both HTTP handlers (which PanicOnError) and MCP
-handlers (which translate to tool results), it returns `error`. Each caller
-handles it according to its context.
-
-```go
-// Shared domain function - returns error
-func ProcessRecord(path string) (*Result, error) {
-    // ... filesystem or network operations that can fail
-}
-
-// HTTP caller - panics, caught by recovery middleware
-result, e := store.ProcessRecord(path)
-errors.PanicOnError(e)
-
-// MCP caller - answers by the error's class
-result, e := store.ProcessRecord(path)
-
-if e != nil {
-    return s.answer(e)
-}
-```
-
-This is distinct from the flow control exception - the error doesn't change
-what happens next (both callers abort on error). The difference is how the
-error is surfaced.
+Return the error instead of panicking in two cases. The first is when the
+failure changes what happens next: a job worker whose status update fails
+skips that job, so the caller needs the error to act on. The second is when
+callers in different contexts answer it differently: a function used by a web
+handler, which panics, and by an MCP tool, which answers by class, returns
+`error` and lets each caller decide. Both callers abort; only the surfacing
+differs.
 
 ## Answering an error
 
-A surface that answers a caller - a REST route, an MCP tool - asks three
-questions of every error, and they are independent:
+A surface answering a caller - a REST route, an MCP tool - asks three separate
+questions of an error. Whose move is it: fix the request, accept that nothing
+is there, see what already is, retry later, or wait while we look? Do we need
+to look: a caller's mistake is not ours, nor a failure something else already
+reported, and everything else is reported to Sentry, the anomaly channel. What
+can we honestly say: the error's own text, after the failing step when the
+caller can't infer it, and no guessed cause.
 
-- **Whose move is it?** The status says what the caller does next: fix the
-  request, accept that nothing is there, see what already is, try again
-  later, or wait while we look.
-- **Do we need to look?** Sentry is the anomaly channel. A caller's mistake
-  is not ours to look at, and neither is a failure something else has
-  already reported; everything else is captured, and nothing captured is
-  also logged.
-- **What can we honestly say?** The error's own text, after the step that
-  failed when the caller cannot infer it - never a guessed cause.
+The error's class answers the first two:
 
-The error's class answers whose move it is and whether we look; the
-message does not depend on it:
+| Class | REST | Sentry |
+|-------|------|--------|
+| `remediable` | 409 `Error` with `remedy` | no - the remedy says who acts |
+| `validation`, `ambiguous`, `not_selected` | 400 `Error` | no |
+| `not_found` | 404 `Error` | no |
+| `conflict` | 409 `Error` | no |
+| `forbidden` | 403 `Error` | no |
+| `unavailable` | 503 `Error` | no - the guard reported it |
+| `reported` | 502 `Error` | no - the peer reported it |
+| `unreachable`, `timeout`, `dropped` | 503 `ErrorResponse` | yes |
+| `not_configured` | 500 `ErrorResponse` | yes |
+| anything else | 500 `ErrorResponse` | yes |
 
-| Class | REST | MCP | Sentry |
-|-------|------|-----|--------|
-| `remediable` | 409 `Error` with `remedy` | tool failure | no - the remedy says who acts |
-| `validation`, `ambiguous`, `not_selected` | 400 `Error` | tool failure | no |
-| `not_found` | 404 `Error` | tool failure | no |
-| `conflict` | 409 `Error` | tool failure | no |
-| `forbidden` | 403 `Error` | tool failure | no |
-| `unavailable` | 503 `Error` | tool failure | no - the guard reports the outage |
-| `reported` | 502 `Error` | tool failure | no - the peer captured it |
-| `unreachable`, `timeout`, `dropped` | 503 `ErrorResponse` | captured | yes |
-| `not_configured` | 500 `ErrorResponse` | captured | yes |
-| anything else | 500 `ErrorResponse` | captured | yes |
+MCP answers every class as a tool failure, reported where the Sentry column
+says yes. A reported answer carries `ErrorResponse` with its event identifier,
+an unreported one `Error`, and nothing reported is also logged. The table is
+code - `Answers` in `go:pkg/errors/constant`, read through
+`go:pkg/errors/classify` (`Class`, `Answer`, `Reportable`, `Message`,
+`Capture`) - and both surfaces (`mcp.md`, `rest.md`) and the `error_answer`
+analyzer read it.
 
-The message is `context: error`, or the error alone without context. A
-context names a step the caller cannot infer - which of several writes in
-one tool failed - and restating the tool's own name is not one.
+The message is `context: error`, or the error alone. The context names a step
+the caller can't infer, such as which of several writes failed; the tool's own
+name is not one.
 
-The schema follows the Sentry column: a captured answer carries
-`ErrorResponse` with its event identifier, an uncaptured one `Error`. On
-REST, reaching the 500 is always a fault: a quiet class arriving there is
-an operation missing its branch, captured under the title
-`missing <class> branch: <error>`, never logged instead.
+On REST, a quiet class reaching the 500 is an operation missing its branch. It
+is reported as `missing <class> branch: <error>` rather than logged.
 
-The table is code: `Answers` in `go:pkg/errors/constant`, read through
-`go:pkg/errors/classify` - `Class` names an error's class, `Answer` its
-row, `Reportable` its Sentry column, `Message` the text and `Capture` the
-REST answer. The `error_answer` analyzer and both surfaces' answers
-(`mcp.md`, `rest.md`) read the same table.
+A caller with no guard in front reports an `unavailable` or a transport
+failure, since nobody else will. One that keeps arriving names a call path that
+wants a guard (`infrastructure.md`, Peers).
 
-`unavailable` is the error a guard returns while its peer is down, and the guard
-reports a lasting outage once (`infrastructure.md`, Peer Outages and Refusals).
-An upstream client maps its peer's 503 to `unavailable`, which the guard returns
-as its own once it reaches the guard; a caller without a guard in front
-receiving one captures it. A transport failure that reaches a surface without a
-guard in front has nobody else to report it, so the surface captures it - and
-one that keeps arriving names a call path that wants a guard.
+Who wrote the request decides whose move a refusal is. A refusal of what the
+daemon composed - its own SQL, a protocol message it built - is ours and
+reported, whatever status the peer chose. A refusal of what the caller wrote is
+theirs and answers quietly. A client whose calls only sometimes carry the
+caller's input classifies per request (`external-api.md`, Translate at the
+boundary).
 
-Who wrote the request decides whose move a refusal is. A refusal of a
-request the daemon composed - its own catalogue SQL, a protocol message it
-built - is ours and captured, whatever status the peer chose for it. A
-refusal of what the caller wrote - their query, the configuration they sent
-on a create - is theirs and answers quietly. A client that knows which calls
-carry the caller's input classifies the refusal on those requests only
-(`external-api.md`, Translate at the boundary).
+## Classifying
 
-The last row is where every error starts. Classifying one moves it into a
-row above it - by a shared class from `pkg/errors` (`external-api.md`,
-Shared error classes), or for a one-off type by answering
+Every error starts in the last row and moves up only once it has been seen
+enough to know what it means: by a shared class from `pkg/errors`
+(`external-api.md`, Shared error classes), or for a one-off type by answering
 `Expected() true` (`classify/face.Expected`), which `classify.Reportable`
-honours - and only once it has been seen enough to know what it means.
+honours.
 
-The first row is for a failure that names its fix while the peer behind it is
-healthy - a tab asleep until brought forward, an authorization expired until
-renewed. The lowest layer that can name the fix wraps the cause,
-`remediable.Wrap(e, remedy, sentence)`, and nothing above re-wraps or
-converts it: the cause stays reachable, and `classify.Class` tries
-`remediable` first, so the meaning wins over it. A remedy is a stable name a
-program acts on - `remediable.Remedy(e)` - beside the sentence a person reads.
-REST answers it as `Error` with `remedy`, `refusal.New` rebuilds it from that
-field, so it survives every hop, and a guard never counts it as an outage. A
-layer wraps only what it can name: a timeout it cannot explain stays a
-timeout. `Expected() true` remains for what is expected and has no remedy - a
-caller that left.
+`remediable` is for a failure that names its fix while the peer is healthy - a
+tab asleep until brought forward, an authorization expired until renewed. The
+lowest layer that can name the fix wraps the cause, and the layers above pass
+it on unchanged; `classify.Class` tries `remediable` first, and a guard doesn't
+count it as an outage. A layer wraps only what it can name: a timeout it can't
+explain stays a timeout. `Expected() true` remains for what is expected and has
+no remedy, such as a caller that left.
 
 ## An answer it cannot give
 
-A lookup that cannot read what came back returns the failure, not the value
-that means "nothing there" - absent and broken must not share a value. A
-check that cannot see a class says so, and where it cannot answer, its answer
-refuses rather than returning the value that means success: a warning in one
-field does not neutralise a success-shaped value in the next, because the
-reader is reading for the answer.
+A lookup that can't read what came back returns the failure, not the value
+that means "nothing there", because absent and broken must not look alike.
+
+A check that can't see a class says so, and where it can't answer, it refuses
+rather than return the value meaning success. A warning in one field doesn't
+cancel a success-shaped value in the next, because the reader reads for the
+answer.
 
 ## Leaves
 
-- [mcp.md](mcp.md) - answer and answerMessage on MCP, response.Fail for
-  request parsing, detail_error
-- [rest.md](rest.md) - strict server schemas, the 4xx body, answer and
-  answerMessage on REST
-- [external-api.md](external-api.md) - default posture, sentinel
-  classification, translating at the client boundary, message format
-- [infrastructure.md](infrastructure.md) - store methods, web handler
-  panics, worker and HTTP recovery, peers (required, probe route, outages,
-  guard, held connections), Sentry enrichment, external process,
-  self-healing
-
-## Deviations
-
-**vs idiomatic Go**: idiomatic Go returns `(T, error)` from nearly everything.
-Here, error returns are the exception, not the rule.
-
-**vs Claude defaults**: Claude will tend to add `if e != nil` handling
-everywhere and thread errors up the call stack. Resist this. When in doubt,
-`PanicOnError`.
+- `mcp.md` - answering on MCP, `response.Fail` for request parsing,
+  `detail_error`
+- `rest.md` - strict server schemas, the 4xx body, answering on REST
+- `external-api.md` - the default posture, the shared classes, translating at
+  the client boundary, message format
+- `infrastructure.md` - stores, workers and web handlers, peers, held
+  connections, Sentry context, external processes

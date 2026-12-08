@@ -5,18 +5,20 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/face"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/relocation"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"go/types"
 	"golang.org/x/tools/go/packages"
 	"slices"
 )
 
 func (s *Service) checkMovedInterfaces(
+	v *view.View,
 	directory string,
 	all []*packages.Package,
 	entries []*relocation.Entry,
 	typeName string,
 ) string {
-	faces := face.FromWorkspace(s.workspace.Workspace(directory), all)
+	faces := face.FromSnapshot(v.Snapshot(directory), all)
 
 	for _, entry := range entries {
 		f := entry.Object.(*types.Func)

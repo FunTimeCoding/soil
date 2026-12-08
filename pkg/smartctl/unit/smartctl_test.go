@@ -5,11 +5,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert/fixture"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	"github.com/funtimecoding/soil/pkg/smartctl"
+	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"testing"
 )
 
 func TestReportReadsHealthyDrive(t *testing.T) {
-	r, e := smartctl.Report(fixture.Read("disk", "smartctl_nvme_healthy.json"))
+	r, e := smartctl.Report(
+		fixture.Read(systemConstant.DiskPath, "smartctl_nvme_healthy.json"),
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "/dev/nvme1", r.Device.Name)
 	assert.String(t, "Example NVMe 2TB", r.ModelName)
@@ -23,7 +26,10 @@ func TestReportReadsHealthyDrive(t *testing.T) {
 
 func TestReportKeepsFailingDriveDespiteExitStatus(t *testing.T) {
 	r, e := smartctl.Report(
-		fixture.Read("disk", "smartctl_nvme_failing_derived.json"),
+		fixture.Read(
+			systemConstant.DiskPath,
+			"smartctl_nvme_failing_derived.json",
+		),
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 8, r.Run.ExitStatus)

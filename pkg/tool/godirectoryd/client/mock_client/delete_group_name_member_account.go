@@ -2,8 +2,8 @@ package mock_client
 
 import (
 	"context"
+	directoryConstant "github.com/funtimecoding/soil/pkg/directory/constant"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
-	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/generated/client"
 	"slices"
 )
@@ -33,7 +33,7 @@ func (c *Client) DeleteGroupNameMemberAccount(
 	g := c.GroupList[i]
 
 	if !slices.Contains(g.Member, account) {
-		return nil, not_found.New(constant.MemberAttribute, account)
+		return nil, not_found.New(directoryConstant.MemberAttribute, account)
 	}
 
 	g.Member = slices.DeleteFunc(

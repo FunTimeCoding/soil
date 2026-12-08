@@ -33,7 +33,7 @@ const FixtureTimeoutStream = `{"Time":"2026-12-04T10:39:39.443000+01:00","Action
 {"Time":"2026-12-04T10:39:40.756798+01:00","Action":"fail","Package":"probe/slow","Elapsed":1.312}
 `
 
-const FixtureNoTestsStream =`{"Time":"2026-11-13T17:06:34.505209+01:00","Action":"start","Package":"probe/good"}
+const FixtureNoTestsStream = `{"Time":"2026-11-13T17:06:34.505209+01:00","Action":"start","Package":"probe/good"}
 {"Time":"2026-11-13T17:06:34.570947+01:00","Action":"output","Package":"probe/good","Output":"testing: warning: no tests to run\n"}
 {"Time":"2026-11-13T17:06:34.571034+01:00","Action":"output","Package":"probe/good","Output":"PASS\n","OutputType":"frame"}
 {"Time":"2026-11-13T17:06:34.571272+01:00","Action":"output","Package":"probe/good","Output":"ok  \tprobe/good\t0.066s [no tests to run]\n"}

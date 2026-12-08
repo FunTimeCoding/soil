@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/suppress"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/source/types/load_source"
 	"go/ast"
 	"golang.org/x/tools/go/packages"
 )
@@ -14,6 +15,7 @@ func checkUnary(
 	results *output.Results,
 	expr *ast.UnaryExpr,
 	module string,
+	s *load_source.Source,
 ) {
 	lit, okay := expr.X.(*ast.CompositeLit)
 
@@ -27,7 +29,7 @@ func checkUnary(
 		return
 	}
 
-	t := ownedType(p, sel, module)
+	t := ownedType(p, sel, module, s)
 
 	if t == nil {
 		return

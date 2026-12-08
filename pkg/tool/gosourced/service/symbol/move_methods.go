@@ -3,6 +3,7 @@ package symbol
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 )
 
@@ -23,14 +24,16 @@ func (s *Service) MoveMethods(
 		[]string{packagePath},
 		dryRun,
 		func(
+			v *view.View,
 			d string,
 			out *sink.Sink,
 		) (*output.Results, error) {
 			if d != directory {
-				return s.moveMethodsFollow(d, packagePath, typeName, methods)
+				return s.moveMethodsFollow(v, d, packagePath, typeName, methods)
 			}
 
 			return s.moveMethodsThrough(
+				v,
 				d,
 				packagePath,
 				typeName,

@@ -3,7 +3,7 @@ package option
 import (
 	"github.com/funtimecoding/soil/pkg/lint/document_cache"
 	"github.com/funtimecoding/soil/pkg/source/inventory"
-	"github.com/funtimecoding/soil/pkg/source/warm_forest"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 	"sync"
 )
 

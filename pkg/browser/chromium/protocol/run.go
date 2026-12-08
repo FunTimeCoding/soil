@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"github.com/chromedp/chromedp"
 	"github.com/funtimecoding/soil/pkg/browser/constant"
+	"github.com/funtimecoding/soil/pkg/errors/remediable"
 	"github.com/funtimecoding/soil/pkg/errors/timeout"
 	"time"
 )
@@ -38,10 +39,14 @@ func run[T any](
 	case <-time.After(p.timeout):
 		var zero T
 
-		return zero, timeout.Format(
-			"%s: %s",
-			constant.ChromiumBrowserTab,
-			fmt.Sprintf(constant.ChromiumAsleep, p.timeout),
+		return zero, remediable.Wrap(
+			timeout.Format(
+				"%s: %s",
+				constant.ChromiumBrowserTab,
+				fmt.Sprintf(constant.ChromiumTimedOut, p.timeout),
+			),
+			constant.ChromiumWakeRemedy,
+			constant.ChromiumAsleep,
 		)
 	}
 }

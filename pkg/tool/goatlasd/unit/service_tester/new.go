@@ -50,7 +50,7 @@ func New(t *testing.T) *Tester {
 	migrate.AutoMigrate(m)
 	t.Cleanup(func() { relational.CloseMapper(m) })
 	ng := guard(t, gonetboxdConstant.Identity.Name(), n.Address(), n, l, r)
-	kg := guard(t, constant.SourceKubernetes, k.Configuration().Host, k, l, r)
+	kg := guard(t, constant.SourceKubernetes, k.Address(), k, l, r)
 	pg := guard(t, goprocessdConstant.Identity.Name(), p.Address(), p, l, r)
 	dg := guard(t, gopnsensedConstant.Identity.Name(), d.Address(), d, l, r)
 

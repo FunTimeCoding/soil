@@ -15,7 +15,7 @@ func (s *Server) ListMachines(
 	x context.Context,
 	r server.ListMachinesRequestObject,
 ) (server.ListMachinesResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.ListMachines404JSONResponse(*clientError(e)), nil

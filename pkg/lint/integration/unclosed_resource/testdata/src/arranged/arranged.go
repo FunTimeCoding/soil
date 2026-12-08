@@ -43,3 +43,7 @@ func UseWrapped(t *testing.T) {
 	s := wrapServer(t)
 	s.Ping()
 }
+
+func UseRejectingView(t *testing.T) {
+	newServer(t).Rejecting().Ping()
+}

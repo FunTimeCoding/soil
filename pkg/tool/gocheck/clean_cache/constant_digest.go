@@ -10,7 +10,7 @@ func (c *Cache) constantDigest(path string) (string, bool) {
 		return cached, true
 	}
 
-	content, e := c.layer.Read(path)
+	content, e := c.source.Read(path)
 
 	if e != nil {
 		return "", false

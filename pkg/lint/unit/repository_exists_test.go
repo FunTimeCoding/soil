@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/unit/repository_tester"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
+	"github.com/funtimecoding/soil/pkg/vfs"
 	"os"
 	"path/filepath"
 	"testing"
@@ -116,7 +117,11 @@ func TestRepositoryExistsIntoNestedModule(t *testing.T) {
 	system_tester.New(t).Write(root, "graft/charlie.txt", "charlie\n")
 	repo, _ := lint.Walk(root, option.New("", false))
 	assert.Strings(t, []string{"graft/bravo"}, repo.NestedModules)
-	assert.Boolean(t, false, repo.Files.Has("graft/bravo/taskfile.yaml"))
+	assert.Boolean(
+		t,
+		false,
+		vfs.Exists(repo.Files, "graft/bravo/taskfile.yaml"),
+	)
 	assert.True(t, repo.Exists("graft/bravo"))
 	assert.True(t, repo.Exists("graft/bravo/go.mod"))
 	assert.True(t, repo.Exists("graft/bravo/taskfile.yaml"))

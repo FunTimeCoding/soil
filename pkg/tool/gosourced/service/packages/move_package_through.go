@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 	"os"
 	"path"
@@ -17,6 +18,7 @@ import (
 )
 
 func (s *Service) movePackageThrough(
+	v *view.View,
 	directory string,
 	packagePath string,
 	targetPackagePath string,
@@ -51,7 +53,7 @@ func (s *Service) movePackageThrough(
 		)
 	}
 
-	all, set, e := s.workspace.SubtreeLoad(directory, packagePath)
+	all, set, e := v.SubtreeLoad(directory, packagePath)
 
 	if e != nil {
 		return nil, e
@@ -113,7 +115,6 @@ func (s *Service) movePackageThrough(
 		return nil, e
 	}
 
-	out.MakeDirectory(filepath.Dir(moveDirectory))
 	out.Rename(sourceDirectory, moveDirectory)
 	r.AddConcern(
 		concern.NewFile(

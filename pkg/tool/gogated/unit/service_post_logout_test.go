@@ -12,7 +12,9 @@ func TestPostLogoutLocatorOnlyAtRegisteredOrigin(t *testing.T) {
 	b := base.New(t)
 	r, e := b.Service().RegisterClient(
 		register_client.NewFleetRequest(
+			"",
 			[]string{"https://alfa.example/callback"},
+			nil,
 			nil,
 		),
 	)

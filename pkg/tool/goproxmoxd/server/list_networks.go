@@ -15,7 +15,7 @@ func (s *Server) ListNetworks(
 	x context.Context,
 	r server.ListNetworksRequestObject,
 ) (server.ListNetworksResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.ListNetworks404JSONResponse(*clientError(e)), nil

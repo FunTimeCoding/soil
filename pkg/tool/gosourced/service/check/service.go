@@ -4,7 +4,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/document_cache"
 	"github.com/funtimecoding/soil/pkg/lint/pointer_cache"
 	"github.com/funtimecoding/soil/pkg/source/inventory"
-	"github.com/funtimecoding/soil/pkg/source/warm_forest"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/turn"
@@ -17,7 +16,7 @@ type Service struct {
 	workspace      *workspace.Service
 	indexDirectory string
 	turns          *turn.Scheduler
-	trees          *warm_forest.Forest
+	seen           uint64
 	documents      *document_cache.Cache
 	resolved       *pointer_cache.Cache
 	source         string

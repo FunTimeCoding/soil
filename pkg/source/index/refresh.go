@@ -2,14 +2,15 @@ package index
 
 import "github.com/funtimecoding/soil/pkg/source/constant"
 
-func (w *Workspace) refresh() {
-	g := w.graph
-	w.fingerprints = make(map[string]string, len(g.Nodes))
-	w.facts = make(map[string]map[string]any, len(w.kinds))
-	w.digests = make(map[string]map[string][]byte, len(w.kinds))
+func (s *Snapshot) refresh() {
+	g := s.graph
+	s.fingerprints = make(map[string]string, len(g.Nodes))
+	s.basis = make(map[string]string, len(g.Nodes))
+	s.facts = make(map[string]map[string]any, len(s.kinds))
+	s.digests = make(map[string]map[string][]byte, len(s.kinds))
 
-	for _, k := range w.kinds {
-		w.facts[k.Name] = make(map[string]any, len(g.Nodes))
+	for _, k := range s.kinds {
+		s.facts[k.Name] = make(map[string]any, len(g.Nodes))
 	}
 
 	done := make(map[string]bool, len(g.Nodes))
@@ -17,21 +18,22 @@ func (w *Workspace) refresh() {
 	files := make(map[string]string, len(g.Nodes))
 
 	for path, n := range g.Nodes {
-		files[path] = w.fileHash(n.Files)
+		files[path] = s.fileHash(n.Files)
 	}
 
 	for {
 		var misses []string
 
 		for _, path := range g.Order {
-			if done[path] || failed[path] || !ready(g, path, w.fingerprints) {
+			if done[path] || failed[path] || !ready(g, path, s.fingerprints) {
 				continue
 			}
 
-			if w.read(
+			if s.read(
 				path,
-				key(g, g.Nodes[path], files[path], w.fingerprints),
+				key(g, g.Nodes[path], files[path], s.fingerprints),
 			) {
+				s.basis[path] = files[path]
 				done[path] = true
 
 				continue
@@ -48,6 +50,6 @@ func (w *Workspace) refresh() {
 			misses = remaining(g, done, failed)
 		}
 
-		w.compute(misses, files, done, failed)
+		s.compute(misses, done, failed)
 	}
 }

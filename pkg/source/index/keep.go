@@ -5,12 +5,12 @@ import (
 	"path"
 )
 
-func (w *Workspace) keep(
+func (s *Snapshot) keep(
 	kind string,
 	slot string,
 	key string,
 	v any,
 ) {
-	w.store.Write(kind, key, v)
-	w.memo[path.Join(kind, slot)] = memo_entry.New(key, v)
+	s.store.Write(kind, key, v)
+	s.memo[path.Join(kind, slot)] = memo_entry.New(key, v)
 }

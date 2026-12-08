@@ -8,7 +8,6 @@ import (
 const (
 	GeneratedMarker = "// Code generated "
 	GeneratedSuffix = " DO NOT EDIT."
-	GeneratedBytes  = 512
 )
 
 const (

@@ -9,7 +9,6 @@ import (
 )
 
 func redirection(x *Context) *cobra.Command {
-	var instance string
 	var confirmed bool
 	result := &cobra.Command{
 		Use:   "redirection",
@@ -19,7 +18,7 @@ func redirection(x *Context) *cobra.Command {
 			_ *cobra.Command,
 			_ []string,
 		) {
-			v := readStatus(x, instance)
+			v := readStatus(x)
 			pending := pendingRedirection(v)
 
 			if len(pending) == 0 || !confirmed {
@@ -40,12 +39,6 @@ func redirection(x *Context) *cobra.Command {
 		},
 	}
 	f := result.Flags()
-	f.StringVar(
-		&instance,
-		constant.InstanceArgument,
-		"",
-		constant.InstanceUsage,
-	)
 	f.BoolVar(
 		&confirmed,
 		constant.YesArgument,

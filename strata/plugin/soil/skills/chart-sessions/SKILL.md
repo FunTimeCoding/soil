@@ -8,8 +8,8 @@ description: Name and describe unnamed Claude Code sessions, one at a time with 
 Name and describe unnamed sessions so the session list
 reads like a log of what happened and when.
 
-Read `${CLAUDE_PLUGIN_ROOT}/doc/ai/runbook/chart-sessions.md` for naming
-and description conventions.
+Read `${CLAUDE_PLUGIN_ROOT}/../../../doc/ai/runbook/chart-sessions.md` for
+naming and description conventions.
 
 ## Posture
 

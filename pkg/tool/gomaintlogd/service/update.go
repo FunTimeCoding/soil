@@ -29,7 +29,7 @@ func (s *Service) Update(
 		return nil, f
 	}
 
-	s.notifier.Notify()
+	s.notifier.NotifyDebounced()
 
 	return result, nil
 }

@@ -6,19 +6,19 @@ import (
 	"strings"
 )
 
-func (w *Workspace) Reaches(pattern string) bool {
+func (s *Snapshot) Reaches(pattern string) bool {
 	prefix, subtree := strings.CutSuffix(
 		pattern,
 		goModConstant.RecursivePattern,
 	)
 
 	if !subtree {
-		_, okay := w.graph.Nodes[pattern]
+		_, okay := s.graph.Nodes[pattern]
 
 		return okay
 	}
 
-	for path := range w.graph.Nodes {
+	for path := range s.graph.Nodes {
 		if path == prefix || strings.HasPrefix(path, join.Empty(prefix, "/")) {
 			return true
 		}

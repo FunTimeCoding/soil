@@ -3,23 +3,24 @@ package scan
 import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/parse"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
+	"github.com/funtimecoding/soil/pkg/vfs"
 	"go/ast"
+	"io/fs"
 	"path/filepath"
 )
 
 func (s *Service) checkWebArgument(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 ) {
 	file := filepath.Join(path, soil.MainFile)
 
-	if !v.Has(file) {
+	if !vfs.Exists(v, file) {
 		return
 	}
 
-	f, _, e := parse.Source(soil.MainFile, v.ReadString(file))
+	f, _, e := parse.Source(soil.MainFile, vfs.ReadString(v, file))
 
 	if e != nil {
 		return

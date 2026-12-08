@@ -33,7 +33,7 @@ func (s *Service) Watch(context.Context) []error {
 		return nil
 	}
 	s.seen = domains
-	s.notifier.Notify()
+	s.notifier.NotifyDebounced()
 
 	return nil
 }

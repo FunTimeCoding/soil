@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/pointer"
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
+	"github.com/funtimecoding/soil/pkg/vfs"
 	"strings"
 )
 
@@ -20,13 +21,13 @@ func (r *Repository) Literal(
 		} else {
 			prefix := join.Empty(directory, stringsConstant.Slash)
 
-			for _, p := range r.Files.Files() {
+			for _, p := range r.Scope {
 				if strings.HasSuffix(p, soil.MarkdownExtension) {
 					continue
 				}
 
 				if directory == "" || strings.HasPrefix(p, prefix) {
-					contents = append(contents, r.Files.ReadString(p))
+					contents = append(contents, vfs.ReadString(r.Files, p))
 				}
 			}
 		}

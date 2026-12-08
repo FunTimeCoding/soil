@@ -1,8 +1,8 @@
 package directory_tester
 
 import (
-	"fmt"
 	"github.com/funtimecoding/soil/pkg/directory"
+	"github.com/funtimecoding/soil/pkg/directory/constant"
 )
 
 func Populate(c *directory.Client) {
@@ -11,12 +11,12 @@ func Populate(c *directory.Client) {
 	addPerson(c, "outsider", "Outsider Person")
 	add(
 		c,
-		fmt.Sprintf("cn=gate,ou=groups,%s", c.Base()),
+		directory.GroupName(c.Base(), "gate"),
 		map[string][]string{
-			"objectClass": {"posixGroup"},
-			"cn":          {"gate"},
-			"gidNumber":   {"5000"},
-			"memberUid":   {"member"},
+			constant.ClassAttribute:       {constant.GroupClass},
+			constant.NameAttribute:        {"gate"},
+			constant.GroupNumberAttribute: {"5000"},
+			constant.MemberAttribute:      {"member"},
 		},
 	)
 }

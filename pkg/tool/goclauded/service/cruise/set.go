@@ -14,7 +14,7 @@ func (s *Service) Set(
 		return f
 	}
 
-	s.notifier.Notify()
+	s.notifier.NotifyDebounced()
 
 	return nil
 }

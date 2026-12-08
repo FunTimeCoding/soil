@@ -15,7 +15,7 @@ func (s *Server) RequestPower(
 	x context.Context,
 	r server.RequestPowerRequestObject,
 ) (server.RequestPowerResponseObject, error) {
-	instance, e := s.resolveInstance(r.Body.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Body.Instance)
 
 	if not_found.Is(e) {
 		return server.RequestPower404JSONResponse(*clientError(e)), nil

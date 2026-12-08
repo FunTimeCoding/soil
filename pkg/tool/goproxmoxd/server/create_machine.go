@@ -14,7 +14,7 @@ func (s *Server) CreateMachine(
 	x context.Context,
 	r server.CreateMachineRequestObject,
 ) (server.CreateMachineResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.CreateMachine404JSONResponse(*clientError(e)), nil

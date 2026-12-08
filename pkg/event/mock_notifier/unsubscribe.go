@@ -1,6 +1,8 @@
 package mock_notifier
 
-func (n *Notifier) Unsubscribe(c chan struct{}) {
+import "github.com/funtimecoding/soil/pkg/event/stream_event"
+
+func (n *Notifier) Unsubscribe(c chan *stream_event.Event) {
 	n.mutex.Lock()
 	defer n.mutex.Unlock()
 	delete(n.subscribers, c)

@@ -1,12 +1,15 @@
 package unit
 
 import (
+	"errors"
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/source/warm_tree"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/unit/scan_tester"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_tree"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"testing"
@@ -18,7 +21,7 @@ func TestTreeSkipsUnderscoreDirectories(t *testing.T) {
 	scan_tester.WriteSource(base, "scratch/_bravo/bravo/bravo_test.go")
 	scan_tester.WriteSource(base, "pkg/charlie/_probe/charlie_test.go")
 	v := scan.Tree(warm_tree.New(base))
-	assert.Integer(t, 1, len(v.Files()))
+	assert.Integer(t, 1, len(vfs.Files(v)))
 	result := scan.MisplacedTests(v)
 	assert.Integer(t, 1, len(result))
 	assert.String(t, "pkg/alfa/alfa_test.go", result[0].Path)
@@ -32,7 +35,7 @@ func TestTreeSkipsTemporaryDirectories(t *testing.T) {
 	assert.Strings(
 		t,
 		[]string{"pkg/alfa/alfa_test.go"},
-		scan.Tree(warm_tree.New(base)).Files(),
+		vfs.Files(scan.Tree(warm_tree.New(base))),
 	)
 }
 
@@ -44,7 +47,7 @@ func TestTreeStopsAtNestedModule(t *testing.T) {
 	assert.Strings(
 		t,
 		[]string{"pkg/alfa/alfa_test.go"},
-		scan.Tree(warm_tree.New(base)).Files(),
+		vfs.Files(scan.Tree(warm_tree.New(base))),
 	)
 }
 
@@ -61,11 +64,11 @@ func TestTreeSkipsLinkedDirectories(t *testing.T) {
 	assert.Strings(
 		t,
 		[]string{"pkg/alfa/alfa_test.go"},
-		scan.Tree(warm_tree.New(base)).Files(),
+		vfs.Files(scan.Tree(warm_tree.New(base))),
 	)
 }
 
-func TestTreeVanishedFileAbsent(t *testing.T) {
+func TestTreeVanishedFileListedUntilRead(t *testing.T) {
 	base := t.TempDir()
 	scan_tester.WriteSource(base, "pkg/alfa/alfa_test.go")
 	scan_tester.WriteSource(base, "pkg/bravo/bravo_test.go")
@@ -76,11 +79,15 @@ func TestTreeVanishedFileAbsent(t *testing.T) {
 			filepath.Join(base, filepath.FromSlash("pkg/bravo/bravo_test.go")),
 		),
 	)
+	v := scan.Tree(tree)
 	assert.Strings(
 		t,
-		[]string{"pkg/alfa/alfa_test.go"},
-		scan.Tree(tree).Files(),
+		[]string{"pkg/alfa/alfa_test.go", "pkg/bravo/bravo_test.go"},
+		vfs.Files(v),
 	)
+	_, e := fs.ReadFile(v, "pkg/bravo/bravo_test.go")
+	assert.True(t, errors.Is(e, fs.ErrNotExist))
+	assert.Strings(t, []string{"pkg/alfa/alfa_test.go"}, vfs.Files(v))
 }
 
 func TestTreeSkipsGoExcludedDirectories(t *testing.T) {
@@ -92,6 +99,6 @@ func TestTreeSkipsGoExcludedDirectories(t *testing.T) {
 	assert.Strings(
 		t,
 		[]string{"pkg/alfa/alfa_test.go"},
-		scan.Tree(warm_tree.New(base)).Files(),
+		vfs.Files(scan.Tree(warm_tree.New(base))),
 	)
 }

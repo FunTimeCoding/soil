@@ -8,11 +8,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/addition"
 )
 
 func (s *Service) addParametersThrough(
+	v *view.View,
 	directory string,
 	additions []*addition.Parameter,
 	imports []string,
@@ -25,7 +27,7 @@ func (s *Service) addParametersThrough(
 		paths = append(paths, a.PackagePath)
 	}
 
-	all, set, e := s.workspace.DependentPackages(directory, paths...)
+	all, set, e := v.DependentPackages(directory, paths...)
 
 	if e != nil {
 		return nil, e
@@ -37,7 +39,7 @@ func (s *Service) addParametersThrough(
 		sources = append(sources, a.Type, a.Argument)
 	}
 
-	typing := extendGraph(directory, all, sources, imports)
+	typing := extendGraph(v, directory, all, sources, imports)
 	index := packageIndex(typing)
 	explicit, f := importQualifiers(imports, index)
 

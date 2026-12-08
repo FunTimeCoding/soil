@@ -10,12 +10,12 @@ import (
 	"testing"
 )
 
-func TestWorkspaceHandleCarriesSummaryKind(t *testing.T) {
+func TestWorkspaceSnapshotCarriesSummaryKind(t *testing.T) {
 	directory := kind_tester.New(t).Module()
-	w := workspace.New(t.TempDir()).Workspace(directory)
+	snapshot := workspace.New(t.TempDir()).Refresh().Snapshot(directory)
 	assert.Integer(
 		t,
 		2,
-		len(index.Facts[*fact.Summary](w, unclosed_resource.Kind())),
+		len(index.Facts[*fact.Summary](snapshot, unclosed_resource.Kind())),
 	)
 }

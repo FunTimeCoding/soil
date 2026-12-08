@@ -4,83 +4,45 @@ hosts: taskfile.dev
 
 # Taskfile Spec
 
-Standard project automation using [Task](https://taskfile.dev). The taskfile
-defines the local development pipeline; `gohook` wires it into git hooks.
+How a repository's `taskfile.yaml` is laid out for [Task](https://taskfile.dev),
+and how gohook and CI run it. Read it before adding a task, a hook job or a
+workflow; soil's own `taskfile.yaml` is the one to copy.
 
-## Standard Tasks
+## Tasks
 
-```yaml
-version: '3'
-tasks:
-  default: {cmds: [{task: lint}, {task: test}, {task: build}], silent: true}
-  pre-push: {cmds: [{task: lint}, {task: test}], silent: true}
-  lint: ...
-  test: ...
-  build: ...
-  check: ...
-  generate: ...
-  update: ...
-```
+`task` alone runs `default`, which is lint, test and build; `pre-push` is lint
+and test.
 
-### Pipeline Tasks
+| Task | Runs |
+|------|------|
+| `lint` | golangci-lint, then `gocheck --fix` |
+| `lint-check` | the same without writing (`doc/ai/runbook/lint.md`) |
+| `test` | `gotestsum` over `./...` with the `local` tag |
+| `build` | gobuild (`build.md`) rather than `go build` |
+| `check` | gosec |
+| `generate` | two `oapi-codegen` lines per daemon (`generated-api.md`) |
+| `update` | `gomodule update` |
 
-| Task       | Steps                 | Purpose                                   |
-|------------|-----------------------|-------------------------------------------|
-| `default`  | lint -> test -> build | Full local pipeline (`task` with no args) |
-| `pre-push` | lint -> test          | Git pre-push hook via gohook              |
+Every task is `silent: true`, and a command longer than one line is a `|`
+block scalar. A `tool` task, installing what a CI job needs, exists only where
+a CI job runs it.
 
-### Individual Tasks
+## Git hooks
 
-| Task | Command | Purpose |
-|------|---------|---------|
-| `lint` | `golangci-lint run --fix --build-tags "$(goreach --tags)"` + `gocheck --fix` | golangci-lint, then gocheck's golint, goaudit, gofix and goanalyze stages in one run, applying what they fix |
-| `test` | `gotestsum --format dots -- --tags local ./...` | Run tests (including local-tagged) with minimal output |
-| `build` | `go run cmd/gobuild/main.go build` | Cross-compile all binaries via gobuild |
-| `check` | `gosec -fmt=json ...` | Security scan |
-| `generate` | `oapi-codegen --config config.yaml ...` per service | Regenerate OpenAPI clients and servers (see `generated-api.md`) |
-| `update` | `gomodule update` with pinned downgrades | Dependency update with known-bad version pins |
-| `tool` | installs the tools the pipeline runs | CI tooling bootstrap, only where a pipeline calls it |
-
-## Git Hook Integration
+gohook runs the hooks in `strata/tool/gohook.yaml`, or `.gohook.yaml` at the
+root, once `gohook install` has wired them. Each hook is a list of jobs: a
+`run` command and an optional `paths` list. A job with paths runs only when a
+matching file changed since the upstream ref, which is how a repository with
+several toolchains keeps each hook to the work that changed. Soil's whole file:
 
 ```yaml
-pre-push:
-  - run: task pre-push
+pre-push: [{run: 'task pre-push'}]
 ```
 
-The `pre-push` hook runs lint + test before every push. Configured in
-`strata/tool/gohook.yaml` (or `.gohook.yaml` at the root), installed
-with `gohook install`. Each hook is a list of jobs; a job is a `run`
-command and an optional `paths` list, and a job with paths only runs
-when a matching file changed since the upstream ref. That is how a
-repository with several toolchains keeps each hook to the work that
-changed.
+## CI
 
-## GitHub Actions
-
-Minimal CI pipeline in `.github/workflows/build.yml`:
-
-```yaml
-name: Build
-on: {push: {branches: [main]}, pull_request: {branches: [main]}}
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - {name: Repository, uses: actions/checkout@v4}
-      - {name: Go, uses: actions/setup-go@v5, with: {go-version-file: go.mod}}
-      - {name: Dependency, run: 'go mod tidy'}
-      - {name: Build, run: 'go build -json ./...'}
-      - {name: Test, run: 'go test -json ./...'}
-```
-
-Go version is pinned via `go.mod`, not hardcoded in the workflow.
-
-## Conventions
-
-- All tasks use `silent: true`
-- Multi-line commands use `|` block scalar
-- `build` task delegates to `gobuild` (see `build.md`), not raw `go build`
-- `tool` task exists only where a CI job runs it, and installs what that job
-  needs; a repository whose pipeline needs no prebuilt tools has none
-- `update` task pins known-incompatible dependency versions with `--downgrade`
+`.github/workflows/build.yml` tidies modules, builds and tests on every push
+and pull request to main. The Go version comes from `go.mod` through
+`go-version-file`, not from the workflow. A daemon that ships a container has
+its own workflow, named after the service, which builds with gobuild and pushes
+the image on a `v*` tag.

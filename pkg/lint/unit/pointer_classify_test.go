@@ -3,6 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	soil "github.com/funtimecoding/soil/pkg/constant"
+	"github.com/funtimecoding/soil/pkg/lint/constant"
 	"github.com/funtimecoding/soil/pkg/lint/unit/lint_tester"
 	"testing"
 )
@@ -21,12 +22,12 @@ func TestClassifyRepository(t *testing.T) {
 	assert.String(
 		t,
 		"repository",
-		lint_tester.Classify(".claude-plugin/plugin.json"),
+		lint_tester.Classify(constant.PluginManifest),
 	)
 	assert.String(t, "repository", lint_tester.Classify("./doc/ai/spec"))
 	assert.String(
 		t,
-		"repository",
+		"plugin",
 		lint_tester.Classify("${CLAUDE_PLUGIN_ROOT}/doc/ai/runbook/constant.md"),
 	)
 	assert.String(

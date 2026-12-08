@@ -17,5 +17,5 @@ func (s *Sink) Relocate(
 
 	o := sink_operation.New(constant.OperationRename, path)
 	o.Target = target
-	s.relocations = append(s.relocations, o)
+	s.renames = append(s.renames, o)
 }

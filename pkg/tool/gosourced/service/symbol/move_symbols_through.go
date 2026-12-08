@@ -10,6 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/identifier"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/move_engine"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/relocation"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 	"go/token"
 	"go/types"
@@ -18,6 +19,7 @@ import (
 )
 
 func (s *Service) moveSymbolsThrough(
+	v *view.View,
 	directory string,
 	packagePath string,
 	symbols []string,
@@ -44,7 +46,7 @@ func (s *Service) moveSymbolsThrough(
 		return commit.FailValidation(r, "pass symbols or file")
 	}
 
-	all, set, e := s.workspace.ReferenceLoad(
+	all, set, e := v.ReferenceLoad(
 		directory,
 		packagePath,
 		targetPackagePath,

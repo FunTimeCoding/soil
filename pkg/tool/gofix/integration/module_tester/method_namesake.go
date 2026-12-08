@@ -5,7 +5,7 @@ import "github.com/funtimecoding/soil/pkg/tool/gofix/integration/module_tester/m
 func (o *Tester) MethodNamesake() string {
 	o.t.Helper()
 
-	return module.New(o.t,"testmodule").
+	return module.New(o.t, "testmodule").
 		File(
 			"pkg/helper/helper.go",
 			"package helper\n\nfunc Value() string { return \"hello\" }\n",

@@ -8,10 +8,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/load"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 )
 
 func renameModuleThrough(
+	v *view.View,
 	directory string,
 	modulePath string,
 	newModulePath string,
@@ -37,7 +39,11 @@ func renameModuleThrough(
 		)
 	}
 
-	all, set, e := load.Packages(directory, goModConstant.AllPackages)
+	all, set, e := load.Packages(
+		directory,
+		v.Tags(directory),
+		goModConstant.AllPackages,
+	)
 
 	if e != nil {
 		return nil, e
@@ -53,6 +59,7 @@ func renameModuleThrough(
 	}
 
 	targets := moduleTargetPackages(
+		v,
 		directory,
 		symbols,
 		modulePath,

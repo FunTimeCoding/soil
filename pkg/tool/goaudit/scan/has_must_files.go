@@ -1,15 +1,16 @@
 package scan
 
 import (
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"strings"
 )
 
 func hasMustFiles(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 ) bool {
-	for _, name := range v.MustReadDirectory(path) {
+	for _, name := range vfs.MustNames(v, path) {
 		if strings.HasPrefix(name, "must_") {
 			return true
 		}

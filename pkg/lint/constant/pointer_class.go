@@ -14,6 +14,7 @@ const (
 	PointerClassSystem      PointerClass = "system"
 	PointerClassSibling     PointerClass = "sibling"
 	PointerClassRepository  PointerClass = "repository"
+	PointerClassPlugin      PointerClass = "plugin"
 	PointerClassShort       PointerClass = "short"
 	PointerClassTest        PointerClass = "test_name"
 	PointerClassBareSymbol  PointerClass = "bare_symbol"

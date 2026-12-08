@@ -44,6 +44,19 @@ func TestInventoryResolveInstanceRefusesUnknownName(t *testing.T) {
 	assert.True(t, not_found.Is(e))
 }
 
+func TestInventoryResolveParameterAbsentDefaultsToOnlyOne(t *testing.T) {
+	name, e := instance_tester.Inventory("alfa").ResolveParameter(nil)
+	assert.FatalOnError(t, e)
+	assert.String(t, "alfa", name)
+}
+
+func TestInventoryResolveParameterNamesInstance(t *testing.T) {
+	name, e := instance_tester.Inventory("alfa", "bravo").
+		ResolveParameter(new("bravo"))
+	assert.FatalOnError(t, e)
+	assert.String(t, "bravo", name)
+}
+
 func TestInventoryValidateRefusesBrokenInstance(t *testing.T) {
 	broken := instance_tester.New("bravo", "bravo.example")
 	broken.Broken = true

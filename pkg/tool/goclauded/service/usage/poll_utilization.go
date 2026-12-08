@@ -60,7 +60,7 @@ func (s *Service) PollUtilization(x context.Context) []error {
 		}
 	}
 
-	s.notifier.Notify()
+	s.notifier.NotifyDebounced()
 
 	return failures
 }

@@ -3,14 +3,17 @@ package module_graph
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 	"golang.org/x/mod/modfile"
-	"os"
 	"path/filepath"
 )
 
-func readModule(root string) (string, map[string]string, map[string]string) {
+func readModule(
+	trees *warm_forest.Forest,
+	root string,
+) (string, map[string]string, map[string]string) {
 	p := filepath.Join(root, goModConstant.ModFile)
-	b, e := os.ReadFile(p)
+	b, e := trees.Tree(root).ReadFile(goModConstant.ModFile)
 	errors.PanicOnError(e)
 	f, e := modfile.Parse(p, b, nil)
 	errors.PanicOnError(e)

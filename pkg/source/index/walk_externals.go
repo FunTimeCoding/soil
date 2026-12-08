@@ -6,10 +6,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/index/record"
 )
 
-func (w *Workspace) walkExternals(k *kind.Kind) ([]any, []string) {
+func (s *Snapshot) walkExternals(k *kind.Kind) ([]any, []string) {
 	var queue []string
 
-	for _, n := range w.graph.Nodes {
+	for _, n := range s.graph.Nodes {
 		queue = append(queue, n.Imports...)
 	}
 
@@ -27,21 +27,21 @@ func (w *Workspace) walkExternals(k *kind.Kind) ([]any, []string) {
 
 		seen[path] = true
 
-		if _, workspace := w.graph.Nodes[path]; workspace {
+		if _, workspace := s.graph.Nodes[path]; workspace {
 			continue
 		}
 
-		key := externalKey(path, externalVersion(path, w.graph.Requirements))
-		r, found := w.fetch(
+		key := externalKey(path, externalVersion(path, s.graph.Requirements))
+		r, found := s.fetch(
 			constant.IndexImportsKind,
 			path,
 			key,
 			record.NewExternal(nil),
 		)
-		v, held := w.fetch(
-			w.kindStore(constant.IndexExternalKind, k),
+		v, held := s.fetch(
+			s.kindStore(constant.IndexExternalKind, k),
 			path,
-			w.kindKey(key, k),
+			s.kindKey(key, k),
 			k.Value(),
 		)
 

@@ -17,7 +17,7 @@ func NewWithGraph(
 	root string,
 	graph *module_graph.Graph,
 	kinds ...*kind.Kind,
-) *Workspace {
+) *Snapshot {
 	now := time.Now()
 	current := generation.Open(directory, generationName(), now, ownedEntry)
 	build := extractorFingerprint()
@@ -28,7 +28,7 @@ func NewWithGraph(
 		ownedEntry,
 	)
 
-	return &Workspace{
+	return &Snapshot{
 		root:  root,
 		graph: graph,
 		store: store.New(current),

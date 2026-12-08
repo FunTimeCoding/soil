@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/face"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/source/index"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/rename_plan"
@@ -15,8 +16,8 @@ import (
 	"slices"
 )
 
-func (s *Service) planFamily(
-	directory string,
+func planFamily(
+	snapshot *index.Snapshot,
 	all []*packages.Package,
 	set *token.FileSet,
 	m *types.Func,
@@ -54,10 +55,9 @@ func (s *Service) planFamily(
 		)
 	}
 
-	w := s.workspace.Workspace(directory)
 	outside, dropped := familyOutside(
-		face.FromWorkspace(w, all),
-		w,
+		face.FromSnapshot(snapshot, all),
+		snapshot,
 		all,
 		members,
 	)

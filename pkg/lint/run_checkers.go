@@ -6,8 +6,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/lint/repository"
 	"github.com/funtimecoding/soil/pkg/lint/types/checker_step"
-	"github.com/funtimecoding/soil/pkg/source/layer"
 	"github.com/funtimecoding/soil/pkg/system/writer"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"github.com/funtimecoding/soil/pkg/vfs/layer"
 	"strings"
 )
 
@@ -24,7 +25,7 @@ func runCheckers(
 			writer.Print(o.Trace, "Process: %s\n", p)
 		}
 
-		original := repo.Files.ReadString(p)
+		original := vfs.ReadString(repo.Files, p)
 		content := original
 
 		for _, s := range steps {

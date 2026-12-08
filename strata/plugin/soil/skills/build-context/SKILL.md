@@ -35,15 +35,15 @@ duplicate self-documenting surfaces - point at `--help`
 or the spec for inventory and annotate only judgment,
 when to reach for what. A copied list teaches its own
 completeness, then drifts. Runbooks
-backing plugin skills live at
-`${CLAUDE_PLUGIN_ROOT}/doc/ai/runbook/`; repository
+backing plugin skills live in the plugin's repository, at
+`${CLAUDE_PLUGIN_ROOT}/../../../doc/ai/runbook/`; repository
 runbooks live in the repository itself.
 
 **`doc/ai/spec/<name>.md`** - the rules. What's correct.
 Coding conventions, naming patterns, deployment shapes,
 file structure constraints. Prescriptive - defines right
 and wrong. Doesn't change per session. Shared specs live
-at `${CLAUDE_PLUGIN_ROOT}/doc/ai/spec/` (naming, packages,
+at `${CLAUDE_PLUGIN_ROOT}/../../../doc/ai/spec/` (naming, packages,
 error handling, lifecycle, and others); repository-specific
 specs live in the repository's own `doc/ai/spec/`.
 
@@ -72,7 +72,7 @@ points at specs for rules. None duplicate each other.
 1. **Read existing files** - `ls .claude/skills/` and
    `ls ${CLAUDE_PLUGIN_ROOT}/skills/` for skills,
    `ls doc/ai/runbook/ doc/ai/spec/` in the repository
-   and under `${CLAUDE_PLUGIN_ROOT}` for documents.
+   and under `${CLAUDE_PLUGIN_ROOT}/../../..` for documents.
    Read 2-3 from each layer for their shape and density -
    what they hold and how much. Take the form from them,
    never the voice: a register that assigns authority -

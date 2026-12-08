@@ -9,5 +9,5 @@ func (s *Service) Dismiss(
 	s.mutex.Lock()
 	defer s.mutex.Unlock()
 	s.store.Dismiss(identifier, state)
-	s.notifier.Notify()
+	s.notifier.NotifyDebounced()
 }

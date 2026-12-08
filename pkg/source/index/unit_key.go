@@ -7,22 +7,22 @@ import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
 )
 
-func (w *Workspace) UnitKey(path string) (string, bool) {
-	w.lock.Lock()
-	defer w.lock.Unlock()
-	w.ensure()
-	u, found := w.graph.Units[path]
+func (s *Snapshot) UnitKey(path string) (string, bool) {
+	s.lock.Lock()
+	defer s.lock.Unlock()
+	s.ensure()
+	u, found := s.graph.Units[path]
 
 	if !found {
 		return "", false
 	}
 
 	for _, i := range u.Imports {
-		if _, workspace := w.graph.Nodes[i]; !workspace {
+		if _, workspace := s.graph.Nodes[i]; !workspace {
 			continue
 		}
 
-		if _, known := w.fingerprints[i]; !known {
+		if _, known := s.fingerprints[i]; !known {
 			return "", false
 		}
 	}
@@ -31,13 +31,13 @@ func (w *Workspace) UnitKey(path string) (string, bool) {
 		[]byte(
 			join.Space(
 				unitDigest(
-					w.graph,
+					s.graph,
 					u,
-					w.fileHash(u.Files),
-					w.fingerprints,
+					s.fileHash(u.Files),
+					s.fingerprints,
 					constant.IndexUnitKind,
 				),
-				w.build,
+				s.build,
 			),
 		),
 	)

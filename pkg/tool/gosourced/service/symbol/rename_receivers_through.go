@@ -11,18 +11,20 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/receiver_plan"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/receiver_rename"
 )
 
 func renameReceiversThrough(
+	v *view.View,
 	directory string,
 	packagePath string,
 	renames []*receiver_rename.Rename,
 	out *sink.Sink,
 ) (*output.Results, error) {
 	r := output.NewResultsWithDirectory(directory)
-	all, set, e := load.Packages(directory, packagePath)
+	all, set, e := load.Packages(directory, v.Tags(directory), packagePath)
 
 	if e != nil {
 		return nil, e

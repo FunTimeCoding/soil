@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/source/index"
 	"github.com/funtimecoding/soil/pkg/source/unit/kind_tester"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 	"maps"
 	"slices"
 	"strings"
@@ -16,7 +17,10 @@ func TestIndexComputesKindOnlyWhenRequested(t *testing.T) {
 	var alfaExtracted, alfaExternal, bravoExtracted, bravoExternal int
 	alfa := kind_tester.Counting("alfa", &alfaExtracted, &alfaExternal)
 	bravo := kind_tester.Counting("bravo", &bravoExtracted, &bravoExternal)
-	first := index.Facts[*string](index.New(store, directory, alfa), alfa)
+	first := index.Facts[*string](
+		index.New(store, warm_forest.New(), directory, alfa),
+		alfa,
+	)
 	assert.Strings(
 		t,
 		[]string{"example/one", "example/two"},
@@ -25,9 +29,12 @@ func TestIndexComputesKindOnlyWhenRequested(t *testing.T) {
 	assert.String(t, "example/one", *first["example/one"])
 	assert.Integer(t, 2, alfaExtracted)
 	assert.Integer(t, 0, bravoExtracted)
-	index.Facts[*string](index.New(store, directory, alfa), alfa)
+	index.Facts[*string](
+		index.New(store, warm_forest.New(), directory, alfa),
+		alfa,
+	)
 	assert.Integer(t, 2, alfaExtracted)
-	both := index.New(store, directory, alfa, bravo)
+	both := index.New(store, warm_forest.New(), directory, alfa, bravo)
 	assert.Integer(t, 2, len(index.Facts[*string](both, bravo)))
 	assert.Integer(t, 2, alfaExtracted)
 	assert.Integer(t, 2, bravoExtracted)
@@ -38,7 +45,7 @@ func TestIndexKeepsExternalsPerKind(t *testing.T) {
 	store := t.TempDir()
 	var extracted, external int
 	alfa := kind_tester.Counting("alfa", &extracted, &external)
-	w := index.New(store, directory, alfa)
+	w := index.New(store, warm_forest.New(), directory, alfa)
 	var paths []string
 
 	for _, p := range index.Externals[*string](w, alfa) {
@@ -47,7 +54,10 @@ func TestIndexKeepsExternalsPerKind(t *testing.T) {
 
 	assert.True(t, slices.Contains(paths, "strings"))
 	stored := external
-	index.Externals[*string](index.New(store, directory, alfa), alfa)
+	index.Externals[*string](
+		index.New(store, warm_forest.New(), directory, alfa),
+		alfa,
+	)
 	assert.Integer(t, stored, external)
 }
 
@@ -57,7 +67,7 @@ func TestIndexKeepsExternalWholeBehindItsImporter(t *testing.T) {
 	var encoding []string
 
 	for _, p := range index.Externals[*string](
-		index.New(t.TempDir(), directory, names),
+		index.New(t.TempDir(), warm_forest.New(), directory, names),
 		names,
 	) {
 		if fields := strings.Fields(*p); fields[0] == "encoding" {
@@ -70,7 +80,7 @@ func TestIndexKeepsExternalWholeBehindItsImporter(t *testing.T) {
 
 func TestIndexReferencesNeedNoKind(t *testing.T) {
 	directory := kind_tester.New(t).Module()
-	r := index.New(t.TempDir(), directory).References()
+	r := index.New(t.TempDir(), warm_forest.New(), directory).References()
 	assert.True(t, r.Has("example/two"))
 }
 
@@ -83,7 +93,7 @@ func TestIndexExtractsSyntaxExternalsTransitively(t *testing.T) {
 	var bare []string
 
 	for _, p := range index.Externals[*string](
-		index.New(store, directory, alfa),
+		index.New(store, warm_forest.New(), directory, alfa),
 		alfa,
 	) {
 		if strings.HasPrefix(*p, "!") {
@@ -97,7 +107,10 @@ func TestIndexExtractsSyntaxExternalsTransitively(t *testing.T) {
 	assert.True(t, slices.Contains(paths, "unicode/utf8"))
 	assert.Strings(t, []string{"!unsafe"}, bare)
 	stored := external
-	index.Externals[*string](index.New(store, directory, alfa), alfa)
+	index.Externals[*string](
+		index.New(store, warm_forest.New(), directory, alfa),
+		alfa,
+	)
 	assert.Integer(t, stored, external)
 }
 
@@ -107,17 +120,23 @@ func TestIndexRecomputesFactsForAnotherBuild(t *testing.T) {
 	var extracted, external int
 	alfa := kind_tester.Counting("alfa", &extracted, &external)
 	index.Facts[*string](
-		index.New(store, directory, alfa).WithFingerprint("first"),
+		index.New(store, warm_forest.New(), directory, alfa).WithFingerprint(
+			"first",
+		),
 		alfa,
 	)
 	assert.Integer(t, 2, extracted)
 	index.Facts[*string](
-		index.New(store, directory, alfa).WithFingerprint("first"),
+		index.New(store, warm_forest.New(), directory, alfa).WithFingerprint(
+			"first",
+		),
 		alfa,
 	)
 	assert.Integer(t, 2, extracted)
 	index.Facts[*string](
-		index.New(store, directory, alfa).WithFingerprint("second"),
+		index.New(store, warm_forest.New(), directory, alfa).WithFingerprint(
+			"second",
+		),
 		alfa,
 	)
 	assert.Integer(t, 4, extracted)

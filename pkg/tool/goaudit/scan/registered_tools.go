@@ -6,18 +6,19 @@ import (
 	inventoryConstant "github.com/funtimecoding/soil/pkg/inventory/constant"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/parse"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
+	"github.com/funtimecoding/soil/pkg/vfs"
 	"go/ast"
+	"io/fs"
 	"path/filepath"
 	"strings"
 )
 
 func RegisteredTools(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 ) ([]string, []*concern.Concern) {
-	if !v.DirectoryExists(constant.ModelContextDirectory) {
+	if !vfs.DirectoryExists(v, constant.ModelContextDirectory) {
 		return nil, []*concern.Concern{
 			concern.NewPackage(
 				constant.MappedServiceMissingKey,
@@ -32,13 +33,13 @@ func RegisteredTools(
 	var concerns []*concern.Concern
 	prefix := fmt.Sprintf("%s/", constant.ModelContextDirectory)
 
-	for _, file := range v.Files() {
+	for _, file := range vfs.Files(v) {
 		if !strings.HasPrefix(file, prefix) ||
 			!strings.HasSuffix(file, soil.GoExtension) {
 			continue
 		}
 
-		f, _, e := parse.Source(filepath.Base(file), v.ReadString(file))
+		f, _, e := parse.Source(filepath.Base(file), vfs.ReadString(v, file))
 
 		if e != nil {
 			concerns = append(

@@ -7,13 +7,13 @@ import (
 )
 
 func (o *Tester) Keys(
-	w *index.Workspace,
+	snapshot *index.Snapshot,
 	k *kind.Kind,
 ) (string, string) {
 	o.t.Helper()
-	unit, okay := w.UnitKey("example/alfa")
+	unit, okay := snapshot.UnitKey("example/alfa")
 	assert.True(o.t, okay)
-	closure, okay := w.ClosureKey("example/alfa", k)
+	closure, okay := snapshot.ClosureKey("example/alfa", k)
 	assert.True(o.t, okay)
 
 	return unit, closure

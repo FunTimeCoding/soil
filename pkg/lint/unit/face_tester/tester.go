@@ -9,7 +9,7 @@ import (
 
 type Tester struct {
 	Loaded    []*packages.Package
-	Workspace *index.Workspace
+	Workspace *index.Snapshot
 	model     *types.Named
 	t         *testing.T
 }

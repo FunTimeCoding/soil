@@ -9,6 +9,6 @@ type Store struct {
 	Failure     error
 	SaveFailure error
 	lock        sync.Mutex
-	token   *oauth2.Token
-	saved   []*oauth2.Token
+	token       *oauth2.Token
+	saved       []*oauth2.Token
 }

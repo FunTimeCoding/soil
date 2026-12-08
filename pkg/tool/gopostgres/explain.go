@@ -2,17 +2,12 @@ package gopostgres
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/terminal"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/face"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgres/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/generated/client"
 	"github.com/spf13/cobra"
 )
 
-func explain(
-	c face.Client,
-	t *terminal.Terminal,
-) *cobra.Command {
-	var instance string
+func explain(x *command_context.Context) *cobra.Command {
 	var analyze bool
 	result := &cobra.Command{
 		Use:   "explain [sql]",
@@ -22,23 +17,17 @@ func explain(
 			_ *cobra.Command,
 			arguments []string,
 		) {
-			r, e := c.Explain(
+			r, e := x.Client().Explain(
 				context.Background(),
 				client.ExplainJSONRequestBody{
-					Instance: instancePointer(instance),
+					Instance: x.Instance(),
 					Sql:      arguments[0],
 					Analyze:  &analyze,
 				},
 			)
-			t.EmitValue(r, e)
+			x.Terminal().EmitValue(r, e)
 		},
 	}
-	result.Flags().StringVar(
-		&instance,
-		"instance",
-		"",
-		"Instance name (optional when only one instance is configured)",
-	)
 	result.Flags().BoolVar(&analyze, "analyze", false, "Run EXPLAIN ANALYZE")
 
 	return result

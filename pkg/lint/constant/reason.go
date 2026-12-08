@@ -17,6 +17,7 @@ const (
 	ReasonTest       Reason = "test_name"
 	ReasonMember     Reason = "member"
 	ReasonBareSymbol Reason = "bare_symbol"
+	ReasonPlugin     Reason = "plugin"
 )
 
 type Reason string

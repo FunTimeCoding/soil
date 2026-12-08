@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/testutil"
 	"github.com/funtimecoding/soil/pkg/source/index"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 )
 
 func (o *Tester) ExtractionsAfterEdit(edited string) int {
@@ -23,9 +24,15 @@ func (o *Tester) ExtractionsAfterEdit(edited string) int {
 	store := o.t.TempDir()
 	var extracted, external int
 	counting := Counting("golf", &extracted, &external)
-	index.Facts[*string](index.New(store, directory, counting), counting)
+	index.Facts[*string](
+		index.New(store, warm_forest.New(), directory, counting),
+		counting,
+	)
 	system_tester.New(o.t).Write(directory, "alfa/alfa.go", edited)
-	index.Facts[*string](index.New(store, directory, counting), counting)
+	index.Facts[*string](
+		index.New(store, warm_forest.New(), directory, counting),
+		counting,
+	)
 
 	return extracted
 }

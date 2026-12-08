@@ -29,8 +29,11 @@ const (
 	PathEnvironment = "PATH"
 
 	CommandPath                 = "cmd"
+	BackrestPath                = "backrest"
 	BoardPath                   = "board"
+	ClaudePath                  = "claude"
 	ConfigurationPath           = ".config"
+	DiskPath                    = "disk"
 	DocumentPath                = "doc"
 	DownloadsPath               = "Downloads"
 	FixturePath                 = "fixture"

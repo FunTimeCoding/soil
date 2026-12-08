@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/assert/fixture"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/site/page"
+	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/service_tester"
 	"testing"
 	"time"
@@ -75,7 +76,9 @@ func TestUsagePageWeekOnlyRecordsNoFable(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		s.Usage.RecordUsagePage(
-			page.Parse(fixture.Read("claude", "usage-page-week.html")),
+			page.Parse(
+				fixture.Read(systemConstant.ClaudePath, "usage-page-week.html"),
+			),
 		),
 	)
 	fable, e := s.Store.Store.LatestFableSnapshot()
@@ -89,7 +92,9 @@ func TestUsagePageRecordsFableWhenSeen(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		s.Usage.RecordUsagePage(
-			page.Parse(fixture.Read("claude", "usage-page.html")),
+			page.Parse(
+				fixture.Read(systemConstant.ClaudePath, "usage-page.html"),
+			),
 		),
 	)
 	fable, e := s.Store.Store.LatestFableSnapshot()
@@ -104,7 +109,12 @@ func TestUsagePageRecordsFableFromOpenWeek(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		s.Usage.RecordUsagePage(
-			page.Parse(fixture.Read("claude", "usage-page-week-open.html")),
+			page.Parse(
+				fixture.Read(
+					systemConstant.ClaudePath,
+					"usage-page-week-open.html",
+				),
+			),
 		),
 	)
 	fable, e := s.Store.Store.LatestFableSnapshot()
@@ -123,7 +133,9 @@ func TestUnreadableUsagePageCapturesOncePerEpisode(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		s.Usage.RecordUsagePage(
-			page.Parse(fixture.Read("claude", "usage-page-week.html")),
+			page.Parse(
+				fixture.Read(systemConstant.ClaudePath, "usage-page-week.html"),
+			),
 		),
 	)
 	assert.FatalOnError(t, s.Usage.RecordUsagePage(nil))

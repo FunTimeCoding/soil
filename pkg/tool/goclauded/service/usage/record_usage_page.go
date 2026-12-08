@@ -28,7 +28,7 @@ func (s *Service) RecordUsagePage(result *page.Usage) error {
 	}
 
 	e := s.RecordFable(result.FablePercent, result.FableReset, nil)
-	s.notifier.Notify()
+	s.notifier.NotifyDebounced()
 
 	return e
 }

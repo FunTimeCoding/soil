@@ -5,7 +5,7 @@ import "github.com/funtimecoding/soil/pkg/tool/gofix/integration/module_tester/m
 func (o *Tester) OutsideInterface() string {
 	o.t.Helper()
 
-	return module.New(o.t,"testmodule").
+	return module.New(o.t, "testmodule").
 		File(
 			"alfa/sender.go",
 			"package alfa\n\ntype Sender struct{}\n\nfunc (Sender) SendMsg() string {\n\treturn \"x\"\n}\n",

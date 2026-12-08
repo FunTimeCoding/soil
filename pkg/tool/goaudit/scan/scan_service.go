@@ -2,43 +2,51 @@ package scan
 
 import (
 	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/audit_configuration"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"path/filepath"
 )
 
 func scanService(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 	name string,
 	repo string,
 	c *audit_configuration.Configuration,
 ) *Service {
 	s := &Service{Name: name, Repo: repo, Path: path}
-	s.ModelContext = v.DirectoryExists(
+	s.ModelContext = vfs.DirectoryExists(
+		v,
 		filepath.Join(path, constant.ModelContextDirectory),
 	)
-	s.Server = v.DirectoryExists(filepath.Join(path, "server"))
-	s.Web = v.DirectoryExists(filepath.Join(path, constant.WebDirectory))
-	s.Store = v.DirectoryExists(filepath.Join(path, "store"))
-	s.Generated = v.DirectoryExists(filepath.Join(path, "generated"))
-	s.Convert = v.DirectoryExists(filepath.Join(path, "convert"))
-	s.Client = v.DirectoryExists(filepath.Join(path, "client"))
-	s.Types = v.DirectoryExists(filepath.Join(path, "types"))
-	s.Model = v.DirectoryExists(filepath.Join(path, "model"))
-	s.ConstantDirectory = v.DirectoryExists(
+	s.Server = vfs.DirectoryExists(v, filepath.Join(path, "server"))
+	s.Web = vfs.DirectoryExists(v, filepath.Join(path, constant.WebDirectory))
+	s.Store = vfs.DirectoryExists(v, filepath.Join(path, "store"))
+	s.Generated = vfs.DirectoryExists(v, filepath.Join(path, "generated"))
+	s.Convert = vfs.DirectoryExists(v, filepath.Join(path, "convert"))
+	s.Client = vfs.DirectoryExists(v, filepath.Join(path, "client"))
+	s.Types = vfs.DirectoryExists(v, filepath.Join(path, "types"))
+	s.Model = vfs.DirectoryExists(v, filepath.Join(path, "model"))
+	s.ConstantDirectory = vfs.DirectoryExists(
+		v,
 		filepath.Join(path, constant.ConstantDirectory),
 	)
-	s.ConstantFile = !s.ConstantDirectory && v.Has(
+	s.ConstantFile = !s.ConstantDirectory && vfs.Exists(
+		v,
 		filepath.Join(path, constant.ConstantFileName),
 	)
-	s.Worker = v.DirectoryExists(filepath.Join(path, constant.WorkerDirectory))
-	s.IntegrationTests = v.DirectoryExists(
+	s.Worker = vfs.DirectoryExists(
+		v,
+		filepath.Join(path, constant.WorkerDirectory),
+	)
+	s.IntegrationTests = vfs.DirectoryExists(
+		v,
 		filepath.Join(path, systemConstant.IntegrationPath),
 	)
-	s.Option = v.DirectoryExists(filepath.Join(path, "option"))
-	s.Run = v.Has(filepath.Join(path, "run.go"))
+	s.Option = vfs.DirectoryExists(v, filepath.Join(path, "option"))
+	s.Run = vfs.Exists(v, filepath.Join(path, "run.go"))
 
 	if !s.hasCapability() {
 		return nil

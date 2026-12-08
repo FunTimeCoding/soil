@@ -1,5 +1,10 @@
 package sink
 
-func New(root string) *Sink {
-	return &Sink{root: root}
+import "github.com/funtimecoding/soil/pkg/vfs/layer"
+
+func New(
+	root string,
+	l *layer.Layer,
+) *Sink {
+	return &Sink{root: root, layer: l}
 }

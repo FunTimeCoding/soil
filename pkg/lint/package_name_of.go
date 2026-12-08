@@ -1,15 +1,16 @@
 package lint
 
 import (
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"strings"
 )
 
 func packageNameOf(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 ) string {
-	for _, line := range strings.Split(v.ReadString(path), "\n") {
+	for _, line := range strings.Split(vfs.ReadString(v, path), "\n") {
 		if strings.HasPrefix(line, "package ") {
 			return strings.TrimPrefix(line, "package ")
 		}

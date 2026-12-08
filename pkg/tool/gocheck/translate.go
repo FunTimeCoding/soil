@@ -3,10 +3,10 @@ package gocheck
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/lint/output"
-	"github.com/funtimecoding/soil/pkg/source/types/layer_change"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/text/line_diff"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/constant"
+	"github.com/funtimecoding/soil/pkg/vfs/types/layer_change"
 	"path/filepath"
 )
 

@@ -9,12 +9,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/naming"
 	"go/token"
 )
 
 func (s *Service) nameParametersThrough(
+	v *view.View,
 	directory string,
 	request *naming.Request,
 	paths []string,
@@ -37,13 +39,14 @@ func (s *Service) nameParametersThrough(
 		return refuse(fmt.Sprintf("no package matches %s", request.PackagePath))
 	}
 
-	all, set, e := s.workspace.DependentPackages(directory, paths...)
+	all, set, e := v.DependentPackages(directory, paths...)
 
 	if e != nil {
 		return nil, e
 	}
 
 	typing := extendGraph(
+		v,
 		directory,
 		all,
 		[]string{request.Type},

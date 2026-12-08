@@ -4,12 +4,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/assert/fixture"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/utilization"
+	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"testing"
 )
 
 func TestUtilizationParse(t *testing.T) {
 	result := utilization.Parse(
-		[]byte(fixture.Read("claude", "utilization.json")),
+		[]byte(fixture.Read(systemConstant.ClaudePath, "utilization.json")),
 	)
 	assert.NotNil(t, result)
 	assert.True(t, result.SessionSeen)
@@ -32,7 +33,12 @@ func TestUtilizationParse(t *testing.T) {
 
 func TestUtilizationParseUnusedFable(t *testing.T) {
 	result := utilization.Parse(
-		[]byte(fixture.Read("claude", "utilization-unused-fable.json")),
+		[]byte(
+			fixture.Read(
+				systemConstant.ClaudePath,
+				"utilization-unused-fable.json",
+			),
+		),
 	)
 	assert.NotNil(t, result)
 	assert.Integer(t, 3, result.SessionPercent)
@@ -43,7 +49,7 @@ func TestUtilizationParseUnusedFable(t *testing.T) {
 
 func TestUtilizationParseWeekWithoutSession(t *testing.T) {
 	result := utilization.Parse(
-		[]byte(fixture.Read("claude", "utilization-week.json")),
+		[]byte(fixture.Read(systemConstant.ClaudePath, "utilization-week.json")),
 	)
 	assert.FatalNotNil(t, result)
 	assert.False(t, result.SessionSeen)
@@ -66,7 +72,7 @@ func TestUtilizationParseEmpty(t *testing.T) {
 
 func TestUtilizationParseCredential(t *testing.T) {
 	result := utilization.ParseCredential(
-		fixture.Read("claude", "credentials.json"),
+		fixture.Read(systemConstant.ClaudePath, "credentials.json"),
 	)
 	assert.NotNil(t, result)
 	assert.String(t, "sk-ant-access-placeholder", result.AccessToken)

@@ -11,7 +11,7 @@ func (o *Tester) ReplacingUser(
 ) string {
 	o.t.Helper()
 
-	return module.New(o.t,"example").
+	return module.New(o.t, "example").
 		File(
 			"go.mod",
 			fmt.Sprintf(

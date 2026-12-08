@@ -18,7 +18,12 @@ func (o *Tester) relyingParty() *relying_server.Server {
 		o.server.Issuer(),
 		func(callback string) (string, string) {
 			r, e := o.server.Service().RegisterClient(
-				register_client.NewFleetRequest([]string{callback}, nil),
+				register_client.NewFleetRequest(
+					"",
+					[]string{callback},
+					nil,
+					nil,
+				),
 			)
 			assert.FatalOnError(o.t, e)
 

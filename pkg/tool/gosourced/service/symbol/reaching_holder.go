@@ -3,7 +3,7 @@ package symbol
 import "github.com/funtimecoding/soil/pkg/source/index"
 
 func reachingHolder(
-	w *index.Workspace,
+	snapshot *index.Snapshot,
 	holders []string,
 	target string,
 ) (string, bool) {
@@ -12,7 +12,7 @@ func reachingHolder(
 			return h, true
 		}
 
-		dependencies, complete := w.Dependencies(h)
+		dependencies, complete := snapshot.Dependencies(h)
 
 		if dependencies[target] || !complete {
 			return h, true

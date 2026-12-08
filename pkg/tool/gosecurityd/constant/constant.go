@@ -114,6 +114,7 @@ var (
 	SystemFloors      = []float64{0, CriticalScore}
 	RemediationFloors = []float64{CriticalScore, HighScore, 0}
 )
+
 const SystemKind = "system"
 const (
 	CoverageSupported = "supported"

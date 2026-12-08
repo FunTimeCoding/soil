@@ -2,11 +2,12 @@ package scan
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/open_api"
+	"github.com/funtimecoding/soil/pkg/vfs"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"go.yaml.in/yaml/v4"
+	"io/fs"
 	"maps"
 	"path/filepath"
 	"slices"
@@ -14,18 +15,18 @@ import (
 )
 
 func (s *Service) checkRootRoutes(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 ) {
 	file := filepath.Join(path, "generated", "server", "openapi.yaml")
 
-	if !v.Has(file) {
+	if !vfs.Exists(v, file) {
 		return
 	}
 
 	var spec open_api.Spec
 
-	if yaml.Unmarshal(v.Read(file), &spec) != nil {
+	if yaml.Unmarshal(vfs.Read(v, file), &spec) != nil {
 		return
 	}
 

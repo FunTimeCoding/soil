@@ -2,146 +2,131 @@
 base: doc/ai/spec
 ---
 
-# Multi-Instance Services
+# Multi-Instance Daemons
 
-Pattern for daemons that connect to several backends of the same type -
-several Proxmox hypervisors, Prometheus servers or PostgreSQL databases. One
-deployment serves every instance named in an inventory and routes each
-request to the right backend.
+How one daemon deployment serves several instances of one kind - several
+Proxmox hypervisors, Prometheus servers or PostgreSQL databases - and routes
+each request to the instance it names. Read it before building or extending a
+daemon that bridges an upstream with more than one deployment to reach. The
+plumbing is `pkg/inventory/`; goprometheusd is one to copy, and
+`grep -rl 'inventory.Load\[' cmd` finds the rest.
 
-The plumbing lives in `pkg/inventory/` and its subpackages; a daemon supplies
-its instance type and a function that builds a client. The daemons on it are
-the ones that call `inventory.Load`: `grep -rl 'inventory.Load\[' pkg/tool`.
+## The instance type
 
-## When to Use
+The daemon's `instance` package holds the instance struct. Credentials live in
+the instance rather than in environment variables, so each instance
+authenticates on its own. `InstanceName()` and `InstanceHost()` on the pointer
+receiver make it an inventory entry, `InstanceHost()` returning what
+`list_instances` shows. An optional `Validate() error` runs per instance at
+load. The package also declares the alias the rest of the daemon writes as
+`*instance.Inventory`:
 
-When a daemon bridges a third-party service and there may be more than one
-deployment of that service to reach.
+```go
+type Inventory = inventory.Inventory[Instance, *Instance]
+```
 
-## The Instance Type
+A rule spanning instances, such as goproxmoxd's unique index per instance, is a
+function over the inventory that `main` calls after loading it.
 
-The daemon's `instance` package holds the instance struct. Its fields vary by
-service, and credentials belong in the instance - not in environment
-variables - so each instance authenticates independently.
+## The inventory file
 
-- `InstanceName()` and `InstanceHost()` on the pointer receiver make it an
-  inventory entry. `InstanceHost()` returns what `list_instances` should show,
-  wherever the struct keeps it.
-- An optional `Validate() error` runs per instance at load.
-- `type Inventory = inventory.Inventory[Instance, *Instance]` in the same
-  package, so the rest of the daemon writes `*instance.Inventory`.
+The file is YAML with an `instances` list. `main` loads it with
+`inventory.Load` from the `--inventory` flag, which defaults to
+`INVENTORY_PATH` or the identity's `InventoryPath(home)`. A missing file,
+malformed YAML or a failed `Validate` panics at startup. A test builds an
+inventory in memory with `inventory.New`.
 
-Rules that span instances - goproxmoxd's unique `Index` per instance - are
-daemon-side functions over the inventory, called in `main` after `Load`.
-
-## The Inventory File
-
-YAML with an `instances` list, read by `inventory.Load` from the `--inventory`
-flag, which defaults to `Identity.InventoryPath()`. A missing file, malformed
-YAML or a failed `Validate` panics at startup. `inventory.New` builds one in
-memory for tests.
-
-In a deployment the file is mounted read-only, typically from a secret, and
-`--inventory` points at it. It is the single source of instance
-configuration; the environment still carries the daemon's own settings, such
-as error reporting and telemetry.
+A deployment mounts the file read-only, usually from a secret. It is the only
+source of instance configuration; the environment still carries the daemon's
+own settings, such as error reporting and telemetry.
 
 ## Resolution
 
-Every surface resolves an instance name through the same rule, in
-`inventory.Resolve`:
+Every surface resolves an instance through `inventory.Resolve`:
 
-- An explicit name that is not in the inventory is `not_found`
-- No instances configured is `not_configured`
-- Exactly one instance is the default
-- More than one with no selection is `not_selected`
+| Asked for | Answer |
+|-----------|--------|
+| a name the inventory lacks | `not_found` |
+| nothing, with no instance configured | `not_configured` |
+| nothing, with one instance | that instance |
+| nothing, with several instances | `not_selected` |
 
-When there is no ambiguity, selection is not required.
+## The daemon
 
-## The Service
+The daemon holds the inventory, a `Selection` from
+`go:pkg/generative/model_context/selection` and one `pool.Pool` per kind of
+client. Services get the pool, and surfaces get the inventory and the
+selection (`service-tool/daemon.md`).
 
-The service holds the inventory, a `go:pkg/generative/model_context/selection`
-`Selection` and one `pool.Pool` per kind of client, and exposes the inventory
-and selection as
-`Inventory()` and `Selection()`, plus an accessor for each pool something
-outside the service needs. Surfaces use those directly; the service adds no
-wrappers for listing, finding or resolving instances.
+A pool builds an instance's client on first use from the daemon's build
+function and keeps it. A failed build isn't kept, so the next call retries,
+and a name outside the inventory is `not_found`. `Forget(instance, c)` closes
+and drops that client, so the next call builds a new one. The daemon's
+`Close()` closes each pool, which closes every client it built that has a
+`Close()`. The build function comes from the option's factory, so a test hands
+one mock per instance name (`testing/double.md`).
 
-A pool builds each instance's client on first use from the daemon's build
-function and caches it. A failed build is not cached, so the next call
-retries; a name outside the inventory is `not_found`. When a pool's clients
-hold connections, `Run` defers that pool's `Close()`, which closes every
-client the pool built that has a `Close()`. `Set` puts a mock in place for
-tests; a client given that way stays its owner's to close.
+## MCP surface
 
-## MCP Surface
-
-`instance_tool.New(v.Inventory(), v.Selection(), r)` is held by the MCP server.
+The MCP server holds `instance_tool.New(inventory, selection, r)`, whose
 `Register` adds `list_instances` and `use_instance` only when two or more
-instances are configured - with one there is nothing to choose. Handlers
-resolve before touching a client and answer a resolution error by its class
-through `answer` - `not_found` and `not_selected` fail plainly,
-`not_configured` and a context without a session are captured:
+instances are configured; with one there is nothing to choose. A handler
+resolves before touching a client and answers a resolution error by its class
+(`error-handling/mcp.md`):
 
 ```go
 instance, e := s.instances.Resolve(x)
 
 if e != nil {
-    return s.answer(e)
+	return s.answer(x, e)
 }
 ```
 
-### Sessions
-
-`use_instance` stores the choice against the MCP session. The server is built
-with `WithSessionEnd(v.Selection().Clear)`, so a session's choice is
-forgotten when it ends - on DELETE, when an SSE stream closes, or when the
-idle sweeper reaps a client that left without either. A client holding its
-event stream open is never reaped; the heartbeat keeps it fresh.
-
-Selection rides on the session of the legacy protocol versions, which soil's
-MCP setup pins.
-
-### Server Instructions
+`use_instance` stores the choice against the MCP session, which exists in the
+legacy protocol versions soil's MCP setup pins. The server is built
+`WithSessionEnd(selection.Clear)`, so a session's choice is forgotten when the
+session ends.
 
 The identity carries the instance sentence as a conditional paragraph, so a
-single-instance deployment does not tell the model to call tools it does not
-have:
+single-instance deployment doesn't tell the model to call tools it lacks. From
+`pkg/tool/goprometheusd/constant/constant.go`:
 
 ```go
 WithInstructions(
-    "Prometheus query interface.",
-    paragraph.New(
-        inventoryConstant.MultiInstance,
-        inventoryConstant.MultiInstanceInstruction,
-    ),
+	"Prometheus query interface.",
+	paragraph.New(
+		inventoryConstant.MultiInstance,
+		inventoryConstant.MultiInstanceInstruction,
+	),
 )
 ```
 
-The MCP server renders it with
-`instance_tool.Instructions(constant.Identity, len(v.Inventory().Instances))`.
+The server renders it with
+`instance_tool.Instructions(constant.Identity, len(i.Instances))`.
 
-## REST Surface
+## REST surface
 
-`instance` is an optional query parameter. The handler resolves it with
-`Inventory().ResolveInstance`, so omitting it follows the same rule. A
-resolution error answers by its class, as the table in
-`error-handling/README.md` gives it: an instance that names nothing is
-`not_found` and answers 404, a missing selection is `not_selected` and
-answers 400, and a deployment with no instance at all is `not_configured`,
-a captured 500. Every resolving operation declares its 404.
+`instance` is an optional query or body parameter, which the handler resolves
+by passing the generated `*string` straight to the inventory's
+`ResolveParameter`, so leaving it out follows the same rule. A resolution error
+answers by its class (`error-handling/README.md`): `not_found` is a 404,
+`not_selected` a 400 and `not_configured` a reported 500. Every resolving
+operation declares its 404.
 
-## CLI Surface
+## Command-line surface
 
-`--instance` is an optional persistent flag. The client passes it on every
-call, and the REST server resolves it.
+The choice belongs to the invocation, so it lives on the command context every
+command receives, as `pkg/tool/goproxmox/command_context` holds it. `New`
+registers one persistent `--instance` flag from
+`go:pkg/inventory/constant.InstanceFlag` and `InstanceUsage`, bound to the
+context, and no command declares its own. Each command puts the context's
+value into its request params, and the REST server resolves it, an empty
+value the same as an absent one.
 
 ## Testing
 
-A two-instance MCP test drives the real service through `inventory.New`,
-`model_context_server` and `model_context_client`. It covers the refusal
-before `use_instance`, `list_instances` decoded into
-`instance_response.Response` with the active flag on the chosen one, and -
-where the daemon has a mock client - a tool following the selected instance's
-client, with a mock per instance set into the pool. Probe it by dropping
-`Register`: the test must fail.
+A two-instance MCP test drives the daemon through its test base with two
+instance names, as `pkg/tool/goprometheusd/unit/model_context_instance_test.go`
+does: a tool refuses before `use_instance`, and `list_instances` decodes into
+`instance_response.Response` with the chosen instance active. Where the daemon
+has mock clients, a tool also follows the selected instance's mock.

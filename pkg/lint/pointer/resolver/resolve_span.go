@@ -45,6 +45,8 @@ func (r *Resolver) resolveSpan(
 		return r.resolveSymbol(c.Span)
 	case constant.PointerClassRepository:
 		return r.resolveRepository(c.Span)
+	case constant.PointerClassPlugin:
+		return r.resolvePlugin(path, c.Span)
 	}
 
 	return pointer.NewLive("")

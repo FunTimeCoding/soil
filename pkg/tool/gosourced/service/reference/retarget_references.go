@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 )
 
@@ -41,6 +42,7 @@ func (s *Service) RetargetReferences(
 		nil,
 		dryRun,
 		func(
+			_ *view.View,
 			d string,
 			out *sink.Sink,
 		) (*output.Results, error) {

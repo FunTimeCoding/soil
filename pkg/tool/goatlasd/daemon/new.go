@@ -30,7 +30,7 @@ func New(
 	n := o.Netbox()
 	ng := peer.New(gonetboxdConstant.Identity.Name(), n.Address(), n, l, r)
 	k := o.Kubernetes()
-	kg := peer.New(constant.SourceKubernetes, k.Configuration().Host, k, l, r)
+	kg := peer.New(constant.SourceKubernetes, k.Address(), k, l, r)
 	result := &Daemon{
 		database:    d,
 		netbox:      n,

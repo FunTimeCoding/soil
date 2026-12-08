@@ -15,7 +15,7 @@ func (s *Server) ListNodes(
 	x context.Context,
 	r server.ListNodesRequestObject,
 ) (server.ListNodesResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.ListNodes404JSONResponse(*clientError(e)), nil

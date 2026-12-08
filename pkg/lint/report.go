@@ -6,6 +6,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/installed"
 	"github.com/funtimecoding/soil/pkg/lint/option"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 )
 
 func Report(
@@ -18,7 +20,7 @@ func Report(
 	o.Registries = c.Registries
 	o.ReflowSkips = c.Reflow.Skip
 	r := output.NewResultsWithDirectory(repo.Root)
-	r.Header = HeaderLine(name, repo.Root, scopeDetail(o, repo.Files))
+	r.Header = HeaderLine(name, repo.Root, scopeDetail(o, repo.Paths))
 
 	for _, p := range empty {
 		if !InScope(o, p) {
@@ -47,12 +49,12 @@ func Report(
 
 	var removals []string
 
-	for _, p := range repo.Files.Files() {
+	for _, p := range repo.Paths {
 		if !InScope(o, p) || o.Skipped(p) {
 			continue
 		}
 
-		if repo.Files.FileAt(p).Size == 0 {
+		if stat, e := fs.Stat(repo.Files, p); e == nil && stat.Size() == 0 {
 			if o.Fix {
 				removals = append(removals, p)
 				r.AddConcern(
@@ -76,7 +78,7 @@ func Report(
 			continue
 		}
 
-		if IsExecutable(repo.Files.ReadString(p)) {
+		if IsExecutable(vfs.ReadString(repo.Files, p)) {
 			if o.Fix {
 				removals = append(removals, p)
 				r.AddConcern(
@@ -104,7 +106,7 @@ func Report(
 
 	for _, p := range removals {
 		path := repo.Absolute(p)
-		fixes.Guard(path, []byte(repo.Files.ReadString(p)))
+		fixes.GuardContent(path, []byte(vfs.ReadString(repo.Files, p)))
 		fixes.Remove(path)
 	}
 

@@ -4,12 +4,11 @@ import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/lint/option"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 )
 
 func scopeDetail(
 	o *option.Lint,
-	v *virtual_file_system.System,
+	paths []string,
 ) string {
 	if len(o.Scopes) == 0 {
 		return ""
@@ -17,7 +16,7 @@ func scopeDetail(
 
 	count := 0
 
-	for _, p := range v.Files() {
+	for _, p := range paths {
 		if InScope(o, p) && !o.Skipped(p) {
 			count++
 		}

@@ -1,7 +1,7 @@
 package index
 
-func (w *Workspace) WithFingerprint(build string) *Workspace {
-	w.build = build
+func (s *Snapshot) WithFingerprint(build string) *Snapshot {
+	s.build = build
 
-	return w
+	return s
 }

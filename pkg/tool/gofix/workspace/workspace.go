@@ -1,7 +1,8 @@
 package workspace
 
 import (
-	"github.com/funtimecoding/soil/pkg/source/layer"
+	"github.com/funtimecoding/soil/pkg/source/types/load_source"
+	"github.com/funtimecoding/soil/pkg/vfs/layer"
 	"go/token"
 	"golang.org/x/tools/go/packages"
 )
@@ -16,4 +17,6 @@ type Workspace struct {
 	loadedWrites int
 	loaded       []*packages.Package
 	loadedSet    *token.FileSet
+	loadedSource *load_source.Source
+	tags         map[string][]string
 }

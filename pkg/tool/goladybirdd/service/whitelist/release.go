@@ -11,7 +11,7 @@ func (s *Service) Release(raw string) error {
 		return f
 	}
 
-	s.notifier.Notify()
+	s.notifier.NotifyDebounced()
 
 	return nil
 }

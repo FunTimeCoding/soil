@@ -4,18 +4,20 @@ import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/lint/option"
 	"github.com/funtimecoding/soil/pkg/source"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/system/writer"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"strings"
 )
 
 func goFiles(
-	v *virtual_file_system.System,
+	v fs.FS,
+	paths []string,
 	o *option.Lint,
 ) []string {
 	var result []string
 
-	for _, p := range v.Files() {
+	for _, p := range paths {
 		if !InScope(o, p) {
 			continue
 		}
@@ -32,7 +34,7 @@ func goFiles(
 			continue
 		}
 
-		if source.IsGeneratedHeader(v.ReadString(p)) {
+		if source.IsGeneratedHeader(vfs.ReadString(v, p)) {
 			if o.Verbose {
 				writer.Print(o.Trace, "Skip generated file: %s\n", p)
 			}

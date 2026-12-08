@@ -6,7 +6,7 @@ import (
 )
 
 func OptionalEnvironment() func() *Client {
-	if !environment.Exists(constant.AuthorizationClientIdentifierEnvironment) {
+	if !environment.Exists(constant.AuthorizationEncryptionSecretEnvironment) {
 		return nil
 	}
 

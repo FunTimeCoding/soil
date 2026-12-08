@@ -1,98 +1,41 @@
 # Locator
 
-`pkg/web/locator` is a fluent URL builder used throughout the codebase. Use it
-whenever constructing a URL - never concatenate strings manually.
+`pkg/web/locator` builds every URL in the tree. Read it before building a URL
+or giving a client its address. A URL is never concatenated by hand, such as
+`"https://" + host`.
 
-## Core Behavior
+## Building one
 
-- `locator.New(host)` defaults to **HTTPS** - no need to specify the scheme for
-  normal use
-- All builder methods return `*Locator` for chaining
-- `String()` produces the final URL string
-- `Copy()` deep-copies a locator - use this when storing a base locator in a
-  client and building per-request URLs from it
+`locator.New(host)` starts from HTTPS; `Insecure()` switches to HTTP and
+`Port(p)` adds a port. The constructor depends on where the address comes from:
 
-## Common Patterns
+| Address from | Constructor |
+|--------------|-------------|
+| a host name | `locator.New(host)` |
+| host, port and insecure environment variables | `locator.Environment(...)` |
+| a configured URL with scheme and port | `locator.NewOrigin(url)` |
+| a host, a port and a secure flag | `locator.NewEndpoint(host, port, secure)` |
 
-### Base URL for a client
-
-Store the locator on the client, copy it per request:
-
-```go
-type Client struct {
-    base *locator.Locator
-}
-
-func New(host string) *Client {
-    return &Client{base: locator.New(host)}
-}
-
-func (c *Client) Get(path string, params map[string]string) {
-    l := c.base.Copy().Path(path)
-    for k, v := range params {
-        l.Set(k, v)
-    }
-    // use l.String()
-}
-```
-
-### One-line builds
+A daemon client's `NewEnvironment` passes its three environment constants,
+as `pkg/tool/gomonitord/client/new_environment.go` does:
 
 ```go
-// ad-hoc URL construction
-locator.New(host).Path("/api/alerts").Set("name", name).String()
-
-// non-standard port → https://host:8080
-locator.New(host).Port(8080).String()
-
-// HTTP, insecure → http://host
-locator.New(host).Insecure().String()
-
-// custom scheme - WebSocket and the like
-locator.New(host).Port(port).Scheme("wss").String()
-
-// path with fmt-style formatting
-locator.New(host).Path("/%s/-/merge_requests", project).String()
-
-// reusable base path → https://host:port/api/alerts
-locator.New(host).Port(port).Base("/api").Path("/alerts").String()
-
-// basic auth → https://user:password@host
-locator.New(host).UserPassword(user, password).String()
+return New(
+	locator.Environment(
+		constant.HostEnvironment,
+		constant.PortEnvironment,
+		constant.InsecureEnvironment,
+	),
+	environment.Required(constant.TokenEnvironment),
+)
 ```
 
-### Passing to oapi-codegen generated client
+`Path` and `Base` take a format and its arguments, as `fmt.Sprintf` does.
 
-Generated clients expect a full URL with scheme. Use
-`locator.New(host).String()`:
+## A stored base
 
-```go
-c, err := client.NewClient(locator.New(host).String())
-```
-
-## Method Reference
-
-| Method | Purpose |
-|--------|---------|
-| `New(host)` | Create locator defaulting to HTTPS |
-| `Copy()` | Deep copy - use when building per-request URLs from a stored base |
-| `String()` | Produce final URL string |
-| `Pointer()` | Produce `*string` of the URL |
-| `Path(f, ...a)` | Set request path (fmt.Sprintf style) |
-| `Base(f, ...a)` | Set reusable base path prefix |
-| `Port(p)` | Set port (omitted from URL when 0) |
-| `Scheme(s)` | Override scheme |
-| `Insecure()` | Switch to HTTP |
-| `Set(k, v)` | Set query parameter (replaces) |
-| `Add(k, v)` | Add query parameter (allows multiple values) |
-| `SetInteger(k, v)` | Set int query parameter |
-| `SetInteger64(k, v)` | Set int64 query parameter |
-| `UserPassword(u, p)` | Set basic auth credentials |
-| `Trail()` | Add trailing slash |
-
-## What Not To Do
-
-- Don't concatenate `"https://" + host` - use `locator.New(host).String()`
-- Don't mutate a stored base locator - always `Copy()` it first
-- Don't pass a bare hostname to a generated HTTP client - wrap with
-  `locator.New(host).String()`
+A locator a client keeps is copied before it is built on, because every builder
+method changes the locator it is called on. A client usually hands its base to
+`requester.New`, which copies it for each request (`entity-wrapper.md`, The
+basic client). A generated client takes the full URL with its scheme,
+`locator.New(host).String()`, never a bare host name.

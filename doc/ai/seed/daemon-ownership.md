@@ -2,9 +2,9 @@
 
 What is still open in bringing every daemon to the shape the specs set: one
 owner per daemon (`service-tool/daemon.md`; `lifecycle.md`), answers by class
-(`error-handling/`), guarded peers (`error-handling/infrastructure.md`, The
-guard), one daemon client with a full face and mock (`generated-api.md`, The
-Daemon Client), and the tests that hold them (`testing/`). How the work is
+(`error-handling/`), guarded peers (`error-handling/infrastructure.md`,
+Peers), one daemon client with a full face and mock (`generated-api.md`, The
+daemon client), and the tests that hold them (`testing/`). How the work is
 done is `../runbook/refactor.md`. A consuming repository keeps its own daemons'
 open work in a seed of its own. An item leaves this seed when it is done.
 
@@ -14,7 +14,7 @@ open work in a seed of its own. An item leaves this seed when it is done.
    mock cannot reach the model; a factory would let a test drive claiming
    and releasing without a daemon
 2. Request contexts into the guarded services
-   (`error-handling/infrastructure.md`, The guard): calls a caller starts
+   (`error-handling/infrastructure.md`, Peers): calls a caller starts
    still pass `context.Background()` to `go:pkg/peer.Guarded` or
    `Guard.Attempt` at each call, or inside the pooled helper, in
    goatlassiand, gobandd, gochromed, godirectoryd,
@@ -47,7 +47,7 @@ open work in a seed of its own. An item leaves this seed when it is done.
 ## Off the full shape
 
 - One-row lookups onto `go:pkg/relational.FindOne` and `FetchOne`
-  (`database.md`, Store Shape): 23 gorm `First` calls outside tests, none
+  (`database.md`, Stores): 23 gorm `First` calls outside tests, none
   `Take` - gogated 16, goclauded 3, and one each in godashboardd, goflightd,
   gomaintlogd and gosproutd; mint is at zero. A goanalyze
   restricted call on `First` and `Take` holds the rule once this repository and
@@ -96,9 +96,6 @@ open work in a seed of its own. An item leaves this seed when it is done.
   most often on clocks over a peer (goclauded's `Reconcile` against goqueryd,
   `PollMemory` and `DeliverImpressions` against gomemoryd). How many
   captures one 500 makes there is unmeasured
-- `github.com/funtimecoding/soil/pkg/ticker`'s `Close` panics before `Start`
-  and on a second call, and does not wait for a tick in flight; nothing in
-  this repository builds on it
 - `github.com/funtimecoding/soil/pkg/worker`'s `NewEvery` wraps a
   `func() []error`, so `Close` cannot cancel a tick in flight the way `New`'s
   can. `NewEvery` retires into `New` daemon by daemon, each operation taking

@@ -24,5 +24,4 @@ type Plan struct {
 	TargetPackagePath string
 	TargetPackageName string
 	MoveDirectory     string
-	CreateTarget      bool
 }

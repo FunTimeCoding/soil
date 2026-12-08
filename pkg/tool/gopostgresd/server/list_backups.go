@@ -12,7 +12,7 @@ func (s *Server) ListBackups(
 	x context.Context,
 	r server.ListBackupsRequestObject,
 ) (server.ListBackupsResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_selected.Is(e) {
 		return server.ListBackups400JSONResponse(*clientError(e)), nil

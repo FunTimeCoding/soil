@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/constant"
 	"github.com/funtimecoding/soil/pkg/lint/option"
 	"github.com/funtimecoding/soil/pkg/lint/output"
-	"github.com/funtimecoding/soil/pkg/source/layer"
+	"github.com/funtimecoding/soil/pkg/vfs/layer"
 )
 
 func commitFixes(
@@ -15,7 +15,7 @@ func commitFixes(
 	r *output.Results,
 ) {
 	fixes.BeforeCommit(o.BeforeCommit)
-	refused, e := fixes.Commit(nil)
+	refused, e := fixes.Commit()
 	errors.PanicOnError(e)
 
 	if len(refused) == 0 {

@@ -16,8 +16,8 @@ const (
 	LiteDriverName  = "sqlite"
 	LiteDialectName = "sqlite"
 
-	LiteFileParameters   = "?_txlock=immediate&_pragma=journal_mode(WAL)&_pragma=foreign_keys(1)"
-	LiteMemoryParameters = "?_pragma=foreign_keys(1)"
+	LiteFileParameters           = "?_txlock=immediate&_pragma=journal_mode(WAL)&_pragma=foreign_keys(1)"
+	LiteMemoryParameters         = "?_pragma=foreign_keys(1)"
 	LiteForeignParameters        = "mode=rw&_pragma=busy_timeout(5000)"
 	LiteForeignCheckedParameters = "mode=rw&_pragma=busy_timeout(5000)&_pragma=foreign_keys(1)"
 	LiteForeignReadingParameters = "mode=ro&_pragma=busy_timeout(5000)"

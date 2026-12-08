@@ -1,6 +1,7 @@
 package service_tester
 
 import (
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/check"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/diff"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/file"
@@ -15,6 +16,7 @@ import (
 
 type Services struct {
 	Workspace *workspace.Service
+	Check     *check.Service
 	Usage     *usage.Service
 	Commit    *commit.Service
 	Diff      *diff.Service

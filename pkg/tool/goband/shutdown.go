@@ -7,7 +7,6 @@ import (
 )
 
 func shutdown(x *Context) *cobra.Command {
-	var instance string
 	var confirmed bool
 	var forced bool
 	result := &cobra.Command{
@@ -26,7 +25,6 @@ func shutdown(x *Context) *cobra.Command {
 
 			requestPower(
 				x,
-				instance,
 				client.PowerRequestOperationShutdown,
 				forced,
 				confirmed,
@@ -35,12 +33,6 @@ func shutdown(x *Context) *cobra.Command {
 		},
 	}
 	f := result.Flags()
-	f.StringVar(
-		&instance,
-		constant.InstanceArgument,
-		"",
-		constant.InstanceUsage,
-	)
 	f.BoolVar(
 		&confirmed,
 		constant.YesArgument,

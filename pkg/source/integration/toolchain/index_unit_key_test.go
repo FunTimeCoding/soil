@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/unit/index_tester"
 	"github.com/funtimecoding/soil/pkg/source/unit/kind_tester"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 	"testing"
 )
 
@@ -14,7 +15,7 @@ func TestUnitKeysHoldWhenUnrelatedPackageChanges(t *testing.T) {
 	store := t.TempDir()
 	declared := kind_tester.Declared("golf")
 	unit, closure := index_tester.New(t).Keys(
-		index.New(store, directory, declared),
+		index.New(store, warm_forest.New(), directory, declared),
 		declared,
 	)
 	system_tester.New(t).Write(
@@ -23,7 +24,7 @@ func TestUnitKeysHoldWhenUnrelatedPackageChanges(t *testing.T) {
 		"package delta\n\nfunc Delta() int {\n\treturn 5\n}\n\nfunc Hotel() {}\n",
 	)
 	after, afterClosure := index_tester.New(t).Keys(
-		index.New(store, directory, declared),
+		index.New(store, warm_forest.New(), directory, declared),
 		declared,
 	)
 	assert.String(t, unit, after)
@@ -35,7 +36,7 @@ func TestUnitKeyMovesWithTestFile(t *testing.T) {
 	store := t.TempDir()
 	declared := kind_tester.Declared("golf")
 	unit, _ := index_tester.New(t).Keys(
-		index.New(store, directory, declared),
+		index.New(store, warm_forest.New(), directory, declared),
 		declared,
 	)
 	system_tester.New(t).Write(
@@ -44,7 +45,7 @@ func TestUnitKeyMovesWithTestFile(t *testing.T) {
 		"package alfa\n\nimport \"testing\"\n\nfunc TestAlfa(t *testing.T) {\n\tAlfa()\n}\n",
 	)
 	after, _ := index_tester.New(t).Keys(
-		index.New(store, directory, declared),
+		index.New(store, warm_forest.New(), directory, declared),
 		declared,
 	)
 	assert.True(t, unit != after)
@@ -55,7 +56,7 @@ func TestUnitKeyMovesWithImportedAPI(t *testing.T) {
 	store := t.TempDir()
 	declared := kind_tester.Declared("golf")
 	unit, _ := index_tester.New(t).Keys(
-		index.New(store, directory, declared),
+		index.New(store, warm_forest.New(), directory, declared),
 		declared,
 	)
 	system_tester.New(t).Write(
@@ -64,7 +65,7 @@ func TestUnitKeyMovesWithImportedAPI(t *testing.T) {
 		"package bravo\n\nimport \"example/charlie\"\n\nfunc Bravo() int {\n\treturn charlie.Charlie()\n}\n\nfunc Echo() {}\n",
 	)
 	after, _ := index_tester.New(t).Keys(
-		index.New(store, directory, declared),
+		index.New(store, warm_forest.New(), directory, declared),
 		declared,
 	)
 	assert.True(t, unit != after)
@@ -75,7 +76,7 @@ func TestKeysHoldWhenBodyDeepInClosureChanges(t *testing.T) {
 	store := t.TempDir()
 	declared := kind_tester.Declared("golf")
 	unit, closure := index_tester.New(t).Keys(
-		index.New(store, directory, declared),
+		index.New(store, warm_forest.New(), directory, declared),
 		declared,
 	)
 	system_tester.New(t).Write(
@@ -84,7 +85,7 @@ func TestKeysHoldWhenBodyDeepInClosureChanges(t *testing.T) {
 		"package charlie\n\nfunc Charlie() int {\n\treturn 2\n}\n",
 	)
 	after, afterClosure := index_tester.New(t).Keys(
-		index.New(store, directory, declared),
+		index.New(store, warm_forest.New(), directory, declared),
 		declared,
 	)
 	assert.String(t, unit, after)
@@ -96,7 +97,7 @@ func TestOnlyClosureKeyMovesWithFactDeepInClosure(t *testing.T) {
 	store := t.TempDir()
 	declared := kind_tester.Declared("golf")
 	unit, closure := index_tester.New(t).Keys(
-		index.New(store, directory, declared),
+		index.New(store, warm_forest.New(), directory, declared),
 		declared,
 	)
 	system_tester.New(t).Write(
@@ -105,7 +106,7 @@ func TestOnlyClosureKeyMovesWithFactDeepInClosure(t *testing.T) {
 		"package charlie\n\nfunc Charlie() int {\n\treturn 1\n}\n\nfunc Echo() {}\n",
 	)
 	after, afterClosure := index_tester.New(t).Keys(
-		index.New(store, directory, declared),
+		index.New(store, warm_forest.New(), directory, declared),
 		declared,
 	)
 	assert.String(t, unit, after)
@@ -117,11 +118,11 @@ func TestClosureKeySameWhetherFactsFreshOrStored(t *testing.T) {
 	store := t.TempDir()
 	listed := kind_tester.Listed("golf")
 	_, fresh := index_tester.New(t).Keys(
-		index.New(store, directory, listed),
+		index.New(store, warm_forest.New(), directory, listed),
 		listed,
 	)
 	_, stored := index_tester.New(t).Keys(
-		index.New(store, directory, listed),
+		index.New(store, warm_forest.New(), directory, listed),
 		listed,
 	)
 	assert.String(t, fresh, stored)
@@ -132,11 +133,15 @@ func TestUnitKeyMovesWithExtractingBuild(t *testing.T) {
 	store := t.TempDir()
 	declared := kind_tester.Declared("golf")
 	first, _ := index_tester.New(t).Keys(
-		index.New(store, directory, declared).WithFingerprint("first"),
+		index.New(store, warm_forest.New(), directory, declared).WithFingerprint(
+			"first",
+		),
 		declared,
 	)
 	second, _ := index_tester.New(t).Keys(
-		index.New(store, directory, declared).WithFingerprint("second"),
+		index.New(store, warm_forest.New(), directory, declared).WithFingerprint(
+			"second",
+		),
 		declared,
 	)
 	assert.True(t, first != second)
@@ -150,7 +155,7 @@ func TestNoUnitKeysWhenImportDoesNotLoad(t *testing.T) {
 		"package bravo\n\nimport \"example/charlie\"\n\nfunc Bravo() int {\n\treturn charlie.Charlie(\n}\n",
 	)
 	declared := kind_tester.Declared("golf")
-	w := index.New(t.TempDir(), directory, declared)
+	w := index.New(t.TempDir(), warm_forest.New(), directory, declared)
 	_, okay := w.UnitKey("example/alfa")
 	assert.False(t, okay)
 	_, okay = w.ClosureKey("example/alfa", declared)

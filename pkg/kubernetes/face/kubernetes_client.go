@@ -15,13 +15,11 @@ import (
 	"io"
 	batch "k8s.io/api/batch/v1"
 	networking "k8s.io/api/networking/v1"
-	"k8s.io/client-go/dynamic"
-	"k8s.io/client-go/kubernetes"
-	"k8s.io/client-go/rest"
 	"time"
 )
 
 type KubernetesClient interface {
+	Address() string
 	AutoCleanup() bool
 	CertificateRequests() (
 		[]certificate_request.CertificateRequest,
@@ -29,7 +27,6 @@ type KubernetesClient interface {
 	)
 	Certificates() ([]certificate.Certificate, error)
 	Cluster() string
-	Configuration() *rest.Config
 	CreateJobFromCron(
 		namespace string,
 		cron string,
@@ -54,7 +51,6 @@ type KubernetesClient interface {
 		namespace string,
 		name string,
 	) error
-	Dynamic() dynamic.Interface
 	Events(
 		f *filter.Filter,
 		limit int,
@@ -134,7 +130,6 @@ type KubernetesClient interface {
 	MustNodes() []*node.Node
 	MustPods(f *filter.Filter) []*pod.Pod
 	Namespaces(f *filter.Filter) ([]*namespace.Namespace, error)
-	Nested() kubernetes.Interface
 	NetworkPolicy(
 		namespace string,
 		name string,

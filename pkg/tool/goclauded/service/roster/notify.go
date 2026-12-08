@@ -1,5 +1,5 @@
 package roster
 
 func (s *Service) notify() {
-	s.notifier.Notify()
+	s.notifier.NotifyDebounced()
 }

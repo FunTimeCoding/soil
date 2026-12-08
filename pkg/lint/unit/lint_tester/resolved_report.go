@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/option"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/lint/pointer_cache"
-	"github.com/funtimecoding/soil/pkg/source/warm_forest"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 )
 
 func (o *Tester) ResolvedReport(

@@ -7,13 +7,12 @@ import (
 
 func requestPower(
 	x *Context,
-	instance string,
 	operation client.PowerRequestOperation,
 	force bool,
 	confirmed bool,
 	description string,
 ) {
-	v := readStatus(x, instance)
+	v := readStatus(x)
 
 	if !confirmed {
 		x.Terminal.EmitValue(

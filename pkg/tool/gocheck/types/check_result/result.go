@@ -2,7 +2,7 @@ package check_result
 
 import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
-	"github.com/funtimecoding/soil/pkg/source/types/layer_change"
+	"github.com/funtimecoding/soil/pkg/vfs/types/layer_change"
 )
 
 type Result struct {

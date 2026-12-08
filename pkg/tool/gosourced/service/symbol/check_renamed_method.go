@@ -3,6 +3,7 @@ package symbol
 import (
 	"github.com/funtimecoding/soil/pkg/lint/face"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/source/index"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/concern_line"
 	"go/token"
@@ -10,8 +11,8 @@ import (
 	"golang.org/x/tools/go/packages"
 )
 
-func (s *Service) checkRenamedMethod(
-	directory string,
+func checkRenamedMethod(
+	snapshot *index.Snapshot,
 	all []*packages.Package,
 	set *token.FileSet,
 	declaration types.Object,
@@ -29,10 +30,9 @@ func (s *Service) checkRenamedMethod(
 		return
 	}
 
-	w := s.workspace.Workspace(directory)
 	modules := workspaceModules(all)
 
-	for _, i := range face.FromWorkspace(w, all).Satisfied(f) {
+	for _, i := range face.FromSnapshot(snapshot, all).Satisfied(f) {
 		if _, declares := i.Methods[f.Name()]; declares &&
 			inWorkspace(modules, i.Package) {
 			concern_line.Add(

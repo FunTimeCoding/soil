@@ -8,17 +8,17 @@ import (
 	"slices"
 )
 
-func (w *Workspace) storeImports(p *packages.Package) {
+func (s *Snapshot) storeImports(p *packages.Package) {
 	k := externalKey(
 		p.PkgPath,
-		externalVersion(p.PkgPath, w.graph.Requirements),
+		externalVersion(p.PkgPath, s.graph.Requirements),
 	)
 
-	if w.holds(constant.IndexImportsKind, p.PkgPath, k) {
+	if s.holds(constant.IndexImportsKind, p.PkgPath, k) {
 		return
 	}
 
-	w.keep(
+	s.keep(
 		constant.IndexImportsKind,
 		p.PkgPath,
 		k,

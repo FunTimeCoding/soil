@@ -9,6 +9,6 @@ func (r *Tester) Label(repository string) {
 	r.t.Helper()
 	assert.FatalOnError(
 		r.t,
-		r.Mock.AddLabel(r.Session,constant.GitWriteLabel, repository, ""),
+		r.Mock.AddLabel(r.Session, constant.GitWriteLabel, repository, ""),
 	)
 }

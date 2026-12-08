@@ -16,8 +16,9 @@ func (s *Service) ListCalls(
 	region string,
 	limit int,
 ) (*output.Results, *result.Inventory, error) {
+	v := s.workspace.Refresh()
 	r := output.NewResultsWithDirectory(directory)
-	all, e := s.workspace.RegionPackages(directory, region)
+	all, e := v.RegionPackages(directory, region)
 
 	if e != nil {
 		return nil, nil, e

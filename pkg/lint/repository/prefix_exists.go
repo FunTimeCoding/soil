@@ -12,7 +12,7 @@ func (r *Repository) PrefixExists(
 ) bool {
 	full := join.Empty(directory, stringsConstant.Slash, prefix)
 
-	for _, p := range r.Files.Files() {
+	for _, p := range r.Paths {
 		if strings.HasPrefix(p, full) {
 			return true
 		}

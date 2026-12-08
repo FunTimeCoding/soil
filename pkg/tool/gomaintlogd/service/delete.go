@@ -5,7 +5,7 @@ func (s *Service) Delete(identifier uint) error {
 		return e
 	}
 
-	s.notifier.Notify()
+	s.notifier.NotifyDebounced()
 
 	return nil
 }

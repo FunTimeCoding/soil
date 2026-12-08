@@ -5,9 +5,9 @@ description: Run the lint pipeline and fix issues with judgment. Don't sweep err
 
 # Lint
 
-Read `${CLAUDE_PLUGIN_ROOT}/doc/ai/runbook/lint.md` for invocation, the tool
-pipeline, spec pointers, and architecture docs. What
-follows here is how to hold the fixes.
+Read `${CLAUDE_PLUGIN_ROOT}/../../../doc/ai/runbook/lint.md` for invocation, the
+tool pipeline, spec pointers, and architecture docs. What follows here is how to
+hold the fixes.
 
 ## Posture
 

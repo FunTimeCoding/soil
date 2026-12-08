@@ -2,14 +2,14 @@ package scan
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
+	"io/fs"
 	"path/filepath"
 	"strings"
 )
 
 func (s *Service) checkSurfaceHoldsDaemon(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 ) {
 	suffix := fmt.Sprintf(

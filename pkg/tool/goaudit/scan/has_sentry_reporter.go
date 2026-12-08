@@ -3,23 +3,24 @@ package scan
 import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/parse"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"path/filepath"
 	"strings"
 )
 
 func hasSentryReporter(
-	v *virtual_file_system.System,
+	v fs.FS,
 	directory string,
 ) bool {
-	for _, name := range v.MustReadDirectory(directory) {
+	for _, name := range vfs.MustNames(v, directory) {
 		if !strings.HasSuffix(name, soil.GoExtension) {
 			continue
 		}
 
 		f, _, e := parse.Source(
 			name,
-			v.ReadString(filepath.Join(directory, name)),
+			vfs.ReadString(v, filepath.Join(directory, name)),
 		)
 
 		if e != nil {

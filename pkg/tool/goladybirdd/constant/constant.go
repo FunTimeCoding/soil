@@ -15,18 +15,18 @@ var Identity = identity.New(
 )
 
 const (
-	CredentialPeer    = "gocredentiald"
-	CredentialChannel = "credential"
-	CredentialQueue   = 16
-	BlockedQueue      = 64
+	CredentialPeer       = "gocredentiald"
+	CredentialChannel    = "credential"
+	CredentialQueue      = 16
+	BlockedQueue         = 64
 	CleanDelay           = 15 * time.Second
 	SweepInterval        = time.Second
 	ProfileWatchInterval = 5 * time.Second
-	CredentialSecret  = 16
-	OffersKind        = "offers"
-	FillKind          = "fill"
-	ShownAnswer       = "shown"
-	FilledAnswer      = "filled"
+	CredentialSecret     = 16
+	OffersKind           = "offers"
+	FillKind             = "fill"
+	ShownAnswer          = "shown"
+	FilledAnswer         = "filled"
 
 	FixtureSecret     = "fixture-secret"
 	FixtureCleanDelay = time.Second

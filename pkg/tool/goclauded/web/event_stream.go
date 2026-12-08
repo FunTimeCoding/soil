@@ -1,6 +1,7 @@
 package web
 
 import (
+	"github.com/funtimecoding/soil/pkg/event/stream_event"
 	"github.com/funtimecoding/soil/pkg/notation"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/web/layout"
@@ -15,6 +16,7 @@ func (s *Server) eventStream() http.HandlerFunc {
 			w http.ResponseWriter,
 			f http.Flusher,
 			r *http.Request,
+			_ *stream_event.Event,
 		) {
 			name := r.URL.Query().Get(constant.Subscriber)
 

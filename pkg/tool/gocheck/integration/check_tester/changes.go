@@ -1,8 +1,8 @@
 package check_tester
 
 import (
-	"github.com/funtimecoding/soil/pkg/source/types/layer_change"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/types/check_result"
+	"github.com/funtimecoding/soil/pkg/vfs/types/layer_change"
 	"slices"
 	"strings"
 )

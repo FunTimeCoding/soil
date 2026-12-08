@@ -7,12 +7,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/move_engine"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"go/token"
 	"go/types"
 	"golang.org/x/tools/go/packages"
 )
 
 func (s *Service) moveMethodsFollow(
+	v *view.View,
 	directory string,
 	packagePath string,
 	typeName string,
@@ -25,12 +27,7 @@ func (s *Service) moveMethodsFollow(
 	) []types.Object {
 		return move_engine.MethodObjects(loaded, packagePath, typeName, methods)
 	}
-	all, set, e := s.workspace.ReferenceLoad(
-		directory,
-		packagePath,
-		"",
-		objects,
-	)
+	all, set, e := v.ReferenceLoad(directory, packagePath, "", objects)
 
 	if e != nil {
 		return nil, e

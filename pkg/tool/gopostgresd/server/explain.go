@@ -15,7 +15,7 @@ func (s *Server) Explain(
 	x context.Context,
 	r server.ExplainRequestObject,
 ) (server.ExplainResponseObject, error) {
-	instance, e := s.resolveInstance(r.Body.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Body.Instance)
 
 	if not_found.Is(e) {
 		return server.Explain404JSONResponse(*clientError(e)), nil

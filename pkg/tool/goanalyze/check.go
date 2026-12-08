@@ -36,12 +36,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/value_return"
 	"github.com/funtimecoding/soil/pkg/lint/face"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/source/types/load_source"
 	"golang.org/x/tools/go/packages"
 )
 
 func check(
 	p *packages.Package,
 	results *output.Results,
+	s *load_source.Source,
 	comment bool,
 	faces *face.Set,
 	summaries *unclosed_resource.Summaries,
@@ -54,9 +56,9 @@ func check(
 	error_answer.Check(p, results)
 	forbidden_import.Check(p, results)
 	string_concatenation.Check(p, results)
-	string_constant.Check(p, results)
+	string_constant.Check(p, results, s)
 	expected_first.Check(p, results)
-	struct_literal.Check(p, results)
+	struct_literal.Check(p, results, s)
 	call_format.Check(p, results)
 	defer_close.Check(p, results)
 	error_wrap_verb.Check(p, results)
@@ -69,7 +71,7 @@ func check(
 	stub_constructor.Check(p, results)
 	unchecked_print_write.Check(p, results)
 	anonymous_struct.Check(p, results)
-	value_return.Check(p, results)
+	value_return.Check(p, results, s)
 	stray_variable.Check(p, results)
 	stray_constant.Check(p, results)
 	constant_declaration.Check(p, results)

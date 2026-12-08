@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/system"
 	gomemorydConstant "github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/face"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/check"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/diff"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/file"
@@ -38,6 +39,7 @@ func fromParts(
 
 	return &Services{
 		Workspace: w,
+		Check:     check.New(i, c, w, IndexDirectory(), r),
 		Usage:     usage.New(w),
 		Commit:    c,
 		Diff:      diff.New(i, u),

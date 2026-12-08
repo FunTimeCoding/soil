@@ -12,7 +12,7 @@ func newResolver(
 	o *option.Lint,
 ) *resolver.Resolver {
 	r := resolver.New()
-	r.Roots = pointer.Roots(p.Files.Files())
+	r.Roots = pointer.Roots(p.Paths)
 	r.ImplicitBases = p.ImplicitBases
 	r.Registries = o.Registries
 	r.Exists = p.Exists

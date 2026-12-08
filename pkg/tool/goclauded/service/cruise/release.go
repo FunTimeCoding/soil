@@ -21,7 +21,7 @@ func (s *Service) Release() []error {
 	}
 
 	if released {
-		s.notifier.Notify()
+		s.notifier.NotifyDebounced()
 	}
 
 	return result

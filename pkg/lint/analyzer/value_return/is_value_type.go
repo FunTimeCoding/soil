@@ -2,46 +2,50 @@ package value_return
 
 import (
 	"github.com/funtimecoding/soil/pkg/lint/constant"
-	"go/types"
-	"golang.org/x/tools/go/packages"
-	"os"
+	"go/ast"
+	"go/token"
+	"slices"
 	"strings"
 )
 
 func isValueType(
-	p *packages.Package,
-	named *types.Named,
+	declared *ast.File,
+	name string,
 ) bool {
-	position := p.Fset.Position(named.Obj().Pos())
+	for _, d := range declared.Decls {
+		g, okay := d.(*ast.GenDecl)
 
-	if position.Filename == "" || position.Line < 2 {
-		return false
-	}
-
-	b, e := os.ReadFile(position.Filename)
-
-	if e != nil {
-		return false
-	}
-
-	lines := strings.Split(string(b), "\n")
-
-	if position.Line > len(lines) {
-		return false
-	}
-
-	for i := position.Line - 2; i >= 0; i-- {
-		line := strings.TrimSpace(lines[i])
-
-		if !strings.HasPrefix(line, constant.CommentPrefix) {
-			return false
+		if !okay || g.Tok != token.TYPE {
+			continue
 		}
 
-		if reason, found := strings.CutPrefix(
-			line,
-			constant.ByValueDirective,
-		); found {
-			return strings.TrimSpace(reason) != ""
+		for _, spec := range g.Specs {
+			t, okay := spec.(*ast.TypeSpec)
+
+			if !okay || t.Name.Name != name {
+				continue
+			}
+
+			o := t.Doc
+
+			if o == nil && !g.Lparen.IsValid() {
+				o = g.Doc
+			}
+
+			if o == nil {
+				return false
+			}
+
+			for _, c := range slices.Backward(o.List) {
+				if reason, found := strings.CutPrefix(
+					c.Text,
+					constant.ByValueDirective,
+				); found {
+					return strings.TrimSpace(reason) != ""
+				}
+			}
+
+			return false
 		}
 	}
 

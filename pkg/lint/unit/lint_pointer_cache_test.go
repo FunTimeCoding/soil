@@ -5,8 +5,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/testutil"
 	"github.com/funtimecoding/soil/pkg/lint/pointer_cache"
 	"github.com/funtimecoding/soil/pkg/lint/unit/lint_tester"
-	"github.com/funtimecoding/soil/pkg/source/warm_forest"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 	"testing"
 )
 

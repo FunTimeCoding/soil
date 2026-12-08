@@ -2,6 +2,7 @@ package unclosed_resource
 
 import (
 	"go/ast"
+	"go/token"
 	"go/types"
 	"golang.org/x/tools/go/packages"
 )
@@ -20,6 +21,10 @@ func lentFrom(
 
 		if !okay {
 			return false
+		}
+
+		if isPackageVariable(o) {
+			return true
 		}
 
 		if _, parameter := indices[o]; parameter {
@@ -55,7 +60,17 @@ func lentFrom(
 		r := rootIdentifier(p, v)
 		_, parameter := indices[r]
 
-		return parameter
+		return parameter || isPackageVariable(r)
+	case *ast.UnaryExpr:
+		c, okay := ast.Unparen(v.X).(*ast.CompositeLit)
+
+		if !okay || v.Op != token.AND {
+			return false
+		}
+
+		return composedFromReceiver(p, body, c, indices, visited, via)
+	case *ast.CompositeLit:
+		return composedFromReceiver(p, body, v, indices, visited, via)
 	case *ast.CallExpr:
 		s, okay := v.Fun.(*ast.SelectorExpr)
 

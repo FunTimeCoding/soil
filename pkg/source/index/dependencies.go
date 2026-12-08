@@ -5,9 +5,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/index/record"
 )
 
-func (w *Workspace) Dependencies(path string) (map[string]bool, bool) {
-	w.lock.Lock()
-	defer w.lock.Unlock()
+func (s *Snapshot) Dependencies(path string) (map[string]bool, bool) {
+	s.lock.Lock()
+	defer s.lock.Unlock()
 	result := map[string]bool{}
 	complete := true
 	queue := []string{path}
@@ -16,7 +16,7 @@ func (w *Workspace) Dependencies(path string) (map[string]bool, bool) {
 		p := queue[0]
 		queue = queue[1:]
 
-		if n, workspace := w.graph.Nodes[p]; workspace {
+		if n, workspace := s.graph.Nodes[p]; workspace {
 			for _, i := range n.Imports {
 				if !result[i] {
 					result[i] = true
@@ -27,10 +27,10 @@ func (w *Workspace) Dependencies(path string) (map[string]bool, bool) {
 			continue
 		}
 
-		r, found := w.fetch(
+		r, found := s.fetch(
 			constant.IndexImportsKind,
 			p,
-			externalKey(p, externalVersion(p, w.graph.Requirements)),
+			externalKey(p, externalVersion(p, s.graph.Requirements)),
 			record.NewExternal(nil),
 		)
 

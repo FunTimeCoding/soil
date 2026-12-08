@@ -33,16 +33,16 @@ func New(i *netbox.Interface) *Interface {
 	}
 
 	return &Interface{
-		Identifier:       i.GetId(),
-		Name:             name,
-		Description:      i.GetDescription(),
-		Type:             t,
+		Identifier:        i.GetId(),
+		Name:              name,
+		Description:       i.GetDescription(),
+		Type:              t,
 		EthernetPowerMode: string(i.PoeMode.GetValue()),
 		EthernetPowerType: string(i.PoeType.GetValue()),
-		PhysicalAddress:  h,
-		Contexts:         i.GetVdcs(),
-		VirtualNetworks:  i.GetTaggedVlans(),
-		WirelessNetworks: i.GetWirelessLans(),
-		Raw:              i,
+		PhysicalAddress:   h,
+		Contexts:          i.GetVdcs(),
+		VirtualNetworks:   i.GetTaggedVlans(),
+		WirelessNetworks:  i.GetWirelessLans(),
+		Raw:               i,
 	}
 }

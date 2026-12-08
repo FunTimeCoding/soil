@@ -37,7 +37,7 @@ func (s *Service) AddTurn(
 	}
 
 	t := s.store.AddTurn(identifier, author, content)
-	s.notifier.Notify()
+	s.notifier.NotifyDebounced()
 
 	return t, nil
 }

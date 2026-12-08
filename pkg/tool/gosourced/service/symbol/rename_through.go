@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/identifier"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/rename_plan"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/symbol_rename"
 	"go/token"
@@ -17,13 +18,14 @@ import (
 )
 
 func (s *Service) renameThrough(
+	v *view.View,
 	directory string,
 	packagePath string,
 	renames []*symbol_rename.Rename,
 	out *sink.Sink,
 ) (*output.Results, error) {
 	r := output.NewResultsWithDirectory(directory)
-	all, set, e := s.workspace.ReferenceLoad(
+	all, set, e := v.ReferenceLoad(
 		directory,
 		packagePath,
 		"",
@@ -55,13 +57,14 @@ func (s *Service) renameThrough(
 	}
 
 	if renamesFamily(all, packagePath, renames) {
-		all, set, e = s.workspace.Whole(directory, packagePath)
+		all, set, e = v.Whole(directory, packagePath)
 
 		if e != nil {
 			return nil, e
 		}
 	}
 
+	snapshot := v.Snapshot(directory)
 	var planned []*rename_plan.Plan
 
 	for _, n := range renames {
@@ -75,20 +78,13 @@ func (s *Service) renameThrough(
 		if f == nil && isInterfaceMethod(d) {
 			planned = append(
 				planned,
-				s.planFamily(directory, all, set, d.(*types.Func), n, r)...,
+				planFamily(snapshot, all, set, d.(*types.Func), n, r)...,
 			)
 
 			continue
 		}
 
-		if p := s.checkRename(
-			directory,
-			all,
-			set,
-			packagePath,
-			n,
-			r,
-		); p != nil {
+		if p := checkRename(snapshot, all, set, packagePath, n, r); p != nil {
 			planned = append(planned, p)
 		}
 	}

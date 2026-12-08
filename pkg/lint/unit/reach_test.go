@@ -7,8 +7,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/constant"
 	"github.com/funtimecoding/soil/pkg/lint/reach"
 	"github.com/funtimecoding/soil/pkg/lint/unit/transcript_tester"
-	"github.com/funtimecoding/soil/pkg/source/warm_forest"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 	"path/filepath"
 	"testing"
 )

@@ -2,17 +2,12 @@ package gopostgres
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/terminal"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/face"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgres/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/generated/client"
 	"github.com/spf13/cobra"
 )
 
-func tableSizes(
-	c face.Client,
-	t *terminal.Terminal,
-) *cobra.Command {
-	var instance string
+func tableSizes(x *command_context.Context) *cobra.Command {
 	var schema string
 	result := &cobra.Command{
 		Use:   "table-sizes",
@@ -21,22 +16,16 @@ func tableSizes(
 			_ *cobra.Command,
 			_ []string,
 		) {
-			p := &client.TableSizesParams{Instance: instancePointer(instance)}
+			p := &client.TableSizesParams{Instance: x.Instance()}
 
 			if schema != "" {
 				p.Schema = &schema
 			}
 
-			r, e := c.TableSizes(context.Background(), p)
-			t.EmitValue(r, e)
+			r, e := x.Client().TableSizes(context.Background(), p)
+			x.Terminal().EmitValue(r, e)
 		},
 	}
-	result.Flags().StringVar(
-		&instance,
-		"instance",
-		"",
-		"Instance name (optional when only one instance is configured)",
-	)
 	result.Flags().StringVar(
 		&schema,
 		"schema",

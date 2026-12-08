@@ -50,7 +50,7 @@ func Classify(
 	}
 
 	if plugin {
-		return constant.PointerClassRepository
+		return constant.PointerClassPlugin
 	}
 
 	if strings.HasPrefix(trimmed, "/") {

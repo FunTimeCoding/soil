@@ -16,7 +16,7 @@ func (s *Server) SearchRepositories(
 		return response.Fail("query is required")
 	}
 
-	instance, e := s.resolveInstance(x)
+	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "")

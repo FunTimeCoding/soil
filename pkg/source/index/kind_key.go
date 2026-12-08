@@ -8,13 +8,13 @@ import (
 	"reflect"
 )
 
-func (w *Workspace) kindKey(
+func (s *Snapshot) kindKey(
 	key string,
 	k *kind.Kind,
 ) string {
 	sum := sha256.Sum256(
 		[]byte(
-			join.Space(key, k.Name, Shape(reflect.TypeOf(k.Value())), w.build),
+			join.Space(key, k.Name, Shape(reflect.TypeOf(k.Value())), s.build),
 		),
 	)
 

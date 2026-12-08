@@ -20,5 +20,5 @@ func (s *Service) Sync(files []discovered_file.File) {
 
 	s.store.RemoveMissing(paths)
 	s.store.Compact()
-	s.notifier.Notify()
+	s.notifier.NotifyDebounced()
 }

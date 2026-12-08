@@ -8,12 +8,12 @@ import (
 )
 
 type Request struct {
-	Kind       constant.CertificateKind
-	Name       *distinguished_name.Name
+	Kind          constant.CertificateKind
+	Name          *distinguished_name.Name
 	Constraint    *name_constraint.Constraint
 	PermittedKind []constant.CertificateKind
 	Host          []string
-	Start      time.Time
-	ValidYear  int
-	ValidDay   int
+	Start         time.Time
+	ValidYear     int
+	ValidDay      int
 }

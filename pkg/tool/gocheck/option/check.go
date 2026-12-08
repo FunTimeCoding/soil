@@ -5,8 +5,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/pointer_cache"
 	"github.com/funtimecoding/soil/pkg/source/index"
 	"github.com/funtimecoding/soil/pkg/source/inventory"
-	"github.com/funtimecoding/soil/pkg/source/warm_forest"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/face"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 	"sync"
 )
 
@@ -22,7 +22,7 @@ type Check struct {
 	Trees        *warm_forest.Forest
 	Documents    *document_cache.Cache
 	Resolved     *pointer_cache.Cache
-	Workspace    func(string) *index.Workspace
+	Snapshot     func(string) *index.Snapshot
 	CommitLock   sync.Locker
 	BeforeCommit func()
 	SourceDaemon func() face.Client

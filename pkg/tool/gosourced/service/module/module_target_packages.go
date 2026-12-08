@@ -1,11 +1,13 @@
 package module
 
 import (
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/module_symbol"
 	"go/types"
 )
 
 func moduleTargetPackages(
+	v *view.View,
 	directory string,
 	symbols []*module_symbol.Symbol,
 	modulePath string,
@@ -24,7 +26,7 @@ func moduleTargetPackages(
 			continue
 		}
 
-		result[target] = loadModulePackage(directory, target)
+		result[target] = loadModulePackage(v, directory, target)
 	}
 
 	return result

@@ -2,12 +2,12 @@ package clean_cache
 
 import (
 	"github.com/funtimecoding/soil/pkg/source/index"
-	"github.com/funtimecoding/soil/pkg/source/layer"
+	"github.com/funtimecoding/soil/pkg/source/types/load_source"
 )
 
 type Cache struct {
-	handle    *index.Workspace
-	layer     *layer.Layer
+	snapshot  *index.Snapshot
+	source    *load_source.Source
 	faces     string
 	comment   bool
 	ours      []string

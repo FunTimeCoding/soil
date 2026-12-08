@@ -5,7 +5,7 @@ import "github.com/funtimecoding/soil/pkg/tool/gofix/integration/module_tester/m
 func (o *Tester) CompositeFormat() string {
 	o.t.Helper()
 
-	return module.New(o.t,"example").
+	return module.New(o.t, "example").
 		File(
 			"shared_line.go",
 			"package example\n\nfunc SharedLine() []int {\n\treturn []int{\n\t\t1, 2,\n\t\t3,\n\t}\n}\n",

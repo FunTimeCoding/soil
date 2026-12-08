@@ -4,7 +4,7 @@ import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/go_mod"
 	"github.com/funtimecoding/soil/pkg/source/module_graph"
-	"github.com/funtimecoding/soil/pkg/source/warm_forest"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 	"path"
 	"path/filepath"
 	"strings"
@@ -46,7 +46,7 @@ func Directories(
 	}
 
 	if len(packagePaths) > 0 {
-		g = module_graph.BuildForest(trees, root)
+		g = module_graph.Build(trees, root)
 
 		for _, p := range packagePaths {
 			for _, n := range module_graph.Dependents(g, p) {

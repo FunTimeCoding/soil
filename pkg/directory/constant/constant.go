@@ -20,5 +20,22 @@ const (
 	NameAttribute    = "cn"
 	AccountAttribute = "uid"
 
+	UserContainer  = "ou=people"
+	GroupContainer = "ou=groups"
+
 	Subject = "directory"
+)
+
+const (
+	PersonClass = "inetOrgPerson"
+	GroupClass  = "posixGroup"
+
+	SurnameAttribute     = "sn"
+	PasswordAttribute    = "userPassword"
+	ClassAttribute       = "objectClass"
+	MemberAttribute      = "memberUid"
+	GroupNumberAttribute = "gidNumber"
+
+	PersonFilter = "(objectClass=inetOrgPerson)"
+	GroupFilter  = "(objectClass=posixGroup)"
 )

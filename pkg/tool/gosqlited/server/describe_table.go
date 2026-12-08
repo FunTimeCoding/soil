@@ -12,7 +12,7 @@ func (s *Server) DescribeTable(
 	x context.Context,
 	r server.DescribeTableRequestObject,
 ) (server.DescribeTableResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.DescribeTable404JSONResponse(*clientError(e)), nil

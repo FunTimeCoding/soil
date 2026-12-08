@@ -43,7 +43,8 @@ func checkChains(
 				return true
 			}
 
-			if f := callee(p, c); f == nil || s.selfFor(f) || s.lendsFor(f) ||
+			if f := callee(p, c); f == nil || s.selfFor(f) ||
+				s.lendsFor(f) && carriesObligation(p.TypesInfo.TypeOf(c)) ||
 				s.isReleasing(p, selector) {
 				return true
 			}

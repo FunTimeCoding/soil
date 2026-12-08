@@ -6,22 +6,22 @@ import (
 )
 
 type Node struct {
-	Kind           constant.NodeKind
-	Text           string
-	Name           string
-	Converter      string
-	Expression     *expression.Expression
-	Target         *expression.Expression
-	Condition      *expression.Expression
-	Arguments      []*expression.Expression
-	Defaults       []*expression.Expression
-	Names          []string
-	Aliases        []string
-	Context        bool
-	IgnoreMissing  bool
-	Body           []*Node
-	Alternatives   []*Node
-	Otherwise      []*Node
-	Line           int
-	Column         int
+	Kind          constant.NodeKind
+	Text          string
+	Name          string
+	Converter     string
+	Expression    *expression.Expression
+	Target        *expression.Expression
+	Condition     *expression.Expression
+	Arguments     []*expression.Expression
+	Defaults      []*expression.Expression
+	Names         []string
+	Aliases       []string
+	Context       bool
+	IgnoreMissing bool
+	Body          []*Node
+	Alternatives  []*Node
+	Otherwise     []*Node
+	Line          int
+	Column        int
 }

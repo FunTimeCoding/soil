@@ -42,7 +42,7 @@ func TestSecondPageOfCollectionLoads(t *testing.T) {
 func TestMissingDocumentIsNotFoundWithLinkedSuggestions(t *testing.T) {
 	s := service_tester.New(t).Served()
 	c := client_tester.GeneratedClient(t, s)
-	document_tester.New(t).Push(c,"pushed", "alfa.md", "# Alfa\n\nbody")
+	document_tester.New(t).Push(c, "pushed", "alfa.md", "# Alfa\n\nbody")
 	assert.Integer(
 		t,
 		http.StatusNotFound,

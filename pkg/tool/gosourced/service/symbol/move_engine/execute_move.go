@@ -202,10 +202,6 @@ func executeMove(
 		)
 	}
 
-	if plan.CreateTarget {
-		out.MakeDirectory(plan.MoveDirectory)
-	}
-
 	for _, name := range groupNames {
 		targetPath, e := writeMoveTarget(
 			decorations,

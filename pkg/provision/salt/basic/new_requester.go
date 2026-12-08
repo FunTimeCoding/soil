@@ -8,7 +8,7 @@ import (
 
 func newRequester(base *locator.Locator) *requester.Requester {
 	return requester.New(base).
-		WithClient(stall_client.New().Long().Build().Client()).
+		WithPool(stall_client.New().Long().Build()).
 		WithSubject("salt-api").
 		WithReason(reason)
 }

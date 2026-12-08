@@ -3,27 +3,28 @@ package scan
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/open_api"
+	"github.com/funtimecoding/soil/pkg/vfs"
 	"go.yaml.in/yaml/v4"
+	"io/fs"
 	"path/filepath"
 )
 
 func openAPIConcern(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 	name string,
 ) *concern.Concern {
 	file := filepath.Join(path, "generated", "server", "openapi.yaml")
 
-	if !v.Has(file) {
+	if !vfs.Exists(v, file) {
 		return nil
 	}
 
 	var s open_api.Spec
 
-	if yaml.Unmarshal(v.Read(file), &s) != nil {
+	if yaml.Unmarshal(vfs.Read(v, file), &s) != nil {
 		return nil
 	}
 

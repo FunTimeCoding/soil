@@ -1,6 +1,7 @@
 package web
 
 import (
+	"github.com/funtimecoding/soil/pkg/event/stream_event"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/web/floor_page"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
@@ -16,6 +17,7 @@ func (s *Server) event() http.HandlerFunc {
 			w http.ResponseWriter,
 			f http.Flusher,
 			r *http.Request,
+			_ *stream_event.Event,
 		) {
 			subs := subscription.Parse(r)
 			snapshot := s.service.Floor()

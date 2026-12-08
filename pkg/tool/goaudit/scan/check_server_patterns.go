@@ -3,14 +3,15 @@ package scan
 import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/parse"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"path/filepath"
 	"strings"
 )
 
 func (s *Service) checkServerPatterns(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 ) {
 	if !s.Generated || !s.Server {
@@ -20,7 +21,7 @@ func (s *Service) checkServerPatterns(
 	serverPath := filepath.Join(path, "server")
 	wraps := false
 
-	for _, name := range v.MustReadDirectory(serverPath) {
+	for _, name := range vfs.MustNames(v, serverPath) {
 		if !strings.HasSuffix(name, soil.GoExtension) {
 			continue
 		}
@@ -30,7 +31,7 @@ func (s *Service) checkServerPatterns(
 		}
 
 		filePath := filepath.Join(serverPath, name)
-		content := v.ReadString(filePath)
+		content := vfs.ReadString(v, filePath)
 		f, _, e := parse.Source(name, content)
 
 		if e != nil {

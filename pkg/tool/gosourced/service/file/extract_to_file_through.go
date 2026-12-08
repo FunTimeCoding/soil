@@ -13,6 +13,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/strings/camel"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 	"go/ast"
 	"go/parser"
@@ -24,6 +25,7 @@ import (
 )
 
 func extractToFileThrough(
+	v *view.View,
 	directory string,
 	filePath string,
 	symbolName string,
@@ -125,7 +127,7 @@ func extractToFileThrough(
 		goast.WithResolver(
 			gopackages.WithConfig(
 				filepath.Dir(fullPath),
-				packages.Config{BuildFlags: resolve.BuildFlags(directory)},
+				packages.Config{BuildFlags: resolve.TagFlags(v.Tags(directory))},
 			),
 		),
 	)
@@ -163,11 +165,11 @@ func extractToFileThrough(
 		target.Decs.Start.Append(line, "\n")
 	}
 
-	if e := restoreExtracted(directory, source, fullPath, out); e != nil {
+	if e := restoreExtracted(v, directory, source, fullPath, out); e != nil {
 		return nil, e
 	}
 
-	if e := restoreExtracted(directory, target, targetPath, out); e != nil {
+	if e := restoreExtracted(v, directory, target, targetPath, out); e != nil {
 		return nil, e
 	}
 

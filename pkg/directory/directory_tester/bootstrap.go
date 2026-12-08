@@ -3,6 +3,7 @@ package directory_tester
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/directory"
+	"github.com/funtimecoding/soil/pkg/directory/constant"
 )
 
 func Bootstrap(c *directory.Client) {
@@ -10,25 +11,25 @@ func Bootstrap(c *directory.Client) {
 		c,
 		c.Base(),
 		map[string][]string{
-			"objectClass": {"dcObject", "organization"},
-			"dc":          {"example"},
-			"o":           {"example"},
+			constant.ClassAttribute: {"dcObject", "organization"},
+			"dc":                    {"example"},
+			"o":                     {"example"},
 		},
 	)
 	add(
 		c,
-		fmt.Sprintf("ou=people,%s", c.Base()),
+		fmt.Sprintf("%s,%s", constant.UserContainer, c.Base()),
 		map[string][]string{
-			"objectClass": {"organizationalUnit"},
-			"ou":          {"people"},
+			constant.ClassAttribute: {"organizationalUnit"},
+			"ou":                    {"people"},
 		},
 	)
 	add(
 		c,
-		fmt.Sprintf("ou=groups,%s", c.Base()),
+		fmt.Sprintf("%s,%s", constant.GroupContainer, c.Base()),
 		map[string][]string{
-			"objectClass": {"organizationalUnit"},
-			"ou":          {"groups"},
+			constant.ClassAttribute: {"organizationalUnit"},
+			"ou":                    {"groups"},
 		},
 	)
 }

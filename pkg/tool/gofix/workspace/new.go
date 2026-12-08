@@ -1,6 +1,9 @@
 package workspace
 
-import "github.com/funtimecoding/soil/pkg/source/layer"
+import (
+	"github.com/funtimecoding/soil/pkg/vfs/layer"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
+)
 
 func New(
 	diff bool,
@@ -9,6 +12,7 @@ func New(
 	return &Workspace{
 		diff:  diff,
 		roots: roots,
-		layer: layer.New(nil, roots...),
+		layer: layer.New(warm_forest.New(), roots...),
+		tags:  map[string][]string{},
 	}
 }

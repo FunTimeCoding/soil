@@ -10,13 +10,13 @@ import (
 )
 
 func (c *Cache) Key(u *module_graph.Node) (string, bool) {
-	unit, okay := c.handle.UnitKey(u.Path)
+	unit, okay := c.snapshot.UnitKey(u.Path)
 
 	if !okay {
 		return "", false
 	}
 
-	closure, okay := c.handle.ClosureKey(u.Path, unclosed_resource.Kind())
+	closure, okay := c.snapshot.ClosureKey(u.Path, unclosed_resource.Kind())
 
 	if !okay {
 		return "", false

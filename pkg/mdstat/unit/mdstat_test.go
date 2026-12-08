@@ -4,11 +4,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/assert/fixture"
 	"github.com/funtimecoding/soil/pkg/mdstat"
+	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"testing"
 )
 
 func TestParseHealthyMirror(t *testing.T) {
-	a := mdstat.Parse(fixture.Read("disk", "mdstat_healthy.txt"))
+	a := mdstat.Parse(
+		fixture.Read(systemConstant.DiskPath, "mdstat_healthy.txt"),
+	)
 	assert.Count(t, 1, a)
 	assert.String(t, "md1", a[0].Name)
 	assert.String(t, "active", a[0].State)
@@ -20,7 +23,9 @@ func TestParseHealthyMirror(t *testing.T) {
 }
 
 func TestParseDegradedMirrorRecovering(t *testing.T) {
-	a := mdstat.Parse(fixture.Read("disk", "mdstat_degraded_derived.txt"))
+	a := mdstat.Parse(
+		fixture.Read(systemConstant.DiskPath, "mdstat_degraded_derived.txt"),
+	)
 	assert.Count(t, 1, a)
 	assert.Integer(t, 2, a[0].Required)
 	assert.Integer(t, 1, a[0].Active)
@@ -29,7 +34,9 @@ func TestParseDegradedMirrorRecovering(t *testing.T) {
 }
 
 func TestParseKeepsArraysApart(t *testing.T) {
-	a := mdstat.Parse(fixture.Read("disk", "mdstat_two_arrays_derived.txt"))
+	a := mdstat.Parse(
+		fixture.Read(systemConstant.DiskPath, "mdstat_two_arrays_derived.txt"),
+	)
 	assert.Count(t, 2, a)
 	assert.Integer(t, 2, a[0].Active)
 	assert.Integer(t, 0, a[0].Failed)

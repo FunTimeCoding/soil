@@ -2,12 +2,10 @@ package symbol
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/lint"
-	"github.com/funtimecoding/soil/pkg/source"
+	"github.com/funtimecoding/soil/pkg/source/types/load_source"
 	"go/token"
 	"go/types"
 	"golang.org/x/tools/go/packages"
-	"slices"
 )
 
 func familyGenerated(
@@ -15,24 +13,11 @@ func familyGenerated(
 	set *token.FileSet,
 	members []*types.Func,
 ) []string {
+	s := load_source.New(nil, all...)
 	var result []string
 
 	for _, f := range members {
-		i := slices.IndexFunc(
-			all,
-			func(p *packages.Package) bool {
-				return p.Types == f.Pkg()
-			},
-		)
-		var generated bool
-
-		if i >= 0 {
-			generated = lint.IsGeneratedPosition(all[i], f.Pos())
-		} else {
-			generated = source.IsGeneratedFile(set.Position(f.Pos()).Filename)
-		}
-
-		if !generated {
+		if !s.Generated(set.PositionFor(f.Pos(), false).Filename) {
 			continue
 		}
 

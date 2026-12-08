@@ -2,8 +2,8 @@ package mock_client
 
 import (
 	"context"
+	directoryConstant "github.com/funtimecoding/soil/pkg/directory/constant"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
-	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/generated/client"
 	"slices"
 )
@@ -37,7 +37,10 @@ func (c *Client) PostGroupNameMember(
 	g := c.GroupList[i]
 
 	if slices.Contains(g.Member, b.Account) {
-		return nil, conflict.Exists(constant.MemberAttribute, b.Account)
+		return nil, conflict.Exists(
+			directoryConstant.MemberAttribute,
+			b.Account,
+		)
 	}
 
 	g.Member = append(g.Member, b.Account)

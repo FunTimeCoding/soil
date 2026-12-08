@@ -16,6 +16,7 @@ func (s *Service) FindReferences(
 	symbol string,
 	receiver string,
 ) (*output.Results, *references.References, error) {
+	v := s.workspace.Refresh()
 	r := output.NewResultsWithDirectory(directory)
 	pattern := packagePath
 
@@ -23,7 +24,7 @@ func (s *Service) FindReferences(
 		pattern = goModConstant.AllPackages
 	}
 
-	all, set, e := load.Packages(directory, pattern)
+	all, set, e := load.Packages(directory, v.Tags(directory), pattern)
 
 	if e != nil {
 		return nil, nil, e
@@ -52,7 +53,7 @@ func (s *Service) FindReferences(
 
 	locations := indexedLocations(
 		directory,
-		s.workspace.Workspace(directory).References(),
+		v.Snapshot(directory).References(),
 		all,
 		set,
 		packagePath,

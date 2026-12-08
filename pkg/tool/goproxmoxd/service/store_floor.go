@@ -9,6 +9,6 @@ func (s *Service) storeFloor(f *floor.Floor) {
 	s.mutex.Unlock()
 
 	if previous == nil || !previous.Equal(*f) {
-		s.notifier.Notify()
+		s.notifier.NotifyDebounced()
 	}
 }

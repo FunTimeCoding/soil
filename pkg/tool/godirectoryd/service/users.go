@@ -2,9 +2,9 @@ package service
 
 import (
 	"context"
+	directoryConstant "github.com/funtimecoding/soil/pkg/directory/constant"
 	"github.com/funtimecoding/soil/pkg/directory/types/search_record"
 	"github.com/funtimecoding/soil/pkg/peer"
-	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/types/user"
 )
 
@@ -14,13 +14,13 @@ func (s *Service) Users() ([]*user.User, error) {
 		s.guard,
 		func(context.Context) ([]*search_record.Record, error) {
 			return s.directory.Search(
-				constant.PersonFilter,
+				directoryConstant.PersonFilter,
 				[]string{
-					constant.AccountAttribute,
-					constant.NameAttribute,
-					constant.SurnameAttribute,
-					constant.MailAttribute,
-					constant.UniqueAttribute,
+					directoryConstant.AccountAttribute,
+					directoryConstant.NameAttribute,
+					directoryConstant.SurnameAttribute,
+					directoryConstant.MailAttribute,
+					directoryConstant.UniqueAttribute,
 				},
 			)
 		},
@@ -36,11 +36,11 @@ func (s *Service) Users() ([]*user.User, error) {
 		result = append(
 			result,
 			user.New(
-				first(record, constant.AccountAttribute),
-				first(record, constant.NameAttribute),
-				first(record, constant.SurnameAttribute),
-				first(record, constant.MailAttribute),
-				first(record, constant.UniqueAttribute),
+				first(record, directoryConstant.AccountAttribute),
+				first(record, directoryConstant.NameAttribute),
+				first(record, directoryConstant.SurnameAttribute),
+				first(record, directoryConstant.MailAttribute),
+				first(record, directoryConstant.UniqueAttribute),
 				record.DistinguishedName,
 			),
 		)

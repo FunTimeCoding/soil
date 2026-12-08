@@ -1,6 +1,7 @@
 package service
 
 import (
+	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/client"
@@ -13,11 +14,22 @@ import (
 func (s *Service) RegisterClient(
 	r *register_client.Request,
 ) (*register_client.Response, error) {
-	if len(r.RedirectLocators) == 0 {
-		return nil, validation.New(constant.RedirectRequired)
+	if len(r.RedirectLocators) == 0 && len(r.Audiences) == 0 {
+		return nil, validation.New(constant.RedirectOrAudienceRequired)
 	}
 
-	clientIdentifier := uuid.New().String()
+	if len(r.Audiences) > 0 && r.Name == "" {
+		return nil, validation.New(constant.NameRequired)
+	}
+
+	clientIdentifier := r.Name
+
+	if clientIdentifier == "" {
+		clientIdentifier = uuid.New().String()
+	} else if s.store.ClientExists(clientIdentifier) {
+		return nil, conflict.Format(constant.ClientTaken, clientIdentifier)
+	}
+
 	secret := uuid.New().String()
 	hash, e := bcrypt.GenerateFromPassword([]byte(secret), bcrypt.DefaultCost)
 
@@ -31,21 +43,20 @@ func (s *Service) RegisterClient(
 		authMethod = constant.AuthMethodClientSecretBasic
 	}
 
-	e = s.store.CreateClient(
-		client.New(
-			clientIdentifier,
-			string(hash),
-			strings.Join(r.RedirectLocators, "\n"),
-			strings.Join(r.GrantTypes, " "),
-			strings.Join(r.ResponseTypes, " "),
-			strings.Join(r.Scopes, " "),
-			authMethod == constant.AuthMethodNone,
-			authMethod,
-		),
+	c := client.New(
+		clientIdentifier,
+		string(hash),
+		strings.Join(r.RedirectLocators, "\n"),
+		strings.Join(r.GrantTypes, " "),
+		strings.Join(r.ResponseTypes, " "),
+		strings.Join(r.Scopes, " "),
+		authMethod == constant.AuthMethodNone,
+		authMethod,
 	)
+	c.Audiences = strings.Join(r.Audiences, " ")
 
-	if e != nil {
-		return nil, e
+	if f := s.store.CreateClient(c); f != nil {
+		return nil, f
 	}
 
 	return register_client.NewResponse(

@@ -13,6 +13,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/pattern/literals"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/pattern/matcher"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/pattern_site"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/result"
@@ -23,6 +24,7 @@ import (
 )
 
 func (s *Service) applyPatternThrough(
+	v *view.View,
 	directory string,
 	packagePath string,
 	symbol string,
@@ -47,7 +49,11 @@ func (s *Service) applyPatternThrough(
 		return r, nil, nil
 	}
 
-	all, set, f := load.Packages(directory, goModConstant.AllPackages)
+	all, set, f := load.Packages(
+		directory,
+		v.Tags(directory),
+		goModConstant.AllPackages,
+	)
 
 	if f != nil {
 		return nil, nil, f

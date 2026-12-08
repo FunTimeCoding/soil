@@ -8,12 +8,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/imports"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 	"golang.org/x/tools/go/packages"
 	"path/filepath"
 )
 
 func restoreExtracted(
+	v *view.View,
 	directory string,
 	file *dst.File,
 	path string,
@@ -23,7 +25,7 @@ func restoreExtracted(
 		constant.StandalonePath,
 		gopackages.WithConfig(
 			filepath.Dir(path),
-			packages.Config{BuildFlags: resolve.BuildFlags(directory)},
+			packages.Config{BuildFlags: resolve.TagFlags(v.Tags(directory))},
 		),
 	)
 	var buffer bytes.Buffer

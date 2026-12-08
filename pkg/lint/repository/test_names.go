@@ -8,7 +8,7 @@ import (
 func (r *Repository) testNames() map[string]map[string]bool {
 	result := map[string]map[string]bool{}
 
-	for _, path := range r.Files.Files() {
+	for _, path := range r.Paths {
 		if strings.HasSuffix(path, soil.TestSuffix) && !r.Ignored(path) {
 			addTestNames(result, r.Absolute(path))
 		}

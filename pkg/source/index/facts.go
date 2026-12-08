@@ -6,7 +6,7 @@ import (
 )
 
 func Facts[T any](
-	w *Workspace,
+	w *Snapshot,
 	k *kind.Kind,
 ) map[string]T {
 	w.lock.Lock()
@@ -16,10 +16,7 @@ func Facts[T any](
 
 	if !registered {
 		panic(
-			fmt.Sprintf(
-				"kind %s is not registered with this workspace",
-				k.Name,
-			),
+			fmt.Sprintf("kind %s is not registered with this snapshot", k.Name),
 		)
 	}
 

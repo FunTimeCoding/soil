@@ -2,16 +2,17 @@ package scan
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"path/filepath"
 )
 
 func hasEntityPackages(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 ) bool {
-	for _, n := range v.MustReadDirectory(path) {
+	for _, n := range vfs.MustNames(v, path) {
 		if n == "basic" ||
 			n == constant.ConstantDirectory ||
 			n == "example" ||
@@ -22,11 +23,11 @@ func hasEntityPackages(
 
 		c := filepath.Join(path, n)
 
-		if !v.DirectoryExists(c) {
+		if !vfs.DirectoryExists(v, c) {
 			continue
 		}
 
-		if v.Has(filepath.Join(c, fmt.Sprintf("%s.go", n))) {
+		if vfs.Exists(v, filepath.Join(c, fmt.Sprintf("%s.go", n))) {
 			return true
 		}
 	}

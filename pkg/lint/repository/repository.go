@@ -4,13 +4,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/repository/declaration_set"
 	"github.com/funtimecoding/soil/pkg/lint/types/sibling_walk"
 	"github.com/funtimecoding/soil/pkg/markup/heading"
-	"github.com/funtimecoding/soil/pkg/source/warm_forest"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
+	"io/fs"
 )
 
 type Repository struct {
 	Root           string
-	Files          *virtual_file_system.System
+	Files          fs.FS
+	Paths          []string
+	Scope          []string
 	Modules        []string
 	Siblings       []string
 	ImplicitBases  []string

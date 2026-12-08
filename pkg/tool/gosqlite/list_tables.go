@@ -2,17 +2,12 @@ package gosqlite
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/terminal"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/face"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlite/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/generated/client"
 	"github.com/spf13/cobra"
 )
 
-func listTables(
-	c face.Client,
-	t *terminal.Terminal,
-	instance *string,
-) *cobra.Command {
+func listTables(x *command_context.Context) *cobra.Command {
 	return &cobra.Command{
 		Use:   "list-tables",
 		Short: "List tables and views in a store",
@@ -20,11 +15,11 @@ func listTables(
 			_ *cobra.Command,
 			_ []string,
 		) {
-			r, e := c.ListTables(
+			r, e := x.Client().ListTables(
 				context.Background(),
-				&client.ListTablesParams{Instance: instancePointer(instance)},
+				&client.ListTablesParams{Instance: x.Instance()},
 			)
-			t.EmitValue(r, e)
+			x.Terminal().EmitValue(r, e)
 		},
 	}
 }

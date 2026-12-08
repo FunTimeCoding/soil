@@ -12,7 +12,7 @@ func (s *Server) ListSnippets(
 	x context.Context,
 	r server.ListSnippetsRequestObject,
 ) (server.ListSnippetsResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.ListSnippets404JSONResponse(*clientError(e)), nil

@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/unit/flow_tester"
 	"github.com/funtimecoding/soil/pkg/web/authorization/access_token"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"net/http"
 	"testing"
 )
@@ -40,7 +41,7 @@ func TestMachineTokenOpensItsDaemonAsService(t *testing.T) {
 	o := flow_tester.New(t)
 	c := o.MachineClient("alfa", "bravo")
 	_, token := o.MachineToken(c, "bravo")
-	status, shown := o.DaemonActor("bravo", token)
+	status, shown := o.DaemonActor("bravo", bearer.New(token))
 	assert.Integer(t, http.StatusOK, status)
 	assert.String(t, "service alfa", shown)
 }
@@ -49,7 +50,7 @@ func TestMachineTokenOpensOnlyItsDaemon(t *testing.T) {
 	o := flow_tester.New(t)
 	c := o.MachineClient("alfa", "bravo", "charlie")
 	_, token := o.MachineToken(c, "bravo")
-	status, _ := o.DaemonActor("charlie", token)
+	status, _ := o.DaemonActor("charlie", bearer.New(token))
 	assert.Integer(t, http.StatusUnauthorized, status)
 }
 
@@ -61,7 +62,10 @@ func TestIdentityTokenRefusedAsAccess(t *testing.T) {
 		r.ClientSecret,
 		o.Authorize(r.ClientIdentifier, "http://localhost/callback"),
 	)
-	status, _ := o.DaemonActor(r.ClientIdentifier, token.IdentityToken)
+	status, _ := o.DaemonActor(
+		r.ClientIdentifier,
+		bearer.New(token.IdentityToken),
+	)
 	assert.Integer(t, http.StatusUnauthorized, status)
 }
 

@@ -3,6 +3,7 @@ package packages
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 )
 
@@ -19,14 +20,21 @@ func (s *Service) RenamePackageClause(
 		[]string{packagePath},
 		dryRun,
 		func(
+			v *view.View,
 			d string,
 			out *sink.Sink,
 		) (*output.Results, error) {
 			if d != directory {
-				return s.renamePackageClauseFollow(d, packagePath, newName, out)
+				return s.renamePackageClauseFollow(
+					v,
+					d,
+					packagePath,
+					newName,
+					out,
+				)
 			}
 
-			return s.renamePackageClauseThrough(d, packagePath, newName, out)
+			return s.renamePackageClauseThrough(v, d, packagePath, newName, out)
 		},
 	)
 }

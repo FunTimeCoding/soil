@@ -154,7 +154,7 @@ breaks:
         replace: "for {\n\t}"
 `
 
-const FixtureNoTestsBreaks =`packages: [./shape]
+const FixtureNoTestsBreaks = `packages: [./shape]
 tests: Nothing
 `
 

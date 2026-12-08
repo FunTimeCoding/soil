@@ -2,37 +2,24 @@ package gopostgres
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/terminal"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/face"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgres/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/generated/client"
 	"github.com/spf13/cobra"
 )
 
-func listSchemas(
-	c face.Client,
-	t *terminal.Terminal,
-) *cobra.Command {
-	var instance string
-	result := &cobra.Command{
+func listSchemas(x *command_context.Context) *cobra.Command {
+	return &cobra.Command{
 		Use:   "list-schemas",
 		Short: "List schemas in the active database",
 		Run: func(
 			_ *cobra.Command,
 			_ []string,
 		) {
-			r, e := c.ListSchemas(
+			r, e := x.Client().ListSchemas(
 				context.Background(),
-				&client.ListSchemasParams{Instance: instancePointer(instance)},
+				&client.ListSchemasParams{Instance: x.Instance()},
 			)
-			t.EmitValue(r, e)
+			x.Terminal().EmitValue(r, e)
 		},
 	}
-	result.Flags().StringVar(
-		&instance,
-		"instance",
-		"",
-		"Instance name (optional when only one instance is configured)",
-	)
-
-	return result
 }

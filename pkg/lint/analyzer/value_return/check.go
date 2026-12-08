@@ -2,9 +2,9 @@ package value_return
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/lint"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/source/types/load_source"
 	"go/ast"
 	"go/types"
 	"golang.org/x/tools/go/packages"
@@ -14,6 +14,7 @@ import (
 func Check(
 	p *packages.Package,
 	results *output.Results,
+	s *load_source.Source,
 ) {
 	if p.Module == nil {
 		return
@@ -69,8 +70,12 @@ func Check(
 						continue
 					}
 
-					if lint.IsGeneratedPosition(p, named.Obj().Pos()) ||
-						isValueType(p, named) {
+					declared := s.Syntax(
+						p.Fset.PositionFor(named.Obj().Pos(), false).Filename,
+					)
+
+					if declared != nil && (ast.IsGenerated(declared) ||
+						isValueType(declared, named.Obj().Name())) {
 						continue
 					}
 

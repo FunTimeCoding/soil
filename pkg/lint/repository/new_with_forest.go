@@ -4,18 +4,20 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/repository/declaration_set"
 	"github.com/funtimecoding/soil/pkg/lint/types/sibling_walk"
 	"github.com/funtimecoding/soil/pkg/markup/heading"
-	"github.com/funtimecoding/soil/pkg/source/warm_forest"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
+	"io/fs"
 )
 
 func NewWithForest(
 	root string,
-	files *virtual_file_system.System,
+	files fs.FS,
 	trees *warm_forest.Forest,
 ) *Repository {
 	result := &Repository{
 		Root:           root,
 		Files:          files,
+		Paths:          vfs.Files(files),
 		trees:          trees,
 		contents:       map[string][]string{},
 		routes:         map[string][]string{},
@@ -26,6 +28,7 @@ func NewWithForest(
 		siblingWalks:   map[string]*sibling_walk.Walk{},
 		siblingContent: map[string]string{},
 	}
+	result.Scope = result.Paths
 	result.ignored = trees.Tree(result.Root).IgnoreMatcher()
 	result.Modules = modulePaths(result.Root)
 	result.Siblings = siblingCheckouts(result.Root, result.Modules)

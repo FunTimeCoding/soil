@@ -2,6 +2,7 @@ package string_constant
 
 import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/source/types/load_source"
 	"go/ast"
 	"golang.org/x/tools/go/packages"
 	"path/filepath"
@@ -10,6 +11,7 @@ import (
 func Check(
 	p *packages.Package,
 	results *output.Results,
+	s *load_source.Source,
 ) {
 	if len(p.Syntax) == 0 {
 		return
@@ -21,7 +23,7 @@ func Check(
 		return
 	}
 
-	constants := collectConstants(directory)
+	constants := collectConstants(s, directory)
 
 	if len(constants) == 0 {
 		return

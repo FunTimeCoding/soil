@@ -1,6 +1,7 @@
 package model_context
 
 import (
+	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gochromed/constant"
 	"github.com/mark3labs/mcp-go/mcp"
 )
@@ -14,6 +15,33 @@ func (s *Server) registerTabs() {
 			),
 		),
 		mcp.NewTypedToolHandler(s.ListTabs),
+	)
+	s.server.AddTool(
+		mcp.NewTool(
+			constant.TabState,
+			mcp.WithDescription(
+				"Report whether each page tab is loaded. Answers complete, loading or interactive straight from the tab, and asleep when its renderer is frozen and does not answer at all - a frozen tab refuses every page-level call, so a tool aimed at one waits out its bound and fails. By default only tabs that are not loaded are listed, with counts for the rest. Use before assuming a tab opened by create_tab is ready, and when a call against a tab fails for no visible reason.",
+			),
+			mcp.WithString(
+				"tab_id",
+				mcp.Description("Report one tab by ID instead of every tab"),
+			),
+			mcp.WithString(
+				generativeConstant.ParameterTitle,
+				mcp.Description("Report one tab by title substring"),
+			),
+			mcp.WithString(
+				"url",
+				mcp.Description("Report one tab by URL substring"),
+			),
+			mcp.WithBoolean(
+				constant.IncludeLoaded,
+				mcp.Description(
+					"When reporting every tab, list the loaded ones too; a tab asked for by name is always reported",
+				),
+			),
+		),
+		mcp.NewTypedToolHandler(s.TabState),
 	)
 	s.server.AddTool(
 		mcp.NewTool(

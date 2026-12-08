@@ -22,6 +22,7 @@ func (s *Service) MatchPattern(
 	receiver string,
 	pattern string,
 ) (*output.Results, *result.Match, error) {
+	v := s.workspace.Refresh()
 	r := output.NewResultsWithDirectory(directory)
 	specification, e := match.Parse(pattern)
 
@@ -33,7 +34,7 @@ func (s *Service) MatchPattern(
 		return r, nil, nil
 	}
 
-	all, set, f := s.workspace.DependentPackages(directory, packagePath)
+	all, set, f := v.DependentPackages(directory, packagePath)
 
 	if f != nil {
 		return nil, nil, f

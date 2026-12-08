@@ -1,9 +1,9 @@
 package scan
 
-import "github.com/funtimecoding/soil/pkg/system/virtual_file_system"
+import "io/fs"
 
 func (s *Service) checkVersionedPaths(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 ) {
 	s.Concerns = append(s.Concerns, versionedPathConcerns(v, path)...)

@@ -2,7 +2,7 @@ package struct_literal
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/lint"
+	"github.com/funtimecoding/soil/pkg/source/types/load_source"
 	"go/ast"
 	"go/types"
 	"golang.org/x/tools/go/packages"
@@ -13,6 +13,7 @@ func ownedType(
 	p *packages.Package,
 	sel *ast.SelectorExpr,
 	module string,
+	s *load_source.Source,
 ) *types.TypeName {
 	o, okay := p.TypesInfo.Uses[sel.Sel]
 
@@ -44,7 +45,7 @@ func ownedType(
 		return nil
 	}
 
-	if lint.IsGeneratedPosition(p, typeName.Pos()) {
+	if s.Generated(p.Fset.PositionFor(typeName.Pos(), false).Filename) {
 		return nil
 	}
 

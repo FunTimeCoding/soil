@@ -6,6 +6,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/index"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
+	resolveOption "github.com/funtimecoding/soil/pkg/source/resolve/option"
+	"github.com/funtimecoding/soil/pkg/source/types/load_source"
 	"github.com/funtimecoding/soil/pkg/tool/goanalyze"
 	goanalyzeConstant "github.com/funtimecoding/soil/pkg/tool/goanalyze/constant"
 	goanalyzeOption "github.com/funtimecoding/soil/pkg/tool/goanalyze/option"
@@ -19,7 +21,7 @@ func goanalyzeStage(
 	patterns []string,
 	shown []string,
 	reported map[string]bool,
-	handle *index.Workspace,
+	snapshot *index.Snapshot,
 	w *workspace.Workspace,
 ) *output.Results {
 	header := lint.HeaderLine(
@@ -32,15 +34,14 @@ func goanalyzeStage(
 	a.Patterns = patterns
 	a.Index = o.Index
 	a.Comment = commentSetting(o)
-	loaded, okay := gofix.RememberedLoad(w, o.Root, patterns)
+	overlay := w.Layer().Overlay()
+	loaded, source, okay := gofix.RememberedLoad(w, o.Root, patterns)
 
 	if !okay {
-		raw, _, e := resolve.LoadPackagesTagged(
-			o.Root,
-			handle.Graph().Tags,
-			w.Layer().Overlay(),
-			patterns...,
-		)
+		l := resolveOption.New(o.Root, snapshot.Graph().Tags)
+		l.Overlay = overlay
+		l.Source = load_source.New(overlay)
+		raw, _, e := resolve.Load(l, patterns...)
 		errors.PanicOnError(e)
 
 		if failures := loadFailures(o.Root, raw); len(failures.Entries) > 0 {
@@ -50,9 +51,10 @@ func goanalyzeStage(
 		}
 
 		loaded = raw
+		source = l.Source
 	}
 
-	r := goanalyze.AnalyzeLoaded(a, loaded, reported, handle)
+	r := goanalyze.AnalyzeLoaded(a, loaded, source, reported, snapshot)
 	r.Header = header
 
 	if !o.Fix {

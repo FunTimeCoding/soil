@@ -6,6 +6,7 @@ import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/strings/join"
+	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/service_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/transcript_tester"
 	"os"
@@ -17,7 +18,7 @@ func TestOversizedLineDoesNotStopExtraction(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("oversized-session")
 	body := join.Empty(
-		fixture.Read("claude", "context-loads.jsonl"),
+		fixture.Read(systemConstant.ClaudePath, "context-loads.jsonl"),
 		transcript_tester.OversizedLine(),
 		"\n",
 	)

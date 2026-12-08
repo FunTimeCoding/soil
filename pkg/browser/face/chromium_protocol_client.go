@@ -64,10 +64,11 @@ type ChromiumProtocolClient interface {
 		attribute []string,
 	) error
 	Reload() error
+	Resource(locator string) ([]byte, error)
 	ResumePage() error
 	Save(
 		locator string,
-		filename string,
+		path string,
 	) error
 	Screenshot() ([]byte, error)
 	SetValue(

@@ -1,5 +1,7 @@
 package build_tag
 
-func Discover(directory string) []string {
-	return Union(Files(directory))
+import "io/fs"
+
+func Discover(system fs.FS) []string {
+	return Union(Files(system))
 }

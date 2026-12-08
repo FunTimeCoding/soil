@@ -3,25 +3,26 @@ package scan
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"path/filepath"
 	"sort"
 )
 
-func MissingSentry(v *virtual_file_system.System) []*concern.Concern {
+func MissingSentry(v fs.FS) []*concern.Concern {
 	programs := make(map[string]bool)
 
-	if !v.DirectoryExists("cmd") {
+	if !vfs.DirectoryExists(v, "cmd") {
 		return nil
 	}
 
-	for _, name := range v.MustReadDirectory("cmd") {
+	for _, name := range vfs.MustNames(v, "cmd") {
 		if name == "example" {
 			continue
 		}
 
-		if !v.DirectoryExists(filepath.Join("cmd", name)) {
+		if !vfs.DirectoryExists(v, filepath.Join("cmd", name)) {
 			continue
 		}
 

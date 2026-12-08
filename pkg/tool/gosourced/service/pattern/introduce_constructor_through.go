@@ -10,6 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/pattern/literals"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/pattern_site"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/result"
@@ -18,6 +19,7 @@ import (
 )
 
 func (s *Service) introduceConstructorThrough(
+	v *view.View,
 	directory string,
 	packagePath string,
 	name string,
@@ -39,7 +41,7 @@ func (s *Service) introduceConstructorThrough(
 		return refuse("parameters and parameters_from_sites exclude each other")
 	}
 
-	all, set, e := s.workspace.DependentPackages(directory, packagePath)
+	all, set, e := v.DependentPackages(directory, packagePath)
 
 	if e != nil {
 		return nil, nil, e

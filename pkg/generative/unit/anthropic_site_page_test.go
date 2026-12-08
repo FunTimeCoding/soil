@@ -5,12 +5,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert/fixture"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/site/page"
 	"github.com/funtimecoding/soil/pkg/generative/constant"
+	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"strings"
 	"testing"
 )
 
 func TestPageParse(t *testing.T) {
-	result := page.Parse(fixture.Read("claude", "usage-page.html"))
+	result := page.Parse(
+		fixture.Read(systemConstant.ClaudePath, "usage-page.html"),
+	)
 	assert.NotNil(t, result)
 	assert.True(t, result.SessionSeen)
 	assert.Integer(t, 7, result.SessionPercent)
@@ -23,7 +26,9 @@ func TestPageParse(t *testing.T) {
 }
 
 func TestPageParseWeekOnly(t *testing.T) {
-	result := page.Parse(fixture.Read("claude", "usage-page-week.html"))
+	result := page.Parse(
+		fixture.Read(systemConstant.ClaudePath, "usage-page-week.html"),
+	)
 	assert.FatalNotNil(t, result)
 	assert.Integer(t, 23, result.WeeklyAllPercent)
 	assert.String(t, "Wednesday 8:00 PM", result.WeeklyAllReset)
@@ -32,7 +37,9 @@ func TestPageParseWeekOnly(t *testing.T) {
 }
 
 func TestPageParseWeekOpenReadsFable(t *testing.T) {
-	result := page.Parse(fixture.Read("claude", "usage-page-week-open.html"))
+	result := page.Parse(
+		fixture.Read(systemConstant.ClaudePath, "usage-page-week-open.html"),
+	)
 	assert.FatalNotNil(t, result)
 	assert.Integer(t, 24, result.WeeklyAllPercent)
 	assert.String(t, "Wednesday 8:00 PM", result.WeeklyAllReset)
@@ -47,7 +54,7 @@ func TestPageParseWithoutWeekIsNil(t *testing.T) {
 		t,
 		page.Parse(
 			strings.ReplaceAll(
-				fixture.Read("claude", "usage-page.html"),
+				fixture.Read(systemConstant.ClaudePath, "usage-page.html"),
 				constant.UsageMeterWeek,
 				"Last week",
 			),

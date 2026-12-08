@@ -19,7 +19,7 @@ func fixModule(
 	all, fileSet := loadThrough(o.Root, resolve.WithMainModule(patterns), w)
 
 	if faces == nil {
-		faces = face.NewWithIndex(indexHandle(o), all)
+		faces = face.NewWithIndex(indexSnapshot(o, w), all)
 	}
 
 	violations := FindViolations(all, reported, faces)

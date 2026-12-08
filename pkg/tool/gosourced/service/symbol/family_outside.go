@@ -10,7 +10,7 @@ import (
 
 func familyOutside(
 	interfaces *face.Set,
-	w *index.Workspace,
+	snapshot *index.Snapshot,
 	all []*packages.Package,
 	members []*types.Func,
 ) ([]string, []string) {
@@ -38,7 +38,7 @@ func familyOutside(
 
 			name := types.TypeString(receiverNamed(f), nil)
 
-			if holder, reaching := reachingHolder(w, holders, c.Package); reaching {
+			if holder, reaching := reachingHolder(snapshot, holders, c.Package); reaching {
 				refusals = append(
 					refusals,
 					fmt.Sprintf(

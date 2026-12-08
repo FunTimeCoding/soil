@@ -2,8 +2,8 @@ package missing
 
 import (
 	"github.com/funtimecoding/soil/pkg/console"
-	"github.com/funtimecoding/soil/pkg/source/warm_tree"
 	"github.com/funtimecoding/soil/pkg/text/dictionary"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_tree"
 	"maps"
 	"slices"
 )

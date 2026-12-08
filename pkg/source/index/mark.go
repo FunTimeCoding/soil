@@ -1,8 +1,8 @@
 package index
 
-func (w *Workspace) Mark(
+func (s *Snapshot) Mark(
 	name string,
 	key string,
 ) {
-	w.store.Write(w.marksStore(name), key, true)
+	s.store.Write(s.marksStore(name), key, true)
 }

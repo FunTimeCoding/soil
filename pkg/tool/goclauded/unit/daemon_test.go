@@ -12,6 +12,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/relational/lite"
+	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/peer_tester"
@@ -89,7 +90,7 @@ func TestUtilizationClockReadsOptionsCredential(t *testing.T) {
 	o := peer_tester.New(t).DaemonOption()
 	u := mock_client.New(t)
 	u.Result = utilization.Parse(
-		[]byte(fixture.Read("claude", "utilization.json")),
+		[]byte(fixture.Read(systemConstant.ClaudePath, "utilization.json")),
 	)
 	o.UtilizationFallback = true
 	o.Utilization = func() face.AnthropicClient { return u }

@@ -5,9 +5,9 @@ import (
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
 	"github.com/funtimecoding/soil/pkg/lint/option"
 	"github.com/funtimecoding/soil/pkg/lint/repository"
-	"github.com/funtimecoding/soil/pkg/source/types/tree_entry"
 	"github.com/funtimecoding/soil/pkg/system"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
+	"github.com/funtimecoding/soil/pkg/vfs/types/pruned_tree"
+	"github.com/funtimecoding/soil/pkg/vfs/types/tree_entry"
 	"path"
 	"path/filepath"
 )
@@ -17,7 +17,7 @@ func Walk(
 	o *option.Lint,
 ) (*repository.Repository, []string) {
 	t := o.Trees.Tree(root)
-	v := virtual_file_system.New()
+	var scope []string
 	var empty []string
 	var nested []string
 	directories := map[string]bool{soil.CurrentDirectory: true}
@@ -50,20 +50,24 @@ func Walk(
 		},
 		func(
 			relative string,
-			e *tree_entry.Entry,
+			_ *tree_entry.Entry,
 		) {
-			if o.Metadata || o.Skipped(path.Dir(relative)) {
-				v.AddMetadata(relative, e.Size, e.Modified)
-
-				return
-			}
-
-			if b, present := t.Content(relative); present {
-				v.AddFile(relative, b, e.Modified)
+			if !o.Metadata && !o.Skipped(path.Dir(relative)) {
+				scope = append(scope, relative)
 			}
 		},
 	)
-	result := repository.NewWithForest(root, v, o.Trees)
+	result := repository.NewWithForest(
+		root,
+		pruned_tree.New(
+			t,
+			func(directory string) bool {
+				return t.IsFile(path.Join(directory, goModConstant.ModFile))
+			},
+		),
+		o.Trees,
+	)
+	result.Scope = scope
 	result.NestedModules = nested
 	result.Directories = directories
 

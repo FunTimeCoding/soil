@@ -14,7 +14,7 @@ func (s *Server) RestoreBackup(
 	x context.Context,
 	r server.RestoreBackupRequestObject,
 ) (server.RestoreBackupResponseObject, error) {
-	instance, e := s.resolveInstance(r.Body.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Body.Instance)
 
 	if not_selected.Is(e) {
 		return server.RestoreBackup400JSONResponse(*clientError(e)), nil

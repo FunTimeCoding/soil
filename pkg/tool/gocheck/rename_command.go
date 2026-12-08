@@ -4,7 +4,6 @@ import (
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
 	"github.com/funtimecoding/soil/pkg/lint"
 	"github.com/funtimecoding/soil/pkg/lint/output"
-	"github.com/funtimecoding/soil/pkg/source/build_tag"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/constant"
@@ -33,7 +32,6 @@ func renameCommand(
 				return
 			}
 
-			build_tag.Memoize()
 			lint.Header(
 				gofixConstant.Identity.Name(),
 				root,

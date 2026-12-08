@@ -2,7 +2,9 @@ package symbol
 
 import (
 	"github.com/funtimecoding/soil/pkg/source/resolve"
+	"github.com/funtimecoding/soil/pkg/source/resolve/option"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"go/ast"
 	"go/parser"
 	"golang.org/x/tools/go/packages"
@@ -10,6 +12,7 @@ import (
 )
 
 func extendGraph(
+	v *view.View,
 	directory string,
 	all []*packages.Package,
 	sources []string,
@@ -58,9 +61,10 @@ func extendGraph(
 
 	sort.Strings(paths)
 	result := all
+	tags := v.Tags(directory)
 
 	for _, path := range paths {
-		loaded, _, e := resolve.LoadPackagesUnchecked(directory, nil, path)
+		loaded, _, e := resolve.Load(option.New(directory, tags), path)
 
 		if e != nil {
 			continue

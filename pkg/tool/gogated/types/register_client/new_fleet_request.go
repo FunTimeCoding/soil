@@ -6,18 +6,42 @@ import (
 )
 
 func NewFleetRequest(
+	name string,
 	redirectLocators []string,
+	audiences []string,
 	scopes []string,
 ) *Request {
-	if len(scopes) == 0 {
-		scopes = slices.Clone(constant.FleetScopes)
-	}
-
-	return NewRequest(
-		redirectLocators,
-		[]string{constant.GrantAuthorizationCode, constant.GrantRefreshToken},
-		[]string{constant.ResponseCode},
-		scopes,
+	result := NewRequest(
+		nil,
+		nil,
+		nil,
+		nil,
 		constant.AuthMethodClientSecretPost,
 	)
+	result.Name = name
+
+	if len(redirectLocators) > 0 {
+		if len(scopes) == 0 {
+			scopes = slices.Clone(constant.FleetScopes)
+		}
+
+		result.RedirectLocators = redirectLocators
+		result.GrantTypes = append(
+			result.GrantTypes,
+			constant.GrantAuthorizationCode,
+			constant.GrantRefreshToken,
+		)
+		result.ResponseTypes = []string{constant.ResponseCode}
+		result.Scopes = scopes
+	}
+
+	if len(audiences) > 0 {
+		result.GrantTypes = append(
+			result.GrantTypes,
+			constant.GrantClientCredentials,
+		)
+		result.Audiences = audiences
+	}
+
+	return result
 }

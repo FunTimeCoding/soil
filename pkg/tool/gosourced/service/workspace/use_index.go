@@ -6,5 +6,5 @@ import (
 )
 
 func (s *Service) UseIndex(directory string) {
-	s.workspaces = cache.New(directory, face.Kind())
+	s.workspaces = cache.New(directory, s.trees, face.Kind())
 }

@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 	"go/ast"
 	"go/token"
@@ -18,6 +19,7 @@ import (
 )
 
 func (s *Service) renamePackageThrough(
+	v *view.View,
 	directory string,
 	packagePath string,
 	newName string,
@@ -32,7 +34,7 @@ func (s *Service) renamePackageThrough(
 		)
 	}
 
-	all, set, e := s.workspace.SubtreeLoad(directory, packagePath)
+	all, set, e := v.SubtreeLoad(directory, packagePath)
 
 	if e != nil {
 		return nil, e

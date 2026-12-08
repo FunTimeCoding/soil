@@ -6,13 +6,13 @@ import (
 	"path"
 )
 
-func (w *Workspace) kindStore(
+func (s *Snapshot) kindStore(
 	base string,
 	k *kind.Kind,
 ) string {
 	return path.Join(
 		constant.IndexBuildDirectory,
-		buildName(w.build),
+		buildName(s.build),
 		base,
 		k.Name,
 	)

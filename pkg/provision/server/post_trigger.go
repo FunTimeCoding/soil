@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/provision/constant"
@@ -12,7 +11,7 @@ import (
 )
 
 func (s *Server) PostTrigger(
-	_ context.Context,
+	x context.Context,
 	r server.PostTriggerRequestObject,
 ) (server.PostTriggerResponseObject, error) {
 	request := trigger.Request{
@@ -43,9 +42,7 @@ func (s *Server) PostTrigger(
 			return server.PostTrigger503JSONResponse{Error: e.Error()}, nil
 		}
 
-		return server.PostTrigger500JSONResponse(
-			*s.captureFail(e, soil.UnexpectedError),
-		), nil
+		return server.PostTrigger500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.PostTrigger202Response{}, nil

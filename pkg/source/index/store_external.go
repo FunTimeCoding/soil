@@ -5,19 +5,19 @@ import (
 	"go/types"
 )
 
-func (w *Workspace) storeExternal(p *types.Package) {
+func (s *Snapshot) storeExternal(p *types.Package) {
 	path := p.Path()
-	k := externalKey(path, externalVersion(path, w.graph.Requirements))
+	k := externalKey(path, externalVersion(path, s.graph.Requirements))
 
-	for _, kind := range w.kinds {
+	for _, kind := range s.kinds {
 		if kind.External == nil {
 			continue
 		}
 
-		target := w.kindStore(constant.IndexExternalKind, kind)
+		target := s.kindStore(constant.IndexExternalKind, kind)
 
-		if kk := w.kindKey(k, kind); !w.holds(target, path, kk) {
-			w.keep(target, path, kk, kind.External(p))
+		if kk := s.kindKey(k, kind); !s.holds(target, path, kk) {
+			s.keep(target, path, kk, kind.External(p))
 		}
 	}
 }

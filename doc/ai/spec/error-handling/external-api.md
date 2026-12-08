@@ -1,250 +1,132 @@
 # External API error handling
 
-Services that wrap external APIs (NetBox, Jira, Confluence, Alertmanager,
-Proxmox) meet errors no class answers yet. A NetBox "name must be
-unique" is the caller's mistake - but we haven't seen enough of these
-errors to know which are safe to exclude from Sentry.
+How a daemon wrapping an external API answers upstream errors nobody has
+classified yet, and how they get classified. Read it before writing a client
+for an upstream, or when a new upstream error turns up in Sentry.
 
-## Default posture: capture everything
+## Until an error is classified
 
-Capture everything to Sentry. The status is for the caller and the
-capture is for us - independent questions (`README.md`, Answering an
-error). Only stop capturing specific errors after they've been seen
-enough to be identified as noise - by classifying them, never by
-skipping the capture.
+An error nobody has classified yet is reported to Sentry and answered 500 with
+`ErrorResponse`, its own text as the message. The status is for the caller and
+the report is for us - two separate questions (`README.md`, Answering an
+error). An error stops being reported only by being classified, once Sentry
+has shown what it is; skipping the report would hide it before anyone knows
+what it means.
 
-## Upstream errors are 500 until classified
+The upstream's message is extracted where the error is made, so surfaces don't
+parse upstream bodies. A requester client reads it with `refusal.Reason`, and a
+library client converts the library's error into `detail_error.Detail`. When an
+upstream answers with an opaque body or an HTML error page, its status line is
+the whole message.
 
-We haven't classified which
-upstream errors are truly client mistakes vs infra failures vs
-auth issues. Until a specific error has been observed enough to
-route differently, everything from an external API is 500 with
-`ErrorResponse`, and the message is the error's own text.
+## Shared error classes
 
-## The upstream's own message
+Before inventing a sentinel, use a class from `pkg/errors`. Each package has
+`New` or `Format`, and `Is`.
 
-The message is extracted where the error is made, not at the surface. A
-client on the requester (`pkg/web/requester`) reads the upstream's
-message out of its error body through `refusal.Reason`; a library client
-converts the library's error type into `detail_error.Detail` at the
-boundary. The surface answers what arrives through `answer` and
-`answerMessage` (`mcp.md`, `rest.md`) and never parses an upstream body
-itself. Where an upstream answers with an opaque body or an HTML error
-page, its status line is all the message there is.
+| Class | When |
+|-------|------|
+| `not_found` | a lookup missed - `New(kind, identifier)` |
+| `ambiguous` | a lookup for exactly one found several |
+| `conflict` | the state is taken: live, in use, queued - `Exists(kind, id)` |
+| `forbidden` | refused by how the daemon runs: a write without `--arm` |
+| `validation` | the caller's request is wrong |
+| `not_selected` | a required session selection is missing |
+| `not_configured` | the deployment lacks what the operation needs |
+| `unreachable` | a backing dependency is down or not connected |
+| `unavailable` | a peer guard's answer while its peer is down |
+| `reported` | a peer daemon's failure it already reported |
+| `remediable` | the call fails until a named fix is made |
+| `timeout` | waiting ran out; also matches `context.DeadlineExceeded` |
+| `dropped` | the answer broke off mid-way |
+| `unexpected` | an upstream surprise, `"<subject> status: %d"` |
+| `unreadable_body` | a response body that failed to read |
 
-## Sentinel classification
+Some boundaries need care. An empty list is not a miss - it answers empty -
+and zero matches for an exactly-one lookup is `not_found`, not `ambiguous`.
+Upstream data failing our own checks is not `validation`, since it isn't the
+caller's mistake. `not_selected` carries a message saying how to select.
+`dropped` is retried like a timeout on idempotent requests. An upstream's own
+well-formed error message is neither `unexpected` nor `unreadable_body`; pass
+it through.
 
-The default posture (500, Sentry, best-effort message) applies to
-errors we haven't classified yet. When a specific error has been
-observed enough in Sentry to understand what it means, classify it:
-give it the shared class it turned out to be, and the table in
-`README.md` (Answering an error) answers its status and its capture
-together.
+A client maps its upstream's 503 to `unavailable`, whose reporting the class
+table settles (`README.md`, Answering an error).
+`reported` comes from `refusal.New` when a peer daemon's body carries an
+`event_identifier`, and is never reported a second time - but an empty
+identifier means nothing reached Sentry, and the caller still reports.
+`remediable` is built with `Wrap(e, remedy, sentence)` at the lowest layer
+that can name the fix, or `Format(remedy, ...)` where there is no single
+cause; `Remedy(e)` answers the fix's stable name, and between daemons it
+travels as a 409 with a `remedy` field.
 
-Classification is per-error. The handler checks for the classified
-error before falling through to `answer`. The default remains
-capture-everything until proven otherwise.
+Multi-instance daemons resolve their instance through
+`go:pkg/inventory.Resolve`, which produces `not_found`, `not_selected` and
+`not_configured`. Session-scoped choices are held by
+`go:pkg/generative/model_context/selection`; a context without a session is a
+broken invariant, not a class.
 
-### Simple sentinels and typed errors
+## Package errors and messages
 
-Two shapes for classified errors.
+A condition whose message never varies is a sentinel made with `errors.New` and
+matched with `errors.Is`. A message that needs the instance - which resource,
+which identifier - is a typed error, and its package offers an `Is` function
+in the `os.IsNotExist` shape instead of a sentinel variable. When a sentinel
+moves to a shared class, every branch testing it moves in the same change, or
+the branch left behind falls through to a reported 500.
 
-*Simple sentinel* -
-`var ErrorBrowserUnreachable = errors.New("browser unreachable")`. Fixed
-message, matched with `errors.Is`. Use when the message doesn't vary by
-instance - the condition is the full story.
+A message reads `"subject condition: identifier"`, such as
+`"machine not found: 123"`, built where the lookup happened. A wrap label is
+`"verb noun: %w"`, such as `"list tabs: %w"`, without "failed to" - the error
+already says it failed.
 
-*Typed error* - a struct carrying a formatted message, matched
-with `errors.As`. Use when the message needs instance context
-(which resource, which identifier). The type provides
-classification, the instance carries the specifics.
+## Translate at the boundary
 
-```go
-type NotFoundError struct {
-    Message string
-}
+A driver's or library's own sentinel - `gorm.ErrRecordNotFound`, a Kubernetes
+`IsNotFound` - becomes its shared class in the store or client method that
+knows what it was looking for, and so does an update that affected zero rows.
+Surfaces only ever see shared classes. Clients return classified errors, and a
+`recover` stays only around a dependency that still panics.
 
-func (e *NotFoundError) Error() string { return e.Message }
+A write whose confirmation timed out may have happened, so it answers a
+reported fault asking the caller to check before retrying - a blind retry can
+repeat it. A create that can't find its new identifier answers the same.
 
-func Is(e error) bool {
-    var target *NotFoundError
+A client classifies from the response status at its lowest layer rather than
+from a library's decoded error, because a proxy's HTML 503 decodes to nothing.
+`refusal.Table` holds the default rows; the requester takes extra rows through
+`WithStatus`, and a library client applies `refusal.Status`, or
+`refusal.NewTable().With(...).Classify` with its own rows, at each call.
 
-    return errors.As(e, &target)
-}
-```
+A 401 or 403 means our own credential was refused, which is a reported fault
+rather than `forbidden` - unless the client knows its upstream's 403 is about
+a resource the caller chose, and sets that row. A default row the upstream
+contradicts comes off with `Without`: Prometheus answers 503 for a query
+timeout as well as while starting, and 404 only for a path we wrote. A body
+that changes what a status means is read by the client's `WithRefusal` hook.
+Our own daemons are read through `refusal.NewDaemonTable`, where 400 and 422
+are `validation` and 403 is `forbidden`.
 
-Handlers that only classify - route to 404, pick a response
-shape - call the package's `Is` function (the `os.IsNotExist`
-shape) instead of spelling out `errors.As` with a target they
-never read. No package-level sentinel variable exists for typed
-errors; the type is the classification.
+A transport failure returns the `connection.Failure` that `connection.Classify`
+builds, so the guard, Sentry and the surface all read the same kind and host.
+An upstream with no daemon of ours in front of it gets a `Reachable` of its
+own: one cheap authenticated call, proving the token as well as the host.
 
-The dividing line: does the message need context from the call
-site? If yes, typed error. If no, simple sentinel.
+## Checking what an upstream answers
 
-### Shared error classes
+A class is mapped from evidence, not a guess: the upstream's source at the
+deployed version, a call through the deployed tool or with the daemon's own
+credentials, or an example with synthetic values (`../example.md`). A
+closed-source upstream is probed live with harmless requests. The same answer
+can mean different things:
 
-The shared typed classes live in `pkg/errors`, each with
-`Format` (or `New`) and `Is`. Reach for these before inventing
-a per-package sentinel for the same class:
-
-- `not_found` - a lookup missed. `New(kind, identifier)` for
-  the standard message, `Format` for free-form.
-- `ambiguous` - an exactly-one lookup matched several. Zero
-  matches is `not_found`, never `ambiguous`.
-- `conflict` - the state is already occupied: already live,
-  already in use, already queued, still running.
-  `Exists(kind, identifier)` renders the standard
-  "kind already exists: identifier" message.
-- `forbidden` - the daemon refuses the operation as it is
-  running: a write on a daemon started without `--arm`. Only
-  the operator can change it, by restarting the daemon, so the
-  caller is told and nothing is captured.
-- `validation` - a caller-shaped request error (`New`),
-  answered as a tool failure or a 400 without a Sentry
-  capture. Upstream data failing our own checks is not the
-  caller's mistake and stays unclassified.
-- `not_selected` - a required session selection is missing;
-  the message carries the actionable hint.
-- `not_configured` - the deployment lacks the config or the
-  installation to serve the operation (a cluster without the CRD
-  a tool reads); only the operator can fix it, so it is captured.
-- `unreachable` - a backing dependency is down or not connected.
-- `unavailable` - the error a peer guard returns while the peer is down;
-  the guard has reported it, so a caller never does
-  (`infrastructure.md`, Peer Outages and Refusals). A client maps
-  its upstream's 503 to it; the guard takes it as an outage and
-  returns its own.
-- `reported` - a peer daemon answered with a failure it has
-  already captured: its body carries a non-empty
-  `event_identifier`. `refusal.New` produces it before the status
-  table, so a captured 500 never reaches Sentry a second time.
-  The message keeps the peer's reason and its event identifier,
-  the handle to the one event. An empty identifier means nothing
-  reached Sentry, and the caller still captures.
-- `remediable` - the call fails until a named fix is made, and the
-  peer is healthy: `Wrap(e, remedy, sentence)` at the lowest layer
-  that can name the fix, `Format(remedy, ...)` where there is no
-  single cause. `Remedy(e)` answers the fix's stable name. A peer
-  daemon answers it 409 with a `remedy` field, and `refusal.New`
-  rebuilds it from that field before the status table, as it does
-  `reported` (`README.md`, the remediable row).
-- `timeout` - waiting ran out. `timeout.Is` also matches
-  `context.DeadlineExceeded`.
-- `dropped` - the answer broke off mid-way: an unexpected EOF, a
-  reset, a closed HTTP/2 stream. Retried like a timeout on idempotent
-  requests.
-- `unexpected` - an upstream replied with a surprise; message
-  shape `"<subject> status: %d"` or `"unexpected <subject>:
-  <value>"`. The package also carries the panic helpers
-  (`Count`, `Integer`, ...).
-- `unreadable_body` - a response arrived but reading its body
-  failed. `New(wrapped, format, ...)` keeps the cause chain;
-  `requester.Bytes` returns it for a body that breaks off mid-read.
-  An upstream's own well-formed error message is neither
-  this nor `unexpected` - pass it through.
-
-A sentinel moving to a shared class moves every branch testing it in
-the same change, or each one falls through to a captured 500. An empty
-list is not `not_found`: it answers empty.
-
-Multi-instance daemons resolve their session-scoped instance
-through `go:pkg/inventory.Resolve`, which produces `not_found`,
-`not_selected` and `not_configured`. Every session-scoped choice - an
-instance, a cluster, a module - is held by
-`go:pkg/generative/model_context/selection`, which looks the session up
-once; a context without a session is a broken invariant, never a class.
-
-### Translate at the boundary
-
-A driver's or library's own sentinel - `gorm.ErrRecordNotFound`,
-`proxmox.ErrNotFound`, a Kubernetes `IsNotFound` - is translated into
-its shared class at the call that knows what it was looking for, the
-store or client method, as `not_found.New(kind, identifier)`; so is a
-delete or update the driver reports as zero rows affected without an
-error. No surface tests a driver sentinel.
-
-A client returns classified errors. A recover stays only around a
-dependency that still panics, turning the panic into a captured error: a
-client panicking on every failure, recovered at the service, answers
-every failure as one captured 500. A write whose confirmation timed out
-against an external party may have happened, so it answers a captured
-fault saying so and asking to check before retrying - a blind retry can
-repeat it - and a create that cannot find its new identifier answers the
-same, never success with an empty one.
-
-A client classifies at its lowest layer, from the response status
-rather than the error a library decoded - a proxy's HTML 503 decodes to
-nothing. One table classifies every upstream
-(`go:pkg/web/refusal/Table`): 404 is `not_found`, 409 `conflict`, 429,
-502, 503 and 504 `unavailable` once the retries are spent, and 400, 401,
-403, 422 and every other status `unexpected`. A 401 or 403 is the
-daemon's own credential or its privileges refused - a captured fault,
-never `forbidden` - unless the client knows its upstream's 403 to be
-about a resource the caller chose, and then it sets that row. The
-requester carries the table (`WithStatus(http.StatusForbidden,
-errorsConstant.ForbiddenClass)`); a library that returns its response
-beside the error applies it at each call site, `refusal.Status` for the
-default or `refusal.NewTable().With(...).Classify` with the client's rows
-(GitLab, Jira, Mattermost, Ollama, OpenAI, Alertmanager, NetBox,
-Prometheus). A default row its upstream's source contradicts goes with
-`Without`: Prometheus answers 503 for a query timeout as well as while
-starting, and 404 only from its router, for a path the client wrote, so
-neither is `unavailable` or `not_found` there. A body that
-changes what a status means - a refused token inside a 403 - is read by
-the client's refusal hook (`WithRefusal`), which runs before the table.
-Our own daemons answer through `refusal.NewDaemonTable`, where 400 and
-422 are `validation` and 403 `forbidden`: a daemon's status is already
-its classified answer. A transport failure keeps its cause - the client
-returns the `connection.Failure` that `connection.Classify` builds,
-never an `unreachable` built from the error's text, so the guard, the
-Sentry fingerprint and the surface all read the same kind and host. An
-upstream client that no daemon of ours stands in front of has a
-`Reachable` of its own, one cheap authenticated call, so its guard's
-probe proves the token as well as the host.
-
-What an upstream answers is checked, not assumed - by its source read at
-the deployed version, a read through the deployed tool, a direct call
-with the daemon's own credentials, or an example (`../example.md`) with
-synthetic values; a closed-source peer is probed live with harmless
-requests. A class no source or probe shows is not mapped on a guess. The
-same answer can mean different things per call:
-
-- **A status that means the caller on some calls.** An upstream 400 is
-  usually the daemon's own malformed request, so the requester's default
-  reads it as `unexpected`. Where one call's 400 is seen to be the
-  caller's - an invalid value passed straight through - that request
-  sets its own row (`request.WithStatus(http.StatusBadRequest,
-  errorsConstant.ValidationClass)`), turning it into `validation` with
-  the upstream's message; every other call keeps the default. A status
-  the upstream sends for the caller's mistake and for ours alike stays
-  opt-in per call (Habitica's 400 on allocate); one
-  only the caller can cause is classified for every call (LinkAce's 400
-  and 422).
-- **An answer that means different things per call.** OPNsense answers
-  a save that failed without validation details: on set that is an
-  unknown identifier, `not_found`; on add it is a request missing its
-  wrapper, the client's own fault, left `unexpected`.
-- **An answer shared with a fault.** LinkAce answers a note for an
-  unknown link with the 403 a token without rights would get, so its
-  client looks the link up first: the lookup's 404 is the caller's
-  mistake, a 403 after it a real fault.
-- **An upstream in the tree.** One we own and that answers imprecisely
-  is fixed at its source rather than worked around in its client (the
-  iTerm bridge, `graft/py/iterm_bridge`).
-
-## Message format
-
-An error message reads `"subject condition: identifier"` - the what
-before the which. Examples: `"machine not found: 123"`,
-`"collection not found: favorites"`, `"browser unreachable"`.
-The subject tells you what failed. The identifier tells you
-which one. Construct the message where the knowledge is - the
-function that did the lookup, not the handler that routes the
-response.
-
-When wrapping an underlying error with the operation that was
-attempted, the wrap label is `"verb noun:
-%w"` - `"list tabs: %w"`, `"create entry: %w"`, `"download
-vocabulary: %w"`. Never `"failed to X"` or `"X fail"` - the
-error position already says it failed.
+- A 400 that is the caller's mistake on one call gets a row on that request
+  only (`request.WithStatus`), as Habitica's allocate does; a status only the
+  caller can cause gets the row for every call, as LinkAce's 400 and 422 do.
+- OPNsense answers a failed save the same everywhere: on set it means an
+  unknown identifier (`not_found`), on add our own malformed request
+  (`unexpected`).
+- LinkAce answers a note for an unknown link with the 403 a token without
+  rights would get, so its client looks the link up first.
+- An upstream in our own tree that answers imprecisely is fixed at its source,
+  such as the iTerm bridge in `graft/py/iterm_bridge`.

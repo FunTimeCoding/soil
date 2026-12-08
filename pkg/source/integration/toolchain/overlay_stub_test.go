@@ -3,9 +3,12 @@ package toolchain
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/testutil"
+	"github.com/funtimecoding/soil/pkg/source/build_tag"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
+	"github.com/funtimecoding/soil/pkg/source/resolve/option"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
 	"golang.org/x/tools/go/packages"
+	"os"
 	"path/filepath"
 	"testing"
 )
@@ -41,7 +44,9 @@ func TestIgnoreStubOverlayHidesMovedFile(t *testing.T) {
 			"package echo\n\nimport \"example/delta\"\n\nfunc Foxtrot() { delta.Charlie() }\n",
 		),
 	}
-	loaded, _, f := resolve.LoadPackagesUnchecked(root, overlay, "./...")
+	l := option.New(root, build_tag.Discover(os.DirFS(root)))
+	l.Overlay = overlay
+	loaded, _, f := resolve.Load(l, "./...")
 	assert.FatalOnError(t, f)
 	byPath := map[string]*packages.Package{}
 
@@ -75,7 +80,9 @@ func TestIgnoreStubOverlayOnWholePackage(t *testing.T) {
 			"//go:build ignore\n\npackage alfa\n",
 		),
 	}
-	loaded, _, f := resolve.LoadPackagesUnchecked(root, overlay, "./...")
+	l := option.New(root, build_tag.Discover(os.DirFS(root)))
+	l.Overlay = overlay
+	loaded, _, f := resolve.Load(l, "./...")
 	assert.FatalOnError(t, f)
 	var paths []string
 

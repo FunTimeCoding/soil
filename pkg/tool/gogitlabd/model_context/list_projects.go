@@ -12,7 +12,7 @@ func (s *Server) ListProjects(
 	_ mcp.CallToolRequest,
 	a argument.ListProjects,
 ) (*mcp.CallToolResult, error) {
-	instance, e := s.resolveInstance(x)
+	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "")

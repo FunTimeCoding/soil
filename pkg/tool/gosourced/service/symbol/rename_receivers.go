@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/receiver_rename"
 )
@@ -27,10 +28,11 @@ func (s *Service) RenameReceivers(
 		[]string{packagePath},
 		dryRun,
 		func(
+			v *view.View,
 			d string,
 			out *sink.Sink,
 		) (*output.Results, error) {
-			return renameReceiversThrough(d, packagePath, renames, out)
+			return renameReceiversThrough(v, d, packagePath, renames, out)
 		},
 	)
 }

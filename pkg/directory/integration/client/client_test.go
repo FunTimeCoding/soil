@@ -22,16 +22,16 @@ func TestMain(m *testing.M) {
 
 func TestServiceAccountWritesUsers(t *testing.T) {
 	c := directory_tester.Service(t)
-	name := fmt.Sprintf("uid=authorized,ou=people,%s", c.Base())
+	name := directory.UserName(c.Base(), "authorized")
 	assert.FatalOnError(
 		t,
 		c.Add(
 			name,
 			map[string][]string{
-				"objectClass": {"inetOrgPerson"},
-				"uid":         {"authorized"},
-				"cn":          {"Authorized Person"},
-				"sn":          {"Person"},
+				constant.ClassAttribute:   {constant.PersonClass},
+				constant.AccountAttribute: {"authorized"},
+				constant.NameAttribute:    {"Authorized Person"},
+				constant.SurnameAttribute: {"Person"},
 			},
 		),
 	)
@@ -48,8 +48,8 @@ func TestServiceAccountRefusedOutsideScope(t *testing.T) {
 	e := c.Add(
 		fmt.Sprintf("ou=elsewhere,%s", c.Base()),
 		map[string][]string{
-			"objectClass": {"organizationalUnit"},
-			"ou":          {"elsewhere"},
+			constant.ClassAttribute: {"organizationalUnit"},
+			"ou":                    {"elsewhere"},
 		},
 	)
 
@@ -141,11 +141,11 @@ func TestUniqueIdentifierStable(t *testing.T) {
 
 func TestAddModifyDelete(t *testing.T) {
 	c := directory.NewEnvironment()
-	name := directory_tester.Distinguished("written")
+	name := directory.UserName(c.Base(), "written")
 	assert.FatalOnError(t, c.Add(name, directory_tester.Attributes("written")))
 	found, e := c.Search(
 		"(uid=written)",
-		[]string{constant.NameAttribute, "sn"},
+		[]string{constant.NameAttribute, constant.SurnameAttribute},
 	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, found)
@@ -172,7 +172,7 @@ func TestAddModifyDelete(t *testing.T) {
 
 func TestAddDuplicateConflicts(t *testing.T) {
 	c := directory.NewEnvironment()
-	name := directory_tester.Distinguished("duplicate")
+	name := directory.UserName(c.Base(), "duplicate")
 	assert.FatalOnError(
 		t,
 		c.Add(name, directory_tester.Attributes("duplicate")),
@@ -186,22 +186,20 @@ func TestAddDuplicateConflicts(t *testing.T) {
 }
 
 func TestDeleteMissingNotFound(t *testing.T) {
+	c := directory.NewEnvironment()
 	assert.True(
 		t,
-		not_found.Is(
-			directory.NewEnvironment().Delete(
-				directory_tester.Distinguished("ghost"),
-			),
-		),
+		not_found.Is(c.Delete(directory.UserName(c.Base(), "ghost"))),
 	)
 }
 
 func TestModifyMissingNotFound(t *testing.T) {
+	c := directory.NewEnvironment()
 	assert.True(
 		t,
 		not_found.Is(
-			directory.NewEnvironment().Modify(
-				directory_tester.Distinguished("ghost"),
+			c.Modify(
+				directory.UserName(c.Base(), "ghost"),
 				map[string][]string{constant.NameAttribute: {"Nobody"}},
 			),
 		),
@@ -210,9 +208,9 @@ func TestModifyMissingNotFound(t *testing.T) {
 
 func TestSetPasswordAuthenticates(t *testing.T) {
 	c := directory.NewEnvironment()
-	name := directory_tester.Distinguished("rotated")
+	name := directory.UserName(c.Base(), "rotated")
 	attributes := directory_tester.Attributes("rotated")
-	attributes["userPassword"] = []string{"firstpassword"}
+	attributes[constant.PasswordAttribute] = []string{"firstpassword"}
 	assert.FatalOnError(t, c.Add(name, attributes))
 
 	defer func() { assert.FatalOnError(t, c.Delete(name)) }()
@@ -224,9 +222,9 @@ func TestSetPasswordAuthenticates(t *testing.T) {
 
 func TestDeleteRemovesAuthentication(t *testing.T) {
 	c := directory.NewEnvironment()
-	name := directory_tester.Distinguished("transient")
+	name := directory.UserName(c.Base(), "transient")
 	attributes := directory_tester.Attributes("transient")
-	attributes["userPassword"] = []string{"transientpassword"}
+	attributes[constant.PasswordAttribute] = []string{"transientpassword"}
 	assert.FatalOnError(t, c.Add(name, attributes))
 	_, e := c.Authenticate("transient", "transientpassword")
 	assert.FatalOnError(t, e)

@@ -6,14 +6,19 @@ import (
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/forwarding_function"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/source/build_tag"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
+	"github.com/funtimecoding/soil/pkg/source/resolve/option"
+	"os"
 )
 
 func Report() {
-	all, _, e := resolve.LoadPackages(
+	o := option.New(
 		soil.CurrentDirectory,
-		goModConstant.AllPackages,
+		build_tag.Discover(os.DirFS(soil.CurrentDirectory)),
 	)
+	o.Strict = true
+	all, _, e := resolve.Load(o, goModConstant.AllPackages)
 	errors.PanicOnError(e)
 	results := output.NewResultsWithDirectory(soil.CurrentDirectory)
 

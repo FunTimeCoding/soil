@@ -1,16 +1,17 @@
 package scan
 
 import (
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"path/filepath"
 )
 
 func (s *Service) checkTopLevelResponse(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 ) {
-	if !v.DirectoryExists(filepath.Join(path, "response")) {
+	if !vfs.DirectoryExists(v, filepath.Join(path, "response")) {
 		return
 	}
 
@@ -23,7 +24,7 @@ func (s *Service) checkTopLevelResponse(
 	}
 
 	if s.ModelContext && !s.Convert &&
-		!v.DirectoryExists(filepath.Join(path, "server")) {
+		!vfs.DirectoryExists(v, filepath.Join(path, "server")) {
 		s.addConcern(
 			constant.TopLevelResponseModelContextKey,
 			constant.TopLevelResponseModelContextText,

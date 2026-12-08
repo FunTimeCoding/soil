@@ -3,15 +3,16 @@ package scan
 import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"path/filepath"
 	"sort"
 	"strings"
 )
 
 func IdentityWarnings(
-	v *virtual_file_system.System,
+	v fs.FS,
 	services []*Service,
 ) []*concern.Concern {
 	checked := map[string]bool{}
@@ -23,11 +24,11 @@ func IdentityWarnings(
 	var result []*concern.Concern
 	toolDirectory := "pkg/tool"
 
-	if !v.DirectoryExists(toolDirectory) {
+	if !vfs.DirectoryExists(v, toolDirectory) {
 		return nil
 	}
 
-	for _, name := range v.MustReadDirectory(toolDirectory) {
+	for _, name := range vfs.MustNames(v, toolDirectory) {
 		if !strings.HasPrefix(name, soil.Go) {
 			continue
 		}
@@ -38,7 +39,7 @@ func IdentityWarnings(
 
 		path := filepath.Join(toolDirectory, name)
 
-		if !v.DirectoryExists(filepath.Join(path, constant.ConstantDirectory)) {
+		if !vfs.DirectoryExists(v, filepath.Join(path, constant.ConstantDirectory)) {
 			continue
 		}
 

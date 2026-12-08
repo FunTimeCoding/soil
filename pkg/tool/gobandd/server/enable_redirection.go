@@ -14,7 +14,7 @@ func (s *Server) EnableRedirection(
 	x context.Context,
 	r server.EnableRedirectionRequestObject,
 ) (server.EnableRedirectionResponseObject, error) {
-	instance, e := s.resolveInstance(r.Body.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Body.Instance)
 
 	if not_found.Is(e) {
 		return server.EnableRedirection404JSONResponse(*clientError(e)), nil

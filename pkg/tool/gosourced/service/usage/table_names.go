@@ -4,11 +4,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/load"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/usage/reading"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"go/types"
 	"gorm.io/gorm/schema"
 )
 
 func tableNames(
+	v *view.View,
 	directory string,
 	stores map[string]*reading.Store,
 	missing unloaded,
@@ -46,7 +48,10 @@ func tableNames(
 		return result, nil
 	}
 
-	all, broken, _, e := load.Lenient(directory, sortedKeys(paths)...)
+	all, broken, _, e := load.Lenient(
+		directory,
+		v.Tags(directory),
+		sortedKeys(paths)...)
 
 	if e != nil {
 		return nil, e

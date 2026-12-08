@@ -2,12 +2,12 @@ package transcript
 
 import (
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude/tool_call"
-	"github.com/funtimecoding/soil/pkg/source/warm_tree"
 	"github.com/funtimecoding/soil/pkg/system"
 	goauditConstant "github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/audit_configuration"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/coverage"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_tree"
 	"path/filepath"
 	"time"
 )

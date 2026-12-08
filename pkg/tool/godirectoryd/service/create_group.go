@@ -1,7 +1,8 @@
 package service
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/constant"
+	"github.com/funtimecoding/soil/pkg/directory"
+	directoryConstant "github.com/funtimecoding/soil/pkg/directory/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/types/group"
 	"strconv"
 )
@@ -16,11 +17,15 @@ func (s *Service) CreateGroup(name string) (*group.Group, error) {
 	f := s.attempt(
 		func() error {
 			return s.directory.Add(
-				s.groupName(name),
+				directory.GroupName(s.directory.Base(), name),
 				map[string][]string{
-					constant.ClassAttribute:       {constant.GroupClass},
-					constant.NameAttribute:        {name},
-					constant.GroupNumberAttribute: {strconv.Itoa(number)},
+					directoryConstant.ClassAttribute: {
+						directoryConstant.GroupClass,
+					},
+					directoryConstant.NameAttribute: {name},
+					directoryConstant.GroupNumberAttribute: {
+						strconv.Itoa(number),
+					},
 				},
 			)
 		},

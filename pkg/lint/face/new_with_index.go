@@ -7,12 +7,13 @@ import (
 )
 
 func NewWithIndex(
-	w *index.Workspace,
+	snapshot *index.Snapshot,
 	loaded []*packages.Package,
 ) *Set {
 	result := New(loaded)
+	externals := index.Externals[*[]*fact.Interface](snapshot, Kind())
 
-	for _, interfaces := range index.Externals[*[]*fact.Interface](w, Kind()) {
+	for _, interfaces := range externals {
 		result.Add(*interfaces)
 	}
 

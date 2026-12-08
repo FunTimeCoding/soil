@@ -8,7 +8,7 @@ import (
 
 func TestFlagged(t *testing.T) {
 	results := lint_tester.New(t).UnclosedResource("testdata/src/flagged")
-	testutil.AssertBlocked(t, results, 17)
+	testutil.AssertBlocked(t, results, 19)
 	testutil.AssertBlockedContains(t, results, "PanicClose(r.Body)")
 	testutil.AssertBlockedContains(t, results, "local is never closed")
 	testutil.AssertBlockedContains(t, results, "c is never closed")
@@ -26,6 +26,16 @@ func TestFlagged(t *testing.T) {
 		t,
 		results,
 		"newClient() passed to newSettings is never closed",
+	)
+	testutil.AssertBlockedContains(
+		t,
+		results,
+		"newPool() is never closed; assign it",
+	)
+	testutil.AssertBlockedContains(
+		t,
+		results,
+		"newPoolBuilder().Insecure().Build() is never closed; assign it",
 	)
 }
 

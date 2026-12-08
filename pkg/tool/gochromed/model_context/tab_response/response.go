@@ -6,4 +6,5 @@ type Response struct {
 	Locator    string `json:"url"`
 	Type       string `json:"type,omitempty"`
 	Parent     string `json:"parent,omitempty"`
+	Ready      string `json:"ready,omitempty"`
 }

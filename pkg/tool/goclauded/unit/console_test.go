@@ -3,6 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/assert/fixture"
+	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/console_tester"
@@ -126,7 +127,9 @@ func TestStatusLineRendersAndStores(t *testing.T) {
 	s := base.New(t)
 	c := console_tester.New(t, s.Client())
 	c.Register("11111111-2222-3333-4444-555555555555")
-	line := c.StatusLine([]byte(fixture.Read("claude", "status-line.json")))
+	line := c.StatusLine(
+		[]byte(fixture.Read(systemConstant.ClaudePath, "status-line.json")),
+	)
 	assert.String(t, "Fable 5 18%", line)
 	record := s.Store.GetSession("11111111-2222-3333-4444-555555555555")
 	assert.FatalNotNil(t, record)
@@ -140,7 +143,7 @@ func TestStatusLineKeepsUnmappedModelName(t *testing.T) {
 	c := console_tester.New(t, s.Client())
 	c.Register("11111111-2222-3333-4444-555555555555")
 	body := strings.ReplaceAll(
-		fixture.Read("claude", "status-line.json"),
+		fixture.Read(systemConstant.ClaudePath, "status-line.json"),
 		"Fable 5",
 		"Opus 4.6",
 	)
@@ -151,7 +154,9 @@ func TestStatusLineRecordsFableFromModelScope(t *testing.T) {
 	s := base.New(t)
 	c := console_tester.New(t, s.Client())
 	c.Register("11111111-2222-3333-4444-555555555555")
-	c.StatusLine([]byte(fixture.Read("claude", "status-line.json")))
+	c.StatusLine(
+		[]byte(fixture.Read(systemConstant.ClaudePath, "status-line.json")),
+	)
 	snapshot, e := s.Store.Store.LatestFableSnapshot()
 	assert.FatalOnError(t, e)
 	assert.FatalNotNil(t, snapshot)
@@ -170,7 +175,7 @@ func TestStatusLineWithoutModelScopeRecordsNoFable(t *testing.T) {
 	c := console_tester.New(t, s.Client())
 	c.Register("11111111-2222-3333-4444-555555555555")
 	body := strings.ReplaceAll(
-		fixture.Read("claude", "status-line.json"),
+		fixture.Read(systemConstant.ClaudePath, "status-line.json"),
 		`"display_name": "Fable"`,
 		`"display_name": "Opus"`,
 	)
@@ -185,7 +190,7 @@ func TestStatusLineLeavesMissingResetZero(t *testing.T) {
 	c := console_tester.New(t, s.Client())
 	c.Register("11111111-2222-3333-4444-555555555555")
 	body := strings.ReplaceAll(
-		fixture.Read("claude", "status-line.json"),
+		fixture.Read(systemConstant.ClaudePath, "status-line.json"),
 		`"resets_at": 1700003600`,
 		`"resets_at": 0`,
 	)
@@ -202,7 +207,7 @@ func TestStatusLineRecordsWeekWithoutFiveHour(t *testing.T) {
 	c := console_tester.New(t, s.Client())
 	c.Register("11111111-2222-3333-4444-555555555555")
 	body := strings.ReplaceAll(
-		fixture.Read("claude", "status-line.json"),
+		fixture.Read(systemConstant.ClaudePath, "status-line.json"),
 		`"five_hour": {
       "used_percentage": 31,
       "resets_at": 1700003600
@@ -224,7 +229,7 @@ func TestStatusLineSkipsSnapshotWithoutSevenDay(t *testing.T) {
 	c := console_tester.New(t, s.Client())
 	c.Register("11111111-2222-3333-4444-555555555555")
 	body := strings.ReplaceAll(
-		fixture.Read("claude", "status-line.json"),
+		fixture.Read(systemConstant.ClaudePath, "status-line.json"),
 		`"seven_day": {
       "used_percentage": 1,
       "resets_at": 1700006400
@@ -242,7 +247,7 @@ func TestStatusLineRateSnapshotDedupe(t *testing.T) {
 	s := base.New(t)
 	c := console_tester.New(t, s.Client())
 	c.Register("11111111-2222-3333-4444-555555555555")
-	body := []byte(fixture.Read("claude", "status-line.json"))
+	body := []byte(fixture.Read(systemConstant.ClaudePath, "status-line.json"))
 	c.StatusLine(body)
 	first, e := s.Store.Store.LatestRateSnapshot()
 	assert.FatalOnError(t, e)

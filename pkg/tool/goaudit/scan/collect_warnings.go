@@ -1,14 +1,15 @@
 package scan
 
 import (
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/audit_configuration"
+	"github.com/funtimecoding/soil/pkg/vfs"
+	"io/fs"
 	"path/filepath"
 )
 
 func (s *Service) collectWarnings(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 	configuration *audit_configuration.Configuration,
 ) {
@@ -32,7 +33,7 @@ func (s *Service) collectWarnings(
 	s.checkServerPatterns(v, path)
 	s.checkSurfaceHoldsDaemon(v, path)
 
-	if v.DirectoryExists(filepath.Join(path, constant.DaemonDirectory)) {
+	if vfs.DirectoryExists(v, filepath.Join(path, constant.DaemonDirectory)) {
 		s.checkDaemonShape(v, path)
 	} else if configuration.Daemon {
 		s.checkMissingDaemon(v, path)

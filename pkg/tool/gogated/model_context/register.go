@@ -20,44 +20,33 @@ func (s *Server) register() {
 		mcp.NewTool(
 			constant.CreateClient,
 			mcp.WithDescription(
-				"Register a relying party with this fleet's shape - authorization_code and refresh_token grants, client_secret_post, openid, offline, profile and email scopes. The secret is returned once. For RFC 7591 dynamic registration with protocol defaults, POST /register instead.",
+				"Register a daemon or scheduled job as one client under its own identity name, with the grants its roles need: a redirect locator signs people in (authorization_code and refresh_token, openid, offline, profile and email scopes), daemons to call give it the client_credentials grant, whose tokens name it as subject and open only those daemons. client_secret_post; the secret is returned once. For RFC 7591 dynamic registration with protocol defaults, POST /register instead.",
+			),
+			mcp.WithString(
+				"name",
+				mcp.Required(),
+				mcp.Description("the daemon's identity name, e.g. goatlasd"),
 			),
 			mcp.WithString(
 				"redirect_locator",
-				mcp.Required(),
 				mcp.Description(
-					"Callback locator, normally https://<host>/callback; several separated by spaces",
+					"Callback locator for signing people in, normally https://<host>/callback; several separated by spaces",
+				),
+			),
+			mcp.WithString(
+				"audience",
+				mcp.Description(
+					"identity names of the daemons it may call, separated by spaces, e.g. gonetboxd gopnsensed",
 				),
 			),
 			mcp.WithString(
 				"scope",
 				mcp.Description(
-					"Space-separated scopes; defaults to 'openid offline profile email', which covers what soil's sign-in client requests",
+					"Space-separated scopes for signing people in; defaults to 'openid offline profile email', which covers what soil's sign-in client requests",
 				),
 			),
 		),
 		mcp.NewTypedToolHandler(s.createClient),
-	)
-	s.server.AddTool(
-		mcp.NewTool(
-			constant.CreateMachineClient,
-			mcp.WithDescription(
-				"Register a machine client - a daemon or scheduled job calling other daemons with the client_credentials grant, under its own name. Its tokens name it as subject and open only the daemons listed as its audience. The secret is returned once.",
-			),
-			mcp.WithString(
-				"name",
-				mcp.Required(),
-				mcp.Description("the caller's identity name, e.g. goatlasd"),
-			),
-			mcp.WithString(
-				"audience",
-				mcp.Required(),
-				mcp.Description(
-					"identity names of the daemons it may call, separated by spaces, e.g. gonetboxd gopnsensed",
-				),
-			),
-		),
-		mcp.NewTypedToolHandler(s.createMachineClient),
 	)
 	s.server.AddTool(
 		mcp.NewTool(

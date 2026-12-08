@@ -5,7 +5,7 @@ import "github.com/funtimecoding/soil/pkg/tool/gofix/integration/module_tester/m
 func (o *Tester) ReplacedLibrary() string {
 	o.t.Helper()
 
-	return module.New(o.t,"other.test/lib").
+	return module.New(o.t, "other.test/lib").
 		File(
 			"alfa/send.go",
 			"package alfa\n\nfunc SendMsg() string {\n\treturn \"x\"\n}\n",

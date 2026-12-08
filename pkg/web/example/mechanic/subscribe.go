@@ -14,6 +14,6 @@ func (s *Server) subscribe(
 	s.pulse++
 	s.count++
 	s.mutex.Unlock()
-	s.notifier.Notify()
+	s.notifier.NotifyDebounced()
 	s.view.RenderFragment(w, html.Span(gomponents.Text("pulsed")))
 }

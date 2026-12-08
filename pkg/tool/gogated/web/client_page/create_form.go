@@ -20,13 +20,23 @@ func CreateForm(
 
 	return entry.New(constant.CreatePath, "Create").
 		Alert(alert).
+		Text(
+			constant.DaemonField,
+			"Daemon name",
+			values.Get(constant.DaemonField),
+		).
+		Required().
 		TextArea(
 			constant.LocatorsField,
-			"Redirect Locators (one per line)",
+			"Redirect Locators, to sign people in (one per line)",
 			values.Get(constant.LocatorsField),
 		).
 		Lines("3").
-		Required().
+		Text(
+			constant.AudiencesField,
+			"Daemons it calls (space-separated)",
+			values.Get(constant.AudiencesField),
+		).
 		Text(constant.ScopesField, "Scopes", scopes).
 		Node()
 }

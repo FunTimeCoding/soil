@@ -5,7 +5,7 @@ import (
 	"path"
 )
 
-func (w *Workspace) fetch(
+func (s *Snapshot) fetch(
 	kind string,
 	slot string,
 	key string,
@@ -13,15 +13,15 @@ func (w *Workspace) fetch(
 ) (any, bool) {
 	k := path.Join(kind, slot)
 
-	if e := w.memo[k]; e != nil && e.Key == key {
+	if e := s.memo[k]; e != nil && e.Key == key {
 		return e.Value, true
 	}
 
-	if !w.store.Read(kind, key, fresh) {
+	if !s.store.Read(kind, key, fresh) {
 		return nil, false
 	}
 
-	w.memo[k] = memo_entry.New(key, fresh)
+	s.memo[k] = memo_entry.New(key, fresh)
 
 	return fresh, true
 }

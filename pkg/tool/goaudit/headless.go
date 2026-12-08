@@ -3,13 +3,13 @@ package goaudit
 import (
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan"
+	"io/fs"
 )
 
 func headless(
 	root string,
-	v *virtual_file_system.System,
+	v fs.FS,
 	e []*scan.Service,
 	identityWarnings []*concern.Concern,
 ) *output.Results {

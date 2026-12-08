@@ -1,6 +1,7 @@
 package goproxmox
 
 import (
+	inventoryConstant "github.com/funtimecoding/soil/pkg/inventory/constant"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmox/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmox/constant"
@@ -19,9 +20,9 @@ func New(
 	}
 	result.PersistentFlags().StringVar(
 		c.Instance(),
-		"instance",
+		inventoryConstant.InstanceFlag,
 		"",
-		"Proxmox instance name",
+		inventoryConstant.InstanceUsage,
 	)
 	result.AddCommand(listInstances(c))
 	result.AddCommand(listNodes(c))

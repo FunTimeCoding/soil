@@ -1,8 +1,9 @@
 package service
 
 import (
+	"github.com/funtimecoding/soil/pkg/directory"
+	directoryConstant "github.com/funtimecoding/soil/pkg/directory/constant"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
-	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/types/group"
 	"slices"
 )
@@ -22,15 +23,18 @@ func (s *Service) AddMember(
 	}
 
 	if slices.Contains(current.Member, account) {
-		return nil, conflict.Exists(constant.MemberAttribute, account)
+		return nil, conflict.Exists(directoryConstant.MemberAttribute, account)
 	}
 
 	g := s.attempt(
 		func() error {
 			return s.directory.Modify(
-				s.groupName(name),
+				directory.GroupName(s.directory.Base(), name),
 				map[string][]string{
-					constant.MemberAttribute: append(current.Member, account),
+					directoryConstant.MemberAttribute: append(
+						current.Member,
+						account,
+					),
 				},
 			)
 		},

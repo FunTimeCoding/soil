@@ -12,13 +12,18 @@ func (s *Server) CreateTab(
 	_ mcp.CallToolRequest,
 	a argument.CreateTab,
 ) (*mcp.CallToolResult, error) {
-	identifier, e := s.service.CreateTab(a.Locator)
+	v, e := s.service.CreateTab(a.Locator)
 
 	if e != nil {
 		return s.captureDetail(x, e)
 	}
 
 	return response.SuccessAny(
-		map[string]any{"tab_id": identifier, "url": a.Locator},
+		map[string]any{
+			"tab_id": v.Identifier,
+			"url":    v.Locator,
+			"title":  v.Title,
+			"ready":  v.Ready,
+		},
 	)
 }

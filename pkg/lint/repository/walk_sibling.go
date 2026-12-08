@@ -18,7 +18,7 @@ func (r *Repository) walkSibling(sibling string) *sibling_walk.Walk {
 	result.Directories[path.Clean(sibling)] = true
 
 	for _, p := range t.Paths() {
-		e, _ := t.Stat(p)
+		e, _ := t.Entry(p)
 		relative := path.Join(sibling, p)
 
 		if e.Directory {

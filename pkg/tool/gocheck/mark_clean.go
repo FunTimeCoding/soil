@@ -3,8 +3,8 @@ package gocheck
 import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/module_graph"
-	"github.com/funtimecoding/soil/pkg/source/types/layer_change"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/clean_cache"
+	"github.com/funtimecoding/soil/pkg/vfs/types/layer_change"
 )
 
 func markClean(

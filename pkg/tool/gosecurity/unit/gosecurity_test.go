@@ -104,11 +104,11 @@ func TestReadCommandsEmitDaemonResults(t *testing.T) {
 	c.SeedScoreStatus(client.ScoreStatus{Filled: true, Mirrored: 3})
 
 	for expect, arguments := range map[string][]string{
-		`"name":"alfa"`:                       {"system", "alfa"},
-		`"vulnerability":"CVE-2099-00001"`:    {"findings", "--score", "9"},
-		`"source":"tango-utils"`:              {"upgrade", "trixie", "tango-utils"},
-		`"identifier":"CVE-2099-00001"`:       {"affected", "CVE-2099-00001"},
-		`"mirrored":3`:                        {"scores"},
+		`"name":"alfa"`:                    {"system", "alfa"},
+		`"vulnerability":"CVE-2099-00001"`: {"findings", "--score", "9"},
+		`"source":"tango-utils"`:           {"upgrade", "trixie", "tango-utils"},
+		`"identifier":"CVE-2099-00001"`:    {"affected", "CVE-2099-00001"},
+		`"mirrored":3`:                     {"scores"},
 	} {
 		output, _, code := o.Run(c, arguments...)
 		assert.Integer(t, 0, code)

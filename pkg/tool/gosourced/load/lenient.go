@@ -2,15 +2,17 @@ package load
 
 import (
 	"github.com/funtimecoding/soil/pkg/source/resolve"
+	"github.com/funtimecoding/soil/pkg/source/resolve/option"
 	"go/token"
 	"golang.org/x/tools/go/packages"
 )
 
 func Lenient(
 	directory string,
+	tags []string,
 	patterns ...string,
 ) ([]*packages.Package, []*packages.Package, *token.FileSet, error) {
-	all, set, e := resolve.LoadPackagesUnchecked(directory, nil, patterns...)
+	all, set, e := resolve.Load(option.New(directory, tags), patterns...)
 
 	if e != nil {
 		return nil, nil, nil, e

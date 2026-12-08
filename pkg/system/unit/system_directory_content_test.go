@@ -16,7 +16,6 @@ func TestDirectoryContent(t *testing.T) {
 			"backrest",
 			"board",
 			"claude",
-			"directory",
 			"disk",
 			"hypertext",
 			"license",

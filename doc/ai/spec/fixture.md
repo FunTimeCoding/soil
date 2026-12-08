@@ -1,100 +1,51 @@
 # Fixture Pattern
 
-Test fixtures (static files used by tests) live at
-`<repo-root>/fixture/<subdir>/` and are loaded via helpers in
-`pkg/assert/fixture`. The root is located by walking up from the test work
-directory to the nearest git root - so paths are always absolute and
-test-location independent.
+Where the static files tests read live, and how a test reaches them. Read it
+before adding a fixture file. They live under `fixture/<subdirectory>/` at the
+repository root, found through the git root, so a path never depends on where
+the test runs.
 
 ## Helpers
 
-```go
-import "github.com/funtimecoding/soil/pkg/assert/fixture"
+`pkg/assert/fixture` takes the subdirectory and the file name:
 
-fixture.Path("hypertext", "test.html")   // → absolute path string
-fixture.File("hypertext", "test.html")   // → *os.File (already opened)
-fixture.Read("markdown", "1.md")         // → file contents as string
-```
+| Helper | Gives |
+|--------|-------|
+| `fixture.Path(...)` | the absolute path, for code that takes a path |
+| `fixture.Read(...)` | the content as a string |
+| `fixture.Open(t, ...)` | an open `*os.File`, closed on cleanup |
 
-- Use `Path` when passing to a function that takes a file path.
-- Use `File` when passing to a function that takes `*os.File` (e.g.
-  `goquery.NewDocumentFromReader`).
-- Use `Read` when you need the raw string content in the test itself.
-
-## Directory Layout
-
-```
-<repo-root>/
-└── fixture/
-    ├── hypertext/      # HTML test files
-    ├── markdown/       # Markdown test files
-    └── <subdir>/       # One subdir per domain/package under test
-```
-
-Each subdirectory groups fixtures for a single domain. Subdirectory names are
-string constants so callers never hardcode bare strings.
-
-## Subdirectory Constants
-
-Constants keep fixture paths refactorable and prevent bare string literals in
-tests.
-
-**soil** - constants live in `pkg/system/constant/constant.go`:
+From `pkg/vulnerability/unit/debian_test.go`, a fixture as a fake upstream's
+answer:
 
 ```go
-HypertextPath = "hypertext"
-MarkdownPath  = "markdown"
-```
-
-In other repos, define equivalent constants in a dedicated directory-constant
-package and add one entry per fixture subdirectory whenever a new one is
-created.
-
-## Test Pattern
-
-```go
-import (
-    "github.com/funtimecoding/soil/pkg/assert"
-    "github.com/funtimecoding/soil/pkg/assert/fixture"
-    "github.com/funtimecoding/soil/pkg/system/constant"
-    "testing"
+s := upstream_server.New(
+	t,
+	upstream_server.WithAnswer(
+		fixture.Read(systemConstant.VulnerabilityPath, "debian.json"),
+	),
 )
-
-func TestTitle(t *testing.T) {
-    assert.String(
-        t,
-        "Test Title",
-        Title(Document(fixture.File(constant.HypertextPath, "test.html"))),
-    )
-}
-
-func TestParse(t *testing.T) {
-    assert.String(
-        t,
-        "## Example\n\n...",
-        fixture.Read(constant.MarkdownPath, "1.md"),
-    )
-}
 ```
+
+## Subdirectories
+
+Each subdirectory holds one domain's fixtures, and its name is a constant in
+`pkg/system/constant`, such as `VulnerabilityPath` or `MarkdownPath`, added with
+the subdirectory. A repository using soil keeps its own subdirectory constants
+in a constant package of its own.
 
 ## Fixture content
 
-Fixtures use boring synthetic vocabulary: reserved names
-(`host.example`, `server.test`), NATO-alphabet placeholders,
-generic technical nouns. Never invent
-sensitive-flavored names or values (`CardNumber`, recovery
-codes, card digits) - invented structure silhouettes private
-structure just as effectively as copied structure, and this
-repository is public. This applies at writing time; whatever
-scanning happens at push time is the second net, not the first.
+Fixtures use boring synthetic vocabulary: reserved names (`host.example`,
+`server.test`), NATO-alphabet placeholders, generic technical nouns. Never
+invent sensitive-looking names or values, such as `CardNumber`, recovery codes
+or card digits: this repository is public, and an invented structure outlines
+a private one as well as a copied one does. That holds while writing; a scan
+at push time is the second net, not the first.
 
-## Do Not Use testdata Directories
+## No testdata directories
 
-Do not put fixtures inside packages as `<path>/testdata/` directories. All
-fixtures belong at the repo root under `fixture/`. This keeps fixtures
-discoverable, shareable across packages, and consistent with the repo-root
-resolution pattern.
-
-**Exception:** analyzers under `pkg/lint/analyzer/` use `<path>/testdata/`
-because Go's `analysistest` framework requires that exact layout. That is the
-only allowed use.
+Fixtures go under `fixture/` rather than into a package's `<path>/testdata/`, so
+they stay discoverable and shared across packages. The exception is Go source
+packages a test loads as its input: the lint integration tests'
+`<path>/testdata/src/` and gosourced's `pkg/tool/gosourced/service/testdata/`.

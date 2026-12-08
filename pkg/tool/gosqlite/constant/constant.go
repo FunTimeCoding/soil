@@ -14,8 +14,3 @@ const (
 	InsecureEnvironment = "GOSQLITE_INSECURE"
 	TokenEnvironment    = "GOSQLITE_TOKEN"
 )
-
-const (
-	InstanceFlag  = "instance"
-	InstanceUsage = "Instance name (optional when only one instance is configured)"
-)

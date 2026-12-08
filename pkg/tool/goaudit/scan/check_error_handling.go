@@ -1,12 +1,12 @@
 package scan
 
 import (
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/audit_configuration"
+	"io/fs"
 )
 
 func (s *Service) checkErrorHandling(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 	configuration *audit_configuration.Configuration,
 ) {

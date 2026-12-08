@@ -60,7 +60,6 @@ func Prepare(
 	plan.Constraints = constraints
 	plan.Resolver = resolve.NewNames(plan.All)
 	plan.Qualifications = map[string]*relocation.FileQualification{}
-	plan.CreateTarget = plan.Target == nil
 	plan.TargetPackageName = path.Base(plan.TargetPackagePath)
 
 	if plan.Target != nil {

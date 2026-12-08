@@ -1,17 +1,21 @@
 package workspace
 
-import "github.com/funtimecoding/soil/pkg/source/module_graph"
+import (
+	"github.com/funtimecoding/soil/pkg/source/concurrent_write"
+	"github.com/funtimecoding/soil/pkg/source/module_graph"
+)
 
 func (w *Workspace) Commit() ([]string, error) {
 	if len(w.layer.Changes()) == 0 {
 		return nil, nil
 	}
 
-	graphs := make([]*module_graph.Graph, 0, len(w.roots))
-
-	for _, root := range w.roots {
-		graphs = append(graphs, module_graph.Build(root))
-	}
-
-	return w.layer.Commit(graphs)
+	return w.layer.Commit(
+		concurrent_write.Guard(
+			w.layer.Roots(),
+			func() []*module_graph.Graph {
+				return module_graph.BuildEach(w.layer.Trees(), w.roots...)
+			},
+		),
+	)
 }

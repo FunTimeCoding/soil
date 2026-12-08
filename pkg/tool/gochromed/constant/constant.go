@@ -18,6 +18,10 @@ const (
 
 	ChromiumPeer = "chromium browser"
 
+	TabStateAsleep  = "asleep"
+	TabStateLoaded  = "complete"
+	TabStateTimeout = time.Second
+
 	DownloadDirectoryEnvironment = "CHROME_DOWNLOAD_DIRECTORY"
 
 	ListTabs   = "list_tabs"
@@ -28,9 +32,13 @@ const (
 	CloseTab   = "close_tab"
 	CreateTab  = "create_tab"
 	ReadBody   = "read_body"
-	Click      = "click"
-	Fill       = "fill"
-	Direct     = "direct"
-	Wake       = "wake"
-	TabHistory = "history"
+	Download   = "download"
+	TabState   = "tab_state"
+
+	IncludeLoaded = "include_loaded"
+	Click         = "click"
+	Fill          = "fill"
+	Direct        = "direct"
+	Wake          = "wake"
+	TabHistory    = "history"
 )

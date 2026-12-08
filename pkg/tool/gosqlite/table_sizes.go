@@ -2,17 +2,12 @@ package gosqlite
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/terminal"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/face"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlite/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/generated/client"
 	"github.com/spf13/cobra"
 )
 
-func tableSizes(
-	c face.Client,
-	t *terminal.Terminal,
-	instance *string,
-) *cobra.Command {
+func tableSizes(x *command_context.Context) *cobra.Command {
 	return &cobra.Command{
 		Use:   "table-sizes",
 		Short: "Show row counts and bytes per table, largest first",
@@ -20,11 +15,11 @@ func tableSizes(
 			_ *cobra.Command,
 			_ []string,
 		) {
-			r, e := c.TableSizes(
+			r, e := x.Client().TableSizes(
 				context.Background(),
-				&client.TableSizesParams{Instance: instancePointer(instance)},
+				&client.TableSizesParams{Instance: x.Instance()},
 			)
-			t.EmitValue(r, e)
+			x.Terminal().EmitValue(r, e)
 		},
 	}
 }

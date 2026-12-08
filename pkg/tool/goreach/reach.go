@@ -3,7 +3,7 @@ package goreach
 import (
 	"github.com/funtimecoding/soil/pkg/lint/reach"
 	"github.com/funtimecoding/soil/pkg/source/inventory"
-	"github.com/funtimecoding/soil/pkg/source/warm_forest"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 )
 
 func Reach(

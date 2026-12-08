@@ -1,14 +1,14 @@
 package scan
 
 import (
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
+	"io/fs"
 	"path/filepath"
 	"slices"
 	"strconv"
 )
 
 func importingDirectories(
-	v *virtual_file_system.System,
+	v fs.FS,
 	directory string,
 	matches func(string) bool,
 ) []string {

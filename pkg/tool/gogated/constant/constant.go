@@ -31,10 +31,8 @@ const (
 
 	ListClient   = "list_client"
 	CreateClient = "create_client"
-
-	CreateMachineClient = "create_machine_client"
-	UpdateClient        = "update_client"
-	DeleteClient        = "delete_client"
+	UpdateClient = "update_client"
+	DeleteClient = "delete_client"
 
 	SourceField     = "source"
 	SourceLocal     = "local"
@@ -48,15 +46,14 @@ const (
 	DirectoryRejectedMessage = "The directory rejected those credentials"
 	DirectoryAwayMessage     = "The directory can't be reached right now. Try again shortly, or sign in with a local account."
 
-	LoginSessionTimeToLive = 5 * time.Minute
-	CleanInterval          = time.Minute
-	DirectoryPeer          = "directory"
-	RedirectRequired       = "at least one redirect locator is required"
-	AudienceRequired       = "a machine token names the daemon it opens in audience"
-	MachineNameRequired    = "a machine client needs a name"
-	AudiencesRequired      = "a machine client needs at least one daemon to call"
-	ClientTaken            = "client %s already exists"
-	CleanFailed            = "clean deferred: %v"
+	LoginSessionTimeToLive     = 5 * time.Minute
+	CleanInterval              = time.Minute
+	DirectoryPeer              = "directory"
+	RedirectOrAudienceRequired = "a client needs a redirect locator or a daemon to call"
+	AudienceRequired           = "a machine token names the daemon it opens in audience"
+	NameRequired               = "a client calling daemons needs its daemon's name"
+	ClientTaken                = "client %s already exists"
+	CleanFailed                = "clean deferred: %v"
 
 	AuthenticationIdleTimeToLive     = 7 * 24 * time.Hour
 	AuthenticationAbsoluteTimeToLive = 30 * 24 * time.Hour
@@ -75,7 +72,9 @@ const (
 	DeleteSuffix             = "/delete"
 	IdentifierParameter      = "identifier"
 	IdentifierPattern        = "{identifier}"
+	DaemonField              = "daemon"
 	LocatorsField            = "redirect_locators"
+	AudiencesField           = "audiences"
 	ScopesField              = "scopes"
 
 	GrantAuthorizationCode      = "authorization_code"

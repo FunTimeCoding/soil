@@ -3,6 +3,7 @@ package load
 import (
 	"github.com/funtimecoding/soil/pkg/errors/load_failure"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
+	"github.com/funtimecoding/soil/pkg/source/resolve/option"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"go/token"
 	"golang.org/x/tools/go/packages"
@@ -11,10 +12,11 @@ import (
 
 func Around(
 	directory string,
+	tags []string,
 	reached map[string]bool,
 	patterns ...string,
 ) ([]*packages.Package, *token.FileSet, error) {
-	all, set, e := resolve.LoadPackagesUnchecked(directory, nil, patterns...)
+	all, set, e := resolve.Load(option.New(directory, tags), patterns...)
 
 	if e != nil {
 		return nil, nil, e

@@ -1,14 +1,15 @@
 package scan
 
 import (
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
+	"github.com/funtimecoding/soil/pkg/vfs"
 	"go/ast"
+	"io/fs"
 	"path/filepath"
 )
 
 func (s *Service) checkModelContext(
-	v *virtual_file_system.System,
+	v fs.FS,
 	path string,
 ) {
 	if !s.ModelContext {
@@ -17,12 +18,12 @@ func (s *Service) checkModelContext(
 
 	mc := filepath.Join(path, constant.ModelContextDirectory)
 
-	if !v.Has(filepath.Join(mc, constant.MountFileName)) {
+	if !vfs.Exists(v, filepath.Join(mc, constant.MountFileName)) {
 		s.addConcern(constant.MissingMountKey, constant.MissingMountText, path)
 	}
 
-	if !v.Has(filepath.Join(mc, constant.CaptureFile)) &&
-		!v.Has(filepath.Join(mc, constant.AnswerMessageFile)) {
+	if !vfs.Exists(v, filepath.Join(mc, constant.CaptureFile)) &&
+		!vfs.Exists(v, filepath.Join(mc, constant.AnswerMessageFile)) {
 		s.addConcern(
 			constant.MissingCaptureFailKey,
 			constant.MissingCaptureFailText,
@@ -30,7 +31,7 @@ func (s *Service) checkModelContext(
 		)
 	}
 
-	if v.Has(filepath.Join(mc, "nested.go")) {
+	if vfs.Exists(v, filepath.Join(mc, "nested.go")) {
 		s.addConcern(constant.StaleNestedKey, constant.StaleNestedText, path)
 	}
 

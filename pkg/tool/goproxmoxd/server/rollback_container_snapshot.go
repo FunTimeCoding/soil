@@ -15,7 +15,7 @@ func (s *Server) RollbackContainerSnapshot(
 	x context.Context,
 	r server.RollbackContainerSnapshotRequestObject,
 ) (server.RollbackContainerSnapshotResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.RollbackContainerSnapshot404JSONResponse(*clientError(e)), nil

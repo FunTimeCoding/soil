@@ -17,7 +17,7 @@ func RetargetTree(
 	return RetargetFiles(
 		repository,
 		o,
-		markdownFiles(repository.Files, o),
+		markdownFiles(repository.Paths, o),
 		moves,
 	)
 }

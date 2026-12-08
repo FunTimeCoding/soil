@@ -8,13 +8,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/index"
-	"github.com/funtimecoding/soil/pkg/source/layer"
+	"github.com/funtimecoding/soil/pkg/source/types/load_source"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/option"
 	"github.com/funtimecoding/soil/pkg/tool/gofix"
 	gofixConstant "github.com/funtimecoding/soil/pkg/tool/gofix/constant"
 	gofixOption "github.com/funtimecoding/soil/pkg/tool/gofix/option"
 	"github.com/funtimecoding/soil/pkg/tool/gofix/workspace"
+	"github.com/funtimecoding/soil/pkg/vfs/layer"
 	"go/token"
 	"golang.org/x/tools/go/packages"
 )
@@ -24,9 +25,10 @@ func gofixStage(
 	patterns []string,
 	shown []string,
 	reported map[string]bool,
-	handle *index.Workspace,
+	snapshot *index.Snapshot,
 	loaded []*packages.Package,
 	set *token.FileSet,
+	source *load_source.Source,
 	parent *layer.Layer,
 ) (*workspace.Workspace, *output.Results) {
 	f := gofixOption.New()
@@ -36,9 +38,10 @@ func gofixStage(
 	f.Diff = !o.Fix
 	f.Index = o.Index
 	f.Reported = reported
-	f.Handle = handle
+	f.Snapshot = snapshot
 	f.Loaded = loaded
 	f.FileSet = set
+	f.Source = source
 	f.Layer = parent
 	f.Replacing = o.Inventory.Replacing(o.Root)
 	f.Ours = o.Inventory.ModulePaths()

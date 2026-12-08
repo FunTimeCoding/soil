@@ -3,6 +3,7 @@ package file
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 )
 
@@ -19,10 +20,11 @@ func (s *Service) ExtractToFile(
 		nil,
 		dryRun,
 		func(
+			v *view.View,
 			d string,
 			out *sink.Sink,
 		) (*output.Results, error) {
-			return extractToFileThrough(d, filePath, symbolName, out)
+			return extractToFileThrough(v, d, filePath, symbolName, out)
 		},
 	)
 }

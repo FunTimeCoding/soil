@@ -14,7 +14,7 @@ func (s *Server) ListStorages(
 	x context.Context,
 	r server.ListStoragesRequestObject,
 ) (server.ListStoragesResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.ListStorages404JSONResponse(*clientError(e)), nil

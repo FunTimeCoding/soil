@@ -5,16 +5,16 @@ import (
 	"github.com/funtimecoding/soil/pkg/notation"
 )
 
-func (w *Workspace) factDigest(
+func (s *Snapshot) factDigest(
 	kind string,
 	path string,
 	v any,
 ) []byte {
-	cached, found := w.digests[kind]
+	cached, found := s.digests[kind]
 
 	if !found {
 		cached = make(map[string][]byte)
-		w.digests[kind] = cached
+		s.digests[kind] = cached
 	}
 
 	if d, known := cached[path]; known {

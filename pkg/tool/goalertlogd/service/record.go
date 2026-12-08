@@ -10,7 +10,7 @@ import (
 func (s *Service) Record() (*outcome.Outcome, error) {
 	now := s.clock()
 	s.lastPoll.Store(now)
-	defer s.notifier.Notify()
+	defer s.notifier.NotifyDebounced()
 	alerts, e := s.activeAlerts()
 
 	if e != nil {

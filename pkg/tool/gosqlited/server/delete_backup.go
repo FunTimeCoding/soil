@@ -12,7 +12,7 @@ func (s *Server) DeleteBackup(
 	x context.Context,
 	r server.DeleteBackupRequestObject,
 ) (server.DeleteBackupResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_selected.Is(e) {
 		return server.DeleteBackup400JSONResponse(*clientError(e)), nil

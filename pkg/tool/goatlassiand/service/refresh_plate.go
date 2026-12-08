@@ -19,7 +19,7 @@ func (s *Service) RefreshPlate() []error {
 		!slices.EqualFunc(previous.Newest, p.Newest, sameIssue) ||
 		!slices.EqualFunc(previous.Favorites, p.Favorites, samePage) ||
 		!slices.EqualFunc(previous.Watched, p.Watched, samePage) {
-		s.notifier.Notify()
+		s.notifier.NotifyDebounced()
 	}
 
 	return nil

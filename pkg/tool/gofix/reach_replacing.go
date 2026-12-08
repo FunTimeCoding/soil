@@ -6,10 +6,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/index/xref"
 	"github.com/funtimecoding/soil/pkg/tool/gofix/option"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 )
 
 func reachReplacing(
 	o *option.Fix,
+	trees *warm_forest.Forest,
 	violations []Violation,
 	r *output.Results,
 ) ([]*ReachedModule, bool) {
@@ -32,7 +34,7 @@ func reachReplacing(
 	var result []*ReachedModule
 
 	for _, other := range o.Replacing {
-		m, e := reachModule(o.Index, other, renames)
+		m, e := reachModule(o.Index, trees, other, renames)
 
 		if e != nil {
 			r.AddConcern(

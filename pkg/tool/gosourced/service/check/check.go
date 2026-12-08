@@ -31,14 +31,18 @@ func (s *Service) Check(
 	}
 
 	defer g.Release()
-	s.resolved.Begin(s.trees.Refresh())
+	v := s.workspace.Refresh()
+	trees := s.workspace.Trees()
+	changes, seen := trees.Changed(s.seen)
+	s.seen = seen
+	s.resolved.Begin(changes)
 	s.documents.Rotate()
 	o.Index = s.indexDirectory
 	o.Inventory = s.inventory
-	o.Trees = s.trees
+	o.Trees = trees
 	o.Documents = s.documents
 	o.Resolved = s.resolved
-	o.Workspace = s.workspace.Workspace
+	o.Snapshot = v.Snapshot
 
 	if o.Fix {
 		c, f := s.commit.Turn(x)

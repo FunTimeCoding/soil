@@ -7,12 +7,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/types/symbol_move"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/sink_operation"
+	"github.com/funtimecoding/soil/pkg/vfs/layer"
 	"path/filepath"
 	"slices"
 )
 
 func (s *Service) retargetDocuments(
 	directory string,
+	l *layer.Layer,
 	outs []*sink.Sink,
 	r *output.Results,
 ) []*sink.Sink {
@@ -49,7 +51,7 @@ func (s *Service) retargetDocuments(
 		out := RootSink(result, root)
 
 		if out == nil {
-			out = sink.New(root)
+			out = sink.New(root, l)
 			result = append(result, out)
 		}
 

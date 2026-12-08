@@ -8,9 +8,12 @@ import (
 )
 
 func New(base *locator.Locator) *Requester {
+	p := stall_client.New().Build()
+
 	return &Requester{
 		base:    base,
-		client:  stall_client.New().Build().Client(),
+		pool:    p,
+		client:  p.Client(),
 		header:  map[string]string{},
 		table:   refusal.NewTable(),
 		reason:  refusal.Reason,

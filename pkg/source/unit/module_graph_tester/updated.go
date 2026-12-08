@@ -3,7 +3,7 @@ package module_graph_tester
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/source/module_graph"
-	"github.com/funtimecoding/soil/pkg/source/snapshot"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 )
 
 func (o *Tester) Updated(
@@ -11,12 +11,20 @@ func (o *Tester) Updated(
 	edit func(),
 ) *module_graph.Graph {
 	o.t.Helper()
-	previous := module_graph.Build(root)
-	before := snapshot.Take(module_graph.Trees(root)...)
+	f := warm_forest.New()
+	previous := module_graph.Build(f, root)
+	trees := module_graph.Trees(f, root)
+	generation := f.Generation(trees...)
 	edit()
-	changed := before.Diff(snapshot.Take(module_graph.Trees(root)...))
-	updated := module_graph.Update(previous, root, changed)
-	assert.Any(o.t, module_graph.Build(root), updated)
+	f.Refresh()
+	changes, _ := f.Changed(generation)
+	updated := module_graph.Update(
+		f,
+		previous,
+		root,
+		module_graph.Built(changes, trees...),
+	)
+	assert.Any(o.t, module_graph.Build(warm_forest.New(), root), updated)
 
 	return updated
 }

@@ -1000,8 +1000,82 @@ func TestPointersMultiple(t *testing.T) {
 	)
 }
 
-func TestPointersPluginRoot(t *testing.T) {
-	l := pointer_tester.Checker("doc/ai/runbook/lint.md")(
+func TestPointersPluginRootInside(t *testing.T) {
+	l := pointer_tester.Checker(
+		"strata/plugin/alfa/.claude-plugin/plugin.json",
+		"strata/plugin/alfa/skills/bravo/reference.md",
+	)(
+		"strata/plugin/alfa/skills/bravo/SKILL.md",
+		strings.NewReader(
+			"Read `${CLAUDE_PLUGIN_ROOT}/skills/bravo/reference.md`.\n",
+		),
+	)
+	lint_tester.New(t).Report(
+		"strata/plugin/alfa/skills/bravo/SKILL.md",
+		false,
+		nil,
+		"",
+		l,
+	)
+}
+
+func TestPointersPluginRootAbove(t *testing.T) {
+	l := pointer_tester.Checker(
+		"strata/plugin/alfa/.claude-plugin/plugin.json",
+		"doc/ai/runbook/lint.md",
+	)(
+		"strata/plugin/alfa/skills/bravo/SKILL.md",
+		strings.NewReader(
+			"Read `${CLAUDE_PLUGIN_ROOT}/../../../doc/ai/runbook/lint.md`.\n",
+		),
+	)
+	lint_tester.New(t).Report(
+		"strata/plugin/alfa/skills/bravo/SKILL.md",
+		false,
+		nil,
+		"",
+		l,
+	)
+}
+
+func TestPointersPluginRootNotRepositoryRoot(t *testing.T) {
+	line := "Read `${CLAUDE_PLUGIN_ROOT}/doc/ai/runbook/lint.md`."
+	l := pointer_tester.Checker(
+		"strata/plugin/alfa/.claude-plugin/plugin.json",
+		"doc/ai/runbook/lint.md",
+	)(
+		"strata/plugin/alfa/skills/bravo/SKILL.md",
+		strings.NewReader(fmt.Sprintf("%s\n", line)),
+	)
+	lint_tester.New(t).Report(
+		"strata/plugin/alfa/skills/bravo/SKILL.md",
+		true,
+		pointer_tester.Dead("strata/plugin/alfa/skills/bravo/SKILL.md", line, 1),
+		"",
+		l,
+	)
+}
+
+func TestPointersPluginRootOutsideRepository(t *testing.T) {
+	line := "Read `${CLAUDE_PLUGIN_ROOT}/../../../../outside.md`."
+	l := pointer_tester.Checker(
+		"strata/plugin/alfa/.claude-plugin/plugin.json",
+		"../outside.md",
+	)(
+		"strata/plugin/alfa/skills/bravo/SKILL.md",
+		strings.NewReader(fmt.Sprintf("%s\n", line)),
+	)
+	lint_tester.New(t).Report(
+		"strata/plugin/alfa/skills/bravo/SKILL.md",
+		true,
+		pointer_tester.Dead("strata/plugin/alfa/skills/bravo/SKILL.md", line, 1),
+		"",
+		l,
+	)
+}
+
+func TestPointersPluginRootWithoutPlugin(t *testing.T) {
+	l := pointer_tester.Checker()(
 		stringsConstant.UpperAlfa,
 		strings.NewReader(
 			"Read `${CLAUDE_PLUGIN_ROOT}/doc/ai/runbook/lint.md`.\n",

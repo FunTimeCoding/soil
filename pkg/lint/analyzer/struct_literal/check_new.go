@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/suppress"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/source/types/load_source"
 	"go/ast"
 	"golang.org/x/tools/go/packages"
 )
@@ -14,6 +15,7 @@ func checkNew(
 	results *output.Results,
 	call *ast.CallExpr,
 	module string,
+	s *load_source.Source,
 ) {
 	fun, okay := call.Fun.(*ast.Ident)
 
@@ -31,7 +33,7 @@ func checkNew(
 		return
 	}
 
-	t := ownedType(p, sel, module)
+	t := ownedType(p, sel, module, s)
 
 	if t == nil {
 		return

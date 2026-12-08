@@ -3,15 +3,19 @@ package commit
 import (
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
-	"github.com/funtimecoding/soil/pkg/source/snapshot"
+	"github.com/funtimecoding/soil/pkg/source/concurrent_write"
+	"github.com/funtimecoding/soil/pkg/source/module_graph"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/vfs/layer"
 	"slices"
 )
 
 func (s *Service) commit(
+	v *view.View,
+	l *layer.Layer,
 	directory string,
-	before *snapshot.Snapshot,
 	roots []string,
 	packagePaths []string,
 	outs []*sink.Sink,
@@ -27,44 +31,43 @@ func (s *Service) commit(
 	}
 	s.commits.Lock()
 	defer s.commits.Unlock()
+	var graphs func() []*module_graph.Graph
 
-	if s.beforeCommit != nil {
-		s.beforeCommit()
-	}
+	if len(packagePaths) > 0 {
+		graphs = func() []*module_graph.Graph {
+			var result []*module_graph.Graph
 
-	changed := s.reachedChanges(
-		roots,
-		packagePaths,
-		outs,
-		before.Changed(roots...),
-	)
+			for _, root := range roots {
+				result = append(result, v.Snapshot(root).Graph())
+			}
 
-	for _, out := range outs {
-		changed = append(changed, out.Stale()...)
-	}
-
-	if len(changed) > 0 {
-		refused := output.NewResultsWithDirectory(directory)
-
-		for _, path := range changed {
-			refused.AddConcern(
-				concern.NewFile(
-					constant.ConcernConcurrentWrite,
-					"changed since it was read - nothing written, run again",
-					path,
-					false,
-				),
-			)
-		}
-
-		return refused, nil
-	}
-
-	for _, out := range outs {
-		if e := out.Commit(); e != nil {
-			return nil, e
+			return result
 		}
 	}
 
-	return r, nil
+	l.BeforeCommit(s.beforeCommit)
+	changed, e := l.Commit(concurrent_write.Guard(l.Roots(), graphs))
+
+	if e != nil {
+		return nil, e
+	}
+
+	if len(changed) == 0 {
+		return r, nil
+	}
+
+	refused := output.NewResultsWithDirectory(directory)
+
+	for _, path := range changed {
+		refused.AddConcern(
+			concern.NewFile(
+				constant.ConcernConcurrentWrite,
+				"changed since it was read - nothing written, run again",
+				path,
+				false,
+			),
+		)
+	}
+
+	return refused, nil
 }

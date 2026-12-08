@@ -6,11 +6,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/index/record"
 	"github.com/funtimecoding/soil/pkg/source/index/xref"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
+	"github.com/funtimecoding/soil/pkg/source/resolve/option"
 	"slices"
 )
 
-func (w *Workspace) refreshReferences() map[string]*record.References {
-	g := w.graph
+func (s *Snapshot) refreshReferences() map[string]*record.References {
+	g := s.graph
 	result := make(map[string]*record.References, len(g.Units))
 	keys := make(map[string]string)
 	var directories []string
@@ -19,11 +20,11 @@ func (w *Workspace) refreshReferences() map[string]*record.References {
 		k := unitDigest(
 			g,
 			u,
-			w.fileHash(u.Files),
-			w.fingerprints,
+			s.fileHash(u.Files),
+			s.fingerprints,
 			constant.IndexReferencesKind,
 		)
-		r, found := w.fetch(
+		r, found := s.fetch(
 			constant.IndexReferencesKind,
 			path,
 			k,
@@ -44,8 +45,10 @@ func (w *Workspace) refreshReferences() map[string]*record.References {
 		return result
 	}
 
-	loaded, e := resolve.LoadTested(
-		w.root,
+	o := option.New(s.root, s.graph.Tags)
+	o.TestVariants = true
+	loaded, _, e := resolve.Load(
+		o,
 		slices.Compact(slices.Sorted(slices.Values(directories)))...,
 	)
 	errors.PanicOnError(e)
@@ -63,7 +66,7 @@ func (w *Workspace) refreshReferences() map[string]*record.References {
 		}
 
 		r := xref.Extract(p, workspace)
-		w.keep(constant.IndexReferencesKind, p.PkgPath, k, r)
+		s.keep(constant.IndexReferencesKind, p.PkgPath, k, r)
 		result[p.PkgPath] = r
 	}
 

@@ -6,6 +6,10 @@ func (p *Protocol) Evaluate(
 	_ string,
 	out any,
 ) error {
+	if p.failure != nil {
+		return p.failure
+	}
+
 	if p.evaluation == nil {
 		return nil
 	}

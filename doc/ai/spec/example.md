@@ -1,85 +1,39 @@
 # Example Spec
 
-Conventions for example code that demonstrates library usage. Every
-client package should have an `<path>/example/` when there is a real usage
-scenario to demonstrate - don't create empty or contrived examples
-just to fill the slot.
+How usage examples for a library are laid out: the functions under
+`<path>/example/` and the entry points in `cmd/example/` that run them. Read it
+before adding an example; `cmd/example/gw2/main.go` is the shape to copy.
 
-## Location
+## Examples
 
-Example functions live in `pkg/<domain>/example/` subpackages. Entry points that
-run them live in `cmd/example/<name>/main.go`.
+A client package gets an `<path>/example/` package when there is a real usage
+scenario to show, never an empty or contrived one to fill the slot. Each
+example is an exported function, such as `Runner()` in
+`pkg/gitlab/example/runner.go`, which builds the client from the environment
+and prints what it reads.
 
-```
-pkg/gitlab/example/runner.go        → func Runner()
-cmd/example/gitlab/main.go          → calls example.Runner()
-```
+An example that needs private helpers becomes a package of its own under
+`example/`: `pkg/atlassian/jira/example/search/` exports `Search()` and keeps
+`searchOwn` and its siblings private.
 
-## Single-Function Examples
+## Entry points
 
-One exported function per file. File name matches function name in snake_case.
+`cmd/example/<name>/main.go` is one file, because `go run main.go` compiles
+only the file it is given. It holds no helpers and no logic of its own: `main`
+calls example functions, and whatever they need lives with them in `pkg`. One
+entry point can run several packages' examples, as `cmd/example/git/` runs the
+GitHub and GitLab ones.
 
-```go
-// pkg/gitlab/example/runner.go
-package example
-
-func Runner() {
-    g := gitlab.NewEnvironment()
-    // ...
-}
-```
-
-## Multi-Function Examples
-
-When an example needs private helper functions, use a subdirectory. The exported
-entry point and each helper get their own file.
-
-```
-pkg/kubernetes/example/node_check/
-    node_check.go           → func NodeCheck()
-    print_events.go         → func printEvents()
-    filter_pods.go          → func filterPods()
-```
-
-Entry points are exported. Helpers are private.
-
-## Example Entry Points
-
-Each `cmd/example/<name>/main.go` is a **single file**. No helper files, no
-splits. `go run main.go` only compiles the one file passed to it, so all code
-must be reachable from that file via imports.
-
-```go
-package main
-
-import "github.com/funtimecoding/soil/pkg/gitlab/example"
-
-func main() {
-    example.Runner()
-}
-```
-
-### Disabled Scenarios
-
-The live example runs at the top level. Disabled examples go in a single
-`if false` block at the bottom.
+The example being worked on runs at the top, and the rest wait in one
+`if false` block below it:
 
 ```go
 func main() {
-    example.Runner()
+	example.Guild()
 
-    if false {
-        example.MergeRequest()
-        example.Project()
-    }
+	if false {
+		example.Account()
+		example.World()
+	}
 }
 ```
-
-## What Not to Do
-
-- Do not split `cmd/example/` into multiple `.go` files - breaks
-  `go run main.go`
-- Do not put private helpers in `cmd/example/` - move them to
-  `pkg/<domain>/example/`
-- Do not put complex logic directly in `cmd/example/<name>/main.go` - extract to
-  a `pkg` example function

@@ -2,14 +2,14 @@ package index
 
 import "path"
 
-func (w *Workspace) holds(
+func (s *Snapshot) holds(
 	kind string,
 	slot string,
 	key string,
 ) bool {
-	if e := w.memo[path.Join(kind, slot)]; e != nil && e.Key == key {
+	if e := s.memo[path.Join(kind, slot)]; e != nil && e.Key == key {
 		return true
 	}
 
-	return w.store.Has(kind, key)
+	return s.store.Has(kind, key)
 }

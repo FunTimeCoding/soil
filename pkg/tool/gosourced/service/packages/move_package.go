@@ -5,6 +5,7 @@ import (
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/strings/join"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 )
 
@@ -21,11 +22,13 @@ func (s *Service) MovePackage(
 		[]string{join.Empty(packagePath, goModConstant.RecursivePattern)},
 		dryRun,
 		func(
+			v *view.View,
 			d string,
 			out *sink.Sink,
 		) (*output.Results, error) {
 			if d != directory {
 				return s.movePackageFollow(
+					v,
 					d,
 					packagePath,
 					targetPackagePath,
@@ -33,7 +36,13 @@ func (s *Service) MovePackage(
 				)
 			}
 
-			return s.movePackageThrough(d, packagePath, targetPackagePath, out)
+			return s.movePackageThrough(
+				v,
+				d,
+				packagePath,
+				targetPackagePath,
+				out,
+			)
 		},
 	)
 }

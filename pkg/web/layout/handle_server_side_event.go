@@ -1,6 +1,7 @@
 package layout
 
 import (
+	"github.com/funtimecoding/soil/pkg/event/stream_event"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/web/constant"
 	"net/http"
@@ -12,6 +13,7 @@ func HandleServerSideEvent(
 	render func(
 		http.ResponseWriter,
 		http.Flusher,
+		*stream_event.Event,
 	),
 ) http.HandlerFunc {
 	return func(
@@ -36,16 +38,26 @@ func HandleServerSideEvent(
 		flusher.Flush()
 		subscription := n.Subscribe()
 		defer n.Unsubscribe(subscription)
-		render(w, flusher)
+		render(w, flusher, nil)
 
 		for {
 			select {
 			case <-r.Context().Done():
 				return
-			case <-subscription:
+			case e := <-subscription:
+				if e != nil {
+					render(w, flusher, e)
+
+					continue
+				}
+
 				time.Sleep(1 * time.Second)
-				drain(subscription)
-				render(w, flusher)
+				held := drain(subscription)
+				render(w, flusher, nil)
+
+				for _, h := range held {
+					render(w, flusher, h)
+				}
 			}
 		}
 	}

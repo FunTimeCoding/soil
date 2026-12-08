@@ -2,10 +2,12 @@ package index
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/source/resolve"
+	"github.com/funtimecoding/soil/pkg/source/resolve/option"
 	"golang.org/x/tools/go/packages"
 )
 
-func (w *Workspace) loadExternals(
+func (s *Snapshot) loadExternals(
 	paths []string,
 	syntax bool,
 ) {
@@ -15,20 +17,23 @@ func (w *Workspace) loadExternals(
 		mode |= packages.NeedTypes
 	}
 
-	closure, e := packages.Load(w.externalConfiguration(mode), paths...)
+	o := option.New(s.root, s.graph.Tags)
+	o.Tests = false
+	o.Mode = mode
+	closure, _, e := resolve.Load(o, paths...)
 	errors.PanicOnError(e)
 	packages.Visit(
 		closure,
 		nil,
 		func(p *packages.Package) {
-			if _, workspace := w.graph.Nodes[p.PkgPath]; workspace {
+			if _, workspace := s.graph.Nodes[p.PkgPath]; workspace {
 				return
 			}
 
-			w.storeImports(p)
+			s.storeImports(p)
 
 			if !syntax && p.Types != nil {
-				w.storeExternal(p.Types)
+				s.storeExternal(p.Types)
 			}
 		},
 	)
@@ -37,10 +42,8 @@ func (w *Workspace) loadExternals(
 		return
 	}
 
-	loaded, e := packages.Load(
-		w.externalConfiguration(packages.LoadSyntax),
-		paths...,
-	)
+	o.Mode = packages.LoadSyntax
+	loaded, _, e := resolve.Load(o, paths...)
 	errors.PanicOnError(e)
 
 	for _, p := range loaded {
@@ -48,10 +51,10 @@ func (w *Workspace) loadExternals(
 			continue
 		}
 
-		w.storeExternal(p.Types)
+		s.storeExternal(p.Types)
 
 		if p.TypesInfo != nil {
-			w.storeSyntaxExternal(p)
+			s.storeSyntaxExternal(p)
 		}
 	}
 }

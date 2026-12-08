@@ -5,9 +5,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint"
 	lintOption "github.com/funtimecoding/soil/pkg/lint/option"
 	"github.com/funtimecoding/soil/pkg/lint/output"
-	"github.com/funtimecoding/soil/pkg/source/layer"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/option"
 	golintConstant "github.com/funtimecoding/soil/pkg/tool/golint/constant"
+	"github.com/funtimecoding/soil/pkg/vfs/layer"
 )
 
 func golintStage(

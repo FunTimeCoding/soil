@@ -2,7 +2,7 @@ package mock_client
 
 import (
 	"context"
-	"fmt"
+	"github.com/funtimecoding/soil/pkg/directory"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/generated/client"
@@ -39,13 +39,7 @@ func (c *Client) PostGroup(
 		Name:   b.Name,
 		Number: number,
 		Member: []string{},
-		DistinguishedName: fmt.Sprintf(
-			"%s=%s,%s,%s",
-			constant.NameAttribute,
-			b.Name,
-			constant.GroupContainer,
-			c.Base,
-		),
+		DistinguishedName: directory.GroupName(c.Base, b.Name),
 	}
 	c.GroupList = append(c.GroupList, result)
 

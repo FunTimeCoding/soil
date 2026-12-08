@@ -2,7 +2,7 @@ package mock_client
 
 import (
 	"context"
-	"fmt"
+	"github.com/funtimecoding/soil/pkg/directory"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/generated/client"
@@ -31,13 +31,7 @@ func (c *Client) PostUser(
 		Account: b.Account,
 		Name:    b.Name,
 		Surname: b.Surname,
-		DistinguishedName: fmt.Sprintf(
-			"%s=%s,%s,%s",
-			constant.AccountAttribute,
-			b.Account,
-			constant.UserContainer,
-			c.Base,
-		),
+		DistinguishedName: directory.UserName(c.Base, b.Account),
 	}
 
 	if b.Mail != nil {

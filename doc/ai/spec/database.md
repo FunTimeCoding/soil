@@ -1,276 +1,170 @@
 # Database
 
-Convention for service persistence: sqlite by default, postgres by
-locator, the choice made in one place and announced in the log. A
-service binary always has a working zero-config database; deployments
-opt into postgres explicitly.
+How daemons store data: sqlite by default, postgres when a locator is set,
+chosen in one place so every daemon works with zero configuration.
+Read it before opening a database, writing a store, or changing a schema.
 
-## Storage Location
+## Where data lives
 
-Service data lives at the identity-derived path. Never hand-join
-`~/.local/share` segments.
+A daemon's data lives under `~/.local/share/<name>`, reached through
+`system.StorageDirectory(home, name, create)` or the identity's
+`StorageDirectory(home, create)` and `LitePath(home)` rather than paths joined
+by hand. Pass `create` true only when you are about to write. The openers
+create their own parent directory, so flag defaults and `--help` touch nothing
+on disk.
 
-- `system.StorageDirectory(name, create)` - `~/.local/share/<name>`;
-  pass `create` true only with write intent
-- `constant.Identity.StorageDirectory(create)` - the same, from the
-  tool's identity
-- `constant.Identity.LitePath()` - `~/.local/share/<name>/<name>.sqlite`
+## Opening
 
-Path derivation is pure - directories come into existence where
-writing starts: the database openers (`lite.New` and the raw-sql
-store constructors) create the parent of their path, so flag
-defaults and `--help` never touch the filesystem, and a custom
-`--lite` path gets its directory for free.
+Only the `relational` packages call `gorm.Open` or `sql.Open`; everything else
+goes through an opener, and the `restricted_call` analyzer holds that line.
 
-## Driver Rule
+| Opener | Opens |
+|--------|-------|
+| `lite.New` | sqlite for gorm |
+| `connection.New` | sqlite for raw `go:database/sql` |
+| `relational.NewMapper` | postgres for gorm |
+| `relational.New` | postgres with the pgx pool, for querying outside gorm |
+| `lite.NewMemory`, `connection.NewMemory` | in-memory sqlite for tests |
+| `connection.NewForeign` | another program's sqlite file, left as found |
 
-Enforced by the goanalyze `restricted_call` analyzer: `gorm.Open`,
-`sql.Open` and `sql.OpenDB` may only be called in the `relational`
-packages - services and tests go through the openers below.
+Both sqlite paths use the pure-Go `glebarez/sqlite` driver
+(`go:pkg/relational/lite/connection.New` carries its registration), because
+`gorm.io/driver/sqlite` needs CGO and gobuild turns CGO off (`build.md`). A
+store that speaks only gorm receives only a mapper.
 
-One sqlite driver per access style, both pure Go:
+## Choosing the backend
 
-- gorm stores use `glebarez/sqlite` through `relational/lite` - never
-  `gorm.io/driver/sqlite`, which wraps the CGO driver and breaks under
-  cross-compilation (gobuild builds with CGO disabled)
-- raw `go:database/sql` stores open through
-  `go:pkg/relational/lite/connection.New`, which carries the glebarez driver
-  registration
-
-## Openers
-
-Seven constructors, each returning what its consumer actually uses:
-
-- `lite.New(l, path) *gorm.DB` - sqlite; logs the backend; WAL and
-  foreign_keys arrive as DSN `_pragma` parameters, so every pooled
-  connection gets them (an `Exec` would only reach one)
-- `connection.New(l, path) *sql.DB` - the raw twin of `lite.New` for
-  stores that speak `go:database/sql` directly; logs; same DSN parameters
-- `connection.NewMemory() *sql.DB` - in-memory for raw-store tests;
-  a named shared-cache database, because raw query-while-iterating
-  patterns deadlock on a pinned single connection and a plain
-  `:memory:` is one database per pooled connection
-- `connection.NewForeign(path) *sql.DB` - another program's sqlite file,
-  left as found: no backend log, no directory created, no pragma but a busy
-  timeout, and none of the rewriting `connection.New` does on a first open;
-  `mode=rw`, so a missing file is refused rather than created
-- `lite.NewMemory() *gorm.DB` - in-memory sqlite for tests;
-  `foreign_keys = ON`, pool pinned to one connection (a pooled second
-  connection would open its own empty database), no WAL
-- `relational.NewMapper(l, locator) *gorm.DB` - postgres, mapper
-  only; logs; the postgres twin of `lite.New`. The underlying
-  `go:database/sql` pool is bounded (10 open, 5 idle) - bursts queue
-  for a connection instead of exhausting the server's slots
-- `relational.New(locator) *Database` - the full object: pgx pool,
-  `go:database/sql`, mapper. For provisioning tools and services that
-  query outside gorm; silent - a service using it as its store logs
-  `relational.PostgresMessage` itself (one private consumer is the current case)
-
-A service that only speaks gorm receives only a mapper. Switching it
-to the full `Database` later is a one-line change at its edge.
-
-## Time
-
-Every sqlite opener connects through `go:pkg/relational/lite/zone`, so
-times are universal in storage and local in memory:
-
-- a `time.Time` bound to a statement - a model field, a `Where` value,
-  a raw `Exec` argument - is converted to UTC before the driver writes
-  it. The driver stores offset text and comparisons are string
-  comparisons, so mixed offsets sort wrongly: across the autumn
-  transition one wall-clock hour repeats under two offsets
-- a time read back arrives in `time.Local`, the way pgx delivers
-  postgres `timestamptz`
-- `connection.New`, and through it `lite.New`, rewrites offset text left
-  by older binaries once per database, then records
-  `lite_universal_time` so later starts skip the scan. The memory
-  openers skip it - a fresh database holds nothing to rewrite
-
-Hand a store `time.Time`, never preformatted text - a string passes
-the conversion untouched. Output that must not depend on the reader's
-zone - an API field, a hash input - converts explicitly with
-`.UTC().Format(...)`, because reads arrive local.
-
-A date-only filter bound keeps its semantics as a time: `from` includes
-its day and `to` excludes it, which midnight reproduces. An aggregate over
-a time column has no declared type, so sqlite answers it as text that
-will not scan into `time.Time`; read the newest row's typed column
-instead.
-
-## Postgres Query Mode
-
-Both postgres openers force pgx to `QueryExecModeExec`: every query
-runs as a one-shot extended-protocol call, parameters still bound
-server-side, but never cached as a named prepared statement on the
-connection.
-
-The pgx default (`cache_statement`) freezes each query's result
-shape into the connection it ran on. Any live `ALTER TABLE` then
-breaks every cached plan on that table with `cached plan must not
-change result type` (SQLSTATE 0A000) - and because gorm selects
-`*`, any column drop qualifies. The error fires once per cached
-statement per connection, then heals - which means an idle pooled
-connection can ambush a caller hours after the schema change. Exec
-mode caches no plan to ambush anyone, and at fleet traffic its
-per-query parse cost is unmeasurable.
-
-Exec mode does not make live schema changes safe: a binary whose
-model still references a dropped column fails regardless of query
-mode. Cycle the pod when altering a deployed schema.
-
-## Selection
-
-`relational.Open(l, locator, litePath) *gorm.DB` encodes the rule:
-postgres when the locator is set, else sqlite at the lite path, panic
-when neither. The openers themselves log the backend (`database:
-postgres` or `database: sqlite`) - the witness line is emitted where
-the connection is born, never maintained by hand at call sites. The
-log is the witness when a deployment forgets its locator.
-
-Wiring in `main()` - `a.Database()` registers `--lite` (chain:
-`LITE_PATH` env > `Identity.LitePath()`) and `--postgres` (chain:
-`POSTGRES_LOCATOR` env > empty):
+`relational.Open(l, locator, litePath)` picks postgres when the locator is
+set and sqlite at the lite path otherwise, and panics when given neither. In
+`main`, `a.Database()` registers `--postgres` (from `POSTGRES_LOCATOR`) and
+`--lite` (from `LITE_PATH`, defaulting to the identity's lite path); a raw
+sqlite store registers only `a.Lite()`. The daemon opens and migrates the
+database, then hands `store.New(d)` to its services
+(`pkg/tool/goflightd/daemon/new.go`):
 
 ```go
-a.Database()
-a.Parse()
-o := option.New()
-o.PostgresLocator = a.GetString(argument.Postgres)
-o.LitePath = a.GetString(argument.Lite)
+d := relational.Open(l, o.PostgresLocator, o.LitePath)
+migrate.AutoMigrate(d)
 ```
 
-And in the daemon's `service.New(o, l)`:
+The openers log which backend they opened, so call sites don't. The one
+exception is `relational.New`, which is silent: a daemon using it as its
+store logs `go:pkg/relational/constant.PostgresMessage` itself.
+
+`POSTGRES_LOCATOR` names one daemon's own database and is set per daemon from
+its secret. It stays out of shell profiles and `.envrc`, because any
+binary started from that shell would migrate the wrong database.
+
+## Stores
+
+The daemon opens the mapper, hands it to its stores and closes it with
+`relational.CloseMapper`; stores borrow it and have no `Close`. Stores open
+only through `pkg/relational` - `pkg/postgres` is the client for databases a
+daemon inspects. There is one store per consistency boundary, and a
+transaction stays within one store (`service-tool/daemon.md`, Stores).
+
+The daemon's `<path>/migrate/` package has a single `AutoMigrate(d *gorm.DB)`
+that runs before the stores are built, so schema history stays out of the
+store. Tests build the same way on `lite.NewMemory()` (`testing/README.md`).
+
+A store looks up one row with `go:pkg/relational.FetchOne`, which answers a
+miss as `not_found` with the kind and identifier it is given. The store builds
+the query and passes in the record to fill. From
+`pkg/tool/gosecurityd/store/system_by_name.go`:
 
 ```go
-m := relational.Open(l, o.PostgresLocator, o.LitePath)
-migrate.AutoMigrate(m)
-s := store.New(m)
-```
+var result system.System
 
-Every gorm-backed service is dual-backend through this wiring -
-deployments choose postgres by setting the locator in their
-environment Secret, everything else lands on the lite default and says so in
-the log. Raw-sql sqlite stores (gomemoryd, goqueryd) register only
-`a.Lite()` and emit the same log line via `relational.LiteMessage`.
-The line states the backend class and nothing more - the path and
-locator are environment configuration, not log content. The memory
-openers are silent - test noise is not essential logging.
-
-## Store Shape
-
-Backend resolution happens at the edge; the store is backend-agnostic and takes
-the mapper it is given. Our stores open only through `pkg/relational`;
-`pkg/postgres` is the client for postgres instances a daemon inspects, never a
-second way to open a store. Whoever opens the mapper - the daemon - closes it
-with `relational.CloseMapper`; each store borrows it and has no `Close`. A
-daemon whose tables must commit together in some places and never in others has
-one store per consistency boundary, and a transaction never spans two
-(`service-tool/daemon.md`, Stores). Migration lives beside them, in the daemon's
-`<path>/migrate/` package: one `AutoMigrate(d *gorm.DB)` that the daemon calls
-before building its stores, so schema history - renames, drops, backfills -
-stays out of the store:
-
-```go
-func AutoMigrate(d *gorm.DB) {
-    errors.PanicOnError(d.AutoMigrate(click.New()))
+if e := relational.FetchOne(
+	s.database.Where(map[string]any{"name": name}),
+	&result,
+	constant.SystemKind,
+	name,
+); e != nil {
+	return nil, e
 }
 ```
 
-A lookup of one row goes through `go:pkg/relational.FindOne`, which reports
-whether a row was found, or `go:pkg/relational.FetchOne`, which answers a
-missing row as `not_found` - the store builds the query and passes in the
-record its constructor made:
+Where absence is a normal answer rather than a miss, such as an upsert deciding
+between insert and update, `go:pkg/relational.FindOne` reports whether the row
+was found instead.
 
-```go
-result := host.New()
-e := relational.FetchOne(
-    s.mapper.Where("name = ?", name),
-    result,
-    constant.HostKind,
-    name,
-)
-```
+gorm's `First` and `Take` log every miss, and `First` also orders by key
+unasked, so lookups go through these two instead. A lookup whose condition can
+match several rows orders explicitly.
 
-Never `First` or `Take`: they answer a miss with `gorm.ErrRecordNotFound`,
-which gorm's logger prints on every miss, and `First` orders by primary key
-unasked - a lookup whose condition can match several rows orders explicitly.
+## Time in sqlite
 
-Tests migrate and build the same way, in memory, as `testing/README.md` sets
-out:
+Hand a store a `time.Time`, not formatted text. The sqlite openers store every
+bound time in UTC and read it back in `time.Local`, as pgx does with postgres;
+a string passes through unconverted and sorts wrongly against the rest. Output
+that must not depend on the reader's zone, such as an API field or a hash
+input, formats with `.UTC()`.
 
-```go
-m := lite.NewMemory()
-migrate.AutoMigrate(m)
-s := store.New(m)
-```
+A date filter keeps `from` inclusive and `to` exclusive, which midnight bounds
+give. An aggregate over a time column, such as `MAX`, comes back as text that
+won't scan into `time.Time`, so read the newest row's column instead.
 
-## Migrations
+## Changing the schema
 
-A migration is never a reason to keep a worse name; this section is how the
+A migration is never a reason to keep a worse name; this section is how a
 rename is paid for.
 
-`AutoMigrate` adds columns and never renames or drops them. A changed
-`column:` tag therefore creates a fresh empty column and leaves the data
-in the old one, silently, until reads come back empty. When a rename
-reaches a model's field, rename the Go field and keep the column tag;
-when the column itself has to change, rename it in the same change as the
-tag.
+`AutoMigrate` adds columns but doesn't rename or drop them, so a changed
+`column:` tag creates a new empty column and leaves the data in the old one -
+silently, until reads come back empty. To rename a field, rename the Go field
+and keep the column tag. To rename the column itself, use
+`go:pkg/relational/schema` in the same change.
 
-Schema changes go through `go:pkg/relational/schema`: `RenameColumns`,
-`RenameTable`, `RenameIndexes`, `RenameSequences`, `DropColumns` and
-`DropTable`. A table rename leaves gorm's `idx_<table>_<column>` indexes under
-the old table's name, and AutoMigrate then builds the new names beside them, so
-the indexes are renamed in the same step. On Postgres it also leaves the
-`<table>_pkey` index and the `<table>_<column>_seq` sequence behind an
-auto-increment key; `RenameIndexes` takes the first and `RenameSequences`, which
-passes over any other dialect, the second. Each acts only while there
-is something to act on, so it runs on every start and passes over a store
-that is already migrated, and each fails loudly - a rename onto a name that
-already exists panics rather than leaving the data behind. A rename runs
-before the `AutoMigrate` of its model; after it, the new name already
-exists as a fresh empty column. Moving data - a backfill, a split table -
-stays the daemon's own code. Once every store a daemon runs against is
-migrated, the call can go.
+`schema` has `RenameColumns`, `RenameTable`, `RenameIndexes`,
+`RenameSequences`, `DropColumns` and `DropTable`. A table rename also renames
+gorm's `idx_<table>_<column>` indexes and, on postgres, the `_pkey` index and
+the `_seq` sequence. Each call runs on every start before its model's
+`AutoMigrate`, does nothing once applied, and panics rather than rename onto a
+name that already exists. Remove the call once every deployed store has
+migrated. Moving data - a backfill, a split table - is the daemon's own code.
 
-An upsert through `clause.OnConflict` writes from two lists, and only one
-of them is the struct: identity columns go in `Columns`, and every
-payload column must also be listed in `DoUpdates`. A column missing
-there is written on the first insert and never again, while the rest of
-the row keeps refreshing around it. Test an upsert by saving twice with
-a changed value and asserting the second one wins.
+An upsert with `clause.OnConflict` lists every payload column in `DoUpdates`;
+a column missing there is written on the first insert and never updated after.
+From `pkg/web/authorization/known_user/store/record.go`, where the subject is
+the conflict and the name and time seen are the payload:
+
+```go
+return s.mapper.Clauses(
+	clause.OnConflict{
+		Columns: []clause.Column{{Name: constant.KnownUserSubjectColumn}},
+		DoUpdates: clause.AssignmentColumns(
+			[]string{
+				constant.KnownUserNameColumn,
+				constant.KnownUserSeenColumn,
+			},
+		),
+	},
+).Create(user.New(u.Subject, u.Name, time.Now())).Error
+```
+
+Test an upsert by saving twice with a changed value.
+
+A schema change on a deployed postgres database needs the pod cycled, since a
+binary whose model still names a dropped column fails.
 
 ## Changing what a column means
 
-A column changing its meaning - a name becoming a session identifier, a
-boolean becoming a timestamp - type-checks while every producer still writes
-the old meaning, so it fails on the first write in production, or the first
-constraint. It goes expand and contract, three steps that each leave a
-runnable daemon:
+A column that changes meaning - a name becoming a session identifier, a
+boolean becoming a timestamp - still type-checks while every producer writes
+the old meaning, so it fails on the first write in production. Change it in
+three steps, each leaving a runnable daemon:
 
-1. Add the new column beside the old, nullable, and backfill it. No
-   constraint, no producer changes. The backfill re-runs on every start while
-   any row is unconverted, so a database that sat on an older binary heals.
-2. Write both columns, and read either - the new key, falling back to the old
-   for a row the backfill did not reach. The dual write protects an older
-   binary reading new rows; the fallback protects the new binary reading old
-   ones, and is the half more easily forgotten, because a query returning no
-   rows looks like having none.
-3. Make it non-null, add the constraint, drop the old column.
+1. Add the new column beside the old one, nullable, and backfill it on every
+   start while any row is unconverted.
+2. Write both columns and read the new one, falling back to the old for rows
+   the backfill missed. The fallback is the half that gets forgotten, because
+   a query returning no rows looks like there are none.
+3. Make it non-null, add the constraint, and drop the old column.
 
-Where the old column gated an action - consumed, delivered, processed - the
-backfill is a prerequisite: an unbackfilled row reads as not yet done, and the
-action fires again. Each step gates on the column it expects
-(`lite.ColumnExists`) so a restart cannot re-run it, and the constraint step
-takes its own precondition rather than joining one that is all-or-nothing
-across other tables. This matters wherever operators upgrade on their own
-schedule: an intermediate binary against an intermediate schema is a state
-someone will be in.
-
-## Deployment
-
-`POSTGRES_LOCATOR` is set per service, as a sealed secret mounted via
-`envFrom`, pointing at that service's own database. The env name is
-generic but the value is service-specific - a DSN with a database name
-in it - so it must never be exported globally (shell profiles, .envrc):
-any dual-backend binary launched from that shell would connect to the
-wrong service's database and run its AutoMigrate there.
+Each step checks for the column it expects with `lite.ColumnExists`, so a
+restart can't repeat it. The constraint step takes its own precondition rather
+than joining one that is all-or-nothing across other tables, because
+operators upgrade on their own schedule. When the old column gated an action -
+consumed, delivered - backfill before reading the new one, or every unconverted
+row fires the action again.

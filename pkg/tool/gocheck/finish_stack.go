@@ -6,11 +6,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	lintConstant "github.com/funtimecoding/soil/pkg/lint/constant"
 	"github.com/funtimecoding/soil/pkg/lint/output"
-	"github.com/funtimecoding/soil/pkg/source/layer"
+	"github.com/funtimecoding/soil/pkg/source/concurrent_write"
 	"github.com/funtimecoding/soil/pkg/source/module_graph"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/option"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/types/check_result"
+	"github.com/funtimecoding/soil/pkg/vfs/layer"
 )
 
 func finishStack(
@@ -30,16 +31,17 @@ func finishStack(
 		return
 	}
 
-	var graphs []*module_graph.Graph
-
-	for _, root := range top.Roots() {
-		graphs = append(graphs, module_graph.Build(root))
-	}
-
 	o.CommitLock.Lock()
 	defer o.CommitLock.Unlock()
 	top.BeforeCommit(o.BeforeCommit)
-	refused, e := top.Commit(graphs)
+	refused, e := top.Commit(
+		concurrent_write.Guard(
+			top.Roots(),
+			func() []*module_graph.Graph {
+				return module_graph.BuildEach(top.Trees(), top.Roots()...)
+			},
+		),
+	)
 	errors.PanicOnError(e)
 
 	if len(refused) == 0 {

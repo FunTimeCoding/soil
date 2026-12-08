@@ -13,7 +13,7 @@ func (s *Server) CreateSnippet(
 	x context.Context,
 	r server.CreateSnippetRequestObject,
 ) (server.CreateSnippetResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.CreateSnippet404JSONResponse(*clientError(e)), nil

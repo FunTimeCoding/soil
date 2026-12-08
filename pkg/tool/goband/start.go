@@ -7,7 +7,6 @@ import (
 )
 
 func start(x *Context) *cobra.Command {
-	var instance string
 	var confirmed bool
 	result := &cobra.Command{
 		Use:   "start",
@@ -19,7 +18,6 @@ func start(x *Context) *cobra.Command {
 		) {
 			requestPower(
 				x,
-				instance,
 				client.PowerRequestOperationStart,
 				false,
 				confirmed,
@@ -28,12 +26,6 @@ func start(x *Context) *cobra.Command {
 		},
 	}
 	f := result.Flags()
-	f.StringVar(
-		&instance,
-		constant.InstanceArgument,
-		"",
-		constant.InstanceUsage,
-	)
 	f.BoolVar(
 		&confirmed,
 		constant.YesArgument,

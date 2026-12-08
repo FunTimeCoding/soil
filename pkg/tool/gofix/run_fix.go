@@ -23,7 +23,7 @@ func runFix(
 	reported := o.Reported
 
 	if reported == nil {
-		listed, e := listReported(o.Root, patterns)
+		listed, e := listReported(o.Root, w.Tags(o.Root), patterns)
 
 		if e != nil {
 			return e
@@ -39,8 +39,8 @@ func runFix(
 	}
 
 	loaded, fileSet := loadThrough(o.Root, patterns, w)
-	handle := indexHandle(o)
-	faces := face.FromWorkspace(handle, loaded)
+	snapshot := indexSnapshot(o, w)
+	faces := face.FromSnapshot(snapshot, loaded)
 	violations := FindViolations(loaded, reported, faces)
 
 	if len(o.Scopes) > 0 {
@@ -52,7 +52,7 @@ func runFix(
 			fileSet,
 			loaded,
 			violations,
-			handle,
+			snapshot,
 			w,
 			r,
 		)
@@ -63,7 +63,7 @@ func runFix(
 	}
 
 	if anyExported(violations) {
-		targetedFix(o, patterns, reported, faces, violations, handle, w, r)
+		targetedFix(o, patterns, reported, faces, violations, snapshot, w, r)
 
 		return nil
 	}

@@ -31,6 +31,7 @@ func Run(
 			func(g *guard.Mux) {
 				d.Mount(r, i.Recorder(), g)
 			},
-		).WithMiddleware(web.RecoveryMiddleware(r)),
+		).WithMiddleware(web.RecoveryMiddleware(r)).
+			WithProfiling(),
 	).RunUntilSignal()
 }

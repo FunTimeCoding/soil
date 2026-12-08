@@ -15,7 +15,7 @@ func (s *Server) GetNodeStatus(
 	x context.Context,
 	r server.GetNodeStatusRequestObject,
 ) (server.GetNodeStatusResponseObject, error) {
-	instance, e := s.resolveInstance(r.Params.Instance)
+	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
 		return server.GetNodeStatus404JSONResponse(*clientError(e)), nil

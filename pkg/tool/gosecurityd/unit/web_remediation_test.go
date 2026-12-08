@@ -46,9 +46,9 @@ func TestRemediationOnPageRestAndTools(t *testing.T) {
 
 	for identifier, score := range map[string]float64{
 		vulnerabilityConstant.FixtureIdentifier: 9.8,
-		"CVE-2099-20002":                      7.5,
-		"CVE-2099-20005":                      9.5,
-		"CVE-2099-20008":                      9.3,
+		"CVE-2099-20002":                        7.5,
+		"CVE-2099-20005":                        9.5,
+		"CVE-2099-20008":                        9.3,
 	} {
 		s.NationalDatabase.SeedScore(identifier, score, "CRITICAL", time.Now())
 	}

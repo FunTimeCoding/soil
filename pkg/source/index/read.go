@@ -5,11 +5,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/index/record"
 )
 
-func (w *Workspace) read(
+func (s *Snapshot) read(
 	path string,
 	key string,
 ) bool {
-	v, okay := w.fetch(
+	v, okay := s.fetch(
 		constant.IndexPackageKind,
 		path,
 		key,
@@ -20,23 +20,23 @@ func (w *Workspace) read(
 		return false
 	}
 
-	w.fingerprints[path] = v.(*record.Package).Fingerprint
+	s.fingerprints[path] = v.(*record.Package).Fingerprint
 	complete := true
 
-	for _, k := range w.kinds {
-		if _, known := w.facts[k.Name][path]; known {
+	for _, k := range s.kinds {
+		if _, known := s.facts[k.Name][path]; known {
 			continue
 		}
 
-		value, found := w.fetch(
-			w.kindStore(constant.IndexFactsKind, k),
+		value, found := s.fetch(
+			s.kindStore(constant.IndexFactsKind, k),
 			path,
-			w.kindKey(key, k),
+			s.kindKey(key, k),
 			k.Value(),
 		)
 
 		if found {
-			w.facts[k.Name][path] = value
+			s.facts[k.Name][path] = value
 
 			continue
 		}

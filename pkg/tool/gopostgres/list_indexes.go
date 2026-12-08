@@ -3,17 +3,12 @@ package gopostgres
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/terminal"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/face"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgres/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/generated/client"
 	"github.com/spf13/cobra"
 )
 
-func listIndexes(
-	c face.Client,
-	t *terminal.Terminal,
-) *cobra.Command {
-	var instance string
+func listIndexes(x *command_context.Context) *cobra.Command {
 	var schema string
 	var table string
 	result := &cobra.Command{
@@ -24,7 +19,7 @@ func listIndexes(
 			_ []string,
 		) {
 			p := &client.ListIndexesParams{
-				Instance: instancePointer(instance),
+				Instance: x.Instance(),
 				Table:    table,
 			}
 
@@ -32,16 +27,10 @@ func listIndexes(
 				p.Schema = &schema
 			}
 
-			r, e := c.ListIndexes(context.Background(), p)
-			t.EmitValue(r, e)
+			r, e := x.Client().ListIndexes(context.Background(), p)
+			x.Terminal().EmitValue(r, e)
 		},
 	}
-	result.Flags().StringVar(
-		&instance,
-		"instance",
-		"",
-		"Instance name (optional when only one instance is configured)",
-	)
 	result.Flags().StringVar(&table, "table", "", "Table name (required)")
 	result.Flags().StringVar(
 		&schema,

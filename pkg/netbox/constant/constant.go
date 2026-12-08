@@ -25,12 +25,12 @@ const (
 
 	PageLimit int32 = 1000
 
-	ObjectLinkField  = "url"
+	ObjectLinkField     = "url"
 	DeviceField         = "device"
 	VirtualMachineField = "virtual_machine"
 	NameField           = "name"
-	SiteField        = "site"
-	InterfaceSegment = "/api/"
+	SiteField           = "site"
+	InterfaceSegment    = "/api/"
 
 	DeviceAddress           = "dcim.device"
 	InterfaceAddress        = "dcim.interface"

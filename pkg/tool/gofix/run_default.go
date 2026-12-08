@@ -25,7 +25,7 @@ func RunDefault(
 	}
 
 	if o.Loaded != nil && !o.Full {
-		w.Remember(loadKey(o.Root, o.Patterns), o.Loaded, o.FileSet)
+		w.Remember(loadKey(o.Root, o.Patterns), o.Loaded, o.FileSet, o.Source)
 	}
 
 	if f := runFix(o, w, r); f != nil {

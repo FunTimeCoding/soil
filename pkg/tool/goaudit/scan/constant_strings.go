@@ -3,28 +3,29 @@ package scan
 import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/parse"
-	"github.com/funtimecoding/soil/pkg/system/virtual_file_system"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
+	"github.com/funtimecoding/soil/pkg/vfs"
 	"go/ast"
 	"go/token"
+	"io/fs"
 	"path/filepath"
 	"strings"
 )
 
-func constantStrings(v *virtual_file_system.System) map[string]string {
+func constantStrings(v fs.FS) map[string]string {
 	result := make(map[string]string)
 
-	if !v.DirectoryExists(constant.ConstantDirectory) {
+	if !vfs.DirectoryExists(v, constant.ConstantDirectory) {
 		return result
 	}
 
-	for _, name := range v.MustReadDirectory(constant.ConstantDirectory) {
+	for _, name := range vfs.MustNames(v, constant.ConstantDirectory) {
 		if !strings.HasSuffix(name, soil.GoExtension) {
 			continue
 		}
 
 		file := filepath.Join(constant.ConstantDirectory, name)
-		f, _, e := parse.Source(name, v.ReadString(file))
+		f, _, e := parse.Source(name, vfs.ReadString(v, file))
 
 		if e != nil {
 			continue

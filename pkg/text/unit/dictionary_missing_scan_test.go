@@ -2,10 +2,10 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/source/warm_tree"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
 	"github.com/funtimecoding/soil/pkg/text/dictionary"
 	"github.com/funtimecoding/soil/pkg/text/dictionary/check/missing"
+	"github.com/funtimecoding/soil/pkg/vfs/warm_tree"
 	"os"
 	"path/filepath"
 	"testing"
