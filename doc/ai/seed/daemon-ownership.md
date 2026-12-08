@@ -53,9 +53,10 @@ open work in a seed of its own. An item leaves this seed when it is done.
   restricted call on `First` and `Take` holds the rule once this repository and
   its consumers reach zero
 - golinkaced's mock still answers stubs; it takes gosublimed's shape and a
-  shared-answers test. `pkg/linkace`'s `FromDaemon` converters and `Format`
-  methods have no caller in this module; they stay as exports until a
-  consumer outside it is ruled out
+  shared-answers test. `pkg/linkace`'s `FromDaemon` converters went once mint
+  and pine were ruled out as callers; its `Format` methods are reached only
+  through reflection, which `deadcode` counts as live, so they wait for the
+  reference count of exported declarations
 - Mock methods answering `nil, nil` where the client returns a value, each
   gaining state when a test needs it: 58 of
   `github.com/funtimecoding/soil/pkg/netbox/mock_client`, which also gain the

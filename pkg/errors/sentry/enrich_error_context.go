@@ -11,14 +11,14 @@ func enrichErrorContext(
 	}
 
 	if key, context := extractContext(h.OriginalException); context != nil {
-		e.Contexts[key] = sentry.Context(context)
+		e.Contexts[key] = context
 
 		return e
 	}
 
 	if f, okay := h.RecoveredException.(error); okay {
 		if key, context := extractContext(f); context != nil {
-			e.Contexts[key] = sentry.Context(context)
+			e.Contexts[key] = context
 		}
 	}
 

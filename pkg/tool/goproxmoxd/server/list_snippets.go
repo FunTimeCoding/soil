@@ -42,7 +42,7 @@ func (s *Server) ListSnippets(
 	for _, v := range entries {
 		result = append(
 			result,
-			server.SnippetItem{Name: v.Name(), Size: new(int64(v.Size()))},
+			server.SnippetItem{Name: v.Name(), Size: new(v.Size())},
 		)
 	}
 

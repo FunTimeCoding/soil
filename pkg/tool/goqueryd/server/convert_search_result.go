@@ -18,23 +18,23 @@ func convertSearchResult(r result.Search) *server.SearchResult {
 	}
 
 	if r.Body != "" {
-		result.Body = new(string(r.Body))
+		result.Body = new(r.Body)
 	}
 
 	if r.Context != "" {
-		result.Context = new(string(r.Context))
+		result.Context = new(r.Context)
 	}
 
 	if r.Snippet != "" {
-		result.Snippet = new(string(r.Snippet))
+		result.Snippet = new(r.Snippet)
 	}
 
 	if r.SnippetLine != 0 {
-		result.SnippetLine = new(int(r.SnippetLine))
+		result.SnippetLine = new(r.SnippetLine)
 	}
 
 	if r.SourceType != "" {
-		result.SourceType = new(string(r.SourceType))
+		result.SourceType = new(r.SourceType)
 	}
 
 	if len(r.Metadata) > 0 {

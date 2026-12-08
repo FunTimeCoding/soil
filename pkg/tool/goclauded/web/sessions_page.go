@@ -2,7 +2,6 @@ package web
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/enriched_session"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/web/session_page"
 	"maragu.dev/gomponents"
 	"maragu.dev/gomponents/html"
@@ -49,11 +48,6 @@ func (s *Server) sessionsPage(
 		constant.SessionsTitle,
 		constant.SessionsPath,
 		html.H3(gomponents.Text(constant.SessionsTitle)),
-		session_page.List(
-			[]*enriched_session.Session(sessions[offset:end]),
-			active,
-			page,
-			total,
-		),
+		session_page.List(sessions[offset:end], active, page, total),
 	)
 }

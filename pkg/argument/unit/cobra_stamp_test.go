@@ -22,7 +22,7 @@ func TestCobraToolPrintsVersionAsNotation(t *testing.T) {
 	assert.String(
 		t,
 		join.Empty(
-			string(notation.MarshalIndent(report.New("gotest", stamp.New()))),
+			notation.MarshalIndent(report.New("gotest", stamp.New())),
 			"\n",
 		),
 		argument_tester.New(t).Version("--version", "--notation"),

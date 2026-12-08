@@ -14,9 +14,9 @@ func (s *Server) GetTags(
 
 	for i, t := range tags {
 		result[i] = &server.SourceTypeTag{
-			Collection: new(string(t.Collection)),
-			PathPrefix: new(string(t.PathPrefix)),
-			SourceType: new(string(t.SourceType)),
+			Collection: new(t.Collection),
+			PathPrefix: new(t.PathPrefix),
+			SourceType: new(t.SourceType),
 		}
 	}
 

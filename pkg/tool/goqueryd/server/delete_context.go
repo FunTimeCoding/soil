@@ -11,5 +11,5 @@ func (s *Server) DeleteContext(
 ) (server.DeleteContextResponseObject, error) {
 	deleted := s.service.RemoveContext(r.Params.Collection, r.Params.PathPrefix)
 
-	return server.DeleteContext200JSONResponse{Deleted: new(bool(deleted))}, nil
+	return server.DeleteContext200JSONResponse{Deleted: new(deleted)}, nil
 }

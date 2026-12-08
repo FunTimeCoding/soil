@@ -8,11 +8,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/provision/face"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/system/environment"
+	goansibledConstant "github.com/funtimecoding/soil/pkg/tool/goansibled/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd"
 	gosecuritydConstant "github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/option"
 	"github.com/funtimecoding/soil/pkg/web/locator"
-	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer"
 )
 
 func main() {
@@ -45,17 +46,20 @@ func main() {
 		gosecuritydConstant.TrackerStaleArgument,
 	)
 
-	if environment.Exists(gosecuritydConstant.AnsibleHostEnvironment) {
+	if environment.Exists(goansibledConstant.HostEnvironment) {
 		l := locator.Environment(
-			gosecuritydConstant.AnsibleHostEnvironment,
-			gosecuritydConstant.AnsiblePortEnvironment,
-			gosecuritydConstant.AnsibleInsecureEnvironment,
-		)
-		token := environment.Required(
-			gosecuritydConstant.AnsibleTokenEnvironment,
+			goansibledConstant.HostEnvironment,
+			goansibledConstant.PortEnvironment,
+			goansibledConstant.InsecureEnvironment,
 		)
 		o.Ansible = func() face.Client {
-			return client.New(l, bearer.New(token))
+			return client.New(
+				l,
+				authorizer.Environment(
+					goansibledConstant.TokenEnvironment,
+					goansibledConstant.Identity.Name(),
+				),
+			)
 		}
 	}
 

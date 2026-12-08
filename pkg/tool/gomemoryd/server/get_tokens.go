@@ -35,7 +35,7 @@ func (s *Server) GetTokens(
 		}
 
 		entry := server.TokenStatistic{
-			Identifier:  int64(t.Identifier),
+			Identifier:  t.Identifier,
 			Name:        t.Name,
 			Block:       t.Block,
 			Description: t.Description,

@@ -35,11 +35,11 @@ func (s *Server) GetDocument(
 	}
 
 	if document.Body != "" {
-		result.Body = new(string(document.Body))
+		result.Body = new(document.Body)
 	}
 
 	if document.Context != "" {
-		result.Context = new(string(document.Context))
+		result.Context = new(document.Context)
 	}
 
 	return result, nil

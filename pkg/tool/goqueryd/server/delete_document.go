@@ -15,5 +15,5 @@ func (s *Server) DeleteDocument(
 		return server.DeleteDocument500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	return server.DeleteDocument200JSONResponse{Deleted: new(bool(deleted))}, nil
+	return server.DeleteDocument200JSONResponse{Deleted: new(deleted)}, nil
 }

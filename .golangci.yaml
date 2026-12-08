@@ -4,5 +4,8 @@
 version: '2'
 run: {allow-serial-runners: true}
 linters:
-  enable: [modernize]
-  settings: {errcheck: {check-blank: true}}
+  enable: [modernize, revive, unconvert]
+  settings:
+    errcheck: {check-blank: true}
+    revive:
+      rules: [{name: indent-error-flow}, {name: var-declaration}]
