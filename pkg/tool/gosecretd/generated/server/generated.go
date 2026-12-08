@@ -76,6 +76,15 @@ type PutSecretParams struct {
 	Path string `form:"path" json:"path"`
 }
 
+// DeleteSecretValueParams defines parameters for DeleteSecretValue.
+type DeleteSecretValueParams struct {
+	// Path Secret path.
+	Path string `form:"path" json:"path"`
+
+	// Key The one key to remove; the other keys stay.
+	Key string `form:"key" json:"key"`
+}
+
 // RevealSecretParams defines parameters for RevealSecret.
 type RevealSecretParams struct {
 	// Path Secret path.
@@ -102,6 +111,9 @@ type ServerInterface interface {
 
 	// (PUT /api/secret)
 	PutSecret(w http.ResponseWriter, r *http.Request, params PutSecretParams)
+
+	// (DELETE /api/secret/value)
+	DeleteSecretValue(w http.ResponseWriter, r *http.Request, params DeleteSecretValueParams)
 
 	// (GET /api/secret/value)
 	RevealSecret(w http.ResponseWriter, r *http.Request, params RevealSecretParams)
@@ -179,6 +191,52 @@ func (siw *ServerInterfaceWrapper) PutSecret(w http.ResponseWriter, r *http.Requ
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.PutSecret(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteSecretValue operation middleware
+func (siw *ServerInterfaceWrapper) DeleteSecretValue(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteSecretValueParams
+
+	// ------------- Required query parameter "path" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "path", r.URL.Query(), &params.Path, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "path"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "path", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "key" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "key", r.URL.Query(), &params.Key, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "key"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "key", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteSecretValue(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -405,6 +463,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/secrets", wrapper.ListSecrets)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/secret", wrapper.ShowSecret)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/secret", wrapper.PutSecret)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/secret/value", wrapper.DeleteSecretValue)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/secret/value", wrapper.RevealSecret)
 
 	return m
@@ -542,6 +601,84 @@ func (response PutSecret500JSONResponse) VisitPutSecretResponse(w http.ResponseW
 type PutSecret503JSONResponse Error
 
 func (response PutSecret503JSONResponse) VisitPutSecretResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteSecretValueRequestObject struct {
+	Params DeleteSecretValueParams
+}
+
+type DeleteSecretValueResponseObject interface {
+	VisitDeleteSecretValueResponse(w http.ResponseWriter) error
+}
+
+type DeleteSecretValue200JSONResponse SecretKeys
+
+func (response DeleteSecretValue200JSONResponse) VisitDeleteSecretValueResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteSecretValue400JSONResponse Error
+
+func (response DeleteSecretValue400JSONResponse) VisitDeleteSecretValueResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteSecretValue404JSONResponse Error
+
+func (response DeleteSecretValue404JSONResponse) VisitDeleteSecretValueResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteSecretValue500JSONResponse ErrorResponse
+
+func (response DeleteSecretValue500JSONResponse) VisitDeleteSecretValueResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteSecretValue503JSONResponse Error
+
+func (response DeleteSecretValue503JSONResponse) VisitDeleteSecretValueResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -753,6 +890,9 @@ type StrictServerInterface interface {
 	// (PUT /api/secret)
 	PutSecret(ctx context.Context, request PutSecretRequestObject) (PutSecretResponseObject, error)
 
+	// (DELETE /api/secret/value)
+	DeleteSecretValue(ctx context.Context, request DeleteSecretValueRequestObject) (DeleteSecretValueResponseObject, error)
+
 	// (GET /api/secret/value)
 	RevealSecret(ctx context.Context, request RevealSecretRequestObject) (RevealSecretResponseObject, error)
 
@@ -861,6 +1001,32 @@ func (sh *strictHandler) PutSecret(w http.ResponseWriter, r *http.Request, param
 	}
 }
 
+// DeleteSecretValue operation middleware
+func (sh *strictHandler) DeleteSecretValue(w http.ResponseWriter, r *http.Request, params DeleteSecretValueParams) {
+	var request DeleteSecretValueRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteSecretValue(ctx, request.(DeleteSecretValueRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteSecretValue")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteSecretValueResponseObject); ok {
+		if err := validResponse.VisitDeleteSecretValueResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // RevealSecret operation middleware
 func (sh *strictHandler) RevealSecret(w http.ResponseWriter, r *http.Request, params RevealSecretParams) {
 	var request RevealSecretRequestObject
@@ -942,21 +1108,22 @@ func (sh *strictHandler) GetStatus(w http.ResponseWriter, r *http.Request) {
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"7FdRbyM1EP4rI4PUl1VSuONl7+0kDiEQnK6Il9MJTXcnjVuv7dqzqUKV/47GdrYpdZQitUoQPGUza898",
-	"M/6+mfW96tzgnSXLUbX3KnZLGjA9fh+CC/Lgg/MUWFMy09bMa0+qVZGDtldqs2lUoNtRB+pV+7ks+9Js",
-	"l7nLa+pYbZrs9xNF72yk5/tvFK3I8h+6J8t6oenZICo7a7h+1pHFyVNElkN51ExDrIIrBgwB1/LfIy8P",
-	"A0yrmilCDdYFdYH4J1rHp8huivWVYCX3+zH9jmakKqgqlD2hG7Xa+nkuKLXdcwBbpWKryY59r1k7i+bj",
-	"oxX7SriN8DdUxWEVCSOPFQzaatZo9J/iYQp46ZwhtLIxEpp971YUonb2cLl2o0wuH/Y/BSwOtF245Fqz",
-	"kXdXLqZy7u5s1Tez89m5gHGeLHqtWvUmmfIhpyTn6PU8b5a/V/lHyoBS9R971aqLpbvLx5V2BhyIKUTV",
-	"fr5XPcUuaM85Yl4F4r2BOHZLwAgIFgeKHjsCtD0glGVininJRrXqdqQgjBGjarcseqgUh5Ga0vdqVf0i",
-	"i3OzSol9e34uP52zTDYlhd4b3aW05tcxn82Dv68DLVSrvpo/NNp56bLzHW2n8j9O+rclQa7gWYQbWud0",
-	"30GmHETGNQwYb6ifyWG8fUFguffvwSQlBB1hQLNwYZjCv3398L+4UhFABi5YUvjvXjr7aUJVYHxAbagH",
-	"dhAI+wQkwypQ3rx+JX71ZN+jk3MYbSDslnhpCFyALPVZ3uTHiu4+jvzvkN3tSJHfu379woor02HzuGcK",
-	"pM2JqR1wwRQSw4rsBwpX1IO2Rxa9UM26Lao7CgLf8jHFeBc00+mqcdPsTsX59NlTnY2faEVo/rFMX0x/",
-	"zX2FBM5SomZqfIJvX7j8kXZKQzZ/rNaOLud0FjOV/9ujtCmqTr1eTlpb0Pz/gH2epONeNcvd8qKsOSDm",
-	"D8700vEdGB25ARo8r2Hh8hBg58HQiswBoR9HatsrdKWcJfv0xbBIKUa4JOPuJu69m+xkZb4BQjQYl6eg",
-	"yCORXxhQiB9PlfnTJbdK/B+IyzX4NTt8jlBlHZpEuek2nPzL3YkJ3GKns0BkF+g0Wp0gOYuwJDTT9eZk",
-	"Dn6z+SsAAP//",
+	"7Fhfb+M2DP8qhDagL0bS7W4v7tthu2HYYTvcDXs5HAbWZmpdZckV6QRZke8+6E/cdFWWDmjXFOtTHFoi",
+	"f6T4I2ldq8b1g7NkhVV9rbjpqMf4+IP3zoeHwbuBvGiKYtqKZT2QqhWL1/ZCbTaV8nQ1ak+tqj/lZZ+r",
+	"7TJ3/oUaUZsq6f1APDjLdH/9laIlWflDt2RFLzTdG0RhZwnXO80SlNxFZMXnRy3UcxFcFqD3uA7/B5Tu",
+	"MMC4qposlGB9pMaT/ExrvovsMksfCVZUvx/T72hGKoIqQtljulLLrZ77glLbPQewFSK2nOTYtlq0s2je",
+	"31qxL4RbC39DlRUWkQjKWMCgrRaNRv8ZNEwGz50zhDZsZEKz792SPGtnD4dr18qk8mb/XcBBgbYLF1Vr",
+	"MeHdheMYzt2dtfpmdjo7DWDcQBYHrWr1KorSIUcn5zjoedoc/l6knxAGDFH/qVW1+ti5VTquuNNjT0Ke",
+	"Vf3pWrXEjdeDJItpFQTtFfDYdIAMCBZ74gEbArQtIORlQTxTwRtVq6uRfMiYIFT1NotuIiV+pCrXvVJU",
+	"P4fFqVhFx749PQ0/jbNCNjqFw2B0E92af+F0Njf6vva0ULX6an5TaOe5ys53uB3Df9vp3zqCFMEThkta",
+	"J3fPIKUcsOAaeuRLamfhMF4/ILBU+/dgCiEEzdCjWTjfT+ZfP775X1yOCKCAZCzR/HcP7f3UoQow3qI2",
+	"1II48IRtBJJgZSivHj8Svw5k36AL5zBaT9h0eG4InIdE9VnaNIwF3r0f5XnQ7mokljeuXT8w43J32Nyu",
+	"mQHS5sjYDrgQ8jHDMu178hfUgrZPTPqQatZtUa3IB/hWnpKMK6+FjpeNm2q3K86nsaclQ0J3afp9lO/O",
+	"Wven64PxsLouJIOzFFM0FsDeLeksRt1JRz68SM1pH4Y0wT3fDrzDySBbIeco/M/7cJVLQmwUITLagn4p",
+	"CP/Unotj8QdaEpp/3aH/Q8oHfM+H3al2lg4p+XTCqYu9sPe42Hvcs/Xtbs57P3Lfac7TNh8i81tn2tBY",
+	"HBjNUgH1g6xh4VKvETeAoSWZA0R/Gqptb88K4czex4+FRXSR4ZyMW025dzbJyYbRFhDYIHfHwMgnSv6Q",
+	"ATnx+Vgzf7rfKib+jyT5BuwxK3yyUMw6NDHlpouwqD9MpkLgFjuVBVicp+ModQHJCUNHaKabjaM5+M3m",
+	"rwAAAP//",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

@@ -29,8 +29,8 @@ func TestLoadSourceNamesJoinOverlayAndDisk(t *testing.T) {
 	system_tester.New(t).Write(root, "delta/echo.go", "package echo\n")
 	s := load_source.New(
 		map[string][]byte{
-			filepath.Join(root, "alfa.go"):         []byte("package alfa\n"),
-			filepath.Join(root, "bravo.go"):        []byte("package alfa\n"),
+			filepath.Join(root, "alfa.go"):          []byte("package alfa\n"),
+			filepath.Join(root, "bravo.go"):         []byte("package alfa\n"),
 			filepath.Join(root, "delta/foxtrot.go"): []byte("package echo\n"),
 		},
 	)

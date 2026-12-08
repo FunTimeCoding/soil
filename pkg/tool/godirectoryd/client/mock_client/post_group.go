@@ -36,9 +36,9 @@ func (c *Client) PostGroup(
 	}
 
 	result := &client.Group{
-		Name:   b.Name,
-		Number: number,
-		Member: []string{},
+		Name:              b.Name,
+		Number:            number,
+		Member:            []string{},
 		DistinguishedName: directory.GroupName(c.Base, b.Name),
 	}
 	c.GroupList = append(c.GroupList, result)

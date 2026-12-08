@@ -9,6 +9,7 @@ const (
 	StepFixtureDirective = "FixtureDirective"
 	StepSpacing          = "spacing.Check"
 	StepVariableGrouping = "VariableGrouping"
+	StepGoFormat         = "GoFormat"
 	StepMarkup           = "Markup"
 	StepPointers         = "Pointers"
 	StepReflow           = "Reflow"

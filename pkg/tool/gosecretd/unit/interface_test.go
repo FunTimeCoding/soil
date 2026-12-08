@@ -40,6 +40,37 @@ func TestPutAndRevealOverInterface(t *testing.T) {
 	assert.String(t, "delta-value", r.JSON200.Value)
 }
 
+func TestRemoveOverInterfaceLeavesKeyUnrevealable(t *testing.T) {
+	s := base.New(t)
+	c := s.GeneratedClient()
+	s.Source.AddSecret(
+		"alfa/bravo",
+		map[string]string{"CHARLIE": "delta-value", "ECHO": "foxtrot-value"},
+	)
+	d, e := c.DeleteSecretValueWithResponse(
+		context.Background(),
+		&client.DeleteSecretValueParams{Path: "alfa/bravo", Key: "ECHO"},
+	)
+	assert.FatalOnError(t, e)
+	assert.Strings(t, []string{"CHARLIE"}, d.JSON200.Keys)
+	r, f := c.RevealSecretWithResponse(
+		context.Background(),
+		&client.RevealSecretParams{Path: "alfa/bravo", Key: "ECHO"},
+	)
+	assert.FatalOnError(t, f)
+	assert.Integer(t, http.StatusNotFound, r.StatusCode())
+}
+
+func TestRemoveFromMissingSecretIsNotFound(t *testing.T) {
+	s := base.New(t)
+	r, e := s.GeneratedClient().DeleteSecretValueWithResponse(
+		context.Background(),
+		&client.DeleteSecretValueParams{Path: "alfa/missing", Key: "ECHO"},
+	)
+	assert.FatalOnError(t, e)
+	assert.Integer(t, http.StatusNotFound, r.StatusCode())
+}
+
 func TestPutWithoutValuesIsRefused(t *testing.T) {
 	s := base.New(t)
 	r, e := s.GeneratedClient().PutSecretWithResponse(

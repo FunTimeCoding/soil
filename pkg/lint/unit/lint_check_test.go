@@ -34,6 +34,26 @@ func TestCheckImportFix(t *testing.T) {
 	)
 }
 
+func TestCheckLeavesFixedFileFormatted(t *testing.T) {
+	v := fstest.MapFS{}
+	v["pkg/foo/foo.go"] = &fstest.MapFile{
+		Data: []byte(
+			"package foo\n\ntype Foo struct {\n\tBar string\n\tBaz int\n\n\tQuxLonger bool\n}\n",
+		),
+	}
+	var r output.Results
+	root := t.TempDir()
+	fixes := lint.Check(repository.New(root, v), option.New("", false), &r)
+	assert.String(
+		t,
+		"package foo\n\ntype Foo struct {\n\tBar       string\n\tBaz       int\n\tQuxLonger bool\n}\n",
+		layer_tester.New(t).Content(
+			fixes,
+			filepath.Join(root, "pkg/foo/foo.go"),
+		),
+	)
+}
+
 func TestCheckCleanNoFixes(t *testing.T) {
 	v := fstest.MapFS{}
 	v["pkg/foo/foo.go"] = &fstest.MapFile{

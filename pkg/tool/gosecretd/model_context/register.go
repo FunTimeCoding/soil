@@ -82,4 +82,23 @@ func (s *Server) register() {
 		),
 		mcp.NewTypedToolHandler(s.PutSecret),
 	)
+	s.server.AddTool(
+		mcp.NewTool(
+			constant.RemoveSecretKey,
+			mcp.WithDescription(
+				"Remove one key from a secret. The other keys stay; a missing secret or key is not found.",
+			),
+			mcp.WithString(
+				constant.PathParameter,
+				mcp.Required(),
+				mcp.Description("Secret path: <namespace>/<secret-name>."),
+			),
+			mcp.WithString(
+				generativeConstant.ParameterKey,
+				mcp.Required(),
+				mcp.Description("The one key to remove."),
+			),
+		),
+		mcp.NewTypedToolHandler(s.RemoveSecretKey),
+	)
 }

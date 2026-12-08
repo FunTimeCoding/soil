@@ -25,6 +25,7 @@ const (
 	ShowUsage    = "show <path>"
 	RevealUsage  = "reveal <path> <key>"
 	PutUsage     = "put <path> <key>"
+	RemoveUsage  = "remove <path> <key>"
 	MigrateUsage = "migrate <manifest>"
 )
 

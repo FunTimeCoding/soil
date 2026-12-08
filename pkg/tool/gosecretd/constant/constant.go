@@ -10,15 +10,16 @@ var Identity = identity.New(
 	"Infrastructure secrets kept in OpenBao",
 	"gosecretd",
 ).WithInstructions(
-	"Infrastructure secrets in OpenBao, one path per Kubernetes Secret: <namespace>/<secret-name>, its keys the Secret's own keys. Values stay masked; reveal_secret returns one key per call. put_secret merges keys into a secret and never removes any.",
+	"Infrastructure secrets in OpenBao, one path per Kubernetes Secret: <namespace>/<secret-name>, its keys the Secret's own keys. Values stay masked; reveal_secret returns one key per call. put_secret merges keys into a secret and never removes any; remove_secret_key removes one.",
 )
 
 const (
-	Status       = "status"
-	ListSecrets  = "list_secrets"
-	ShowSecret   = "show_secret"
-	RevealSecret = "reveal_secret"
-	PutSecret    = "put_secret"
+	Status          = "status"
+	ListSecrets     = "list_secrets"
+	ShowSecret      = "show_secret"
+	RevealSecret    = "reveal_secret"
+	PutSecret       = "put_secret"
+	RemoveSecretKey = "remove_secret_key"
 )
 
 const (

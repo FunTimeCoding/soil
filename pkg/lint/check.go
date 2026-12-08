@@ -44,6 +44,7 @@ func Check(
 				VariableGrouping,
 				true,
 			),
+			checker_step.New(constant.StepGoFormat, GoFormat, true),
 		},
 		o,
 		r,

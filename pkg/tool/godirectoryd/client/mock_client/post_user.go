@@ -28,9 +28,9 @@ func (c *Client) PostUser(
 	}
 
 	result := client.User{
-		Account: b.Account,
-		Name:    b.Name,
-		Surname: b.Surname,
+		Account:           b.Account,
+		Name:              b.Name,
+		Surname:           b.Surname,
 		DistinguishedName: directory.UserName(c.Base, b.Account),
 	}
 

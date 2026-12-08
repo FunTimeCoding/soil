@@ -77,6 +77,9 @@ const (
 	StringConcatenationKey  = "string_concatenation"
 	StringConcatenationText = "use join.Empty for pure joins, fmt.Sprintf when formatting"
 
+	GoFormatKey  = "go_format"
+	GoFormatText = "Not formatted as gofmt formats it"
+
 	BlankInsideFunctionKey  = "blank_inside_function"
 	BlankInsideFunctionText = "Blank line between statements inside function body"
 

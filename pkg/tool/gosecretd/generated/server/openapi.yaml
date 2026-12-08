@@ -189,6 +189,52 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+    delete:
+      operationId: deleteSecretValue
+      parameters:
+      - name: path
+        in: query
+        required: true
+        schema:
+          type: string
+        description: Secret path.
+      - name: key
+        in: query
+        required: true
+        schema:
+          type: string
+        description: The one key to remove; the other keys stay.
+      responses:
+        "200":
+          description: The secret's key names after the key was removed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SecretKeys"
+        "400":
+          description: The path is malformed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No secret at the path, or no such key in it.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to write the secret.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: OpenBao is unreachable or sealed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
 components:
   schemas:
     Status:

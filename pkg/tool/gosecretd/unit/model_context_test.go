@@ -7,10 +7,10 @@ import (
 	"testing"
 )
 
-func TestModelContextOffersFiveTools(t *testing.T) {
+func TestModelContextOffersSixTools(t *testing.T) {
 	s := base.New(t)
 	c := s.Tools()
-	assert.Count(t, 5, c.ListTools())
+	assert.Count(t, 6, c.ListTools())
 }
 
 func TestStatusReportsSeal(t *testing.T) {
@@ -91,6 +91,47 @@ func TestPutSecretMergesKeys(t *testing.T) {
 		map[string]string{"CHARLIE": "delta-value", "ECHO": "foxtrot-value"},
 		s.Source.Stored("alfa/bravo"),
 	)
+}
+
+func TestRemoveSecretKeyKeepsOtherKeys(t *testing.T) {
+	s := base.New(t)
+	c := s.Tools()
+	s.Source.AddSecret(
+		"alfa/bravo",
+		map[string]string{"CHARLIE": "delta-value", "ECHO": "foxtrot-value"},
+	)
+	c.MustCallTool(
+		constant.RemoveSecretKey,
+		map[string]any{"path": "alfa/bravo", "key": "ECHO"},
+	)
+	assert.Any(
+		t,
+		map[string]string{"CHARLIE": "delta-value"},
+		s.Source.Stored("alfa/bravo"),
+	)
+}
+
+func TestRemoveOfMissingKeyFailsWithoutCapture(t *testing.T) {
+	s := base.New(t)
+	c := s.Tools()
+	s.Source.AddSecret(
+		"alfa/bravo",
+		map[string]string{"CHARLIE": "delta-value"},
+	)
+	assert.StringContains(
+		t,
+		"secret key not found: GOLF",
+		c.MustCallToolError(
+			constant.RemoveSecretKey,
+			map[string]any{"path": "alfa/bravo", "key": "GOLF"},
+		),
+	)
+	assert.Any(
+		t,
+		map[string]string{"CHARLIE": "delta-value"},
+		s.Source.Stored("alfa/bravo"),
+	)
+	assert.Count(t, 0, s.Reporter.Events())
 }
 
 func TestPathClimbingOutIsRefused(t *testing.T) {
