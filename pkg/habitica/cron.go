@@ -29,8 +29,8 @@ func (c *Client) Cron() (*cron.Cron, error) {
 	result := cron.New()
 	result.RolledOver = true
 	result.LastCron = after.LastCron
-	result.Before = before.Stats
-	result.After = after.Stats
+	result.Old = before.Stats
+	result.New = after.Stats
 
 	return result, nil
 }

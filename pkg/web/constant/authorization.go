@@ -38,8 +38,9 @@ const (
 )
 
 const (
-	AuthorizationServer   = "authorization_servers"
-	AuthorizationResource = "resource"
+	AuthorizationServer     = "authorization_servers"
+	AuthorizationResource   = "resource"
+	ResourceChallengeFormat = `Bearer resource_metadata="%s"`
 )
 
 const (

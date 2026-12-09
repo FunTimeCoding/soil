@@ -36,8 +36,7 @@ const (
 	DownstreamPeer   = "downstream"
 
 	TerraformDirectoryEnvironment = "TERRAFORM_DIRECTORY"
-	DownstreamEnvironment         = "DOWNSTREAM_HOST"
-	DownstreamTokenEnvironment    = "DOWNSTREAM_TOKEN" // #nosec G101 not a hardcoded secret
+	DownstreamPathEnvironment     = "DOWNSTREAM_PATH"
 	StateNamespaceEnvironment     = "TERRAFORM_STATE_NAMESPACE"
 	StateLeaseEnvironment         = "TERRAFORM_STATE_LEASE"
 

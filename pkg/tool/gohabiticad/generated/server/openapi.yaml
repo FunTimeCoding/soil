@@ -455,9 +455,9 @@ components:
           type: boolean
         last_cron:
           type: string
-        before:
+        old:
           $ref: "#/components/schemas/Stats"
-        after:
+        new:
           $ref: "#/components/schemas/Stats"
     Error:
       type: object

@@ -11,7 +11,7 @@ func (s *Server) register(
 	h http.Handler,
 ) {
 	if s.openAuthentication {
-		g.OpenMount(pattern, crossOriginMiddleware(s.authenticate(h)))
+		g.ChallengedMount(pattern, crossOriginMiddleware(h), s.challenge())
 
 		return
 	}

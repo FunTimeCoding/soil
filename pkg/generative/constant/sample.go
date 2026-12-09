@@ -4,6 +4,8 @@ const ModernDiscoverRequest = `{"jsonrpc":"2.0","id":1,"method":"server/discover
 const (
 	FixtureScratchDirectory  = "tmp"
 	FixtureDocumentDirectory = "doc/guide"
+	FixtureResource          = "https://charlie.example/mcp"
+	FixtureIssuer            = "https://gate.example"
 )
 
 var FixtureAllowlist = []string{

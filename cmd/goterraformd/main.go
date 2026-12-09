@@ -4,8 +4,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/argument"
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
 	"github.com/funtimecoding/soil/pkg/instrument"
+	"github.com/funtimecoding/soil/pkg/inventory"
 	kubernetesConstant "github.com/funtimecoding/soil/pkg/kubernetes/constant"
-	"github.com/funtimecoding/soil/pkg/strings/split"
+	"github.com/funtimecoding/soil/pkg/provision/types/downstream_instance"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/system/environment"
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd"
@@ -53,14 +54,10 @@ func main() {
 		goterraformdConstant.StateLease,
 	)
 
-	if v := environment.Fallback(
-		goterraformdConstant.DownstreamEnvironment,
-		"",
-	); v != "" {
-		o.Downstream = split.Comma(v)
-		o.DownstreamToken = environment.Required(
-			goterraformdConstant.DownstreamTokenEnvironment,
-		)
+	if path := environment.Optional(
+		goterraformdConstant.DownstreamPathEnvironment,
+	); path != "" {
+		o.Downstream = inventory.Load[downstream_instance.Instance](path).Instances
 	}
 
 	goterraformd.Run(o, s)

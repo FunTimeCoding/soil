@@ -22,9 +22,9 @@ func JiraIssueDiff(
 		result.Changes = append(
 			result.Changes,
 			FieldChange{
-				Field:  "Summary",
-				Before: before.Summary,
-				After:  after.Summary,
+				Field: "Summary",
+				Old:   before.Summary,
+				New:   after.Summary,
 			},
 		)
 	}
@@ -33,9 +33,9 @@ func JiraIssueDiff(
 		result.Changes = append(
 			result.Changes,
 			FieldChange{
-				Field:  "Description",
-				Before: before.Description,
-				After:  after.Description,
+				Field: "Description",
+				Old:   before.Description,
+				New:   after.Description,
 			},
 		)
 	}
@@ -44,9 +44,9 @@ func JiraIssueDiff(
 		result.Changes = append(
 			result.Changes,
 			FieldChange{
-				Field:  "Status",
-				Before: before.Status,
-				After:  after.Status,
+				Field: "Status",
+				Old:   before.Status,
+				New:   after.Status,
 			},
 		)
 	}
@@ -55,9 +55,9 @@ func JiraIssueDiff(
 		result.Changes = append(
 			result.Changes,
 			FieldChange{
-				Field:  "Priority",
-				Before: before.Priority,
-				After:  after.Priority,
+				Field: "Priority",
+				Old:   before.Priority,
+				New:   after.Priority,
 			},
 		)
 	}
@@ -69,9 +69,9 @@ func JiraIssueDiff(
 		result.Changes = append(
 			result.Changes,
 			FieldChange{
-				Field:  "Assignee",
-				Before: beforeAssignee,
-				After:  afterAssignee,
+				Field: "Assignee",
+				Old:   beforeAssignee,
+				New:   afterAssignee,
 			},
 		)
 	}
@@ -83,9 +83,9 @@ func JiraIssueDiff(
 		result.Changes = append(
 			result.Changes,
 			FieldChange{
-				Field:  "Labels",
-				Before: beforeLabels,
-				After:  afterLabels,
+				Field: "Labels",
+				Old:   beforeLabels,
+				New:   afterLabels,
 			},
 		)
 	}
@@ -101,7 +101,7 @@ func JiraIssueDiff(
 
 			result.Changes = append(
 				result.Changes,
-				FieldChange{Field: name, Before: b, After: a},
+				FieldChange{Field: name, Old: b, New: a},
 			)
 		}
 	}

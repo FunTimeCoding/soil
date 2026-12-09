@@ -8,8 +8,8 @@ func New(
 	customFieldNames []string,
 ) *Update {
 	return &Update{
-		Before:           before,
-		After:            after,
+		Old:              before,
+		New:              after,
 		CustomFieldNames: customFieldNames,
 	}
 }

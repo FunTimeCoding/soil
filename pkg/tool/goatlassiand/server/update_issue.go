@@ -83,8 +83,8 @@ func (s *Server) UpdateIssue(
 	}
 
 	diff := convert.JiraIssueDiff(
-		result.Before,
-		result.After,
+		result.Old,
+		result.New,
 		noDiff,
 		result.CustomFieldNames,
 	)
@@ -96,11 +96,7 @@ func (s *Server) UpdateIssue(
 		for _, c := range diff.Changes {
 			changes = append(
 				changes,
-				server.FieldChange{
-					Field:  c.Field,
-					Before: c.Before,
-					After:  c.After,
-				},
+				server.FieldChange{Field: c.Field, Old: c.Old, New: c.New},
 			)
 		}
 

@@ -125,9 +125,9 @@ type ErrorResponse struct {
 
 // FieldChange defines model for FieldChange.
 type FieldChange struct {
-	After  string `json:"after"`
-	Before string `json:"before"`
-	Field  string `json:"field"`
+	Field string `json:"field"`
+	New   string `json:"new"`
+	Old   string `json:"old"`
 }
 
 // IssueUpdateResult defines model for IssueUpdateResult.

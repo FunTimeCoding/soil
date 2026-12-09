@@ -130,9 +130,9 @@ type CreateTaskRequestType string
 
 // CronResult defines model for CronResult.
 type CronResult struct {
-	After      *Stats `json:"after,omitempty"`
-	Before     *Stats `json:"before,omitempty"`
 	LastCron   string `json:"last_cron"`
+	New        *Stats `json:"new,omitempty"`
+	Old        *Stats `json:"old,omitempty"`
 	RolledOver bool   `json:"rolled_over"`
 }
 

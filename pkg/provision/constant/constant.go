@@ -89,3 +89,8 @@ const (
 	StoreRetentionDays = 14
 	StoreRetentionAge  = StoreRetentionDays * 24 * time.Hour
 )
+
+const (
+	DownstreamNameless = "downstream instance without a name"
+	DownstreamHostless = "downstream instance %s without a host"
+)

@@ -58,8 +58,8 @@ func (s *Server) updateIssue(
 
 	return response.SuccessAny(
 		convert.JiraIssueDiff(
-			result.Before,
-			result.After,
+			result.Old,
+			result.New,
 			r.GetBool(constant.NoDiff, false),
 			result.CustomFieldNames,
 		),

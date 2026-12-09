@@ -1807,13 +1807,13 @@ components:
             $ref: "#/components/schemas/FieldChange"
     FieldChange:
       type: object
-      required: [field, before, after]
+      required: [field, old, new]
       properties:
         field:
           type: string
-        before:
+        old:
           type: string
-        after:
+        new:
           type: string
     CreateMetaField:
       type: object

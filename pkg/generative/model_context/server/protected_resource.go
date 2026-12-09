@@ -22,10 +22,8 @@ func (s *Server) protectedResource(
 	errors.PanicOnError(
 		json.NewEncoder(w).Encode(
 			map[string]any{
-				webConstant.AuthorizationResource: s.serverLocator,
-				webConstant.AuthorizationServer: []string{
-					s.authorizationLocator,
-				},
+				webConstant.AuthorizationResource: s.resource.String(),
+				webConstant.AuthorizationServer:   []string{s.issuer},
 			},
 		),
 	)

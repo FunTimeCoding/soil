@@ -11,12 +11,12 @@ func CronResult(r *cron.Cron) *server.CronResult {
 		LastCron:   r.LastCron,
 	}
 
-	if r.Before != nil {
-		result.Before = statsPointer(r.Before)
+	if r.Old != nil {
+		result.Old = statsPointer(r.Old)
 	}
 
-	if r.After != nil {
-		result.After = statsPointer(r.After)
+	if r.New != nil {
+		result.New = statsPointer(r.New)
 	}
 
 	return result
