@@ -1,7 +1,6 @@
 package client_page
 
 import (
-	"github.com/funtimecoding/soil/pkg/strings/shorten"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/client"
 	"github.com/funtimecoding/soil/pkg/web/component/table"
 	"github.com/funtimecoding/soil/pkg/web/layout"
@@ -19,7 +18,7 @@ func Table(clients []*client.Client) gomponents.Node {
 				html.Td(
 					html.A(
 						html.Href(Path(c.Identifier)),
-						gomponents.Text(shorten.Prefix(c.Identifier, 8)),
+						gomponents.Text(c.Identifier),
 					),
 				),
 				html.Td(gomponents.Text(c.RedirectLocators)),
