@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gohabiticad/unit/base"
 	"github.com/funtimecoding/soil/pkg/web/guard"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -28,7 +29,10 @@ func New(
 	s := httptest.NewServer(m)
 	t.Cleanup(s.Close)
 	host, port := network.SplitHostPort(s.Listener.Addr().String())
-	result := client.New(locator.New(host).Port(port).Insecure(), token)
+	result := client.New(
+		locator.New(host).Port(port).Insecure(),
+		bearer.New(token),
+	)
 	t.Cleanup(result.Close)
 
 	return result

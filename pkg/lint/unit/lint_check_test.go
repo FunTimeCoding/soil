@@ -250,7 +250,7 @@ func TestCheckResultBlankLineRemoved(t *testing.T) {
 	lint_tester.New(t).Concern(
 		true,
 		"pkg/foo/foo.go",
-		constant.BlankInsideBlockText,
+		constant.PaddedBlockText,
 		r.Entries,
 	)
 }
@@ -267,7 +267,7 @@ func TestCheckResultBlankLineInserted(t *testing.T) {
 	lint_tester.New(t).Concern(
 		true,
 		"pkg/foo/foo.go",
-		constant.MissingBlankBeforeControlText,
+		constant.UnspacedControlStartText,
 		r.Entries,
 	)
 }

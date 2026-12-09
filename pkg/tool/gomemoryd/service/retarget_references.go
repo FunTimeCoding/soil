@@ -24,7 +24,7 @@ func (s *Service) RetargetReferences(
 	}
 
 	set := relativeSet(s.referenceRoot, moves)
-	r := retarget.Through(lint.ReferenceResolver(s.referenceRoot), set.Paths)
+	r := retarget.Resolver(lint.ReferenceResolver(s.referenceRoot), set.Paths)
 	var result []*retarget_report.Report
 
 	for i := range memories {

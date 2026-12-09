@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gojellyfind/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gojellyfind/unit/client_tester"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"testing"
 )
 
@@ -17,7 +18,7 @@ func TestMockAnswersEveryCallAsDaemonDoes(t *testing.T) {
 	client_tester.SeedServed(s.Source)
 	c := client.New(
 		locator.New("localhost").Port(s.Served().Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	m := mock_client.New(t)

@@ -4,6 +4,7 @@ import (
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/client"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"testing"
 )
 
@@ -14,7 +15,7 @@ func New(
 	t.Helper()
 	result := client.New(
 		locator.NewOrigin(address),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	t.Cleanup(result.Close)
 

@@ -35,7 +35,7 @@ type MachineClient interface {
 		options ...proxmox.VirtualMachineOption,
 	) error
 	NextIdentifier() (int, error)
-	WaitForTask(
+	AwaitTask(
 		t *proxmox.Task,
 		seconds int,
 	) error

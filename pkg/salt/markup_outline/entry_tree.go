@@ -14,7 +14,7 @@ func entryTree(lines []*line.Line) []*outline_entry.Entry {
 
 	for _, l := range lines {
 		content := strings.TrimSpace(withoutComment(l.Text))
-		indent := indentOf(l.Text)
+		indent := indentation(l.Text)
 
 		if content == "" {
 			continue

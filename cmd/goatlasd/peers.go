@@ -19,7 +19,7 @@ import (
 )
 
 func peers(o *option.Atlas) {
-	if environment.Optional(gopnsensedConstant.TokenEnvironment) != "" {
+	if environment.Exists(gopnsensedConstant.HostEnvironment) {
 		o.Lease = func() opnsense.Client {
 			return opnsenseClient.NewEnvironment()
 		}
@@ -27,8 +27,7 @@ func peers(o *option.Atlas) {
 
 	place := environment.Optional(goatlasdConstant.PlaceEnvironment)
 
-	if place != "" &&
-		environment.Optional(goprocessdConstant.TokenEnvironment) != "" {
+	if place != "" && environment.Exists(goprocessdConstant.HostEnvironment) {
 		o.ProcessPlace = place
 		o.Process = func() process.Client {
 			return processClient.NewEnvironment()

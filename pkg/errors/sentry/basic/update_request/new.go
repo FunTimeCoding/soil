@@ -2,7 +2,7 @@ package update_request
 
 func New(
 	status string,
-	assignedTo string,
+	assignee string,
 ) *Request {
-	return &Request{Status: status, AssignedTo: assignedTo}
+	return &Request{Status: status, AssignedTo: assignee}
 }

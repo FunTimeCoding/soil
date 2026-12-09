@@ -12,13 +12,13 @@ func EntryText(e *entry.Entry) []string {
 	switch e.Class {
 	case constant.ClassBody, constant.ClassSignature, constant.ClassMovedChanged:
 		return line_diff.Hunks(
-			line_diff.Lines(e.From.Text, e.To.Text),
+			line_diff.Lines(e.Source.Text, e.Target.Text),
 			constant.TextContext,
 		)
 	case constant.ClassAdded:
-		return strings.Split(e.To.Text, stringsConstant.Unix)
+		return strings.Split(e.Target.Text, stringsConstant.Unix)
 	case constant.ClassRemoved:
-		first, _, _ := strings.Cut(e.From.Text, stringsConstant.Unix)
+		first, _, _ := strings.Cut(e.Source.Text, stringsConstant.Unix)
 
 		return []string{first}
 	default:

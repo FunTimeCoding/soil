@@ -12,8 +12,8 @@ func (s *Spacing) requireBlanks(h *spacing_shape.Shape) {
 	if h.ControlStart && preceded && !h.PastOpensBlock {
 		s.report.ChangedLine("")
 		s.concern(
-			constant.MissingBlankBeforeControlKey,
-			constant.MissingBlankBeforeControlText,
+			constant.UnspacedControlStartKey,
+			constant.UnspacedControlStartText,
 			h.Number,
 			h.Line,
 		)
@@ -23,8 +23,8 @@ func (s *Spacing) requireBlanks(h *spacing_shape.Shape) {
 	if h.Exit && preceded && !h.PastOpensBlock {
 		s.report.ChangedLine("")
 		s.concern(
-			constant.MissingBlankBeforeExitKey,
-			constant.MissingBlankBeforeExitText,
+			constant.UnspacedExitKey,
+			constant.UnspacedExitText,
 			h.Number,
 			h.Line,
 		)
@@ -34,8 +34,8 @@ func (s *Spacing) requireBlanks(h *spacing_shape.Shape) {
 	if h.TopLevelDeclaration && preceded && !h.PastOpensBlock {
 		s.report.ChangedLine("")
 		s.concern(
-			constant.MissingBlankBeforeDeclarationKey,
-			constant.MissingBlankBeforeDeclarationText,
+			constant.UnspacedDeclarationKey,
+			constant.UnspacedDeclarationText,
 			h.Number,
 			h.Line,
 		)
@@ -48,8 +48,8 @@ func (s *Spacing) requireBlanks(h *spacing_shape.Shape) {
 	if crossKind && preceded {
 		s.report.ChangedLine("")
 		s.concern(
-			constant.MissingBlankBetweenVariableConstantKey,
-			constant.MissingBlankBetweenVariableConstantText,
+			constant.UnspacedGroupsKey,
+			constant.UnspacedGroupsText,
 			h.Number,
 			h.Line,
 		)
@@ -58,8 +58,8 @@ func (s *Spacing) requireBlanks(h *spacing_shape.Shape) {
 	if s.needBlankAfterClosingBrace && !h.Blank && !h.ClosingBrace {
 		s.report.ChangedLine("")
 		s.concern(
-			constant.MissingBlankAfterControlKey,
-			constant.MissingBlankAfterControlText,
+			constant.UnspacedControlEndKey,
+			constant.UnspacedControlEndText,
 			h.Number,
 			h.Line,
 		)

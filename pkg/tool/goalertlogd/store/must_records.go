@@ -5,8 +5,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/store/record"
 )
 
-func (s *Store) MustByName(name string) []record.Record {
-	result, e := s.ByName(name)
+func (s *Store) MustRecords(name string) []record.Record {
+	result, e := s.Records(name)
 	errors.PanicOnError(e)
 
 	return result

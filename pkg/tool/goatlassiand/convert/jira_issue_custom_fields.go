@@ -12,8 +12,8 @@ func JiraIssueCustomFields(
 	i *issue.Issue,
 	t *jira.MetaIssueType,
 	includeComments bool,
-) *IssueWithCustomFields {
-	result := &IssueWithCustomFields{JiraIssue: JiraIssue(i)}
+) *FullIssue {
+	result := &FullIssue{JiraIssue: JiraIssue(i)}
 	result.Links = issueLinks(i)
 
 	if includeComments {

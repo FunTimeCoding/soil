@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosublimed/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gosublimed/unit/client_tester"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"testing"
 )
 
@@ -16,7 +17,7 @@ func TestMockAnswersEveryViewAsDaemonDoes(t *testing.T) {
 	s := base.New(t)
 	c := client.New(
 		locator.New("localhost").Port(s.Served().Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	m := mock_client.New(t)

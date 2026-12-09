@@ -39,7 +39,7 @@ func FixtureDirective(
 			if !source.IsTestdataPath(path) {
 				s.AddConcern(
 					constant.FixtureKey,
-					constant.FixtureOutsideTestdataText,
+					constant.FixtureDirectoryText,
 					path,
 					number,
 					line,

@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/types/checklist_item"
 )
 
-type IssueWithCustomFields struct {
+type FullIssue struct {
 	*server.JiraIssue
 	Links        []*IssueLink           `json:"links,omitempty"`
 	Comments     []*IssueComment        `json:"comments,omitempty"`

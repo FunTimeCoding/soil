@@ -38,8 +38,8 @@ func TestSpacingTopLevelRulesSurviveRawString(t *testing.T) {
 		true,
 		[]*concern.Concern{
 			{
-				Key:      constant.MissingBlankBetweenVariableConstantKey,
-				Text:     constant.MissingBlankBetweenVariableConstantText,
+				Key:      constant.UnspacedGroupsKey,
+				Text:     constant.UnspacedGroupsText,
 				Path:     "Echo",
 				Type:     constant.ConcernLine,
 				Line:     8,
@@ -64,8 +64,8 @@ func TestSpacingBlankBeforeControl(t *testing.T) {
 		true,
 		[]*concern.Concern{
 			{
-				Key:      constant.MissingBlankBeforeControlKey,
-				Text:     constant.MissingBlankBeforeControlText,
+				Key:      constant.UnspacedControlStartKey,
+				Text:     constant.UnspacedControlStartText,
 				Path:     "Alfa",
 				Type:     constant.ConcernLine,
 				Line:     5,
@@ -90,8 +90,8 @@ func TestSpacingBlankBeforeReturn(t *testing.T) {
 		true,
 		[]*concern.Concern{
 			{
-				Key:      constant.MissingBlankBeforeExitKey,
-				Text:     constant.MissingBlankBeforeExitText,
+				Key:      constant.UnspacedExitKey,
+				Text:     constant.UnspacedExitText,
 				Path:     "Bravo",
 				Type:     constant.ConcernLine,
 				Line:     5,
@@ -116,8 +116,8 @@ func TestSpacingBlankAfterControl(t *testing.T) {
 		true,
 		[]*concern.Concern{
 			{
-				Key:      constant.MissingBlankAfterControlKey,
-				Text:     constant.MissingBlankAfterControlText,
+				Key:      constant.UnspacedControlEndKey,
+				Text:     constant.UnspacedControlEndText,
 				Path:     "Charlie",
 				Type:     constant.ConcernLine,
 				Line:     9,
@@ -215,8 +215,8 @@ func TestSpacingExtraneousBlanks(t *testing.T) {
 				Fixed:    true,
 			},
 			{
-				Key:      constant.BlankInsideBlockKey,
-				Text:     constant.BlankInsideBlockText,
+				Key:      constant.PaddedBlockKey,
+				Text:     constant.PaddedBlockText,
 				Path:     "Delta",
 				Type:     constant.ConcernLine,
 				Line:     5,
@@ -369,8 +369,8 @@ func TestSpacingBlankBetweenAssignments(t *testing.T) {
 		true,
 		[]*concern.Concern{
 			{
-				Key:      constant.BlankInsideBlockKey,
-				Text:     constant.BlankInsideBlockText,
+				Key:      constant.PaddedBlockKey,
+				Text:     constant.PaddedBlockText,
 				Path:     "Alfa",
 				Type:     constant.ConcernLine,
 				Line:     5,
@@ -395,8 +395,8 @@ func TestSpacingBlankAtStartOfFunction(t *testing.T) {
 		true,
 		[]*concern.Concern{
 			{
-				Key:      constant.BlankInsideBlockKey,
-				Text:     constant.BlankInsideBlockText,
+				Key:      constant.PaddedBlockKey,
+				Text:     constant.PaddedBlockText,
 				Path:     "Alfa",
 				Type:     constant.ConcernLine,
 				Line:     4,
@@ -421,8 +421,8 @@ func TestSpacingBlankAtEndOfFunction(t *testing.T) {
 		true,
 		[]*concern.Concern{
 			{
-				Key:      constant.BlankInsideBlockKey,
-				Text:     constant.BlankInsideBlockText,
+				Key:      constant.PaddedBlockKey,
+				Text:     constant.PaddedBlockText,
 				Path:     "Alfa",
 				Type:     constant.ConcernLine,
 				Line:     5,
@@ -447,8 +447,8 @@ func TestSpacingBlankBeforeReturnFirstInBlock(t *testing.T) {
 		true,
 		[]*concern.Concern{
 			{
-				Key:      constant.BlankInsideBlockKey,
-				Text:     constant.BlankInsideBlockText,
+				Key:      constant.PaddedBlockKey,
+				Text:     constant.PaddedBlockText,
 				Path:     "Alfa",
 				Type:     constant.ConcernLine,
 				Line:     4,
@@ -473,8 +473,8 @@ func TestSpacingBlankBetweenAssignmentsInNestedBlock(t *testing.T) {
 		true,
 		[]*concern.Concern{
 			{
-				Key:      constant.BlankInsideBlockKey,
-				Text:     constant.BlankInsideBlockText,
+				Key:      constant.PaddedBlockKey,
+				Text:     constant.PaddedBlockText,
 				Path:     "Alfa",
 				Type:     constant.ConcernLine,
 				Line:     6,
@@ -531,8 +531,8 @@ func TestSpacingBlankInFunctionLiteral(t *testing.T) {
 		true,
 		[]*concern.Concern{
 			{
-				Key:      constant.BlankInsideBlockKey,
-				Text:     constant.BlankInsideBlockText,
+				Key:      constant.PaddedBlockKey,
+				Text:     constant.PaddedBlockText,
 				Path:     "Alfa",
 				Type:     constant.ConcernLine,
 				Line:     6,
@@ -637,8 +637,8 @@ func TestSpacingMissingBlankBetweenFunctions(t *testing.T) {
 		true,
 		[]*concern.Concern{
 			{
-				Key:      constant.MissingBlankBeforeDeclarationKey,
-				Text:     constant.MissingBlankBeforeDeclarationText,
+				Key:      constant.UnspacedDeclarationKey,
+				Text:     constant.UnspacedDeclarationText,
 				Path:     "decl",
 				Type:     constant.ConcernLine,
 				Line:     4,
@@ -752,8 +752,8 @@ func TestSpacingBlankAfterCommentRemoved(t *testing.T) {
 		true,
 		[]*concern.Concern{
 			{
-				Key:      constant.BlankInsideBlockKey,
-				Text:     constant.BlankInsideBlockText,
+				Key:      constant.PaddedBlockKey,
+				Text:     constant.PaddedBlockText,
 				Path:     "aftercomment",
 				Type:     constant.ConcernLine,
 				Line:     5,
@@ -804,8 +804,8 @@ func TestSpacingMissingBlankBetweenTopLevelConstantAndVariableInserted(t *testin
 		true,
 		[]*concern.Concern{
 			{
-				Key:      constant.MissingBlankBetweenVariableConstantKey,
-				Text:     constant.MissingBlankBetweenVariableConstantText,
+				Key:      constant.UnspacedGroupsKey,
+				Text:     constant.UnspacedGroupsText,
 				Path:     "constvarinsert",
 				Type:     constant.ConcernLine,
 				Line:     4,
@@ -828,8 +828,8 @@ func TestSpacingMissingBlankBetweenTopLevelVariableAndConstantInserted(t *testin
 		true,
 		[]*concern.Concern{
 			{
-				Key:      constant.MissingBlankBetweenVariableConstantKey,
-				Text:     constant.MissingBlankBetweenVariableConstantText,
+				Key:      constant.UnspacedGroupsKey,
+				Text:     constant.UnspacedGroupsText,
 				Path:     "varconstinsert",
 				Type:     constant.ConcernLine,
 				Line:     4,

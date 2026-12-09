@@ -7,7 +7,7 @@ func (r *Report) Keep(modules ...string) {
 
 	for _, e := range r.Entries {
 		for _, m := range modules {
-			if belongs(e.From, m) || belongs(e.To, m) {
+			if belongs(e.Source, m) || belongs(e.Target, m) {
 				kept = append(kept, e)
 
 				break

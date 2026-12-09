@@ -18,7 +18,7 @@ func RetargetDocument(
 	content string,
 	moves *move_set.Set,
 ) (string, []*retarget_change.Change) {
-	through := retarget.Through(r, moves.Paths)
+	through := retarget.Resolver(r, moves.Paths)
 	declared := pointer.NewDeclared()
 	skip := 0
 	baseLine := 0

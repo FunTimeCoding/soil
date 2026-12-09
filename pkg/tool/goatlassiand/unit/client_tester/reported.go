@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/unit/service_tester"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 )
 
 func (o *Tester) Reported(
@@ -19,7 +20,7 @@ func (o *Tester) Reported(
 	s := model_context_server.Mount(o.t, v.Daemon(), v.Reporter)
 	result := client.New(
 		locator.New(webConstant.Localhost).Port(s.Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	o.t.Cleanup(result.Close)
 

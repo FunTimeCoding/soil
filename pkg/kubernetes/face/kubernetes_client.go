@@ -27,7 +27,7 @@ type KubernetesClient interface {
 	)
 	Certificates() ([]certificate.Certificate, error)
 	Cluster() string
-	CreateJobFromCron(
+	TriggerCronJob(
 		namespace string,
 		cron string,
 		name string,
@@ -97,7 +97,7 @@ type KubernetesClient interface {
 		pod string,
 		container string,
 	) (string, error)
-	MustCreateJobFromCron(
+	MustTriggerCronJob(
 		namespace string,
 		cron string,
 		name string,

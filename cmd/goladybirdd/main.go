@@ -40,7 +40,8 @@ func main() {
 		goladybirddConstant.DownloadDirectoryEnvironment,
 	)
 
-	if environment.Exists(gocredentialdConstant.TokenEnvironment) {
+	if environment.Exists(gocredentialdConstant.HostEnvironment) ||
+		environment.Exists(gocredentialdConstant.PortEnvironment) {
 		o.Credential = func() face.Client { return client.NewEnvironment() }
 	}
 

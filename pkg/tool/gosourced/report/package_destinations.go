@@ -9,8 +9,8 @@ func packageDestinations(pairs []*entry.Entry) map[string][]string {
 	result := map[string][]string{}
 
 	for _, p := range pairs {
-		if !slices.Contains(result[p.From.Path], p.To.Path) {
-			result[p.From.Path] = append(result[p.From.Path], p.To.Path)
+		if !slices.Contains(result[p.Source.Path], p.Target.Path) {
+			result[p.Source.Path] = append(result[p.Source.Path], p.Target.Path)
 		}
 	}
 

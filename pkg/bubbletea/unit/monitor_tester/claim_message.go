@@ -10,6 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gomonitord/client"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"time"
 )
 
@@ -21,7 +22,7 @@ func (o *Tester) ClaimMessage(
 	o.t.Helper()
 	m := client.New(
 		locator.New(webConstant.Localhost).Port(port).Insecure(),
-		token,
+		bearer.New(token),
 	)
 	defer m.Close()
 	updates := make(chan message.Message, 1)

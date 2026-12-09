@@ -27,7 +27,7 @@ func (s *Service) CloneMachine(
 				return 0, e
 			}
 
-			if f := c.WaitForTask(task, 600); f != nil {
+			if f := c.AwaitTask(task, 600); f != nil {
 				return 0, f
 			}
 

@@ -14,7 +14,7 @@ func TestFormatLineConcern(t *testing.T) {
 		"pkg/foo/bar.go:5: Blank line between statements",
 		output.FormatConcern(
 			concern.NewLine(
-				constant.BlankInsideBlockKey,
+				constant.PaddedBlockKey,
 				"Blank line between statements",
 				"pkg/foo/bar.go",
 				5,
@@ -31,7 +31,7 @@ func TestFormatLineConcernApplied(t *testing.T) {
 		"pkg/foo/bar.go:5: Blank line between statements (auto-fixed)",
 		output.FormatConcern(
 			concern.NewLine(
-				constant.BlankInsideBlockKey,
+				constant.PaddedBlockKey,
 				"Blank line between statements",
 				"pkg/foo/bar.go",
 				5,

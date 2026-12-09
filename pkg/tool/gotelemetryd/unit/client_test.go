@@ -11,6 +11,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/unit/base"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"reflect"
 	"slices"
 	"strings"
@@ -41,7 +42,7 @@ func TestClientCoversEveryOperation(t *testing.T) {
 }
 
 func TestClientAndMockHoldFace(t *testing.T) {
-	c := client.New(locator.New("gotelemetryd.test"), "token")
+	c := client.New(locator.New("gotelemetryd.test"), bearer.New("token"))
 	defer c.Close()
 	m := mock_client.New(t)
 
@@ -52,7 +53,7 @@ func TestClientAndMockHoldFace(t *testing.T) {
 
 func TestClientRoundTripsThroughDaemon(t *testing.T) {
 	l := locator.New("localhost").Port(base.New(t).Served().Port).Insecure()
-	c := client.New(l, generativeConstant.ModelContextTestToken)
+	c := client.New(l, bearer.New(generativeConstant.ModelContextTestToken))
 	defer c.Close()
 	x := t.Context()
 	assert.FatalOnError(t, c.Reachable(x))
@@ -69,7 +70,7 @@ func TestClientRoundTripsThroughDaemon(t *testing.T) {
 	events, f := c.GetEvents(x, &generated.GetEventsParams{})
 	assert.FatalOnError(t, f)
 	assert.Count(t, 1, events)
-	anonymous := client.New(l, "")
+	anonymous := client.New(l, bearer.New(""))
 	defer anonymous.Close()
 	_, g := anonymous.GetEvents(x, &generated.GetEventsParams{})
 	assert.Error(t, g)

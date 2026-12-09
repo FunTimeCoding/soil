@@ -13,6 +13,8 @@ const (
 	AuthorizationClientSecretEnvironment     = "AUTHORIZATION_CLIENT_SECRET"
 	AuthorizationEncryptionSecretEnvironment = "AUTHORIZATION_ENCRYPTION_SECRET"
 	AuthorizationScopeEnvironment            = "AUTHORIZATION_SCOPE"
+	CredentialMissingFormat                  = "%s not set, nor %s, %s and %s for gate\n"
+	CredentialFixtureChildEnvironment        = "CREDENTIAL_FIXTURE_CHILD"
 
 	SignInPath   = "/sign-in"
 	CallbackPath = "/callback"

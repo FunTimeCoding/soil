@@ -11,6 +11,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/web"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"github.com/mattermost/mattermost/server/public/model"
 	"net/http"
 	"testing"
@@ -47,7 +48,7 @@ func New(
 	)
 	c := client.New(
 		locator.New(webConstant.Localhost).Port(s.Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	t.Cleanup(c.Close)
 

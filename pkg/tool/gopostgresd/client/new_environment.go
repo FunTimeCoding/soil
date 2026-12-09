@@ -1,9 +1,10 @@
 package client
 
 import (
-	"github.com/funtimecoding/soil/pkg/system/environment"
 	gopostgresConstant "github.com/funtimecoding/soil/pkg/tool/gopostgres/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer"
 )
 
 func NewEnvironment(o ...Option) *Client {
@@ -13,7 +14,10 @@ func NewEnvironment(o ...Option) *Client {
 			gopostgresConstant.PortEnvironment,
 			gopostgresConstant.InsecureEnvironment,
 		),
-		environment.Required(gopostgresConstant.TokenEnvironment),
+		authorizer.Environment(
+			gopostgresConstant.TokenEnvironment,
+			constant.Identity.Name(),
+		),
 		o...,
 	)
 }

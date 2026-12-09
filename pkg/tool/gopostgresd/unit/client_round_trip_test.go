@@ -11,6 +11,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/unit/service_tester"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"testing"
 )
 
@@ -23,7 +24,7 @@ func TestClientReadsColumnsAndRowsThroughMount(t *testing.T) {
 	)
 	c := gopostgresd.New(
 		locator.New(webConstant.Localhost).Insecure().Port(s.Port),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	t.Cleanup(c.Close)
 	v, e := c.Query(
@@ -44,7 +45,7 @@ func TestClientClassifiesRefusalThroughMount(t *testing.T) {
 	s := b.Served()
 	c := gopostgresd.New(
 		locator.New(webConstant.Localhost).Insecure().Port(s.Port),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	t.Cleanup(c.Close)
 	_, e := c.Query(

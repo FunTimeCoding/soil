@@ -8,7 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/request"
 )
 
-func (s *Service) ExecInPod(
+func (s *Service) Execute(
 	x context.Context,
 	clusterName string,
 	q request.Exec,

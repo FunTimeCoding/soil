@@ -1,9 +1,10 @@
 package client
 
 import (
-	"github.com/funtimecoding/soil/pkg/system/environment"
 	gosqliteConstant "github.com/funtimecoding/soil/pkg/tool/gosqlite/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer"
 )
 
 func NewEnvironment(o ...Option) *Client {
@@ -13,7 +14,10 @@ func NewEnvironment(o ...Option) *Client {
 			gosqliteConstant.PortEnvironment,
 			gosqliteConstant.InsecureEnvironment,
 		),
-		environment.Required(gosqliteConstant.TokenEnvironment),
+		authorizer.Environment(
+			gosqliteConstant.TokenEnvironment,
+			constant.Identity.Name(),
+		),
 		o...,
 	)
 }

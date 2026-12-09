@@ -39,8 +39,8 @@ func diffResponse(
 
 		v := server.Entry{
 			Class: e.Class,
-			From:  location(e.From),
-			To:    location(e.To),
+			From:  location(e.Source),
+			To:    location(e.Target),
 		}
 
 		if withText {

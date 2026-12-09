@@ -12,6 +12,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/unit/base"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"path/filepath"
 	"testing"
 )
@@ -25,7 +26,7 @@ func New(t *testing.T) *Tester {
 	o.Query = func() face.Client {
 		return client.New(
 			locator.New(webConstant.Localhost).Insecure().Port(q.Port),
-			generativeConstant.ModelContextTestToken,
+			bearer.New(generativeConstant.ModelContextTestToken),
 		)
 	}
 	r := memory.New()

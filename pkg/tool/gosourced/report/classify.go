@@ -9,19 +9,19 @@ func classify(
 	p *entry.Entry,
 	mapping map[string]string,
 ) string {
-	body := remap(p.From.Body, mapping)
-	same := p.From.Key() == p.To.Key()
+	body := remap(p.Source.Body, mapping)
+	same := p.Source.Key() == p.Target.Key()
 
 	switch {
-	case same && remap(p.From.Signature, mapping) != p.To.Signature:
+	case same && remap(p.Source.Signature, mapping) != p.Target.Signature:
 		return constant.ClassSignature
-	case same && body != p.To.Body:
+	case same && body != p.Target.Body:
 		return constant.ClassBody
 	case same:
 		return constant.ClassUnchanged
-	case p.From.Member() != p.To.Member():
+	case p.Source.Member() != p.Target.Member():
 		return constant.ClassRenamed
-	case body == p.To.Body:
+	case body == p.Target.Body:
 		return constant.ClassMoved
 	default:
 		return constant.ClassMovedChanged

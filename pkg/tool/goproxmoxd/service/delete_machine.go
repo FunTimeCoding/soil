@@ -40,7 +40,7 @@ func (s *Service) DeleteMachine(
 				return e
 			}
 
-			return c.WaitForTask(task, 120)
+			return c.AwaitTask(task, 120)
 		},
 	)
 }

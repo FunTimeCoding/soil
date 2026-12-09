@@ -31,7 +31,7 @@ func (s *Service) DownloadLocator(
 				return e
 			}
 
-			return c.WaitForTask(task, 600)
+			return c.AwaitTask(task, 600)
 		},
 	)
 }

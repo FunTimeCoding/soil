@@ -48,7 +48,7 @@ func (s *Service) provisionMachine(
 		return 0, e
 	}
 
-	e = c.WaitForTask(task, 300)
+	e = c.AwaitTask(task, 300)
 
 	if e != nil {
 		return 0, e
@@ -77,7 +77,7 @@ func (s *Service) provisionMachine(
 			return 0, e
 		}
 
-		e = c.WaitForTask(resizeTask, 120)
+		e = c.AwaitTask(resizeTask, 120)
 
 		if e != nil {
 			return 0, e
@@ -97,7 +97,7 @@ func (s *Service) provisionMachine(
 			return 0, e
 		}
 
-		e = c.WaitForTask(startTask, 120)
+		e = c.AwaitTask(startTask, 120)
 
 		if e != nil {
 			return 0, e

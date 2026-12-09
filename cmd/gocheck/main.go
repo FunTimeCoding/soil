@@ -21,7 +21,8 @@ func main() {
 	t := terminal.New(s)
 	var daemon func() face.Client
 
-	if environment.Optional(gosourcedConstant.TokenEnvironment) != "" {
+	if environment.Exists(gosourcedConstant.HostEnvironment) ||
+		environment.Exists(gosourcedConstant.PortEnvironment) {
 		daemon = func() face.Client { return client.NewEnvironment() }
 	}
 

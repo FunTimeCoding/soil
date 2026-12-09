@@ -46,7 +46,7 @@ func checkStatements(
 				concern.NewPosition(
 					constant.NilAssertionKey,
 					fmt.Sprintf(
-						constant.ReadAfterCheckFormat,
+						constant.UnguardedReadFormat,
 						types.ExprString(call),
 						p.Fset.Position(read.Pos()).Line,
 						types.ExprString(read.(ast.Expr)),

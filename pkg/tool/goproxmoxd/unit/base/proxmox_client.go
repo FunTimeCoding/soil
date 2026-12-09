@@ -5,13 +5,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/client"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 )
 
 func (s *Server) ProxmoxClient() *client.Client {
 	s.t.Helper()
 	result := client.New(
 		locator.New(webConstant.Localhost).Insecure().Port(s.Served().Port),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	s.t.Cleanup(result.Close)
 

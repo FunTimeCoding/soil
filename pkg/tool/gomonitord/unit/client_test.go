@@ -12,6 +12,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gomonitord/unit/base"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"testing"
 	"time"
 )
@@ -20,7 +21,7 @@ func TestClientClaimsReleasesAndStreams(t *testing.T) {
 	s := base.New(t)
 	c := gomonitord.New(
 		locator.New(webConstant.Localhost).Port(s.Served().Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	x, cancel := context.WithCancel(context.Background())
@@ -52,7 +53,7 @@ func TestClientClaimsReleasesAndStreams(t *testing.T) {
 func TestListenReportsUnreachableDaemon(t *testing.T) {
 	c := gomonitord.New(
 		locator.New(webConstant.Localhost).Port(1).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	x, cancel := context.WithTimeout(context.Background(), time.Second)
@@ -65,7 +66,7 @@ func TestListenRefusesUnknownToken(t *testing.T) {
 	s := base.New(t)
 	c := gomonitord.New(
 		locator.New(webConstant.Localhost).Port(s.Served().Port).Insecure(),
-		"bogus",
+		bearer.New("bogus"),
 	)
 	defer c.Close()
 	_, e := c.Listen(context.Background())

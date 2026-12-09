@@ -6,7 +6,7 @@ import (
 	meta "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
-func (c *Client) CreateJobFromCron(
+func (c *Client) TriggerCronJob(
 	namespace string,
 	cron string,
 	name string,

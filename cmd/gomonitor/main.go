@@ -40,7 +40,8 @@ func main() {
 	o.User = system.User().Username
 	o.Hostname = system.Hostname()
 
-	if environment.Exists(gomonitordConstant.TokenEnvironment) {
+	if environment.Exists(gomonitordConstant.HostEnvironment) ||
+		environment.Exists(gomonitordConstant.PortEnvironment) {
 		o.Monitor = func() face.Client { return client.NewEnvironment() }
 	}
 

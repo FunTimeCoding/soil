@@ -2,7 +2,7 @@ package mock_client
 
 import "k8s.io/api/batch/v1"
 
-func (c *Client) MustCreateJobFromCron(
+func (c *Client) MustTriggerCronJob(
 	_ string,
 	_ string,
 	_ string,

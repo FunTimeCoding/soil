@@ -10,13 +10,14 @@ import (
 	generated "github.com/funtimecoding/soil/pkg/tool/gosecretd/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/unit/base"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"testing"
 )
 
 func TestMockAnswersUnknownSecretAsDaemonDoes(t *testing.T) {
 	c := client.New(
 		locator.New("localhost").Port(base.New(t).Served().Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	m := mock_client.New(t)

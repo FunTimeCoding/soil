@@ -3,6 +3,7 @@ package telemetry
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/client"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"time"
 )
 
@@ -17,5 +18,7 @@ func New(
 		l.Insecure()
 	}
 
-	return &Client{client: client.New(l, "").WithTimeout(5 * time.Second)}
+	return &Client{
+		client: client.New(l, bearer.New("")).WithTimeout(5 * time.Second),
+	}
 }

@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/face"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/generated/server"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"reflect"
 	"slices"
 	"strings"
@@ -38,7 +39,7 @@ func TestClientCoversEveryOperation(t *testing.T) {
 }
 
 func TestClientAndMockHoldFace(t *testing.T) {
-	c := client.New(locator.New("goatlassiand.test"), "token")
+	c := client.New(locator.New("goatlassiand.test"), bearer.New("token"))
 	defer c.Close()
 	m := mock_client.New(t)
 	faces := []face.Client{c, m}

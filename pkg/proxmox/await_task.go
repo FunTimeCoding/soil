@@ -5,7 +5,7 @@ import (
 	"github.com/luthermonson/go-proxmox"
 )
 
-func (c *Client) WaitForTask(
+func (c *Client) AwaitTask(
 	t *proxmox.Task,
 	seconds int,
 ) error {

@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/types/path_move"
 )
 
-func Through(
+func Resolver(
 	r *resolver.Resolver,
 	moves []*path_move.Move,
 ) *resolver.Resolver {

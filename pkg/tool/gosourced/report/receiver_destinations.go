@@ -12,19 +12,19 @@ func receiverDestinations(pairs []*entry.Entry) map[string][]string {
 	result := map[string][]string{}
 
 	for _, p := range pairs {
-		if p.From.Receiver == "" || p.To.Receiver == "" {
+		if p.Source.Receiver == "" || p.Target.Receiver == "" {
 			continue
 		}
 
 		from := join.Empty(
-			strconv.Quote(p.From.Path),
+			strconv.Quote(p.Source.Path),
 			constant.ReferenceSeparator,
-			p.From.Receiver,
+			p.Source.Receiver,
 		)
 		to := join.Empty(
-			strconv.Quote(p.To.Path),
+			strconv.Quote(p.Target.Path),
 			constant.ReferenceSeparator,
-			p.To.Receiver,
+			p.Target.Receiver,
 		)
 
 		if !slices.Contains(result[from], to) {

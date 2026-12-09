@@ -39,7 +39,7 @@ func TestFixtureDirectiveOutsideTestdata(t *testing.T) {
 		[]*concern.Concern{
 			{
 				Key:      constant.FixtureKey,
-				Text:     constant.FixtureOutsideTestdataText,
+				Text:     constant.FixtureDirectoryText,
 				Path:     path,
 				Type:     constant.ConcernLine,
 				Line:     3,

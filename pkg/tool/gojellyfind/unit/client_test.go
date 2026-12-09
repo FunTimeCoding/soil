@@ -13,6 +13,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gojellyfind/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gojellyfind/unit/base"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"reflect"
 	"slices"
 	"strings"
@@ -43,7 +44,7 @@ func TestClientCoversEveryOperation(t *testing.T) {
 }
 
 func TestClientAndMockHoldFace(t *testing.T) {
-	c := client.New(locator.New("gojellyfind.test"), "token")
+	c := client.New(locator.New("gojellyfind.test"), bearer.New("token"))
 	defer c.Close()
 	m := mock_client.New(t)
 
@@ -56,7 +57,7 @@ func TestClientRoundTripsThroughDaemon(t *testing.T) {
 	s := base.New(t)
 	c := client.New(
 		locator.New("localhost").Port(s.Served().Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	x := t.Context()

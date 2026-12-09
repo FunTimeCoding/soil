@@ -52,27 +52,27 @@ const (
 	PackageNameKey  = "package_name"
 	PackageNameText = "Blacklisted package name"
 
-	MissingBlankBeforeControlKey  = "missing_blank_before_control"
-	MissingBlankBeforeControlText = "Missing blank line before control block"
+	UnspacedControlStartKey  = "unspaced_control_start"
+	UnspacedControlStartText = "Missing blank line before control block"
 
-	MissingBlankBeforeExitKey  = "missing_blank_before_exit"
-	MissingBlankBeforeExitText = "Missing blank line before return/break/continue"
+	UnspacedExitKey  = "unspaced_exit"
+	UnspacedExitText = "Missing blank line before return/break/continue"
 
 	ExtraneousBlankLineKey  = "extraneous_blank_line"
 	ExtraneousBlankLineText = "Extraneous blank line"
 
-	MissingBlankAfterControlKey  = "missing_blank_after_control"
-	MissingBlankAfterControlText = "Missing blank line after control block"
+	UnspacedControlEndKey  = "unspaced_control_end"
+	UnspacedControlEndText = "Missing blank line after control block"
 
 	StrayConstantKey  = "stray_constant"
 	StrayConstantText = "Top-level const outside of a constant package"
 
-	FixturePrefix              = "// golint:fixture "
-	StrayConstantRule          = "stray_constant"
-	FixtureKey                 = "fixture_directive"
-	FixtureOutsideTestdataText = "golint:fixture directive outside testdata"
-	FixtureUnknownRuleText     = "unknown golint:fixture rule"
-	FixtureMisplacedText       = "golint:fixture directive must directly precede the declaration it exempts"
+	FixturePrefix          = "// golint:fixture "
+	StrayConstantRule      = "stray_constant"
+	FixtureKey             = "fixture_directive"
+	FixtureDirectoryText   = "golint:fixture directive outside testdata"
+	FixtureUnknownRuleText = "unknown golint:fixture rule"
+	FixtureMisplacedText   = "golint:fixture directive must directly precede the declaration it exempts"
 
 	StringConcatenationKey  = "string_concatenation"
 	StringConcatenationText = "use join.Empty for pure joins, fmt.Sprintf when formatting"
@@ -80,17 +80,17 @@ const (
 	GoFormatKey  = "go_format"
 	GoFormatText = "Not formatted as gofmt formats it"
 
-	BlankInsideBlockKey  = "blank_inside_block"
-	BlankInsideBlockText = "Blank line inside a block"
+	PaddedBlockKey  = "padded_block"
+	PaddedBlockText = "Blank line inside a block"
 
-	MissingBlankBeforeDeclarationKey  = "missing_blank_before_declaration"
-	MissingBlankBeforeDeclarationText = "Missing blank line before declaration"
+	UnspacedDeclarationKey  = "unspaced_declaration"
+	UnspacedDeclarationText = "Missing blank line before declaration"
 
 	ExtraneousTopLevelBlankKey  = "extraneous_top_level_blank"
 	ExtraneousTopLevelBlankText = "Extraneous blank line between top-level declarations"
 
-	MissingBlankBetweenVariableConstantKey  = "missing_blank_between_variable_constant"
-	MissingBlankBetweenVariableConstantText = "Missing blank line between top-level const and var declarations"
+	UnspacedGroupsKey  = "unspaced_groups"
+	UnspacedGroupsText = "Missing blank line between top-level const and var declarations"
 
 	StrayBinaryKey  = "stray_binary"
 	StrayBinaryText = "Stray binary detected"

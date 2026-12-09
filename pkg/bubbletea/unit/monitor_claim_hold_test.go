@@ -13,6 +13,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gomonitord/unit/base"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"testing"
 	"time"
 )
@@ -31,7 +32,7 @@ func TestClosingWindowReleasesNoticeNobodyReads(t *testing.T) {
 	s := base.New(t)
 	m := client.New(
 		locator.New(webConstant.Localhost).Port(s.Served().Port).Insecure(),
-		"bogus",
+		bearer.New("bogus"),
 	)
 	defer m.Close()
 	updates := make(chan message.Message, 1)

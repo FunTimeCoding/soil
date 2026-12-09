@@ -16,7 +16,7 @@ import (
 	"strings"
 )
 
-func certificatesOn(
+func clusterCertificates(
 	x context.Context,
 	c *cluster.Cluster,
 ) ([]response.CertificateSummary, error) {

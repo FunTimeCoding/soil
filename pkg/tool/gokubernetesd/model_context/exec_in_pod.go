@@ -21,7 +21,7 @@ func (s *Server) ExecInPod(
 		return s.answer(x, e)
 	}
 
-	result, f := s.service.ExecInPod(
+	result, f := s.service.Execute(
 		x,
 		cluster,
 		request.Exec{

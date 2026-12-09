@@ -10,6 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/unit/client_tester"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"testing"
 )
 
@@ -17,7 +18,7 @@ func TestMockAnswersDirectoryAsDaemonDoes(t *testing.T) {
 	s := base.New(t).Served()
 	c := client.New(
 		locator.New("localhost").Port(s.Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	m := mock_client.New(t)

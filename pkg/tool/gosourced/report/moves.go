@@ -6,11 +6,11 @@ func moves(pairs []*entry.Entry) map[string]string {
 	result := map[string]string{}
 
 	for _, p := range pairs {
-		if p.From.Receiver != "" {
+		if p.Source.Receiver != "" {
 			continue
 		}
 
-		if from, to := p.From.Reference(), p.To.Reference(); from != to {
+		if from, to := p.Source.Reference(), p.Target.Reference(); from != to {
 			result[from] = to
 		}
 	}

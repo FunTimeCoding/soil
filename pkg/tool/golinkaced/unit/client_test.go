@@ -12,6 +12,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/golinkaced/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/golinkaced/unit/base"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"reflect"
 	"slices"
 	"strings"
@@ -42,7 +43,7 @@ func TestClientCoversEveryOperation(t *testing.T) {
 }
 
 func TestClientAndMockHoldFace(t *testing.T) {
-	c := client.New(locator.New("golinkaced.test"), "token")
+	c := client.New(locator.New("golinkaced.test"), bearer.New("token"))
 	defer c.Close()
 	m := mock_client.New(t)
 
@@ -55,7 +56,7 @@ func TestClientRoundTripsThroughDaemon(t *testing.T) {
 	s := base.New(t)
 	c := client.New(
 		locator.New("localhost").Port(s.Served().Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	x := t.Context()
@@ -69,7 +70,7 @@ func TestClientRoundTripsThroughDaemon(t *testing.T) {
 func TestClientReadsEveryDeleteAnsweredAsDone(t *testing.T) {
 	c := client.New(
 		locator.New("localhost").Port(base.New(t).Served().Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	x := t.Context()

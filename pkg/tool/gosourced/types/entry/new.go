@@ -7,5 +7,5 @@ func New(
 	from *symbol.Symbol,
 	to *symbol.Symbol,
 ) *Entry {
-	return &Entry{Class: class, From: from, To: to}
+	return &Entry{Class: class, Source: from, Target: to}
 }

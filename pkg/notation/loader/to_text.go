@@ -10,7 +10,7 @@ func (l *Loader) ToText(m map[string]map[string]string) string {
 	var result []string
 
 	for k, v := range m {
-		result = append(result, IntegerFromString(k))
+		result = append(result, FirstInteger(k))
 
 		for _, kk := range maps.StringKeys(v) {
 			result = append(result, fmt.Sprintf("%s: %s", kk, v[kk]))

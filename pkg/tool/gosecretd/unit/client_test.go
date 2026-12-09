@@ -13,6 +13,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/unit/base"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"reflect"
 	"slices"
 	"strings"
@@ -43,7 +44,7 @@ func TestClientCoversEveryOperation(t *testing.T) {
 }
 
 func TestClientAndMockHoldFace(t *testing.T) {
-	c := client.New(locator.New("gosecretd.test"), "token")
+	c := client.New(locator.New("gosecretd.test"), bearer.New("token"))
 	defer c.Close()
 	m := mock_client.New(t)
 
@@ -55,7 +56,7 @@ func TestClientAndMockHoldFace(t *testing.T) {
 func TestClientRoundTripsThroughDaemon(t *testing.T) {
 	c := client.New(
 		locator.New("localhost").Port(base.New(t).Served().Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	x := t.Context()

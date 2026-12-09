@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gomonitord/unit/base"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"testing"
 )
 
@@ -15,7 +16,7 @@ func TestClientReachesDaemon(t *testing.T) {
 	s := base.New(t)
 	c := client.New(
 		locator.New(webConstant.Localhost).Port(s.Served().Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	assert.FatalOnError(t, c.Reachable(t.Context()))
@@ -25,7 +26,7 @@ func TestProbeRefusesUnknownToken(t *testing.T) {
 	s := base.New(t)
 	c := client.New(
 		locator.New(webConstant.Localhost).Port(s.Served().Port).Insecure(),
-		"bogus",
+		bearer.New("bogus"),
 	)
 	defer c.Close()
 	assert.Error(t, c.Reachable(t.Context()))
@@ -35,7 +36,7 @@ func TestClaimWithoutOwnerIsValidation(t *testing.T) {
 	s := base.New(t)
 	c := client.New(
 		locator.New(webConstant.Localhost).Port(s.Served().Port).Insecure(),
-		generativeConstant.ModelContextTestToken,
+		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
 	_, e := c.PutClaim(t.Context(), "jira-ABC-1", "")
