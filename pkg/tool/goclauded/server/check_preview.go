@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 )
 
@@ -13,9 +12,7 @@ func (s *Server) checkPreview(
 	callsign, e := s.roster.SessionCallsign(sessionIdentifier)
 
 	if e != nil {
-		return server.GetCheck500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.GetCheck500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	if callsign == "" {
@@ -28,17 +25,13 @@ func (s *Server) checkPreview(
 	entries, e := s.message.PeekQueue(sessionIdentifier, callsign)
 
 	if e != nil {
-		return server.GetCheck500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.GetCheck500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	text, e := s.message.Render(entries)
 
 	if e != nil {
-		return server.GetCheck500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.GetCheck500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	var result []server.QueueEntry

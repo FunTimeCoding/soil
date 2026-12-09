@@ -7,7 +7,7 @@ import (
 
 func (p *Parser) importStatement() *node.Node {
 	result := nodeAt(p.next(), constant.NodeKindImport)
-	result.Expression = p.expression(true)
+	result.Expression = p.conditional()
 	p.expect(constant.TokenKindName, constant.KeywordAs)
 	result.Name = p.expect(constant.TokenKindName, "").Text
 	result.Context = p.importContext(false)

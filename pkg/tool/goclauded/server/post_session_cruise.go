@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
 )
@@ -18,17 +17,13 @@ func (s *Server) PostSessionCruise(
 			), nil
 		}
 
-		return server.PostSessionCruise500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.PostSessionCruise500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	c, f := s.cruise.Setting(r.Identifier)
 
 	if f != nil {
-		return server.PostSessionCruise500JSONResponse(
-			*s.captureFail(x, f, soil.UnexpectedError),
-		), nil
+		return server.PostSessionCruise500JSONResponse(*s.answer(x, f)), nil
 	}
 
 	return server.PostSessionCruise200JSONResponse(

@@ -18,9 +18,7 @@ func (s *Server) ListManufacturers(
 	}
 
 	if e != nil {
-		return server.ListManufacturers500JSONResponse(
-			*s.captureDetail(x, e),
-		), nil
+		return server.ListManufacturers500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.ListManufacturers200JSONResponse(

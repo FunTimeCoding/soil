@@ -22,7 +22,7 @@ func (s *Server) CreateTenant(
 	}
 
 	if e != nil {
-		return server.CreateTenant500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.CreateTenant500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.CreateTenant201JSONResponse{

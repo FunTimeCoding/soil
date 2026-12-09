@@ -4,7 +4,7 @@
 version: '2'
 run: {allow-serial-runners: true}
 linters:
-  enable: [modernize, revive, unconvert]
+  enable: [modernize, revive, unconvert, unparam]
   settings:
     errcheck: {check-blank: true}
     revive:

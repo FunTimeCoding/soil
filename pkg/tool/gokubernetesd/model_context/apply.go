@@ -21,7 +21,7 @@ func (s *Server) Apply(
 	cluster, e := s.activeClusterName(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	result, f := s.service.ApplyResource(
@@ -36,7 +36,7 @@ func (s *Server) Apply(
 	)
 
 	if f != nil {
-		return s.captureDetail(x, f)
+		return s.answer(x, f)
 	}
 
 	prefix := "applied"

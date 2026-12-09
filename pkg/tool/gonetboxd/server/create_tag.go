@@ -22,7 +22,7 @@ func (s *Server) CreateTag(
 	}
 
 	if e != nil {
-		return server.CreateTag500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.CreateTag500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.CreateTag201JSONResponse{

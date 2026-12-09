@@ -3,7 +3,6 @@ package model_context
 import (
 	"context"
 	"fmt"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/mark3labs/mcp-go/mcp"
@@ -17,7 +16,7 @@ func (s *Server) labelSession(
 	c, e := s.resolveCaller(x, constant.Label)
 
 	if e != nil {
-		return s.captureFail(x, e, soil.UnexpectedError)
+		return s.answer(x, e)
 	}
 
 	key, e := q.RequireString(constant.Key)
@@ -41,7 +40,7 @@ func (s *Server) labelSession(
 		value, g := s.label.GetLabel(sessionIdentifier, key)
 
 		if g != nil {
-			return s.captureFail(x, g, soil.UnexpectedError)
+			return s.answer(x, g)
 		}
 
 		if value == "" {
@@ -63,7 +62,7 @@ func (s *Server) labelSession(
 	change, h := s.changeLabel(sessionIdentifier, c.Callsign, target, key, q)
 
 	if h != nil {
-		return s.captureFail(x, h, soil.UnexpectedError)
+		return s.answer(x, h)
 	}
 
 	return response.Success(

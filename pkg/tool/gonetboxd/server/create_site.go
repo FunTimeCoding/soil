@@ -22,7 +22,7 @@ func (s *Server) CreateSite(
 	}
 
 	if e != nil {
-		return server.CreateSite500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.CreateSite500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.CreateSite201JSONResponse{

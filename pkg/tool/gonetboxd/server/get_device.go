@@ -23,7 +23,7 @@ func (s *Server) GetDevice(
 	}
 
 	if e != nil {
-		return server.GetDevice500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.GetDevice500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.GetDevice200JSONResponse(

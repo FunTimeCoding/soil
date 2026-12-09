@@ -16,7 +16,7 @@ func (p *Parser) forStatement() *node.Node {
 
 	if p.isName(constant.KeywordIf) {
 		p.next()
-		result.Condition = p.expression(true)
+		result.Condition = p.conditional()
 	}
 
 	if p.isName(constant.KeywordRecursive) {

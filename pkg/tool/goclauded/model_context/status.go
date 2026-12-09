@@ -3,7 +3,6 @@ package model_context
 import (
 	"context"
 	"fmt"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
@@ -15,13 +14,13 @@ func (s *Server) status(
 	_ mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	if _, e := s.resolveCaller(x, constant.Status); e != nil {
-		return s.captureFail(x, e, soil.UnexpectedError)
+		return s.answer(x, e)
 	}
 
 	findings, e := s.roster.Findings()
 
 	if e != nil {
-		return s.captureFail(x, e, soil.UnexpectedError)
+		return s.answer(x, e)
 	}
 
 	if len(findings) == 0 {

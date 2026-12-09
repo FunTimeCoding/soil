@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 )
 
@@ -17,9 +16,7 @@ func (s *Server) PostSessionEnd(
 	}
 
 	if e := s.roster.CloseSession(r.Body.Session, reason); e != nil {
-		return server.PostSessionEnd500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.PostSessionEnd500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.PostSessionEnd200Response{}, nil

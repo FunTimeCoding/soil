@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 	"github.com/prometheus/common/model"
@@ -41,9 +40,7 @@ func (s *Server) GetRoster(
 			), nil
 		}
 
-		return server.GetRoster500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.GetRoster500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	result := server.GetRoster200JSONResponse{

@@ -22,6 +22,6 @@ func (s *Service) checkErrorHandling(
 
 	s.Concerns = append(
 		s.Concerns,
-		errorHandlingConcerns(v, path, s.Name, suppress)...,
+		errorHandlingConcerns(v, path, suppress)...,
 	)
 }

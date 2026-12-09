@@ -28,7 +28,7 @@ func (s *Server) CreateCable(
 	}
 
 	if e != nil {
-		return server.CreateCable500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.CreateCable500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.CreateCable201JSONResponse(*convert.Cable(result)), nil

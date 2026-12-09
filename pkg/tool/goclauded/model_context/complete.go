@@ -3,7 +3,6 @@ package model_context
 import (
 	"context"
 	"fmt"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/mark3labs/mcp-go/mcp"
@@ -16,7 +15,7 @@ func (s *Server) complete(
 	c, e := s.resolveCaller(x, constant.Complete)
 
 	if e != nil {
-		return s.captureFail(x, e, soil.UnexpectedError)
+		return s.answer(x, e)
 	}
 
 	if c.Callsign == "" {
@@ -34,7 +33,7 @@ func (s *Server) complete(
 	topic, f := s.roster.CompleteTask(c.Callsign)
 
 	if f != nil {
-		return s.captureFail(x, f, soil.UnexpectedError)
+		return s.answer(x, f)
 	}
 
 	if topic == "" {
@@ -53,7 +52,7 @@ func (s *Server) complete(
 		topic,
 		message,
 	); f != nil {
-		return s.captureFail(x, f, soil.UnexpectedError)
+		return s.answer(x, f)
 	}
 
 	return response.Success(fmt.Sprintf("Completed %s: %s", topic, message))

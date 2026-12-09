@@ -28,7 +28,7 @@ func (s *Server) AddDeviceTag(
 	}
 
 	if e != nil {
-		return server.AddDeviceTag500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.AddDeviceTag500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.AddDeviceTag200JSONResponse(*convert.Device(d)), nil

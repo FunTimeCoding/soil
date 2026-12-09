@@ -23,9 +23,7 @@ func (s *Server) ListVirtualAddresses(
 	}
 
 	if e != nil {
-		return server.ListVirtualAddresses500JSONResponse(
-			*s.captureDetail(x, e),
-		), nil
+		return server.ListVirtualAddresses500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.ListVirtualAddresses200JSONResponse(

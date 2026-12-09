@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
@@ -21,9 +20,7 @@ func (s *Server) PostAnnounce(
 	identifier, e := s.roster.ResolveCallsign(r.Body.Callsign)
 
 	if e != nil {
-		return server.PostAnnounce500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.PostAnnounce500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	if e := s.roster.Announce(
@@ -38,9 +35,7 @@ func (s *Server) PostAnnounce(
 			), nil
 		}
 
-		return server.PostAnnounce500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.PostAnnounce500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.PostAnnounce200Response{}, nil

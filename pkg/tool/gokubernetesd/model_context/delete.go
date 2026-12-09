@@ -23,7 +23,7 @@ func (s *Server) Delete(
 	cluster, e := s.activeClusterName(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	f := s.service.DeleteResource(
@@ -35,7 +35,7 @@ func (s *Server) Delete(
 	)
 
 	if f != nil {
-		return s.captureDetail(x, f)
+		return s.answer(x, f)
 	}
 
 	namespace := a.Namespace

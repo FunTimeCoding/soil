@@ -18,7 +18,7 @@ func (s *Server) ExecInPod(
 	cluster, e := s.activeClusterName(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	result, f := s.service.ExecInPod(
@@ -34,7 +34,7 @@ func (s *Server) ExecInPod(
 	)
 
 	if f != nil {
-		return s.captureDetail(x, f)
+		return s.answer(x, f)
 	}
 
 	if result.Failed != nil {
@@ -46,7 +46,7 @@ func (s *Server) ExecInPod(
 			)
 		}
 
-		return s.captureFail(x, result.Failed, "exec in pod")
+		return s.answerMessage(x, result.Failed, "exec in pod")
 	}
 
 	if result.Stderr != "" {

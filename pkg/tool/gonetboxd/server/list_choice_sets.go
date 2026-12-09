@@ -18,7 +18,7 @@ func (s *Server) ListChoiceSets(
 	}
 
 	if e != nil {
-		return server.ListChoiceSets500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.ListChoiceSets500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.ListChoiceSets200JSONResponse(convert.ChoiceSets(result)), nil

@@ -9,7 +9,7 @@ import (
 func (a *Alert) enrich(
 	p *option.Alert,
 	t *team.Team,
-) *Alert {
+) {
 	a.MonitorIdentifier = monitorConstant.GoGenie.IntegerIdentifier(
 		a.SmallIdentifier,
 	)
@@ -24,6 +24,4 @@ func (a *Alert) enrich(
 	a.parseDescription = p.ParseDescription
 	a.Name = a.findName()
 	a.Prometheus = a.descriptionToDetail()
-
-	return a
 }

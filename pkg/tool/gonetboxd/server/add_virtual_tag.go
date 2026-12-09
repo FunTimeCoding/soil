@@ -27,7 +27,7 @@ func (s *Server) AddVirtualTag(
 	}
 
 	if e != nil {
-		return server.AddVirtualTag500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.AddVirtualTag500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	entry := server.VirtualMachine{Identifier: vm.Identifier, Name: vm.Name}

@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 )
 
@@ -13,9 +12,7 @@ func (s *Server) GetChannel(
 	holder, e := s.roster.CallsignSession(r.Params.Callsign)
 
 	if e != nil {
-		return server.GetChannel500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.GetChannel500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	if holder == nil {
@@ -32,9 +29,7 @@ func (s *Server) GetChannel(
 	)
 
 	if f != nil {
-		return server.GetChannel500JSONResponse(
-			*s.captureFail(x, f, soil.UnexpectedError),
-		), nil
+		return server.GetChannel500JSONResponse(*s.answer(x, f)), nil
 	}
 
 	entries := []server.QueueEntry{}

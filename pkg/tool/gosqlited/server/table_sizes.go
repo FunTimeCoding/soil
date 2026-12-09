@@ -23,7 +23,7 @@ func (s *Server) TableSizes(
 	}
 
 	if e != nil {
-		return server.TableSizes500JSONResponse(*s.answerMessage(x, e, "")), nil
+		return server.TableSizes500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	rows, e := s.catalog.TableSizes(x, instance)
@@ -33,7 +33,7 @@ func (s *Server) TableSizes(
 	}
 
 	if e != nil {
-		return server.TableSizes500JSONResponse(*s.answerMessage(x, e, "")), nil
+		return server.TableSizes500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.TableSizes200JSONResponse{

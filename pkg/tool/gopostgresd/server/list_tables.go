@@ -26,7 +26,7 @@ func (s *Server) ListTables(
 	}
 
 	if e != nil {
-		return server.ListTables500JSONResponse(*s.answerMessage(x, e, "")), nil
+		return server.ListTables500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	var schema string
@@ -54,7 +54,7 @@ func (s *Server) ListTables(
 	}
 
 	if e != nil {
-		return server.ListTables500JSONResponse(*s.answerMessage(x, e, "")), nil
+		return server.ListTables500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.ListTables200JSONResponse{

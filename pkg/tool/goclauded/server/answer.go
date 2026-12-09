@@ -2,10 +2,10 @@ package server
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 )
 
-func (s *Server) captureDetail(
+func (s *Server) answer(
 	x context.Context,
 	e error,
 ) *server.ErrorResponse {

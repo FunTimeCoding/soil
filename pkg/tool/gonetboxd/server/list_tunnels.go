@@ -18,7 +18,7 @@ func (s *Server) ListTunnels(
 	}
 
 	if e != nil {
-		return server.ListTunnels500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.ListTunnels500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.ListTunnels200JSONResponse(convert.Tunnels(tunnels)), nil

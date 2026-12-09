@@ -18,7 +18,7 @@ func (s *Server) ListLocations(
 	}
 
 	if e != nil {
-		return server.ListLocations500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.ListLocations500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.ListLocations200JSONResponse(convert.Locations(locations)), nil

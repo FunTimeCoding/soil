@@ -18,7 +18,7 @@ func (s *Server) ListSites(
 	}
 
 	if e != nil {
-		return server.ListSites500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.ListSites500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.ListSites200JSONResponse(convert.Sites(sites)), nil

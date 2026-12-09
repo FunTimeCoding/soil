@@ -8,7 +8,7 @@ import (
 func (c *Connection) Ping() error {
 	p := ping_command.New()
 	p.Type = constant.Ping
-	_, e := c.send(p, nil)
+	e := c.send(p, nil)
 
 	return e
 }

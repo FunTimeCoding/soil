@@ -17,11 +17,11 @@ func (s *Server) deleteBackup(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	if f := s.backup.Delete(instance, a.Backup); f != nil {
-		return s.captureDetail(x, f)
+		return s.answer(x, f)
 	}
 
 	return response.Success(

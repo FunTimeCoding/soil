@@ -38,7 +38,7 @@ func (s *Server) CreateAddress(
 	}
 
 	if e != nil {
-		return server.CreateAddress500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.CreateAddress500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.CreateAddress201JSONResponse{

@@ -15,7 +15,7 @@ func (s *Server) retargetReferences(
 	directory, e := s.resolveDirectory(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	var moves []*path_move.Move

@@ -23,9 +23,7 @@ func (s *Server) ListPrefixAddresses(
 	}
 
 	if e != nil {
-		return server.ListPrefixAddresses500JSONResponse(
-			*s.captureDetail(x, e),
-		), nil
+		return server.ListPrefixAddresses500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.ListPrefixAddresses200JSONResponse(

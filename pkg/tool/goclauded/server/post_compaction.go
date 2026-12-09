@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
@@ -29,9 +28,7 @@ func (s *Server) PostCompaction(
 			), nil
 		}
 
-		return server.PostCompaction500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.PostCompaction500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.PostCompaction200Response{}, nil

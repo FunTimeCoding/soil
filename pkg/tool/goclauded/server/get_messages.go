@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/message"
 )
@@ -20,9 +19,7 @@ func (s *Server) GetMessages(
 	found, e := s.message.ReadMessages(identifiers)
 
 	if e != nil {
-		return server.GetMessages500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.GetMessages500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	result := server.MessageReadResponse{

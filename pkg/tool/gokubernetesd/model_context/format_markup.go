@@ -17,7 +17,7 @@ func (s *Server) formatMarkup(
 	b, e := yaml.Marshal(object)
 
 	if e != nil {
-		return s.captureFail(x, e, "marshal yaml")
+		return s.answerMessage(x, e, "marshal yaml")
 	}
 
 	if len(filtered) == 0 {

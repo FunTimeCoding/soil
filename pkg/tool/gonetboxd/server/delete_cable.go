@@ -32,7 +32,7 @@ func (s *Server) DeleteCable(
 	}
 
 	if e != nil {
-		return server.DeleteCable500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.DeleteCable500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.DeleteCable204Response{}, nil

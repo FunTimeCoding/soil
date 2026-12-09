@@ -2,7 +2,6 @@ package model_context
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/caller"
 	"github.com/mark3labs/mcp-go/mcp"
@@ -28,7 +27,7 @@ func (s *Server) targetSession(
 	r, f := s.roster.ResolveSessionIdentifier(target)
 
 	if f != nil {
-		result, e := s.captureFail(x, f, soil.UnexpectedError)
+		result, e := s.answer(x, f)
 
 		return "", result, e
 	}

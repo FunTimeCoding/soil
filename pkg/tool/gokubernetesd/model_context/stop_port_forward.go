@@ -17,7 +17,7 @@ func (s *Server) StopPortForward(
 	}
 
 	if e := s.service.StopPortForward(a.Identifier); e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.Success("stopped port forward %s", a.Identifier)

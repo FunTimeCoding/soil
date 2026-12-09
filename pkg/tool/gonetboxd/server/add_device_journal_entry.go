@@ -34,9 +34,7 @@ func (s *Server) AddDeviceJournalEntry(
 	}
 
 	if e != nil {
-		return server.AddDeviceJournalEntry500JSONResponse(
-			*s.captureDetail(x, e),
-		), nil
+		return server.AddDeviceJournalEntry500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.AddDeviceJournalEntry201JSONResponse(

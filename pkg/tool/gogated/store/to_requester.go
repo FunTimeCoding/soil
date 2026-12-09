@@ -7,7 +7,6 @@ import (
 
 func toRequester(
 	r fosite.Requester,
-	clientIdentifier string,
 ) (string, string, string, string, string, time.Time) {
 	return r.GetID(),
 		marshalScopes(r.GetRequestedScopes()),

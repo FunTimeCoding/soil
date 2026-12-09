@@ -18,7 +18,7 @@ func (p *Parser) list() *expression.Expression {
 			break
 		}
 
-		items = append(items, p.expression(true))
+		items = append(items, p.conditional())
 	}
 
 	p.expect(constant.TokenKindOperator, constant.BracketClose)

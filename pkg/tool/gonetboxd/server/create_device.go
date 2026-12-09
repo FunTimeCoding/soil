@@ -42,7 +42,7 @@ func (s *Server) CreateDevice(
 	}
 
 	if e != nil {
-		return server.CreateDevice500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.CreateDevice500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.CreateDevice201JSONResponse(*convert.Device(d)), nil

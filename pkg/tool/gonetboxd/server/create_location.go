@@ -23,7 +23,7 @@ func (s *Server) CreateLocation(
 	}
 
 	if e != nil {
-		return server.CreateLocation500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.CreateLocation500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.CreateLocation201JSONResponse(*convert.Location(result)), nil

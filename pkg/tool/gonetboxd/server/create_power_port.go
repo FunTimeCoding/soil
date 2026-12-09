@@ -28,9 +28,7 @@ func (s *Server) CreatePowerPort(
 	}
 
 	if e != nil {
-		return server.CreatePowerPort500JSONResponse(
-			*s.captureDetail(x, e),
-		), nil
+		return server.CreatePowerPort500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.CreatePowerPort201JSONResponse(*convert.PowerPort(p)), nil

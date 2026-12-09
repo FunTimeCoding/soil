@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 )
 
@@ -25,9 +24,7 @@ func (s *Server) GetSessionsSearch(
 	found, e := s.search.SearchConversations(r.Params.Query, kinds, limit)
 
 	if e != nil {
-		return server.GetSessionsSearch500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.GetSessionsSearch500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	conversations := []server.SearchConversation{}

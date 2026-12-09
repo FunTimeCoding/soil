@@ -3,7 +3,6 @@ package model_context
 import (
 	"context"
 	"fmt"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/time"
@@ -18,13 +17,13 @@ func (s *Server) listRoster(
 	_, e := s.resolveCaller(x, constant.Roster)
 
 	if e != nil {
-		return s.captureFail(x, e, soil.UnexpectedError)
+		return s.answer(x, e)
 	}
 
 	sessions, e := s.roster.ListSessions()
 
 	if e != nil {
-		return s.captureFail(x, e, soil.UnexpectedError)
+		return s.answer(x, e)
 	}
 
 	if len(sessions) == 0 {
@@ -40,13 +39,13 @@ func (s *Server) listRoster(
 	labels, f := s.label.LabelsBySessions(identifiers)
 
 	if f != nil {
-		return s.captureFail(x, f, soil.UnexpectedError)
+		return s.answer(x, f)
 	}
 
 	pulses, g := s.message.LatestPulsesBySessions(identifiers)
 
 	if g != nil {
-		return s.captureFail(x, g, soil.UnexpectedError)
+		return s.answer(x, g)
 	}
 
 	var lines []string

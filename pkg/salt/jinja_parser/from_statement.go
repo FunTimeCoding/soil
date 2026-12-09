@@ -11,7 +11,7 @@ func (p *Parser) fromStatement() *node.Node {
 		p.expect(constant.TokenKindName, constant.TagFrom),
 		constant.NodeKindFromImport,
 	)
-	result.Expression = p.expression(true)
+	result.Expression = p.conditional()
 	p.expect(constant.TokenKindName, constant.TagImport)
 
 	for {

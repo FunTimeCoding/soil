@@ -18,7 +18,7 @@ func (s *Server) ListTenants(
 	}
 
 	if e != nil {
-		return server.ListTenants500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.ListTenants500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.ListTenants200JSONResponse(convert.Tenants(tenants)), nil

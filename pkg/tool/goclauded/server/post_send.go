@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
 )
@@ -31,9 +30,7 @@ func (s *Server) PostSend(
 			), nil
 		}
 
-		return server.PostSend500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.PostSend500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.PostSend200JSONResponse{Immediate: result.Immediate()}, nil

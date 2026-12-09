@@ -3,7 +3,6 @@ package model_context
 import (
 	"context"
 	"fmt"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
@@ -17,7 +16,7 @@ func (s *Server) update(
 	c, e := s.resolveCaller(x, constant.Update)
 
 	if e != nil {
-		return s.captureFail(x, e, soil.UnexpectedError)
+		return s.answer(x, e)
 	}
 
 	if c.Callsign == "" {
@@ -57,7 +56,7 @@ func (s *Server) update(
 		message,
 		join.NewLine(files),
 	); f != nil {
-		return s.captureFail(x, f, soil.UnexpectedError)
+		return s.answer(x, f)
 	}
 
 	return response.Success(fmt.Sprintf("Updated %s: %s", topic, message))

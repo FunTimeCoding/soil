@@ -19,7 +19,7 @@ func (s *Server) UnmuteEvent(
 	e := s.service.UnmuteEvent(uint(a.Identifier))
 
 	if e != nil {
-		return s.captureFail(x, e, "delete mute rule")
+		return s.answerMessage(x, e, "delete mute rule")
 	}
 
 	return response.Success("unmuted rule %d", a.Identifier)

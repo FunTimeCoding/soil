@@ -18,9 +18,7 @@ func (s *Server) ListPhysicalAddresses(
 	}
 
 	if e != nil {
-		return server.ListPhysicalAddresses500JSONResponse(
-				*s.captureDetail(x, e),
-			),
+		return server.ListPhysicalAddresses500JSONResponse(*s.answer(x, e)),
 			nil
 	}
 

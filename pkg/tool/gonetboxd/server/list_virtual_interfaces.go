@@ -23,9 +23,7 @@ func (s *Server) ListVirtualInterfaces(
 	}
 
 	if e != nil {
-		return server.ListVirtualInterfaces500JSONResponse(
-				*s.captureDetail(x, e),
-			),
+		return server.ListVirtualInterfaces500JSONResponse(*s.answer(x, e)),
 			nil
 	}
 

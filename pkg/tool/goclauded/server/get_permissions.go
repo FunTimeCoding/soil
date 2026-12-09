@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 )
@@ -20,9 +19,7 @@ func (s *Server) GetPermissions(
 	report, e := s.transcript.Permissions(days)
 
 	if e != nil {
-		return server.GetPermissions500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.GetPermissions500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	rows := []server.PermissionRow{}

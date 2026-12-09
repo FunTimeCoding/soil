@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 )
 
@@ -18,9 +17,7 @@ func (s *Server) GetChannelCallsign(
 	)
 
 	if e != nil {
-		return server.GetChannelCallsign500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.GetChannelCallsign500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	if callsign == "" {

@@ -47,7 +47,7 @@ func (s *Server) SetInterfaceEthernetPower(
 
 	if e != nil {
 		return server.SetInterfaceEthernetPower500JSONResponse(
-			*s.captureDetail(x, e),
+			*s.answer(x, e),
 		), nil
 	}
 

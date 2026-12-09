@@ -16,7 +16,6 @@ import (
 func errorHandlingConcerns(
 	v fs.FS,
 	path string,
-	serviceName string,
 	suppress map[string][]string,
 ) []*concern.Concern {
 	file := filepath.Join(path, "generated", "server", "openapi.yaml")

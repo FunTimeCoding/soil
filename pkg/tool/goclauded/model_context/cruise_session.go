@@ -2,7 +2,6 @@ package model_context
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
@@ -16,7 +15,7 @@ func (s *Server) cruiseSession(
 	c, e := s.resolveCaller(x, constant.CruiseTool)
 
 	if e != nil {
-		return s.captureFail(x, e, soil.UnexpectedError)
+		return s.answer(x, e)
 	}
 
 	sessionIdentifier, failed, f := s.targetSession(
@@ -35,14 +34,14 @@ func (s *Server) cruiseSession(
 				return response.Fail(g.Error())
 			}
 
-			return s.captureFail(x, g, soil.UnexpectedError)
+			return s.answer(x, g)
 		}
 	}
 
 	setting, h := s.cruise.Setting(sessionIdentifier)
 
 	if h != nil {
-		return s.captureFail(x, h, soil.UnexpectedError)
+		return s.answer(x, h)
 	}
 
 	return response.Success(cruiseLine(setting, s.cruise.Grace(setting)))

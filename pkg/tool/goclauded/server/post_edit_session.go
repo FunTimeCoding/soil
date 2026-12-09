@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/argument/edit_session"
@@ -25,9 +24,7 @@ func (s *Server) PostEditSession(
 			), nil
 		}
 
-		return server.PostEditSession500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.PostEditSession500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.PostEditSession200Response{}, nil

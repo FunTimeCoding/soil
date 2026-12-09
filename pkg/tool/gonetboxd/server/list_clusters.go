@@ -17,7 +17,7 @@ func (s *Server) ListClusters(
 	}
 
 	if e != nil {
-		return server.ListClusters500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.ListClusters500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	result := make([]*server.Cluster, 0, len(clusters))

@@ -16,13 +16,13 @@ func (s *Server) listBackups(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	v, e := s.backup.List(instance)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.SuccessAny(convert.Backups(v))

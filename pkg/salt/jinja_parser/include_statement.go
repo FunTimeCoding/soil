@@ -10,7 +10,7 @@ func (p *Parser) includeStatement() *node.Node {
 		p.expect(constant.TokenKindName, constant.TagInclude),
 		constant.NodeKindInclude,
 	)
-	result.Expression = p.expression(true)
+	result.Expression = p.conditional()
 
 	if p.isName(constant.KeywordIgnore) &&
 		p.isAhead(1, constant.TokenKindName, constant.KeywordMissing) {

@@ -23,7 +23,7 @@ func (s *Server) introduceConstructor(
 	directory, e := s.resolveDirectory(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	r, c, f := s.pattern.IntroduceConstructor(

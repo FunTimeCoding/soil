@@ -28,9 +28,7 @@ func (s *Server) CreatePowerOutlet(
 	}
 
 	if e != nil {
-		return server.CreatePowerOutlet500JSONResponse(
-			*s.captureDetail(x, e),
-		), nil
+		return server.CreatePowerOutlet500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.CreatePowerOutlet201JSONResponse(*convert.PowerOutlet(o)), nil

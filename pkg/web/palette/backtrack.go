@@ -6,7 +6,6 @@ func backtrack(
 	scores [][]int,
 	consecutive [][]int,
 	pattern []rune,
-	text []rune,
 	endColumn int,
 ) []int {
 	positions := make([]int, len(pattern))

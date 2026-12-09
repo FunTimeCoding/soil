@@ -18,7 +18,7 @@ func (s *Server) ListCables(
 	}
 
 	if e != nil {
-		return server.ListCables500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.ListCables500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.ListCables200JSONResponse(convert.Cables(cables)), nil

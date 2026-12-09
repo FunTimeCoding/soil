@@ -28,7 +28,7 @@ func (s *Server) SetDeviceLabel(
 	}
 
 	if e != nil {
-		return server.SetDeviceLabel500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.SetDeviceLabel500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.SetDeviceLabel200JSONResponse(*convert.Label(result)), nil

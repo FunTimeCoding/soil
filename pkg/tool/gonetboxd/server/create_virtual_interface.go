@@ -29,7 +29,7 @@ func (s *Server) CreateVirtualInterface(
 
 	if e != nil {
 		return server.CreateVirtualInterface500JSONResponse(
-			*s.captureDetail(x, e),
+			*s.answer(x, e),
 		), nil
 	}
 

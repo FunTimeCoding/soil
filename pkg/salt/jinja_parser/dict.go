@@ -18,7 +18,7 @@ func (p *Parser) dict() *expression.Expression {
 			break
 		}
 
-		key := p.expression(true)
+		key := p.conditional()
 		p.expect(constant.TokenKindOperator, constant.ColonSign)
 		pairs = append(
 			pairs,
@@ -27,7 +27,7 @@ func (p *Parser) dict() *expression.Expression {
 				key.Line,
 				key.Column,
 				key,
-				p.expression(true),
+				p.conditional(),
 			),
 		)
 	}

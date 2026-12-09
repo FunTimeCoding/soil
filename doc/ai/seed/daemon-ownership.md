@@ -109,13 +109,12 @@ open work in a seed of its own. An item leaves this seed when it is done.
 - godirectoryd's web submits show `e.Error()` through `go:pkg/web/form.Redirect`
   without a class check, so an unexpected failure reads as a form refusal
 - Surfaces still deciding on an error: goproxmoxd's MCP `captureDetail` tests
-  `proxmox.ErrNotAuthorized` and `proxmox.ErrTimeout`, and gochromed's
-  classifies transport, where the client should (`external-api.md`, Translate at
-  the boundary); gobandd's REST `captureDetail` replaces every message but an
-  `unexpected` one with a generic text, where the message is the error's own
-  (`README.md`, Answering an error). The `captureDetail` of gokubernetesd,
-  gonetboxd's REST, gopostgresd and gosourced only forwards to the answer
-  helper - a name left over
+  `proxmox.ErrNotAuthorized` and `proxmox.ErrTimeout`, and gochromed's and
+  goladybirdd's classify transport, where the client should (`external-api.md`,
+  Translate at the boundary); gobandd's REST `captureDetail` replaces every
+  message but an `unexpected` one with a generic text, where the message is the
+  error's own (`README.md`, Answering an error). Every other surface answers
+  through `answer` and `answerMessage`
 - gosourced's MCP handlers answer through its own `captureFail`, which answers
   by class and decides one case itself: a `load_failure` is answered quietly
   while the broken package is fresh and captured once nothing in it changed for

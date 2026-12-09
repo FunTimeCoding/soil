@@ -28,9 +28,7 @@ func (s *Server) UpdateDeviceRole(
 	}
 
 	if e != nil {
-		return server.UpdateDeviceRole500JSONResponse(
-			*s.captureDetail(x, e),
-		), nil
+		return server.UpdateDeviceRole500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.UpdateDeviceRole200JSONResponse(*convert.DeviceRole(role)), nil

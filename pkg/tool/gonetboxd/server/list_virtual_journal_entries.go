@@ -35,9 +35,7 @@ func (s *Server) ListVirtualJournalEntries(
 	}
 
 	if e != nil {
-		return server.ListVirtualJournalEntries500JSONResponse(
-				*s.captureDetail(x, e),
-			),
+		return server.ListVirtualJournalEntries500JSONResponse(*s.answer(x, e)),
 			nil
 	}
 

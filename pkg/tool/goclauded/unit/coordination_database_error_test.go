@@ -13,5 +13,6 @@ func TestResolveCallerDatabaseError(t *testing.T) {
 	a.Announce(a.Name(), "working")
 	s.CloseDaemon()
 	result := a.MustCallToolError(constant.SessionStatus, nil)
-	assert.StringContains(t, "unexpected error", result)
+	assert.StringContains(t, "sql: database is closed", result)
+	assert.StringContains(t, `"event_identifier"`, result)
 }

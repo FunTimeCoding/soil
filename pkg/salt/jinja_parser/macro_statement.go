@@ -26,7 +26,7 @@ func (p *Parser) macroStatement() *node.Node {
 
 		if p.isOperator(constant.AssignSign) {
 			p.next()
-			result.Defaults = append(result.Defaults, p.expression(true))
+			result.Defaults = append(result.Defaults, p.conditional())
 		} else if len(result.Defaults) > 0 {
 			p.fail("argument without default follows default")
 		}

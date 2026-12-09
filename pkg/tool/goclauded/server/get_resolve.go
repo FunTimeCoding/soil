@@ -3,7 +3,6 @@ package server
 import (
 	"context"
 	"fmt"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 )
 
@@ -14,9 +13,7 @@ func (s *Server) GetResolve(
 	result, e := s.roster.ResolveSessionIdentifier(r.Params.Query)
 
 	if e != nil {
-		return server.GetResolve500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.GetResolve500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	if result.Ambiguous() {

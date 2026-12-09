@@ -15,7 +15,7 @@ func (s *Server) Argocd(
 	cluster, e := s.activeClusterName(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	if a.Name != "" {
@@ -27,7 +27,7 @@ func (s *Server) Argocd(
 		)
 
 		if f != nil {
-			return s.captureDetail(x, f)
+			return s.answer(x, f)
 		}
 
 		return s.formatMarkup(x, result.Application, result.Filtered)
@@ -36,7 +36,7 @@ func (s *Server) Argocd(
 	result, f := s.service.ArgocdApplications(x, cluster)
 
 	if f != nil {
-		return s.captureDetail(x, f)
+		return s.answer(x, f)
 	}
 
 	return response.SuccessAny(result)

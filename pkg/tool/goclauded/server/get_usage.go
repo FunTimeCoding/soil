@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 )
 
@@ -13,9 +12,7 @@ func (s *Server) GetUsage(
 	result, found, e := s.usage.FindUsage()
 
 	if e != nil {
-		return server.GetUsage500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.GetUsage500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	if !found {

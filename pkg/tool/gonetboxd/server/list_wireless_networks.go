@@ -18,9 +18,7 @@ func (s *Server) ListWirelessNetworks(
 	}
 
 	if e != nil {
-		return server.ListWirelessNetworks500JSONResponse(
-			*s.captureDetail(x, e),
-		), nil
+		return server.ListWirelessNetworks500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.ListWirelessNetworks200JSONResponse(

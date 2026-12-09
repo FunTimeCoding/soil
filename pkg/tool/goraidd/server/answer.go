@@ -5,13 +5,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/generated/server"
 )
 
-func (s *Server) captureFail(
+func (s *Server) answer(
 	x context.Context,
 	e error,
-	message string,
 ) *server.ErrorResponse {
-	return &server.ErrorResponse{
-		Error:           message,
-		EventIdentifier: s.reporter.Capture(x, e),
-	}
+	return s.answerMessage(x, e, "")
 }

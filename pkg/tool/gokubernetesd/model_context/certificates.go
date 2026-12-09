@@ -15,7 +15,7 @@ func (s *Server) Certificates(
 	cluster, e := s.activeClusterName(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	if a.Name != "" {
@@ -32,7 +32,7 @@ func (s *Server) Certificates(
 		)
 
 		if f != nil {
-			return s.captureDetail(x, f)
+			return s.answer(x, f)
 		}
 
 		m := map[string]any{"certificate": result.Certificate}
@@ -47,7 +47,7 @@ func (s *Server) Certificates(
 	result, f := s.service.Certificates(x, cluster)
 
 	if f != nil {
-		return s.captureDetail(x, f)
+		return s.answer(x, f)
 	}
 
 	return response.SuccessAny(result)

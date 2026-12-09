@@ -31,7 +31,7 @@ func (s *Server) applyPattern(
 	directory, e := s.resolveDirectory(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	r, apply, f := s.pattern.ApplyPattern(

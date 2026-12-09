@@ -33,9 +33,7 @@ func (s *Server) CreatePowerCable(
 	}
 
 	if e != nil {
-		return server.CreatePowerCable500JSONResponse(
-			*s.captureDetail(x, e),
-		), nil
+		return server.CreatePowerCable500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.CreatePowerCable201JSONResponse(*convert.Cable(result)), nil

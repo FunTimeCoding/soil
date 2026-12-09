@@ -19,9 +19,7 @@ func (s *Server) ListConfigurationContexts(
 	}
 
 	if e != nil {
-		return server.ListConfigurationContexts500JSONResponse(
-				*s.captureDetail(x, e),
-			),
+		return server.ListConfigurationContexts500JSONResponse(*s.answer(x, e)),
 			nil
 	}
 

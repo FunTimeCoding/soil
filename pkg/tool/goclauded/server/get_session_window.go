@@ -3,7 +3,6 @@ package server
 import (
 	"context"
 	"fmt"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 )
 
@@ -20,9 +19,7 @@ func (s *Server) GetSessionWindow(
 	blocks, e := s.search.ReadConversation(r.Identifier, r.Params.Around, count)
 
 	if e != nil {
-		return server.GetSessionWindow500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.GetSessionWindow500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	if len(blocks) == 0 {

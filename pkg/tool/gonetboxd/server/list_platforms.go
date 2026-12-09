@@ -18,7 +18,7 @@ func (s *Server) ListPlatforms(
 	}
 
 	if e != nil {
-		return server.ListPlatforms500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.ListPlatforms500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.ListPlatforms200JSONResponse(convert.Platforms(platforms)), nil

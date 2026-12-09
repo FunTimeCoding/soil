@@ -32,9 +32,7 @@ func (s *Server) DeleteCustomField(
 	}
 
 	if e != nil {
-		return server.DeleteCustomField500JSONResponse(
-			*s.captureDetail(x, e),
-		), nil
+		return server.DeleteCustomField500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.DeleteCustomField204Response{}, nil

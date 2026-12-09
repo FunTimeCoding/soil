@@ -18,7 +18,7 @@ func (s *Server) ListPrefixes(
 	}
 
 	if e != nil {
-		return server.ListPrefixes500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.ListPrefixes500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.ListPrefixes200JSONResponse(convert.Prefixes(prefixes)), nil

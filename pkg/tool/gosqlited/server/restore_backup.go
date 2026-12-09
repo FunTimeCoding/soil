@@ -24,9 +24,7 @@ func (s *Server) RestoreBackup(
 	}
 
 	if e != nil {
-		return server.RestoreBackup500JSONResponse(
-			*s.answerMessage(x, e, ""),
-		), nil
+		return server.RestoreBackup500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	path, e := s.backup.Restore(x, instance, r.Name)
@@ -44,9 +42,7 @@ func (s *Server) RestoreBackup(
 	}
 
 	if e != nil {
-		return server.RestoreBackup500JSONResponse(
-			*s.answerMessage(x, e, ""),
-		), nil
+		return server.RestoreBackup500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.RestoreBackup200JSONResponse{

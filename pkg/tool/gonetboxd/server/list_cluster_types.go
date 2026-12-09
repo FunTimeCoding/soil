@@ -18,9 +18,7 @@ func (s *Server) ListClusterTypes(
 	}
 
 	if e != nil {
-		return server.ListClusterTypes500JSONResponse(
-			*s.captureDetail(x, e),
-		), nil
+		return server.ListClusterTypes500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.ListClusterTypes200JSONResponse(convert.ClusterTypes(types)), nil

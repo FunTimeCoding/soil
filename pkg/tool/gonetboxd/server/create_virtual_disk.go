@@ -28,9 +28,7 @@ func (s *Server) CreateVirtualDisk(
 	}
 
 	if e != nil {
-		return server.CreateVirtualDisk500JSONResponse(
-			*s.captureDetail(x, e),
-		), nil
+		return server.CreateVirtualDisk500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.CreateVirtualDisk201JSONResponse(*convert.Disk(result)), nil

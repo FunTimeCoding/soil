@@ -25,7 +25,7 @@ func (s *Server) Query(
 	}
 
 	if e != nil {
-		return server.Query500JSONResponse(*s.answerMessage(x, e, "")), nil
+		return server.Query500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	v, e := s.query.Query(x, instance, r.Body.Sql)
@@ -43,7 +43,7 @@ func (s *Server) Query(
 	}
 
 	if e != nil {
-		return server.Query500JSONResponse(*s.answerMessage(x, e, "")), nil
+		return server.Query500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.Query200JSONResponse{

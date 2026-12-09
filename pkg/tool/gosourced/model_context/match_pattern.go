@@ -27,7 +27,7 @@ func (s *Server) matchPattern(
 	directory, e := s.resolveDirectory(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	r, match, f := s.pattern.MatchPattern(

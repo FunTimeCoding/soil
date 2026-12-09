@@ -23,7 +23,7 @@ func (s *Server) listCalls(
 	directory, e := s.resolveDirectory(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	limit := int(a.Limit)

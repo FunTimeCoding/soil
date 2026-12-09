@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 )
 
@@ -17,9 +16,7 @@ func (s *Server) GetSessionsFind(
 		e, found, f := s.roster.FindSession(m.Session.Identifier)
 
 		if f != nil {
-			return server.GetSessionsFind500JSONResponse(
-				*s.captureFail(x, f, soil.UnexpectedError),
-			), nil
+			return server.GetSessionsFind500JSONResponse(*s.answer(x, f)), nil
 		}
 
 		if found && e.Alias != nil {

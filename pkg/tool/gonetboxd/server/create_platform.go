@@ -23,7 +23,7 @@ func (s *Server) CreatePlatform(
 	}
 
 	if e != nil {
-		return server.CreatePlatform500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.CreatePlatform500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.CreatePlatform201JSONResponse(*convert.Platform(result)), nil

@@ -16,13 +16,13 @@ func (s *Server) restoreBackup(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	database, e := s.backup.Restore(x, instance, a.Backup, a.Target)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.SuccessAny(server.RestoreResult{Database: database})

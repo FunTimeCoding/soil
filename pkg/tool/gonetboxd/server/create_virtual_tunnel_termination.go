@@ -41,7 +41,7 @@ func (s *Server) CreateVirtualTunnelTermination(
 
 	if e != nil {
 		return server.CreateVirtualTunnelTermination500JSONResponse(
-				*s.captureDetail(x, e),
+				*s.answer(x, e),
 			),
 			nil
 	}

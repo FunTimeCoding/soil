@@ -23,9 +23,7 @@ func (s *Server) CreateVirtualMachine(
 	}
 
 	if e != nil {
-		return server.CreateVirtualMachine500JSONResponse(
-			*s.captureDetail(x, e),
-		), nil
+		return server.CreateVirtualMachine500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.CreateVirtualMachine201JSONResponse(

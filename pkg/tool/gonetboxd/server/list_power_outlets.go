@@ -23,9 +23,7 @@ func (s *Server) ListPowerOutlets(
 	}
 
 	if e != nil {
-		return server.ListPowerOutlets500JSONResponse(
-			*s.captureDetail(x, e),
-		), nil
+		return server.ListPowerOutlets500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.ListPowerOutlets200JSONResponse(

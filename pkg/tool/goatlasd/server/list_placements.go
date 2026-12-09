@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/generated/server"
 )
@@ -30,9 +29,7 @@ func (s *Server) ListPlacements(
 	v, e := s.service.MatchingPlacements(place, source, packageName)
 
 	if e != nil {
-		return server.ListPlacements500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.ListPlacements500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.ListPlacements200JSONResponse(convert.PlacementSlice(v)), nil

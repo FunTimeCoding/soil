@@ -20,7 +20,7 @@ func (s *Server) explain(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	v, e := s.sql.Explain(x, instance, a.SQL, a.Analyze)

@@ -19,7 +19,7 @@ func (s *Server) MuteEvent(
 	e := s.service.MuteEvent(a.Reason, a.Message, a.Cluster)
 
 	if e != nil {
-		return s.captureFail(x, e, "create mute rule")
+		return s.answerMessage(x, e, "create mute rule")
 	}
 
 	if a.Cluster != "" {

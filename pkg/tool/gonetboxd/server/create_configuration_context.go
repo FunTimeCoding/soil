@@ -45,7 +45,7 @@ func (s *Server) CreateConfigurationContext(
 
 	if e != nil {
 		return server.CreateConfigurationContext500JSONResponse(
-				*s.captureDetail(x, e),
+				*s.answer(x, e),
 			),
 			nil
 	}

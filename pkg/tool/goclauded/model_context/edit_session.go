@@ -2,7 +2,6 @@ package model_context
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
@@ -17,7 +16,7 @@ func (s *Server) editSession(
 	c, e := s.resolveCaller(x, constant.EditSession)
 
 	if e != nil {
-		return s.captureFail(x, e, soil.UnexpectedError)
+		return s.answer(x, e)
 	}
 
 	target := q.GetString(constant.Target, "")
@@ -59,7 +58,7 @@ func (s *Server) editSession(
 			return response.Fail(e.Error())
 		}
 
-		return s.captureFail(x, e, soil.UnexpectedError)
+		return s.answer(x, e)
 	}
 
 	return response.Success("Session updated")

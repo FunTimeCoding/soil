@@ -21,19 +21,19 @@ func (p *Parser) callArguments(target *expression.Expression) {
 		switch {
 		case p.isOperator(constant.StarSign):
 			p.next()
-			target.Spread = p.expression(true)
+			target.Spread = p.conditional()
 		case p.isOperator(constant.DoubleStar):
 			p.next()
-			target.KeywordSpread = p.expression(true)
+			target.KeywordSpread = p.conditional()
 		case p.is(constant.TokenKindName, "") &&
 			p.isAhead(1, constant.TokenKindOperator, constant.AssignSign):
 			key := p.next()
 			p.next()
-			k := at(key, constant.ExpressionKindKeyword, p.expression(true))
+			k := at(key, constant.ExpressionKindKeyword, p.conditional())
 			k.Name = key.Text
 			target.Keywords = append(target.Keywords, k)
 		default:
-			target.Operands = append(target.Operands, p.expression(true))
+			target.Operands = append(target.Operands, p.conditional())
 		}
 
 		separated = true

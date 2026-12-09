@@ -23,7 +23,7 @@ func (s *Server) findLiterals(
 	directory, e := s.resolveDirectory(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	r, literals, f := s.pattern.FindLiterals(directory, a.PackagePath, a.Type)

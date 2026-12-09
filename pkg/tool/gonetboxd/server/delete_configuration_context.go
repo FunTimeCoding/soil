@@ -37,7 +37,7 @@ func (s *Server) DeleteConfigurationContext(
 
 	if e != nil {
 		return server.DeleteConfigurationContext500JSONResponse(
-				*s.captureDetail(x, e),
+				*s.answer(x, e),
 			),
 			nil
 	}

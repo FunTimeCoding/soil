@@ -38,9 +38,7 @@ func (s *Server) CreateVirtualAddress(
 	}
 
 	if e != nil {
-		return server.CreateVirtualAddress500JSONResponse(
-			*s.captureDetail(x, e),
-		), nil
+		return server.CreateVirtualAddress500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.CreateVirtualAddress201JSONResponse{

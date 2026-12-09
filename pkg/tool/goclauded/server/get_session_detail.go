@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude/pricing"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
@@ -20,9 +19,7 @@ func (s *Server) GetSessionDetail(
 	}
 
 	if e != nil {
-		return server.GetSessionDetail500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.GetSessionDetail500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	result := server.SessionDetailResponse{Identifier: d.Identifier}
@@ -119,7 +116,7 @@ func (s *Server) GetSessionDetail(
 
 	if labelError != nil {
 		return server.GetSessionDetail500JSONResponse(
-			*s.captureFail(x, labelError, soil.UnexpectedError),
+			*s.answer(x, labelError),
 		), nil
 	}
 
@@ -137,7 +134,7 @@ func (s *Server) GetSessionDetail(
 
 	if pulseError != nil {
 		return server.GetSessionDetail500JSONResponse(
-			*s.captureFail(x, pulseError, soil.UnexpectedError),
+			*s.answer(x, pulseError),
 		), nil
 	}
 

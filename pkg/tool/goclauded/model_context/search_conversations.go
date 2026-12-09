@@ -3,7 +3,6 @@ package model_context
 import (
 	"context"
 	"fmt"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
@@ -17,13 +16,13 @@ func (s *Server) searchConversations(
 	a argument.SearchConversations,
 ) (*mcp.CallToolResult, error) {
 	if _, e := s.resolveCaller(x, constant.SearchConversations); e != nil {
-		return s.captureFail(x, e, soil.UnexpectedError)
+		return s.answer(x, e)
 	}
 
 	found, e := s.search.SearchConversations(a.Query, a.Kinds, int(a.Limit))
 
 	if e != nil {
-		return s.captureFail(x, e, soil.UnexpectedError)
+		return s.answer(x, e)
 	}
 
 	var lines []string

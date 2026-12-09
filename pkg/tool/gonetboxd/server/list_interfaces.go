@@ -23,7 +23,7 @@ func (s *Server) ListInterfaces(
 	}
 
 	if e != nil {
-		return server.ListInterfaces500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.ListInterfaces500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.ListInterfaces200JSONResponse(convert.Interfaces(interfaces)), nil

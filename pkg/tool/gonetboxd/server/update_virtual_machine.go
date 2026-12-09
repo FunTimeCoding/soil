@@ -50,9 +50,7 @@ func (s *Server) UpdateVirtualMachine(
 	}
 
 	if e != nil {
-		return server.UpdateVirtualMachine500JSONResponse(
-			*s.captureDetail(x, e),
-		), nil
+		return server.UpdateVirtualMachine500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.UpdateVirtualMachine200JSONResponse(

@@ -23,9 +23,7 @@ func (s *Server) DescribeTable(
 	}
 
 	if e != nil {
-		return server.DescribeTable500JSONResponse(
-			*s.answerMessage(x, e, ""),
-		), nil
+		return server.DescribeTable500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	rows, e := s.catalog.DescribeTable(x, instance, r.Table)
@@ -35,9 +33,7 @@ func (s *Server) DescribeTable(
 	}
 
 	if e != nil {
-		return server.DescribeTable500JSONResponse(
-			*s.answerMessage(x, e, ""),
-		), nil
+		return server.DescribeTable500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.DescribeTable200JSONResponse{

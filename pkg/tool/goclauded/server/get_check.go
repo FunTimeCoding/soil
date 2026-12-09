@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 )
 
@@ -17,9 +16,7 @@ func (s *Server) GetCheck(
 	result, checkError := s.message.Check(r.Params.Session)
 
 	if checkError != nil {
-		return server.GetCheck500JSONResponse(
-			*s.captureFail(x, checkError, soil.UnexpectedError),
-		), nil
+		return server.GetCheck500JSONResponse(*s.answer(x, checkError)), nil
 	}
 
 	var entries []server.QueueEntry

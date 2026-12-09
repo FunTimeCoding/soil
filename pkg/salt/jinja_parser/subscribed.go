@@ -13,7 +13,7 @@ func (p *Parser) subscribed() *expression.Expression {
 		p.next()
 		bounds = append(bounds, nil)
 	} else {
-		node := p.expression(true)
+		node := p.conditional()
 
 		if !p.isOperator(constant.ColonSign) {
 			return node

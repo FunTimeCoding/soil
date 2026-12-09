@@ -100,7 +100,7 @@ func dynamicMatch(
 		return -1, nil
 	}
 
-	positions := backtrack(scores, consecutive, pattern, text, bestEnd)
+	positions := backtrack(scores, consecutive, pattern, bestEnd)
 
 	return bestScore, positions
 }

@@ -19,7 +19,7 @@ func (s *Server) ListTunnelTerminations(
 
 	if e != nil {
 		return server.ListTunnelTerminations500JSONResponse(
-			*s.captureDetail(x, e),
+			*s.answer(x, e),
 		), nil
 	}
 

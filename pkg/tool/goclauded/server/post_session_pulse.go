@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
@@ -32,9 +31,7 @@ func (s *Server) PostSessionPulse(
 			), nil
 		}
 
-		return server.PostSessionPulse500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.PostSessionPulse500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.PostSessionPulse200JSONResponse{Immediate: delivered}, nil

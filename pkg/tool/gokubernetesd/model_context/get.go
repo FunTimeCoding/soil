@@ -20,7 +20,7 @@ func (s *Server) Get(
 	cluster, e := s.activeClusterName(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	if a.Name != "" {
@@ -36,7 +36,7 @@ func (s *Server) Get(
 		)
 
 		if f != nil {
-			return s.captureDetail(x, f)
+			return s.answer(x, f)
 		}
 
 		return s.formatMarkup(x, result.Object, result.Filtered)
@@ -55,7 +55,7 @@ func (s *Server) Get(
 	)
 
 	if f != nil {
-		return s.captureDetail(x, f)
+		return s.answer(x, f)
 	}
 
 	return response.SuccessAny(result)

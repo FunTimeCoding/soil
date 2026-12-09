@@ -16,7 +16,7 @@ func (s *Server) ListClusters(
 	active, e := s.selection.Active(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	result := []response.ClusterEntry{}

@@ -16,7 +16,7 @@ func (s *Server) listSchemas(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	v, e := s.catalog.ListSchemas(x, instance)

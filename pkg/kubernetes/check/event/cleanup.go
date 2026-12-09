@@ -16,9 +16,7 @@ func cleanup(
 	}
 
 	for _, v := range k.MustEventsSimple(true, false) {
-		if deleteOld(k, v, age) {
-			continue
-		}
+		deleteOld(k, v, age)
 	}
 
 	for _, v := range k.MustEventsSimple(false, true) {
@@ -26,8 +24,6 @@ func cleanup(
 			continue
 		}
 
-		if deleteOld(k, v, age) {
-			continue
-		}
+		deleteOld(k, v, age)
 	}
 }

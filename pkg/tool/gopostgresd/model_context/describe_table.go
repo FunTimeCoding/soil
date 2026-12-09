@@ -20,7 +20,7 @@ func (s *Server) describeTable(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	v, e := s.catalog.DescribeTable(x, instance, a.Schema, a.Table)

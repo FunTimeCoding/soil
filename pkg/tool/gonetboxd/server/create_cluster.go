@@ -23,7 +23,7 @@ func (s *Server) CreateCluster(
 	}
 
 	if e != nil {
-		return server.CreateCluster500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.CreateCluster500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	result := convert.Cluster(c)

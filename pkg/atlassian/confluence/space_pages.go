@@ -15,7 +15,7 @@ func (c *Client) SpacePages(
 	}
 
 	if status == constant.ConfluenceDraftStatus {
-		return c.spaceDraftPages(identifier)
+		return c.spaceDraftPages()
 	}
 
 	l := c.basic.Base().Copy().Path(

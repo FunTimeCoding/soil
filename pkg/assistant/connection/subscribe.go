@@ -12,7 +12,7 @@ func (c *Connection) Subscribe(
 	cmd := subscribe_command.New()
 	cmd.Type = constant.Subscribe
 	cmd.Event = event
-	_, e := c.send(cmd, s)
+	e := c.send(cmd, s)
 
 	return e
 }

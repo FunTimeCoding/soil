@@ -12,5 +12,5 @@ func (p *Parser) sliceBound() *expression.Expression {
 		return nil
 	}
 
-	return p.expression(true)
+	return p.conditional()
 }

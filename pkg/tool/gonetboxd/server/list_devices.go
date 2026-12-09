@@ -24,7 +24,7 @@ func (s *Server) ListDevices(
 	}
 
 	if e != nil {
-		return server.ListDevices500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.ListDevices500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.ListDevices200JSONResponse(

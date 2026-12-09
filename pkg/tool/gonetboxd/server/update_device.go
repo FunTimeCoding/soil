@@ -47,7 +47,7 @@ func (s *Server) UpdateDevice(
 	}
 
 	if e != nil {
-		return server.UpdateDevice500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.UpdateDevice500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.UpdateDevice200JSONResponse(*convert.Device(d)), nil

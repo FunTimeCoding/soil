@@ -24,7 +24,7 @@ func (s *Server) Describe(
 	cluster, e := s.activeClusterName(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	result, f := s.service.DescribeResource(
@@ -39,7 +39,7 @@ func (s *Server) Describe(
 	)
 
 	if f != nil {
-		return s.captureDetail(x, f)
+		return s.answer(x, f)
 	}
 
 	m := map[string]any{"resource": result.Resource, "events": result.Events}

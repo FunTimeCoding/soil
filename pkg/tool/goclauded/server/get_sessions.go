@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 	"time"
 )
@@ -33,9 +32,7 @@ func (s *Server) GetSessions(
 	sessions, e := list(limit, offset)
 
 	if e != nil {
-		return server.GetSessions500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.GetSessions500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	identifiers := make([]string, 0, len(sessions))
@@ -47,9 +44,7 @@ func (s *Server) GetSessions(
 	labels, f := s.label.LabelsBySessions(identifiers)
 
 	if f != nil {
-		return server.GetSessions500JSONResponse(
-			*s.captureFail(x, f, soil.UnexpectedError),
-		), nil
+		return server.GetSessions500JSONResponse(*s.answer(x, f)), nil
 	}
 
 	var result []server.SessionDetail

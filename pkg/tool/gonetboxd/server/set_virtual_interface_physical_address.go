@@ -40,7 +40,7 @@ func (s *Server) SetVirtualInterfacePhysicalAddress(
 
 	if e != nil {
 		return server.SetVirtualInterfacePhysicalAddress500JSONResponse(
-				*s.captureDetail(x, e),
+				*s.answer(x, e),
 			),
 			nil
 	}

@@ -18,7 +18,7 @@ func (s *Server) ListTags(
 	}
 
 	if e != nil {
-		return server.ListTags500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.ListTags500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.ListTags200JSONResponse(convert.Tags(tags)), nil

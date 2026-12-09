@@ -30,7 +30,7 @@ func (s *Server) nameParameters(
 	directory, e := s.resolveDirectory(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	r, e := s.symbol.NameParameters(

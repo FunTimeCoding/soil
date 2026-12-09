@@ -41,7 +41,7 @@ func (s *Server) CreateDeviceTunnelTermination(
 
 	if e != nil {
 		return server.CreateDeviceTunnelTermination500JSONResponse(
-				*s.captureDetail(x, e),
+				*s.answer(x, e),
 			),
 			nil
 	}

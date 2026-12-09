@@ -27,7 +27,7 @@ func (s *Server) DeleteAddress(
 	}
 
 	if e != nil {
-		return server.DeleteAddress500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.DeleteAddress500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.DeleteAddress204Response{}, nil

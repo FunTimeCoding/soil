@@ -20,7 +20,7 @@ func (s *Server) listIndexes(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	v, e := s.catalog.ListIndexes(x, instance, a.Schema, a.Table)

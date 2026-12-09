@@ -26,7 +26,7 @@ func (s *Server) Explain(
 	}
 
 	if e != nil {
-		return server.Explain500JSONResponse(*s.answerMessage(x, e, "")), nil
+		return server.Explain500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	rows, e := s.query.Explain(
@@ -53,7 +53,7 @@ func (s *Server) Explain(
 	}
 
 	if e != nil {
-		return server.Explain500JSONResponse(*s.answerMessage(x, e, "")), nil
+		return server.Explain500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.Explain200JSONResponse{

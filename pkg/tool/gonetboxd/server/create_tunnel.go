@@ -27,7 +27,7 @@ func (s *Server) CreateTunnel(
 	}
 
 	if e != nil {
-		return server.CreateTunnel500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.CreateTunnel500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.CreateTunnel201JSONResponse(*convert.Tunnel(t)), nil

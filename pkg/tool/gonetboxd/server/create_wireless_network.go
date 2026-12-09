@@ -23,9 +23,7 @@ func (s *Server) CreateWirelessNetwork(
 	}
 
 	if e != nil {
-		return server.CreateWirelessNetwork500JSONResponse(
-			*s.captureDetail(x, e),
-		), nil
+		return server.CreateWirelessNetwork500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.CreateWirelessNetwork201JSONResponse(

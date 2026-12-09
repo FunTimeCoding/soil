@@ -28,9 +28,7 @@ func (s *Server) AddChoiceSetChoice(
 	}
 
 	if e != nil {
-		return server.AddChoiceSetChoice500JSONResponse(
-			*s.captureDetail(x, e),
-		), nil
+		return server.AddChoiceSetChoice500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.AddChoiceSetChoice200JSONResponse(

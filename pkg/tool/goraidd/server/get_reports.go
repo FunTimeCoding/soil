@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	timeConstant "github.com/funtimecoding/soil/pkg/time/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/generated/server"
 )
@@ -14,9 +13,7 @@ func (s *Server) GetReports(
 	reports, e := s.service.Reports()
 
 	if e != nil {
-		return server.GetReports500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
-		), nil
+		return server.GetReports500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	var result []server.ReportResponse

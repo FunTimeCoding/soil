@@ -28,9 +28,7 @@ func (s *Server) RemoveChoiceSetChoice(
 	}
 
 	if e != nil {
-		return server.RemoveChoiceSetChoice500JSONResponse(
-			*s.captureDetail(x, e),
-		), nil
+		return server.RemoveChoiceSetChoice500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.RemoveChoiceSetChoice200JSONResponse(

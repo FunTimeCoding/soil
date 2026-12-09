@@ -23,7 +23,7 @@ func (s *Server) ListAddresses(
 	}
 
 	if e != nil {
-		return server.ListAddresses500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.ListAddresses500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.ListAddresses200JSONResponse(convert.Addresses(addresses)), nil

@@ -45,7 +45,7 @@ func (s *Server) UpdateConfigurationContext(
 
 	if e != nil {
 		return server.UpdateConfigurationContext500JSONResponse(
-				*s.captureDetail(x, e),
+				*s.answer(x, e),
 			),
 			nil
 	}

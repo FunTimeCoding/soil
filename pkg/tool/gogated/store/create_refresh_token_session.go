@@ -16,7 +16,6 @@ func (s *Store) CreateRefreshTokenSession(
 	clientIdentifier := q.GetClient().GetID()
 	requestIdentifier, scopes, grantedScopes, session, form, requestedAt := toRequester(
 		q,
-		clientIdentifier,
 	)
 
 	return s.mapper.Create(

@@ -35,7 +35,7 @@ func (s *Server) CreatePrefix(
 	}
 
 	if e != nil {
-		return server.CreatePrefix500JSONResponse(*s.captureDetail(x, e)), nil
+		return server.CreatePrefix500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.CreatePrefix201JSONResponse(*convert.Prefix(p)), nil

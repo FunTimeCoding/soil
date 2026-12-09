@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
 )
@@ -27,7 +26,7 @@ func (s *Server) DeleteSessionByIdentifier(
 		}
 
 		return server.DeleteSessionByIdentifier500JSONResponse(
-			*s.captureFail(x, e, soil.UnexpectedError),
+			*s.answer(x, e),
 		), nil
 	}
 

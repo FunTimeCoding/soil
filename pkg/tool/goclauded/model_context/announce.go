@@ -3,7 +3,6 @@ package model_context
 import (
 	"context"
 	"fmt"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/strings/join"
@@ -49,14 +48,14 @@ func (s *Server) announce(
 				return response.Fail(f.Error())
 			}
 
-			return s.captureFail(x, f, soil.UnexpectedError)
+			return s.answer(x, f)
 		}
 	}
 
 	c, g := s.resolveCaller(x, constant.Announce)
 
 	if g != nil {
-		return s.captureFail(x, g, soil.UnexpectedError)
+		return s.answer(x, g)
 	}
 
 	if f := s.roster.Announce(
@@ -69,7 +68,7 @@ func (s *Server) announce(
 			return response.Fail(f.Error())
 		}
 
-		return s.captureFail(x, f, soil.UnexpectedError)
+		return s.answer(x, f)
 	}
 
 	return response.Success(

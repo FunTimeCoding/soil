@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/timeline"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/argument"
@@ -30,7 +29,7 @@ func (s *Server) GetTimeline(
 
 	if timelineError != nil {
 		return server.GetTimeline500JSONResponse(
-			*s.captureFail(x, timelineError, soil.UnexpectedError),
+			*s.answer(x, timelineError),
 		), nil
 	}
 

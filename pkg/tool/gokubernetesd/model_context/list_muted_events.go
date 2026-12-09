@@ -16,7 +16,7 @@ func (s *Server) ListMutedEvents(
 	rules, e := s.service.MuteRules()
 
 	if e != nil {
-		return s.captureFail(x, e, "list mute rules")
+		return s.answerMessage(x, e, "list mute rules")
 	}
 
 	result := []response.MuteRuleEntry{}
