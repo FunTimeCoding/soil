@@ -73,6 +73,7 @@ func (s *Server) renderLoginForm(
 		form,
 		html.Button(html.Type("submit"), gomponents.Text("Sign in")),
 	)
+	content = append(content, passkeyForm()...)
 	content = append(content, html.Form(form...))
 	s.view.RenderStatusPage(w, status, "Sign in", "/authorize", content...)
 }

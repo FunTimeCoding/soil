@@ -12,6 +12,8 @@ func (s *Server) Mount(g *guard.Mux) {
 	g.Open(route.Post("/register"), s.register)
 	g.Open(route.Get("/authorize"), s.authorizeGet)
 	g.Open(route.Post("/authorize"), s.authorizePost)
+	g.Open(route.Post(constant.PasskeyBeginPath), s.passkeyBegin)
+	g.Open(route.Post(constant.PasskeyFinishPath), s.passkeyFinish)
 	g.Open(route.Post("/token"), s.token)
 	g.Open(route.Get("/jwks"), s.signingKeys)
 	g.Open(route.Get(constant.LogoutPath), s.logoutGet)

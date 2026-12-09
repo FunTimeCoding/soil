@@ -4,8 +4,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
+	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
+	maintenanceClient "github.com/funtimecoding/soil/pkg/tool/gomaintlogd/client"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/unit/base"
+	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
+	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
+	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/claude_session"
 	"testing"
 )
 
@@ -39,6 +45,25 @@ func TestClientRoundTripsEntry(t *testing.T) {
 	status, h := c.GetStatus(x)
 	assert.FatalOnError(t, h)
 	assert.Integer(t, 0, status.TotalEntries)
+}
+
+func TestSessionClientEntryRecordsSessionOverDeclared(t *testing.T) {
+	s := base.New(t)
+	c := maintenanceClient.New(
+		locator.New(webConstant.Localhost).Insecure().Port(s.Port),
+		claude_session.New(
+			"Kilo",
+			bearer.New(generativeConstant.ModelContextTestToken),
+		),
+	)
+	t.Cleanup(c.Close)
+	created, e := c.PostEntry(
+		t.Context(),
+		client.PostEntryRequest{Action: "restart", Actor: "alice"},
+	)
+	assert.FatalOnError(t, e)
+	assert.String(t, "session", created.ActorKind)
+	assert.String(t, "Kilo", created.ActorName)
 }
 
 func TestClientClassifiesRefusals(t *testing.T) {

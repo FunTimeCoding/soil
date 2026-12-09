@@ -3,8 +3,8 @@ package integration
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
-	"github.com/funtimecoding/soil/pkg/microsoft/keychain_store"
 	"github.com/funtimecoding/soil/pkg/system/integration/keychain_tester"
+	"github.com/funtimecoding/soil/pkg/web/authorization/keychain_store"
 	"golang.org/x/oauth2"
 	"testing"
 )

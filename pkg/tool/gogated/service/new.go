@@ -21,6 +21,7 @@ func New(
 	return &Service{
 		store:          s,
 		provider:       provider(secret, issuer, s, signingKey),
+		webAuthn:       webAuthn(issuer),
 		signingKey:     signingKey,
 		keyIdentifier:  keyIdentifier,
 		issuer:         issuer,

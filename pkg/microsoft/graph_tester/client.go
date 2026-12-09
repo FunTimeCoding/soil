@@ -1,9 +1,9 @@
 package graph_tester
 
 import (
-	"github.com/funtimecoding/soil/pkg/microsoft/face"
 	"github.com/funtimecoding/soil/pkg/microsoft/graph"
 	"github.com/funtimecoding/soil/pkg/microsoft/graph_server"
+	"github.com/funtimecoding/soil/pkg/web/face"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/upstream_server"
 )

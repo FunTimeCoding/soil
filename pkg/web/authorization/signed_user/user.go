@@ -8,4 +8,5 @@ type User struct {
 	PreferredUsername string    `json:"preferred_username"`
 	Mail              string    `json:"mail"`
 	Expiry            time.Time `json:"expiry"`
+	AuthenticatedAt   time.Time `json:"authenticated_at"`
 }

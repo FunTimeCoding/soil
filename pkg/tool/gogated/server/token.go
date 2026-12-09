@@ -20,6 +20,12 @@ func (s *Server) token(
 		return
 	}
 
+	if e = s.service.CheckAudience(accessRequest); e != nil {
+		s.service.WriteAccessError(r, w, e)
+
+		return
+	}
+
 	if e = s.service.GrantMachine(accessRequest); e != nil {
 		s.service.WriteAccessError(r, w, e)
 

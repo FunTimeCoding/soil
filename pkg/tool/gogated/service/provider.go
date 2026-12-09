@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"crypto/rsa"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/service/audience_strategy"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/store"
 	"github.com/ory/fosite"
 	"github.com/ory/fosite/compose"
@@ -34,10 +35,12 @@ func provider(
 		c,
 		s,
 		&compose.CommonStrategy{
-			CoreStrategy: compose.NewOAuth2JWTStrategy(
-				keyGetter,
-				compose.NewOAuth2HMACStrategy(c),
-				c,
+			CoreStrategy: audience_strategy.New(
+				compose.NewOAuth2JWTStrategy(
+					keyGetter,
+					compose.NewOAuth2HMACStrategy(c),
+					c,
+				),
 			),
 			OpenIDConnectTokenStrategy: compose.NewOpenIDConnectStrategy(
 				keyGetter,
@@ -50,5 +53,6 @@ func provider(
 		compose.OAuth2RefreshTokenGrantFactory,
 		compose.OAuth2ClientCredentialsGrantFactory,
 		compose.OpenIDConnectExplicitFactory,
+		compose.OpenIDConnectRefreshFactory,
 	)
 }

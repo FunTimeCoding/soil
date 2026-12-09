@@ -68,5 +68,5 @@ func TestCleanTickReportsEachFailure(t *testing.T) {
 	owned := worker.NewEvery(v.Clean, logger.New(t.Context()), r, time.Hour)
 	defer owned.Close()
 	owned.Poll()
-	assert.Count(t, 2, r.Events())
+	assert.Count(t, 3, r.Events())
 }

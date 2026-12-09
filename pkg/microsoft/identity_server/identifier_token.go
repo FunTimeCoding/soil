@@ -31,6 +31,10 @@ func (s *Server) identifierToken(g *grant) string {
 		claims["nonce"] = g.nonce
 	}
 
+	if s.authenticated != nil {
+		claims["auth_time"] = g.issued.Add(-*s.authenticated).Unix()
+	}
+
 	if slices.Contains(scopes, "profile") {
 		claims["name"] = s.User.Name
 		claims["preferred_username"] = s.User.PreferredUsername

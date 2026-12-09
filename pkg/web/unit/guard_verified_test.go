@@ -27,7 +27,7 @@ func TestGuardVerifiedTokenActsAsItsPrincipal(t *testing.T) {
 				_ http.ResponseWriter,
 				q *http.Request,
 			) {
-				seen = guard.Actor(q, "delta")
+				seen = guard.Actor(q.Context(), "delta")
 			},
 		)
 	assert.Integer(t, http.StatusOK, web_tester.New(t).Request(m, "bravo"))
@@ -82,7 +82,7 @@ func TestGuardSessionRouteTakesVerifiedToken(t *testing.T) {
 				_ http.ResponseWriter,
 				q *http.Request,
 			) {
-				seen = guard.Actor(q, "")
+				seen = guard.Actor(q.Context(), "")
 			},
 		)
 	assert.Integer(t, http.StatusOK, web_tester.New(t).Request(m, "bravo"))

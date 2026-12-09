@@ -1,0 +1,25 @@
+package sign_in_tester
+
+import (
+	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/web/stall_client"
+)
+
+func (o *Tester) Login() (string, error) {
+	o.t.Helper()
+	names := make(chan string, 1)
+	failures := make(chan error, 1)
+	go func() {
+		name, e := o.SignIn.Login(o.t.Context())
+		names <- name
+		failures <- e
+	}()
+	p := stall_client.New().Build()
+	defer p.Close()
+	r, e := p.Client().Get(o.Gate.Browse(<-o.opened))
+	assert.FatalOnError(o.t, e)
+	errors.PanicClose(r.Body)
+
+	return <-names, <-failures
+}

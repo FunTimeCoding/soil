@@ -38,17 +38,17 @@ that calls the generated client directly, or a wrapper relaying raw bodies,
 would be a second client, so neither is written. The client toward an
 upstream API is a different thing (`service-tool/client.md`).
 
-`client.Client` wraps the generated client and a requester on a pool it owns
-and closes, along with the authorizer it was handed. `New(locator,
-authorizer)` builds it - a token is `bearer.New(token)` - and `NewEnvironment()`
-reads `GO<TOOL>_HOST`, `_PORT` and `_INSECURE` through `locator.Environment`
-and hands it `authorizer.Environment(<_TOKEN variable>, <tool identity name>)`:
-the token when set, else the caller's own gate client, so a deployment
-chooses by the credential it carries and one without gate keeps its token
-(`go:pkg/tool/gonetboxd/client.NewEnvironment`); with neither, it exits naming
-the token first. A caller holding an optional client switches it on by the
-peer's host or port, never its token, which a gate deployment does not carry.
-Its interface is `face.Client`: the operations,
+`client.Client` wraps the generated client and a requester on a pool it owns and
+closes, along with the authorizer it was handed. `New(locator, authorizer)`
+builds it - a token is `bearer.New(token)` - and `NewEnvironment()` reads
+`GO<TOOL>_HOST`, `_PORT` and `_INSECURE` through `locator.Environment` and hands
+it `authorizer.Environment(<_TOKEN variable>, <tool identity name>)`: the token
+when set, else the caller's own gate client, else a sign-in kept by
+`gogate login`, so a deployment chooses by the credential it carries and one
+without gate keeps its token (`go:pkg/tool/gonetboxd/client.NewEnvironment`);
+with none, it exits naming the token first. A caller holding an optional client
+switches it on by the peer's host or port, never its token, which a gate
+deployment does not carry. Its interface is `face.Client`: the operations,
 `face.Reachable` and `Close`. The pool is built `Traced()`, so a call made
 inside a request carries its Sentry trace to the peer. A client toward an
 upstream API stays untraced, because the trace headers carry our release and

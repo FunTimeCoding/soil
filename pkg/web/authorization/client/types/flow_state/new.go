@@ -6,6 +6,7 @@ func New(
 	nonce string,
 	returnPath string,
 	callbackLocator string,
+	maximumAge int,
 ) *State {
 	return &State{
 		Verifier:        verifier,
@@ -13,5 +14,6 @@ func New(
 		Nonce:           nonce,
 		ReturnPath:      returnPath,
 		CallbackLocator: callbackLocator,
+		MaximumAge:      maximumAge,
 	}
 }

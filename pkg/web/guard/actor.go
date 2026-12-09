@@ -1,19 +1,25 @@
 package guard
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/web/authorization/actor"
-	"net/http"
+	"github.com/funtimecoding/soil/pkg/web/guard/principal_key"
+	"github.com/funtimecoding/soil/pkg/web/guard/subject_key"
 )
 
 func Actor(
-	q *http.Request,
+	x context.Context,
 	declared string,
 ) *actor.Actor {
-	if subject := Subject(q); subject != "" {
+	if subject, _ := x.Value(subject_key.Key{}).(string); subject != "" {
 		return actor.NewUser(subject)
 	}
 
-	if p := Principal(q); p != nil {
+	if c := callsign(x); c != "" {
+		return actor.NewSession(c)
+	}
+
+	if p, _ := x.Value(principal_key.Key{}).(*actor.Actor); p != nil {
 		return p
 	}
 

@@ -51,6 +51,7 @@ const (
 	DirectoryPeer              = "directory"
 	RedirectOrAudienceRequired = "a client needs a redirect locator or a daemon to call"
 	AudienceRequired           = "a machine token names the daemon it opens in audience"
+	AudienceNotListed          = "the client does not list %s in its audiences"
 	NameRequired               = "a client calling daemons needs its daemon's name"
 	ClientTaken                = "client %s already exists"
 	CleanFailed                = "clean deferred: %v"
@@ -71,6 +72,8 @@ const (
 	ClientsPrefix            = "/clients/"
 	DeleteSuffix             = "/delete"
 	IdentifierParameter      = "identifier"
+	PublicParameter          = "public"
+	StateParameter           = "state"
 	IdentifierPattern        = "{identifier}"
 	DaemonField              = "daemon"
 	LocatorsField            = "redirect_locators"
@@ -113,4 +116,39 @@ const (
 	FixturePassword    = "password"
 	FixtureAdminClient = "gogated-admin"
 	FixtureAdminSecret = "admin-secret"
+)
+
+const (
+	PasskeyDisplayName  = "gate"
+	PasskeyHandleLength = 64
+	PasskeyHandleKind   = "passkey_handle"
+	UserKind            = "user"
+	LoginSessionGone    = "the sign-in expired - start again from the service"
+
+	PasskeyBeginPath       = "/authorize/passkey/begin"
+	PasskeyFinishPath      = "/authorize/passkey/finish"
+	PasskeyCredentialField = "credential"
+	PasskeyRejectedMessage = "That passkey was not accepted"
+
+	PasskeyFormIdentifier    = "passkey"
+	PasskeyFailureIdentifier = "passkey-failure"
+	PasskeyButtonLabel       = "Sign in with a passkey"
+
+	PasskeyKind                       = "passkey"
+	PasskeysTitle                     = "Passkeys"
+	PasskeysPath                      = "/passkeys"
+	PasskeysPrefix                    = "/passkeys/"
+	PasskeyEnrolmentBeginPath         = "/passkeys/begin"
+	PasskeyEnrolmentFinishPath        = "/passkeys/finish"
+	RenameSuffix                      = "/rename"
+	PasskeyNameField                  = "passkey_name"
+	PasskeyDefaultName                = "Passkey"
+	PasskeyEnrolmentCookie            = "gogated_enrolment"
+	PasskeyEnrolmentTimeToLive        = 5 * time.Minute
+	PasskeyFreshWithin                = 5 * time.Minute
+	PasskeyEnrolmentGone              = "the enrolment expired - add the passkey again"
+	PasskeyEnrolmentRejected          = "the authenticator's answer was not accepted"
+	PasskeyEnrolmentFormIdentifier    = "passkey-enrol"
+	PasskeyEnrolmentFailureIdentifier = "passkey-enrol-failure"
+	PasskeyAddLabel                   = "Add passkey"
 )

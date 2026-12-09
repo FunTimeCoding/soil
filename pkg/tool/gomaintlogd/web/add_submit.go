@@ -20,7 +20,7 @@ func (s *Server) addSubmit(
 	errors.PanicOnError(r.ParseForm())
 	e := entry.Stub()
 	e.Action = r.FormValue(constant.Action)
-	e.Actor = *guard.Actor(r, r.FormValue(constant.Actor))
+	e.Actor = *guard.Actor(r.Context(), r.FormValue(constant.Actor))
 	e.System = r.FormValue(constant.System)
 	e.Service = r.FormValue(constant.Service)
 	e.Description = r.FormValue(constant.Description)

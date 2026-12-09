@@ -2,7 +2,7 @@ package graph
 
 import (
 	"github.com/funtimecoding/soil/pkg/microsoft/constant"
-	"github.com/funtimecoding/soil/pkg/microsoft/face"
+	"github.com/funtimecoding/soil/pkg/web/face"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/requester"
 	"github.com/funtimecoding/soil/pkg/web/stall_client"

@@ -37,11 +37,22 @@ func New(
 		client.DeriveKey("relying-party"),
 	).WithReporter(result.Reporter).WithSignedIn(result.record)
 	t.Cleanup(c.Close)
+	result.client = c
 	result.served = model_context_server.New(
 		t,
 		func(g *guard.Mux) {
 			c.Mount(g)
 			g.Session(route.Get(constant.RootPattern), subjectPage)
+			g.FreshSession(
+				route.Get(constant.FixtureFreshPath),
+				constant.FixtureFreshWithin,
+				subjectPage,
+			)
+			g.FreshSession(
+				route.Post(constant.FixtureFreshPath),
+				constant.FixtureFreshWithin,
+				subjectPage,
+			)
 		},
 		model_context_server.WithListener(result.listener),
 	)

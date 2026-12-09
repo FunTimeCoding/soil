@@ -45,6 +45,12 @@ func (s *Server) register() {
 					"Space-separated scopes for signing people in; defaults to 'openid offline profile email', which covers what soil's sign-in client requests",
 				),
 			),
+			mcp.WithBoolean(
+				constant.PublicParameter,
+				mcp.Description(
+					"A client holding no secret, as a command-line tool: it signs people in with PKCE, and its audience bounds the daemons a signed-in user's refresh may name, without the client_credentials grant",
+				),
+			),
 		),
 		mcp.NewTypedToolHandler(s.createClient),
 	)

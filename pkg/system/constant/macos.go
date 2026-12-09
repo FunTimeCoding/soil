@@ -29,6 +29,7 @@ const (
 const (
 	KeychainCommand      = "security"
 	KeychainFind         = "find-generic-password"
+	KeychainDelete       = "delete-generic-password"
 	KeychainNotFoundExit = 44
 	KeychainUnsafe       = "\"\\\n"
 	KeychainLineLimit    = 4096

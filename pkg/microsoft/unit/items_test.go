@@ -3,7 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/microsoft/graph_tester"
-	"github.com/funtimecoding/soil/pkg/microsoft/mock_token_store"
+	"github.com/funtimecoding/soil/pkg/web/authorization/mock_token_store"
 	"testing"
 )
 

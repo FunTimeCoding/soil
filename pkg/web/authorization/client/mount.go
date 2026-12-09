@@ -9,6 +9,7 @@ import (
 
 func (c *Client) Mount(g *guard.Mux) {
 	g.WithSession(c.Require)
+	g.WithFreshSession(c.RequireFresh)
 	g.WithSignedIn(
 		func(hook func(*signed_user.User) error) { c.WithSignedIn(hook) },
 	)

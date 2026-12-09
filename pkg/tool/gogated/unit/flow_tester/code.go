@@ -26,7 +26,7 @@ func (o *Tester) code(
 		o.t.Fatalf("no code in redirect: %s", location)
 	}
 
-	assert.String(o.t, state, parsed.Query().Get("state"))
+	assert.String(o.t, state, parsed.Query().Get(constant.StateParameter))
 
 	return result
 }

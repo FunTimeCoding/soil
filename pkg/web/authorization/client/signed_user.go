@@ -24,11 +24,17 @@ func signedUser(
 		expiry = verified.Expiry
 	}
 
-	return signed_user.New(
+	result := signed_user.New(
 		verified.Subject,
 		claims.Name,
 		claims.PreferredUsername,
 		claims.Email,
 		expiry,
-	), nil
+	)
+
+	if claims.AuthenticatedAt > 0 {
+		result.AuthenticatedAt = time.Unix(claims.AuthenticatedAt, 0)
+	}
+
+	return result, nil
 }

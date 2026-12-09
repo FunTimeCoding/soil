@@ -15,14 +15,18 @@ func (s *Server) createClient(
 	_ mcp.CallToolRequest,
 	a argument.CreateClient,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.RegisterClient(
-		register_client.NewFleetRequest(
-			a.Name,
-			strings.Fields(a.RedirectLocator),
-			strings.Fields(a.Audience),
-			strings.Fields(a.Scope),
-		),
+	r := register_client.NewFleetRequest(
+		a.Name,
+		strings.Fields(a.RedirectLocator),
+		strings.Fields(a.Audience),
+		strings.Fields(a.Scope),
 	)
+
+	if a.Public {
+		r.WithPublic()
+	}
+
+	result, e := s.service.RegisterClient(r)
 
 	if e != nil {
 		return s.answer(x, e)

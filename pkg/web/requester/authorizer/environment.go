@@ -14,19 +14,25 @@ func Environment(
 	audience string,
 ) face.Authorizer {
 	if token := environment.Optional(tokenEnvironment); token != "" {
-		return bearer.New(token)
+		return attributed(bearer.New(token))
 	}
 
-	if !gateComplete() {
-		system.Exitf(
-			1,
-			constant.CredentialMissingFormat,
-			tokenEnvironment,
-			constant.AuthorizationIssuerEnvironment,
-			constant.AuthorizationClientIdentifierEnvironment,
-			constant.AuthorizationClientSecretEnvironment,
-		)
+	if gateComplete() {
+		return client_credentials.NewEnvironment(audience)
 	}
 
-	return client_credentials.NewEnvironment(audience)
+	if a := signedIn(audience); a != nil {
+		return attributed(a)
+	}
+
+	system.Exitf(
+		1,
+		constant.CredentialMissingFormat,
+		tokenEnvironment,
+		constant.AuthorizationIssuerEnvironment,
+		constant.AuthorizationClientIdentifierEnvironment,
+		constant.AuthorizationClientSecretEnvironment,
+	)
+
+	return nil
 }

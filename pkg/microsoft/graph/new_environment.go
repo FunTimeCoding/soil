@@ -2,8 +2,8 @@ package graph
 
 import (
 	"github.com/funtimecoding/soil/pkg/microsoft/constant"
-	"github.com/funtimecoding/soil/pkg/microsoft/keychain_store"
 	"github.com/funtimecoding/soil/pkg/system/environment"
+	"github.com/funtimecoding/soil/pkg/web/authorization/keychain_store"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 )
 

@@ -87,10 +87,20 @@ func (c *Client) Callback(
 		return
 	}
 
-	u, e := signedUser(verified, time.Now())
+	now := time.Now()
+	u, e := signedUser(verified, now)
 
 	if e != nil {
 		http.Error(w, "unreadable identifier token", http.StatusUnauthorized)
+
+		return
+	}
+
+	if flow.MaximumAge > 0 && !u.Fresh(
+		time.Duration(flow.MaximumAge)*time.Second+constant.FreshSignInSkew,
+		now,
+	) {
+		http.Error(w, constant.SignInNotRecent, http.StatusUnauthorized)
 
 		return
 	}

@@ -9,7 +9,7 @@ import (
 
 func (g *Mux) authorize(q *http.Request) (*http.Request, bool) {
 	if bearerAuthorized(q, g.tokens) {
-		return q, true
+		return withCallsign(q), true
 	}
 
 	if g.verifier == nil {
@@ -31,5 +31,5 @@ func (g *Mux) authorize(q *http.Request) (*http.Request, bool) {
 		return q, false
 	}
 
-	return WithPrincipal(q, a), true
+	return withCallsign(WithPrincipal(q, a)), true
 }

@@ -60,6 +60,7 @@ func TestEnvironmentWithoutTokenCallsThroughGate(t *testing.T) {
 		m.ClientIdentifier,
 	)
 	t.Setenv(webConstant.AuthorizationClientSecretEnvironment, m.ClientSecret)
+	t.Setenv(webConstant.ClaudeSessionEnvironment, "Kilo")
 	c := client.NewEnvironment()
 	t.Cleanup(c.Close)
 	assert.FatalOnError(t, c.Reachable(t.Context()))
@@ -79,4 +80,35 @@ func TestEnvironmentWithoutTokenCallsThroughGate(t *testing.T) {
 		key_value.Space(webConstant.Bearer, ""),
 	)
 	assert.String(t, token, listed)
+	assert.String(t, "", s.Last().Header.Get(webConstant.ClaudeSessionHeader))
+}
+
+func TestEnvironmentTokenNamesSession(t *testing.T) {
+	s := upstream_server.New(
+		t,
+		upstream_server.WithStatus(http.StatusNoContent, http.StatusOK),
+		upstream_server.WithObject(),
+		upstream_server.WithAnswer("[]"),
+	)
+	host, port := upstream_server.HostPort(t, s.URL)
+	t.Setenv(constant.HostEnvironment, host)
+	t.Setenv(constant.PortEnvironment, strconv.Itoa(port))
+	t.Setenv(constant.InsecureEnvironment, "1")
+	t.Setenv(constant.TokenEnvironment, "alfa")
+	t.Setenv(webConstant.ClaudeSessionEnvironment, "Kilo")
+	c := client.NewEnvironment()
+	t.Cleanup(c.Close)
+	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.String(
+		t,
+		"Kilo",
+		s.Last().Header.Get(webConstant.ClaudeSessionHeader),
+	)
+	_, e := c.ListSites(t.Context())
+	assert.FatalOnError(t, e)
+	assert.String(
+		t,
+		"Kilo",
+		s.Last().Header.Get(webConstant.ClaudeSessionHeader),
+	)
 }

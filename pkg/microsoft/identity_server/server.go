@@ -14,6 +14,7 @@ type Server struct {
 	keyIdentifier string
 	codeLifetime  time.Duration
 	withoutNonce  bool
+	authenticated *time.Duration
 	refusing      bool
 	discoveries   int
 	lock          sync.Mutex

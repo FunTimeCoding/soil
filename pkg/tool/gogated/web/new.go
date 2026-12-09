@@ -36,6 +36,10 @@ func New(
 						constant.SessionsPath,
 						constant.SessionsTitle,
 					),
+					navigation_item.New(
+						constant.PasskeysPath,
+						constant.PasskeysTitle,
+					),
 				),
 		),
 	}

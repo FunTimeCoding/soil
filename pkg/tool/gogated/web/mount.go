@@ -11,6 +11,7 @@ import (
 func (s *Server) Mount(g *guard.Mux) {
 	g.WithSession(s.requireAdmin)
 	a := s.authorization
+	g.WithFreshSession(a.RequireFresh)
 	g.Open(route.Get(webConstant.SignInPath), a.SignIn)
 	g.Open(route.Get(webConstant.CallbackPath), a.Callback)
 	g.Open(route.Get(webConstant.SignOutPath), a.SignOut)
@@ -31,6 +32,36 @@ func (s *Server) Mount(g *guard.Mux) {
 		s.deleteClient,
 	)
 	g.Session(route.Get(constant.SessionsPath), s.sessions)
+	fresh := constant.PasskeyFreshWithin
+	g.FreshSession(route.Get(constant.PasskeysPath), fresh, s.passkeys)
+	g.FreshSession(
+		route.Post(constant.PasskeyEnrolmentBeginPath),
+		fresh,
+		s.passkeyBegin,
+	)
+	g.FreshSession(
+		route.Post(constant.PasskeyEnrolmentFinishPath),
+		fresh,
+		s.passkeyFinish,
+	)
+	g.FreshSession(
+		route.Post(
+			constant.PasskeysPrefix,
+			constant.IdentifierPattern,
+			constant.RenameSuffix,
+		),
+		fresh,
+		s.passkeyRename,
+	)
+	g.FreshSession(
+		route.Post(
+			constant.PasskeysPrefix,
+			constant.IdentifierPattern,
+			constant.DeleteSuffix,
+		),
+		fresh,
+		s.passkeyDelete,
+	)
 	g.Session(
 		route.Post(constant.SessionsRevokeOthersPath),
 		s.revokeOtherSessions,

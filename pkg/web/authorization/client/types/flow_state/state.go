@@ -6,4 +6,5 @@ type State struct {
 	Nonce           string `json:"nonce"`
 	ReturnPath      string `json:"return_path"`
 	CallbackLocator string `json:"callback_locator"`
+	MaximumAge      int    `json:"maximum_age,omitzero"`
 }

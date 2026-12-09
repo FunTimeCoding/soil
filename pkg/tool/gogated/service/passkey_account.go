@@ -1,0 +1,37 @@
+package service
+
+import (
+	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/model/passkey"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/model/user"
+)
+
+func (s *Service) passkeyAccount(
+	handle []byte,
+) (*user.User, []*passkey.Passkey, error) {
+	domain := s.webAuthn.Config.RPID
+	identifier, e := s.store.PasskeyOwner(domain, handle)
+
+	if e != nil {
+		return nil, nil, e
+	}
+
+	u, f := s.store.UserByIdentifier(identifier)
+
+	if f != nil {
+		return nil, nil, f
+	}
+
+	if u == nil {
+		return nil, nil, not_found.New(constant.UserKind, identifier)
+	}
+
+	rows, g := s.store.UserPasskeys(identifier, domain)
+
+	if g != nil {
+		return nil, nil, g
+	}
+
+	return u, rows, nil
+}

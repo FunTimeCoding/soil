@@ -11,5 +11,9 @@ func (s *Service) Clean() []error {
 		result = append(result, e)
 	}
 
+	if e := s.store.CleanExpiredPasskeyEnrolments(); e != nil {
+		result = append(result, e)
+	}
+
 	return result
 }

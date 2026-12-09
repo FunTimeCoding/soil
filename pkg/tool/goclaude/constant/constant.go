@@ -2,6 +2,7 @@ package constant
 
 import (
 	"github.com/funtimecoding/soil/pkg/identity"
+	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"regexp"
 )
 
@@ -12,7 +13,7 @@ var Identity = identity.New(
 )
 
 const (
-	NameEnvironment      = "GOCLAUDE_NAME"
+	NameEnvironment      = webConstant.ClaudeSessionEnvironment
 	HostEnvironment      = "GOCLAUDE_HOST"
 	PortEnvironment      = "GOCLAUDE_PORT"
 	InsecureEnvironment  = "GOCLAUDE_INSECURE"

@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/authorization/signed_user"
 	"github.com/funtimecoding/soil/pkg/web/face"
 	"net/http"
+	"time"
 )
 
 type Mux struct {
@@ -11,5 +12,6 @@ type Mux struct {
 	tokens   []string
 	verifier face.TokenVerifier
 	session  func(http.HandlerFunc) http.HandlerFunc
+	fresh    func(time.Duration, http.HandlerFunc) http.HandlerFunc
 	signedIn func(func(*signed_user.User) error)
 }

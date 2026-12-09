@@ -8,6 +8,7 @@ import (
 	"github.com/google/uuid"
 	"net/http"
 	"net/url"
+	"strconv"
 )
 
 func (c *Client) SignIn(
@@ -23,6 +24,7 @@ func (c *Client) SignIn(
 	verifier := generateVerifier()
 	state := uuid.New().String()
 	nonce := uuid.New().String()
+	age := maximumAge(r.URL.Query().Get(constant.MaximumAgeParameter))
 	b, e := json.Marshal(
 		flow_state.New(
 			verifier,
@@ -30,6 +32,7 @@ func (c *Client) SignIn(
 			nonce,
 			localPath(r.URL.Query().Get(constant.ReturnParameter)),
 			c.callbackLocator,
+			age,
 		),
 	)
 	errors.PanicOnError(e)
@@ -63,6 +66,11 @@ func (c *Client) SignIn(
 	q.Set(constant.NonceParameter, nonce)
 	q.Set("code_challenge", computeChallenge(verifier))
 	q.Set("code_challenge_method", "S256")
+
+	if age > 0 {
+		q.Set(constant.MaximumAgeParameter, strconv.Itoa(age))
+	}
+
 	authorize.RawQuery = q.Encode()
 	http.Redirect(w, r, authorize.String(), http.StatusFound)
 }

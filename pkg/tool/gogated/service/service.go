@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/directory/face"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/store"
+	"github.com/go-webauthn/webauthn/webauthn"
 	"github.com/ory/fosite"
 	"time"
 )
@@ -12,6 +13,7 @@ import (
 type Service struct {
 	store          *store.Store
 	provider       fosite.OAuth2Provider
+	webAuthn       *webauthn.WebAuthn
 	signingKey     *rsa.PrivateKey
 	keyIdentifier  string
 	issuer         string

@@ -67,6 +67,7 @@ mount serves:
 | `VerifyOpen(path)`, `VerifyOpenPost(path)` | an open route needs no sign-on |
 | `VerifyStatus(path, status)` | the exact status of a bare request |
 | `VerifySession(path)` | a session page: 302 bare, 200 with the test token |
+| `VerifyFreshSession(path)` | a page needing a recent sign-in: 302 bare and with the test token, which never opens it |
 | `VerifySignIn(t)` | sign-on redirects and sets the authorization flow cookie |
 | `VerifyModelContext` | 401 bare; with the token, tools are listed |
 | `VerifyFavicon` | the favicon answers 200 with `media:image/png` |

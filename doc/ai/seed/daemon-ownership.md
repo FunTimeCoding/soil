@@ -10,15 +10,12 @@ open work in a seed of its own. An item leaves this seed when it is done.
 
 ## Order
 
-1. The bubbletea monitor builds gomonitord's client itself in `New`, so its
-   mock cannot reach the model; a factory would let a test drive claiming
-   and releasing without a daemon
-2. Request contexts into the guarded services
+1. Request contexts into the guarded services
    (`error-handling/infrastructure.md`, Peers): calls a caller starts
    still pass `context.Background()` to `go:pkg/peer.Guarded` or
    `Guard.Attempt` at each call, or inside the pooled helper, in
-   goatlassiand, gobandd, gochromed, godirectoryd,
-   gogated, gohabiticad, goitermd, gojellyfind, golinkaced, gomattermostd,
+   goatlassiand, gobandd, gochromed, godirectoryd, gogated, gographd,
+   gohabiticad, goitermd, gojellyfind, goladybirdd, golinkaced, gomattermostd,
    gonetboxd, gopnsensed, goproxmoxd, gosaltd, gosecretd, gosentryd and
    gosublimed, and in single calls - gobandd's intent record, gohabiticad's
    `Equip`, gomemoryd's profile reads, gosentryd's `DeleteIssue`, gosourced's
@@ -27,7 +24,7 @@ open work in a seed of its own. An item leaves this seed when it is done.
    refresh, gobatteryd's poll, gogithubd's worker, goterraformd's run
    targets, gomattermostd's monitor, notifier and watcher, gosaltd's runner,
    goalertlogd's recording tick and goclauded's reconcile and sweep
-3. The daemon as owner in goanalyze: `unclosed_resource` was taught on a
+2. The daemon as owner in goanalyze: `unclosed_resource` was taught on a
    service owning what it built, so a test seam holding a daemon built from
    finished clients is not flagged. Nor does it see a release the
    constructor registered itself: a tester holding goclauded's test server
@@ -35,12 +32,12 @@ open work in a seed of its own. An item leaves this seed when it is done.
    it, is flagged unless the tester registers the release again. How the
    analyzer learns which type owns is not worked out; a case goes into the
    `unclosed_resource` testdata when it is
-4. `gocheck audit --daemon` lists no daemon here, but no repository's
+3. `gocheck audit --daemon` lists no daemon here, but no repository's
    `goaudit.yaml` sets `daemon: true`, so the check runs only when asked
-5. goaudit's `error_response_on_non_500` allows 503 too, so its name no
+4. goaudit's `error_response_on_non_500` allows 503 too, so its name no
    longer says what it checks; `missing_capture_fail` is met by
    `answer_message.go` too, yet its text still names `capture_fail.go`
-6. Selection rides on the MCP session of the legacy protocol versions.
+5. Selection rides on the MCP session of the legacy protocol versions.
    Protocol version 2026-07-28 drops protocol-level sessions, so moving to
    it needs another home for the choice
 
@@ -49,7 +46,7 @@ open work in a seed of its own. An item leaves this seed when it is done.
 - One-row lookups onto `go:pkg/relational.FindOne` and `FetchOne`
   (`database.md`, Stores): 23 gorm `First` calls outside tests, none
   `Take` - gogated 16, goclauded 3, and one each in godashboardd, goflightd,
-  gomaintlogd and gosproutd; mint is at zero. A goanalyze
+  gomaintlogd and gosproutd. A goanalyze
   restricted call on `First` and `Take` holds the rule once this repository and
   its consumers reach zero
 - golinkaced's mock still answers stubs; it takes gosublimed's shape and a
@@ -67,7 +64,7 @@ open work in a seed of its own. An item leaves this seed when it is done.
   `PostDefault`, `Reply`, `SubmitDialog`, `Team`, `UpdateChannelHeader` and
   `UploadFile` of the Mattermost mock
   (`github.com/funtimecoding/soil/pkg/chat/mattermost/mock_client`)
-- Most of the Proxmox mock's methods ignore `SetFailure`, 35 method files of
+- Most of the Proxmox mock's methods ignore `SetFailure`, 29 method files of
   `github.com/funtimecoding/soil/pkg/gitlab/mock_client` ignore `Fail`, and
   `RequestPowerState`, `ScreenService`, `ScreenSettings`, `Consent`, `Setup`,
   `EnableListener` and `EnableScreenService` of

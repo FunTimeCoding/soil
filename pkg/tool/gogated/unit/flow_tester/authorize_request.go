@@ -18,7 +18,7 @@ func (o *Tester) authorizeRequest(
 		WithParameter("client_id", clientIdentifier).
 		WithParameter("redirect_uri", redirectLocator).
 		WithParameter(webConstant.ScopeField, scope).
-		WithParameter("state", state).
+		WithParameter(constant.StateParameter, state).
 		WithParameter("code_challenge", challenge).
 		WithParameter("code_challenge_method", constant.ChallengeMethodS256)
 }

@@ -1,0 +1,40 @@
+package service
+
+import (
+	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"github.com/funtimecoding/soil/pkg/notation"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
+	"github.com/go-webauthn/webauthn/protocol"
+	"github.com/go-webauthn/webauthn/webauthn"
+)
+
+func (s *Service) BeginPasskeySignIn(
+	loginSession string,
+) (*protocol.CredentialAssertion, error) {
+	row, e := s.store.GetLoginSession(loginSession)
+
+	if e != nil {
+		return nil, e
+	}
+
+	if row == nil {
+		return nil, not_found.Format(constant.LoginSessionGone)
+	}
+
+	assertion, session, f := s.webAuthn.BeginDiscoverableLogin(
+		webauthn.WithUserVerification(protocol.VerificationRequired),
+	)
+
+	if f != nil {
+		return nil, f
+	}
+
+	if g := s.store.SetPasskeyChallenge(
+		loginSession,
+		string(notation.Marshal(session)),
+	); g != nil {
+		return nil, g
+	}
+
+	return assertion, nil
+}

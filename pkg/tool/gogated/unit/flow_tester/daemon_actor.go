@@ -39,7 +39,7 @@ func (o *Tester) DaemonActor(
 					r http.ResponseWriter,
 					q *http.Request,
 				) {
-					c := guard.Actor(q, "")
+					c := guard.Actor(q.Context(), "")
 					_, e := r.Write([]byte(join.Space(c.Kind, c.Identifier)))
 					errors.PanicOnError(e)
 				},

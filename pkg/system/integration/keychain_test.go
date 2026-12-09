@@ -70,3 +70,22 @@ func TestKeychainFindFailure(t *testing.T) {
 	assert.Error(t, e)
 	assert.False(t, found)
 }
+
+func TestKeychainDeleteRemovesEntry(t *testing.T) {
+	k := keychain_tester.New(t, "")
+	found, e := keychain.Delete("gographd", "client")
+	assert.FatalOnError(t, e)
+	assert.True(t, found)
+	assert.String(
+		t,
+		"delete-generic-password\n-s\ngographd\n-a\nclient\n",
+		k.Arguments(),
+	)
+}
+
+func TestKeychainDeleteMissingNotFound(t *testing.T) {
+	keychain_tester.New(t, "44")
+	found, e := keychain.Delete("gographd", "client")
+	assert.FatalOnError(t, e)
+	assert.False(t, found)
+}

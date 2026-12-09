@@ -3,7 +3,7 @@ package graph_tester
 import (
 	"github.com/funtimecoding/soil/pkg/microsoft/constant"
 	"github.com/funtimecoding/soil/pkg/microsoft/graph_server"
-	"github.com/funtimecoding/soil/pkg/microsoft/mock_token_store"
+	"github.com/funtimecoding/soil/pkg/web/authorization/mock_token_store"
 	"net/http"
 )
 

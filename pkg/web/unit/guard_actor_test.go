@@ -14,21 +14,17 @@ func TestGuardActorSignedInUser(t *testing.T) {
 		httptest.NewRequest(http.MethodPost, "/cover", nil),
 		"alfa-subject",
 	)
-	assert.Any(t, actor.NewUser("alfa-subject"), guard.Actor(q, "Kilo"))
+	assert.Any(
+		t,
+		actor.NewUser("alfa-subject"),
+		guard.Actor(q.Context(), "Kilo"),
+	)
 }
 
 func TestGuardActorDeclaredSession(t *testing.T) {
-	assert.Any(
-		t,
-		actor.NewSession("Kilo"),
-		guard.Actor(httptest.NewRequest(http.MethodPost, "/cover", nil), "Kilo"),
-	)
+	assert.Any(t, actor.NewSession("Kilo"), guard.Actor(t.Context(), "Kilo"))
 }
 
 func TestGuardActorNobody(t *testing.T) {
-	assert.Any(
-		t,
-		actor.NewNone(),
-		guard.Actor(httptest.NewRequest(http.MethodPost, "/cover", nil), ""),
-	)
+	assert.Any(t, actor.NewNone(), guard.Actor(t.Context(), ""))
 }
