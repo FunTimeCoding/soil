@@ -1,13 +1,14 @@
 package confluence
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/basic/response"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 )
 
-func (c *Client) DraftPages() ([]*page.Page, error) {
+func (c *Client) DraftPages(x context.Context) ([]*page.Page, error) {
 	l := locator.New(c.host).Base(constant.ConfluenceOldBase).Path("/content").Set(
 		"type",
 		constant.ConfluencePageType,
@@ -23,7 +24,7 @@ func (c *Client) DraftPages() ([]*page.Page, error) {
 	for {
 		var s *response.Pages
 
-		if e := c.basic.Get(l, &s); e != nil {
+		if e := c.basic.Get(x, l, &s); e != nil {
 			return nil, e
 		}
 

@@ -1,15 +1,16 @@
 package confluence
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/basic/response"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/user"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 )
 
-func (c *Client) User() (*user.User, error) {
+func (c *Client) User(x context.Context) (*user.User, error) {
 	var result *response.User
 
-	if e := c.basic.GetPath(constant.ConfluenceUser, &result); e != nil {
+	if e := c.basic.GetPath(x, constant.ConfluenceUser, &result); e != nil {
 		return nil, e
 	}
 

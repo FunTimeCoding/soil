@@ -34,6 +34,7 @@ func (s *Server) editPage(
 	message := r.GetString(generativeConstant.ParameterMessage, "")
 	draft := r.GetBool(constant.Draft, false)
 	result, i := s.service.EditPage(
+		x,
 		identifier,
 		oldText,
 		newText,

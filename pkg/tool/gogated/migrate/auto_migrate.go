@@ -2,7 +2,6 @@ package migrate
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/relational/schema"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/access_token"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/authentication_session"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/authorization_code"
@@ -26,7 +25,6 @@ func AutoMigrate(d *gorm.DB) {
 	errors.PanicOnError(d.AutoMigrate(refresh_token.Stub()))
 	errors.PanicOnError(d.AutoMigrate(proof_key.Stub()))
 	errors.PanicOnError(d.AutoMigrate(open_identity_session.Stub()))
-	schema.DropColumns(d, "login_session", "user_identifier", "authenticated")
 	errors.PanicOnError(d.AutoMigrate(login_session.Stub()))
 	errors.PanicOnError(d.AutoMigrate(authentication_session.Stub()))
 	errors.PanicOnError(d.AutoMigrate(signing_key.Stub()))

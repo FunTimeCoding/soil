@@ -17,7 +17,7 @@ func (s *Server) getPageChildren(
 		return response.Fail("identifier is required: %v", f)
 	}
 
-	result, g := s.service.PageChildren(identifier)
+	result, g := s.service.PageChildren(x, identifier)
 
 	if g != nil {
 		return s.answer(x, g)

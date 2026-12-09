@@ -3,17 +3,18 @@ package service
 import "context"
 
 func (s *Service) DeletePage(
+	x context.Context,
 	identifier string,
 	draft bool,
 ) error {
 	return s.confluenceGuard.Attempt(
-		context.Background(),
-		func(context.Context) error {
+		context.WithoutCancel(x),
+		func(y context.Context) error {
 			if draft {
-				return s.confluence.DeleteDraft(identifier)
+				return s.confluence.DeleteDraft(y, identifier)
 			}
 
-			return s.confluence.Delete(identifier)
+			return s.confluence.Delete(y, identifier)
 		},
 	)
 }

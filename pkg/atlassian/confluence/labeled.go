@@ -1,12 +1,13 @@
 package confluence
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
 	"slices"
 )
 
-func (c *Client) Labeled() ([]*page.Page, error) {
-	labels, e := c.Labels()
+func (c *Client) Labeled(x context.Context) ([]*page.Page, error) {
+	labels, e := c.Labels(x)
 
 	if e != nil {
 		return nil, e
@@ -22,7 +23,7 @@ func (c *Client) Labeled() ([]*page.Page, error) {
 	}
 
 	for _, identifier := range identifiers {
-		pages, f := c.LabelPages(identifier)
+		pages, f := c.LabelPages(x, identifier)
 
 		if f != nil {
 			return nil, f

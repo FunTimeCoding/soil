@@ -1,9 +1,16 @@
 package confluence
 
-import "github.com/funtimecoding/soil/pkg/atlassian/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/atlassian/constant"
+)
 
-func (c *Client) Delete(pageIdentifier string) error {
+func (c *Client) Delete(
+	x context.Context,
+	pageIdentifier string,
+) error {
 	return c.basic.Delete(
+		x,
 		c.basic.Base().Copy().Path(
 			"%s/%s",
 			constant.ConfluencePage,

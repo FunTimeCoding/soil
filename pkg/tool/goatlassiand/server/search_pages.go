@@ -12,7 +12,7 @@ func (s *Server) SearchPages(
 	x context.Context,
 	r server.SearchPagesRequestObject,
 ) (server.SearchPagesResponseObject, error) {
-	result, e := s.service.SearchPages(r.Params.Query)
+	result, e := s.service.SearchPages(x, r.Params.Query)
 
 	if forbidden.Is(e) {
 		return server.SearchPages403JSONResponse{Error: e.Error()}, nil

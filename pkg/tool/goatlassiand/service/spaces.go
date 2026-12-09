@@ -6,12 +6,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Spaces() ([]*space.Space, error) {
-	return peer.Guarded(
-		context.Background(),
-		s.confluenceGuard,
-		func(context.Context) ([]*space.Space, error) {
-			return s.confluence.Spaces()
-		},
-	)
+func (s *Service) Spaces(x context.Context) ([]*space.Space, error) {
+	return peer.Guarded(x, s.confluenceGuard, s.confluence.Spaces)
 }

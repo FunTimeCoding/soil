@@ -1,15 +1,17 @@
 package confluence
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/basic/response"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 )
 
-func (c *Client) Pages() ([]*page.Page, error) {
+func (c *Client) Pages(x context.Context) ([]*page.Page, error) {
 	var result *response.Pages
 
 	if e := c.basic.Get(
+		x,
 		c.basic.Base().Copy().Path(constant.ConfluencePage).Set(
 			constant.ConfluenceBodyFormat,
 			constant.ConfluenceStorageFormat,

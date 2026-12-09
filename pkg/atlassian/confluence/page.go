@@ -1,7 +1,13 @@
 package confluence
 
-import "github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
+)
 
-func (c *Client) Page(identifier string) (*page.Page, error) {
-	return c.pageWithStatus(identifier, "")
+func (c *Client) Page(
+	x context.Context,
+	identifier string,
+) (*page.Page, error) {
+	return c.pageWithStatus(x, identifier, "")
 }

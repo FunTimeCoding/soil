@@ -1,12 +1,13 @@
 package confluence
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 )
 
-func (c *Client) Watched() ([]*page.Page, error) {
-	results, e := c.Search("watcher=currentUser()")
+func (c *Client) Watched(x context.Context) ([]*page.Page, error) {
+	results, e := c.Search(x, "watcher=currentUser()")
 
 	if e != nil {
 		return nil, e
@@ -16,7 +17,7 @@ func (c *Client) Watched() ([]*page.Page, error) {
 
 	for _, r := range results {
 		if r.Raw.Type == constant.ConfluencePageType {
-			p, f := c.Page(r.Raw.Identifier)
+			p, f := c.Page(x, r.Raw.Identifier)
 
 			if f != nil {
 				return nil, f

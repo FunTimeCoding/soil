@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 )
 
 func (c *Client) CreateDraftPage(
+	_ context.Context,
 	spaceIdentifier string,
 	parentIdentifier string,
 	title string,

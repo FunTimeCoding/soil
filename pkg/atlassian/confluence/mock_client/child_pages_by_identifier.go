@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
+)
 
 func (c *Client) ChildPagesByIdentifier(
+	_ context.Context,
 	identifier string,
 ) ([]*page.Page, error) {
 	if c.Failure != nil {

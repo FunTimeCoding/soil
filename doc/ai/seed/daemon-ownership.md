@@ -23,7 +23,22 @@ open work in a seed of its own. An item leaves this seed when it is done.
    `summarize`. The work no caller starts keeps its own: godashboardd's
    refresh, gobatteryd's poll, gogithubd's worker, goterraformd's run
    targets, gomattermostd's monitor, notifier and watcher, gosaltd's runner,
-   goalertlogd's recording tick and goclauded's reconcile and sweep
+   goalertlogd's recording tick and goclauded's reconcile and sweep.
+
+   The surfaces hold `x` and the service methods take none. Below the guard,
+   almost every callback discards its context because the upstream client's
+   methods take none, so the library client gains `x` before its daemon
+   threads one - a caller's context that stops at the guard only makes
+   `Attempt` abandon a trial whose failure was real. goatlassiand goes first;
+   its Confluence half is done, writes guarding with `context.WithoutCancel`
+   as godiscordd's do:
+
+   1. Jira, a sub-face at a time - issue, metadata, search, board, service
+      desk, project, comment - each onto go-jira's `WithContext` calls, the
+      daemon's methods following
+   2. The plate: `RefreshPlate` moves from `worker.NewEvery` to `worker.New`,
+      so the plate's reads carry the worker's context; its Confluence reads
+      pass `context.Background()` until then
 2. The daemon as owner in goanalyze: `unclosed_resource` was taught on a
    service owning what it built, so a test seam holding a daemon built from
    finished clients is not flagged. Nor does it see a release the

@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
+)
 
-func (c *Client) Favorites() ([]*page.Page, error) {
+func (c *Client) Favorites(_ context.Context) ([]*page.Page, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

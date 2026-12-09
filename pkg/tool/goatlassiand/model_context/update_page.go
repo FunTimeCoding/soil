@@ -30,7 +30,7 @@ func (s *Server) updatePage(
 	}
 
 	message := r.GetString(generativeConstant.ParameterMessage, "")
-	result, i := s.service.UpdatePage(identifier, title, body, message)
+	result, i := s.service.UpdatePage(x, identifier, title, body, message)
 
 	if i != nil {
 		return s.answer(x, i)

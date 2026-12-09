@@ -1,6 +1,7 @@
 package confluence
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/basic/response"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page/page_file"
@@ -10,19 +11,20 @@ import (
 )
 
 func (c *Client) Import(
+	x context.Context,
 	space string,
 	parent string,
 	base string,
 	name string,
 ) (*page.Page, error) {
 	f := page_file.Decode(system.MustReadFile(base, name))
-	s, e := c.Space(space)
+	s, e := c.Space(x, space)
 
 	if e != nil {
 		return nil, e
 	}
 
-	p, g := c.SpacePage(space, parent)
+	p, g := c.SpacePage(x, space, parent)
 
 	if g != nil {
 		return nil, g
@@ -31,6 +33,7 @@ func (c *Client) Import(
 	var result *response.Page
 
 	if h := c.basic.PostV2Path(
+		x,
 		constant.ConfluencePage,
 		page_post.New(
 			s.Identifier,

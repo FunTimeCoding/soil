@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 )
 
 func (c *Client) AddComment(
+	_ context.Context,
 	pageIdentifier string,
 	body string,
 ) error {

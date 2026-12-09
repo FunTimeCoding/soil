@@ -9,31 +9,47 @@ import (
 
 type ConfluenceClient interface {
 	Reachable(x context.Context) error
-	Favorites() ([]*page.Page, error)
-	Watched() ([]*page.Page, error)
+	Favorites(x context.Context) ([]*page.Page, error)
+	Watched(x context.Context) ([]*page.Page, error)
 	Close()
-	Page(identifier string) (*page.Page, error)
-	DraftPage(identifier string) (*page.Page, error)
-	DraftOverlay(identifier string) (*page.Page, error)
+	Page(
+		x context.Context,
+		identifier string,
+	) (*page.Page, error)
+	DraftPage(
+		x context.Context,
+		identifier string,
+	) (*page.Page, error)
+	DraftOverlay(
+		x context.Context,
+		identifier string,
+	) (*page.Page, error)
 	Search(
+		x context.Context,
 		query string,
 		a ...any,
 	) ([]*search_result.Result, error)
-	Spaces() ([]*space.Space, error)
-	ChildPagesByIdentifier(identifier string) ([]*page.Page, error)
+	Spaces(x context.Context) ([]*space.Space, error)
+	ChildPagesByIdentifier(
+		x context.Context,
+		identifier string,
+	) ([]*page.Page, error)
 	CreatePage(
+		x context.Context,
 		spaceIdentifier string,
 		parentIdentifier string,
 		title string,
 		markdown string,
 	) (*page.Page, error)
 	CreateDraftPage(
+		x context.Context,
 		spaceIdentifier string,
 		parentIdentifier string,
 		title string,
 		markdown string,
 	) (*page.Page, error)
 	PutPage(
+		x context.Context,
 		identifier string,
 		title string,
 		body string,
@@ -42,20 +58,29 @@ type ConfluenceClient interface {
 		status string,
 	) (*page.Page, error)
 	UpdatePage(
+		x context.Context,
 		identifier string,
 		title string,
 		markdown string,
 		message string,
 	) (*page.Page, error)
-	DraftPages() ([]*page.Page, error)
+	DraftPages(x context.Context) ([]*page.Page, error)
 	SpacePages(
+		x context.Context,
 		identifier string,
 		status string,
 	) ([]*page.Page, error)
 	AddComment(
+		x context.Context,
 		pageIdentifier string,
 		body string,
 	) error
-	Delete(pageIdentifier string) error
-	DeleteDraft(pageIdentifier string) error
+	Delete(
+		x context.Context,
+		pageIdentifier string,
+	) error
+	DeleteDraft(
+		x context.Context,
+		pageIdentifier string,
+	) error
 }

@@ -7,6 +7,7 @@ import (
 )
 
 func (s *Service) CreatePage(
+	x context.Context,
 	space string,
 	parent string,
 	title string,
@@ -14,14 +15,20 @@ func (s *Service) CreatePage(
 	draft bool,
 ) (*page.Page, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.confluenceGuard,
-		func(context.Context) (*page.Page, error) {
+		func(y context.Context) (*page.Page, error) {
 			if draft {
-				return s.confluence.CreateDraftPage(space, parent, title, body)
+				return s.confluence.CreateDraftPage(
+					y,
+					space,
+					parent,
+					title,
+					body,
+				)
 			}
 
-			return s.confluence.CreatePage(space, parent, title, body)
+			return s.confluence.CreatePage(y, space, parent, title, body)
 		},
 	)
 }

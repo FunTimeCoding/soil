@@ -35,6 +35,20 @@ func TestPasskeySignInRedirectsWithCode(t *testing.T) {
 	assert.True(t, back.Query().Get(webConstant.CodeParameter) != "")
 }
 
+func TestPasskeyBeginConditionalForAutofill(t *testing.T) {
+	o := flow_tester.New(t)
+	reg := o.Register([]string{"http://localhost/callback"})
+	login := o.OpenLogin(reg.ClientIdentifier, "http://localhost/callback")
+	assert.String(t, "conditional", o.PasskeyMediation(login, "conditional"))
+}
+
+func TestPasskeyBeginOtherMediationIsModal(t *testing.T) {
+	o := flow_tester.New(t)
+	reg := o.Register([]string{"http://localhost/callback"})
+	login := o.OpenLogin(reg.ClientIdentifier, "http://localhost/callback")
+	assert.String(t, "", o.PasskeyMediation(login, "silent"))
+}
+
 func TestPasskeyRejectionRendersLoginForm(t *testing.T) {
 	o := flow_tester.New(t)
 	reg := o.Register([]string{"http://localhost/callback"})

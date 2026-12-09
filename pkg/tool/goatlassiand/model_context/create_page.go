@@ -37,7 +37,7 @@ func (s *Server) createPage(
 		return response.Fail("body is required: %v", g)
 	}
 
-	result, h := s.service.CreatePage(space, parent, title, body, draft)
+	result, h := s.service.CreatePage(x, space, parent, title, body, draft)
 
 	if h != nil {
 		return s.answer(x, h)

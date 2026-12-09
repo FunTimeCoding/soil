@@ -17,7 +17,7 @@ func (s *Server) getPageDraft(
 		return response.Fail("identifier is required: %v", f)
 	}
 
-	result, g := s.service.PageDraft(identifier)
+	result, g := s.service.PageDraft(x, identifier)
 
 	if g != nil {
 		return s.answer(x, g)

@@ -1,6 +1,7 @@
 package confluence
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/basic/response"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
@@ -9,10 +10,11 @@ import (
 )
 
 func (c *Client) SpacePage(
+	x context.Context,
 	spaceName string,
 	name string,
 ) (*page.Page, error) {
-	s, e := c.Space(spaceName)
+	s, e := c.Space(x, spaceName)
 
 	if e != nil {
 		return nil, e
@@ -21,6 +23,7 @@ func (c *Client) SpacePage(
 	var result *response.Pages
 
 	if f := c.basic.Get(
+		x,
 		c.basic.Base().Copy().Path(constant.ConfluencePage).Set(
 			constant.ConfluenceBodyFormat,
 			constant.ConfluenceStorageFormat,

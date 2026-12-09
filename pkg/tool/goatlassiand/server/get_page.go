@@ -13,7 +13,7 @@ func (s *Server) GetPage(
 	x context.Context,
 	r server.GetPageRequestObject,
 ) (server.GetPageResponseObject, error) {
-	result, e := s.service.Page(r.Identifier, false)
+	result, e := s.service.Page(x, r.Identifier, false)
 
 	if forbidden.Is(e) {
 		return server.GetPage403JSONResponse{Error: e.Error()}, nil

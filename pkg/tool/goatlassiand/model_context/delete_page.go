@@ -20,7 +20,7 @@ func (s *Server) deletePage(
 
 	draft := r.GetBool(constant.Draft, false)
 
-	if g := s.service.DeletePage(identifier, draft); g != nil {
+	if g := s.service.DeletePage(x, identifier, draft); g != nil {
 		return s.answer(x, g)
 	}
 

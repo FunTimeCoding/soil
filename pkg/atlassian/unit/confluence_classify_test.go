@@ -21,6 +21,7 @@ func TestUnavailableConfluenceIsUnavailable(t *testing.T) {
 	)
 	var out map[string]any
 	e := atlassian_tester.New(t).Confluence(s.URL).GetPath(
+		t.Context(),
 		constant.ConfluenceUser,
 		&out,
 	)
@@ -38,6 +39,7 @@ func TestRejectedConfluenceTokenStaysFault(t *testing.T) {
 	)
 	var out map[string]any
 	e := atlassian_tester.New(t).Confluence(s.URL).GetPath(
+		t.Context(),
 		constant.ConfluenceUser,
 		&out,
 	)

@@ -30,7 +30,7 @@ func (s *Server) setPageStatus(
 		)
 	}
 
-	result, h := s.service.SetPageStatus(identifier, status)
+	result, h := s.service.SetPageStatus(x, identifier, status)
 
 	if h != nil {
 		return s.answer(x, h)

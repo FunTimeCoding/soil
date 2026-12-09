@@ -14,11 +14,6 @@ func passkeyForm() []gomponents.Node {
 			html.Method("post"),
 			html.Action(constant.PasskeyFinishPath),
 			hiddenInput(constant.PasskeyCredentialField, ""),
-			html.Button(
-				html.Type("button"),
-				html.Class("secondary"),
-				gomponents.Text(constant.PasskeyButtonLabel),
-			),
 			html.P(
 				html.ID(constant.PasskeyFailureIdentifier),
 				html.Hidden("true"),
@@ -33,6 +28,8 @@ func passkeyForm() []gomponents.Node {
 					constant.PasskeyFailureIdentifier,
 					constant.PasskeyBeginPath,
 					constant.PasskeyCredentialField,
+					constant.MediationParameter,
+					constant.PasskeyButtonIdentifier,
 				),
 			),
 		),

@@ -14,6 +14,7 @@ func (s *Server) CreatePage(
 	r server.CreatePageRequestObject,
 ) (server.CreatePageResponseObject, error) {
 	result, e := s.service.CreatePage(
+		x,
 		r.Body.SpaceIdentifier,
 		r.Body.ParentIdentifier,
 		r.Body.Title,

@@ -8,6 +8,7 @@ import (
 )
 
 func (s *Service) EditPage(
+	x context.Context,
 	identifier string,
 	oldText string,
 	newText string,
@@ -15,7 +16,7 @@ func (s *Service) EditPage(
 	message string,
 	draft bool,
 ) (*page.Page, error) {
-	current, e := s.Page(identifier, draft)
+	current, e := s.Page(x, identifier, draft)
 
 	if e != nil {
 		return nil, e
@@ -39,10 +40,11 @@ func (s *Service) EditPage(
 	}
 
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.confluenceGuard,
-		func(context.Context) (*page.Page, error) {
+		func(y context.Context) (*page.Page, error) {
 			return s.confluence.PutPage(
+				y,
 				identifier,
 				title,
 				page.ToStorage(newMarkdown),

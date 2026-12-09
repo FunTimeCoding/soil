@@ -19,7 +19,7 @@ func (s *Server) ListPages(
 		status = *r.Params.Status
 	}
 
-	result, e := s.service.Pages(r.Params.Space, status)
+	result, e := s.service.Pages(x, r.Params.Space, status)
 
 	if forbidden.Is(e) {
 		return server.ListPages403JSONResponse{Error: e.Error()}, nil

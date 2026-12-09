@@ -17,7 +17,7 @@ func (s *Server) searchPages(
 		return response.Fail("query is required: %v", f)
 	}
 
-	result, g := s.service.SearchPages(query)
+	result, g := s.service.SearchPages(x, query)
 
 	if g != nil {
 		return s.answer(x, g)

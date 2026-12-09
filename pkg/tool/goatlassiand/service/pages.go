@@ -7,14 +7,15 @@ import (
 )
 
 func (s *Service) Pages(
+	x context.Context,
 	space string,
 	status string,
 ) ([]*page.Page, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.confluenceGuard,
-		func(context.Context) ([]*page.Page, error) {
-			return s.confluence.SpacePages(space, status)
+		func(y context.Context) ([]*page.Page, error) {
+			return s.confluence.SpacePages(y, space, status)
 		},
 	)
 }

@@ -1,6 +1,7 @@
 package confluence
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/basic/response"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
@@ -9,6 +10,7 @@ import (
 )
 
 func (c *Client) PutPage(
+	x context.Context,
 	identifier string,
 	title string,
 	body string,
@@ -19,6 +21,7 @@ func (c *Client) PutPage(
 	var p *response.Page
 
 	if e := c.basic.PutV2Path(
+		x,
 		fmt.Sprintf("%s/%s", constant.ConfluencePage, identifier),
 		page_put.NewWithStatus(
 			identifier,

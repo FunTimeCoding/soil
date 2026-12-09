@@ -1,12 +1,14 @@
 package confluence
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/basic/response"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 )
 
 func (c *Client) SpacePages(
+	x context.Context,
 	identifier string,
 	status string,
 ) ([]*page.Page, error) {
@@ -15,7 +17,7 @@ func (c *Client) SpacePages(
 	}
 
 	if status == constant.ConfluenceDraftStatus {
-		return c.spaceDraftPages()
+		return c.spaceDraftPages(x)
 	}
 
 	l := c.basic.Base().Copy().Path(
@@ -32,7 +34,7 @@ func (c *Client) SpacePages(
 	for {
 		var s *response.Pages
 
-		if e := c.basic.Get(l, &s); e != nil {
+		if e := c.basic.Get(x, l, &s); e != nil {
 			return nil, e
 		}
 

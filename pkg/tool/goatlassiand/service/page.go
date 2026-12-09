@@ -7,18 +7,19 @@ import (
 )
 
 func (s *Service) Page(
+	x context.Context,
 	identifier string,
 	draft bool,
 ) (*page.Page, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.confluenceGuard,
-		func(context.Context) (*page.Page, error) {
+		func(y context.Context) (*page.Page, error) {
 			if draft {
-				return s.confluence.DraftPage(identifier)
+				return s.confluence.DraftPage(y, identifier)
 			}
 
-			return s.confluence.Page(identifier)
+			return s.confluence.Page(y, identifier)
 		},
 	)
 }

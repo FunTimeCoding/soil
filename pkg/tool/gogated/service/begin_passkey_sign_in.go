@@ -10,6 +10,7 @@ import (
 
 func (s *Service) BeginPasskeySignIn(
 	loginSession string,
+	mediation protocol.CredentialMediationRequirement,
 ) (*protocol.CredentialAssertion, error) {
 	row, e := s.store.GetLoginSession(loginSession)
 
@@ -21,7 +22,8 @@ func (s *Service) BeginPasskeySignIn(
 		return nil, not_found.Format(constant.LoginSessionGone)
 	}
 
-	assertion, session, f := s.webAuthn.BeginDiscoverableLogin(
+	assertion, session, f := s.webAuthn.BeginDiscoverableMediatedLogin(
+		mediation,
 		webauthn.WithUserVerification(protocol.VerificationRequired),
 	)
 

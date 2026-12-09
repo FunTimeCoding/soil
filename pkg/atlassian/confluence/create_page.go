@@ -1,6 +1,7 @@
 package confluence
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/basic/response"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page/page_post"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) CreatePage(
+	x context.Context,
 	spaceIdentifier string,
 	parentIdentifier string,
 	title string,
@@ -16,6 +18,7 @@ func (c *Client) CreatePage(
 	var result *response.Page
 
 	if e := c.basic.PostV2Path(
+		x,
 		constant.ConfluencePage,
 		page_post.New(
 			spaceIdentifier,

@@ -6,12 +6,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) SearchPages(query string) ([]*search_result.Result, error) {
+func (s *Service) SearchPages(
+	x context.Context,
+	query string,
+) ([]*search_result.Result, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.confluenceGuard,
-		func(context.Context) ([]*search_result.Result, error) {
-			return s.confluence.Search(query)
+		func(y context.Context) ([]*search_result.Result, error) {
+			return s.confluence.Search(y, query)
 		},
 	)
 }

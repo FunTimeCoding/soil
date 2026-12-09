@@ -13,7 +13,7 @@ func (s *Server) DeletePage(
 	r server.DeletePageRequestObject,
 ) (server.DeletePageResponseObject, error) {
 	draft := r.Params.Draft != nil && *r.Params.Draft
-	e := s.service.DeletePage(r.Identifier, draft)
+	e := s.service.DeletePage(x, r.Identifier, draft)
 
 	if forbidden.Is(e) {
 		return server.DeletePage403JSONResponse{Error: e.Error()}, nil

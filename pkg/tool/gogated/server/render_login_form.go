@@ -44,6 +44,7 @@ func (s *Server) renderLoginForm(
 			html.Name(constant.MailField),
 			gomponents.Attr("required", ""),
 			gomponents.Attr("autofocus", ""),
+			html.AutoComplete(constant.PasskeyAutocomplete),
 		),
 		html.Label(
 			html.For(constant.PasswordField),
@@ -71,9 +72,13 @@ func (s *Server) renderLoginForm(
 
 	form = append(
 		form,
-		html.Button(html.Type("submit"), gomponents.Text("Sign in")),
+		html.Div(
+			html.Class("grid"),
+			html.Button(html.Type("submit"), gomponents.Text("Sign in")),
+			passkeyButton(),
+		),
 	)
-	content = append(content, passkeyForm()...)
 	content = append(content, html.Form(form...))
+	content = append(content, passkeyForm()...)
 	s.view.RenderStatusPage(w, status, "Sign in", "/authorize", content...)
 }

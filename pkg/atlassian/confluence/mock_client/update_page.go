@@ -1,12 +1,14 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 )
 
 func (c *Client) UpdatePage(
+	_ context.Context,
 	identifier string,
 	title string,
 	markdown string,

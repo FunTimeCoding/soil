@@ -12,7 +12,7 @@ func (s *Server) ListSpaces(
 	x context.Context,
 	_ server.ListSpacesRequestObject,
 ) (server.ListSpacesResponseObject, error) {
-	result, e := s.service.Spaces()
+	result, e := s.service.Spaces(x)
 
 	if forbidden.Is(e) {
 		return server.ListSpaces403JSONResponse{Error: e.Error()}, nil

@@ -6,12 +6,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) PageChildren(identifier string) ([]*page.Page, error) {
+func (s *Service) PageChildren(
+	x context.Context,
+	identifier string,
+) ([]*page.Page, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.confluenceGuard,
-		func(context.Context) ([]*page.Page, error) {
-			return s.confluence.ChildPagesByIdentifier(identifier)
+		func(y context.Context) ([]*page.Page, error) {
+			return s.confluence.ChildPagesByIdentifier(y, identifier)
 		},
 	)
 }

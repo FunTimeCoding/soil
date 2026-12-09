@@ -7,16 +7,23 @@ import (
 )
 
 func (s *Service) UpdatePage(
+	x context.Context,
 	identifier string,
 	title string,
 	markdown string,
 	message string,
 ) (*page.Page, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.confluenceGuard,
-		func(context.Context) (*page.Page, error) {
-			return s.confluence.UpdatePage(identifier, title, markdown, message)
+		func(y context.Context) (*page.Page, error) {
+			return s.confluence.UpdatePage(
+				y,
+				identifier,
+				title,
+				markdown,
+				message,
+			)
 		},
 	)
 }

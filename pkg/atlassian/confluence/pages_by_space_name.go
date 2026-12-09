@@ -1,13 +1,19 @@
 package confluence
 
-import "github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
+)
 
-func (c *Client) PagesBySpaceName(n string) ([]*page.Page, error) {
-	s, e := c.Space(n)
+func (c *Client) PagesBySpaceName(
+	x context.Context,
+	n string,
+) ([]*page.Page, error) {
+	s, e := c.Space(x, n)
 
 	if e != nil {
 		return nil, e
 	}
 
-	return c.SpacePages(s.Identifier, "")
+	return c.SpacePages(x, s.Identifier, "")
 }

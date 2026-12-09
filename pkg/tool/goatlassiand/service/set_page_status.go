@@ -8,20 +8,21 @@ import (
 )
 
 func (s *Service) SetPageStatus(
+	x context.Context,
 	identifier string,
 	status string,
 ) (*page.Page, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.confluenceGuard,
-		func(context.Context) (*page.Page, error) {
+		func(y context.Context) (*page.Page, error) {
 			var current *page.Page
 			var e error
 
 			if status == atlassianConstant.ConfluenceCurrentStatus {
-				current, e = s.confluence.DraftOverlay(identifier)
+				current, e = s.confluence.DraftOverlay(y, identifier)
 			} else {
-				current, e = s.confluence.Page(identifier)
+				current, e = s.confluence.Page(y, identifier)
 			}
 
 			if e != nil {
@@ -31,7 +32,7 @@ func (s *Service) SetPageStatus(
 			version := 1
 
 			if status == atlassianConstant.ConfluenceCurrentStatus {
-				published, f := s.confluence.Page(identifier)
+				published, f := s.confluence.Page(y, identifier)
 
 				if f == nil &&
 					published.Raw.Status == atlassianConstant.ConfluenceCurrentStatus {
@@ -40,6 +41,7 @@ func (s *Service) SetPageStatus(
 			}
 
 			return s.confluence.PutPage(
+				y,
 				identifier,
 				current.Name,
 				current.Raw.Body.Storage.Value,

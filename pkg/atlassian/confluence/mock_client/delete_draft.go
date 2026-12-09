@@ -1,11 +1,15 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 )
 
-func (c *Client) DeleteDraft(pageIdentifier string) error {
+func (c *Client) DeleteDraft(
+	_ context.Context,
+	pageIdentifier string,
+) error {
 	if c.Failure != nil {
 		return c.Failure
 	}

@@ -22,7 +22,7 @@ func (s *Server) SetPageStatus(
 		}, nil
 	}
 
-	result, e := s.service.SetPageStatus(r.Identifier, r.Body.Status)
+	result, e := s.service.SetPageStatus(x, r.Identifier, r.Body.Status)
 
 	if forbidden.Is(e) {
 		return server.SetPageStatus403JSONResponse{Error: e.Error()}, nil

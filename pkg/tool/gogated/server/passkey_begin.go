@@ -19,7 +19,10 @@ func (s *Server) passkeyBegin(
 		return
 	}
 
-	assertion, f := s.service.BeginPasskeySignIn(cookie.Value)
+	assertion, f := s.service.BeginPasskeySignIn(
+		cookie.Value,
+		passkeyMediation(r),
+	)
 
 	switch {
 	case not_found.Is(f):

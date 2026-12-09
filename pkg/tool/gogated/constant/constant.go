@@ -108,6 +108,7 @@ const (
 const InlineStyle = `
 .warning { color: var(--pico-del-color); font-weight: bold; }
 .facts code { word-break: break-all; }
+fieldset[role="group"] > button { white-space: nowrap; }
 `
 
 const (
@@ -131,7 +132,10 @@ const (
 	PasskeyRejectedMessage = "That passkey was not accepted"
 
 	PasskeyFormIdentifier    = "passkey"
+	PasskeyButtonIdentifier  = "passkey-button"
 	PasskeyFailureIdentifier = "passkey-failure"
+	MediationParameter       = "mediation"
+	PasskeyAutocomplete      = "username webauthn"
 	PasskeyButtonLabel       = "Sign in with a passkey"
 
 	PasskeyKind                       = "passkey"

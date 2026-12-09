@@ -12,7 +12,7 @@ func (s *Server) AddPageComment(
 	x context.Context,
 	r server.AddPageCommentRequestObject,
 ) (server.AddPageCommentResponseObject, error) {
-	e := s.service.AddPageComment(r.Identifier, r.Body.Body)
+	e := s.service.AddPageComment(x, r.Identifier, r.Body.Body)
 
 	if forbidden.Is(e) {
 		return server.AddPageComment403JSONResponse{Error: e.Error()}, nil

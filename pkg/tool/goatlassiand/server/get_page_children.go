@@ -13,7 +13,7 @@ func (s *Server) GetPageChildren(
 	x context.Context,
 	r server.GetPageChildrenRequestObject,
 ) (server.GetPageChildrenResponseObject, error) {
-	result, e := s.service.PageChildren(r.Identifier)
+	result, e := s.service.PageChildren(x, r.Identifier)
 
 	if forbidden.Is(e) {
 		return server.GetPageChildren403JSONResponse{Error: e.Error()}, nil

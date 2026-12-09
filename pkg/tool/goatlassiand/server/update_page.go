@@ -20,6 +20,7 @@ func (s *Server) UpdatePage(
 	}
 
 	result, e := s.service.UpdatePage(
+		x,
 		r.Identifier,
 		r.Body.Title,
 		r.Body.Body,

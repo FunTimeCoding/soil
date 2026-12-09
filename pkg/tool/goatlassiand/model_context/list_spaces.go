@@ -10,7 +10,7 @@ func (s *Server) listSpaces(
 	x context.Context,
 	_ mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Spaces()
+	result, e := s.service.Spaces(x)
 
 	if e != nil {
 		return s.answer(x, e)

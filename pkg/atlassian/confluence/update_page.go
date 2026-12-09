@@ -1,20 +1,25 @@
 package confluence
 
-import "github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
+)
 
 func (c *Client) UpdatePage(
+	x context.Context,
 	identifier string,
 	title string,
 	markdown string,
 	message string,
 ) (*page.Page, error) {
-	current, e := c.Page(identifier)
+	current, e := c.Page(x, identifier)
 
 	if e != nil {
 		return nil, e
 	}
 
 	return c.UpdatePageAt(
+		x,
 		identifier,
 		title,
 		markdown,

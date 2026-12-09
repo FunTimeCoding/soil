@@ -1,6 +1,7 @@
 package confluence
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/basic/response"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/search_result"
@@ -9,6 +10,7 @@ import (
 )
 
 func (c *Client) Search(
+	x context.Context,
 	query string,
 	a ...any,
 ) ([]*search_result.Result, error) {
@@ -19,6 +21,7 @@ func (c *Client) Search(
 	var result *response.Search
 
 	if e := c.basic.Get(
+		x,
 		locator.New(c.host).Base(constant.ConfluenceOldBase).Path(
 			constant.ConfluenceSearch,
 		).Set(constant.ConfluenceQuery, query).String(),

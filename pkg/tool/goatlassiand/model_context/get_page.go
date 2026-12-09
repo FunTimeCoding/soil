@@ -18,7 +18,7 @@ func (s *Server) getPage(
 		return response.Fail("identifier is required: %v", f)
 	}
 
-	result, g := s.service.Page(identifier, r.GetBool(constant.Draft, false))
+	result, g := s.service.Page(x, identifier, r.GetBool(constant.Draft, false))
 
 	if g != nil {
 		return s.answer(x, g)

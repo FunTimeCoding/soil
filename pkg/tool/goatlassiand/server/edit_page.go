@@ -32,6 +32,7 @@ func (s *Server) EditPage(
 	}
 
 	result, e := s.service.EditPage(
+		x,
 		r.Identifier,
 		r.Body.OldText,
 		r.Body.NewText,

@@ -1,12 +1,16 @@
 package confluence
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/space"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 )
 
-func (c *Client) Space(name string) (*space.Space, error) {
-	spaces, e := c.Spaces()
+func (c *Client) Space(
+	x context.Context,
+	name string,
+) (*space.Space, error) {
+	spaces, e := c.Spaces(x)
 
 	if e != nil {
 		return nil, e

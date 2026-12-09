@@ -13,7 +13,7 @@ func (s *Server) GetPageDraft(
 	x context.Context,
 	r server.GetPageDraftRequestObject,
 ) (server.GetPageDraftResponseObject, error) {
-	result, e := s.service.PageDraft(r.Identifier)
+	result, e := s.service.PageDraft(x, r.Identifier)
 
 	if forbidden.Is(e) {
 		return server.GetPageDraft403JSONResponse{Error: e.Error()}, nil

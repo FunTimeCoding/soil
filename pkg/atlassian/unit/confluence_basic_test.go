@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/atlassian/unit/atlassian_tester"
@@ -20,6 +21,7 @@ func TestGetV2PathSendsBasicAuth(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		atlassian_tester.New(t).Confluence(s.URL).GetV2Path(
+			t.Context(),
 			constant.ConfluenceLabel,
 			&out,
 		),
@@ -39,6 +41,7 @@ func TestGetPathUsesOldBase(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		atlassian_tester.New(t).Confluence(s.URL).GetPath(
+			t.Context(),
 			constant.ConfluenceUser,
 			&out,
 		),
@@ -53,7 +56,7 @@ func TestNextFollowsCursorWithCredentials(t *testing.T) {
 	var out map[string]any
 	assert.FatalOnError(
 		t,
-		c.Get(c.Next("/wiki/api/v2/spaces?cursor=charlie"), &out),
+		c.Get(t.Context(), c.Next("/wiki/api/v2/spaces?cursor=charlie"), &out),
 	)
 	r := s.Last()
 	assert.String(t, "/wiki/api/v2/spaces", r.URL.Path)
@@ -68,6 +71,7 @@ func TestPostV2PathSendsBody(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		atlassian_tester.New(t).Confluence(s.URL).PostV2Path(
+			t.Context(),
 			constant.ConfluencePage,
 			`{"title":"delta"}`,
 			&out,
@@ -88,6 +92,7 @@ func TestPutV2PathUsesItsVerb(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		atlassian_tester.New(t).Confluence(s.URL).PutV2Path(
+			t.Context(),
 			"/pages/7",
 			`{"title":"echo"}`,
 			&out,
@@ -101,6 +106,7 @@ func TestPostOldPathAcceptsEmptyAnswer(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		atlassian_tester.New(t).Confluence(s.URL).PostOldPath(
+			t.Context(),
 			"/content",
 			`{"type":"comment"}`,
 		),
@@ -115,7 +121,10 @@ func TestDeleteAcceptsNoContent(t *testing.T) {
 	)
 	c := atlassian_tester.New(t).Confluence(s.URL)
 	defer c.Close()
-	assert.FatalOnError(t, c.Delete(c.Base().Copy().Path("/pages/7").String()))
+	assert.FatalOnError(
+		t,
+		c.Delete(t.Context(), c.Base().Copy().Path("/pages/7").String()),
+	)
 	r := s.Last()
 	assert.String(t, http.MethodDelete, r.Method)
 	assert.String(t, "/wiki/api/v2/pages/7", r.URL.Path)
@@ -124,8 +133,26 @@ func TestDeleteAcceptsNoContent(t *testing.T) {
 func TestMissingPageIsNotFound(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithStatus(http.StatusNotFound))
 	var out map[string]any
-	e := atlassian_tester.New(t).Confluence(s.URL).GetV2Path("/pages/99", &out)
+	e := atlassian_tester.New(t).Confluence(s.URL).GetV2Path(
+		t.Context(),
+		"/pages/99",
+		&out,
+	)
 	assert.True(t, not_found.Is(e))
+}
+
+func TestCancelledCallerNeverReachesConfluence(t *testing.T) {
+	s := upstream_server.New(t, upstream_server.WithAnswer(`{}`))
+	x, cancel := context.WithCancel(t.Context())
+	cancel()
+	var out map[string]any
+	e := atlassian_tester.New(t).Confluence(s.URL).GetV2Path(
+		x,
+		constant.ConfluenceSpace,
+		&out,
+	)
+	assert.ErrorIs(t, e, context.Canceled)
+	assert.Integer(t, 0, s.Count())
 }
 
 func TestRefusalCarriesVersionTwoTitle(t *testing.T) {
@@ -138,6 +165,7 @@ func TestRefusalCarriesVersionTwoTitle(t *testing.T) {
 	)
 	var out map[string]any
 	e := atlassian_tester.New(t).Confluence(s.URL).GetV2Path(
+		t.Context(),
 		constant.ConfluenceSpace,
 		&out,
 	)
@@ -155,6 +183,7 @@ func TestRefusalCarriesOldMessage(t *testing.T) {
 	)
 	var out map[string]any
 	e := atlassian_tester.New(t).Confluence(s.URL).GetPath(
+		t.Context(),
 		constant.ConfluenceUser,
 		&out,
 	)

@@ -1,12 +1,16 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 )
 
-func (c *Client) DraftPage(identifier string) (*page.Page, error) {
+func (c *Client) DraftPage(
+	_ context.Context,
+	identifier string,
+) (*page.Page, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

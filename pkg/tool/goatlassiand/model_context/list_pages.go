@@ -18,7 +18,7 @@ func (s *Server) listPages(
 	}
 
 	status := r.GetString(constant.PageStatus, "")
-	result, g := s.service.Pages(space, status)
+	result, g := s.service.Pages(x, space, status)
 
 	if g != nil {
 		return s.answer(x, g)
