@@ -16,7 +16,7 @@ func (s *Server) CreateView(
 		syntax = *r.Body.Syntax
 	}
 
-	v, e := s.service.CreateView(r.Body.Title, r.Body.Content, syntax)
+	v, e := s.service.CreateView(x, r.Body.Title, r.Body.Content, syntax)
 
 	if unavailable.Is(e) {
 		return server.CreateView503JSONResponse{Error: e.Error()}, nil

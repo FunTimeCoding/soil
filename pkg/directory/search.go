@@ -1,16 +1,18 @@
 package directory
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/directory/types/search_record"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/go-ldap/ldap/v3"
 )
 
 func (c *Client) Search(
+	x context.Context,
 	filter string,
 	attributes []string,
 ) ([]*search_record.Record, error) {
-	connection, e := c.connect()
+	connection, e := c.connect(x)
 
 	if e != nil {
 		return nil, e
@@ -32,7 +34,7 @@ func (c *Client) Search(
 	)
 
 	if f != nil {
-		return nil, unexpectedSearch(f)
+		return nil, unexpectedSearch(connection.Failure(f))
 	}
 
 	var result []*search_record.Record

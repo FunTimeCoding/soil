@@ -13,7 +13,7 @@ func (s *Server) SearchIssues(
 	x context.Context,
 	r server.SearchIssuesRequestObject,
 ) (server.SearchIssuesResponseObject, error) {
-	result, e := s.service.SearchIssues(r.Params.Query, r.Params.Limit)
+	result, e := s.service.SearchIssues(x, r.Params.Query, r.Params.Limit)
 
 	if validation.Is(e) {
 		return server.SearchIssues400JSONResponse{Error: e.Error()}, nil

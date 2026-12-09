@@ -35,6 +35,7 @@ func jiraCommand(
 	result.AddCommand(deleteChecklistItem(c, t))
 	result.AddCommand(toggleChecklistItem(c, t))
 	result.AddCommand(listProjects(c, t))
+	result.AddCommand(getProject(c, t))
 	result.AddCommand(searchUsers(c, t))
 
 	return result

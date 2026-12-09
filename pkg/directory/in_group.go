@@ -1,9 +1,15 @@
 package directory
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
-func (c *Client) InGroup(account string) (bool, error) {
-	connection, e := c.connect()
+func (c *Client) InGroup(
+	x context.Context,
+	account string,
+) (bool, error) {
+	connection, e := c.connect(x)
 
 	if e != nil {
 		return false, e
@@ -13,7 +19,7 @@ func (c *Client) InGroup(account string) (bool, error) {
 	result, e := connection.Search(c.searchRequest(c.groupFilter, account))
 
 	if e != nil {
-		return false, unexpectedSearch(e)
+		return false, unexpectedSearch(connection.Failure(e))
 	}
 
 	return len(result.Entries) > 0, nil

@@ -24,7 +24,7 @@ func (s *Server) searchIssues(
 		return response.Fail("limit is required: %v", g)
 	}
 
-	result, h := s.service.SearchIssues(query, new(int(limit)))
+	result, h := s.service.SearchIssues(x, query, new(int(limit)))
 
 	if h != nil {
 		return s.answer(x, h)

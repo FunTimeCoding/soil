@@ -1,12 +1,14 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/directory"
 	directoryConstant "github.com/funtimecoding/soil/pkg/directory/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/types/user"
 )
 
 func (s *Service) CreateUser(
+	x context.Context,
 	account string,
 	name string,
 	surname string,
@@ -28,9 +30,11 @@ func (s *Service) CreateUser(
 		attributes[directoryConstant.PasswordAttribute] = []string{password}
 	}
 
-	if e := s.attempt(
-		func() error {
+	if e := s.guard.Attempt(
+		context.WithoutCancel(x),
+		func(y context.Context) error {
 			return s.directory.Add(
+				y,
 				directory.UserName(s.directory.Base(), account),
 				attributes,
 			)
@@ -39,5 +43,5 @@ func (s *Service) CreateUser(
 		return nil, e
 	}
 
-	return s.User(account)
+	return s.User(x, account)
 }

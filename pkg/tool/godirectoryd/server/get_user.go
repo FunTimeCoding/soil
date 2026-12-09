@@ -12,7 +12,7 @@ func (s *Server) GetUser(
 	x context.Context,
 	_ server.GetUserRequestObject,
 ) (server.GetUserResponseObject, error) {
-	result, e := s.service.Users()
+	result, e := s.service.Users(x)
 
 	if forbidden.Is(e) {
 		return server.GetUser403JSONResponse{Error: e.Error()}, nil

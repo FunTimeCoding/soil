@@ -1,6 +1,7 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/directory/constant"
 	"github.com/funtimecoding/soil/pkg/directory/types/entry"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) Authenticate(
+	_ context.Context,
 	account string,
 	password string,
 ) (*entry.Entry, error) {

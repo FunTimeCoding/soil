@@ -1,11 +1,12 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/band/response"
 	"slices"
 )
 
-func (c *Client) PowerState() (*response.PowerState, error) {
+func (c *Client) PowerState(context.Context) (*response.PowerState, error) {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

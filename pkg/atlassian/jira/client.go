@@ -9,23 +9,24 @@ import (
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue/issue_enricher"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue/option"
 	"github.com/funtimecoding/soil/pkg/web/stall_client/pool"
+	"sync"
 )
 
 type Client struct {
-	context            context.Context
-	client             *jira.Client
-	locator            string
-	user               string
-	verbose            bool
-	basic              *basic.Client
-	service            *sm.Client
-	fieldMap           *field_map.Map
-	issueOption        *option.Issue
-	enricher           *issue_enricher.Enricher
-	closedStatus       []string
-	defaultIssueType   string
-	defaultProjectName string
-	defaultProjectKey  string
-	watchedIssues      bool
-	pool               *pool.Pool
+	context           context.Context
+	client            *jira.Client
+	locator           string
+	user              string
+	verbose           bool
+	basic             *basic.Client
+	service           *sm.Client
+	fieldMutex        sync.Mutex
+	fieldMap          *field_map.Map
+	optionMutex       sync.Mutex
+	issueOption       *option.Issue
+	enricher          *issue_enricher.Enricher
+	closedStatus      []string
+	defaultProjectKey string
+	watchedIssues     bool
+	pool              *pool.Pool
 }

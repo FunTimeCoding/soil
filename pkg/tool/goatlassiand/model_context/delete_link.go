@@ -17,7 +17,7 @@ func (s *Server) deleteLink(
 		return response.Fail("identifier is required: %v", f)
 	}
 
-	if e := s.service.DeleteLink(identifier); e != nil {
+	if e := s.service.DeleteLink(x, identifier); e != nil {
 		return s.answer(x, e)
 	}
 

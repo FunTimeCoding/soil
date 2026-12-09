@@ -1,6 +1,7 @@
 package jira
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/basic/response"
@@ -8,6 +9,7 @@ import (
 
 // Reference: https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-search
 func (c *Client) SearchV3(
+	x context.Context,
 	query string,
 	a ...any,
 ) ([]*response.Issue, error) {
@@ -16,6 +18,7 @@ func (c *Client) SearchV3(
 	}
 
 	return c.searchV3Pages(
+		x,
 		query,
 		constant.JiraAllFields,
 		constant.JiraChangelogExpand,

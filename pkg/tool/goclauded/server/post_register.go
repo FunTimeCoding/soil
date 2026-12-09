@@ -9,7 +9,13 @@ func (s *Server) PostRegister(
 	x context.Context,
 	r server.PostRegisterRequestObject,
 ) (server.PostRegisterResponseObject, error) {
-	result, e := s.roster.Register(r.Body.Session)
+	reserved := ""
+
+	if r.Body.Callsign != nil {
+		reserved = *r.Body.Callsign
+	}
+
+	result, e := s.roster.RegisterReserved(r.Body.Session, reserved)
 
 	if e != nil {
 		return server.PostRegister500JSONResponse(*s.answer(x, e)), nil

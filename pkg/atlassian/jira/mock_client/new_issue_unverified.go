@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/andygrunwald/go-jira"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
 )
 
 func (c *Client) NewIssueUnverified(
+	x context.Context,
 	projectKey string,
 	issueType string,
 	summary string,
@@ -19,7 +21,7 @@ func (c *Client) NewIssueUnverified(
 		return nil, e
 	}
 
-	user, e := c.User()
+	user, e := c.User(x)
 
 	if e != nil {
 		return nil, e

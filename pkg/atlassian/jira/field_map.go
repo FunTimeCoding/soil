@@ -1,13 +1,19 @@
 package jira
 
-import "github.com/funtimecoding/soil/pkg/atlassian/jira/field_map"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/atlassian/jira/field_map"
+)
 
-func (c *Client) FieldMap() (*field_map.Map, error) {
+func (c *Client) FieldMap(x context.Context) (*field_map.Map, error) {
+	c.fieldMutex.Lock()
+	defer c.fieldMutex.Unlock()
+
 	if c.fieldMap != nil {
 		return c.fieldMap, nil
 	}
 
-	fields, e := c.Fields()
+	fields, e := c.Fields(x)
 
 	if e != nil {
 		return nil, e

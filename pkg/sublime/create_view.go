@@ -1,6 +1,7 @@
 package sublime
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/sublime/view"
 	"github.com/funtimecoding/soil/pkg/web/requester/request"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) CreateView(
+	x context.Context,
 	title string,
 	content string,
 	syntax string,
@@ -15,7 +17,7 @@ func (c *Client) CreateView(
 	var result *view.View
 
 	if e := c.requester.Notation(
-		request.New(http.MethodPost, "/views").WithNotation(
+		request.New(http.MethodPost, "/views").WithContext(x).WithNotation(
 			map[string]string{
 				"title":   title,
 				"content": content,

@@ -14,7 +14,10 @@ func (s *Server) deleteGroupSubmit(
 ) {
 	errors.PanicOnError(r.ParseForm())
 
-	if e := s.service.DeleteGroup(r.FormValue(constant.NameField)); e != nil {
+	if e := s.service.DeleteGroup(
+		r.Context(),
+		r.FormValue(constant.NameField),
+	); e != nil {
 		form.Redirect(w, r, constant.GroupPath, e.Error(), url.Values{})
 
 		return

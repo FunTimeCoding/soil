@@ -12,7 +12,7 @@ func (s *Server) ListProjects(
 	x context.Context,
 	_ server.ListProjectsRequestObject,
 ) (server.ListProjectsResponseObject, error) {
-	result, e := s.service.Projects()
+	result, e := s.service.Projects(x)
 
 	if forbidden.Is(e) {
 		return server.ListProjects403JSONResponse{Error: e.Error()}, nil

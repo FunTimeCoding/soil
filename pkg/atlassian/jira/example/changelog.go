@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/console"
@@ -16,6 +17,7 @@ func Changelog() {
 	console.Line("Search (with changelog)...")
 	start := time.Now()
 	issues := j.MustSearch(
+		context.Background(),
 		"project = %s AND status NOT IN (Backlog, Closed) ORDER BY updated ASC",
 		k,
 	)

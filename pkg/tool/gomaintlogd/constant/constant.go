@@ -29,6 +29,7 @@ const (
 	ActorColumn     = "actor"
 	ActorKindColumn = "actor_kind"
 	ActorRequired   = "who acted is required"
+	SessionUnnamed  = "who acted is required: this session sent no X-Claude-Session - start it with its callsign in GOCLAUDE_NAME"
 
 	DashboardTitle = "Dashboard"
 	DashboardPath  = "/"

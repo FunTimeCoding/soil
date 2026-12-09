@@ -6,12 +6,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Transitions(key string) ([]jira.Transition, error) {
+func (s *Service) Transitions(
+	x context.Context,
+	key string,
+) ([]jira.Transition, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.jiraGuard,
-		func(context.Context) ([]jira.Transition, error) {
-			return s.jira.Transitions(key)
+		func(y context.Context) ([]jira.Transition, error) {
+			return s.jira.Transitions(y, key)
 		},
 	)
 }

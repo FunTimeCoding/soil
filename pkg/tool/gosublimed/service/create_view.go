@@ -7,15 +7,16 @@ import (
 )
 
 func (s *Service) CreateView(
+	x context.Context,
 	title string,
 	content string,
 	syntax string,
 ) (*view.View, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*view.View, error) {
-			return s.client.CreateView(title, content, syntax)
+		func(y context.Context) (*view.View, error) {
+			return s.client.CreateView(y, title, content, syntax)
 		},
 	)
 }

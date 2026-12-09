@@ -22,6 +22,7 @@ const (
 	JiraSearch              = "jira_search"
 	JiraGetIssue            = "jira_get_issue"
 	JiraSearchProjects      = "jira_search_projects"
+	JiraGetProject          = "jira_get_project"
 	JiraGetTransitions      = "jira_get_transitions"
 	JiraTransitionIssue     = "jira_transition_issue"
 	JiraAddComment          = "jira_add_comment"

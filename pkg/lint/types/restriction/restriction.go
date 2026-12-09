@@ -1,8 +1,8 @@
 package restriction
 
 type Restriction struct {
-	Package   string
-	Symbol    string
-	AllowedIn []string
-	Message   string
+	Package         string
+	Symbol          string
+	AllowedPackages []string
+	Message         string
 }

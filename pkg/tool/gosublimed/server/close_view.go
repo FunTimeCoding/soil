@@ -11,7 +11,7 @@ func (s *Server) CloseView(
 	x context.Context,
 	r server.CloseViewRequestObject,
 ) (server.CloseViewResponseObject, error) {
-	e := s.service.CloseView(r.Id)
+	e := s.service.CloseView(x, r.Id)
 
 	if not_found.Is(e) {
 		return server.CloseView404JSONResponse{Error: e.Error()}, nil

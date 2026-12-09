@@ -13,7 +13,7 @@ func (s *Server) DeleteGroupNameMemberAccount(
 	x context.Context,
 	r server.DeleteGroupNameMemberAccountRequestObject,
 ) (server.DeleteGroupNameMemberAccountResponseObject, error) {
-	result, e := s.service.RemoveMember(r.Name, r.Account)
+	result, e := s.service.RemoveMember(x, r.Name, r.Account)
 
 	if not_found.Is(e) {
 		return server.DeleteGroupNameMemberAccount404JSONResponse{

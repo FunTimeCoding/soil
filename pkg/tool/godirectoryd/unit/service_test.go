@@ -12,25 +12,32 @@ import (
 
 func TestServiceKeepsUsersAndGroups(t *testing.T) {
 	v := service_tester.New(t).Service()
-	u, e := v.CreateUser("alfa", "Alfa", "Person", "alfa@example.test", "")
+	u, e := v.CreateUser(
+		t.Context(),
+		"alfa",
+		"Alfa",
+		"Person",
+		"alfa@example.test",
+		"",
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "alfa", u.Account)
-	g, f := v.CreateGroup("operators")
+	g, f := v.CreateGroup(t.Context(), "operators")
 	assert.FatalOnError(t, f)
 	assert.String(t, "operators", g.Name)
-	m, h := v.AddMember("operators", "alfa")
+	m, h := v.AddMember(t.Context(), "operators", "alfa")
 	assert.FatalOnError(t, h)
 	assert.Count(t, 1, m.Member)
-	_, i := v.AddMember("operators", "alfa")
+	_, i := v.AddMember(t.Context(), "operators", "alfa")
 	assert.True(t, conflict.Is(i))
 }
 
 func TestQuietRefusalIsNotCapturedByGuard(t *testing.T) {
 	s := service_tester.New(t)
 	v := s.Service()
-	_, e := v.User("ghost")
+	_, e := v.User(t.Context(), "ghost")
 	assert.True(t, not_found.Is(e))
-	f := v.DeleteUser("ghost")
+	f := v.DeleteUser(t.Context(), "ghost")
 	assert.True(t, not_found.Is(f))
 	assert.Count(t, 0, s.Reporter.Events())
 }
@@ -38,7 +45,7 @@ func TestQuietRefusalIsNotCapturedByGuard(t *testing.T) {
 func TestOutageIsAnsweredAsUnavailableByService(t *testing.T) {
 	s := service_tester.New(t)
 	s.Source.Failure = outage_tester.RefusedDial()
-	_, e := s.Service().Users()
+	_, e := s.Service().Users(t.Context())
 	assert.True(t, unavailable.Is(e))
 	assert.Count(t, 0, s.Reporter.Events())
 }

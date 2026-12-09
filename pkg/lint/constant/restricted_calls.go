@@ -6,7 +6,7 @@ var RestrictedCalls = []restriction.Restriction{
 	{
 		Package: "database/sql",
 		Symbol:  "Open",
-		AllowedIn: []string{
+		AllowedPackages: []string{
 			"github.com/funtimecoding/soil/pkg/relational",
 			"github.com/funtimecoding/soil/pkg/relational/lite/connection",
 		},
@@ -15,7 +15,7 @@ var RestrictedCalls = []restriction.Restriction{
 	{
 		Package: "database/sql",
 		Symbol:  "OpenDB",
-		AllowedIn: []string{
+		AllowedPackages: []string{
 			"github.com/funtimecoding/soil/pkg/relational",
 			"github.com/funtimecoding/soil/pkg/relational/lite",
 			"github.com/funtimecoding/soil/pkg/relational/lite/connection",
@@ -25,7 +25,7 @@ var RestrictedCalls = []restriction.Restriction{
 	{
 		Package: "gorm.io/gorm",
 		Symbol:  "Open",
-		AllowedIn: []string{
+		AllowedPackages: []string{
 			"github.com/funtimecoding/soil/pkg/relational",
 			"github.com/funtimecoding/soil/pkg/relational/lite",
 		},

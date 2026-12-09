@@ -1,13 +1,17 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/goatlassiand/types/checklist_item"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/types/checklist_item"
+)
 
 func (s *Service) EditChecklistItem(
+	x context.Context,
 	key string,
 	index int,
 	text string,
 ) ([]*checklist_item.Item, error) {
-	items, e := s.ReadChecklist(key)
+	items, e := s.ReadChecklist(x, key)
 
 	if e != nil {
 		return nil, e
@@ -19,7 +23,7 @@ func (s *Service) EditChecklistItem(
 
 	items[index-1].Text = text
 
-	if f := s.WriteChecklist(key, items); f != nil {
+	if f := s.WriteChecklist(x, key, items); f != nil {
 		return nil, f
 	}
 

@@ -12,7 +12,7 @@ func (s *Server) ReadHistory(
 	_ mcp.CallToolRequest,
 	a argument.ReadHistory,
 ) (*mcp.CallToolResult, error) {
-	v, e := s.service.ReadHistory(a.SessionIdentifier, int(a.Count))
+	v, e := s.service.ReadHistory(x, a.SessionIdentifier, int(a.Count))
 
 	if e != nil {
 		return s.answer(x, e)

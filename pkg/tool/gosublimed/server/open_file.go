@@ -11,7 +11,7 @@ func (s *Server) OpenFile(
 	x context.Context,
 	r server.OpenFileRequestObject,
 ) (server.OpenFileResponseObject, error) {
-	v, e := s.service.OpenFile(r.Body.FilePath)
+	v, e := s.service.OpenFile(x, r.Body.FilePath)
 
 	if validation.Is(e) {
 		return server.OpenFile400JSONResponse{Error: e.Error()}, nil

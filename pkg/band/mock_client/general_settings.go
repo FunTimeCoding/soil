@@ -1,8 +1,13 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/band/response"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/band/response"
+)
 
-func (c *Client) GeneralSettings() (*response.GeneralSettings, error) {
+func (c *Client) GeneralSettings(
+	context.Context,
+) (*response.GeneralSettings, error) {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

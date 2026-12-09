@@ -8,6 +8,7 @@ import (
 
 func (c *Client) CustomerIssuesBasic() error {
 	body, e := c.basic.Bytes(
+		c.context,
 		c.basic.Base().Copy().Base(constant.JiraServiceDesk).Path(
 			constant.JiraRequest,
 		).SetInteger(

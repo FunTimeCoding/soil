@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/iterm/history"
 )
 
 func (c *Client) ReadHistory(
+	_ context.Context,
 	identifier string,
 	count int,
 ) (*history.History, error) {

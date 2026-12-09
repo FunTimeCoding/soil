@@ -6,10 +6,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Issue(key string) (*issue.Issue, error) {
+func (s *Service) Issue(
+	x context.Context,
+	key string,
+) (*issue.Issue, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.jiraGuard,
-		func(context.Context) (*issue.Issue, error) { return s.jira.Issue(key) },
+		func(y context.Context) (*issue.Issue, error) {
+			return s.jira.Issue(y, key)
+		},
 	)
 }

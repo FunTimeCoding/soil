@@ -1,6 +1,7 @@
 package band
 
 import (
+	"context"
 	"encoding/xml"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/band/constant"
@@ -8,8 +9,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 )
 
-func (c *Client) EnableScreenService() error {
+func (c *Client) EnableScreenService(x context.Context) error {
 	body, e := c.call(
+		x,
 		constant.ScreenServiceStateAction,
 		constant.ScreenServiceResource,
 		constant.ScreenServiceSelectors,

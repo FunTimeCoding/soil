@@ -1,12 +1,14 @@
 package jira
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/basic/response"
 )
 
 func (c *Client) searchV3Pages(
+	x context.Context,
 	query string,
 	fields string,
 	expand string,
@@ -16,6 +18,7 @@ func (c *Client) searchV3Pages(
 
 	for {
 		page, e := c.searchV3Page(
+			x,
 			constant.JiraBasicSearchLimit,
 			token,
 			query,

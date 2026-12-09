@@ -19,7 +19,7 @@ func (s *Server) LinkIssues(
 		linkType = *r.Body.LinkType
 	}
 
-	e := s.service.LinkIssues(r.Key, r.Body.TargetKey, linkType)
+	e := s.service.LinkIssues(x, r.Key, r.Body.TargetKey, linkType)
 
 	if validation.Is(e) {
 		return server.LinkIssues400JSONResponse{Error: e.Error()}, nil

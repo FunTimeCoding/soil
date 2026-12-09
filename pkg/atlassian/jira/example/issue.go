@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"github.com/andygrunwald/go-jira"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/console"
@@ -16,14 +17,15 @@ func Issue() {
 	summary := "Stub summary"
 	description := "Stub description"
 	f := constant.JiraFormat.Copy()
+	x := context.Background()
 	var i *jira.Issue
 
 	if true {
-		i = j.MustNewIssue(p, issueType, summary, description)
+		i = j.MustNewIssue(x, p, issueType, summary, description)
 	}
 
 	if false {
-		i = j.MustNewIssueUnverified(p, issueType, summary, description)
+		i = j.MustNewIssueUnverified(x, p, issueType, summary, description)
 	}
 
 	console.Line("Prepared:")
@@ -31,6 +33,6 @@ func Issue() {
 
 	if false {
 		console.Line("Created:")
-		console.Line(j.MustCreateNative(i).Format(f))
+		console.Line(j.MustCreateNative(x, i).Format(f))
 	}
 }

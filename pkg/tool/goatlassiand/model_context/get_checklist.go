@@ -17,7 +17,7 @@ func (s *Server) getChecklist(
 		return response.Fail("key is required: %v", f)
 	}
 
-	items, g := s.service.ReadChecklist(key)
+	items, g := s.service.ReadChecklist(x, key)
 
 	if g != nil {
 		return s.answer(x, g)

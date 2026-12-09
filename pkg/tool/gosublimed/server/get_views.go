@@ -10,7 +10,7 @@ func (s *Server) GetViews(
 	x context.Context,
 	_ server.GetViewsRequestObject,
 ) (server.GetViewsResponseObject, error) {
-	views, e := s.service.Views()
+	views, e := s.service.Views(x)
 
 	if unavailable.Is(e) {
 		return server.GetViews503JSONResponse{Error: e.Error()}, nil

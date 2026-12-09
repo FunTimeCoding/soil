@@ -12,7 +12,7 @@ func (s *Server) ListViews(
 	_ mcp.CallToolRequest,
 	_ argument.ListViews,
 ) (*mcp.CallToolResult, error) {
-	v, e := s.service.Views()
+	v, e := s.service.Views(x)
 
 	if e != nil {
 		return s.answer(x, e)

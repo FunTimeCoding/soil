@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/band/response"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/band/response"
+)
 
-func (c *Client) Redirection() (*response.Redirection, error) {
+func (c *Client) Redirection(context.Context) (*response.Redirection, error) {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

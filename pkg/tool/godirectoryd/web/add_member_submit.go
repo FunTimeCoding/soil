@@ -14,6 +14,7 @@ func (s *Server) addMemberSubmit(
 ) {
 	errors.PanicOnError(r.ParseForm())
 	_, e := s.service.AddMember(
+		r.Context(),
 		r.FormValue(constant.GroupField),
 		r.FormValue(constant.AccountField),
 	)

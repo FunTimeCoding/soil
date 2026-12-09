@@ -28,7 +28,11 @@ func register(c *command_context.Context) *cobra.Command {
 				return
 			}
 
-			name := RunRegister(c.Client(), session)
+			name := RunRegister(
+				c.Client(),
+				session,
+				os.Getenv(constant.NameEnvironment),
+			)
 
 			if name == "" {
 				return

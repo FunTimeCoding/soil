@@ -30,6 +30,6 @@ func TestViewsFromRestartingPluginAreUnavailable(t *testing.T) {
 		upstream_server.WithStatus(http.StatusServiceUnavailable),
 		upstream_server.WithAnswer(`{"error":"Sublime is starting"}`),
 	)
-	_, e := sublime_tester.New(t, s.URL).Views()
+	_, e := sublime_tester.New(t, s.URL).Views(t.Context())
 	assert.True(t, unavailable.Is(e))
 }

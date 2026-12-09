@@ -13,6 +13,7 @@ func (s *Server) SetTabColor(
 	a argument.SetTabColor,
 ) (*mcp.CallToolResult, error) {
 	e := s.service.SetTabColor(
+		x,
 		a.SessionIdentifier,
 		int(a.Red),
 		int(a.Green),

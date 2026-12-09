@@ -10,7 +10,7 @@ func (d *Daemon) Workers() []face.Worker {
 	return []face.Worker{
 		d.jiraGuard,
 		d.confluenceGuard,
-		worker.NewEvery(
+		worker.New(
 			d.service.RefreshPlate,
 			d.logger,
 			d.reporter,

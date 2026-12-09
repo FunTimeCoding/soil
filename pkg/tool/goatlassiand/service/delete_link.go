@@ -2,9 +2,12 @@ package service
 
 import "context"
 
-func (s *Service) DeleteLink(identifier string) error {
+func (s *Service) DeleteLink(
+	x context.Context,
+	identifier string,
+) error {
 	return s.jiraGuard.Attempt(
-		context.Background(),
-		func(context.Context) error { return s.jira.DeleteLink(identifier) },
+		context.WithoutCancel(x),
+		func(y context.Context) error { return s.jira.DeleteLink(y, identifier) },
 	)
 }

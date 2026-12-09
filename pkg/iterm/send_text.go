@@ -1,6 +1,7 @@
 package iterm
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/web/requester/request"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) SendText(
+	x context.Context,
 	identifier string,
 	text string,
 ) error {
@@ -15,7 +17,7 @@ func (c *Client) SendText(
 		request.New(
 			http.MethodPost,
 			fmt.Sprintf("/sessions/%s/send", identifier),
-		).WithNotation(map[string]string{"text": text}),
+		).WithContext(x).WithNotation(map[string]string{"text": text}),
 	)
 
 	if e != nil {

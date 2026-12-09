@@ -1,0 +1,18 @@
+title: Alfa
+home: true
+panels:
+- stat: Bravo Count
+  query: sum(bravo_total)
+  thresholds: {red: 3, yellow: 1}
+- stat: Charlie Count
+  query: sum(charlie_total)
+- stat: Delta Ratio
+  query: avg(delta_ratio) * 100
+  unit: percent
+  thresholds: {yellow: 70, red: 90}
+- stat: Echo Ratio
+  query: avg(echo_ratio) * 100
+  unit: percent
+- table: Foxtrot Rows
+  query: foxtrot_state == 1
+  columns: {zulu: Zulu, alfa: Alfa, mike: Mike}

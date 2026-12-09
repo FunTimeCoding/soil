@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/andygrunwald/go-jira"
+import (
+	"context"
+	"github.com/andygrunwald/go-jira"
+)
 
-func (c *Client) User() (*jira.User, error) {
+func (c *Client) User(context.Context) (*jira.User, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

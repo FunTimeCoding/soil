@@ -12,14 +12,15 @@ import (
 )
 
 func (s *Service) authenticateDirectory(
+	x context.Context,
 	account string,
 	password string,
 ) (*user.User, error) {
 	found, e := peer.Guarded(
-		context.Background(),
+		x,
 		s.directoryGuard,
-		func(context.Context) (*entry.Entry, error) {
-			return s.directory.Authenticate(account, password)
+		func(y context.Context) (*entry.Entry, error) {
+			return s.directory.Authenticate(y, account, password)
 		},
 	)
 
@@ -31,7 +32,7 @@ func (s *Service) authenticateDirectory(
 		return nil, e
 	}
 
-	member, e := s.inGroup(found.Account)
+	member, e := s.inGroup(x, found.Account)
 
 	if e != nil {
 		return nil, e

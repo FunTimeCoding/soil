@@ -1,11 +1,13 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/user"
 )
 
 func (s *Service) AuthenticateUser(
+	x context.Context,
 	mail string,
 	password string,
 	source string,
@@ -14,5 +16,5 @@ func (s *Service) AuthenticateUser(
 		return s.store.AuthenticateUser(mail, password)
 	}
 
-	return s.authenticateDirectory(mail, password)
+	return s.authenticateDirectory(x, mail, password)
 }

@@ -1,6 +1,7 @@
 package migrate
 
 import (
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/callsign_reservation"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/completion"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/context_load"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/cruise_setting"
@@ -41,5 +42,6 @@ func Models() []any {
 		subscription.Stub(),
 		cruise_setting.Stub(),
 		impression_outbox.Stub(),
+		callsign_reservation.Stub(),
 	}
 }

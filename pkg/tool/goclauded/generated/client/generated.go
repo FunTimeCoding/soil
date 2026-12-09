@@ -405,7 +405,9 @@ type QueueEntry struct {
 
 // RegisterRequest defines model for RegisterRequest.
 type RegisterRequest struct {
-	Session string `json:"session"`
+	// Callsign The callsign reserved for this session before it started.
+	Callsign *string `json:"callsign,omitempty"`
+	Session  string  `json:"session"`
 }
 
 // RegisterResponse defines model for RegisterResponse.
@@ -416,6 +418,12 @@ type RegisterResponse struct {
 // ReleaseRequest defines model for ReleaseRequest.
 type ReleaseRequest struct {
 	Callsign string `json:"callsign"`
+}
+
+// ReservationRequest defines model for ReservationRequest.
+type ReservationRequest struct {
+	// Session The session being resumed; its own callsign is answered instead of a new one.
+	Session *string `json:"session,omitempty"`
 }
 
 // ResolveAmbiguousResponse defines model for ResolveAmbiguousResponse.
@@ -752,6 +760,9 @@ type PostRegisterJSONRequestBody = RegisterRequest
 // PostReleaseJSONRequestBody defines body for PostRelease for application/json ContentType.
 type PostReleaseJSONRequestBody = ReleaseRequest
 
+// PostReservationJSONRequestBody defines body for PostReservation for application/json ContentType.
+type PostReservationJSONRequestBody = ReservationRequest
+
 // PostSendJSONRequestBody defines body for PostSend for application/json ContentType.
 type PostSendJSONRequestBody = SendRequest
 
@@ -913,6 +924,14 @@ type ClientInterface interface {
 	// PostRelease performs a POST /api/release (the `PostRelease` operationId) request.
 	// Takes a body of the `application/json` content type.
 	PostRelease(ctx context.Context, body PostReleaseJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostReservationWithBody performs a POST /api/reservation (the `PostReservation` operationId) request,
+	// with any type of body and a specified content type.
+	PostReservationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostReservation performs a POST /api/reservation (the `PostReservation` operationId) request.
+	// Takes a body of the `application/json` content type.
+	PostReservation(ctx context.Context, body PostReservationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetResolve performs a GET /api/resolve (the `GetResolve` operationId) request.
 	GetResolve(ctx context.Context, params *GetResolveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -1284,6 +1303,34 @@ func (c *Client) PostReleaseWithBody(ctx context.Context, contentType string, bo
 // Takes a body of the `application/json` content type.
 func (c *Client) PostRelease(ctx context.Context, body PostReleaseJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPostReleaseRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostReservationWithBody performs a POST /api/reservation (the `PostReservation` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) PostReservationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostReservationRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostReservation performs a POST /api/reservation (the `PostReservation` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) PostReservation(ctx context.Context, body PostReservationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostReservationRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -2413,6 +2460,46 @@ func NewPostReleaseRequestWithBody(server string, contentType string, body io.Re
 	}
 
 	operationPath := fmt.Sprintf("/api/release")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPostReservationRequest calls the generic PostReservation builder with application/json body
+func NewPostReservationRequest(server string, body PostReservationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostReservationRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPostReservationRequestWithBody constructs an http.Request for the PostReservation method, with any body, and a specified content type
+func NewPostReservationRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/reservation")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -3970,6 +4057,16 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	PostReleaseWithResponse(ctx context.Context, body PostReleaseJSONRequestBody, reqEditors ...RequestEditorFn) (*PostReleaseResponse, error)
 
+	// PostReservationWithBodyWithResponse performs a POST /api/reservation (the `PostReservation` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	PostReservationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostReservationResponse, error)
+
+	// PostReservationWithResponse performs a POST /api/reservation (the `PostReservation` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	PostReservationWithResponse(ctx context.Context, body PostReservationJSONRequestBody, reqEditors ...RequestEditorFn) (*PostReservationResponse, error)
+
 	// GetResolveWithResponse performs a GET /api/resolve (the `GetResolve` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -4800,6 +4897,54 @@ func (r PostReleaseResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PostReleaseResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PostReservationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RegisterResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PostReservationResponse) GetJSON200() *RegisterResponse {
+	return r.JSON200
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r PostReservationResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PostReservationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostReservationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostReservationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostReservationResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -6548,6 +6693,28 @@ func (c *ClientWithResponses) PostReleaseWithResponse(ctx context.Context, body 
 	return ParsePostReleaseResponse(rsp)
 }
 
+// PostReservationWithBodyWithResponse performs a POST /api/reservation (the `PostReservation` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) PostReservationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostReservationResponse, error) {
+	rsp, err := c.PostReservationWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostReservationResponse(rsp)
+}
+
+// PostReservationWithResponse performs a POST /api/reservation (the `PostReservation` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) PostReservationWithResponse(ctx context.Context, body PostReservationJSONRequestBody, reqEditors ...RequestEditorFn) (*PostReservationResponse, error) {
+	rsp, err := c.PostReservation(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostReservationResponse(rsp)
+}
+
 // GetResolveWithResponse performs a GET /api/resolve (the `GetResolve` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -7421,6 +7588,39 @@ func ParsePostReleaseResponse(rsp *http.Response) (*PostReleaseResponse, error) 
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostReservationResponse parses an HTTP response from a PostReservationWithResponse call
+func ParsePostReservationResponse(rsp *http.Response) (*PostReservationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostReservationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RegisterResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ErrorResponse

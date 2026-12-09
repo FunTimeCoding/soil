@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/atlassian/unit/atlassian_tester"
@@ -20,6 +21,7 @@ func TestGetSendsBasicAuthToLocator(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		c.Get(
+			t.Context(),
 			c.Base().Copy().Base(constant.JiraBase).Path("search/jql").Set(
 				constant.JiraQueryKey,
 				"project = ALFA",
@@ -47,6 +49,7 @@ func TestGetPathJoinsHost(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		atlassian_tester.New(t).Jira(s.URL).GetPath(
+			t.Context(),
 			constant.JiraLinkTypes,
 			&out,
 		),
@@ -65,7 +68,11 @@ func TestRefusalIsNotReadAsAnswer(t *testing.T) {
 	c := atlassian_tester.New(t).Jira(s.URL)
 	defer c.Close()
 	var out map[string]any
-	e := c.Get(c.Base().Copy().Path("rest/api/2/issue/ALFA-1").String(), &out)
+	e := c.Get(
+		t.Context(),
+		c.Base().Copy().Path("rest/api/2/issue/ALFA-1").String(),
+		&out,
+	)
 	assert.True(t, unexpected.Is(e))
 	assert.StringContains(
 		t,
@@ -85,15 +92,35 @@ func TestMissingIssueIsNotFound(t *testing.T) {
 	)
 	c := atlassian_tester.New(t).Jira(s.URL)
 	defer c.Close()
-	_, e := c.Bytes(c.Base().Copy().Path("rest/api/3/issue/ALFA-99").String())
+	_, e := c.Bytes(
+		t.Context(),
+		c.Base().Copy().Path("rest/api/3/issue/ALFA-99").String(),
+	)
 	assert.True(t, not_found.Is(e))
+}
+
+func TestCancelledCallerNeverReachesJira(t *testing.T) {
+	s := upstream_server.New(t, upstream_server.WithAnswer(`{}`))
+	x, cancel := context.WithCancel(t.Context())
+	cancel()
+	var out map[string]any
+	e := atlassian_tester.New(t).Jira(s.URL).GetPath(
+		x,
+		constant.JiraLinkTypes,
+		&out,
+	)
+	assert.ErrorIs(t, e, context.Canceled)
+	assert.Integer(t, 0, s.Count())
 }
 
 func TestBytesReturnsRawAnswer(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer(`{"key":"ALFA-1"}`))
 	c := atlassian_tester.New(t).Jira(s.URL)
 	defer c.Close()
-	b, e := c.Bytes(c.Base().Copy().Path("rest/api/3/issue/ALFA-1").String())
+	b, e := c.Bytes(
+		t.Context(),
+		c.Base().Copy().Path("rest/api/3/issue/ALFA-1").String(),
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, `{"key":"ALFA-1"}`, string(b))
 }

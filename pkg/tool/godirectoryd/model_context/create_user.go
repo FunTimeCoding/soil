@@ -13,6 +13,7 @@ func (s *Server) createUser(
 	a argument.CreateUser,
 ) (*mcp.CallToolResult, error) {
 	result, e := s.service.CreateUser(
+		x,
 		a.Account,
 		a.Name,
 		a.Surname,

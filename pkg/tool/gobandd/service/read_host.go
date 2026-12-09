@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/band/face"
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
@@ -9,10 +10,11 @@ import (
 )
 
 func readHost(
+	x context.Context,
 	c face.BandClient,
 	v *status.Status,
 ) error {
-	r, e := c.GeneralSettings()
+	r, e := c.GeneralSettings(x)
 
 	if e != nil {
 		return e

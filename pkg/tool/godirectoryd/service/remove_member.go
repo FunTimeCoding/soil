@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/directory"
 	directoryConstant "github.com/funtimecoding/soil/pkg/directory/constant"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
@@ -9,10 +10,11 @@ import (
 )
 
 func (s *Service) RemoveMember(
+	x context.Context,
 	name string,
 	account string,
 ) (*group.Group, error) {
-	current, e := s.Group(name)
+	current, e := s.Group(x, name)
 
 	if e != nil {
 		return nil, e
@@ -26,9 +28,11 @@ func (s *Service) RemoveMember(
 		slices.Clone(current.Member),
 		func(m string) bool { return m == account },
 	)
-	f := s.attempt(
-		func() error {
+	f := s.guard.Attempt(
+		context.WithoutCancel(x),
+		func(y context.Context) error {
 			return s.directory.Modify(
+				y,
 				directory.GroupName(s.directory.Base(), name),
 				map[string][]string{
 					directoryConstant.MemberAttribute: remaining,
@@ -41,5 +45,5 @@ func (s *Service) RemoveMember(
 		return nil, f
 	}
 
-	return s.Group(name)
+	return s.Group(x, name)
 }

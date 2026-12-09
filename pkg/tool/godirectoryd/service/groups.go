@@ -8,12 +8,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/types/group"
 )
 
-func (s *Service) Groups() ([]*group.Group, error) {
+func (s *Service) Groups(x context.Context) ([]*group.Group, error) {
 	found, e := peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*search_record.Record, error) {
+		func(y context.Context) ([]*search_record.Record, error) {
 			return s.directory.Search(
+				y,
 				directoryConstant.GroupFilter,
 				[]string{
 					directoryConstant.NameAttribute,

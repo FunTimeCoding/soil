@@ -15,7 +15,7 @@ func (s *Server) EditChecklistItem(
 	x context.Context,
 	r server.EditChecklistItemRequestObject,
 ) (server.EditChecklistItemResponseObject, error) {
-	items, e := s.service.EditChecklistItem(r.Key, r.Index, r.Body.Text)
+	items, e := s.service.EditChecklistItem(x, r.Key, r.Index, r.Body.Text)
 
 	if validation.Is(e) || ambiguous.Is(e) || not_selected.Is(e) {
 		return server.EditChecklistItem400JSONResponse{Error: e.Error()}, nil

@@ -22,7 +22,7 @@ func (s *Server) getIssue(
 		return response.Fail("key is required: %v", f)
 	}
 
-	i, g := s.service.Issue(key)
+	i, g := s.service.Issue(x, key)
 
 	if g != nil {
 		return s.answer(x, g)
@@ -34,7 +34,7 @@ func (s *Server) getIssue(
 
 	if includeCustom {
 		var h error
-		t, h = s.service.IssueType(i)
+		t, h = s.service.IssueType(x, i)
 
 		if h != nil {
 			return s.answerMessage(x, h, "read project metadata")

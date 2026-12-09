@@ -12,7 +12,7 @@ func (s *Server) ReadScreen(
 	_ mcp.CallToolRequest,
 	a argument.ReadScreen,
 ) (*mcp.CallToolResult, error) {
-	v, e := s.service.ReadScreen(a.SessionIdentifier)
+	v, e := s.service.ReadScreen(x, a.SessionIdentifier)
 
 	if e != nil {
 		return s.answer(x, e)

@@ -1,6 +1,7 @@
 package jira
 
 import (
+	"context"
 	"github.com/andygrunwald/go-jira"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/custom_field_value"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
@@ -9,13 +10,14 @@ import (
 )
 
 func (c *Client) SetFieldMulti(
+	x context.Context,
 	projectKey string,
 	issueType string,
 	i *jira.Issue,
 	fieldName string,
 	valueNames []string,
 ) error {
-	valid, e := c.CustomFieldValues(projectKey, issueType, fieldName)
+	valid, e := c.CustomFieldValues(x, projectKey, issueType, fieldName)
 
 	if e != nil {
 		return e
@@ -61,5 +63,5 @@ func (c *Client) SetFieldMulti(
 		}
 	}
 
-	return c.SetField(i, fieldName, result)
+	return c.SetField(x, i, fieldName, result)
 }

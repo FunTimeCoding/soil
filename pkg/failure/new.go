@@ -6,5 +6,6 @@ func New(method any) *Failure {
 	return &Failure{
 		owner:  owner(runtime.MethodName(method)),
 		errors: map[string]error{},
+		held:   map[string]chan struct{}{},
 	}
 }

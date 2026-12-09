@@ -1,12 +1,14 @@
 package jira
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/basic/response"
 )
 
 func (c *Client) SearchLimitV3(
+	x context.Context,
 	limit int,
 	query string,
 	a ...any,
@@ -16,6 +18,7 @@ func (c *Client) SearchLimitV3(
 	}
 
 	result, e := c.searchV3Page(
+		x,
 		limit,
 		"",
 		query,

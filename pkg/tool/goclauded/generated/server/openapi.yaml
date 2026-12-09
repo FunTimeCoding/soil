@@ -26,6 +26,28 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /api/reservation:
+    post:
+      operationId: postReservation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReservationRequest"
+      responses:
+        "200":
+          description: A callsign held for a session about to start, or a resumed session's own; empty when none is free.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegisterResponse"
+        "500":
+          description: Internal error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
   /api/session-end:
     post:
       operationId: postSessionEnd
@@ -1234,6 +1256,15 @@ components:
       properties:
         session:
           type: string
+        callsign:
+          type: string
+          description: The callsign reserved for this session before it started.
+    ReservationRequest:
+      type: object
+      properties:
+        session:
+          type: string
+          description: The session being resumed; its own callsign is answered instead of a new one.
     SessionEndRequest:
       type: object
       required:

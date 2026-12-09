@@ -57,6 +57,13 @@ When production gains a goroutine that reads a double - a guard's probe loop
 over a mock, say - the double's switches become `atomic`, or a test flipping
 one races.
 
+A mock fails one method by its method value through `go:pkg/failure`
+(`c.Fail(c.Search, e)`), and holds one until its context ends with
+`c.Hold(c.Search)`: a method answering through `Wait(x)` then blocks and returns
+its context's error, and `c.Entered(c.Search)` closes once it is reached, so a
+test can close a worker mid-call
+(`TestClosingClockCancelsPlateRefreshInFlight`).
+
 One helper builds a double with a `Close` and closes it on cleanup. A client
 too costly to build per test is shared behind a lease whose `Close` does
 nothing, and closed in `TestMain` after `m.Run()`, as goqueryd's reranker is

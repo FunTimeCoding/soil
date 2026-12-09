@@ -1,15 +1,17 @@
 package directory
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/go-ldap/ldap/v3"
 )
 
 func (c *Client) SetPassword(
+	x context.Context,
 	distinguishedName string,
 	password string,
 ) error {
-	connection, e := c.connect()
+	connection, e := c.connect(x)
 
 	if e != nil {
 		return e
@@ -20,5 +22,5 @@ func (c *Client) SetPassword(
 		ldap.NewPasswordModifyRequest(distinguishedName, "", password),
 	)
 
-	return classify(f, distinguishedName)
+	return classify(connection.Failure(f), distinguishedName)
 }

@@ -6,16 +6,19 @@ import (
 )
 
 type BandClient interface {
-	GeneralSettings() (*response.GeneralSettings, error)
-	Setup() (*response.Setup, error)
-	ScreenSettings() (*response.ScreenSettings, error)
-	Redirection() (*response.Redirection, error)
-	ScreenService() (*response.ScreenService, error)
-	Consent() (*response.Consent, error)
-	PowerState() (*response.PowerState, error)
-	RequestPowerState(state int) error
-	EnableListener() error
-	EnableScreenService() error
+	GeneralSettings(x context.Context) (*response.GeneralSettings, error)
+	Setup(x context.Context) (*response.Setup, error)
+	ScreenSettings(x context.Context) (*response.ScreenSettings, error)
+	Redirection(x context.Context) (*response.Redirection, error)
+	ScreenService(x context.Context) (*response.ScreenService, error)
+	Consent(x context.Context) (*response.Consent, error)
+	PowerState(x context.Context) (*response.PowerState, error)
+	RequestPowerState(
+		x context.Context,
+		state int,
+	) error
+	EnableListener(x context.Context) error
+	EnableScreenService(x context.Context) error
 	Reachable(x context.Context) error
 	Close()
 }

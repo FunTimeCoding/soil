@@ -7,12 +7,11 @@ import (
 )
 
 type Client struct {
-	failures    *failure.Failure
-	boards      []*jira.Board
-	projectKey  string
-	projectName string
-	issueType   string
-	Issues      []*issue.Issue
-	Failure     error
-	Closed      int
+	failures   *failure.Failure
+	boards     []*jira.Board
+	projects   []*jira.Project
+	projectKey string
+	Issues     []*issue.Issue
+	Failure    error
+	Closed     int
 }

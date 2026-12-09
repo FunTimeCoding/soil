@@ -26,7 +26,7 @@ func TestAccessDeniedFaultIsForbidden(t *testing.T) {
 		"secret",
 	)
 	t.Cleanup(c.Close)
-	_, e := c.PowerState()
+	_, e := c.PowerState(t.Context())
 	assert.True(t, forbidden.Is(e))
 }
 
@@ -41,7 +41,7 @@ func TestSenderFaultOfOurOwnEnvelopeIsOursToLookAt(t *testing.T) {
 		"secret",
 	)
 	t.Cleanup(c.Close)
-	_, e := c.PowerState()
+	_, e := c.PowerState(t.Context())
 	assert.True(t, classify.Reportable(e))
 	assert.False(t, validation.Is(e))
 }
@@ -57,7 +57,7 @@ func TestTimedOutFaultIsUnavailable(t *testing.T) {
 		"secret",
 	)
 	t.Cleanup(c.Close)
-	_, e := c.PowerState()
+	_, e := c.PowerState(t.Context())
 	assert.True(t, unavailable.Is(e))
 }
 
@@ -68,7 +68,7 @@ func TestProxysServiceUnavailableIsUnavailable(t *testing.T) {
 		"secret",
 	)
 	t.Cleanup(c.Close)
-	_, e := c.PowerState()
+	_, e := c.PowerState(t.Context())
 	assert.True(t, unavailable.Is(e))
 }
 
@@ -79,14 +79,14 @@ func TestRefusedCredentialIsOursToLookAt(t *testing.T) {
 		"secret",
 	)
 	t.Cleanup(c.Close)
-	_, e := c.PowerState()
+	_, e := c.PowerState(t.Context())
 	assert.True(t, classify.Reportable(e))
 }
 
 func TestRefusedDialIsConnectionFailure(t *testing.T) {
 	c := band.New("http://127.0.0.1:1", constant.DefaultUser, "secret")
 	t.Cleanup(c.Close)
-	_, e := c.PowerState()
+	_, e := c.PowerState(t.Context())
 	var f *connection.Failure
 	assert.True(t, errors.As(e, &f))
 }

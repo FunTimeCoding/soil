@@ -14,7 +14,7 @@ func (s *Server) PostUserAccountPassword(
 	x context.Context,
 	r server.PostUserAccountPasswordRequestObject,
 ) (server.PostUserAccountPasswordResponseObject, error) {
-	e := s.service.SetPassword(r.Account, r.Body.Password)
+	e := s.service.SetPassword(x, r.Account, r.Body.Password)
 
 	if validation.Is(e) {
 		return server.PostUserAccountPassword400JSONResponse{

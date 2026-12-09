@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/atlassian/jira/field_map"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/atlassian/jira/field_map"
+)
 
-func (c *Client) FieldMap() (*field_map.Map, error) {
+func (c *Client) FieldMap(context.Context) (*field_map.Map, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

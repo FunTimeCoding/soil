@@ -13,7 +13,7 @@ func (s *Server) deleteGroup(
 	_ mcp.CallToolRequest,
 	a argument.Group,
 ) (*mcp.CallToolResult, error) {
-	if e := s.service.DeleteGroup(a.Name); e != nil {
+	if e := s.service.DeleteGroup(x, a.Name); e != nil {
 		return s.answer(x, e)
 	}
 

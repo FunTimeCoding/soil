@@ -6,7 +6,7 @@ var RestrictedLiterals = []restriction.Restriction{
 	{
 		Package: HTTPPackage,
 		Symbol:  "Client",
-		AllowedIn: []string{
+		AllowedPackages: []string{
 			"github.com/funtimecoding/soil/pkg/web/stall_client/pool",
 			"github.com/funtimecoding/soil/pkg/generative/model_context_client",
 			"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/service",
@@ -16,7 +16,7 @@ var RestrictedLiterals = []restriction.Restriction{
 	{
 		Package: HTTPPackage,
 		Symbol:  "Transport",
-		AllowedIn: []string{
+		AllowedPackages: []string{
 			"github.com/funtimecoding/soil/pkg/web/stall_client",
 		},
 		Message: OwnedClientMessage,

@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/andygrunwald/go-jira"
 	"github.com/trivago/tgo/tcontainer"
 )
 
 func (c *Client) SetField(
+	_ context.Context,
 	i *jira.Issue,
 	name string,
 	value any,

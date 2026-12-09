@@ -11,11 +11,13 @@ func New(
 	v *service.Service,
 	r face.Reporter,
 	t face.Recorder,
+	signOn bool,
 ) *Server {
 	result := &Server{
 		server:   server.New(constant.Identity, r).WithRecorder(t).Server(),
 		service:  v,
 		reporter: r,
+		signOn:   signOn,
 	}
 	result.register()
 

@@ -12,7 +12,7 @@ func (s *Server) SearchUsers(
 	x context.Context,
 	r server.SearchUsersRequestObject,
 ) (server.SearchUsersResponseObject, error) {
-	users, e := s.service.SearchUsers(r.Params.Query)
+	users, e := s.service.SearchUsers(x, r.Params.Query)
 
 	if forbidden.Is(e) {
 		return server.SearchUsers403JSONResponse{Error: e.Error()}, nil

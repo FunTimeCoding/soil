@@ -15,7 +15,7 @@ func (s *Server) DeleteChecklistItem(
 	x context.Context,
 	r server.DeleteChecklistItemRequestObject,
 ) (server.DeleteChecklistItemResponseObject, error) {
-	items, e := s.service.DeleteChecklistItem(r.Key, r.Index)
+	items, e := s.service.DeleteChecklistItem(x, r.Key, r.Index)
 
 	if validation.Is(e) || ambiguous.Is(e) || not_selected.Is(e) {
 		return server.DeleteChecklistItem400JSONResponse{Error: e.Error()}, nil

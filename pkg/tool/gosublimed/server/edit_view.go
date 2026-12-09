@@ -15,6 +15,7 @@ func (s *Server) EditView(
 	r server.EditViewRequestObject,
 ) (server.EditViewResponseObject, error) {
 	v, e := s.service.EditView(
+		x,
 		edit.New(
 			r.Id,
 			r.Body.OldString,

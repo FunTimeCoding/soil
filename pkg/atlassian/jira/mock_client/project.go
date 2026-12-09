@@ -1,8 +1,15 @@
 package mock_client
 
-import "github.com/andygrunwald/go-jira"
+import (
+	"context"
+	"github.com/andygrunwald/go-jira"
+	"github.com/funtimecoding/soil/pkg/errors/not_found"
+)
 
-func (c *Client) Project(string) (*jira.Project, error) {
+func (c *Client) Project(
+	_ context.Context,
+	key string,
+) (*jira.Project, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}
@@ -11,5 +18,11 @@ func (c *Client) Project(string) (*jira.Project, error) {
 		return nil, e
 	}
 
-	return nil, nil
+	for _, p := range c.projects {
+		if p.Key == key {
+			return p, nil
+		}
+	}
+
+	return nil, not_found.New("project", key)
 }

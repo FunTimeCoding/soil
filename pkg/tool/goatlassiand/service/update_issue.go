@@ -10,6 +10,7 @@ import (
 )
 
 func (s *Service) UpdateIssue(
+	x context.Context,
 	key string,
 	summary string,
 	description string,
@@ -27,7 +28,7 @@ func (s *Service) UpdateIssue(
 		return nil, not_selected.Format("no fields to update")
 	}
 
-	before, e := s.Issue(key)
+	before, e := s.Issue(x, key)
 
 	if e != nil {
 		return nil, fmt.Errorf("read issue before update: %w", e)
@@ -45,7 +46,7 @@ func (s *Service) UpdateIssue(
 	}
 
 	if reporter != "" {
-		user, f := s.ResolveUser(reporter)
+		user, f := s.ResolveUser(x, reporter)
 
 		if f != nil {
 			return nil, f
@@ -58,7 +59,7 @@ func (s *Service) UpdateIssue(
 		raw.Fields.Labels = labels
 	}
 
-	customFieldNames, g := s.applyFields(raw, fields)
+	customFieldNames, g := s.applyFields(x, raw, fields)
 
 	if g != nil {
 		return nil, g
@@ -69,32 +70,33 @@ func (s *Service) UpdateIssue(
 		reporter != "" ||
 		labels != nil ||
 		len(fields) > 0
+	w := context.WithoutCancel(x)
 
 	if hasFieldChanges {
 		if h := s.jiraGuard.Attempt(
-			context.Background(),
-			func(context.Context) error { return s.jira.UpdateNative(raw) },
+			w,
+			func(y context.Context) error { return s.jira.UpdateNative(y, raw) },
 		); h != nil {
 			return nil, h
 		}
 	}
 
 	if assignee != "" {
-		user, i := s.ResolveUser(assignee)
+		user, i := s.ResolveUser(x, assignee)
 
 		if i != nil {
 			return nil, i
 		}
 
 		if j := s.jiraGuard.Attempt(
-			context.Background(),
-			func(context.Context) error { return s.jira.Assign(key, user) },
+			w,
+			func(y context.Context) error { return s.jira.Assign(y, key, user) },
 		); j != nil {
 			return nil, j
 		}
 	}
 
-	after, k := s.Issue(key)
+	after, k := s.Issue(x, key)
 
 	if k != nil {
 		return nil, fmt.Errorf("read issue after update: %w", k)

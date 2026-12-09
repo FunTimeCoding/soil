@@ -8,6 +8,7 @@ import (
 )
 
 func (s *Service) recordIntent(
+	x context.Context,
 	instance string,
 	operation string,
 ) {
@@ -22,10 +23,10 @@ func (s *Service) recordIntent(
 	}
 
 	e := s.netboxGuard.Attempt(
-		context.Background(),
-		func(x context.Context) error {
+		x,
+		func(y context.Context) error {
 			body := client.UpdateDeviceRequest{Status: &status}
-			_, f := s.netbox.UpdateDevice(x, instance, body)
+			_, f := s.netbox.UpdateDevice(y, instance, body)
 
 			return f
 		},

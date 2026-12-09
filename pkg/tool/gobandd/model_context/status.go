@@ -18,7 +18,7 @@ func (s *Server) status(
 		return s.answer(x, e)
 	}
 
-	v, f := s.service.Status(instance)
+	v, f := s.service.Status(x, instance)
 
 	if f != nil {
 		return s.answer(x, f)

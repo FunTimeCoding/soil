@@ -18,7 +18,7 @@ func (s *Server) SaveView(
 		path = *r.Body.FilePath
 	}
 
-	e := s.service.SaveView(r.Id, path)
+	e := s.service.SaveView(x, r.Id, path)
 
 	if validation.Is(e) {
 		return server.SaveView400JSONResponse{Error: e.Error()}, nil

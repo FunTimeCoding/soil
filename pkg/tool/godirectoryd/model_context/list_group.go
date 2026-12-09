@@ -12,7 +12,7 @@ func (s *Server) listGroup(
 	_ mcp.CallToolRequest,
 	_ argument.Empty,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Groups()
+	result, e := s.service.Groups(x)
 
 	if e != nil {
 		return s.answer(x, e)

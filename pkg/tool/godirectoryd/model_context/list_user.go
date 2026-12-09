@@ -12,7 +12,7 @@ func (s *Server) listUser(
 	_ mcp.CallToolRequest,
 	_ argument.Empty,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Users()
+	result, e := s.service.Users(x)
 
 	if e != nil {
 		return s.answer(x, e)

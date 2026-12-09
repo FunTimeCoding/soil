@@ -29,8 +29,9 @@ func (s *Server) authorizeGet(
 		return
 	}
 
-	if row != nil && !requiresReauthentication(r, row.AuthenticatedAt) {
-		u, f := s.service.AllowedUser(row.UserIdentifier)
+	if row != nil &&
+		!requiresReauthentication(r, row.AuthenticatedAt, s.service.Now()) {
+		u, f := s.service.AllowedUser(r.Context(), row.UserIdentifier)
 
 		switch {
 		case unavailable.Is(f):

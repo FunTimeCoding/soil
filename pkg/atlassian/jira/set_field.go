@@ -1,13 +1,17 @@
 package jira
 
-import "github.com/andygrunwald/go-jira"
+import (
+	"context"
+	"github.com/andygrunwald/go-jira"
+)
 
 func (c *Client) SetField(
+	x context.Context,
 	i *jira.Issue,
 	name string,
 	value any,
 ) error {
-	m, e := c.FieldMap()
+	m, e := c.FieldMap(x)
 
 	if e != nil {
 		return e

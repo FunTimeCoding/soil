@@ -9,7 +9,7 @@ import (
 
 func (r *Repository) siblingLiterals(directory string) []string {
 	clean := path.Clean(directory)
-	s, found := r.siblingOf(clean)
+	s, found := r.sibling(clean)
 
 	if !found {
 		s = clean

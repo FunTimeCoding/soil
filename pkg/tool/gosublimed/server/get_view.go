@@ -11,7 +11,7 @@ func (s *Server) GetView(
 	x context.Context,
 	r server.GetViewRequestObject,
 ) (server.GetViewResponseObject, error) {
-	v, e := s.service.View(r.Id)
+	v, e := s.service.View(x, r.Id)
 
 	if not_found.Is(e) {
 		return server.GetView404JSONResponse{Error: e.Error()}, nil

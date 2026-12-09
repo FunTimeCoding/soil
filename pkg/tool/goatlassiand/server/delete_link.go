@@ -12,7 +12,7 @@ func (s *Server) DeleteLink(
 	x context.Context,
 	r server.DeleteLinkRequestObject,
 ) (server.DeleteLinkResponseObject, error) {
-	e := s.service.DeleteLink(r.Identifier)
+	e := s.service.DeleteLink(x, r.Identifier)
 
 	if forbidden.Is(e) {
 		return server.DeleteLink403JSONResponse{Error: e.Error()}, nil

@@ -15,6 +15,7 @@ func TestSearchReadsThroughRequester(t *testing.T) {
 	owned := jira.NewEnvironment()
 	defer owned.Close()
 	result, e := owned.SearchLimitV3(
+		t.Context(),
 		1,
 		"project = %s ORDER BY created DESC",
 		environment.Required(constant.JiraDefaultProjectKeyEnvironment),
@@ -26,7 +27,7 @@ func TestSearchReadsThroughRequester(t *testing.T) {
 func TestUnboundedSearchIsRefused(t *testing.T) {
 	owned := jira.NewEnvironment()
 	defer owned.Close()
-	_, e := owned.SearchLimitV3(1, "ORDER BY created DESC")
+	_, e := owned.SearchLimitV3(t.Context(), 1, "ORDER BY created DESC")
 	assert.True(t, unexpected.Is(e))
 	assert.StringContains(t, "Unbounded JQL queries are not allowed", e.Error())
 }
@@ -34,7 +35,7 @@ func TestUnboundedSearchIsRefused(t *testing.T) {
 func TestLibraryClientsStillAnswer(t *testing.T) {
 	owned := jira.NewEnvironment()
 	defer owned.Close()
-	u, e := owned.User()
+	u, e := owned.User(t.Context())
 	assert.FatalOnError(t, e)
 	assert.NotNil(t, u)
 }

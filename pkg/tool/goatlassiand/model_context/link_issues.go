@@ -26,7 +26,7 @@ func (s *Server) linkIssues(
 
 	linkType := r.GetString(constant.LinkType, "Relates")
 
-	if h := s.service.LinkIssues(key, target, linkType); h != nil {
+	if h := s.service.LinkIssues(x, key, target, linkType); h != nil {
 		return s.answer(x, h)
 	}
 

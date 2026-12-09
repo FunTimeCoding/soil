@@ -14,7 +14,7 @@ func CheckRestrictions(
 	rules []restriction.Restriction,
 ) {
 	for _, rule := range rules {
-		if slices.Contains(rule.AllowedIn, p.PkgPath) {
+		if slices.Contains(rule.AllowedPackages, p.PkgPath) {
 			continue
 		}
 

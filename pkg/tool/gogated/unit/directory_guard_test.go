@@ -18,6 +18,7 @@ func TestDirectoryOutageHoldsNextLoginOff(t *testing.T) {
 
 	for range 2 {
 		_, e := b.Service().AuthenticateUser(
+			t.Context(),
 			"member",
 			"secret",
 			constant.SourceDirectory,

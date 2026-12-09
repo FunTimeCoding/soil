@@ -13,6 +13,11 @@ const (
 	PermissionReasonPrefix   = "bashMiss:"
 )
 const CallsignReleaseWindow = 7 * 24 * time.Hour
+const (
+	CallsignReservationWindow = time.Minute
+	CallsignReservationTable  = "callsign_reservation"
+	ReservedAt                = "reserved_at"
+)
 const AbandonedQueueWindow = 7 * 24 * time.Hour
 const SevenDayWindow = 7 * 24 * time.Hour
 const UsagePageUnreadable = "usage page carries no weekly meter"

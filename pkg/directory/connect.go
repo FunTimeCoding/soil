@@ -1,30 +1,41 @@
 package directory
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/directory/constant"
+	"github.com/funtimecoding/soil/pkg/directory/link"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/errors/connection"
 	"github.com/go-ldap/ldap/v3"
 )
 
-func (c *Client) connect() (*ldap.Conn, error) {
-	scheme := "ldaps"
-
-	if c.insecure {
-		scheme = "ldap"
-	}
-
+func (c *Client) connect(x context.Context) (*link.Link, error) {
 	transport, e := c.transport()
 
 	if e != nil {
 		return nil, e
 	}
 
+	scheme := "ldaps"
+
+	if c.insecure {
+		scheme = "ldap"
+	}
+
 	address := fmt.Sprintf("%s://%s:%d", scheme, c.host, c.port)
-	link, f := ldap.DialURL(address, ldap.DialWithTLSConfig(transport))
+	socket, f := c.dial(x, transport)
 
 	if f != nil {
+		if g := x.Err(); g != nil {
+			return nil, fmt.Errorf(
+				"%s dial %s: %w",
+				constant.Subject,
+				address,
+				g,
+			)
+		}
+
 		if g := connection.Classify(f); g != nil {
 			return nil, g
 		}
@@ -32,11 +43,15 @@ func (c *Client) connect() (*ldap.Conn, error) {
 		return nil, fmt.Errorf("%s dial %s: %w", constant.Subject, address, f)
 	}
 
-	if g := link.Bind(c.bind, c.password); g != nil {
-		errors.LogClose(link)
+	opened := ldap.NewConn(socket, !c.insecure)
+	opened.Start()
+	result := link.New(x, opened)
 
-		return nil, classify(g, c.bind)
+	if g := result.Bind(c.bind, c.password); g != nil {
+		errors.LogClose(result)
+
+		return nil, result.Failure(classify(g, c.bind))
 	}
 
-	return link, nil
+	return result, nil
 }

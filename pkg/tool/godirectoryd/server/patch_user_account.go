@@ -15,6 +15,7 @@ func (s *Server) PatchUserAccount(
 	r server.PatchUserAccountRequestObject,
 ) (server.PatchUserAccountResponseObject, error) {
 	result, e := s.service.ModifyUser(
+		x,
 		r.Account,
 		text(r.Body.Name),
 		text(r.Body.Surname),

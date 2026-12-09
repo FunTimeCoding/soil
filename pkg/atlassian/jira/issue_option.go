@@ -1,13 +1,19 @@
 package jira
 
-import "github.com/funtimecoding/soil/pkg/atlassian/jira/issue/option"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue/option"
+)
 
-func (c *Client) IssueOption() (*option.Issue, error) {
+func (c *Client) IssueOption(x context.Context) (*option.Issue, error) {
+	c.optionMutex.Lock()
+	defer c.optionMutex.Unlock()
+
 	if c.issueOption != nil {
 		return c.issueOption, nil
 	}
 
-	m, e := c.FieldMap()
+	m, e := c.FieldMap(x)
 
 	if e != nil {
 		return nil, e
@@ -16,7 +22,7 @@ func (c *Client) IssueOption() (*option.Issue, error) {
 	var keys []string
 
 	if c.watchedIssues {
-		k, f := c.WatchedIssueKeys()
+		k, f := c.WatchedIssueKeys(x)
 
 		if f != nil {
 			return nil, f
@@ -25,9 +31,10 @@ func (c *Client) IssueOption() (*option.Issue, error) {
 		keys = k
 	}
 
-	c.issueOption = option.New(c.locator, c.user, keys, c.closedStatus, m)
-	c.issueOption.Verbose = c.verbose
-	c.issueOption.WatchedLoaded = c.watchedIssues
+	o := option.New(c.locator, c.user, keys, c.closedStatus, m)
+	o.Verbose = c.verbose
+	o.WatchedLoaded = c.watchedIssues
+	c.issueOption = o
 
 	return c.issueOption, nil
 }

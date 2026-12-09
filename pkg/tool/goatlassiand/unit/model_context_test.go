@@ -1,11 +1,23 @@
 package unit
 
 import (
+	"github.com/andygrunwald/go-jira"
 	"github.com/funtimecoding/soil/pkg/assert"
+	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/unit/base"
 	"testing"
 )
+
+func TestGetProject(t *testing.T) {
+	s := base.New(t)
+	s.Jira.AddProject(&jira.Project{Key: "ALFA", Name: "Alfa Operations"})
+	result := s.Tools().MustCallTool(
+		constant.JiraGetProject,
+		map[string]any{generativeConstant.ParameterKey: "ALFA"},
+	)
+	assert.StringContains(t, "Alfa Operations", result)
+}
 
 func TestCreateAndGetPage(t *testing.T) {
 	c := base.New(t).Tools()
@@ -299,7 +311,7 @@ func TestDeleteDraftWithoutDraftFlagFails(t *testing.T) {
 
 func TestToolCount(t *testing.T) {
 	c := base.New(t).Tools()
-	assert.Count(t, 32, c.ListTools())
+	assert.Count(t, 33, c.ListTools())
 }
 
 func TestUpdatePage(t *testing.T) {

@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/andygrunwald/go-jira"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 )
 
 func (c *Client) SetFieldMulti(
+	x context.Context,
 	projectKey string,
 	issueType string,
 	i *jira.Issue,
@@ -20,7 +22,7 @@ func (c *Client) SetFieldMulti(
 		return e
 	}
 
-	valid, e := c.CustomFieldValues(projectKey, issueType, fieldName)
+	valid, e := c.CustomFieldValues(x, projectKey, issueType, fieldName)
 
 	if e != nil {
 		return e
@@ -35,5 +37,5 @@ func (c *Client) SetFieldMulti(
 		)
 	}
 
-	return c.SetField(i, fieldName, valueNames)
+	return c.SetField(x, i, fieldName, valueNames)
 }

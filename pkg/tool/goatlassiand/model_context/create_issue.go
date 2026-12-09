@@ -54,6 +54,7 @@ func (s *Server) createIssue(
 	}
 
 	created, i := s.service.CreateIssue(
+		x,
 		project,
 		issueType,
 		summary,

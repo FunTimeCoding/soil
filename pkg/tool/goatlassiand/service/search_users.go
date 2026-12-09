@@ -6,12 +6,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) SearchUsers(query string) ([]jira.User, error) {
+func (s *Service) SearchUsers(
+	x context.Context,
+	query string,
+) ([]jira.User, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.jiraGuard,
-		func(context.Context) ([]jira.User, error) {
-			return s.jira.FindUsers(query)
+		func(y context.Context) ([]jira.User, error) {
+			return s.jira.FindUsers(y, query)
 		},
 	)
 }

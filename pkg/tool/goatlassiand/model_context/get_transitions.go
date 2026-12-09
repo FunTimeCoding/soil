@@ -17,7 +17,7 @@ func (s *Server) getTransitions(
 		return response.Fail("key is required: %v", f)
 	}
 
-	result, g := s.service.Transitions(key)
+	result, g := s.service.Transitions(x, key)
 
 	if g != nil {
 		return s.answer(x, g)

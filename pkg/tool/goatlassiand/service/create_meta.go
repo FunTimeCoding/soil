@@ -8,14 +8,15 @@ import (
 )
 
 func (s *Service) CreateMeta(
+	x context.Context,
 	project string,
 	issueType string,
 ) (*jira.MetaIssueType, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.jiraGuard,
-		func(context.Context) (*jira.MetaIssueType, error) {
-			p, e := s.jira.MetaProject(project)
+		func(y context.Context) (*jira.MetaIssueType, error) {
+			p, e := s.jira.MetaProject(y, project)
 
 			if e != nil {
 				return nil, fmt.Errorf("read project metadata: %w", e)

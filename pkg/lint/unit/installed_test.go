@@ -69,7 +69,7 @@ func TestCommandInDownstreamCheckoutBelongsToDownstream(t *testing.T) {
 	assert.String(
 		t,
 		"example.com/downstream",
-		installed.OwnerOf(upstream, constant.FixtureCommandName),
+		installed.CommandOwner(upstream, constant.FixtureCommandName),
 	)
 }
 
@@ -84,7 +84,7 @@ func TestCommandInOneCheckoutBelongsToIt(t *testing.T) {
 	assert.String(
 		t,
 		"example.com/upstream",
-		installed.OwnerOf(upstream, "bravo"),
+		installed.CommandOwner(upstream, "bravo"),
 	)
 }
 
@@ -101,7 +101,7 @@ func TestCommandRepackagedDownstreamBelongsToUpstream(t *testing.T) {
 	assert.String(
 		t,
 		"example.com/upstream",
-		installed.OwnerOf(upstream, "delta"),
+		installed.CommandOwner(upstream, "delta"),
 	)
 }
 
@@ -109,5 +109,5 @@ func TestCommandInUnrelatedCheckoutsBelongsToNone(t *testing.T) {
 	o := installed_tester.New(t)
 	first := o.Checkout("first", "example.com/first", nil, "charlie")
 	o.Checkout("second", "example.com/second", nil, "charlie")
-	assert.String(t, "", installed.OwnerOf(first, "charlie"))
+	assert.String(t, "", installed.CommandOwner(first, "charlie"))
 }

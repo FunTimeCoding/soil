@@ -1,14 +1,20 @@
 package grafana
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"context"
+	"github.com/funtimecoding/soil/pkg/grafana/refusal"
 	"github.com/grafana/grafana-openapi-client-go/client/folders"
 	"github.com/grafana/grafana-openapi-client-go/models"
 )
 
-func (c *Client) Folders() []*models.FolderSearchHit {
-	r, e := c.client.Folders.GetFolders(&folders.GetFoldersParams{})
-	errors.PanicOnError(e)
+func (c *Client) Folders(x context.Context) ([]*models.FolderSearchHit, error) {
+	r, e := c.client.Folders.GetFolders(
+		folders.NewGetFoldersParamsWithContext(x),
+	)
 
-	return r.Payload
+	if e != nil {
+		return nil, refusal.Classify(e)
+	}
+
+	return r.Payload, nil
 }

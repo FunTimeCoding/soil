@@ -158,6 +158,10 @@ type Client interface {
 		x context.Context,
 		body client.PostReleaseJSONRequestBody,
 	) error
+	PostReservation(
+		x context.Context,
+		body client.PostReservationJSONRequestBody,
+	) (*client.RegisterResponse, error)
 	PostSend(
 		x context.Context,
 		body client.PostSendJSONRequestBody,

@@ -13,7 +13,7 @@ func (s *Server) DeleteGroupName(
 	x context.Context,
 	r server.DeleteGroupNameRequestObject,
 ) (server.DeleteGroupNameResponseObject, error) {
-	e := s.service.DeleteGroup(r.Name)
+	e := s.service.DeleteGroup(x, r.Name)
 
 	if not_found.Is(e) {
 		return server.DeleteGroupName404JSONResponse{Error: e.Error()}, nil

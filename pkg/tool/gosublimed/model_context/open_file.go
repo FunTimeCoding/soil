@@ -12,7 +12,7 @@ func (s *Server) OpenFile(
 	_ mcp.CallToolRequest,
 	a argument.OpenFile,
 ) (*mcp.CallToolResult, error) {
-	v, e := s.service.OpenFile(a.FilePath)
+	v, e := s.service.OpenFile(x, a.FilePath)
 
 	if e != nil {
 		return s.answer(x, e)

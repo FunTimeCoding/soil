@@ -10,14 +10,6 @@ func NewEnvironment(o ...Option) *Client {
 		o = append(o, WithDefaultProjectKey(s))
 	}
 
-	if s := environment.Optional(constant.JiraDefaultProjectNameEnvironment); s != "" {
-		o = append(o, WithDefaultProjectName(s))
-	}
-
-	if s := environment.Optional(constant.JiraDefaultIssueTypeEnvironment); s != "" {
-		o = append(o, WithDefaultIssueType(s))
-	}
-
 	if v := environment.Slice(constant.JiraClosedStatusEnvironment); len(v) > 0 {
 		o = append(o, WithClosedStatus(v))
 	}

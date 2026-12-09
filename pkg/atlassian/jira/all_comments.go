@@ -1,13 +1,19 @@
 package jira
 
-import "github.com/andygrunwald/go-jira"
+import (
+	"context"
+	"github.com/andygrunwald/go-jira"
+)
 
-func (c *Client) allComments(key string) ([]*jira.Comment, error) {
+func (c *Client) allComments(
+	x context.Context,
+	key string,
+) ([]*jira.Comment, error) {
 	var result []*jira.Comment
 	startAt := 0
 
 	for {
-		p, e := c.commentPage(key, startAt)
+		p, e := c.commentPage(x, key, startAt)
 
 		if e != nil {
 			return nil, e

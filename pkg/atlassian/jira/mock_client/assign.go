@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/andygrunwald/go-jira"
+import (
+	"context"
+	"github.com/andygrunwald/go-jira"
+)
 
 func (c *Client) Assign(
+	_ context.Context,
 	_ string,
 	_ *jira.User,
 ) error {

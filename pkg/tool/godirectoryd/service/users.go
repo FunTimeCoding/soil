@@ -8,12 +8,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/types/user"
 )
 
-func (s *Service) Users() ([]*user.User, error) {
+func (s *Service) Users(x context.Context) ([]*user.User, error) {
 	found, e := peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*search_record.Record, error) {
+		func(y context.Context) ([]*search_record.Record, error) {
 			return s.directory.Search(
+				y,
 				directoryConstant.PersonFilter,
 				[]string{
 					directoryConstant.AccountAttribute,

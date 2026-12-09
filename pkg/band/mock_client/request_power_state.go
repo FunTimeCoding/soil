@@ -1,6 +1,11 @@
 package mock_client
 
-func (c *Client) RequestPowerState(state int) error {
+import "context"
+
+func (c *Client) RequestPowerState(
+	_ context.Context,
+	state int,
+) error {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 	c.requested = append(c.requested, state)

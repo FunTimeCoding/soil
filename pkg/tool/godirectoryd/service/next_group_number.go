@@ -1,9 +1,12 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/godirectoryd/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/constant"
+)
 
-func (s *Service) nextGroupNumber() (int, error) {
-	found, e := s.Groups()
+func (s *Service) nextGroupNumber(x context.Context) (int, error) {
+	found, e := s.Groups(x)
 
 	if e != nil {
 		return 0, e

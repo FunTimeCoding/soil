@@ -1,15 +1,17 @@
 package band
 
 import (
+	"context"
 	"encoding/xml"
 	"github.com/funtimecoding/soil/pkg/band/constant"
 )
 
 func get[T any](
+	x context.Context,
 	c *Client,
 	resource string,
 ) (*T, error) {
-	body, e := c.call(constant.GetAction, resource, "", "")
+	body, e := c.call(x, constant.GetAction, resource, "", "")
 
 	if e != nil {
 		return nil, e

@@ -8,7 +8,6 @@ import (
 const (
 	JiraDefaultProjectKeyEnvironment  = "JIRA_DEFAULT_PROJECT_KEY"
 	JiraDefaultProjectNameEnvironment = "JIRA_DEFAULT_PROJECT_NAME"
-	JiraDefaultIssueTypeEnvironment   = "JIRA_DEFAULT_ISSUE_TYPE"
 
 	JiraClosedStatusEnvironment = "JIRA_CLOSED_STATUS"
 

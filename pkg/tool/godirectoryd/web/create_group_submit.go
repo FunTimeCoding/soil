@@ -13,7 +13,7 @@ func (s *Server) createGroupSubmit(
 	r *http.Request,
 ) {
 	errors.PanicOnError(r.ParseForm())
-	_, e := s.service.CreateGroup(r.FormValue(constant.NameField))
+	_, e := s.service.CreateGroup(r.Context(), r.FormValue(constant.NameField))
 
 	if e != nil {
 		form.IdentifierRedirect(

@@ -1,16 +1,20 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
+)
 
 func (c *Client) Search(
-	string,
-	...any,
+	x context.Context,
+	_ string,
+	_ ...any,
 ) ([]*issue.Issue, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}
 
-	if e := c.failures.Caller(); e != nil {
+	if e := c.failures.Wait(x); e != nil {
 		return nil, e
 	}
 

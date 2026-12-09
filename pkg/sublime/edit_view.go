@@ -1,6 +1,7 @@
 package sublime
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/sublime/view"
 	"github.com/funtimecoding/soil/pkg/web/requester/request"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) EditView(
+	x context.Context,
 	identifier int,
 	old string,
 	new string,
@@ -17,6 +19,7 @@ func (c *Client) EditView(
 
 	if e := c.requester.Notation(
 		request.New(http.MethodPut, fmt.Sprintf("/views/%d", identifier)).
+			WithContext(x).
 			WithNotation(
 				map[string]any{
 					"old_string":  old,

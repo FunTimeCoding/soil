@@ -1,10 +1,14 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
 func (c *Client) MustComment(
+	x context.Context,
 	key string,
 	body string,
 ) {
-	errors.PanicOnError(c.Comment(key, body))
+	errors.PanicOnError(c.Comment(x, key, body))
 }

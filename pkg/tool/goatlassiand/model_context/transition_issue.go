@@ -24,7 +24,7 @@ func (s *Server) transitionIssue(
 		return response.Fail("transition_identifier is required: %v", g)
 	}
 
-	if h := s.service.Transition(key, transition); h != nil {
+	if h := s.service.Transition(x, key, transition); h != nil {
 		return s.answer(x, h)
 	}
 

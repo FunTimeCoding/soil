@@ -15,6 +15,7 @@ func (s *Server) createUserSubmit(
 	errors.PanicOnError(r.ParseForm())
 	account := r.FormValue(constant.AccountField)
 	_, e := s.service.CreateUser(
+		r.Context(),
 		account,
 		r.FormValue(constant.NameField),
 		r.FormValue(constant.SurnameField),

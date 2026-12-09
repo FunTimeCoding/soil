@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/atlassian/jira/custom_field_value"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/atlassian/jira/custom_field_value"
+)
 
 func (c *Client) CustomFieldValues(
+	_ context.Context,
 	_ string,
 	_ string,
 	_ string,

@@ -14,7 +14,7 @@ func (s *Server) PostGroupNameMember(
 	x context.Context,
 	r server.PostGroupNameMemberRequestObject,
 ) (server.PostGroupNameMemberResponseObject, error) {
-	result, e := s.service.AddMember(r.Name, r.Body.Account)
+	result, e := s.service.AddMember(x, r.Name, r.Body.Account)
 
 	if not_found.Is(e) {
 		return server.PostGroupNameMember404JSONResponse{Error: e.Error()}, nil

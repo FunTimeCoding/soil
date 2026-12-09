@@ -23,7 +23,7 @@ func (s *Server) deleteComment(
 		return response.Fail("identifier is required: %v", g)
 	}
 
-	if e := s.service.DeleteComment(key, identifier); e != nil {
+	if e := s.service.DeleteComment(x, key, identifier); e != nil {
 		return s.answer(x, e)
 	}
 

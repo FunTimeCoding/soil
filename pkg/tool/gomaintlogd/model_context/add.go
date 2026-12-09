@@ -6,7 +6,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/notation"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/store/entry"
-	"github.com/funtimecoding/soil/pkg/web/authorization/actor"
+	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
+	"github.com/funtimecoding/soil/pkg/web/guard"
 	"github.com/mark3labs/mcp-go/mcp"
 	"time"
 )
@@ -21,15 +22,25 @@ func (s *Server) add(
 		return response.Fail("action is required: %v", f)
 	}
 
-	declared, g := r.RequireString(constant.Actor)
+	declared := ""
 
-	if g != nil {
-		return response.Fail("actor is required: %v", g)
+	if !s.signOn {
+		named, g := r.RequireString(constant.Actor)
+
+		if g != nil {
+			return response.Fail("actor is required: %v", g)
+		}
+
+		declared = named
 	}
 
 	e := entry.Stub()
 	e.Action = action
-	e.Actor = *actor.NewSession(declared)
+	e.Actor = *guard.Actor(x, declared)
+
+	if e.Actor.Kind == webConstant.ActorKindNone {
+		return response.Fail(constant.SessionUnnamed)
+	}
 
 	if y := r.GetString(constant.System, ""); y != "" {
 		e.System = y

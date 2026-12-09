@@ -30,7 +30,7 @@ func (s *Server) GetStatus(
 		), nil
 	}
 
-	v, f := s.service.Status(instance)
+	v, f := s.service.Status(x, instance)
 
 	if validation.Is(f) {
 		return server.GetStatus400JSONResponse(*clientError(f)), nil

@@ -8,6 +8,7 @@ import (
 )
 
 func (s *Service) ReadHistory(
+	x context.Context,
 	identifier string,
 	count int,
 ) (*history.History, error) {
@@ -16,10 +17,10 @@ func (s *Service) ReadHistory(
 	}
 
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (*history.History, error) {
-			return s.client.ReadHistory(identifier, count)
+		func(y context.Context) (*history.History, error) {
+			return s.client.ReadHistory(y, identifier, count)
 		},
 	)
 }

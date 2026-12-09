@@ -1,18 +1,24 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/band/face"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/status"
 )
 
-func (s *Service) Status(instance string) (*status.Status, error) {
+func (s *Service) Status(
+	x context.Context,
+	instance string,
+) (*status.Status, error) {
 	return guarded(
+		x,
 		s,
 		instance,
-		func(c face.BandClient) (*status.Status, error) {
+		func(y context.Context, c face.BandClient) (*status.Status, error) {
 			result := status.New(instance)
 
 			for _, read := range []func(
+				context.Context,
 				face.BandClient,
 				*status.Status,
 			) error{
@@ -24,7 +30,7 @@ func (s *Service) Status(instance string) (*status.Status, error) {
 				readConsent,
 				readPower,
 			} {
-				if e := read(c, result); e != nil {
+				if e := read(y, c, result); e != nil {
 					return nil, e
 				}
 			}

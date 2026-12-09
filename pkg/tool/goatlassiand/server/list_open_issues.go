@@ -19,7 +19,7 @@ func (s *Server) ListOpenIssues(
 		project = *r.Params.Project
 	}
 
-	result, e := s.service.OpenIssues(project)
+	result, e := s.service.OpenIssues(x, project)
 
 	if validation.Is(e) {
 		return server.ListOpenIssues400JSONResponse{Error: e.Error()}, nil

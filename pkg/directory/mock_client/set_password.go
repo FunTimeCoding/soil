@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/directory/constant"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 )
 
 func (c *Client) SetPassword(
+	_ context.Context,
 	distinguishedName string,
 	_ string,
 ) error {

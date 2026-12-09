@@ -33,7 +33,7 @@ func (s *Server) getCreateMeta(
 		}
 	}
 
-	t, h := s.service.CreateMeta(project, issueType)
+	t, h := s.service.CreateMeta(x, project, issueType)
 
 	if h != nil {
 		return s.answer(x, h)

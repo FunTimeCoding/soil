@@ -13,7 +13,7 @@ func (s *Server) AddIssueComment(
 	x context.Context,
 	r server.AddIssueCommentRequestObject,
 ) (server.AddIssueCommentResponseObject, error) {
-	e := s.service.Comment(r.Key, r.Body.Body)
+	e := s.service.Comment(x, r.Key, r.Body.Body)
 
 	if validation.Is(e) {
 		return server.AddIssueComment400JSONResponse{Error: e.Error()}, nil

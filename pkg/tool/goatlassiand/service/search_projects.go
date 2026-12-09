@@ -8,15 +8,16 @@ import (
 )
 
 func (s *Service) SearchProjects(
+	x context.Context,
 	query string,
 	limit int,
 	detail bool,
 ) ([]*project_match.Match, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.jiraGuard,
-		func(context.Context) ([]*project_match.Match, error) {
-			projects, e := s.jira.Projects()
+		func(y context.Context) ([]*project_match.Match, error) {
+			projects, e := s.jira.Projects(y)
 
 			if e != nil {
 				return nil, e
@@ -41,7 +42,7 @@ func (s *Service) SearchProjects(
 				m := project_match.New(p.Key, p.Name, p.ProjectTypeKey)
 
 				if detail {
-					d, f := s.jira.Project(p.Key)
+					d, f := s.jira.Project(y, p.Key)
 
 					if f != nil {
 						return nil, f

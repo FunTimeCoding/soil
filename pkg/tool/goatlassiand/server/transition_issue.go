@@ -13,7 +13,7 @@ func (s *Server) TransitionIssue(
 	x context.Context,
 	r server.TransitionIssueRequestObject,
 ) (server.TransitionIssueResponseObject, error) {
-	e := s.service.Transition(r.Key, r.Body.TransitionIdentifier)
+	e := s.service.Transition(x, r.Key, r.Body.TransitionIdentifier)
 
 	if validation.Is(e) {
 		return server.TransitionIssue400JSONResponse{Error: e.Error()}, nil

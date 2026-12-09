@@ -1,12 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/iterm/screen"
 	"github.com/funtimecoding/soil/pkg/iterm/session"
 )
 
-func (c *Client) CreateTab() (*session.Session, error) {
+func (c *Client) CreateTab(context.Context) (*session.Session, error) {
 	if c.Failure != nil {
 		return session.Stub(), c.Failure
 	}

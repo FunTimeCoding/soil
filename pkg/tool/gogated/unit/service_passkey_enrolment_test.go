@@ -40,6 +40,7 @@ func TestPasskeyEnrolledThenSignsIn(t *testing.T) {
 	assert.FatalOnError(t, h)
 	session, challenge := key.Begin(b)
 	u, i := b.Service().FinishPasskeySignIn(
+		t.Context(),
 		session,
 		key.Sign("laptop-key", handle, challenge, b.Issuer(), 1),
 	)

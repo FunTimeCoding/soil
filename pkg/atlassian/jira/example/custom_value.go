@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/system/environment"
@@ -12,5 +13,8 @@ func CustomValue() {
 	f := environment.Required(constant.JiraTestFieldEnvironment)
 	c := common.Jira().SetVerbose(true)
 	defer c.Close()
-	console.Format("Field value: %s\n", c.MustIssue(i).CustomValue(f))
+	console.Format(
+		"Field value: %s\n",
+		c.MustIssue(context.Background(), i).CustomValue(f),
+	)
 }

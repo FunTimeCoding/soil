@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/andygrunwald/go-jira"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
 )
 
 func (c *Client) NewIssue(
+	_ context.Context,
 	projectKey string,
 	issueType string,
 	summary string,

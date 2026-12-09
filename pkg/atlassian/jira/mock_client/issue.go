@@ -1,11 +1,15 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 )
 
-func (c *Client) Issue(key string) (*issue.Issue, error) {
+func (c *Client) Issue(
+	_ context.Context,
+	key string,
+) (*issue.Issue, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

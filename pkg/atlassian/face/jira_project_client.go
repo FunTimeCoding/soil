@@ -1,13 +1,20 @@
 package face
 
-import "github.com/andygrunwald/go-jira"
+import (
+	"context"
+	"github.com/andygrunwald/go-jira"
+)
 
 type JiraProjectClient interface {
-	Project(key string) (*jira.Project, error)
-	MustProject(key string) *jira.Project
-	Projects() (*jira.ProjectList, error)
-	MustProjects() *jira.ProjectList
-	User() (*jira.User, error)
-	MustUser() *jira.User
-	FindUsers(query string) ([]jira.User, error)
+	Project(
+		x context.Context,
+		key string,
+	) (*jira.Project, error)
+	Projects(x context.Context) (*jira.ProjectList, error)
+	User(x context.Context) (*jira.User, error)
+	MustUser(x context.Context) *jira.User
+	FindUsers(
+		x context.Context,
+		query string,
+	) ([]jira.User, error)
 }

@@ -6,12 +6,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) ReadScreen(identifier string) (*screen.Screen, error) {
+func (s *Service) ReadScreen(
+	x context.Context,
+	identifier string,
+) (*screen.Screen, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (*screen.Screen, error) {
-			return s.client.ReadScreen(identifier)
+		func(y context.Context) (*screen.Screen, error) {
+			return s.client.ReadScreen(y, identifier)
 		},
 	)
 }

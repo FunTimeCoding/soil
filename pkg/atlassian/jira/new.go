@@ -44,7 +44,7 @@ func New(
 		result.closedStatus = []string{constant.JiraClosed}
 	}
 
-	_, e := result.User()
+	_, e := result.User(result.context)
 	errors.PanicOnError(e)
 
 	return result

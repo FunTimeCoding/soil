@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/sublime/view"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/sublime/view"
+)
 
 func (c *Client) CreateView(
+	_ context.Context,
 	title string,
 	content string,
 	syntax string,

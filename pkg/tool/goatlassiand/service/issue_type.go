@@ -7,12 +7,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) IssueType(i *issue.Issue) (*jira.MetaIssueType, error) {
+func (s *Service) IssueType(
+	x context.Context,
+	i *issue.Issue,
+) (*jira.MetaIssueType, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.jiraGuard,
-		func(context.Context) (*jira.MetaIssueType, error) {
-			p, e := s.jira.MetaProject(i.Raw.Fields.Project.Key)
+		func(y context.Context) (*jira.MetaIssueType, error) {
+			p, e := s.jira.MetaProject(y, i.Raw.Fields.Project.Key)
 
 			if e != nil {
 				return nil, e

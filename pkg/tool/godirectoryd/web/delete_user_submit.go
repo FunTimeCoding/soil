@@ -14,7 +14,10 @@ func (s *Server) deleteUserSubmit(
 ) {
 	errors.PanicOnError(r.ParseForm())
 
-	if e := s.service.DeleteUser(r.FormValue(constant.AccountField)); e != nil {
+	if e := s.service.DeleteUser(
+		r.Context(),
+		r.FormValue(constant.AccountField),
+	); e != nil {
 		form.Redirect(w, r, constant.UserPath, e.Error(), url.Values{})
 
 		return

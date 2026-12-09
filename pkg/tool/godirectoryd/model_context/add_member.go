@@ -12,7 +12,7 @@ func (s *Server) addMember(
 	_ mcp.CallToolRequest,
 	a argument.Member,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.AddMember(a.Name, a.Account)
+	result, e := s.service.AddMember(x, a.Name, a.Account)
 
 	if e != nil {
 		return s.answer(x, e)

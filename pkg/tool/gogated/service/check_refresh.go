@@ -22,7 +22,7 @@ func (s *Service) CheckRefresh(
 		return fosite.ErrServerError.WithHint("unexpected session type")
 	}
 
-	u, e := s.AllowedUser(q.GetSession().GetSubject())
+	u, e := s.AllowedUser(r.Context(), q.GetSession().GetSubject())
 
 	if unavailable.Is(e) {
 		return fosite.ErrTemporarilyUnavailable.WithWrap(e)

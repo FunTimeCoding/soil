@@ -19,7 +19,7 @@ func (s *Server) power(
 		return s.answer(x, e)
 	}
 
-	change, f := s.service.Power(instance, operation, force)
+	change, f := s.service.Power(x, instance, operation, force)
 
 	if validation.Is(f) || conflict.Is(f) {
 		return response.Fail("%s", f)

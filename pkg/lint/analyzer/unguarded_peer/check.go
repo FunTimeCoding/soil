@@ -21,7 +21,7 @@ func Check(
 	}
 
 	wrappers := guardingFunctions(p)
-	inside := insideFunctions(p, wrappers)
+	wrapped := wrappedFunctions(p, wrappers)
 
 	for _, file := range p.Syntax {
 		if ast.IsGenerated(file) {
@@ -54,7 +54,7 @@ func Check(
 					!clients[holder(p, s.X)] ||
 					!answersError(selection.Obj()) ||
 					inGuard(p, stack, wrappers) ||
-					inside[enclosing(p, stack)] {
+					wrapped[enclosing(p, stack)] {
 					return true
 				}
 

@@ -10,7 +10,7 @@ func (s *Server) getLinkTypes(
 	x context.Context,
 	_ mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
-	types, e := s.service.LinkTypes()
+	types, e := s.service.LinkTypes(x)
 
 	if e != nil {
 		return s.answer(x, e)

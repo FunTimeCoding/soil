@@ -1,11 +1,13 @@
 package jira
 
 import (
+	"context"
 	"github.com/andygrunwald/go-jira"
 	"github.com/funtimecoding/soil/pkg/errors"
 )
 
 func (c *Client) MustSetFieldMulti(
+	x context.Context,
 	projectKey string,
 	issueType string,
 	i *jira.Issue,
@@ -13,6 +15,6 @@ func (c *Client) MustSetFieldMulti(
 	valueNames []string,
 ) {
 	errors.PanicOnError(
-		c.SetFieldMulti(projectKey, issueType, i, fieldName, valueNames),
+		c.SetFieldMulti(x, projectKey, issueType, i, fieldName, valueNames),
 	)
 }

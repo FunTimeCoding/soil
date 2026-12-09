@@ -15,6 +15,7 @@ func (s *Server) PostUser(
 	r server.PostUserRequestObject,
 ) (server.PostUserResponseObject, error) {
 	result, e := s.service.CreateUser(
+		x,
 		r.Body.Account,
 		r.Body.Name,
 		r.Body.Surname,

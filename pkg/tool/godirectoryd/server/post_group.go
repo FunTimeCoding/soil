@@ -14,7 +14,7 @@ func (s *Server) PostGroup(
 	x context.Context,
 	r server.PostGroupRequestObject,
 ) (server.PostGroupResponseObject, error) {
-	result, e := s.service.CreateGroup(r.Body.Name)
+	result, e := s.service.CreateGroup(x, r.Body.Name)
 
 	if validation.Is(e) {
 		return server.PostGroup400JSONResponse{Error: e.Error()}, nil

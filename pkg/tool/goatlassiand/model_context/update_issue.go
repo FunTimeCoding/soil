@@ -43,6 +43,7 @@ func (s *Server) updateIssue(
 	}
 
 	result, g := s.service.UpdateIssue(
+		x,
 		key,
 		r.GetString(constant.Summary, ""),
 		r.GetString("description", ""),

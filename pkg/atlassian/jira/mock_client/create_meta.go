@@ -1,8 +1,14 @@
 package mock_client
 
-import "github.com/andygrunwald/go-jira"
+import (
+	"context"
+	"github.com/andygrunwald/go-jira"
+)
 
-func (c *Client) CreateMeta(string) (*jira.CreateMetaInfo, error) {
+func (c *Client) CreateMeta(
+	context.Context,
+	string,
+) (*jira.CreateMetaInfo, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

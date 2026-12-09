@@ -1,12 +1,16 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/directory/constant"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"slices"
 )
 
-func (c *Client) Delete(distinguishedName string) error {
+func (c *Client) Delete(
+	_ context.Context,
+	distinguishedName string,
+) error {
 	if c.Failure != nil {
 		return c.Failure
 	}

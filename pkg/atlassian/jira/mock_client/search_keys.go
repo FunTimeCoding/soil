@@ -1,6 +1,9 @@
 package mock_client
 
+import "context"
+
 func (c *Client) SearchKeys(
+	_ context.Context,
 	_ string,
 	_ ...any,
 ) ([]string, error) {

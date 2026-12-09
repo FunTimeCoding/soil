@@ -14,6 +14,7 @@ var Identity = identity.New(
 
 const (
 	NameEnvironment      = webConstant.ClaudeSessionEnvironment
+	ResumeFlag           = "resume"
 	HostEnvironment      = "GOCLAUDE_HOST"
 	PortEnvironment      = "GOCLAUDE_PORT"
 	InsecureEnvironment  = "GOCLAUDE_INSECURE"

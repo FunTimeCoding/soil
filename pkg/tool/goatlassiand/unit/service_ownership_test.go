@@ -11,7 +11,28 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/outage_tester"
 	"go.uber.org/goleak"
 	"testing"
+	"time"
 )
+
+func TestClosingClockCancelsPlateRefreshInFlight(t *testing.T) {
+	s := service_tester.New(t)
+	s.Jira.Hold(s.Jira.Search)
+	workers := s.Daemon().Workers()
+	clock := workers[len(workers)-1]
+	clock.Start()
+	<-s.Jira.Entered(s.Jira.Search)
+	closed := make(chan struct{})
+	go func() {
+		clock.Close()
+		close(closed)
+	}()
+
+	select {
+	case <-closed:
+	case <-time.After(time.Second):
+		t.Fatal("Close waited on a plate refresh it should have cancelled")
+	}
+}
 
 func TestDaemonClosesBothClientsItBuilt(t *testing.T) {
 	s := service_tester.New(t)
@@ -59,12 +80,12 @@ func TestRefreshFillsPlateAndNotifiesOnlyOnChange(t *testing.T) {
 		issue.New(issue.Raw("ALFA-1"), issue.FixtureOption()),
 	}
 	v := s.Service()
-	assert.Count(t, 0, v.RefreshPlate())
+	assert.Count(t, 0, v.RefreshPlate(t.Context()))
 	assert.Count(t, 1, v.CurrentPlate().Issues)
 	assert.String(t, "ALFA-1", v.CurrentPlate().Issues[0].Key)
 	assert.Integer(t, 1, len(changes))
 	<-changes
-	assert.Count(t, 0, v.RefreshPlate())
+	assert.Count(t, 0, v.RefreshPlate(t.Context()))
 	assert.Integer(t, 0, len(changes))
 }
 
@@ -72,7 +93,7 @@ func TestFailedRefreshIsReportableAndKeepsPlate(t *testing.T) {
 	s := service_tester.New(t)
 	s.Jira.Fail(s.Jira.Search, errors.Format("search refused", "ALFA"))
 	v := s.Service()
-	failures := v.RefreshPlate()
+	failures := v.RefreshPlate(t.Context())
 	assert.Count(t, 1, failures)
 	assert.True(t, classify.Reportable(failures[0]))
 	assert.Count(t, 0, v.CurrentPlate().Issues)
@@ -81,7 +102,7 @@ func TestFailedRefreshIsReportableAndKeepsPlate(t *testing.T) {
 func TestOutageIsLeftToGuard(t *testing.T) {
 	s := service_tester.New(t)
 	s.Jira.Fail(s.Jira.Search, outage_tester.RefusedDial())
-	failures := s.Service().RefreshPlate()
+	failures := s.Service().RefreshPlate(t.Context())
 	assert.Count(t, 1, failures)
 	assert.False(t, classify.Reportable(failures[0]))
 }

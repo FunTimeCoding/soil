@@ -1,30 +1,32 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/grafana"
 )
 
 func Read() {
-	g := grafana.NewEnvironment()
+	x := context.Background()
+	c := grafana.NewEnvironment()
 	console.Line("Folders")
+	folders, e := c.Folders(x)
+	errors.PanicOnError(e)
 
-	for _, f := range g.Folders() {
-		console.Format("  %s\n", f.Title)
+	for _, o := range folders {
+		console.Format("  %s\n", o.Title)
 	}
 
 	console.Line("Dashboards")
+	dashboards, f := c.Dashboards(x)
+	errors.PanicOnError(f)
 
-	for _, d := range g.Dashboards() {
-		console.Format("  %s\n", d.Title)
+	for _, d := range dashboards {
+		console.Format("  %s %s\n", d.Identifier, d.Title)
 	}
 
-	h := g.Home()
+	h, g := c.Home(x)
+	errors.PanicOnError(g)
 	console.Format("Home: %+v\n", h.Meta)
-	console.Line("Search")
-
-	for _, d := range g.Search() {
-		console.Format("  %s\n", d.Title)
-		console.Format("    %s\n", d.URL)
-	}
 }

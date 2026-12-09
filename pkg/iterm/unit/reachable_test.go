@@ -35,7 +35,7 @@ func TestSessionsFromRestartingBridgeAreUnavailable(t *testing.T) {
 		t,
 		http.StatusServiceUnavailable,
 		`{"error":"iTerm2 is starting"}`,
-	).Sessions()
+	).Sessions(t.Context())
 	assert.True(t, unavailable.Is(e))
 }
 

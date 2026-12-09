@@ -1,6 +1,7 @@
 package iterm
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/web/requester/request"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) SetTabTitle(
+	x context.Context,
 	tabIdentifier string,
 	title string,
 ) error {
@@ -15,7 +17,7 @@ func (c *Client) SetTabTitle(
 		request.New(
 			http.MethodPost,
 			fmt.Sprintf("/tabs/%s/title", tabIdentifier),
-		).WithNotation(map[string]string{"title": title}),
+		).WithContext(x).WithNotation(map[string]string{"title": title}),
 	)
 
 	if e != nil {

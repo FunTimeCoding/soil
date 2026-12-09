@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
+)
 
 func (c *Client) SearchFull(
+	_ context.Context,
 	_ string,
 	_ ...any,
 ) ([]*issue.Issue, error) {

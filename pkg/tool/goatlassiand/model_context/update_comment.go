@@ -29,7 +29,7 @@ func (s *Server) updateComment(
 		return response.Fail("body is required: %v", h)
 	}
 
-	if e := s.service.UpdateComment(key, identifier, body); e != nil {
+	if e := s.service.UpdateComment(x, key, identifier, body); e != nil {
 		return s.answer(x, e)
 	}
 

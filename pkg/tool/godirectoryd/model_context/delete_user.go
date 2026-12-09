@@ -13,7 +13,7 @@ func (s *Server) deleteUser(
 	_ mcp.CallToolRequest,
 	a argument.Account,
 ) (*mcp.CallToolResult, error) {
-	if e := s.service.DeleteUser(a.Account); e != nil {
+	if e := s.service.DeleteUser(x, a.Account); e != nil {
 		return s.answer(x, e)
 	}
 

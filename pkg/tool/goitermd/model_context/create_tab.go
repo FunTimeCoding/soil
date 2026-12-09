@@ -12,7 +12,7 @@ func (s *Server) CreateTab(
 	_ mcp.CallToolRequest,
 	_ argument.CreateTab,
 ) (*mcp.CallToolResult, error) {
-	v, e := s.service.CreateTab()
+	v, e := s.service.CreateTab(x)
 
 	if e != nil {
 		return s.answer(x, e)

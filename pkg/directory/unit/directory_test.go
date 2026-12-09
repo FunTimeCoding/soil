@@ -27,5 +27,8 @@ func TestRefusedDialIsOutage(t *testing.T) {
 	e := c.Reachable(t.Context())
 	assert.NotNil(t, connection.Classify(e))
 	assert.True(t, unreachable.Is(e))
-	assert.Error(t, c.Add("uid=alfa,dc=test", map[string][]string{}))
+	assert.Error(
+		t,
+		c.Add(t.Context(), "uid=alfa,dc=test", map[string][]string{}),
+	)
 }

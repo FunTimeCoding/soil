@@ -3,6 +3,7 @@ package store
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/callsign_reservation"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
 )
 
@@ -15,9 +16,18 @@ func (s *Store) AvailableNames() ([]string, error) {
 		return nil, e
 	}
 
+	var reserved []string
+
+	if e := s.database.Model(callsign_reservation.Stub()).Where(
+		fmt.Sprintf("%s > ?", constant.ReservedAt),
+		s.clock().Add(-constant.CallsignReservationWindow),
+	).Pluck(constant.Callsign, &reserved).Error; e != nil {
+		return nil, e
+	}
+
 	takenSet := map[string]bool{}
 
-	for _, name := range taken {
+	for _, name := range append(taken, reserved...) {
 		takenSet[name] = true
 	}
 

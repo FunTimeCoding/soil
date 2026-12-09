@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/errors/not_found"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/not_found"
+)
 
 func (c *Client) SendText(
+	_ context.Context,
 	identifier string,
 	text string,
 ) error {

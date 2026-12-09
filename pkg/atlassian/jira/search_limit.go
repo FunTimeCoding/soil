@@ -1,12 +1,14 @@
 package jira
 
 import (
+	"context"
 	"fmt"
 	"github.com/andygrunwald/go-jira"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
 )
 
 func (c *Client) SearchLimit(
+	x context.Context,
 	limit int,
 	query string,
 	a ...any,
@@ -15,7 +17,8 @@ func (c *Client) SearchLimit(
 		query = fmt.Sprintf(query, a...)
 	}
 
-	page, r, e := c.client.Issue.SearchV2JQL(
+	page, r, e := c.client.Issue.SearchV2JQLWithContext(
+		x,
 		query,
 		&jira.SearchOptionsV2{Fields: []string{"*all"}, MaxResults: limit},
 	)
@@ -24,7 +27,7 @@ func (c *Client) SearchLimit(
 		return nil, WrapError(r, e)
 	}
 
-	o, f := c.IssueOption()
+	o, f := c.IssueOption(x)
 
 	if f != nil {
 		return nil, f

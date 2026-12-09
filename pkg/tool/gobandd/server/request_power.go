@@ -32,6 +32,7 @@ func (s *Server) RequestPower(
 	}
 
 	change, f := s.service.Power(
+		x,
 		instance,
 		string(r.Body.Operation),
 		r.Body.Force != nil && *r.Body.Force,

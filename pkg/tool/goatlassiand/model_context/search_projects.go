@@ -21,6 +21,7 @@ func (s *Server) searchProjects(
 	}
 
 	matches, h := s.service.SearchProjects(
+		x,
 		r.GetString(generativeConstant.ParameterQuery, ""),
 		int(limit),
 		r.GetBool(constant.IncludeDescriptions, false),

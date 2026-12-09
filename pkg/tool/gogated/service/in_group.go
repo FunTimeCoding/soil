@@ -5,12 +5,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) inGroup(account string) (bool, error) {
+func (s *Service) inGroup(
+	x context.Context,
+	account string,
+) (bool, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.directoryGuard,
-		func(context.Context) (bool, error) {
-			return s.directory.InGroup(account)
+		func(y context.Context) (bool, error) {
+			return s.directory.InGroup(y, account)
 		},
 	)
 }

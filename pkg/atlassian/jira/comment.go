@@ -1,13 +1,17 @@
 package jira
 
-import "github.com/andygrunwald/go-jira"
+import (
+	"context"
+	"github.com/andygrunwald/go-jira"
+)
 
 func (c *Client) Comment(
+	x context.Context,
 	key string,
 	body string,
 ) error {
 	_, r, e := c.client.Issue.AddCommentWithContext(
-		c.context,
+		x,
 		key,
 		&jira.Comment{Body: body},
 	)

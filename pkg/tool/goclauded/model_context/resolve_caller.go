@@ -5,6 +5,8 @@ import (
 	telemetryConstant "github.com/funtimecoding/soil/pkg/telemetry/constant"
 	"github.com/funtimecoding/soil/pkg/telemetry/record"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/caller"
+	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
+	"github.com/funtimecoding/soil/pkg/web/guard"
 	"github.com/mark3labs/mcp-go/server"
 )
 
@@ -12,19 +14,36 @@ func (s *Server) resolveCaller(
 	x context.Context,
 	tool string,
 ) (*caller.Caller, error) {
-	session := server.ClientSessionFromContext(x)
+	name, sessionIdentifier := "", ""
 
-	if session == nil {
-		return caller.New(), nil
+	if a := guard.Actor(x, ""); a.Kind == webConstant.ActorKindSession {
+		found, e := s.roster.ResolveCallsign(a.Identifier)
+
+		if e != nil {
+			return nil, e
+		}
+
+		if found != "" {
+			name, sessionIdentifier = a.Identifier, found
+		}
 	}
 
-	modelContextSessionIdentifier := session.SessionID()
-	name, sessionIdentifier, e := s.roster.ResolveModelContextSession(
-		modelContextSessionIdentifier,
-	)
+	if sessionIdentifier == "" {
+		session := server.ClientSessionFromContext(x)
 
-	if e != nil {
-		return nil, e
+		if session == nil {
+			return caller.New(), nil
+		}
+
+		bound, identifier, e := s.roster.ResolveModelContextSession(
+			session.SessionID(),
+		)
+
+		if e != nil {
+			return nil, e
+		}
+
+		name, sessionIdentifier = bound, identifier
 	}
 
 	s.telemetry.Record(

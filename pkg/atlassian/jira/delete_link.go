@@ -1,7 +1,12 @@
 package jira
 
-func (c *Client) DeleteLink(identifier string) error {
-	r, e := c.client.Issue.DeleteLinkWithContext(c.context, identifier)
+import "context"
+
+func (c *Client) DeleteLink(
+	x context.Context,
+	identifier string,
+) error {
+	r, e := c.client.Issue.DeleteLinkWithContext(x, identifier)
 
 	return WrapError(r, e)
 }

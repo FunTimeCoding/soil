@@ -1,6 +1,7 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/directory/constant"
 	"github.com/funtimecoding/soil/pkg/directory/types/search_record"
 	"maps"
@@ -9,6 +10,7 @@ import (
 )
 
 func (c *Client) Search(
+	_ context.Context,
 	filter string,
 	_ []string,
 ) ([]*search_record.Record, error) {

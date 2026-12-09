@@ -8,16 +8,20 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosublimed/types/edit"
 )
 
-func (s *Service) EditView(change *edit.Edit) (*view.View, error) {
+func (s *Service) EditView(
+	x context.Context,
+	change *edit.Edit,
+) (*view.View, error) {
 	if change.Old == "" {
 		return nil, validation.New("old_string is required")
 	}
 
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*view.View, error) {
+		func(y context.Context) (*view.View, error) {
 			return s.client.EditView(
+				y,
 				change.Identifier,
 				change.Old,
 				change.New,

@@ -1,6 +1,7 @@
 package jira
 
 import (
+	"context"
 	"fmt"
 	"github.com/andygrunwald/go-jira"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) Search(
+	x context.Context,
 	query string,
 	a ...any,
 ) ([]*issue.Issue, error) {
@@ -15,7 +17,7 @@ func (c *Client) Search(
 		query = fmt.Sprintf(query, a...)
 	}
 
-	o, f := c.IssueOption()
+	o, f := c.IssueOption(x)
 
 	if f != nil {
 		return nil, f
@@ -25,7 +27,8 @@ func (c *Client) Search(
 	var token string
 
 	for {
-		page, r, e := c.client.Issue.SearchV2JQL(
+		page, r, e := c.client.Issue.SearchV2JQLWithContext(
+			x,
 			query,
 			&jira.SearchOptionsV2{
 				NextPageToken: token,

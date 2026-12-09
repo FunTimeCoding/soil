@@ -19,6 +19,7 @@ func New(
 	result.AddCommand(sessionBranch(c))
 	result.AddCommand(messageBranch(c))
 	result.AddCommand(register(c))
+	result.AddCommand(reserve(c))
 	result.AddCommand(sessionEnd(c))
 	result.AddCommand(turnEnd(c))
 	result.AddCommand(compaction(c))

@@ -19,7 +19,7 @@ func (s *Server) enableRedirection(
 		return s.answer(x, e)
 	}
 
-	enabled, f := s.service.EnableRedirection(instance)
+	enabled, f := s.service.EnableRedirection(x, instance)
 
 	if f != nil {
 		return s.answer(x, f)

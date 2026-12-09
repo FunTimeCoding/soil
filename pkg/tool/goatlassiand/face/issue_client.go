@@ -35,6 +35,10 @@ type IssueClient interface {
 		body string,
 	) error
 	ListProjects(x context.Context) ([]*client.JiraProject, error)
+	GetProject(
+		x context.Context,
+		key string,
+	) (*client.JiraProject, error)
 	CreateIssue(
 		x context.Context,
 		project string,

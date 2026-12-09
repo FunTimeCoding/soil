@@ -6,12 +6,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/sublime/view"
 )
 
-func (s *Service) Views() ([]*view.View, error) {
-	return peer.Guarded(
-		context.Background(),
-		s.guard,
-		func(context.Context) ([]*view.View, error) {
-			return s.client.Views()
-		},
-	)
+func (s *Service) Views(x context.Context) ([]*view.View, error) {
+	return peer.Guarded(x, s.guard, s.client.Views)
 }

@@ -43,7 +43,7 @@ func (s *Server) authorizePost(
 		source = s.defaultSource()
 	}
 
-	u, e := s.service.AuthenticateUser(mail, password, source)
+	u, e := s.service.AuthenticateUser(r.Context(), mail, password, source)
 
 	switch {
 	case unavailable.Is(e):

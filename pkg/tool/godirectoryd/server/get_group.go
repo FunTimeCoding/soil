@@ -12,7 +12,7 @@ func (s *Server) GetGroup(
 	x context.Context,
 	_ server.GetGroupRequestObject,
 ) (server.GetGroupResponseObject, error) {
-	result, e := s.service.Groups()
+	result, e := s.service.Groups(x)
 
 	if forbidden.Is(e) {
 		return server.GetGroup403JSONResponse{Error: e.Error()}, nil

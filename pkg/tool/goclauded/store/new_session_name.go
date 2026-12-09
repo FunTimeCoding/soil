@@ -1,0 +1,26 @@
+package store
+
+import (
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/callsign_reservation"
+)
+
+func (s *Store) newSessionName(reserved string) (string, error) {
+	if reserved != "" {
+		taken := s.database.Where(
+			"callsign = ? AND reserved_at > ?",
+			reserved,
+			s.clock().Add(-constant.CallsignReservationWindow),
+		).Delete(callsign_reservation.Stub())
+
+		if taken.Error != nil {
+			return "", taken.Error
+		}
+
+		if taken.RowsAffected > 0 {
+			return reserved, nil
+		}
+	}
+
+	return s.NextName()
+}

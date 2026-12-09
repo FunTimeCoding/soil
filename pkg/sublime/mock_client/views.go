@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/sublime/view"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/sublime/view"
+)
 
-func (c *Client) Views() ([]*view.View, error) {
+func (c *Client) Views(context.Context) ([]*view.View, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

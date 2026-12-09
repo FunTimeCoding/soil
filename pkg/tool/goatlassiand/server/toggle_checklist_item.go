@@ -15,7 +15,7 @@ func (s *Server) ToggleChecklistItem(
 	x context.Context,
 	r server.ToggleChecklistItemRequestObject,
 ) (server.ToggleChecklistItemResponseObject, error) {
-	items, e := s.service.ToggleChecklistItem(r.Key, r.Index)
+	items, e := s.service.ToggleChecklistItem(x, r.Key, r.Index)
 
 	if validation.Is(e) || ambiguous.Is(e) || not_selected.Is(e) {
 		return server.ToggleChecklistItem400JSONResponse{Error: e.Error()}, nil

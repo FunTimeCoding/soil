@@ -20,7 +20,7 @@ func recordedResolver(
 		clean := path.Clean(p)
 		d.AddPath(clean)
 
-		if outsideTrees(clean, siblings) {
+		if escapes(clean, siblings) {
 			d.Outside = true
 		}
 	}

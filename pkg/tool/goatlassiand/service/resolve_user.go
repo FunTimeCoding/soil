@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"fmt"
 	"github.com/andygrunwald/go-jira"
 	"github.com/funtimecoding/soil/pkg/errors/ambiguous"
@@ -8,12 +9,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/constant"
 )
 
-func (s *Service) ResolveUser(name string) (*jira.User, error) {
+func (s *Service) ResolveUser(
+	x context.Context,
+	name string,
+) (*jira.User, error) {
 	if name == constant.Unassign {
 		return nil, nil
 	}
 
-	users, e := s.SearchUsers(name)
+	users, e := s.SearchUsers(x, name)
 
 	if e != nil {
 		return nil, e

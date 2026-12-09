@@ -1,13 +1,20 @@
 package band
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/band/constant"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 )
 
-func (c *Client) EnableListener() error {
-	body, e := c.call(constant.GetAction, constant.RedirectionResource, "", "")
+func (c *Client) EnableListener(x context.Context) error {
+	body, e := c.call(
+		x,
+		constant.GetAction,
+		constant.RedirectionResource,
+		"",
+		"",
+	)
 
 	if e != nil {
 		return e
@@ -29,6 +36,7 @@ func (c *Client) EnableListener() error {
 		),
 	)
 	_, f := c.call(
+		x,
 		constant.PutAction,
 		constant.RedirectionResource,
 		"",

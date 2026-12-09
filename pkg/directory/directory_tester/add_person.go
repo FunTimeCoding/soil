@@ -1,17 +1,20 @@
 package directory_tester
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/directory"
 	"github.com/funtimecoding/soil/pkg/directory/constant"
 )
 
 func addPerson(
+	x context.Context,
 	c *directory.Client,
 	account string,
 	name string,
 ) {
 	add(
+		x,
 		c,
 		directory.UserName(c.Base(), account),
 		map[string][]string{

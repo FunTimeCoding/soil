@@ -53,6 +53,7 @@ func (s *Server) UpdateIssue(
 	}
 
 	result, e := s.service.UpdateIssue(
+		x,
 		r.Key,
 		summary,
 		description,

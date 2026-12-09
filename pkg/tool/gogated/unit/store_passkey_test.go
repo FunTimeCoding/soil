@@ -108,6 +108,21 @@ func TestPasskeyCredentialRoundTrip(t *testing.T) {
 	assert.Exported(t, *c, result[0].Credential())
 }
 
+func TestPasskeyUseNotRecreatingDeleted(t *testing.T) {
+	s := base.New(t).Store()
+	c := passkey_tester.New(t).Credential("gone")
+	p := passkey.New(c, "localhost", "user-1", "laptop", time.Now())
+	assert.FatalOnError(t, s.CreatePasskey(p))
+	found, e := s.DeletePasskey("user-1", p.Identifier)
+	assert.FatalOnError(t, e)
+	assert.True(t, found)
+	p.RecordUse(c, time.Now())
+	assert.FatalOnError(t, s.RecordPasskeyUse(p))
+	result, f := s.UserPasskeys("user-1", "localhost")
+	assert.FatalOnError(t, f)
+	assert.Count(t, 0, result)
+}
+
 func TestPasskeyUseRecorded(t *testing.T) {
 	s := base.New(t).Store()
 	c := passkey_tester.New(t).Credential("used")

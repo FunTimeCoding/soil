@@ -1,11 +1,15 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"slices"
 )
 
-func (c *Client) DeleteIssue(key string) error {
+func (c *Client) DeleteIssue(
+	_ context.Context,
+	key string,
+) error {
 	if c.Failure != nil {
 		return c.Failure
 	}

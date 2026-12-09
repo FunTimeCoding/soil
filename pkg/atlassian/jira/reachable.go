@@ -2,8 +2,8 @@ package jira
 
 import "context"
 
-func (c *Client) Reachable(_ context.Context) error {
-	_, e := c.User()
+func (c *Client) Reachable(x context.Context) error {
+	_, e := c.User(x)
 
 	return e
 }

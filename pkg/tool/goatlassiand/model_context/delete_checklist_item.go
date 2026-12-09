@@ -24,7 +24,7 @@ func (s *Server) deleteChecklistItem(
 		return response.Fail("index is required: %v", g)
 	}
 
-	items, h := s.service.DeleteChecklistItem(key, int(index))
+	items, h := s.service.DeleteChecklistItem(x, key, int(index))
 
 	if h != nil {
 		return s.answer(x, h)

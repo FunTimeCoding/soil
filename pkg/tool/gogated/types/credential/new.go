@@ -6,9 +6,11 @@ func New(
 	identifier string,
 	secret string,
 ) *Credential {
-	return &Credential{
-		Identifier: identifier,
-		Secret:     secret,
-		Notice:     constant.SecretNotice,
+	result := &Credential{Identifier: identifier, Secret: secret}
+
+	if secret != "" {
+		result.Notice = constant.SecretNotice
 	}
+
+	return result
 }

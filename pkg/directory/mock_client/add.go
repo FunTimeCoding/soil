@@ -1,12 +1,14 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/directory/constant"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"maps"
 )
 
 func (c *Client) Add(
+	_ context.Context,
 	distinguishedName string,
 	attributes map[string][]string,
 ) error {

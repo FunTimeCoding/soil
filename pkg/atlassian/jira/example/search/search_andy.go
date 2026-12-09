@@ -1,6 +1,7 @@
 package search
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/atlassian/face"
 	"github.com/funtimecoding/soil/pkg/console"
@@ -8,6 +9,7 @@ import (
 )
 
 func searchAndy(
+	x context.Context,
 	j face.JiraClient,
 	p string,
 	f *option.Format,
@@ -15,6 +17,7 @@ func searchAndy(
 	if true {
 		console.Line("Search")
 		issues := j.MustSearch(
+			x,
 			"project = %s AND status != %s",
 			p,
 			constant.JiraClosed,
@@ -29,6 +32,7 @@ func searchAndy(
 	if true {
 		console.Line("SearchLimit")
 		issues := j.MustSearchLimit(
+			x,
 			5,
 			"project = %s AND status != %s",
 			p,

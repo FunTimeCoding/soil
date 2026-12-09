@@ -1,20 +1,24 @@
 package jira
 
-import "github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
+)
 
 func (c *Client) SearchFull(
+	x context.Context,
 	query string,
 	a ...any,
 ) ([]*issue.Issue, error) {
 	var result []*issue.Issue
-	pages, f := c.SearchV3(query, a...)
+	pages, f := c.SearchV3(x, query, a...)
 
 	if f != nil {
 		return nil, f
 	}
 
 	for _, i := range pages {
-		v, e := c.Issue(i.Key)
+		v, e := c.Issue(x, i.Key)
 
 		if e != nil {
 			return nil, e

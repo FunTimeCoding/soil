@@ -1,22 +1,28 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/directory"
 	directoryConstant "github.com/funtimecoding/soil/pkg/directory/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/types/group"
 	"strconv"
 )
 
-func (s *Service) CreateGroup(name string) (*group.Group, error) {
-	number, e := s.nextGroupNumber()
+func (s *Service) CreateGroup(
+	x context.Context,
+	name string,
+) (*group.Group, error) {
+	number, e := s.nextGroupNumber(x)
 
 	if e != nil {
 		return nil, e
 	}
 
-	f := s.attempt(
-		func() error {
+	f := s.guard.Attempt(
+		context.WithoutCancel(x),
+		func(y context.Context) error {
 			return s.directory.Add(
+				y,
 				directory.GroupName(s.directory.Base(), name),
 				map[string][]string{
 					directoryConstant.ClassAttribute: {
@@ -35,5 +41,5 @@ func (s *Service) CreateGroup(name string) (*group.Group, error) {
 		return nil, f
 	}
 
-	return s.Group(name)
+	return s.Group(x, name)
 }

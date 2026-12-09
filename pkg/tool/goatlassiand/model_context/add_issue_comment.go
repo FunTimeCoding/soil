@@ -23,7 +23,7 @@ func (s *Server) addIssueComment(
 		return response.Fail("body is required: %v", g)
 	}
 
-	if h := s.service.Comment(key, body); h != nil {
+	if h := s.service.Comment(x, key, body); h != nil {
 		return s.answer(x, h)
 	}
 

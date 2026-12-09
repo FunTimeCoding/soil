@@ -1,8 +1,11 @@
 package mock_client
 
-import gobanddConstant "github.com/funtimecoding/soil/pkg/tool/gobandd/constant"
+import (
+	"context"
+	gobanddConstant "github.com/funtimecoding/soil/pkg/tool/gobandd/constant"
+)
 
-func (c *Client) EnableListener() error {
+func (c *Client) EnableListener(context.Context) error {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 	c.listener = true

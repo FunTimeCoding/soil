@@ -1,7 +1,10 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/band/response"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/band/response"
+)
 
-func (c *Client) Consent() (*response.Consent, error) {
+func (c *Client) Consent(context.Context) (*response.Consent, error) {
 	return response.NewConsent(), nil
 }

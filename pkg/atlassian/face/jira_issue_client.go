@@ -1,59 +1,90 @@
 package face
 
 import (
+	"context"
 	"github.com/andygrunwald/go-jira"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue/option"
 )
 
 type JiraIssueClient interface {
-	Issue(key string) (*issue.Issue, error)
-	MustIssue(key string) *issue.Issue
-	IssueV3(key string) error
+	Issue(
+		x context.Context,
+		key string,
+	) (*issue.Issue, error)
+	MustIssue(
+		x context.Context,
+		key string,
+	) *issue.Issue
 	IssueLink(key string) string
-	IssueOption() (*option.Issue, error)
-	MustIssueOption() *option.Issue
+	IssueOption(x context.Context) (*option.Issue, error)
+	MustIssueOption(x context.Context) *option.Issue
 	NewIssue(
+		x context.Context,
 		projectKey string,
 		issueType string,
 		summary string,
 		description string,
 	) (*jira.Issue, error)
 	MustNewIssue(
+		x context.Context,
 		projectKey string,
 		issueType string,
 		summary string,
 		description string,
 	) *jira.Issue
 	NewIssueUnverified(
+		x context.Context,
 		projectKey string,
 		issueType string,
 		summary string,
 		description string,
 	) (*jira.Issue, error)
 	MustNewIssueUnverified(
+		x context.Context,
 		projectKey string,
 		issueType string,
 		summary string,
 		description string,
 	) *jira.Issue
-	CreateNative(i *jira.Issue) (*issue.Issue, error)
-	MustCreateNative(i *jira.Issue) *issue.Issue
-	SaveNative(i *jira.Issue) (*issue.Issue, error)
-	MustSaveNative(i *jira.Issue) *issue.Issue
-	UpdateNative(i *jira.Issue) error
-	DeleteIssue(key string) error
+	CreateNative(
+		x context.Context,
+		i *jira.Issue,
+	) (*issue.Issue, error)
+	MustCreateNative(
+		x context.Context,
+		i *jira.Issue,
+	) *issue.Issue
+	SaveNative(
+		x context.Context,
+		i *jira.Issue,
+	) (*issue.Issue, error)
+	MustSaveNative(
+		x context.Context,
+		i *jira.Issue,
+	) *issue.Issue
+	UpdateNative(
+		x context.Context,
+		i *jira.Issue,
+	) error
+	DeleteIssue(
+		x context.Context,
+		key string,
+	) error
 	SetField(
+		x context.Context,
 		i *jira.Issue,
 		name string,
 		value any,
 	) error
 	MustSetField(
+		x context.Context,
 		i *jira.Issue,
 		name string,
 		value any,
 	)
 	SetFieldMulti(
+		x context.Context,
 		projectKey string,
 		issueType string,
 		i *jira.Issue,
@@ -61,6 +92,7 @@ type JiraIssueClient interface {
 		valueNames []string,
 	) error
 	MustSetFieldMulti(
+		x context.Context,
 		projectKey string,
 		issueType string,
 		i *jira.Issue,
@@ -68,26 +100,53 @@ type JiraIssueClient interface {
 		valueNames []string,
 	)
 	Assign(
+		x context.Context,
 		key string,
 		u *jira.User,
 	) error
-	Unassign(key string) error
-	MustUnassign(key string)
+	Unassign(
+		x context.Context,
+		key string,
+	) error
+	MustUnassign(
+		x context.Context,
+		key string,
+	)
 	Transition(
+		x context.Context,
 		key string,
 		transitionIdentifier string,
 	) error
 	MustTransition(
+		x context.Context,
 		key string,
 		transitionIdentifier string,
 	)
-	Transitions(key string) ([]jira.Transition, error)
-	MustTransitions(key string) []jira.Transition
-	AddLink(link *jira.IssueLink) error
-	DeleteLink(identifier string) error
-	EpicIssues(name string) ([]*issue.Issue, error)
-	MustEpicIssues(name string) []*issue.Issue
-	WatchedIssues() ([]*issue.Issue, error)
-	MustWatchedIssues() []*issue.Issue
-	WatchedIssueKeys() ([]string, error)
+	Transitions(
+		x context.Context,
+		key string,
+	) ([]jira.Transition, error)
+	MustTransitions(
+		x context.Context,
+		key string,
+	) []jira.Transition
+	AddLink(
+		x context.Context,
+		link *jira.IssueLink,
+	) error
+	DeleteLink(
+		x context.Context,
+		identifier string,
+	) error
+	EpicIssues(
+		x context.Context,
+		name string,
+	) ([]*issue.Issue, error)
+	MustEpicIssues(
+		x context.Context,
+		name string,
+	) []*issue.Issue
+	WatchedIssues(x context.Context) ([]*issue.Issue, error)
+	MustWatchedIssues(x context.Context) []*issue.Issue
+	WatchedIssueKeys(x context.Context) ([]string, error)
 }

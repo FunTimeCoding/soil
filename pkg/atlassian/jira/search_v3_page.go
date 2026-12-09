@@ -1,12 +1,14 @@
 package jira
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/basic/response"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 )
 
 func (c *Client) searchV3Page(
+	x context.Context,
 	maximumResults int,
 	nextPageToken string,
 	query string,
@@ -29,7 +31,7 @@ func (c *Client) searchV3Page(
 
 	var result response.Search
 
-	if e := c.basic.Get(b.String(), &result); e != nil {
+	if e := c.basic.Get(x, b.String(), &result); e != nil {
 		return nil, e
 	}
 

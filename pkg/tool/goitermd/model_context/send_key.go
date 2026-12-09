@@ -15,6 +15,7 @@ func (s *Server) SendKey(
 	a argument.SendKey,
 ) (*mcp.CallToolResult, error) {
 	if e := s.service.SendKeys(
+		x,
 		a.SessionIdentifier,
 		a.Keys,
 		time.Duration(a.Interval)*time.Second,

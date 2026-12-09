@@ -1,8 +1,10 @@
 package unit
 
 import (
+	"encoding/json"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/strings/join"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/types/credential"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/unit/flow_tester"
 	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"net/http"
@@ -47,6 +49,17 @@ func TestPublicClientRefreshOpensDaemonAsUser(t *testing.T) {
 	assert.String(t, join.Space("user", o.AdministratorIdentifier()), shown)
 	status, _ = o.DaemonActor("bravo", bearer.New(signed.AccessToken))
 	assert.Integer(t, http.StatusUnauthorized, status)
+}
+
+func TestPublicClientRegisteredWithoutSecret(t *testing.T) {
+	o := flow_tester.New(t)
+	c := o.PublicClient("alfa", "http://127.0.0.1/callback", "bravo")
+	assert.String(t, "", c.ClientSecret)
+	answer, e := json.Marshal(
+		credential.New(c.ClientIdentifier, c.ClientSecret),
+	)
+	assert.FatalOnError(t, e)
+	assert.String(t, `{"identifier":"alfa"}`, string(answer))
 }
 
 func TestPublicClientGetsNoTokenOfItsOwn(t *testing.T) {

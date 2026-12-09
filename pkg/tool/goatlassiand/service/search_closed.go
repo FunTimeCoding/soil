@@ -7,14 +7,15 @@ import (
 )
 
 func (s *Service) searchClosed(
+	x context.Context,
 	query string,
 	closed string,
 ) ([]*issue.Issue, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.jiraGuard,
-		func(context.Context) ([]*issue.Issue, error) {
-			return s.jira.Search(query, closed)
+		func(y context.Context) ([]*issue.Issue, error) {
+			return s.jira.Search(y, query, closed)
 		},
 	)
 }

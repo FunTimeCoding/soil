@@ -22,7 +22,7 @@ func (s *Server) GetCreateMeta(
 		}
 	}
 
-	t, e := s.service.CreateMeta(r.Params.Project, r.Params.IssueType)
+	t, e := s.service.CreateMeta(x, r.Params.Project, r.Params.IssueType)
 
 	if forbidden.Is(e) {
 		return server.GetCreateMeta403JSONResponse{Error: e.Error()}, nil

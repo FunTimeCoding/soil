@@ -14,7 +14,11 @@ func (s *Server) setPasswordSubmit(
 ) {
 	errors.PanicOnError(r.ParseForm())
 	account := r.FormValue(constant.AccountField)
-	e := s.service.SetPassword(account, r.FormValue(constant.PasswordField))
+	e := s.service.SetPassword(
+		r.Context(),
+		account,
+		r.FormValue(constant.PasswordField),
+	)
 
 	if e != nil {
 		form.IdentifierRedirect(

@@ -7,6 +7,7 @@ import (
 
 type Client struct {
 	Found    []*client.JiraIssue
+	Projects []*client.JiraProject
 	Failure  error
 	Searches int
 	Closed   int

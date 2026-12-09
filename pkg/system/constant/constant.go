@@ -37,6 +37,7 @@ const (
 	DocumentPath                = "doc"
 	DownloadsPath               = "Downloads"
 	FixturePath                 = "fixture"
+	GrafanaPath                 = "grafana"
 	HypertextPath               = "hypertext"
 	TestdataPath                = "testdata"
 	TestPath                    = "test"

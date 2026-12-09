@@ -16,7 +16,7 @@ func TestSendKeysPacesAtLeastFloor(t *testing.T) {
 	start := time.Now()
 	assert.FatalOnError(
 		t,
-		o.Service().SendKeys("alfa", []string{"up", "return"}, 0),
+		o.Service().SendKeys(t.Context(), "alfa", []string{"up", "return"}, 0),
 	)
 	assert.True(t, time.Since(start) >= 50*time.Millisecond)
 }

@@ -1,9 +1,15 @@
 package jira
 
-import "github.com/andygrunwald/go-jira"
+import (
+	"context"
+	"github.com/andygrunwald/go-jira"
+)
 
-func (c *Client) Transitions(key string) ([]jira.Transition, error) {
-	result, r, e := c.client.Issue.GetTransitionsWithContext(c.context, key)
+func (c *Client) Transitions(
+	x context.Context,
+	key string,
+) ([]jira.Transition, error) {
+	result, r, e := c.client.Issue.GetTransitionsWithContext(x, key)
 
 	return result, WrapError(r, e)
 }

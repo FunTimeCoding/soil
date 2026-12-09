@@ -14,31 +14,50 @@ open work in a seed of its own. An item leaves this seed when it is done.
    (`error-handling/infrastructure.md`, Peers): calls a caller starts
    still pass `context.Background()` to `go:pkg/peer.Guarded` or
    `Guard.Attempt` at each call, or inside the pooled helper, in
-   goatlassiand, gobandd, gochromed, godirectoryd, gogated, gographd,
-   gohabiticad, goitermd, gojellyfind, goladybirdd, golinkaced, gomattermostd,
-   gonetboxd, gopnsensed, goproxmoxd, gosaltd, gosecretd, gosentryd and
-   gosublimed, and in single calls - gobandd's intent record, gohabiticad's
+   gochromed, gographd, gohabiticad, gojellyfind, goladybirdd, golinkaced,
+   gomattermostd, gonetboxd, gopnsensed, goproxmoxd, gosaltd, gosecretd and
+   gosentryd, and in single calls - gohabiticad's
    `Equip`, gomemoryd's profile reads, gosentryd's `DeleteIssue`, gosourced's
    memory retarget and goclauded's document pushes from `complete` and
-   `summarize`. The work no caller starts keeps its own: godashboardd's
-   refresh, gobatteryd's poll, gogithubd's worker, goterraformd's run
-   targets, gomattermostd's monitor, notifier and watcher, gosaltd's runner,
-   goalertlogd's recording tick and goclauded's reconcile and sweep.
+   `summarize`. The work no caller starts keeps its own:
+   godashboardd's refresh, gobatteryd's poll, gogithubd's worker,
+   goterraformd's run targets, gomattermostd's monitor, notifier and watcher,
+   gosaltd's runner, goalertlogd's recording tick and goclauded's reconcile
+   and sweep.
 
    The surfaces hold `x` and the service methods take none. Below the guard,
    almost every callback discards its context because the upstream client's
    methods take none, so the library client gains `x` before its daemon
    threads one - a caller's context that stops at the guard only makes
-   `Attempt` abandon a trial whose failure was real. goatlassiand goes first;
-   its Confluence half is done, writes guarding with `context.WithoutCancel`
-   as godiscordd's do:
+   `Attempt` abandon a trial whose failure was real. goatlassiand, gobandd,
+   gosublimed, goitermd, gogated and godirectoryd are done and are the shape
+   to copy; `go:pkg/directory` is the one for an upstream library taking no
+   context, dialing with `x` and closing the connection when the caller hangs
+   up. Daemons sharing a library go in the sitting that converts it. A daemon
+   goes in one sitting:
 
-   1. Jira, a sub-face at a time - issue, metadata, search, board, service
-      desk, project, comment - each onto go-jira's `WithContext` calls, the
-      daemon's methods following
-   2. The plate: `RefreshPlate` moves from `worker.NewEvery` to `worker.New`,
-      so the plate's reads carry the worker's context; its Confluence reads
-      pass `context.Background()` until then
+   - Survey: the client's methods and what each reaches, then its callers
+     counted by receiver - the face's methods as well as the client's, under
+     every build tag - in soil, mint and pine (`~/src/pine`, on its own soil
+     pin). A method nothing calls is a deletion to ask about; with nothing to
+     ask, the build follows the survey without a go
+   - The library client first: each method takes `x` down to its transport,
+     the face and the mock following, and a test at the transport that a
+     cancelled caller never reaches the server, proven by an overlay that
+     drops the context
+   - Then the daemon: reads guard with `x`, and writes, several steps included,
+     with `context.WithoutCancel(x)`, as godiscordd's do; a pooled helper takes
+     `x` and hands its callback the context beside the client, and a helper that
+     only hid the context from its callback goes
+   - pine is not edited here: its calls take `x` when it next bumps soil
+
+   The Jira client still holds two sub-faces no daemon calls - board and
+   service desk, reached by pine and soil's examples - on the client's stored
+   `context`, which goes once they take `x`, leaving `New`'s own `User` dial
+   to decide what context construction takes. pine calls the twins through
+   the face, so a twin keeps its place there. `CustomerIssuesBasic` prints a
+   response and returns nothing, like the deleted `IssueV3` - count it in the
+   service desk step
 2. The daemon as owner in goanalyze: `unclosed_resource` was taught on a
    service owning what it built, so a test seam holding a daemon built from
    finished clients is not flagged. Nor does it see a release the
@@ -147,6 +166,12 @@ open work in a seed of its own. An item leaves this seed when it is done.
 
 ## Untested
 
+- The Jira client has no test seam: `jira.New` dials `User` and wants a
+  trusted host, so no test outside the package builds one. Nothing proves a
+  context reaches go-jira (both transports are proven:
+  `TestCancelledCallerNeverReachesConfluence`,
+  `TestCancelledCallerNeverReachesJira`), and nothing holds the locks on
+  `FieldMap` and `IssueOption` against concurrent first calls under `-race`
 - Tests still pick a guard as `Workers()[i].(*peer.Guard)`, by index and without
   a checked assertion - soil's service and peer tests; a table expecting
   `OutageElsewhere` passes with the wrong index, since a healthy guard never

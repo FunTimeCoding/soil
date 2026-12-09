@@ -13,7 +13,7 @@ func (s *Server) DeleteUserAccount(
 	x context.Context,
 	r server.DeleteUserAccountRequestObject,
 ) (server.DeleteUserAccountResponseObject, error) {
-	e := s.service.DeleteUser(r.Account)
+	e := s.service.DeleteUser(x, r.Account)
 
 	if not_found.Is(e) {
 		return server.DeleteUserAccount404JSONResponse{Error: e.Error()}, nil

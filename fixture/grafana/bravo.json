@@ -1,0 +1,24 @@
+{
+  "uid": "bravo",
+  "title": "Bravo",
+  "timezone": "browser",
+  "refresh": "30s",
+  "schemaVersion": 38,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Golf Lines",
+      "type": "logs",
+      "gridPos": {"x": 0, "y": 0, "w": 24, "h": 24},
+      "datasource": {"type": "loki", "uid": "loki-alfa"},
+      "targets": [{"expr": "{app=\"golf\"}", "refId": "A"}],
+      "options": {
+        "showTime": true,
+        "wrapLogMessage": true,
+        "enableLogDetails": true,
+        "sortOrder": "Descending",
+        "dedupStrategy": "none"
+      }
+    }
+  ]
+}

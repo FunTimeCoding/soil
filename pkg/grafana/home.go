@@ -1,13 +1,20 @@
 package grafana
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"context"
+	"github.com/funtimecoding/soil/pkg/grafana/refusal"
+	"github.com/grafana/grafana-openapi-client-go/client/dashboards"
 	"github.com/grafana/grafana-openapi-client-go/models"
 )
 
-func (c *Client) Home() *models.GetHomeDashboardResponse {
-	r, e := c.client.Dashboards.GetHomeDashboard()
-	errors.PanicOnError(e)
+func (c *Client) Home(x context.Context) (*models.GetHomeDashboardResponse, error) {
+	r, e := c.client.Dashboards.GetHomeDashboardWithParams(
+		dashboards.NewGetHomeDashboardParamsWithContext(x),
+	)
 
-	return r.Payload
+	if e != nil {
+		return nil, refusal.Classify(e)
+	}
+
+	return r.Payload, nil
 }

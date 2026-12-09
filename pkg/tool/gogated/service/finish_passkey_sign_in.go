@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/notation"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/passkey"
@@ -12,6 +13,7 @@ import (
 )
 
 func (s *Service) FinishPasskeySignIn(
+	x context.Context,
 	loginSession string,
 	response []byte,
 ) (*user.User, error) {
@@ -74,5 +76,5 @@ func (s *Service) FinishPasskeySignIn(
 		return nil, nil
 	}
 
-	return s.AllowedUser(owner.Identifier)
+	return s.AllowedUser(x, owner.Identifier)
 }

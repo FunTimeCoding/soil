@@ -12,7 +12,7 @@ func (s *Server) CreateView(
 	_ mcp.CallToolRequest,
 	a argument.CreateView,
 ) (*mcp.CallToolResult, error) {
-	v, e := s.service.CreateView(a.Title, a.Content, a.Syntax)
+	v, e := s.service.CreateView(x, a.Title, a.Content, a.Syntax)
 
 	if e != nil {
 		return s.answer(x, e)

@@ -1,9 +1,12 @@
 package service
 
-import "slices"
+import (
+	"context"
+	"slices"
+)
 
-func (s *Service) RefreshPlate() []error {
-	p, e := s.Plate()
+func (s *Service) RefreshPlate(x context.Context) []error {
+	p, e := s.Plate(x)
 
 	if e != nil {
 		return []error{e}

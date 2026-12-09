@@ -1,8 +1,14 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/gogated/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
+)
 
-func (s *Service) DirectoryAllows(identifier string) (bool, error) {
+func (s *Service) DirectoryAllows(
+	x context.Context,
+	identifier string,
+) (bool, error) {
 	if s.directory == nil {
 		return true, nil
 	}
@@ -21,5 +27,5 @@ func (s *Service) DirectoryAllows(identifier string) (bool, error) {
 		return true, nil
 	}
 
-	return s.inGroup(row.Account)
+	return s.inGroup(x, row.Account)
 }

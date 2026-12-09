@@ -9,11 +9,15 @@ import (
 func RunRegister(
 	c face.Client,
 	session string,
+	reserved string,
 ) string {
-	r, e := c.PostRegister(
-		context.Background(),
-		client.PostRegisterJSONRequestBody{Session: session},
-	)
+	body := client.PostRegisterJSONRequestBody{Session: session}
+
+	if reserved != "" {
+		body.Callsign = &reserved
+	}
+
+	r, e := c.PostRegister(context.Background(), body)
 
 	if e != nil {
 		return ""

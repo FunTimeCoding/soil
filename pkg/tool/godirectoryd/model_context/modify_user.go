@@ -12,7 +12,7 @@ func (s *Server) modifyUser(
 	_ mcp.CallToolRequest,
 	a argument.ModifyUser,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.ModifyUser(a.Account, a.Name, a.Surname, a.Mail)
+	result, e := s.service.ModifyUser(x, a.Account, a.Name, a.Surname, a.Mail)
 
 	if e != nil {
 		return s.answer(x, e)

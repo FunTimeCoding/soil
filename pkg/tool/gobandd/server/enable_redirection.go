@@ -30,7 +30,7 @@ func (s *Server) EnableRedirection(
 		), nil
 	}
 
-	enabled, f := s.service.EnableRedirection(instance)
+	enabled, f := s.service.EnableRedirection(x, instance)
 
 	if validation.Is(f) {
 		return server.EnableRedirection400JSONResponse(*clientError(f)), nil

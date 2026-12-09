@@ -12,7 +12,7 @@ func (s *Server) GetChecklist(
 	x context.Context,
 	r server.GetChecklistRequestObject,
 ) (server.GetChecklistResponseObject, error) {
-	items, e := s.service.ReadChecklist(r.Key)
+	items, e := s.service.ReadChecklist(x, r.Key)
 
 	if forbidden.Is(e) {
 		return server.GetChecklist403JSONResponse{Error: e.Error()}, nil

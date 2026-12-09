@@ -1,0 +1,97 @@
+{
+  "uid": "alfa",
+  "title": "Alfa",
+  "timezone": "browser",
+  "refresh": "30s",
+  "schemaVersion": 38,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Bravo Count",
+      "type": "stat",
+      "gridPos": {"x": 0, "y": 0, "w": 6, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "prometheus-alfa"},
+      "targets": [{"expr": "sum(bravo_total)", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "yellow", "value": 1},
+              {"color": "red", "value": 3}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Charlie Count",
+      "type": "stat",
+      "gridPos": {"x": 6, "y": 0, "w": 6, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "prometheus-alfa"},
+      "targets": [{"expr": "sum(charlie_total)", "refId": "A"}]
+    },
+    {
+      "id": 3,
+      "title": "Delta Ratio",
+      "type": "stat",
+      "gridPos": {"x": 12, "y": 0, "w": 6, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "prometheus-alfa"},
+      "targets": [{"expr": "avg(delta_ratio) * 100", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {"mode": "thresholds"},
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "yellow", "value": 70},
+              {"color": "red", "value": 90}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Echo Ratio",
+      "type": "stat",
+      "gridPos": {"x": 18, "y": 0, "w": 6, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "prometheus-alfa"},
+      "targets": [{"expr": "avg(echo_ratio) * 100", "refId": "A"}],
+      "fieldConfig": {"defaults": {"unit": "percent"}}
+    },
+    {
+      "id": 5,
+      "title": "Foxtrot Rows",
+      "type": "table",
+      "gridPos": {"x": 0, "y": 4, "w": 24, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "prometheus-alfa"},
+      "targets": [
+        {
+          "expr": "foxtrot_state == 1",
+          "refId": "A",
+          "format": "table",
+          "instant": true
+        }
+      ],
+      "transformations": [
+        {
+          "id": "filterFieldsByName",
+          "options": {"include": {"names": ["zulu", "alfa", "mike"]}}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {"zulu": 0, "alfa": 1, "mike": 2},
+            "renameByName": {"zulu": "Zulu", "alfa": "Alfa", "mike": "Mike"}
+          }
+        }
+      ]
+    }
+  ]
+}

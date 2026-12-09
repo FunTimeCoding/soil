@@ -1,7 +1,13 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
+)
 
-func (c *Client) EpicIssues(name string) ([]*issue.Issue, error) {
-	return c.SearchFull("parent = %s", name)
+func (c *Client) EpicIssues(
+	x context.Context,
+	name string,
+) ([]*issue.Issue, error) {
+	return c.SearchFull(x, "parent = %s", name)
 }

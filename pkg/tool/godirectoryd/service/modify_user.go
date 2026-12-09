@@ -1,12 +1,14 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/directory"
 	directoryConstant "github.com/funtimecoding/soil/pkg/directory/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/types/user"
 )
 
 func (s *Service) ModifyUser(
+	x context.Context,
 	account string,
 	name string,
 	surname string,
@@ -27,12 +29,14 @@ func (s *Service) ModifyUser(
 	}
 
 	if len(attributes) == 0 {
-		return s.User(account)
+		return s.User(x, account)
 	}
 
-	if e := s.attempt(
-		func() error {
+	if e := s.guard.Attempt(
+		context.WithoutCancel(x),
+		func(y context.Context) error {
 			return s.directory.Modify(
+				y,
 				directory.UserName(s.directory.Base(), account),
 				attributes,
 			)
@@ -41,5 +45,5 @@ func (s *Service) ModifyUser(
 		return nil, e
 	}
 
-	return s.User(account)
+	return s.User(x, account)
 }

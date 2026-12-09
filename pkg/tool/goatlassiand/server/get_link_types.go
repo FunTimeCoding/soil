@@ -11,7 +11,7 @@ func (s *Server) GetLinkTypes(
 	x context.Context,
 	_ server.GetLinkTypesRequestObject,
 ) (server.GetLinkTypesResponseObject, error) {
-	types, e := s.service.LinkTypes()
+	types, e := s.service.LinkTypes(x)
 
 	if forbidden.Is(e) {
 		return server.GetLinkTypes403JSONResponse{Error: e.Error()}, nil

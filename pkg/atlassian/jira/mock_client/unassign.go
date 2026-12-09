@@ -1,6 +1,11 @@
 package mock_client
 
-func (c *Client) Unassign(key string) error {
+import "context"
+
+func (c *Client) Unassign(
+	x context.Context,
+	key string,
+) error {
 	if c.Failure != nil {
 		return c.Failure
 	}
@@ -9,7 +14,7 @@ func (c *Client) Unassign(key string) error {
 		return e
 	}
 
-	i, e := c.Issue(key)
+	i, e := c.Issue(x, key)
 
 	if e != nil {
 		return e

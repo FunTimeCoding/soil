@@ -12,7 +12,7 @@ func (s *Server) removeMember(
 	_ mcp.CallToolRequest,
 	a argument.Member,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.RemoveMember(a.Name, a.Account)
+	result, e := s.service.RemoveMember(x, a.Name, a.Account)
 
 	if e != nil {
 		return s.answer(x, e)

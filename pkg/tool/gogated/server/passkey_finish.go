@@ -35,6 +35,7 @@ func (s *Server) passkeyFinish(
 
 	errors.PanicOnError(r.ParseForm())
 	u, e := s.service.FinishPasskeySignIn(
+		r.Context(),
 		cookie.Value,
 		[]byte(r.FormValue(constant.PasskeyCredentialField)),
 	)

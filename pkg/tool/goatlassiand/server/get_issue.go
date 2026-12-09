@@ -13,7 +13,7 @@ func (s *Server) GetIssue(
 	x context.Context,
 	r server.GetIssueRequestObject,
 ) (server.GetIssueResponseObject, error) {
-	result, e := s.service.Issue(r.Key)
+	result, e := s.service.Issue(x, r.Key)
 
 	if forbidden.Is(e) {
 		return server.GetIssue403JSONResponse{Error: e.Error()}, nil

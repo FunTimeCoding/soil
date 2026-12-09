@@ -30,17 +30,25 @@ func (s *Service) RegisterClient(
 		return nil, conflict.Format(constant.ClientTaken, clientIdentifier)
 	}
 
-	secret := uuid.New().String()
-	hash, e := bcrypt.GenerateFromPassword([]byte(secret), bcrypt.DefaultCost)
-
-	if e != nil {
-		return nil, e
-	}
-
 	authMethod := r.TokenEndpointAuthMethod
 
 	if authMethod == "" {
 		authMethod = constant.AuthMethodClientSecretBasic
+	}
+
+	public := authMethod == constant.AuthMethodNone
+	var secret string
+	var hash []byte
+
+	if !public {
+		secret = uuid.New().String()
+		h, e := bcrypt.GenerateFromPassword([]byte(secret), bcrypt.DefaultCost)
+
+		if e != nil {
+			return nil, e
+		}
+
+		hash = h
 	}
 
 	c := client.New(
@@ -50,7 +58,7 @@ func (s *Service) RegisterClient(
 		strings.Join(r.GrantTypes, " "),
 		strings.Join(r.ResponseTypes, " "),
 		strings.Join(r.Scopes, " "),
-		authMethod == constant.AuthMethodNone,
+		public,
 		authMethod,
 	)
 	c.Audiences = strings.Join(r.Audiences, " ")

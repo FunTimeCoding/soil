@@ -2,7 +2,6 @@ package service
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/atlassian/jira/field_map"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/peer"
@@ -12,16 +11,11 @@ import (
 )
 
 func (s *Service) WriteChecklist(
+	x context.Context,
 	key string,
 	items []*checklist_item.Item,
 ) error {
-	m, e := peer.Guarded(
-		context.Background(),
-		s.jiraGuard,
-		func(context.Context) (*field_map.Map, error) {
-			return s.jira.FieldMap()
-		},
-	)
+	m, e := peer.Guarded(x, s.jiraGuard, s.jira.FieldMap)
 
 	if e != nil {
 		return e
@@ -38,7 +32,7 @@ func (s *Service) WriteChecklist(
 	raw.Fields.Unknowns.Set(field.Key, checklist_item.Format(items))
 
 	return s.jiraGuard.Attempt(
-		context.Background(),
-		func(context.Context) error { return s.jira.UpdateNative(raw) },
+		context.WithoutCancel(x),
+		func(y context.Context) error { return s.jira.UpdateNative(y, raw) },
 	)
 }

@@ -1,0 +1,4 @@
+title: Bravo
+panels:
+- logs: Golf Lines
+  query: '{app="golf"}'

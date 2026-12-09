@@ -12,7 +12,7 @@ func (s *Server) GetTransitions(
 	x context.Context,
 	r server.GetTransitionsRequestObject,
 ) (server.GetTransitionsResponseObject, error) {
-	transitions, e := s.service.Transitions(r.Key)
+	transitions, e := s.service.Transitions(x, r.Key)
 
 	if forbidden.Is(e) {
 		return server.GetTransitions403JSONResponse{Error: e.Error()}, nil

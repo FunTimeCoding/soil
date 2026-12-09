@@ -1,12 +1,16 @@
 package jira
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
 	"github.com/funtimecoding/soil/pkg/console"
 )
 
-func (c *Client) FillComments(v []*issue.Issue) error {
+func (c *Client) FillComments(
+	x context.Context,
+	v []*issue.Issue,
+) error {
 	filled := 0
 
 	for _, i := range v {
@@ -18,7 +22,7 @@ func (c *Client) FillComments(v []*issue.Issue) error {
 			continue
 		}
 
-		all, e := c.allComments(i.Key)
+		all, e := c.allComments(x, i.Key)
 
 		if e != nil {
 			return e

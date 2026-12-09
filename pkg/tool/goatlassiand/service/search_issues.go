@@ -7,18 +7,19 @@ import (
 )
 
 func (s *Service) SearchIssues(
+	x context.Context,
 	query string,
 	limit *int,
 ) ([]*issue.Issue, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.jiraGuard,
-		func(context.Context) ([]*issue.Issue, error) {
+		func(y context.Context) ([]*issue.Issue, error) {
 			if limit != nil {
-				return s.jira.SearchLimit(*limit, query)
+				return s.jira.SearchLimit(y, *limit, query)
 			}
 
-			return s.jira.Search(query)
+			return s.jira.Search(y, query)
 		},
 	)
 }

@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
+)
 
 func (c *Client) SearchLimit(
+	_ context.Context,
 	limit int,
 	_ string,
 	_ ...any,

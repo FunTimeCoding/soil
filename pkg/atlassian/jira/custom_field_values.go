@@ -1,6 +1,7 @@
 package jira
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/custom_field_value"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
@@ -8,11 +9,12 @@ import (
 )
 
 func (c *Client) CustomFieldValues(
+	x context.Context,
 	key string,
 	issueType string,
 	fieldName string,
 ) ([]custom_field_value.Value, error) {
-	m, e := c.FieldMap()
+	m, e := c.FieldMap(x)
 
 	if e != nil {
 		return nil, e
@@ -24,7 +26,7 @@ func (c *Client) CustomFieldValues(
 		return nil, not_found.New("field", fieldName)
 	}
 
-	meta, g := c.CreateMeta(key)
+	meta, g := c.CreateMeta(x, key)
 
 	if g != nil {
 		return nil, g

@@ -13,6 +13,7 @@ func (s *Server) SendText(
 	a argument.SendText,
 ) (*mcp.CallToolResult, error) {
 	if e := s.service.SendText(
+		x,
 		a.SessionIdentifier,
 		a.Text,
 		a.SendEnter,

@@ -24,7 +24,7 @@ func (s *Server) addChecklistItem(
 		return response.Fail("text is required: %v", g)
 	}
 
-	items, h := s.service.AddChecklistItem(key, text)
+	items, h := s.service.AddChecklistItem(x, key, text)
 
 	if h != nil {
 		return s.answer(x, h)

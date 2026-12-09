@@ -1,9 +1,15 @@
 package jira
 
-import "github.com/andygrunwald/go-jira"
+import (
+	"context"
+	"github.com/andygrunwald/go-jira"
+)
 
-func (c *Client) FindUsers(query string) ([]jira.User, error) {
-	users, r, e := c.client.User.FindWithContext(c.context, query)
+func (c *Client) FindUsers(
+	x context.Context,
+	query string,
+) ([]jira.User, error) {
+	users, r, e := c.client.User.FindWithContext(x, query)
 
 	if e != nil {
 		return nil, WrapError(r, e)

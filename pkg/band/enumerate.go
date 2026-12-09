@@ -1,6 +1,7 @@
 package band
 
 import (
+	"context"
 	"encoding/xml"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/band/constant"
@@ -8,10 +9,12 @@ import (
 )
 
 func enumerate[T any](
+	x context.Context,
 	c *Client,
 	resource string,
 ) (*T, error) {
 	opened, e := c.call(
+		x,
 		constant.EnumerateAction,
 		resource,
 		"",
@@ -22,20 +25,21 @@ func enumerate[T any](
 		return nil, e
 	}
 
-	var context response.Enumerate
+	var enumeration response.Enumerate
 
-	if f := xml.Unmarshal(opened, &context); f != nil {
+	if f := xml.Unmarshal(opened, &enumeration); f != nil {
 		return nil, f
 	}
 
 	pulled, g := c.call(
+		x,
 		constant.PullAction,
 		resource,
 		"",
 		fmt.Sprintf(
 			`<Pull xmlns="%s"><EnumerationContext>%s</EnumerationContext></Pull>`,
 			constant.EnumerationNamespace,
-			context.Context,
+			enumeration.Context,
 		),
 	)
 

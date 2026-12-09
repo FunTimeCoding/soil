@@ -15,7 +15,7 @@ func (s *Server) AddChecklistItem(
 	x context.Context,
 	r server.AddChecklistItemRequestObject,
 ) (server.AddChecklistItemResponseObject, error) {
-	items, e := s.service.AddChecklistItem(r.Key, r.Body.Text)
+	items, e := s.service.AddChecklistItem(x, r.Key, r.Body.Text)
 
 	if validation.Is(e) || ambiguous.Is(e) || not_selected.Is(e) {
 		return server.AddChecklistItem400JSONResponse{Error: e.Error()}, nil

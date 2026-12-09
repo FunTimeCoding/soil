@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
@@ -18,7 +19,7 @@ func TestUnknownViewIsNotFound(t *testing.T) {
 		upstream_server.WithStatus(http.StatusNotFound),
 		upstream_server.WithAnswer(`{"error": "view not found"}`),
 	)
-	_, e := sublime_tester.New(t, s.URL).View(7)
+	_, e := sublime_tester.New(t, s.URL).View(t.Context(), 7)
 	assert.True(t, not_found.Is(e))
 	assert.String(
 		t,
@@ -35,7 +36,13 @@ func TestMissingStringIsValidation(t *testing.T) {
 			`{"error": "old_string not found in buffer"}`,
 		),
 	)
-	_, e := sublime_tester.New(t, s.URL).EditView(7, "alfa", "bravo", false)
+	_, e := sublime_tester.New(t, s.URL).EditView(
+		t.Context(),
+		7,
+		"alfa",
+		"bravo",
+		false,
+	)
 	assert.True(t, validation.Is(e))
 	assert.String(t, "edit view: old_string not found in buffer", e.Error())
 }
@@ -48,7 +55,13 @@ func TestAmbiguousEditIsConflict(t *testing.T) {
 			`{"error": "old_string matches multiple times; use replace_all"}`,
 		),
 	)
-	_, e := sublime_tester.New(t, s.URL).EditView(7, "alfa", "bravo", false)
+	_, e := sublime_tester.New(t, s.URL).EditView(
+		t.Context(),
+		7,
+		"alfa",
+		"bravo",
+		false,
+	)
 	assert.True(t, conflict.Is(e))
 	assert.String(
 		t,
@@ -63,6 +76,15 @@ func TestUnknownStatusIsFault(t *testing.T) {
 		upstream_server.WithStatus(http.StatusInternalServerError),
 		upstream_server.WithAnswer(`{"error": "boom"}`),
 	)
-	e := sublime_tester.New(t, s.URL).CloseView(7)
+	e := sublime_tester.New(t, s.URL).CloseView(t.Context(), 7)
 	assert.True(t, unexpected.Is(e))
+}
+
+func TestCancelledCallerNeverReachesSublime(t *testing.T) {
+	s := upstream_server.New(t, upstream_server.WithAnswer(`{"views":[]}`))
+	x, cancel := context.WithCancel(t.Context())
+	cancel()
+	_, e := sublime_tester.New(t, s.URL).Views(x)
+	assert.ErrorIs(t, e, context.Canceled)
+	assert.Integer(t, 0, s.Count())
 }

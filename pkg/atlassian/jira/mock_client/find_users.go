@@ -1,8 +1,14 @@
 package mock_client
 
-import "github.com/andygrunwald/go-jira"
+import (
+	"context"
+	"github.com/andygrunwald/go-jira"
+)
 
-func (c *Client) FindUsers(_ string) ([]jira.User, error) {
+func (c *Client) FindUsers(
+	_ context.Context,
+	_ string,
+) ([]jira.User, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

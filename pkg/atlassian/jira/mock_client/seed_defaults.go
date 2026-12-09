@@ -1,11 +1,5 @@
 package mock_client
 
-func (c *Client) SeedDefaults(
-	projectKey string,
-	projectName string,
-	issueType string,
-) {
+func (c *Client) SeedDefaults(projectKey string) {
 	c.projectKey = projectKey
-	c.projectName = projectName
-	c.issueType = issueType
 }

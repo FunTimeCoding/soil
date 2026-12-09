@@ -72,6 +72,18 @@ func (s *Server) registerJiraSearch() {
 	)
 	s.server.AddTool(
 		mcp.NewTool(
+			constant.JiraGetProject,
+			mcp.WithDescription("Get a Jira project by key"),
+			mcp.WithString(
+				generativeConstant.ParameterKey,
+				mcp.Required(),
+				mcp.Description("Project key (e.g. PROJ)"),
+			),
+		),
+		s.getProject,
+	)
+	s.server.AddTool(
+		mcp.NewTool(
 			constant.JiraSearchUsers,
 			mcp.WithDescription(
 				"Search Jira users by display name or email. Returns account IDs needed for assigning issues.",

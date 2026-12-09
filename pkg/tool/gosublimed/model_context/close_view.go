@@ -12,7 +12,7 @@ func (s *Server) CloseView(
 	_ mcp.CallToolRequest,
 	a argument.CloseView,
 ) (*mcp.CallToolResult, error) {
-	if e := s.service.CloseView(int(a.ViewIdentifier)); e != nil {
+	if e := s.service.CloseView(x, int(a.ViewIdentifier)); e != nil {
 		return s.answer(x, e)
 	}
 

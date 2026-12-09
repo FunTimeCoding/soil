@@ -1,12 +1,14 @@
 package service
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"time"
 )
 
 func (s *Service) SendKeys(
+	x context.Context,
 	identifier string,
 	keys []string,
 	interval time.Duration,
@@ -17,14 +19,15 @@ func (s *Service) SendKeys(
 
 	interval = max(interval, s.keyInterval)
 
-	return s.attempt(
-		func() error {
+	return s.guard.Attempt(
+		context.WithoutCancel(x),
+		func(y context.Context) error {
 			for i, key := range keys {
 				if i > 0 {
 					time.Sleep(interval)
 				}
 
-				if e := s.client.SendKey(identifier, key); e != nil {
+				if e := s.client.SendKey(y, identifier, key); e != nil {
 					return fmt.Errorf("step %d: %w", i+1, e)
 				}
 			}

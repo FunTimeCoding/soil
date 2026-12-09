@@ -20,7 +20,7 @@ func (r *Repository) Exists(p string) bool {
 	clean := path.Clean(p)
 
 	if r.Directories != nil && !InGitDirectory(clean) {
-		if s, found := r.siblingOf(clean); found {
+		if s, found := r.sibling(clean); found {
 			return r.walkSibling(s).Directories[clean]
 		}
 

@@ -1,7 +1,10 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/band/response"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/band/response"
+)
 
-func (c *Client) Setup() (*response.Setup, error) {
+func (c *Client) Setup(context.Context) (*response.Setup, error) {
 	return response.NewSetup(), nil
 }

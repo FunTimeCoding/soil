@@ -1,9 +1,12 @@
 package jira
 
-import "github.com/andygrunwald/go-jira"
+import (
+	"context"
+	"github.com/andygrunwald/go-jira"
+)
 
-func (c *Client) Projects() (*jira.ProjectList, error) {
-	result, r, e := c.client.Project.GetList()
+func (c *Client) Projects(x context.Context) (*jira.ProjectList, error) {
+	result, r, e := c.client.Project.GetListWithContext(x)
 
 	return result, WrapError(r, e)
 }

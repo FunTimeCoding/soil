@@ -1,12 +1,16 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/andygrunwald/go-jira"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 )
 
-func (c *Client) SaveNative(i *jira.Issue) (*issue.Issue, error) {
+func (c *Client) SaveNative(
+	_ context.Context,
+	i *jira.Issue,
+) (*issue.Issue, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

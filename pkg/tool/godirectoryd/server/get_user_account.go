@@ -13,7 +13,7 @@ func (s *Server) GetUserAccount(
 	x context.Context,
 	r server.GetUserAccountRequestObject,
 ) (server.GetUserAccountResponseObject, error) {
-	result, e := s.service.User(r.Account)
+	result, e := s.service.User(x, r.Account)
 
 	if not_found.Is(e) {
 		return server.GetUserAccount404JSONResponse{Error: e.Error()}, nil

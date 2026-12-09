@@ -14,6 +14,7 @@ func (s *Server) EditView(
 	a argument.EditView,
 ) (*mcp.CallToolResult, error) {
 	v, e := s.service.EditView(
+		x,
 		edit.New(
 			int(a.ViewIdentifier),
 			a.OldString,

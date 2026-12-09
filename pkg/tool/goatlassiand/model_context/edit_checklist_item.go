@@ -30,7 +30,7 @@ func (s *Server) editChecklistItem(
 		return response.Fail("text is required: %v", h)
 	}
 
-	items, i := s.service.EditChecklistItem(key, int(index), text)
+	items, i := s.service.EditChecklistItem(x, key, int(index), text)
 
 	if i != nil {
 		return s.answer(x, i)

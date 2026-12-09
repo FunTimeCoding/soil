@@ -24,7 +24,7 @@ func (s *Server) toggleChecklistItem(
 		return response.Fail("index is required: %v", g)
 	}
 
-	items, h := s.service.ToggleChecklistItem(key, int(index))
+	items, h := s.service.ToggleChecklistItem(x, key, int(index))
 
 	if h != nil {
 		return s.answer(x, h)

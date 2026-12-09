@@ -28,7 +28,7 @@ func (d *Daemon) Mount(
 			http.NewServeMux(),
 		),
 	)
-	model_context.New(d.service, r, t).Mount(g)
+	model_context.New(d.service, r, t, g.HasSession()).Mount(g)
 
 	if g.HasSession() {
 		g.SignedIn(d.service.RecordKnownUser)

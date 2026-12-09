@@ -1,8 +1,14 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/sublime/view"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/sublime/view"
+)
 
-func (c *Client) OpenFile(path string) (*view.View, error) {
+func (c *Client) OpenFile(
+	_ context.Context,
+	path string,
+) (*view.View, error) {
 	if c.Failure != nil {
 		return view.Stub(), c.Failure
 	}

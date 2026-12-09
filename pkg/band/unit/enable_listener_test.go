@@ -15,7 +15,7 @@ func TestListenerPutBindsEnvelopePrefix(t *testing.T) {
 	)
 	c := band.New(s.URL, "alfa", "bravo")
 	defer c.Close()
-	assert.FatalOnError(t, c.EnableListener())
+	assert.FatalOnError(t, c.EnableListener(t.Context()))
 	put := s.LastBody()
 	assert.StringContains(
 		t,

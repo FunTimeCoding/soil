@@ -1,6 +1,7 @@
 package directory
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/directory/constant"
 	"github.com/funtimecoding/soil/pkg/directory/types/entry"
 	"github.com/funtimecoding/soil/pkg/errors"
@@ -10,10 +11,11 @@ import (
 )
 
 func (c *Client) Authenticate(
+	x context.Context,
 	account string,
 	password string,
 ) (*entry.Entry, error) {
-	connection, e := c.connect()
+	connection, e := c.connect(x)
 
 	if e != nil {
 		return nil, e
@@ -23,7 +25,7 @@ func (c *Client) Authenticate(
 	result, e := connection.Search(c.searchRequest(c.userFilter, account))
 
 	if e != nil {
-		return nil, unexpectedSearch(e)
+		return nil, unexpectedSearch(connection.Failure(e))
 	}
 
 	if len(result.Entries) == 0 {
@@ -42,7 +44,7 @@ func (c *Client) Authenticate(
 	found := result.Entries[0]
 
 	if e = connection.Bind(found.DN, password); e != nil {
-		return nil, validation.New("invalid credentials")
+		return nil, connection.Failure(validation.New("invalid credentials"))
 	}
 
 	return entry.New(

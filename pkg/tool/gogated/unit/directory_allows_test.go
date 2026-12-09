@@ -27,6 +27,7 @@ func TestAllowsDirectoryMember(t *testing.T) {
 	d.AddEntry("unique-1", "member", "member@example.test", "secret", true)
 	b := base.New(t, base.WithDirectory(d))
 	row, e := b.Service().AuthenticateUser(
+		t.Context(),
 		"member@example.test",
 		"secret",
 		constant.SourceDirectory,
@@ -40,6 +41,7 @@ func TestRevokesAfterGroupRemoval(t *testing.T) {
 	d.AddEntry("unique-1", "member", "member@example.test", "secret", true)
 	b := base.New(t, base.WithDirectory(d))
 	row, e := b.Service().AuthenticateUser(
+		t.Context(),
 		"member@example.test",
 		"secret",
 		constant.SourceDirectory,
@@ -54,13 +56,14 @@ func TestUnreachableDirectoryCannotConfirmMembership(t *testing.T) {
 	d.AddEntry("unique-1", "member", "member@example.test", "secret", true)
 	b := base.New(t, base.WithDirectory(d))
 	row, e := b.Service().AuthenticateUser(
+		t.Context(),
 		"member@example.test",
 		"secret",
 		constant.SourceDirectory,
 	)
 	assert.FatalOnError(t, e)
 	d.Failure = directory_tester.Down()
-	allowed, f := b.Service().DirectoryAllows(row.Identifier)
+	allowed, f := b.Service().DirectoryAllows(t.Context(), row.Identifier)
 	assert.False(t, allowed)
 	assert.True(t, unavailable.Is(f))
 }

@@ -13,7 +13,7 @@ func (s *Server) UpdateComment(
 	x context.Context,
 	r server.UpdateCommentRequestObject,
 ) (server.UpdateCommentResponseObject, error) {
-	e := s.service.UpdateComment(r.Key, r.Identifier, r.Body.Body)
+	e := s.service.UpdateComment(x, r.Key, r.Identifier, r.Body.Body)
 
 	if validation.Is(e) {
 		return server.UpdateComment400JSONResponse{Error: e.Error()}, nil

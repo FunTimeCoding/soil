@@ -1,15 +1,20 @@
 package directory_tester
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/directory"
 	"github.com/funtimecoding/soil/pkg/directory/constant"
 )
 
-func Populate(c *directory.Client) {
-	Bootstrap(c)
-	addPerson(c, "member", "Member Person")
-	addPerson(c, "outsider", "Outsider Person")
+func Populate(
+	x context.Context,
+	c *directory.Client,
+) {
+	Bootstrap(x, c)
+	addPerson(x, c, "member", "Member Person")
+	addPerson(x, c, "outsider", "Outsider Person")
 	add(
+		x,
 		c,
 		directory.GroupName(c.Base(), "gate"),
 		map[string][]string{

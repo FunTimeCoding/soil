@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/directory"
 	directoryConstant "github.com/funtimecoding/soil/pkg/directory/constant"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
@@ -9,16 +10,17 @@ import (
 )
 
 func (s *Service) AddMember(
+	x context.Context,
 	name string,
 	account string,
 ) (*group.Group, error) {
-	current, e := s.Group(name)
+	current, e := s.Group(x, name)
 
 	if e != nil {
 		return nil, e
 	}
 
-	if _, f := s.User(account); f != nil {
+	if _, f := s.User(x, account); f != nil {
 		return nil, f
 	}
 
@@ -26,9 +28,11 @@ func (s *Service) AddMember(
 		return nil, conflict.Exists(directoryConstant.MemberAttribute, account)
 	}
 
-	g := s.attempt(
-		func() error {
+	g := s.guard.Attempt(
+		context.WithoutCancel(x),
+		func(y context.Context) error {
 			return s.directory.Modify(
+				y,
 				directory.GroupName(s.directory.Base(), name),
 				map[string][]string{
 					directoryConstant.MemberAttribute: append(
@@ -44,5 +48,5 @@ func (s *Service) AddMember(
 		return nil, g
 	}
 
-	return s.Group(name)
+	return s.Group(x, name)
 }

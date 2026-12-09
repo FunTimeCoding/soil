@@ -12,7 +12,7 @@ func (s *Server) SaveView(
 	_ mcp.CallToolRequest,
 	a argument.SaveView,
 ) (*mcp.CallToolResult, error) {
-	if e := s.service.SaveView(int(a.ViewIdentifier), a.FilePath); e != nil {
+	if e := s.service.SaveView(x, int(a.ViewIdentifier), a.FilePath); e != nil {
 		return s.answer(x, e)
 	}
 

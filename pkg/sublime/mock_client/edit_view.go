@@ -1,6 +1,7 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/sublime/view"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) EditView(
+	_ context.Context,
 	identifier int,
 	old string,
 	new string,

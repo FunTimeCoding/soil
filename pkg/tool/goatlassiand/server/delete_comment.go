@@ -12,7 +12,7 @@ func (s *Server) DeleteComment(
 	x context.Context,
 	r server.DeleteCommentRequestObject,
 ) (server.DeleteCommentResponseObject, error) {
-	e := s.service.DeleteComment(r.Key, r.Identifier)
+	e := s.service.DeleteComment(x, r.Key, r.Identifier)
 
 	if forbidden.Is(e) {
 		return server.DeleteComment403JSONResponse{Error: e.Error()}, nil

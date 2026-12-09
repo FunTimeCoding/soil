@@ -1,8 +1,14 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
+)
 
-func (c *Client) FillComments([]*issue.Issue) error {
+func (c *Client) FillComments(
+	context.Context,
+	[]*issue.Issue,
+) error {
 	if c.Failure != nil {
 		return c.Failure
 	}

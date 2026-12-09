@@ -12,7 +12,7 @@ func (s *Server) ReadView(
 	_ mcp.CallToolRequest,
 	a argument.ReadView,
 ) (*mcp.CallToolResult, error) {
-	v, e := s.service.View(int(a.ViewIdentifier))
+	v, e := s.service.View(x, int(a.ViewIdentifier))
 
 	if e != nil {
 		return s.answer(x, e)

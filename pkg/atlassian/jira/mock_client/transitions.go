@@ -1,8 +1,14 @@
 package mock_client
 
-import "github.com/andygrunwald/go-jira"
+import (
+	"context"
+	"github.com/andygrunwald/go-jira"
+)
 
-func (c *Client) Transitions(string) ([]jira.Transition, error) {
+func (c *Client) Transitions(
+	context.Context,
+	string,
+) ([]jira.Transition, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

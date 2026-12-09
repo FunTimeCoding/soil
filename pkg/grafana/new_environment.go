@@ -3,12 +3,16 @@ package grafana
 import (
 	"github.com/funtimecoding/soil/pkg/grafana/constant"
 	"github.com/funtimecoding/soil/pkg/system/environment"
+	"github.com/funtimecoding/soil/pkg/web/locator"
 )
 
 func NewEnvironment() *Client {
 	return New(
-		environment.Required(constant.HostEnvironment),
-		environment.Required(constant.PortEnvironment),
+		locator.Environment(
+			constant.HostEnvironment,
+			constant.PortEnvironment,
+			constant.InsecureEnvironment,
+		),
 		environment.Required(constant.TokenEnvironment),
 	)
 }

@@ -1,8 +1,14 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/errors/not_found"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/not_found"
+)
 
-func (c *Client) CloseView(identifier int) error {
+func (c *Client) CloseView(
+	_ context.Context,
+	identifier int,
+) error {
 	if c.Failure != nil {
 		return c.Failure
 	}

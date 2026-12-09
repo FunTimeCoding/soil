@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira"
 	"github.com/funtimecoding/soil/pkg/console"
@@ -15,7 +16,7 @@ func WatchedState() {
 	)
 	c := jira.NewEnvironment()
 	defer c.Close()
-	o := c.MustIssueOption()
+	o := c.MustIssueOption(context.Background())
 	console.Format(
 		"Environment client: loaded %v, keys %d\n",
 		o.WatchedLoaded,
@@ -23,7 +24,7 @@ func WatchedState() {
 	)
 	w := jira.NewEnvironment(jira.WithWatchedIssues())
 	defer w.Close()
-	p := w.MustIssueOption()
+	p := w.MustIssueOption(context.Background())
 	console.Format(
 		"Explicit option: loaded %v, keys %d\n",
 		p.WatchedLoaded,

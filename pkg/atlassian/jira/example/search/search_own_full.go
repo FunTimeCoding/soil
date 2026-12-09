@@ -1,6 +1,7 @@
 package search
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/atlassian/face"
 	"github.com/funtimecoding/soil/pkg/console"
@@ -8,6 +9,7 @@ import (
 )
 
 func searchOwnFull(
+	x context.Context,
 	j face.JiraClient,
 	p string,
 	f *option.Format,
@@ -15,6 +17,7 @@ func searchOwnFull(
 	if true {
 		console.Line("SearchFull")
 		issues := j.MustSearchFull(
+			x,
 			"project = %s AND status != %s",
 			p,
 			constant.JiraClosed,
@@ -29,6 +32,7 @@ func searchOwnFull(
 	if true {
 		console.Line("SearchLimitFull")
 		issues := j.MustSearchLimitFull(
+			x,
 			5,
 			"project = %s AND status != %s",
 			p,

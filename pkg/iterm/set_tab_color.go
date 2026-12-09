@@ -1,6 +1,7 @@
 package iterm
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/web/requester/request"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) SetTabColor(
+	x context.Context,
 	sessionIdentifier string,
 	red int,
 	green int,
@@ -17,7 +19,11 @@ func (c *Client) SetTabColor(
 		request.New(
 			http.MethodPost,
 			fmt.Sprintf("/sessions/%s/color", sessionIdentifier),
-		).WithNotation(map[string]int{"red": red, "green": green, "blue": blue}),
+		).
+			WithContext(x).
+			WithNotation(
+				map[string]int{"red": red, "green": green, "blue": blue},
+			),
 	)
 
 	if e != nil {
