@@ -11,9 +11,9 @@ import (
 func (s *Server) Mount(g *guard.Mux) {
 	s.view.Mount(g)
 	g.OpenMount(route.Get(webConstant.LivePath), s.event())
-	g.Open(route.Get(webConstant.RootPattern), s.dashboard)
-	g.Open(route.Get(constant.EntriesPath), s.entries)
-	g.Open(
+	g.SessionOrOpen(route.Get(webConstant.RootPattern), s.dashboard)
+	g.SessionOrOpen(route.Get(constant.EntriesPath), s.entries)
+	g.SessionOrOpen(
 		route.Get(
 			fmt.Sprintf("%s/{%s}", constant.EntryPath, constant.Identifier),
 		),
@@ -21,8 +21,8 @@ func (s *Server) Mount(g *guard.Mux) {
 	)
 	g.SessionOrOpen(route.Get(constant.AddEntryPath), s.add)
 	g.SessionOrOpen(route.Post(constant.AddEntryPath), s.addSubmit)
-	g.Open(route.Get(constant.DetailPath), s.detail)
-	g.Open(route.Get(constant.ClosePath), s.close)
+	g.SessionOrOpen(route.Get(constant.DetailPath), s.detail)
+	g.SessionOrOpen(route.Get(constant.ClosePath), s.close)
 	g.SessionOrOpen(route.Get(constant.EditPath), s.edit)
 	g.SessionOrOpen(route.Post(constant.EditPath), s.editSubmit)
 	g.SessionOrOpen(route.Post(constant.DeletePath), s.delete)

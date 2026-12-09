@@ -13,11 +13,17 @@ import (
 	"testing"
 )
 
-func TestWritesNeedSignInWhereThereIsSignOn(t *testing.T) {
+func TestPagesNeedSignInWhereThereIsSignOn(t *testing.T) {
 	s := base.New(t, model_context_server.WithSignOn())
 	form := []byte(url.Values{constant.Action: {"restart"}}.Encode())
 
-	for _, page := range []string{constant.AddEntryPath, "/edit?id=1"} {
+	for _, page := range []string{
+		"/",
+		constant.EntriesPath,
+		"/entry/1",
+		constant.AddEntryPath,
+		"/edit?id=1",
+	} {
 		r, e := s.UnsignedRequester(t).Exchange(s.Target(page).StopAtRedirect())
 		assert.FatalOnError(t, e)
 		errors.PanicClose(r.Body)
@@ -39,7 +45,10 @@ func TestWritesNeedSignInWhereThereIsSignOn(t *testing.T) {
 		errors.PanicClose(r.Body)
 		assert.Integer(t, http.StatusFound, r.StatusCode)
 	}
+}
 
+func TestPagesOpenWithoutSignOn(t *testing.T) {
+	s := base.New(t)
 	assert.Integer(t, http.StatusOK, s.Status(t, constant.EntriesPath))
 	assert.StringContains(
 		t,
