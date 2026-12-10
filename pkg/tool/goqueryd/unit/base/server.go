@@ -8,8 +8,8 @@ import (
 )
 
 type Server struct {
-	t      *testing.T
-	daemon *daemon.Daemon
-	tools  *model_context_client.Client
-	*model_context_server.Server
+	t             *testing.T
+	daemon        *daemon.Daemon
+	tools         *model_context_client.Client
+	ContextServer *model_context_server.Server
 }

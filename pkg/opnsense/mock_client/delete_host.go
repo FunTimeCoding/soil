@@ -4,7 +4,13 @@ import "context"
 
 func (c *Client) DeleteHost(
 	_ context.Context,
-	_ string,
+	identifier string,
 ) error {
-	return c.Failure
+	c.record("DeleteHost", identifier)
+
+	if c.Failure != nil {
+		return c.Failure
+	}
+
+	return c.failures.Caller()
 }

@@ -12,7 +12,7 @@ func TestSummarizeToolStoresSummary(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("building things")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Summarize,
 		map[string]any{constant.Body: "built the search index pipeline"},
 	)
@@ -26,11 +26,11 @@ func TestSummarizeHistoryEvent(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("building things")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Summarize,
 		map[string]any{constant.Body: "session summary content"},
 	)
-	r := a.MustCallTool(constant.History, map[string]any{})
+	r := a.Client.MustCallTool(constant.History, map[string]any{})
 	assert.StringContains(t, "summarized", r)
 	assert.StringContains(t, "session summary content", r)
 }
@@ -39,11 +39,11 @@ func TestSummarizeAmend(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("building things")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Summarize,
 		map[string]any{constant.Body: "first draft"},
 	)
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Summarize,
 		map[string]any{constant.Body: "revised summary with more detail"},
 	)
@@ -56,11 +56,14 @@ func TestSummarizeAmendOneEvent(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("building things")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Summarize,
 		map[string]any{constant.Body: "first draft"},
 	)
-	a.MustCallTool(constant.Summarize, map[string]any{constant.Body: "revised"})
+	a.Client.MustCallTool(
+		constant.Summarize,
+		map[string]any{constant.Body: "revised"},
+	)
 	v := s.Store.Events(event_query.New().Kind(constant.Summarize).SetLimit(10))
 	assert.Count(t, 1, v)
 	assert.String(t, "revised", v[0].Metadata[constant.Body])
@@ -71,7 +74,7 @@ func TestSummarizeWithoutHeaderUnknown(t *testing.T) {
 	assert.StringContains(
 		t,
 		"sent no X-Claude-Session",
-		s.Server.Connect(t).MustCallToolError(
+		s.ContextServer.Connect(t).MustCallToolError(
 			constant.Summarize,
 			map[string]any{constant.Body: "should fail"},
 		),

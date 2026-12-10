@@ -11,7 +11,7 @@ import (
 
 func TestModelContextAnswersClassifiedRefusalQuietly(t *testing.T) {
 	s := base.New(t)
-	s.Alfa().FailProjects(not_found.New("group", "kilo"))
+	s.Alfa().Fail(s.Alfa().Projects, not_found.New("group", "kilo"))
 	assert.StringContains(
 		t,
 		"group not found: kilo",
@@ -22,7 +22,7 @@ func TestModelContextAnswersClassifiedRefusalQuietly(t *testing.T) {
 
 func TestModelContextCapturesUnclassifiedFailure(t *testing.T) {
 	s := base.New(t)
-	s.Alfa().FailProjects(errors.New("refused for no known reason"))
+	s.Alfa().Fail(s.Alfa().Projects, errors.New("refused for no known reason"))
 	assert.StringContains(
 		t,
 		"refused for no known reason",

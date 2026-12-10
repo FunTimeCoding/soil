@@ -10,12 +10,12 @@ func (c *Client) Projects(x context.Context) ([]*project.Project, error) {
 		return nil, e
 	}
 
-	if c.failure != nil {
-		return nil, c.failure
+	if c.Failure != nil {
+		return nil, c.Failure
 	}
 
-	if c.projectFailure != nil {
-		return nil, c.projectFailure
+	if e := c.failures.Caller(); e != nil {
+		return nil, e
 	}
 
 	return c.projects, nil

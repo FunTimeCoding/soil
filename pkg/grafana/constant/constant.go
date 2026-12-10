@@ -16,6 +16,7 @@ const (
 const (
 	IdentifierKey = "uid"
 	TitleKey      = "title"
+	TagsKey       = "tags"
 )
 
 const (

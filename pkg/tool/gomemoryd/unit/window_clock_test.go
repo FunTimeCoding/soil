@@ -21,7 +21,7 @@ func TestImpressionWindowRunsOnServiceClock(t *testing.T) {
 	assert.StringContains(
 		t,
 		"clocked impression",
-		s.Body(t, constant.ImpressionsPath),
+		s.ContextServer.Body(t, constant.ImpressionsPath),
 	)
 }
 
@@ -36,6 +36,6 @@ func TestDashboardImpressionsRunOnServiceClock(t *testing.T) {
 	assert.StringContains(
 		t,
 		"clocked impression",
-		s.Body(t, constant.DashboardPath),
+		s.ContextServer.Body(t, constant.DashboardPath),
 	)
 }

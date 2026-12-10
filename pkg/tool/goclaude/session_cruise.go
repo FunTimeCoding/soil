@@ -9,7 +9,7 @@ import (
 
 func sessionCruise(c *command_context.Context) *cobra.Command {
 	return &cobra.Command{
-		Use:   "cruise <id-or-name> [off|default|<minutes>]",
+		Use:   "cruise <id-or-name> [on|off]",
 		Short: "Show a session's cruise grace, or set it",
 		Args:  cobra.RangeArgs(1, 2),
 		Run: func(

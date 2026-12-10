@@ -9,8 +9,8 @@ import (
 
 func (o *Tester) StatusWithoutToken(s *base.Server) int {
 	o.t.Helper()
-	r, e := s.UnsignedRequester(o.t).Exchange(
-		s.Target(constant.EventStreamPath).
+	r, e := s.ContextServer.UnsignedRequester(o.t).Exchange(
+		s.ContextServer.Target(constant.EventStreamPath).
 			WithParameter(constant.Subscriber, "consumer"),
 	)
 	assert.FatalOnError(o.t, e)

@@ -9,5 +9,5 @@ func (c *Client) AssignedReviews(
 	_ context.Context,
 	_ bool,
 ) ([]*merge_request.Request, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

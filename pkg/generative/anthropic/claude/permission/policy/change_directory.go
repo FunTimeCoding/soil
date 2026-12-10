@@ -22,9 +22,5 @@ func (w *Walk) changeDirectory(arguments []*syntax.Word) bool {
 		}
 	}
 
-	if w.base == "" || w.base != w.origin {
-		w.moved = true
-	}
-
 	return true
 }

@@ -36,7 +36,7 @@ func (w *Walk) call(x *syntax.CallExpr) bool {
 		separator := a.Name.Value == constant.FieldSeparator &&
 			name == constant.ReadCommand
 
-		if !locale && !separator {
+		if !locale && !separator && !w.configures(a.Name.Value) {
 			result = w.block(constant.BlockerAssignment)
 		}
 	}
@@ -48,6 +48,10 @@ func (w *Walk) call(x *syntax.CallExpr) bool {
 	}
 
 	w.commands++
+
+	if body, okay := w.functions[name]; okay {
+		return w.callFunction(name, body) && result
+	}
 
 	return w.invoke(x.Args) && result
 }

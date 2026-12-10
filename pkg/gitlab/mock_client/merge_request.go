@@ -11,8 +11,8 @@ func (c *Client) MergeRequest(
 	project int64,
 	identifier int64,
 ) (*merge_request_detail.Detail, error) {
-	if c.failure != nil {
-		return nil, c.failure
+	if c.Failure != nil {
+		return nil, c.Failure
 	}
 
 	for _, v := range c.details {

@@ -6,5 +6,5 @@ import (
 )
 
 func (c *Client) Groups(_ context.Context) ([]*gitlab.Group, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

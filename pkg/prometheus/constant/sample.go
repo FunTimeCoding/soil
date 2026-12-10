@@ -1,5 +1,29 @@
 package constant
 
+const FixtureParsedQuery = `{"status": "success", "data": {
+	"type": "binaryExpr",
+	"lhs": {
+		"type": "call",
+		"func": {"name": "rate"},
+		"args": [{"type": "matrixSelector", "name": "charlie_total", "range": 300000}]
+	},
+	"rhs": {"type": "binaryExpr",
+		"lhs": {"type": "vectorSelector", "name": "bravo_total"},
+		"rhs": {"type": "binaryExpr",
+			"lhs": {"type": "vectorSelector", "name": "alfa"},
+			"rhs": {"type": "vectorSelector", "name": "alfa"}
+		}
+	}
+}}`
+
+const FixtureTargetsMetadata = `{"status": "success", "data": [{
+	"target": {"job": "alfa", "namespace": "bravo"},
+	"metric": "charlie_total",
+	"type": "counter",
+	"help": "Delta",
+	"unit": ""
+}]}`
+
 const FixtureSilences = `[{
 	"id": "Alfa",
 	"status": {"state": "active"},

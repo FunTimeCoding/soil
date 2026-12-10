@@ -6,14 +6,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/guard/git_call"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/guard/grant"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/guard/shell_script"
+	goclaudedConstant "github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 )
 
 func gitBlockReason(
 	s *shell_script.Script,
-	command string,
 	g *grant.Grant,
 ) string {
-	located := g != nil && locatable(s, command)
+	readable := g != nil && !s.Unparsed()
 
 	for _, c := range git_call.Calls(s) {
 		b := c.BlockReason()
@@ -22,19 +22,16 @@ func gitBlockReason(
 			continue
 		}
 
-		if !located || !c.Grantable() {
+		if !readable || !c.Grantable() {
 			return b
 		}
 
-		repository := c.Repository(g.Directory())
-
-		if repository != "" && g.Holds(repository) {
-			g.Note(
+		if g.Holds() {
+			g.Ask(
 				fmt.Sprintf(
-					constant.GitGrantedNote,
+					constant.GitGrantedAsk,
 					c.Subcommand(),
-					constant.GitWriteLabel,
-					repository,
+					goclaudedConstant.GitWriteToggle,
 				),
 			)
 
@@ -45,7 +42,7 @@ func gitBlockReason(
 			return fmt.Sprintf(
 				constant.GitGrantUnreadReason,
 				c.Subcommand(),
-				constant.GitWriteLabel,
+				goclaudedConstant.AllowLabel,
 				f,
 			)
 		}

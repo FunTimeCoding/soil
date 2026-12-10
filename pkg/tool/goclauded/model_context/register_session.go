@@ -81,9 +81,8 @@ func (s *Server) registerSession() {
 				constant.Grace,
 				mcp.Description(
 					fmt.Sprintf(
-						"off, default, or idle minutes before the wake: a whole number from %d to %d. Omit to read.",
-						constant.CruiseGraceMinimumMinutes,
-						constant.CruiseGraceMaximumMinutes,
+						"on, a wake after %d idle minutes, or off. Omit to read.",
+						int(constant.CruiseGrace.Minutes()),
 					),
 				),
 			),

@@ -1,0 +1,18 @@
+package unit
+
+import (
+	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert_filter"
+	prometheusConstant "github.com/funtimecoding/soil/pkg/prometheus/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/unit/alert_tester"
+	"testing"
+)
+
+func TestAlertsListSuppressedAndUnratedAlerts(t *testing.T) {
+	s := alert_tester.New(t).Serving(
+		prometheusConstant.FixtureSuppressedAndUnratedAlerts,
+	)
+	v, _, e := s.Alerts(t.Context(), "alfa", alert_filter.New())
+	assert.FatalOnError(t, e)
+	assert.Count(t, 2, v)
+}

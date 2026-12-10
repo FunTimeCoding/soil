@@ -15,12 +15,12 @@ func TestCompletionAnswersWhileGoquerydIsAway(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("building things")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.EditSession,
 		map[string]any{constant.Alias: "test-completion"},
 	)
 	s.Query.Failure = unavailable.Format("goqueryd down")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "built the thing"},
 	)
@@ -32,17 +32,17 @@ func TestQueryGuardHoldsCallsOffAfterOutage(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("building things")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.EditSession,
 		map[string]any{constant.Alias: "test-completion"},
 	)
 	s.Query.Failure = unavailable.Format("goqueryd down")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "built the thing"},
 	)
 	s.Query.Failure = nil
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Summarize,
 		map[string]any{constant.Body: "the summary"},
 	)
@@ -53,12 +53,12 @@ func TestReconcileCatchesUpCompletionWriteMissed(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("building things")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.EditSession,
 		map[string]any{constant.Alias: "test-completion"},
 	)
 	s.Query.Failure = validation.New("refused")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "built the thing"},
 	)

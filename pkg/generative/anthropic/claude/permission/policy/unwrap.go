@@ -24,6 +24,12 @@ func (w *Walk) unwrap(
 			break
 		}
 
+		if name == constant.XargsCommand && xargsWidth(value) > 0 {
+			i += xargsWidth(value)
+
+			continue
+		}
+
 		if name == constant.XargsCommand || name == constant.CommandBuiltin {
 			return w.block(
 				w.commandLabel(

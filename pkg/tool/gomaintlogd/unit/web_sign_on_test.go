@@ -24,7 +24,9 @@ func TestPagesNeedSignInWhereThereIsSignOn(t *testing.T) {
 		constant.AddEntryPath,
 		"/edit?id=1",
 	} {
-		r, e := s.UnsignedRequester(t).Exchange(s.Target(page).StopAtRedirect())
+		r, e := s.ContextServer.UnsignedRequester(t).Exchange(
+			s.ContextServer.Target(page).StopAtRedirect(),
+		)
 		assert.FatalOnError(t, e)
 		errors.PanicClose(r.Body)
 		assert.Integer(t, http.StatusFound, r.StatusCode)
@@ -35,8 +37,8 @@ func TestPagesNeedSignInWhereThereIsSignOn(t *testing.T) {
 		"/edit?id=1",
 		"/delete?id=1",
 	} {
-		r, e := s.UnsignedRequester(t).Exchange(
-			s.Target(post).
+		r, e := s.ContextServer.UnsignedRequester(t).Exchange(
+			s.ContextServer.Target(post).
 				WithMethod(http.MethodPost).
 				WithBody(webConstant.FormEncoded, form).
 				StopAtRedirect(),
@@ -49,27 +51,31 @@ func TestPagesNeedSignInWhereThereIsSignOn(t *testing.T) {
 
 func TestPagesOpenWithoutSignOn(t *testing.T) {
 	s := base.New(t)
-	assert.Integer(t, http.StatusOK, s.Status(t, constant.EntriesPath))
+	assert.Integer(
+		t,
+		http.StatusOK,
+		s.ContextServer.Status(t, constant.EntriesPath),
+	)
 	assert.StringContains(
 		t,
 		"No entries found",
-		s.Body(t, constant.EntriesPath),
+		s.ContextServer.Body(t, constant.EntriesPath),
 	)
 }
 
 func TestSignedInEntryRecordsUserShownByName(t *testing.T) {
 	s := base.New(t, model_context_server.WithSignOn())
-	cookie := s.SignIn(t)
-	form, e := s.UnsignedRequester(t).Exchange(
-		s.Target(constant.AddEntryPath).WithCookie(cookie),
+	cookie := s.ContextServer.SignIn(t)
+	form, e := s.ContextServer.UnsignedRequester(t).Exchange(
+		s.ContextServer.Target(constant.AddEntryPath).WithCookie(cookie),
 	)
 	assert.FatalOnError(t, e)
 	page, f := io.ReadAll(form.Body)
 	errors.PanicClose(form.Body)
 	assert.FatalOnError(t, f)
 	assert.StringNotContains(t, `name="actor"`, string(page))
-	r, g := s.UnsignedRequester(t).Exchange(
-		s.Target(constant.AddEntryPath).
+	r, g := s.ContextServer.UnsignedRequester(t).Exchange(
+		s.ContextServer.Target(constant.AddEntryPath).
 			WithCookie(cookie).
 			WithMethod(http.MethodPost).
 			WithBody(
@@ -95,7 +101,7 @@ func TestSignedInEntryRecordsUserShownByName(t *testing.T) {
 
 func TestUnsignedEntryKeepsTypedNameAsSession(t *testing.T) {
 	s := base.New(t)
-	s.PostBody(
+	s.ContextServer.PostBody(
 		t,
 		constant.AddEntryPath,
 		url.Values{constant.Action: {"restart"}, constant.Actor: {"Delta"}},

@@ -1,9 +1,7 @@
 package grant
 
-import "slices"
-
-func (g *Grant) Holds(repository string) bool {
+func (g *Grant) Holds() bool {
 	g.load()
 
-	return slices.Contains(g.repositories, repository)
+	return g.granted
 }

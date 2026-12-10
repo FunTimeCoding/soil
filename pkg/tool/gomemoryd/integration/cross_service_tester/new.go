@@ -25,22 +25,22 @@ func New(t *testing.T) *Tester {
 	o.LitePath = filepath.Join(t.TempDir(), "memory.db")
 	o.Query = func() face.Client {
 		return client.New(
-			locator.New(webConstant.Localhost).Insecure().Port(q.Port),
+			locator.New(webConstant.Localhost).Insecure().Port(
+				q.ContextServer.Port,
+			),
 			bearer.New(generativeConstant.ModelContextTestToken),
 		)
 	}
 	r := memory.New()
 	v := daemon.New(o, logger.New(t.Context()), r)
 	memoryServer := model_context_server.Mount(t, v, r)
-	queryClient := q.Connect(t)
+	queryClient := q.ContextServer.Connect(t)
 	memoryClient := memoryServer.Connect(t)
 	t.Cleanup(
 		func() {
 			queryClient.Close()
 			memoryClient.Close()
-			memoryServer.Close()
 			v.Close()
-			q.Close()
 		},
 	)
 

@@ -28,22 +28,30 @@ func TestRosterCardCountsWhatIsQueued(t *testing.T) {
 		)
 	}
 
-	assert.StringContains(t, "3 queued", s.Body(t, constant.DashboardPath))
+	assert.StringContains(
+		t,
+		"3 queued",
+		s.ContextServer.Body(t, constant.DashboardPath),
+	)
 }
 
 func TestRosterCardShowsNothingQueuedWhenNothingWaits(t *testing.T) {
 	s := base.New(t)
 	s.Store.EnsureSession("session-1")
-	assert.StringNotContains(t, "queued", s.Body(t, constant.DashboardPath))
+	assert.StringNotContains(
+		t,
+		"queued",
+		s.ContextServer.Body(t, constant.DashboardPath),
+	)
 }
 
-func TestRosterCruiseSitsInFooterOutsideLink(t *testing.T) {
+func TestRosterTogglesSitInFooterOutsideLink(t *testing.T) {
 	s := base.New(t)
 	s.Store.EnsureSession("session-1")
-	page := s.Body(t, constant.DashboardPath)
-	action := session_page.ActionPath("session-1", constant.CruiseAction)
+	page := s.ContextServer.Body(t, constant.DashboardPath)
+	action := session_page.ActionPath("session-1", constant.ToggleAction)
 	markup_tester.New(t).AssertCount(
-		1,
+		5,
 		page,
 		join.Empty(`article[hx-preserve] footer form[action="`, action, `"]`),
 	)
@@ -51,14 +59,36 @@ func TestRosterCruiseSitsInFooterOutsideLink(t *testing.T) {
 	markup_tester.New(t).AssertCount(0, page, `[sse-swap^="roster-"] form`)
 }
 
-func TestRefusedGraceAnswersCardsFormWithItsAlert(t *testing.T) {
+func TestRosterTogglesUnlitWithoutChannelPromise(t *testing.T) {
+	s := base.New(t)
+	s.Store.EnsureSession("session-1")
+	markup_tester.New(t).AssertCount(
+		5,
+		s.ContextServer.Body(t, constant.DashboardPath),
+		"footer button.outline",
+	)
+}
+
+func TestRosterCruiseLitByDefaultWithChannelPromise(t *testing.T) {
+	s := base.New(t, base.WithChannelAlways())
+	s.Store.EnsureSession("session-1")
+	page := s.ContextServer.Body(t, constant.DashboardPath)
+	markup_tester.New(t).AssertCount(4, page, "footer button.outline")
+	markup_tester.New(t).AssertCount(
+		1,
+		page,
+		`footer form:has(input[value="cruise"]) input[value="off"]`,
+	)
+}
+
+func TestToggleLightsAllowInPlace(t *testing.T) {
 	s := base.New(t)
 	s.Store.EnsureSession("session-1")
 	answer := s.Submit(
-		session_page.ActionPath("session-1", constant.CruiseAction),
+		session_page.ActionPath("session-1", constant.ToggleAction),
 		url.Values{
-			constant.GraceKind: {constant.CruiseMinutes},
-			constant.Grace:     {"61"},
+			constant.ToggleField: {"curl"},
+			constant.ToggleState: {constant.ToggleOn},
 		},
 		true,
 	)
@@ -66,38 +96,63 @@ func TestRefusedGraceAnswersCardsFormWithItsAlert(t *testing.T) {
 		1,
 		answer,
 		join.Empty(
-			"form#",
-			session_page.Event("session-1", constant.RosterCruisePart),
+			"div#",
+			session_page.Event("session-1", constant.RosterTogglesPart),
 		),
 	)
-	assert.StringContains(t, "from 1 to 59, not &#34;61&#34;", answer)
-	setting, e := s.Store.Store.CruiseSetting("session-1")
+	markup_tester.New(t).AssertCount(4, answer, "button.outline")
+	markup_tester.New(t).AssertCount(
+		1,
+		answer,
+		`form:has(input[value="curl"]) input[value="off"]`,
+	)
+	values, e := s.Store.Store.GetLabel("session-1", constant.AllowLabel)
 	assert.FatalOnError(t, e)
-	assert.Nil(t, setting.Grace)
+	assert.Strings(t, []string{"curl"}, values)
 }
 
-func TestDetailPageTakesGraceInRange(t *testing.T) {
+func TestToggleRefusesUnknownWithAlert(t *testing.T) {
+	s := base.New(t)
+	s.Store.EnsureSession("session-1")
+	answer := s.Submit(
+		session_page.ActionPath("session-1", constant.ToggleAction),
+		url.Values{
+			constant.ToggleField: {"python3"},
+			constant.ToggleState: {constant.ToggleOn},
+		},
+		true,
+	)
+	assert.StringContains(t, "no toggle &#34;python3&#34;", answer)
+	values, e := s.Store.Store.GetLabel("session-1", constant.AllowLabel)
+	assert.FatalOnError(t, e)
+	assert.Count(t, 0, values)
+}
+
+func TestDetailPageTurnsCruiseOn(t *testing.T) {
 	s := base.New(t)
 	s.Store.EnsureSession("session-1")
 	s.Submit(
-		session_page.ActionPath("session-1", constant.CruiseAction),
+		session_page.ActionPath("session-1", constant.ToggleAction),
 		url.Values{
-			constant.GraceKind: {constant.CruiseMinutes},
-			constant.Grace:     {"12"},
+			constant.ToggleField: {constant.CruiseToggle},
+			constant.ToggleState: {constant.ToggleOn},
 		},
 		false,
 	)
 	setting, e := s.Store.Store.CruiseSetting("session-1")
 	assert.FatalOnError(t, e)
-	assert.Duration(t, 12*time.Minute, *setting.Grace)
+	assert.Duration(t, 15*time.Minute, *setting.Grace)
 }
 
 func TestDetailPageTurnsCruiseOff(t *testing.T) {
 	s := base.New(t)
 	s.Store.EnsureSession("session-1")
 	s.Submit(
-		session_page.ActionPath("session-1", constant.CruiseAction),
-		url.Values{constant.GraceKind: {constant.CruiseOff}},
+		session_page.ActionPath("session-1", constant.ToggleAction),
+		url.Values{
+			constant.ToggleField: {constant.CruiseToggle},
+			constant.ToggleState: {constant.ToggleOff},
+		},
 		false,
 	)
 	setting, e := s.Store.Store.CruiseSetting("session-1")

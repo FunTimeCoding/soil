@@ -168,7 +168,7 @@ func TestPreviewPostsChangesElsewhereWhileSubmitStaysReal(t *testing.T) {
 func TestButtonAndFieldCarryTheirOwnClasses(t *testing.T) {
 	page := web_tester.New(t).Render(
 		entry.New("/alfa", "Go").
-			ButtonClass("outline").
+			ButtonClass(constant.OutlineClass).
 			Text("bravo", "Bravo", "").
 			FieldClass("wide").
 			Node(),

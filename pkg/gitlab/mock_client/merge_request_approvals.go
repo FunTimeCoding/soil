@@ -10,8 +10,8 @@ func (c *Client) MergeRequestApprovals(
 	project int64,
 	identifier int64,
 ) ([]string, error) {
-	if c.failure != nil {
-		return nil, c.failure
+	if c.Failure != nil {
+		return nil, c.Failure
 	}
 
 	result := slices.Clone(c.approvals[[2]int64{project, identifier}])

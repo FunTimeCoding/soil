@@ -14,7 +14,7 @@ func (s *Server) Mount(g *guard.Mux) {
 	item := "/{identifier}"
 	edit := join.Empty(item, stringsConstant.Slash, constant.EditAction)
 	pulse := join.Empty(item, stringsConstant.Slash, constant.PulseAction)
-	cruise := join.Empty(item, stringsConstant.Slash, constant.CruiseAction)
+	toggle := join.Empty(item, stringsConstant.Slash, constant.ToggleAction)
 	remove := join.Empty(item, stringsConstant.Slash, constant.DeleteAction)
 	open := join.Empty(stringsConstant.Slash, constant.OpenAction)
 	closing := join.Empty(stringsConstant.Slash, constant.CloseAction)
@@ -26,7 +26,7 @@ func (s *Server) Mount(g *guard.Mux) {
 	g.Open(route.Get(constant.SessionsPath, edit), s.sessionEditForm)
 	g.Open(route.Post(constant.SessionsPath, edit), s.sessionEditSubmit)
 	g.Open(route.Post(constant.SessionsPath, pulse), s.sessionPulseSubmit)
-	g.Open(route.Post(constant.SessionsPath, cruise), s.sessionCruiseSubmit)
+	g.Open(route.Post(constant.SessionsPath, toggle), s.sessionToggleSubmit)
 	g.Open(route.Post(constant.SessionsPath, remove), s.sessionDeleteAction)
 	g.Open(route.Get(constant.ActivityPath), s.activityPage)
 	g.Open(route.Get(constant.CoveragePath), s.coveragePage)

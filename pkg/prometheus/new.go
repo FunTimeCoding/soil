@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/prometheus/client"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
+	"github.com/prometheus/client_golang/api/prometheus/v1"
 )
 
 func New(
@@ -25,9 +26,11 @@ func New(
 
 	p := b.Build()
 	connection := locator.NewEndpoint(host, port, secure)
+	raw := client.New(connection.String(), p.Client().Transport)
 	result := &Client{
 		context: context.Background(),
-		client:  client.New(connection.String(), p.Client().Transport),
+		client:  v1.NewAPI(raw),
+		raw:     raw,
 		pool:    p,
 		link:    connection.Copy(),
 	}

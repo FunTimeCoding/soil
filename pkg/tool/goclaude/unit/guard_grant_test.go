@@ -6,50 +6,59 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/guard"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/unit/grant_tester"
-	"path/filepath"
+	goclaudedConstant "github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"testing"
 	"time"
 )
 
-func TestGrantAllowsLabelledRepository(t *testing.T) {
+func TestGrantAsksForLitToggle(t *testing.T) {
 	r := grant_tester.New(t)
-	r.Label(r.Repository)
-	resolved, e := filepath.EvalSymlinks(r.Repository)
-	assert.FatalOnError(t, e)
-	reason, notes := r.Check(
-		r.Repository,
+	r.Light(goclaudedConstant.GitWriteToggle)
+	reason, asks := r.Check(
 		"git add a.go && git commit -m change && git push origin main",
 	)
 	assert.String(t, "", reason)
 	assert.Strings(
 		t,
 		[]string{
-			fmt.Sprintf(
-				"git commit allowed by the git-write label for %s",
-				resolved,
-			),
-			fmt.Sprintf(
-				"git push allowed by the git-write label for %s",
-				resolved,
-			),
+			"git commit writes history; the git-write toggle on this session's card lets it ask",
+			"git push writes history; the git-write toggle on this session's card lets it ask",
 		},
-		notes,
+		asks,
 	)
 }
 
-func TestGrantKeyedBySession(t *testing.T) {
+func TestGrantAsksInAnyRepository(t *testing.T) {
 	r := grant_tester.New(t)
-	r.Label(r.Repository)
+	r.Light(goclaudedConstant.GitWriteToggle)
+
+	for _, command := range []string{
+		"cd /elsewhere && git commit -m change",
+		"git -C /elsewhere commit -m change",
+		`git -C "$target" commit -m change`,
+		"GIT_DIR=/elsewhere git commit -m change",
+		"git --git-dir /elsewhere commit -m change",
+	} {
+		reason, asks := r.Check(command)
+		assert.String(t, "", reason)
+		assert.Count(t, 1, asks)
+	}
+}
+
+func TestGrantAnswersAskThroughHook(t *testing.T) {
+	r := grant_tester.New(t)
+	r.Light(goclaudedConstant.GitWriteToggle)
 	other := "other-session"
 	r.Mock.Join(other, 1, time.Now())
-	output, _, code := r.Guard(r.Session, r.Repository, "git commit -m change")
+	output, _, code := r.Guard(r.Session, r.Directory, "git commit -m change")
 	assert.Integer(t, 0, code)
+	assert.StringContains(t, `"permissionDecision":"ask"`, output)
 	assert.StringContains(
 		t,
-		"git commit allowed by the git-write label",
+		"the git-write toggle on this session's card lets it ask",
 		output,
 	)
-	_, failure, code := r.Guard(other, r.Repository, "git commit -m change")
+	_, failure, code := r.Guard(other, r.Directory, "git commit -m change")
 	assert.Integer(t, 2, code)
 	assert.StringContains(
 		t,
@@ -58,40 +67,10 @@ func TestGrantKeyedBySession(t *testing.T) {
 	)
 }
 
-func TestGrantFollowsDirectoryOption(t *testing.T) {
+func TestGrantRefusesWithoutToggle(t *testing.T) {
 	r := grant_tester.New(t)
-	r.Label(r.Repository)
-	reason, _ := r.Check(
-		r.Other,
-		fmt.Sprintf("git -C %s commit -m change", r.Repository),
-	)
-	assert.String(t, "", reason)
-	reason, _ = r.Check(
-		r.Repository,
-		fmt.Sprintf("git -C %s commit -m change", r.Other),
-	)
-	assert.String(
-		t,
-		"git commit writes history - committing and publishing belong to the user; leave it to them",
-		reason,
-	)
-}
-
-func TestGrantRefusesOtherRepository(t *testing.T) {
-	r := grant_tester.New(t)
-	r.Label(r.Repository)
-	reason, notes := r.Check(r.Other, "git commit -m change")
-	assert.String(
-		t,
-		"git commit writes history - committing and publishing belong to the user; leave it to them",
-		reason,
-	)
-	assert.Strings(t, nil, notes)
-}
-
-func TestGrantRefusesWithoutLabel(t *testing.T) {
-	r := grant_tester.New(t)
-	reason, _ := r.Check(r.Repository, "git push origin main")
+	r.Light("curl")
+	reason, _ := r.Check("git push origin main")
 	assert.String(
 		t,
 		"git push writes history - committing and publishing belong to the user; leave it to them",
@@ -101,10 +80,10 @@ func TestGrantRefusesWithoutLabel(t *testing.T) {
 
 func TestGrantRefusesWritersOutsideSet(t *testing.T) {
 	r := grant_tester.New(t)
-	r.Label(r.Repository)
+	r.Light(goclaudedConstant.GitWriteToggle)
 
 	for _, s := range []string{"tag", "merge", "rebase", "cherry-pick"} {
-		reason, _ := r.Check(r.Repository, fmt.Sprintf("git %s main", s))
+		reason, _ := r.Check(fmt.Sprintf("git %s main", s))
 		assert.String(
 			t,
 			fmt.Sprintf(
@@ -118,7 +97,7 @@ func TestGrantRefusesWritersOutsideSet(t *testing.T) {
 
 func TestGrantRefusesDangerousPush(t *testing.T) {
 	r := grant_tester.New(t)
-	r.Label(r.Repository)
+	r.Light(goclaudedConstant.GitWriteToggle)
 
 	for _, command := range []string{
 		"git push --force origin main",
@@ -136,7 +115,7 @@ func TestGrantRefusesDangerousPush(t *testing.T) {
 		"git push https://example.com/other.git main",
 		"git push ../other main",
 	} {
-		reason, _ := r.Check(r.Repository, command)
+		reason, _ := r.Check(command)
 		assert.String(
 			t,
 			"git push writes history - committing and publishing belong to the user; leave it to them",
@@ -145,23 +124,16 @@ func TestGrantRefusesDangerousPush(t *testing.T) {
 	}
 }
 
-func TestGrantRefusesUnclearTarget(t *testing.T) {
+func TestGrantRefusesUnreadableCall(t *testing.T) {
 	r := grant_tester.New(t)
-	r.Label(r.Repository)
+	r.Light(goclaudedConstant.GitWriteToggle)
 
 	for _, command := range []string{
-		fmt.Sprintf("cd %s && git commit -m change", r.Repository),
-		"GIT_DIR=/elsewhere git commit -m change",
-		"export GIT_WORK_TREE=/elsewhere; git commit -m change",
-		"git -c core.worktree=/elsewhere commit -m change",
-		"git --git-dir=/elsewhere commit -m change",
-		"git --git-dir /elsewhere commit -m change",
-		`git -C "$target" commit -m change`,
-		"git -C ~/elsewhere commit -m change",
 		`git commit -m change "$file"`,
 		"bash -c 'git commit -m change'",
+		"git commit -m change && bash -c 'if (( then'",
 	} {
-		reason, _ := r.Check(r.Repository, command)
+		reason, _ := r.Check(command)
 		assert.String(
 			t,
 			"git commit writes history - committing and publishing belong to the user; leave it to them",
@@ -172,12 +144,12 @@ func TestGrantRefusesUnclearTarget(t *testing.T) {
 
 func TestGrantRefusesWhenDaemonUnreachable(t *testing.T) {
 	r := grant_tester.New(t)
-	r.Label(r.Repository)
+	r.Light(goclaudedConstant.GitWriteToggle)
 	r.Mock.Fail(errors.New("connection refused"))
-	reason, _ := r.Check(r.Repository, "git commit -m change")
+	reason, _ := r.Check("git commit -m change")
 	assert.String(
 		t,
-		"git commit writes history, and the git-write label could not be read from goclauded (connection refused) - leave it to the user",
+		"git commit writes history, and the allow label could not be read from goclauded (connection refused) - leave it to the user",
 		reason,
 	)
 }

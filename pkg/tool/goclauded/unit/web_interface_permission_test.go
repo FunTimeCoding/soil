@@ -37,7 +37,7 @@ func TestPermissionsPageRanksBlockerWithItsCommands(t *testing.T) {
 	c.PermissionSource = "user_temporary"
 	c.PermissionReason = "bashMiss:no-rule-match"
 	s.Peers.Client.AddToolCall("session-a", c)
-	page := s.Body(t, constant.PermissionsPath)
+	page := s.ContextServer.Body(t, constant.PermissionsPath)
 	markup_tester.New(t).AssertCount(1, page, "tbody tr.opening-row")
 	markup_tester.New(t).AssertText(
 		"no-rule-match",
@@ -52,7 +52,7 @@ func TestPermissionsPageRanksBlockerWithItsCommands(t *testing.T) {
 		"tr.opening-row",
 		"hx-get",
 	)
-	opened := s.Body(t, "/permissions/open?blocker=sort")
+	opened := s.ContextServer.Body(t, "/permissions/open?blocker=sort")
 	assert.StringContains(t, `class="opening-detail"><td colspan="5">`, opened)
 	markup_tester.New(t).AssertText("sort x", opened, "pre")
 	markup_tester.New(t).AssertAttribute(
@@ -61,7 +61,7 @@ func TestPermissionsPageRanksBlockerWithItsCommands(t *testing.T) {
 		"template tr.opening-row",
 		"hx-get",
 	)
-	closed := s.Body(t, "/permissions/close?blocker=sort")
+	closed := s.ContextServer.Body(t, "/permissions/close?blocker=sort")
 	markup_tester.New(t).AssertCount(0, closed, "pre")
 	markup_tester.New(t).AssertAttribute(
 		"/permissions/open?blocker=sort",
@@ -74,7 +74,7 @@ func TestPermissionsPageRanksBlockerWithItsCommands(t *testing.T) {
 func TestPermissionsRowGoneFromReportLeavesPage(t *testing.T) {
 	t.Setenv(soil.HomeEnvironment, t.TempDir())
 	s := base.New(t)
-	gone := s.Body(t, "/permissions/open?blocker=sort")
+	gone := s.ContextServer.Body(t, "/permissions/open?blocker=sort")
 	markup_tester.New(t).AssertAttribute(
 		"delete",
 		gone,
@@ -106,7 +106,7 @@ func TestPermissionsPageCutsLongCommand(t *testing.T) {
 	s.Peers.Client.AddToolCall("session-a", c)
 	markup_tester.New(t).AssertText(
 		join.Empty("sort ", strings.Repeat("a", 395), "…"),
-		s.Body(t, "/permissions/open?blocker=sort"),
+		s.ContextServer.Body(t, "/permissions/open?blocker=sort"),
 		"pre",
 	)
 }
@@ -114,7 +114,7 @@ func TestPermissionsPageCutsLongCommand(t *testing.T) {
 func TestPermissionsPageSaysWhenNothingPrompted(t *testing.T) {
 	t.Setenv(soil.HomeEnvironment, t.TempDir())
 	s := base.New(t)
-	page := s.Body(t, constant.PermissionsPath)
+	page := s.ContextServer.Body(t, constant.PermissionsPath)
 	assert.StringContains(t, "No permission prompts in this window.", page)
 	markup_tester.New(t).AssertCount(0, page, "tr.opening-row")
 }

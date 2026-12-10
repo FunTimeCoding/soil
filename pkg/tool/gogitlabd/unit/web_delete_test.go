@@ -15,7 +15,7 @@ import (
 
 func TestDeleteWhoseRefreshFailsStillAnswersAndReports(t *testing.T) {
 	s := base.New(t)
-	s.Alfa().FailProjects(errors.New("unreachable"))
+	s.Alfa().Fail(s.Alfa().Projects, errors.New("unreachable"))
 	v := s.Served()
 	o, e := v.Requester(t).Exchange(
 		v.Target(constant.DeletePath).

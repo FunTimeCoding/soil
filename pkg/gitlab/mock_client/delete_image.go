@@ -8,5 +8,5 @@ func (c *Client) DeleteImage(
 	_ int64,
 	_ string,
 ) error {
-	return c.failure
+	return c.Failure
 }

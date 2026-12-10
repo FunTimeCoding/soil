@@ -21,8 +21,8 @@ func TestDeleteHashRendersOnDetailPage(t *testing.T) {
 		map[string]any{"turn_count": 4, "lines": 20},
 	)
 	hash := s.Store.GetSession(identifier).DeleteHash()
-	response, e := s.UnsignedRequester(t).Exchange(
-		s.Target(fmt.Sprintf("/sessions/%s", identifier)),
+	response, e := s.ContextServer.UnsignedRequester(t).Exchange(
+		s.ContextServer.Target(fmt.Sprintf("/sessions/%s", identifier)),
 	)
 	assert.FatalOnError(t, e)
 
@@ -61,16 +61,16 @@ func TestDeleteHashStaysOutOfMachineSurfaces(t *testing.T) {
 	assert.StringNotContains(
 		t,
 		hash,
-		a.MustCallTool(constant.ListSessions, map[string]any{}),
+		a.Client.MustCallTool(constant.ListSessions, map[string]any{}),
 	)
 	assert.StringNotContains(
 		t,
 		hash,
-		a.MustCallTool(constant.SessionStatus, map[string]any{}),
+		a.Client.MustCallTool(constant.SessionStatus, map[string]any{}),
 	)
 	assert.StringNotContains(
 		t,
 		hash,
-		a.MustCallTool(constant.Roster, map[string]any{}),
+		a.Client.MustCallTool(constant.Roster, map[string]any{}),
 	)
 }

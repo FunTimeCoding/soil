@@ -32,6 +32,6 @@ func (s *Server) sessionDetailPage(
 			"&",
 			url.Values{constant.EventSession: {v.Detail.Identifier}}.Encode(),
 		),
-		p.Detail(form.Failed(q, constant.CruiseAction)),
+		p.Detail(form.Failed(q, constant.ToggleAction)),
 	)
 }

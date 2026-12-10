@@ -1,6 +1,7 @@
 {
   "uid": "charlie",
   "title": "Charlie",
+  "tags": ["gobserved"],
   "timezone": "browser",
   "refresh": "30s",
   "schemaVersion": 38,

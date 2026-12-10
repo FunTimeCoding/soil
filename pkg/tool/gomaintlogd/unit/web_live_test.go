@@ -18,8 +18,8 @@ func TestLiveDashboardHearsWrite(t *testing.T) {
 	s := base.New(t)
 	x, cancel := context.WithTimeout(t.Context(), 10*time.Second)
 	defer cancel()
-	r, f := s.UnsignedRequester(t).Exchange(
-		s.Target(webConstant.LivePath).
+	r, f := s.ContextServer.UnsignedRequester(t).Exchange(
+		s.ContextServer.Target(webConstant.LivePath).
 			WithParameter(webConstant.ParameterSubscribe, constant.EventRecent).
 			WithContext(x),
 	)

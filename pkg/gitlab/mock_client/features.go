@@ -6,5 +6,5 @@ import (
 )
 
 func (c *Client) Features(_ context.Context) ([]*gitlab.Feature, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

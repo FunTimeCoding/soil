@@ -3,9 +3,10 @@ package unit
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
+	"github.com/funtimecoding/soil/pkg/jellyfin/mock_client"
 	"github.com/funtimecoding/soil/pkg/tool/gojellyfind/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gojellyfind/unit/base"
-	"github.com/funtimecoding/soil/pkg/tool/gojellyfind/unit/rejecting_command"
 	"testing"
 )
 
@@ -22,7 +23,12 @@ func TestUnknownItemIsAnsweredNotFound(t *testing.T) {
 }
 
 func TestRejectedCommandIsAnsweredAsBadRequest(t *testing.T) {
-	s := base.New(t, base.WithSource(rejecting_command.New(t)))
+	m := mock_client.New(t)
+	m.Fail(
+		m.PlaybackCommand,
+		validation.New("One or more validation errors occurred."),
+	)
+	s := base.New(t, base.WithSource(m))
 	r, e := s.GeneratedClient().PlaybackCommandWithResponse(
 		context.Background(),
 		"delta",

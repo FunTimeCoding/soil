@@ -39,6 +39,8 @@ func (w *Walk) command(c syntax.Command) bool {
 		return w.declare(x)
 	case *syntax.TimeClause:
 		return x.Stmt == nil || w.statement(x.Stmt)
+	case *syntax.FuncDecl:
+		return w.define(x)
 	default:
 		return w.block(constant.BlockerConstruct)
 	}

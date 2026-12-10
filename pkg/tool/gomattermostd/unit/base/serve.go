@@ -36,7 +36,6 @@ func serve(
 		ContextServer: model_context_server.Mount(t, d, r),
 		t:             t,
 	}
-	t.Cleanup(result.Close)
 
 	return result
 }

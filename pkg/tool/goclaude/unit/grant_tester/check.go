@@ -5,12 +5,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/guard/grant"
 )
 
-func (r *Tester) Check(
-	directory string,
-	command string,
-) (string, []string) {
+func (r *Tester) Check(command string) (string, []string) {
 	r.t.Helper()
-	g := grant.New(r.Mock, r.Session, directory)
+	g := grant.New(r.Mock, r.Session)
 
-	return guard.GrantedBlockReason("darwin", command, g), g.Notes()
+	return guard.GrantedBlockReason("darwin", command, g), g.Asks()
 }

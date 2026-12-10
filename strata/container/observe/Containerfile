@@ -1,0 +1,3 @@
+FROM alpine:3.25.0
+COPY tmp/gobserved/linux-amd64/gobserved /usr/local/bin
+ENTRYPOINT ["gobserved"]

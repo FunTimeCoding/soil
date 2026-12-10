@@ -6,5 +6,5 @@ import (
 )
 
 func (c *Client) Setting(_ context.Context) (*gitlab.Settings, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

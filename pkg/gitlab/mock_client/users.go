@@ -6,5 +6,5 @@ import (
 )
 
 func (c *Client) Users(_ context.Context) ([]*gitlab.User, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

@@ -8,7 +8,7 @@ import (
 func (s *Session) SendToolNotation() string {
 	s.t.Helper()
 
-	for _, tool := range s.ListTools() {
+	for _, tool := range s.Client.ListTools() {
 		if tool.Name == constant.Send {
 			return string(notation.Marshal(tool))
 		}

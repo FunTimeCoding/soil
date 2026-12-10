@@ -8,7 +8,7 @@ import (
 	"maragu.dev/gomponents/html"
 )
 
-func (p *Page) Detail(cruiseAlert string) gomponents.Node {
+func (p *Page) Detail(toggleAlert string) gomponents.Node {
 	d := p.view.Detail
 
 	return gomponents.Group(
@@ -41,8 +41,8 @@ func (p *Page) Detail(cruiseAlert string) gomponents.Node {
 				Pulses(p.view.Pulses),
 			),
 			p.pulseForm(),
-			html.H4(gomponents.Text("Cruise")),
-			p.CruiseForm(cruiseAlert),
+			html.H4(gomponents.Text("Toggles")),
+			p.Toggles(toggleAlert),
 			html.H4(gomponents.Text("Session")),
 			p.actions(),
 		},

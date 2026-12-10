@@ -13,7 +13,7 @@ import (
 func (s *Service) computePermissions(days int) (*permission.Report, error) {
 	cut := s.clock().Add(-time.Duration(days) * 24 * time.Hour)
 	rules := map[string][]*allowlist.Rule{}
-	roots := map[string][]string{}
+	additional := map[string][]string{}
 	var prompts []*permission.Prompt
 	sessions := 0
 
@@ -59,7 +59,11 @@ func (s *Service) computePermissions(days int) (*permission.Report, error) {
 				return nil, g
 			}
 
-			scratchRoots, g := projectScratch(roots, s.home, e.WorkDirectory)
+			directories, g := projectDirectories(
+				additional,
+				s.home,
+				e.WorkDirectory,
+			)
 
 			if g != nil {
 				return nil, g
@@ -84,8 +88,14 @@ func (s *Service) computePermissions(days int) (*permission.Report, error) {
 				directory = e.WorkDirectory
 			}
 
-			w := policy.New(project, scratchRoots, directory).
-				WithScratchPrefixes(prefixes...)
+			w := policy.New(
+				project,
+				scratch.Roots(e.WorkDirectory, directories),
+				directory,
+			).
+				WithScratchPrefixes(prefixes...).
+				WithRepositories(
+					append([]string{e.WorkDirectory}, directories...)...)
 			p.Cleared = w.Allows(c.Detail)
 			p.Blockers = w.Blockers()
 		}

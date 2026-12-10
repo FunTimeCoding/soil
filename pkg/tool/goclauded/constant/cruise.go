@@ -3,26 +3,19 @@ package constant
 import "time"
 
 const (
-	CruiseOff     = "off"
-	CruiseDefault = "default"
-	CruiseMinutes = "minutes"
+	CruiseOn  = "on"
+	CruiseOff = "off"
 )
 
 const (
-	CruiseInterval     = 30 * time.Second
-	WakeWindow         = time.Hour
-	DefaultCruiseGrace = 30 * time.Minute
+	CruiseInterval = 30 * time.Second
+	WakeWindow     = time.Hour
+	CruiseGrace    = 15 * time.Minute
 )
 
 const (
 	CruiseTool = "cruise"
 	Grace      = "grace"
-	GraceKind  = "grace_kind"
-)
-
-const (
-	CruiseGraceMinimumMinutes = 1
-	CruiseGraceMaximumMinutes = 59
 )
 
 var CruiseKinds = []string{QueueMessage, QueueNotification, QueuePulse}

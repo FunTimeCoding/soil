@@ -12,13 +12,13 @@ func TestEdit(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("some work")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "hasty summary"},
 	)
 	events := s.Store.Events(event_query.New().SetLimit(1))
 	assert.Count(t, 1, events)
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.EditEvent,
 		map[string]any{
 			constant.Identifier: float64(events[0].Identifier),
@@ -28,7 +28,7 @@ func TestEdit(t *testing.T) {
 	assert.StringContains(
 		t,
 		"corrected summary with design details",
-		a.MustCallTool(constant.History, map[string]any{}),
+		a.Client.MustCallTool(constant.History, map[string]any{}),
 	)
 }
 
@@ -39,7 +39,7 @@ func TestEditNegativeIdentifier(t *testing.T) {
 	assert.StringContains(
 		t,
 		"invalid event identifier",
-		a.MustCallToolError(
+		a.Client.MustCallToolError(
 			constant.EditEvent,
 			map[string]any{
 				constant.Identifier: float64(-1),

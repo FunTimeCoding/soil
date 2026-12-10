@@ -19,7 +19,7 @@ func GrantedBlockReason(
 		return fmt.Sprintf(constant.GitUnreadableReason, "command")
 	}
 
-	if b := gitBlockReason(s, command, g); b != "" {
+	if b := gitBlockReason(s, g); b != "" {
 		return b
 	}
 

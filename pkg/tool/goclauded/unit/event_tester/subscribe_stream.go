@@ -16,8 +16,8 @@ func (o *Tester) SubscribeStream(
 	kinds string,
 ) (<-chan Event, func()) {
 	o.t.Helper()
-	response, e := s.Requester(o.t).Exchange(
-		s.Target(constant.EventStreamPath).
+	response, e := s.ContextServer.Requester(o.t).Exchange(
+		s.ContextServer.Target(constant.EventStreamPath).
 			WithParameter(constant.Subscriber, name).
 			WithParameter(constant.Kinds, kinds),
 	)

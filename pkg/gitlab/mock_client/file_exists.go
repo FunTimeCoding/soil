@@ -11,5 +11,5 @@ func (c *Client) FileExists(
 	_ string,
 	_ string,
 ) (bool, error) {
-	return false, c.failure
+	return false, c.Failure
 }

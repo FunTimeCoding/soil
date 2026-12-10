@@ -1,9 +1,15 @@
 package mock_client
 
-import "github.com/andygrunwald/go-jira"
+import (
+	"context"
+	"github.com/andygrunwald/go-jira"
+)
 
-func (c *Client) BoardSprints(identifier int) ([]*jira.Sprint, error) {
-	if _, e := c.Board(identifier); e != nil {
+func (c *Client) BoardSprints(
+	x context.Context,
+	identifier int,
+) ([]*jira.Sprint, error) {
+	if _, e := c.Board(x, identifier); e != nil {
 		return nil, e
 	}
 

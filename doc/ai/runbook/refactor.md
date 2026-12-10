@@ -19,6 +19,11 @@ is the procedure.
   package too, or a twin only those reach reads as dead. A name-level
   grep only proves a zero. A method gaining an error return still
   compiles where a caller discards the result - errcheck finds those
+- A consumer on its own soil pin counts too, and its newest commits may sit
+  on a second remote, so name the tree searched. A method nothing calls is a
+  deletion to ask about before converting it; type-checking the consumer
+  against the working soil through a copied modfile names any deleted method
+  it still calls, a private module missing locally answered by a stub
 - A renamed field is checked for reflection by name (`FieldByName`, string
   keys naming fields), which no compiler follows
 - Read a peer client's constructor before placing a start-up lookup: a
@@ -76,6 +81,10 @@ is the procedure.
   included. An unwired copy reads the original's state and fails as a wrong
   value, not a panic, so the test asserts a value only the copy's own state
   decides
+- A context threaded to a peer is proven at each transport the client has:
+  a cancelled caller never reaches a counting server, and the overlay that
+  drops the context reaches it. A fake standing in for a transport refuses a
+  done context first, as the transport would, or the test proves nothing
 - A mock with one failure for every method fails a sequence at its first
   step; fail one method by its method value (`c.Fail(c.DeviceTypes, e)`),
   which a rename follows

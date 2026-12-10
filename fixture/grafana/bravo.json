@@ -1,6 +1,7 @@
 {
   "uid": "bravo",
   "title": "Bravo",
+  "tags": ["gobserved"],
   "timezone": "browser",
   "refresh": "30s",
   "schemaVersion": 38,

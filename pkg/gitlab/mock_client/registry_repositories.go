@@ -10,8 +10,8 @@ func (c *Client) RegistryRepositories(
 	project int64,
 	_ bool,
 ) ([]*registry_repository.Repository, error) {
-	if c.failure != nil {
-		return nil, c.failure
+	if c.Failure != nil {
+		return nil, c.Failure
 	}
 
 	var result []*registry_repository.Repository

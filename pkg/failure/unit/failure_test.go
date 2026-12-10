@@ -68,3 +68,41 @@ func TestEnteredOnUnheldMethodIsRefused(t *testing.T) {
 	f := failure_tester.New()
 	assert.Panic(t, func() { f.Entered(f.Charlie) })
 }
+
+func TestReleasedMethodContinues(t *testing.T) {
+	f := failure_tester.New()
+	f.Hold(f.Charlie)
+	answered := make(chan error, 1)
+	go func() { answered <- f.Charlie(t.Context()) }()
+	<-f.Entered(f.Charlie)
+	f.Release(f.Charlie)
+
+	select {
+	case e := <-answered:
+		assert.FatalOnError(t, e)
+	case <-time.After(time.Second):
+		t.Fatal("a released method did not answer")
+	}
+}
+
+func TestReleasedMethodAnswersItsFailure(t *testing.T) {
+	f := failure_tester.New()
+	f.Hold(f.Charlie)
+	f.Fail(f.Charlie, errors.New("charlie refused"))
+	answered := make(chan error, 1)
+	go func() { answered <- f.Charlie(t.Context()) }()
+	<-f.Entered(f.Charlie)
+	f.Release(f.Charlie)
+
+	select {
+	case e := <-answered:
+		assert.String(t, "charlie refused", e.Error())
+	case <-time.After(time.Second):
+		t.Fatal("a released method did not answer")
+	}
+}
+
+func TestReleaseOnUnheldMethodIsRefused(t *testing.T) {
+	f := failure_tester.New()
+	assert.Panic(t, func() { f.Release(f.Charlie) })
+}

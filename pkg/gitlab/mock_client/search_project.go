@@ -10,8 +10,8 @@ func (c *Client) SearchProject(
 	_ context.Context,
 	query string,
 ) ([]*project.Project, error) {
-	if c.failure != nil {
-		return nil, c.failure
+	if c.Failure != nil {
+		return nil, c.Failure
 	}
 
 	var result []*project.Project

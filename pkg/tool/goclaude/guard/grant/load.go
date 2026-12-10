@@ -3,6 +3,9 @@ package grant
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/constant"
+	goclaudedConstant "github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/label_value"
+	"slices"
 )
 
 func (g *Grant) load() {
@@ -25,8 +28,12 @@ func (g *Grant) load() {
 	}
 
 	for _, l := range r.Labels {
-		if l.Key == constant.GitWriteLabel {
-			g.repositories = append(g.repositories, resolved(l.Value))
+		if l.Key == goclaudedConstant.AllowLabel &&
+			slices.Contains(
+				label_value.Parse(l.Value),
+				goclaudedConstant.GitWriteToggle,
+			) {
+			g.granted = true
 		}
 	}
 }

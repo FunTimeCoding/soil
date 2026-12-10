@@ -10,5 +10,5 @@ func (c *Client) RunnerJobs(
 	_ int64,
 	_ int,
 ) ([]*job.Job, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

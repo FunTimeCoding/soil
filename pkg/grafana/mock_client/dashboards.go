@@ -20,9 +20,12 @@ func (c *Client) Dashboards(context.Context) ([]*dashboard.Dashboard, error) {
 
 	for _, identifier := range slices.Sorted(maps.Keys(c.dashboards)) {
 		title, _ := c.dashboards[identifier][constant.TitleKey].(string)
+		tags := listed(c.dashboards[identifier][constant.TagsKey])
 		result = append(
 			result,
-			dashboard.New(&models.Hit{UID: identifier, Title: title}),
+			dashboard.New(
+				&models.Hit{UID: identifier, Title: title, Tags: tags},
+			),
 		)
 	}
 

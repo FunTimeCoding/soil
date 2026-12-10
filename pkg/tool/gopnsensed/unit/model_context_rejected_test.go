@@ -2,14 +2,17 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
+	"github.com/funtimecoding/soil/pkg/opnsense/mock_client"
 	"github.com/funtimecoding/soil/pkg/tool/gopnsensed/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gopnsensed/unit/base"
-	"github.com/funtimecoding/soil/pkg/tool/gopnsensed/unit/rejecting_host"
 	"testing"
 )
 
 func TestRejectedHostIsAnsweredQuietlyOverModelContext(t *testing.T) {
-	b := base.New(t, rejecting_host.New(t))
+	o := mock_client.New(t)
+	o.Fail(o.AddHost, validation.New("host rejected: ip: invalid address"))
+	b := base.New(t, o)
 	c := b.Tools()
 	assert.String(
 		t,

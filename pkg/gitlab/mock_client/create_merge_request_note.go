@@ -13,8 +13,8 @@ func (c *Client) CreateMergeRequestNote(
 	identifier int64,
 	body string,
 ) (*note.Note, error) {
-	if c.failure != nil {
-		return nil, c.failure
+	if c.Failure != nil {
+		return nil, c.Failure
 	}
 
 	return note.New(

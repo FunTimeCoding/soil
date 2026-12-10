@@ -9,5 +9,5 @@ func (c *Client) Group(
 	_ context.Context,
 	_ string,
 ) (*gitlab.Group, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

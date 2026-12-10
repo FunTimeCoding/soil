@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/ctreminiom/go-atlassian/v2/pkg/infra/models"
+import (
+	"context"
+	"github.com/ctreminiom/go-atlassian/v2/pkg/infra/models"
+)
 
 func (c *Client) CreateCustomerIssue(
+	_ context.Context,
 	_ int,
 	_ int,
 	_ string,

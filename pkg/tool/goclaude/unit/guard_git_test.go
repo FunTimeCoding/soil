@@ -166,14 +166,50 @@ func TestLiteralGitTreeWriterNeedsApproval(t *testing.T) {
 	)
 	assert.String(
 		t,
-		"git reset rewrites the shared index or work tree: pkg/a.go",
-		guard.AskReason("git reset -q -- pkg/a.go"),
+		"git restore rewrites the shared index or work tree: pkg/a.go",
+		guard.AskReason("git restore pkg/a.go"),
 	)
 	assert.String(
 		t,
 		"git stash rewrites the shared index or work tree: everything it covers",
 		guard.AskReason("git stash"),
 	)
+}
+
+func TestGitIndexOnlyFormsUnasked(t *testing.T) {
+	for _, command := range []string{
+		"git rm --cached pkg/a.go",
+		"git rm -r -q --cached -- pkg",
+		"git restore --staged pkg/a.go",
+		"git restore -S pkg/a.go",
+		"git restore --staged --source=HEAD~1 -- pkg/a.go",
+		"git reset",
+		"git reset -q",
+		"git reset -- pkg/a.go",
+		"git reset -q HEAD -- pkg/a.go pkg/b.go",
+	} {
+		assert.String(t, "", guard.AskReason(command))
+	}
+}
+
+func TestGitWorkTreeFormsStillAsked(t *testing.T) {
+	for _, command := range []string{
+		"git rm pkg/a.go",
+		"git restore --staged --worktree pkg/a.go",
+		"git restore -SW pkg/a.go",
+		"git reset --hard",
+		"git reset --soft HEAD~1",
+		"git reset HEAD~1",
+		"git reset --mixed -- pkg/a.go",
+		"git reset -p -- pkg/a.go",
+		"git reset HEAD main -- pkg/a.go",
+	} {
+		assert.StringContains(
+			t,
+			"rewrites the shared index or work tree",
+			guard.AskReason(command),
+		)
+	}
 }
 
 func TestGitStashReadsPassUnasked(t *testing.T) {

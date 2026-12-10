@@ -21,8 +21,8 @@ func TestHiddenDetailReadsLikeMissingOne(t *testing.T) {
 	o.Tags = []string{"private"}
 	identifier, e := s.Store().CreateMemory(o, time.Now())
 	assert.FatalOnError(t, e)
-	hidden := s.Body(t, memory_page.Path(identifier))
-	missing := s.Body(t, memory_page.Path(identifier+1))
+	hidden := s.ContextServer.Body(t, memory_page.Path(identifier))
+	missing := s.ContextServer.Body(t, memory_page.Path(identifier+1))
 	assert.StringContains(
 		t,
 		fmt.Sprintf("memory not found: %d", identifier),

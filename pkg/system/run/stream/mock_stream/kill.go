@@ -5,5 +5,9 @@ func (s *Stream) Kill() error {
 	defer s.mutex.Unlock()
 	s.killed++
 
-	return s.writer.Close()
+	if e := s.writer.Close(); e != nil {
+		return e
+	}
+
+	return s.failures.Caller()
 }

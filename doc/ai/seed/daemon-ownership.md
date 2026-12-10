@@ -10,67 +10,44 @@ open work in a seed of its own. An item leaves this seed when it is done.
 
 ## Order
 
-1. Request contexts into the guarded services
-   (`error-handling/infrastructure.md`, Peers): every call a caller starts hands
-   its `x` to `go:pkg/peer.Guarded` or `Guard.Attempt`. The work no caller
-   starts keeps its own: godashboardd's refresh, gobatteryd's poll, gogithubd's
-   worker, goterraformd's run targets, gomattermostd's monitor tick, notifier
-   and watcher, gosaltd's runner, goalertlogd's recording tick, and goclauded's
-   reconcile and sweep on the worker's context. Left is the Jira remainder
-   below.
+1. Ownership follows construction, as `unclosed_resource` reads it: the
+   builder closes what it built, and a type with `Close` owns what that
+   `Close` reaches. The analyzer is right on both counts below; the code is
+   reshaped to it, with no analyzer change and no closer registry - outside a
+   test, the daemon's `Close` is the lifetime boundary, and a registry would let
+   a resource shorter-lived than the daemon wait for shutdown unflagged.
 
-   The library client gains `x` down to its transport before its daemon
-   threads one - a caller's context that stops at the guard only makes
-   `Attempt` abandon a trial whose failure was real. An upstream library
-   taking no context dials with `x` and closes the connection when the caller
-   hangs up; a socket writes with `x` and stops waiting once it ends; a library
-   whose context is its session runs each call on a child of it that ends with
-   the caller, so hanging up aborts the call and keeps the session. A token
-   refresh keeps its own context, since it rotates the refresh token before
-   saving it. Work a caller and a tick both start takes the caller's context
-   under `WithoutCancel` and the tick's own. A constructor that dials keeps
-   `Background` until construction takes a context. Daemons sharing a library
-   go in the sitting that converts it. A daemon goes in one sitting:
+   - A type never embeds a closable it does not own: the promoted `Close`
+     claims the ownership, so every caller is flagged unless the type
+     registers the release a second time - and that second registration is
+     what every embedder here carries. Removing it while the embed stays only
+     moves the flag to the callers, some of them in integration tests. Left
+     are gochromed's: its mock embeds chromium's to satisfy a face embedding
+     chromium's face, and `go:pkg/tool/gochromed/browser.Browser` embeds the
+     `ChromiumClient` it is handed; how that face composes is read before
+     either changes.
 
-   - Survey: the client's methods and what each reaches, then its callers
-     counted by receiver - the face's methods as well as the client's, under
-     every build tag - in soil, mint and pine (`~/src/pine`, on its own soil
-     pin, its newest commits sometimes on a second remote, so name the tree
-     searched). A method nothing calls is a deletion to ask about; type-checking
-     pine against the working soil through a copied modfile names any deleted
-     method it still calls. With nothing to ask, the build follows the survey
-     without a go
-   - The library client first: each method takes `x` down to its transport,
-     the face and the mock following, and a test at each transport that a
-     cancelled caller never reaches the server, proven by an overlay that
-     drops the context
-   - Then the daemon: reads guard with `x`, and writes, several steps included,
-     with `context.WithoutCancel(x)`; a pooled helper takes
-     `x` and hands its callback the context beside the client, and a helper that
-     only hid the context from its callback goes
-   - pine is not edited here: its calls take `x` when it next bumps soil
-
-   The Jira client still holds two sub-faces no daemon calls - board and service
-   desk, reached by pine and soil's examples. Board calls go-jira's context-free
-   variants and service desk reads the client's stored `context`, which goes
-   once both take `x`, leaving `New`'s own `User` dial to decide what context
-   construction takes. pine calls the twins through the face, so a twin keeps
-   its place there. `CustomerIssuesBasic` prints a response and returns only an
-   error, like the deleted `IssueV3` - count it in the service desk step
-2. The daemon as owner in goanalyze: `unclosed_resource` was taught on a
-   service owning what it built, so a test seam holding a daemon built from
-   finished clients is not flagged. Nor does it see a release the
-   constructor registered itself: a tester holding goclauded's test server
-   and client, each closed by `t.Cleanup` inside the constructor that built
-   it, is flagged unless the tester registers the release again. How the
-   analyzer learns which type owns is not worked out; a case goes into the
-   `unclosed_resource` testdata when it is
-3. `gocheck audit --daemon` lists no daemon here, but no repository's
+     An embedder owns what it embeds when its own `Close` releases it - a test
+     server built around `httptest`, `go:pkg/directory/link.Link` taking the
+     connection it is handed - and the rule allows that. The check is written
+     and lands last, once no embed remains: it flags an embedded field of a
+     type with `Close` that the embedder does not own, whether filled from an
+     arranging call or handed in. Without the `Close` condition it also names
+     embedded bundles that are not closable, such as a `service_tester.Tester`
+     whose constructor arranges what it holds - embedding one claims nothing.
+     Run before landing, it names every embedder left
+   - A daemon closes only what it built: its options carry factories, and a
+     finished client handed in is borrowed. A test seam building a daemon from
+     finished clients the daemon then closes has two owners, which the analyzer
+     cannot see. Which daemons and seams do that is not surveyed; they move to
+     factories, `service-tool/daemon.md` gains the rule, and a check holds it -
+     a rule only written down is copied around as often as it is kept
+2. `gocheck audit --daemon` lists no daemon here, but no repository's
    `goaudit.yaml` sets `daemon: true`, so the check runs only when asked
-4. goaudit's `error_response_on_non_500` allows 503 too, so its name no
+3. goaudit's `error_response_on_non_500` allows 503 too, so its name no
    longer says what it checks; `missing_capture_fail` is met by
    `answer_message.go` too, yet its text still names `capture_fail.go`
-5. Selection rides on the MCP session of the legacy protocol versions.
+4. Selection rides on the MCP session of the legacy protocol versions.
    Protocol version 2026-07-28 drops protocol-level sessions, so moving to
    it needs another home for the choice
 
@@ -168,9 +145,10 @@ open work in a seed of its own. An item leaves this seed when it is done.
 
 - The Jira client has no test seam: `jira.New` dials `User` and wants a
   trusted host, so no test outside the package builds one. Nothing proves a
-  context reaches go-jira (both transports are proven:
-  `TestCancelledCallerNeverReachesConfluence`,
-  `TestCancelledCallerNeverReachesJira`), and nothing holds the locks on
+  context reaches go-jira or go-atlassian, which board and service desk call
+  through - only the basic transports are proven
+  (`TestCancelledCallerNeverReachesConfluence`,
+  `TestCancelledCallerNeverReachesJira`) - and nothing holds the locks on
   `FieldMap` and `IssueOption` against concurrent first calls under `-race`
 - Tests still pick a guard as `Workers()[i].(*peer.Guard)`, by index and without
   a checked assertion - soil's service and peer tests; a table expecting

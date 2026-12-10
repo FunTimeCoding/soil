@@ -8,7 +8,7 @@ import (
 )
 
 type Session struct {
-	*model_context_client.Client
+	Client          *model_context_client.Client
 	t               *testing.T
 	Context         context.Context
 	GeneratedClient *client.ClientWithResponses

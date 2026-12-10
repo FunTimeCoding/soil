@@ -15,7 +15,7 @@ func TestReleaseReachesAnotherSession(t *testing.T) {
 	a.Announce("temporary work")
 	b.Announce("watching")
 	b.CheckLive()
-	a.MustCallTool(constant.Release, map[string]any{})
+	a.Client.MustCallTool(constant.Release, map[string]any{})
 	r := b.CheckLive()
 	releases := delivery_tester.ClientKindEntries(
 		r.Entries,
@@ -31,8 +31,8 @@ func TestReleaseHistoryEvent(t *testing.T) {
 	b := s.NewSession()
 	a.Announce("observer")
 	b.Announce("departing")
-	b.MustCallTool(constant.Release, map[string]any{})
-	h := a.MustCallTool(constant.History, map[string]any{})
+	b.Client.MustCallTool(constant.Release, map[string]any{})
+	h := a.Client.MustCallTool(constant.History, map[string]any{})
 	assert.StringContains(t, b.Name(), h)
 	assert.StringContains(t, "left", h)
 }

@@ -1,19 +1,23 @@
 package jira
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/board_limit"
 )
 
-func (c *Client) BoardLimits(identifier int) ([]*board_limit.Limit, error) {
-	b, e := c.Board(identifier)
+func (c *Client) BoardLimits(
+	x context.Context,
+	identifier int,
+) ([]*board_limit.Limit, error) {
+	b, e := c.Board(x, identifier)
 
 	if e != nil {
 		return nil, e
 	}
 
-	o, f := c.BoardConfiguration(identifier)
+	o, f := c.BoardConfiguration(x, identifier)
 
 	if f != nil {
 		return nil, f

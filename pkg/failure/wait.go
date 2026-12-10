@@ -22,8 +22,17 @@ func (f *Failure) Wait(x context.Context) error {
 		close(entered)
 	}
 
+	released := f.released[name]
 	f.mutex.Unlock()
-	<-x.Done()
 
-	return x.Err()
+	select {
+	case <-x.Done():
+		return x.Err()
+	case <-released:
+	}
+
+	f.mutex.Lock()
+	defer f.mutex.Unlock()
+
+	return f.errors[name]
 }

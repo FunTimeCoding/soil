@@ -38,16 +38,22 @@ func TestHistoryEditRowRoundTrips(t *testing.T) {
 		event_query.New().Kind(constant.Moment).SetLimit(1),
 	)
 	assert.Count(t, 1, events)
-	edit := s.Body(t, history_page.EventPath(events[0].Identifier, true))
+	edit := s.ContextServer.Body(
+		t,
+		history_page.EventPath(events[0].Identifier, true),
+	)
 	markup_tester.New(t).AssertCount(1, edit, "textarea")
 	assert.StringContains(t, "figured out the root cause", edit)
 	assert.StringContains(t, "Cancel", edit)
-	row := s.Body(t, history_page.EventPath(events[0].Identifier, false))
+	row := s.ContextServer.Body(
+		t,
+		history_page.EventPath(events[0].Identifier, false),
+	)
 	markup_tester.New(t).AssertCount(0, row, "textarea")
 	assert.StringContains(t, "figured out the root cause", row)
 	assert.Integer(
 		t,
 		http.StatusNotFound,
-		s.Status(t, history_page.EventPath(99999, true)),
+		s.ContextServer.Status(t, history_page.EventPath(99999, true)),
 	)
 }

@@ -10,5 +10,5 @@ func (c *Client) PackageFiles(
 	_ int64,
 	_ int64,
 ) ([]*gitlab.PackageFile, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

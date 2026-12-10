@@ -36,14 +36,13 @@ func serve(
 		daemon: g,
 		option: o,
 		Store:  s,
-		Server: model_context_server.New(
+		ContextServer: model_context_server.New(
 			t,
 			func(m *guard.Mux) {
 				g.Mount(d.Reporter, hold, mock_recorder.New(), m)
 			},
 		),
 	}
-	t.Cleanup(result.Close)
 
 	return result
 }

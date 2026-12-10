@@ -9,5 +9,13 @@ func (c *Client) AddHost(
 	_ context.Context,
 	_ *request.Host,
 ) (string, error) {
-	return "", c.Failure
+	if c.Failure != nil {
+		return "", c.Failure
+	}
+
+	if e := c.failures.Caller(); e != nil {
+		return "", e
+	}
+
+	return "", nil
 }

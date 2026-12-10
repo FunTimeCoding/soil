@@ -12,8 +12,8 @@ import (
 
 func (o *Tester) Subscribe(s *base.Server) (<-chan Event, func()) {
 	o.t.Helper()
-	r, e := s.UnsignedRequester(o.t).Exchange(
-		s.Target("/event?subscribe=roster,activity,summary"),
+	r, e := s.ContextServer.UnsignedRequester(o.t).Exchange(
+		s.ContextServer.Target("/event?subscribe=roster,activity,summary"),
 	)
 	assert.FatalOnError(o.t, e)
 	events := make(chan Event, 10)

@@ -17,7 +17,7 @@ func TestCheckContextCutsLongMessage(t *testing.T) {
 	a.Announce("sender")
 	b.Announce("receiver")
 	b.CheckLive()
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Send,
 		map[string]any{
 			constant.To:   []string{b.Name()},
@@ -37,7 +37,7 @@ func TestCheckPreviewRendersWithoutConsuming(t *testing.T) {
 	a.Announce("sender")
 	b.Announce("receiver")
 	b.CheckLive()
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Send,
 		map[string]any{
 			constant.To:   []string{b.Name()},

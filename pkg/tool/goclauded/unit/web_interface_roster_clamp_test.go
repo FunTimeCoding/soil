@@ -21,7 +21,7 @@ func TestRosterCardClampsDescriptionAndKeepsItWhole(t *testing.T) {
 			),
 		),
 	)
-	page := s.Body(t, constant.DashboardPath)
+	page := s.ContextServer.Body(t, constant.DashboardPath)
 	markup_tester.New(t).AssertCount(1, page, "p.card-meta.card-clamp")
 	assert.StringContains(
 		t,
@@ -42,7 +42,7 @@ func TestRosterCardClampsTopicAndKeepsItWhole(t *testing.T) {
 			),
 		),
 	)
-	page := s.Body(t, constant.DashboardPath)
+	page := s.ContextServer.Body(t, constant.DashboardPath)
 	markup_tester.New(t).AssertCount(1, page, "p.card-subtitle.card-clamp")
 	assert.StringContains(
 		t,

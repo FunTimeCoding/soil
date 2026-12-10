@@ -6,5 +6,5 @@ import (
 )
 
 func (c *Client) Tasks(_ context.Context) ([]*task.Task, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

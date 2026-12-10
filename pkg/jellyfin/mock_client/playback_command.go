@@ -8,5 +8,9 @@ func (c *Client) PlaybackCommand(
 	command string,
 	seekPositionTicks int64,
 ) error {
-	return c.Failure
+	if c.Failure != nil {
+		return c.Failure
+	}
+
+	return c.failures.Caller()
 }

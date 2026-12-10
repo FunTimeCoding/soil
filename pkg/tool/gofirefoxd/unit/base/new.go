@@ -20,14 +20,13 @@ func New(t *testing.T) *Server {
 	t.Cleanup(d.Close)
 	r := memory.New()
 	result := &Server{
-		Source:    c,
-		Daemon:    d,
-		Reporter:  r,
-		Directory: o.DownloadDirectory,
-		t:         t,
-		Server:    model_context_server.Mount(t, d, r),
+		Source:        c,
+		Daemon:        d,
+		Reporter:      r,
+		Directory:     o.DownloadDirectory,
+		t:             t,
+		ContextServer: model_context_server.Mount(t, d, r),
 	}
-	t.Cleanup(result.Close)
 
 	return result
 }

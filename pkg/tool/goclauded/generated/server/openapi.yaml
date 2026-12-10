@@ -1398,7 +1398,7 @@ components:
       properties:
         grace:
           type: string
-          description: off, default, or idle minutes before the wake - a whole number from 1 to 59.
+          description: on, a wake after 15 idle minutes, or off.
     CruiseResponse:
       type: object
       required:

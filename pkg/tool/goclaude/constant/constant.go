@@ -38,6 +38,10 @@ const (
 
 	TemporaryRedirectHint = "scratch belongs under tmp/_session/<callsign>-<date>/ in the repository, where a later session can find it; the system temp is shared with every process and wiped on reboot"
 
+	MktempCommand         = "mktemp"
+	MktempPrefixOption    = "-t"
+	MktempDirectoryOption = "-p"
+
 	NoGuardEnvironment = "CLAUDE_NO_GUARD"
 
 	StatusLineDumpFile = "/tmp/goclaude-status-line.json"

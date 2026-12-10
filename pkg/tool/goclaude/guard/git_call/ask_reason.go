@@ -11,7 +11,8 @@ import (
 
 func (c *Call) AskReason() string {
 	if !slices.Contains(constant.GitTreeWriters, c.subcommand) ||
-		c.readsOnly() {
+		c.readsOnly() ||
+		c.indexOnly() {
 		return ""
 	}
 

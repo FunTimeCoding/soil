@@ -11,8 +11,8 @@ func (c *Client) DeleteTag(
 	_ int64,
 	name string,
 ) error {
-	if c.failure != nil {
-		return c.failure
+	if c.Failure != nil {
+		return c.Failure
 	}
 
 	c.tags = slices.DeleteFunc(

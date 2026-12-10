@@ -10,7 +10,7 @@ import (
 
 func TestEntryRowOpensClosesSavesAndDeletesInPlace(t *testing.T) {
 	s := base.New(t)
-	s.PostBody(
+	s.ContextServer.PostBody(
 		t,
 		constant.AddEntryPath,
 		url.Values{
@@ -24,9 +24,9 @@ func TestEntryRowOpensClosesSavesAndDeletesInPlace(t *testing.T) {
 	assert.StringContains(
 		t,
 		`<tr id="row-1-detail" hidden="hidden"></tr>`,
-		s.Body(t, constant.EntriesPath),
+		s.ContextServer.Body(t, constant.EntriesPath),
 	)
-	opened := s.Body(t, "/detail?id=1")
+	opened := s.ContextServer.Body(t, "/detail?id=1")
 	assert.StringContains(
 		t,
 		`<tr id="row-1-detail" class="opening-detail"><td colspan="4">`,
@@ -48,7 +48,7 @@ func TestEntryRowOpensClosesSavesAndDeletesInPlace(t *testing.T) {
 		`<td class="wrap-cell">worker1</td></tr></template>`,
 		opened,
 	)
-	closed := s.Body(t, "/close?id=1")
+	closed := s.ContextServer.Body(t, "/close?id=1")
 	assert.StringContains(
 		t,
 		`<tr id="row-1-detail" hidden="hidden"></tr>`,
@@ -59,7 +59,7 @@ func TestEntryRowOpensClosesSavesAndDeletesInPlace(t *testing.T) {
 		`aria-expanded="false" hx-get="/detail?id=1"`,
 		closed,
 	)
-	saved := s.PostBody(
+	saved := s.ContextServer.PostBody(
 		t,
 		"/edit?id=1",
 		url.Values{
@@ -76,7 +76,7 @@ func TestEntryRowOpensClosesSavesAndDeletesInPlace(t *testing.T) {
 		`<td class="wrap-cell">cleared and documented</td>`,
 		saved,
 	)
-	removed := s.PostBody(t, "/delete?id=1", nil)
+	removed := s.ContextServer.PostBody(t, "/delete?id=1", nil)
 	assert.StringContains(
 		t,
 		`<template><tr id="row-1" hx-swap-oob="delete"></tr></template>`,
@@ -87,7 +87,7 @@ func TestEntryRowOpensClosesSavesAndDeletesInPlace(t *testing.T) {
 
 func TestEntryRowDetailLeavesOutEmptyFields(t *testing.T) {
 	s := base.New(t)
-	s.PostBody(
+	s.ContextServer.PostBody(
 		t,
 		constant.AddEntryPath,
 		url.Values{
@@ -95,7 +95,7 @@ func TestEntryRowDetailLeavesOutEmptyFields(t *testing.T) {
 			constant.Actor:  {"jdoe"},
 		},
 	)
-	opened := s.Body(t, "/detail?id=1")
+	opened := s.ContextServer.Body(t, "/detail?id=1")
 	assert.StringNotContains(t, `<th scope="row">Service</th>`, opened)
 	assert.StringNotContains(t, `<th scope="row">Description</th>`, opened)
 }

@@ -6,5 +6,5 @@ import (
 )
 
 func (c *Client) ProjectsIssues(_ context.Context) ([]*issue.Issue, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

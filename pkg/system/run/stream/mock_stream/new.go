@@ -2,6 +2,7 @@ package mock_stream
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/failure"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"io"
 )
@@ -23,6 +24,8 @@ func New(
 			errors.PanicOnError(w.Close())
 		}
 	}()
+	result := &Stream{reader: r, writer: w, ending: ending}
+	result.failures = failure.New(result.Kill)
 
-	return &Stream{reader: r, writer: w, ending: ending}
+	return result
 }

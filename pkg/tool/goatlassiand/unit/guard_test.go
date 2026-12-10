@@ -8,7 +8,7 @@ import (
 
 func TestGuard(t *testing.T) {
 	s := base.New(t)
-	c := s.Server
+	c := s.ContextServer
 	c.VerifyBase(t)
 	c.VerifyFavicon(t)
 	c.VerifyOpen(t, constant.PlatePath)

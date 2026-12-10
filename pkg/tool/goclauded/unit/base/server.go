@@ -11,9 +11,9 @@ import (
 
 type Server struct {
 	*peer_tester.Peers
-	t      *testing.T
-	daemon *daemon.Daemon
-	option *option.Option
-	Store  *store_tester.Tester
-	*model_context_server.Server
+	t             *testing.T
+	daemon        *daemon.Daemon
+	option        *option.Option
+	Store         *store_tester.Tester
+	ContextServer *model_context_server.Server
 }

@@ -10,5 +10,5 @@ func (c *Client) ProjectJobs(
 	_ context.Context,
 	_ *project.Project,
 ) ([]*job.Job, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

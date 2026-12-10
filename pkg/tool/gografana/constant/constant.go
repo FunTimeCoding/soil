@@ -7,3 +7,8 @@ var Identity = identity.New(
 	"Grafana dashboards CLI - what git holds beside what Grafana holds",
 	"gografana [command]",
 )
+
+const (
+	InstanceFlag  = "instance"
+	InstanceUsage = "Inventory instance whose Grafana to read; optional where one instance has a Grafana"
+)

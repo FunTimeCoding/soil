@@ -7,8 +7,8 @@ import (
 )
 
 type Server struct {
-	Reporter *memory.Memory
-	LitePath string
-	t        *testing.T
-	*model_context_server.Server
+	Reporter      *memory.Memory
+	LitePath      string
+	t             *testing.T
+	ContextServer *model_context_server.Server
 }

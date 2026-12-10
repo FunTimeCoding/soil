@@ -10,5 +10,5 @@ func (c *Client) BranchRequest(
 	_ int64,
 	_ string,
 ) (*merge_request.Request, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

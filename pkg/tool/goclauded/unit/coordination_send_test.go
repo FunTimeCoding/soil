@@ -16,7 +16,7 @@ func TestSendDirectMessage(t *testing.T) {
 	a.Announce("sender")
 	b.Announce("receiver")
 	b.CheckLive()
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Send,
 		map[string]any{
 			constant.To:   []string{b.Name()},
@@ -39,7 +39,7 @@ func TestImmediateBroadcastSaysItWasQueued(t *testing.T) {
 	b := s.NewSession()
 	a.Announce("sender")
 	b.Announce("receiver")
-	answer := a.MustCallTool(
+	answer := a.Client.MustCallTool(
 		constant.Send,
 		map[string]any{
 			constant.Body:              "foxtrot",
@@ -109,7 +109,7 @@ func TestBroadcastReachesAnotherSession(t *testing.T) {
 	a.Announce("sender")
 	b.Announce("listener")
 	b.CheckLive()
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Send,
 		map[string]any{constant.Body: "deploying service"},
 	)

@@ -8,5 +8,5 @@ import (
 func (c *Client) ProjectsMergeRequests(
 	_ context.Context,
 ) ([]*merge_request.Request, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

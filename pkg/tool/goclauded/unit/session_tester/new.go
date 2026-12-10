@@ -40,7 +40,6 @@ func New(
 		UUID:            identifier,
 		PoolName:        response.JSON200.Callsign,
 	}
-	t.Cleanup(result.Close)
 
 	return result
 }

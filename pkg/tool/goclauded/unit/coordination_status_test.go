@@ -19,7 +19,7 @@ func TestStatusReportsNothingWhenSound(t *testing.T) {
 	assert.StringContains(
 		t,
 		"Nothing inconsistent.",
-		a.MustCallTool(constant.Status, map[string]any{}),
+		a.Client.MustCallTool(constant.Status, map[string]any{}),
 	)
 	c := s.RESTClient()
 	response, e := c.GetStatusWithResponse(context.Background())
@@ -40,7 +40,7 @@ func TestStatusReportsFindingsAcrossSurfaces(t *testing.T) {
 	)
 	a := s.NewSession()
 	a.Announce("status surface")
-	result := a.MustCallTool(constant.Status, map[string]any{})
+	result := a.Client.MustCallTool(constant.Status, map[string]any{})
 	assert.StringContains(t, "unowned_queue", result)
 	assert.StringContains(t, "Nobody", result)
 	c := s.RESTClient()
@@ -56,7 +56,9 @@ func TestStatusReportsFindingsAcrossSurfaces(t *testing.T) {
 
 	assert.Count(t, 1, unowned)
 	assert.StringContains(t, "Nobody", unowned[0].Detail)
-	page, f := s.UnsignedRequester(t).Exchange(s.Target(constant.StatusPath))
+	page, f := s.ContextServer.UnsignedRequester(t).Exchange(
+		s.ContextServer.Target(constant.StatusPath),
+	)
 	assert.FatalOnError(t, f)
 
 	defer errors.PanicClose(page.Body)

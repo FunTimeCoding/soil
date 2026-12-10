@@ -15,7 +15,7 @@ func (s *Server) Submit(
 	extended bool,
 ) string {
 	s.t.Helper()
-	q := s.Target(path).
+	q := s.ContextServer.Target(path).
 		WithMethod(http.MethodPost).
 		WithBody(webConstant.FormEncoded, []byte(values.Encode()))
 
@@ -23,7 +23,7 @@ func (s *Server) Submit(
 		q.WithHeader(webConstant.ExtendedRequest, "true")
 	}
 
-	r, e := s.Requester(s.t).Exchange(q)
+	r, e := s.ContextServer.Requester(s.t).Exchange(q)
 	assert.FatalOnError(s.t, e)
 	defer errors.PanicClose(r.Body)
 	b, f := io.ReadAll(r.Body)

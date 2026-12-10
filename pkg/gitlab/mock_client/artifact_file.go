@@ -11,5 +11,5 @@ func (c *Client) ArtifactFile(
 	_ int64,
 	_ string,
 ) (*bytes.Reader, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

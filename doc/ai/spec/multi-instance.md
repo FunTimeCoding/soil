@@ -8,7 +8,7 @@ How one daemon deployment serves several instances of one kind - several
 Proxmox hypervisors, Prometheus servers or PostgreSQL databases - and routes
 each request to the instance it names. Read it before building or extending a
 daemon that bridges an upstream with more than one deployment to reach. The
-plumbing is `pkg/inventory/`; goprometheusd is one to copy, and
+plumbing is `pkg/inventory/`; gobserved is one to copy, and
 `grep -rl 'inventory.Load\[' cmd` finds the rest.
 
 ## The instance type
@@ -89,11 +89,11 @@ session ends.
 
 The identity carries the instance sentence as a conditional paragraph, so a
 single-instance deployment doesn't tell the model to call tools it lacks. From
-`pkg/tool/goprometheusd/constant/constant.go`:
+`pkg/tool/gobserved/constant/constant.go`:
 
 ```go
 WithInstructions(
-	"Prometheus query interface.",
+	"Prometheus queries and rules, Alertmanager alerts and silences, and Grafana dashboards kept as files in git.",
 	paragraph.New(
 		inventoryConstant.MultiInstance,
 		inventoryConstant.MultiInstanceInstruction,
@@ -126,7 +126,7 @@ value the same as an absent one.
 ## Testing
 
 A two-instance MCP test drives the daemon through its test base with two
-instance names, as `pkg/tool/goprometheusd/unit/model_context_instance_test.go`
+instance names, as `pkg/tool/gobserved/unit/metric_instance_tool_test.go`
 does: a tool refuses before `use_instance`, and `list_instances` decodes into
 `instance_response.Response` with the chosen instance active. Where the daemon
 has mock clients, a tool also follows the selected instance's mock.

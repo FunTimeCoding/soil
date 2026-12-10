@@ -9,5 +9,5 @@ func (c *Client) GroupProjects(
 	_ context.Context,
 	_ ...int64,
 ) ([]*project.Project, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

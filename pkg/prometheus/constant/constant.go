@@ -8,6 +8,13 @@ import (
 
 const Graph = "/graph"
 const Graph0Expression = "g0.expr"
+const ParseQueryPath = "/api/v1/parse_query"
+const (
+	VectorSelector = "vectorSelector"
+	MatrixSelector = "matrixSelector"
+	NodeTypeKey    = "type"
+	NodeNameKey    = "name"
+)
 const (
 	HostEnvironment     = "PROMETHEUS_HOST"
 	PortEnvironment     = "PROMETHEUS_PORT"

@@ -6,10 +6,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
+	"github.com/funtimecoding/soil/pkg/netbox/mock_client"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/unit/refusal_tester"
-	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/unit/refusing_source"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/unit/service_tester"
 	"net/http"
 	"testing"
@@ -22,17 +22,14 @@ func TestRejectedCreateIsBadRequestWithoutSentry(t *testing.T) {
 }
 
 func TestRefusedChoiceRemovalBadRequestWithoutSentry(t *testing.T) {
-	s := base.New(
-		t,
-		service_tester.WithClient(
-			refusing_source.New(
-				t,
-				validation.New(
-					"non_field_errors: Cannot remove choice alfa as there are device objects which reference it.",
-				),
-			),
+	m := mock_client.New(t)
+	m.Fail(
+		m.RemoveChoiceSetChoice,
+		validation.New(
+			"non_field_errors: Cannot remove choice alfa as there are device objects which reference it.",
 		),
 	)
+	s := base.New(t, service_tester.WithClient(m))
 	response, e := s.GeneratedClient().RemoveChoiceSetChoiceWithResponse(
 		context.Background(),
 		"bravo",
@@ -67,12 +64,9 @@ func TestConflictWithoutConflictAnswerIsCaptured(t *testing.T) {
 }
 
 func TestRejectedCreateIsQuietToolFailure(t *testing.T) {
-	s := base.New(
-		t,
-		service_tester.WithClient(
-			refusing_source.New(t, validation.New("slug: exists")),
-		),
-	)
+	m := mock_client.New(t)
+	m.Fail(m.CreateSite, validation.New("slug: exists"))
+	s := base.New(t, service_tester.WithClient(m))
 	c := s.Tools()
 	assert.StringContains(
 		t,

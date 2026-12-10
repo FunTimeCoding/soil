@@ -6,9 +6,8 @@ import (
 )
 
 type Tester struct {
-	t          *testing.T
-	Mock       *mock_client.Client
-	Session    string
-	Repository string
-	Other      string
+	t         *testing.T
+	Mock      *mock_client.Client
+	Session   string
+	Directory string
 }

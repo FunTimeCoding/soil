@@ -21,7 +21,7 @@ func New(
 		service_tester.WithReporter(r),
 		service_tester.WithWatches(),
 	)
-	s.Alfa().Fail(outage_tester.RefusedDial())
+	s.Alfa().Failure = outage_tester.RefusedDial()
 
 	return s.Served(), outage_tester.New(t).Guard(
 		s.Daemon().Workers(),

@@ -100,7 +100,7 @@ func TestCheckCompletionActivity(t *testing.T) {
 	other := s.NewSession()
 	other.Announce("indexing")
 	c.Check("session-1")
-	other.MustCallTool(
+	other.Client.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "done"},
 	)

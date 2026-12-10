@@ -9,5 +9,5 @@ func (c *Client) Runners(
 	_ context.Context,
 	_ bool,
 ) ([]*runner.Runner, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

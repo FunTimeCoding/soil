@@ -12,8 +12,8 @@ func (c *Client) MergeRequestNotes(
 	identifier int64,
 	after int64,
 ) ([]*note.Note, error) {
-	if c.failure != nil {
-		return nil, c.failure
+	if c.Failure != nil {
+		return nil, c.Failure
 	}
 
 	var result []*gitlab.Note

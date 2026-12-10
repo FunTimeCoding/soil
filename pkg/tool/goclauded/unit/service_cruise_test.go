@@ -14,9 +14,9 @@ func TestQueuedPulseWaitsOutGrace(t *testing.T) {
 	s := service_tester.New(t)
 	s.Check("session-1")
 	s.EndTurn("session-1")
-	s.Arm("session-1", "30")
+	s.Arm("session-1", constant.CruiseOn)
 	assert.False(t, s.Pulse("session-1", constant.DeliveryQueued))
-	s.Store.Advance(29 * time.Minute)
+	s.Store.Advance(14 * time.Minute)
 	assert.Count(t, 0, s.Cruise.Release())
 	assert.Integer(t, 0, s.Channel("session-1"))
 	s.Store.Advance(time.Minute)
@@ -29,7 +29,7 @@ func TestOneWakeDeliversEverythingWaiting(t *testing.T) {
 	r1 := s.Check("session-1")
 	r2 := s.Store.EnsureSession("session-2")
 	s.EndTurn("session-1")
-	s.Arm("session-1", "30")
+	s.Arm("session-1", constant.CruiseOn)
 	s.Pulse("session-1", constant.DeliveryQueued)
 	s.Send(r2.Callsign, r1.Callsign, "named")
 	s.Send(r2.Callsign, "", "to everyone")
@@ -40,7 +40,7 @@ func TestOneWakeDeliversEverythingWaiting(t *testing.T) {
 		constant.DeliveryQueued,
 	)
 	assert.FatalOnError(t, e)
-	s.Store.Advance(30 * time.Minute)
+	s.Store.Advance(15 * time.Minute)
 	assert.Count(t, 0, s.Cruise.Release())
 	assert.Integer(t, 4, s.Channel("session-1"))
 	setting, f := s.Cruise.Setting("session-1")
@@ -53,9 +53,9 @@ func TestRosterActivityNeverPops(t *testing.T) {
 	s.Check("session-1")
 	r2 := s.Store.EnsureSession("session-2")
 	s.EndTurn("session-1")
-	s.Arm("session-1", "30")
+	s.Arm("session-1", constant.CruiseOn)
 	s.Announce("session-2", r2.Callsign, "some work", "")
-	s.Store.Advance(30 * time.Minute)
+	s.Store.Advance(15 * time.Minute)
 	assert.Count(t, 0, s.Cruise.Release())
 	assert.Integer(t, 0, s.Channel("session-1"))
 	assert.Count(
@@ -91,14 +91,14 @@ func TestGraceCountsFromTurnEnd(t *testing.T) {
 	s := service_tester.New(t)
 	s.Check("session-1")
 	s.EndTurn("session-1")
-	s.Arm("session-1", "30")
-	s.Store.Advance(40 * time.Minute)
+	s.Arm("session-1", constant.CruiseOn)
+	s.Store.Advance(20 * time.Minute)
 	s.Check("session-1")
 	s.Pulse("session-1", constant.DeliveryQueued)
 	assert.Count(t, 0, s.Cruise.Release())
 	assert.Integer(t, 0, s.Channel("session-1"))
 	s.EndTurn("session-1")
-	s.Store.Advance(29 * time.Minute)
+	s.Store.Advance(14 * time.Minute)
 	assert.Count(t, 0, s.Cruise.Release())
 	assert.Integer(t, 0, s.Channel("session-1"))
 	s.Store.Advance(time.Minute)
@@ -110,13 +110,13 @@ func TestReleaseCountsOnceAgainstCap(t *testing.T) {
 	s := service_tester.New(t)
 	s.Check("session-1")
 	s.EndTurn("session-1")
-	s.Arm("session-1", "30")
+	s.Arm("session-1", constant.CruiseOn)
 
 	for range 10 {
 		s.Pulse("session-1", constant.DeliveryQueued)
 	}
 
-	s.Store.Advance(30 * time.Minute)
+	s.Store.Advance(15 * time.Minute)
 	assert.Count(t, 0, s.Cruise.Release())
 	assert.Integer(t, 10, s.Channel("session-1"))
 
@@ -131,8 +131,8 @@ func TestReleaseWaitsWhileCapIsSpent(t *testing.T) {
 	s := service_tester.New(t)
 	s.Check("session-1")
 	s.EndTurn("session-1")
-	s.Arm("session-1", "30")
-	s.Store.Advance(30 * time.Minute)
+	s.Arm("session-1", constant.CruiseOn)
+	s.Store.Advance(15 * time.Minute)
 
 	for range constant.ImmediateLimit {
 		assert.True(t, s.Pulse("session-1", constant.DeliveryImmediate))
@@ -169,11 +169,11 @@ func TestCruiseIsOffByDefaultWithoutChannelPromise(t *testing.T) {
 
 func TestDefaultGraceWakesSessionWithoutItsOwn(t *testing.T) {
 	s := service_tester.New(t)
-	s.Cruise.WithDefaultGrace(constant.DefaultCruiseGrace)
+	s.Cruise.WithDefaultGrace(constant.CruiseGrace)
 	s.Check("session-1")
 	s.EndTurn("session-1")
 	s.Pulse("session-1", constant.DeliveryQueued)
-	s.Store.Advance(30 * time.Minute)
+	s.Store.Advance(15 * time.Minute)
 	assert.Count(t, 0, s.Cruise.Release())
 	assert.Integer(t, 1, s.Channel("session-1"))
 	setting, e := s.Cruise.Setting("session-1")
@@ -182,35 +182,35 @@ func TestDefaultGraceWakesSessionWithoutItsOwn(t *testing.T) {
 	assert.Integer(t, 1, setting.Woken)
 }
 
-func TestOwnGraceOverridesDefault(t *testing.T) {
+func TestOffOverridesDefault(t *testing.T) {
 	s := service_tester.New(t)
-	s.Cruise.WithDefaultGrace(constant.DefaultCruiseGrace)
+	s.Cruise.WithDefaultGrace(constant.CruiseGrace)
 	s.Check("session-1")
 	s.EndTurn("session-1")
-	s.Arm("session-1", "10")
+	s.Arm("session-1", constant.CruiseOff)
 	s.Pulse("session-1", constant.DeliveryQueued)
-	s.Store.Advance(10 * time.Minute)
+	s.Store.Advance(30 * time.Minute)
 	assert.Count(t, 0, s.Cruise.Release())
-	assert.Integer(t, 1, s.Channel("session-1"))
+	assert.Integer(t, 0, s.Channel("session-1"))
 }
 
-func TestDefaultClearsOwnGrace(t *testing.T) {
+func TestOnWakesWithoutDefault(t *testing.T) {
 	s := service_tester.New(t)
 	s.Check("session-1")
-	s.Arm("session-1", "10")
-	s.Arm("session-1", constant.CruiseDefault)
+	s.EndTurn("session-1")
+	s.Arm("session-1", constant.CruiseOn)
 	setting, e := s.Cruise.Setting("session-1")
 	assert.FatalOnError(t, e)
-	assert.Nil(t, setting.Grace)
+	assert.Duration(t, 15*time.Minute, s.Cruise.Grace(setting))
 }
 
-func TestCruiseGraceTakesOneToFiftyNineMinutes(t *testing.T) {
+func TestCruiseTakesOnOrOff(t *testing.T) {
 	s := service_tester.New(t)
 	s.Check("session-1")
-	assert.FatalOnError(t, s.Cruise.Set("session-1", "1"))
-	assert.FatalOnError(t, s.Cruise.Set("session-1", "59"))
+	assert.FatalOnError(t, s.Cruise.Set("session-1", constant.CruiseOn))
+	assert.FatalOnError(t, s.Cruise.Set("session-1", constant.CruiseOff))
 
-	for _, refused := range []string{"0", "60", "1.5", "sometimes", ""} {
+	for _, refused := range []string{"15", "default", "On", "sometimes", ""} {
 		assert.True(t, refusal.Is(s.Cruise.Set("session-1", refused)))
 	}
 }

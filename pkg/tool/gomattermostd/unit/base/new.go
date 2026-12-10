@@ -23,7 +23,6 @@ func New(
 
 	if p.connector {
 		claude := base.New(t)
-		t.Cleanup(claude.Close)
 		k = claude.Client()
 	}
 

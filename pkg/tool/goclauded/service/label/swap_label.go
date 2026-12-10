@@ -12,7 +12,7 @@ func (s *Service) SwapLabel(
 	expect string,
 	value string,
 ) (string, error) {
-	if r := refusal(key, value); r != nil {
+	if r := allowRefusal(key, value); r != nil {
 		return "", r
 	}
 

@@ -11,8 +11,8 @@ import (
 func (s *Server) GeneratedClient() *client.ClientWithResponses {
 	s.t.Helper()
 	result, e := client.NewClientWithResponses(
-		s.Address(webConstant.RootPath),
-		client.WithHTTPClient(s.Client()),
+		s.ContextServer.Address(webConstant.RootPath),
+		client.WithHTTPClient(s.ContextServer.Client()),
 		client.WithRequestEditorFn(
 			web.BearerEditor(generativeConstant.ModelContextTestToken),
 		),

@@ -1,3 +1,0 @@
-FROM alpine:3.25.0
-COPY tmp/gografanad/linux-amd64/gografanad /usr/local/bin
-ENTRYPOINT ["gografanad"]

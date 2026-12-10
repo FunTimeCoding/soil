@@ -16,8 +16,8 @@ func (c *Client) File(
 		return nil, e
 	}
 
-	if c.failure != nil {
-		return nil, c.failure
+	if c.Failure != nil {
+		return nil, c.Failure
 	}
 
 	f, exists := c.files[name]

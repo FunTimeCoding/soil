@@ -9,5 +9,5 @@ func (c *Client) RetryJob(
 	_ context.Context,
 	_ *job.Job,
 ) (*job.Job, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

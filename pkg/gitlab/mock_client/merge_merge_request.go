@@ -21,8 +21,8 @@ func (c *Client) MergeMergeRequest(
 		return nil, validation.New("sha is required")
 	}
 
-	if c.failure != nil {
-		return nil, c.failure
+	if c.Failure != nil {
+		return nil, c.Failure
 	}
 
 	for _, v := range c.details {

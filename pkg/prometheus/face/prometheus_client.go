@@ -104,7 +104,12 @@ type PrometheusClient interface {
 	QueryVector(q string) (float64, error)
 	Reachable(x context.Context) error
 	Rules() (*rule_list.List, error)
+	SelectedMetrics(
+		x context.Context,
+		query string,
+	) ([]string, error)
 	Series() (v1.TSDBResult, error)
 	Status() (v1.RuntimeinfoResult, error)
 	Targets() (v1.TargetsResult, error)
+	TargetsMetadata(x context.Context) ([]v1.MetricMetadata, error)
 }

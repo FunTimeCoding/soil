@@ -11,11 +11,11 @@ func TestCompletePushesIndexer(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("building things")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.EditSession,
 		map[string]any{constant.Alias: "test-completion"},
 	)
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "built the thing"},
 	)
@@ -30,7 +30,7 @@ func TestCompleteWithoutSlugSkipsPush(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("building things")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "completed without slug"},
 	)

@@ -11,24 +11,40 @@ import (
 
 func TestWebInterfaceAnswersMalformedEntryQuietly(t *testing.T) {
 	s := base.New(t)
-	assert.Integer(t, http.StatusBadRequest, s.Status(t, "/detail?id=nonsense"))
-	assert.Integer(t, http.StatusBadRequest, s.Status(t, "/edit?id=0"))
 	assert.Integer(
 		t,
 		http.StatusBadRequest,
-		s.PostStatus(t, "/delete?id=nonsense", nil),
+		s.ContextServer.Status(t, "/detail?id=nonsense"),
+	)
+	assert.Integer(
+		t,
+		http.StatusBadRequest,
+		s.ContextServer.Status(t, "/edit?id=0"),
+	)
+	assert.Integer(
+		t,
+		http.StatusBadRequest,
+		s.ContextServer.PostStatus(t, "/delete?id=nonsense", nil),
 	)
 	assert.Integer(t, 0, s.Captured())
 }
 
 func TestWebInterfaceAnswersUnknownEntryQuietly(t *testing.T) {
 	s := base.New(t)
-	assert.Integer(t, http.StatusNotFound, s.Status(t, "/detail?id=9999"))
-	assert.Integer(t, http.StatusNotFound, s.Status(t, "/edit?id=9999"))
 	assert.Integer(
 		t,
 		http.StatusNotFound,
-		s.PostStatus(
+		s.ContextServer.Status(t, "/detail?id=9999"),
+	)
+	assert.Integer(
+		t,
+		http.StatusNotFound,
+		s.ContextServer.Status(t, "/edit?id=9999"),
+	)
+	assert.Integer(
+		t,
+		http.StatusNotFound,
+		s.ContextServer.PostStatus(
 			t,
 			"/edit?id=9999",
 			url.Values{constant.Action: {"x"}, constant.Actor: {"y"}},
@@ -37,7 +53,7 @@ func TestWebInterfaceAnswersUnknownEntryQuietly(t *testing.T) {
 	assert.Integer(
 		t,
 		http.StatusNotFound,
-		s.PostStatus(t, "/delete?id=9999", nil),
+		s.ContextServer.PostStatus(t, "/delete?id=9999", nil),
 	)
 	assert.Integer(t, 0, s.Captured())
 }
@@ -47,7 +63,7 @@ func TestWebInterfaceRefusesEntryWithoutWhoActed(t *testing.T) {
 	assert.StringContains(
 		t,
 		"who acted is required",
-		s.PostBody(
+		s.ContextServer.PostBody(
 			t,
 			constant.AddEntryPath,
 			url.Values{constant.Action: {"restart"}},

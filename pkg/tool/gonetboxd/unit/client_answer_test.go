@@ -9,7 +9,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/netbox/mock_client"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/unit/client_tester"
-	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/unit/refusing_source"
 	"testing"
 )
 
@@ -32,22 +31,17 @@ func TestClientAnswersUnknownDeviceAsNotFound(t *testing.T) {
 }
 
 func TestClientAnswersRejectedCreateAsValidation(t *testing.T) {
-	_, e := client_tester.New(
-		t,
-		refusing_source.New(t, validation.New("slug: exists")),
-	).CreateSite(context.Background(), "alfa")
+	m := mock_client.New(t)
+	m.Fail(m.CreateSite, validation.New("slug: exists"))
+	_, e := client_tester.New(t, m).CreateSite(context.Background(), "alfa")
 	assert.True(t, validation.Is(e))
 	assert.StringContains(t, "slug: exists", e.Error())
 }
 
 func TestClientAnswersRefusedTokenAsReported(t *testing.T) {
-	_, e := client_tester.New(
-		t,
-		refusing_source.New(
-			t,
-			unexpected.Format("netbox status 403: no permission"),
-		),
-	).CreateSite(context.Background(), "alfa")
+	m := mock_client.New(t)
+	m.Fail(m.CreateSite, unexpected.Format("netbox status 403: no permission"))
+	_, e := client_tester.New(t, m).CreateSite(context.Background(), "alfa")
 	assert.True(t, reported.Is(e))
 	assert.StringContains(t, "netbox status 403: no permission", e.Error())
 }

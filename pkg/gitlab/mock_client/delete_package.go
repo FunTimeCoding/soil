@@ -7,5 +7,5 @@ func (c *Client) DeletePackage(
 	_ int64,
 	_ int64,
 ) error {
-	return c.failure
+	return c.Failure
 }

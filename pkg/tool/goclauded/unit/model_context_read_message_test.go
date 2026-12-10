@@ -14,7 +14,7 @@ func TestReadMessageTool(t *testing.T) {
 	broadcast := s.Store.SendMessage("Dale", "", "deploying now")
 	a := s.NewSession()
 	a.Announce("reading")
-	result := a.MustCallTool(
+	result := a.Client.MustCallTool(
 		constant.ReadMessage,
 		map[string]any{
 			constant.Identifiers: []any{
@@ -44,7 +44,7 @@ func TestReadMessageToolNamesUnknownNumbers(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("reading")
-	result := a.MustCallTool(
+	result := a.Client.MustCallTool(
 		constant.ReadMessage,
 		map[string]any{constant.Identifiers: []any{404, 405}},
 	)
@@ -55,7 +55,7 @@ func TestReadMessageToolRequiresIdentifiers(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("reading")
-	message, e := a.CallToolError(
+	message, e := a.Client.CallToolError(
 		constant.ReadMessage,
 		map[string]any{constant.Identifiers: []any{}},
 	)

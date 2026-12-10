@@ -49,10 +49,13 @@ func TestSaveDashboardOverwrites(t *testing.T) {
 		grafana_tester.New(t).Client(s.URL).SaveDashboard(
 			t.Context(),
 			map[string]any{"uid": "alfa"},
+			"delta",
 		),
 	)
 	assert.String(t, "/api/dashboards/db", s.Last().URL.Path)
-	assert.StringContains(t, `"overwrite":true`, s.LastBody())
+	body := s.LastBody()
+	assert.StringContains(t, `"overwrite":true`, body)
+	assert.StringContains(t, `"folderUid":"delta"`, body)
 }
 
 func TestHomeDashboardReadsOrganisationPreference(t *testing.T) {

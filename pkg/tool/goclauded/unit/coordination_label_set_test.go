@@ -43,14 +43,14 @@ func TestLabelToolAddsBesideAndReadsCommaForm(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("working")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Label,
 		map[string]any{
 			constant.Key:   constant.FixtureLabelKey,
 			constant.Value: "on_call",
 		},
 	)
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Label,
 		map[string]any{
 			constant.Key:      constant.FixtureLabelKey,
@@ -60,12 +60,12 @@ func TestLabelToolAddsBesideAndReadsCommaForm(t *testing.T) {
 	assert.String(
 		t,
 		"role=lead,on_call",
-		a.MustCallTool(
+		a.Client.MustCallTool(
 			constant.Label,
 			map[string]any{constant.Key: constant.FixtureLabelKey},
 		),
 	)
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Label,
 		map[string]any{
 			constant.Key:         constant.FixtureLabelKey,

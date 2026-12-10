@@ -11,11 +11,11 @@ func TestSummarizePushesIndexer(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("building things")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.EditSession,
 		map[string]any{constant.Alias: "test-session"},
 	)
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Summarize,
 		map[string]any{constant.Body: "summary for indexing"},
 	)
@@ -30,15 +30,15 @@ func TestSummarizeAmendPushesUpdatedBody(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("building things")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.EditSession,
 		map[string]any{constant.Alias: "test-session"},
 	)
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Summarize,
 		map[string]any{constant.Body: "first draft"},
 	)
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Summarize,
 		map[string]any{constant.Body: "revised with more detail"},
 	)

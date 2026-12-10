@@ -16,7 +16,7 @@ func TestForgeOutageAnswersUnavailableQuietly(t *testing.T) {
 	s := base.New(t)
 	c := s.GeneratedClient()
 	server_tester.New(t).PostAuthority(c, server_tester.RootBody())
-	s.Forge.Fail(outage_tester.RefusedDial())
+	s.Forge.Failure = outage_tester.RefusedDial()
 	r, e := c.PostPublicationWithResponse(t.Context())
 	assert.FatalOnError(t, e)
 	assert.Integer(t, http.StatusServiceUnavailable, r.StatusCode())
@@ -28,7 +28,7 @@ func TestForgeOutageLeavesIssuingServing(t *testing.T) {
 	c := s.GeneratedClient()
 	server_tester.New(t).PostAuthority(c, server_tester.RootBody())
 	server_tester.New(t).PostAuthority(c, server_tester.ClusterBody())
-	s.Forge.Fail(outage_tester.RefusedDial())
+	s.Forge.Failure = outage_tester.RefusedDial()
 	_, e := c.PostPublicationWithResponse(t.Context())
 	assert.FatalOnError(t, e)
 	r := server_tester.New(t).PostCertificate(c)
@@ -39,7 +39,7 @@ func TestForgeFaultIsCaptured(t *testing.T) {
 	s := base.New(t)
 	c := s.GeneratedClient()
 	server_tester.New(t).PostAuthority(c, server_tester.RootBody())
-	s.Forge.Fail(errors.Format("commit rejected", constant.PublishBranch))
+	s.Forge.Failure = errors.Format("commit rejected", constant.PublishBranch)
 	r, e := c.PostPublicationWithResponse(t.Context())
 	assert.FatalOnError(t, e)
 	assert.Integer(t, http.StatusInternalServerError, r.StatusCode())
@@ -48,7 +48,7 @@ func TestForgeFaultIsCaptured(t *testing.T) {
 
 func TestDaemonStartsWhileForgeIsDown(t *testing.T) {
 	s := base.New(t)
-	s.Forge.Fail(outage_tester.RefusedDial())
+	s.Forge.Failure = outage_tester.RefusedDial()
 	_, guard := s.Daemon().Workers()[0].(*peer.Guard)
 	assert.True(t, guard)
 }
@@ -56,7 +56,7 @@ func TestDaemonStartsWhileForgeIsDown(t *testing.T) {
 func TestForgeOutageRefusesToolQuietly(t *testing.T) {
 	s := base.New(t)
 	s.CreateRoot()
-	s.Forge.Fail(outage_tester.RefusedDial())
+	s.Forge.Failure = outage_tester.RefusedDial()
 	s.Tools().MustCallToolError(constant.Publish, map[string]any{})
 	assert.Count(t, 0, s.Reporter.Events())
 }

@@ -20,6 +20,7 @@ var FixtureAllowlist = []string{
 	"Bash(grep:*)",
 	"Bash(gsed:*)",
 	"Bash(head:*)",
+	"Bash(kubectl get:*)",
 	"Bash(ls:*)",
 	"Bash(read:*)",
 	"Bash(sed:*)",

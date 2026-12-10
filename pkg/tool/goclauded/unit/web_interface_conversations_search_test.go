@@ -13,7 +13,7 @@ func TestConversationsSearchResults(t *testing.T) {
 	s := base.New(t)
 	s.WriteSearchTranscript("delta")
 	s.Tick()
-	page := s.Body(t, "/conversations/search?query=legacy+pin")
+	page := s.ContextServer.Body(t, "/conversations/search?query=legacy+pin")
 	assert.StringContains(t, `class="search-result"`, page)
 	assert.StringContains(t, "2 hits", page)
 	assert.StringContains(t, `<mark class="highlight">legacy</mark>`, page)
@@ -24,7 +24,7 @@ func TestConversationsSearchAddressRestoresSearch(t *testing.T) {
 	s := base.New(t)
 	s.WriteSearchTranscript("delta")
 	s.Tick()
-	page := s.Body(
+	page := s.ContextServer.Body(
 		t,
 		"/conversations/search?query=legacy+pin&kind=message&kind=call",
 	)
@@ -58,7 +58,10 @@ func TestConversationsSearchAnswersExtendedRequestWithResultsOnly(t *testing.T) 
 	s := base.New(t)
 	s.WriteSearchTranscript("delta")
 	s.Tick()
-	answer := s.ExtendedBody(t, "/conversations/search?query=legacy+pin")
+	answer := s.ContextServer.ExtendedBody(
+		t,
+		"/conversations/search?query=legacy+pin",
+	)
 	assert.StringContains(t, `class="search-result"`, answer)
 	assert.True(t, !strings.Contains(answer, "<html"))
 }
@@ -67,7 +70,7 @@ func TestConversationsHitAddressRestoresSearchAndHits(t *testing.T) {
 	s := base.New(t)
 	s.WriteSearchTranscript("delta")
 	s.Tick()
-	page := s.Body(
+	page := s.ContextServer.Body(
 		t,
 		"/conversations/delta/hits?query=pin&kind=message&around=a1",
 	)
@@ -85,7 +88,7 @@ func TestConversationsSearchEmptyQueryListsSessions(t *testing.T) {
 	s := base.New(t)
 	s.WriteSessionFile("echo", "echo-slug")
 	s.Restart()
-	page := s.Body(t, "/conversations/search?query=")
+	page := s.ContextServer.Body(t, "/conversations/search?query=")
 	markup_tester.New(t).AssertCount(1, page, "#sidebar-entries .sidebar-entry")
 	markup_tester.New(t).AssertCount(0, page, "#sidebar-entries .search-result")
 }
@@ -94,7 +97,7 @@ func TestConversationsHitsPanel(t *testing.T) {
 	s := base.New(t)
 	s.WriteSearchTranscript("delta")
 	s.Tick()
-	page := s.Body(
+	page := s.ContextServer.Body(
 		t,
 		"/conversations/delta/hits?query=pin+go&kind=message&kind=call&around=a1",
 	)
@@ -115,7 +118,7 @@ func TestConversationsHitsPanel(t *testing.T) {
 
 func TestConversationsPageCarriesSearchWiring(t *testing.T) {
 	s := base.New(t)
-	page := s.Body(t, constant.ConversationsPath)
+	page := s.ContextServer.Body(t, constant.ConversationsPath)
 	assert.StringContains(t, `hx-sync="this:replace"`, page)
 	assert.StringContains(t, "input delay:200ms, submit", page)
 	assert.StringContains(t, `name="kind"`, page)

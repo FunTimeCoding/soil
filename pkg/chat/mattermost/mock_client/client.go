@@ -3,10 +3,13 @@ package mock_client
 import (
 	"github.com/funtimecoding/soil/pkg/chat/mattermost/post"
 	"github.com/mattermost/mattermost/server/public/model"
+	"sync"
 )
 
 type Client struct {
 	Failure error
+	calls   []string
+	mutex   sync.Mutex
 	Closed  int
 	Posted  []*model.Post
 	me      *model.User

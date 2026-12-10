@@ -7,5 +7,5 @@ func (c *Client) Query(
 	_ string,
 	_ any,
 ) error {
-	return c.failure
+	return c.Failure
 }

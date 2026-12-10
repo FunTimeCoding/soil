@@ -10,10 +10,14 @@ func (w *Walk) invoke(arguments []*syntax.Word) bool {
 	words := literalWords(arguments)
 
 	if len(words) == 0 {
+		if expanded, okay := w.expandedCommand(arguments); okay {
+			return w.invoke(expanded)
+		}
+
 		return w.block(constant.BlockerExpansion)
 	}
 
-	if escapes(words[0], arguments[1:]) {
+	if w.escapes(words[0], arguments[1:]) {
 		return w.block(w.commandLabel(words))
 	}
 
@@ -25,6 +29,9 @@ func (w *Walk) invoke(arguments []*syntax.Word) bool {
 		w.classes = append(w.classes, words[0])
 	}
 
+	literal := words
+	words = w.subcommandWords(words, arguments)
+
 	switch words[0] {
 	case constant.ChangeDirectory:
 		return w.changeDirectory(arguments[1:])
@@ -33,12 +40,21 @@ func (w *Walk) invoke(arguments []*syntax.Word) bool {
 			return w.block(w.commandLabel(words))
 		}
 
-		if w.moved {
+		if !w.gitTrustedHere(literal, words) {
 			return w.block(constant.BlockerGitAfterChangeDirectory)
 		}
 
 		return w.source(true, constant.AllowlistSource)
-	case constant.RemoveCommand, constant.MakeDirectory:
+	case constant.EnvCommand:
+		if len(arguments) > 1 {
+			return w.environment(arguments[1:]) ||
+				w.block(w.commandLabel(words))
+		}
+	case constant.DirenvCommand:
+		if expanded, okay := w.direnvCommand(arguments[1:]); okay {
+			return w.invoke(expanded)
+		}
+	case constant.RemoveCommand, constant.MakeDirectory, constant.RemoveDirectory:
 		return w.source(
 			w.scratchOperands(arguments[1:], 1),
 			constant.ScratchSource,

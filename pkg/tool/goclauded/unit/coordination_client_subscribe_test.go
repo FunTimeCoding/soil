@@ -37,7 +37,7 @@ func TestClientSubscribeFiltersKinds(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("ignored topic")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Label,
 		map[string]any{constant.Key: "colour", constant.Value: "green"},
 	)
@@ -93,7 +93,7 @@ func TestClientSubscribeClosesItsChannelOnStop(t *testing.T) {
 func TestClientSubscribeReportsRefusedTokenOnce(t *testing.T) {
 	s := base.New(t)
 	c := client.New(
-		locator.New(webConstant.Localhost).Insecure().Port(s.Port),
+		locator.New(webConstant.Localhost).Insecure().Port(s.ContextServer.Port),
 		bearer.New("bogus"),
 	)
 	defer c.Close()

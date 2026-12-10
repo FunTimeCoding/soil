@@ -12,7 +12,7 @@ func TestEditCascadeSummary(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("building things")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Summarize,
 		map[string]any{constant.Body: "original summary"},
 	)
@@ -20,7 +20,7 @@ func TestEditCascadeSummary(t *testing.T) {
 		event_query.New().Kind(constant.Summarize).SetLimit(1),
 	)
 	assert.Count(t, 1, events)
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.EditEvent,
 		map[string]any{
 			constant.Identifier: float64(events[0].Identifier),
@@ -36,11 +36,11 @@ func TestEditCascadeSummaryPushesIndexer(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("building things")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.EditSession,
 		map[string]any{constant.Alias: "test-session"},
 	)
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Summarize,
 		map[string]any{constant.Body: "original"},
 	)
@@ -48,7 +48,7 @@ func TestEditCascadeSummaryPushesIndexer(t *testing.T) {
 	events := s.Store.Events(
 		event_query.New().Kind(constant.Summarize).SetLimit(1),
 	)
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.EditEvent,
 		map[string]any{
 			constant.Identifier: float64(events[0].Identifier),
@@ -65,7 +65,7 @@ func TestEditCascadeCompletion(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("search index")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "hasty completion"},
 	)
@@ -73,7 +73,7 @@ func TestEditCascadeCompletion(t *testing.T) {
 		event_query.New().Kind(constant.Complete).SetLimit(1),
 	)
 	assert.Count(t, 1, events)
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.EditEvent,
 		map[string]any{
 			constant.Identifier: float64(events[0].Identifier),
@@ -97,7 +97,7 @@ func TestEditMomentNoCascade(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("working")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Moment,
 		map[string]any{constant.Line: "something landed"},
 	)
@@ -106,7 +106,7 @@ func TestEditMomentNoCascade(t *testing.T) {
 		event_query.New().Kind(constant.Moment).SetLimit(1),
 	)
 	assert.Count(t, 1, events)
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.EditEvent,
 		map[string]any{
 			constant.Identifier: float64(events[0].Identifier),

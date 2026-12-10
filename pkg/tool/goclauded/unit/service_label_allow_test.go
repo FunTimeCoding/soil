@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/forbidden"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/service_tester"
 	"testing"
 )
@@ -45,6 +46,27 @@ func TestAllowClearAllowed(t *testing.T) {
 		"allow (not set)",
 		s.RemoveLabel("session-1", constant.AllowLabel, "curl"),
 	)
+}
+
+func TestLightAddsAndClearsToggle(t *testing.T) {
+	s := service_tester.New(t)
+	s.Check("session-1")
+	_, e := s.Label.Light("session-1", "curl", true)
+	assert.FatalOnError(t, e)
+	_, f := s.Label.Light("session-1", constant.GitWriteToggle, true)
+	assert.FatalOnError(t, f)
+	assert.String(t, "curl,git-write", s.Labelled(constant.AllowLabel))
+	_, g := s.Label.Light("session-1", "curl", false)
+	assert.FatalOnError(t, g)
+	assert.String(t, "git-write", s.Labelled(constant.AllowLabel))
+}
+
+func TestLightRefusesUnknownToggle(t *testing.T) {
+	s := service_tester.New(t)
+	s.Check("session-1")
+	_, e := s.Label.Light("session-1", "python3", true)
+	assert.True(t, refusal.Is(e))
+	assert.String(t, "", s.Labelled(constant.AllowLabel))
 }
 
 func TestOtherKeySetAllowed(t *testing.T) {

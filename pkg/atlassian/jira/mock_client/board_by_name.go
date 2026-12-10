@@ -1,12 +1,16 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/andygrunwald/go-jira"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 )
 
-func (c *Client) BoardByName(name string) (*jira.Board, error) {
-	boards, e := c.Boards()
+func (c *Client) BoardByName(
+	x context.Context,
+	name string,
+) (*jira.Board, error) {
+	boards, e := c.Boards(x)
 
 	if e != nil {
 		return nil, e

@@ -9,9 +9,9 @@ import (
 )
 
 type Server struct {
-	Confluence *mock_client.Client
-	Jira       *jiraMock.Client
-	Daemon     *daemon.Daemon
-	t          *testing.T
-	*model_context_server.Server
+	Confluence    *mock_client.Client
+	Jira          *jiraMock.Client
+	Daemon        *daemon.Daemon
+	t             *testing.T
+	ContextServer *model_context_server.Server
 }

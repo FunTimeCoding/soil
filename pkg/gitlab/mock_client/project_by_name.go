@@ -10,5 +10,5 @@ func (c *Client) ProjectByName(
 	_ string,
 	_ string,
 ) (*project.Project, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

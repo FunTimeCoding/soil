@@ -11,10 +11,15 @@ import (
 func (c *Client) SaveDashboard(
 	x context.Context,
 	model any,
+	folder string,
 ) error {
 	r, e := c.client.Dashboards.PostDashboardWithParams(
 		dashboards.NewPostDashboardParamsWithContext(x).WithBody(
-			&models.SaveDashboardCommand{Dashboard: model, Overwrite: true},
+			&models.SaveDashboardCommand{
+				Dashboard: model,
+				FolderUID: folder,
+				Overwrite: true,
+			},
 		),
 	)
 

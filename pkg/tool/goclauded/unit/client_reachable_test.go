@@ -19,7 +19,9 @@ func TestClientReachesServer(t *testing.T) {
 func TestClientReachableRefusesWrongToken(t *testing.T) {
 	s := base.New(t)
 	c := client.New(
-		locator.NewOrigin(fmt.Sprintf("http://localhost:%d", s.Port)),
+		locator.NewOrigin(
+			fmt.Sprintf("http://localhost:%d", s.ContextServer.Port),
+		),
 		bearer.New("wrong"),
 	)
 	defer c.Close()
@@ -28,5 +30,9 @@ func TestClientReachableRefusesWrongToken(t *testing.T) {
 
 func TestClientAddressNamesHostAndPort(t *testing.T) {
 	s := base.New(t)
-	assert.String(t, fmt.Sprintf("localhost:%d", s.Port), s.Client().Address())
+	assert.String(
+		t,
+		fmt.Sprintf("localhost:%d", s.ContextServer.Port),
+		s.Client().Address(),
+	)
 }

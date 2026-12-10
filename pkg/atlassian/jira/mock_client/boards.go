@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/andygrunwald/go-jira"
+import (
+	"context"
+	"github.com/andygrunwald/go-jira"
+)
 
-func (c *Client) Boards() ([]*jira.Board, error) {
+func (c *Client) Boards(context.Context) ([]*jira.Board, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

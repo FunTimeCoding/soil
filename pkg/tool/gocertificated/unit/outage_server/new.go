@@ -21,7 +21,7 @@ func New(
 ) (*model_context_server.Server, func() error) {
 	t.Helper()
 	s := base.New(t, service_tester.WithReporter(r))
-	s.Forge.Fail(outage_tester.RefusedDial())
+	s.Forge.Failure = outage_tester.RefusedDial()
 	_, e := s.GeneratedClient().PostAuthorityWithBodyWithResponse(
 		t.Context(),
 		webConstant.Object,

@@ -15,7 +15,7 @@ func TestCruiseRoundTripsThroughRest(t *testing.T) {
 	r, e := a.GeneratedClient.PostSessionCruiseWithResponse(
 		a.Context,
 		a.UUID,
-		client.CruiseRequest{Grace: "15"},
+		client.CruiseRequest{Grace: constant.CruiseOn},
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 200, r.StatusCode())
@@ -32,18 +32,18 @@ func TestRestReportsDefaultCruise(t *testing.T) {
 	a.Announce("working")
 	g, e := a.GeneratedClient.GetSessionCruiseWithResponse(a.Context, a.UUID)
 	assert.FatalOnError(t, e)
-	assert.Integer(t, 30, g.JSON200.GraceMinutes)
+	assert.Integer(t, 15, g.JSON200.GraceMinutes)
 	assert.True(t, g.JSON200.Default)
 }
 
-func TestRestRefusesGracePastLimit(t *testing.T) {
+func TestRestRefusesMinutes(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("working")
 	r, e := a.GeneratedClient.PostSessionCruiseWithResponse(
 		a.Context,
 		a.UUID,
-		client.CruiseRequest{Grace: "60"},
+		client.CruiseRequest{Grace: "15"},
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 400, r.StatusCode())
@@ -53,21 +53,24 @@ func TestCruiseToolSetsAndReadsOwnSession(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("working")
-	a.MustCallTool(constant.CruiseTool, map[string]any{constant.Grace: "20"})
+	a.Client.MustCallTool(
+		constant.CruiseTool,
+		map[string]any{constant.Grace: constant.CruiseOn},
+	)
 	assert.String(
 		t,
-		"cruise after 20m0s idle",
-		a.MustCallTool(constant.CruiseTool, map[string]any{}),
+		"cruise after 15m0s idle",
+		a.Client.MustCallTool(constant.CruiseTool, map[string]any{}),
 	)
 }
 
-func TestCruiseToolRefusesGracePastLimit(t *testing.T) {
+func TestCruiseToolRefusesMinutes(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("working")
-	answer := a.MustCallToolError(
+	answer := a.Client.MustCallToolError(
 		constant.CruiseTool,
-		map[string]any{constant.Grace: "61"},
+		map[string]any{constant.Grace: "20"},
 	)
-	assert.StringContains(t, "from 1 to 59", answer)
+	assert.StringContains(t, "cruise is on or off", answer)
 }

@@ -13,7 +13,6 @@ import (
 func TestSettledAnswerOfLiveSessionIsSent(t *testing.T) {
 	s := cross_service_tester.New(t)
 	a := s.Goclauded.NewSession()
-	defer a.Close()
 	a.CheckLive()
 	s.AnswerOne(stringsConstant.LowerAlfa)
 	s.Advance(constant.QuietWindow + time.Minute)
@@ -32,7 +31,6 @@ func TestSettledAnswerOfLiveSessionIsSent(t *testing.T) {
 func TestPollingClearsBacklogSoNothingFires(t *testing.T) {
 	s := cross_service_tester.New(t)
 	a := s.Goclauded.NewSession()
-	defer a.Close()
 	a.CheckLive()
 	s.Goclauded.Store.Advance(time.Minute)
 	s.EndTurn(a.UUID)
@@ -54,7 +52,6 @@ func TestPollingClearsBacklogSoNothingFires(t *testing.T) {
 func TestCoordinatorReportsWorkingAfterPrompt(t *testing.T) {
 	s := cross_service_tester.New(t)
 	a := s.Goclauded.NewSession()
-	defer a.Close()
 	a.CheckLive()
 	target := s.Target(a.UUID)
 	assert.NotNil(t, target.LastPromptAt)
@@ -64,7 +61,6 @@ func TestCoordinatorReportsWorkingAfterPrompt(t *testing.T) {
 func TestCoordinatorReportsIdleAfterTurnEnd(t *testing.T) {
 	s := cross_service_tester.New(t)
 	a := s.Goclauded.NewSession()
-	defer a.Close()
 	a.CheckLive()
 	s.Goclauded.Store.Advance(time.Minute)
 	s.EndTurn(a.UUID)
@@ -76,15 +72,13 @@ func TestCoordinatorReportsIdleAfterTurnEnd(t *testing.T) {
 func TestSessionWithoutHookReportsUnknown(t *testing.T) {
 	s := cross_service_tester.New(t)
 	a := s.Goclauded.NewSession()
-	defer a.Close()
 	a.CheckLive()
 	assert.Nil(t, s.Target(a.UUID).LastTurnEndAt)
 }
 
 func TestSproutReachesCoordinator(t *testing.T) {
 	s := cross_service_tester.New(t)
-	a := s.Goclauded.NewSession()
-	defer a.Close()
+	s.Goclauded.NewSession()
 	targets, e := s.Coordinator.RecentSessions(10)
 	assert.FatalOnError(t, e)
 	assert.True(t, len(targets) > 0)
@@ -94,8 +88,7 @@ func TestCoordinatorSeesOnlyItsOwnSessions(t *testing.T) {
 	s := cross_service_tester.New(t)
 	before, e := s.Coordinator.RecentSessions(10)
 	assert.FatalOnError(t, e)
-	a := s.Goclauded.NewSession()
-	defer a.Close()
+	s.Goclauded.NewSession()
 	after, f := s.Coordinator.RecentSessions(10)
 	assert.FatalOnError(t, f)
 	assert.Integer(t, len(before)+1, len(after))
@@ -104,7 +97,6 @@ func TestCoordinatorSeesOnlyItsOwnSessions(t *testing.T) {
 func TestQueueAndCoordinatorKeepSeparateClocks(t *testing.T) {
 	s := cross_service_tester.New(t)
 	a := s.Goclauded.NewSession()
-	defer a.Close()
 	d, e := s.Service.PushDecision(
 		stringsConstant.LowerAlfa,
 		"which entry rule?",

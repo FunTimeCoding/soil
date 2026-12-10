@@ -35,7 +35,7 @@ func TestModelContextSelfPulseDoesNotEchoBack(t *testing.T) {
 	a := s.NewSession()
 	a.Announce("working")
 	a.CheckLive()
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Pulse,
 		map[string]any{constant.Line: "still building"},
 	)

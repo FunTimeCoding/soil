@@ -13,7 +13,7 @@ func TestCompleteToolReachesSessionActivity(t *testing.T) {
 	a := s.NewSession()
 	a.Announce("building search index")
 	a.CheckLive()
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "search index and refresh implemented"},
 	)
@@ -30,13 +30,13 @@ func TestCompleteHistoryEvent(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("reviewing proposals")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Complete,
 		map[string]any{
 			constant.Message: "reviewed 8 proposals into design docs",
 		},
 	)
-	history := a.MustCallTool(constant.History, map[string]any{})
+	history := a.Client.MustCallTool(constant.History, map[string]any{})
 	assert.StringContains(t, "completed reviewing proposals", history)
 	assert.StringContains(t, "reviewed 8 proposals into design docs", history)
 }
@@ -46,7 +46,7 @@ func TestCompleteAndReannounce(t *testing.T) {
 	a := s.NewSession()
 	a.Announce("first task")
 	a.CheckLive()
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "done with first"},
 	)
@@ -64,18 +64,18 @@ func TestCompleteWithExplicitTopic(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("main work")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "main work done"},
 	)
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Complete,
 		map[string]any{
 			constant.Topic:   "ad-hoc fix",
 			constant.Message: "fixed the spacing bug",
 		},
 	)
-	history := a.MustCallTool(constant.History, map[string]any{})
+	history := a.Client.MustCallTool(constant.History, map[string]any{})
 	assert.StringContains(t, "completed ad-hoc fix", history)
 	assert.StringContains(t, "fixed the spacing bug", history)
 }
@@ -84,8 +84,11 @@ func TestCompleteNoTopicNoAnnounce(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("work")
-	a.MustCallTool(constant.Complete, map[string]any{constant.Message: "done"})
-	result := a.MustCallToolError(
+	a.Client.MustCallTool(
+		constant.Complete,
+		map[string]any{constant.Message: "done"},
+	)
+	result := a.Client.MustCallToolError(
 		constant.Complete,
 		map[string]any{constant.Message: "nothing to complete"},
 	)
@@ -95,7 +98,7 @@ func TestCompleteNoTopicNoAnnounce(t *testing.T) {
 func TestCompleteBeforeAnnounce(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	result := a.MustCallToolError(
+	result := a.Client.MustCallToolError(
 		constant.Complete,
 		map[string]any{constant.Message: "nothing to complete"},
 	)

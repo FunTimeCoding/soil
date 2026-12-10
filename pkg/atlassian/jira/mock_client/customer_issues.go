@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/atlassian/jira/issue/customer"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue/customer"
+)
 
-func (c *Client) CustomerIssues(bool) ([]*customer.Issue, error) {
+func (c *Client) CustomerIssues(context.Context, bool) ([]*customer.Issue, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

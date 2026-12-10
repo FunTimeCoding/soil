@@ -22,7 +22,7 @@ func TestCoverageRowOpensItsToolsInPlace(t *testing.T) {
 			time.Now().Add(-time.Hour).Format(time.RFC3339Nano),
 		),
 	)
-	page := s.Body(t, constant.CoveragePath)
+	page := s.ContextServer.Body(t, constant.CoveragePath)
 	markup_tester.New(t).AssertCount(1, page, "tbody tr.opening-row")
 	markup_tester.New(t).AssertCount(0, page, "table table")
 	markup_tester.New(t).AssertAttribute(
@@ -31,7 +31,7 @@ func TestCoverageRowOpensItsToolsInPlace(t *testing.T) {
 		"tr.opening-row",
 		"hx-get",
 	)
-	opened := s.Body(t, "/coverage/open?server=alfa")
+	opened := s.ContextServer.Body(t, "/coverage/open?server=alfa")
 	assert.StringContains(t, `class="opening-detail"><td colspan="6">`, opened)
 	markup_tester.New(t).AssertText("status", opened, "table td:first-child")
 	markup_tester.New(t).AssertAttribute(
@@ -40,7 +40,7 @@ func TestCoverageRowOpensItsToolsInPlace(t *testing.T) {
 		"template tr.opening-row",
 		"hx-get",
 	)
-	closed := s.Body(t, "/coverage/close?server=alfa")
+	closed := s.ContextServer.Body(t, "/coverage/close?server=alfa")
 	assert.StringContains(t, `hidden="hidden"></tr>`, closed)
 	markup_tester.New(t).AssertAttribute(
 		"/coverage/open?server=alfa",
@@ -48,7 +48,7 @@ func TestCoverageRowOpensItsToolsInPlace(t *testing.T) {
 		"template tr.opening-row",
 		"hx-get",
 	)
-	gone := s.Body(t, "/coverage/open?server=gone")
+	gone := s.ContextServer.Body(t, "/coverage/open?server=gone")
 	markup_tester.New(t).AssertAttribute(
 		"delete",
 		gone,
@@ -76,7 +76,7 @@ func TestCoverageRegisteredToolsLeaveTestdataOut(t *testing.T) {
 		"pkg/tool/goalfad/model_context/testdata/register.go",
 		"package model_context\n\nfunc register() {\n\tadd(mcp.NewTool(\"alfa_fixture\"))\n}\n",
 	)
-	opened := s.Body(t, "/coverage/open?server=alfa")
+	opened := s.ContextServer.Body(t, "/coverage/open?server=alfa")
 	assert.StringContains(t, "search", opened)
 	assert.StringNotContains(t, "fixture", opened)
 }

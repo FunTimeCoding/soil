@@ -59,7 +59,7 @@ func TestSSEMultiLineBody(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("setup")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Summarize,
 		map[string]any{constant.Body: "line one\nline two\nline three"},
 	)

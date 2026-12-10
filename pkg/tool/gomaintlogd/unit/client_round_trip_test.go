@@ -50,7 +50,7 @@ func TestClientRoundTripsEntry(t *testing.T) {
 func TestSessionClientEntryRecordsSessionOverDeclared(t *testing.T) {
 	s := base.New(t)
 	c := maintenanceClient.New(
-		locator.New(webConstant.Localhost).Insecure().Port(s.Port),
+		locator.New(webConstant.Localhost).Insecure().Port(s.ContextServer.Port),
 		claude_session.New(
 			"Kilo",
 			bearer.New(generativeConstant.ModelContextTestToken),

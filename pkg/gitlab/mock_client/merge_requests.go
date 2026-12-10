@@ -12,8 +12,8 @@ func (c *Client) MergeRequests(
 	_ context.Context,
 	f *merge_request_filter.Filter,
 ) ([]*merge_request.Request, error) {
-	if c.failure != nil {
-		return nil, c.failure
+	if c.Failure != nil {
+		return nil, c.Failure
 	}
 
 	var result []*merge_request.Request

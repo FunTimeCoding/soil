@@ -19,7 +19,11 @@ func TestSearchPartialWordMatches(t *testing.T) {
 	_, e := s.Store().CreateMemory(o, time.Now())
 	assert.FatalOnError(t, e)
 	target := "/search?query=scr"
-	assert.StringContains(t, "scripted rewrites", s.Body(t, target))
+	assert.StringContains(
+		t,
+		"scripted rewrites",
+		s.ContextServer.Body(t, target),
+	)
 }
 
 func TestSearchOmitsHiddenMemories(t *testing.T) {
@@ -40,8 +44,8 @@ func TestSearchOmitsHiddenMemories(t *testing.T) {
 	target := "/search?query=scr"
 
 	for _, page := range []string{
-		s.Body(t, target),
-		s.ExtendedBody(t, target),
+		s.ContextServer.Body(t, target),
+		s.ContextServer.ExtendedBody(t, target),
 	} {
 		assert.StringContains(t, "scripted reads", page)
 		assert.True(t, !strings.Contains(page, "scripted rewrites"))
@@ -52,14 +56,17 @@ func TestSearchOmitsHiddenMemories(t *testing.T) {
 func TestSearchFragmentOmitsPageChrome(t *testing.T) {
 	s := base.New(t)
 	target := "/search?query=scr"
-	assert.True(t, !strings.Contains(s.ExtendedBody(t, target), "<html"))
-	assert.StringContains(t, "<html", s.Body(t, target))
+	assert.True(
+		t,
+		!strings.Contains(s.ContextServer.ExtendedBody(t, target), "<html"),
+	)
+	assert.StringContains(t, "<html", s.ContextServer.Body(t, target))
 }
 
 func TestSearchPageCarriesLiveWiring(t *testing.T) {
 	s := base.New(t)
 	target := "/search"
-	page := s.Body(t, target)
+	page := s.ContextServer.Body(t, target)
 	assert.StringContains(t, `hx-trigger="input delay:200ms, submit"`, page)
 	assert.StringContains(t, `hx-target="#search-results"`, page)
 	assert.StringContains(t, `hx-push-url="true"`, page)
@@ -77,6 +84,6 @@ func TestSearchMarksStemmedMatchInSnippet(t *testing.T) {
 	assert.StringContains(
 		t,
 		`kept <mark class="highlight">rowing</mark> home`,
-		s.ExtendedBody(t, "/search?query=rowed"),
+		s.ContextServer.ExtendedBody(t, "/search?query=rowed"),
 	)
 }

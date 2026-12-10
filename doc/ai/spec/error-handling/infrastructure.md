@@ -77,7 +77,21 @@ A call carries its caller's context, so a hang-up and the trace both reach the
 peer. A write that must finish once begun - a message posted, a change of
 several steps - takes `context.WithoutCancel` of it. Work no caller started
 runs under its worker's context, or `context.Background()` where the worker has
-none.
+none. Work a caller and a tick both start takes the caller's context under
+`WithoutCancel` when a caller starts it and the tick's own otherwise.
+
+The context reaches the transport, not only the guard: a context stopping at
+the guard only makes `Attempt` abandon a trial whose failure was real, so a
+peer's client takes one in every method. Over an upstream library taking none,
+the client dials with it and closes the connection when the caller hangs up;
+over a socket it writes with it and stops waiting once it ends; over a library
+whose context is its session it runs each call on a child of that context that
+ends with the caller, so a hang-up aborts the call and keeps the session. A
+helper pooling clients takes the caller's context and hands its callback the
+guard's beside the client. A token refresh keeps its own context, since it
+rotates the refresh token before saving it and a hang-up between the two
+would lose it. A constructor that dials uses `context.Background()` until
+construction takes a context.
 
 ## Held connections
 

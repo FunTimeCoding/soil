@@ -6,7 +6,7 @@ func (s *Server) Tools() *model_context_client.Client {
 	s.t.Helper()
 
 	if s.tools == nil {
-		s.tools = s.Connect(s.t)
+		s.tools = s.ContextServer.Connect(s.t)
 	}
 
 	return s.tools

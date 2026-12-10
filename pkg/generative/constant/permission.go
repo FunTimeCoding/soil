@@ -33,6 +33,11 @@ const (
 	ChangeDirectory     = "cd"
 	RemoveCommand       = "rm"
 	MakeDirectory       = "mkdir"
+	RemoveDirectory     = "rmdir"
+	EnvCommand          = "env"
+	EnvUnsetOption      = "-u"
+	DirenvCommand       = "direnv"
+	DirenvExecute       = "exec"
 	CopyCommand         = "cp"
 	MoveCommand         = "mv"
 	TargetOption        = "-t"
@@ -49,7 +54,9 @@ const (
 	BlockerConstruct               = "(unsupported construct)"
 	BlockerEmpty                   = "(no command)"
 	BlockerExpansion               = "(command from an expansion)"
+	BlockerFunction                = "(function named %s)"
 	BlockerGitAfterChangeDirectory = "(git after cd)"
+	BlockerRecursion               = "(recursive function)"
 	BlockerRedirect                = "(redirect outside scratch)"
 	BlockerUnparsed                = "(unparsed)"
 	BlockerVariable                = "(assignment to %s)"
@@ -60,6 +67,9 @@ const (
 	GitCommand     = "git"
 	TimeoutCommand = "timeout"
 	XargsCommand   = "xargs"
+	KubectlCommand = "kubectl"
+	DirectoryFlag  = "-C"
+	GitMetadata    = ".git"
 	CommandBuiltin = "command"
 	ReadCommand    = "read"
 	PrintfCommand  = "printf"
@@ -68,9 +78,39 @@ const (
 )
 
 var (
+	ReservedFunctionNames = []string{
+		ChangeDirectory,
+		RemoveCommand,
+		MakeDirectory,
+		RemoveDirectory,
+		EnvCommand,
+		DirenvCommand,
+		CopyCommand,
+		MoveCommand,
+		GitCommand,
+		FindCommand,
+		KubectlCommand,
+		ReadCommand,
+		PrintfCommand,
+		"eval",
+		"exec",
+		"source",
+		".",
+	}
 	FindEscapes           = []string{"-exec", "-ok", "-delete"}
+	FindExecutors         = []string{"-exec", "-execdir", "-ok", "-okdir"}
+	FindTerminators       = []string{";", "+", `\;`}
 	GlobSensitiveCommands = []string{"find", "sort", "sed", "gsed", "git"}
 )
+
+const (
+	BraceOpen           = "{"
+	BraceClose          = "}"
+	BraceListSeparator  = ","
+	BraceRangeSeparator = ".."
+)
+
+const PlainLeadingCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_./~"
 
 var ImplicitCommands = []string{
 	"[",
@@ -104,6 +144,16 @@ var Wrappers = []string{
 	"xargs",
 }
 
+const ExpandedCommandCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 _./:=@%+,-"
+
+var (
+	KubectlLeadingFlags   = []string{"-A", "--all-namespaces"}
+	KubectlLeadingOptions = []string{"-n", "--namespace", "--context"}
+	GitLeadingFlags       = []string{"--no-pager"}
+	XargsFlags            = []string{"-0", "-r", "-t", "-x"}
+	XargsCountOptions     = []string{"-n", "-L", "-P", "-s"}
+)
+
 var WrapperValueOptions = map[string][]string{
 	"nice":    {"-n"},
 	"stdbuf":  {"-i", "-o", "-e"},
@@ -116,6 +166,15 @@ var LocaleVariables = []string{
 	"LC_COLLATE",
 	"LC_CTYPE",
 	"LC_MESSAGES",
+}
+
+var ConfigurationVariables = []string{
+	"CGO_ENABLED",
+	"GOARCH",
+	"GOOS",
+	"GOWORK",
+	"LOKI_ADDR",
+	"SENTRY_PROJECT",
 }
 
 var DangerousVariables = []string{

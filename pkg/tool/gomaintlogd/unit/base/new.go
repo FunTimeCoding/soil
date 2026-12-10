@@ -21,12 +21,12 @@ func New(
 	d := daemon.New(l, logger.New(t.Context()), r)
 	t.Cleanup(d.Close)
 	result := &Server{
-		Reporter: r,
-		LitePath: l.LitePath,
-		t:        t,
-		Server:   model_context_server.Mount(t, d, r, o...),
+		Reporter:      r,
+		LitePath:      l.LitePath,
+		t:             t,
+		ContextServer: model_context_server.Mount(t, d, r, o...),
 	}
-	t.Cleanup(result.Close)
+	t.Cleanup(result.ContextServer.Close)
 
 	return result
 }

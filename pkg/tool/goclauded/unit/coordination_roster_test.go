@@ -14,7 +14,7 @@ func TestRosterTwoSessions(t *testing.T) {
 	b := s.NewSession()
 	a.Announce("search index")
 	b.Announce("schema migration")
-	roster := a.MustCallTool(constant.Roster, map[string]any{})
+	roster := a.Client.MustCallTool(constant.Roster, map[string]any{})
 	assert.StringContains(t, "search index", roster)
 	assert.StringContains(t, "schema migration", roster)
 }
@@ -25,8 +25,8 @@ func TestRosterAfterRelease(t *testing.T) {
 	b := s.NewSession()
 	a.Announce("staying")
 	b.Announce("leaving")
-	b.MustCallTool(constant.Release, map[string]any{})
-	r := a.MustCallTool(constant.Roster, map[string]any{})
+	b.Client.MustCallTool(constant.Release, map[string]any{})
+	r := a.Client.MustCallTool(constant.Roster, map[string]any{})
 	assert.StringContains(t, "staying", r)
 	assert.StringNotContains(t, "leaving", r)
 }
@@ -36,7 +36,10 @@ func TestRosterAfterComplete(t *testing.T) {
 	a := s.NewSession()
 	a.Announce("some task")
 	a.CheckLive()
-	a.MustCallTool(constant.Complete, map[string]any{constant.Message: "done"})
+	a.Client.MustCallTool(
+		constant.Complete,
+		map[string]any{constant.Message: "done"},
+	)
 	r := a.CheckLive()
 	completions := delivery_tester.ClientKindEntries(
 		r.Entries,

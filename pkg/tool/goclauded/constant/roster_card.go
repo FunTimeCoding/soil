@@ -4,5 +4,17 @@ const (
 	RosterMarkPrefix   = "roster-"
 	RosterActivityPart = "activity"
 	RosterStatePart    = "state"
-	RosterCruisePart   = "cruise"
+	RosterTogglesPart  = "toggles"
 )
+
+const (
+	ToggleField    = "toggle"
+	ToggleState    = "state"
+	ToggleOn       = "on"
+	ToggleOff      = "off"
+	CruiseToggle   = "cruise"
+	GitWriteToggle = "git-write"
+	WebActor       = "web"
+)
+
+var AllowToggles = []string{"curl", "ssh", "rm", GitWriteToggle}

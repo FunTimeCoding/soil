@@ -3,6 +3,7 @@ package mock_client
 import (
 	"context"
 	"github.com/grafana/grafana-openapi-client-go/models"
+	"slices"
 )
 
 func (c *Client) Folders(context.Context) ([]*models.FolderSearchHit, error) {
@@ -10,5 +11,8 @@ func (c *Client) Folders(context.Context) ([]*models.FolderSearchHit, error) {
 		return nil, e
 	}
 
-	return []*models.FolderSearchHit{}, nil
+	c.mutex.Lock()
+	defer c.mutex.Unlock()
+
+	return slices.Clone(c.folders), nil
 }

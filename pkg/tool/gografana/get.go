@@ -3,13 +3,14 @@ package gografana
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
-	"github.com/funtimecoding/soil/pkg/tool/gografanad/face"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/face"
 	"github.com/spf13/cobra"
 )
 
 func get(
 	c face.Client,
 	t *terminal.Terminal,
+	instance *string,
 ) *cobra.Command {
 	return &cobra.Command{
 		Use:   "get <identifier>",
@@ -19,7 +20,9 @@ func get(
 			_ *cobra.Command,
 			arguments []string,
 		) {
-			t.EmitValue(c.GetDashboard(context.Background(), arguments[0]))
+			t.EmitValue(
+				c.GetDashboard(context.Background(), *instance, arguments[0]),
+			)
 		},
 	}
 }

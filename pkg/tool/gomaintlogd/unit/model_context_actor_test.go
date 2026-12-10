@@ -15,7 +15,7 @@ func TestOpenAddAsksForActor(t *testing.T) {
 func TestSignedOnAddTakesSessionFromHeader(t *testing.T) {
 	s := base.New(t, model_context_server.WithSignOn())
 	assert.False(t, s.AddOffersActor())
-	s.ConnectSession(t, "Kilo").MustCallTool(
+	s.ContextServer.ConnectSession(t, "Kilo").MustCallTool(
 		constant.AddEntry,
 		map[string]any{constant.Action: "restarted web server"},
 	)

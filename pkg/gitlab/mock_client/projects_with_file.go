@@ -10,5 +10,5 @@ func (c *Client) ProjectsWithFile(
 	_ string,
 	_ bool,
 ) ([]*project.Project, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

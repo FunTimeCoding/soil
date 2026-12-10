@@ -2,8 +2,8 @@ package gografana
 
 import (
 	"github.com/funtimecoding/soil/pkg/terminal"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/face"
 	"github.com/funtimecoding/soil/pkg/tool/gografana/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gografanad/face"
 	"github.com/spf13/cobra"
 )
 
@@ -15,10 +15,17 @@ func New(
 		Use:   constant.Identity.Usage(),
 		Short: constant.Identity.Description(),
 	}
-	result.AddCommand(list(c, t))
-	result.AddCommand(get(c, t))
-	result.AddCommand(queries(c, t))
-	result.AddCommand(export(c, t))
+	instance := new("")
+	result.PersistentFlags().StringVar(
+		instance,
+		constant.InstanceFlag,
+		"",
+		constant.InstanceUsage,
+	)
+	result.AddCommand(list(c, t, instance))
+	result.AddCommand(get(c, t, instance))
+	result.AddCommand(queries(c, t, instance))
+	result.AddCommand(export(c, t, instance))
 
 	return result
 }

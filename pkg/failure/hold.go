@@ -5,4 +5,5 @@ func (f *Failure) Hold(method any) {
 	f.mutex.Lock()
 	defer f.mutex.Unlock()
 	f.held[name] = make(chan struct{})
+	f.released[name] = make(chan struct{})
 }

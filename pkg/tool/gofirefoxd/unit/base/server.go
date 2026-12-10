@@ -9,10 +9,10 @@ import (
 )
 
 type Server struct {
-	Source    *mock_client.Client
-	Daemon    *daemon.Daemon
-	Reporter  *memory.Memory
-	Directory string
-	t         *testing.T
-	*model_context_server.Server
+	Source        *mock_client.Client
+	Daemon        *daemon.Daemon
+	Reporter      *memory.Memory
+	Directory     string
+	t             *testing.T
+	ContextServer *model_context_server.Server
 }

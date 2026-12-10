@@ -36,7 +36,6 @@ func New(t *testing.T) *Subscribed {
 		Mattermost: m,
 		Roster:     k,
 	}
-	t.Cleanup(result.Close)
 
 	return result
 }

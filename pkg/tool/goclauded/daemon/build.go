@@ -45,7 +45,7 @@ func (d *Daemon) build(
 
 	if o.ChannelAlways {
 		d.message.WithChannelAlways()
-		d.cruise.WithDefaultGrace(constant.DefaultCruiseGrace)
+		d.cruise.WithDefaultGrace(constant.CruiseGrace)
 	}
 
 	d.memory = memory.New(s, d.memoryPeer, d.memoryGuard, d.message, o.Clock, r)

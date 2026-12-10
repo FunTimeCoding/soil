@@ -1,6 +1,7 @@
 {
   "uid": "alfa",
   "title": "Alfa",
+  "tags": ["gobserved"],
   "timezone": "browser",
   "refresh": "30s",
   "schemaVersion": 38,

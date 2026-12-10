@@ -11,5 +11,5 @@ func (c *Client) Compare(
 	_ string,
 	_ string,
 ) (*gitlab.Compare, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

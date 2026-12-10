@@ -1,6 +1,7 @@
 package base
 
 import (
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/relational/lite/connection"
@@ -16,15 +17,15 @@ func New(
 	t.Helper()
 	o := service_tester.New(t, option...)
 	d := connection.New(logger.New(t.Context()), o.Path)
+	t.Cleanup(func() { errors.PanicClose(d) })
 	result := &Server{
-		t:        t,
-		database: d,
-		store:    store.New(d),
-		indexer:  o.Indexer,
-		Reporter: o.Reporter,
-		Server:   model_context_server.Mount(t, o.Daemon(), o.Reporter),
+		t:             t,
+		database:      d,
+		store:         store.New(d),
+		indexer:       o.Indexer,
+		Reporter:      o.Reporter,
+		ContextServer: model_context_server.Mount(t, o.Daemon(), o.Reporter),
 	}
-	t.Cleanup(result.Close)
 
 	return result
 }

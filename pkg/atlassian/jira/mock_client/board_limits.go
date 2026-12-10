@@ -1,9 +1,15 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/atlassian/jira/board_limit"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/atlassian/jira/board_limit"
+)
 
-func (c *Client) BoardLimits(identifier int) ([]*board_limit.Limit, error) {
-	if _, e := c.Board(identifier); e != nil {
+func (c *Client) BoardLimits(
+	x context.Context,
+	identifier int,
+) ([]*board_limit.Limit, error) {
+	if _, e := c.Board(x, identifier); e != nil {
 		return nil, e
 	}
 

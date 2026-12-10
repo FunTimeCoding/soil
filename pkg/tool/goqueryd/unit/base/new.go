@@ -22,11 +22,10 @@ func New(t *testing.T) *Server {
 	)
 	d := s.Daemon()
 	result := &Server{
-		t:      t,
-		daemon: d,
-		Server: model_context_server.Mount(t, d, s.Reporter),
+		t:             t,
+		daemon:        d,
+		ContextServer: model_context_server.Mount(t, d, s.Reporter),
 	}
-	t.Cleanup(result.Close)
 
 	return result
 }

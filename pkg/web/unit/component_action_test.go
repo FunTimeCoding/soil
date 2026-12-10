@@ -57,7 +57,7 @@ func TestActionCarriesItsClassesAndCanBeDisabled(t *testing.T) {
 	page := web_tester.New(t).Render(
 		action.New("/alfa", "Go").
 			Class("delta").
-			ButtonClass("outline").
+			ButtonClass(constant.OutlineClass).
 			Disabled(true).
 			Node(),
 	)

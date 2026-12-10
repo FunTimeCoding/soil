@@ -184,6 +184,38 @@ func TestPolicyKeepsSubshellChangeDirectoryInside(t *testing.T) {
 func TestPolicyRefusesFunctionShadowingAllowlistedName(t *testing.T) {
 	p := policy_tester.New(t)
 	assert.False(t, p.Allows(`grep() { rm -rf doc; }; grep x a.md`))
+	assert.False(t, p.Allows(`cat() { echo x; }; cat a.md`))
+	assert.False(t, p.Allows(`rm() { echo x; }; rm a.md`))
+	assert.False(t, p.Allows(`app() { echo x; }; app run x`))
+	assert.Strings(
+		t,
+		[]string{"(function named rm)", "rm"},
+		p.Blockers(`rm() { echo x; }; rm a.md`),
+	)
+}
+
+func TestPolicyWalksFunctionBodyAtCall(t *testing.T) {
+	p := policy_tester.New(t)
+	assert.True(t, p.Allows(`show() { grep -c x "$1"; }; show doc/a.md`))
+	assert.True(t, p.Allows(`mk() { mkdir -p tmp/work/x; }; mk; mk`))
+	assert.True(t, p.Allows(`function show { ls doc; }; show`))
+	assert.False(t, p.Allows(`wipe() { rm -rf doc; }; wipe`))
+	assert.False(t, p.Allows(`move() { cd /; }; move; git diff`))
+}
+
+func TestPolicyRefusesFunctionOutsideItsScope(t *testing.T) {
+	p := policy_tester.New(t)
+
+	for _, command := range []string{
+		`f() { f; }; f`,
+		`f() { g; }; g() { f; }; f`,
+		`if true; then f() { ls doc; }; fi; f`,
+		`(f() { ls doc; }); f`,
+		`f() { ls doc; }; ls doc | xargs f`,
+		`f() { ls doc; }; timeout 5 f`,
+	} {
+		assert.False(t, p.Allows(command))
+	}
 }
 
 func TestPolicyRefusesPathOverride(t *testing.T) {
@@ -206,6 +238,60 @@ func TestPolicyRefusesUnknownLeadingAssignment(t *testing.T) {
 	assert.False(t, p.Allows(`FOO=bar app run --rm alpha x`))
 }
 
+func TestPolicyWalksCommandAfterEnvUnset(t *testing.T) {
+	p := policy_tester.New(t)
+	assert.True(t, p.Allows(`env -u TOKEN ls doc`))
+	assert.True(t, p.Allows(`env -u ALFA -u BRAVO grep -c x doc/a.md`))
+	assert.True(t, p.Allows(`env ls doc`))
+	assert.False(t, p.Allows(`env -u TOKEN rm -rf doc`))
+}
+
+func TestPolicyRefusesOtherEnvForms(t *testing.T) {
+	p := policy_tester.New(t)
+
+	for _, command := range []string{
+		`env FOO=x ls doc`,
+		`env -i ls doc`,
+		`env -S 'ls doc'`,
+		`env -u TOKEN`,
+		`env -u TOKEN FOO=x ls doc`,
+	} {
+		assert.False(t, p.Allows(command))
+	}
+
+	assert.Strings(t, []string{"env"}, p.Blockers(`env -u TOKEN`))
+}
+
+func TestPolicyWalksCommandUnderDirenvExec(t *testing.T) {
+	p := policy_tester.New(t)
+	assert.True(t, p.Allows(`direnv exec . ls doc`))
+	assert.False(t, p.Allows(`direnv exec . rm -rf doc`))
+	assert.False(t, p.Allows(`direnv exec /elsewhere ls doc`))
+	assert.False(t, p.Allows(`direnv allow .`))
+	assert.False(t, p.Allows(`direnv status . ls doc`))
+}
+
+func TestPolicyAllowsRemovingDirectoryInScratch(t *testing.T) {
+	p := policy_tester.New(t)
+	assert.True(t, p.Allows(`rmdir tmp/work`))
+	assert.True(t, p.Allows(`rmdir -p tmp/work/alfa`))
+	assert.False(t, p.Allows(`rmdir doc`))
+}
+
+func TestPolicyAllowsConfigurationBeforeCommand(t *testing.T) {
+	p := policy_tester.New(t)
+	assert.True(t, p.Allows(`GOWORK=off GOOS=linux ls doc`))
+	assert.True(t, p.AllowsWithConfiguration(`TARGET=alfa ls doc`, "TARGET"))
+	assert.False(t, p.Allows(`TARGET=alfa ls doc`))
+}
+
+func TestPolicyRefusesConfigurationThatRunsCode(t *testing.T) {
+	p := policy_tester.New(t)
+	assert.False(t, p.Allows(`GOWORK=$(rm -rf doc) ls doc`))
+	assert.False(t, p.AllowsWithConfiguration(`PATH=/x ls doc`, "PATH"))
+	assert.False(t, p.Allows(`GOFLAGS=-toolexec=x ls doc`))
+}
+
 func TestPolicyAllowsLocaleBeforeCommand(t *testing.T) {
 	p := policy_tester.New(t)
 	assert.True(t, p.Allows(`LC_ALL=C grep -c x doc/guide/a.md`))
@@ -226,6 +312,57 @@ func TestPolicyAllowsQuotedGlobOnWriteCapableCommand(t *testing.T) {
 	assert.True(t, p.Allows(`find doc -name '*.md'`))
 }
 
+func TestPolicyAllowsGlobThatCannotBecomeOption(t *testing.T) {
+	p := policy_tester.New(t)
+	assert.True(t, p.Allows(`sed -n 1,3p doc/guide/*.md`))
+	assert.True(t, p.Allows(`gsed -n p a*.md`))
+	assert.True(t, p.Allows(`find doc/guide/*.md -name x`))
+	assert.True(t, p.Allows(`git diff @{u}..HEAD`))
+}
+
+func TestPolicyRefusesGlobThatCouldBecomeOption(t *testing.T) {
+	p := policy_tester.New(t)
+
+	for _, command := range []string{
+		`sed -n p *.md`,
+		`sed -n p ?x`,
+		`sed -n p {x,-i}`,
+		`sed -n p {a..c}`,
+		`sed -n p "$d"*.md`,
+	} {
+		assert.False(t, p.Allows(command))
+	}
+}
+
+func TestPolicyResolvesFindVariables(t *testing.T) {
+	p := policy_tester.New(t)
+	assert.True(t, p.Allows(`d=doc; find "$d" -name x`))
+	assert.False(t, p.Allows(`find "$d" -name x`))
+	assert.False(t, p.Allows(`d=-delete; find doc $d`))
+}
+
+func TestPolicyWalksFindExecCommand(t *testing.T) {
+	p := policy_tester.New(t)
+	assert.True(t, p.Allows(`find doc -name x -exec cat {} \;`))
+	assert.True(t, p.Allows(`find doc -exec cat {} + -exec wc -l {} ';'`))
+	assert.True(t, p.Allows(`find doc -execdir head -1 {} \;`))
+}
+
+func TestPolicyRefusesFindExecOutsideAllowlist(t *testing.T) {
+	p := policy_tester.New(t)
+
+	for _, command := range []string{
+		`find doc -exec {} \;`,
+		`find doc -exec cat {}`,
+		`find doc -exec \;`,
+		`find doc -delete`,
+		`find doc -executable`,
+		`find doc -exec sh -c 'cat {}' \;`,
+	} {
+		assert.False(t, p.Allows(command))
+	}
+}
+
 func TestPolicyRefusesGitAfterChangingDirectory(t *testing.T) {
 	p := policy_tester.New(t)
 	assert.False(t, p.Allows(`cd tmp/work && git diff`))
@@ -236,14 +373,174 @@ func TestPolicyAllowsGitAfterChangeDirectoryThatStays(t *testing.T) {
 	assert.True(t, p.Allows(fmt.Sprintf(`cd %s && git diff`, p.Root)))
 }
 
+func TestPolicyAllowsGitInNamedRepositoryRoot(t *testing.T) {
+	p := policy_tester.New(t)
+	other := t.TempDir()
+	assert.True(
+		t,
+		p.AllowsWithRepositories(
+			fmt.Sprintf(`cd %s && git diff`, other),
+			other,
+		),
+	)
+	assert.False(t, p.Allows(fmt.Sprintf(`cd %s && git diff`, other)))
+}
+
+func TestPolicyRefusesGitInRepositoryScratch(t *testing.T) {
+	p := policy_tester.New(t)
+	assert.False(t, p.AllowsWithRepositories(`cd tmp/work && git diff`, p.Root))
+}
+
+func TestPolicyAllowsGitBelowRepositoryRoot(t *testing.T) {
+	p := policy_tester.New(t)
+	assert.True(t, p.AllowsWithRepositories(`cd doc && git diff`, p.Root))
+	assert.True(t, p.AllowsWithRepositories(`git -C doc diff`, p.Root))
+	assert.False(t, p.Allows(`cd doc && git diff`))
+}
+
+func TestPolicyRefusesGitBelowNestedCheckout(t *testing.T) {
+	p := policy_tester.New(t)
+	assert.FatalOnError(
+		t,
+		os.MkdirAll(
+			filepath.Join(p.Root, "doc", "vendor", constant.GitMetadata),
+			0o755,
+		),
+	)
+	assert.FatalOnError(
+		t,
+		os.MkdirAll(filepath.Join(p.Root, "doc", "vendor", "inner"), 0o755),
+	)
+	assert.False(
+		t,
+		p.AllowsWithRepositories(`cd doc/vendor && git diff`, p.Root),
+	)
+	assert.False(
+		t,
+		p.AllowsWithRepositories(`cd doc/vendor/inner && git diff`, p.Root),
+	)
+}
+
+func TestPolicyResolvesCommandFromLiteralVariable(t *testing.T) {
+	p := policy_tester.New(t)
+	assert.True(t, p.Allows(`k="kubectl --context alfa"; $k get pods`))
+	assert.True(t, p.Allows(`k=kubectl; ${k} -n web get pods`))
+	assert.False(t, p.Allows(`k=kubectl; $k delete pod a`))
+}
+
+func TestPolicyRefusesCommandFromUnknownVariable(t *testing.T) {
+	p := policy_tester.New(t)
+
+	for _, command := range []string{
+		`$k get pods`,
+		`for k in ls cat; do $k doc; done`,
+		`k='ls *'; $k`,
+		`k="ls doc;rm x"; $k`,
+		`k="kubectl"; "$k" get pods`,
+	} {
+		assert.False(t, p.Allows(command))
+	}
+}
+
+func TestPolicyJudgesGitWhereItRuns(t *testing.T) {
+	p := policy_tester.New(t)
+	other := t.TempDir()
+	elsewhere := t.TempDir()
+	assert.True(
+		t,
+		p.AllowsWithRepositories(
+			fmt.Sprintf(`cd tmp/work && cd %s && git diff`, other),
+			other,
+		),
+	)
+	assert.False(
+		t,
+		p.AllowsWithRepositories(
+			fmt.Sprintf(`cd %s && cd tmp && git diff`, p.Root),
+			other,
+		),
+	)
+	assert.True(
+		t,
+		p.AllowsWithRepositories(
+			fmt.Sprintf(`cd %s && git -C %s diff`, elsewhere, other),
+			other,
+		),
+	)
+	assert.True(
+		t,
+		p.AllowsWithRepositories(`(cd tmp/work) && git diff`, p.Root),
+	)
+}
+
+func TestPolicyRefusesSecondGitDirectory(t *testing.T) {
+	p := policy_tester.New(t)
+	assert.False(t, p.AllowsWithRepositories(`git -C . -C doc diff`, p.Root))
+}
+
 func TestPolicyUnwrapsBareXargs(t *testing.T) {
 	p := policy_tester.New(t)
 	assert.True(t, p.Allows(`ls doc/guide | xargs grep -c x`))
 }
 
-func TestPolicyRefusesXargsWithFlags(t *testing.T) {
+func TestPolicyUnwrapsXargsBatchingOptions(t *testing.T) {
 	p := policy_tester.New(t)
-	assert.False(t, p.Allows(`ls doc/guide | xargs -n1 grep -c x`))
+	assert.True(t, p.Allows(`ls doc/guide | xargs -n1 grep -c x`))
+	assert.True(t, p.Allows(`ls doc/guide | xargs -0 -n 2 -P4 grep -c x`))
+	assert.False(t, p.Allows(`ls doc/guide | xargs -n1 rm`))
+}
+
+func TestPolicyRefusesXargsReplacement(t *testing.T) {
+	p := policy_tester.New(t)
+
+	for _, command := range []string{
+		`ls doc | xargs -I {} cat {}`,
+		`ls doc | xargs -J % cat %`,
+		`ls doc | xargs -nx cat`,
+		`ls doc | xargs --max-args=1 cat`,
+	} {
+		assert.False(t, p.Allows(command))
+	}
+}
+
+func TestPolicyStripsKubectlNamespaceAndContext(t *testing.T) {
+	p := policy_tester.New(t)
+
+	for _, command := range []string{
+		`kubectl -n web get pods`,
+		`kubectl --namespace=web get pods`,
+		`kubectl --context alfa -n web get pods`,
+		`kubectl -A get pods`,
+	} {
+		assert.True(t, p.Allows(command))
+	}
+}
+
+func TestPolicyRefusesKubectlConfigurationOption(t *testing.T) {
+	p := policy_tester.New(t)
+	assert.False(t, p.Allows(`kubectl --kubeconfig other get pods`))
+	assert.False(t, p.Allows(`kubectl --kubeconfig=other get pods`))
+	assert.False(t, p.Allows(`kubectl -n web delete pod a`))
+	assert.False(t, p.Allows(`kubectl -n`))
+}
+
+func TestPolicyStripsGitDirectoryOfTrustedRepository(t *testing.T) {
+	p := policy_tester.New(t)
+	other := t.TempDir()
+	assert.True(t, p.Allows(`git -C . diff --stat`))
+	assert.True(t, p.Allows(`git --no-pager diff`))
+	assert.True(
+		t,
+		p.AllowsWithRepositories(fmt.Sprintf(`git -C %s diff`, other), other),
+	)
+	assert.False(t, p.Allows(fmt.Sprintf(`git -C %s diff`, other)))
+	assert.False(t, p.AllowsWithRepositories(`git -C tmp/work diff`, p.Root))
+}
+
+func TestPolicyRefusesGitConfigurationOption(t *testing.T) {
+	p := policy_tester.New(t)
+	assert.False(t, p.Allows(`git -c core.fsmonitor=x diff`))
+	assert.False(t, p.Allows(`git --git-dir=/elsewhere diff`))
 }
 
 func TestPolicyRefusesCommandLookup(t *testing.T) {
@@ -404,7 +701,7 @@ func TestPolicyNamesStructuralBlocks(t *testing.T) {
 	assert.Strings(
 		t,
 		[]string{"(unsupported construct)"},
-		p.Blockers(`f() { ls doc; }`),
+		p.Blockers(`coproc ls doc`),
 	)
 	assert.Strings(t, []string{"(unparsed)"}, p.Blockers(`ls doc (`))
 	assert.Strings(t, []string{"(no command)"}, p.Blockers(`x=1`))
@@ -413,7 +710,11 @@ func TestPolicyNamesStructuralBlocks(t *testing.T) {
 
 func TestPolicyNamesWrapperItCannotStrip(t *testing.T) {
 	p := policy_tester.New(t)
-	assert.Strings(t, []string{"xargs"}, p.Blockers(`ls doc | xargs -n1 cat`))
+	assert.Strings(
+		t,
+		[]string{"xargs"},
+		p.Blockers(`ls doc | xargs -I {} cat {}`),
+	)
 	assert.Strings(t, []string{"timeout"}, p.Blockers(`timeout 5`))
 	assert.Strings(t, []string{"cmp"}, p.Blockers(`timeout 5 cmp a b`))
 }

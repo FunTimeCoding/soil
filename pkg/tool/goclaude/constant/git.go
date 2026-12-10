@@ -17,11 +17,17 @@ const (
 	GitStashSubcommand  = "stash"
 	GitMoveSubcommand   = "mv"
 
-	GitWriteLabel        = "git-write"
+	GitRemoveSubcommand  = "rm"
+	GitRestoreSubcommand = "restore"
+	GitResetSubcommand   = "reset"
+	GitCachedOption      = "--cached"
+	GitStagedOption      = "--staged"
+	GitWorktreeOption    = "--worktree"
+	GitStagedShort       = 'S'
+	GitWorktreeShort     = 'W'
+
 	GitPushSubcommand    = "push"
-	GitDirectoryOption   = "-C"
-	GitMetadataDirectory = ".git"
-	GitGrantedNote       = "git %s allowed by the %s label for %s"
+	GitGrantedAsk        = "git %s writes history; the %s toggle on this session's card lets it ask"
 	GitGrantUnreadReason = "git %s writes history, and the %s label could not be read from goclauded (%v) - leave it to the user"
 	GitRefusedPushShort  = "df"
 
@@ -65,6 +71,7 @@ var (
 	}
 	GitStashReadVerbs   = []string{"list", "show"}
 	GitDryRunOptions    = []string{"-n", "--dry-run"}
+	GitQuietOptions     = []string{"-q", "--quiet"}
 	GitOptionsWithValue = []string{
 		"-C",
 		"-c",
@@ -72,15 +79,6 @@ var (
 		"--work-tree",
 		"--namespace",
 		"--config-env",
-	}
-	GitRedirectOptions = []string{
-		"-c",
-		"--git-dir",
-		"--work-tree",
-		"--namespace",
-		"--config-env",
-		"--exec-path",
-		"--super-prefix",
 	}
 	GitGrantedWriters     = []string{"commit", "push"}
 	GitRefusedPushOptions = []string{
@@ -97,7 +95,6 @@ var (
 		"--receive-pack",
 		"--exec",
 	}
-	DirectoryCommands = []string{"cd", "pushd", "popd"}
 	GitTagListOptions = []string{"-l", "--list", "-v", "--verify"}
 	GitTagReadOptions = []string{
 		"-i",
@@ -120,6 +117,5 @@ var (
 	GitTagLineCount = regexp.MustCompile(`^-n[0-9]*$`)
 	GitInvocation   = regexp.MustCompile(`(^|[|&;(\s])git(\s|$)`)
 	GitMention      = regexp.MustCompile(`(^|[^\w./-])git(\s|$)`)
-	GitEnvironment  = regexp.MustCompile(`\bGIT_[A-Z_]+=`)
 	GitRemoteName   = regexp.MustCompile(`^[A-Za-z0-9._-]+$`)
 )

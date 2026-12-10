@@ -3,7 +3,7 @@ package gografana
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
-	"github.com/funtimecoding/soil/pkg/tool/gografanad/face"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/face"
 	"github.com/spf13/cobra"
 	"strings"
 )
@@ -11,6 +11,7 @@ import (
 func export(
 	c face.Client,
 	t *terminal.Terminal,
+	instance *string,
 ) *cobra.Command {
 	return &cobra.Command{
 		Use:   "export <identifier>",
@@ -20,7 +21,11 @@ func export(
 			_ *cobra.Command,
 			arguments []string,
 		) {
-			v, e := c.GetDashboardExport(context.Background(), arguments[0])
+			v, e := c.GetDashboardExport(
+				context.Background(),
+				*instance,
+				arguments[0],
+			)
 
 			if e != nil {
 				t.EmitDone(e)

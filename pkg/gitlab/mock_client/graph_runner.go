@@ -9,5 +9,5 @@ func (c *Client) GraphRunner(
 	_ context.Context,
 	_ int64,
 ) (*response.Runner, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

@@ -8,5 +8,5 @@ import (
 func (c *Client) FeatureDefinitions(
 	_ context.Context,
 ) ([]*gitlab.FeatureDefinition, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

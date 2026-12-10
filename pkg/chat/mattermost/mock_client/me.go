@@ -6,6 +6,8 @@ import (
 )
 
 func (c *Client) Me(context.Context) (*model.User, error) {
+	c.record("Me")
+
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

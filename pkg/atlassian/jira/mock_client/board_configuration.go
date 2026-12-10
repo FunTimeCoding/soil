@@ -1,11 +1,15 @@
 package mock_client
 
-import "github.com/andygrunwald/go-jira"
+import (
+	"context"
+	"github.com/andygrunwald/go-jira"
+)
 
 func (c *Client) BoardConfiguration(
+	x context.Context,
 	identifier int,
 ) (*jira.BoardConfiguration, error) {
-	b, e := c.Board(identifier)
+	b, e := c.Board(x, identifier)
 
 	if e != nil {
 		return nil, e

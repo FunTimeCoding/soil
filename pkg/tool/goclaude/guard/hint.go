@@ -16,7 +16,7 @@ func Hint(command string) string {
 		return constant.OapiCodegenHint
 	}
 
-	if s.Any(temporaryRedirectCall) {
+	if s.Any(temporaryRedirectCall) || s.Any(temporaryMktempCall) {
 		return constant.TemporaryRedirectHint
 	}
 

@@ -167,7 +167,7 @@ type CoverageTool struct {
 
 // CruiseRequest defines model for CruiseRequest.
 type CruiseRequest struct {
-	// Grace off, default, or idle minutes before the wake - a whole number from 1 to 59.
+	// Grace on, a wake after 15 idle minutes, or off.
 	Grace string `json:"grace"`
 }
 

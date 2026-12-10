@@ -8,6 +8,7 @@ import (
 type Dashboard struct {
 	Identifier string
 	Title      string
+	Tags       []string
 	Version    int64
 	EditedBy   string
 	EditedAt   time.Time

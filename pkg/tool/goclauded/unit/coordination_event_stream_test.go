@@ -26,7 +26,7 @@ func TestEventStreamFiltersKinds(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("announced topic")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Label,
 		map[string]any{constant.Key: "colour", constant.Value: "green"},
 	)

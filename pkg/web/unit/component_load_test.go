@@ -24,7 +24,7 @@ func TestSwappedLoadGetsItsPathIntoTarget(t *testing.T) {
 			load.New("/alfa", "Bravo").
 				Swap("#charlie", constant.SwapOuter).
 				Button().
-				Class("outline").
+				Class(constant.OutlineClass).
 				Node(),
 		),
 	)

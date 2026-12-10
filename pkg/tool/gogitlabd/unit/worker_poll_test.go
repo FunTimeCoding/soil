@@ -16,8 +16,11 @@ func TestPollReportsRefusalBesideInstanceThatIsAway(t *testing.T) {
 	w := o.Worker()
 	service_tester.SeedForge(o.Alfa(), 1, "app")
 	service_tester.SeedForge(o.Bravo(), 2, "web")
-	o.Alfa().FailProjects(unavailable.Format("gitlab away"))
-	o.Bravo().FailProjects(errors.New("refused for no known reason"))
+	o.Alfa().Fail(o.Alfa().Projects, unavailable.Format("gitlab away"))
+	o.Bravo().Fail(
+		o.Bravo().Projects,
+		errors.New("refused for no known reason"),
+	)
 	w.Poll()
 	events := o.Reporter.Events()
 	assert.Count(t, 1, events)
@@ -34,7 +37,7 @@ func TestPollKeepsRowsOfFailingInstance(t *testing.T) {
 	service_tester.SeedForge(bravo, 2, "web")
 	w.Poll()
 	assert.Count(t, 2, s.Entries())
-	alfa.FailProjects(errors.New("unreachable"))
+	alfa.Fail(alfa.Projects, errors.New("unreachable"))
 	bravo.SeedBranch("feature", "bbb")
 	bravo.SeedPipeline(11, "feature", "bbb", "running")
 	w.Poll()

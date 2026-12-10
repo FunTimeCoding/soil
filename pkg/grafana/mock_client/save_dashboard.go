@@ -9,6 +9,7 @@ import (
 func (c *Client) SaveDashboard(
 	_ context.Context,
 	model any,
+	folder string,
 ) error {
 	if e := c.failures.Caller(); e != nil {
 		return e
@@ -21,6 +22,7 @@ func (c *Client) SaveDashboard(
 	identifier, _ := result[constant.IdentifierKey].(string)
 	c.dashboards[identifier] = result
 	c.editors[identifier] = constant.FixtureAccount
+	c.placed[identifier] = folder
 
 	return nil
 }

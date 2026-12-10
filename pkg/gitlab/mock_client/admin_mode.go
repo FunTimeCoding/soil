@@ -9,5 +9,5 @@ func (c *Client) AdminMode(
 	_ context.Context,
 	_ bool,
 ) (*gitlab.Settings, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

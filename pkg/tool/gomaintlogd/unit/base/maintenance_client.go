@@ -11,7 +11,7 @@ import (
 func (s *Server) MaintenanceClient() *client.Client {
 	s.t.Helper()
 	result := client.New(
-		locator.New(webConstant.Localhost).Insecure().Port(s.Port),
+		locator.New(webConstant.Localhost).Insecure().Port(s.ContextServer.Port),
 		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	s.t.Cleanup(result.Close)

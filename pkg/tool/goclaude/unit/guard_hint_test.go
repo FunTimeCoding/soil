@@ -55,6 +55,24 @@ func TestScratchHintForTemporaryRedirect(t *testing.T) {
 	)
 }
 
+func TestScratchHintForTemporaryMktemp(t *testing.T) {
+	for _, command := range []string{
+		`D=$(mktemp -d) && ls "$D"`,
+		"mktemp",
+		"mktemp -t alfa",
+		"mktemp /tmp/alfa.XXXX",
+		"mktemp -d -p /private/tmp",
+	} {
+		assert.StringContains(t, "tmp/_session", guard.Hint(command))
+	}
+}
+
+func TestHintEmptyForMktempInRepository(t *testing.T) {
+	assert.String(t, "", guard.Hint("mktemp -d tmp/_session/alfa/x.XXXX"))
+	assert.String(t, "", guard.Hint("mktemp alfa.XXXX"))
+	assert.String(t, "", guard.Hint("mktemp -p tmp/_session/alfa"))
+}
+
 func TestHintEmptyForScratchAndDeviceRedirects(t *testing.T) {
 	assert.String(
 		t,

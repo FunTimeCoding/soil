@@ -9,5 +9,5 @@ func (c *Client) TagRunners(
 	_ context.Context,
 	_ string,
 ) ([]*runner.Runner, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

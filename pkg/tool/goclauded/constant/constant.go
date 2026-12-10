@@ -58,7 +58,7 @@ const (
 
 	EditAction   = "edit"
 	PulseAction  = "pulse"
-	CruiseAction = "cruise"
+	ToggleAction = "toggle"
 	DeleteAction = "delete"
 	OpenAction   = "open"
 	CloseAction  = "close"

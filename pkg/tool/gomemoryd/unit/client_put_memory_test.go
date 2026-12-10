@@ -24,8 +24,8 @@ func TestPutMemoryWithDescriptionOnly(t *testing.T) {
 	identifier, e := s.Store().CreateMemory(o, time.Now())
 	assert.FatalOnError(t, e)
 	c, f := client.NewClientWithResponses(
-		s.Address(webConstant.RootPath),
-		client.WithHTTPClient(s.Client()),
+		s.ContextServer.Address(webConstant.RootPath),
+		client.WithHTTPClient(s.ContextServer.Client()),
 		client.WithRequestEditorFn(
 			web.BearerEditor(generativeConstant.ModelContextTestToken),
 		),
@@ -54,8 +54,8 @@ func TestPutMemoryWithEmptyContentSetsIt(t *testing.T) {
 	identifier, e := s.Store().CreateMemory(o, time.Now())
 	assert.FatalOnError(t, e)
 	c, f := client.NewClientWithResponses(
-		s.Address(webConstant.RootPath),
-		client.WithHTTPClient(s.Client()),
+		s.ContextServer.Address(webConstant.RootPath),
+		client.WithHTTPClient(s.ContextServer.Client()),
 		client.WithRequestEditorFn(
 			web.BearerEditor(generativeConstant.ModelContextTestToken),
 		),

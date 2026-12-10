@@ -4,9 +4,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/argument"
 	"github.com/funtimecoding/soil/pkg/instrument"
 	"github.com/funtimecoding/soil/pkg/terminal"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/client"
 	"github.com/funtimecoding/soil/pkg/tool/gografana"
 	gografanaConstant "github.com/funtimecoding/soil/pkg/tool/gografana/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gografanad/client"
 )
 
 func main() {

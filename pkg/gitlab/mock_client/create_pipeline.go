@@ -4,13 +4,24 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/gitlab/pipeline_detail"
 	"gitlab.com/gitlab-org/api/client-go/v3"
+	"strconv"
 )
 
 func (c *Client) CreatePipeline(
-	_ context.Context,
-	_ int64,
-	_ string,
+	x context.Context,
+	project int64,
+	reference string,
 	_ []*gitlab.PipelineVariableOptions,
 ) (*pipeline_detail.Detail, error) {
-	return nil, c.pipelineFailure
+	if c.Failure != nil {
+		return nil, c.Failure
+	}
+
+	if e := c.failures.Wait(x); e != nil {
+		return nil, e
+	}
+
+	c.record("CreatePipeline", strconv.FormatInt(project, 10), reference)
+
+	return nil, nil
 }

@@ -24,7 +24,6 @@ func New(
 ) *Tester {
 	t.Helper()
 	claude := base.New(t)
-	t.Cleanup(claude.Close)
 	upstream := mattermost_client_tester.New(t, configure)
 	r := memory.New()
 	o := option.New()

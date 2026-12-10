@@ -1,5 +1,8 @@
 package mock_client
 
-func (c *Client) Fail(e error) {
-	c.failure = e
+func (c *Client) Fail(
+	method any,
+	e error,
+) {
+	c.failures.Set(method, e)
 }

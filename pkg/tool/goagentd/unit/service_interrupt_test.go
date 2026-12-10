@@ -7,7 +7,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/system/run/stream/mock_stream"
 	"github.com/funtimecoding/soil/pkg/tool/goagentd/unit/service_tester"
-	"github.com/funtimecoding/soil/pkg/tool/goagentd/unit/stubborn_stream"
 	"io"
 	"os"
 	"testing"
@@ -40,7 +39,8 @@ func TestInterruptBeforeLaunchKillsAgent(t *testing.T) {
 
 func TestAgentAlreadyGoneIsNotReported(t *testing.T) {
 	r := memory.New()
-	stream := stubborn_stream.New(os.ErrProcessDone)
+	stream := mock_stream.New(nil, true, nil)
+	stream.Fail(stream.Kill, os.ErrProcessDone)
 	t.Cleanup(stream.Close)
 	o := service_tester.New(
 		t,
@@ -55,7 +55,8 @@ func TestAgentAlreadyGoneIsNotReported(t *testing.T) {
 
 func TestKillThatFailsIsReported(t *testing.T) {
 	r := memory.New()
-	stream := stubborn_stream.New(errors.New("operation not permitted"))
+	stream := mock_stream.New(nil, true, nil)
+	stream.Fail(stream.Kill, errors.New("operation not permitted"))
 	t.Cleanup(stream.Close)
 	o := service_tester.New(
 		t,

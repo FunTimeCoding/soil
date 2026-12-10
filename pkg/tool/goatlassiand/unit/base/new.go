@@ -14,13 +14,12 @@ func New(
 	o := service_tester.New(t, option...)
 	d := o.Daemon()
 	result := &Server{
-		Confluence: o.Confluence,
-		Jira:       o.Jira,
-		Daemon:     d,
-		t:          t,
-		Server:     model_context_server.Mount(t, d, o.Reporter),
+		Confluence:    o.Confluence,
+		Jira:          o.Jira,
+		Daemon:        d,
+		t:             t,
+		ContextServer: model_context_server.Mount(t, d, o.Reporter),
 	}
-	t.Cleanup(result.Close)
 
 	return result
 }

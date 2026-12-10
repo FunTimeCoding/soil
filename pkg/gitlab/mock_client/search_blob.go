@@ -9,5 +9,5 @@ func (c *Client) SearchBlob(
 	_ context.Context,
 	_ string,
 ) ([]*gitlab.Blob, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

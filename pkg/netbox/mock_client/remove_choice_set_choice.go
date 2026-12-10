@@ -15,6 +15,10 @@ func (c *Client) RemoveChoiceSetChoice(
 		return nil, c.Failure
 	}
 
+	if e := c.failures.Caller(); e != nil {
+		return nil, e
+	}
+
 	v, e := c.ChoiceSet(x, name)
 
 	if e != nil {

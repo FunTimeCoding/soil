@@ -22,7 +22,7 @@ func TestMemoryRowOpensEditsAndSavesInPlace(t *testing.T) {
 	o.Type = "feedback"
 	identifier, e := s.Store().CreateMemory(o, time.Now())
 	assert.FatalOnError(t, e)
-	page := s.Body(t, constant.MemoriesPath)
+	page := s.ContextServer.Body(t, constant.MemoriesPath)
 	markup_tester.New(t).AssertCount(1, page, "tbody tr.opening-row")
 	markup_tester.New(t).AssertAttribute(
 		"/memories/1/open",
@@ -30,7 +30,7 @@ func TestMemoryRowOpensEditsAndSavesInPlace(t *testing.T) {
 		"tr.opening-row",
 		"hx-get",
 	)
-	opened := s.ExtendedBody(t, "/memories/1/open")
+	opened := s.ContextServer.ExtendedBody(t, "/memories/1/open")
 	assert.StringContains(t, `class="opening-detail"><td colspan="3">`, opened)
 	markup_tester.New(t).AssertText("alfa content", opened, "pre")
 	markup_tester.New(t).AssertAttribute(
@@ -39,13 +39,13 @@ func TestMemoryRowOpensEditsAndSavesInPlace(t *testing.T) {
 		".action-row a[hx-get]",
 		"href",
 	)
-	editor := s.ExtendedBody(t, "/memories/1/edit")
+	editor := s.ContextServer.ExtendedBody(t, "/memories/1/edit")
 	markup_tester.New(t).AssertText(
 		"alfa content",
 		editor,
 		"textarea[name=content]",
 	)
-	refused := s.PostBody(
+	refused := s.ContextServer.PostBody(
 		t,
 		"/memories/1/edit",
 		url.Values{
@@ -56,7 +56,7 @@ func TestMemoryRowOpensEditsAndSavesInPlace(t *testing.T) {
 	)
 	assert.StringContains(t, "description must be one line", refused)
 	markup_tester.New(t).AssertText("typed", refused, "textarea[name=content]")
-	saved := s.PostBody(
+	saved := s.ContextServer.PostBody(
 		t,
 		"/memories/1/edit",
 		url.Values{
@@ -71,7 +71,7 @@ func TestMemoryRowOpensEditsAndSavesInPlace(t *testing.T) {
 	history, f := s.Store().GetMemoryHistory(identifier)
 	assert.FatalOnError(t, f)
 	assert.String(t, "web", history[len(history)-1].Source)
-	closed := s.ExtendedBody(t, "/memories/1/close")
+	closed := s.ContextServer.ExtendedBody(t, "/memories/1/close")
 	assert.True(t, !strings.Contains(closed, "alfa edited"))
 	markup_tester.New(t).AssertAttribute(
 		"/memories/1/open",
@@ -90,10 +90,10 @@ func TestDocumentSourcedMemoryOpensReadOnly(t *testing.T) {
 	o.ProvenanceFile = "doc/lore.md"
 	identifier, e := s.Store().CreateMemory(o, time.Now())
 	assert.FatalOnError(t, e)
-	opened := s.ExtendedBody(t, "/memories/1/open")
+	opened := s.ContextServer.ExtendedBody(t, "/memories/1/open")
 	assert.StringContains(t, "loaded from doc/lore.md", opened)
 	markup_tester.New(t).AssertCount(0, opened, `a[href="/memories/1/edit"]`)
-	refused := s.PostBody(
+	refused := s.ContextServer.PostBody(
 		t,
 		"/memories/1/edit",
 		url.Values{
@@ -116,7 +116,7 @@ func TestHiddenMemoryRefusesWebEdit(t *testing.T) {
 	o.Tags = []string{"private"}
 	identifier, e := s.Store().CreateMemory(o, time.Now())
 	assert.FatalOnError(t, e)
-	answer := s.PostBody(
+	answer := s.ContextServer.PostBody(
 		t,
 		"/memories/1/edit",
 		url.Values{

@@ -9,5 +9,5 @@ func (c *Client) ProjectIssues(
 	_ context.Context,
 	_ int64,
 ) ([]*issue.Issue, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

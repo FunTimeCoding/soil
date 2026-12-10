@@ -39,7 +39,7 @@ func TestCheckRecentActivity(t *testing.T) {
 	b := s.NewSession()
 	a.Announce("build search index")
 	b.CheckLive()
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "indexing done"},
 	)
@@ -66,7 +66,7 @@ func TestCheckRecentActivityLive(t *testing.T) {
 	b := s.NewSession()
 	a.Announce("search index")
 	b.Check()
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "indexing done"},
 	)
@@ -85,7 +85,7 @@ func TestCheckRecentActivityUpdate(t *testing.T) {
 	b := s.NewSession()
 	a.Announce("initial")
 	b.CheckLive()
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Update,
 		map[string]any{
 			constant.Message: "completed",

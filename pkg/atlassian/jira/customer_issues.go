@@ -1,6 +1,7 @@
 package jira
 
 import (
+	"context"
 	"github.com/ctreminiom/go-atlassian/v2/pkg/infra/models"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/basic/issue/issues"
@@ -8,9 +9,12 @@ import (
 	"slices"
 )
 
-func (c *Client) CustomerIssues(all bool) ([]*customer.Issue, error) {
+func (c *Client) CustomerIssues(
+	x context.Context,
+	all bool,
+) ([]*customer.Issue, error) {
 	v, r, e := c.service.Request.Gets(
-		c.context,
+		x,
 		&models.ServiceRequestOptionScheme{},
 		0,
 		10,

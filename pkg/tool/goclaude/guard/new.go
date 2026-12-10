@@ -30,7 +30,7 @@ func New(c *command_context.Context) *cobra.Command {
 				return
 			}
 
-			g := grant.New(c.Client(), i.SessionIdentifier, i.WorkingDirectory)
+			g := grant.New(c.Client(), i.SessionIdentifier)
 			t := c.Terminal()
 
 			if b := GrantedBlockReason(
@@ -43,8 +43,8 @@ func New(c *command_context.Context) *cobra.Command {
 				return
 			}
 
-			a := AskReason(i.ToolInput.Command)
-			h := additionalContext(Hint(i.ToolInput.Command), g.Notes())
+			a := askReasons(AskReason(i.ToolInput.Command), g.Asks())
+			h := Hint(i.ToolInput.Command)
 
 			if a != "" || h != "" {
 				t.Line(string(notation.Marshal(response.NewDecision(a, h))))

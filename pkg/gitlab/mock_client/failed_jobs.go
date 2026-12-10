@@ -6,5 +6,5 @@ import (
 )
 
 func (c *Client) FailedJobs(_ context.Context) ([]*job.Job, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

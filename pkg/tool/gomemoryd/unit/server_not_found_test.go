@@ -14,8 +14,8 @@ import (
 func TestUnknownMemoryIsAnsweredNotFound(t *testing.T) {
 	s := base.New(t)
 	c, e := client.NewClientWithResponses(
-		s.Address(webConstant.RootPath),
-		client.WithHTTPClient(s.Client()),
+		s.ContextServer.Address(webConstant.RootPath),
+		client.WithHTTPClient(s.ContextServer.Client()),
 		client.WithRequestEditorFn(
 			web.BearerEditor(generativeConstant.ModelContextTestToken),
 		),

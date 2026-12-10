@@ -14,8 +14,8 @@ func (c *Client) CommitActions(
 	message string,
 	v []*gitlab.CommitActionOptions,
 ) (*commit.Commit, error) {
-	if c.failure != nil {
-		return nil, c.failure
+	if c.Failure != nil {
+		return nil, c.Failure
 	}
 
 	o := recorded_commit.New(branch, message)

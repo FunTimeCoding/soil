@@ -80,8 +80,8 @@ func TestMemoryForgetStampRunsOnServiceClock(t *testing.T) {
 func TestImpressionArrivalStampRunsOnServiceClock(t *testing.T) {
 	s := base.New(t, service_tester.WithClock(window_tester.Now))
 	c, e := client.NewClientWithResponses(
-		s.Address(webConstant.RootPath),
-		client.WithHTTPClient(s.Client()),
+		s.ContextServer.Address(webConstant.RootPath),
+		client.WithHTTPClient(s.ContextServer.Client()),
 		client.WithRequestEditorFn(
 			web.BearerEditor(generativeConstant.ModelContextTestToken),
 		),

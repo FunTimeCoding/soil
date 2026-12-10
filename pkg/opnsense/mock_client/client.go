@@ -1,6 +1,10 @@
 package mock_client
 
+import "github.com/funtimecoding/soil/pkg/failure"
+
 type Client struct {
-	Failure error
-	Closed  int
+	calls    []string
+	failures *failure.Failure
+	Failure  error
+	Closed   int
 }

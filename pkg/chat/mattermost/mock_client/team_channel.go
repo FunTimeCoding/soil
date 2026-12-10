@@ -9,6 +9,8 @@ func (c *Client) TeamChannel(
 	_ context.Context,
 	name string,
 ) (*model.Channel, error) {
+	c.record("TeamChannel", name)
+
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

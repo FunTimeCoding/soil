@@ -8,5 +8,5 @@ func (c *Client) ArtifactsFile(
 	_ string,
 	_ string,
 ) (string, error) {
-	return "", c.failure
+	return "", c.Failure
 }

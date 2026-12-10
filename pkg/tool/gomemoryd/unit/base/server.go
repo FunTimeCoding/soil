@@ -10,10 +10,10 @@ import (
 )
 
 type Server struct {
-	t        *testing.T
-	database *sql.DB
-	store    *store.Store
-	indexer  *mock_client.Client
-	Reporter *memory.Memory
-	*model_context_server.Server
+	t             *testing.T
+	database      *sql.DB
+	store         *store.Store
+	indexer       *mock_client.Client
+	Reporter      *memory.Memory
+	ContextServer *model_context_server.Server
 }

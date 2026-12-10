@@ -1,6 +1,7 @@
 package mock_client
 
 import (
+	"github.com/funtimecoding/soil/pkg/failure"
 	"github.com/funtimecoding/soil/pkg/gitlab/branch"
 	"github.com/funtimecoding/soil/pkg/gitlab/file"
 	"github.com/funtimecoding/soil/pkg/gitlab/job"
@@ -11,6 +12,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/gitlab/tag"
 	"github.com/funtimecoding/soil/pkg/gitlab/types/recorded_commit"
 	"gitlab.com/gitlab-org/api/client-go/v3"
+	"sync"
 )
 
 type Client struct {
@@ -20,8 +22,6 @@ type Client struct {
 	branches          []*branch.Branch
 	tags              []*tag.Tag
 	projects          []*project.Project
-	projectFailure    error
-	pipelineFailure   error
 	pipelines         []*pipeline.Pipeline
 	deletedPipelines  []int64
 	jobs              []*job.Job
@@ -35,5 +35,8 @@ type Client struct {
 	threads           map[string][]*gitlab.Note
 	resolved          map[string]bool
 	registries        []*registry_repository.Repository
-	failure           error
+	Failure           error
+	failures          *failure.Failure
+	calls             []string
+	mutex             sync.Mutex
 }

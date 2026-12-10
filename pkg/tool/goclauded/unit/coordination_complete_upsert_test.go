@@ -12,12 +12,12 @@ func TestCompleteAmend(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("search index")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "hasty summary"},
 	)
 	a.Announce("search index")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Complete,
 		map[string]any{
 			constant.Message: "search index and refresh implemented with full test coverage",
@@ -43,12 +43,12 @@ func TestCompleteAmendOneEvent(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("search index")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "first pass"},
 	)
 	a.Announce("search index")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "revised with edge cases"},
 	)
@@ -74,12 +74,12 @@ func TestCompleteDifferentTopics(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("first task")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "done with first"},
 	)
 	a.Announce("second task")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "done with second"},
 	)

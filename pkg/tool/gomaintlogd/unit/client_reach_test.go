@@ -20,7 +20,7 @@ func TestClientReachesGomaintlogd(t *testing.T) {
 func TestRefusedTokenIsNotReachable(t *testing.T) {
 	s := base.New(t)
 	c := client.New(
-		locator.New(webConstant.Localhost).Insecure().Port(s.Port),
+		locator.New(webConstant.Localhost).Insecure().Port(s.ContextServer.Port),
 		bearer.New("wrong-token"),
 	)
 	t.Cleanup(c.Close)

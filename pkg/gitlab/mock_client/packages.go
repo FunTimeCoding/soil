@@ -10,5 +10,5 @@ func (c *Client) Packages(
 	_ int64,
 	_ bool,
 ) ([]*gitlab.Package, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

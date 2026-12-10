@@ -15,8 +15,8 @@ func (c *Client) ResolveDiscussion(
 		return e
 	}
 
-	if c.failure != nil {
-		return c.failure
+	if c.Failure != nil {
+		return c.Failure
 	}
 
 	c.resolved[thread] = true

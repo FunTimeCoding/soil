@@ -13,7 +13,7 @@ func TestUpdateToolReachesSessionActivity(t *testing.T) {
 	a := s.NewSession()
 	a.Announce("first topic")
 	a.CheckLive()
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Update,
 		map[string]any{
 			constant.Message: "completed",
@@ -34,14 +34,14 @@ func TestUpdateMultiple(t *testing.T) {
 	a := s.NewSession()
 	a.Announce("step one")
 	a.CheckLive()
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Update,
 		map[string]any{
 			constant.Message: "completed",
 			constant.Topic:   "step two",
 		},
 	)
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Update,
 		map[string]any{
 			constant.Message: "completed",
@@ -60,14 +60,14 @@ func TestUpdateHistoryEvents(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("initial")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Update,
 		map[string]any{
 			constant.Message: "completed",
 			constant.Topic:   "milestone one",
 		},
 	)
-	r := a.MustCallTool(constant.History, map[string]any{})
+	r := a.Client.MustCallTool(constant.History, map[string]any{})
 	assert.StringContains(t, "updated milestone one: completed", r)
 }
 
@@ -76,7 +76,7 @@ func TestUpdateWithoutHeaderUnknown(t *testing.T) {
 	assert.StringContains(
 		t,
 		"sent no X-Claude-Session",
-		s.Server.Connect(t).MustCallToolError(
+		s.ContextServer.Connect(t).MustCallToolError(
 			constant.Update,
 			map[string]any{
 				constant.Message: "completed",

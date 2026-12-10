@@ -13,7 +13,7 @@ import (
 func TestPulseFormSitsOutsideLiveRegion(t *testing.T) {
 	s := base.New(t)
 	s.Store.EnsureSession("session-1")
-	page := s.Body(t, session_page.Path("session-1"))
+	page := s.ContextServer.Body(t, session_page.Path("session-1"))
 	markup_tester.New(t).AssertCount(
 		1,
 		page,
@@ -26,7 +26,7 @@ func TestDashboardActivityIsReadOnly(t *testing.T) {
 	s := base.New(t)
 	r := s.Store.EnsureSession("session-1")
 	s.Moment("session-1", r.Callsign, "figured out the root cause")
-	page := s.Body(t, constant.DashboardPath)
+	page := s.ContextServer.Body(t, constant.DashboardPath)
 	assert.StringContains(t, "figured out the root cause", page)
 	markup_tester.New(t).AssertCount(0, page, `a[href$="/edit"]`)
 }
@@ -36,6 +36,6 @@ func TestUnknownSessionIsNotFound(t *testing.T) {
 	assert.Integer(
 		t,
 		http.StatusNotFound,
-		s.Status(t, session_page.Path("no-such-session")),
+		s.ContextServer.Status(t, session_page.Path("no-such-session")),
 	)
 }

@@ -8,5 +8,5 @@ import (
 func (c *Client) PipelineProjects(
 	_ context.Context,
 ) ([]*project.Project, error) {
-	return nil, c.failure
+	return nil, c.Failure
 }

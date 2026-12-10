@@ -31,7 +31,7 @@ is admitted (`TestPanickingTrialLeavesNextTrialAdmitted`).
 ## Bad parameters
 
 A parameter the model got wrong is answered on the spot with `response.Fail`,
-which formats its message like `fmt.Sprintf`. From goprometheusd's `query`:
+which formats its message like `fmt.Sprintf`. From gobserved's `query`:
 
 ```go
 if a.Query == "" {

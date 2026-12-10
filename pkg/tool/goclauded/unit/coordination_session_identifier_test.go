@@ -12,8 +12,14 @@ func TestEventSessionIdentifier(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("working")
-	a.MustCallTool(constant.Moment, map[string]any{constant.Line: "a moment"})
-	a.MustCallTool(constant.Complete, map[string]any{constant.Message: "done"})
+	a.Client.MustCallTool(
+		constant.Moment,
+		map[string]any{constant.Line: "a moment"},
+	)
+	a.Client.MustCallTool(
+		constant.Complete,
+		map[string]any{constant.Message: "done"},
+	)
 
 	for _, e := range s.Store.Events(event_query.New().SetLimit(10)) {
 		if e.Kind == "register" {
@@ -28,7 +34,7 @@ func TestSummarySessionIdentifier(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("working")
-	a.MustCallTool(
+	a.Client.MustCallTool(
 		constant.Summarize,
 		map[string]any{constant.Body: "session summary"},
 	)
@@ -41,7 +47,10 @@ func TestCompletionSessionIdentifier(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	a.Announce("working")
-	a.MustCallTool(constant.Complete, map[string]any{constant.Message: "done"})
+	a.Client.MustCallTool(
+		constant.Complete,
+		map[string]any{constant.Message: "done"},
+	)
 	var found bool
 
 	for _, c := range s.Store.RecentCompletions() {

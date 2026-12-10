@@ -23,7 +23,6 @@ func New(
 	errors.FatalOnEmpty(token, "token")
 	p := stall_client.New().Build()
 	result := &Client{
-		context: context.Background(),
 		client: client.New(
 			jira.BasicAuthTransport{Username: user, Password: token},
 			host,
@@ -44,7 +43,7 @@ func New(
 		result.closedStatus = []string{constant.JiraClosed}
 	}
 
-	_, e := result.User(result.context)
+	_, e := result.User(context.Background())
 	errors.PanicOnError(e)
 
 	return result

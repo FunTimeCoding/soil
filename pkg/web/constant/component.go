@@ -8,6 +8,7 @@ const (
 	AbsentClass              = "absent"
 	UnsetMark                = "—"
 	ClusterClass             = "cluster"
+	OutlineClass             = "outline"
 	HeadingRowClass          = "heading-row"
 	ActionRowClass           = "action-row"
 	FactsClass               = "facts"
