@@ -40,7 +40,7 @@ func TestHookCheckShowsSessionActivity(t *testing.T) {
 	c := console_tester.New(t, s.Client())
 	c.Register("session-2")
 	a := s.NewSession()
-	a.Announce(a.Name(), "building things")
+	a.Announce("building things")
 	output := c.Check("session-2")
 	assert.StringContains(t, "Session activity", output)
 	assert.StringContains(t, a.Name(), output)
@@ -51,7 +51,7 @@ func TestHookCheckConsumesEntries(t *testing.T) {
 	c := console_tester.New(t, s.Client())
 	c.Register("session-2")
 	a := s.NewSession()
-	a.Announce(a.Name(), "building things")
+	a.Announce("building things")
 	first := c.Check("session-2")
 	assert.True(t, first != "")
 	second := c.Check("session-2")
@@ -98,7 +98,7 @@ func TestCheckCompletionActivity(t *testing.T) {
 	c := console_tester.New(t, s.Client())
 	c.Register("session-1")
 	other := s.NewSession()
-	other.Announce(other.Name(), "indexing")
+	other.Announce("indexing")
 	c.Check("session-1")
 	other.MustCallTool(
 		constant.Complete,
@@ -108,19 +108,6 @@ func TestCheckCompletionActivity(t *testing.T) {
 	assert.StringContains(t, "Session activity", output)
 	assert.StringContains(t, other.Name(), output)
 	assert.StringContains(t, "completed", output)
-}
-
-func TestCheckReannounceAfterClearBindings(t *testing.T) {
-	s := base.New(t)
-	a := s.NewSession()
-	a.Announce(a.Name(), "building things")
-	a.CheckLive()
-	c := console_tester.New(t, s.Client())
-	c.Register("session-2")
-	c.Check("session-2")
-	s.Restart()
-	output := c.Check(a.UUID)
-	assert.StringContains(t, "Re-announce", output)
 }
 
 func TestStatusLineRendersAndStores(t *testing.T) {

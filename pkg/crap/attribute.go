@@ -36,7 +36,7 @@ func Attribute(
 					profile,
 				),
 			) {
-				if i.ByKey(k) != nil {
+				if i.Function(k) != nil {
 					keys = append(keys, k)
 				}
 			}

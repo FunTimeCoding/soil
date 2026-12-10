@@ -18,7 +18,6 @@ func New(
 ) *Session {
 	t.Helper()
 	x := context.Background()
-	c := s.Connect(t)
 	restClient, e := client.NewClientWithResponses(
 		s.Address(webConstant.RootPath),
 		client.WithHTTPClient(s.Client()),
@@ -34,7 +33,7 @@ func New(
 	)
 	assert.FatalOnError(t, f)
 	result := &Session{
-		Client:          c,
+		Client:          s.ConnectSession(t, response.JSON200.Callsign),
 		t:               t,
 		Context:         x,
 		GeneratedClient: restClient,

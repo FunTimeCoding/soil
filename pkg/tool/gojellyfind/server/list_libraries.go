@@ -10,7 +10,7 @@ func (s *Server) ListLibraries(
 	x context.Context,
 	_ server.ListLibrariesRequestObject,
 ) (server.ListLibrariesResponseObject, error) {
-	libraries, e := s.service.Libraries()
+	libraries, e := s.service.Libraries(x)
 
 	if unavailable.Is(e) {
 		return server.ListLibraries503JSONResponse{Error: e.Error()}, nil

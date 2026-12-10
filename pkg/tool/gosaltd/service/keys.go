@@ -6,12 +6,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/provision/salt/basic/response"
 )
 
-func (s *Service) Keys() (*response.KeysReturn, error) {
-	return peer.Guarded(
-		context.Background(),
-		s.guard,
-		func(context.Context) (*response.KeysReturn, error) {
-			return s.salt.Keys()
-		},
-	)
+func (s *Service) Keys(x context.Context) (*response.KeysReturn, error) {
+	return peer.Guarded(x, s.guard, s.salt.Keys)
 }

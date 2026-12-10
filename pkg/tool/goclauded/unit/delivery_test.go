@@ -16,8 +16,7 @@ func TestDeliveryOrdersSections(t *testing.T) {
 	m := delivery_tester.StoredMessage(7, "Dale", "hello")
 	assert.String(
 		t,
-		`Re-announce required: MCP binding lost during service restart.
-[pulse] deploy finished
+		`[pulse] deploy finished
 Idle: 1 hour since last turn.
 Session activity:
   Frost updated scope: lint
@@ -47,10 +46,6 @@ Messages:
 					"1 hour since last turn.",
 				),
 				delivery_tester.Entry(constant.QueuePulse, "deploy finished"),
-				delivery_tester.Entry(
-					constant.QueueReannounce,
-					"Re-announce required: MCP binding lost during service restart.",
-				),
 			},
 			m,
 		),

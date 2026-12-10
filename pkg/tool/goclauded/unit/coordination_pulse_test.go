@@ -12,7 +12,7 @@ import (
 func TestExternalPulseReachesSessionViaQueue(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.CheckLive()
 	r, e := a.GeneratedClient.PostSessionPulseWithResponse(
 		a.Context,
@@ -33,7 +33,7 @@ func TestExternalPulseReachesSessionViaQueue(t *testing.T) {
 func TestModelContextSelfPulseDoesNotEchoBack(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.CheckLive()
 	a.MustCallTool(
 		constant.Pulse,
@@ -50,7 +50,7 @@ func TestModelContextSelfPulseDoesNotEchoBack(t *testing.T) {
 func TestExternalPulseConsumedOnDrain(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.CheckLive()
 	r, e := a.GeneratedClient.PostSessionPulseWithResponse(
 		a.Context,

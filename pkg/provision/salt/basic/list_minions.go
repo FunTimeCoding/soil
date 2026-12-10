@@ -1,15 +1,16 @@
 package basic
 
 import (
+	"context"
 	"encoding/json"
 	"github.com/funtimecoding/soil/pkg/provision/constant"
 	"github.com/funtimecoding/soil/pkg/provision/salt/basic/response"
 )
 
-func (c *Client) ListMinions() ([]response.Minion, error) {
+func (c *Client) ListMinions(x context.Context) ([]response.Minion, error) {
 	var r response.MinionList
 
-	if e := c.Get(constant.SaltMinionsPath, &r); e != nil {
+	if e := c.Get(x, constant.SaltMinionsPath, &r); e != nil {
 		return nil, e
 	}
 

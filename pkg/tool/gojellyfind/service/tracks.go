@@ -7,16 +7,19 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Tracks(albumIdentifier string) ([]*item.Item, error) {
+func (s *Service) Tracks(
+	x context.Context,
+	albumIdentifier string,
+) ([]*item.Item, error) {
 	if albumIdentifier == "" {
 		return nil, validation.New("album_id is required")
 	}
 
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*item.Item, error) {
-			return s.client.Tracks(albumIdentifier)
+		func(y context.Context) ([]*item.Item, error) {
+			return s.client.Tracks(y, albumIdentifier)
 		},
 	)
 }

@@ -12,8 +12,8 @@ func TestRestSendWithoutDeliveryWakesNamedSession(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce(a.Name(), "sender")
-	b.Announce(b.Name(), "receiver")
+	a.Announce("sender")
+	b.Announce("receiver")
 	r, e := a.GeneratedClient.PostSendWithResponse(
 		a.Context,
 		client.SendRequest{
@@ -29,7 +29,7 @@ func TestRestSendWithoutDeliveryWakesNamedSession(t *testing.T) {
 func TestRestNotifyWithoutDeliveryStaysQueued(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.CheckLive()
 	r, e := a.GeneratedClient.PostNotifyWithResponse(
 		a.Context,
@@ -46,7 +46,7 @@ func TestRestNotifyWithoutDeliveryStaysQueued(t *testing.T) {
 func TestRestPulseWithoutDeliveryStaysQueued(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.CheckLive()
 	r, e := a.GeneratedClient.PostSessionPulseWithResponse(
 		a.Context,
@@ -61,8 +61,8 @@ func TestModelContextSendWithoutDeliveryWakesNamedSession(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce(a.Name(), "sender")
-	b.Announce(b.Name(), "receiver")
+	a.Announce("sender")
+	b.Announce("receiver")
 	b.CheckLive()
 	a.MustCallTool(
 		constant.Send,
@@ -83,8 +83,8 @@ func TestModelContextBroadcastWithoutDeliverySaysItWasQueued(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce(a.Name(), "sender")
-	b.Announce(b.Name(), "receiver")
+	a.Announce("sender")
+	b.Announce("receiver")
 	answer := a.MustCallTool(
 		constant.Send,
 		map[string]any{constant.Body: "oscar"},
@@ -96,8 +96,8 @@ func TestModelContextSendRefusesCruise(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce(a.Name(), "sender")
-	b.Announce(b.Name(), "receiver")
+	a.Announce("sender")
+	b.Announce("receiver")
 	answer := a.MustCallToolError(
 		constant.Send,
 		map[string]any{

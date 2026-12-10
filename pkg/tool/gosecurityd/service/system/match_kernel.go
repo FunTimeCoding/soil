@@ -48,7 +48,7 @@ func (s *Service) matchKernel(
 	release := v.Release
 
 	if number > 0 {
-		if after := releaseAfter(number); after != "" {
+		if after := nextRelease(number); after != "" {
 			release = after
 		}
 	}

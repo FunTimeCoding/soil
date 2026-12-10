@@ -3,6 +3,7 @@ package goclaude
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/command_context"
+	"github.com/funtimecoding/soil/pkg/tool/goclaude/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
 	"github.com/spf13/cobra"
 )
@@ -27,7 +28,7 @@ func sessionHeatmap(c *command_context.Context) *cobra.Command {
 	}
 	result.Flags().BoolVar(
 		&bash,
-		"bash",
+		constant.BashProgram,
 		false,
 		"Break down Bash calls by command",
 	)

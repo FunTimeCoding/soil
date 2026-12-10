@@ -20,9 +20,7 @@ func (s *Server) sessionStatus(
 	}
 
 	if c.Callsign == "" {
-		return response.Fail(
-			"unknown session - announce first to bind your identity",
-		)
+		return response.Fail(constant.SessionUnknown)
 	}
 
 	d, f := s.roster.CallsignSession(c.Callsign)

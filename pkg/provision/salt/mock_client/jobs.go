@@ -1,11 +1,18 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/provision/salt/basic/response"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/provision/salt/basic/response"
+	"slices"
+)
 
-func (c *Client) Jobs() ([]response.Job, error) {
+func (c *Client) Jobs(context.Context) ([]response.Job, error) {
 	if e := c.failures.Caller(); e != nil {
 		return nil, e
 	}
 
-	return []response.Job{}, nil
+	c.mutex.Lock()
+	defer c.mutex.Unlock()
+
+	return slices.Clone(c.jobs), nil
 }

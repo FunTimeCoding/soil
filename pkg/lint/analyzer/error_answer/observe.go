@@ -21,7 +21,7 @@ func observe(
 			return nil
 		}
 
-		return answerOf(p, r.Results[0])
+		return response(p, r.Results[0])
 	}
 
 	return nil

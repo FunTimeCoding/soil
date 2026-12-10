@@ -14,7 +14,7 @@ import (
 func TestCompletionAnswersWhileGoquerydIsAway(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "building things")
+	a.Announce("building things")
 	a.MustCallTool(
 		constant.EditSession,
 		map[string]any{constant.Alias: "test-completion"},
@@ -31,7 +31,7 @@ func TestCompletionAnswersWhileGoquerydIsAway(t *testing.T) {
 func TestQueryGuardHoldsCallsOffAfterOutage(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "building things")
+	a.Announce("building things")
 	a.MustCallTool(
 		constant.EditSession,
 		map[string]any{constant.Alias: "test-completion"},
@@ -52,7 +52,7 @@ func TestQueryGuardHoldsCallsOffAfterOutage(t *testing.T) {
 func TestReconcileCatchesUpCompletionWriteMissed(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "building things")
+	a.Announce("building things")
 	a.MustCallTool(
 		constant.EditSession,
 		map[string]any{constant.Alias: "test-completion"},

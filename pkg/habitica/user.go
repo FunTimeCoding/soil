@@ -1,10 +1,13 @@
 package habitica
 
-import "github.com/funtimecoding/soil/pkg/habitica/user"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/habitica/user"
+)
 
-func (c *Client) user() (*user.User, error) {
+func (c *Client) user(x context.Context) (*user.User, error) {
 	var result *user.User
-	e := c.basic.Get("/user", nil, &result)
+	e := c.basic.Get(x, "/user", nil, &result)
 
 	return result, e
 }

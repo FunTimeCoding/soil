@@ -1,6 +1,11 @@
 package mock_client
 
-func (c *Client) DeleteKey(minion string) ([]string, error) {
+import "context"
+
+func (c *Client) DeleteKey(
+	_ context.Context,
+	minion string,
+) ([]string, error) {
 	if e := c.failures.Caller(); e != nil {
 		return nil, e
 	}

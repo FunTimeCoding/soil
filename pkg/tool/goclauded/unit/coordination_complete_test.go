@@ -11,7 +11,7 @@ import (
 func TestCompleteToolReachesSessionActivity(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "building search index")
+	a.Announce("building search index")
 	a.CheckLive()
 	a.MustCallTool(
 		constant.Complete,
@@ -29,7 +29,7 @@ func TestCompleteToolReachesSessionActivity(t *testing.T) {
 func TestCompleteHistoryEvent(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "reviewing proposals")
+	a.Announce("reviewing proposals")
 	a.MustCallTool(
 		constant.Complete,
 		map[string]any{
@@ -44,13 +44,13 @@ func TestCompleteHistoryEvent(t *testing.T) {
 func TestCompleteAndReannounce(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "first task")
+	a.Announce("first task")
 	a.CheckLive()
 	a.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "done with first"},
 	)
-	a.Announce(a.Name(), "second task")
+	a.Announce("second task")
 	r := a.CheckLive()
 	announces := delivery_tester.ClientKindEntries(
 		r.Entries,
@@ -63,7 +63,7 @@ func TestCompleteAndReannounce(t *testing.T) {
 func TestCompleteWithExplicitTopic(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "main work")
+	a.Announce("main work")
 	a.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "main work done"},
@@ -83,7 +83,7 @@ func TestCompleteWithExplicitTopic(t *testing.T) {
 func TestCompleteNoTopicNoAnnounce(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "work")
+	a.Announce("work")
 	a.MustCallTool(constant.Complete, map[string]any{constant.Message: "done"})
 	result := a.MustCallToolError(
 		constant.Complete,

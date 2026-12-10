@@ -12,4 +12,5 @@ func (c *Client) Add(
 		constant.IdentifierKey: identifier,
 		constant.TitleKey:      title,
 	}
+	c.editors[identifier] = constant.FixtureEditor
 }

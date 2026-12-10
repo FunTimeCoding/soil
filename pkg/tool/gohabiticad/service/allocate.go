@@ -6,12 +6,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Allocate(stat string) (*statistic.Statistic, error) {
+func (s *Service) Allocate(
+	x context.Context,
+	stat string,
+) (*statistic.Statistic, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*statistic.Statistic, error) {
-			return s.client.Allocate(stat)
+		func(y context.Context) (*statistic.Statistic, error) {
+			return s.client.Allocate(y, stat)
 		},
 	)
 }

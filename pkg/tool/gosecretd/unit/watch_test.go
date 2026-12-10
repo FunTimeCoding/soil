@@ -16,7 +16,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/outage_tester"
 	"github.com/prometheus/client_golang/prometheus"
 	"net/http"
-	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -30,7 +29,7 @@ func TestWatchReportsUnsealedStore(t *testing.T) {
 		memory.New(),
 	)
 	defer owned.Close()
-	owned.Poll()
+	owned.Poll(t.Context())
 	assert.Float(
 		t,
 		0,
@@ -54,7 +53,7 @@ func TestWatchReportsSealedStore(t *testing.T) {
 		memory.New(),
 	)
 	defer owned.Close()
-	owned.Poll()
+	owned.Poll(t.Context())
 	assert.Float(
 		t,
 		1,
@@ -73,7 +72,7 @@ func TestWatchReportsUnreachableStore(t *testing.T) {
 		memory.New(),
 	)
 	defer owned.Close()
-	owned.Poll()
+	owned.Poll(t.Context())
 	assert.Float(
 		t,
 		0,
@@ -92,7 +91,7 @@ func TestWatchReportsSealedStoreWhileGuardIsOpen(t *testing.T) {
 	assert.Integer(t, http.StatusServiceUnavailable, answer.StatusCode())
 	s.Source.Failure = nil
 	s.Source.Seal()
-	s.Watch().Poll()
+	s.Watch().Poll(t.Context())
 	assert.Float(
 		t,
 		1,
@@ -105,17 +104,14 @@ func TestWatchReportsSealedStoreWhileGuardIsOpen(t *testing.T) {
 	)
 }
 
-func TestWatchCloseWaitsForTickInFlight(t *testing.T) {
+func TestWatchCloseCancelsTickInFlight(t *testing.T) {
 	entered := make(chan struct{})
-	release := make(chan struct{})
-	var finished atomic.Bool
 	w := watch.New(
-		func() (*status.Status, error) {
+		func(x context.Context) (*status.Status, error) {
 			close(entered)
-			<-release
-			finished.Store(true)
+			<-x.Done()
 
-			return status.New(true, false, ""), nil
+			return nil, x.Err()
 		},
 		prometheus.NewRegistry(),
 		logger.New(context.Background()),
@@ -123,12 +119,15 @@ func TestWatchCloseWaitsForTickInFlight(t *testing.T) {
 	)
 	w.Start()
 	<-entered
-	closed := make(chan bool)
+	closed := make(chan struct{})
 	go func() {
 		w.Close()
-		closed <- finished.Load()
+		close(closed)
 	}()
-	time.Sleep(50 * time.Millisecond)
-	close(release)
-	assert.True(t, <-closed)
+
+	select {
+	case <-closed:
+	case <-time.After(time.Second):
+		t.Fatal("Close waited on a poll it should have cancelled")
+	}
 }

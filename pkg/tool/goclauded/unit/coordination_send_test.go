@@ -13,8 +13,8 @@ func TestSendDirectMessage(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce(a.Name(), "sender")
-	b.Announce(b.Name(), "receiver")
+	a.Announce("sender")
+	b.Announce("receiver")
 	b.CheckLive()
 	a.MustCallTool(
 		constant.Send,
@@ -37,8 +37,8 @@ func TestImmediateBroadcastSaysItWasQueued(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce(a.Name(), "sender")
-	b.Announce(b.Name(), "receiver")
+	a.Announce("sender")
+	b.Announce("receiver")
 	answer := a.MustCallTool(
 		constant.Send,
 		map[string]any{
@@ -53,8 +53,8 @@ func TestRestReportsWhetherSendWokeAnyone(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce(a.Name(), "sender")
-	b.Announce(b.Name(), "receiver")
+	a.Announce("sender")
+	b.Announce("receiver")
 	broadcast, e := a.GeneratedClient.PostSendWithResponse(
 		a.Context,
 		client.SendRequest{
@@ -82,8 +82,8 @@ func TestRestSendPastImmediateLimitSaysItWasHeld(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce(a.Name(), "sender")
-	b.Announce(b.Name(), "receiver")
+	a.Announce("sender")
+	b.Announce("receiver")
 	request := client.SendRequest{
 		Callsign: a.Name(),
 		Body:     "tango",
@@ -106,8 +106,8 @@ func TestBroadcastReachesAnotherSession(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce(a.Name(), "sender")
-	b.Announce(b.Name(), "listener")
+	a.Announce("sender")
+	b.Announce("listener")
 	b.CheckLive()
 	a.MustCallTool(
 		constant.Send,

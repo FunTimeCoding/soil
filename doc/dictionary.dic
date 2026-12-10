@@ -3,15 +3,12 @@ alfa
 bodyless
 callsign
 colorable
-colorer
 enricher
-entrypoints
 fahrenheit
 formattable
 positionals
 renderable
 renderables
-slowloris
 
 # Names
 Loopsies
@@ -20,13 +17,11 @@ Opsgenie
 Reitzel
 alice
 funtimecoding
-grafana
 habitica
 hetzner
 homeassistant
 jdoe
 jellyfin
-kaos
 kestra
 linkace
 linkwarden
@@ -92,6 +87,7 @@ gogated
 gogithubd
 gogitlabd
 gogitstatus
+gografana
 gohabitica
 gohabiticad
 gohw
@@ -211,12 +207,14 @@ alertmanager
 alertname
 amtool
 daemonset
+grafana
 ingester
 logcli
 promhttp
 pushgateway
 querier
 statefulset
+timeseries
 tsdb
 
 # Atlassian

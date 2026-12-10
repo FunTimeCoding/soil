@@ -1,6 +1,7 @@
 package daemon
 
 import (
+	"context"
 	browserConstant "github.com/funtimecoding/soil/pkg/browser/constant"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/message"
 	"github.com/funtimecoding/soil/pkg/errors"
@@ -39,9 +40,11 @@ func New(
 	messages := make(chan *message.Reply, constant.CredentialQueue)
 	blocked := make(chan *message.Reply, constant.BlockedQueue)
 	c := o.Client(dispatch(w, t, messages, blocked))
-	errors.PanicOnError(c.Subscribe(navigation.Events()...))
+	x := context.Background()
+	errors.PanicOnError(c.Subscribe(x, navigation.Events()...))
 	errors.PanicOnError(
 		c.Subscribe(
+			x,
 			browserConstant.LadybirdDestroyedEvent,
 			browserConstant.LadybirdRequestEvent,
 		),
@@ -49,7 +52,7 @@ func New(
 	secret := ""
 
 	if o.Credential != nil {
-		secret = installCredential(c)
+		secret = installCredential(x, c)
 	}
 
 	g := peer.New(constant.LadybirdPeer, c.Address(), c, l, r)

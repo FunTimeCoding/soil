@@ -8,19 +8,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/mark3labs/mcp-go/mcp"
-	"github.com/mark3labs/mcp-go/server"
 )
 
 func (s *Server) announce(
 	x context.Context,
 	q mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
-	name, e := q.RequireString(constant.SessionName)
-
-	if e != nil {
-		return response.Fail("name is required: %v", e)
-	}
-
 	topic, e := q.RequireString(constant.Topic)
 
 	if e != nil {
@@ -39,28 +32,19 @@ func (s *Server) announce(
 		}
 	}
 
-	if cs := server.ClientSessionFromContext(x); cs != nil {
-		if f := s.roster.BindModelContextSession(
-			name,
-			cs.SessionID(),
-		); f != nil {
-			if not_found.Is(f) {
-				return response.Fail(f.Error())
-			}
-
-			return s.answer(x, f)
-		}
-	}
-
 	c, g := s.resolveCaller(x, constant.Announce)
 
 	if g != nil {
 		return s.answer(x, g)
 	}
 
+	if c.Callsign == "" {
+		return response.Fail(constant.SessionUnknown)
+	}
+
 	if f := s.roster.Announce(
 		c.SessionIdentifier,
-		name,
+		c.Callsign,
 		topic,
 		join.NewLine(files),
 	); f != nil {
@@ -74,7 +58,7 @@ func (s *Server) announce(
 	return response.Success(
 		join.NewLine(
 			[]string{
-				fmt.Sprintf("Announced as %s: %s", name, topic),
+				fmt.Sprintf("Announced as %s: %s", c.Callsign, topic),
 				s.memory.ContextPanel(x, c.SessionIdentifier),
 			},
 		),

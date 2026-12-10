@@ -7,24 +7,38 @@ import (
 )
 
 type SaltClient interface {
-	AcceptKey(minion string) ([]string, error)
-	DeleteKey(minion string) ([]string, error)
-	Highstate(target string) (map[string]local_return.LocalReturn, error)
-	Job(identifier string) (*response.Job, error)
-	Jobs() ([]response.Job, error)
-	Keys() (*response.KeysReturn, error)
+	AcceptKey(
+		x context.Context,
+		minion string,
+	) ([]string, error)
+	DeleteKey(
+		x context.Context,
+		minion string,
+	) ([]string, error)
+	Highstate(
+		x context.Context,
+		target string,
+	) (map[string]local_return.LocalReturn, error)
+	Job(
+		x context.Context,
+		identifier string,
+	) (*response.Job, error)
+	Jobs(x context.Context) ([]response.Job, error)
+	Keys(x context.Context) (*response.KeysReturn, error)
 	Local(
+		x context.Context,
 		glob string,
 		function string,
 		a []string,
 	) (map[string]local_return.LocalReturn, error)
 	LocalAsync(
+		x context.Context,
 		target string,
 		function string,
 		a []string,
 	) (string, error)
 	Login(x context.Context) error
-	Minions() ([]response.Minion, error)
+	Minions(x context.Context) ([]response.Minion, error)
 	Reachable(x context.Context) error
 	Address() string
 	Close()

@@ -1,13 +1,14 @@
 package jellyfin
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/jellyfin/response"
 	"github.com/funtimecoding/soil/pkg/jellyfin/session"
 )
 
-func (c *Client) Sessions() ([]*session.Session, error) {
+func (c *Client) Sessions(x context.Context) ([]*session.Session, error) {
 	var out []response.Session
-	e := c.basic.Get("/Sessions", nil, &out)
+	e := c.basic.Get(x, "/Sessions", nil, &out)
 
 	if e != nil {
 		return nil, e

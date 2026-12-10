@@ -16,7 +16,7 @@ func (s *Snapshot) parsedHash(
 				return sha256.Sum256(content), true
 			}
 
-			return s.sumOf(path)
+			return s.sum(path)
 		},
 	)
 }

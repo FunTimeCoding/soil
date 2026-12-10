@@ -14,8 +14,8 @@ func TestCheckContextCutsLongMessage(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce(a.Name(), "sender")
-	b.Announce(b.Name(), "receiver")
+	a.Announce("sender")
+	b.Announce("receiver")
 	b.CheckLive()
 	a.MustCallTool(
 		constant.Send,
@@ -34,8 +34,8 @@ func TestCheckPreviewRendersWithoutConsuming(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce(a.Name(), "sender")
-	b.Announce(b.Name(), "receiver")
+	a.Announce("sender")
+	b.Announce("receiver")
 	b.CheckLive()
 	a.MustCallTool(
 		constant.Send,
@@ -73,7 +73,7 @@ func TestRestReadMessages(t *testing.T) {
 func TestRestNotifyOverLimitIsRefused(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.CheckLive()
 	r, e := a.GeneratedClient.PostNotifyWithResponse(
 		a.Context,
@@ -95,7 +95,7 @@ func TestRestNotifyOverLimitIsRefused(t *testing.T) {
 func TestRestPulseOverLimitIsRefused(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.CheckLive()
 	r, e := a.GeneratedClient.PostSessionPulseWithResponse(
 		a.Context,

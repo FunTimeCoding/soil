@@ -12,7 +12,7 @@ func (s *Server) GetTracks(
 	_ mcp.CallToolRequest,
 	a argument.GetTracks,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Tracks(a.AlbumIdentifier)
+	result, e := s.service.Tracks(x, a.AlbumIdentifier)
 
 	if e != nil {
 		return s.answer(x, e)

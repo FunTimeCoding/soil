@@ -25,7 +25,7 @@ func ImportAleevaFiles(
 			fmt.Sprintf(
 				"%s%s%s",
 				constant.AleevaPrefix,
-				dateFromMembersFile(file),
+				membersFileDate(file),
 				constant.NotationSuffix,
 			),
 		)

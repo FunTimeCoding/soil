@@ -13,7 +13,7 @@ func TestSearchConversationsTool(t *testing.T) {
 	s.WriteSearchTranscript("bravo")
 	s.Tick()
 	a := s.NewSession()
-	a.Announce(a.Name(), "searching")
+	a.Announce("searching")
 	result := a.MustCallTool(
 		constant.SearchConversations,
 		map[string]any{generativeConstant.ParameterQuery: "legacy pin"},
@@ -31,7 +31,7 @@ func TestSearchConversationsToolKinds(t *testing.T) {
 	s.WriteSearchTranscript("bravo")
 	s.Tick()
 	a := s.NewSession()
-	a.Announce(a.Name(), "searching")
+	a.Announce("searching")
 	result := a.MustCallTool(
 		constant.SearchConversations,
 		map[string]any{
@@ -51,7 +51,7 @@ func TestReadConversationTool(t *testing.T) {
 	s.WriteSearchTranscript("bravo")
 	s.Tick()
 	a := s.NewSession()
-	a.Announce(a.Name(), "reading")
+	a.Announce("reading")
 	result := a.MustCallTool(
 		constant.ReadConversation,
 		map[string]any{
@@ -74,7 +74,7 @@ func TestReadConversationToolUnknownBlock(t *testing.T) {
 	s.WriteSearchTranscript("bravo")
 	s.Tick()
 	a := s.NewSession()
-	a.Announce(a.Name(), "reading")
+	a.Announce("reading")
 	message, e := a.CallToolError(
 		constant.ReadConversation,
 		map[string]any{constant.Session: "bravo", constant.Around: "nope"},

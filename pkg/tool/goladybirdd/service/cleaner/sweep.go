@@ -2,8 +2,8 @@ package cleaner
 
 import "context"
 
-func (s *Service) Sweep(context.Context) []error {
-	if e := s.closeAbsent(); e != nil {
+func (s *Service) Sweep(x context.Context) []error {
+	if e := s.closeAbsent(x); e != nil {
 		return []error{e}
 	}
 
@@ -29,5 +29,5 @@ func (s *Service) Sweep(context.Context) []error {
 		return nil
 	}
 
-	return s.clean(targets)
+	return s.clean(x, targets)
 }

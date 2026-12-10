@@ -7,14 +7,15 @@ import (
 
 func (o *Tester) CleanerTab() string {
 	o.t.Helper()
-	result, e := o.Client.CreateTab(true)
+	x := o.t.Context()
+	result, e := o.Client.CreateTab(x, true)
 	assert.FatalOnError(o.t, e)
-	o.intercept, e = o.Client.AddIntercept(result)
+	o.intercept, e = o.Client.AddIntercept(x, result)
 	assert.FatalOnError(o.t, e)
 	go func() {
 		for v := range o.blocked {
 			if v.Context == result {
-				errors.LogOnError(o.Client.ProvideBlank(v.Request.Request))
+				errors.LogOnError(o.Client.ProvideBlank(x, v.Request.Request))
 			}
 		}
 	}()

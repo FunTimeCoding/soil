@@ -13,7 +13,7 @@ func (s *Server) SetVolume(
 	_ mcp.CallToolRequest,
 	a argument.SetVolume,
 ) (*mcp.CallToolResult, error) {
-	e := s.service.SetVolume(a.SessionIdentifier, a.Level)
+	e := s.service.SetVolume(x, a.SessionIdentifier, a.Level)
 
 	if e != nil {
 		return s.answer(x, e)

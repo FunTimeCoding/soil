@@ -225,7 +225,7 @@ func TestParseEmpty(t *testing.T) {
 func TestMutationLoadAndByFile(t *testing.T) {
 	m := crap_tester.New(t).Gremlins()
 	assert.String(t, "example.test/m", m.Module)
-	byFile := m.ByFile()
+	byFile := m.FileMutants()
 	assert.Count(t, 2, byFile)
 	assert.Count(t, 2, byFile["example.test/m/pkg/a/half.go"])
 	assert.Count(

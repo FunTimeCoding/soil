@@ -6,12 +6,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Libraries() ([]*library.Library, error) {
-	return peer.Guarded(
-		context.Background(),
-		s.guard,
-		func(context.Context) ([]*library.Library, error) {
-			return s.client.Libraries()
-		},
-	)
+func (s *Service) Libraries(x context.Context) ([]*library.Library, error) {
+	return peer.Guarded(x, s.guard, s.client.Libraries)
 }

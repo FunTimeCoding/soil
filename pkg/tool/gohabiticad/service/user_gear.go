@@ -6,12 +6,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) UserGear() (*gear.Gear, error) {
-	return peer.Guarded(
-		context.Background(),
-		s.guard,
-		func(context.Context) (*gear.Gear, error) {
-			return s.client.UserGear()
-		},
-	)
+func (s *Service) UserGear(x context.Context) (*gear.Gear, error) {
+	return peer.Guarded(x, s.guard, s.client.UserGear)
 }

@@ -13,10 +13,15 @@ import (
 )
 
 func (c *Client) exchange(
+	x context.Context,
 	method string,
 	parameters any,
 	refuse func(string, string) error,
 ) (json.RawMessage, error) {
+	if e := x.Err(); e != nil {
+		return nil, fmt.Errorf("%s: %w", method, e)
+	}
+
 	c.mutex.Lock()
 	connection := c.connection
 	c.mutex.Unlock()
@@ -33,7 +38,7 @@ func (c *Client) exchange(
 
 	defer c.forget(identifier)
 	e := wsjson.Write(
-		context.Background(),
+		x,
 		connection,
 		message.NewRequest(identifier, method, parameters),
 	)
@@ -45,6 +50,8 @@ func (c *Client) exchange(
 	select {
 	case r := <-channel:
 		return reply(method, r, refuse)
+	case <-x.Done():
+		return nil, fmt.Errorf("%s: %w", method, x.Err())
 	case <-time.After(constant.LadybirdSendTimeout):
 		return nil, timeout.Format("%s: no reply", method)
 	}

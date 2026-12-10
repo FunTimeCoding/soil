@@ -11,6 +11,7 @@ import (
 )
 
 func (s *Service) Remove(
+	x context.Context,
 	path string,
 	key string,
 ) ([]string, error) {
@@ -23,10 +24,10 @@ func (s *Service) Remove(
 	}
 
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) ([]string, error) {
-			result, e := s.client.Read(path)
+		func(y context.Context) ([]string, error) {
+			result, e := s.client.Read(y, path)
 
 			if e != nil {
 				return nil, e
@@ -38,7 +39,7 @@ func (s *Service) Remove(
 
 			delete(result, key)
 
-			if f := s.client.Put(path, result); f != nil {
+			if f := s.client.Put(y, path, result); f != nil {
 				return nil, f
 			}
 

@@ -15,7 +15,7 @@ import (
 func TestStatusReportsNothingWhenSound(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "status surface")
+	a.Announce("status surface")
 	assert.StringContains(
 		t,
 		"Nothing inconsistent.",
@@ -39,7 +39,7 @@ func TestStatusReportsFindingsAcrossSurfaces(t *testing.T) {
 		),
 	)
 	a := s.NewSession()
-	a.Announce(a.Name(), "status surface")
+	a.Announce("status surface")
 	result := a.MustCallTool(constant.Status, map[string]any{})
 	assert.StringContains(t, "unowned_queue", result)
 	assert.StringContains(t, "Nobody", result)

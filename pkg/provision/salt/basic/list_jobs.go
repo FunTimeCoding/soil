@@ -1,14 +1,15 @@
 package basic
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/provision/constant"
 	"github.com/funtimecoding/soil/pkg/provision/salt/basic/response"
 )
 
-func (c *Client) ListJobs() ([]response.Job, error) {
+func (c *Client) ListJobs(x context.Context) ([]response.Job, error) {
 	var r response.JobList
 
-	if e := c.Get(constant.SaltJobsPath, &r); e != nil {
+	if e := c.Get(x, constant.SaltJobsPath, &r); e != nil {
 		return nil, e
 	}
 

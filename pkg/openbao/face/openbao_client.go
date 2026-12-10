@@ -6,10 +6,17 @@ import (
 )
 
 type OpenbaoClient interface {
-	Health() (*status.Status, error)
-	List(path string) ([]string, error)
-	Read(path string) (map[string]string, error)
+	Health(x context.Context) (*status.Status, error)
+	List(
+		x context.Context,
+		path string,
+	) ([]string, error)
+	Read(
+		x context.Context,
+		path string,
+	) (map[string]string, error)
 	Put(
+		x context.Context,
 		path string,
 		values map[string]string,
 	) error

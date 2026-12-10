@@ -14,7 +14,7 @@ func TestByLanguageSortsByCode(t *testing.T) {
 	r.Add(file.New("a.go", "Go", measure_tester.Counted(2, 1, 0)))
 	r.Add(file.New("b.md", "Markdown", measure_tester.Counted(9, 0, 1)))
 	r.Add(file.New("c.go", "Go", measure_tester.Counted(3, 0, 0)))
-	v := r.ByLanguage()
+	v := r.LanguageSummaries()
 	assert.Count(t, 2, v)
 	assert.String(t, "Markdown", v[0].Language)
 	assert.Integer(t, 1, v[0].Files)

@@ -12,7 +12,7 @@ func (s *Server) Snapshot(
 	_ mcp.CallToolRequest,
 	a argument.Snapshot,
 ) (*mcp.CallToolResult, error) {
-	v, e := s.service.Snapshot(a.TabIdentifier)
+	v, e := s.service.Snapshot(x, a.TabIdentifier)
 
 	if e != nil {
 		return s.captureDetail(x, e)

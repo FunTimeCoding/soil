@@ -11,11 +11,25 @@ import (
 
 func TestCatalogLoadsEveryFile(t *testing.T) {
 	d := dashboard_tester.New(t).Dashboards()
-	assert.Count(t, 2, d)
+	assert.Count(t, 3, d)
 	assert.String(t, "alfa", d[0].Identifier)
 	assert.String(t, "Alfa", d[0].Title)
 	assert.Count(t, 5, d[0].Panels)
 	assert.String(t, "bravo", d[1].Identifier)
+	assert.String(t, "charlie", d[2].Identifier)
+}
+
+func TestCatalogLegendOutsideSeriesPanics(t *testing.T) {
+	directory := t.TempDir()
+	system.SaveFile(
+		filepath.Join(directory, "alfa.yaml"),
+		"title: Alfa\npanels:\n- stat: Bravo\n  query: up\n  legend: x\n",
+	)
+	assert.PanicContains(
+		t,
+		"legend on a panel not a series",
+		func() { catalog.Load(directory) },
+	)
 }
 
 func TestCatalogUnknownKeyPanics(t *testing.T) {

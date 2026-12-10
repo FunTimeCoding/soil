@@ -16,9 +16,9 @@ func NewSpread(values []int) *Spread {
 	}
 
 	return &Spread{
-		Median:      at(sorted, 50),
-		Ninetieth:   at(sorted, 90),
-		NinetyNinth: at(sorted, 99),
+		Median:      percentile(sorted, 50),
+		Ninetieth:   percentile(sorted, 90),
+		NinetyNinth: percentile(sorted, 99),
 		Maximum:     sorted[len(sorted)-1],
 		Total:       total,
 	}

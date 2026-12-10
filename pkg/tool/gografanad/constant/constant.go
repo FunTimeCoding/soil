@@ -23,6 +23,13 @@ const (
 )
 
 const (
+	HostEnvironment     = "GOGRAFANA_HOST"
+	PortEnvironment     = "GOGRAFANA_PORT"
+	InsecureEnvironment = "GOGRAFANA_INSECURE"
+	TokenEnvironment    = "GOGRAFANA_TOKEN"
+)
+
+const (
 	IdentifierAttribute = "identifier"
 	TitleAttribute      = "title"
 )
@@ -36,16 +43,18 @@ const (
 )
 
 const (
-	StatKind  = "stat"
-	TableKind = "table"
-	LogsKind  = "logs"
+	StatKind   = "stat"
+	TableKind  = "table"
+	LogsKind   = "logs"
+	SeriesKind = "series"
 )
 
 const (
-	StatWidth   = 6
-	StatHeight  = 4
-	TableHeight = 8
-	LogsHeight  = 24
+	StatWidth    = 6
+	StatHeight   = 4
+	TableHeight  = 8
+	LogsHeight   = 24
+	SeriesHeight = 8
 )
 
 const (

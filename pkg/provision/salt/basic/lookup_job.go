@@ -1,6 +1,7 @@
 package basic
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
@@ -8,10 +9,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/provision/salt/basic/response"
 )
 
-func (c *Client) LookupJob(jobIdentifier string) (*response.Job, error) {
+func (c *Client) LookupJob(
+	x context.Context,
+	jobIdentifier string,
+) (*response.Job, error) {
 	var r response.JobDetail
 
 	if e := c.Get(
+		x,
 		fmt.Sprintf("%s/%s", constant.SaltJobsPath, jobIdentifier),
 		&r,
 	); e != nil {

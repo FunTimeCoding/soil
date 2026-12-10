@@ -17,11 +17,7 @@ func fixedLines(groups map[string][]queue.Entry) []string {
 		roster = append(roster, groups[kind]...)
 	}
 
-	result := bodies(groups[constant.QueueReannounce], "%s")
-	result = append(
-		result,
-		bodies(groups[constant.QueuePulse], constant.DeliveryPulse)...,
-	)
+	result := bodies(groups[constant.QueuePulse], constant.DeliveryPulse)
 	result = append(
 		result,
 		bodies(groups[constant.QueueTimeout], constant.DeliveryIdle)...,

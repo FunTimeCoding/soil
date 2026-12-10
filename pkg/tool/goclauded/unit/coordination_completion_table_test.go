@@ -11,7 +11,7 @@ import (
 func TestCompletionTableAfterComplete(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "search index")
+	a.Announce("search index")
 	a.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "search index implemented"},
@@ -27,7 +27,7 @@ func TestCompletionTableAfterComplete(t *testing.T) {
 func TestCompletionTableAfterUpdate(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "initial")
+	a.Announce("initial")
 	a.MustCallTool(
 		constant.Update,
 		map[string]any{
@@ -47,10 +47,10 @@ func TestCompletionTableHookContext(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce(a.Name(), "search index")
+	a.Announce("search index")
 	b.CheckLive()
 	a.MustCallTool(constant.Complete, map[string]any{constant.Message: "done"})
-	a.Announce(a.Name(), "next task")
+	a.Announce("next task")
 	a.MustCallTool(
 		constant.Update,
 		map[string]any{

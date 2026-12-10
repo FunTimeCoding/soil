@@ -11,7 +11,7 @@ func (s *Server) GetItem(
 	x context.Context,
 	r server.GetItemRequestObject,
 ) (server.GetItemResponseObject, error) {
-	v, e := s.service.Item(r.Identifier)
+	v, e := s.service.Item(x, r.Identifier)
 
 	if not_found.Is(e) {
 		return server.GetItem404JSONResponse{Error: e.Error()}, nil

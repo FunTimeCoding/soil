@@ -1,8 +1,12 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/errors/validation"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
+)
 
 func (s *Service) SetVolume(
+	x context.Context,
 	sessionIdentifier string,
 	level int,
 ) error {
@@ -14,9 +18,10 @@ func (s *Service) SetVolume(
 		return validation.New("level must be between 0 and 100")
 	}
 
-	return s.attempt(
-		func() error {
-			return s.client.SetVolume(sessionIdentifier, level)
+	return s.guard.Attempt(
+		context.WithoutCancel(x),
+		func(y context.Context) error {
+			return s.client.SetVolume(y, sessionIdentifier, level)
 		},
 	)
 }

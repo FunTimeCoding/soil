@@ -8,6 +8,7 @@ import (
 )
 
 func (c *Client) LocalClientAsync(
+	x context.Context,
 	target string,
 	function string,
 	arguments []string,
@@ -15,7 +16,7 @@ func (c *Client) LocalClientAsync(
 	var r response.Async
 
 	if e := c.Post(
-		context.Background(),
+		x,
 		"",
 		salt_command_request.Request{
 			Client:     constant.SaltLocalAsyncClient,

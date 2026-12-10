@@ -136,21 +136,6 @@ func TestDaemonHandsOutItsGuardsFirst(t *testing.T) {
 	}
 }
 
-func TestDaemonClearsStaleBindingsBeforeItServes(t *testing.T) {
-	o := peer_tester.New(t).DaemonOption()
-	s := store_tester.New(t, store_tester.WithFile(o.LitePath))
-	r := s.EnsureSession("session-1")
-	s.BindModelContextSession(r.Callsign, "mcp-session-abc")
-	d := daemon.New(
-		o,
-		logger.New(t.Context()),
-		memory.New(),
-		prometheus.NewRegistry(),
-	)
-	t.Cleanup(d.Close)
-	assert.String(t, "", s.GetSession("session-1").ModelContextSession)
-}
-
 func TestDaemonLeavesNothingRunning(t *testing.T) {
 	o := peer_tester.New(t).DaemonOption()
 	before := goleak.IgnoreCurrent()

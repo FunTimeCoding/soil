@@ -1,6 +1,7 @@
 package jellyfin
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/jellyfin/constant"
 	"github.com/funtimecoding/soil/pkg/jellyfin/item"
@@ -9,6 +10,7 @@ import (
 )
 
 func (c *Client) SearchItems(
+	x context.Context,
 	term string,
 	types []string,
 	page int,
@@ -36,5 +38,5 @@ func (c *Client) SearchItems(
 		params.Set("IncludeItemTypes", strings.Join(types, ","))
 	}
 
-	return queryItems(c.basic, "/Items", params)
+	return queryItems(x, c.basic, "/Items", params)
 }

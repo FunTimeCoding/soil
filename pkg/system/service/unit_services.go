@@ -34,7 +34,7 @@ func (c *Client) unitServices() ([]*service.Service, error) {
 	names := make(map[string]string)
 
 	for unit, p := range path {
-		names[unit] = OwnerOf(owner, p)
+		names[unit] = Owner(owner, p)
 	}
 
 	policies := ParsePolicy(

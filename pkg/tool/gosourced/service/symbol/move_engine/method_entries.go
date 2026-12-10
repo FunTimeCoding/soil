@@ -55,7 +55,7 @@ func MethodEntries(
 		entry.File = file
 		entry.Declaration = declaration
 		entry.Node = declaration
-		entry.Carried = imports.UsedBy(file, declaration)
+		entry.Carried = imports.Used(file, declaration)
 		entry.TargetFile = fileName
 		result = append(result, entry)
 	}

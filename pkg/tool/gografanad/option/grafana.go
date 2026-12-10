@@ -8,6 +8,7 @@ import (
 )
 
 type Grafana struct {
+	option.Web
 	Metric     option.Web
 	Locator    *locator.Locator
 	Dashboards []*dashboard.Dashboard

@@ -14,27 +14,28 @@ open work in a seed of its own. An item leaves this seed when it is done.
    (`error-handling/infrastructure.md`, Peers): calls a caller starts
    still pass `context.Background()` to `go:pkg/peer.Guarded` or
    `Guard.Attempt` at each call, or inside the pooled helper, in
-   gochromed, gographd, gohabiticad, gojellyfind, goladybirdd, golinkaced,
-   gomattermostd, gonetboxd, gopnsensed, goproxmoxd, gosaltd, gosecretd and
-   gosentryd, and in single calls - gohabiticad's
-   `Equip`, gomemoryd's profile reads, gosentryd's `DeleteIssue`, gosourced's
-   memory retarget and goclauded's document pushes from `complete` and
-   `summarize`. The work no caller starts keeps its own:
-   godashboardd's refresh, gobatteryd's poll, gogithubd's worker,
-   goterraformd's run targets, gomattermostd's monitor, notifier and watcher,
-   gosaltd's runner, goalertlogd's recording tick and goclauded's reconcile
-   and sweep.
+   gochromed, gographd, golinkaced, gomattermostd, gonetboxd, gopnsensed,
+   goproxmoxd and gosentryd, and in single calls - gomemoryd's profile
+   reads, gosentryd's `DeleteIssue`, gosourced's memory retarget and
+   goclauded's document pushes from `complete` and `summarize`. The work no
+   caller starts keeps its own: godashboardd's refresh, gobatteryd's poll,
+   gogithubd's worker, goterraformd's run targets, gomattermostd's monitor,
+   notifier and watcher, gosaltd's runner, goalertlogd's recording tick and
+   goclauded's reconcile and sweep.
 
    The surfaces hold `x` and the service methods take none. Below the guard,
    almost every callback discards its context because the upstream client's
    methods take none, so the library client gains `x` before its daemon
    threads one - a caller's context that stops at the guard only makes
    `Attempt` abandon a trial whose failure was real. goatlassiand, gobandd,
-   gosublimed, goitermd, gogated and godirectoryd are done and are the shape
-   to copy; `go:pkg/directory` is the one for an upstream library taking no
-   context, dialing with `x` and closing the connection when the caller hangs
-   up. Daemons sharing a library go in the sitting that converts it. A daemon
-   goes in one sitting:
+   gosublimed, goitermd, gogated, godirectoryd, gosaltd, gosecretd,
+   gojellyfind, goladybirdd and gohabiticad are done and are the shape to
+   copy;
+   `go:pkg/directory` is the one for an upstream library taking no context,
+   dialing with `x` and closing the connection when the caller hangs up, and
+   `go:pkg/browser/ladybird` the one for a socket, writing with `x` and no
+   longer waiting once it ends. Daemons sharing a library go in the sitting
+   that converts it. A daemon goes in one sitting:
 
    - Survey: the client's methods and what each reaches, then its callers
      counted by receiver - the face's methods as well as the client's, under
@@ -104,6 +105,8 @@ open work in a seed of its own. An item leaves this seed when it is done.
   `EnableListener` and `EnableScreenService` of
   `github.com/funtimecoding/soil/pkg/band/mock_client` ignore it too - each
   gains it when a test needs it
+- gosecretd's `Merge` and `Remove` read the whole secret and put it back, so
+  two writers at once can lose a key; KV v2's `Patch` merges on the server
 - gopostgresd's backup create runs `pg_dump` through the `Dump` seam outside
   the instance's guard, so a dump during an outage fails on its own error path
   rather than answering `unavailable`, and does not open the guard

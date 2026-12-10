@@ -21,7 +21,7 @@ func (s *Server) rosterCards() ([]*roster_card.Card, error) {
 		return nil, f
 	}
 
-	pulses, g := s.message.LatestPulsesBySessions(identifiers)
+	pulses, g := s.message.LatestPulses(identifiers)
 
 	if g != nil {
 		return nil, g

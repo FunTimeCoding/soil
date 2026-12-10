@@ -10,7 +10,7 @@ func (s *Server) keys(
 	x context.Context,
 	_ mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Keys()
+	result, e := s.service.Keys(x)
 
 	if e != nil {
 		return s.answer(x, e)

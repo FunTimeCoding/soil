@@ -12,7 +12,7 @@ func (s *Server) SearchItems(
 	_ mcp.CallToolRequest,
 	a argument.SearchItems,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.SearchItems(a.Q, a.Types, a.Page, a.PerPage)
+	result, e := s.service.SearchItems(x, a.Q, a.Types, a.Page, a.PerPage)
 
 	if e != nil {
 		return s.answer(x, e)

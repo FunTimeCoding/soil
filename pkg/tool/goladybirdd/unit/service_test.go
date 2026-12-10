@@ -13,8 +13,11 @@ func TestNavigateTargetsFirstTab(t *testing.T) {
 	o := service_tester.New(t)
 	o.Client.AddContext("alfa", "about:blank")
 	o.Client.AddContext("bravo", "about:blank")
-	assert.FatalOnError(t, o.Service().Navigate("", "https://alfa.example/"))
-	tabs, e := o.Client.Tree()
+	assert.FatalOnError(
+		t,
+		o.Service().Navigate(t.Context(), "", "https://alfa.example/"),
+	)
+	tabs, e := o.Client.Tree(t.Context())
 	assert.FatalOnError(t, e)
 	assert.String(t, "https://alfa.example/", tabs[0].Locator)
 	assert.String(t, "about:blank", tabs[1].Locator)
@@ -26,9 +29,9 @@ func TestNavigateTargetsNamedTab(t *testing.T) {
 	o.Client.AddContext("bravo", "about:blank")
 	assert.FatalOnError(
 		t,
-		o.Service().Navigate("bravo", "https://bravo.example/"),
+		o.Service().Navigate(t.Context(), "bravo", "https://bravo.example/"),
 	)
-	tabs, e := o.Client.Tree()
+	tabs, e := o.Client.Tree(t.Context())
 	assert.FatalOnError(t, e)
 	assert.String(t, "about:blank", tabs[0].Locator)
 	assert.String(t, "https://bravo.example/", tabs[1].Locator)
@@ -37,7 +40,11 @@ func TestNavigateTargetsNamedTab(t *testing.T) {
 func TestNavigateUnknownTabNotFound(t *testing.T) {
 	o := service_tester.New(t)
 	o.Client.AddContext("alfa", "about:blank")
-	e := o.Service().Navigate("charlie", "https://charlie.example/")
+	e := o.Service().Navigate(
+		t.Context(),
+		"charlie",
+		"https://charlie.example/",
+	)
 	assert.True(t, not_found.Is(e))
 	assert.String(t, "tab not found: charlie", e.Error())
 }
@@ -45,11 +52,15 @@ func TestNavigateUnknownTabNotFound(t *testing.T) {
 func TestNavigateRequiresLocator(t *testing.T) {
 	o := service_tester.New(t)
 	o.Client.AddContext("alfa", "about:blank")
-	assert.True(t, validation.Is(o.Service().Navigate("", "")))
+	assert.True(t, validation.Is(o.Service().Navigate(t.Context(), "", "")))
 }
 
 func TestNavigateWithoutTabsValidation(t *testing.T) {
-	e := service_tester.New(t).Service().Navigate("", "https://alfa.example/")
+	e := service_tester.New(t).Service().Navigate(
+		t.Context(),
+		"",
+		"https://alfa.example/",
+	)
 	assert.True(t, validation.Is(e))
 }
 
@@ -57,7 +68,7 @@ func TestEvaluateReturnsResult(t *testing.T) {
 	o := service_tester.New(t)
 	o.Client.AddContext("alfa", "about:blank")
 	o.Client.SetResult("1+2", `{"type":"number","value":3}`)
-	result, e := o.Service().Evaluate("", "1+2")
+	result, e := o.Service().Evaluate(t.Context(), "", "1+2")
 	assert.FatalOnError(t, e)
 	assert.String(t, `{"type":"number","value":3}`, string(result))
 }
@@ -65,14 +76,14 @@ func TestEvaluateReturnsResult(t *testing.T) {
 func TestEvaluateRequiresExpression(t *testing.T) {
 	o := service_tester.New(t)
 	o.Client.AddContext("alfa", "about:blank")
-	_, e := o.Service().Evaluate("", "")
+	_, e := o.Service().Evaluate(t.Context(), "", "")
 	assert.True(t, validation.Is(e))
 }
 
 func TestScreenshotSavesImage(t *testing.T) {
 	o := service_tester.New(t)
 	o.Client.AddContext("alfa", "about:blank")
-	path, e := o.Service().Screenshot("")
+	path, e := o.Service().Screenshot(t.Context(), "")
 	assert.FatalOnError(t, e)
 	assert.Suffix(t, "ladybird_alfa.png", path)
 	b, f := os.ReadFile(path)

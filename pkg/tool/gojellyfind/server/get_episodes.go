@@ -12,7 +12,7 @@ func (s *Server) GetEpisodes(
 	x context.Context,
 	r server.GetEpisodesRequestObject,
 ) (server.GetEpisodesResponseObject, error) {
-	items, e := s.service.Episodes(r.Identifier)
+	items, e := s.service.Episodes(x, r.Identifier)
 
 	if validation.Is(e) {
 		return server.GetEpisodes400JSONResponse{Error: e.Error()}, nil

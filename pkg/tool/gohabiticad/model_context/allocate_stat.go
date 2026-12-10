@@ -18,7 +18,7 @@ func (s *Server) allocateStat(
 		return response.Fail("stat is required: %v", f)
 	}
 
-	result, g := s.service.Allocate(stat)
+	result, g := s.service.Allocate(x, stat)
 
 	if g != nil {
 		return s.answer(x, g)

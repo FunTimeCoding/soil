@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/habitica/cron"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/habitica/cron"
+)
 
-func (c *Client) Cron() (*cron.Cron, error) {
+func (c *Client) Cron(context.Context) (*cron.Cron, error) {
 	if c.Failure != nil {
 		return cron.Stub(), c.Failure
 	}

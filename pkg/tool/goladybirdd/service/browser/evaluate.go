@@ -1,11 +1,14 @@
 package browser
 
 import (
+	"context"
 	"encoding/json"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
+	"github.com/funtimecoding/soil/pkg/peer"
 )
 
 func (s *Service) Evaluate(
+	x context.Context,
 	tab string,
 	expression string,
 ) (json.RawMessage, error) {
@@ -13,7 +16,7 @@ func (s *Service) Evaluate(
 		return nil, validation.New("expression is required")
 	}
 
-	t, e := s.resolveTab(tab)
+	t, e := s.resolveTab(x, tab)
 
 	if e != nil {
 		return nil, e
@@ -21,10 +24,11 @@ func (s *Service) Evaluate(
 
 	s.navigation.Settle(t)
 
-	return guarded(
-		s,
-		func() (json.RawMessage, error) {
-			return s.client.Evaluate(t, expression)
+	return peer.Guarded(
+		context.WithoutCancel(x),
+		s.guard,
+		func(y context.Context) (json.RawMessage, error) {
+			return s.client.Evaluate(y, t, expression)
 		},
 	)
 }

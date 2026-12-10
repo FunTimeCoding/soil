@@ -96,7 +96,10 @@ registered yet; the words they count are in `pkg/lint/constant/preposition.go`.
 Prepositions are fine in:
 
 - interface implementations and test names
-- yes/no states: a bool field, a bool answer, `InStock(name)`
+- yes/no states: a bool field, a bool answer taking nothing (`AtCapacity()`),
+  a question opening with `In` (`InStock(name)`); a question with an argument
+  and a preposition inside it goes to the noun that owns it, as
+  `StockedInAisle(label)` does to `aisle.Stocks(label)`
 - moments: names ending in `At`, `ShippedAtColumn`, a function answering a time
 - a parameter or local that is the bare word, such as `from` or `since`
 

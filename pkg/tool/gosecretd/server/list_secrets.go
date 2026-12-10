@@ -17,7 +17,7 @@ func (s *Server) ListSecrets(
 		path = *r.Params.Path
 	}
 
-	result, e := s.service.List(path)
+	result, e := s.service.List(x, path)
 
 	if validation.Is(e) {
 		return server.ListSecrets400JSONResponse{Error: e.Error()}, nil

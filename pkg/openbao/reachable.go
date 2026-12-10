@@ -11,7 +11,7 @@ func (c *Client) Reachable(x context.Context) error {
 		return e
 	}
 
-	s, e := c.Health()
+	s, e := c.Health(x)
 
 	if e != nil {
 		return e

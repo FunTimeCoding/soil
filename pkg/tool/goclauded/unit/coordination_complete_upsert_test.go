@@ -11,12 +11,12 @@ import (
 func TestCompleteAmend(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "search index")
+	a.Announce("search index")
 	a.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "hasty summary"},
 	)
-	a.Announce(a.Name(), "search index")
+	a.Announce("search index")
 	a.MustCallTool(
 		constant.Complete,
 		map[string]any{
@@ -42,12 +42,12 @@ func TestCompleteAmend(t *testing.T) {
 func TestCompleteAmendOneEvent(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "search index")
+	a.Announce("search index")
 	a.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "first pass"},
 	)
-	a.Announce(a.Name(), "search index")
+	a.Announce("search index")
 	a.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "revised with edge cases"},
@@ -73,12 +73,12 @@ func TestCompleteAmendOneEvent(t *testing.T) {
 func TestCompleteDifferentTopics(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "first task")
+	a.Announce("first task")
 	a.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "done with first"},
 	)
-	a.Announce(a.Name(), "second task")
+	a.Announce("second task")
 	a.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "done with second"},

@@ -25,14 +25,19 @@ func TestClickWaitsForNavigationLoad(t *testing.T) {
 			"https://alfa.example/next",
 		),
 	)
-	v, e := o.Service().Click("", "e1", true)
+	v, e := o.Service().Click(t.Context(), "", "e1", true)
 	assert.FatalOnError(t, e)
 	assert.String(t, "https://alfa.example/next", v.Landed)
 	assert.False(t, v.Loading)
 }
 
 func TestClickWithoutNavigationLandsNowhere(t *testing.T) {
-	v, e := service_tester.New(t).Clickable().Service().Click("", "e1", false)
+	v, e := service_tester.New(t).Clickable().Service().Click(
+		t.Context(),
+		"",
+		"e1",
+		false,
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "", v.Landed)
 	assert.False(t, v.Loading)
@@ -48,7 +53,7 @@ func TestClickNavigationStillOpenLoading(t *testing.T) {
 			"https://alfa.example/slow",
 		),
 	)
-	v, e := o.Service().Click("", "e1", false)
+	v, e := o.Service().Click(t.Context(), "", "e1", false)
 	assert.FatalOnError(t, e)
 	assert.True(t, v.Loading)
 }
@@ -63,7 +68,7 @@ func TestClickHistoryUpdateLanded(t *testing.T) {
 			"https://alfa.example/routed",
 		),
 	)
-	v, e := o.Service().Click("", "e1", false)
+	v, e := o.Service().Click(t.Context(), "", "e1", false)
 	assert.FatalOnError(t, e)
 	assert.String(t, "https://alfa.example/routed", v.Landed)
 	assert.False(t, v.Loading)
@@ -84,7 +89,7 @@ func TestClickFailedNavigationSettled(t *testing.T) {
 			"https://alfa.example/gone",
 		),
 	)
-	v, e := o.Service().Click("", "e1", false)
+	v, e := o.Service().Click(t.Context(), "", "e1", false)
 	assert.FatalOnError(t, e)
 	assert.False(t, v.Loading)
 }
@@ -98,7 +103,7 @@ func TestSnapshotWaitsOutOpenNavigation(t *testing.T) {
 			"https://alfa.example/slow",
 		),
 	)
-	v, e := o.Service().Snapshot("")
+	v, e := o.Service().Snapshot(t.Context(), "")
 	assert.FatalOnError(t, e)
 	assert.True(t, v.Loading)
 }
@@ -113,7 +118,7 @@ func TestScreenshotWaitsOutOpenNavigation(t *testing.T) {
 		),
 	)
 	start := time.Now()
-	_, e := o.Service().Screenshot("")
+	_, e := o.Service().Screenshot(t.Context(), "")
 	assert.FatalOnError(t, e)
 	assert.GreaterEqual(t, 300*time.Millisecond, time.Since(start))
 }
@@ -128,7 +133,7 @@ func TestEvaluateWaitsOutOpenNavigation(t *testing.T) {
 		),
 	)
 	start := time.Now()
-	_, e := o.Service().Evaluate("", "1+2")
+	_, e := o.Service().Evaluate(t.Context(), "", "1+2")
 	assert.FatalOnError(t, e)
 	assert.GreaterEqual(t, 300*time.Millisecond, time.Since(start))
 }

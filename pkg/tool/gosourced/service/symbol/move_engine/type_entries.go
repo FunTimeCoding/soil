@@ -58,7 +58,7 @@ func TypeEntries(
 		entry.Declaration = declaration
 		entry.Spec = spec
 		entry.Node = node
-		entry.Carried = imports.UsedBy(file, node)
+		entry.Carried = imports.Used(file, node)
 		entry.TargetFile = name
 		result = append(result, entry)
 	}

@@ -34,6 +34,7 @@ func TestCredentialFillHandsPassword(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		o.Service().Credential(
+			t.Context(),
 			o.Message("alfa", `{"kind":"fill","offer":0,"trusted":true}`),
 		),
 	)
@@ -49,6 +50,7 @@ func TestCredentialFillHandsPassword(t *testing.T) {
 func TestCredentialUntrustedFillValidation(t *testing.T) {
 	o := service_tester.New(t).Offers()
 	e := o.Service().Credential(
+		t.Context(),
 		o.Message("alfa", `{"kind":"fill","offer":0,"trusted":false}`),
 	)
 	assert.True(t, validation.Is(e))
@@ -57,8 +59,12 @@ func TestCredentialUntrustedFillValidation(t *testing.T) {
 
 func TestCredentialFillAfterHostChangeValidation(t *testing.T) {
 	o := service_tester.New(t).Offers()
-	assert.FatalOnError(t, o.Client.Navigate("alfa", "https://other.example/"))
+	assert.FatalOnError(
+		t,
+		o.Client.Navigate(t.Context(), "alfa", "https://other.example/"),
+	)
 	e := o.Service().Credential(
+		t.Context(),
 		o.Message("alfa", `{"kind":"fill","offer":0,"trusted":true}`),
 	)
 	assert.True(t, validation.Is(e))
@@ -68,6 +74,7 @@ func TestCredentialFillAfterHostChangeValidation(t *testing.T) {
 func TestCredentialUnknownOfferNotFound(t *testing.T) {
 	o := service_tester.New(t).Offers()
 	e := o.Service().Credential(
+		t.Context(),
 		o.Message("alfa", `{"kind":"fill","offer":5,"trusted":true}`),
 	)
 	assert.True(t, not_found.Is(e))
@@ -78,6 +85,7 @@ func TestCredentialFillWithoutOffersNotFound(t *testing.T) {
 	o := service_tester.New(t)
 	o.Client.AddContext("alfa", "https://gate.example/")
 	e := o.Service().Credential(
+		t.Context(),
 		o.Message("alfa", `{"kind":"fill","offer":0,"trusted":true}`),
 	)
 	assert.True(t, not_found.Is(e))
@@ -91,6 +99,6 @@ func TestCredentialOtherChannelIgnored(t *testing.T) {
 	r.Parameters = []byte(
 		`{"channel":"other","data":{"type":"string","value":"{}"},"source":{"context":"alfa"}}`,
 	)
-	assert.FatalOnError(t, o.Service().Credential(r))
+	assert.FatalOnError(t, o.Service().Credential(t.Context(), r))
 	assert.Count(t, 0, o.Client.Calls())
 }

@@ -1,7 +1,9 @@
 package watch
 
-func (w *Watch) Poll() {
-	s, e := w.status()
+import "context"
+
+func (w *Watch) Poll(x context.Context) {
+	s, e := w.status(x)
 
 	if e != nil {
 		w.reachable.Set(0)

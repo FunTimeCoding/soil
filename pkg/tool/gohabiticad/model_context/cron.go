@@ -11,7 +11,7 @@ func (s *Server) cron(
 	x context.Context,
 	_ mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Cron()
+	result, e := s.service.Cron(x)
 
 	if e != nil {
 		return s.answer(x, e)

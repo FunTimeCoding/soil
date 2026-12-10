@@ -12,7 +12,7 @@ func (s *Server) GetTags(
 	x context.Context,
 	_ server.GetTagsRequestObject,
 ) (server.GetTagsResponseObject, error) {
-	result, e := s.service.Tags()
+	result, e := s.service.Tags(x)
 
 	if forbidden.Is(e) {
 		return server.GetTags403JSONResponse{Error: e.Error()}, nil

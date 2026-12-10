@@ -10,7 +10,7 @@ import (
 func TestMomentReachesMemoryPeer(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "building things")
+	a.Announce("building things")
 	a.MustCallTool(
 		constant.Moment,
 		map[string]any{constant.Line: "the build went green"},

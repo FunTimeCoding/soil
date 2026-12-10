@@ -13,7 +13,7 @@ func start(
 	j := createJob(k, namespace, cron, name)
 
 	if wait {
-		waitForDone(k, namespace, j.Name)
+		awaitJob(k, namespace, j.Name)
 		printLog(k, namespace, j.Name)
 	}
 }

@@ -1,0 +1,202 @@
+---
+openapi: "3.0.0"
+info:
+  title: gografanad
+  version: 1.0.0
+paths:
+  /api/dashboards:
+    get:
+      operationId: getDashboards
+      responses:
+        "200":
+          description: Every dashboard in git or in Grafana, with which side holds it and who last edited it.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Dashboard"
+        "503":
+          description: Grafana is down.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to read Grafana.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /api/dashboards/{identifier}:
+    get:
+      operationId: getDashboard
+      parameters:
+      - name: identifier
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: The dashboard file from git and the model Grafana holds, side by side.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardDetail"
+        "404":
+          description: Neither git nor Grafana holds the dashboard.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Grafana is down.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to read Grafana.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /api/dashboards/{identifier}/queries:
+    get:
+      operationId: getDashboardQueries
+      parameters:
+      - name: identifier
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Each panel's title, kind and query, as Grafana holds them.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PanelQuery"
+        "404":
+          description: Grafana holds no such dashboard.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Grafana is down.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to read Grafana.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    Dashboard:
+      type: object
+      required: [identifier, title, in_git, in_grafana, edited_outside]
+      properties:
+        identifier:
+          type: string
+        title:
+          type: string
+        in_git:
+          type: boolean
+        in_grafana:
+          type: boolean
+        version:
+          type: integer
+          format: int64
+        edited_by:
+          type: string
+        edited_at:
+          type: string
+          format: date-time
+        edited_outside:
+          type: boolean
+    DashboardDetail:
+      type: object
+      required: [identifier]
+      properties:
+        identifier:
+          type: string
+        git:
+          $ref: "#/components/schemas/GitDashboard"
+        grafana:
+          type: object
+          additionalProperties: true
+    GitDashboard:
+      type: object
+      required: [title, home, panels]
+      properties:
+        title:
+          type: string
+        home:
+          type: boolean
+        panels:
+          type: array
+          items:
+            $ref: "#/components/schemas/GitPanel"
+    GitPanel:
+      type: object
+      required: [kind, title, query]
+      properties:
+        kind:
+          type: string
+        title:
+          type: string
+        query:
+          type: string
+        legend:
+          type: string
+        unit:
+          type: string
+        thresholds:
+          type: object
+          additionalProperties:
+            type: number
+            format: double
+        columns:
+          type: array
+          items:
+            $ref: "#/components/schemas/Column"
+    Column:
+      type: object
+      required: [label, name]
+      properties:
+        label:
+          type: string
+        name:
+          type: string
+    PanelQuery:
+      type: object
+      required: [title, kind, query]
+      properties:
+        title:
+          type: string
+        kind:
+          type: string
+        query:
+          type: string
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+    ErrorResponse:
+      type: object
+      required: [error, event_identifier]
+      properties:
+        error:
+          type: string
+        event_identifier:
+          type: string

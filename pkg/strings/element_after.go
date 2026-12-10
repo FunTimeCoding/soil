@@ -6,7 +6,7 @@ func ElementAfter(
 ) string {
 	var result string
 
-	if p := IndexOf(search, v); p != -1 {
+	if p := Position(search, v); p != -1 {
 		result = v[p+1]
 	}
 

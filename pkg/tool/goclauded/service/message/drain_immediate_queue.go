@@ -17,7 +17,7 @@ func (s *Service) DrainImmediateQueue(
 		return nil, e
 	}
 
-	messages, f := s.messagesFor(result)
+	messages, f := s.entryMessages(result)
 
 	if f != nil {
 		return nil, f

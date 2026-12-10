@@ -14,6 +14,10 @@ const (
 )
 const CallsignReleaseWindow = 7 * 24 * time.Hour
 const (
+	SessionUnknown    = "unknown session - it sent no X-Claude-Session; start it with its callsign in GOCLAUDE_NAME"
+	SessionUnresolved = "could not resolve session - send X-Claude-Session or specify a target"
+)
+const (
 	CallsignReservationWindow = time.Minute
 	CallsignReservationTable  = "callsign_reservation"
 	ReservedAt                = "reserved_at"
@@ -168,24 +172,25 @@ const (
 )
 
 const (
-	SessionTable         = "session"
-	SummaryTable         = "summary"
-	LabelTable           = "label"
-	PulseTable           = "pulse"
-	MessageTable         = "message"
-	RateSnapshotTable    = "rate_snapshot"
-	FableSnapshotTable   = "fable_snapshot"
-	SummaryColumn        = "summary"
-	TokenUsageColumn     = "token_usage"
-	ModelColumn          = "model"
-	ContextPercentColumn = "context_percent"
-	ContextWindowColumn  = "context_window"
-	CompletionTable      = "completion"
-	CruiseSettingTable   = "cruise_setting"
-	CruiseModeColumn     = "mode"
-	CompletedAtColumn    = "completed_at"
-	GraceColumn          = "grace"
-	ReleasedColumn       = "released"
+	SessionTable              = "session"
+	ModelContextSessionColumn = "model_context_session"
+	SummaryTable              = "summary"
+	LabelTable                = "label"
+	PulseTable                = "pulse"
+	MessageTable              = "message"
+	RateSnapshotTable         = "rate_snapshot"
+	FableSnapshotTable        = "fable_snapshot"
+	SummaryColumn             = "summary"
+	TokenUsageColumn          = "token_usage"
+	ModelColumn               = "model"
+	ContextPercentColumn      = "context_percent"
+	ContextWindowColumn       = "context_window"
+	CompletionTable           = "completion"
+	CruiseSettingTable        = "cruise_setting"
+	CruiseModeColumn          = "mode"
+	CompletedAtColumn         = "completed_at"
+	GraceColumn               = "grace"
+	ReleasedColumn            = "released"
 )
 
 const (
@@ -250,7 +255,6 @@ const (
 	QueueMemoryUpdate    = "memory_update"
 	QueueMemoryCreate    = "memory_create"
 	QueueTimeout         = "timeout"
-	QueueReannounce      = "reannounce"
 
 	ImmediateLimit  = 6
 	ImmediateWindow = 5 * time.Minute

@@ -3,6 +3,7 @@ package model_context
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/caller"
 	"github.com/mark3labs/mcp-go/mcp"
 )
@@ -14,9 +15,7 @@ func (s *Server) targetSession(
 ) (string, *mcp.CallToolResult, error) {
 	if target == "" {
 		if c.Callsign == "" || c.SessionIdentifier == "" {
-			result, e := response.Fail(
-				"could not resolve session - announce first or specify a target",
-			)
+			result, e := response.Fail(constant.SessionUnresolved)
 
 			return "", result, e
 		}

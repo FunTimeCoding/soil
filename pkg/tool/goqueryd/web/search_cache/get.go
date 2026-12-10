@@ -16,12 +16,12 @@ func (c *Cache) Get(key string) *result.Outcome {
 
 	if time.Now().After(e.Expiry) {
 		delete(c.entries, key)
-		c.removeFromOrder(key)
+		c.forget(key)
 
 		return nil
 	}
 
-	c.promoteInOrder(key)
+	c.promote(key)
 
 	return e.Outcome
 }

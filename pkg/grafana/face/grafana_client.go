@@ -9,6 +9,8 @@ import (
 
 type GrafanaClient interface {
 	Dashboards(x context.Context) ([]*dashboard.Dashboard, error)
+	Dashboard(x context.Context, identifier string) (*dashboard.Dashboard, error)
+	AccountName(x context.Context) (string, error)
 	SaveDashboard(x context.Context, model any) error
 	DeleteDashboard(x context.Context, identifier string) error
 	SetHomeDashboard(x context.Context, identifier string) error

@@ -6,12 +6,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Status() (*status.Status, error) {
-	return peer.Guarded(
-		context.Background(),
-		s.guard,
-		func(context.Context) (*status.Status, error) {
-			return s.client.Health()
-		},
-	)
+func (s *Service) Status(x context.Context) (*status.Status, error) {
+	return peer.Guarded(x, s.guard, s.client.Health)
 }

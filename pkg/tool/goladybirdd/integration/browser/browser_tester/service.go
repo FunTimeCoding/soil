@@ -20,7 +20,10 @@ func (b *Tester) Service() *browser.Service {
 		w := navigation.New(constant.NavigationWindow, constant.NavigationLimit)
 		c := o.Client(w.Observe)
 		b.t.Cleanup(c.Close)
-		assert.FatalOnError(b.t, c.Subscribe(navigation.Events()...))
+		assert.FatalOnError(
+			b.t,
+			c.Subscribe(b.t.Context(), navigation.Events()...),
+		)
 		g := peer.New(
 			constant.LadybirdPeer,
 			c.Address(),

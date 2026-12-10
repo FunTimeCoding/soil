@@ -14,7 +14,7 @@ import (
 
 func TestKeysWhileMasterIsDownAnswerUnavailable(t *testing.T) {
 	v, _ := service_tester.New(t).Service()
-	_, e := v.Keys()
+	_, e := v.Keys(t.Context())
 	assert.True(t, unavailable.Is(e))
 }
 
@@ -39,7 +39,7 @@ func TestKeysAfterLoginAnswerMastersKeys(t *testing.T) {
 	deadline := time.Now().Add(5 * time.Second)
 
 	for time.Now().Before(deadline) {
-		keys, e := v.Keys()
+		keys, e := v.Keys(t.Context())
 
 		if e == nil {
 			assert.Strings(t, []string{"alfa"}, keys.Minions)

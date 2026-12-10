@@ -8,29 +8,42 @@ import (
 )
 
 type JellyfinClient interface {
-	Libraries() ([]*library.Library, error)
+	Libraries(x context.Context) ([]*library.Library, error)
 	SearchItems(
+		x context.Context,
 		term string,
 		types []string,
 		page int,
 		perPage int,
 	) ([]*item.Item, int, error)
-	Item(identifier string) (*item.Item, error)
-	Episodes(seriesIdentifier string) ([]*item.Item, error)
-	Tracks(albumIdentifier string) ([]*item.Item, error)
-	Sessions() ([]*session.Session, error)
+	Item(
+		x context.Context,
+		identifier string,
+	) (*item.Item, error)
+	Episodes(
+		x context.Context,
+		seriesIdentifier string,
+	) ([]*item.Item, error)
+	Tracks(
+		x context.Context,
+		albumIdentifier string,
+	) ([]*item.Item, error)
+	Sessions(x context.Context) ([]*session.Session, error)
 	Play(
+		x context.Context,
 		sessionIdentifier string,
 		itemIdentifiers []string,
 		playCommand string,
 		startPositionTicks int64,
 	) error
 	PlaybackCommand(
+		x context.Context,
 		sessionIdentifier string,
 		command string,
 		seekPositionTicks int64,
 	) error
 	SetVolume(
+		x context.Context,
 		sessionIdentifier string,
 		level int,
 	) error

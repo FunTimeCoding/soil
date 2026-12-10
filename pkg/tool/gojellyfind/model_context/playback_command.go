@@ -14,6 +14,7 @@ func (s *Server) PlaybackCommand(
 	a argument.PlaybackCommand,
 ) (*mcp.CallToolResult, error) {
 	e := s.service.PlaybackCommand(
+		x,
 		a.SessionIdentifier,
 		a.Command,
 		a.SeekPositionTicks,

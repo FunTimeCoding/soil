@@ -1,8 +1,14 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/errors/not_found"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/not_found"
+)
 
-func (c *Client) RemoveIntercept(intercept string) error {
+func (c *Client) RemoveIntercept(
+	_ context.Context,
+	intercept string,
+) error {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

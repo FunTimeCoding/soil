@@ -13,7 +13,7 @@ func (s *Server) ScoreTask(
 	x context.Context,
 	r server.ScoreTaskRequestObject,
 ) (server.ScoreTaskResponseObject, error) {
-	result, e := s.service.Score(r.Identifier, string(r.Direction))
+	result, e := s.service.Score(x, r.Identifier, string(r.Direction))
 
 	if not_found.Is(e) {
 		return server.ScoreTask404JSONResponse{Error: e.Error()}, nil

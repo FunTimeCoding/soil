@@ -19,5 +19,5 @@ func chunkGoSource(content string) []Chunk {
 		return nil
 	}
 
-	return splitAtBoundaries(content, boundaries)
+	return split(content, boundaries)
 }

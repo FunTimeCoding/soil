@@ -1,6 +1,7 @@
 package ladybird
 
 import (
+	"context"
 	"encoding/base64"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/browser/constant"
@@ -8,9 +9,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/response"
 )
 
-func (c *Client) Screenshot(context string) ([]byte, error) {
+func (c *Client) Screenshot(
+	x context.Context,
+	context string,
+) ([]byte, error) {
 	v, e := decodeResult[response.Capture](
-		c.send(constant.LadybirdCaptureMethod, request.NewTarget(context)),
+		c.send(x, constant.LadybirdCaptureMethod, request.NewTarget(context)),
 	)
 
 	if e != nil {

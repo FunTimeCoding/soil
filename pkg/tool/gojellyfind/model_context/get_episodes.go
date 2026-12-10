@@ -12,7 +12,7 @@ func (s *Server) GetEpisodes(
 	_ mcp.CallToolRequest,
 	a argument.GetEpisodes,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Episodes(a.SeriesIdentifier)
+	result, e := s.service.Episodes(x, a.SeriesIdentifier)
 
 	if e != nil {
 		return s.answer(x, e)

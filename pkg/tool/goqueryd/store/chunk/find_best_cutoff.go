@@ -20,7 +20,7 @@ func findBestCutoff(
 			break
 		}
 
-		if insideCodeFence(b.position, fences) {
+		if fenced(b.position, fences) {
 			continue
 		}
 

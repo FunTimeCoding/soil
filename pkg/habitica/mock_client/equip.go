@@ -1,6 +1,11 @@
 package mock_client
 
-func (c *Client) Equip(key string) error {
+import "context"
+
+func (c *Client) Equip(
+	_ context.Context,
+	key string,
+) error {
 	if c.Failure != nil {
 		return c.Failure
 	}

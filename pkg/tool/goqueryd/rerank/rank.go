@@ -37,10 +37,10 @@ func (r *Reranker) Rank(
 	}
 
 	results := make([]*rerank_result.Result, len(documents))
-	scoreByDocument := map[string]float64{}
+	documentScores := map[string]float64{}
 
 	for i, encoding := range encodings {
-		if score, okay := scoreByDocument[documents[i]]; okay {
+		if score, okay := documentScores[documents[i]]; okay {
 			results[i] = rerank_result.New(i, score)
 
 			continue
@@ -65,7 +65,7 @@ func (r *Reranker) Rank(
 		}
 
 		score := sigmoid(float64(r.session.OutputTensor.GetData()[0]))
-		scoreByDocument[documents[i]] = score
+		documentScores[documents[i]] = score
 		results[i] = rerank_result.New(i, score)
 	}
 

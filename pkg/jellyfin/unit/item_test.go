@@ -16,6 +16,7 @@ func TestItemIsFoundByItsIdentifier(t *testing.T) {
 		),
 	)
 	i, e := jellyfin_tester.New(t, s.URL).Item(
+		t.Context(),
 		"A1B2C3D4-E5F6-0718-293A-4B5C6D7E8F90",
 	)
 	assert.FatalOnError(t, e)
@@ -28,6 +29,7 @@ func TestUnknownItemIsNotFound(t *testing.T) {
 		upstream_server.WithAnswer(`{"Items":[],"TotalRecordCount":0}`),
 	)
 	_, e := jellyfin_tester.New(t, s.URL).Item(
+		t.Context(),
 		"0123456789abcdef0123456789abcdef",
 	)
 	assert.True(t, not_found.Is(e))
@@ -45,6 +47,6 @@ func TestMalformedIdentifierIsNotFoundDespiteUnrelatedItems(t *testing.T) {
 			`{"Items":[{"Id":"0f0e0d0c0b0a09080706050403020100","Name":"delta"}],"TotalRecordCount":1}`,
 		),
 	)
-	_, e := jellyfin_tester.New(t, s.URL).Item("alfa")
+	_, e := jellyfin_tester.New(t, s.URL).Item(t.Context(), "alfa")
 	assert.True(t, not_found.Is(e))
 }

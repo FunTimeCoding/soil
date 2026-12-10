@@ -1,6 +1,7 @@
 package ladybird
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/browser/constant"
 	"github.com/funtimecoding/soil/pkg/errors"
@@ -10,6 +11,7 @@ import (
 )
 
 func (c *Client) classic(
+	x context.Context,
 	method string,
 	route string,
 	body any,
@@ -27,6 +29,7 @@ func (c *Client) classic(
 			method,
 			join.Slash([]string{constant.LadybirdSessionRoute, session, route}),
 		).
+			WithContext(x).
 			WithNotation(body).
 			WithRefusal(classicRefusal).
 			WithClose(),

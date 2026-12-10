@@ -8,7 +8,7 @@ import (
 func (p *Panel) Validate() error {
 	kinds := 0
 
-	for _, title := range []string{p.Stat, p.Table, p.Logs} {
+	for _, title := range []string{p.Stat, p.Table, p.Logs, p.Series} {
 		if title != "" {
 			kinds++
 		}
@@ -16,7 +16,7 @@ func (p *Panel) Validate() error {
 
 	if kinds != 1 {
 		return fmt.Errorf(
-			"panel wants exactly one kind of stat, table or logs: %d given",
+			"panel wants exactly one kind of stat, table, logs or series: %d given",
 			kinds,
 		)
 	}
@@ -27,6 +27,10 @@ func (p *Panel) Validate() error {
 
 	if len(p.Columns) > 0 && p.Kind() != constant.TableKind {
 		return fmt.Errorf("columns on a panel not a table: %s", p.Title())
+	}
+
+	if p.Legend != "" && p.Kind() != constant.SeriesKind {
+		return fmt.Errorf("legend on a panel not a series: %s", p.Title())
 	}
 
 	return nil

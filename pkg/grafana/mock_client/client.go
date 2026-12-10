@@ -10,6 +10,7 @@ type Client struct {
 	failures    *failure.Failure
 	mutex       sync.Mutex
 	dashboards  map[string]map[string]any
+	editors     map[string]string
 	deleted     []string
 	datasources []*datasource.Datasource
 	home        string

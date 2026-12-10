@@ -1,7 +1,10 @@
 package salt
 
-import "github.com/funtimecoding/soil/pkg/provision/salt/basic/response"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/provision/salt/basic/response"
+)
 
-func (c *Client) Keys() (*response.KeysReturn, error) {
-	return c.basic.ListKeys()
+func (c *Client) Keys(x context.Context) (*response.KeysReturn, error) {
+	return c.basic.ListKeys(x)
 }

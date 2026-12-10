@@ -1,8 +1,12 @@
 package mock_client
 
-import "encoding/json"
+import (
+	"context"
+	"encoding/json"
+)
 
 func (c *Client) Evaluate(
+	_ context.Context,
 	context string,
 	expression string,
 ) (json.RawMessage, error) {

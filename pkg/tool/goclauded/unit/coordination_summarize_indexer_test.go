@@ -10,7 +10,7 @@ import (
 func TestSummarizePushesIndexer(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "building things")
+	a.Announce("building things")
 	a.MustCallTool(
 		constant.EditSession,
 		map[string]any{constant.Alias: "test-session"},
@@ -29,7 +29,7 @@ func TestSummarizePushesIndexer(t *testing.T) {
 func TestSummarizeAmendPushesUpdatedBody(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "building things")
+	a.Announce("building things")
 	a.MustCallTool(
 		constant.EditSession,
 		map[string]any{constant.Alias: "test-session"},

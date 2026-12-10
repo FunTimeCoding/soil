@@ -13,7 +13,7 @@ func (s *Server) RunCron(
 	x context.Context,
 	_ server.RunCronRequestObject,
 ) (server.RunCronResponseObject, error) {
-	result, e := s.service.Cron()
+	result, e := s.service.Cron(x)
 
 	if forbidden.Is(e) {
 		return server.RunCron403JSONResponse{Error: e.Error()}, nil

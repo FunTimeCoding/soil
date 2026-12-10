@@ -9,6 +9,7 @@ func AutoMigrate(d *gorm.DB) {
 	migrateCruiseSetting(d)
 	errors.PanicOnError(d.AutoMigrate(Models()...))
 	migrateCompletedAt(d)
+	migrateModelContextBinding(d)
 
 	if foreignKeysPrecondition(d) {
 		migrateEventMetadataConstraint(d)

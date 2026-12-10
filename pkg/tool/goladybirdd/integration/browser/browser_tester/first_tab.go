@@ -9,7 +9,7 @@ func (b *Tester) FirstTab() string {
 		b.t.Fatal("no daemon served yet")
 	}
 
-	contexts, e := b.tree()
+	contexts, e := b.tree(b.t.Context())
 	assert.FatalOnError(b.t, e)
 
 	return contexts[0].Identifier

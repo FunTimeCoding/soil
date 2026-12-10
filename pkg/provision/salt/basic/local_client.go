@@ -9,6 +9,7 @@ import (
 )
 
 func (c *Client) LocalClient(
+	x context.Context,
 	target string,
 	function string,
 	arguments []string,
@@ -16,7 +17,7 @@ func (c *Client) LocalClient(
 	var r response.Local
 
 	if e := c.Post(
-		context.Background(),
+		x,
 		"",
 		salt_command_request.Request{
 			Client:     constant.SaltLocalClient,

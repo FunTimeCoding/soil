@@ -22,7 +22,7 @@ func (s *Store) ResolveSessionIdentifier(query string) (*resolve_result.Result, 
 		seen[callsignSession.Identifier] = true
 		matches = append(
 			matches,
-			matchFrom(&callsignSession, constant.Callsign),
+			sessionMatch(&callsignSession, constant.Callsign),
 		)
 	}
 
@@ -39,7 +39,7 @@ func (s *Store) ResolveSessionIdentifier(query string) (*resolve_result.Result, 
 		seen[identifierSession.Identifier] = true
 		matches = append(
 			matches,
-			matchFrom(&identifierSession, constant.Identifier),
+			sessionMatch(&identifierSession, constant.Identifier),
 		)
 	}
 
@@ -52,7 +52,7 @@ func (s *Store) ResolveSessionIdentifier(query string) (*resolve_result.Result, 
 
 	if r.RowsAffected > 0 && !seen[aliasSession.Identifier] {
 		seen[aliasSession.Identifier] = true
-		matches = append(matches, matchFrom(&aliasSession, constant.Alias))
+		matches = append(matches, sessionMatch(&aliasSession, constant.Alias))
 	}
 
 	var slugSessions []session.Session
@@ -69,7 +69,7 @@ func (s *Store) ResolveSessionIdentifier(query string) (*resolve_result.Result, 
 			seen[slugSessions[i].Identifier] = true
 			matches = append(
 				matches,
-				matchFrom(&slugSessions[i], constant.Slug),
+				sessionMatch(&slugSessions[i], constant.Slug),
 			)
 		}
 	}
@@ -88,7 +88,10 @@ func (s *Store) ResolveSessionIdentifier(query string) (*resolve_result.Result, 
 	for i := range prefixSessions {
 		if !seen[prefixSessions[i].Identifier] {
 			seen[prefixSessions[i].Identifier] = true
-			matches = append(matches, matchFrom(&prefixSessions[i], "prefix"))
+			matches = append(
+				matches,
+				sessionMatch(&prefixSessions[i], "prefix"),
+			)
 		}
 	}
 

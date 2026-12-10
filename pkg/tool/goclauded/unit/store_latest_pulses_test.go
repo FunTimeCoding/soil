@@ -14,7 +14,7 @@ func TestLatestPulsesBySessions(t *testing.T) {
 	assert.FatalOnError(t, s.Store.SendPulse("session-1", "Ash", "first"))
 	assert.FatalOnError(t, s.Store.SendPulse("session-1", "Ash", "second"))
 	assert.FatalOnError(t, s.Store.SendPulse("session-2", "Blair", "only"))
-	result, e := s.Store.LatestPulsesBySessions(
+	result, e := s.Store.LatestPulses(
 		[]string{"session-1", "session-2", "session-3"},
 	)
 	assert.FatalOnError(t, e)
@@ -32,14 +32,14 @@ func TestLatestPulsesBySessionsAgreesWithFindLatestPulse(t *testing.T) {
 	single, found, e := s.Store.FindLatestPulse("session-1")
 	assert.FatalOnError(t, e)
 	assert.True(t, found)
-	batch, f := s.Store.LatestPulsesBySessions([]string{"session-1"})
+	batch, f := s.Store.LatestPulses([]string{"session-1"})
 	assert.FatalOnError(t, f)
 	assert.String(t, single.Body, batch["session-1"].Body)
 }
 
 func TestLatestPulsesBySessionsWithoutIdentifiers(t *testing.T) {
 	s := store_tester.New(t)
-	result, e := s.Store.LatestPulsesBySessions(nil)
+	result, e := s.Store.LatestPulses(nil)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, result)
 }

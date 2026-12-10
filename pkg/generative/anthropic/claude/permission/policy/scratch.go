@@ -37,5 +37,5 @@ func (w *Walk) scratch(word *syntax.Word) bool {
 
 	settled, okay := settle(path)
 
-	return okay && w.inside(settled)
+	return okay && w.encloses(settled)
 }

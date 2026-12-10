@@ -1,0 +1,52 @@
+{
+  "uid": "charlie",
+  "title": "Charlie",
+  "timezone": "browser",
+  "refresh": "30s",
+  "schemaVersion": 38,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Hotel Count",
+      "type": "stat",
+      "gridPos": {"x": 0, "y": 0, "w": 6, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "prometheus-alfa"},
+      "targets": [{"expr": "count(hotel_up)", "refId": "A"}]
+    },
+    {
+      "id": 2,
+      "title": "India Rate",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 4, "w": 24, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "prometheus-alfa"},
+      "targets": [
+        {
+          "expr": "sum by (instance) (rate(india_total[5m]))",
+          "refId": "A",
+          "legendFormat": "{{instance}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Bps",
+          "color": {"mode": "thresholds"},
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "red", "value": 100}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Juliet Level",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 12, "w": 24, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "prometheus-alfa"},
+      "targets": [{"expr": "juliet_level", "refId": "A"}]
+    }
+  ]
+}

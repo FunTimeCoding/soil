@@ -12,7 +12,7 @@ func (s *Server) ListSessions(
 	_ mcp.CallToolRequest,
 	_ argument.ListSessions,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Sessions()
+	result, e := s.service.Sessions(x)
 
 	if e != nil {
 		return s.answer(x, e)

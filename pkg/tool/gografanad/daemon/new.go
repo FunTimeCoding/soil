@@ -17,14 +17,11 @@ func New(
 ) *Daemon {
 	c := o.Client()
 	g := peer.New(constant.PeerName, o.Locator.Address(), c, l, r)
+	s := service.New(c, g, o.Dashboards, l)
 
 	return &Daemon{
-		guard: g,
-		clock: worker.New(
-			service.New(c, g, o.Dashboards, l).Apply,
-			l,
-			r,
-			constant.ApplyInterval,
-		),
+		service: s,
+		guard:   g,
+		clock:   worker.New(s.Apply, l, r, constant.ApplyInterval),
 	}
 }

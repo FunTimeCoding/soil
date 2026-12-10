@@ -18,7 +18,7 @@ func (s *Server) GetTasks(
 		taskType = string(*r.Params.Type)
 	}
 
-	result, e := s.service.Tasks(taskType)
+	result, e := s.service.Tasks(x, taskType)
 
 	if forbidden.Is(e) {
 		return server.GetTasks403JSONResponse{Error: e.Error()}, nil

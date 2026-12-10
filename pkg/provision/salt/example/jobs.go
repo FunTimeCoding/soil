@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/provision/salt"
 )
@@ -8,7 +9,7 @@ import (
 func Jobs() {
 	c := salt.NewEnvironment()
 	defer c.Close()
-	result, e := c.Jobs()
+	result, e := c.Jobs(context.Background())
 
 	if e != nil {
 		console.Format("error: %v\n", e)

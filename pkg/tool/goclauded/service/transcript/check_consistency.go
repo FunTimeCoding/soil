@@ -20,7 +20,7 @@ func (s *Service) CheckConsistency() {
 		}
 
 		s.store.CreateDiscovered(identifier)
-		s.RefreshFromCache(identifier)
+		s.RefreshCached(identifier)
 		s.logger.Structured(
 			"consistency_discovered",
 			constant.Identifier,

@@ -30,7 +30,7 @@ func (s *Server) SearchItems(
 		perPage = *r.Params.PerPage
 	}
 
-	result, e := s.service.SearchItems(r.Params.Q, types, page, perPage)
+	result, e := s.service.SearchItems(x, r.Params.Q, types, page, perPage)
 
 	if unavailable.Is(e) {
 		return server.SearchItems503JSONResponse{Error: e.Error()}, nil

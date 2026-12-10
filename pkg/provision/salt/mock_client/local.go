@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/provision/salt/basic/response/local_return"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/provision/salt/basic/response/local_return"
+)
 
 func (c *Client) Local(
+	_ context.Context,
 	_ string,
 	_ string,
 	_ []string,

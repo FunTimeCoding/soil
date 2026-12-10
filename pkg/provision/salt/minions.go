@@ -1,7 +1,10 @@
 package salt
 
-import "github.com/funtimecoding/soil/pkg/provision/salt/basic/response"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/provision/salt/basic/response"
+)
 
-func (c *Client) Minions() ([]response.Minion, error) {
-	return c.basic.ListMinions()
+func (c *Client) Minions(x context.Context) ([]response.Minion, error) {
+	return c.basic.ListMinions(x)
 }

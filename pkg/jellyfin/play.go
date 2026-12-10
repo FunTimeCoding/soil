@@ -1,12 +1,14 @@
 package jellyfin
 
 import (
+	"context"
 	"fmt"
 	"net/url"
 	"strings"
 )
 
 func (c *Client) Play(
+	x context.Context,
 	sessionIdentifier string,
 	itemIDs []string,
 	playCommand string,
@@ -21,6 +23,7 @@ func (c *Client) Play(
 	}
 
 	return c.basic.Post(
+		x,
 		fmt.Sprintf("/Sessions/%s/Playing", sessionIdentifier),
 		v,
 		nil,

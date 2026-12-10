@@ -27,7 +27,7 @@ func (s *Service) RetargetReferences(
 
 	for _, m := range moves {
 		for _, p := range []string{m.Old, m.New} {
-			if !system.InsideDirectory(directory, modulePath(directory, p)) {
+			if !system.Encloses(directory, modulePath(directory, p)) {
 				return commit.FailValidation(
 					refused,
 					fmt.Sprintf("%s is outside the module", p),

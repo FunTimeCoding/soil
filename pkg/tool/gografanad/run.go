@@ -10,6 +10,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gografanad/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gografanad/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gografanad/option"
+	"github.com/funtimecoding/soil/pkg/web"
+	"github.com/funtimecoding/soil/pkg/web/guard"
 )
 
 func Run(
@@ -17,6 +19,7 @@ func Run(
 	i face.Instrument,
 ) {
 	r := i.Reporter()
+	t := i.Recorder()
 	l := logger.New(context.Background())
 	m := metric.New()
 	d := daemon.New(o, l, r)
@@ -25,5 +28,14 @@ func Run(
 	c.WithWorkers(d.Workers()...)
 	c.WithServer(
 		server.New(constant.Identity, &o.Metric, r, m.Mount),
+	).WithServer(
+		server.New(
+			constant.Identity,
+			&o.Web,
+			r,
+			func(g *guard.Mux) {
+				d.Mount(r, t, g)
+			},
+		).WithMiddleware(web.RecoveryMiddleware(r)).WithProtected(),
 	).RunUntilSignal()
 }

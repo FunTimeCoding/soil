@@ -21,6 +21,6 @@ func (c *Cache) Put(
 	}
 
 	c.entries[key] = search_cache_entry.New(outcome, time.Now().Add(c.ttl))
-	c.removeFromOrder(key)
+	c.forget(key)
 	c.order = append(c.order, key)
 }

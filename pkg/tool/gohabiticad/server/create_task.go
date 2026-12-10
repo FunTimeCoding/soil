@@ -21,7 +21,7 @@ func (s *Server) CreateTask(
 		c.Notes = *r.Body.Notes
 	}
 
-	result, e := s.service.CreateTask(c)
+	result, e := s.service.CreateTask(x, c)
 
 	if forbidden.Is(e) {
 		return server.CreateTask403JSONResponse{Error: e.Error()}, nil

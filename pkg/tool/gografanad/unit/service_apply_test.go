@@ -32,10 +32,10 @@ func TestApplyHomeUnsetAfterFailedSave(t *testing.T) {
 
 func TestApplyDeletesUnnamedDashboard(t *testing.T) {
 	s := service_tester.New(t)
-	s.Client.Add("charlie", "Charlie")
+	s.Client.Add("delta", "Delta")
 	assert.Count(t, 0, s.Apply())
-	assert.Strings(t, []string{"charlie"}, s.Client.Deleted())
-	assert.Nil(t, s.Client.Saved("charlie"))
+	assert.Strings(t, []string{"delta"}, s.Client.Deleted())
+	assert.Nil(t, s.Client.Saved("delta"))
 }
 
 func TestApplyNamedDashboardOverwritten(t *testing.T) {
@@ -67,16 +67,16 @@ func TestApplySeveralDatasourcesDefaultChosen(t *testing.T) {
 
 func TestApplySaveFailureReported(t *testing.T) {
 	s := service_tester.New(t)
-	s.Client.Add("charlie", "Charlie")
+	s.Client.Add("delta", "Delta")
 	s.Client.Fail(s.Client.SaveDashboard, errors.New("alfa"))
-	assert.Count(t, 2, s.Apply())
-	assert.Strings(t, []string{"charlie"}, s.Client.Deleted())
+	assert.Count(t, 3, s.Apply())
+	assert.Strings(t, []string{"delta"}, s.Client.Deleted())
 }
 
 func TestApplyReachedRunEndsApplying(t *testing.T) {
 	s := service_tester.New(t)
 	assert.Count(t, 0, s.Apply())
-	s.Client.Add("charlie", "Charlie")
+	s.Client.Add("delta", "Delta")
 	assert.Count(t, 0, s.Apply())
 	assert.Count(t, 0, s.Client.Deleted())
 }
@@ -93,7 +93,7 @@ func TestApplyUnreachedGrafanaRetried(t *testing.T) {
 func TestApplyReachedFailureNotRetried(t *testing.T) {
 	s := service_tester.New(t)
 	s.Client.Fail(s.Client.SaveDashboard, errors.New("alfa"))
-	assert.Count(t, 2, s.Apply())
+	assert.Count(t, 3, s.Apply())
 	s.Client.Fail(s.Client.SaveDashboard, nil)
 	assert.Count(t, 0, s.Apply())
 	assert.Nil(t, s.Client.Saved("alfa"))
@@ -108,7 +108,7 @@ func TestApplyAmbiguousDatasourcesNotRetried(t *testing.T) {
 
 func TestApplyListFailureSkipsDeletion(t *testing.T) {
 	s := service_tester.New(t)
-	s.Client.Add("charlie", "Charlie")
+	s.Client.Add("delta", "Delta")
 	s.Client.Fail(s.Client.Dashboards, errors.New("alfa"))
 	assert.Count(t, 1, s.Apply())
 	assert.Count(t, 0, s.Client.Deleted())

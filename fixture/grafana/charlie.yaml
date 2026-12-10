@@ -1,0 +1,11 @@
+title: Charlie
+panels:
+- stat: Hotel Count
+  query: count(hotel_up)
+- series: India Rate
+  query: sum by (instance) (rate(india_total[5m]))
+  legend: '{{instance}}'
+  unit: Bps
+  thresholds: {red: 100}
+- series: Juliet Level
+  query: juliet_level

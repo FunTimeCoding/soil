@@ -7,7 +7,7 @@ import (
 )
 
 func (s *Service) Render(entries []queue.Entry) (string, error) {
-	messages, e := s.messagesFor(entries)
+	messages, e := s.entryMessages(entries)
 
 	if e != nil {
 		return "", e

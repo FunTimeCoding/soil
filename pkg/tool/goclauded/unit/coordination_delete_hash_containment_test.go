@@ -57,7 +57,7 @@ func TestDeleteHashStaysOutOfMachineSurfaces(t *testing.T) {
 	assert.FatalOnError(t, f)
 	assert.StringNotContains(t, hash, string(list.Body))
 	a := s.NewSession()
-	a.Announce(a.Name(), "hash containment")
+	a.Announce("hash containment")
 	assert.StringNotContains(
 		t,
 		hash,

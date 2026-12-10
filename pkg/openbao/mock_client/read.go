@@ -1,12 +1,16 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/openbao/constant"
 	"maps"
 )
 
-func (c *Client) Read(path string) (map[string]string, error) {
+func (c *Client) Read(
+	_ context.Context,
+	path string,
+) (map[string]string, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

@@ -24,9 +24,10 @@ const (
 )
 
 const (
-	StatPanel  = "stat"
-	TablePanel = "table"
-	LogsPanel  = "logs"
+	StatPanel   = "stat"
+	TablePanel  = "table"
+	LogsPanel   = "logs"
+	SeriesPanel = "timeseries"
 )
 
 const (
@@ -43,4 +44,9 @@ const (
 	OrganizeTransformation = "organize"
 )
 
-const FixtureToken = "alfa"
+const DashboardKind = "dashboard"
+const (
+	FixtureToken   = "alfa"
+	FixtureAccount = "bravo"
+	FixtureEditor  = "charlie"
+)

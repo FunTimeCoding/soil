@@ -1,9 +1,12 @@
 package habitica
 
-import "github.com/funtimecoding/soil/pkg/habitica/cron"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/habitica/cron"
+)
 
-func (c *Client) Cron() (*cron.Cron, error) {
-	before, e := c.user()
+func (c *Client) Cron(x context.Context) (*cron.Cron, error) {
+	before, e := c.user(x)
 
 	if e != nil {
 		return cron.Stub(), e
@@ -16,11 +19,11 @@ func (c *Client) Cron() (*cron.Cron, error) {
 		return result, nil
 	}
 
-	if f := c.basic.PostDiscard("/cron"); f != nil {
+	if f := c.basic.PostDiscard(x, "/cron"); f != nil {
 		return cron.Stub(), f
 	}
 
-	after, g := c.user()
+	after, g := c.user(x)
 
 	if g != nil {
 		return cron.Stub(), g

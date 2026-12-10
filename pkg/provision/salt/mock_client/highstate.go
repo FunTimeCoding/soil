@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/provision/salt/basic/response/local_return"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/provision/salt/basic/response/local_return"
+)
 
 func (c *Client) Highstate(
+	_ context.Context,
 	_ string,
 ) (map[string]local_return.LocalReturn, error) {
 	if e := c.failures.Caller(); e != nil {

@@ -36,7 +36,7 @@ func TestSSEPushesAfterMutation(t *testing.T) {
 	events, disconnect := v.Subscribe(s)
 	defer disconnect()
 	v.NextNamed(events, constant.Activity)
-	a.Announce(a.Name(), "trigger notification")
+	a.Announce("trigger notification")
 	e := v.NextNamed(events, constant.Roster)
 	assert.StringContains(t, "trigger notification", e.Payload)
 }
@@ -44,7 +44,7 @@ func TestSSEPushesAfterMutation(t *testing.T) {
 func TestSSEPushesEachRosterCardsState(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "carded topic")
+	a.Announce("carded topic")
 	v := event_tester.New(t)
 	events, disconnect := v.Subscribe(s)
 	defer disconnect()
@@ -58,7 +58,7 @@ func TestSSEPushesEachRosterCardsState(t *testing.T) {
 func TestSSEMultiLineBody(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "setup")
+	a.Announce("setup")
 	a.MustCallTool(
 		constant.Summarize,
 		map[string]any{constant.Body: "line one\nline two\nline three"},

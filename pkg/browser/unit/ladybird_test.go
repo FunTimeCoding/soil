@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/browser/constant"
 	"github.com/funtimecoding/soil/pkg/browser/face"
@@ -30,7 +31,7 @@ func TestLadybirdTreeDecodesContexts(t *testing.T) {
 		constant.LadybirdTreeMethod,
 		`{"contexts":[{"context":"c1","url":"about:blank","children":[]}]}`,
 	)
-	contexts, e := l.Client.Tree()
+	contexts, e := l.Client.Tree(t.Context())
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, contexts)
 	assert.String(t, "c1", contexts[0].Identifier)
@@ -41,7 +42,10 @@ func TestLadybirdTreeDecodesContexts(t *testing.T) {
 func TestLadybirdPreloadCarriesChannel(t *testing.T) {
 	l := ladybird_tester.New(t)
 	l.Server.Answer(constant.LadybirdPreloadMethod, `{"script":"p1"}`)
-	assert.FatalOnError(t, l.Client.AddPreloadScript("(send) => {}", "alfa"))
+	assert.FatalOnError(
+		t,
+		l.Client.AddPreloadScript(t.Context(), "(send) => {}", "alfa"),
+	)
 	r := l.Server.Last()
 	assert.String(t, "script.addPreloadScript", r.Method)
 	assert.String(
@@ -54,7 +58,7 @@ func TestLadybirdPreloadCarriesChannel(t *testing.T) {
 func TestLadybirdCreateTabInBackground(t *testing.T) {
 	l := ladybird_tester.New(t)
 	l.Server.Answer(constant.LadybirdCreateMethod, `{"context":"c9"}`)
-	context, e := l.Client.CreateTab(true)
+	context, e := l.Client.CreateTab(t.Context(), true)
 	assert.FatalOnError(t, e)
 	assert.String(t, "c9", context)
 	assert.String(
@@ -67,7 +71,7 @@ func TestLadybirdCreateTabInBackground(t *testing.T) {
 func TestLadybirdCloseTabNamesContext(t *testing.T) {
 	l := ladybird_tester.New(t)
 	l.Server.Answer(constant.LadybirdCloseMethod, `{}`)
-	assert.FatalOnError(t, l.Client.CloseTab("c9"))
+	assert.FatalOnError(t, l.Client.CloseTab(t.Context(), "c9"))
 	assert.String(t, "browsingContext.close", l.Server.Last().Method)
 	assert.String(
 		t,
@@ -79,7 +83,7 @@ func TestLadybirdCloseTabNamesContext(t *testing.T) {
 func TestLadybirdInterceptLimitedToTab(t *testing.T) {
 	l := ladybird_tester.New(t)
 	l.Server.Answer(constant.LadybirdAddInterceptMethod, `{"intercept":"i1"}`)
-	intercept, e := l.Client.AddIntercept("c9")
+	intercept, e := l.Client.AddIntercept(t.Context(), "c9")
 	assert.FatalOnError(t, e)
 	assert.String(t, "i1", intercept)
 	assert.String(
@@ -88,7 +92,7 @@ func TestLadybirdInterceptLimitedToTab(t *testing.T) {
 		notation.Encode(l.Server.Last().Parameters, false),
 	)
 	l.Server.Answer(constant.LadybirdRemoveInterceptMethod, `{}`)
-	assert.FatalOnError(t, l.Client.RemoveIntercept("i1"))
+	assert.FatalOnError(t, l.Client.RemoveIntercept(t.Context(), "i1"))
 	assert.String(
 		t,
 		`{"intercept":"i1"}`,
@@ -99,7 +103,7 @@ func TestLadybirdInterceptLimitedToTab(t *testing.T) {
 func TestLadybirdProvideBlankAnswersRequest(t *testing.T) {
 	l := ladybird_tester.New(t)
 	l.Server.Answer(constant.LadybirdProvideMethod, `{}`)
-	assert.FatalOnError(t, l.Client.ProvideBlank("r7"))
+	assert.FatalOnError(t, l.Client.ProvideBlank(t.Context(), "r7"))
 	assert.String(
 		t,
 		`{"body":{"type":"string","value":"<title>cleaning</title>"},"headers":[{"name":"Content-Type","value":{"type":"string","value":"text/html"}}],"reasonPhrase":"OK","request":"r7","statusCode":200}`,
@@ -109,7 +113,7 @@ func TestLadybirdProvideBlankAnswersRequest(t *testing.T) {
 
 func TestLadybirdDeleteCookiesOnTab(t *testing.T) {
 	l := ladybird_tester.New(t)
-	assert.FatalOnError(t, l.Client.DeleteCookies("c9"))
+	assert.FatalOnError(t, l.Client.DeleteCookies(t.Context(), "c9"))
 	assert.String(t, "c9", l.Server.Window())
 	assert.Integer(t, 1, l.Server.Clearings())
 }
@@ -117,7 +121,7 @@ func TestLadybirdDeleteCookiesOnTab(t *testing.T) {
 func TestLadybirdDeleteCookiesMissingWindowNotFound(t *testing.T) {
 	l := ladybird_tester.New(t)
 	l.Server.MissingWindow("gone")
-	e := l.Client.DeleteCookies("gone")
+	e := l.Client.DeleteCookies(t.Context(), "gone")
 	assert.True(t, not_found.Is(e))
 	assert.Integer(t, 0, l.Server.Clearings())
 }
@@ -129,7 +133,7 @@ func TestLadybirdMissingFrameNotFound(t *testing.T) {
 		constant.LadybirdNoSuchFrame,
 		"Frame not found",
 	)
-	e := l.Client.Navigate("c1", "https://example.com/")
+	e := l.Client.Navigate(t.Context(), "c1", "https://example.com/")
 	assert.True(t, not_found.Is(e))
 	assert.String(
 		t,
@@ -145,7 +149,10 @@ func TestLadybirdInvalidArgumentValidation(t *testing.T) {
 		constant.LadybirdInvalidArgument,
 		"bad url",
 	)
-	assert.True(t, validation.Is(l.Client.Navigate("c1", "not a locator")))
+	assert.True(
+		t,
+		validation.Is(l.Client.Navigate(t.Context(), "c1", "not a locator")),
+	)
 }
 
 func TestLadybirdFailedNavigationNotFound(t *testing.T) {
@@ -155,7 +162,7 @@ func TestLadybirdFailedNavigationNotFound(t *testing.T) {
 		constant.LadybirdUnknownError,
 		constant.LadybirdNavigationFailed,
 	)
-	e := l.Client.Navigate("c1", "https://host.invalid/")
+	e := l.Client.Navigate(t.Context(), "c1", "https://host.invalid/")
 	assert.True(t, not_found.Is(e))
 	assert.String(
 		t,
@@ -171,13 +178,13 @@ func TestLadybirdUnknownErrorOutsideNavigationUnexpected(t *testing.T) {
 		constant.LadybirdUnknownError,
 		constant.LadybirdNavigationFailed,
 	)
-	_, e := l.Client.Screenshot("c1")
+	_, e := l.Client.Screenshot(t.Context(), "c1")
 	assert.True(t, unexpected.Is(e))
 	assert.False(t, not_found.Is(e))
 }
 
 func TestLadybirdUnknownCommandUnexpected(t *testing.T) {
-	_, e := ladybird_tester.New(t).Client.Screenshot("c1")
+	_, e := ladybird_tester.New(t).Client.Screenshot(t.Context(), "c1")
 	assert.True(t, unexpected.Is(e))
 	assert.False(t, not_found.Is(e))
 }
@@ -188,7 +195,7 @@ func TestLadybirdScriptExceptionValidation(t *testing.T) {
 		constant.LadybirdEvaluateMethod,
 		`{"type":"exception","exceptionDetails":{"text":"ReferenceError: x"}}`,
 	)
-	_, e := l.Client.Evaluate("c1", "x")
+	_, e := l.Client.Evaluate(t.Context(), "c1", "x")
 	assert.True(t, validation.Is(e))
 	assert.String(t, "script exception: ReferenceError: x", e.Error())
 }
@@ -199,7 +206,7 @@ func TestLadybirdEvaluateReturnsResult(t *testing.T) {
 		constant.LadybirdEvaluateMethod,
 		`{"type":"success","result":{"type":"number","value":3}}`,
 	)
-	result, e := l.Client.Evaluate("c1", "1+2")
+	result, e := l.Client.Evaluate(t.Context(), "c1", "1+2")
 	assert.FatalOnError(t, e)
 	assert.String(t, `{"type":"number","value":3}`, string(result))
 }
@@ -207,7 +214,7 @@ func TestLadybirdEvaluateReturnsResult(t *testing.T) {
 func TestLadybirdScreenshotDecodesImage(t *testing.T) {
 	l := ladybird_tester.New(t)
 	l.Server.Answer(constant.LadybirdCaptureMethod, `{"data":"cG5n"}`)
-	image, e := l.Client.Screenshot("c1")
+	image, e := l.Client.Screenshot(t.Context(), "c1")
 	assert.FatalOnError(t, e)
 	assert.String(t, "png", string(image))
 }
@@ -215,7 +222,7 @@ func TestLadybirdScreenshotDecodesImage(t *testing.T) {
 func TestLadybirdEventReachesCallback(t *testing.T) {
 	l := ladybird_tester.New(t)
 	l.Server.Answer(constant.LadybirdSubscribeMethod, `{}`)
-	assert.FatalOnError(t, l.Client.Subscribe("log.entryAdded"))
+	assert.FatalOnError(t, l.Client.Subscribe(t.Context(), "log.entryAdded"))
 	l.Server.Emit("log.entryAdded", `{"level":"info","text":"hello"}`)
 	r := l.Event()
 	assert.String(t, "log.entryAdded", r.Method)
@@ -235,9 +242,21 @@ func TestLadybirdCloseSurvivesStoppedDriver(t *testing.T) {
 	assert.False(t, l.Server.Deleted())
 }
 
+func TestCancelledCallerNeverReachesLadybird(t *testing.T) {
+	l := ladybird_tester.New(t)
+	l.Server.Answer(constant.LadybirdTreeMethod, `{"contexts":[]}`)
+	x, cancel := context.WithCancel(t.Context())
+	cancel()
+	_, e := l.Client.Screenshot(x, "c1")
+	assert.ErrorIs(t, e, context.Canceled)
+	_, f := l.Client.Tree(t.Context())
+	assert.FatalOnError(t, f)
+	assert.Strings(t, []string{"browsingContext.getTree"}, l.Server.Methods())
+}
+
 func TestLadybirdTreeAfterCloseUnavailable(t *testing.T) {
 	l := ladybird_tester.New(t)
 	l.Client.Close()
-	_, e := l.Client.Tree()
+	_, e := l.Client.Tree(t.Context())
 	assert.True(t, unavailable.Is(e))
 }

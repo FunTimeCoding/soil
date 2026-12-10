@@ -17,7 +17,7 @@ func importDirectory(
 		return nil, nil
 	}
 
-	base := inDirectory(directory, slices.Concat(p.GoFiles, p.CgoFiles))
+	base := joinedPaths(directory, slices.Concat(p.GoFiles, p.CgoFiles))
 	var node *Node
 
 	if len(base) > 0 {
@@ -25,7 +25,7 @@ func importDirectory(
 	}
 
 	var units []*Node
-	internal := slices.Concat(base, inDirectory(directory, p.TestGoFiles))
+	internal := slices.Concat(base, joinedPaths(directory, p.TestGoFiles))
 
 	if len(internal) > 0 {
 		units = append(
@@ -45,7 +45,7 @@ func importDirectory(
 			NewNode(
 				join.Empty(path, "_test"),
 				directory,
-				inDirectory(directory, p.XTestGoFiles),
+				joinedPaths(directory, p.XTestGoFiles),
 				p.XTestImports,
 			),
 		)

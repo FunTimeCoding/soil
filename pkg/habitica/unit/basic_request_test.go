@@ -26,6 +26,7 @@ func TestGetSendsCredentialsAndUnwrapsEnvelope(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		habitica_tester.New(t, s.URL).Get(
+			t.Context(),
 			"/tasks/user",
 			url.Values{constant.TypeParameter: {"todos"}},
 			&out,
@@ -48,6 +49,7 @@ func TestPostSendsParametersAndNotation(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		habitica_tester.New(t, s.URL).Post(
+			t.Context(),
 			"/user/allocate",
 			url.Values{constant.StatParameter: {"str"}},
 			map[string]string{"text": "delta"},
@@ -66,7 +68,10 @@ func TestPostSendsParametersAndNotation(t *testing.T) {
 
 func TestPostDiscardIgnoresAnswer(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer("not notation"))
-	assert.FatalOnError(t, habitica_tester.New(t, s.URL).PostDiscard("/cron"))
+	assert.FatalOnError(
+		t,
+		habitica_tester.New(t, s.URL).PostDiscard(t.Context(), "/cron"),
+	)
 	assert.String(t, "/api/v3/cron", s.Last().URL.Path)
 }
 
@@ -79,7 +84,7 @@ func TestRefusalCarriesMessage(t *testing.T) {
 		),
 	)
 	var out map[string]string
-	e := habitica_tester.New(t, s.URL).Get("/user", nil, &out)
+	e := habitica_tester.New(t, s.URL).Get(t.Context(), "/user", nil, &out)
 	assert.True(t, unexpected.Is(e))
 	assert.StringContains(t, "echo refused", e.Error())
 }
@@ -93,7 +98,12 @@ func TestForbiddenAnswerIsFault(t *testing.T) {
 		),
 	)
 	var out map[string]string
-	e := habitica_tester.New(t, s.URL).Get("/tasks/user", nil, &out)
+	e := habitica_tester.New(t, s.URL).Get(
+		t.Context(),
+		"/tasks/user",
+		nil,
+		&out,
+	)
 	assert.True(t, unexpected.Is(e))
 }
 
@@ -105,7 +115,7 @@ func TestConflictIsConflict(t *testing.T) {
 			`{"success":false,"error":"Conflict","message":"cron already run"}`,
 		),
 	)
-	e := habitica_tester.New(t, s.URL).PostDiscard("/cron")
+	e := habitica_tester.New(t, s.URL).PostDiscard(t.Context(), "/cron")
 	assert.True(t, conflict.Is(e))
 }
 
@@ -118,7 +128,7 @@ func TestAnswerOtherThanClassesStaysUnexpected(t *testing.T) {
 		),
 	)
 	var out map[string]string
-	e := habitica_tester.New(t, s.URL).Get("/user", nil, &out)
+	e := habitica_tester.New(t, s.URL).Get(t.Context(), "/user", nil, &out)
 	assert.True(t, unexpected.Is(e))
 }
 
@@ -132,6 +142,7 @@ func TestMissingTaskIsNotFound(t *testing.T) {
 	)
 	var out map[string]string
 	e := habitica_tester.New(t, s.URL).Post(
+		t.Context(),
 		"/tasks/foxtrot/score/up",
 		nil,
 		nil,
@@ -150,6 +161,7 @@ func TestBadRequestIsValidation(t *testing.T) {
 	)
 	var out map[string]string
 	e := habitica_tester.New(t, s.URL).Rejecting().Post(
+		t.Context(),
 		"/user/allocate",
 		nil,
 		nil,
@@ -168,6 +180,12 @@ func TestBadRequestElsewhereIsFault(t *testing.T) {
 		),
 	)
 	var out map[string]string
-	e := habitica_tester.New(t, s.URL).Post("/tasks/user", nil, nil, &out)
+	e := habitica_tester.New(t, s.URL).Post(
+		t.Context(),
+		"/tasks/user",
+		nil,
+		nil,
+		&out,
+	)
 	assert.True(t, unexpected.Is(e))
 }

@@ -1,8 +1,12 @@
 package mock_client
 
-import "maps"
+import (
+	"context"
+	"maps"
+)
 
 func (c *Client) Put(
+	_ context.Context,
 	path string,
 	values map[string]string,
 ) error {

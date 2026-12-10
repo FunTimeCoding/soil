@@ -20,6 +20,7 @@ func (c *Client) SaveDashboard(
 	defer c.mutex.Unlock()
 	identifier, _ := result[constant.IdentifierKey].(string)
 	c.dashboards[identifier] = result
+	c.editors[identifier] = constant.FixtureAccount
 
 	return nil
 }

@@ -12,6 +12,9 @@ func WithDownMaster() Option {
 		c.Fail(c.Reachable, outage_tester.RefusedDial())
 		c.Fail(c.Keys, outage_tester.RefusedDial())
 		c.Fail(c.Minions, outage_tester.RefusedDial())
+		c.Fail(c.Jobs, outage_tester.RefusedDial())
+		c.Fail(c.Job, outage_tester.RefusedDial())
+		c.Fail(c.LocalAsync, outage_tester.RefusedDial())
 		o.master = func() face.SaltClient { return c }
 	}
 }

@@ -17,9 +17,10 @@ or invoke it explicitly when a session feels under-informed.
    always-tier memories in full, topic-matched memories in full,
    and an index of everything else.
 
-2. **Announce.** Call `announce` on goclauded with your pool name
-   (shown in the hook context as "Called <name> today") and a
-   short topic. If no topic has been stated yet, announce
+2. **Announce.** Call `announce` on goclauded with a short topic;
+   it knows your name (shown in the hook context as "Called <name>
+   today") from your session's header. If no topic has been stated
+   yet, announce
    with "waking up" — you can re-announce later when scope
    sharpens.
 

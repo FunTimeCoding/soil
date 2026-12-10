@@ -1,5 +1,10 @@
 package salt
 
-func (c *Client) DeleteKey(minion string) ([]string, error) {
-	return c.basic.DeleteKey(minion)
+import "context"
+
+func (c *Client) DeleteKey(
+	x context.Context,
+	minion string,
+) ([]string, error) {
+	return c.basic.DeleteKey(x, minion)
 }

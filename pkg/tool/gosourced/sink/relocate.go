@@ -10,8 +10,8 @@ func (s *Sink) Relocate(
 	path string,
 	target string,
 ) {
-	if !system.InsideDirectory(s.root, path) ||
-		!system.InsideDirectory(s.root, target) {
+	if !system.Encloses(s.root, path) ||
+		!system.Encloses(s.root, target) {
 		return
 	}
 

@@ -10,7 +10,7 @@ func (s *Server) minions(
 	x context.Context,
 	_ mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Minions()
+	result, e := s.service.Minions(x)
 
 	if e != nil {
 		return s.answer(x, e)

@@ -1,11 +1,13 @@
 package jellyfin
 
 import (
+	"context"
 	"fmt"
 	"net/url"
 )
 
 func (c *Client) PlaybackCommand(
+	x context.Context,
 	sessionIdentifier string,
 	command string,
 	seekPositionTicks int64,
@@ -17,6 +19,7 @@ func (c *Client) PlaybackCommand(
 	}
 
 	return c.basic.Rejecting().Post(
+		x,
 		fmt.Sprintf("/Sessions/%s/Playing/%s", sessionIdentifier, command),
 		v,
 		nil,

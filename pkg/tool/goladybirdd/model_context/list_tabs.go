@@ -13,7 +13,7 @@ func (s *Server) ListTabs(
 	_ mcp.CallToolRequest,
 	_ argument.ListTabs,
 ) (*mcp.CallToolResult, error) {
-	tabs, e := s.service.Tabs()
+	tabs, e := s.service.Tabs(x)
 
 	if e != nil {
 		return s.captureDetail(x, e)

@@ -8,11 +8,10 @@ import (
 )
 
 func (c *Client) Put(
+	x context.Context,
 	path string,
 	values map[string]string,
 ) error {
-	x := context.Background()
-
 	if e := c.authenticate(x); e != nil {
 		return e
 	}

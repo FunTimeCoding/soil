@@ -11,10 +11,9 @@ completions, and summaries are shared.
 
     announce → [update]* → complete → [announce next | release]
 
-**announce** - declare your name and topic. Binds your identity
-to the MCP transport. Re-announce when scope changes; each call
-replaces the previous topic. The name parameter is your assigned
-pool name (shown in hook context).
+**announce** - declare your topic. goclauded knows who you are from
+the X-Claude-Session header your session sends. Re-announce when
+scope changes; each call replaces the previous topic.
 
 **update** - record a milestone and update the roster topic
 without completing. Logs to the completion table so other

@@ -122,3 +122,28 @@ func TestUpdateAudienceReplacesList(t *testing.T) {
 	assert.String(t, "client_credentials", row.GrantTypes)
 	assert.String(t, "charlie delta", row.Audiences)
 }
+
+func TestUpdateAudienceKeepsPublicClientWithoutClientCredentials(t *testing.T) {
+	b := base.New(t)
+	_, e := b.Service().RegisterClient(
+		register_client.NewFleetRequest(
+			"alfa",
+			[]string{"http://127.0.0.1/callback"},
+			[]string{"bravo"},
+			nil,
+		).WithPublic(),
+	)
+	assert.FatalOnError(t, e)
+	row, f := b.Service().UpdateClient(
+		"alfa",
+		nil,
+		nil,
+		nil,
+		nil,
+		"",
+		[]string{"bravo", "charlie"},
+	)
+	assert.FatalOnError(t, f)
+	assert.String(t, "authorization_code refresh_token", row.GrantTypes)
+	assert.String(t, "bravo charlie", row.Audiences)
+}

@@ -16,7 +16,7 @@ func TestCleanerCleansClosedSiteInBackgroundTab(t *testing.T) {
 	assert.Count(t, 0, o.Service().Sweep(context.Background()))
 	assert.Strings(t, []string{"https://a.example/"}, o.Client.Cleared())
 	assert.Integer(t, 0, o.Client.Intercepts())
-	tabs, e := o.Client.Tree()
+	tabs, e := o.Client.Tree(t.Context())
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, tabs)
 }
@@ -85,6 +85,7 @@ func TestCleanerAnswersBlockedRequest(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		o.Service().AnswerBlocked(
+			t.Context(),
 			tab_map_tester.Request("cleaner", "https://a.example/", true),
 		),
 	)

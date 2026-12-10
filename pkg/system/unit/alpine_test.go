@@ -68,7 +68,7 @@ func TestSign(t *testing.T) {
 		)
 	}
 
-	signature.MustSignPackageWithKey(unsignedPath, privateKey, "test.rsa")
+	signature.MustSignPackage(unsignedPath, privateKey, "test.rsa")
 	signedSegments := package_server_tester.SplitArchive(unsignedPath)
 
 	if len(signedSegments) != 3 {

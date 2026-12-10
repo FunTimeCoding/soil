@@ -13,8 +13,8 @@ func TestRestSendRefusesUnknownDelivery(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce(a.Name(), "sender")
-	b.Announce(b.Name(), "receiver")
+	a.Announce("sender")
+	b.Announce("receiver")
 	r, e := a.GeneratedClient.PostSendWithResponse(
 		a.Context,
 		client.SendRequest{
@@ -39,7 +39,7 @@ func TestRestSendRefusesUnknownDelivery(t *testing.T) {
 func TestRestNotifyRefusesUnknownDelivery(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.CheckLive()
 	r, e := a.GeneratedClient.PostNotifyWithResponse(
 		a.Context,
@@ -65,7 +65,7 @@ func TestRestNotifyRefusesUnknownDelivery(t *testing.T) {
 func TestRestPulseRefusesUnknownDelivery(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.CheckLive()
 	r, e := a.GeneratedClient.PostSessionPulseWithResponse(
 		a.Context,

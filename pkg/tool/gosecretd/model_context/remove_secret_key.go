@@ -12,7 +12,7 @@ func (s *Server) RemoveSecretKey(
 	_ mcp.CallToolRequest,
 	a argument.RemoveSecretKey,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Remove(a.Path, a.Key)
+	result, e := s.service.Remove(x, a.Path, a.Key)
 
 	if e != nil {
 		return s.answer(x, e)

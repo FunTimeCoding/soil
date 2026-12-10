@@ -37,7 +37,7 @@ func (s *Service) moveMethodsFollow(
 		for _, f := range resolve.FindAllReferences(all, o) {
 			position := set.Position(f.Ident.Pos())
 
-			if !system.InsideDirectory(directory, position.Filename) {
+			if !system.Encloses(directory, position.Filename) {
 				continue
 			}
 

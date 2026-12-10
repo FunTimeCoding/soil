@@ -19,7 +19,7 @@ func TestFirstCallLogsInAndSendsToken(t *testing.T) {
 	c := salt_tester.New(t, s.URL, "bravo")
 	defer c.Close()
 	assert.Integer(t, 0, s.Logins())
-	keys, e := c.ListKeys()
+	keys, e := c.ListKeys(t.Context())
 	assert.FatalOnError(t, e)
 	assert.Strings(t, []string{"alfa"}, keys.Minions)
 	assert.Integer(t, 1, s.Logins())
@@ -30,18 +30,30 @@ func TestExpiredTokenRenewsOnce(t *testing.T) {
 	s := salt_server.New(t, "bravo")
 	c := salt_tester.New(t, s.URL, "bravo")
 	defer c.Close()
-	_, e := c.ListKeys()
+	_, e := c.ListKeys(t.Context())
 	assert.FatalOnError(t, e)
 	s.Expire()
-	_, f := c.ListKeys()
+	_, f := c.ListKeys(t.Context())
 	assert.FatalOnError(t, f)
 	assert.Integer(t, 2, s.Logins())
 	assert.Strings(t, []string{"token-1", "token-1", "token-2"}, s.Seen())
 }
 
+func TestCancelledCallerNeverReachesSalt(t *testing.T) {
+	s := salt_server.New(t, "bravo")
+	c := salt_tester.New(t, s.URL, "bravo")
+	defer c.Close()
+	assert.FatalOnError(t, c.Login(t.Context()))
+	x, cancel := context.WithCancel(t.Context())
+	cancel()
+	_, e := c.ListKeys(x)
+	assert.ErrorIs(t, e, context.Canceled)
+	assert.Count(t, 0, s.Seen())
+}
+
 func TestRefusalCarriesParagraph(t *testing.T) {
 	s := salt_server.New(t, "bravo")
-	_, e := salt_tester.New(t, s.URL, "bravo").ListJobs()
+	_, e := salt_tester.New(t, s.URL, "bravo").ListJobs(t.Context())
 	assert.True(t, unexpected.Is(e))
 	assert.StringContains(
 		t,
@@ -55,7 +67,7 @@ func TestGatewayTimeoutIsUnavailable(t *testing.T) {
 	c := salt_tester.New(t, s.URL, "bravo")
 	assert.FatalOnError(t, c.Login(t.Context()))
 	s.Gateway(http.StatusGatewayTimeout)
-	_, e := c.ListJobs()
+	_, e := c.ListJobs(t.Context())
 	assert.True(t, unavailable.Is(e))
 	assert.StringContains(t, "salt-api status: 504", e.Error())
 }
@@ -65,7 +77,7 @@ func TestBadGatewayIsUnavailable(t *testing.T) {
 	c := salt_tester.New(t, s.URL, "bravo")
 	assert.FatalOnError(t, c.Login(t.Context()))
 	s.Gateway(http.StatusBadGateway)
-	_, e := c.ListJobs()
+	_, e := c.ListJobs(t.Context())
 	assert.True(t, unavailable.Is(e))
 }
 
@@ -74,7 +86,7 @@ func TestClassifiedStatusWinsOverParagraph(t *testing.T) {
 	c := salt_tester.New(t, s.URL, "bravo")
 	assert.FatalOnError(t, c.Login(t.Context()))
 	s.Refuse(http.StatusServiceUnavailable, "salt master is restarting")
-	_, e := c.ListJobs()
+	_, e := c.ListJobs(t.Context())
 	assert.True(t, unavailable.Is(e))
 	assert.StringContains(
 		t,
@@ -94,7 +106,7 @@ func TestWrongPasswordIsRefusedWithReason(t *testing.T) {
 		"salt-api status: 401: Could not authenticate using provided credentials",
 		e.Error(),
 	)
-	_, f := c.ListKeys()
+	_, f := c.ListKeys(t.Context())
 	assert.StringContains(t, "Could not authenticate", f.Error())
 }
 

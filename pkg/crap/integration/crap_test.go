@@ -110,12 +110,14 @@ func TestIndexLoad(t *testing.T) {
 	i, e := index.Load(root, constant.AllPackages)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 3, i.Functions)
-	half := i.ByKey(function.NewKey("example.test/m/pkg/a", "half.go", 3))
+	half := i.Function(function.NewKey("example.test/m/pkg/a", "half.go", 3))
 	assert.FatalNotNil(t, half)
 	assert.String(t, "Half", half.Name)
 	assert.Integer(t, 2, half.Complexity)
 	assert.String(t, "example.test/m/pkg/a", half.Package)
-	untested := i.ByKey(function.NewKey("example.test/m/pkg/a", "thing.go", 5))
+	untested := i.Function(
+		function.NewKey("example.test/m/pkg/a", "thing.go", 5),
+	)
 	assert.String(t, "*Thing", untested.Receiver)
 	assert.String(t, "*Thing.Untested", untested.QualifiedName())
 	assert.Integer(t, 3, untested.Complexity)

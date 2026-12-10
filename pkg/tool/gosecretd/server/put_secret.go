@@ -17,7 +17,7 @@ func (s *Server) PutSecret(
 		values = r.Body.Values
 	}
 
-	result, e := s.service.Merge(r.Params.Path, values)
+	result, e := s.service.Merge(x, r.Params.Path, values)
 
 	if validation.Is(e) {
 		return server.PutSecret400JSONResponse{Error: e.Error()}, nil

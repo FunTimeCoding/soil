@@ -7,16 +7,19 @@ import (
 	"slices"
 )
 
-func (s *Service) Keys(path string) ([]string, error) {
+func (s *Service) Keys(
+	x context.Context,
+	path string,
+) ([]string, error) {
 	if e := validatePath(path); e != nil {
 		return nil, e
 	}
 
 	values, e := peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (map[string]string, error) {
-			return s.client.Read(path)
+		func(y context.Context) (map[string]string, error) {
+			return s.client.Read(y, path)
 		},
 	)
 

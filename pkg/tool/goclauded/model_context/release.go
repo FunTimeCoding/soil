@@ -18,9 +18,7 @@ func (s *Server) release(
 	}
 
 	if c.Callsign == "" {
-		return response.Fail(
-			"unknown session - announce first to bind your identity",
-		)
+		return response.Fail(constant.SessionUnknown)
 	}
 
 	if e := s.roster.Release(c.SessionIdentifier, c.Callsign); e != nil {

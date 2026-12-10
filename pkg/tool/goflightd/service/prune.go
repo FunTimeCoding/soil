@@ -2,13 +2,13 @@ package service
 
 func (s *Service) Prune() []error {
 	cutoff := s.clock().Add(-s.retention)
-	events, e := s.store.PruneEventsBefore(cutoff)
+	events, e := s.store.PruneEvents(cutoff)
 
 	if e != nil {
 		return []error{e}
 	}
 
-	snapshots, f := s.store.PruneSnapshotsBefore(cutoff)
+	snapshots, f := s.store.PruneSnapshots(cutoff)
 
 	if f != nil {
 		return []error{f}

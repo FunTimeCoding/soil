@@ -20,6 +20,7 @@ func TestGetSendsTokenAndParameters(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		jellyfin_tester.Basic(t, s.URL).Get(
+			t.Context(),
 			"/Items/charlie",
 			url.Values{"Fields": {"Name"}},
 			&out,
@@ -44,6 +45,7 @@ func TestPostSendsParametersAndNotation(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		jellyfin_tester.Basic(t, s.URL).Post(
+			t.Context(),
 			"/Sessions/delta/Command",
 			url.Values{"seekPositionTicks": {"5"}},
 			map[string]string{"Name": "SetVolume"},
@@ -65,6 +67,7 @@ func TestPostWithoutBodySendsNothing(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		jellyfin_tester.Basic(t, s.URL).Post(
+			t.Context(),
 			"/Sessions/echo/Playing",
 			nil,
 			nil,
@@ -83,6 +86,7 @@ func TestBadRequestIsValidation(t *testing.T) {
 	)
 	var out map[string]string
 	e := jellyfin_tester.Basic(t, s.URL).Rejecting().Get(
+		t.Context(),
 		"/Items/foxtrot",
 		nil,
 		&out,
@@ -100,7 +104,7 @@ func TestBadRequestElsewhereIsFault(t *testing.T) {
 		),
 	)
 	var out map[string]string
-	e := jellyfin_tester.Basic(t, s.URL).Get("/Items", nil, &out)
+	e := jellyfin_tester.Basic(t, s.URL).Get(t.Context(), "/Items", nil, &out)
 	assert.True(t, unexpected.Is(e))
 }
 
@@ -111,13 +115,23 @@ func TestUnauthorizedRequestIsUnexpected(t *testing.T) {
 		upstream_server.WithAnswer(`{"title":"Unauthorized","status":401}`),
 	)
 	var out map[string]string
-	e := jellyfin_tester.Basic(t, s.URL).Get("/Items/foxtrot", nil, &out)
+	e := jellyfin_tester.Basic(t, s.URL).Get(
+		t.Context(),
+		"/Items/foxtrot",
+		nil,
+		&out,
+	)
 	assert.True(t, unexpected.Is(e))
 }
 
 func TestMissingItemIsNotFound(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithStatus(http.StatusNotFound))
 	var out map[string]string
-	e := jellyfin_tester.Basic(t, s.URL).Get("/Items/golf", nil, &out)
+	e := jellyfin_tester.Basic(t, s.URL).Get(
+		t.Context(),
+		"/Items/golf",
+		nil,
+		&out,
+	)
 	assert.True(t, not_found.Is(e))
 }

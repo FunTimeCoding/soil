@@ -1,7 +1,13 @@
 package salt
 
-import "github.com/funtimecoding/soil/pkg/provision/salt/basic/response"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/provision/salt/basic/response"
+)
 
-func (c *Client) Job(identifier string) (*response.Job, error) {
-	return c.basic.LookupJob(identifier)
+func (c *Client) Job(
+	x context.Context,
+	identifier string,
+) (*response.Job, error) {
+	return c.basic.LookupJob(x, identifier)
 }

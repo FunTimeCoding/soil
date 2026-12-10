@@ -11,7 +11,7 @@ import (
 func TestEdit(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "some work")
+	a.Announce("some work")
 	a.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "hasty summary"},
@@ -35,7 +35,7 @@ func TestEdit(t *testing.T) {
 func TestEditNegativeIdentifier(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "bind identity")
+	a.Announce("bind identity")
 	assert.StringContains(
 		t,
 		"invalid event identifier",

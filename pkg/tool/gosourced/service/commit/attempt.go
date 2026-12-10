@@ -50,7 +50,7 @@ func (s *Service) attempt(
 		}
 
 		for _, c := range RebaseConcerns(other, r) {
-			if system.InsideDirectory(other, c.Path) {
+			if system.Encloses(other, c.Path) {
 				reached = append(reached, c)
 			}
 		}

@@ -41,17 +41,17 @@ func Usage() {
 		return
 	}
 
-	byModel := map[string]*usage_entry.Entry{}
+	modelEntries := map[string]*usage_entry.Entry{}
 	calls := map[string]int{}
 	var totalCost float64
 
 	for _, t := range activeBlock.entries {
 		key := pricing.NormalizeModel(t.Entry.Model)
-		m, okay := byModel[key]
+		m, okay := modelEntries[key]
 
 		if !okay {
 			m = usage_entry.New("", key, 0, 0, 0, 0, 0, 0)
-			byModel[key] = m
+			modelEntries[key] = m
 		}
 
 		m.InputTokens += t.Entry.InputTokens
@@ -72,7 +72,7 @@ func Usage() {
 		formatDuration(remaining),
 	)
 
-	for model, m := range byModel {
+	for model, m := range modelEntries {
 		console.Format(
 			"  %-12s  %6d input, %6d output, %6d cache-create, %6d cache-read  (%d calls)\n",
 			model,

@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/openbao/status"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/openbao/status"
+)
 
-func (c *Client) Health() (*status.Status, error) {
+func (c *Client) Health(context.Context) (*status.Status, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

@@ -8,11 +8,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/provision/types/salt_command_request"
 )
 
-func (c *Client) AcceptKey(minion string) ([]string, error) {
+func (c *Client) AcceptKey(
+	x context.Context,
+	minion string,
+) ([]string, error) {
 	var r response.Wheel
 
 	if e := c.Post(
-		context.Background(),
+		x,
 		"",
 		salt_command_request.Request{
 			Client:   constant.SaltWheelClient,

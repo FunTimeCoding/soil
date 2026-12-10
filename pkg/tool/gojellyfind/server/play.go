@@ -24,7 +24,7 @@ func (s *Server) Play(
 		start = *r.Body.StartPositionTicks
 	}
 
-	e := s.service.Play(r.Identifier, r.Body.ItemIds, command, start)
+	e := s.service.Play(x, r.Identifier, r.Body.ItemIds, command, start)
 
 	if validation.Is(e) {
 		return server.Play400JSONResponse{Error: e.Error()}, nil

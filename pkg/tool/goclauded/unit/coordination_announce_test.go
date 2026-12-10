@@ -11,7 +11,7 @@ import (
 func TestAnnounceReachesSessionActivity(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "reviewing proposals")
+	a.Announce("reviewing proposals")
 	r := a.CheckLive()
 	announces := delivery_tester.ClientKindEntries(
 		r.Entries,
@@ -24,9 +24,9 @@ func TestAnnounceReachesSessionActivity(t *testing.T) {
 func TestAnnounceReannounce(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "first topic")
+	a.Announce("first topic")
 	a.CheckLive()
-	a.Announce(a.Name(), "second topic")
+	a.Announce("second topic")
 	r := a.CheckLive()
 	announces := delivery_tester.ClientKindEntries(
 		r.Entries,

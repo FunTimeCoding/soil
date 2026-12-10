@@ -21,18 +21,13 @@ func TestHeaderNamesCallerWithoutAnnounce(t *testing.T) {
 	assert.String(t, "milestone reached", s.Store.GetSession(a.UUID).Topic)
 }
 
-func TestUnannouncedCallerWithoutHeaderUnknown(t *testing.T) {
-	s := base.New(t)
-	a := s.NewSession()
+func TestAnnounceWithoutHeaderRefused(t *testing.T) {
 	assert.StringContains(
 		t,
-		"announce first",
-		a.MustCallToolError(
-			constant.Update,
-			map[string]any{
-				constant.Message: "completed",
-				constant.Topic:   "milestone reached",
-			},
+		"sent no X-Claude-Session",
+		base.New(t).Server.Connect(t).MustCallToolError(
+			constant.Announce,
+			map[string]any{constant.Topic: "building things"},
 		),
 	)
 }

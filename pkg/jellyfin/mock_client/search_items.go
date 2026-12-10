@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/jellyfin/item"
 	"strings"
 )
 
 func (c *Client) SearchItems(
+	_ context.Context,
 	term string,
 	types []string,
 	page int,

@@ -1,6 +1,7 @@
 package watch
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/openbao/status"
@@ -10,7 +11,7 @@ import (
 )
 
 func New(
-	s func() (*status.Status, error),
+	s func(context.Context) (*status.Status, error),
 	y *prometheus.Registry,
 	l *logger.Logger,
 	r face.Reporter,
@@ -31,7 +32,7 @@ func New(
 		),
 	}
 	y.MustRegister(result.sealed, result.reachable)
-	result.clock = worker.NewEvery(result.tick, l, r, constant.WatchInterval)
+	result.clock = worker.New(result.tick, l, r, constant.WatchInterval)
 
 	return result
 }

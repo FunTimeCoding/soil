@@ -1,5 +1,7 @@
 package mock_client
 
-func (c *Client) Subscribe(...string) error {
+import "context"
+
+func (c *Client) Subscribe(context.Context, ...string) error {
 	return nil
 }

@@ -12,7 +12,7 @@ func (s *Server) GetItem(
 	_ mcp.CallToolRequest,
 	a argument.GetItem,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Item(a.Identifier)
+	result, e := s.service.Item(x, a.Identifier)
 
 	if e != nil {
 		return s.answer(x, e)

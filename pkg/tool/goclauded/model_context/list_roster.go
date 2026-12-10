@@ -42,7 +42,7 @@ func (s *Server) listRoster(
 		return s.answer(x, f)
 	}
 
-	pulses, g := s.message.LatestPulsesBySessions(identifiers)
+	pulses, g := s.message.LatestPulses(identifiers)
 
 	if g != nil {
 		return s.answer(x, g)

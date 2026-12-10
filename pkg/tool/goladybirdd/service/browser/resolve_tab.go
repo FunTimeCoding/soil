@@ -1,12 +1,16 @@
 package browser
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 )
 
-func (s *Service) resolveTab(identifier string) (string, error) {
-	tabs, e := s.Tabs()
+func (s *Service) resolveTab(
+	x context.Context,
+	identifier string,
+) (string, error) {
+	tabs, e := s.Tabs(x)
 
 	if e != nil {
 		return "", e

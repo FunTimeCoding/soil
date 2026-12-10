@@ -6,19 +6,19 @@ import (
 	"testing"
 )
 
-func TestAfterWalksForwardInIdentifierOrder(t *testing.T) {
+func TestNewerWalksForwardInIdentifierOrder(t *testing.T) {
 	s := store_tester.New(t)
 	store_tester.Create(t, s, 3)
-	first, e := s.After(0, 2)
+	first, e := s.Newer(0, 2)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 2, first)
 	assert.Integer(t, 1, int(first[0].Identifier))
 	assert.Integer(t, 2, int(first[1].Identifier))
-	rest, f := s.After(first[1].Identifier, 2)
+	rest, f := s.Newer(first[1].Identifier, 2)
 	assert.FatalOnError(t, f)
 	assert.Count(t, 1, rest)
 	assert.Integer(t, 3, int(rest[0].Identifier))
-	done, g := s.After(rest[0].Identifier, 2)
+	done, g := s.Newer(rest[0].Identifier, 2)
 	assert.FatalOnError(t, g)
 	assert.Count(t, 0, done)
 }

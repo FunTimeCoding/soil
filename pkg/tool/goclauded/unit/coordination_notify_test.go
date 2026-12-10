@@ -12,7 +12,7 @@ import (
 func TestNotifyReachesSessionViaQueue(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.CheckLive()
 	r, e := a.GeneratedClient.PostNotifyWithResponse(
 		a.Context,
@@ -37,7 +37,7 @@ func TestNotifyReachesSessionViaQueue(t *testing.T) {
 func TestNotifyConsumedOnDrain(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.CheckLive()
 	r, e := a.GeneratedClient.PostNotifyWithResponse(
 		a.Context,

@@ -2,8 +2,8 @@ package habitica
 
 import "context"
 
-func (c *Client) Reachable(_ context.Context) error {
-	_, e := c.user()
+func (c *Client) Reachable(x context.Context) error {
+	_, e := c.user(x)
 
 	return e
 }

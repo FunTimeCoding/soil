@@ -35,14 +35,20 @@ func TestLadybirdCleanerTabDeletesUnseen(t *testing.T) {
 	site := cookie_server.New(t)
 	o := intercept_tester.New(t)
 	first := o.FirstTab()
-	assert.FatalOnError(t, o.Client.Navigate(first, site.Locator("/set")))
+	assert.FatalOnError(
+		t,
+		o.Client.Navigate(t.Context(), first, site.Locator("/set")),
+	)
 	cleaner := o.CleanerTab()
-	assert.FatalOnError(t, o.Client.CloseTab(first))
+	assert.FatalOnError(t, o.Client.CloseTab(t.Context(), first))
 	mark := len(site.Seen())
 	o.DeleteAt(cleaner, site.Locator("/"))
 	o.Release()
 	assert.Strings(t, []string{}, site.Seen()[mark:])
-	assert.FatalOnError(t, o.Client.Navigate(cleaner, site.Locator("/check")))
+	assert.FatalOnError(
+		t,
+		o.Client.Navigate(t.Context(), cleaner, site.Locator("/check")),
+	)
 	seen := site.Seen()
 	assert.String(t, "/check cookie=[]", seen[len(seen)-1])
 }
@@ -51,20 +57,23 @@ func TestLadybirdCleanerTabDeletesPathCookieAtItsPath(t *testing.T) {
 	site := cookie_server.New(t)
 	o := intercept_tester.New(t)
 	first := o.FirstTab()
-	assert.FatalOnError(t, o.Client.Navigate(first, site.Locator("/deep/set")))
 	assert.FatalOnError(
 		t,
-		o.Client.Navigate(first, site.Locator("/deep/check")),
+		o.Client.Navigate(t.Context(), first, site.Locator("/deep/set")),
+	)
+	assert.FatalOnError(
+		t,
+		o.Client.Navigate(t.Context(), first, site.Locator("/deep/check")),
 	)
 	seen := site.Seen()
 	assert.String(t, "/deep/check cookie=[deep=3]", seen[len(seen)-1])
 	cleaner := o.CleanerTab()
-	assert.FatalOnError(t, o.Client.CloseTab(first))
+	assert.FatalOnError(t, o.Client.CloseTab(t.Context(), first))
 	o.DeleteAt(cleaner, site.Locator("/deep"))
 	o.Release()
 	assert.FatalOnError(
 		t,
-		o.Client.Navigate(cleaner, site.Locator("/deep/check")),
+		o.Client.Navigate(t.Context(), cleaner, site.Locator("/deep/check")),
 	)
 	seen = site.Seen()
 	assert.String(t, "/deep/check cookie=[]", seen[len(seen)-1])
@@ -101,9 +110,9 @@ func TestLadybirdUnresolvableHostNotFound(t *testing.T) {
 	c := ladybird.New(ladybird_option.New())
 	c.Open()
 	t.Cleanup(c.Close)
-	contexts, e := c.Tree()
+	contexts, e := c.Tree(t.Context())
 	assert.FatalOnError(t, e)
-	e = c.Navigate(contexts[0].Identifier, "https://host.invalid/")
+	e = c.Navigate(t.Context(), contexts[0].Identifier, "https://host.invalid/")
 	assert.True(t, not_found.Is(e))
 	assert.String(
 		t,
@@ -119,18 +128,23 @@ func TestLadybirdDrivesPage(t *testing.T) {
 	c := ladybird.New(o)
 	c.Open()
 	t.Cleanup(c.Close)
-	contexts, e := c.Tree()
+	contexts, e := c.Tree(t.Context())
 	assert.FatalOnError(t, e)
 	context := contexts[0].Identifier
-	assert.FatalOnError(t, c.Subscribe("log.entryAdded"))
+	assert.FatalOnError(t, c.Subscribe(t.Context(), "log.entryAdded"))
 	assert.FatalOnError(
 		t,
 		c.Navigate(
+			t.Context(),
 			context,
 			"data:text/html,<title>probe</title><h1>hello</h1>",
 		),
 	)
-	result, e := c.Evaluate(context, "console.log('from test'); document.title")
+	result, e := c.Evaluate(
+		t.Context(),
+		context,
+		"console.log('from test'); document.title",
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, `{"type":"string","value":"probe"}`, string(result))
 
@@ -142,9 +156,9 @@ func TestLadybirdDrivesPage(t *testing.T) {
 		t.Fatal("no console event")
 	}
 
-	image, e := c.Screenshot(context)
+	image, e := c.Screenshot(t.Context(), context)
 	assert.FatalOnError(t, e)
 	assert.String(t, "\x89PNG", string(image[:4]))
-	_, e = c.Evaluate(context, "missing.property")
+	_, e = c.Evaluate(t.Context(), context, "missing.property")
 	assert.True(t, validation.Is(e))
 }

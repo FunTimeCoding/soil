@@ -11,10 +11,10 @@ import (
 func TestRestRosterWindow(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "earlier")
+	a.Announce("earlier")
 	s.Store.Advance(2 * time.Hour)
 	b := s.NewSession()
-	b.Announce(b.Name(), "later")
+	b.Announce("later")
 	c := s.RESTClient()
 	current, e := c.GetRosterWithResponse(
 		t.Context(),

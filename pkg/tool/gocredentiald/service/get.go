@@ -18,7 +18,7 @@ func (s *Service) Get(identifier string) *entry_detail.Detail {
 		return nil
 	}
 
-	path := s.pathOf(identifier)
+	path := s.entryPath(identifier)
 	fields := map[string]string{}
 
 	for _, value := range entry.Values {

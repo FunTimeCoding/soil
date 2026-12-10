@@ -12,7 +12,7 @@ import (
 func TestRecentSessionsCarriesLabels(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.CheckLive()
 	set, e := a.GeneratedClient.PostSessionLabelWithResponse(
 		a.Context,
@@ -32,7 +32,7 @@ func TestRecentSessionsCarriesLabels(t *testing.T) {
 func TestRecentSessionsCarriesEveryValueOfKey(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.CheckLive()
 	c := s.Client()
 	assert.FatalOnError(
@@ -59,7 +59,7 @@ func TestRecentSessionsCarriesEveryValueOfKey(t *testing.T) {
 func TestRecentSessionsCarriesActivityTime(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.CheckLive()
 	targets, e := s.Client().RecentSessions(25)
 	assert.FatalOnError(t, e)
@@ -71,7 +71,7 @@ func TestRecentSessionsCarriesActivityTime(t *testing.T) {
 func TestRecentSessionsKeepsUnlabelledSessions(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.CheckLive()
 	targets, e := s.Client().RecentSessions(25)
 	assert.FatalOnError(t, e)

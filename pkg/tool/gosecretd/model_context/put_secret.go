@@ -12,7 +12,7 @@ func (s *Server) PutSecret(
 	_ mcp.CallToolRequest,
 	a argument.PutSecret,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Merge(a.Path, a.Values)
+	result, e := s.service.Merge(x, a.Path, a.Values)
 
 	if e != nil {
 		return s.answer(x, e)

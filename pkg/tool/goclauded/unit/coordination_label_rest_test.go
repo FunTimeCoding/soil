@@ -11,7 +11,7 @@ import (
 func TestRestLabelSetUpdateRemove(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.CheckLive()
 	set, e := a.GeneratedClient.PostSessionLabelWithResponse(
 		a.Context,
@@ -42,7 +42,7 @@ func TestRestLabelSetUpdateRemove(t *testing.T) {
 func TestRestLabelReadsBack(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.CheckLive()
 	_, e := a.GeneratedClient.PostSessionLabelWithResponse(
 		a.Context,

@@ -48,7 +48,7 @@ func (r *Reader) stateItem(
 		return list_header.New(e.Indent, "", false, constant.NamesKey)
 	}
 
-	if requisite, incoming, found := requisiteOf(key); found && value == "" {
+	if requisite, incoming, found := parseRequisite(key); found && value == "" {
 		return list_header.New(e.Indent, requisite, incoming, "")
 	}
 

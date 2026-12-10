@@ -13,7 +13,7 @@ func (s *Server) Click(
 	a argument.Click,
 ) (*mcp.CallToolResult, error) {
 	observe := a.Snapshot == nil || *a.Snapshot
-	v, e := s.service.Click(a.TabIdentifier, a.UID, observe)
+	v, e := s.service.Click(x, a.TabIdentifier, a.UID, observe)
 
 	if e != nil {
 		return s.captureDetail(x, e)

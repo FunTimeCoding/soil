@@ -12,7 +12,7 @@ import (
 func TestClaimTakesEmptyLabel(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	c := s.Client()
 	claimed, e := c.ClaimLabel(
 		a.UUID,
@@ -28,7 +28,7 @@ func TestClaimTakesEmptyLabel(t *testing.T) {
 func TestClaimLeavesDeclaredLabelAlone(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	c := s.Client()
 	assert.FatalOnError(
 		t,
@@ -48,7 +48,7 @@ func TestClaimLeavesDeclaredLabelAlone(t *testing.T) {
 func TestReleaseLeavesRedeclaredLabelAlone(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	c := s.Client()
 	_, e := c.ClaimLabel(
 		a.UUID,
@@ -75,7 +75,7 @@ func TestReleaseLeavesRedeclaredLabelAlone(t *testing.T) {
 func TestReleaseRemovesItsOwnLabel(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	c := s.Client()
 	_, e := c.ClaimLabel(
 		a.UUID,
@@ -98,9 +98,9 @@ func TestReleaseRemovesItsOwnLabel(t *testing.T) {
 func TestApplyMovesLabelFromIdleHolder(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	b := s.NewSession()
-	b.Announce(b.Name(), "working")
+	b.Announce("working")
 	c := s.Client()
 	assert.FatalOnError(
 		t,
@@ -125,7 +125,7 @@ func TestApplyMovesLabelFromIdleHolder(t *testing.T) {
 func TestApplyAdoptsBesideCompatibleValue(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	c := s.Client()
 	assert.FatalOnError(
 		t,

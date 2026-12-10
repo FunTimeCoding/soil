@@ -13,10 +13,10 @@ func (c *Classifier) line(trimmed string) bool {
 
 		switch {
 		case len(c.open) > 0:
-			position += c.insideBlock(rest)
+			position += c.scanBlock(rest)
 		case c.quote != "":
 			code = true
-			position += c.insideQuote(rest)
+			position += c.scanQuote(rest)
 		default:
 			if b := c.opener(rest); b != nil {
 				c.open = append(c.open, b)

@@ -9,7 +9,7 @@ func (b *Tester) OpenTab() string {
 		b.t.Fatal("no daemon served yet")
 	}
 
-	result, e := b.create(false)
+	result, e := b.create(b.t.Context(), false)
 	assert.FatalOnError(b.t, e)
 
 	return result

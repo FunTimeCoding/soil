@@ -13,7 +13,7 @@ func (s *Server) EquipGear(
 	x context.Context,
 	r server.EquipGearRequestObject,
 ) (server.EquipGearResponseObject, error) {
-	result, e := s.service.Equip(r.Key)
+	result, e := s.service.Equip(x, r.Key)
 
 	if not_found.Is(e) {
 		return server.EquipGear404JSONResponse{Error: e.Error()}, nil

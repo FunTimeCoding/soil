@@ -19,11 +19,11 @@ func Guard(
 
 		for _, path := range changed {
 			for _, root := range roots {
-				if !system.InsideDirectory(root, path) ||
+				if !system.Encloses(root, path) ||
 					!slices.ContainsFunc(
 						touched,
 						func(t string) bool {
-							return system.InsideDirectory(root, t)
+							return system.Encloses(root, t)
 						},
 					) {
 					continue

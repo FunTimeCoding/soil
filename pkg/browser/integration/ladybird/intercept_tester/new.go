@@ -31,7 +31,7 @@ func New(t *testing.T) *Tester {
 	t.Cleanup(result.Client.Close)
 	assert.FatalOnError(
 		t,
-		result.Client.Subscribe(constant.LadybirdRequestEvent),
+		result.Client.Subscribe(t.Context(), constant.LadybirdRequestEvent),
 	)
 
 	return result

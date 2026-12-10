@@ -7,7 +7,7 @@ import (
 )
 
 func (s *Service) Revoke(serial string) (*record.Record, error) {
-	existing, e := s.store.BySerial(serial)
+	existing, e := s.store.Certificate(serial)
 
 	if e != nil {
 		return nil, e
@@ -21,5 +21,5 @@ func (s *Service) Revoke(serial string) (*record.Record, error) {
 		return nil, f
 	}
 
-	return s.store.BySerial(serial)
+	return s.store.Certificate(serial)
 }

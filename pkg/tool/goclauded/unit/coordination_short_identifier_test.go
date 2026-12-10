@@ -16,7 +16,7 @@ func TestShortIdentifierSurvivesDisplayPaths(t *testing.T) {
 		map[string]any{"turn_count": 4, "lines": 20},
 	)
 	a := s.NewSession()
-	a.Announce(a.Name(), "short identifier")
+	a.Announce("short identifier")
 	a.MustCallTool(constant.ListSessions, map[string]any{})
 	assert.Integer(t, http.StatusOK, s.Status(t, "/sessions/tiny"))
 	assert.Integer(t, http.StatusOK, s.Status(t, constant.SessionsPath))

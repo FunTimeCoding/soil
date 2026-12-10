@@ -15,6 +15,7 @@ func main() {
 	s := instrument.New(gografanadConstant.Identity)
 	defer func() { s.Flush(recover()) }()
 	a := argument.NewInstance(gografanadConstant.Identity)
+	a.Web()
 	a.Metric()
 	a.String(
 		gografanadConstant.DirectoryArgument,
@@ -23,6 +24,7 @@ func main() {
 	)
 	a.Parse()
 	o := option.New()
+	o.Read(a)
 	o.Metric.Address = a.MetricAddress()
 	o.Dashboards = catalog.Load(
 		system.ResolvePath(

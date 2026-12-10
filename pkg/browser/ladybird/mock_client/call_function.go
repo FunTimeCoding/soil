@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"encoding/json"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/call"
 )
 
 func (c *Client) CallFunction(
+	_ context.Context,
 	context string,
 	declaration string,
 	arguments ...any,

@@ -17,6 +17,10 @@ func TestModelLogsMatchExpected(t *testing.T) {
 	dashboard_tester.New(t).AssertModel("bravo")
 }
 
+func TestModelSeriesMatchExpected(t *testing.T) {
+	dashboard_tester.New(t).AssertModel("charlie")
+}
+
 func TestModelStatsShareFirstRow(t *testing.T) {
 	p := dashboard_tester.New(t).Model("alfa").Panels[3].Position
 	assert.Integer(t, 18, p.X)

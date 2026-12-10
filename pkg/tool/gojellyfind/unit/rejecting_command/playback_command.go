@@ -1,8 +1,12 @@
 package rejecting_command
 
-import "github.com/funtimecoding/soil/pkg/errors/validation"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
+)
 
 func (c *Client) PlaybackCommand(
+	_ context.Context,
 	_ string,
 	_ string,
 	_ int64,

@@ -13,6 +13,7 @@ func (s *Server) Play(
 	a argument.Play,
 ) (*mcp.CallToolResult, error) {
 	e := s.service.Play(
+		x,
 		a.SessionIdentifier,
 		a.ItemIDs,
 		a.PlayCommand,

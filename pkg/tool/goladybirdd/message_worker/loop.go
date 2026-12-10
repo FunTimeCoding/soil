@@ -8,7 +8,7 @@ func (w *Worker) loop() {
 		case <-w.stop:
 			return
 		case r := <-w.queue:
-			w.recovery.Run(func() { w.settle(w.handle(r)) })
+			w.recovery.Run(func() { w.settle(w.handle(w.context, r)) })
 		}
 	}
 }

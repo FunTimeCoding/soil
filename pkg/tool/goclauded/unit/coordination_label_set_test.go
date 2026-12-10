@@ -10,7 +10,7 @@ import (
 func TestClientAddsAndRemovesOneValue(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.CheckLive()
 	c := s.Client()
 	assert.FatalOnError(
@@ -42,7 +42,7 @@ func TestClientAddsAndRemovesOneValue(t *testing.T) {
 func TestLabelToolAddsBesideAndReadsCommaForm(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.MustCallTool(
 		constant.Label,
 		map[string]any{

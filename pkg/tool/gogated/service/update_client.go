@@ -46,7 +46,8 @@ func (s *Service) UpdateClient(
 		row.Audiences = strings.Join(audiences, " ")
 		grants := strings.Fields(row.GrantTypes)
 
-		if !slices.Contains(grants, constant.GrantClientCredentials) {
+		if !row.Public &&
+			!slices.Contains(grants, constant.GrantClientCredentials) {
 			row.GrantTypes = strings.Join(
 				append(grants, constant.GrantClientCredentials),
 				" ",

@@ -12,7 +12,7 @@ func (s *Server) ShowSecret(
 	x context.Context,
 	r server.ShowSecretRequestObject,
 ) (server.ShowSecretResponseObject, error) {
-	result, e := s.service.Keys(r.Params.Path)
+	result, e := s.service.Keys(x, r.Params.Path)
 
 	if validation.Is(e) {
 		return server.ShowSecret400JSONResponse{Error: e.Error()}, nil

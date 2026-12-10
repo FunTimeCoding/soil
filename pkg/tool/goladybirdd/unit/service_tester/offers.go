@@ -19,7 +19,10 @@ func (o *Tester) Offers() *Tester {
 	)
 	assert.FatalOnError(
 		o.t,
-		o.Service().Credential(o.Message("alfa", `{"kind":"offers"}`)),
+		o.Service().Credential(
+			o.t.Context(),
+			o.Message("alfa", `{"kind":"offers"}`),
+		),
 	)
 
 	return o

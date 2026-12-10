@@ -20,7 +20,7 @@ func (s *Service) NextEvents(
 		from = *override
 	}
 
-	events, e := s.store.EventsAfter(from, subscription.KindList(), limit)
+	events, e := s.store.NewerEvents(from, subscription.KindList(), limit)
 
 	if e != nil {
 		return nil, e

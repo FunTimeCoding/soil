@@ -1,12 +1,14 @@
 package browser
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/types/view"
 )
 
 func (s *Service) Click(
+	x context.Context,
 	tab string,
 	uid string,
 	snapshot bool,
@@ -15,7 +17,7 @@ func (s *Service) Click(
 		return nil, validation.New("uid is required")
 	}
 
-	t, e := s.resolveTab(tab)
+	t, e := s.resolveTab(x, tab)
 
 	if e != nil {
 		return nil, e
@@ -23,7 +25,7 @@ func (s *Service) Click(
 
 	mark := s.navigation.Mark(t)
 
-	if f := s.act(t, uid, constant.ClickScript); f != nil {
+	if f := s.act(x, t, uid, constant.ClickScript); f != nil {
 		return nil, f
 	}
 
@@ -38,7 +40,7 @@ func (s *Service) Click(
 		return result, nil
 	}
 
-	observed, g := s.observe(t)
+	observed, g := s.observe(x, t)
 
 	if g != nil {
 		return nil, g

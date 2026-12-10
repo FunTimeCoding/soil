@@ -8,12 +8,16 @@ import (
 	"slices"
 )
 
-func (c *Client) List(path string) ([]string, error) {
-	if e := c.authenticate(context.Background()); e != nil {
+func (c *Client) List(
+	x context.Context,
+	path string,
+) ([]string, error) {
+	if e := c.authenticate(x); e != nil {
 		return nil, e
 	}
 
-	s, e := c.client.Logical().List(
+	s, e := c.client.Logical().ListWithContext(
+		x,
 		fmt.Sprintf(constant.MetadataFormat, constant.Mount, path),
 	)
 

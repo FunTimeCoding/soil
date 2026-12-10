@@ -12,7 +12,7 @@ func (s *Server) Evaluate(
 	_ mcp.CallToolRequest,
 	a argument.Evaluate,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Evaluate(a.TabIdentifier, a.Expression)
+	result, e := s.service.Evaluate(x, a.TabIdentifier, a.Expression)
 
 	if e != nil {
 		return s.captureDetail(x, e)

@@ -1,0 +1,50 @@
+package unit
+
+import (
+	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	grafanaConstant "github.com/funtimecoding/soil/pkg/grafana/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gografanad/unit/base"
+	"testing"
+)
+
+func TestServedDashboardsRoundTrip(t *testing.T) {
+	s := base.New(t)
+	assert.Count(t, 0, s.Apply())
+	l, e := s.DaemonClient().GetDashboards(t.Context())
+	assert.FatalOnError(t, e)
+	assert.Count(t, 3, l)
+	assert.String(t, "alfa", l[0].Identifier)
+	assert.FatalNotNil(t, l[0].EditedBy)
+	assert.String(t, "bravo", *l[0].EditedBy)
+}
+
+func TestServedDashboardRoundTrip(t *testing.T) {
+	s := base.New(t)
+	assert.Count(t, 0, s.Apply())
+	d, e := s.DaemonClient().GetDashboard(t.Context(), "alfa")
+	assert.FatalOnError(t, e)
+	assert.FatalNotNil(t, d.Git)
+	assert.String(t, "Alfa", d.Git.Title)
+	assert.Count(t, 5, d.Git.Panels)
+	assert.FatalNotNil(t, d.Grafana)
+	assert.Any(t, "Alfa", (*d.Grafana)[grafanaConstant.TitleKey])
+}
+
+func TestServedQueriesRoundTrip(t *testing.T) {
+	s := base.New(t)
+	assert.Count(t, 0, s.Apply())
+	q, e := s.DaemonClient().GetDashboardQueries(t.Context(), "alfa")
+	assert.FatalOnError(t, e)
+	assert.Count(t, 5, q)
+}
+
+func TestServedUnknownDashboardNotFound(t *testing.T) {
+	_, e := base.New(t).DaemonClient().GetDashboard(t.Context(), "echo")
+	assert.True(t, not_found.Is(e))
+}
+
+func TestServedUnknownQueriesNotFound(t *testing.T) {
+	_, e := base.New(t).DaemonClient().GetDashboardQueries(t.Context(), "echo")
+	assert.True(t, not_found.Is(e))
+}

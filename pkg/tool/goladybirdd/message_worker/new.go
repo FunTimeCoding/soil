@@ -1,6 +1,7 @@
 package message_worker
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/message"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/recovery"
 	"github.com/funtimecoding/soil/pkg/face"
@@ -9,16 +10,20 @@ import (
 
 func New(
 	queue <-chan *message.Reply,
-	handle func(*message.Reply) error,
+	handle func(context.Context, *message.Reply) error,
 	l *logger.Logger,
 	r face.Reporter,
 ) *Worker {
+	x, cancel := context.WithCancel(context.Background())
+
 	return &Worker{
 		queue:    queue,
 		handle:   handle,
 		logger:   l,
 		reporter: r,
 		recovery: recovery.New(l, r),
+		context:  x,
+		cancel:   cancel,
 		stop:     make(chan struct{}),
 		done:     make(chan struct{}),
 	}

@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/browser/ladybird/types/request"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/request"
+)
 
 func (c *Client) AddPreloadScript(
+	_ context.Context,
 	declaration string,
 	channel string,
 ) error {

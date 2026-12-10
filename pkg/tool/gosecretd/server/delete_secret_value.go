@@ -12,7 +12,7 @@ func (s *Server) DeleteSecretValue(
 	x context.Context,
 	r server.DeleteSecretValueRequestObject,
 ) (server.DeleteSecretValueResponseObject, error) {
-	result, e := s.service.Remove(r.Params.Path, r.Params.Key)
+	result, e := s.service.Remove(x, r.Params.Path, r.Params.Key)
 
 	if validation.Is(e) {
 		return server.DeleteSecretValue400JSONResponse{Error: e.Error()}, nil

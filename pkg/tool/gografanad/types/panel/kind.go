@@ -10,6 +10,8 @@ func (p *Panel) Kind() string {
 		return constant.TableKind
 	case p.Logs != "":
 		return constant.LogsKind
+	case p.Series != "":
+		return constant.SeriesKind
 	}
 
 	return ""

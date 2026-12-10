@@ -1,13 +1,14 @@
 package jellyfin
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/jellyfin/library"
 	"github.com/funtimecoding/soil/pkg/jellyfin/response"
 )
 
-func (c *Client) Libraries() ([]*library.Library, error) {
+func (c *Client) Libraries(x context.Context) ([]*library.Library, error) {
 	var out response.Libraries
-	e := c.basic.Get("/Library/MediaFolders", nil, &out)
+	e := c.basic.Get(x, "/Library/MediaFolders", nil, &out)
 
 	if e != nil {
 		return nil, e

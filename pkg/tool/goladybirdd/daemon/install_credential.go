@@ -1,6 +1,7 @@
 package daemon
 
 import (
+	"context"
 	"crypto/rand"
 	"fmt"
 	browserConstant "github.com/funtimecoding/soil/pkg/browser/constant"
@@ -10,10 +11,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
 )
 
-func installCredential(c face.LadybirdClient) string {
+func installCredential(
+	x context.Context,
+	c face.LadybirdClient,
+) string {
 	secret := rand.Text()[:constant.CredentialSecret]
 	errors.PanicOnError(
 		c.AddPreloadScript(
+			x,
 			fmt.Sprintf(
 				constant.CredentialScript,
 				notation.Encode(secret, false),
@@ -21,7 +26,7 @@ func installCredential(c face.LadybirdClient) string {
 			constant.CredentialChannel,
 		),
 	)
-	errors.PanicOnError(c.Subscribe(browserConstant.LadybirdMessageEvent))
+	errors.PanicOnError(c.Subscribe(x, browserConstant.LadybirdMessageEvent))
 
 	return secret
 }

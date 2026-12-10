@@ -18,7 +18,7 @@ func (s *Server) equipGear(
 		return response.Fail("key is required: %v", f)
 	}
 
-	result, e := s.service.Equip(key)
+	result, e := s.service.Equip(x, key)
 
 	if e != nil {
 		return s.answer(x, e)

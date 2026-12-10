@@ -64,7 +64,7 @@ func TestMissingDashboardNotFound(t *testing.T) {
 	)
 	e := grafana_tester.New(t).Client(s.URL).DeleteDashboard(
 		t.Context(),
-		"bravo",
+		"delta",
 	)
 	assert.True(t, not_found.Is(e))
 	assert.StringContains(t, "Dashboard not found", e.Error())

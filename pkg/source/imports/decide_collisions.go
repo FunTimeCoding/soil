@@ -10,19 +10,19 @@ import (
 )
 
 func decideCollisions(v *import_view.View) []*import_decision.Decision {
-	byName := make(map[string][]*import_entry.Entry)
+	nameGroups := make(map[string][]*import_entry.Entry)
 
 	for _, e := range v.Entries {
 		if e.Stays && e.Declared != constant.ConstantPackage {
-			byName[e.Declared] = append(byName[e.Declared], e)
+			nameGroups[e.Declared] = append(nameGroups[e.Declared], e)
 		}
 	}
 
-	names := slices.Sorted(maps.Keys(byName))
+	names := slices.Sorted(maps.Keys(nameGroups))
 	chosen := make(map[string]bool)
 
 	for _, name := range names {
-		if len(byName[name]) > 1 {
+		if len(nameGroups[name]) > 1 {
 			chosen[name] = true
 		}
 	}
@@ -30,7 +30,7 @@ func decideCollisions(v *import_view.View) []*import_decision.Decision {
 	var result []*import_decision.Decision
 
 	for _, name := range names {
-		if group := byName[name]; len(group) > 1 {
+		if group := nameGroups[name]; len(group) > 1 {
 			result = append(result, decideCollision(v, name, group, chosen)...)
 		}
 	}

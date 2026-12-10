@@ -1,12 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/browser/constant"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/response"
 )
 
-func (c *Client) CreateTab(bool) (string, error) {
+func (c *Client) CreateTab(context.Context, bool) (string, error) {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 	c.tabs++

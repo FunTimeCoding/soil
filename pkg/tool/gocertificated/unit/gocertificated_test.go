@@ -212,7 +212,7 @@ func TestIssuedLeafKeyIsNotStored(t *testing.T) {
 		),
 	)
 	assert.FatalOnError(t, e)
-	stored, f := v.BySerial(r.Serial)
+	stored, f := v.Certificate(r.Serial)
 	assert.FatalOnError(t, f)
 	assert.String(t, "", stored.Key)
 }

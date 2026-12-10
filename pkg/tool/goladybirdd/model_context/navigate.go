@@ -12,7 +12,7 @@ func (s *Server) Navigate(
 	_ mcp.CallToolRequest,
 	a argument.Navigate,
 ) (*mcp.CallToolResult, error) {
-	if e := s.service.Navigate(a.TabIdentifier, a.Locator); e != nil {
+	if e := s.service.Navigate(x, a.TabIdentifier, a.Locator); e != nil {
 		return s.captureDetail(x, e)
 	}
 

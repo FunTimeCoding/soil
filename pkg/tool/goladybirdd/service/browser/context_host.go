@@ -1,13 +1,18 @@
 package browser
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"github.com/funtimecoding/soil/pkg/peer"
 	"net/url"
 	"strings"
 )
 
-func (s *Service) contextHost(identifier string) (string, error) {
-	contexts, e := guarded(s, s.client.Tree)
+func (s *Service) contextHost(
+	x context.Context,
+	identifier string,
+) (string, error) {
+	contexts, e := peer.Guarded(x, s.guard, s.client.Tree)
 
 	if e != nil {
 		return "", e

@@ -10,7 +10,7 @@ func (s *Server) ListSessions(
 	x context.Context,
 	_ server.ListSessionsRequestObject,
 ) (server.ListSessionsResponseObject, error) {
-	sessions, e := s.service.Sessions()
+	sessions, e := s.service.Sessions(x)
 
 	if unavailable.Is(e) {
 		return server.ListSessions503JSONResponse{Error: e.Error()}, nil

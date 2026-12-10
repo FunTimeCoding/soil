@@ -13,7 +13,7 @@ import (
 func TestHistoryCountEmpty(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "bind identity")
+	a.Announce("bind identity")
 	result := a.MustCallTool(constant.HistoryCount, map[string]any{})
 	assert.StringContains(t, "1 events", result)
 }
@@ -21,8 +21,8 @@ func TestHistoryCountEmpty(t *testing.T) {
 func TestHistoryCountMultiple(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "one")
-	a.Announce(a.Name(), "two")
+	a.Announce("one")
+	a.Announce("two")
 	a.MustCallTool(
 		constant.Update,
 		map[string]any{constant.Message: "completed", constant.Topic: "three"},
@@ -34,7 +34,7 @@ func TestHistoryCountMultiple(t *testing.T) {
 func TestHistoryFormatsIDs(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "test topic")
+	a.Announce("test topic")
 	history := a.MustCallTool(constant.History, map[string]any{})
 	assert.StringContains(t, "announced: test topic", history)
 }
@@ -42,9 +42,9 @@ func TestHistoryFormatsIDs(t *testing.T) {
 func TestHistoryLimit(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "topic-alfa")
-	a.Announce(a.Name(), "topic-bravo")
-	a.Announce(a.Name(), "topic-charlie")
+	a.Announce("topic-alfa")
+	a.Announce("topic-bravo")
+	a.Announce("topic-charlie")
 	history := a.MustCallTool(
 		constant.History,
 		map[string]any{constant.Limit: float64(1)},
@@ -56,9 +56,9 @@ func TestHistoryLimit(t *testing.T) {
 func TestHistorySkip(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "topic-alfa")
-	a.Announce(a.Name(), "topic-bravo")
-	a.Announce(a.Name(), "topic-charlie")
+	a.Announce("topic-alfa")
+	a.Announce("topic-bravo")
+	a.Announce("topic-charlie")
 	history := a.MustCallTool(
 		constant.History,
 		map[string]any{constant.Limit: float64(1), constant.Offset: float64(1)},
@@ -70,7 +70,7 @@ func TestHistorySkip(t *testing.T) {
 func TestHistoryAllKinds(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.MustCallTool(
 		constant.Update,
 		map[string]any{
@@ -91,7 +91,7 @@ func TestHistoryAllKinds(t *testing.T) {
 func TestLabelReservedKeyBlocked(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "labeling")
+	a.Announce("labeling")
 
 	for _, key := range constant.ReservedLabelKeys {
 		result := a.MustCallToolError(
@@ -109,7 +109,7 @@ func TestLabelReservedKeyBlocked(t *testing.T) {
 func TestLabelCustomKey(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "labeling")
+	a.Announce("labeling")
 	a.MustCallTool(
 		constant.Label,
 		map[string]any{constant.Key: "stage", constant.Value: "canary"},
@@ -124,7 +124,7 @@ func TestLabelCustomKey(t *testing.T) {
 func TestEditSessionAliasSelf(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.MustCallTool(
 		constant.EditSession,
 		map[string]any{constant.Alias: "my-project"},
@@ -137,8 +137,8 @@ func TestEditSessionAliasOther(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce(a.Name(), "editor")
-	b.Announce(b.Name(), constant.FixtureTarget)
+	a.Announce("editor")
+	b.Announce(constant.FixtureTarget)
 	a.MustCallTool(
 		constant.EditSession,
 		map[string]any{constant.Alias: "the-target", constant.Target: b.Name()},
@@ -150,7 +150,7 @@ func TestEditSessionAliasOther(t *testing.T) {
 func TestEditSessionDescription(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.MustCallTool(
 		constant.EditSession,
 		map[string]any{constant.Description: "Fixed the auth bug"},
@@ -165,7 +165,7 @@ func TestEditSessionDescription(t *testing.T) {
 func TestEditSessionBoth(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.MustCallTool(
 		constant.EditSession,
 		map[string]any{
@@ -181,7 +181,7 @@ func TestEditSessionBoth(t *testing.T) {
 func TestSessionStatusWithTopic(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "building search index")
+	a.Announce("building search index")
 	result := a.MustCallTool(constant.SessionStatus, map[string]any{})
 	assert.StringContains(t, a.Name(), result)
 	assert.StringContains(t, "building search index", result)
@@ -190,17 +190,18 @@ func TestSessionStatusWithTopic(t *testing.T) {
 func TestSessionStatusAfterComplete(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "some work")
+	a.Announce("some work")
 	a.MustCallTool(constant.Complete, map[string]any{constant.Message: "done"})
 	result := a.MustCallTool(constant.SessionStatus, map[string]any{})
 	assert.StringContains(t, "(none)", result)
 }
 
-func TestSessionStatusBeforeAnnounce(t *testing.T) {
-	s := base.New(t)
-	a := s.NewSession()
-	result := a.MustCallToolError(constant.SessionStatus, map[string]any{})
-	assert.StringContains(t, "announce first", result)
+func TestSessionStatusWithoutHeaderUnknown(t *testing.T) {
+	result := base.New(t).Server.Connect(t).MustCallToolError(
+		constant.SessionStatus,
+		map[string]any{},
+	)
+	assert.StringContains(t, "sent no X-Claude-Session", result)
 }
 
 func TestTimelinePagination(t *testing.T) {
@@ -208,7 +209,7 @@ func TestTimelinePagination(t *testing.T) {
 	a := s.NewSession()
 
 	for i := 1; i <= 12; i++ {
-		a.Announce(a.Name(), fmt.Sprintf("topic-%02d", i))
+		a.Announce(fmt.Sprintf("topic-%02d", i))
 	}
 
 	x := context.Background()

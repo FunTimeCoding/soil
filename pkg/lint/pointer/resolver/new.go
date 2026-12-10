@@ -7,13 +7,13 @@ func New() *Resolver {
 		Ignored:       absent,
 		Stdlib:        absent,
 		Dependency:    absent,
-		PrefixExists:  absentIn,
-		Literal:       absentIn,
+		PrefixExists:  absentPair,
+		Literal:       absentPair,
 		Routes:        noRoutes,
 		Headings:      noHeadings,
 		Declares:      declaresAnything,
 		DeclaresType:  declaresAnything,
 		Tests:         present,
-		TestElsewhere: absentIn,
+		TestElsewhere: absentPair,
 	}
 }

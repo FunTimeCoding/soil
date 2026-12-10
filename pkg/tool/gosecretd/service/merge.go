@@ -10,6 +10,7 @@ import (
 )
 
 func (s *Service) Merge(
+	x context.Context,
 	path string,
 	values map[string]string,
 ) ([]string, error) {
@@ -22,10 +23,10 @@ func (s *Service) Merge(
 	}
 
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) ([]string, error) {
-			result, e := s.client.Read(path)
+		func(y context.Context) ([]string, error) {
+			result, e := s.client.Read(y, path)
 
 			if not_found.Is(e) {
 				result = map[string]string{}
@@ -35,7 +36,7 @@ func (s *Service) Merge(
 
 			maps.Copy(result, values)
 
-			if f := s.client.Put(path, result); f != nil {
+			if f := s.client.Put(y, path, result); f != nil {
 				return nil, f
 			}
 

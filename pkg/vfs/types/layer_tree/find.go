@@ -16,7 +16,7 @@ func Find(
 	for _, root := range l.Roots() {
 		clean := filepath.Clean(root)
 
-		if system.InsideDirectory(clean, path) && len(clean) > len(best) {
+		if system.Encloses(clean, path) && len(clean) > len(best) {
 			best = clean
 		}
 	}

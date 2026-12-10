@@ -20,9 +20,7 @@ func (s *Server) send(
 	}
 
 	if c.Callsign == "" {
-		return response.Fail(
-			"unknown session - announce first to bind your identity",
-		)
+		return response.Fail(constant.SessionUnknown)
 	}
 
 	body, e := q.RequireString(constant.Body)

@@ -1,6 +1,7 @@
 package face
 
 import (
+	"context"
 	"encoding/json"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/response"
 	"github.com/funtimecoding/soil/pkg/face"
@@ -9,23 +10,64 @@ import (
 type LadybirdClient interface {
 	face.Reachable
 	Address() string
-	Tree() ([]*response.Context, error)
-	Navigate(context string, locator string) error
-	Evaluate(context string, expression string) (json.RawMessage, error)
+	Tree(x context.Context) ([]*response.Context, error)
+	Navigate(
+		x context.Context,
+		context string,
+		locator string,
+	) error
+	Evaluate(
+		x context.Context,
+		context string,
+		expression string,
+	) (json.RawMessage, error)
 	CallFunction(
+		x context.Context,
 		context string,
 		declaration string,
 		arguments ...any,
 	) (json.RawMessage, error)
-	Type(context string, text string) error
-	AddPreloadScript(declaration string, channel string) error
-	CreateTab(background bool) (string, error)
-	CloseTab(context string) error
-	AddIntercept(context string) (string, error)
-	RemoveIntercept(intercept string) error
-	ProvideBlank(identifier string) error
-	DeleteCookies(context string) error
-	Screenshot(context string) ([]byte, error)
-	Subscribe(events ...string) error
+	Type(
+		x context.Context,
+		context string,
+		text string,
+	) error
+	AddPreloadScript(
+		x context.Context,
+		declaration string,
+		channel string,
+	) error
+	CreateTab(
+		x context.Context,
+		background bool,
+	) (string, error)
+	CloseTab(
+		x context.Context,
+		context string,
+	) error
+	AddIntercept(
+		x context.Context,
+		context string,
+	) (string, error)
+	RemoveIntercept(
+		x context.Context,
+		intercept string,
+	) error
+	ProvideBlank(
+		x context.Context,
+		identifier string,
+	) error
+	DeleteCookies(
+		x context.Context,
+		context string,
+	) error
+	Screenshot(
+		x context.Context,
+		context string,
+	) ([]byte, error)
+	Subscribe(
+		x context.Context,
+		events ...string,
+	) error
 	Close()
 }

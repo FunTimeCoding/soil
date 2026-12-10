@@ -3,6 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/notation"
+	"github.com/funtimecoding/soil/pkg/tool/goclaude/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/guard"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/guard/response"
 	"testing"
@@ -259,7 +260,7 @@ func TestShellStringsWithoutGitAllowed(t *testing.T) {
 		"",
 		guard.BlockReason("darwin", "ssh host 'git reset -- $x'"),
 	)
-	assert.String(t, "", guard.BlockReason("darwin", "bash"))
+	assert.String(t, "", guard.BlockReason("darwin", constant.BashProgram))
 	assert.String(t, "", guard.BlockReason("darwin", "sh script.sh -c"))
 }
 

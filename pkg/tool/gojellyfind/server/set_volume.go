@@ -12,7 +12,7 @@ func (s *Server) SetVolume(
 	x context.Context,
 	r server.SetVolumeRequestObject,
 ) (server.SetVolumeResponseObject, error) {
-	e := s.service.SetVolume(r.Identifier, r.Body.Level)
+	e := s.service.SetVolume(x, r.Identifier, r.Body.Level)
 
 	if validation.Is(e) {
 		return server.SetVolume400JSONResponse{Error: e.Error()}, nil

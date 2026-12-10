@@ -1,6 +1,11 @@
 package mock_client
 
-func (c *Client) DeleteCookies(context string) error {
+import "context"
+
+func (c *Client) DeleteCookies(
+	_ context.Context,
+	context string,
+) error {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 	v, e := c.find(context)

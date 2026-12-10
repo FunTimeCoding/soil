@@ -93,7 +93,7 @@ func TestIndexOf(t *testing.T) {
 	assert.Integer(
 		t,
 		1,
-		strings.IndexOf(
+		strings.Position(
 			constant.UpperBravo,
 			[]string{
 				constant.UpperAlfa,

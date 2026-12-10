@@ -19,7 +19,7 @@ func (s *Service) Groups(m float64) ([]*finding_group.Group, error) {
 		return nil, e
 	}
 
-	byVulnerability := map[string]*finding_group.Group{}
+	vulnerabilityGroups := map[string]*finding_group.Group{}
 
 	for _, d := range details {
 		for name, f := range worstEach(d.Findings) {
@@ -27,11 +27,11 @@ func (s *Service) Groups(m float64) ([]*finding_group.Group, error) {
 				continue
 			}
 
-			g, okay := byVulnerability[name]
+			g, okay := vulnerabilityGroups[name]
 
 			if !okay {
 				g = finding_group.New(name, f.Score, f.Severity)
-				byVulnerability[name] = g
+				vulnerabilityGroups[name] = g
 			}
 
 			g.Systems = append(g.Systems, d.Summary.Name)
@@ -40,9 +40,9 @@ func (s *Service) Groups(m float64) ([]*finding_group.Group, error) {
 		}
 	}
 
-	result := make([]*finding_group.Group, 0, len(byVulnerability))
+	result := make([]*finding_group.Group, 0, len(vulnerabilityGroups))
 
-	for _, g := range byVulnerability {
+	for _, g := range vulnerabilityGroups {
 		result = append(result, g)
 	}
 

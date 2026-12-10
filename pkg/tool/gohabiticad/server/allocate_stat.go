@@ -13,7 +13,7 @@ func (s *Server) AllocateStat(
 	x context.Context,
 	r server.AllocateStatRequestObject,
 ) (server.AllocateStatResponseObject, error) {
-	result, e := s.service.Allocate(string(r.Stat))
+	result, e := s.service.Allocate(x, string(r.Stat))
 
 	if validation.Is(e) {
 		return server.AllocateStat400JSONResponse{Error: e.Error()}, nil

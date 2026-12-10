@@ -11,8 +11,8 @@ func (s *Sink) Resymbol(
 	newDirectory string,
 	newName string,
 ) {
-	if !system.InsideDirectory(s.root, directory) ||
-		!system.InsideDirectory(s.root, newDirectory) {
+	if !system.Encloses(s.root, directory) ||
+		!system.Encloses(s.root, newDirectory) {
 		return
 	}
 

@@ -1,5 +1,10 @@
 package salt
 
-func (c *Client) AcceptKey(minion string) ([]string, error) {
-	return c.basic.AcceptKey(minion)
+import "context"
+
+func (c *Client) AcceptKey(
+	x context.Context,
+	minion string,
+) ([]string, error) {
+	return c.basic.AcceptKey(x, minion)
 }

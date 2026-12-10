@@ -1,8 +1,12 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/errors/validation"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
+)
 
 func (s *Service) Play(
+	x context.Context,
 	sessionIdentifier string,
 	itemIdentifiers []string,
 	playCommand string,
@@ -20,9 +24,11 @@ func (s *Service) Play(
 		playCommand = "PlayNow"
 	}
 
-	return s.attempt(
-		func() error {
+	return s.guard.Attempt(
+		context.WithoutCancel(x),
+		func(y context.Context) error {
 			return s.client.Play(
+				y,
 				sessionIdentifier,
 				itemIdentifiers,
 				playCommand,

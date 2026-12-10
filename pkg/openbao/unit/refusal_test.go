@@ -21,7 +21,7 @@ func TestSealedStoreIsUnavailable(t *testing.T) {
 	)
 	c := openbao.New(locator.NewOrigin(s.URL))
 	defer c.Close()
-	_, e := c.List("alfa")
+	_, e := c.List(t.Context(), "alfa")
 	assert.True(t, unavailable.Is(e))
 }
 
@@ -33,7 +33,7 @@ func TestRefusedPolicyIsCaptured(t *testing.T) {
 	)
 	c := openbao.New(locator.NewOrigin(s.URL))
 	defer c.Close()
-	_, e := c.List("alfa")
+	_, e := c.List(t.Context(), "alfa")
 	assert.True(t, classify.Reportable(e))
 }
 

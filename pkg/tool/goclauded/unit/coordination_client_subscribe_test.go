@@ -19,7 +19,7 @@ import (
 func TestClientSubscribeDeliversParsedEvents(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "client topic")
+	a.Announce("client topic")
 	events, stop := s.Client().Subscribe(
 		"consumer",
 		[]string{constant.Announce},
@@ -36,7 +36,7 @@ func TestClientSubscribeDeliversParsedEvents(t *testing.T) {
 func TestClientSubscribeFiltersKinds(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "ignored topic")
+	a.Announce("ignored topic")
 	a.MustCallTool(
 		constant.Label,
 		map[string]any{constant.Key: "colour", constant.Value: "green"},
@@ -57,7 +57,7 @@ func TestClientSubscribeResumesAfterStop(t *testing.T) {
 	s := base.New(t)
 	v := event_tester.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "earlier topic")
+	a.Announce("earlier topic")
 	first, stop := s.Client().Subscribe(
 		"consumer",
 		[]string{constant.Announce},
@@ -66,7 +66,7 @@ func TestClientSubscribeResumesAfterStop(t *testing.T) {
 	)
 	v.NextStream(first)
 	stop()
-	a.Announce(a.Name(), "later topic")
+	a.Announce("later topic")
 	second, halt := s.Client().Subscribe(
 		"consumer",
 		[]string{constant.Announce},

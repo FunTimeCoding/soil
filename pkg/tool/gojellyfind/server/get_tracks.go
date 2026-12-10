@@ -11,7 +11,7 @@ func (s *Server) GetTracks(
 	x context.Context,
 	r server.GetTracksRequestObject,
 ) (server.GetTracksResponseObject, error) {
-	items, e := s.service.Tracks(r.Identifier)
+	items, e := s.service.Tracks(x, r.Identifier)
 
 	if validation.Is(e) {
 		return server.GetTracks400JSONResponse{Error: e.Error()}, nil

@@ -11,7 +11,7 @@ func (s *Server) GetCertificate(
 	x context.Context,
 	r server.GetCertificateRequestObject,
 ) (server.GetCertificateResponseObject, error) {
-	result, e := s.service.BySerial(r.Serial)
+	result, e := s.service.Certificate(r.Serial)
 
 	if not_found.Is(e) {
 		return server.GetCertificate404JSONResponse{Error: e.Error()}, nil

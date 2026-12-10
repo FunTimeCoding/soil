@@ -11,7 +11,7 @@ func (s *Server) getGear(
 	x context.Context,
 	_ mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.UserGear()
+	result, e := s.service.UserGear(x)
 
 	if e != nil {
 		return s.answer(x, e)

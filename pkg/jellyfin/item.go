@@ -1,17 +1,21 @@
 package jellyfin
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/jellyfin/constant"
 	"github.com/funtimecoding/soil/pkg/jellyfin/item"
 	"net/url"
 )
 
-func (c *Client) Item(identifier string) (*item.Item, error) {
+func (c *Client) Item(
+	x context.Context,
+	identifier string,
+) (*item.Item, error) {
 	v := url.Values{}
 	v.Set("Ids", identifier)
 	v.Set("Fields", constant.ItemFields)
-	result, _, e := queryItems(c.basic, "/Items", v)
+	result, _, e := queryItems(x, c.basic, "/Items", v)
 
 	if e != nil {
 		return nil, e

@@ -11,7 +11,7 @@ import (
 func TestUpdateToolReachesSessionActivity(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "first topic")
+	a.Announce("first topic")
 	a.CheckLive()
 	a.MustCallTool(
 		constant.Update,
@@ -32,7 +32,7 @@ func TestUpdateToolReachesSessionActivity(t *testing.T) {
 func TestUpdateMultiple(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "step one")
+	a.Announce("step one")
 	a.CheckLive()
 	a.MustCallTool(
 		constant.Update,
@@ -59,7 +59,7 @@ func TestUpdateMultiple(t *testing.T) {
 func TestUpdateHistoryEvents(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "initial")
+	a.Announce("initial")
 	a.MustCallTool(
 		constant.Update,
 		map[string]any{
@@ -71,13 +71,12 @@ func TestUpdateHistoryEvents(t *testing.T) {
 	assert.StringContains(t, "updated milestone one: completed", r)
 }
 
-func TestUpdateBeforeAnnounce(t *testing.T) {
+func TestUpdateWithoutHeaderUnknown(t *testing.T) {
 	s := base.New(t)
-	a := s.NewSession()
 	assert.StringContains(
 		t,
-		"announce first",
-		a.MustCallToolError(
+		"sent no X-Claude-Session",
+		s.Server.Connect(t).MustCallToolError(
 			constant.Update,
 			map[string]any{
 				constant.Message: "completed",

@@ -1,18 +1,24 @@
 package browser
 
 import (
+	"context"
 	"encoding/json"
+	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/types/node"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/types/view"
 )
 
-func (s *Service) observe(tab string) (*view.View, error) {
+func (s *Service) observe(
+	x context.Context,
+	tab string,
+) (*view.View, error) {
 	settled := s.navigation.Settle(tab)
-	raw, e := guarded(
-		s,
-		func() (json.RawMessage, error) {
-			return s.client.CallFunction(tab, constant.SnapshotScript)
+	raw, e := peer.Guarded(
+		x,
+		s.guard,
+		func(y context.Context) (json.RawMessage, error) {
+			return s.client.CallFunction(y, tab, constant.SnapshotScript)
 		},
 	)
 

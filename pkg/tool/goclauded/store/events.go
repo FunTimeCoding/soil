@@ -40,7 +40,7 @@ func (s *Store) Events(q *event_query.Query) ([]event.Event, error) {
 		identifiers = append(identifiers, v.Identifier)
 	}
 
-	metadata := s.EventMetadataByEvents(identifiers)
+	metadata := s.EventMetadata(identifiers)
 
 	for i := range result {
 		result[i].Metadata = metadata[result[i].Identifier]

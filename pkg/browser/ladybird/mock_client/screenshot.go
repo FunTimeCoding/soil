@@ -1,6 +1,11 @@
 package mock_client
 
-func (c *Client) Screenshot(context string) ([]byte, error) {
+import "context"
+
+func (c *Client) Screenshot(
+	_ context.Context,
+	context string,
+) ([]byte, error) {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

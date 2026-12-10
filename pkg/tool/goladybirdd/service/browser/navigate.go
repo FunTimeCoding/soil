@@ -1,8 +1,12 @@
 package browser
 
-import "github.com/funtimecoding/soil/pkg/errors/validation"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
+)
 
 func (s *Service) Navigate(
+	x context.Context,
 	tab string,
 	locator string,
 ) error {
@@ -10,15 +14,16 @@ func (s *Service) Navigate(
 		return validation.New("url is required")
 	}
 
-	t, e := s.resolveTab(tab)
+	t, e := s.resolveTab(x, tab)
 
 	if e != nil {
 		return e
 	}
 
-	return s.attempt(
-		func() error {
-			return s.client.Navigate(t, locator)
+	return s.guard.Attempt(
+		context.WithoutCancel(x),
+		func(y context.Context) error {
+			return s.client.Navigate(y, t, locator)
 		},
 	)
 }

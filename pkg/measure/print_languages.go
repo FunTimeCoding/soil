@@ -15,7 +15,7 @@ func printLanguages(r *result.Result) {
 		constant.ColumnCode,
 	).Right(1, 2, 3, 4)
 
-	for _, s := range r.ByLanguage() {
+	for _, s := range r.LanguageSummaries() {
 		addSummary(t, s)
 	}
 

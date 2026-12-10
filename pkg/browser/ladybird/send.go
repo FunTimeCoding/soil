@@ -1,10 +1,14 @@
 package ladybird
 
-import "encoding/json"
+import (
+	"context"
+	"encoding/json"
+)
 
 func (c *Client) send(
+	x context.Context,
 	method string,
 	parameters any,
 ) (json.RawMessage, error) {
-	return c.exchange(method, parameters, refusal)
+	return c.exchange(x, method, parameters, refusal)
 }

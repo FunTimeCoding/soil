@@ -10,12 +10,7 @@ func (s *Server) registerLifecycle() {
 		mcp.NewTool(
 			constant.Announce,
 			mcp.WithDescription(
-				"Announce what you're working on. Pass your assigned name (shown in the hook context as 'You are <name>'). Call at the start of a session and when your scope changes.",
-			),
-			mcp.WithString(
-				constant.SessionName,
-				mcp.Required(),
-				mcp.Description("Your assigned name from the hook context"),
+				"Announce what you're working on. Call at the start of a session and when your scope changes.",
 			),
 			mcp.WithString(
 				constant.Topic,

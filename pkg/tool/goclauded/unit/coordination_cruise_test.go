@@ -11,7 +11,7 @@ import (
 func TestCruiseRoundTripsThroughRest(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	r, e := a.GeneratedClient.PostSessionCruiseWithResponse(
 		a.Context,
 		a.UUID,
@@ -29,7 +29,7 @@ func TestCruiseRoundTripsThroughRest(t *testing.T) {
 func TestRestReportsDefaultCruise(t *testing.T) {
 	s := base.New(t, base.WithChannelAlways())
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	g, e := a.GeneratedClient.GetSessionCruiseWithResponse(a.Context, a.UUID)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 30, g.JSON200.GraceMinutes)
@@ -39,7 +39,7 @@ func TestRestReportsDefaultCruise(t *testing.T) {
 func TestRestRefusesGracePastLimit(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	r, e := a.GeneratedClient.PostSessionCruiseWithResponse(
 		a.Context,
 		a.UUID,
@@ -52,7 +52,7 @@ func TestRestRefusesGracePastLimit(t *testing.T) {
 func TestCruiseToolSetsAndReadsOwnSession(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.MustCallTool(constant.CruiseTool, map[string]any{constant.Grace: "20"})
 	assert.String(
 		t,
@@ -64,7 +64,7 @@ func TestCruiseToolSetsAndReadsOwnSession(t *testing.T) {
 func TestCruiseToolRefusesGracePastLimit(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	answer := a.MustCallToolError(
 		constant.CruiseTool,
 		map[string]any{constant.Grace: "61"},

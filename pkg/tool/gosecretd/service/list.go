@@ -7,7 +7,10 @@ import (
 	"strings"
 )
 
-func (s *Service) List(path string) ([]string, error) {
+func (s *Service) List(
+	x context.Context,
+	path string,
+) ([]string, error) {
 	path = strings.TrimSuffix(path, constant.Folder)
 
 	if path != "" {
@@ -17,10 +20,10 @@ func (s *Service) List(path string) ([]string, error) {
 	}
 
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]string, error) {
-			return s.client.List(path)
+		func(y context.Context) ([]string, error) {
+			return s.client.List(y, path)
 		},
 	)
 }

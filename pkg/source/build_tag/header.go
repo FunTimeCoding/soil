@@ -17,5 +17,5 @@ func header(
 
 	defer errors.LogClose(file)
 
-	return extractFrom(file)
+	return extract(file)
 }

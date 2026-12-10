@@ -10,7 +10,7 @@ func (s *Server) GetStatus(
 	x context.Context,
 	_ server.GetStatusRequestObject,
 ) (server.GetStatusResponseObject, error) {
-	result, e := s.service.Status()
+	result, e := s.service.Status(x)
 
 	if unavailable.Is(e) {
 		return server.GetStatus503JSONResponse{Error: e.Error()}, nil

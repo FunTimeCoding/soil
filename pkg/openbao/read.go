@@ -10,9 +10,10 @@ import (
 	"github.com/openbao/openbao/api/v2"
 )
 
-func (c *Client) Read(path string) (map[string]string, error) {
-	x := context.Background()
-
+func (c *Client) Read(
+	x context.Context,
+	path string,
+) (map[string]string, error) {
 	if e := c.authenticate(x); e != nil {
 		return nil, e
 	}

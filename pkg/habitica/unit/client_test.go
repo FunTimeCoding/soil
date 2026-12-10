@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	"github.com/funtimecoding/soil/pkg/habitica"
@@ -30,11 +31,22 @@ func TestRefusedUserReadReturnsError(t *testing.T) {
 	)
 	c := habitica.FromBasic(habitica_tester.New(t, s.URL))
 	defer c.Close()
-	g, e := c.UserGear()
+	g, e := c.UserGear(t.Context())
 	assert.True(t, unexpected.Is(e))
 	assert.Nil(t, g)
-	v, f := c.UserStats()
+	v, f := c.UserStats(t.Context())
 	assert.True(t, unexpected.Is(f))
 	assert.Nil(t, v)
 	assert.True(t, unexpected.Is(c.Reachable(t.Context())))
+}
+
+func TestCancelledCallerNeverReachesHabitica(t *testing.T) {
+	s := upstream_server.New(t, upstream_server.WithAnswer(`{"success":true}`))
+	c := habitica.FromBasic(habitica_tester.New(t, s.URL))
+	defer c.Close()
+	x, cancel := context.WithCancel(t.Context())
+	cancel()
+	_, e := c.UserStats(x)
+	assert.ErrorIs(t, e, context.Canceled)
+	assert.Integer(t, 0, s.Count())
 }

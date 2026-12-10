@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/habitica/score"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/habitica/score"
+)
 
 func (c *Client) Score(
+	_ context.Context,
 	_ string,
 	_ string,
 ) (*score.Score, error) {

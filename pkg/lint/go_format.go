@@ -43,7 +43,7 @@ func GoFormat(
 		constant.GoFormatText,
 		path,
 		first+1,
-		lineAt(lines, first),
+		lineOrEmpty(lines, first),
 		true,
 	)
 

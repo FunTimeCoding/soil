@@ -16,7 +16,7 @@ func (s *Server) Fill(
 	r := fill.New(a.TabIdentifier, a.UID, a.Value)
 	r.Direct = a.Direct != nil && *a.Direct
 	r.Snapshot = a.Snapshot == nil || *a.Snapshot
-	v, e := s.service.Fill(r)
+	v, e := s.service.Fill(x, r)
 
 	if e != nil {
 		return s.captureDetail(x, e)

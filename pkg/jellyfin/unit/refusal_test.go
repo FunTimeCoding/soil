@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
@@ -26,8 +27,17 @@ func TestRestartingJellyfinIsUnavailable(t *testing.T) {
 		upstream_server.WithStatus(http.StatusServiceUnavailable),
 		upstream_server.WithAnswer(`{"message":"Jellyfin is starting"}`),
 	)
-	_, e := jellyfin_tester.New(t, s.URL).Libraries()
+	_, e := jellyfin_tester.New(t, s.URL).Libraries(t.Context())
 	assert.True(t, unavailable.Is(e))
+}
+
+func TestCancelledCallerNeverReachesJellyfin(t *testing.T) {
+	s := upstream_server.New(t, upstream_server.WithAnswer(`{"Items":[]}`))
+	x, cancel := context.WithCancel(t.Context())
+	cancel()
+	_, e := jellyfin_tester.New(t, s.URL).Libraries(x)
+	assert.ErrorIs(t, e, context.Canceled)
+	assert.Integer(t, 0, s.Count())
 }
 
 func TestRefusedRequestIsFault(t *testing.T) {
@@ -35,6 +45,6 @@ func TestRefusedRequestIsFault(t *testing.T) {
 		t,
 		upstream_server.WithStatus(http.StatusForbidden),
 	)
-	_, e := jellyfin_tester.New(t, s.URL).Sessions()
+	_, e := jellyfin_tester.New(t, s.URL).Sessions(t.Context())
 	assert.True(t, unexpected.Is(e))
 }

@@ -12,7 +12,7 @@ func (s *Server) GetGear(
 	x context.Context,
 	_ server.GetGearRequestObject,
 ) (server.GetGearResponseObject, error) {
-	result, e := s.service.UserGear()
+	result, e := s.service.UserGear(x)
 
 	if forbidden.Is(e) {
 		return server.GetGear403JSONResponse{Error: e.Error()}, nil

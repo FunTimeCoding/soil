@@ -9,6 +9,7 @@ import (
 )
 
 func (s *Service) Reveal(
+	x context.Context,
 	path string,
 	key string,
 ) (string, error) {
@@ -21,10 +22,10 @@ func (s *Service) Reveal(
 	}
 
 	values, e := peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (map[string]string, error) {
-			return s.client.Read(path)
+		func(y context.Context) (map[string]string, error) {
+			return s.client.Read(y, path)
 		},
 	)
 

@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/provision/salt/basic/response"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/provision/salt/basic/response"
+)
 
-func (c *Client) Minions() ([]response.Minion, error) {
+func (c *Client) Minions(context.Context) ([]response.Minion, error) {
 	if e := c.failures.Caller(); e != nil {
 		return nil, e
 	}

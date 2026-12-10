@@ -6,12 +6,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Cron() (*cron.Cron, error) {
-	return peer.Guarded(
-		context.Background(),
-		s.guard,
-		func(context.Context) (*cron.Cron, error) {
-			return s.client.Cron()
-		},
-	)
+func (s *Service) Cron(x context.Context) (*cron.Cron, error) {
+	return peer.Guarded(context.WithoutCancel(x), s.guard, s.client.Cron)
 }

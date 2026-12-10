@@ -11,7 +11,7 @@ import (
 func TestEditCascadeSummary(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "building things")
+	a.Announce("building things")
 	a.MustCallTool(
 		constant.Summarize,
 		map[string]any{constant.Body: "original summary"},
@@ -35,7 +35,7 @@ func TestEditCascadeSummary(t *testing.T) {
 func TestEditCascadeSummaryPushesIndexer(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "building things")
+	a.Announce("building things")
 	a.MustCallTool(
 		constant.EditSession,
 		map[string]any{constant.Alias: "test-session"},
@@ -64,7 +64,7 @@ func TestEditCascadeSummaryPushesIndexer(t *testing.T) {
 func TestEditCascadeCompletion(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "search index")
+	a.Announce("search index")
 	a.MustCallTool(
 		constant.Complete,
 		map[string]any{constant.Message: "hasty completion"},
@@ -96,7 +96,7 @@ func TestEditCascadeCompletion(t *testing.T) {
 func TestEditMomentNoCascade(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "working")
+	a.Announce("working")
 	a.MustCallTool(
 		constant.Moment,
 		map[string]any{constant.Line: "something landed"},

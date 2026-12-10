@@ -6,12 +6,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Tasks(taskType string) ([]*task.Task, error) {
+func (s *Service) Tasks(
+	x context.Context,
+	taskType string,
+) ([]*task.Task, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*task.Task, error) {
-			return s.client.Tasks(taskType)
+		func(y context.Context) ([]*task.Task, error) {
+			return s.client.Tasks(y, taskType)
 		},
 	)
 }

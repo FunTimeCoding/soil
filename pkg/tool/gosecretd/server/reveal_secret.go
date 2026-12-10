@@ -12,7 +12,7 @@ func (s *Server) RevealSecret(
 	x context.Context,
 	r server.RevealSecretRequestObject,
 ) (server.RevealSecretResponseObject, error) {
-	result, e := s.service.Reveal(r.Params.Path, r.Params.Key)
+	result, e := s.service.Reveal(x, r.Params.Path, r.Params.Key)
 
 	if validation.Is(e) {
 		return server.RevealSecret400JSONResponse{Error: e.Error()}, nil

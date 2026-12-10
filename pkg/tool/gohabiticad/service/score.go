@@ -7,14 +7,15 @@ import (
 )
 
 func (s *Service) Score(
+	x context.Context,
 	taskIdentifier string,
 	direction string,
 ) (*score.Score, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*score.Score, error) {
-			return s.client.Score(taskIdentifier, direction)
+		func(y context.Context) (*score.Score, error) {
+			return s.client.Score(y, taskIdentifier, direction)
 		},
 	)
 }

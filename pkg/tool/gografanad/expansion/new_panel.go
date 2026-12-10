@@ -35,6 +35,10 @@ func newPanel(
 	case constant.LogsKind:
 		result.Type = grafanaConstant.LogsPanel
 		result.Options = newLogsOptions()
+	case constant.SeriesKind:
+		result.Type = grafanaConstant.SeriesPanel
+		result.Targets[0].Legend = p.Legend
+		result.FieldConfiguration = newFieldConfiguration(p)
 	}
 
 	return result

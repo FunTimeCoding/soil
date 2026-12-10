@@ -87,4 +87,53 @@ func (s *Server) register() {
 		),
 		s.keys,
 	)
+	s.server.AddTool(
+		mcp.NewTool(
+			constant.Jobs,
+			mcp.WithDescription(
+				"List the jobs the salt master remembers: function, arguments, target, start time and user. Use job with a job ID for each minion's result.",
+			),
+		),
+		s.jobs,
+	)
+	s.server.AddTool(
+		mcp.NewTool(
+			constant.Job,
+			mcp.WithDescription(
+				"Fetch one salt job by ID with the minions it reached and each minion's result.",
+			),
+			mcp.WithString(
+				constant.Identifier,
+				mcp.Required(),
+				mcp.Description("Job ID, as execute or jobs return it."),
+			),
+		),
+		s.getJob,
+	)
+	s.server.AddTool(
+		mcp.NewTool(
+			constant.Execute,
+			mcp.WithDescription(
+				"Start a salt execution function on the minions matching target, without waiting. Any function runs, cmd.run included, and is not recorded among the runs. Returns the job ID; read the result with job.",
+			),
+			mcp.WithString(
+				constant.Target,
+				mcp.Required(),
+				mcp.Description("Minion glob, e.g. web* or *."),
+			),
+			mcp.WithString(
+				constant.Function,
+				mcp.Required(),
+				mcp.Description(
+					"Salt function, e.g. test.ping or grains.items.",
+				),
+			),
+			mcp.WithArray(
+				constant.Arguments,
+				mcp.WithStringItems(),
+				mcp.Description("Positional arguments to the function."),
+			),
+		),
+		s.execute,
+	)
 }

@@ -12,7 +12,7 @@ func (s *Server) Screenshot(
 	_ mcp.CallToolRequest,
 	a argument.Screenshot,
 ) (*mcp.CallToolResult, error) {
-	path, e := s.service.Screenshot(a.TabIdentifier)
+	path, e := s.service.Screenshot(x, a.TabIdentifier)
 
 	if e != nil {
 		return s.captureDetail(x, e)

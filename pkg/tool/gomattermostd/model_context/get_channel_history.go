@@ -42,7 +42,7 @@ func (s *Server) GetChannelHistory(
 			return response.Fail("invalid since format: %v", f)
 		}
 
-		posts, g = s.service.PostsSince(ch, since)
+		posts, g = s.service.Posts(ch, since)
 
 		if g != nil {
 			return s.answer(x, g)

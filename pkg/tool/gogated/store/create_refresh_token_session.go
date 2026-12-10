@@ -23,7 +23,7 @@ func (s *Store) CreateRefreshTokenSession(
 			signature,
 			requestIdentifier,
 			clientIdentifier,
-			token_session.AuthenticationSessionOf(q.GetSession()),
+			token_session.AuthenticationSession(q.GetSession()),
 			scopes,
 			grantedScopes,
 			session,

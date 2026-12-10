@@ -12,7 +12,7 @@ func (s *Server) RevealSecret(
 	_ mcp.CallToolRequest,
 	a argument.RevealSecret,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Reveal(a.Path, a.Key)
+	result, e := s.service.Reveal(x, a.Path, a.Key)
 
 	if e != nil {
 		return s.answer(x, e)

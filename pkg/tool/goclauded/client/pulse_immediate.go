@@ -6,5 +6,5 @@ func (c *Client) PulseImmediate(
 	sessionIdentifier string,
 	body string,
 ) (bool, error) {
-	return c.pulseWith(sessionIdentifier, body, client.Immediate)
+	return c.sendPulse(sessionIdentifier, body, client.Immediate)
 }

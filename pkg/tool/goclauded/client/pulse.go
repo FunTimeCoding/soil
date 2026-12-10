@@ -6,5 +6,5 @@ func (c *Client) Pulse(
 	sessionIdentifier string,
 	body string,
 ) (bool, error) {
-	return c.pulseWith(sessionIdentifier, body, client.Queued)
+	return c.sendPulse(sessionIdentifier, body, client.Queued)
 }

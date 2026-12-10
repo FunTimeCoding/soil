@@ -12,7 +12,7 @@ func (s *Server) ListLibraries(
 	_ mcp.CallToolRequest,
 	_ argument.ListLibraries,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Libraries()
+	result, e := s.service.Libraries(x)
 
 	if e != nil {
 		return s.answer(x, e)

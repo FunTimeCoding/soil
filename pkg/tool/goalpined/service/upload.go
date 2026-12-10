@@ -53,7 +53,7 @@ func (s *Service) Upload(
 		return h
 	}
 
-	if i := signature.SignPackageWithKey(
+	if i := signature.SignPackage(
 		staging.Name(),
 		key,
 		s.signatureKey,

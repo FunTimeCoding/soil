@@ -15,7 +15,7 @@ import (
 func TestCompactionThroughClientReachesWatcher(t *testing.T) {
 	s := base.New(t)
 	watcher := s.NewSession()
-	watcher.Announce(watcher.Name(), "leading")
+	watcher.Announce("leading")
 	watcher.CheckLive()
 	_, e := watcher.GeneratedClient.PostSessionLabelWithResponse(
 		watcher.Context,
@@ -28,7 +28,7 @@ func TestCompactionThroughClientReachesWatcher(t *testing.T) {
 	)
 	assert.FatalOnError(t, e)
 	compacting := s.NewSession()
-	compacting.Announce(compacting.Name(), "building")
+	compacting.Announce("building")
 	compacting.CheckLive()
 	assert.FatalOnError(
 		t,

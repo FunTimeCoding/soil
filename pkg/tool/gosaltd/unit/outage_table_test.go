@@ -19,6 +19,9 @@ func TestToolsOnMasterOutage(t *testing.T) {
 		map[string]webConstant.OutageReach{
 			constant.Keys:    webConstant.OutageReaches,
 			constant.Minions: webConstant.OutageReaches,
+			constant.Jobs:    webConstant.OutageReaches,
+			constant.Job:     webConstant.OutageReaches,
+			constant.Execute: webConstant.OutageReaches,
 		},
 		nil,
 	)

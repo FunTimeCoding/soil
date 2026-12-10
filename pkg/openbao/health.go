@@ -1,13 +1,14 @@
 package openbao
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/openbao/refusal"
 	"github.com/funtimecoding/soil/pkg/openbao/status"
 )
 
-func (c *Client) Health() (*status.Status, error) {
-	h, e := c.client.Sys().Health()
+func (c *Client) Health(x context.Context) (*status.Status, error) {
+	h, e := c.client.Sys().HealthWithContext(x)
 
 	if e != nil {
 		return nil, fmt.Errorf("read health: %w", refusal.Classify(e))

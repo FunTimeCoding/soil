@@ -12,7 +12,7 @@ func (s *Server) Status(
 	_ mcp.CallToolRequest,
 	_ argument.Status,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Status()
+	result, e := s.service.Status(x)
 
 	if e != nil {
 		return s.answer(x, e)

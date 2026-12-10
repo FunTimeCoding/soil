@@ -6,5 +6,5 @@ func beneath(
 	directory string,
 	path string,
 ) bool {
-	return path != directory && system.InsideDirectory(directory, path)
+	return path != directory && system.Encloses(directory, path)
 }

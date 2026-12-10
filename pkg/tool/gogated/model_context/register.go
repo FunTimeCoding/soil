@@ -91,7 +91,7 @@ func (s *Server) register() {
 			mcp.WithString(
 				"audience",
 				mcp.Description(
-					"Replacement identity names of the daemons it may call, separated by spaces; also gives it the client_credentials grant",
+					"Replacement identity names of the daemons it may call, separated by spaces; also gives a confidential client the client_credentials grant, a public one keeps its sign-in grants",
 				),
 			),
 		),

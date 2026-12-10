@@ -7,16 +7,19 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Episodes(seriesIdentifier string) ([]*item.Item, error) {
+func (s *Service) Episodes(
+	x context.Context,
+	seriesIdentifier string,
+) ([]*item.Item, error) {
 	if seriesIdentifier == "" {
 		return nil, validation.New("series_id is required")
 	}
 
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*item.Item, error) {
-			return s.client.Episodes(seriesIdentifier)
+		func(y context.Context) ([]*item.Item, error) {
+			return s.client.Episodes(y, seriesIdentifier)
 		},
 	)
 }

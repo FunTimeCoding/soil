@@ -2,7 +2,7 @@ package state_tree
 
 func (t *Tree) Cite(paths []string) {
 	for _, p := range paths {
-		static, pattern := referenceOf(p)
+		static, pattern := reference(p)
 
 		if pattern != nil {
 			t.citedPattern = append(t.citedPattern, pattern)

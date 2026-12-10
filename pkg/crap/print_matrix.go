@@ -23,7 +23,7 @@ func printMatrix(
 		t := table.New(constant.ColumnTest, constant.ColumnFunction)
 
 		for _, k := range m.SingleKeys() {
-			f := i.ByKey(k)
+			f := i.Function(k)
 			t.Add(
 				single[k],
 				join.Colon(

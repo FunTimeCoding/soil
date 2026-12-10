@@ -10,7 +10,7 @@ func (s *Service) Refresh(x context.Context) []error {
 	changed := false
 
 	for _, i := range s.inventory.Instances {
-		entries, e := s.boardOf(x, i.Name)
+		entries, e := s.board(x, i.Name)
 
 		if e != nil {
 			failures = append(failures, e)
@@ -18,7 +18,7 @@ func (s *Service) Refresh(x context.Context) []error {
 			continue
 		}
 
-		requests, f := s.requestsOf(x, i.Name)
+		requests, f := s.requestEntries(x, i.Name)
 
 		if f != nil {
 			failures = append(failures, f)

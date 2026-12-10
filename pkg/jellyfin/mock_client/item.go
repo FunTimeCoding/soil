@@ -1,12 +1,16 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/jellyfin/constant"
 	"github.com/funtimecoding/soil/pkg/jellyfin/item"
 )
 
-func (c *Client) Item(identifier string) (*item.Item, error) {
+func (c *Client) Item(
+	_ context.Context,
+	identifier string,
+) (*item.Item, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

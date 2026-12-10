@@ -11,7 +11,7 @@ func (s *Server) getStats(
 	x context.Context,
 	_ mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.UserStats()
+	result, e := s.service.UserStats(x)
 
 	if e != nil {
 		return s.answer(x, e)

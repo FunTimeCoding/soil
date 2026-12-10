@@ -43,7 +43,7 @@ func TestScan(t *testing.T) {
 		[]string{filepath.Join(root, "bin/blob.unknown")},
 		r.Unplaced,
 	)
-	v := r.ByLanguage()
+	v := r.LanguageSummaries()
 	assert.Count(t, 3, v)
 	assert.String(t, "Go", v[0].Language)
 	assert.Integer(t, 2, v[0].Count.Code)

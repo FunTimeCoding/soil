@@ -1,13 +1,27 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/provision/salt/basic/response"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"github.com/funtimecoding/soil/pkg/provision/salt/basic/response"
+)
 
-func (c *Client) Job(_ string) (*response.Job, error) {
+func (c *Client) Job(
+	_ context.Context,
+	identifier string,
+) (*response.Job, error) {
 	if e := c.failures.Caller(); e != nil {
 		return nil, e
 	}
 
-	var result response.Job
+	c.mutex.Lock()
+	defer c.mutex.Unlock()
 
-	return &result, nil
+	for _, j := range c.jobs {
+		if j.JID == identifier {
+			return &j, nil
+		}
+	}
+
+	return nil, not_found.New("job", identifier)
 }

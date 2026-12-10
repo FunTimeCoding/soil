@@ -52,20 +52,6 @@ func TestCheckWithTimeout(t *testing.T) {
 	)
 }
 
-func TestCheckWithReannounce(t *testing.T) {
-	s := service_tester.New(t)
-	r := s.Check("session-1")
-	s.Store.BindModelContextSession(r.Callsign, "mcp-abc")
-	s.Roster.ClearBindings()
-	r = s.Check("session-1")
-	assert.True(t, r.Changed)
-	reannounce := delivery_tester.KindEntries(
-		r.Entries,
-		constant.QueueReannounce,
-	)
-	assert.Count(t, 1, reannounce)
-}
-
 func TestCheckWithSessionActivity(t *testing.T) {
 	s := service_tester.New(t)
 	s.Check("session-1")

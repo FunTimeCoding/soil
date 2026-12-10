@@ -1,8 +1,14 @@
 package mock_client
 
-import "fmt"
+import (
+	"context"
+	"fmt"
+)
 
-func (c *Client) AddIntercept(context string) (string, error) {
+func (c *Client) AddIntercept(
+	_ context.Context,
+	context string,
+) (string, error) {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

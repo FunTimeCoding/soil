@@ -12,7 +12,7 @@ func (s *Server) GetStats(
 	x context.Context,
 	_ server.GetStatsRequestObject,
 ) (server.GetStatsResponseObject, error) {
-	result, e := s.service.UserStats()
+	result, e := s.service.UserStats(x)
 
 	if forbidden.Is(e) {
 		return server.GetStats403JSONResponse{Error: e.Error()}, nil

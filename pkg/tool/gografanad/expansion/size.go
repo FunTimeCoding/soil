@@ -11,6 +11,8 @@ func size(kind string) (int, int) {
 		return constant.StatWidth, constant.StatHeight
 	case constant.LogsKind:
 		return grafanaConstant.GridWidth, constant.LogsHeight
+	case constant.SeriesKind:
+		return grafanaConstant.GridWidth, constant.SeriesHeight
 	}
 
 	return grafanaConstant.GridWidth, constant.TableHeight

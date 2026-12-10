@@ -1,8 +1,14 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/jellyfin/item"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/jellyfin/item"
+)
 
-func (c *Client) Tracks(albumIdentifier string) ([]*item.Item, error) {
+func (c *Client) Tracks(
+	_ context.Context,
+	albumIdentifier string,
+) ([]*item.Item, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

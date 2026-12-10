@@ -18,14 +18,6 @@ func (s *Service) Announce(
 	if e := s.store.DeletePendingQueue(
 		sessionIdentifier,
 		name,
-		constant.QueueReannounce,
-	); e != nil {
-		return e
-	}
-
-	if e := s.store.DeletePendingQueue(
-		sessionIdentifier,
-		name,
 		constant.QueueTimeout,
 	); e != nil {
 		return e

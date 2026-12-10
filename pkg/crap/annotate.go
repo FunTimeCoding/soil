@@ -13,7 +13,7 @@ func Annotate(
 	r *report.Report,
 	m *mutation_report.Report,
 ) {
-	byFile := m.ByFile()
+	fileMutants := m.FileMutants()
 
 	for _, e := range r.Entries {
 		if e.Missing || e.Coverage == 0 {
@@ -23,7 +23,7 @@ func Annotate(
 		relative := filepath.ToSlash(
 			strings.TrimPrefix(e.Function.File, r.Root),
 		)
-		mutants := byFile[path.Join(
+		mutants := fileMutants[path.Join(
 			m.Module,
 			strings.TrimPrefix(relative, "/"),
 		)]

@@ -1,13 +1,18 @@
 package cleaner
 
-func (s *Service) closeAbsent() error {
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/peer"
+)
+
+func (s *Service) closeAbsent(x context.Context) error {
 	known := s.tabs.Tracked()
 
 	if len(known) == 0 {
 		return nil
 	}
 
-	tree, e := guarded(s, s.client.Tree)
+	tree, e := peer.Guarded(x, s.guard, s.client.Tree)
 
 	if e != nil {
 		return e

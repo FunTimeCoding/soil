@@ -5,11 +5,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/request"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
+	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/types/page_request"
 )
 
 func (s *Service) fillLogin(
+	x context.Context,
 	identifier string,
 	r *page_request.Request,
 ) error {
@@ -25,7 +27,7 @@ func (s *Service) fillLogin(
 		return not_found.New("offer", r.Offer)
 	}
 
-	host, e := s.contextHost(identifier)
+	host, e := s.contextHost(x, identifier)
 
 	if e != nil {
 		return e
@@ -36,10 +38,11 @@ func (s *Service) fillLogin(
 	}
 
 	entry := o.Entries[r.Offer]
-	password, f := credentialGuarded(
-		s,
-		func(x context.Context) (string, error) {
-			return s.credential.GetEntryPassword(x, entry.Identifier)
+	password, f := peer.Guarded(
+		x,
+		s.credentialGuard,
+		func(y context.Context) (string, error) {
+			return s.credential.GetEntryPassword(y, entry.Identifier)
 		},
 	)
 
@@ -48,6 +51,7 @@ func (s *Service) fillLogin(
 	}
 
 	return s.hand(
+		x,
 		identifier,
 		constant.FillKind,
 		constant.FilledAnswer,

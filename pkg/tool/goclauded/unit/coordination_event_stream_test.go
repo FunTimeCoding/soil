@@ -12,7 +12,7 @@ import (
 func TestEventStreamReplaysFromZero(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "first topic")
+	a.Announce("first topic")
 	v := event_tester.New(t)
 	events, disconnect := v.SubscribeStream(s, "consumer", constant.Announce)
 	defer disconnect()
@@ -25,7 +25,7 @@ func TestEventStreamReplaysFromZero(t *testing.T) {
 func TestEventStreamFiltersKinds(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "announced topic")
+	a.Announce("announced topic")
 	a.MustCallTool(
 		constant.Label,
 		map[string]any{constant.Key: "colour", constant.Value: "green"},
@@ -41,12 +41,12 @@ func TestEventStreamFiltersKinds(t *testing.T) {
 func TestEventStreamResumesFromStoredPosition(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "earlier topic")
+	a.Announce("earlier topic")
 	v := event_tester.New(t)
 	first, disconnect := v.SubscribeStream(s, "consumer", constant.Announce)
 	v.Next(first)
 	disconnect()
-	a.Announce(a.Name(), "later topic")
+	a.Announce("later topic")
 	second, stop := v.SubscribeStream(s, "consumer", constant.Announce)
 	defer stop()
 	e := v.Next(second)

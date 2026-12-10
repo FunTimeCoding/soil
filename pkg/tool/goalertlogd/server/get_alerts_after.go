@@ -16,7 +16,7 @@ func (s *Server) GetAlertsAfter(
 		limit = min(max(*r.Params.Limit, 1), constant.PageMaximum)
 	}
 
-	records, e := s.service.AlertsAfter(
+	records, e := s.service.NewerAlerts(
 		uint(max(r.Params.Identifier, 0)),
 		limit,
 	)

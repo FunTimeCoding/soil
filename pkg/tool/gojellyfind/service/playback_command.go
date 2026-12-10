@@ -1,8 +1,12 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/errors/validation"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
+)
 
 func (s *Service) PlaybackCommand(
+	x context.Context,
 	sessionIdentifier string,
 	command string,
 	seekPositionTicks int64,
@@ -15,9 +19,11 @@ func (s *Service) PlaybackCommand(
 		return validation.New("command is required")
 	}
 
-	return s.attempt(
-		func() error {
+	return s.guard.Attempt(
+		context.WithoutCancel(x),
+		func(y context.Context) error {
 			return s.client.PlaybackCommand(
+				y,
 				sessionIdentifier,
 				command,
 				seekPositionTicks,

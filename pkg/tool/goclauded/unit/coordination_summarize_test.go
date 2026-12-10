@@ -11,7 +11,7 @@ import (
 func TestSummarizeToolStoresSummary(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "building things")
+	a.Announce("building things")
 	a.MustCallTool(
 		constant.Summarize,
 		map[string]any{constant.Body: "built the search index pipeline"},
@@ -25,7 +25,7 @@ func TestSummarizeToolStoresSummary(t *testing.T) {
 func TestSummarizeHistoryEvent(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "building things")
+	a.Announce("building things")
 	a.MustCallTool(
 		constant.Summarize,
 		map[string]any{constant.Body: "session summary content"},
@@ -38,7 +38,7 @@ func TestSummarizeHistoryEvent(t *testing.T) {
 func TestSummarizeAmend(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "building things")
+	a.Announce("building things")
 	a.MustCallTool(
 		constant.Summarize,
 		map[string]any{constant.Body: "first draft"},
@@ -55,7 +55,7 @@ func TestSummarizeAmend(t *testing.T) {
 func TestSummarizeAmendOneEvent(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	a.Announce(a.Name(), "building things")
+	a.Announce("building things")
 	a.MustCallTool(
 		constant.Summarize,
 		map[string]any{constant.Body: "first draft"},
@@ -66,13 +66,12 @@ func TestSummarizeAmendOneEvent(t *testing.T) {
 	assert.String(t, "revised", v[0].Metadata[constant.Body])
 }
 
-func TestSummarizeBeforeAnnounce(t *testing.T) {
+func TestSummarizeWithoutHeaderUnknown(t *testing.T) {
 	s := base.New(t)
-	a := s.NewSession()
 	assert.StringContains(
 		t,
-		"announce first",
-		a.MustCallToolError(
+		"sent no X-Claude-Session",
+		s.Server.Connect(t).MustCallToolError(
 			constant.Summarize,
 			map[string]any{constant.Body: "should fail"},
 		),

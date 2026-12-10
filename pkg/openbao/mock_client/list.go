@@ -1,13 +1,17 @@
 package mock_client
 
 import (
+	"context"
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"slices"
 	"strings"
 )
 
-func (c *Client) List(path string) ([]string, error) {
+func (c *Client) List(
+	_ context.Context,
+	path string,
+) ([]string, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}
