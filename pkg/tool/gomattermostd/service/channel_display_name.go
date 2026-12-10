@@ -1,12 +1,16 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/mattermost/mattermost/server/public/model"
 	"strings"
 )
 
-func (s *Service) ChannelDisplayName(c *model.Channel) string {
+func (s *Service) ChannelDisplayName(
+	x context.Context,
+	c *model.Channel,
+) string {
 	if c.DisplayName != "" {
 		return c.DisplayName
 	}
@@ -15,7 +19,7 @@ func (s *Service) ChannelDisplayName(c *model.Channel) string {
 		return c.Name
 	}
 
-	me, e := s.Me()
+	me, e := s.Me(x)
 
 	if e != nil {
 		return c.Name
@@ -23,7 +27,7 @@ func (s *Service) ChannelDisplayName(c *model.Channel) string {
 
 	for p := range strings.SplitSeq(c.Name, "__") {
 		if p != me.Id {
-			other, f := s.User(p)
+			other, f := s.User(x, p)
 
 			if f != nil || other == nil {
 				return c.Name

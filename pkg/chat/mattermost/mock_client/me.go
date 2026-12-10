@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/mattermost/mattermost/server/public/model"
+import (
+	"context"
+	"github.com/mattermost/mattermost/server/public/model"
+)
 
-func (c *Client) Me() (*model.User, error) {
+func (c *Client) Me(context.Context) (*model.User, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

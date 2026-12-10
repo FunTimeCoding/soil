@@ -19,13 +19,13 @@ func (s *Server) SearchChannels(
 		return response.Fail("query is required")
 	}
 
-	me, e := s.service.Me()
+	me, e := s.service.Me(x)
 
 	if e != nil {
 		return s.answer(x, e)
 	}
 
-	channels, e := s.service.SearchChannels(a.Query)
+	channels, e := s.service.SearchChannels(x, a.Query)
 
 	if e != nil {
 		return s.answer(x, e)
@@ -42,7 +42,7 @@ func (s *Server) SearchChannels(
 
 			for p := range parts {
 				if p != me.Id {
-					other, f := s.service.User(p)
+					other, f := s.service.User(x, p)
 
 					if f == nil && other != nil {
 						displayName = other.Username

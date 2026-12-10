@@ -14,7 +14,7 @@ func (s *Server) ListLinks(
 	p := offsetPage(a.Offset, a.Limit)
 
 	if a.List > 0 {
-		r, e := s.service.ListLinksPage(a.List, p)
+		r, e := s.service.ListLinksPage(x, a.List, p)
 
 		if e != nil {
 			return s.answer(x, e)
@@ -23,7 +23,7 @@ func (s *Server) ListLinks(
 		return s.linkPage(r.Items, r.Total, a.Limit, a.Offset)
 	}
 
-	r, e := s.service.LinksPage(p)
+	r, e := s.service.LinksPage(x, p)
 
 	if e != nil {
 		return s.answer(x, e)

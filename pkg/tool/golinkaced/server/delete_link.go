@@ -12,7 +12,7 @@ func (s *Server) DeleteLink(
 	x context.Context,
 	r server.DeleteLinkRequestObject,
 ) (server.DeleteLinkResponseObject, error) {
-	e := s.service.DeleteLink(int(r.Identifier))
+	e := s.service.DeleteLink(x, int(r.Identifier))
 
 	if not_found.Is(e) {
 		return server.DeleteLink404JSONResponse{Error: e.Error()}, nil

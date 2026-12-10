@@ -32,7 +32,7 @@ func (s *Server) MyThreads(
 		opts.Since = uint64(since.UnixMilli())
 	}
 
-	threads, e := s.service.UserThreads(opts)
+	threads, e := s.service.UserThreads(x, opts)
 
 	if e != nil {
 		return s.answer(x, e)
@@ -57,17 +57,17 @@ func (s *Server) MyThreads(
 			r.Message = thread.Post.Message
 
 			if thread.Post.UserId != "" {
-				author, f := s.service.User(thread.Post.UserId)
+				author, f := s.service.User(x, thread.Post.UserId)
 
 				if f == nil {
 					r.Author = author.Username
 				}
 			}
 
-			ch, f := s.service.Channel(thread.Post.ChannelId)
+			ch, f := s.service.Channel(x, thread.Post.ChannelId)
 
 			if f == nil {
-				r.Channel = s.service.ChannelDisplayName(ch)
+				r.Channel = s.service.ChannelDisplayName(x, ch)
 			}
 		}
 

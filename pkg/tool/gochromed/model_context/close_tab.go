@@ -14,6 +14,7 @@ func (s *Server) CloseTab(
 	a argument.CloseTab,
 ) (*mcp.CallToolResult, error) {
 	t, e := s.service.CloseTab(
+		x,
 		selector.New(a.TabIdentifier, a.Title, a.Locator),
 	)
 

@@ -1,5 +1,15 @@
 package service
 
-func (s *Service) DeleteTag(identifier int) error {
-	return s.attempt(func() error { return s.client.DeleteTag(identifier) })
+import "context"
+
+func (s *Service) DeleteTag(
+	x context.Context,
+	identifier int,
+) error {
+	return s.guard.Attempt(
+		context.WithoutCancel(x),
+		func(y context.Context) error {
+			return s.client.DeleteTag(y, identifier)
+		},
+	)
 }

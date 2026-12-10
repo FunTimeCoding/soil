@@ -1,18 +1,22 @@
 package mattermost
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost/post"
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
-func (c *Client) Thread(p *model.Post) ([]*post.Post, error) {
+func (c *Client) Thread(
+	x context.Context,
+	p *model.Post,
+) ([]*post.Post, error) {
 	if p.ReplyCount == 0 {
 		return []*post.Post{}, nil
 	}
 
 	list, r, e := c.client.GetPostThread(
-		c.context,
+		x,
 		p.Id,
 		constant.MattermostEmptyEntityTag,
 		false,
@@ -33,7 +37,7 @@ func (c *Client) Thread(p *model.Post) ([]*post.Post, error) {
 	}
 
 	result := post.NewSlice(posts)
-	f := c.Enrich(result)
+	f := c.Enrich(x, result)
 
 	if f != nil {
 		return nil, f

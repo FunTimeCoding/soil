@@ -13,7 +13,7 @@ func (s *Server) ListTags(
 	a argument.ListTags,
 ) (*mcp.CallToolResult, error) {
 	p := offsetPage(a.Offset, a.Limit)
-	r, e := s.service.TagsPage(p)
+	r, e := s.service.TagsPage(x, p)
 
 	if e != nil {
 		return s.answer(x, e)

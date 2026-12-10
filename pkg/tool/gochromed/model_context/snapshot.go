@@ -15,6 +15,7 @@ func (s *Server) Snapshot(
 	a argument.Snapshot,
 ) (*mcp.CallToolResult, error) {
 	v, e := s.service.Snapshot(
+		x,
 		selector.New(a.TabIdentifier, a.Title, a.Locator),
 	)
 

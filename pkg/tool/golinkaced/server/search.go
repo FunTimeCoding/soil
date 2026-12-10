@@ -17,7 +17,7 @@ func (s *Server) Search(
 		entityType = *r.Params.Type
 	}
 
-	v, e := s.service.Search(r.Params.Query, entityType)
+	v, e := s.service.Search(x, r.Params.Query, entityType)
 
 	if forbidden.Is(e) {
 		return server.Search403JSONResponse{Error: e.Error()}, nil

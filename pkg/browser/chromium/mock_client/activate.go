@@ -1,3 +1,9 @@
 package mock_client
 
-func (c *Client) Activate(_ string) {}
+import "context"
+
+func (c *Client) Activate(
+	_ context.Context,
+	_ string,
+) {
+}

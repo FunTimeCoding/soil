@@ -40,7 +40,7 @@ func TestDaemonHandsOutItsGuardsFirst(t *testing.T) {
 func TestDaemonCountsReapsOnItsRegistry(t *testing.T) {
 	s := base.New(t, kubernetesMock.New())
 	s.Daemon()
-	assert.True(t, reaper.CountsOn(s.Registry))
+	assert.True(t, reaper.Registered(s.Registry))
 }
 
 func TestDaemonLeavesNothingRunning(t *testing.T) {

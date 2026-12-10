@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
@@ -8,6 +9,7 @@ import (
 )
 
 func dialogPostButtons(m *mattermost.Client) {
+	x := context.Background()
 	p := &model.Post{
 		ChannelId: m.DefaultChannel().Id,
 		Message:   "Some message with buttons",
@@ -62,5 +64,5 @@ func dialogPostButtons(m *mattermost.Client) {
 			},
 		},
 	)
-	m.MustPost(p)
+	m.MustPost(x, p)
 }

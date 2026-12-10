@@ -1,5 +1,10 @@
 package mock_client
 
-func (c *Client) Wake(_ string) error {
+import "context"
+
+func (c *Client) Wake(
+	_ context.Context,
+	_ string,
+) error {
 	return c.Failure
 }

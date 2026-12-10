@@ -7,14 +7,15 @@ import (
 )
 
 func (s *Service) CreateNote(
+	x context.Context,
 	linkIdentifier int,
 	text string,
 ) (*note.Note, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*note.Note, error) {
-			return s.client.CreateNote(linkIdentifier, text)
+		func(y context.Context) (*note.Note, error) {
+			return s.client.CreateNote(y, linkIdentifier, text)
 		},
 	)
 }

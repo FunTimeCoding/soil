@@ -14,6 +14,7 @@ func (s *Server) Download(
 	a argument.Download,
 ) (*mcp.CallToolResult, error) {
 	v, e := s.service.Download(
+		x,
 		selector.New(a.TabIdentifier, a.Title, a.Locator),
 		a.Name,
 	)

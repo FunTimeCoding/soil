@@ -1,7 +1,10 @@
 package site
 
-import "github.com/funtimecoding/soil/pkg/browser/chromium/session"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/browser/chromium/session"
+)
 
-func New() *Site {
-	return &Site{session: session.New("chatgpt.com")}
+func New(x context.Context) *Site {
+	return &Site{session: session.New(x, "chatgpt.com")}
 }

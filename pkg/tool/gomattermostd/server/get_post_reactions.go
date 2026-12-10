@@ -12,7 +12,7 @@ func (s *Server) GetPostReactions(
 	x context.Context,
 	r server.GetPostReactionsRequestObject,
 ) (server.GetPostReactionsResponseObject, error) {
-	result, e := s.service.PostReactions(r.Identifier)
+	result, e := s.service.PostReactions(x, r.Identifier)
 
 	if forbidden.Is(e) {
 		return server.GetPostReactions403JSONResponse{Error: e.Error()}, nil

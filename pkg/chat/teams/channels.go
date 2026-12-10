@@ -1,6 +1,7 @@
 package teams
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/funtimecoding/soil/pkg/chat/teams/channel"
@@ -8,8 +9,12 @@ import (
 	"net/url"
 )
 
-func (c *Client) Channels(team string) ([]*channel.Channel, error) {
+func (c *Client) Channels(
+	x context.Context,
+	team string,
+) ([]*channel.Channel, error) {
 	items, e := c.graph.Items(
+		x,
 		fmt.Sprintf(constant.TeamsChannelsPath, url.PathEscape(team)),
 		nil,
 		0,

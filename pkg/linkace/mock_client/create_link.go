@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/linkace/link"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/linkace/link"
+)
 
 func (c *Client) CreateLink(
+	_ context.Context,
 	_ string,
 	_ string,
 	_ int,

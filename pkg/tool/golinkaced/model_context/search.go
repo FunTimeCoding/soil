@@ -12,7 +12,7 @@ func (s *Server) Search(
 	_ mcp.CallToolRequest,
 	a argument.Search,
 ) (*mcp.CallToolResult, error) {
-	r, e := s.service.Search(a.Query, a.Type)
+	r, e := s.service.Search(x, a.Query, a.Type)
 
 	if e != nil {
 		return s.answer(x, e)

@@ -16,7 +16,7 @@ func (s *Service) DeleteChecklistItem(
 		return nil, e
 	}
 
-	if f := checklistAt(items, index); f != nil {
+	if f := checkIndex(items, index); f != nil {
 		return nil, f
 	}
 

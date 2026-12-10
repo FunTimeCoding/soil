@@ -12,7 +12,7 @@ func (s *Server) SendDirectMessage(
 	_ mcp.CallToolRequest,
 	a argument.SendDirectMessage,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.SendDirectMessage(a.User, a.Text, a.Mention)
+	result, e := s.service.SendDirectMessage(x, a.User, a.Text, a.Mention)
 
 	if e != nil {
 		return s.answer(x, e)

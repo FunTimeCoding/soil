@@ -14,6 +14,7 @@ func (s *Server) ReadBody(
 	a argument.ReadBody,
 ) (*mcp.CallToolResult, error) {
 	v, e := s.service.ReadBody(
+		x,
 		selector.New(a.TabIdentifier, a.Title, a.Locator),
 	)
 

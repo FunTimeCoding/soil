@@ -1,7 +1,13 @@
 package mock_client
 
-import "github.com/mattermost/mattermost/server/public/model"
+import (
+	"context"
+	"github.com/mattermost/mattermost/server/public/model"
+)
 
-func (c *Client) Reactions(_ *model.Post) ([]*model.Reaction, error) {
+func (c *Client) Reactions(
+	_ context.Context,
+	_ *model.Post,
+) ([]*model.Reaction, error) {
 	return nil, c.Failure
 }

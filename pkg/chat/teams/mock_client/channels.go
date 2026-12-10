@@ -1,11 +1,15 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/teams/channel"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 )
 
-func (c *Client) Channels(team string) ([]*channel.Channel, error) {
+func (c *Client) Channels(
+	_ context.Context,
+	team string,
+) ([]*channel.Channel, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

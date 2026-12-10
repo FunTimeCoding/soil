@@ -1,5 +1,7 @@
 package site
 
-func (s *Site) NewChat() {
-	s.clickNew()
+import "context"
+
+func (s *Site) NewChat(x context.Context) {
+	s.clickNew(x)
 }

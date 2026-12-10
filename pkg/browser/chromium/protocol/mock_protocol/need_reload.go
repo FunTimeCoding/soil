@@ -1,5 +1,10 @@
 package mock_protocol
 
-func (p *Protocol) NeedReload(_ string) bool {
+import "context"
+
+func (p *Protocol) NeedReload(
+	_ context.Context,
+	_ string,
+) bool {
 	return false
 }

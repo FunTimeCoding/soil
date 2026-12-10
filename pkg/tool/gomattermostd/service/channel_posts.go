@@ -8,20 +8,21 @@ import (
 )
 
 func (s *Service) ChannelPosts(
+	x context.Context,
 	name string,
 	since time.Time,
 ) ([]*post.Post, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*post.Post, error) {
-			h, e := s.mattermost.TeamChannel(name)
+		func(y context.Context) ([]*post.Post, error) {
+			h, e := s.mattermost.TeamChannel(y, name)
 
 			if e != nil {
 				return nil, e
 			}
 
-			return s.mattermost.Posts(h, since)
+			return s.mattermost.Posts(y, h, since)
 		},
 	)
 }

@@ -7,20 +7,17 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gochromed/types/selector"
 )
 
-func (s *Service) Screenshot(v *selector.Selector) (*saved.Saved, error) {
-	t, e := s.resolveTab(v)
+func (s *Service) Screenshot(
+	x context.Context,
+	v *selector.Selector,
+) (*saved.Saved, error) {
+	t, e := s.resolveTab(x, v)
 
 	if e != nil {
 		return nil, e
 	}
 
-	b, f := peer.Guarded(
-		context.Background(),
-		s.guard,
-		func(context.Context) ([]byte, error) {
-			return s.source.Page(t.Identifier).Screenshot()
-		},
-	)
+	b, f := peer.Guarded(x, s.guard, s.source.Page(t.Identifier).Screenshot)
 
 	if f != nil {
 		return nil, f

@@ -15,6 +15,7 @@ func (s *Server) TabState(
 	a argument.TabState,
 ) (*mcp.CallToolResult, error) {
 	v, e := s.service.TabStates(
+		x,
 		selector.New(a.TabIdentifier, a.Title, a.Locator),
 		a.IncludeLoaded,
 	)

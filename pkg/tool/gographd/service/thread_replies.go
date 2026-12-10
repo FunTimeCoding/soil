@@ -9,6 +9,7 @@ import (
 )
 
 func (s *Service) ThreadReplies(
+	x context.Context,
 	team string,
 	channel string,
 	identifier string,
@@ -21,17 +22,17 @@ func (s *Service) ThreadReplies(
 		)
 	}
 
-	t, h, e := s.resolveChannel(team, channel)
+	t, h, e := s.resolveChannel(x, team, channel)
 
 	if e != nil {
 		return nil, e
 	}
 
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*message.Message, error) {
-			return s.client.Replies(t, h, identifier, limit)
+		func(y context.Context) ([]*message.Message, error) {
+			return s.client.Replies(y, t, h, identifier, limit)
 		},
 	)
 }

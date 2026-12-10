@@ -1,0 +1,64 @@
+{
+  "title": "Echo",
+  "uid": "echo",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Romeo",
+      "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0},
+      "datasource": {"type": "prometheus", "uid": "prometheus-alfa"},
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [{"color": "blue", "value": null}, {"color": "red", "value": 5}]
+          }
+        }
+      },
+      "targets": [{"expr": "romeo_a", "refId": "A"}, {"expr": "romeo_b", "refId": "B"}]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Tango",
+      "gridPos": {"h": 4, "w": 6, "x": 6, "y": 0},
+      "datasource": {"type": "loki", "uid": "loki-alfa"},
+      "targets": [{"expr": "count_over_time({app=\"tango\"}[5m])", "refId": "A"}]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Whiskey",
+      "gridPos": {"h": 4, "w": 6, "x": 12, "y": 0},
+      "targets": [{"refId": "A"}]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Sierra",
+      "gridPos": {"h": 9, "w": 10, "x": 0, "y": 4},
+      "datasource": {"type": "prometheus", "uid": "prometheus-alfa"},
+      "targets": [{"expr": "sierra_level", "refId": "A"}]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Uniform",
+      "gridPos": {"h": 8, "w": 24, "x": 0, "y": 13},
+      "datasource": {"type": "prometheus", "uid": "prometheus-alfa"},
+      "targets": [{"expr": "uniform_level", "refId": "A"}],
+      "transformations": [{"id": "reduce", "options": {}}]
+    },
+    {
+      "id": 6,
+      "type": "table",
+      "title": "Victor",
+      "gridPos": {"h": 8, "w": 24, "x": 0, "y": 21},
+      "datasource": {"type": "prometheus", "uid": "prometheus-alfa"},
+      "targets": [{"expr": "victor_state", "format": "table", "instant": true, "refId": "A"}],
+      "transformations": [{"id": "organize", "options": {"renameByName": {"x": "X"}}}]
+    }
+  ]
+}

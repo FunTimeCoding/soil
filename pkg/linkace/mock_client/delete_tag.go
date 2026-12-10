@@ -1,5 +1,7 @@
 package mock_client
 
-func (c *Client) DeleteTag(_ int) error {
+import "context"
+
+func (c *Client) DeleteTag(context.Context, int) error {
 	return c.Failure
 }

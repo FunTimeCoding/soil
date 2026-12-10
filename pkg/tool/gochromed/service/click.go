@@ -1,12 +1,14 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gochromed/types/selector"
 	"github.com/funtimecoding/soil/pkg/tool/gochromed/types/view"
 )
 
 func (s *Service) Click(
+	x context.Context,
 	v *selector.Selector,
 	uid string,
 	snapshot bool,
@@ -15,7 +17,7 @@ func (s *Service) Click(
 		return nil, validation.New("uid is required")
 	}
 
-	t, e := s.resolveTab(v)
+	t, e := s.resolveTab(x, v)
 
 	if e != nil {
 		return nil, e
@@ -29,9 +31,10 @@ func (s *Service) Click(
 
 	p := s.source.Page(t.Identifier)
 
-	if g := s.attempt(
-		func() error {
-			return p.ClickNode(node)
+	if g := s.guard.Attempt(
+		context.WithoutCancel(x),
+		func(y context.Context) error {
+			return p.ClickNode(y, node)
 		},
 	); g != nil {
 		return nil, g
@@ -41,5 +44,5 @@ func (s *Service) Click(
 		return view.New(nil, nil), nil
 	}
 
-	return s.observe(t.Identifier, p)
+	return s.observe(x, t.Identifier, p)
 }

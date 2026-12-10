@@ -10,10 +10,8 @@ import (
 )
 
 func New(o ...Option) *Client {
-	result := &Client{
-		context:   context.Background(),
-		keepAlive: constant.MattermostKeepAlive,
-	}
+	x := context.Background()
+	result := &Client{keepAlive: constant.MattermostKeepAlive}
 
 	for _, p := range o {
 		p(result)
@@ -49,17 +47,18 @@ func New(o ...Option) *Client {
 	result.client.SetOAuthToken(result.token)
 
 	if result.teamName != "" {
-		result.team = result.MustTeam(result.teamName)
+		result.team = result.MustTeam(x, result.teamName)
 
 		if result.channelName != "" {
 			result.channel = result.MustChannelByName(
+				x,
 				result.team,
 				result.channelName,
 			)
 		}
 	}
 
-	result.MustRefreshSocket()
+	result.MustRefreshSocket(x)
 
 	return result
 }

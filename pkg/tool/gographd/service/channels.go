@@ -1,13 +1,19 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/chat/teams/channel"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/chat/teams/channel"
+)
 
-func (s *Service) Channels(team string) ([]*channel.Channel, error) {
-	identifier, e := s.resolveTeam(team)
+func (s *Service) Channels(
+	x context.Context,
+	team string,
+) ([]*channel.Channel, error) {
+	identifier, e := s.resolveTeam(x, team)
 
 	if e != nil {
 		return nil, e
 	}
 
-	return s.teamChannels(identifier)
+	return s.teamChannels(x, identifier)
 }

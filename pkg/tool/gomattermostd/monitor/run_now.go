@@ -1,5 +1,7 @@
 package monitor
 
-func (m *Monitor) RunNow() error {
-	return m.run()
+import "context"
+
+func (m *Monitor) RunNow(x context.Context) error {
+	return m.run(x)
 }

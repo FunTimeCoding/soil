@@ -1,6 +1,7 @@
 package close_tab
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/browser/chromium"
 	"github.com/funtimecoding/soil/pkg/browser/constant"
 	"github.com/funtimecoding/soil/pkg/console"
@@ -11,9 +12,10 @@ import (
 func CloseTab() {
 	c := chromium.NewEnvironment()
 	defer c.Close()
+	x := context.Background()
 	console.Line("listing tabs via HTTP...")
 
-	for _, t := range c.MustTabs() {
+	for _, t := range c.MustTabs(x) {
 		if t.Type != constant.ChromiumPageTabType {
 			continue
 		}
@@ -22,7 +24,7 @@ func CloseTab() {
 	}
 
 	console.Format("listing targets via CDP...\n")
-	targets, f := c.Targets()
+	targets, f := c.Targets(x)
 	errors.PanicOnError(f)
 
 	for _, t := range targets {
@@ -36,7 +38,7 @@ func CloseTab() {
 	}
 
 	console.Format("closing tab %s...\n", identifier)
-	e := c.CloseTab(identifier)
+	e := c.CloseTab(x, identifier)
 
 	if e != nil {
 		console.Format("error: %s\n", e)

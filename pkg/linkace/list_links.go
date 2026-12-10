@@ -1,13 +1,19 @@
 package linkace
 
-import "github.com/funtimecoding/soil/pkg/linkace/link"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/linkace/link"
+)
 
-func (c *Client) ListLinks(identifier int) ([]*link.Link, error) {
+func (c *Client) ListLinks(
+	x context.Context,
+	identifier int,
+) ([]*link.Link, error) {
 	var result []*link.Link
 	p := 1
 
 	for {
-		r, e := c.LinksByListPage(identifier, p)
+		r, e := c.LinksByListPage(x, identifier, p)
 
 		if e != nil {
 			return nil, e

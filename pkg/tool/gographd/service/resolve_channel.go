@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/ambiguous"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
@@ -8,6 +9,7 @@ import (
 )
 
 func (s *Service) resolveChannel(
+	x context.Context,
 	team string,
 	name string,
 ) (string, string, error) {
@@ -15,13 +17,13 @@ func (s *Service) resolveChannel(
 		return "", "", validation.New("channel is required")
 	}
 
-	t, e := s.resolveTeam(team)
+	t, e := s.resolveTeam(x, team)
 
 	if e != nil {
 		return "", "", e
 	}
 
-	channels, e := s.teamChannels(t)
+	channels, e := s.teamChannels(x, t)
 
 	if e != nil {
 		return "", "", e

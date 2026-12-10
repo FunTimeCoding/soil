@@ -18,7 +18,7 @@ func (s *Server) AddLink(
 		value = *r.Body.List
 	}
 
-	listIdentifier, e := s.service.ResolveList(value)
+	listIdentifier, e := s.service.ResolveList(x, value)
 
 	if validation.Is(e) {
 		return server.AddLink400JSONResponse{Error: e.Error()}, nil
@@ -46,7 +46,7 @@ func (s *Server) AddLink(
 		name = r.Body.Link
 	}
 
-	result, f := s.service.CreateLink(r.Body.Link, name, listIdentifier, nil)
+	result, f := s.service.CreateLink(x, r.Body.Link, name, listIdentifier, nil)
 
 	if validation.Is(f) {
 		return server.AddLink400JSONResponse{Error: f.Error()}, nil

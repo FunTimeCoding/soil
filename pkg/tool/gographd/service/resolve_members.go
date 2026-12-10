@@ -11,6 +11,7 @@ import (
 )
 
 func (s *Service) resolveMembers(
+	x context.Context,
 	d *destination.Destination,
 	names []string,
 ) ([]*member.Member, error) {
@@ -19,10 +20,10 @@ func (s *Service) resolveMembers(
 	}
 
 	members, e := peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*member.Member, error) {
-			return s.client.Members(d)
+		func(y context.Context) ([]*member.Member, error) {
+			return s.client.Members(y, d)
 		},
 	)
 

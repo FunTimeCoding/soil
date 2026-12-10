@@ -13,9 +13,9 @@ func TestSubscriptionsNeedGoclauded(t *testing.T) {
 	o.Mattermost.AddPost("alfa")
 	s := o.Service()
 	assert.False(t, s.Subscribing())
-	p, e := o.Mattermost.FindPost("alfa")
+	p, e := o.Mattermost.FindPost(t.Context(), "alfa")
 	assert.FatalOnError(t, e)
-	_, _, f := s.Subscribe(p, "kilo", "", "")
+	_, _, f := s.Subscribe(t.Context(), p, "kilo", "", "")
 	assert.True(t, not_configured.Is(f))
 	_, g := s.Unsubscribe("kilo", "alfa")
 	assert.True(t, not_configured.Is(g))
@@ -32,5 +32,5 @@ func TestGoclaudedTurnsSubscriptionsOn(t *testing.T) {
 func TestMonitorNeedsItsConfiguration(t *testing.T) {
 	s := service_tester.New(t).Service()
 	assert.False(t, s.Monitoring())
-	assert.True(t, not_configured.Is(s.RunMonitor()))
+	assert.True(t, not_configured.Is(s.RunMonitor(t.Context())))
 }

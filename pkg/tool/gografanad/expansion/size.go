@@ -1,19 +1,16 @@
 package expansion
 
 import (
-	grafanaConstant "github.com/funtimecoding/soil/pkg/grafana/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gografanad/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gografanad/types/panel"
 )
 
-func size(kind string) (int, int) {
-	switch kind {
-	case constant.StatKind:
-		return constant.StatWidth, constant.StatHeight
-	case constant.LogsKind:
-		return grafanaConstant.GridWidth, constant.LogsHeight
-	case constant.SeriesKind:
-		return grafanaConstant.GridWidth, constant.SeriesHeight
+func size(p *panel.Panel) (int, int) {
+	width, height := KindSize(p.Kind())
+
+	if p.Width != "" {
+		width = constant.Widths[p.Width]
 	}
 
-	return grafanaConstant.GridWidth, constant.TableHeight
+	return width, height
 }

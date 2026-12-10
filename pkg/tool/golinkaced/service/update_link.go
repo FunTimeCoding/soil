@@ -7,14 +7,15 @@ import (
 )
 
 func (s *Service) updateLink(
+	x context.Context,
 	identifier int,
 	patch map[string]any,
 ) (*link.Link, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*link.Link, error) {
-			return s.client.UpdateLink(identifier, patch)
+		func(y context.Context) (*link.Link, error) {
+			return s.client.UpdateLink(y, identifier, patch)
 		},
 	)
 }

@@ -16,7 +16,7 @@ func (s *Server) GetMetadata(
 	}
 
 	if key != "" {
-		facets := s.service.CollectionFacetsForKey(r.Params.Collection, key)
+		facets := s.service.CollectionKeyFacets(r.Params.Collection, key)
 		result := make(server.GetMetadata200JSONResponse, len(facets))
 
 		for i, f := range facets {

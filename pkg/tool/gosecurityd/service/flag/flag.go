@@ -18,7 +18,7 @@ func (s *Service) Flag(
 		return nil, e
 	}
 
-	result, f := s.store.BySubject(name)
+	result, f := s.store.Flag(name)
 
 	if f != nil && !not_found.Is(f) {
 		return nil, f

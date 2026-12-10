@@ -12,7 +12,7 @@ func (s *Server) GetChatHistory(
 	_ mcp.CallToolRequest,
 	a argument.GetChatHistory,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.ChatHistory(a.Chat, a.Limit)
+	result, e := s.service.ChatHistory(x, a.Chat, a.Limit)
 
 	if e != nil {
 		return s.answer(x, e)

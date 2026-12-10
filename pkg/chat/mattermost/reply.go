@@ -1,11 +1,15 @@
 package mattermost
 
-import "github.com/mattermost/mattermost/server/public/model"
+import (
+	"context"
+	"github.com/mattermost/mattermost/server/public/model"
+)
 
 func (c *Client) Reply(
+	x context.Context,
 	h *model.Channel,
 	m *model.Post,
 	text string,
 ) (*model.Post, error) {
-	return c.Post(&model.Post{ChannelId: h.Id, RootId: m.Id, Message: text})
+	return c.Post(x, &model.Post{ChannelId: h.Id, RootId: m.Id, Message: text})
 }

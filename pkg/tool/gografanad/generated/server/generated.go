@@ -58,6 +58,12 @@ type ErrorResponse struct {
 	EventIdentifier string `json:"event_identifier"`
 }
 
+// Export defines model for Export.
+type Export struct {
+	Dropped []string `json:"dropped"`
+	File    string   `json:"file"`
+}
+
 // GitDashboard defines model for GitDashboard.
 type GitDashboard struct {
 	Home   bool       `json:"home"`
@@ -91,6 +97,9 @@ type ServerInterface interface {
 
 	// (GET /api/dashboards/{identifier})
 	GetDashboard(w http.ResponseWriter, r *http.Request, identifier string)
+
+	// (GET /api/dashboards/{identifier}/export)
+	GetDashboardExport(w http.ResponseWriter, r *http.Request, identifier string)
 
 	// (GET /api/dashboards/{identifier}/queries)
 	GetDashboardQueries(w http.ResponseWriter, r *http.Request, identifier string)
@@ -136,6 +145,32 @@ func (siw *ServerInterfaceWrapper) GetDashboard(w http.ResponseWriter, r *http.R
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.GetDashboard(w, r, identifier)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetDashboardExport operation middleware
+func (siw *ServerInterfaceWrapper) GetDashboardExport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "identifier" -------------
+	var identifier string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "identifier", r.PathValue("identifier"), &identifier, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "identifier", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetDashboardExport(w, r, identifier)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -294,6 +329,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/dashboards", wrapper.GetDashboards)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/dashboards/{identifier}", wrapper.GetDashboard)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/dashboards/{identifier}/queries", wrapper.GetDashboardQueries)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/dashboards/{identifier}/export", wrapper.GetDashboardExport)
 
 	return m
 }
@@ -411,6 +447,70 @@ func (response GetDashboard503JSONResponse) VisitGetDashboardResponse(w http.Res
 	return err
 }
 
+type GetDashboardExportRequestObject struct {
+	Identifier string `json:"identifier"`
+}
+
+type GetDashboardExportResponseObject interface {
+	VisitGetDashboardExportResponse(w http.ResponseWriter) error
+}
+
+type GetDashboardExport200JSONResponse Export
+
+func (response GetDashboardExport200JSONResponse) VisitGetDashboardExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetDashboardExport404JSONResponse Error
+
+func (response GetDashboardExport404JSONResponse) VisitGetDashboardExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetDashboardExport500JSONResponse ErrorResponse
+
+func (response GetDashboardExport500JSONResponse) VisitGetDashboardExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetDashboardExport503JSONResponse Error
+
+func (response GetDashboardExport503JSONResponse) VisitGetDashboardExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetDashboardQueriesRequestObject struct {
 	Identifier string `json:"identifier"`
 }
@@ -483,6 +583,9 @@ type StrictServerInterface interface {
 
 	// (GET /api/dashboards/{identifier})
 	GetDashboard(ctx context.Context, request GetDashboardRequestObject) (GetDashboardResponseObject, error)
+
+	// (GET /api/dashboards/{identifier}/export)
+	GetDashboardExport(ctx context.Context, request GetDashboardExportRequestObject) (GetDashboardExportResponseObject, error)
 
 	// (GET /api/dashboards/{identifier}/queries)
 	GetDashboardQueries(ctx context.Context, request GetDashboardQueriesRequestObject) (GetDashboardQueriesResponseObject, error)
@@ -577,6 +680,32 @@ func (sh *strictHandler) GetDashboard(w http.ResponseWriter, r *http.Request, id
 	}
 }
 
+// GetDashboardExport operation middleware
+func (sh *strictHandler) GetDashboardExport(w http.ResponseWriter, r *http.Request, identifier string) {
+	var request GetDashboardExportRequestObject
+
+	request.Identifier = identifier
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetDashboardExport(ctx, request.(GetDashboardExportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetDashboardExport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetDashboardExportResponseObject); ok {
+		if err := validResponse.VisitGetDashboardExportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // GetDashboardQueries operation middleware
 func (sh *strictHandler) GetDashboardQueries(w http.ResponseWriter, r *http.Request, identifier string) {
 	var request GetDashboardQueriesRequestObject
@@ -608,20 +737,22 @@ func (sh *strictHandler) GetDashboardQueries(w http.ResponseWriter, r *http.Requ
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
+	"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",
+	"V4yNxBU0L074spxwOPwdAAD//w==",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

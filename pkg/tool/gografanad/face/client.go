@@ -15,6 +15,10 @@ type Client interface {
 		x context.Context,
 		identifier string,
 	) ([]client.PanelQuery, error)
+	GetDashboardExport(
+		x context.Context,
+		identifier string,
+	) (*client.Export, error)
 	Reachable(x context.Context) error
 	Address() string
 	Close()

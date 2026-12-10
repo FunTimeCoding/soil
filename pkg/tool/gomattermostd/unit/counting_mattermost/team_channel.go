@@ -1,9 +1,15 @@
 package counting_mattermost
 
-import "github.com/mattermost/mattermost/server/public/model"
+import (
+	"context"
+	"github.com/mattermost/mattermost/server/public/model"
+)
 
-func (c *Client) TeamChannel(name string) (*model.Channel, error) {
+func (c *Client) TeamChannel(
+	x context.Context,
+	name string,
+) (*model.Channel, error) {
 	c.teamChannel.Add(1)
 
-	return c.Client.TeamChannel(name)
+	return c.Client.TeamChannel(x, name)
 }

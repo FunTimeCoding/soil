@@ -10,10 +10,12 @@ import (
 )
 
 func (p *Protocol) fillNodeDirect(
+	x context.Context,
 	backendNodeIdentifier int64,
 	value string,
 ) error {
 	return p.do(
+		x,
 		chromedp.Func(
 			func(
 				v context.Context,

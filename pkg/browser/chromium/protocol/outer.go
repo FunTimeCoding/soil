@@ -1,7 +1,13 @@
 package protocol
 
-import "github.com/chromedp/chromedp"
+import (
+	"context"
+	"github.com/chromedp/chromedp"
+)
 
-func (p *Protocol) Outer(s string) (string, error) {
-	return run(p, chromedp.OuterHTML(s))
+func (p *Protocol) Outer(
+	x context.Context,
+	s string,
+) (string, error) {
+	return run(x, p, chromedp.OuterHTML(s))
 }

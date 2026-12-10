@@ -1,5 +1,10 @@
 package mock_protocol
 
-func (p *Protocol) ClickSearch(_ string) error {
+import "context"
+
+func (p *Protocol) ClickSearch(
+	_ context.Context,
+	_ string,
+) error {
 	return nil
 }

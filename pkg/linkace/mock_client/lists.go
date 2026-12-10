@@ -1,7 +1,10 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/linkace/list"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/linkace/list"
+)
 
-func (c *Client) Lists() ([]*list.List, error) {
+func (c *Client) Lists(context.Context) ([]*list.List, error) {
 	return nil, c.Failure
 }

@@ -12,7 +12,7 @@ func (s *Server) AppendTag(
 	x context.Context,
 	r server.AppendTagRequestObject,
 ) (server.AppendTagResponseObject, error) {
-	result, f := s.service.AppendTag(int(r.Identifier), r.Body.Name)
+	result, f := s.service.AppendTag(x, int(r.Identifier), r.Body.Name)
 
 	if not_found.Is(f) {
 		return server.AppendTag404JSONResponse{Error: f.Error()}, nil

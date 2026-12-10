@@ -12,7 +12,7 @@ func (s *Server) GetChannelPosts(
 	x context.Context,
 	r server.GetChannelPostsRequestObject,
 ) (server.GetChannelPostsResponseObject, error) {
-	posts, e := s.service.ChannelPosts(r.Name, r.Params.Since)
+	posts, e := s.service.ChannelPosts(x, r.Name, r.Params.Since)
 
 	if forbidden.Is(e) {
 		return server.GetChannelPosts403JSONResponse{Error: e.Error()}, nil

@@ -1,8 +1,10 @@
 package protocol
 
 import (
+	"context"
 	"fmt"
 	"github.com/chromedp/chromedp"
+	"github.com/funtimecoding/soil/pkg/browser/chromium/scope"
 	"github.com/funtimecoding/soil/pkg/browser/constant"
 	"github.com/funtimecoding/soil/pkg/errors/remediable"
 	"github.com/funtimecoding/soil/pkg/errors/timeout"
@@ -10,10 +12,11 @@ import (
 )
 
 func run[T any](
+	x context.Context,
 	p *Protocol,
 	a chromedp.Action[T],
 ) (T, error) {
-	x, f := p.target()
+	t, f := p.target()
 
 	if f != nil {
 		var zero T
@@ -21,20 +24,23 @@ func run[T any](
 		return zero, f
 	}
 
+	y, done := scope.Within(x, t)
+	defer done()
+
 	if p.timeout <= 0 {
-		return chromedp.Run(x, a)
+		return chromedp.Run(y, a)
 	}
 
 	var result T
-	done := make(chan error, 1)
+	finished := make(chan error, 1)
 	go func() {
-		v, e := chromedp.Run(x, a)
+		v, e := chromedp.Run(y, a)
 		result = v
-		done <- e
+		finished <- e
 	}()
 
 	select {
-	case e := <-done:
+	case e := <-finished:
 		return result, e
 	case <-time.After(p.timeout):
 		var zero T

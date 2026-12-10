@@ -37,7 +37,7 @@ func TestWipePrefixTakesPrefixedReply(t *testing.T) {
 			},
 		),
 	).Client
-	c.WipePrefix(&model.Channel{Id: "echo"}, "wipe:")
+	c.WipePrefix(t.Context(), &model.Channel{Id: "echo"}, "wipe:")
 	guard.Lock()
 	defer guard.Unlock()
 	assert.Any(t, []string{"root", "reply"}, deleted)

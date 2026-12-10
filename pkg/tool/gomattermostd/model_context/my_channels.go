@@ -21,7 +21,7 @@ func (s *Server) MyChannels(
 		limit = 30
 	}
 
-	channels, e := s.service.MyChannels()
+	channels, e := s.service.MyChannels(x)
 
 	if e != nil {
 		return s.answer(x, e)
@@ -85,7 +85,7 @@ func (s *Server) MyChannels(
 			typeName = "group_dm"
 		}
 
-		displayName := s.service.ChannelDisplayName(c)
+		displayName := s.service.ChannelDisplayName(x, c)
 		rows[i] = mattermostResponse.NewJoinedChannel(
 			c.Id,
 			c.Name,

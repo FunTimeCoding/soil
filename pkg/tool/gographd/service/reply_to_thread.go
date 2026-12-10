@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/teams/destination"
 	"github.com/funtimecoding/soil/pkg/chat/teams/message"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
@@ -8,6 +9,7 @@ import (
 )
 
 func (s *Service) ReplyToThread(
+	x context.Context,
 	team string,
 	channel string,
 	identifier string,
@@ -21,11 +23,11 @@ func (s *Service) ReplyToThread(
 		)
 	}
 
-	t, h, e := s.resolveChannel(team, channel)
+	t, h, e := s.resolveChannel(x, team, channel)
 
 	if e != nil {
 		return nil, e
 	}
 
-	return s.post(destination.Thread(t, h, identifier), text, mention)
+	return s.post(x, destination.Thread(t, h, identifier), text, mention)
 }

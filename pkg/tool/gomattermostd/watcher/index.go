@@ -1,19 +1,26 @@
 package watcher
 
-import "github.com/funtimecoding/soil/pkg/chat/mattermost/post"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/post"
+)
 
-func (w *Watcher) Index(root string) {
+func (w *Watcher) Index(
+	x context.Context,
+	root string,
+) {
 	w.remember(root, root)
 	var replies []*post.Post
-	e := w.attempt(
-		func() error {
-			p, f := w.client.FindPost(root)
+	e := w.guard.Attempt(
+		x,
+		func(y context.Context) error {
+			p, f := w.client.FindPost(y, root)
 
 			if f != nil {
 				return f
 			}
 
-			replies, f = w.client.Thread(p)
+			replies, f = w.client.Thread(y, p)
 
 			return f
 		},

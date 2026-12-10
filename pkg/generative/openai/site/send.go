@@ -1,7 +1,13 @@
 package site
 
-import "github.com/funtimecoding/soil/pkg/generative/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/generative/constant"
+)
 
-func (s *Site) Send(t string) {
-	s.session.MustEnterText(constant.OpenAIPromptSelector, t)
+func (s *Site) Send(
+	x context.Context,
+	t string,
+) {
+	s.session.MustEnterText(x, constant.OpenAIPromptSelector, t)
 }

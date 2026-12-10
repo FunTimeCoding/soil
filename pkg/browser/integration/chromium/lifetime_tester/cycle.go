@@ -13,7 +13,7 @@ func (o *Tester) Cycle(s *base.Stack) {
 	o.t.Helper()
 	identifier := s.OpenTab(constant.ChromiumFixtureQuietRoute)
 	assert.StringContains(o.t, "quiet", s.Body(identifier))
-	assert.FatalOnError(o.t, s.Client.CloseTab(identifier))
+	assert.FatalOnError(o.t, s.Client.CloseTab(o.t.Context(), identifier))
 
 	for range 50 {
 		if !s.TabAlive(identifier) {

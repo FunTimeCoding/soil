@@ -17,7 +17,7 @@ func (s *Server) SearchMessages(
 		return response.Fail("terms is required")
 	}
 
-	posts, e := s.service.SearchPosts(a.Terms)
+	posts, e := s.service.SearchPosts(x, a.Terms)
 
 	if e != nil {
 		return s.answer(x, e)
@@ -37,10 +37,10 @@ func (s *Server) SearchMessages(
 		}
 
 		if p.Raw.ChannelId != "" {
-			ch, f := s.service.Channel(p.Raw.ChannelId)
+			ch, f := s.service.Channel(x, p.Raw.ChannelId)
 
 			if f == nil {
-				r.Channel = s.service.ChannelDisplayName(ch)
+				r.Channel = s.service.ChannelDisplayName(x, ch)
 			}
 		}
 

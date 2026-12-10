@@ -39,6 +39,15 @@ func TestServedQueriesRoundTrip(t *testing.T) {
 	assert.Count(t, 5, q)
 }
 
+func TestServedExportRoundTrip(t *testing.T) {
+	s := base.New(t)
+	assert.Count(t, 0, s.Apply())
+	x, e := s.DaemonClient().GetDashboardExport(t.Context(), "bravo")
+	assert.FatalOnError(t, e)
+	assert.StringContains(t, "logs: Golf Lines", x.File)
+	assert.Count(t, 0, x.Dropped)
+}
+
 func TestServedUnknownDashboardNotFound(t *testing.T) {
 	_, e := base.New(t).DaemonClient().GetDashboard(t.Context(), "echo")
 	assert.True(t, not_found.Is(e))

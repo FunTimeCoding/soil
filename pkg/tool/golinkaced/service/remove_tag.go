@@ -1,18 +1,22 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/linkace/link"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/linkace/link"
+)
 
 func (s *Service) RemoveTag(
+	x context.Context,
 	linkIdentifier int,
 	tagName string,
 ) (*link.Link, error) {
-	tagIdentifier, e := s.resolveTag(tagName)
+	tagIdentifier, e := s.resolveTag(x, tagName)
 
 	if e != nil {
 		return nil, e
 	}
 
-	existing, f := s.link(linkIdentifier)
+	existing, f := s.link(x, linkIdentifier)
 
 	if f != nil {
 		return nil, f
@@ -27,6 +31,7 @@ func (s *Service) RemoveTag(
 	}
 
 	return s.updateLink(
+		x,
 		linkIdentifier,
 		map[string]any{
 			"url":   existing.Link,

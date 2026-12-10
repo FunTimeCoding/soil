@@ -18,7 +18,7 @@ func (s *Server) GetLinks(
 	}
 
 	if r.Params.List != nil {
-		links, e := s.service.ListLinks(int(*r.Params.List))
+		links, e := s.service.ListLinks(x, int(*r.Params.List))
 
 		if forbidden.Is(e) {
 			return server.GetLinks403JSONResponse{Error: e.Error()}, nil
@@ -49,7 +49,7 @@ func (s *Server) GetLinks(
 		), nil
 	}
 
-	v, e := s.service.LinksPage(page)
+	v, e := s.service.LinksPage(x, page)
 
 	if forbidden.Is(e) {
 		return server.GetLinks403JSONResponse{Error: e.Error()}, nil

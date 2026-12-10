@@ -1,5 +1,7 @@
 package mock_client
 
-func (c *Client) DeleteList(_ int) error {
+import "context"
+
+func (c *Client) DeleteList(context.Context, int) error {
 	return c.Failure
 }

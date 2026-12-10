@@ -1,11 +1,13 @@
 package site
 
-func (s *Site) readMemories() string {
-	if !s.session.MustHasNodes(`//table`) {
+import "context"
+
+func (s *Site) readMemories(x context.Context) string {
+	if !s.session.MustHasNodes(x, `//table`) {
 		return ""
 	}
 
-	s.session.MustWaitVisible(`//table//tbody/div[1]`)
+	s.session.MustWaitVisible(x, `//table//tbody/div[1]`)
 
-	return s.session.MustOuter("table")
+	return s.session.MustOuter(x, "table")
 }

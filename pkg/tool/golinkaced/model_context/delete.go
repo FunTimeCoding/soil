@@ -16,15 +16,15 @@ func (s *Server) Delete(
 
 	switch a.Type {
 	case "link":
-		e = s.service.DeleteLink(a.Identifier)
+		e = s.service.DeleteLink(x, a.Identifier)
 	case "list":
-		e = s.service.DeleteList(a.Identifier)
+		e = s.service.DeleteList(x, a.Identifier)
 	case "tag":
-		e = s.service.DeleteTag(a.Identifier)
+		e = s.service.DeleteTag(x, a.Identifier)
 	case "note":
-		e = s.service.DeleteNote(a.Identifier)
+		e = s.service.DeleteNote(x, a.Identifier)
 	case "branch":
-		e = s.service.DeleteBranch(a.Identifier)
+		e = s.service.DeleteBranch(x, a.Identifier)
 	default:
 		return response.Fail("unknown type: %s", a.Type)
 	}

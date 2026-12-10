@@ -7,8 +7,12 @@ import (
 	"github.com/chromedp/chromedp"
 )
 
-func (p *Protocol) Resource(locator string) ([]byte, error) {
+func (p *Protocol) Resource(
+	x context.Context,
+	locator string,
+) ([]byte, error) {
 	return run(
+		x,
 		p,
 		func(
 			o context.Context,

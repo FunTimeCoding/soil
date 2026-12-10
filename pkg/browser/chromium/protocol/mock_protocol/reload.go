@@ -1,5 +1,7 @@
 package mock_protocol
 
-func (p *Protocol) Reload() error {
+import "context"
+
+func (p *Protocol) Reload(context.Context) error {
 	return nil
 }

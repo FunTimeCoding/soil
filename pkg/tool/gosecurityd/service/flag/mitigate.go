@@ -14,7 +14,7 @@ func (s *Service) Mitigate(
 		return nil, e
 	}
 
-	result, f := s.store.BySubject(name)
+	result, f := s.store.Flag(name)
 
 	if f != nil {
 		return nil, f

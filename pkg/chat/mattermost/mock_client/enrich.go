@@ -1,7 +1,13 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/chat/mattermost/post"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/post"
+)
 
-func (c *Client) Enrich(_ []*post.Post) error {
+func (c *Client) Enrich(
+	_ context.Context,
+	_ []*post.Post,
+) error {
 	return c.Failure
 }

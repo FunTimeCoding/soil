@@ -44,9 +44,17 @@
       "id": 3,
       "title": "Juliet Level",
       "type": "timeseries",
-      "gridPos": {"x": 0, "y": 12, "w": 24, "h": 8},
+      "gridPos": {"x": 0, "y": 12, "w": 12, "h": 8},
       "datasource": {"type": "prometheus", "uid": "prometheus-alfa"},
       "targets": [{"expr": "juliet_level", "refId": "A"}]
+    },
+    {
+      "id": 4,
+      "title": "Kilo Level",
+      "type": "timeseries",
+      "gridPos": {"x": 12, "y": 12, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "prometheus-alfa"},
+      "targets": [{"expr": "kilo_level", "refId": "A"}]
     }
   ]
 }

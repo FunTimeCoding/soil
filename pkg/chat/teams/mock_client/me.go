@@ -1,11 +1,12 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/teams/user"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 )
 
-func (c *Client) Me() (*user.User, error) {
+func (c *Client) Me(context.Context) (*user.User, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

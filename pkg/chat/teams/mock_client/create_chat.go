@@ -1,6 +1,7 @@
 package mock_client
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/funtimecoding/soil/pkg/chat/teams/chat"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) CreateChat(
+	x context.Context,
 	kind string,
 	users []string,
 	topic string,
@@ -35,7 +37,7 @@ func (c *Client) CreateChat(
 	for _, u := range users {
 		name := u
 
-		if v, e := c.User(u); e == nil {
+		if v, e := c.User(x, u); e == nil {
 			name = v.Name
 		} else if c.me != nil && c.me.Identifier == u {
 			name = c.me.Name

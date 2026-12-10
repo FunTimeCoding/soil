@@ -19,6 +19,19 @@ func TestCatalogLoadsEveryFile(t *testing.T) {
 	assert.String(t, "charlie", d[2].Identifier)
 }
 
+func TestCatalogUnknownWidthPanics(t *testing.T) {
+	directory := t.TempDir()
+	system.SaveFile(
+		filepath.Join(directory, "alfa.yaml"),
+		"title: Alfa\npanels:\n- stat: Bravo\n  query: up\n  width: tenth\n",
+	)
+	assert.PanicContains(
+		t,
+		"width not quarter, third, half or full",
+		func() { catalog.Load(directory) },
+	)
+}
+
 func TestCatalogLegendOutsideSeriesPanics(t *testing.T) {
 	directory := t.TempDir()
 	system.SaveFile(

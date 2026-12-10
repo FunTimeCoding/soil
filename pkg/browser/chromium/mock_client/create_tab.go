@@ -1,11 +1,15 @@
 package mock_client
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/browser/constant"
 )
 
-func (c *Client) CreateTab(l string) (string, error) {
+func (c *Client) CreateTab(
+	_ context.Context,
+	l string,
+) (string, error) {
 	if c.Failure != nil {
 		return "", c.Failure
 	}

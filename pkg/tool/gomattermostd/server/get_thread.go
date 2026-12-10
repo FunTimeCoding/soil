@@ -12,7 +12,7 @@ func (s *Server) GetThread(
 	x context.Context,
 	r server.GetThreadRequestObject,
 ) (server.GetThreadResponseObject, error) {
-	replies, e := s.service.ThreadOf(r.Identifier)
+	replies, e := s.service.ThreadOf(x, r.Identifier)
 
 	if forbidden.Is(e) {
 		return server.GetThread403JSONResponse{Error: e.Error()}, nil

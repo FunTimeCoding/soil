@@ -1,6 +1,8 @@
 package monitor
 
-func (m *Monitor) initialize() error {
+import "context"
+
+func (m *Monitor) initialize(x context.Context) error {
 	m.mutex.Lock()
 	defer m.mutex.Unlock()
 
@@ -11,7 +13,7 @@ func (m *Monitor) initialize() error {
 	username := m.configuration.Username
 
 	if username == "" {
-		me, e := m.client.Me()
+		me, e := m.client.Me(x)
 
 		if e != nil {
 			return e
@@ -26,7 +28,7 @@ func (m *Monitor) initialize() error {
 		name = "town-square"
 	}
 
-	channel, e := m.client.TeamChannel(name)
+	channel, e := m.client.TeamChannel(x, name)
 
 	if e != nil {
 		return e

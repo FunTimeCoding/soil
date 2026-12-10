@@ -9,8 +9,12 @@ import (
 	"github.com/chromedp/chromedp"
 )
 
-func (p *Protocol) ClickNode(backendNodeIdentifier int64) error {
+func (p *Protocol) ClickNode(
+	x context.Context,
+	backendNodeIdentifier int64,
+) error {
 	return p.do(
+		x,
 		chromedp.Func(
 			func(
 				v context.Context,

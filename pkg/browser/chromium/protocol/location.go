@@ -1,7 +1,10 @@
 package protocol
 
-import "github.com/chromedp/chromedp"
+import (
+	"context"
+	"github.com/chromedp/chromedp"
+)
 
-func (p *Protocol) Location() (string, error) {
-	return run(p, chromedp.Location())
+func (p *Protocol) Location(x context.Context) (string, error) {
+	return run(x, p, chromedp.Location())
 }

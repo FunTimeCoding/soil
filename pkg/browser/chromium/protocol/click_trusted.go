@@ -7,8 +7,12 @@ import (
 	"github.com/chromedp/chromedp"
 )
 
-func (p *Protocol) ClickTrusted(s string) error {
+func (p *Protocol) ClickTrusted(
+	x context.Context,
+	s string,
+) error {
 	return p.do(
+		x,
 		chromedp.Func(
 			func(
 				v context.Context,

@@ -12,7 +12,7 @@ func (s *Server) GetUserProfile(
 	_ mcp.CallToolRequest,
 	a argument.GetUserProfile,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.UserProfile(a.User)
+	result, e := s.service.UserProfile(x, a.User)
 
 	if e != nil {
 		return s.answer(x, e)

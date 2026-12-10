@@ -10,7 +10,7 @@ func (s *Sink) Rename(
 	path string,
 	target string,
 ) {
-	if !s.inside(path, target) {
+	if !s.encloses(path, target) {
 		return
 	}
 

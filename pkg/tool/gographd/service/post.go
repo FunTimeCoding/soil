@@ -12,6 +12,7 @@ import (
 )
 
 func (s *Service) post(
+	x context.Context,
 	d *destination.Destination,
 	text string,
 	mention []string,
@@ -20,7 +21,7 @@ func (s *Service) post(
 		return nil, validation.New("message is empty")
 	}
 
-	mentioned, e := s.resolveMembers(d, mention)
+	mentioned, e := s.resolveMembers(x, d, mention)
 
 	if e != nil {
 		return nil, e
@@ -33,10 +34,10 @@ func (s *Service) post(
 	}
 
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*message.Message, error) {
-			return s.client.Post(d, text, mentioned)
+		func(y context.Context) (*message.Message, error) {
+			return s.client.Post(y, d, text, mentioned)
 		},
 	)
 }

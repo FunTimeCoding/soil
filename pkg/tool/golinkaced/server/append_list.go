@@ -12,7 +12,7 @@ func (s *Server) AppendList(
 	x context.Context,
 	r server.AppendListRequestObject,
 ) (server.AppendListResponseObject, error) {
-	result, f := s.service.AppendList(int(r.Identifier), r.Body.Name)
+	result, f := s.service.AppendList(x, int(r.Identifier), r.Body.Name)
 
 	if not_found.Is(f) {
 		return server.AppendList404JSONResponse{Error: f.Error()}, nil

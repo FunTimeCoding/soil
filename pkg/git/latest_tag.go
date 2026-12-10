@@ -15,7 +15,7 @@ func LatestTag(path string) string {
 	errors.PanicOnError(
 		i.ForEach(
 			func(f *plumbing.Reference) error {
-				c := CommitFromHash(r, f.Hash())
+				c := Commit(r, f.Hash())
 
 				if c == nil {
 					return nil

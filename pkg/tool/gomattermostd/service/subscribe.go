@@ -1,12 +1,14 @@
 package service
 
 import (
+	"context"
 	goclaudedConstant "github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/store/subscription"
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
 func (s *Service) Subscribe(
+	x context.Context,
 	p *model.Post,
 	callsign string,
 	alias string,
@@ -41,7 +43,7 @@ func (s *Service) Subscribe(
 		return nil, false, f
 	}
 
-	s.watcher.Index(root)
+	s.watcher.Index(context.WithoutCancel(x), root)
 
 	return result, false, nil
 }

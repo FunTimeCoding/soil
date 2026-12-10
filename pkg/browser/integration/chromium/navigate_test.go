@@ -15,6 +15,7 @@ func TestUnresolvableHostNotFound(t *testing.T) {
 	s := base.New(t)
 	identifier := s.OpenTab(constant.ChromiumFixtureQuietRoute)
 	e := protocol.NewIdentifier(s.Client, identifier).Navigate(
+		t.Context(),
 		"https://host.invalid/",
 	)
 	assert.True(t, not_found.Is(e))

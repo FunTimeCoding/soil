@@ -19,7 +19,7 @@ func (s *Server) EditTag(
 		patch["name"] = *r.Body.Name
 	}
 
-	result, f := s.service.UpdateTag(int(r.Identifier), patch)
+	result, f := s.service.UpdateTag(x, int(r.Identifier), patch)
 
 	if not_found.Is(f) {
 		return server.EditTag404JSONResponse{Error: f.Error()}, nil

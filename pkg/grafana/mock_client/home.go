@@ -2,6 +2,7 @@ package mock_client
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/grafana/constant"
 	"github.com/grafana/grafana-openapi-client-go/models"
 )
 
@@ -10,5 +11,10 @@ func (c *Client) Home(context.Context) (*models.GetHomeDashboardResponse, error)
 		return nil, e
 	}
 
-	return &models.GetHomeDashboardResponse{}, nil
+	c.mutex.Lock()
+	defer c.mutex.Unlock()
+
+	return &models.GetHomeDashboardResponse{
+		Dashboard: map[string]any{constant.IdentifierKey: c.home},
+	}, nil
 }

@@ -16,7 +16,7 @@ func BuildInformation() {
 	console.Format("Short hash: %s\n", h.String()[:constant.HashLength])
 
 	if false {
-		c := git.CommitFromHash(r, h)
+		c := git.Commit(r, h)
 		console.Format("Long hash: %s\n", h)
 		console.Format("Author: %s\n", c.Author.Name)
 		console.Format("Date: %s\n", c.Author.When)

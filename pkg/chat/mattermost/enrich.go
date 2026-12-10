@@ -1,14 +1,20 @@
 package mattermost
 
-import "github.com/funtimecoding/soil/pkg/chat/mattermost/post"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/post"
+)
 
-func (c *Client) Enrich(v []*post.Post) error {
+func (c *Client) Enrich(
+	x context.Context,
+	v []*post.Post,
+) error {
 	for _, p := range v {
 		if p.User != nil {
 			continue
 		}
 
-		u, e := c.User(p.UserIdentifier)
+		u, e := c.User(x, p.UserIdentifier)
 
 		if e != nil {
 			return e

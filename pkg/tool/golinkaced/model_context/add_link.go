@@ -12,7 +12,7 @@ func (s *Server) AddLink(
 	_ mcp.CallToolRequest,
 	a argument.AddLink,
 ) (*mcp.CallToolResult, error) {
-	listIdentifier, e := s.resolveList(a.List)
+	listIdentifier, e := s.service.ResolveList(x, a.List)
 
 	if e != nil {
 		return s.answer(x, e)
@@ -24,7 +24,7 @@ func (s *Server) AddLink(
 		name = a.Link
 	}
 
-	result, f := s.service.CreateLink(a.Link, name, listIdentifier, a.Tags)
+	result, f := s.service.CreateLink(x, a.Link, name, listIdentifier, a.Tags)
 
 	if f != nil {
 		return s.answer(x, f)

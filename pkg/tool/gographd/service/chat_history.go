@@ -7,6 +7,7 @@ import (
 )
 
 func (s *Service) ChatHistory(
+	x context.Context,
 	chat string,
 	limit int,
 ) ([]*message.Message, error) {
@@ -15,10 +16,10 @@ func (s *Service) ChatHistory(
 	}
 
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*message.Message, error) {
-			return s.client.ChatMessages(chat, limit)
+		func(y context.Context) ([]*message.Message, error) {
+			return s.client.ChatMessages(y, chat, limit)
 		},
 	)
 }

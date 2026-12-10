@@ -1,6 +1,7 @@
 package teams
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/funtimecoding/soil/pkg/chat/teams/chat"
 	"github.com/funtimecoding/soil/pkg/chat/teams/outgoing"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) CreateChat(
+	x context.Context,
 	kind string,
 	users []string,
 	topic string,
@@ -15,6 +17,7 @@ func (c *Client) CreateChat(
 	var created response.Chat
 
 	if e := c.graph.Post(
+		x,
 		constant.TeamsCreateChatPath,
 		outgoing.NewChat(kind, users, topic),
 		&created,

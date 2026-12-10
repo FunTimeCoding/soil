@@ -11,6 +11,7 @@ import (
 )
 
 func (s *Service) Search(
+	x context.Context,
 	query string,
 	entityType string,
 ) (*search_result.Result, error) {
@@ -19,10 +20,10 @@ func (s *Service) Search(
 
 	if entityType == "" || entityType == "link" {
 		links, e := peer.Guarded(
-			context.Background(),
+			x,
 			s.guard,
-			func(context.Context) ([]*link.Link, error) {
-				return s.client.Search(query)
+			func(y context.Context) ([]*link.Link, error) {
+				return s.client.Search(y, query)
 			},
 		)
 
@@ -35,10 +36,10 @@ func (s *Service) Search(
 
 	if entityType == "" || entityType == "list" {
 		all, e := peer.Guarded(
-			context.Background(),
+			x,
 			s.guard,
-			func(context.Context) ([]*list.List, error) {
-				return s.client.Lists()
+			func(y context.Context) ([]*list.List, error) {
+				return s.client.Lists(y)
 			},
 		)
 
@@ -55,10 +56,10 @@ func (s *Service) Search(
 
 	if entityType == "" || entityType == "tag" {
 		all, e := peer.Guarded(
-			context.Background(),
+			x,
 			s.guard,
-			func(context.Context) ([]*tag.Tag, error) {
-				return s.client.Tags()
+			func(y context.Context) ([]*tag.Tag, error) {
+				return s.client.Tags(y)
 			},
 		)
 

@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/mattermost/mattermost/server/public/model"
+import (
+	"context"
+	"github.com/mattermost/mattermost/server/public/model"
+)
 
 func (c *Client) UserThreads(
+	_ context.Context,
 	_ *model.User,
 	_ *model.Team,
 	_ model.GetUserThreadsOpts,

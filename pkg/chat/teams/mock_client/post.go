@@ -1,6 +1,7 @@
 package mock_client
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/chat/teams/destination"
 	"github.com/funtimecoding/soil/pkg/chat/teams/member"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) Post(
+	_ context.Context,
 	d *destination.Destination,
 	text string,
 	mentioned []*member.Member,

@@ -12,7 +12,7 @@ func (s *Server) DeleteNote(
 	x context.Context,
 	r server.DeleteNoteRequestObject,
 ) (server.DeleteNoteResponseObject, error) {
-	e := s.service.DeleteNote(int(r.Identifier))
+	e := s.service.DeleteNote(x, int(r.Identifier))
 
 	if not_found.Is(e) {
 		return server.DeleteNote404JSONResponse{Error: e.Error()}, nil

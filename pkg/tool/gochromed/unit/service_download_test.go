@@ -22,6 +22,7 @@ func TestDownloadWritesResourceUnderGivenName(t *testing.T) {
 	p.SetResource([]byte("%PDF-1.3\nbody"))
 	o.Source.SetPage("alfa", p)
 	v, e := o.Service().Download(
+		t.Context(),
 		selector.New("alfa", "", ""),
 		"arousal habituation.pdf",
 	)
@@ -44,7 +45,7 @@ func TestDownloadWithoutNameTakesLastLocatorSegment(t *testing.T) {
 	p := mock_protocol.New()
 	p.SetResource([]byte("%PDF-1.4\n"))
 	o.Source.SetPage("alfa", p)
-	v, e := o.Service().Download(selector.New("alfa", "", ""), "")
+	v, e := o.Service().Download(t.Context(), selector.New("alfa", "", ""), "")
 	assert.FatalOnError(t, e)
 	assert.String(t, "waldinger2005.pdf", filepath.Base(v.Path))
 }
@@ -59,7 +60,7 @@ func TestDownloadWithoutNameDecodesLocatorEscape(t *testing.T) {
 	p := mock_protocol.New()
 	p.SetResource([]byte("%PDF-1.3\n"))
 	o.Source.SetPage("alfa", p)
-	v, e := o.Service().Download(selector.New("alfa", "", ""), "")
+	v, e := o.Service().Download(t.Context(), selector.New("alfa", "", ""), "")
 	assert.FatalOnError(t, e)
 	assert.String(t, "arousal habituation.pdf", filepath.Base(v.Path))
 }
@@ -77,6 +78,7 @@ func TestDownloadReportsBlockPageMediaTypeUnderPdfName(t *testing.T) {
 	)
 	o.Source.SetPage("alfa", p)
 	v, e := o.Service().Download(
+		t.Context(),
 		selector.New("alfa", "", ""),
 		"arousal habituation.pdf",
 	)
@@ -103,6 +105,7 @@ func TestDownloadTakesPageOverIframeSharingLocator(t *testing.T) {
 	page.SetResource([]byte("%PDF-1.3\n"))
 	o.Source.SetPage("document", page)
 	v, e := o.Service().Download(
+		t.Context(),
 		selector.New("", "", "laan1995.pdf"),
 		"arousal habituation.pdf",
 	)
@@ -116,6 +119,6 @@ func TestDownloadWithoutNameOrLocatorSegmentFails(t *testing.T) {
 	p := mock_protocol.New()
 	p.SetResource([]byte("%PDF-1.3\n"))
 	o.Source.SetPage("alfa", p)
-	_, e := o.Service().Download(selector.New("alfa", "", ""), "")
+	_, e := o.Service().Download(t.Context(), selector.New("alfa", "", ""), "")
 	assert.True(t, not_found.Is(e))
 }

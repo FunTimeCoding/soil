@@ -16,7 +16,7 @@ func (s *Server) GetUserProfile(
 		return response.Fail("user_id is required")
 	}
 
-	u, e := s.service.User(a.UserIdentifier)
+	u, e := s.service.User(x, a.UserIdentifier)
 
 	if e != nil {
 		return s.answer(x, e)

@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/mattermost/mattermost/server/public/model"
+import (
+	"context"
+	"github.com/mattermost/mattermost/server/public/model"
+)
 
 func (c *Client) UpdateChannelHeader(
+	_ context.Context,
 	_ *model.Channel,
 	_ string,
 	_ string,

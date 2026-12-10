@@ -1,16 +1,18 @@
 package mattermost
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
 func (c *Client) Users(
+	x context.Context,
 	page int,
 	perPage int,
 ) ([]*model.User, error) {
 	result, r, e := c.client.GetUsers(
-		c.context,
+		x,
 		page,
 		perPage,
 		constant.MattermostEmptyEntityTag,

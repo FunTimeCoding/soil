@@ -1,6 +1,7 @@
 package teams
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/funtimecoding/soil/pkg/chat/teams/chat"
 	"github.com/funtimecoding/soil/pkg/chat/teams/response"
@@ -8,9 +9,13 @@ import (
 	"net/url"
 )
 
-func (c *Client) Chats(limit int) ([]*chat.Chat, error) {
+func (c *Client) Chats(
+	x context.Context,
+	limit int,
+) ([]*chat.Chat, error) {
 	limit, top := pageSize(limit)
 	items, e := c.graph.Items(
+		x,
 		constant.TeamsChatsPath,
 		url.Values{
 			microsoftConstant.TopFilter:   {top},

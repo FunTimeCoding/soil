@@ -15,7 +15,10 @@ func (s *Server) History(
 	_ mcp.CallToolRequest,
 	a argument.History,
 ) (*mcp.CallToolResult, error) {
-	h, e := s.service.History(selector.New(a.TabIdentifier, a.Title, a.Locator))
+	h, e := s.service.History(
+		x,
+		selector.New(a.TabIdentifier, a.Title, a.Locator),
+	)
 
 	if e != nil {
 		return s.captureDetail(x, e)

@@ -1,12 +1,16 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
-func (c *Client) DeletePost(p *model.Post) error {
+func (c *Client) DeletePost(
+	_ context.Context,
+	p *model.Post,
+) error {
 	if c.Failure != nil {
 		return c.Failure
 	}

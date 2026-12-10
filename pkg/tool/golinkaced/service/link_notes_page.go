@@ -8,14 +8,15 @@ import (
 )
 
 func (s *Service) LinkNotesPage(
+	x context.Context,
 	linkIdentifier int,
 	p int,
 ) (*page.Page[*note.Note], error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (*page.Page[*note.Note], error) {
-			return s.client.NotesByLinkPage(linkIdentifier, p)
+		func(y context.Context) (*page.Page[*note.Note], error) {
+			return s.client.NotesByLinkPage(y, linkIdentifier, p)
 		},
 	)
 }

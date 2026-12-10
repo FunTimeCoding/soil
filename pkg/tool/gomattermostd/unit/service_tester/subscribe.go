@@ -8,8 +8,8 @@ func (o *Tester) Subscribe(
 	alias string,
 ) {
 	o.t.Helper()
-	p, e := o.Mattermost.FindPost(root)
+	p, e := o.Mattermost.FindPost(o.t.Context(), root)
 	assert.FatalOnError(o.t, e)
-	_, _, f := o.Service().Subscribe(p, callsign, alias, "")
+	_, _, f := o.Service().Subscribe(o.t.Context(), p, callsign, alias, "")
 	assert.FatalOnError(o.t, f)
 }

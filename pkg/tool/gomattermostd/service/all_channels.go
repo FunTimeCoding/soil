@@ -7,14 +7,15 @@ import (
 )
 
 func (s *Service) AllChannels(
+	x context.Context,
 	limit int,
 	offset int,
 ) ([]*model.ChannelWithTeamData, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*model.ChannelWithTeamData, error) {
-			return s.mattermost.AllChannels(limit, offset)
+		func(y context.Context) ([]*model.ChannelWithTeamData, error) {
+			return s.mattermost.AllChannels(y, limit, offset)
 		},
 	)
 }

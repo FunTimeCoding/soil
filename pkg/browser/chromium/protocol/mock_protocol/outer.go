@@ -1,5 +1,10 @@
 package mock_protocol
 
-func (p *Protocol) Outer(_ string) (string, error) {
+import "context"
+
+func (p *Protocol) Outer(
+	_ context.Context,
+	_ string,
+) (string, error) {
 	return "", nil
 }

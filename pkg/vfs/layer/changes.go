@@ -36,7 +36,7 @@ func (l *Layer) Changes() []*layer_change.Change {
 
 		result = append(
 			result,
-			layer_change.New(path, destination, l.originalOf(path), current),
+			layer_change.New(path, destination, l.original(path), current),
 		)
 	}
 

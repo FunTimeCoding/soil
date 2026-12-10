@@ -1,6 +1,7 @@
 package mattermost
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/mattermost/mattermost/server/public/model"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) ClearOld(
+	x context.Context,
 	h *model.Channel,
 	cutoff time.Time,
 	keep int,
@@ -16,7 +18,7 @@ func (c *Client) ClearOld(
 	var skipped int
 
 	for range constant.MattermostClearBatchLimit {
-		posts, e := c.oldPosts(h, cutoff, keep)
+		posts, e := c.oldPosts(x, h, cutoff, keep)
 
 		if e != nil {
 			return deleted, skipped, e
@@ -27,7 +29,7 @@ func (c *Client) ClearOld(
 		}
 
 		for _, p := range posts {
-			f := c.DeletePost(p.Raw)
+			f := c.DeletePost(x, p.Raw)
 
 			if not_found.Is(f) {
 				skipped++

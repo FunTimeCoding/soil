@@ -17,8 +17,9 @@ func Paging() {
 	a.ParseSimple()
 	channel := a.RequiredPositional(0, "CHANNEL")
 	m := mattermost.NewEnvironment(mattermost.WithVerbose(false))
+	x := context.Background()
 	defer m.Close()
-	c := m.MustTeamChannel(channel)
+	c := m.MustTeamChannel(x, channel)
 	console.Format("Channel: %s\n", c.Name)
 	raw := model.NewAPIv4Client(
 		locator.New(environment.Required(constant.MattermostHostEnvironment)).String(),

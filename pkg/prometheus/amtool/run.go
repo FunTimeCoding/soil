@@ -36,7 +36,7 @@ func Run(
 	active := Read(base, constant.AmtoolConfiguration)
 	files := system.Files(base)
 	var contexts []string
-	locatorByContext := make(map[string]string)
+	contextLocators := make(map[string]string)
 
 	for _, f := range files {
 		name, _ := key_value.Dot(f)
@@ -50,7 +50,7 @@ func Run(
 			if !slices.Contains(contexts, context) {
 				contexts = append(contexts, context)
 				c := Read(base, f)
-				locatorByContext[context] = c.Locator
+				contextLocators[context] = c.Locator
 			}
 		}
 	}
@@ -62,8 +62,8 @@ func Run(
 	}
 
 	if selected == "" {
-		for _, k := range maps.StringKeys(locatorByContext) {
-			v := locatorByContext[k]
+		for _, k := range maps.StringKeys(contextLocators) {
+			v := contextLocators[k]
 
 			if v == active.Locator {
 				console.Format("* %s\n", k)
@@ -81,7 +81,7 @@ func Run(
 		return
 	}
 
-	if active.Locator == locatorByContext[selected] {
+	if active.Locator == contextLocators[selected] {
 		console.Format("Already active: %s\n", selected)
 
 		return

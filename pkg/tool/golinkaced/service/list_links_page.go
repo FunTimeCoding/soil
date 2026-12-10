@@ -8,14 +8,15 @@ import (
 )
 
 func (s *Service) ListLinksPage(
+	x context.Context,
 	identifier int,
 	p int,
 ) (*page.Page[*link.Link], error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (*page.Page[*link.Link], error) {
-			return s.client.LinksByListPage(identifier, p)
+		func(y context.Context) (*page.Page[*link.Link], error) {
+			return s.client.LinksByListPage(y, identifier, p)
 		},
 	)
 }

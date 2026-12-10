@@ -98,8 +98,52 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /api/dashboards/{identifier}/export:
+    get:
+      operationId: getDashboardExport
+      parameters:
+      - name: identifier
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: The dashboard as Grafana holds it, written in the compact format, with what the format cannot keep.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Export"
+        "404":
+          description: Grafana holds no such dashboard.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Grafana is down.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to read Grafana.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
+    Export:
+      type: object
+      required: [file, dropped]
+      properties:
+        file:
+          type: string
+        dropped:
+          type: array
+          items:
+            type: string
     Dashboard:
       type: object
       required: [identifier, title, in_git, in_grafana, edited_outside]

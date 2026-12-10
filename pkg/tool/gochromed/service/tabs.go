@@ -6,12 +6,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Tabs() ([]*tab.Tab, error) {
-	return peer.Guarded(
-		context.Background(),
-		s.guard,
-		func(context.Context) ([]*tab.Tab, error) {
-			return s.source.Tabs()
-		},
-	)
+func (s *Service) Tabs(x context.Context) ([]*tab.Tab, error) {
+	return peer.Guarded(x, s.guard, s.source.Tabs)
 }

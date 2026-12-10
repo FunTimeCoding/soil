@@ -12,7 +12,7 @@ func (s *Server) CreateChat(
 	_ mcp.CallToolRequest,
 	a argument.CreateChat,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.CreateChat(a.Members, a.Topic)
+	result, e := s.service.CreateChat(x, a.Members, a.Topic)
 
 	if e != nil {
 		return s.answer(x, e)

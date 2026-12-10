@@ -1,8 +1,12 @@
 package mock_protocol
 
-import "github.com/funtimecoding/soil/pkg/notation"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/notation"
+)
 
 func (p *Protocol) Evaluate(
+	_ context.Context,
 	_ string,
 	out any,
 ) error {

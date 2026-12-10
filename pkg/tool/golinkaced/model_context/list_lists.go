@@ -13,7 +13,7 @@ func (s *Server) ListLists(
 	a argument.ListLists,
 ) (*mcp.CallToolResult, error) {
 	p := offsetPage(a.Offset, a.Limit)
-	r, e := s.service.ListsPage(p)
+	r, e := s.service.ListsPage(x, p)
 
 	if e != nil {
 		return s.answer(x, e)

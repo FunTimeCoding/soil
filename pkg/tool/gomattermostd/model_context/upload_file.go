@@ -34,7 +34,7 @@ func (s *Server) UploadFile(
 		return s.answerMessage(x, e, "read file")
 	}
 
-	ch, e := s.service.ResolveChannel(a.ChannelIdentifier, a.ChannelName)
+	ch, e := s.service.ResolveChannel(x, a.ChannelIdentifier, a.ChannelName)
 
 	if e != nil {
 		return s.answerMessage(x, e, "channel")
@@ -47,7 +47,7 @@ func (s *Server) UploadFile(
 		message = name
 	}
 
-	p, f, e := s.service.UploadAndPost(ch, name, b, message)
+	p, f, e := s.service.UploadAndPost(x, ch, name, b, message)
 
 	if e != nil {
 		return s.answer(x, e)
@@ -58,7 +58,7 @@ func (s *Server) UploadFile(
 			"post_id":   p.Id,
 			"file_id":   f.Id,
 			"file_name": name,
-			"channel":   s.service.ChannelDisplayName(ch),
+			"channel":   s.service.ChannelDisplayName(x, ch),
 			"message":   message,
 			"create_at": formatMilli(p.CreateAt),
 		},

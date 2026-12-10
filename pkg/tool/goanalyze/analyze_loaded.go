@@ -16,7 +16,7 @@ func AnalyzeLoaded(
 	handle *index.Snapshot,
 ) *output.Results {
 	if !whole(o, analyzedPatterns(o)) {
-		loaded, faces, summaries := persistedFrom(raw, handle)
+		loaded, faces, summaries := persisted(raw, handle)
 
 		return report(o, loaded, s, reported, faces, summaries)
 	}

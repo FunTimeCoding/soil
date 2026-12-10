@@ -12,7 +12,7 @@ func (s *Server) ListTeams(
 	_ mcp.CallToolRequest,
 	_ argument.ListTeams,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Teams()
+	result, e := s.service.Teams(x)
 
 	if e != nil {
 		return s.answer(x, e)

@@ -7,21 +7,22 @@ import (
 )
 
 func (s *Service) ChannelHistory(
+	x context.Context,
 	team string,
 	channel string,
 	limit int,
 ) ([]*message.Message, error) {
-	t, h, e := s.resolveChannel(team, channel)
+	t, h, e := s.resolveChannel(x, team, channel)
 
 	if e != nil {
 		return nil, e
 	}
 
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*message.Message, error) {
-			return s.client.ChannelMessages(t, h, limit)
+		func(y context.Context) ([]*message.Message, error) {
+			return s.client.ChannelMessages(y, t, h, limit)
 		},
 	)
 }

@@ -1,13 +1,17 @@
 package mattermost
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
-func (c *Client) Team(name string) (*model.Team, error) {
+func (c *Client) Team(
+	x context.Context,
+	name string,
+) (*model.Team, error) {
 	result, r, e := c.client.GetTeamByName(
-		c.context,
+		x,
 		name,
 		constant.MattermostEmptyEntityTag,
 	)

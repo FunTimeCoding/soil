@@ -1,6 +1,7 @@
 package teams
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/chat/teams/destination"
 	"github.com/funtimecoding/soil/pkg/chat/teams/member"
@@ -10,6 +11,7 @@ import (
 )
 
 func (c *Client) Post(
+	x context.Context,
 	d *destination.Destination,
 	text string,
 	mentioned []*member.Member,
@@ -22,7 +24,7 @@ func (c *Client) Post(
 
 	var sent response.Message
 
-	if f := c.graph.Post(d.MessagesPath(), body, &sent); f != nil {
+	if f := c.graph.Post(x, d.MessagesPath(), body, &sent); f != nil {
 		return nil, f
 	}
 

@@ -1,13 +1,17 @@
 package linkace
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/linkace/constant"
 	"github.com/funtimecoding/soil/pkg/linkace/tag"
 )
 
-func (c *Client) Tag(name string) (*tag.Tag, error) {
-	all, e := c.Tags()
+func (c *Client) Tag(
+	x context.Context,
+	name string,
+) (*tag.Tag, error) {
+	all, e := c.Tags(x)
 
 	if e != nil {
 		return nil, e

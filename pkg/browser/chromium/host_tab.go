@@ -1,12 +1,16 @@
 package chromium
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/browser/chromium/tab"
 	"strings"
 )
 
-func (c *Client) HostTab(s string) (*tab.Tab, error) {
-	tabs, e := c.Tabs()
+func (c *Client) HostTab(
+	x context.Context,
+	s string,
+) (*tab.Tab, error) {
+	tabs, e := c.Tabs(x)
 
 	if e != nil {
 		return nil, e

@@ -7,14 +7,15 @@ import (
 )
 
 func (s *Service) UpdateNote(
+	x context.Context,
 	identifier int,
 	text string,
 ) (*note.Note, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*note.Note, error) {
-			return s.client.UpdateNote(identifier, text)
+		func(y context.Context) (*note.Note, error) {
+			return s.client.UpdateNote(y, identifier, text)
 		},
 	)
 }

@@ -15,7 +15,7 @@ func (o *Tester) ProtocolAbsent(c *chromium.Client) (result string) {
 	defer func() {
 		result = fmt.Sprint(recover())
 	}()
-	protocol.New(c, constant.ChromiumFixtureAbsentTab)
+	protocol.New(o.t.Context(), c, constant.ChromiumFixtureAbsentTab)
 
 	return ""
 }

@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/argument"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost"
 	"github.com/funtimecoding/soil/pkg/console"
@@ -15,8 +16,9 @@ func Since() {
 	channel := a.RequiredPositional(0, "CHANNEL")
 	since := a.RequiredPositional(1, "SINCE")
 	m := mattermost.NewEnvironment(mattermost.WithVerbose(false))
+	x := context.Background()
 	defer m.Close()
-	c := m.MustTeamChannel(channel)
+	c := m.MustTeamChannel(x, channel)
 	console.Format("Channel: %s\n", c.Name)
 	t, e := time.ParseInLocation(
 		timeConstant.DateMinute,
@@ -24,7 +26,7 @@ func Since() {
 		time.Now().Location(),
 	)
 	errors.PanicOnError(e)
-	posts := m.MustPosts(c, t)
+	posts := m.MustPosts(x, c, t)
 	roots := 0
 	replies := 0
 

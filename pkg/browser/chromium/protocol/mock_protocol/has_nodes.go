@@ -1,5 +1,10 @@
 package mock_protocol
 
-func (p *Protocol) HasNodes(_ string) (bool, error) {
+import "context"
+
+func (p *Protocol) HasNodes(
+	_ context.Context,
+	_ string,
+) (bool, error) {
 	return false, nil
 }

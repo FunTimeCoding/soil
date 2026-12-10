@@ -6,12 +6,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) ListLinks(identifier int) ([]*link.Link, error) {
+func (s *Service) ListLinks(
+	x context.Context,
+	identifier int,
+) ([]*link.Link, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*link.Link, error) {
-			return s.client.ListLinks(identifier)
+		func(y context.Context) ([]*link.Link, error) {
+			return s.client.ListLinks(y, identifier)
 		},
 	)
 }

@@ -1,7 +1,13 @@
 package linkace
 
-import "fmt"
+import (
+	"context"
+	"fmt"
+)
 
-func (c *Client) DeleteList(identifier int) error {
-	return c.basic.Delete(fmt.Sprintf("lists/%d", identifier))
+func (c *Client) DeleteList(
+	x context.Context,
+	identifier int,
+) error {
+	return c.basic.Delete(x, fmt.Sprintf("lists/%d", identifier))
 }

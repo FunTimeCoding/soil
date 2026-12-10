@@ -7,7 +7,7 @@ import (
 
 func PublicHoliday(t time.Time) bool {
 	for _, h := range constant.PublicHolidays {
-		if h.On(t) {
+		if h.Covers(t) {
 			return true
 		}
 	}

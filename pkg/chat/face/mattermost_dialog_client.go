@@ -1,10 +1,25 @@
 package face
 
-import "github.com/mattermost/mattermost/server/public/model"
+import (
+	"context"
+	"github.com/mattermost/mattermost/server/public/model"
+)
 
 type MattermostDialogClient interface {
-	MustOpenDialog(v model.OpenDialogRequest)
-	MustSubmitDialog(v model.SubmitDialogRequest) *model.SubmitDialogResponse
-	OpenDialog(v model.OpenDialogRequest) error
-	SubmitDialog(v model.SubmitDialogRequest) (*model.SubmitDialogResponse, error)
+	MustOpenDialog(
+		x context.Context,
+		v model.OpenDialogRequest,
+	)
+	MustSubmitDialog(
+		x context.Context,
+		v model.SubmitDialogRequest,
+	) *model.SubmitDialogResponse
+	OpenDialog(
+		x context.Context,
+		v model.OpenDialogRequest,
+	) error
+	SubmitDialog(
+		x context.Context,
+		v model.SubmitDialogRequest,
+	) (*model.SubmitDialogResponse, error)
 }

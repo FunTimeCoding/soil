@@ -16,6 +16,7 @@ func (s *Server) Click(
 ) (*mcp.CallToolResult, error) {
 	observe := a.Snapshot == nil || *a.Snapshot
 	v, e := s.service.Click(
+		x,
 		selector.New(a.TabIdentifier, a.Title, a.Locator),
 		a.UID,
 		observe,

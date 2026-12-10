@@ -1,7 +1,7 @@
 package layer
 
 func (l *Layer) touchUnread(path string) {
-	if _, seen := l.original[path]; seen || l.unread[path] {
+	if _, seen := l.originals[path]; seen || l.unread[path] {
 		return
 	}
 

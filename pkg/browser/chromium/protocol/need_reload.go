@@ -5,19 +5,25 @@ import (
 	"github.com/chromedp/cdproto/cdp"
 	"github.com/chromedp/cdproto/page"
 	"github.com/chromedp/chromedp"
+	"github.com/funtimecoding/soil/pkg/browser/chromium/scope"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"time"
 )
 
-func (p *Protocol) NeedReload(locator string) bool {
-	x, f := p.target()
+func (p *Protocol) NeedReload(
+	x context.Context,
+	locator string,
+) bool {
+	t, f := p.target()
 
 	if f != nil {
 		return true
 	}
 
-	attach, cancelAttach := context.WithTimeout(x, 1*time.Second)
+	y, done := scope.Within(x, t)
+	defer done()
+	attach, cancelAttach := context.WithTimeout(y, 1*time.Second)
 	defer cancelAttach()
 
 	if e := chromedp.Do(attach); e != nil {
@@ -28,7 +34,7 @@ func (p *Protocol) NeedReload(locator string) bool {
 		}
 	}
 
-	resource, cancelResource := context.WithTimeout(x, 1*time.Second)
+	resource, cancelResource := context.WithTimeout(y, 1*time.Second)
 	defer cancelResource()
 
 	if e := chromedp.Do(

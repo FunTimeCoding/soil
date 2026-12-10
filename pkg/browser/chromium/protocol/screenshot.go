@@ -1,7 +1,10 @@
 package protocol
 
-import "github.com/chromedp/chromedp"
+import (
+	"context"
+	"github.com/chromedp/chromedp"
+)
 
-func (p *Protocol) Screenshot() ([]byte, error) {
-	return run(p, chromedp.CaptureScreenshot())
+func (p *Protocol) Screenshot(x context.Context) ([]byte, error) {
+	return run(x, p, chromedp.CaptureScreenshot())
 }

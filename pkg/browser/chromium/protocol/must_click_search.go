@@ -1,7 +1,13 @@
 package protocol
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
-func (p *Protocol) MustClickSearch(s string) {
-	errors.PanicOnError(p.ClickSearch(s))
+func (p *Protocol) MustClickSearch(
+	x context.Context,
+	s string,
+) {
+	errors.PanicOnError(p.ClickSearch(x, s))
 }

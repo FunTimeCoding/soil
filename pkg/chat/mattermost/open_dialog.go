@@ -1,9 +1,15 @@
 package mattermost
 
-import "github.com/mattermost/mattermost/server/public/model"
+import (
+	"context"
+	"github.com/mattermost/mattermost/server/public/model"
+)
 
-func (c *Client) OpenDialog(v model.OpenDialogRequest) error {
-	r, e := c.client.OpenInteractiveDialog(c.context, v)
+func (c *Client) OpenDialog(
+	x context.Context,
+	v model.OpenDialogRequest,
+) error {
+	r, e := c.client.OpenInteractiveDialog(x, v)
 
 	return wrapError(r, e)
 }

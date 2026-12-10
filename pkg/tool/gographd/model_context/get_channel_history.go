@@ -12,7 +12,7 @@ func (s *Server) GetChannelHistory(
 	_ mcp.CallToolRequest,
 	a argument.GetChannelHistory,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.ChannelHistory(a.Team, a.Channel, a.Limit)
+	result, e := s.service.ChannelHistory(x, a.Team, a.Channel, a.Limit)
 
 	if e != nil {
 		return s.answer(x, e)

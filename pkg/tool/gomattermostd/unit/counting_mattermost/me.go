@@ -1,9 +1,12 @@
 package counting_mattermost
 
-import "github.com/mattermost/mattermost/server/public/model"
+import (
+	"context"
+	"github.com/mattermost/mattermost/server/public/model"
+)
 
-func (c *Client) Me() (*model.User, error) {
+func (c *Client) Me(x context.Context) (*model.User, error) {
 	c.me.Add(1)
 
-	return c.Client.Me()
+	return c.Client.Me(x)
 }

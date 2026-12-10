@@ -10,6 +10,7 @@ import (
 )
 
 func (s *Service) CreateChat(
+	x context.Context,
 	members []string,
 	topic string,
 ) (*chat.Chat, error) {
@@ -17,7 +18,7 @@ func (s *Service) CreateChat(
 		return nil, validation.New("chat members are required")
 	}
 
-	me, e := s.me()
+	me, e := s.me(x)
 
 	if e != nil {
 		return nil, e
@@ -26,7 +27,7 @@ func (s *Service) CreateChat(
 	users := []string{me.Identifier}
 
 	for _, m := range members {
-		u, f := s.resolveUser(m)
+		u, f := s.resolveUser(x, m)
 
 		if f != nil {
 			return nil, f
@@ -51,10 +52,10 @@ func (s *Service) CreateChat(
 	}
 
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*chat.Chat, error) {
-			return s.client.CreateChat(kind, users, topic)
+		func(y context.Context) (*chat.Chat, error) {
+			return s.client.CreateChat(y, kind, users, topic)
 		},
 	)
 }

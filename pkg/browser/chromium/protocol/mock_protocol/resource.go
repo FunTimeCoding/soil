@@ -1,6 +1,11 @@
 package mock_protocol
 
-func (p *Protocol) Resource(_ string) ([]byte, error) {
+import "context"
+
+func (p *Protocol) Resource(
+	_ context.Context,
+	_ string,
+) ([]byte, error) {
 	if p.failure != nil {
 		return nil, p.failure
 	}

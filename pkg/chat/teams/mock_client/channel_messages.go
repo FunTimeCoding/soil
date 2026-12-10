@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/teams/message"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 )
 
 func (c *Client) ChannelMessages(
+	_ context.Context,
 	team string,
 	channel string,
 	limit int,

@@ -11,4 +11,5 @@ func TestGuard(t *testing.T) {
 	v.VerifyGuarded(t, "/api/dashboards")
 	v.VerifyGuarded(t, "/api/dashboards/alfa")
 	v.VerifyGuarded(t, "/api/dashboards/alfa/queries")
+	v.VerifyGuarded(t, "/api/dashboards/alfa/export")
 }

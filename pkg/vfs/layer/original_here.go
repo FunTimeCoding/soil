@@ -1,7 +1,7 @@
 package layer
 
 func (l *Layer) originalHere(path string) ([]byte, bool) {
-	if original, held := l.original[path]; held {
+	if original, held := l.originals[path]; held {
 		return original, true
 	}
 

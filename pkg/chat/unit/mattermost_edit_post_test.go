@@ -35,7 +35,7 @@ func TestEditPostPatchesOnlyMessage(t *testing.T) {
 			)
 		},
 	).Client
-	p, e := c.EditPost(&model.Post{Id: "alfa"}, "done: bravo")
+	p, e := c.EditPost(t.Context(), &model.Post{Id: "alfa"}, "done: bravo")
 	assert.FatalOnError(t, e)
 	assert.String(t, "done: bravo", p.Message)
 	assert.Any(t, "done: bravo", sent["message"])
@@ -48,6 +48,7 @@ func TestEditingMissingPostIsNotFound(t *testing.T) {
 		t,
 		mattermost_client_tester.StatusUpstream,
 	).Client.EditPost(
+		t.Context(),
 		&model.Post{Id: "missing"},
 		"done",
 	)
@@ -58,11 +59,11 @@ func TestEditingMissingPostIsNotFound(t *testing.T) {
 func TestMockEditsItsStoredPost(t *testing.T) {
 	m := mock_client.New(t, "charlie")
 	m.AddPost("alfa")
-	_, e := m.EditPost(&model.Post{Id: "alfa"}, "done: bravo")
+	_, e := m.EditPost(t.Context(), &model.Post{Id: "alfa"}, "done: bravo")
 	assert.FatalOnError(t, e)
-	p, f := m.FindPost("alfa")
+	p, f := m.FindPost(t.Context(), "alfa")
 	assert.FatalOnError(t, f)
 	assert.String(t, "done: bravo", p.Message)
-	_, g := m.EditPost(&model.Post{Id: "delta"}, "done")
+	_, g := m.EditPost(t.Context(), &model.Post{Id: "delta"}, "done")
 	assert.True(t, not_found.Is(g))
 }

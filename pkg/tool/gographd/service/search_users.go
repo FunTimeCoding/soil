@@ -9,6 +9,7 @@ import (
 )
 
 func (s *Service) SearchUsers(
+	x context.Context,
 	query string,
 	limit int,
 ) ([]*user.User, error) {
@@ -17,10 +18,10 @@ func (s *Service) SearchUsers(
 	}
 
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*user.User, error) {
-			return s.client.Users(query, limit)
+		func(y context.Context) ([]*user.User, error) {
+			return s.client.Users(y, query, limit)
 		},
 	)
 }

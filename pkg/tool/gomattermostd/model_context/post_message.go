@@ -20,13 +20,13 @@ func (s *Server) PostMessage(
 		return response.Fail("channel_id or channel_name is required")
 	}
 
-	ch, e := s.service.ResolveChannel(a.ChannelIdentifier, a.ChannelName)
+	ch, e := s.service.ResolveChannel(x, a.ChannelIdentifier, a.ChannelName)
 
 	if e != nil {
 		return s.answer(x, e)
 	}
 
-	p, e := s.service.PostSimple(ch, a.Message)
+	p, e := s.service.PostSimple(x, ch, a.Message)
 
 	if e != nil {
 		return s.answer(x, e)

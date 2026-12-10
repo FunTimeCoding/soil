@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"errors"
 	"github.com/funtimecoding/soil/pkg/argument"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost"
@@ -13,11 +14,12 @@ func DeleteTwice() {
 	a.ParseSimple()
 	channel := a.RequiredPositional(0, "CHANNEL")
 	m := mattermost.NewEnvironment(mattermost.WithVerbose(false))
+	x := context.Background()
 	defer m.Close()
-	c := m.MustTeamChannel(channel)
-	p := m.MustPostSimple(c, "delete-twice probe")
-	m.MustDeletePost(p)
-	e := m.DeletePost(p)
+	c := m.MustTeamChannel(x, channel)
+	p := m.MustPostSimple(x, c, "delete-twice probe")
+	m.MustDeletePost(x, p)
+	e := m.DeletePost(x, p)
 	console.Format("Second delete error: %v\n", e)
 
 	if f, okay := errors.AsType[*model.AppError](e); okay {

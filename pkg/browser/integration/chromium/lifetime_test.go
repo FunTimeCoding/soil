@@ -93,7 +93,7 @@ func TestWatchRecordsTargetDestroyedByAnotherClient(t *testing.T) {
 	w := lifetime_tester.New(t)
 	destroyed := w.WatchKind(s, constant.ChromiumEventKindDestroyed)
 	other := chromium.New("localhost", s.Port)
-	assert.FatalOnError(t, other.CloseTab(identifier))
+	assert.FatalOnError(t, other.CloseTab(t.Context(), identifier))
 	w.AwaitTarget(destroyed, identifier)
 	other.Close()
 }
@@ -101,8 +101,8 @@ func TestWatchRecordsTargetDestroyedByAnotherClient(t *testing.T) {
 func TestProtocolReadsBorrowedTab(t *testing.T) {
 	s := base.New(t)
 	identifier := s.OpenTab(constant.ChromiumFixtureQuietRoute)
-	p := protocol.New(s.Client, constant.ChromiumFixtureQuietRoute)
-	assert.StringContains(t, "quiet", p.MustBody())
+	p := protocol.New(t.Context(), s.Client, constant.ChromiumFixtureQuietRoute)
+	assert.StringContains(t, "quiet", p.MustBody(t.Context()))
 	assert.Integer(t, 1, s.Client.TargetCount())
 	s.AssertTabAlive(identifier)
 }
@@ -116,7 +116,10 @@ func TestProtocolAbsentTabLeavesClientUsable(t *testing.T) {
 		lifetime_tester.New(t).ProtocolAbsent(s.Client),
 	)
 	assert.Integer(t, 0, s.Client.TargetCount())
-	assert.NotNil(t, s.Client.MustHostTab(constant.ChromiumFixtureQuietRoute))
+	assert.NotNil(
+		t,
+		s.Client.MustHostTab(t.Context(), constant.ChromiumFixtureQuietRoute),
+	)
 	s.AssertTabAlive(identifier)
 }
 
@@ -208,7 +211,7 @@ func TestWatchRecordsTargetDestroyed(t *testing.T) {
 	identifier := s.OpenTab(constant.ChromiumFixtureQuietRoute)
 	w := lifetime_tester.New(t)
 	destroyed := w.WatchKind(s, constant.ChromiumEventKindDestroyed)
-	assert.FatalOnError(t, s.Client.CloseTab(identifier))
+	assert.FatalOnError(t, s.Client.CloseTab(t.Context(), identifier))
 	w.AwaitTarget(destroyed, identifier)
 }
 
@@ -217,7 +220,7 @@ func TestTargetCachePrunesOnDestroy(t *testing.T) {
 	identifier := s.OpenTab(constant.ChromiumFixtureQuietRoute)
 	assert.StringContains(t, "quiet", s.Body(identifier))
 	assert.Integer(t, 1, s.Client.TargetCount())
-	assert.FatalOnError(t, s.Client.CloseTab(identifier))
+	assert.FatalOnError(t, s.Client.CloseTab(t.Context(), identifier))
 	time.Sleep(2 * time.Second)
 	assert.Integer(t, 0, s.Client.TargetCount())
 }
@@ -240,7 +243,7 @@ func TestFirstCallUnderDerivedDeadlineStrandsTarget(t *testing.T) {
 		identifier,
 	).WithTimeout(constant.ChromiumFixtureCallTimeout)
 	var sum int
-	stranded := p.Evaluate(constant.ChromiumFixtureSum, &sum)
+	stranded := p.Evaluate(t.Context(), constant.ChromiumFixtureSum, &sum)
 	assert.True(t, timeout.Is(stranded))
 }
 
@@ -252,13 +255,17 @@ func TestEvaluateTimeoutKeepsTabUsable(t *testing.T) {
 		identifier,
 	).WithTimeout(constant.ChromiumFixtureCallTimeout)
 	var result any
-	hung := p.EvaluatePromise(constant.ChromiumFixtureHungPromise, &result)
+	hung := p.EvaluatePromise(
+		t.Context(),
+		constant.ChromiumFixtureHungPromise,
+		&result,
+	)
 	assert.True(t, timeout.Is(hung))
 	assert.Nil(t, connection.Classify(hung))
 	assert.StringContains(t, "browser tab: did not answer within", hung.Error())
 	s.AssertTabAlive(identifier)
 	var sum int
-	answered := p.Evaluate(constant.ChromiumFixtureSum, &sum)
+	answered := p.Evaluate(t.Context(), constant.ChromiumFixtureSum, &sum)
 	assert.FatalOnError(t, answered)
 	assert.Integer(t, 2, sum)
 }
@@ -283,13 +290,20 @@ func TestResumePageRunsFrozenTimers(t *testing.T) {
 	var stalled string
 	assert.True(
 		t,
-		timeout.Is(p.EvaluatePromise(constant.ChromiumFixtureTimer, &stalled)),
+		timeout.Is(
+			p.EvaluatePromise(
+				t.Context(),
+				constant.ChromiumFixtureTimer,
+				&stalled,
+			),
+		),
 	)
-	assert.FatalOnError(t, p.ResumePage())
+	assert.FatalOnError(t, p.ResumePage(t.Context()))
 	var fired string
 	assert.FatalOnError(
 		t,
 		p.WithTimeout(constant.ChromiumFixtureEventTimeout).EvaluatePromise(
+			t.Context(),
 			constant.ChromiumFixtureTimer,
 			&fired,
 		),

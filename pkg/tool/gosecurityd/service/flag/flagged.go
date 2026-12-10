@@ -10,5 +10,5 @@ func (s *Service) Flagged(name string) (*flag.Flag, error) {
 		return nil, e
 	}
 
-	return s.store.BySubject(name)
+	return s.store.Flag(name)
 }

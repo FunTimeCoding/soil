@@ -21,13 +21,13 @@ func (s *Server) DownloadFile(
 		return response.Fail("file_id is required")
 	}
 
-	i, e := s.service.FileInformation(a.FileIdentifier)
+	i, e := s.service.FileInformation(x, a.FileIdentifier)
 
 	if e != nil {
 		return s.answerMessage(x, e, "file information")
 	}
 
-	b, e := s.service.File(a.FileIdentifier)
+	b, e := s.service.File(x, a.FileIdentifier)
 
 	if e != nil {
 		return s.answerMessage(x, e, "file content")

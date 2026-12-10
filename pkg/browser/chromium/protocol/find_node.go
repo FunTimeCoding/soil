@@ -1,12 +1,16 @@
 package protocol
 
-import "github.com/chromedp/chromedp"
+import (
+	"context"
+	"github.com/chromedp/chromedp"
+)
 
 func (p *Protocol) FindNode(
+	x context.Context,
 	s string,
 	index int,
 ) (*chromedp.Node, bool, error) {
-	nodes, e := run(p, chromedp.Nodes(chromedp.CSSAll(s)))
+	nodes, e := run(x, p, chromedp.Nodes(chromedp.CSSAll(s)))
 
 	if e != nil {
 		return nil, false, e

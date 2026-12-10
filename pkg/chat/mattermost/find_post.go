@@ -1,13 +1,17 @@
 package mattermost
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
-func (c *Client) FindPost(identifier string) (*model.Post, error) {
+func (c *Client) FindPost(
+	x context.Context,
+	identifier string,
+) (*model.Post, error) {
 	result, r, e := c.client.GetPost(
-		c.context,
+		x,
 		identifier,
 		constant.MattermostEmptyEntityTag,
 	)

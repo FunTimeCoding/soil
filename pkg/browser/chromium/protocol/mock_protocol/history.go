@@ -1,7 +1,10 @@
 package mock_protocol
 
-import "github.com/funtimecoding/soil/pkg/browser/chromium/history"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/browser/chromium/history"
+)
 
-func (p *Protocol) History() (*history.Result, error) {
+func (p *Protocol) History(context.Context) (*history.Result, error) {
 	return nil, nil
 }

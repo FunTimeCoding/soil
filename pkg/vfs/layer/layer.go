@@ -10,7 +10,7 @@ type Layer struct {
 	written      map[string][]byte
 	removed      map[string]bool
 	renamed      map[string]string
-	original     map[string][]byte
+	originals    map[string][]byte
 	unread       map[string]bool
 	expected     map[string][]byte
 	moves        map[string]string

@@ -12,7 +12,7 @@ func (s *Server) DeleteBranch(
 	x context.Context,
 	r server.DeleteBranchRequestObject,
 ) (server.DeleteBranchResponseObject, error) {
-	e := s.service.DeleteBranch(int(r.Identifier))
+	e := s.service.DeleteBranch(x, int(r.Identifier))
 
 	if not_found.Is(e) {
 		return server.DeleteBranch404JSONResponse{Error: e.Error()}, nil

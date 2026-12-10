@@ -12,7 +12,7 @@ func (s *Server) SearchUsers(
 	_ mcp.CallToolRequest,
 	a argument.SearchUsers,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.SearchUsers(a.Query, a.Limit)
+	result, e := s.service.SearchUsers(x, a.Query, a.Limit)
 
 	if e != nil {
 		return s.answer(x, e)

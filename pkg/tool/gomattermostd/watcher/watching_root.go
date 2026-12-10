@@ -1,7 +1,7 @@
 package watcher
 
 func (w *Watcher) WatchingRoot(root string) bool {
-	_, okay := w.rootOf(root)
+	_, okay := w.root(root)
 
 	return okay
 }

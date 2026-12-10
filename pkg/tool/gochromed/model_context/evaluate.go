@@ -14,6 +14,7 @@ func (s *Server) Evaluate(
 	a argument.Evaluate,
 ) (*mcp.CallToolResult, error) {
 	result, e := s.service.Evaluate(
+		x,
 		selector.New(a.TabIdentifier, a.Title, a.Locator),
 		a.Expression,
 	)

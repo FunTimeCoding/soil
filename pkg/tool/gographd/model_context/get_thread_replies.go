@@ -12,7 +12,13 @@ func (s *Server) GetThreadReplies(
 	_ mcp.CallToolRequest,
 	a argument.GetThreadReplies,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.ThreadReplies(a.Team, a.Channel, a.Message, a.Limit)
+	result, e := s.service.ThreadReplies(
+		x,
+		a.Team,
+		a.Channel,
+		a.Message,
+		a.Limit,
+	)
 
 	if e != nil {
 		return s.answer(x, e)

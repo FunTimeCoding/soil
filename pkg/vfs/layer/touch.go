@@ -6,7 +6,7 @@ import (
 )
 
 func (l *Layer) touch(path string) {
-	if _, seen := l.original[path]; seen || l.unread[path] {
+	if _, seen := l.originals[path]; seen || l.unread[path] {
 		return
 	}
 
@@ -16,6 +16,6 @@ func (l *Layer) touch(path string) {
 		errors.PanicOnError(e)
 	}
 
-	l.original[path] = before
+	l.originals[path] = before
 	l.order = append(l.order, path)
 }

@@ -17,7 +17,7 @@ func (s *Server) GetTags(
 		page = int(*r.Params.Page)
 	}
 
-	v, e := s.service.TagsPage(page)
+	v, e := s.service.TagsPage(x, page)
 
 	if forbidden.Is(e) {
 		return server.GetTags403JSONResponse{Error: e.Error()}, nil

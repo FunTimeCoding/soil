@@ -18,11 +18,11 @@ func TestClientClassifiesRefusals(t *testing.T) {
 		t,
 		mattermost_client_tester.StatusUpstream,
 	).Client
-	_, e := c.FindPost("forbidden")
+	_, e := c.FindPost(t.Context(), "forbidden")
 	assert.True(t, forbidden.Is(e))
-	_, f := c.FindPost("missing")
+	_, f := c.FindPost(t.Context(), "missing")
 	assert.True(t, not_found.Is(f))
-	_, g := c.FindPost("proxied")
+	_, g := c.FindPost(t.Context(), "proxied")
 	assert.True(t, unavailable.Is(g))
 }
 
@@ -31,7 +31,7 @@ func TestUnauthorizedTokenStaysFault(t *testing.T) {
 		t,
 		mattermost_client_tester.StatusUpstream,
 	).Client
-	_, e := c.FindPost("unauthorized")
+	_, e := c.FindPost(t.Context(), "unauthorized")
 	assert.True(t, classify.Reportable(e))
 	_, okay := e.(*detail_error.Detail)
 	assert.True(t, okay)
@@ -42,7 +42,7 @@ func TestUnknownStatusKeepsItsDetail(t *testing.T) {
 		t,
 		mattermost_client_tester.StatusUpstream,
 	).Client
-	_, e := c.FindPost("teapot")
+	_, e := c.FindPost(t.Context(), "teapot")
 	d, okay := e.(*detail_error.Detail)
 	assert.True(t, okay)
 	assert.StringContains(t, "418", d.Status)
@@ -53,7 +53,7 @@ func TestTruncatedBodyIsDropped(t *testing.T) {
 		t,
 		mattermost_client_tester.StatusUpstream,
 	).Client
-	_, e := c.FindPost("truncated")
+	_, e := c.FindPost(t.Context(), "truncated")
 	assert.True(t, dropped.Is(e))
 }
 
@@ -62,7 +62,7 @@ func TestEmptyRefusalKeepsItsStatus(t *testing.T) {
 		t,
 		mattermost_client_tester.StatusUpstream,
 	).Client
-	_, e := c.FindPost("hollow")
+	_, e := c.FindPost(t.Context(), "hollow")
 	assert.True(t, not_found.Is(e))
 }
 
@@ -72,6 +72,6 @@ func TestTransportFailureKeepsItsCause(t *testing.T) {
 		mattermost_client_tester.StatusUpstream,
 	)
 	r.Stop()
-	_, e := r.Client.FindPost("missing")
+	_, e := r.Client.FindPost(t.Context(), "missing")
 	assert.NotNil(t, connection.Classify(e))
 }

@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
@@ -23,6 +24,7 @@ func TestPostSendsNotationWithToken(t *testing.T) {
 	)
 	var out map[string]int
 	e := linkace_tester.New(t, s.URL).Post(
+		t.Context(),
 		"links",
 		map[string]string{"url": "https://bravo.example"},
 		&out,
@@ -47,6 +49,7 @@ func TestPatchUsesItsVerb(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer(`{"id":7}`))
 	var out map[string]int
 	e := linkace_tester.New(t, s.URL).Patch(
+		t.Context(),
 		"links/7",
 		map[string]string{"title": "charlie"},
 		&out,
@@ -60,14 +63,27 @@ func TestDeleteAcceptsNoContent(t *testing.T) {
 		t,
 		upstream_server.WithStatus(http.StatusNoContent),
 	)
-	assert.FatalOnError(t, linkace_tester.New(t, s.URL).Delete("links/7"))
+	assert.FatalOnError(
+		t,
+		linkace_tester.New(t, s.URL).Delete(t.Context(), "links/7"),
+	)
 	assert.String(t, http.MethodDelete, s.Last().Method)
+}
+
+func TestCancelledCallerNeverReachesLinkAce(t *testing.T) {
+	s := upstream_server.New(t, upstream_server.WithAnswer(`{"id":7}`))
+	x, cancel := context.WithCancel(t.Context())
+	cancel()
+	var out map[string]any
+	e := linkace_tester.New(t, s.URL).Get(x, "links/7", nil, &out)
+	assert.ErrorIs(t, e, context.Canceled)
+	assert.Integer(t, 0, s.Count())
 }
 
 func TestMissingLinkIsNotFound(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithStatus(http.StatusNotFound))
 	var out map[string]any
-	e := linkace_tester.New(t, s.URL).Get("links/99", nil, &out)
+	e := linkace_tester.New(t, s.URL).Get(t.Context(), "links/99", nil, &out)
 	assert.True(t, not_found.Is(e))
 }
 
@@ -78,7 +94,12 @@ func TestRefusalCarriesLinkAceMessage(t *testing.T) {
 		upstream_server.WithAnswer(`{"message":"The url field is required."}`),
 	)
 	var out map[string]any
-	e := linkace_tester.New(t, s.URL).Post("links", map[string]string{}, &out)
+	e := linkace_tester.New(t, s.URL).Post(
+		t.Context(),
+		"links",
+		map[string]string{},
+		&out,
+	)
 	assert.True(t, validation.Is(e))
 	assert.StringContains(t, "The url field is required.", e.Error())
 }
@@ -90,7 +111,7 @@ func TestRefusedTokenIsFault(t *testing.T) {
 		upstream_server.WithAnswer(`{"message":"Unauthenticated."}`),
 	)
 	var out map[string]any
-	e := linkace_tester.New(t, s.URL).Get("lists", nil, &out)
+	e := linkace_tester.New(t, s.URL).Get(t.Context(), "lists", nil, &out)
 	assert.True(t, unexpected.Is(e))
 }
 
@@ -103,7 +124,7 @@ func TestRefusedActionIsFault(t *testing.T) {
 		),
 	)
 	var out map[string]any
-	e := linkace_tester.New(t, s.URL).Get("lists", nil, &out)
+	e := linkace_tester.New(t, s.URL).Get(t.Context(), "lists", nil, &out)
 	assert.True(t, unexpected.Is(e))
 }
 
@@ -114,7 +135,12 @@ func TestConflictIsConflict(t *testing.T) {
 		upstream_server.WithAnswer(`{"message":"The tag already exists."}`),
 	)
 	var out map[string]any
-	e := linkace_tester.New(t, s.URL).Post("tags", map[string]string{}, &out)
+	e := linkace_tester.New(t, s.URL).Post(
+		t.Context(),
+		"tags",
+		map[string]string{},
+		&out,
+	)
 	assert.True(t, conflict.Is(e))
 }
 
@@ -125,7 +151,12 @@ func TestMaintenanceAnswerIsUnavailable(t *testing.T) {
 		upstream_server.WithAnswer(`{"message":"Service Unavailable"}`),
 	)
 	var out map[string]any
-	e := linkace_tester.New(t, s.URL).Post("lists", map[string]string{}, &out)
+	e := linkace_tester.New(t, s.URL).Post(
+		t.Context(),
+		"lists",
+		map[string]string{},
+		&out,
+	)
 	assert.True(t, unavailable.Is(e))
 }
 
@@ -136,6 +167,6 @@ func TestAnyOtherRefusalStaysUnexpected(t *testing.T) {
 		upstream_server.WithAnswer(`{"message":"Server Error"}`),
 	)
 	var out map[string]any
-	e := linkace_tester.New(t, s.URL).Get("lists", nil, &out)
+	e := linkace_tester.New(t, s.URL).Get(t.Context(), "lists", nil, &out)
 	assert.True(t, unexpected.Is(e))
 }

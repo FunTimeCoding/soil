@@ -12,7 +12,7 @@ func (s *Server) RemoveList(
 	x context.Context,
 	r server.RemoveListRequestObject,
 ) (server.RemoveListResponseObject, error) {
-	result, f := s.service.RemoveList(int(r.Identifier), r.Body.Name)
+	result, f := s.service.RemoveList(x, int(r.Identifier), r.Body.Name)
 
 	if not_found.Is(f) {
 		return server.RemoveList404JSONResponse{Error: f.Error()}, nil

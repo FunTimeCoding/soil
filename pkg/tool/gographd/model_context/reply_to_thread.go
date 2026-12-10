@@ -13,6 +13,7 @@ func (s *Server) ReplyToThread(
 	a argument.ReplyToThread,
 ) (*mcp.CallToolResult, error) {
 	result, e := s.service.ReplyToThread(
+		x,
 		a.Team,
 		a.Channel,
 		a.Message,

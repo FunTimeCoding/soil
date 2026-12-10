@@ -1,12 +1,14 @@
 package mattermost
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost/post"
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
 func (c *Client) RecentPosts(
+	x context.Context,
 	h *model.Channel,
 	limit int,
 ) ([]*post.Post, error) {
@@ -15,7 +17,7 @@ func (c *Client) RecentPosts(
 	}
 
 	page, r, e := c.client.GetPostsForChannel(
-		c.context,
+		x,
 		h.Id,
 		0,
 		limit,
@@ -30,7 +32,7 @@ func (c *Client) RecentPosts(
 
 	result := post.NewSlice(post.FromList(page, true))
 
-	if f := c.Enrich(result); f != nil {
+	if f := c.Enrich(x, result); f != nil {
 		return nil, f
 	}
 

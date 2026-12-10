@@ -6,12 +6,15 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
-func (s *Service) User(identifier string) (*model.User, error) {
+func (s *Service) User(
+	x context.Context,
+	identifier string,
+) (*model.User, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (*model.User, error) {
-			return s.mattermost.User(identifier)
+		func(y context.Context) (*model.User, error) {
+			return s.mattermost.User(y, identifier)
 		},
 	)
 }

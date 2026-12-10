@@ -10,7 +10,7 @@ func RunDefault(
 	o *option.Fix,
 	r *output.Results,
 ) (w *workspace.Workspace, e error) {
-	w = workspaceFor(o)
+	w = openWorkspace(o)
 	defer func() {
 		if v := recover(); v != nil {
 			e = recoveredLoadFailure(v)

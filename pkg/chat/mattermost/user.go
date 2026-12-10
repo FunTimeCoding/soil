@@ -1,17 +1,21 @@
 package mattermost
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
-func (c *Client) User(identifier string) (*model.User, error) {
+func (c *Client) User(
+	x context.Context,
+	identifier string,
+) (*model.User, error) {
 	if c.user.HasIdentifier(identifier) {
 		return c.user.ByIdentifier(identifier), nil
 	}
 
 	result, r, e := c.client.GetUser(
-		c.context,
+		x,
 		identifier,
 		constant.MattermostEmptyEntityTag,
 	)

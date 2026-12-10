@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost/post"
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
 func (c *Client) RecentPosts(
+	_ context.Context,
 	h *model.Channel,
 	_ int,
 ) ([]*post.Post, error) {

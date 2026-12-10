@@ -30,7 +30,7 @@ func RevisionFiles(
 		return nil, not_found.New(constant.RevisionKind, revision)
 	}
 
-	c := CommitFromHash(r, *h)
+	c := Commit(r, *h)
 
 	if c == nil {
 		return nil, not_found.New(constant.RevisionKind, revision)

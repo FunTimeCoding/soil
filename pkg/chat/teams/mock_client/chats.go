@@ -1,11 +1,15 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/funtimecoding/soil/pkg/chat/teams/chat"
 )
 
-func (c *Client) Chats(limit int) ([]*chat.Chat, error) {
+func (c *Client) Chats(
+	_ context.Context,
+	limit int,
+) ([]*chat.Chat, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

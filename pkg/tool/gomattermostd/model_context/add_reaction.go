@@ -20,13 +20,13 @@ func (s *Server) AddReaction(
 		return response.Fail("emoji_name is required")
 	}
 
-	p, e := s.service.FindPost(a.PostIdentifier)
+	p, e := s.service.FindPost(x, a.PostIdentifier)
 
 	if e != nil {
 		return s.answer(x, e)
 	}
 
-	e = s.service.React(p, a.EmojiName)
+	e = s.service.React(x, p, a.EmojiName)
 
 	if e != nil {
 		return s.answer(x, e)

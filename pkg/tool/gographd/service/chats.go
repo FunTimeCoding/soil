@@ -6,12 +6,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Chats(limit int) ([]*chat.Chat, error) {
+func (s *Service) Chats(
+	x context.Context,
+	limit int,
+) ([]*chat.Chat, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*chat.Chat, error) {
-			return s.client.Chats(limit)
+		func(y context.Context) ([]*chat.Chat, error) {
+			return s.client.Chats(y, limit)
 		},
 	)
 }

@@ -17,7 +17,7 @@ func (s *Server) SearchUsers(
 		return response.Fail("query is required")
 	}
 
-	users, e := s.service.SearchUsers(a.Query, 20)
+	users, e := s.service.SearchUsers(x, a.Query, 20)
 
 	if e != nil {
 		return s.answer(x, e)

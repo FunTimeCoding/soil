@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/browser/chromium"
 	"github.com/funtimecoding/soil/pkg/browser/chromium/protocol"
 	"github.com/funtimecoding/soil/pkg/browser/constant"
@@ -16,8 +17,9 @@ import (
 func Tabs() {
 	c := chromium.NewEnvironment()
 	defer c.Close()
+	x := context.Background()
 
-	for _, t := range c.MustTabs() {
+	for _, t := range c.MustTabs(x) {
 		if t.Type != constant.ChromiumPageTabType {
 			continue
 		}
@@ -33,11 +35,11 @@ func Tabs() {
 		if !system.FileExists(p) {
 			page := protocol.NewIdentifier(c, t.Identifier)
 
-			if page.NeedReload(t.Locator) {
-				c.Activate(t.Identifier)
+			if page.NeedReload(x, t.Locator) {
+				c.Activate(x, t.Identifier)
 			}
 
-			page.MustSave(t.Locator, p)
+			page.MustSave(x, t.Locator, p)
 		} else {
 			console.Line("  Exists")
 		}

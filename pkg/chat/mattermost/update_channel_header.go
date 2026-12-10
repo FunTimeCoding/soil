@@ -1,12 +1,14 @@
 package mattermost
 
 import (
+	"context"
 	"fmt"
 	"github.com/mattermost/mattermost/server/public/model"
 	"strings"
 )
 
 func (c *Client) UpdateChannelHeader(
+	x context.Context,
 	h *model.Channel,
 	prefix string,
 	text string,
@@ -30,7 +32,7 @@ func (c *Client) UpdateChannelHeader(
 	}
 
 	h.Header = strings.Join(header, separator)
-	result, r, e := c.client.UpdateChannel(c.context, h)
+	result, r, e := c.client.UpdateChannel(x, h)
 
 	return result, wrapError(r, e)
 }

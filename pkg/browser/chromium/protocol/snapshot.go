@@ -6,8 +6,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/browser/chromium/snapshot"
 )
 
-func (p *Protocol) Snapshot() ([]*snapshot.Node, error) {
+func (p *Protocol) Snapshot(x context.Context) ([]*snapshot.Node, error) {
 	return run(
+		x,
 		p,
 		func(
 			v context.Context,

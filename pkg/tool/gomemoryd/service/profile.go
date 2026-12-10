@@ -25,7 +25,7 @@ func (s *Service) Profile(
 		return nil, nil, validation.New("scope name is reserved: %s", scope)
 	}
 
-	always, e := s.ListMemoriesWithContent(constant.AlwaysTag, scope)
+	always, e := s.ListFullMemories(constant.AlwaysTag, scope)
 
 	if e != nil {
 		return nil, nil, fmt.Errorf("load always memories: %w", e)

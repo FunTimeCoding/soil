@@ -1,11 +1,15 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/browser/chromium/tab"
 	"slices"
 )
 
-func (c *Client) CloseTab(identifier string) error {
+func (c *Client) CloseTab(
+	_ context.Context,
+	identifier string,
+) error {
 	if c.Failure != nil {
 		return c.Failure
 	}

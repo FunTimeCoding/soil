@@ -1,12 +1,16 @@
 package protocol
 
-import "os"
+import (
+	"context"
+	"os"
+)
 
 func (p *Protocol) Save(
+	x context.Context,
 	locator string,
 	path string,
 ) error {
-	b, e := p.Resource(locator)
+	b, e := p.Resource(x, locator)
 
 	if e != nil {
 		return e

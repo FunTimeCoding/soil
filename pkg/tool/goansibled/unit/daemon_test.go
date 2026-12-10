@@ -24,7 +24,7 @@ func TestDaemonHandsOutItsInventoryGuardFirst(t *testing.T) {
 func TestDaemonCountsReapsOnItsRegistry(t *testing.T) {
 	s := base.New(t)
 	s.Daemon()
-	assert.True(t, reaper.CountsOn(s.Registry))
+	assert.True(t, reaper.Registered(s.Registry))
 }
 
 func TestUnreachableInventoryIsLeftToGuard(t *testing.T) {

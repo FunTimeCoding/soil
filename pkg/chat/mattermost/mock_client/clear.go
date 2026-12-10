@@ -1,8 +1,14 @@
 package mock_client
 
-import "github.com/mattermost/mattermost/server/public/model"
+import (
+	"context"
+	"github.com/mattermost/mattermost/server/public/model"
+)
 
-func (c *Client) Clear(h *model.Channel) (int, error) {
+func (c *Client) Clear(
+	_ context.Context,
+	h *model.Channel,
+) (int, error) {
 	if c.Failure != nil {
 		return 0, c.Failure
 	}

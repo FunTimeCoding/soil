@@ -7,16 +7,17 @@ import (
 )
 
 func (s *Service) CreateLink(
+	x context.Context,
 	l string,
 	title string,
 	listIdentifier int,
 	tags []string,
 ) (*link.Link, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*link.Link, error) {
-			return s.client.CreateLink(l, title, listIdentifier, tags)
+		func(y context.Context) (*link.Link, error) {
+			return s.client.CreateLink(y, l, title, listIdentifier, tags)
 		},
 	)
 }

@@ -5,12 +5,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) File(identifier string) ([]byte, error) {
+func (s *Service) File(
+	x context.Context,
+	identifier string,
+) ([]byte, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]byte, error) {
-			return s.mattermost.File(identifier)
+		func(y context.Context) ([]byte, error) {
+			return s.mattermost.File(y, identifier)
 		},
 	)
 }

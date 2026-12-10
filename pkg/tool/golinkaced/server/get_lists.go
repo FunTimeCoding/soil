@@ -17,7 +17,7 @@ func (s *Server) GetLists(
 		page = int(*r.Params.Page)
 	}
 
-	v, e := s.service.ListsPage(page)
+	v, e := s.service.ListsPage(x, page)
 
 	if forbidden.Is(e) {
 		return server.GetLists403JSONResponse{Error: e.Error()}, nil

@@ -1,6 +1,7 @@
 package mattermost
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost/post"
 	"github.com/mattermost/mattermost/server/public/model"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) Posts(
+	x context.Context,
 	h *model.Channel,
 	since time.Time,
 ) ([]*post.Post, error) {
@@ -16,7 +18,7 @@ func (c *Client) Posts(
 	cursor := since
 
 	for range constant.MattermostSinceChunkLimit {
-		chunk, e := c.postsSinceChunk(h, cursor)
+		chunk, e := c.postsSinceChunk(x, h, cursor)
 
 		if e != nil {
 			return nil, e
@@ -50,7 +52,7 @@ func (c *Client) Posts(
 	}
 
 	result := post.NewSlice(posts)
-	f := c.Enrich(result)
+	f := c.Enrich(x, result)
 
 	if f != nil {
 		return nil, f

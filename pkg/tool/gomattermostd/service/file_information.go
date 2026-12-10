@@ -6,12 +6,15 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
-func (s *Service) FileInformation(identifier string) (*model.FileInfo, error) {
+func (s *Service) FileInformation(
+	x context.Context,
+	identifier string,
+) (*model.FileInfo, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (*model.FileInfo, error) {
-			return s.mattermost.FileInformation(identifier)
+		func(y context.Context) (*model.FileInfo, error) {
+			return s.mattermost.FileInformation(y, identifier)
 		},
 	)
 }

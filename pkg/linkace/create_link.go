@@ -1,11 +1,13 @@
 package linkace
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/linkace/link"
 	"github.com/funtimecoding/soil/pkg/linkace/response"
 )
 
 func (c *Client) CreateLink(
+	x context.Context,
 	l string,
 	title string,
 	listIdentifier int,
@@ -21,11 +23,12 @@ func (c *Client) CreateLink(
 	}
 	var r response.Link
 
-	if e := c.basic.Post("links", body, &r); e != nil {
+	if e := c.basic.Post(x, "links", body, &r); e != nil {
 		return nil, e
 	}
 
 	return c.UpdateLink(
+		x,
 		r.Identifier,
 		map[string]any{
 			"url":   l,

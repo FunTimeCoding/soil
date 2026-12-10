@@ -36,7 +36,7 @@ func (s *Server) EditLink(
 		o.Lists = *r.Body.Lists
 	}
 
-	result, e := s.service.EditLink(int(r.Identifier), o)
+	result, e := s.service.EditLink(x, int(r.Identifier), o)
 
 	if not_found.Is(e) {
 		return server.EditLink404JSONResponse{Error: e.Error()}, nil

@@ -7,6 +7,7 @@ import (
 )
 
 func (s *Service) UploadAndPost(
+	x context.Context,
 	h *model.Channel,
 	name string,
 	content []byte,
@@ -14,17 +15,18 @@ func (s *Service) UploadAndPost(
 ) (*model.Post, *model.FileInfo, error) {
 	var file *model.FileInfo
 	p, e := peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*model.Post, error) {
+		func(y context.Context) (*model.Post, error) {
 			var f error
-			file, f = s.mattermost.UploadFile(h, name, content)
+			file, f = s.mattermost.UploadFile(y, h, name, content)
 
 			if f != nil {
 				return nil, f
 			}
 
 			return s.mattermost.Post(
+				y,
 				&model.Post{
 					ChannelId: h.Id,
 					Message:   message,

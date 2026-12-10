@@ -1,11 +1,13 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/teams/destination"
 	"github.com/funtimecoding/soil/pkg/chat/teams/message"
 )
 
 func (s *Service) SendChatMessage(
+	x context.Context,
 	chat string,
 	text string,
 	mention []string,
@@ -14,5 +16,5 @@ func (s *Service) SendChatMessage(
 		return nil, e
 	}
 
-	return s.post(destination.Chat(chat), text, mention)
+	return s.post(x, destination.Chat(chat), text, mention)
 }

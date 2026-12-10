@@ -1,11 +1,13 @@
 package mattermost
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
 func (c *Client) AllChannels(
+	x context.Context,
 	limit int,
 	offset int,
 ) ([]*model.ChannelWithTeamData, error) {
@@ -20,7 +22,7 @@ func (c *Client) AllChannels(
 	page := offset / limit
 	skip := offset % limit
 	result, r, e := c.client.GetAllChannels(
-		c.context,
+		x,
 		page,
 		limit,
 		constant.MattermostEmptyEntityTag,
@@ -40,7 +42,7 @@ func (c *Client) AllChannels(
 
 	result = result[skip:]
 	next, s, f := c.client.GetAllChannels(
-		c.context,
+		x,
 		page+1,
 		limit,
 		constant.MattermostEmptyEntityTag,

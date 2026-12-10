@@ -6,12 +6,15 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
-func (s *Service) Channel(identifier string) (*model.Channel, error) {
+func (s *Service) Channel(
+	x context.Context,
+	identifier string,
+) (*model.Channel, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (*model.Channel, error) {
-			return s.mattermost.Channel(identifier)
+		func(y context.Context) (*model.Channel, error) {
+			return s.mattermost.Channel(y, identifier)
 		},
 	)
 }

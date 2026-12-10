@@ -6,18 +6,18 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
-func (s *Service) MyChannels() ([]*model.Channel, error) {
+func (s *Service) MyChannels(x context.Context) ([]*model.Channel, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*model.Channel, error) {
-			me, e := s.mattermost.Me()
+		func(y context.Context) ([]*model.Channel, error) {
+			me, e := s.mattermost.Me(y)
 
 			if e != nil {
 				return nil, e
 			}
 
-			return s.mattermost.Channels(s.mattermost.DefaultTeam(), me)
+			return s.mattermost.Channels(y, s.mattermost.DefaultTeam(), me)
 		},
 	)
 }

@@ -1,27 +1,35 @@
 package face
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost/user_map"
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
 type MattermostUserClient interface {
-	Me() (*model.User, error)
-	MustMe() *model.User
-	MustUser(identifier string) *model.User
-	MustUsers(
-		page int,
-		perPage int,
-	) []*model.User
+	Me(x context.Context) (*model.User, error)
+	MustMe(x context.Context) *model.User
+	MustUser(
+		x context.Context,
+		identifier string,
+	) *model.User
 	SearchUsers(
+		x context.Context,
 		t *model.Team,
 		query string,
 		limit int,
 	) ([]*model.User, error)
-	User(identifier string) (*model.User, error)
-	UserByName(name string) (*model.User, error)
+	User(
+		x context.Context,
+		identifier string,
+	) (*model.User, error)
+	UserByName(
+		x context.Context,
+		name string,
+	) (*model.User, error)
 	UserMap() *user_map.Map
 	Users(
+		x context.Context,
 		page int,
 		perPage int,
 	) ([]*model.User, error)

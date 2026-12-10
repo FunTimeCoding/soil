@@ -59,7 +59,7 @@ func (r *Runner) run() {
 			r.recovery.Run(func() { r.apply(nil, constant.RunnerTriggerTimer) })
 		case request := <-r.sync:
 			var result *update.Result
-			r.recovery.Run(func() { result = r.syncWithDiff() })
+			r.recovery.Run(func() { result = r.pull() })
 
 			if result == nil {
 				result = update.NewResult()

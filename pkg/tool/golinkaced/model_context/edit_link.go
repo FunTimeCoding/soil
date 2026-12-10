@@ -14,6 +14,7 @@ func (s *Server) EditLink(
 	a argument.EditLink,
 ) (*mcp.CallToolResult, error) {
 	result, e := s.service.EditLink(
+		x,
 		a.Identifier,
 		edit_link_option.Option{
 			Name:        a.Name,

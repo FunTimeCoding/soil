@@ -1,5 +1,7 @@
 package watcher
 
+import "context"
+
 func (w *Watcher) Start() {
 	w.mutex.Lock()
 
@@ -19,7 +21,7 @@ func (w *Watcher) Start() {
 	}
 
 	for _, v := range subscriptions {
-		w.Index(v.RootIdentifier)
+		w.Index(context.Background(), v.RootIdentifier)
 	}
 
 	w.hold.Start()

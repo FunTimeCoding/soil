@@ -1,51 +1,61 @@
 package face
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost/post"
-	"github.com/funtimecoding/soil/pkg/chat/mattermost/thread"
 	"github.com/mattermost/mattermost/server/public/model"
 	"time"
 )
 
 type MattermostPostReadingClient interface {
-	Enrich(v []*post.Post) error
-	FindPost(identifier string) (*model.Post, error)
-	LoadThread(p *post.Post) *thread.Thread
-	MustEnrich(v []*post.Post)
-	MustFindPost(identifier string) *model.Post
-	MustPostHasReaction(
-		p *model.Post,
-		reaction string,
-	) bool
+	Enrich(
+		x context.Context,
+		v []*post.Post,
+	) error
+	FindPost(
+		x context.Context,
+		identifier string,
+	) (*model.Post, error)
 	MustPosts(
+		x context.Context,
 		h *model.Channel,
 		since time.Time,
 	) []*post.Post
-	MustReactions(p *model.Post) []*model.Reaction
 	MustRecentPosts(
+		x context.Context,
 		h *model.Channel,
 		limit int,
 	) []*post.Post
-	MustThread(p *model.Post) []*post.Post
 	PostHasReaction(
+		x context.Context,
 		p *model.Post,
 		reaction string,
 	) (bool, error)
 	Posts(
+		x context.Context,
 		h *model.Channel,
 		since time.Time,
 	) ([]*post.Post, error)
-	Reactions(p *model.Post) ([]*model.Reaction, error)
+	Reactions(
+		x context.Context,
+		p *model.Post,
+	) ([]*model.Reaction, error)
 	RecentPosts(
+		x context.Context,
 		h *model.Channel,
 		limit int,
 	) ([]*post.Post, error)
 	SearchPosts(
+		x context.Context,
 		t *model.Team,
 		terms string,
 	) (*model.PostList, error)
-	Thread(p *model.Post) ([]*post.Post, error)
+	Thread(
+		x context.Context,
+		p *model.Post,
+	) ([]*post.Post, error)
 	UserThreads(
+		x context.Context,
 		u *model.User,
 		t *model.Team,
 		o model.GetUserThreadsOpts,

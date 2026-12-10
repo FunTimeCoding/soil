@@ -7,14 +7,15 @@ import (
 )
 
 func (s *Service) UpdateTag(
+	x context.Context,
 	identifier int,
 	patch map[string]any,
 ) (*tag.Tag, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*tag.Tag, error) {
-			return s.client.UpdateTag(identifier, patch)
+		func(y context.Context) (*tag.Tag, error) {
+			return s.client.UpdateTag(y, identifier, patch)
 		},
 	)
 }

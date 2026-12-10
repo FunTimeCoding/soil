@@ -12,7 +12,7 @@ func (s *Server) DeleteList(
 	x context.Context,
 	r server.DeleteListRequestObject,
 ) (server.DeleteListResponseObject, error) {
-	e := s.service.DeleteList(int(r.Identifier))
+	e := s.service.DeleteList(x, int(r.Identifier))
 
 	if not_found.Is(e) {
 		return server.DeleteList404JSONResponse{Error: e.Error()}, nil

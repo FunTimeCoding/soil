@@ -1,14 +1,19 @@
 package protocol
 
 import (
+	"context"
 	"errors"
 	"github.com/chromedp/chromedp"
 	"github.com/funtimecoding/soil/pkg/browser/constant"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 )
 
-func (p *Protocol) Navigate(l string) error {
+func (p *Protocol) Navigate(
+	x context.Context,
+	l string,
+) error {
 	e := p.do(
+		x,
 		chromedp.Navigate(l),
 		chromedp.WaitReady(constant.ChromiumBodySelector),
 	)

@@ -13,6 +13,7 @@ func (s *Server) PostMessage(
 	a argument.PostMessage,
 ) (*mcp.CallToolResult, error) {
 	result, e := s.service.PostChannelMessage(
+		x,
 		a.Team,
 		a.Channel,
 		a.Text,

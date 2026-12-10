@@ -7,12 +7,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) TagsPage(p int) (*page.Page[*tag.Tag], error) {
+func (s *Service) TagsPage(
+	x context.Context,
+	p int,
+) (*page.Page[*tag.Tag], error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (*page.Page[*tag.Tag], error) {
-			return s.client.TagsPage(p)
+		func(y context.Context) (*page.Page[*tag.Tag], error) {
+			return s.client.TagsPage(y, p)
 		},
 	)
 }

@@ -5,12 +5,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) PostReactions(identifier string) ([]string, error) {
+func (s *Service) PostReactions(
+	x context.Context,
+	identifier string,
+) ([]string, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]string, error) {
-			p, e := s.mattermost.FindPost(identifier)
+		func(y context.Context) ([]string, error) {
+			p, e := s.mattermost.FindPost(y, identifier)
 
 			if e != nil {
 				return nil, e
@@ -22,7 +25,7 @@ func (s *Service) PostReactions(identifier string) ([]string, error) {
 				return result, nil
 			}
 
-			reactions, f := s.mattermost.Reactions(p)
+			reactions, f := s.mattermost.Reactions(y, p)
 
 			if f != nil {
 				return nil, f

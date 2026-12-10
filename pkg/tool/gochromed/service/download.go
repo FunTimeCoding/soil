@@ -9,17 +9,19 @@ import (
 )
 
 func (s *Service) Download(
+	x context.Context,
 	v *selector.Selector,
 	name string,
 ) (*saved.Saved, error) {
-	t, e := s.resolvePage(v)
+	t, e := s.resolvePage(x, v)
 
 	if e != nil {
 		return nil, e
 	}
 
-	if f := s.attempt(
-		func() error { return s.source.Wake(t.Identifier) },
+	if f := s.guard.Attempt(
+		x,
+		func(y context.Context) error { return s.source.Wake(y, t.Identifier) },
 	); f != nil {
 		return nil, f
 	}
@@ -38,10 +40,10 @@ func (s *Service) Download(
 	}
 
 	b, g := peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]byte, error) {
-			return s.source.Page(t.Identifier).Resource(t.Locator)
+		func(y context.Context) ([]byte, error) {
+			return s.source.Page(t.Identifier).Resource(y, t.Locator)
 		},
 	)
 

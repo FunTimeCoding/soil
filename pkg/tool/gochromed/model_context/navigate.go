@@ -14,6 +14,7 @@ func (s *Server) Navigate(
 	a argument.Navigate,
 ) (*mcp.CallToolResult, error) {
 	if e := s.service.Navigate(
+		x,
 		selector.New(a.TabIdentifier, "", ""),
 		a.Locator,
 	); e != nil {

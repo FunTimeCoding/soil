@@ -17,7 +17,7 @@ func TestTabStatesHidesLoadedTabsButCountsThem(t *testing.T) {
 	o.Source.AddTab("bravo", "Bravo", "https://bravo.example")
 	o.SeedPage("alfa", constant.TabStateLoaded)
 	o.SeedPage("bravo", "loading")
-	v, e := o.Service().TabStates(selector.New("", "", ""), false)
+	v, e := o.Service().TabStates(t.Context(), selector.New("", "", ""), false)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 2, v.Total)
 	assert.Integer(t, 1, v.Loaded)
@@ -32,7 +32,7 @@ func TestTabStatesIncludesLoadedTabsWhenAsked(t *testing.T) {
 	o.Source.AddTab("bravo", "Bravo", "https://bravo.example")
 	o.SeedPage("alfa", constant.TabStateLoaded)
 	o.SeedPage("bravo", "loading")
-	v, e := o.Service().TabStates(selector.New("", "", ""), true)
+	v, e := o.Service().TabStates(t.Context(), selector.New("", "", ""), true)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 2, len(v.Tabs))
 }
@@ -43,7 +43,7 @@ func TestTabStatesSkipsIframeTargets(t *testing.T) {
 	o.Source.AddIframe("frame", "Alfa", "https://alfa.example/laan1995.pdf")
 	o.SeedPage("alfa", "loading")
 	o.SeedPage("frame", "loading")
-	v, e := o.Service().TabStates(selector.New("", "", ""), false)
+	v, e := o.Service().TabStates(t.Context(), selector.New("", "", ""), false)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 1, v.Total)
 	assert.Integer(t, 1, len(v.Tabs))
@@ -61,7 +61,7 @@ func TestTabStatesReportsFrozenTabAsAsleep(t *testing.T) {
 			"a sleeping tab answers once activated",
 		),
 	)
-	v, e := o.Service().TabStates(selector.New("", "", ""), false)
+	v, e := o.Service().TabStates(t.Context(), selector.New("", "", ""), false)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 0, v.Loaded)
 	assert.Integer(t, 1, len(v.Tabs))
@@ -72,7 +72,7 @@ func TestTabStatesPassesOnBrokenBrowser(t *testing.T) {
 	o := service_tester.New(t)
 	o.Source.AddTab("alfa", "Alfa", "https://alfa.example")
 	o.SeedFailingPage("alfa", timeout.Format("websocket gone"))
-	_, e := o.Service().TabStates(selector.New("", "", ""), false)
+	_, e := o.Service().TabStates(t.Context(), selector.New("", "", ""), false)
 	assert.True(t, timeout.Is(e))
 }
 
@@ -82,7 +82,11 @@ func TestTabStatesReportsOneTabByTitle(t *testing.T) {
 	o.Source.AddTab("bravo", "Bravo", "https://bravo.example")
 	o.SeedPage("alfa", "loading")
 	o.SeedPage("bravo", "interactive")
-	v, e := o.Service().TabStates(selector.New("", "Bravo", ""), false)
+	v, e := o.Service().TabStates(
+		t.Context(),
+		selector.New("", "Bravo", ""),
+		false,
+	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 1, v.Total)
 	assert.Integer(t, 1, len(v.Tabs))
@@ -94,7 +98,11 @@ func TestTabStatesReportsSelectedTabThoughLoaded(t *testing.T) {
 	o := service_tester.New(t)
 	o.Source.AddTab("alfa", "Alfa", "https://alfa.example")
 	o.SeedPage("alfa", constant.TabStateLoaded)
-	v, e := o.Service().TabStates(selector.New("alfa", "", ""), false)
+	v, e := o.Service().TabStates(
+		t.Context(),
+		selector.New("alfa", "", ""),
+		false,
+	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 1, v.Loaded)
 	assert.Integer(t, 1, len(v.Tabs))
@@ -105,6 +113,10 @@ func TestTabStatesRefusesUnknownTab(t *testing.T) {
 	o := service_tester.New(t)
 	o.Source.AddTab("alfa", "Alfa", "https://alfa.example")
 	o.SeedPage("alfa", "loading")
-	_, e := o.Service().TabStates(selector.New("charlie", "", ""), false)
+	_, e := o.Service().TabStates(
+		t.Context(),
+		selector.New("charlie", "", ""),
+		false,
+	)
 	assert.True(t, not_found.Is(e))
 }

@@ -1,7 +1,13 @@
 package linkace
 
-import "fmt"
+import (
+	"context"
+	"fmt"
+)
 
-func (c *Client) DeleteLink(identifier int) error {
-	return c.basic.Delete(fmt.Sprintf("links/%d", identifier))
+func (c *Client) DeleteLink(
+	x context.Context,
+	identifier int,
+) error {
+	return c.basic.Delete(x, fmt.Sprintf("links/%d", identifier))
 }

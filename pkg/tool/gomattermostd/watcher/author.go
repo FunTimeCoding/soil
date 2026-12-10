@@ -1,15 +1,17 @@
 package watcher
 
-import "github.com/mattermost/mattermost/server/public/model"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/mattermost/mattermost/server/public/model"
+)
 
 func (w *Watcher) author(identifier string) string {
-	var result *model.User
-	e := w.attempt(
-		func() error {
-			var f error
-			result, f = w.client.User(identifier)
-
-			return f
+	result, e := peer.Guarded(
+		context.Background(),
+		w.guard,
+		func(y context.Context) (*model.User, error) {
+			return w.client.User(y, identifier)
 		},
 	)
 

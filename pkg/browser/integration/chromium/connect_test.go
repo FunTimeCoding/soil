@@ -15,21 +15,21 @@ func TestClientBuiltBeforeBrowserConnectsOnFirstNeed(t *testing.T) {
 	s.Stop()
 	c := chromium.New("localhost", s.Port)
 	defer c.Close()
-	_, e := c.Targets()
+	_, e := c.Targets(t.Context())
 	assert.String(t, "unreachable", classify.Class(e))
 	s.Start()
-	_, f := c.Targets()
+	_, f := c.Targets(t.Context())
 	assert.FatalOnError(t, f)
 }
 
 func TestClientComesBackAfterBrowserRestarts(t *testing.T) {
 	s := base.New(t)
-	_, e := s.Client.Targets()
+	_, e := s.Client.Targets(t.Context())
 	assert.FatalOnError(t, e)
 	s.Stop()
-	_, f := s.Client.Targets()
+	_, f := s.Client.Targets(t.Context())
 	assert.String(t, "unreachable", classify.Class(f))
 	s.Start()
-	_, g := s.Client.Targets()
+	_, g := s.Client.Targets(t.Context())
 	assert.FatalOnError(t, g)
 }

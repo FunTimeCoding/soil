@@ -20,7 +20,7 @@ func (w *Watcher) recordReaction(
 		return
 	}
 
-	root, okay := w.rootOf(r.PostId)
+	root, okay := w.root(r.PostId)
 
 	if !okay {
 		return

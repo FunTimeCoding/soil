@@ -10,7 +10,7 @@ func (s *Server) Monitoring(
 	x context.Context,
 	_ mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
-	if e := s.service.RunMonitor(); e != nil {
+	if e := s.service.RunMonitor(x); e != nil {
 		return s.answer(x, e)
 	}
 

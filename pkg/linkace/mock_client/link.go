@@ -1,7 +1,10 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/linkace/link"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/linkace/link"
+)
 
-func (c *Client) Link(_ int) (*link.Link, error) {
+func (c *Client) Link(context.Context, int) (*link.Link, error) {
 	return nil, c.Failure
 }

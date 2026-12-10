@@ -1,11 +1,15 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/browser/chromium/tab"
 	"strings"
 )
 
-func (c *Client) HostTab(s string) (*tab.Tab, error) {
+func (c *Client) HostTab(
+	_ context.Context,
+	s string,
+) (*tab.Tab, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

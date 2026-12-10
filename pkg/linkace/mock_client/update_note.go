@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/linkace/note"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/linkace/note"
+)
 
 func (c *Client) UpdateNote(
+	_ context.Context,
 	_ int,
 	_ string,
 ) (*note.Note, error) {

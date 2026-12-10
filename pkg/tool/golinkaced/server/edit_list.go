@@ -23,7 +23,7 @@ func (s *Server) EditList(
 		patch["description"] = *r.Body.Description
 	}
 
-	result, f := s.service.UpdateList(int(r.Identifier), patch)
+	result, f := s.service.UpdateList(x, int(r.Identifier), patch)
 
 	if not_found.Is(f) {
 		return server.EditList404JSONResponse{Error: f.Error()}, nil

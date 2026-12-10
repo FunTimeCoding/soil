@@ -13,7 +13,11 @@ func (s *Server) AddNote(
 	x context.Context,
 	r server.AddNoteRequestObject,
 ) (server.AddNoteResponseObject, error) {
-	result, f := s.service.CreateNote(int(r.Body.LinkIdentifier), r.Body.Text)
+	result, f := s.service.CreateNote(
+		x,
+		int(r.Body.LinkIdentifier),
+		r.Body.Text,
+	)
 
 	if not_found.Is(f) {
 		return server.AddNote404JSONResponse{Error: f.Error()}, nil

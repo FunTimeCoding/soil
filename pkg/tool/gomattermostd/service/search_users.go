@@ -7,14 +7,16 @@ import (
 )
 
 func (s *Service) SearchUsers(
+	x context.Context,
 	query string,
 	limit int,
 ) ([]*model.User, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*model.User, error) {
+		func(y context.Context) ([]*model.User, error) {
 			return s.mattermost.SearchUsers(
+				y,
 				s.mattermost.DefaultTeam(),
 				query,
 				limit,

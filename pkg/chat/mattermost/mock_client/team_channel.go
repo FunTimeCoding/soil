@@ -1,8 +1,14 @@
 package mock_client
 
-import "github.com/mattermost/mattermost/server/public/model"
+import (
+	"context"
+	"github.com/mattermost/mattermost/server/public/model"
+)
 
-func (c *Client) TeamChannel(name string) (*model.Channel, error) {
+func (c *Client) TeamChannel(
+	_ context.Context,
+	name string,
+) (*model.Channel, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

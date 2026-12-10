@@ -21,10 +21,10 @@ func (s *Snapshot) compute(
 	o.Source = load_source.New(nil)
 	loaded, _, e := resolve.Load(o, paths...)
 	errors.PanicOnError(e)
-	byPath := make(map[string]*packages.Package, len(loaded))
+	pathPackages := make(map[string]*packages.Package, len(loaded))
 
 	for _, p := range loaded {
-		byPath[p.PkgPath] = p
+		pathPackages[p.PkgPath] = p
 	}
 
 	for _, path := range g.Order {
@@ -32,7 +32,7 @@ func (s *Snapshot) compute(
 			continue
 		}
 
-		p, wanted := byPath[path]
+		p, wanted := pathPackages[path]
 
 		if !wanted {
 			continue

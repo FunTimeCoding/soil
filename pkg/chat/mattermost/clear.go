@@ -1,17 +1,21 @@
 package mattermost
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost/post"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
-func (c *Client) Clear(h *model.Channel) (int, error) {
+func (c *Client) Clear(
+	x context.Context,
+	h *model.Channel,
+) (int, error) {
 	var deleted int
 
 	for range constant.MattermostClearBatchLimit {
-		page, e := c.postPage(h, "")
+		page, e := c.postPage(x, h, "")
 
 		if e != nil {
 			return deleted, e
@@ -24,7 +28,7 @@ func (c *Client) Clear(h *model.Channel) (int, error) {
 		}
 
 		for _, p := range posts {
-			f := c.DeletePost(p)
+			f := c.DeletePost(x, p)
 
 			if not_found.Is(f) {
 				continue

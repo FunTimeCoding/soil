@@ -1,5 +1,7 @@
 package mock_client
 
-func (c *Client) DeleteLink(_ int) error {
+import "context"
+
+func (c *Client) DeleteLink(context.Context, int) error {
 	return c.Failure
 }

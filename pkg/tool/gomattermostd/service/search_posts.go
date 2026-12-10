@@ -6,12 +6,16 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) SearchPosts(terms string) ([]*post.Post, error) {
+func (s *Service) SearchPosts(
+	x context.Context,
+	terms string,
+) ([]*post.Post, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*post.Post, error) {
+		func(y context.Context) ([]*post.Post, error) {
 			list, e := s.mattermost.SearchPosts(
+				y,
 				s.mattermost.DefaultTeam(),
 				terms,
 			)
@@ -22,7 +26,7 @@ func (s *Service) SearchPosts(terms string) ([]*post.Post, error) {
 
 			result := post.NewSlice(post.FromList(list, true))
 
-			if f := s.mattermost.Enrich(result); f != nil {
+			if f := s.mattermost.Enrich(y, result); f != nil {
 				return nil, f
 			}
 

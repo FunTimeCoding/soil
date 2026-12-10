@@ -14,7 +14,12 @@ import (
 func TestChannelHistoryByNames(t *testing.T) {
 	o := service_tester.New(t)
 	o.Seed()
-	messages, e := o.Service().ChannelHistory("Kitchen", "lunch", 0)
+	messages, e := o.Service().ChannelHistory(
+		t.Context(),
+		"Kitchen",
+		"lunch",
+		0,
+	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, messages)
 	assert.String(t, "lunch at noon?", messages[0].Text)
@@ -23,7 +28,7 @@ func TestChannelHistoryByNames(t *testing.T) {
 func TestUnknownChannelNotFound(t *testing.T) {
 	o := service_tester.New(t)
 	o.Seed()
-	_, e := o.Service().ChannelHistory("Kitchen", "Random", 0)
+	_, e := o.Service().ChannelHistory(t.Context(), "Kitchen", "Random", 0)
 	assert.True(t, not_found.Is(e))
 	assert.String(t, "channel not found: Random", e.Error())
 }
@@ -31,7 +36,13 @@ func TestUnknownChannelNotFound(t *testing.T) {
 func TestThreadRepliesByIdentifier(t *testing.T) {
 	o := service_tester.New(t)
 	o.Seed()
-	replies, e := o.Service().ThreadReplies("team-1", "channel-2", "100", 0)
+	replies, e := o.Service().ThreadReplies(
+		t.Context(),
+		"team-1",
+		"channel-2",
+		"100",
+		0,
+	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, replies)
 	assert.String(t, "yes", replies[0].Text)
@@ -40,14 +51,20 @@ func TestThreadRepliesByIdentifier(t *testing.T) {
 func TestNonNumericMessageInvalid(t *testing.T) {
 	o := service_tester.New(t)
 	o.Seed()
-	_, e := o.Service().ThreadReplies("team-1", "channel-2", "../100", 0)
+	_, e := o.Service().ThreadReplies(
+		t.Context(),
+		"team-1",
+		"channel-2",
+		"../100",
+		0,
+	)
 	assert.True(t, validation.Is(e))
 }
 
 func TestChatHistoryByIdentifier(t *testing.T) {
 	o := service_tester.New(t)
 	o.Seed()
-	messages, e := o.Service().ChatHistory("19:alpha@thread.v2", 0)
+	messages, e := o.Service().ChatHistory(t.Context(), "19:alpha@thread.v2", 0)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, messages)
 	assert.String(t, "Kilo", messages[0].Author)
@@ -56,21 +73,26 @@ func TestChatHistoryByIdentifier(t *testing.T) {
 func TestChatWithPathStepInvalid(t *testing.T) {
 	o := service_tester.New(t)
 	o.Seed()
-	_, e := o.Service().ChatHistory("19:alpha@thread.v2/../x", 0)
+	_, e := o.Service().ChatHistory(t.Context(), "19:alpha@thread.v2/../x", 0)
 	assert.True(t, validation.Is(e))
-	_, f := o.Service().ChatHistory(constant.ParentStep, 0)
+	_, f := o.Service().ChatHistory(t.Context(), constant.ParentStep, 0)
 	assert.True(t, validation.Is(f))
-	_, g := o.Service().ChatHistory("19:alpha@thread.v2?top=1", 0)
+	_, g := o.Service().ChatHistory(t.Context(), "19:alpha@thread.v2?top=1", 0)
 	assert.True(t, validation.Is(g))
 }
 
 func TestChatMessageSent(t *testing.T) {
 	o := service_tester.New(t)
 	o.Seed()
-	sent, e := o.Service().SendChatMessage("19:alpha@thread.v2", "on it", nil)
+	sent, e := o.Service().SendChatMessage(
+		t.Context(),
+		"19:alpha@thread.v2",
+		"on it",
+		nil,
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "on it", sent.Text)
-	messages, f := o.Service().ChatHistory("19:alpha@thread.v2", 0)
+	messages, f := o.Service().ChatHistory(t.Context(), "19:alpha@thread.v2", 0)
 	assert.FatalOnError(t, f)
 	assert.Count(t, 2, messages)
 }
@@ -78,14 +100,24 @@ func TestChatMessageSent(t *testing.T) {
 func TestEmptyChatMessageInvalid(t *testing.T) {
 	o := service_tester.New(t)
 	o.Seed()
-	_, e := o.Service().SendChatMessage("19:alpha@thread.v2", " \n", nil)
+	_, e := o.Service().SendChatMessage(
+		t.Context(),
+		"19:alpha@thread.v2",
+		" \n",
+		nil,
+	)
 	assert.True(t, validation.Is(e))
 }
 
 func TestChatMessageToPathStepInvalid(t *testing.T) {
 	o := service_tester.New(t)
 	o.Seed()
-	_, e := o.Service().SendChatMessage("19:alpha@thread.v2/../x", "on it", nil)
+	_, e := o.Service().SendChatMessage(
+		t.Context(),
+		"19:alpha@thread.v2/../x",
+		"on it",
+		nil,
+	)
 	assert.True(t, validation.Is(e))
 }
 
@@ -97,6 +129,7 @@ func TestChatMessageMentionResolvedByName(t *testing.T) {
 		member.New("Juliett Lima", "user-9"),
 	)
 	sent, e := o.Service().SendChatMessage(
+		t.Context(),
 		"19:alpha@thread.v2",
 		"@juliett lima busy?",
 		[]string{"juliett lima"},
@@ -111,6 +144,7 @@ func TestUnknownMentionNotFound(t *testing.T) {
 	o := service_tester.New(t)
 	o.Seed()
 	_, e := o.Service().SendChatMessage(
+		t.Context(),
 		"19:alpha@thread.v2",
 		"@Mike busy?",
 		[]string{"Mike"},
@@ -123,7 +157,7 @@ func TestChatsLimited(t *testing.T) {
 	o := service_tester.New(t)
 	o.Seed()
 	o.Source.AddChat(chat.New("19:beta@thread.v2", "oneOnOne"))
-	chats, e := o.Service().Chats(1)
+	chats, e := o.Service().Chats(t.Context(), 1)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, chats)
 }

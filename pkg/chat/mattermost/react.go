@@ -1,19 +1,23 @@
 package mattermost
 
-import "github.com/mattermost/mattermost/server/public/model"
+import (
+	"context"
+	"github.com/mattermost/mattermost/server/public/model"
+)
 
 func (c *Client) React(
+	x context.Context,
 	p *model.Post,
 	emoji string,
 ) error {
-	me, e := c.Me()
+	me, e := c.Me(x)
 
 	if e != nil {
 		return e
 	}
 
 	_, r, f := c.client.SaveReaction(
-		c.context,
+		x,
 		&model.Reaction{UserId: me.Id, PostId: p.Id, EmojiName: emoji},
 	)
 

@@ -6,13 +6,14 @@ import (
 )
 
 func (s *Service) React(
+	x context.Context,
 	p *model.Post,
 	emoji string,
 ) error {
 	return s.guard.Attempt(
-		context.Background(),
-		func(context.Context) error {
-			return s.mattermost.React(p, emoji)
+		context.WithoutCancel(x),
+		func(y context.Context) error {
+			return s.mattermost.React(y, p, emoji)
 		},
 	)
 }

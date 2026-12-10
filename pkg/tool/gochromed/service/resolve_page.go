@@ -1,13 +1,17 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/browser/chromium/tab"
 	browserConstant "github.com/funtimecoding/soil/pkg/browser/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gochromed/types/selector"
 )
 
-func (s *Service) resolvePage(v *selector.Selector) (*tab.Tab, error) {
-	tabs, e := s.Tabs()
+func (s *Service) resolvePage(
+	x context.Context,
+	v *selector.Selector,
+) (*tab.Tab, error) {
+	tabs, e := s.Tabs(x)
 
 	if e != nil {
 		return nil, e

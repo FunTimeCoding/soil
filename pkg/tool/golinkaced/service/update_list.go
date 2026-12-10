@@ -7,14 +7,15 @@ import (
 )
 
 func (s *Service) UpdateList(
+	x context.Context,
 	identifier int,
 	patch map[string]any,
 ) (*list.List, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*list.List, error) {
-			return s.client.UpdateList(identifier, patch)
+		func(y context.Context) (*list.List, error) {
+			return s.client.UpdateList(y, identifier, patch)
 		},
 	)
 }

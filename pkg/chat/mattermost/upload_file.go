@@ -1,13 +1,17 @@
 package mattermost
 
-import "github.com/mattermost/mattermost/server/public/model"
+import (
+	"context"
+	"github.com/mattermost/mattermost/server/public/model"
+)
 
 func (c *Client) UploadFile(
+	x context.Context,
 	h *model.Channel,
 	name string,
 	content []byte,
 ) (*model.FileInfo, error) {
-	result, r, e := c.client.UploadFile(c.context, content, h.Id, name)
+	result, r, e := c.client.UploadFile(x, content, h.Id, name)
 
 	if e != nil {
 		return nil, wrapError(r, e)

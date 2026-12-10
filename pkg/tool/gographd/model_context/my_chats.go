@@ -12,7 +12,7 @@ func (s *Server) MyChats(
 	_ mcp.CallToolRequest,
 	a argument.MyChats,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Chats(a.Limit)
+	result, e := s.service.Chats(x, a.Limit)
 
 	if e != nil {
 		return s.answer(x, e)

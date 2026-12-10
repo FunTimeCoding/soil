@@ -1,18 +1,22 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/ambiguous"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"strings"
 )
 
-func (s *Service) resolveTeam(name string) (string, error) {
+func (s *Service) resolveTeam(
+	x context.Context,
+	name string,
+) (string, error) {
 	if name == "" {
 		return "", validation.New("team is required")
 	}
 
-	teams, e := s.Teams()
+	teams, e := s.Teams(x)
 
 	if e != nil {
 		return "", e

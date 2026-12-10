@@ -35,13 +35,13 @@ func (s *Server) SubscribeThread(
 		)
 	}
 
-	p, e := s.service.FindPost(a.Root)
+	p, e := s.service.FindPost(x, a.Root)
 
 	if e != nil {
 		return s.answer(x, e)
 	}
 
-	v, existing, f := s.service.Subscribe(p, a.Callsign, a.Alias, d)
+	v, existing, f := s.service.Subscribe(x, p, a.Callsign, a.Alias, d)
 
 	if f != nil {
 		return s.answer(x, f)
@@ -56,7 +56,7 @@ func (s *Server) SubscribeThread(
 		"channel": v.ChannelIdentifier,
 		"alias":   v.Alias,
 	}
-	replies, g := s.service.ThreadOf(v.RootIdentifier)
+	replies, g := s.service.ThreadOf(x, v.RootIdentifier)
 
 	if g != nil {
 		result[constant.LatestReplyError] = g.Error()

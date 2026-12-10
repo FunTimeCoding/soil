@@ -29,6 +29,14 @@ func (p *Panel) Validate() error {
 		return fmt.Errorf("columns on a panel not a table: %s", p.Title())
 	}
 
+	if _, okay := constant.Widths[p.Width]; p.Width != "" && !okay {
+		return fmt.Errorf(
+			"width not quarter, third, half or full: %s: %s",
+			p.Title(),
+			p.Width,
+		)
+	}
+
 	if p.Legend != "" && p.Kind() != constant.SeriesKind {
 		return fmt.Errorf("legend on a panel not a series: %s", p.Title())
 	}

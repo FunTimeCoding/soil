@@ -11,17 +11,15 @@ open work in a seed of its own. An item leaves this seed when it is done.
 ## Order
 
 1. Request contexts into the guarded services
-   (`error-handling/infrastructure.md`, Peers): calls a caller starts
-   still pass `context.Background()` to `go:pkg/peer.Guarded` or
-   `Guard.Attempt` at each call, or inside the pooled helper, in
-   gochromed, gographd, golinkaced, gomattermostd, gonetboxd, gopnsensed,
-   goproxmoxd and gosentryd, and in single calls - gomemoryd's profile
-   reads, gosentryd's `DeleteIssue`, gosourced's memory retarget and
-   goclauded's document pushes from `complete` and `summarize`. The work no
-   caller starts keeps its own: godashboardd's refresh, gobatteryd's poll,
-   gogithubd's worker, goterraformd's run targets, gomattermostd's monitor,
-   notifier and watcher, gosaltd's runner, goalertlogd's recording tick and
-   goclauded's reconcile and sweep.
+   (`error-handling/infrastructure.md`, Peers): calls a caller starts still pass
+   `context.Background()` to `go:pkg/peer.Guarded` or `Guard.Attempt` at each
+   call, or inside the pooled helper, in gonetboxd, gopnsensed, goproxmoxd and
+   gosentryd, and in single calls - gomemoryd's profile reads, gosentryd's
+   `DeleteIssue`, gosourced's memory retarget and goclauded's document pushes
+   from `complete` and `summarize`. The work no caller starts keeps its own:
+   godashboardd's refresh, gobatteryd's poll, gogithubd's worker, goterraformd's
+   run targets, gomattermostd's monitor tick, notifier and watcher, gosaltd's
+   runner, goalertlogd's recording tick and goclauded's reconcile and sweep.
 
    The surfaces hold `x` and the service methods take none. Below the guard,
    almost every callback discards its context because the upstream client's
@@ -29,13 +27,22 @@ open work in a seed of its own. An item leaves this seed when it is done.
    threads one - a caller's context that stops at the guard only makes
    `Attempt` abandon a trial whose failure was real. goatlassiand, gobandd,
    gosublimed, goitermd, gogated, godirectoryd, gosaltd, gosecretd,
-   gojellyfind, goladybirdd and gohabiticad are done and are the shape to
-   copy;
+   gojellyfind, goladybirdd, gohabiticad, gochromed, gographd, golinkaced and
+   gomattermostd are done and are the shape to copy;
    `go:pkg/directory` is the one for an upstream library taking no context,
-   dialing with `x` and closing the connection when the caller hangs up, and
+   dialing with `x` and closing the connection when the caller hangs up,
    `go:pkg/browser/ladybird` the one for a socket, writing with `x` and no
-   longer waiting once it ends. Daemons sharing a library go in the sitting
-   that converts it. A daemon goes in one sitting:
+   longer waiting once it ends, and `go:pkg/browser/chromium` the one for a
+   library whose context is its session - `scope.Within` runs a call on a
+   child of the tab's context that ends with the caller, so hanging up aborts
+   the action and leaves the tab. A token refresh keeps its own context, as
+   `go:pkg/microsoft/graph`'s does: it rotates the refresh token before saving
+   it, and a caller hanging up between the two would lose it. Work a caller
+   and a tick both start takes the caller's context under `WithoutCancel` and
+   the tick's own, as gomattermostd's monitor pass does. `New` dialing at
+   construction keeps `Background` until construction takes a context, in
+   `go:pkg/chat/mattermost` as in Jira. Daemons sharing a library go in the
+   sitting that converts it. A daemon goes in one sitting:
 
    - Survey: the client's methods and what each reaches, then its callers
      counted by receiver - the face's methods as well as the client's, under

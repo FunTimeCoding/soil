@@ -7,14 +7,15 @@ import (
 )
 
 func (s *Service) DirectMessage(
+	x context.Context,
 	u *model.User,
 	text string,
 ) (*model.Post, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*model.Post, error) {
-			return s.mattermost.DirectMessage(u, text)
+		func(y context.Context) (*model.Post, error) {
+			return s.mattermost.DirectMessage(y, u, text)
 		},
 	)
 }

@@ -8,20 +8,21 @@ import (
 )
 
 func (s *Service) UnresolvedThreads(
+	x context.Context,
 	name string,
 	since time.Time,
 ) ([]*thread.Thread, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*thread.Thread, error) {
-			h, e := s.mattermost.TeamChannel(name)
+		func(y context.Context) ([]*thread.Thread, error) {
+			h, e := s.mattermost.TeamChannel(y, name)
 
 			if e != nil {
 				return nil, e
 			}
 
-			posts, f := s.mattermost.Posts(h, since)
+			posts, f := s.mattermost.Posts(y, h, since)
 
 			if f != nil {
 				return nil, f
@@ -30,7 +31,7 @@ func (s *Service) UnresolvedThreads(
 			var result []*thread.Thread
 
 			for _, p := range posts {
-				t, g := s.unresolved(p)
+				t, g := s.unresolved(y, p)
 
 				if g != nil {
 					return nil, g

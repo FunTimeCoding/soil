@@ -1,13 +1,17 @@
 package teams
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/teams/destination"
 	"github.com/funtimecoding/soil/pkg/chat/teams/member"
 	"github.com/funtimecoding/soil/pkg/chat/teams/response"
 )
 
-func (c *Client) Members(d *destination.Destination) ([]*member.Member, error) {
-	items, e := c.graph.Items(d.MembersPath(), nil, 0)
+func (c *Client) Members(
+	x context.Context,
+	d *destination.Destination,
+) ([]*member.Member, error) {
+	items, e := c.graph.Items(x, d.MembersPath(), nil, 0)
 
 	if e != nil {
 		return nil, e

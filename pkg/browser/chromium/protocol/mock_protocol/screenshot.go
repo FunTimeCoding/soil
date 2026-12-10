@@ -1,5 +1,7 @@
 package mock_protocol
 
-func (p *Protocol) Screenshot() ([]byte, error) {
+import "context"
+
+func (p *Protocol) Screenshot(context.Context) ([]byte, error) {
 	return nil, nil
 }

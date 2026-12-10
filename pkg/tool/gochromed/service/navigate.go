@@ -1,11 +1,13 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gochromed/types/selector"
 )
 
 func (s *Service) Navigate(
+	x context.Context,
 	v *selector.Selector,
 	l string,
 ) error {
@@ -13,15 +15,16 @@ func (s *Service) Navigate(
 		return validation.New("url is required")
 	}
 
-	t, e := s.resolveTab(v)
+	t, e := s.resolveTab(x, v)
 
 	if e != nil {
 		return e
 	}
 
-	return s.attempt(
-		func() error {
-			return s.source.Page(t.Identifier).Navigate(l)
+	return s.guard.Attempt(
+		context.WithoutCancel(x),
+		func(y context.Context) error {
+			return s.source.Page(t.Identifier).Navigate(y, l)
 		},
 	)
 }

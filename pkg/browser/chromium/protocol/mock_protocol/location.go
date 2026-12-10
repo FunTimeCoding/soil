@@ -1,5 +1,7 @@
 package mock_protocol
 
-func (p *Protocol) Location() (string, error) {
+import "context"
+
+func (p *Protocol) Location(context.Context) (string, error) {
 	return "", nil
 }

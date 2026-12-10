@@ -1,11 +1,13 @@
 package reader
 
-func (s *Reader) OpenWeek() {
+import "context"
+
+func (s *Reader) OpenWeek(x context.Context) {
 	closed := `button[data-testid="pace-week-toggle"][aria-expanded="false"]`
 
-	if !s.Protocol.MustHasNodes(closed) {
+	if !s.Protocol.MustHasNodes(x, closed) {
 		return
 	}
 
-	s.Protocol.MustClickQuery(closed)
+	s.Protocol.MustClickQuery(x, closed)
 }

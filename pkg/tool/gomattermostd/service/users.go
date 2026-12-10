@@ -7,14 +7,15 @@ import (
 )
 
 func (s *Service) Users(
+	x context.Context,
 	page int,
 	perPage int,
 ) ([]*model.User, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*model.User, error) {
-			return s.mattermost.Users(page, perPage)
+		func(y context.Context) ([]*model.User, error) {
+			return s.mattermost.Users(y, page, perPage)
 		},
 	)
 }

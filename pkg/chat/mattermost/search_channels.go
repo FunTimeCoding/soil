@@ -1,13 +1,17 @@
 package mattermost
 
-import "github.com/mattermost/mattermost/server/public/model"
+import (
+	"context"
+	"github.com/mattermost/mattermost/server/public/model"
+)
 
 func (c *Client) SearchChannels(
+	x context.Context,
 	t *model.Team,
 	query string,
 ) ([]*model.Channel, error) {
 	result, r, e := c.client.AutocompleteChannelsForTeamForSearch(
-		c.context,
+		x,
 		t.Id,
 		query,
 	)

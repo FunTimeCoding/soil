@@ -1,6 +1,7 @@
 package linkace
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/linkace/link"
 	"github.com/funtimecoding/soil/pkg/linkace/page"
@@ -9,12 +10,14 @@ import (
 )
 
 func (c *Client) LinksByListPage(
+	x context.Context,
 	identifier int,
 	p int,
 ) (*page.Page[*link.Link], error) {
 	var r response.LinkPage
 
 	if e := c.basic.Get(
+		x,
 		fmt.Sprintf("lists/%d/links", identifier),
 		map[string]string{"page": strconv.Itoa(p)},
 		&r,

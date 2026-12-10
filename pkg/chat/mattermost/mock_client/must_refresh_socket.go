@@ -5,6 +5,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 )
 
-func (c *Client) MustRefreshSocket() {
+func (c *Client) MustRefreshSocket(context.Context) {
 	errors.PanicOnError(c.RefreshSocket(context.Background()))
 }

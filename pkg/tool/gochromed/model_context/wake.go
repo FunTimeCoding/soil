@@ -13,7 +13,7 @@ func (s *Server) Wake(
 	_ mcp.CallToolRequest,
 	a argument.Wake,
 ) (*mcp.CallToolResult, error) {
-	t, e := s.service.Wake(selector.New(a.TabIdentifier, a.Title, a.Locator))
+	t, e := s.service.Wake(x, selector.New(a.TabIdentifier, a.Title, a.Locator))
 
 	if e != nil {
 		return s.captureDetail(x, e)

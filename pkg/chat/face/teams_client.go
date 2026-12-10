@@ -13,39 +13,57 @@ import (
 
 type TeamsClient interface {
 	ChannelMessages(
+		x context.Context,
 		team string,
 		channel string,
 		limit int,
 	) ([]*message.Message, error)
-	Channels(team string) ([]*channel.Channel, error)
+	Channels(
+		x context.Context,
+		team string,
+	) ([]*channel.Channel, error)
 	ChatMessages(
+		x context.Context,
 		chat string,
 		limit int,
 	) ([]*message.Message, error)
-	Chats(limit int) ([]*chat.Chat, error)
+	Chats(
+		x context.Context,
+		limit int,
+	) ([]*chat.Chat, error)
 	Close()
 	CreateChat(
+		x context.Context,
 		kind string,
 		users []string,
 		topic string,
 	) (*chat.Chat, error)
-	Me() (*user.User, error)
-	Members(d *destination.Destination) ([]*member.Member, error)
+	Me(x context.Context) (*user.User, error)
+	Members(
+		x context.Context,
+		d *destination.Destination,
+	) ([]*member.Member, error)
 	Post(
+		x context.Context,
 		d *destination.Destination,
 		text string,
 		mentioned []*member.Member,
 	) (*message.Message, error)
 	Reachable(x context.Context) error
 	Replies(
+		x context.Context,
 		team string,
 		channel string,
 		identifier string,
 		limit int,
 	) ([]*message.Message, error)
-	Teams() ([]*team.Team, error)
-	User(identifier string) (*user.User, error)
+	Teams(x context.Context) ([]*team.Team, error)
+	User(
+		x context.Context,
+		identifier string,
+	) (*user.User, error)
 	Users(
+		x context.Context,
 		query string,
 		limit int,
 	) ([]*user.User, error)

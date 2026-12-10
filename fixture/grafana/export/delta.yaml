@@ -1,0 +1,18 @@
+title: Delta
+panels:
+- stat: Lima Count
+  query: max(lima_seconds) / 3600
+  unit: h
+  thresholds:
+    red: 60
+    yellow: 26
+- series: Mike Rate
+  query: sum by (instance) (rate(mike_total[5m]))
+  legend: '{{instance}}'
+  width: half
+  unit: percent
+- series: November Level
+  query: november_level
+- table: Oscar Rows
+  query: oscar_state == 1
+  columns: {papa: Papa, quebec: Quebec}

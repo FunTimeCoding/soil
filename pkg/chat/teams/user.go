@@ -1,6 +1,7 @@
 package teams
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/funtimecoding/soil/pkg/chat/teams/response"
@@ -9,10 +10,14 @@ import (
 	"net/url"
 )
 
-func (c *Client) User(identifier string) (*user.User, error) {
+func (c *Client) User(
+	x context.Context,
+	identifier string,
+) (*user.User, error) {
 	var result response.User
 
 	if e := c.graph.Get(
+		x,
 		fmt.Sprintf(constant.TeamsUserPath, url.PathEscape(identifier)),
 		url.Values{microsoftConstant.SelectFilter: {constant.TeamsUserFields}},
 		&result,

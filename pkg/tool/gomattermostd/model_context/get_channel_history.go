@@ -25,7 +25,7 @@ func (s *Server) GetChannelHistory(
 		limit = 30
 	}
 
-	ch, e := s.service.ResolveChannel(a.ChannelIdentifier, a.ChannelName)
+	ch, e := s.service.ResolveChannel(x, a.ChannelIdentifier, a.ChannelName)
 
 	if e != nil {
 		return s.answer(x, e)
@@ -42,7 +42,7 @@ func (s *Server) GetChannelHistory(
 			return response.Fail("invalid since format: %v", f)
 		}
 
-		posts, g = s.service.Posts(ch, since)
+		posts, g = s.service.Posts(x, ch, since)
 
 		if g != nil {
 			return s.answer(x, g)
@@ -53,7 +53,7 @@ func (s *Server) GetChannelHistory(
 			posts = posts[truncated:]
 		}
 	} else {
-		posts, g = s.service.LatestPosts(ch, limit)
+		posts, g = s.service.LatestPosts(x, ch, limit)
 
 		if g != nil {
 			return s.answer(x, g)

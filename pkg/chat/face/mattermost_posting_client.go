@@ -1,62 +1,80 @@
 package face
 
 import (
+	"context"
 	"github.com/mattermost/mattermost/server/public/model"
 	"time"
 )
 
 type MattermostPostingClient interface {
-	Clear(h *model.Channel) (int, error)
+	Clear(
+		x context.Context,
+		h *model.Channel,
+	) (int, error)
 	ClearOld(
+		x context.Context,
 		h *model.Channel,
 		cutoff time.Time,
 		keep int,
 	) (int, int, error)
-	DeletePost(p *model.Post) error
+	DeletePost(
+		x context.Context,
+		p *model.Post,
+	) error
 	EditPost(
+		x context.Context,
 		p *model.Post,
 		message string,
 	) (*model.Post, error)
-	MustDeletePost(p *model.Post)
-	MustEditPost(
+	MustDeletePost(
+		x context.Context,
 		p *model.Post,
-		message string,
+	)
+	MustPost(
+		x context.Context,
+		p *model.Post,
 	) *model.Post
-	MustPost(p *model.Post) *model.Post
-	MustPostDefault(text string) *model.Post
+	MustPostDefault(
+		x context.Context,
+		text string,
+	) *model.Post
 	MustPostSimple(
+		x context.Context,
 		h *model.Channel,
 		text string,
 	) *model.Post
-	MustReact(
-		p *model.Post,
-		emoji string,
-	)
 	MustReply(
+		x context.Context,
 		h *model.Channel,
 		m *model.Post,
 		text string,
 	) *model.Post
-	Post(p *model.Post) (*model.Post, error)
-	PostDefault(text string) (*model.Post, error)
+	Post(
+		x context.Context,
+		p *model.Post,
+	) (*model.Post, error)
+	PostDefault(
+		x context.Context,
+		text string,
+	) (*model.Post, error)
 	PostSimple(
+		x context.Context,
 		h *model.Channel,
 		text string,
 	) (*model.Post, error)
 	React(
+		x context.Context,
 		p *model.Post,
 		emoji string,
 	) error
 	Reply(
+		x context.Context,
 		h *model.Channel,
 		m *model.Post,
 		text string,
 	) (*model.Post, error)
 	WipePrefix(
-		h *model.Channel,
-		prefix string,
-	)
-	WipePrefixKeepLatest(
+		x context.Context,
 		h *model.Channel,
 		prefix string,
 	)

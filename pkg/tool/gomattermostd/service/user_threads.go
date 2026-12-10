@@ -6,18 +6,26 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
-func (s *Service) UserThreads(o model.GetUserThreadsOpts) (*model.Threads, error) {
+func (s *Service) UserThreads(
+	x context.Context,
+	o model.GetUserThreadsOpts,
+) (*model.Threads, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (*model.Threads, error) {
-			me, e := s.mattermost.Me()
+		func(y context.Context) (*model.Threads, error) {
+			me, e := s.mattermost.Me(y)
 
 			if e != nil {
 				return nil, e
 			}
 
-			return s.mattermost.UserThreads(me, s.mattermost.DefaultTeam(), o)
+			return s.mattermost.UserThreads(
+				y,
+				me,
+				s.mattermost.DefaultTeam(),
+				o,
+			)
 		},
 	)
 }

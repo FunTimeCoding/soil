@@ -18,6 +18,7 @@ func New(
 	result.AddCommand(list(c, t))
 	result.AddCommand(get(c, t))
 	result.AddCommand(queries(c, t))
+	result.AddCommand(export(c, t))
 
 	return result
 }

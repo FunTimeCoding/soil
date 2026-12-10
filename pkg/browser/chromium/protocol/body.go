@@ -1,7 +1,10 @@
 package protocol
 
-import "github.com/funtimecoding/soil/pkg/browser/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/browser/constant"
+)
 
-func (p *Protocol) Body() (string, error) {
-	return p.Outer(constant.ChromiumBodySelector)
+func (p *Protocol) Body(x context.Context) (string, error) {
+	return p.Outer(x, constant.ChromiumBodySelector)
 }

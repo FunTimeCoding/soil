@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
@@ -8,7 +9,9 @@ import (
 )
 
 func dialogOpen(m *mattermost.Client) {
+	x := context.Background()
 	m.MustOpenDialog(
+		x,
 		model.OpenDialogRequest{
 			TriggerId: "",
 			URL: locator.New(webConstant.Localhost).Port(

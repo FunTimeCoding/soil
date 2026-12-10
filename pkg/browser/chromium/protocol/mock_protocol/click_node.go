@@ -1,5 +1,10 @@
 package mock_protocol
 
-func (p *Protocol) ClickNode(_ int64) error {
+import "context"
+
+func (p *Protocol) ClickNode(
+	_ context.Context,
+	_ int64,
+) error {
 	return nil
 }

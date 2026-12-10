@@ -1,13 +1,16 @@
 package linkace
 
-import "github.com/funtimecoding/soil/pkg/linkace/tag"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/linkace/tag"
+)
 
-func (c *Client) Tags() ([]*tag.Tag, error) {
+func (c *Client) Tags(x context.Context) ([]*tag.Tag, error) {
 	var result []*tag.Tag
 	p := 1
 
 	for {
-		r, e := c.TagsPage(p)
+		r, e := c.TagsPage(x, p)
 
 		if e != nil {
 			return nil, e

@@ -6,18 +6,21 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) ThreadOf(identifier string) ([]*post.Post, error) {
+func (s *Service) ThreadOf(
+	x context.Context,
+	identifier string,
+) ([]*post.Post, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*post.Post, error) {
-			p, e := s.mattermost.FindPost(identifier)
+		func(y context.Context) ([]*post.Post, error) {
+			p, e := s.mattermost.FindPost(y, identifier)
 
 			if e != nil {
 				return nil, e
 			}
 
-			return s.mattermost.Thread(p)
+			return s.mattermost.Thread(y, p)
 		},
 	)
 }

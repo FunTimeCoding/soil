@@ -16,7 +16,7 @@ func (s *Server) GetChannel(
 		return response.Fail("channel_id or channel_name is required")
 	}
 
-	ch, e := s.service.ResolveChannel(a.ChannelIdentifier, a.ChannelName)
+	ch, e := s.service.ResolveChannel(x, a.ChannelIdentifier, a.ChannelName)
 
 	if e != nil {
 		return s.answer(x, e)
@@ -25,7 +25,7 @@ func (s *Server) GetChannel(
 	result := map[string]any{
 		"id":           ch.Id,
 		"name":         ch.Name,
-		"display_name": s.service.ChannelDisplayName(ch),
+		"display_name": s.service.ChannelDisplayName(x, ch),
 		"type":         channelTypeName(ch.Type),
 		"header":       ch.Header,
 		"purpose":      ch.Purpose,

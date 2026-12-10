@@ -1,6 +1,7 @@
 package usage
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/browser/chromium"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/site"
 	"time"
@@ -13,13 +14,14 @@ func (s *Service) PollUsage() []error {
 		return nil
 	}
 
-	browser := site.Attach(s.browser)
-	browser.ClickRefresh()
+	x := context.Background()
+	browser := site.Attach(x, s.browser)
+	browser.ClickRefresh(x)
 	time.Sleep(2 * time.Second)
-	browser.OpenWeek()
+	browser.OpenWeek(x)
 	time.Sleep(time.Second)
 
-	if e := s.RecordUsagePage(browser.ReadUsage()); e != nil {
+	if e := s.RecordUsagePage(browser.ReadUsage(x)); e != nil {
 		return []error{e}
 	}
 

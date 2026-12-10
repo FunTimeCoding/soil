@@ -1,10 +1,13 @@
 package mattermost
 
-import "github.com/funtimecoding/soil/pkg/chat/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/chat/constant"
+)
 
-func (c *Client) Configuration() (map[string]string, error) {
+func (c *Client) Configuration(x context.Context) (map[string]string, error) {
 	result, r, e := c.client.GetClientConfig(
-		c.context,
+		x,
 		constant.MattermostEmptyEntityTag,
 	)
 

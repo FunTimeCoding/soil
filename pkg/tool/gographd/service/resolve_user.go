@@ -11,22 +11,25 @@ import (
 	"strings"
 )
 
-func (s *Service) resolveUser(input string) (*user.User, error) {
+func (s *Service) resolveUser(
+	x context.Context,
+	input string,
+) (*user.User, error) {
 	if strings.TrimSpace(input) == "" {
 		return nil, validation.New("user is required")
 	}
 
 	if strings.Contains(input, "@") || constant.UserPattern.MatchString(input) {
 		return peer.Guarded(
-			context.Background(),
+			x,
 			s.guard,
-			func(context.Context) (*user.User, error) {
-				return s.client.User(input)
+			func(y context.Context) (*user.User, error) {
+				return s.client.User(y, input)
 			},
 		)
 	}
 
-	found, e := s.SearchUsers(input, constant.UserSearchLimit)
+	found, e := s.SearchUsers(x, input, constant.UserSearchLimit)
 
 	if e != nil {
 		return nil, e

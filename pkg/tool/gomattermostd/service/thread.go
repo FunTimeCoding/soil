@@ -7,12 +7,15 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
-func (s *Service) Thread(p *model.Post) ([]*post.Post, error) {
+func (s *Service) Thread(
+	x context.Context,
+	p *model.Post,
+) ([]*post.Post, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*post.Post, error) {
-			return s.mattermost.Thread(p)
+		func(y context.Context) ([]*post.Post, error) {
+			return s.mattermost.Thread(y, p)
 		},
 	)
 }

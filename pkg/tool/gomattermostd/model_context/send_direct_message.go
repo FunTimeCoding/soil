@@ -21,7 +21,7 @@ func (s *Server) SendDirectMessage(
 		return response.Fail("message is required")
 	}
 
-	user, e := s.service.UserByName(a.Username)
+	user, e := s.service.UserByName(x, a.Username)
 
 	if not_found.Is(e) {
 		return response.Fail("user not found: %s", a.Username)
@@ -31,7 +31,7 @@ func (s *Server) SendDirectMessage(
 		return s.answer(x, e)
 	}
 
-	p, e := s.service.DirectMessage(user, a.Message)
+	p, e := s.service.DirectMessage(x, user, a.Message)
 
 	if e != nil {
 		return s.answer(x, e)

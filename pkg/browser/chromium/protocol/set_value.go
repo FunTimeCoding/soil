@@ -1,10 +1,14 @@
 package protocol
 
-import "github.com/chromedp/chromedp"
+import (
+	"context"
+	"github.com/chromedp/chromedp"
+)
 
 func (p *Protocol) SetValue(
+	x context.Context,
 	s string,
 	value string,
 ) error {
-	return p.do(chromedp.SetValue(chromedp.CSS(s), value))
+	return p.do(x, chromedp.SetValue(chromedp.CSS(s), value))
 }

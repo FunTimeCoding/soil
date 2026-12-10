@@ -13,10 +13,10 @@ type MattermostClient interface {
 	MattermostPostingClient
 	MattermostPostReadingClient
 	Close()
-	Configuration() (map[string]string, error)
+	Configuration(x context.Context) (map[string]string, error)
 	Host() string
-	MustConfiguration() map[string]string
-	MustRefreshSocket()
+	MustConfiguration(x context.Context) map[string]string
+	MustRefreshSocket(x context.Context)
 	Reachable(x context.Context) error
 	RefreshSocket(x context.Context) error
 	WebSocket() *model.WebSocketClient

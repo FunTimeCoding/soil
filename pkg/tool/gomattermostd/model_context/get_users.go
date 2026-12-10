@@ -20,7 +20,7 @@ func (s *Server) GetUsers(
 	}
 
 	page := max(a.Page, 0)
-	users, e := s.service.Users(page, limit)
+	users, e := s.service.Users(x, page, limit)
 
 	if e != nil {
 		return s.answer(x, e)

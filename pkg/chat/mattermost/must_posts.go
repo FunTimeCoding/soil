@@ -1,6 +1,7 @@
 package mattermost
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost/post"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/mattermost/mattermost/server/public/model"
@@ -8,10 +9,11 @@ import (
 )
 
 func (c *Client) MustPosts(
+	x context.Context,
 	h *model.Channel,
 	since time.Time,
 ) []*post.Post {
-	result, e := c.Posts(h, since)
+	result, e := c.Posts(x, h, since)
 	errors.PanicOnError(e)
 
 	return result

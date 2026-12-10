@@ -8,8 +8,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/browser/constant"
 )
 
-func (p *Protocol) Reload() error {
+func (p *Protocol) Reload(x context.Context) error {
 	return p.do(
+		x,
 		chromedp.Func(
 			func(
 				v context.Context,

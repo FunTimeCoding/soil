@@ -1,7 +1,13 @@
 package linkace
 
-import "fmt"
+import (
+	"context"
+	"fmt"
+)
 
-func (c *Client) DeleteNote(identifier int) error {
-	return c.basic.Delete(fmt.Sprintf("notes/%d", identifier))
+func (c *Client) DeleteNote(
+	x context.Context,
+	identifier int,
+) error {
+	return c.basic.Delete(x, fmt.Sprintf("notes/%d", identifier))
 }

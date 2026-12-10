@@ -1,8 +1,12 @@
 package mock_protocol
 
-import "github.com/chromedp/chromedp"
+import (
+	"context"
+	"github.com/chromedp/chromedp"
+)
 
 func (p *Protocol) FindNode(
+	_ context.Context,
 	_ string,
 	_ int,
 ) (*chromedp.Node, bool, error) {

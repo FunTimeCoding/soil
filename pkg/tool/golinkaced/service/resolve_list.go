@@ -1,8 +1,14 @@
 package service
 
-import "strconv"
+import (
+	"context"
+	"strconv"
+)
 
-func (s *Service) ResolveList(value string) (int, error) {
+func (s *Service) ResolveList(
+	x context.Context,
+	value string,
+) (int, error) {
 	if value == "" {
 		return 0, nil
 	}
@@ -13,7 +19,7 @@ func (s *Service) ResolveList(value string) (int, error) {
 		return identifier, nil
 	}
 
-	l, f := s.List(value)
+	l, f := s.List(x, value)
 
 	if f != nil {
 		return 0, f

@@ -16,7 +16,10 @@ func TestCreateTabAnswersLoadedState(t *testing.T) {
 	p := mock_protocol.New()
 	p.SetEvaluation(constant.TabStateLoaded)
 	o.Source.SetPage("tab1", p)
-	v, e := o.Service().CreateTab("https://alfa.example/laan1995.pdf")
+	v, e := o.Service().CreateTab(
+		t.Context(),
+		"https://alfa.example/laan1995.pdf",
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "tab1", v.Identifier)
 	assert.String(t, "https://alfa.example/laan1995.pdf", v.Locator)
@@ -28,7 +31,10 @@ func TestCreateTabAnswersUnfinishedLoad(t *testing.T) {
 	p := mock_protocol.New()
 	p.SetEvaluation("loading")
 	o.Source.SetPage("tab1", p)
-	v, e := o.Service().CreateTab("https://alfa.example/laan1995.pdf")
+	v, e := o.Service().CreateTab(
+		t.Context(),
+		"https://alfa.example/laan1995.pdf",
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "loading", v.Ready)
 }
@@ -44,7 +50,10 @@ func TestCreateTabAnswersUnreachableTabAsAsleep(t *testing.T) {
 		),
 	)
 	o.Source.SetPage("tab1", p)
-	v, e := o.Service().CreateTab("https://alfa.example/laan1995.pdf")
+	v, e := o.Service().CreateTab(
+		t.Context(),
+		"https://alfa.example/laan1995.pdf",
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "asleep", v.Ready)
 }
@@ -54,11 +63,14 @@ func TestCreateTabPassesOnBrokenBrowser(t *testing.T) {
 	p := mock_protocol.New()
 	p.SetFailure(timeout.Format("websocket gone"))
 	o.Source.SetPage("tab1", p)
-	_, e := o.Service().CreateTab("https://alfa.example/laan1995.pdf")
+	_, e := o.Service().CreateTab(
+		t.Context(),
+		"https://alfa.example/laan1995.pdf",
+	)
 	assert.True(t, timeout.Is(e))
 }
 
 func TestCreateTabRefusesEmptyLocator(t *testing.T) {
-	_, e := service_tester.New(t).Service().CreateTab("")
+	_, e := service_tester.New(t).Service().CreateTab(t.Context(), "")
 	assert.True(t, validation.Is(e))
 }

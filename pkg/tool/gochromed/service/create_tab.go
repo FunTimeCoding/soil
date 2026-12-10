@@ -9,16 +9,19 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gochromed/types/state"
 )
 
-func (s *Service) CreateTab(l string) (*state.State, error) {
+func (s *Service) CreateTab(
+	x context.Context,
+	l string,
+) (*state.State, error) {
 	if l == "" {
 		return nil, validation.New("url is required")
 	}
 
 	identifier, e := peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (string, error) {
-			return s.source.CreateTab(l)
+		func(y context.Context) (string, error) {
+			return s.source.CreateTab(y, l)
 		},
 	)
 
@@ -30,11 +33,11 @@ func (s *Service) CreateTab(l string) (*state.State, error) {
 		return nil, not_found.Format("browser created no tab for: %s", l)
 	}
 
-	t, f := s.resolveTab(selector.New(identifier, "", ""))
+	t, f := s.resolveTab(x, selector.New(identifier, "", ""))
 
 	if f != nil {
 		return nil, f
 	}
 
-	return s.tabState(t)
+	return s.tabState(x, t)
 }

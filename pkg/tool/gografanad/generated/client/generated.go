@@ -52,6 +52,12 @@ type ErrorResponse struct {
 	EventIdentifier string `json:"event_identifier"`
 }
 
+// Export defines model for Export.
+type Export struct {
+	Dropped []string `json:"dropped"`
+	File    string   `json:"file"`
+}
+
 // GitDashboard defines model for GitDashboard.
 type GitDashboard struct {
 	Home   bool       `json:"home"`
@@ -157,6 +163,9 @@ type ClientInterface interface {
 	// GetDashboard performs a GET /api/dashboards/{identifier} (the `GetDashboard` operationId) request.
 	GetDashboard(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetDashboardExport performs a GET /api/dashboards/{identifier}/export (the `GetDashboardExport` operationId) request.
+	GetDashboardExport(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetDashboardQueries performs a GET /api/dashboards/{identifier}/queries (the `GetDashboardQueries` operationId) request.
 	GetDashboardQueries(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
@@ -177,6 +186,19 @@ func (c *Client) GetDashboards(ctx context.Context, reqEditors ...RequestEditorF
 // GetDashboard performs a GET /api/dashboards/{identifier} (the `GetDashboard` operationId) request.
 func (c *Client) GetDashboard(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDashboardRequest(c.Server, identifier)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetDashboardExport performs a GET /api/dashboards/{identifier}/export (the `GetDashboardExport` operationId) request.
+func (c *Client) GetDashboardExport(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDashboardExportRequest(c.Server, identifier)
 	if err != nil {
 		return nil, err
 	}
@@ -244,6 +266,40 @@ func NewGetDashboardRequest(server string, identifier string) (*http.Request, er
 	}
 
 	operationPath := fmt.Sprintf("/api/dashboards/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetDashboardExportRequest constructs an http.Request for the GetDashboardExport method
+func NewGetDashboardExportRequest(server string, identifier string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "identifier", identifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/dashboards/%s/export", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -348,6 +404,11 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	GetDashboardWithResponse(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*GetDashboardResponse, error)
+
+	// GetDashboardExportWithResponse performs a GET /api/dashboards/{identifier}/export (the `GetDashboardExport` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetDashboardExportWithResponse(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*GetDashboardExportResponse, error)
 
 	// GetDashboardQueriesWithResponse performs a GET /api/dashboards/{identifier}/queries (the `GetDashboardQueries` operationId) request.
 	//
@@ -472,6 +533,68 @@ func (r GetDashboardResponse) ContentType() string {
 	return ""
 }
 
+type GetDashboardExportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Export
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetDashboardExportResponse) GetJSON200() *Export {
+	return r.JSON200
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetDashboardExportResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetDashboardExportResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r GetDashboardExportResponse) GetJSON503() *Error {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDashboardExportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDashboardExportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDashboardExportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDashboardExportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetDashboardQueriesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -556,6 +679,17 @@ func (c *ClientWithResponses) GetDashboardWithResponse(ctx context.Context, iden
 	return ParseGetDashboardResponse(rsp)
 }
 
+// GetDashboardExportWithResponse performs a GET /api/dashboards/{identifier}/export (the `GetDashboardExport` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetDashboardExportWithResponse(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*GetDashboardExportResponse, error) {
+	rsp, err := c.GetDashboardExport(ctx, identifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDashboardExportResponse(rsp)
+}
+
 // GetDashboardQueriesWithResponse performs a GET /api/dashboards/{identifier}/queries (the `GetDashboardQueries` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -623,6 +757,53 @@ func ParseGetDashboardResponse(rsp *http.Response) (*GetDashboardResponse, error
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest DashboardDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDashboardExportResponse parses an HTTP response from a GetDashboardExportWithResponse call
+func ParseGetDashboardExportResponse(rsp *http.Response) (*GetDashboardExportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDashboardExportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Export
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

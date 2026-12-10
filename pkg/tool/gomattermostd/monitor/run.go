@@ -2,20 +2,20 @@ package monitor
 
 import "context"
 
-func (m *Monitor) run() error {
+func (m *Monitor) run(x context.Context) error {
 	return m.guard.Attempt(
-		context.Background(),
-		func(context.Context) error {
-			if e := m.initialize(); e != nil {
+		x,
+		func(y context.Context) error {
+			if e := m.initialize(y); e != nil {
 				return e
 			}
 
-			if e := m.refreshCache(); e != nil {
+			if e := m.refreshCache(y); e != nil {
 				return e
 			}
 
 			for _, name := range m.configuration.Channels {
-				if f := m.processChannel(name); f != nil {
+				if f := m.processChannel(y, name); f != nil {
 					return f
 				}
 			}

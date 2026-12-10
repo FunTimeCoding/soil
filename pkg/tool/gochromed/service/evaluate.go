@@ -1,11 +1,13 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gochromed/types/selector"
 )
 
 func (s *Service) Evaluate(
+	x context.Context,
 	v *selector.Selector,
 	expression string,
 ) (any, error) {
@@ -13,7 +15,7 @@ func (s *Service) Evaluate(
 		return nil, validation.New("expression is required")
 	}
 
-	t, e := s.resolveTab(v)
+	t, e := s.resolveTab(x, v)
 
 	if e != nil {
 		return nil, e
@@ -21,9 +23,11 @@ func (s *Service) Evaluate(
 
 	var result any
 
-	if f := s.attempt(
-		func() error {
+	if f := s.guard.Attempt(
+		context.WithoutCancel(x),
+		func(y context.Context) error {
 			return s.source.Page(t.Identifier).EvaluatePromise(
+				y,
 				expression,
 				&result,
 			)

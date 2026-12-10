@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/chromedp/cdproto/target"
+import (
+	"context"
+	"github.com/chromedp/cdproto/target"
+)
 
-func (c *Client) Targets() ([]*target.Info, error) {
+func (c *Client) Targets(context.Context) ([]*target.Info, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

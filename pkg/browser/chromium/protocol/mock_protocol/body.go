@@ -1,5 +1,7 @@
 package mock_protocol
 
-func (p *Protocol) Body() (string, error) {
+import "context"
+
+func (p *Protocol) Body(context.Context) (string, error) {
 	return "", nil
 }

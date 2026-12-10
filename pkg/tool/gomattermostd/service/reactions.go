@@ -6,12 +6,15 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
-func (s *Service) Reactions(p *model.Post) ([]*model.Reaction, error) {
+func (s *Service) Reactions(
+	x context.Context,
+	p *model.Post,
+) ([]*model.Reaction, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*model.Reaction, error) {
-			return s.mattermost.Reactions(p)
+		func(y context.Context) ([]*model.Reaction, error) {
+			return s.mattermost.Reactions(y, p)
 		},
 	)
 }

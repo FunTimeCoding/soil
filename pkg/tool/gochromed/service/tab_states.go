@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/browser/chromium/tab"
 	browserConstant "github.com/funtimecoding/soil/pkg/browser/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gochromed/constant"
@@ -10,14 +11,15 @@ import (
 )
 
 func (s *Service) TabStates(
+	x context.Context,
 	v *selector.Selector,
 	includeLoaded bool,
 ) (*state.Summary, error) {
 	if !v.Empty() {
-		return s.selectedTabState(v)
+		return s.selectedTabState(x, v)
 	}
 
-	tabs, e := s.Tabs()
+	tabs, e := s.Tabs(x)
 
 	if e != nil {
 		return nil, e
@@ -43,7 +45,7 @@ func (s *Service) TabStates(
 			t *tab.Tab,
 		) {
 			defer group.Done()
-			v, f := s.tabState(t)
+			v, f := s.tabState(x, t)
 
 			if f != nil {
 				mutex.Lock()

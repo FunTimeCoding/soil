@@ -1,7 +1,10 @@
 package mock_protocol
 
-import "github.com/funtimecoding/soil/pkg/browser/chromium/snapshot"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/browser/chromium/snapshot"
+)
 
-func (p *Protocol) Snapshot() ([]*snapshot.Node, error) {
+func (p *Protocol) Snapshot(context.Context) ([]*snapshot.Node, error) {
 	return nil, nil
 }

@@ -23,7 +23,7 @@ func Filter(
 		return system_page.Query(constant.UpgradesPath, q)
 	}
 	options := append([]string{""}, releases...)
-	byRelease := make([]gomponents.Node, 0, len(options))
+	releaseOptions := make([]gomponents.Node, 0, len(options))
 
 	for _, r := range options {
 		label := r
@@ -38,10 +38,10 @@ func Filter(
 			c.Current()
 		}
 
-		byRelease = append(byRelease, c.Node())
+		releaseOptions = append(releaseOptions, c.Node())
 	}
 
-	byKind := make([]gomponents.Node, 0, 2)
+	kindOptions := make([]gomponents.Node, 0, 2)
 
 	for _, k := range []bool{false, true} {
 		label := "Packages"
@@ -56,10 +56,10 @@ func Filter(
 			c.Current()
 		}
 
-		byKind = append(byKind, c.Node())
+		kindOptions = append(kindOptions, c.Node())
 	}
 
 	return gomponents.Group(
-		[]gomponents.Node{html.Nav(byRelease...), html.Nav(byKind...)},
+		[]gomponents.Node{html.Nav(releaseOptions...), html.Nav(kindOptions...)},
 	)
 }

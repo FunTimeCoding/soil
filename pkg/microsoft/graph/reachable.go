@@ -7,8 +7,9 @@ import (
 	"net/url"
 )
 
-func (c *Client) Reachable(_ context.Context) error {
+func (c *Client) Reachable(x context.Context) error {
 	return c.Get(
+		x,
 		constant.ProfilePath,
 		url.Values{constant.SelectFilter: {"id"}},
 		response.NewProfile(),

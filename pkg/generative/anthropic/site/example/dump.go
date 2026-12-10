@@ -1,14 +1,16 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/site"
 )
 
 func Dump() {
-	s := site.New()
+	x := context.Background()
+	s := site.New(x)
 	defer s.Close()
-	r := s.ReadUsage()
+	r := s.ReadUsage(x)
 
 	if r == nil {
 		console.Line("no usage data")

@@ -1,7 +1,13 @@
 package mock_protocol
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
-func (p *Protocol) MustWaitVisible(s string) {
-	errors.PanicOnError(p.WaitVisible(s))
+func (p *Protocol) MustWaitVisible(
+	x context.Context,
+	s string,
+) {
+	errors.PanicOnError(p.WaitVisible(x, s))
 }

@@ -13,7 +13,7 @@ func (s *Server) ListNotes(
 	a argument.ListNotes,
 ) (*mcp.CallToolResult, error) {
 	p := offsetPage(a.Offset, a.Limit)
-	r, e := s.service.LinkNotesPage(a.LinkIdentifier, p)
+	r, e := s.service.LinkNotesPage(x, a.LinkIdentifier, p)
 
 	if e != nil {
 		return s.answer(x, e)

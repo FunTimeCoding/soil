@@ -6,12 +6,15 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
-func (s *Service) FindPost(identifier string) (*model.Post, error) {
+func (s *Service) FindPost(
+	x context.Context,
+	identifier string,
+) (*model.Post, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (*model.Post, error) {
-			return s.mattermost.FindPost(identifier)
+		func(y context.Context) (*model.Post, error) {
+			return s.mattermost.FindPost(y, identifier)
 		},
 	)
 }

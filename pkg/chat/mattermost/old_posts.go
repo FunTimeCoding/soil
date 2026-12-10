@@ -1,6 +1,7 @@
 package mattermost
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost/post"
 	"github.com/mattermost/mattermost/server/public/model"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) oldPosts(
+	x context.Context,
 	h *model.Channel,
 	cutoff time.Time,
 	keep int,
@@ -17,7 +19,7 @@ func (c *Client) oldPosts(
 	anchor := ""
 
 	for len(result) < constant.MattermostClearBatchSize {
-		page, e := c.postPage(h, anchor)
+		page, e := c.postPage(x, h, anchor)
 
 		if e != nil {
 			return nil, e

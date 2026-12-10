@@ -1,9 +1,13 @@
 package example
 
-import "github.com/funtimecoding/soil/pkg/generative/openai/site"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/generative/openai/site"
+)
 
 func Extract() {
-	s := site.New()
+	x := context.Background()
+	s := site.New(x)
 	defer s.Close()
-	s.ExtractFlow(true)
+	s.ExtractFlow(x, true)
 }

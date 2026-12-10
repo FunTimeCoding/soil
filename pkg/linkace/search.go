@@ -1,13 +1,19 @@
 package linkace
 
-import "github.com/funtimecoding/soil/pkg/linkace/link"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/linkace/link"
+)
 
-func (c *Client) Search(query string) ([]*link.Link, error) {
+func (c *Client) Search(
+	x context.Context,
+	query string,
+) ([]*link.Link, error) {
 	var result []*link.Link
 	p := 1
 
 	for {
-		r, e := c.SearchPage(query, p)
+		r, e := c.SearchPage(x, query, p)
 
 		if e != nil {
 			return nil, e

@@ -1,11 +1,15 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/teams/destination"
 	"github.com/funtimecoding/soil/pkg/chat/teams/member"
 )
 
-func (c *Client) Members(d *destination.Destination) ([]*member.Member, error) {
+func (c *Client) Members(
+	_ context.Context,
+	d *destination.Destination,
+) ([]*member.Member, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

@@ -13,7 +13,7 @@ func (s *Server) EditNote(
 	x context.Context,
 	r server.EditNoteRequestObject,
 ) (server.EditNoteResponseObject, error) {
-	result, f := s.service.UpdateNote(int(r.Identifier), r.Body.Text)
+	result, f := s.service.UpdateNote(x, int(r.Identifier), r.Body.Text)
 
 	if not_found.Is(f) {
 		return server.EditNote404JSONResponse{Error: f.Error()}, nil

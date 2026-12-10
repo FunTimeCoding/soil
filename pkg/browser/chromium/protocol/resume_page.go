@@ -7,8 +7,9 @@ import (
 	"github.com/chromedp/chromedp"
 )
 
-func (p *Protocol) ResumePage() error {
+func (p *Protocol) ResumePage(x context.Context) error {
 	return p.do(
+		x,
 		chromedp.Func(
 			func(
 				v context.Context,

@@ -12,7 +12,7 @@ func (s *Server) DeleteTag(
 	x context.Context,
 	r server.DeleteTagRequestObject,
 ) (server.DeleteTagResponseObject, error) {
-	e := s.service.DeleteTag(int(r.Identifier))
+	e := s.service.DeleteTag(x, int(r.Identifier))
 
 	if not_found.Is(e) {
 		return server.DeleteTag404JSONResponse{Error: e.Error()}, nil

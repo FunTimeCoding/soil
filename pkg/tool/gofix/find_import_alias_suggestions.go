@@ -32,7 +32,7 @@ func findImportAliasSuggestions(
 			}
 
 			seen[filePath] = true
-			v, specs := imports.ViewOf(p, file)
+			v, specs := imports.View(p, file)
 			v.Ours = widenOurs(v.Ours, m.ours)
 			decisions := imports.Decide(v)
 

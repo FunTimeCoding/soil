@@ -11,7 +11,7 @@ func positions(panels []*panel.Panel) []*request.Position {
 	x, y, rowHeight := 0, 0, 0
 
 	for _, p := range panels {
-		width, height := size(p.Kind())
+		width, height := size(p)
 
 		if x+width > grafanaConstant.GridWidth {
 			x = 0

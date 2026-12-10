@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/teams/user"
 	"strings"
 )
 
 func (c *Client) Users(
+	_ context.Context,
 	query string,
 	limit int,
 ) ([]*user.User, error) {

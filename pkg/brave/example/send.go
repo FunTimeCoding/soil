@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/argument"
 	"github.com/funtimecoding/soil/pkg/generative/openai/site"
 )
@@ -8,7 +9,8 @@ import (
 func Send() {
 	a := argument.NewSimple("brave-send")
 	a.ParseSimple()
-	s := site.New()
+	x := context.Background()
+	s := site.New(x)
 	defer s.Close()
-	s.Send(a.RequiredPositional(0, "TEXT"))
+	s.Send(x, a.RequiredPositional(0, "TEXT"))
 }

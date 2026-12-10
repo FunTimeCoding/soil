@@ -14,7 +14,7 @@ func (s *Service) MemoryTokenSummary(
 		return nil, f
 	}
 
-	memories, e := s.ListMemoriesWithContent("", scope)
+	memories, e := s.ListFullMemories("", scope)
 
 	if e != nil {
 		return nil, fmt.Errorf("load memories: %w", e)

@@ -1,13 +1,16 @@
 package site
 
-import "github.com/funtimecoding/soil/pkg/generative/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/generative/constant"
+)
 
-func (s *Site) clickMemories() {
-	n, okay := s.session.MustFindNode(constant.OpenAIMemoriesSelector, 0)
+func (s *Site) clickMemories(x context.Context) {
+	n, okay := s.session.MustFindNode(x, constant.OpenAIMemoriesSelector, 0)
 
 	if !okay {
 		return
 	}
 
-	s.session.MustClickSearch(n.FullXPath())
+	s.session.MustClickSearch(x, n.FullXPath())
 }

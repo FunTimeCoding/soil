@@ -9,3 +9,7 @@ panels:
   thresholds: {red: 100}
 - series: Juliet Level
   query: juliet_level
+  width: half
+- series: Kilo Level
+  query: kilo_level
+  width: half

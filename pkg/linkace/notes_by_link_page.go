@@ -1,6 +1,7 @@
 package linkace
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/linkace/note"
 	"github.com/funtimecoding/soil/pkg/linkace/page"
@@ -9,12 +10,14 @@ import (
 )
 
 func (c *Client) NotesByLinkPage(
+	x context.Context,
 	linkIdentifier int,
 	p int,
 ) (*page.Page[*note.Note], error) {
 	var r response.NotePage
 
 	if e := c.basic.Get(
+		x,
 		fmt.Sprintf("links/%d/notes", linkIdentifier),
 		map[string]string{"page": strconv.Itoa(p)},
 		&r,

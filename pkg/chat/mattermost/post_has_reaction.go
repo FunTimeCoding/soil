@@ -1,13 +1,17 @@
 package mattermost
 
-import "github.com/mattermost/mattermost/server/public/model"
+import (
+	"context"
+	"github.com/mattermost/mattermost/server/public/model"
+)
 
 func (c *Client) PostHasReaction(
+	x context.Context,
 	p *model.Post,
 	reaction string,
 ) (bool, error) {
 	if p.HasReactions {
-		reactions, e := c.Reactions(p)
+		reactions, e := c.Reactions(x, p)
 
 		if e != nil {
 			return false, e

@@ -19,7 +19,7 @@ func (s *Server) ListChannels(
 		limit = 100
 	}
 
-	page, e := s.service.AllChannels(limit, a.Page*limit)
+	page, e := s.service.AllChannels(x, limit, a.Page*limit)
 
 	if e != nil {
 		return s.answer(x, e)

@@ -1,5 +1,10 @@
 package mock_protocol
 
-func (p *Protocol) WaitVisible(_ string) error {
+import "context"
+
+func (p *Protocol) WaitVisible(
+	_ context.Context,
+	_ string,
+) error {
 	return nil
 }

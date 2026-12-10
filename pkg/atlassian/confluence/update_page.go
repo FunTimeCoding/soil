@@ -18,7 +18,7 @@ func (c *Client) UpdatePage(
 		return nil, e
 	}
 
-	return c.UpdatePageAt(
+	return c.UpdatePageVersion(
 		x,
 		identifier,
 		title,

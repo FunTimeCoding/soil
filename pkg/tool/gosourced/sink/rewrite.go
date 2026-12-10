@@ -5,7 +5,7 @@ func (s *Sink) Rewrite(
 	expected []byte,
 	content []byte,
 ) {
-	if !s.inside(path) {
+	if !s.encloses(path) {
 		return
 	}
 

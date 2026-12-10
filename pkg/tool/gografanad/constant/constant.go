@@ -50,6 +50,20 @@ const (
 )
 
 const (
+	QuarterWidth = "quarter"
+	ThirdWidth   = "third"
+	HalfWidth    = "half"
+	FullWidth    = "full"
+)
+
+var Widths = map[string]int{
+	QuarterWidth: 6,
+	ThirdWidth:   8,
+	HalfWidth:    12,
+	FullWidth:    24,
+}
+
+const (
 	StatWidth    = 6
 	StatHeight   = 4
 	TableHeight  = 8

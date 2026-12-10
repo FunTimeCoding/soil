@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
@@ -11,6 +12,7 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 	"net/http"
 	"strconv"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -78,7 +80,11 @@ func TestPostsFollowsPastCappedPageAndMerges(t *testing.T) {
 			)
 		},
 	)
-	posts, e := r.Client.Posts(&model.Channel{Id: "alfa"}, time.UnixMilli(1000))
+	posts, e := r.Client.Posts(
+		t.Context(),
+		&model.Channel{Id: "alfa"},
+		time.UnixMilli(1000),
+	)
 
 	if e != nil {
 		t.Fatal(e)
@@ -143,7 +149,11 @@ func TestPostsIncludesRepliesAndAttachmentOnlyPosts(t *testing.T) {
 			)
 		},
 	)
-	posts, e := r.Client.Posts(&model.Channel{Id: "alfa"}, time.UnixMilli(1000))
+	posts, e := r.Client.Posts(
+		t.Context(),
+		&model.Channel{Id: "alfa"},
+		time.UnixMilli(1000),
+	)
 
 	if e != nil {
 		t.Fatal(e)
@@ -208,4 +218,28 @@ func TestSocketDeliversPushedEvent(t *testing.T) {
 	case <-time.After(constant.MattermostSocketWait):
 		t.Fatal("no event received")
 	}
+}
+
+func TestCancelledCallerNeverReachesMattermost(t *testing.T) {
+	var hits atomic.Int32
+	r := mattermost_client_tester.New(
+		t,
+		func(m *http.ServeMux) {
+			m.HandleFunc(
+				"/api/v4/posts/alfa",
+				func(
+					w http.ResponseWriter,
+					_ *http.Request,
+				) {
+					hits.Add(1)
+					web.Encode(w, &model.Post{Id: "alfa"})
+				},
+			)
+		},
+	)
+	x, cancel := context.WithCancel(t.Context())
+	cancel()
+	_, e := r.Client.FindPost(x, "alfa")
+	assert.ErrorIs(t, e, context.Canceled)
+	assert.Integer(t, 0, int(hits.Load()))
 }

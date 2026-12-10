@@ -17,7 +17,7 @@ func arrivalName(
 	targetPackagePath string,
 	targetPackageName string,
 ) (*relocation.ImportName, map[*ast.Ident]string, string) {
-	v, _ := imports.ViewOf(q.Owner, q.File)
+	v, _ := imports.View(q.Owner, q.File)
 	local := v.LocalTaken
 	v.LocalTaken = func(name string) bool {
 		if taken, leaving := leavingTaken(q, name); leaving {

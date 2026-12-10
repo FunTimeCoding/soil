@@ -14,6 +14,7 @@ func (s *Server) Screenshot(
 	a argument.Screenshot,
 ) (*mcp.CallToolResult, error) {
 	v, e := s.service.Screenshot(
+		x,
 		selector.New(a.TabIdentifier, a.Title, a.Locator),
 	)
 

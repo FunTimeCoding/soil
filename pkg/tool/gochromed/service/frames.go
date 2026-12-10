@@ -4,15 +4,13 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/browser/chromium/tab"
 	browserConstant "github.com/funtimecoding/soil/pkg/browser/constant"
-	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) frames(identifier string) []*tab.Tab {
-	tabs, e := peer.Guarded(
-		context.Background(),
-		s.guard,
-		func(context.Context) ([]*tab.Tab, error) { return s.source.Tabs() },
-	)
+func (s *Service) frames(
+	x context.Context,
+	identifier string,
+) []*tab.Tab {
+	tabs, e := s.Tabs(x)
 
 	if e != nil {
 		return nil

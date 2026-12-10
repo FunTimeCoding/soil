@@ -7,12 +7,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) LinksPage(p int) (*page.Page[*link.Link], error) {
+func (s *Service) LinksPage(
+	x context.Context,
+	p int,
+) (*page.Page[*link.Link], error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (*page.Page[*link.Link], error) {
-			return s.client.LinksPage(p)
+		func(y context.Context) (*page.Page[*link.Link], error) {
+			return s.client.LinksPage(y, p)
 		},
 	)
 }

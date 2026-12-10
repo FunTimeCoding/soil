@@ -12,7 +12,7 @@ func (s *Server) GetUnresolvedThreads(
 	x context.Context,
 	r server.GetUnresolvedThreadsRequestObject,
 ) (server.GetUnresolvedThreadsResponseObject, error) {
-	threads, e := s.service.UnresolvedThreads(r.Name, r.Params.Since)
+	threads, e := s.service.UnresolvedThreads(x, r.Name, r.Params.Since)
 
 	if forbidden.Is(e) {
 		return server.GetUnresolvedThreads403JSONResponse{Error: e.Error()}, nil

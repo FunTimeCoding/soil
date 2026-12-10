@@ -20,19 +20,19 @@ func (s *Server) ReplyToThread(
 		return response.Fail("message is required")
 	}
 
-	ch, e := s.service.Channel(a.ChannelIdentifier)
+	ch, e := s.service.Channel(x, a.ChannelIdentifier)
 
 	if e != nil {
 		return s.answerMessage(x, e, "channel")
 	}
 
-	parent, e := s.service.FindPost(a.PostIdentifier)
+	parent, e := s.service.FindPost(x, a.PostIdentifier)
 
 	if e != nil {
 		return s.answerMessage(x, e, "post")
 	}
 
-	p, e := s.service.Reply(ch, parent, a.Message)
+	p, e := s.service.Reply(x, ch, parent, a.Message)
 
 	if e != nil {
 		return s.answer(x, e)
@@ -49,7 +49,7 @@ func (s *Server) ReplyToThread(
 	if a.EmojiName != "" {
 		result["emoji_name"] = a.EmojiName
 
-		if f := s.service.React(parent, a.EmojiName); f != nil {
+		if f := s.service.React(x, parent, a.EmojiName); f != nil {
 			result["reaction_error"] = f.Error()
 		}
 	}

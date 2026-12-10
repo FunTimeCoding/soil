@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/browser/chromium/tab"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/browser/chromium/tab"
+)
 
-func (c *Client) Tabs() ([]*tab.Tab, error) {
+func (c *Client) Tabs(context.Context) ([]*tab.Tab, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

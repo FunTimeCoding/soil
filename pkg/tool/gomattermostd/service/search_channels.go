@@ -6,12 +6,16 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
-func (s *Service) SearchChannels(query string) ([]*model.Channel, error) {
+func (s *Service) SearchChannels(
+	x context.Context,
+	query string,
+) ([]*model.Channel, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*model.Channel, error) {
+		func(y context.Context) ([]*model.Channel, error) {
 			return s.mattermost.SearchChannels(
+				y,
 				s.mattermost.DefaultTeam(),
 				query,
 			)

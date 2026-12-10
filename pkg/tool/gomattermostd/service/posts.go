@@ -9,14 +9,15 @@ import (
 )
 
 func (s *Service) Posts(
+	x context.Context,
 	h *model.Channel,
 	since time.Time,
 ) ([]*post.Post, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*post.Post, error) {
-			return s.mattermost.Posts(h, since)
+		func(y context.Context) ([]*post.Post, error) {
+			return s.mattermost.Posts(y, h, since)
 		},
 	)
 }

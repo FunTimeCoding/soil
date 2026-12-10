@@ -51,7 +51,7 @@ func TestDirectMessageToolOpensChatAndSends(t *testing.T) {
 			map[string]any{"user": "Kilo", "text": "hi"},
 		),
 	)
-	chats, e := s.Source.Chats(0)
+	chats, e := s.Source.Chats(t.Context(), 0)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, chats)
 }

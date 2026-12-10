@@ -1,6 +1,7 @@
 package teams
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/funtimecoding/soil/pkg/chat/teams/response"
@@ -11,11 +12,13 @@ import (
 )
 
 func (c *Client) Users(
+	x context.Context,
 	query string,
 	limit int,
 ) ([]*user.User, error) {
 	limit, top := pageSize(limit)
 	items, e := c.graph.Items(
+		x,
 		constant.TeamsUsersPath,
 		url.Values{
 			microsoftConstant.MatchFilter: {

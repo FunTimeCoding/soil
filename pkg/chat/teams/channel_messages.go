@@ -1,6 +1,7 @@
 package teams
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/funtimecoding/soil/pkg/chat/teams/message"
@@ -9,6 +10,7 @@ import (
 )
 
 func (c *Client) ChannelMessages(
+	x context.Context,
 	team string,
 	channel string,
 	limit int,
@@ -16,6 +18,7 @@ func (c *Client) ChannelMessages(
 	limit, top := pageSize(limit)
 
 	return c.messages(
+		x,
 		fmt.Sprintf(
 			constant.TeamsChannelMessagesPath,
 			url.PathEscape(team),

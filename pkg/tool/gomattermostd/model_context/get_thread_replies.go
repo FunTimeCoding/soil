@@ -17,13 +17,13 @@ func (s *Server) GetThreadReplies(
 		return response.Fail("post_id is required")
 	}
 
-	parent, e := s.service.FindPost(a.PostIdentifier)
+	parent, e := s.service.FindPost(x, a.PostIdentifier)
 
 	if e != nil {
 		return s.answer(x, e)
 	}
 
-	replies, f := s.service.Thread(parent)
+	replies, f := s.service.Thread(x, parent)
 
 	if f != nil {
 		return s.answer(x, f)

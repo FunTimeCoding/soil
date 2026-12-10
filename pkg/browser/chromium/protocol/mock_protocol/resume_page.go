@@ -1,5 +1,7 @@
 package mock_protocol
 
-func (p *Protocol) ResumePage() error {
+import "context"
+
+func (p *Protocol) ResumePage(context.Context) error {
 	return nil
 }

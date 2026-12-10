@@ -1,7 +1,6 @@
 package mattermost
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost/user_map"
 	"github.com/funtimecoding/soil/pkg/web/stall_client/pool"
 	"github.com/mattermost/mattermost/server/public/model"
@@ -10,7 +9,6 @@ import (
 )
 
 type Client struct {
-	context     context.Context
 	host        string
 	insecure    bool
 	token       string

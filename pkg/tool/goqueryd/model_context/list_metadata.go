@@ -23,7 +23,7 @@ func (s *Server) listMetadata(
 	if key != "" {
 		return response.Success(
 			notation.MarshalIndent(
-				s.service.CollectionFacetsForKey(collection, key),
+				s.service.CollectionKeyFacets(collection, key),
 			),
 		)
 	}

@@ -19,7 +19,7 @@ func (s *Server) CreateList(
 		description = *r.Body.Description
 	}
 
-	result, f := s.service.CreateList(r.Body.Name, description)
+	result, f := s.service.CreateList(x, r.Body.Name, description)
 
 	if validation.Is(f) {
 		return server.CreateList400JSONResponse{Error: f.Error()}, nil

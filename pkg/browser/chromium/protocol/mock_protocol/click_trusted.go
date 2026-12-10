@@ -1,5 +1,10 @@
 package mock_protocol
 
-func (p *Protocol) ClickTrusted(_ string) error {
+import "context"
+
+func (p *Protocol) ClickTrusted(
+	_ context.Context,
+	_ string,
+) error {
 	return nil
 }

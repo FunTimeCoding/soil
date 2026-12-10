@@ -1,0 +1,26 @@
+package service
+
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gografanad/export"
+	"github.com/funtimecoding/soil/pkg/tool/gografanad/types/exported"
+)
+
+func (s *Service) Export(
+	x context.Context,
+	identifier string,
+) (*exported.Exported, error) {
+	d, e := s.live(x, identifier)
+
+	if e != nil {
+		return nil, e
+	}
+
+	home, f := s.homeIdentifier(x)
+
+	if f != nil {
+		return nil, f
+	}
+
+	return export.New(identifier, d.Model, home == identifier)
+}

@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/mattermost/mattermost/server/public/model"
+import (
+	"context"
+	"github.com/mattermost/mattermost/server/public/model"
+)
 
 func (c *Client) SearchUsers(
+	_ context.Context,
 	_ *model.Team,
 	_ string,
 	_ int,

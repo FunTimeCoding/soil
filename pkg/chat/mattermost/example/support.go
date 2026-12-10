@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost"
 	"github.com/funtimecoding/soil/pkg/system/environment"
 	"github.com/funtimecoding/soil/pkg/tool/common"
@@ -15,10 +16,12 @@ func Support() {
 		mattermost.WithToken(environment.Required("MATTERMOST_TOKEN_USER2")),
 	)
 	defer user2.Close()
+	x := context.Background()
 	h := user1.DefaultChannel()
 	t := user1.MustPostSimple(
+		x,
 		h,
 		"I have a problem with my server, its not responding anymore",
 	)
-	user2.MustReply(h, t, "Can you try to restart it?")
+	user2.MustReply(x, h, t, "Can you try to restart it?")
 }

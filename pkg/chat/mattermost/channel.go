@@ -1,9 +1,15 @@
 package mattermost
 
-import "github.com/mattermost/mattermost/server/public/model"
+import (
+	"context"
+	"github.com/mattermost/mattermost/server/public/model"
+)
 
-func (c *Client) Channel(identifier string) (*model.Channel, error) {
-	result, r, e := c.client.GetChannel(c.context, identifier)
+func (c *Client) Channel(
+	x context.Context,
+	identifier string,
+) (*model.Channel, error) {
+	result, r, e := c.client.GetChannel(x, identifier)
 
 	return result, wrapError(r, e)
 }
