@@ -24,6 +24,7 @@ func (s *Server) ListContainerSnapshots(
 	}
 
 	snapshots, e := s.service.ListContainerSnapshots(
+		x,
 		instance,
 		a.Identifier,
 		a.Node,

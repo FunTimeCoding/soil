@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
 func (c *Client) RollbackMachineSnapshot(
+	_ context.Context,
 	_ *proxmox.VirtualMachine,
 	_ string,
 ) (*proxmox.Task, error) {

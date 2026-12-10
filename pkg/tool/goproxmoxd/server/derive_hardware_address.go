@@ -29,6 +29,7 @@ func (s *Server) DeriveHardwareAddress(
 	}
 
 	address, holder, g := s.service.DeriveHardwareAddress(
+		x,
 		instance,
 		r.Params.Identifier,
 	)

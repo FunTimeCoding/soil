@@ -11,7 +11,7 @@ func (s *Server) DeleteHost(
 	x context.Context,
 	r server.DeleteHostRequestObject,
 ) (server.DeleteHostResponseObject, error) {
-	e := s.service.DeleteHost(r.Identifier, apply(r.Params.Apply))
+	e := s.service.DeleteHost(x, r.Identifier, apply(r.Params.Apply))
 
 	if not_found.Is(e) {
 		return server.DeleteHost404JSONResponse{Error: e.Error()}, nil

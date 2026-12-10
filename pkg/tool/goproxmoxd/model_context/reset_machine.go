@@ -23,7 +23,12 @@ func (s *Server) ResetMachine(
 		return s.captureDetail(x, e)
 	}
 
-	taskIdentifier, e := s.service.ResetMachine(instance, a.Identifier, a.Node)
+	taskIdentifier, e := s.service.ResetMachine(
+		x,
+		instance,
+		a.Identifier,
+		a.Node,
+	)
 
 	if e != nil {
 		if not_found.Is(e) {

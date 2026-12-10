@@ -1,7 +1,13 @@
 package proxmox
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
-func (c *Client) StopContainer(v *proxmox.Container) (*proxmox.Task, error) {
-	return v.Stop(c.context)
+func (c *Client) StopContainer(
+	x context.Context,
+	v *proxmox.Container,
+) (*proxmox.Task, error) {
+	return v.Stop(x)
 }

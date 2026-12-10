@@ -6,12 +6,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Forwards(phrase string) ([]*forward.Forward, error) {
+func (s *Service) Forwards(
+	x context.Context,
+	phrase string,
+) ([]*forward.Forward, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*forward.Forward, error) {
-			return s.client.Forwards(phrase)
+		func(y context.Context) ([]*forward.Forward, error) {
+			return s.client.Forwards(y, phrase)
 		},
 	)
 }

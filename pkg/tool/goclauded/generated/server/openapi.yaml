@@ -882,6 +882,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/LabelResponse"
+        "403":
+          description: The key is the user's to set, on the session's card in the web UI; nothing was written.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "409":
           description: The label does not hold the expected value; nothing was written.
           content:

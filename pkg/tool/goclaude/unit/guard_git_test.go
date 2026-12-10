@@ -60,15 +60,16 @@ func TestGitWriterWithExpandedPathBlocked(t *testing.T) {
 	)
 }
 
+func TestGitAddAllowed(t *testing.T) {
+	assert.String(t, "", guard.BlockReason("darwin", "git add -N pkg/a.go"))
+	assert.String(t, "", guard.BlockReason("darwin", "git add pkg/*.go"))
+	assert.String(t, "", guard.BlockReason("linux", "cd soil && git add -A"))
+}
+
 func TestGitHistoryWritersBlocked(t *testing.T) {
 	assert.String(
 		t,
-		"git add writes history - staging, committing and publishing belong to the user; leave it to them",
-		guard.BlockReason("darwin", "git add -N pkg/a.go"),
-	)
-	assert.String(
-		t,
-		"git commit writes history - staging, committing and publishing belong to the user; leave it to them",
+		"git commit writes history - committing and publishing belong to the user; leave it to them",
 		guard.BlockReason(
 			"darwin",
 			"git -C /tmp/repo -c user.name=x commit -m 'alfa'",
@@ -76,7 +77,7 @@ func TestGitHistoryWritersBlocked(t *testing.T) {
 	)
 	assert.String(
 		t,
-		"git push writes history - staging, committing and publishing belong to the user; leave it to them",
+		"git push writes history - committing and publishing belong to the user; leave it to them",
 		guard.BlockReason("linux", "cd soil && git push origin main"),
 	)
 }
@@ -104,27 +105,27 @@ func TestGitTagListingsAllowed(t *testing.T) {
 func TestGitTagCreationAndDeletionBlocked(t *testing.T) {
 	assert.String(
 		t,
-		"git tag writes history - staging, committing and publishing belong to the user; leave it to them",
+		"git tag writes history - committing and publishing belong to the user; leave it to them",
 		guard.BlockReason("darwin", "git tag v0.11.182"),
 	)
 	assert.String(
 		t,
-		"git tag writes history - staging, committing and publishing belong to the user; leave it to them",
+		"git tag writes history - committing and publishing belong to the user; leave it to them",
 		guard.BlockReason("darwin", "git tag -a v1.0.0 -m 'alfa'"),
 	)
 	assert.String(
 		t,
-		"git tag writes history - staging, committing and publishing belong to the user; leave it to them",
+		"git tag writes history - committing and publishing belong to the user; leave it to them",
 		guard.BlockReason("darwin", "git tag -d v0.11.181"),
 	)
 	assert.String(
 		t,
-		"git tag writes history - staging, committing and publishing belong to the user; leave it to them",
+		"git tag writes history - committing and publishing belong to the user; leave it to them",
 		guard.BlockReason("darwin", "git tag -lf v1.0.0"),
 	)
 	assert.String(
 		t,
-		"git tag writes history - staging, committing and publishing belong to the user; leave it to them",
+		"git tag writes history - committing and publishing belong to the user; leave it to them",
 		guard.BlockReason("darwin", "git tag \"$name\""),
 	)
 }
@@ -210,7 +211,7 @@ func TestGitMoveDryRunPassesUnasked(t *testing.T) {
 func TestGitInsideShellStringBlocked(t *testing.T) {
 	assert.String(
 		t,
-		"git commit writes history - staging, committing and publishing belong to the user; leave it to them",
+		"git commit writes history - committing and publishing belong to the user; leave it to them",
 		guard.BlockReason("darwin", "bash -c 'git commit -m alfa'"),
 	)
 	assert.String(
@@ -220,7 +221,7 @@ func TestGitInsideShellStringBlocked(t *testing.T) {
 	)
 	assert.String(
 		t,
-		"git push writes history - staging, committing and publishing belong to the user; leave it to them",
+		"git push writes history - committing and publishing belong to the user; leave it to them",
 		guard.BlockReason("linux", "eval git push origin main"),
 	)
 	assert.String(

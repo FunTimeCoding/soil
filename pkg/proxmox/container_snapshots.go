@@ -1,7 +1,13 @@
 package proxmox
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
-func (c *Client) ContainerSnapshots(v *proxmox.Container) ([]*proxmox.ContainerSnapshot, error) {
-	return v.Snapshots(c.context)
+func (c *Client) ContainerSnapshots(
+	x context.Context,
+	v *proxmox.Container,
+) ([]*proxmox.ContainerSnapshot, error) {
+	return v.Snapshots(x)
 }

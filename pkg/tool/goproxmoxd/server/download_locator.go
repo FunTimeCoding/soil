@@ -29,6 +29,7 @@ func (s *Server) DownloadLocator(
 	}
 
 	e = s.service.DownloadLocator(
+		x,
 		instance,
 		r.Name,
 		r.Storage,

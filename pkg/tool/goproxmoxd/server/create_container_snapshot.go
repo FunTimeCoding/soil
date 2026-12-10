@@ -38,6 +38,7 @@ func (s *Server) CreateContainerSnapshot(
 	}
 
 	taskIdentifier, e := s.service.CreateContainerSnapshot(
+		x,
 		instance,
 		int(r.Identifier),
 		node,

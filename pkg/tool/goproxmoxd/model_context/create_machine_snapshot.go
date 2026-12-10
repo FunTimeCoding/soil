@@ -28,6 +28,7 @@ func (s *Server) CreateMachineSnapshot(
 	}
 
 	taskIdentifier, e := s.service.CreateMachineSnapshot(
+		x,
 		instance,
 		a.Identifier,
 		a.Node,

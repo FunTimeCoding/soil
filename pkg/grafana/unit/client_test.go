@@ -55,6 +55,18 @@ func TestSaveDashboardOverwrites(t *testing.T) {
 	assert.StringContains(t, `"overwrite":true`, s.LastBody())
 }
 
+func TestHomeDashboardReadsOrganisationPreference(t *testing.T) {
+	s := upstream_server.New(
+		t,
+		upstream_server.WithObject(),
+		upstream_server.WithAnswer(`{"homeDashboardUID":"alfa","theme":""}`),
+	)
+	home, e := grafana_tester.New(t).Client(s.URL).HomeDashboard(t.Context())
+	assert.FatalOnError(t, e)
+	assert.String(t, "alfa", home)
+	assert.String(t, "/api/org/preferences", s.Last().URL.Path)
+}
+
 func TestMissingDashboardNotFound(t *testing.T) {
 	s := upstream_server.New(
 		t,

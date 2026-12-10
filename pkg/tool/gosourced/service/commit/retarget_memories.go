@@ -15,6 +15,7 @@ import (
 )
 
 func (s *Service) retargetMemories(
+	x context.Context,
 	outs []*sink.Sink,
 	dryRun bool,
 	r *output.Results,
@@ -36,11 +37,11 @@ func (s *Service) retargetMemories(
 
 	var reports []*retarget_report.Report
 	e := s.guard.Attempt(
-		context.Background(),
-		func(x context.Context) error {
+		x,
+		func(y context.Context) error {
 			var f error
 			reports, f = s.memory.PostReferencesRetarget(
-				x,
+				y,
 				move_set.New(paths, symbols),
 				dryRun,
 			)

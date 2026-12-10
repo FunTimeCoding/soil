@@ -20,14 +20,18 @@ func TestApplySavesEveryDashboard(t *testing.T) {
 func TestApplyHomeDashboardSet(t *testing.T) {
 	s := service_tester.New(t)
 	assert.Count(t, 0, s.Apply())
-	assert.String(t, "alfa", s.Client.HomeDashboard())
+	home, e := s.Client.HomeDashboard(t.Context())
+	assert.FatalOnError(t, e)
+	assert.String(t, "alfa", home)
 }
 
 func TestApplyHomeUnsetAfterFailedSave(t *testing.T) {
 	s := service_tester.New(t)
 	s.Client.Fail(s.Client.SaveDashboard, errors.New("alfa"))
 	s.Apply()
-	assert.String(t, "", s.Client.HomeDashboard())
+	home, e := s.Client.HomeDashboard(t.Context())
+	assert.FatalOnError(t, e)
+	assert.String(t, "", home)
 }
 
 func TestApplyDeletesUnnamedDashboard(t *testing.T) {

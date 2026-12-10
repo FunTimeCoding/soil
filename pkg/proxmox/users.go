@@ -1,7 +1,10 @@
 package proxmox
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
-func (c *Client) Users() ([]*proxmox.User, error) {
-	return c.client.Users(c.context)
+func (c *Client) Users(x context.Context) ([]*proxmox.User, error) {
+	return c.client.Users(x)
 }

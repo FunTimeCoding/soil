@@ -43,7 +43,11 @@ func TestEditEventKeepsCompletionTime(t *testing.T) {
 	events := s.Store.Events(
 		event_query.New().Kind(constant.Complete).SetLimit(1),
 	)
-	_, e := s.Event.EditEvent(events[0].Identifier, "corrected completion")
+	_, e := s.Event.EditEvent(
+		t.Context(),
+		events[0].Identifier,
+		"corrected completion",
+	)
 	assert.FatalOnError(t, e)
 	pushed := s.Pushed(constant.CompletionCollection)
 	assert.Count(t, 2, pushed)
@@ -72,8 +76,8 @@ func TestReconcileRepushesCompletionMissingTime(t *testing.T) {
 	)
 	assert.FatalOnError(t, e)
 	before := len(s.Pushed(constant.CompletionCollection))
-	assert.Count(t, 0, s.Document.ReconcileCompletions())
+	assert.Count(t, 0, s.Document.ReconcileCompletions(t.Context()))
 	assert.Integer(t, before+1, len(s.Pushed(constant.CompletionCollection)))
-	assert.Count(t, 0, s.Document.ReconcileCompletions())
+	assert.Count(t, 0, s.Document.ReconcileCompletions(t.Context()))
 	assert.Integer(t, before+1, len(s.Pushed(constant.CompletionCollection)))
 }

@@ -6,14 +6,15 @@ import (
 )
 
 func (s *Service) deleteDocument(
+	x context.Context,
 	collection string,
 	path string,
 ) error {
 	return s.queryGuard.Attempt(
-		context.Background(),
-		func(x context.Context) error {
+		x,
+		func(y context.Context) error {
 			_, e := s.query.DeleteDocument(
-				x,
+				y,
 				&client.DeleteDocumentParams{
 					Collection: collection,
 					Path:       path,

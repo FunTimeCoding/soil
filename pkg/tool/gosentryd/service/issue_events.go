@@ -8,16 +8,18 @@ import (
 )
 
 func (s *Service) IssueEvents(
+	x context.Context,
 	identifier string,
 	query string,
 	limit int,
 	cursor string,
 ) (*page.Page[response.Event], error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (*page.Page[response.Event], error) {
+		func(y context.Context) (*page.Page[response.Event], error) {
 			return s.client.IssueEvents(
+				y,
 				s.organization,
 				identifier,
 				query,

@@ -17,7 +17,7 @@ func (s *Server) FirewallStates(
 		phrase = *r.Params.Query
 	}
 
-	result, e := s.service.States(phrase)
+	result, e := s.service.States(x, phrase)
 
 	if unavailable.Is(e) {
 		return server.FirewallStates503JSONResponse{Error: e.Error()}, nil

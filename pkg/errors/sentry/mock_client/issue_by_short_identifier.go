@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/issue"
 )
 
 func (c *Client) IssueByShortIdentifier(
+	_ context.Context,
 	_ string,
 	identifier string,
 ) (*issue.Issue, error) {

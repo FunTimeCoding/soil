@@ -14,10 +14,10 @@ import (
 func TestWhoamiAndOrganizationsRead(t *testing.T) {
 	c := sentry.NewEnvironment()
 	defer c.Close()
-	u, e := c.Whoami()
+	u, e := c.Whoami(t.Context())
 	assert.FatalOnError(t, e)
 	assert.True(t, u.Identifier != "")
-	organizations, f := c.Organizations()
+	organizations, f := c.Organizations(t.Context())
 	assert.FatalOnError(t, f)
 	assert.NotEmpty(t, organizations)
 }
@@ -26,6 +26,7 @@ func TestMissingIssueIsNotFound(t *testing.T) {
 	owned := sentry.NewEnvironment()
 	defer owned.Close()
 	_, e := owned.IssueByIdentifier(
+		t.Context(),
 		environment.Required(constant.OrganizationEnvironment),
 		"999999999",
 	)

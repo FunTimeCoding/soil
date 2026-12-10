@@ -13,6 +13,7 @@ func (s *Server) firewallStates(
 	r mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	result, e := s.service.States(
+		x,
 		r.GetString(generativeConstant.ParameterQuery, ""),
 	)
 

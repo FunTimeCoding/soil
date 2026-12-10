@@ -1,7 +1,10 @@
 package proxmox
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
-func (c *Client) Domains() (proxmox.Domains, error) {
-	return c.client.Domains(c.context)
+func (c *Client) Domains(x context.Context) (proxmox.Domains, error) {
+	return c.client.Domains(x)
 }

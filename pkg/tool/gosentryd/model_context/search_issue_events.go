@@ -18,7 +18,13 @@ func (s *Server) SearchIssueEvents(
 		return response.Fail("identifier is required")
 	}
 
-	result, e := s.service.IssueEvents(a.Identifier, a.Query, a.Limit, a.Cursor)
+	result, e := s.service.IssueEvents(
+		x,
+		a.Identifier,
+		a.Query,
+		a.Limit,
+		a.Cursor,
+	)
 
 	if e != nil {
 		return s.answer(x, e)

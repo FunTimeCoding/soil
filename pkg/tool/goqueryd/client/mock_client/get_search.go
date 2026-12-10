@@ -8,9 +8,13 @@ import (
 )
 
 func (c *Client) GetSearch(
-	_ context.Context,
+	x context.Context,
 	p *client.GetSearchParams,
 ) (*client.SearchOutcome, error) {
+	if e := x.Err(); e != nil {
+		return nil, e
+	}
+
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

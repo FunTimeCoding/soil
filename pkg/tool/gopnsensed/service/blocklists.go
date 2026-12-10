@@ -6,12 +6,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Blocklists(phrase string) ([]*blocklist.Blocklist, error) {
+func (s *Service) Blocklists(
+	x context.Context,
+	phrase string,
+) ([]*blocklist.Blocklist, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*blocklist.Blocklist, error) {
-			return s.client.Blocklists(phrase)
+		func(y context.Context) ([]*blocklist.Blocklist, error) {
+			return s.client.Blocklists(y, phrase)
 		},
 	)
 }

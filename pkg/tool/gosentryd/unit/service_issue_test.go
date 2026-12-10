@@ -12,9 +12,9 @@ func TestUpdateIssueChangesStoredStatus(t *testing.T) {
 	o := service_tester.New(t)
 	o.Source.AddIssue("100", "41", constant.UnresolvedStatus)
 	s := o.Service()
-	_, e := s.UpdateIssue("100", constant.ResolvedStatus, "")
+	_, e := s.UpdateIssue(t.Context(), "100", constant.ResolvedStatus, "")
 	assert.FatalOnError(t, e)
-	issue, f := s.Issue("100")
+	issue, f := s.Issue(t.Context(), "100")
 	assert.FatalOnError(t, f)
 	assert.String(t, "resolved", issue.Status)
 }
@@ -24,10 +24,10 @@ func TestDeletedIssueIsNotFound(t *testing.T) {
 	o.Source.AddIssue("100", "41", constant.UnresolvedStatus)
 	o.Source.AddIssue("200", "41", constant.UnresolvedStatus)
 	s := o.Service()
-	assert.FatalOnError(t, s.DeleteIssue("100"))
-	_, e := s.Issue("100")
+	assert.FatalOnError(t, s.DeleteIssue(t.Context(), "100"))
+	_, e := s.Issue(t.Context(), "100")
 	assert.True(t, not_found.Is(e))
-	remaining, f := s.SearchIssues("", "", 0, "")
+	remaining, f := s.SearchIssues(t.Context(), "", "", 0, "")
 	assert.FatalOnError(t, f)
 	assert.Count(t, 1, remaining.Items)
 	assert.String(t, "200", remaining.Items[0].Identifier)
@@ -35,6 +35,7 @@ func TestDeletedIssueIsNotFound(t *testing.T) {
 
 func TestUpdatingMissingIssueIsNotFound(t *testing.T) {
 	_, e := service_tester.New(t).Service().UpdateIssue(
+		t.Context(),
 		"999",
 		constant.ResolvedStatus,
 		"",

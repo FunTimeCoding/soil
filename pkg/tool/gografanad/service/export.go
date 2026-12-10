@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/gografanad/export"
 	"github.com/funtimecoding/soil/pkg/tool/gografanad/types/exported"
 )
@@ -16,7 +17,7 @@ func (s *Service) Export(
 		return nil, e
 	}
 
-	home, f := s.homeIdentifier(x)
+	home, f := peer.Guarded(x, s.guard, s.client.HomeDashboard)
 
 	if f != nil {
 		return nil, f

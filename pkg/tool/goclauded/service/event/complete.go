@@ -1,11 +1,13 @@
 package event
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 )
 
 func (s *Service) Complete(
+	x context.Context,
 	sessionIdentifier string,
 	name string,
 	topic string,
@@ -49,7 +51,15 @@ func (s *Service) Complete(
 		return nil
 	}
 
-	s.report(s.document.PushCompletion(slug, c, message, metadata))
+	s.report(
+		s.document.PushCompletion(
+			context.WithoutCancel(x),
+			slug,
+			c,
+			message,
+			metadata,
+		),
+	)
 
 	return nil
 }

@@ -10,9 +10,9 @@ import (
 func TestQuietRefusalIsNotCapturedByGuard(t *testing.T) {
 	s := service_tester.New(t)
 	v := s.Service()
-	_, e := v.Issue("100")
+	_, e := v.Issue(t.Context(), "100")
 	assert.True(t, not_found.Is(e))
-	f := v.DeleteIssue("200")
+	f := v.DeleteIssue(t.Context(), "200")
 	assert.True(t, not_found.Is(f))
 	assert.Count(t, 0, s.Reporter.Events())
 }

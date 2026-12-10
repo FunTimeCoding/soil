@@ -99,7 +99,7 @@ func TestProfileLeavesTopicOutWhileGoquerydIsAway(t *testing.T) {
 	_, e := o.Service().CreateMemory(save_tester.Scoped("retry policy", ""))
 	assert.FatalOnError(t, e)
 	o.Indexer.Failure = unavailable.Format("goqueryd down")
-	result, _, f := o.Service().Profile("retry", "", false)
+	result, _, f := o.Service().Profile(t.Context(), "retry", "", false)
 	assert.FatalOnError(t, f)
 	notice := "goqueryd is away - topic-matched memories and completions left out"
 	assert.String(t, notice, result.Notice)
@@ -113,7 +113,7 @@ func TestProfileReportsFailureThatIsNoOutageAndStillAnswers(t *testing.T) {
 	_, e := o.Service().CreateMemory(save_tester.Scoped("retry policy", ""))
 	assert.FatalOnError(t, e)
 	o.Indexer.Failure = fmt.Errorf("goqueryd answered nonsense")
-	result, _, f := o.Service().Profile("retry", "", false)
+	result, _, f := o.Service().Profile(t.Context(), "retry", "", false)
 	assert.FatalOnError(t, f)
 	assert.String(
 		t,

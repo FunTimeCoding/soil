@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/opnsense/request"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/opnsense/request"
+)
 
 func (c *Client) SetHost(
+	_ context.Context,
 	_ string,
 	_ *request.Host,
 ) error {

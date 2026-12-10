@@ -1,6 +1,7 @@
 package sentry
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/constant"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
@@ -10,6 +11,7 @@ import (
 )
 
 func (c *Client) Issues(
+	x context.Context,
 	organization string,
 	projectIdentifier string,
 	period string,
@@ -24,6 +26,7 @@ func (c *Client) Issues(
 	}
 
 	result, e := readAll[response.Issue](
+		x,
 		c.basic,
 		fmt.Sprintf("organizations/%s/issues", organization),
 		query,

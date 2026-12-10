@@ -1,25 +1,28 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/proxmox/face"
 	"github.com/luthermonson/go-proxmox"
 )
 
 func (s *Service) ListStorages(
+	x context.Context,
 	instance string,
 	node string,
 ) (proxmox.Storages, error) {
 	return guarded(
+		x,
 		s,
 		instance,
-		func(c face.ProxmoxClient) (proxmox.Storages, error) {
-			n, e := c.Node(node)
+		func(y context.Context, c face.ProxmoxClient) (proxmox.Storages, error) {
+			n, e := c.Node(y, node)
 
 			if e != nil {
 				return nil, e
 			}
 
-			return c.Storages(n)
+			return c.Storages(y, n)
 		},
 	)
 }

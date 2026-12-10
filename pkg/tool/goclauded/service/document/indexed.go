@@ -7,6 +7,7 @@ import (
 )
 
 func (s *Service) indexed(
+	x context.Context,
 	collection string,
 ) (map[string]client.SearchResult, error) {
 	result := map[string]client.SearchResult{}
@@ -18,11 +19,11 @@ func (s *Service) indexed(
 		var outcome *client.ListOutcome
 
 		if e := s.queryGuard.Attempt(
-			context.Background(),
-			func(x context.Context) error {
+			x,
+			func(y context.Context) error {
 				var f error
 				outcome, f = s.query.GetList(
-					x,
+					y,
 					&client.GetListParams{
 						Collection: collection,
 						Limit:      &limit,

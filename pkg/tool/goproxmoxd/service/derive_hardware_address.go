@@ -1,11 +1,13 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/proxmox/face"
 	"github.com/funtimecoding/soil/pkg/proxmox/network_device"
 )
 
 func (s *Service) DeriveHardwareAddress(
+	x context.Context,
 	instance string,
 	identifier int,
 ) (string, *int, error) {
@@ -16,10 +18,11 @@ func (s *Service) DeriveHardwareAddress(
 	}
 
 	holder, f := guarded(
+		x,
 		s,
 		instance,
-		func(c face.ProxmoxClient) (*int, error) {
-			return s.addressHolder(c, address, identifier)
+		func(y context.Context, c face.ProxmoxClient) (*int, error) {
+			return s.addressHolder(y, c, address, identifier)
 		},
 	)
 

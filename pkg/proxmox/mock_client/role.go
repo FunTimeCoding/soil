@@ -1,8 +1,14 @@
 package mock_client
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
-func (c *Client) Role(_ string) (*proxmox.Permission, error) {
+func (c *Client) Role(
+	_ context.Context,
+	_ string,
+) (*proxmox.Permission, error) {
 	if c.failure != nil {
 		return nil, c.failure
 	}

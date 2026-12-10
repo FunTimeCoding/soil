@@ -1,7 +1,13 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
+)
 
-func (c *Client) Teams(_ string) ([]response.Team, error) {
+func (c *Client) Teams(
+	_ context.Context,
+	_ string,
+) ([]response.Team, error) {
 	return nil, c.Failure
 }

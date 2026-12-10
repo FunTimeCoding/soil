@@ -1,11 +1,14 @@
 package sentry
 
-import "github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
+)
 
-func (c *Client) Whoami() (*response.User, error) {
+func (c *Client) Whoami(x context.Context) (*response.User, error) {
 	var result response.User
 
-	if e := c.basic.Get("auth", nil, &result); e != nil {
+	if e := c.basic.Get(x, "auth", nil, &result); e != nil {
 		return nil, e
 	}
 

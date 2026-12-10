@@ -11,39 +11,26 @@ open work in a seed of its own. An item leaves this seed when it is done.
 ## Order
 
 1. Request contexts into the guarded services
-   (`error-handling/infrastructure.md`, Peers): calls a caller starts still pass
-   `context.Background()` to `go:pkg/peer.Guarded` or `Guard.Attempt` at each
-   call, or inside the pooled helper, in gopnsensed, goproxmoxd and gosentryd,
-   and in single calls - gomemoryd's profile reads, gosentryd's
-   `DeleteIssue`, gosourced's memory retarget and goclauded's document pushes
-   from `complete` and `summarize`. The work no caller starts keeps its own:
-   godashboardd's refresh, gobatteryd's poll, gogithubd's worker, goterraformd's
-   run targets, gomattermostd's monitor tick, notifier and watcher, gosaltd's
-   runner, goalertlogd's recording tick and goclauded's reconcile and sweep.
+   (`error-handling/infrastructure.md`, Peers): every call a caller starts hands
+   its `x` to `go:pkg/peer.Guarded` or `Guard.Attempt`. The work no caller
+   starts keeps its own: godashboardd's refresh, gobatteryd's poll, gogithubd's
+   worker, goterraformd's run targets, gomattermostd's monitor tick, notifier
+   and watcher, gosaltd's runner, goalertlogd's recording tick, and goclauded's
+   reconcile and sweep on the worker's context. Left is the Jira remainder
+   below.
 
-   The surfaces hold `x` and the service methods take none. Below the guard,
-   almost every callback discards its context because the upstream client's
-   methods take none, so the library client gains `x` before its daemon
+   The library client gains `x` down to its transport before its daemon
    threads one - a caller's context that stops at the guard only makes
-   `Attempt` abandon a trial whose failure was real. goatlassiand, gobandd,
-   gosublimed, goitermd, gogated, godirectoryd, gosaltd, gosecretd,
-   gojellyfind, goladybirdd, gohabiticad, gochromed, gographd, golinkaced,
-   gomattermostd and gonetboxd are done and are the shape to copy;
-   `go:pkg/directory` is the one for an upstream library taking no context,
-   dialing with `x` and closing the connection when the caller hangs up,
-   `go:pkg/browser/ladybird` the one for a socket, writing with `x` and no
-   longer waiting once it ends, and `go:pkg/browser/chromium` the one for a
-   library whose context is its session - `scope.Within` runs a call on a
-   child of the tab's context that ends with the caller, so hanging up aborts
-   the action and leaves the tab. A token refresh keeps its own context, as
-   `go:pkg/microsoft/graph`'s does: it rotates the refresh token before saving
-   it, and a caller hanging up between the two would lose it. Work a caller
-   and a tick both start takes the caller's context under `WithoutCancel` and
-   the tick's own, as gomattermostd's monitor pass does. `New` dialing at
-   construction keeps `Background` until construction takes a context, in
-   `go:pkg/chat/mattermost` as in Jira. A library with a raw path beside its
-   generated client proves each, as `go:pkg/netbox` does. Daemons sharing a
-   library go in the sitting that converts it. A daemon goes in one sitting:
+   `Attempt` abandon a trial whose failure was real. An upstream library
+   taking no context dials with `x` and closes the connection when the caller
+   hangs up; a socket writes with `x` and stops waiting once it ends; a library
+   whose context is its session runs each call on a child of it that ends with
+   the caller, so hanging up aborts the call and keeps the session. A token
+   refresh keeps its own context, since it rotates the refresh token before
+   saving it. Work a caller and a tick both start takes the caller's context
+   under `WithoutCancel` and the tick's own. A constructor that dials keeps
+   `Background` until construction takes a context. Daemons sharing a library
+   go in the sitting that converts it. A daemon goes in one sitting:
 
    - Survey: the client's methods and what each reaches, then its callers
      counted by receiver - the face's methods as well as the client's, under
@@ -54,22 +41,22 @@ open work in a seed of its own. An item leaves this seed when it is done.
      method it still calls. With nothing to ask, the build follows the survey
      without a go
    - The library client first: each method takes `x` down to its transport,
-     the face and the mock following, and a test at the transport that a
+     the face and the mock following, and a test at each transport that a
      cancelled caller never reaches the server, proven by an overlay that
      drops the context
    - Then the daemon: reads guard with `x`, and writes, several steps included,
-     with `context.WithoutCancel(x)`, as godiscordd's do; a pooled helper takes
+     with `context.WithoutCancel(x)`; a pooled helper takes
      `x` and hands its callback the context beside the client, and a helper that
      only hid the context from its callback goes
    - pine is not edited here: its calls take `x` when it next bumps soil
 
-   The Jira client still holds two sub-faces no daemon calls - board and
-   service desk, reached by pine and soil's examples - on the client's stored
-   `context`, which goes once they take `x`, leaving `New`'s own `User` dial
-   to decide what context construction takes. pine calls the twins through
-   the face, so a twin keeps its place there. `CustomerIssuesBasic` prints a
-   response and returns nothing, like the deleted `IssueV3` - count it in the
-   service desk step
+   The Jira client still holds two sub-faces no daemon calls - board and service
+   desk, reached by pine and soil's examples. Board calls go-jira's context-free
+   variants and service desk reads the client's stored `context`, which goes
+   once both take `x`, leaving `New`'s own `User` dial to decide what context
+   construction takes. pine calls the twins through the face, so a twin keeps
+   its place there. `CustomerIssuesBasic` prints a response and returns only an
+   error, like the deleted `IssueV3` - count it in the service desk step
 2. The daemon as owner in goanalyze: `unclosed_resource` was taught on a
    service owning what it built, so a test seam holding a daemon built from
    finished clients is not flagged. Nor does it see a release the
@@ -90,28 +77,28 @@ open work in a seed of its own. An item leaves this seed when it is done.
 ## Off the full shape
 
 - One-row lookups onto `go:pkg/relational.FindOne` and `FetchOne`
-  (`database.md`, Stores): 23 gorm `First` calls outside tests, none
-  `Take` - gogated 16, goclauded 3, and one each in godashboardd, goflightd,
-  gomaintlogd and gosproutd. A goanalyze
-  restricted call on `First` and `Take` holds the rule once this repository and
-  its consumers reach zero
+  (`database.md`, Stores). A goanalyze restricted call on `First` and `Take`
+  holds the rule once this repository and its consumers reach zero. What is left
+  in a repository:
+  `grep -rnE '\.(First|Take)\(' --include=*.go pkg/tool/*/store | grep -v _test.go`
 - golinkaced's mock still answers stubs; it takes gosublimed's shape and a
   shared-answers test. `pkg/linkace`'s `FromDaemon` converters went once mint
   and pine were ruled out as callers; its `Format` methods are reached only
   through reflection, which `deadcode` counts as live, so they wait for the
   reference count of exported declarations
 - Mock methods answering `nil, nil` where the client returns a value, each
-  gaining state when a test needs it: 58 of
-  `github.com/funtimecoding/soil/pkg/netbox/mock_client`, which also gain the
-  `Failure` check and the per-method one through
-  `github.com/funtimecoding/soil/pkg/failure`; `FieldMap`, `User`, `Project`
-  and `MetaIssueType` of the Jira mock
+  gaining state when a test needs it: the NetBox mock's
+  (`grep -l 'return nil, nil' pkg/netbox/mock_client/*.go`), which also gain
+  the `Failure` check and the per-method one through
+  `github.com/funtimecoding/soil/pkg/failure`; `FieldMap`, `User` and
+  `MetaIssueType` of the Jira mock
   (`github.com/funtimecoding/soil/pkg/atlassian/jira/mock_client`); and `Post`,
   `PostDefault`, `Reply`, `SubmitDialog`, `Team`, `UpdateChannelHeader` and
   `UploadFile` of the Mattermost mock
   (`github.com/funtimecoding/soil/pkg/chat/mattermost/mock_client`)
-- Most of the Proxmox mock's methods ignore `SetFailure`, 29 method files of
-  `github.com/funtimecoding/soil/pkg/gitlab/mock_client` ignore `Fail`, and
+- Most of the Proxmox mock's methods ignore `SetFailure`, many of
+  `github.com/funtimecoding/soil/pkg/gitlab/mock_client`'s never consult its
+  `failure`, and
   `RequestPowerState`, `ScreenService`, `ScreenSettings`, `Consent`, `Setup`,
   `EnableListener` and `EnableScreenService` of
   `github.com/funtimecoding/soil/pkg/band/mock_client` ignore it too - each
@@ -134,8 +121,7 @@ open work in a seed of its own. An item leaves this seed when it is done.
   about 12 s for a refused dial - before the error reaches a caller (gogitlabd
   builds with one retry, its guard owning anything longer);
   pkg/chat/mattermost's `New` panics and dials, so gomattermostd's start-up wait
-  never retries, and its face takes no context, so a caller's context stops at
-  the guard - no hang-up or trace reaches a post; pkg/gitlab's `Jobs` deletes
+  never retries; pkg/gitlab's `Jobs` deletes
   old pipelines from inside a read when `AutoCleanup` is set
 - A downstream daemon's 500 is captured twice, by the daemon and again by
   the caller reading it as `unexpected` - every daemon-to-daemon client,

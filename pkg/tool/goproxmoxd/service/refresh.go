@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/proxmox/face"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/sample"
 	"time"
@@ -13,8 +14,11 @@ func (s *Service) Refresh() []*sample.Sample {
 		start := time.Now()
 		v := sample.New(i.Name)
 		v.Failure = s.attempt(
+			context.Background(),
 			i.Name,
-			func(c face.ProxmoxClient) error { return s.sampleClient(c, v) },
+			func(y context.Context, c face.ProxmoxClient) error {
+				return s.sampleClient(y, c, v)
+			},
 		)
 		v.Duration = time.Since(start)
 		result = append(result, v)

@@ -13,6 +13,7 @@ func (s *Server) listSourceNat(
 	r mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	result, e := s.service.SourceNatRules(
+		x,
 		r.GetString(generativeConstant.ParameterQuery, ""),
 	)
 

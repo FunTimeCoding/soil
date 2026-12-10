@@ -22,7 +22,12 @@ func TestGuestConfigurationThatDoesNotExistIsNotFound(t *testing.T) {
 		"",
 	)
 	var m map[string]any
-	e := proxmox.Get(s.Client(), "/nodes/alfa/qemu/999/status/current", &m)
+	e := proxmox.Get(
+		t.Context(),
+		s.Client(),
+		"/nodes/alfa/qemu/999/status/current",
+		&m,
+	)
 	assert.True(t, not_found.Is(e))
 	assert.StringContains(t, "999.conf' does not exist", e.Error())
 }
@@ -35,7 +40,12 @@ func TestLockedGuestIsConflict(t *testing.T) {
 		"",
 	)
 	var m map[string]any
-	e := proxmox.Get(s.Client(), "/nodes/alfa/qemu/101/status/start", &m)
+	e := proxmox.Get(
+		t.Context(),
+		s.Client(),
+		"/nodes/alfa/qemu/101/status/start",
+		&m,
+	)
 	assert.True(t, conflict.Is(e))
 }
 
@@ -47,7 +57,12 @@ func TestPermissionCheckIsForbiddenAndStillNotAuthorized(t *testing.T) {
 		"",
 	)
 	var m map[string]any
-	e := proxmox.Get(s.Client(), "/nodes/alfa/qemu/101/status/current", &m)
+	e := proxmox.Get(
+		t.Context(),
+		s.Client(),
+		"/nodes/alfa/qemu/101/status/current",
+		&m,
+	)
 	assert.True(t, forbidden.Is(e))
 	assert.True(t, luthermonson.IsNotAuthorized(e))
 }
@@ -59,7 +74,7 @@ func TestNodeIsFoundWithoutAuditPermission(t *testing.T) {
 		"403 Permission check failed (/, Sys.Audit)",
 		"",
 	)
-	n, e := s.Client().Node("alfa")
+	n, e := s.Client().Node(t.Context(), "alfa")
 	assert.FatalOnError(t, e)
 	assert.String(t, "alfa", n.Name)
 }
@@ -73,9 +88,10 @@ func TestBadRequestCallerConfiguredIsValidation(t *testing.T) {
 		`{"data":null,"errors":{"memory":"type check ('integer') failed"}}`,
 	)
 	c := s.Client()
-	n, e := c.Node("alfa")
+	n, e := c.Node(t.Context(), "alfa")
 	assert.FatalOnError(t, e)
 	_, f := c.CreateMachine(
+		t.Context(),
 		n,
 		101,
 		luthermonson.VirtualMachineOption{Name: "memory", Value: "bravo"},
@@ -105,16 +121,18 @@ func TestBadRequestOnUpdateOrCloneIsValidation(t *testing.T) {
 		`{"data":null,"errors":{"name":"invalid format"}}`,
 	)
 	c := s.Client()
-	n, h := c.Node("alfa")
+	n, h := c.Node(t.Context(), "alfa")
 	assert.FatalOnError(t, h)
-	m, h := c.Machine(n, 101)
+	m, h := c.Machine(t.Context(), n, 101)
 	assert.FatalOnError(t, h)
 	f := c.UpdateMachineConfiguration(
+		t.Context(),
 		m,
 		luthermonson.VirtualMachineOption{Name: "cores", Value: 0},
 	)
 	assert.True(t, validation.Is(f))
 	_, _, g := c.CloneMachine(
+		t.Context(),
 		m,
 		&luthermonson.VirtualMachineCloneOptions{NewID: 102, Name: "bravo"},
 	)
@@ -129,7 +147,7 @@ func TestBadRequestDaemonWroteIsUnexpected(t *testing.T) {
 		`{"data":null,"errors":{"full":"value must be boolean"}}`,
 	)
 	var m map[string]any
-	e := proxmox.Get(s.Client(), "/nodes/alfa/qemu", &m)
+	e := proxmox.Get(t.Context(), s.Client(), "/nodes/alfa/qemu", &m)
 	assert.False(t, validation.Is(e))
 	assert.True(t, unexpected.Is(e))
 }
@@ -138,7 +156,7 @@ func TestAnyOtherServerErrorIsUnexpectedWithItsReason(t *testing.T) {
 	s := proxmox_server.New(t)
 	s.AnswerMessage("/cluster/resources", "500 cfs lock timeout", "")
 	var m map[string]any
-	e := proxmox.Get(s.Client(), "/cluster/resources", &m)
+	e := proxmox.Get(t.Context(), s.Client(), "/cluster/resources", &m)
 	assert.True(t, unexpected.Is(e))
 	assert.StringContains(t, "cfs lock timeout", e.Error())
 }

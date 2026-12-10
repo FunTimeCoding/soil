@@ -45,6 +45,7 @@ func (s *Server) complete(
 	}
 
 	if f := s.event.Complete(
+		x,
 		c.SessionIdentifier,
 		c.Callsign,
 		topic,

@@ -12,6 +12,7 @@ func (s *Server) addHost(
 	r mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	identifier, e := s.service.AddHost(
+		x,
 		hostRequest(r),
 		r.GetBool(constant.ParameterApply, true),
 	)

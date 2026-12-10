@@ -1,12 +1,14 @@
 package sentry
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
 	"strconv"
 )
 
 func (c *Client) IssueTagValues(
+	x context.Context,
 	organization string,
 	identifier string,
 	tag string,
@@ -21,6 +23,7 @@ func (c *Client) IssueTagValues(
 	var result []response.TagValue
 
 	if e := c.basic.Get(
+		x,
 		fmt.Sprintf(
 			"organizations/%s/issues/%s/tags/%s/values",
 			organization,

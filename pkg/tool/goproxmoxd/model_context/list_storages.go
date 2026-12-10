@@ -23,7 +23,7 @@ func (s *Server) ListStorages(
 		return s.captureDetail(x, e)
 	}
 
-	storages, e := s.service.ListStorages(instance, a.Node)
+	storages, e := s.service.ListStorages(x, instance, a.Node)
 
 	if e != nil {
 		return s.captureDetail(x, e)

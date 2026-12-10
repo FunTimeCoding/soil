@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/proxmox/face"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/model_context/argument/update_machine"
@@ -9,6 +10,7 @@ import (
 )
 
 func (s *Service) UpdateMachine(
+	x context.Context,
 	instance string,
 	a *update_machine.Machine,
 ) error {
@@ -95,9 +97,11 @@ func (s *Service) UpdateMachine(
 	}
 
 	return s.attempt(
+		context.WithoutCancel(x),
 		instance,
-		func(c face.ProxmoxClient) error {
+		func(y context.Context, c face.ProxmoxClient) error {
 			return s.updateMachineConfiguration(
+				y,
 				c,
 				a.Identifier,
 				a.Node,

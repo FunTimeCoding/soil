@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
-func (c *Client) Pools() ([]*proxmox.Pool, error) {
+func (c *Client) Pools(context.Context) ([]*proxmox.Pool, error) {
 	if c.failure != nil {
 		return nil, c.failure
 	}

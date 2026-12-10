@@ -14,6 +14,7 @@ func (s *Server) SetHost(
 	r server.SetHostRequestObject,
 ) (server.SetHostResponseObject, error) {
 	e := s.service.SetHost(
+		x,
 		r.Identifier,
 		convert.HostRequest(r.Body),
 		apply(r.Params.Apply),

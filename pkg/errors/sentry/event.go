@@ -1,11 +1,13 @@
 package sentry
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
 )
 
 func (c *Client) Event(
+	x context.Context,
 	organization string,
 	project string,
 	identifier string,
@@ -13,6 +15,7 @@ func (c *Client) Event(
 	var result response.Event
 
 	if e := c.basic.Get(
+		x,
 		fmt.Sprintf(
 			"projects/%s/%s/events/%s",
 			organization,

@@ -7,14 +7,15 @@ import (
 )
 
 func (s *Service) Event(
+	x context.Context,
 	project string,
 	identifier string,
 ) (*response.Event, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (*response.Event, error) {
-			return s.client.Event(s.organization, project, identifier)
+		func(y context.Context) (*response.Event, error) {
+			return s.client.Event(y, s.organization, project, identifier)
 		},
 	)
 }

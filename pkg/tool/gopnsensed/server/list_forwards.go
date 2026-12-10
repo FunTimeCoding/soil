@@ -17,7 +17,7 @@ func (s *Server) ListForwards(
 		phrase = *r.Params.Query
 	}
 
-	result, e := s.service.Forwards(phrase)
+	result, e := s.service.Forwards(x, phrase)
 
 	if unavailable.Is(e) {
 		return server.ListForwards503JSONResponse{Error: e.Error()}, nil

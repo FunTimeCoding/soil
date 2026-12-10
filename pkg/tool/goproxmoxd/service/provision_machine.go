@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/proxmox/face"
 	"github.com/funtimecoding/soil/pkg/proxmox/network_device"
@@ -9,6 +10,7 @@ import (
 )
 
 func (s *Service) provisionMachine(
+	x context.Context,
 	c face.ProxmoxClient,
 	instance string,
 	m *create_machine.Machine,
@@ -16,7 +18,7 @@ func (s *Service) provisionMachine(
 	identifier := m.Identifier
 
 	if identifier <= 0 {
-		v, e := c.NextIdentifier()
+		v, e := c.NextIdentifier(x)
 
 		if e != nil {
 			return 0, e
@@ -35,20 +37,20 @@ func (s *Service) provisionMachine(
 		m.HardwareAddress = address
 	}
 
-	node, e := c.Node(m.Node)
+	node, e := c.Node(x, m.Node)
 
 	if e != nil {
 		return 0, e
 	}
 
 	options := m.BuildOptions()
-	task, e := c.CreateMachine(node, identifier, options...)
+	task, e := c.CreateMachine(x, node, identifier, options...)
 
 	if e != nil {
 		return 0, e
 	}
 
-	e = c.AwaitTask(task, 300)
+	e = c.AwaitTask(x, task, 300)
 
 	if e != nil {
 		return 0, e
@@ -61,13 +63,14 @@ func (s *Service) provisionMachine(
 			diskSize = 32
 		}
 
-		vm, e := c.Machine(node, identifier)
+		vm, e := c.Machine(x, node, identifier)
 
 		if e != nil {
 			return 0, e
 		}
 
 		resizeTask, e := c.ResizeDisk(
+			x,
 			vm,
 			constant.PrimaryDiskOption,
 			fmt.Sprintf("%dG", diskSize),
@@ -77,7 +80,7 @@ func (s *Service) provisionMachine(
 			return 0, e
 		}
 
-		e = c.AwaitTask(resizeTask, 120)
+		e = c.AwaitTask(x, resizeTask, 120)
 
 		if e != nil {
 			return 0, e
@@ -85,19 +88,19 @@ func (s *Service) provisionMachine(
 	}
 
 	if m.Start {
-		vm, e := c.Machine(node, identifier)
+		vm, e := c.Machine(x, node, identifier)
 
 		if e != nil {
 			return 0, e
 		}
 
-		startTask, e := c.StartMachine(vm)
+		startTask, e := c.StartMachine(x, vm)
 
 		if e != nil {
 			return 0, e
 		}
 
-		e = c.AwaitTask(startTask, 120)
+		e = c.AwaitTask(x, startTask, 120)
 
 		if e != nil {
 			return 0, e

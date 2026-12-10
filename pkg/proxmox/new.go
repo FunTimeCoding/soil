@@ -1,7 +1,6 @@
 package proxmox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/proxmox/constant"
 	"github.com/funtimecoding/soil/pkg/proxmox/refusal_transport"
 	"github.com/funtimecoding/soil/pkg/web/locator"
@@ -14,7 +13,7 @@ func New(
 	host string,
 	o ...Option,
 ) *Client {
-	result := &Client{context: context.Background()}
+	result := &Client{}
 
 	for _, p := range o {
 		p(result)

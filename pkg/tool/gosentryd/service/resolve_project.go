@@ -1,13 +1,19 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/errors/not_found"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/not_found"
+)
 
-func (s *Service) resolveProject(slug string) (string, error) {
+func (s *Service) resolveProject(
+	x context.Context,
+	slug string,
+) (string, error) {
 	if slug == "" {
 		return "", nil
 	}
 
-	projects, e := s.Projects()
+	projects, e := s.Projects(x)
 
 	if e != nil {
 		return "", e

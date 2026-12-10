@@ -29,7 +29,7 @@ func (s *Server) CreateMachine(
 	}
 
 	m := convertCreateMachine(r.Body)
-	identifier, e := s.service.CreateMachine(instance, m)
+	identifier, e := s.service.CreateMachine(x, instance, m)
 
 	switch {
 	case validation.Is(e):

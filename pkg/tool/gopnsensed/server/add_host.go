@@ -13,6 +13,7 @@ func (s *Server) AddHost(
 	r server.AddHostRequestObject,
 ) (server.AddHostResponseObject, error) {
 	identifier, e := s.service.AddHost(
+		x,
 		convert.HostRequest(r.Body),
 		apply(r.Params.Apply),
 	)

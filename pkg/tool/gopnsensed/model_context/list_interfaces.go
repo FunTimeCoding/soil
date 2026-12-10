@@ -11,7 +11,7 @@ func (s *Server) listInterfaces(
 	x context.Context,
 	_ mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Interfaces()
+	result, e := s.service.Interfaces(x)
 
 	if e != nil {
 		return s.answer(x, e)

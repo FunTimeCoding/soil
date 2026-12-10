@@ -12,7 +12,7 @@ func (s *Server) FindOrganizations(
 	_ mcp.CallToolRequest,
 	_ argument.FindOrganizations,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Organizations()
+	result, e := s.service.Organizations(x)
 
 	if e != nil {
 		return s.answer(x, e)

@@ -5,8 +5,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 )
 
-func (s *Service) Reconcile(context.Context) []error {
-	summaries := s.ReconcileSummaries()
+func (s *Service) Reconcile(x context.Context) []error {
+	summaries := s.ReconcileSummaries(x)
 
 	for _, e := range summaries {
 		if unavailable.Is(e) {
@@ -14,5 +14,5 @@ func (s *Service) Reconcile(context.Context) []error {
 		}
 	}
 
-	return append(summaries, s.ReconcileCompletions()...)
+	return append(summaries, s.ReconcileCompletions(x)...)
 }

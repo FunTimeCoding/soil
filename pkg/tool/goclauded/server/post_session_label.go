@@ -3,6 +3,7 @@ package server
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
+	"github.com/funtimecoding/soil/pkg/errors/forbidden"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 )
 
@@ -55,6 +56,12 @@ func (s *Server) PostSessionLabel(
 	}
 
 	if e != nil {
+		if forbidden.Is(e) {
+			return server.PostSessionLabel403JSONResponse(
+				server.Error{Error: e.Error()},
+			), nil
+		}
+
 		if conflict.Is(e) {
 			return server.PostSessionLabel409JSONResponse(
 				server.Error{Error: e.Error()},

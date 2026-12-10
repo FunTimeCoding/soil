@@ -21,10 +21,10 @@ func TestUnreachableHypervisorFailsFastWithoutBeingAskedAgain(t *testing.T) {
 			errorsConstant.Refused,
 		),
 	)
-	_, e := s.ListNodes("alfa")
+	_, e := s.ListNodes(t.Context(), "alfa")
 	assert.True(t, unavailable.Is(e))
 	o.Alfa().Hypervisor.SetFailure(nil)
-	_, f := s.ListNodes("alfa")
+	_, f := s.ListNodes(t.Context(), "alfa")
 	assert.True(t, unavailable.Is(f))
 	assert.StringContains(t, "proxmox:alfa unreachable since", f.Error())
 }
@@ -32,9 +32,9 @@ func TestUnreachableHypervisorFailsFastWithoutBeingAskedAgain(t *testing.T) {
 func TestMissingGuestLeavesGuardClosed(t *testing.T) {
 	o := service_tester.New(t)
 	s := o.Service()
-	_, e := s.GetMachine("alfa", 999, "alfa")
+	_, e := s.GetMachine(t.Context(), "alfa", 999, "alfa")
 	assert.True(t, not_found.Is(e))
-	nodes, f := s.ListNodes("alfa")
+	nodes, f := s.ListNodes(t.Context(), "alfa")
 	assert.FatalOnError(t, f)
 	assert.Count(t, 1, nodes)
 }

@@ -1,7 +1,10 @@
 package proxmox
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
-func (c *Client) Pools() ([]*proxmox.Pool, error) {
-	return c.client.Pools(c.context)
+func (c *Client) Pools(x context.Context) ([]*proxmox.Pool, error) {
+	return c.client.Pools(x)
 }

@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
@@ -17,6 +18,7 @@ import (
 )
 
 func (s *Service) Profile(
+	x context.Context,
 	topic string,
 	scope string,
 	t bool,
@@ -79,7 +81,7 @@ func (s *Service) Profile(
 	var completed []client.SearchResult
 
 	if scope == "" {
-		results, g := s.ListCompletions()
+		results, g := s.ListCompletions(x)
 
 		if n := s.queryNotice(g); n != "" {
 			notice = n
@@ -98,7 +100,7 @@ func (s *Service) Profile(
 		}
 
 		var g error
-		matched, g = s.SearchRelevant(topic, 20, exclude)
+		matched, g = s.SearchRelevant(x, topic, 20, exclude)
 
 		if n := s.queryNotice(g); n != "" {
 			notice = n

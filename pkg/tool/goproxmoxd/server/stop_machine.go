@@ -36,6 +36,7 @@ func (s *Server) StopMachine(
 	}
 
 	taskIdentifier, e := s.service.StopMachine(
+		x,
 		instance,
 		int(r.Identifier),
 		node,

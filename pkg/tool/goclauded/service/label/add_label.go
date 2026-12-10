@@ -7,6 +7,10 @@ func (s *Service) AddLabel(
 	key string,
 	value string,
 ) (string, error) {
+	if r := refusal(key, value); r != nil {
+		return "", r
+	}
+
 	old, e := s.store.AddLabel(sessionIdentifier, key, value)
 
 	if e != nil {

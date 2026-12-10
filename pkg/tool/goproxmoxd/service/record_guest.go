@@ -7,6 +7,7 @@ import (
 )
 
 func (s *Service) recordGuest(
+	x context.Context,
 	name string,
 	status string,
 ) {
@@ -14,7 +15,6 @@ func (s *Service) recordGuest(
 		return
 	}
 
-	x := context.Background()
 	machines, e := s.netboxMachines(x)
 
 	if e == nil && len(machines[name]) > 1 {

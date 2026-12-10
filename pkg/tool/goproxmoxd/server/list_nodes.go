@@ -29,7 +29,7 @@ func (s *Server) ListNodes(
 		return server.ListNodes500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	nodes, e := s.service.ListNodes(instance)
+	nodes, e := s.service.ListNodes(x, instance)
 
 	switch {
 	case validation.Is(e):

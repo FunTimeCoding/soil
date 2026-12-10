@@ -1,8 +1,12 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/proxmox/face"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/proxmox/face"
+)
 
 func (s *Service) resolveNodeNames(
+	x context.Context,
 	c face.ProxmoxClient,
 	node string,
 ) ([]string, error) {
@@ -10,7 +14,7 @@ func (s *Service) resolveNodeNames(
 		return []string{node}, nil
 	}
 
-	nodes, e := c.Nodes()
+	nodes, e := c.Nodes(x)
 
 	if e != nil {
 		return nil, e

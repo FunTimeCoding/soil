@@ -20,7 +20,7 @@ func (s *Server) GetIssueTagValues(
 		return response.Fail("tag is required")
 	}
 
-	result, e := s.service.IssueTagValues(a.Identifier, a.Tag, a.Limit)
+	result, e := s.service.IssueTagValues(x, a.Identifier, a.Tag, a.Limit)
 
 	if e != nil {
 		return s.answer(x, e)

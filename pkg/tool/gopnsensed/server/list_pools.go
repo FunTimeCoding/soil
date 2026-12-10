@@ -17,7 +17,7 @@ func (s *Server) ListPools(
 		phrase = *r.Params.Query
 	}
 
-	result, e := s.service.Pools(phrase)
+	result, e := s.service.Pools(x, phrase)
 
 	if unavailable.Is(e) {
 		return server.ListPools503JSONResponse{Error: e.Error()}, nil

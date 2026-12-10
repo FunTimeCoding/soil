@@ -27,7 +27,7 @@ func (s *Server) summarize(
 		return response.Fail("body is required: %v", e)
 	}
 
-	if f := s.event.Summarize(c.SessionIdentifier, c.Callsign, body); f != nil {
+	if f := s.event.Summarize(x, c.SessionIdentifier, c.Callsign, body); f != nil {
 		return s.answer(x, f)
 	}
 

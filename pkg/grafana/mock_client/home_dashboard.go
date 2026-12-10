@@ -1,8 +1,14 @@
 package mock_client
 
-func (c *Client) HomeDashboard() string {
+import "context"
+
+func (c *Client) HomeDashboard(context.Context) (string, error) {
+	if e := c.failures.Caller(); e != nil {
+		return "", e
+	}
+
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 
-	return c.home
+	return c.home, nil
 }

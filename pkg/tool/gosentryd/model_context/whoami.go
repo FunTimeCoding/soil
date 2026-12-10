@@ -12,7 +12,7 @@ func (s *Server) Whoami(
 	_ mcp.CallToolRequest,
 	_ argument.Whoami,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Whoami()
+	result, e := s.service.Whoami(x)
 
 	if e != nil {
 		return s.answer(x, e)

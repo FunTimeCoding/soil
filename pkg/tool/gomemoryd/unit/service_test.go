@@ -152,7 +152,7 @@ func TestServiceCreateMemoryRejectsReservedScope(t *testing.T) {
 
 func TestServiceProfileRejectsReservedScope(t *testing.T) {
 	o := service_tester.New(t)
-	_, _, e := o.Service().Profile("", constant.AllScope, false)
+	_, _, e := o.Service().Profile(t.Context(), "", constant.AllScope, false)
 	assert.True(t, validation.Is(e))
 }
 
@@ -255,7 +255,7 @@ func TestServiceProfileScoped(t *testing.T) {
 	first.Ordinal = 1
 	_, i := o.Service().CreateMemory(first)
 	assert.FatalOnError(t, i)
-	result, _, g := o.Service().Profile("", "alfa", false)
+	result, _, g := o.Service().Profile(t.Context(), "", "alfa", false)
 	assert.FatalOnError(t, g)
 	assert.Count(t, 1, result.Index)
 	assert.String(t, "scoped entry", result.Index[0].Name)
@@ -264,7 +264,7 @@ func TestServiceProfileScoped(t *testing.T) {
 	assert.String(t, "second shard", result.Index[0].Children[1])
 	assert.Count(t, 0, result.Completions)
 	assert.Count(t, 0, result.Impressions)
-	defaultResult, _, h := o.Service().Profile("", "", false)
+	defaultResult, _, h := o.Service().Profile(t.Context(), "", "", false)
 	assert.FatalOnError(t, h)
 	assert.Count(t, 1, defaultResult.Index)
 	assert.String(t, "default entry", defaultResult.Index[0].Name)

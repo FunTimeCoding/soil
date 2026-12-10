@@ -16,7 +16,7 @@ func (s *Server) GetIssue(
 		return response.Fail("identifier is required")
 	}
 
-	result, e := s.service.Issue(a.Identifier)
+	result, e := s.service.Issue(x, a.Identifier)
 
 	if e != nil {
 		return s.answer(x, e)

@@ -24,7 +24,7 @@ func (s *Server) UpdateMachine(
 		return s.captureDetail(x, e)
 	}
 
-	e = s.service.UpdateMachine(instance, &a)
+	e = s.service.UpdateMachine(x, instance, &a)
 
 	if e != nil {
 		if not_found.Is(e) || validation.Is(e) {

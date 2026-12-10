@@ -6,12 +6,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Aliases(phrase string) ([]*alias.Alias, error) {
+func (s *Service) Aliases(
+	x context.Context,
+	phrase string,
+) ([]*alias.Alias, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*alias.Alias, error) {
-			return s.client.Aliases(phrase)
+		func(y context.Context) ([]*alias.Alias, error) {
+			return s.client.Aliases(y, phrase)
 		},
 	)
 }

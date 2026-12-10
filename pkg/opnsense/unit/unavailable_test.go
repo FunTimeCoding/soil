@@ -15,6 +15,6 @@ func TestRestartingOpnsenseIsUnavailable(t *testing.T) {
 		upstream_server.WithTLS(),
 		upstream_server.WithStatus(http.StatusServiceUnavailable),
 	)
-	_, e := opnsense_tester.New(t, s.URL).Leases("")
+	_, e := opnsense_tester.New(t, s.URL).Leases(t.Context(), "")
 	assert.True(t, unavailable.Is(e))
 }

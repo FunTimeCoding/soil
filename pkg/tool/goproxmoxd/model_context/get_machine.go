@@ -23,7 +23,7 @@ func (s *Server) GetMachine(
 		return s.captureDetail(x, e)
 	}
 
-	vm, e := s.service.GetMachine(instance, a.Identifier, a.Node)
+	vm, e := s.service.GetMachine(x, instance, a.Identifier, a.Node)
 
 	if e != nil {
 		if not_found.Is(e) {

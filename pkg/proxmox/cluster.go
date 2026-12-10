@@ -1,7 +1,10 @@
 package proxmox
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
-func (c *Client) Cluster() (*proxmox.Cluster, error) {
-	return c.client.Cluster(c.context)
+func (c *Client) Cluster(x context.Context) (*proxmox.Cluster, error) {
+	return c.client.Cluster(x)
 }

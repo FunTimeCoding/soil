@@ -2,11 +2,14 @@ package service
 
 import "context"
 
-func (s *Service) DeleteIssue(identifier string) error {
+func (s *Service) DeleteIssue(
+	x context.Context,
+	identifier string,
+) error {
 	return s.guard.Attempt(
-		context.Background(),
-		func(context.Context) error {
-			return s.client.DeleteIssue(s.organization, identifier)
+		context.WithoutCancel(x),
+		func(y context.Context) error {
+			return s.client.DeleteIssue(y, s.organization, identifier)
 		},
 	)
 }

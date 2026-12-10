@@ -1,6 +1,7 @@
 package mock_client
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/proxmox/constant"
 	"github.com/luthermonson/go-proxmox"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) ClusterResources(
+	_ context.Context,
 	filters ...string,
 ) (proxmox.ClusterResources, error) {
 	if c.failure != nil {

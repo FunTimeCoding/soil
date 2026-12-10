@@ -1,7 +1,13 @@
 package proxmox
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
-func (c *Client) UpdatesPending(n *proxmox.Node) ([]*proxmox.APTUpdate, error) {
-	return n.APTUpdates(c.context)
+func (c *Client) UpdatesPending(
+	x context.Context,
+	n *proxmox.Node,
+) ([]*proxmox.APTUpdate, error) {
+	return n.APTUpdates(x)
 }

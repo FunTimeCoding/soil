@@ -1,6 +1,7 @@
 package release
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/check/release/option"
@@ -11,7 +12,8 @@ func collect(
 	c face.SentryClient,
 	o *option.Release,
 ) []response.Release {
-	result, e := c.Releases(o.Organization, o.Query, o.Limit)
+	x := context.Background()
+	result, e := c.Releases(x, o.Organization, o.Query, o.Limit)
 	errors.PanicOnError(e)
 
 	return result

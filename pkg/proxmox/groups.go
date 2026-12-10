@@ -1,7 +1,10 @@
 package proxmox
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
-func (c *Client) Groups() (proxmox.Groups, error) {
-	return c.client.Groups(c.context)
+func (c *Client) Groups(x context.Context) (proxmox.Groups, error) {
+	return c.client.Groups(x)
 }

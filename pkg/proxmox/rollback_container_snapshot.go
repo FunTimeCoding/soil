@@ -1,10 +1,14 @@
 package proxmox
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
 func (c *Client) RollbackContainerSnapshot(
+	x context.Context,
 	v *proxmox.Container,
 	name string,
 ) (*proxmox.Task, error) {
-	return v.Snapshot(name).Rollback(c.context, false)
+	return v.Snapshot(name).Rollback(x, false)
 }

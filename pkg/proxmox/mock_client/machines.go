@@ -1,11 +1,15 @@
 package mock_client
 
 import (
+	"context"
 	"fmt"
 	"github.com/luthermonson/go-proxmox"
 )
 
-func (c *Client) Machines(n *proxmox.Node) (proxmox.VirtualMachines, error) {
+func (c *Client) Machines(
+	_ context.Context,
+	n *proxmox.Node,
+) (proxmox.VirtualMachines, error) {
 	nodeMachines, okay := c.machines[n.Name]
 
 	if !okay {

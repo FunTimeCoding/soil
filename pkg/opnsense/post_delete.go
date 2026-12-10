@@ -1,6 +1,7 @@
 package opnsense
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	"github.com/funtimecoding/soil/pkg/opnsense/constant"
@@ -8,6 +9,7 @@ import (
 )
 
 func postDelete(
+	x context.Context,
 	c *Client,
 	subject string,
 	path string,
@@ -15,7 +17,7 @@ func postDelete(
 ) error {
 	var out response.Save
 
-	if e := c.basic.Post(path, struct{}{}, &out); e != nil {
+	if e := c.basic.Post(x, path, struct{}{}, &out); e != nil {
 		return e
 	}
 

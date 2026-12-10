@@ -1,5 +1,10 @@
 package service
 
-func (s *Service) ReconfigureDnsmasq() error {
-	return s.attempt(s.client.ReconfigureDnsmasq)
+import "context"
+
+func (s *Service) ReconfigureDnsmasq(x context.Context) error {
+	return s.guard.Attempt(
+		context.WithoutCancel(x),
+		s.client.ReconfigureDnsmasq,
+	)
 }

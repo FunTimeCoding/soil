@@ -13,6 +13,7 @@ func (s *Server) listHosts(
 	r mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	result, e := s.service.Hosts(
+		x,
 		r.GetString(generativeConstant.ParameterQuery, ""),
 	)
 

@@ -1,8 +1,14 @@
 package mock_client
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
-func (c *Client) Group(name string) (*proxmox.Group, error) {
+func (c *Client) Group(
+	_ context.Context,
+	name string,
+) (*proxmox.Group, error) {
 	if c.failure != nil {
 		return nil, c.failure
 	}

@@ -13,7 +13,7 @@ func TestNodeStatusReadsFractionalWait(t *testing.T) {
 		"200 OK",
 		`{"data":{"cpu":0.05,"wait":0.000123456789012345,"idle":0}}`,
 	)
-	s, e := r.Client().NodeStatus("alfa")
+	s, e := r.Client().NodeStatus(t.Context(), "alfa")
 	assert.FatalOnError(t, e)
 	assert.Float(t, 0.000123456789012345, s.Wait)
 }

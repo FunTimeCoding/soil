@@ -9,6 +9,10 @@ func (s *Service) SetLabel(
 	key string,
 	value string,
 ) (string, error) {
+	if r := refusal(key, value); r != nil {
+		return "", r
+	}
+
 	old, e := s.store.SetLabel(sessionIdentifier, key, label_value.Parse(value))
 
 	if e != nil {

@@ -15,7 +15,7 @@ func TestReconcileSweepsCompletionUnderFormerName(t *testing.T) {
 	s.Store.EditAlias("session-1", "ash-night")
 	s.Complete("session-1", "Ash", "search index", "indexed the corpus")
 	s.Store.EditAlias("session-1", "ash-blair")
-	assert.Count(t, 0, s.Document.ReconcileCompletions())
+	assert.Count(t, 0, s.Document.ReconcileCompletions(t.Context()))
 	assert.Count(t, 1, s.Query.Deleted)
 	assert.String(t, "completions", s.Query.Deleted[0].Collection)
 	assert.String(t, "ash-night/1", s.Query.Deleted[0].Path)
@@ -33,7 +33,7 @@ func TestReconcileSweepsCompletionUnderFormerName(t *testing.T) {
 			},
 		),
 	)
-	assert.Count(t, 0, s.Document.ReconcileCompletions())
+	assert.Count(t, 0, s.Document.ReconcileCompletions(t.Context()))
 	assert.Count(t, 1, s.Query.Deleted)
 }
 
@@ -45,9 +45,9 @@ func TestReconcileSweepsSummaryUnderFormerName(t *testing.T) {
 		t,
 		s.Store.Store.UpsertSummary("session-1", "Ash", "indexed the corpus"),
 	)
-	assert.Count(t, 0, s.Document.ReconcileSummaries())
+	assert.Count(t, 0, s.Document.ReconcileSummaries(t.Context()))
 	s.Store.EditAlias("session-1", "ash-blair")
-	assert.Count(t, 0, s.Document.ReconcileSummaries())
+	assert.Count(t, 0, s.Document.ReconcileSummaries(t.Context()))
 	assert.Count(t, 1, s.Query.Deleted)
 	assert.String(t, "summaries", s.Query.Deleted[0].Collection)
 	assert.String(t, "ash-night", s.Query.Deleted[0].Path)
@@ -69,6 +69,6 @@ func TestReconcileLeavesDocumentOfUnknownSession(t *testing.T) {
 		},
 	)
 	assert.FatalOnError(t, e)
-	assert.Count(t, 0, s.Document.ReconcileCompletions())
+	assert.Count(t, 0, s.Document.ReconcileCompletions(t.Context()))
 	assert.Count(t, 0, s.Query.Deleted)
 }

@@ -1,7 +1,13 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/opnsense/alias"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/opnsense/alias"
+)
 
-func (c *Client) Aliases(_ string) ([]*alias.Alias, error) {
+func (c *Client) Aliases(
+	_ context.Context,
+	_ string,
+) ([]*alias.Alias, error) {
 	return nil, c.Failure
 }

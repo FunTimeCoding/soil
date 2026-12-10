@@ -1,7 +1,13 @@
 package proxmox
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
-func (c *Client) MachineSnapshots(v *proxmox.VirtualMachine) ([]*proxmox.VirtualMachineSnapshot, error) {
-	return v.Snapshots(c.context)
+func (c *Client) MachineSnapshots(
+	x context.Context,
+	v *proxmox.VirtualMachine,
+) ([]*proxmox.VirtualMachineSnapshot, error) {
+	return v.Snapshots(x)
 }

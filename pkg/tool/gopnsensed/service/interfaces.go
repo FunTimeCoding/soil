@@ -6,12 +6,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Interfaces() ([]*network_interface.Interface, error) {
+func (s *Service) Interfaces(x context.Context) ([]*network_interface.Interface, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*network_interface.Interface, error) {
-			return s.client.Interfaces()
+		func(y context.Context) ([]*network_interface.Interface, error) {
+			return s.client.Interfaces(y)
 		},
 	)
 }

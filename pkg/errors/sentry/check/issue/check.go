@@ -1,6 +1,7 @@
 package issue
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/console/age_scale"
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
@@ -15,7 +16,8 @@ func Check(
 	o *option.Issue,
 	c face.SentryClient,
 ) {
-	elements := c.MustIssuesSimple(o.Organization, o.Projects, o.Verbose)
+	x := context.Background()
+	elements := c.MustIssuesSimple(x, o.Organization, o.Projects, o.Verbose)
 
 	if o.Notation {
 		printNotation(elements, o)

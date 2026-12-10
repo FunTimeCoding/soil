@@ -16,7 +16,7 @@ func (s *Server) GetIssueEvent(
 		return response.Fail("identifier is required")
 	}
 
-	result, e := s.service.LatestEvent(a.Identifier)
+	result, e := s.service.LatestEvent(x, a.Identifier)
 
 	if e != nil {
 		return s.answer(x, e)

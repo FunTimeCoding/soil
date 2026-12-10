@@ -47,6 +47,7 @@ func (s *Server) CloneMachine(
 	}
 
 	newIdentifier, e := s.service.CloneMachine(
+		x,
 		instance,
 		a.Identifier,
 		a.Node,

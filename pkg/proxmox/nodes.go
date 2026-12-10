@@ -1,7 +1,10 @@
 package proxmox
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
-func (c *Client) Nodes() (proxmox.NodeStatuses, error) {
-	return c.client.Nodes(c.context)
+func (c *Client) Nodes(x context.Context) (proxmox.NodeStatuses, error) {
+	return c.client.Nodes(x)
 }

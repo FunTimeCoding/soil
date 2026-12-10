@@ -1,7 +1,13 @@
 package proxmox
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
-func (c *Client) Storages(n *proxmox.Node) (proxmox.Storages, error) {
-	return n.Storages(c.context)
+func (c *Client) Storages(
+	x context.Context,
+	n *proxmox.Node,
+) (proxmox.Storages, error) {
+	return n.Storages(x)
 }

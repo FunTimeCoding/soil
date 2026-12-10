@@ -1,12 +1,14 @@
 package sentry
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/basic"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	"net/url"
 )
 
 func readAll[T any](
+	x context.Context,
 	b *basic.Client,
 	path string,
 	query url.Values,
@@ -15,7 +17,7 @@ func readAll[T any](
 	var cursor string
 
 	for {
-		p, e := readPage[T](b, path, query, cursor)
+		p, e := readPage[T](x, b, path, query, cursor)
 
 		if e != nil {
 			return nil, e

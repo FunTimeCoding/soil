@@ -35,7 +35,7 @@ func (s *Server) edit(
 		return s.answer(x, g)
 	}
 
-	_, g = s.event.EditEvent(uint(identifier), message)
+	_, g = s.event.EditEvent(x, uint(identifier), message)
 
 	if g != nil {
 		if not_found.Is(g) {

@@ -17,7 +17,7 @@ func (s *Server) FirewallLog(
 		limit = *r.Params.Limit
 	}
 
-	result, e := s.service.Log(limit)
+	result, e := s.service.Log(x, limit)
 
 	if unavailable.Is(e) {
 		return server.FirewallLog503JSONResponse{Error: e.Error()}, nil

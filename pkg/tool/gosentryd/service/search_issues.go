@@ -8,22 +8,24 @@ import (
 )
 
 func (s *Service) SearchIssues(
+	x context.Context,
 	query string,
 	project string,
 	limit int,
 	cursor string,
 ) (*page.Page[response.Issue], error) {
-	identifier, e := s.resolveProject(project)
+	identifier, e := s.resolveProject(x, project)
 
 	if e != nil {
 		return nil, e
 	}
 
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (*page.Page[response.Issue], error) {
+		func(y context.Context) (*page.Page[response.Issue], error) {
 			return s.client.SearchIssues(
+				y,
 				s.organization,
 				query,
 				identifier,

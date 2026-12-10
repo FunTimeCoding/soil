@@ -35,7 +35,7 @@ func (s *Server) ListMachines(
 		node = *r.Params.Node
 	}
 
-	machines, e := s.service.ListMachines(instance, node)
+	machines, e := s.service.ListMachines(x, instance, node)
 
 	switch {
 	case validation.Is(e):

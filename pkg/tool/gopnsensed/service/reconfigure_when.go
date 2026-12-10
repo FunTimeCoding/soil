@@ -1,9 +1,14 @@
 package service
 
-func (s *Service) reconfigureWhen(apply bool) error {
+import "context"
+
+func (s *Service) reconfigureWhen(
+	x context.Context,
+	apply bool,
+) error {
 	if !apply {
 		return nil
 	}
 
-	return s.client.ReconfigureDnsmasq()
+	return s.client.ReconfigureDnsmasq(x)
 }

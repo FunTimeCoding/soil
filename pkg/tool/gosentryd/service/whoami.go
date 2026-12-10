@@ -6,12 +6,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Whoami() (*response.User, error) {
+func (s *Service) Whoami(x context.Context) (*response.User, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (*response.User, error) {
-			return s.client.Whoami()
+		func(y context.Context) (*response.User, error) {
+			return s.client.Whoami(y)
 		},
 	)
 }

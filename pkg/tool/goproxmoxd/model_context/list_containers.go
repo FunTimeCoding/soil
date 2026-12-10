@@ -19,7 +19,7 @@ func (s *Server) ListContainers(
 		return s.captureDetail(x, e)
 	}
 
-	containers, e := s.service.ListContainers(instance, a.Node)
+	containers, e := s.service.ListContainers(x, instance, a.Node)
 
 	if e != nil {
 		return s.captureDetail(x, e)

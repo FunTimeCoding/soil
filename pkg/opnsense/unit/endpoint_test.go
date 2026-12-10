@@ -25,6 +25,7 @@ func TestGetSendsKeyAndQuery(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		opnsense_tester.Basic(t, s.URL, false).Get(
+			t.Context(),
 			constant.LogRead,
 			map[string]string{"limit": "5"},
 			&out,
@@ -50,6 +51,7 @@ func TestPostSendsNotation(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		opnsense_tester.Basic(t, s.URL, false).Post(
+			t.Context(),
 			constant.HostAdd,
 			map[string]string{"host": "charlie"},
 			&out,
@@ -67,7 +69,12 @@ func TestPostSendsNotation(t *testing.T) {
 func TestMissingEndpointIsNotFound(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithStatus(http.StatusNotFound))
 	var out map[string]any
-	e := opnsense_tester.Basic(t, s.URL, false).Get("delta/echo", nil, &out)
+	e := opnsense_tester.Basic(t, s.URL, false).Get(
+		t.Context(),
+		"delta/echo",
+		nil,
+		&out,
+	)
 	assert.True(t, not_found.Is(e))
 }
 
@@ -80,7 +87,12 @@ func TestRefusalCarriesMessage(t *testing.T) {
 		),
 	)
 	var out map[string]any
-	e := opnsense_tester.Basic(t, s.URL, false).Get("delta/echo", nil, &out)
+	e := opnsense_tester.Basic(t, s.URL, false).Get(
+		t.Context(),
+		"delta/echo",
+		nil,
+		&out,
+	)
 	assert.True(t, unexpected.Is(e))
 	assert.StringContains(t, "status: 401: Authentication Failed", e.Error())
 }
@@ -101,10 +113,20 @@ func TestUntrustedReachesSelfSignedFirewall(t *testing.T) {
 	var out map[string]string
 	assert.FatalOnError(
 		t,
-		opnsense_tester.Basic(t, s.URL, true).Get("foxtrot", nil, &out),
+		opnsense_tester.Basic(t, s.URL, true).Get(
+			t.Context(),
+			"foxtrot",
+			nil,
+			&out,
+		),
 	)
 	assert.String(t, "ok", out["status"])
-	e := opnsense_tester.Basic(t, s.URL, false).Get("foxtrot", nil, &out)
+	e := opnsense_tester.Basic(t, s.URL, false).Get(
+		t.Context(),
+		"foxtrot",
+		nil,
+		&out,
+	)
 	assert.True(t, unreachable.Is(e))
 	assert.StringContains(t, "untrusted certificate", e.Error())
 }

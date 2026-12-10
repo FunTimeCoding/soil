@@ -35,7 +35,7 @@ func (s *Server) GetContainer(
 		node = *r.Params.Node
 	}
 
-	ct, e := s.service.GetContainer(instance, int(r.Identifier), node)
+	ct, e := s.service.GetContainer(x, instance, int(r.Identifier), node)
 
 	switch {
 	case validation.Is(e):

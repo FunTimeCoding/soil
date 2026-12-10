@@ -1,6 +1,7 @@
 package sentry
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/constant"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/basic"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/page"
@@ -8,6 +9,7 @@ import (
 )
 
 func readPage[T any](
+	x context.Context,
 	b *basic.Client,
 	path string,
 	query url.Values,
@@ -24,7 +26,7 @@ func readPage[T any](
 	}
 
 	result := &page.Page[T]{}
-	next, e := b.GetPage(path, q, &result.Items)
+	next, e := b.GetPage(x, path, q, &result.Items)
 
 	if e != nil {
 		return nil, e

@@ -36,6 +36,7 @@ func (s *Server) ShutdownContainer(
 	}
 
 	taskIdentifier, e := s.service.ShutdownContainer(
+		x,
 		instance,
 		int(r.Identifier),
 		node,

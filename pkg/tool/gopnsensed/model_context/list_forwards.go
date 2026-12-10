@@ -13,6 +13,7 @@ func (s *Server) listForwards(
 	r mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	result, e := s.service.Forwards(
+		x,
 		r.GetString(generativeConstant.ParameterQuery, ""),
 	)
 

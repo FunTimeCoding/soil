@@ -1,12 +1,16 @@
 package proxmox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/luthermonson/go-proxmox"
 )
 
-func (c *Client) MustRole(name string) *proxmox.Permission {
-	result, e := c.Role(name)
+func (c *Client) MustRole(
+	x context.Context,
+	name string,
+) *proxmox.Permission {
+	result, e := c.Role(x, name)
 	errors.PanicOnError(e)
 
 	return result

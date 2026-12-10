@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
-func (c *Client) Domains() (proxmox.Domains, error) {
+func (c *Client) Domains(context.Context) (proxmox.Domains, error) {
 	if c.failure != nil {
 		return nil, c.failure
 	}

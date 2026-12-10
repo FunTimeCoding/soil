@@ -41,7 +41,7 @@ func (s *Server) DeleteMachine(
 		purge = *r.Params.Purge
 	}
 
-	e = s.service.DeleteMachine(instance, int(r.Identifier), node, purge)
+	e = s.service.DeleteMachine(x, instance, int(r.Identifier), node, purge)
 
 	switch {
 	case validation.Is(e):

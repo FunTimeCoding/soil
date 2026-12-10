@@ -19,7 +19,7 @@ func (s *Server) ListMachines(
 		return s.captureDetail(x, e)
 	}
 
-	machines, e := s.service.ListMachines(instance, a.Node)
+	machines, e := s.service.ListMachines(x, instance, a.Node)
 
 	if e != nil {
 		return s.captureDetail(x, e)

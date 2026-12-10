@@ -1,7 +1,9 @@
 package counting_source
 
-func (c *Client) ReconfigureDnsmasq() error {
+import "context"
+
+func (c *Client) ReconfigureDnsmasq(x context.Context) error {
 	c.reconfigured++
 
-	return c.OpnsenseClient.ReconfigureDnsmasq()
+	return c.OpnsenseClient.ReconfigureDnsmasq(x)
 }

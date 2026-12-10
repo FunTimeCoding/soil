@@ -6,12 +6,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) SourceNatRules(phrase string) ([]*source_nat.Rule, error) {
+func (s *Service) SourceNatRules(
+	x context.Context,
+	phrase string,
+) ([]*source_nat.Rule, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*source_nat.Rule, error) {
-			return s.client.SourceNatRules(phrase)
+		func(y context.Context) ([]*source_nat.Rule, error) {
+			return s.client.SourceNatRules(y, phrase)
 		},
 	)
 }

@@ -1,16 +1,17 @@
 package opnsense
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/opnsense/constant"
 	"github.com/funtimecoding/soil/pkg/opnsense/network_interface"
 	"github.com/funtimecoding/soil/pkg/opnsense/response"
 	"sort"
 )
 
-func (c *Client) Interfaces() ([]*network_interface.Interface, error) {
+func (c *Client) Interfaces(x context.Context) ([]*network_interface.Interface, error) {
 	var out map[string]response.NetworkInterface
 
-	if e := c.basic.Get(constant.InterfaceState, nil, &out); e != nil {
+	if e := c.basic.Get(x, constant.InterfaceState, nil, &out); e != nil {
 		return nil, e
 	}
 

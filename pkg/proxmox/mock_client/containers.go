@@ -1,11 +1,15 @@
 package mock_client
 
 import (
+	"context"
 	"fmt"
 	"github.com/luthermonson/go-proxmox"
 )
 
-func (c *Client) Containers(n *proxmox.Node) (proxmox.Containers, error) {
+func (c *Client) Containers(
+	_ context.Context,
+	n *proxmox.Node,
+) (proxmox.Containers, error) {
 	nodeContainers, okay := c.containers[n.Name]
 
 	if !okay {

@@ -1,7 +1,10 @@
 package proxmox
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
-func (c *Client) Roles() ([]*proxmox.Role, error) {
-	return c.client.Roles(c.context)
+func (c *Client) Roles(x context.Context) ([]*proxmox.Role, error) {
+	return c.client.Roles(x)
 }

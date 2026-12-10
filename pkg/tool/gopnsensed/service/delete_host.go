@@ -1,16 +1,20 @@
 package service
 
+import "context"
+
 func (s *Service) DeleteHost(
+	x context.Context,
 	identifier string,
 	apply bool,
 ) error {
-	return s.attempt(
-		func() error {
-			if e := s.client.DeleteHost(identifier); e != nil {
+	return s.guard.Attempt(
+		context.WithoutCancel(x),
+		func(y context.Context) error {
+			if e := s.client.DeleteHost(y, identifier); e != nil {
 				return e
 			}
 
-			return s.reconfigureWhen(apply)
+			return s.reconfigureWhen(y, apply)
 		},
 	)
 }

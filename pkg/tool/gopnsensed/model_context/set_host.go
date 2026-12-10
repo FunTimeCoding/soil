@@ -15,6 +15,7 @@ func (s *Server) setHost(
 	identifier := r.GetString(generativeConstant.ParameterIdentifier, "")
 
 	if e := s.service.SetHost(
+		x,
 		identifier,
 		hostRequest(r),
 		r.GetBool(constant.ParameterApply, true),

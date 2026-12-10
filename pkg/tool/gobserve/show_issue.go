@@ -1,6 +1,7 @@
 package gobserve
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/face"
 	timeConstant "github.com/funtimecoding/soil/pkg/time/constant"
@@ -11,7 +12,8 @@ func showIssue(
 	organization string,
 	shortIdentifier string,
 ) {
-	i := c.MustIssueByShortIdentifier(organization, shortIdentifier)
+	x := context.Background()
+	i := c.MustIssueByShortIdentifier(x, organization, shortIdentifier)
 
 	if i == nil {
 		console.Format("Issue not found: %s\n", shortIdentifier)
@@ -46,7 +48,7 @@ func showIssue(
 		console.Format("Culprit:  %s\n", r.Culprit)
 	}
 
-	e := c.MustLatestEvent(organization, r.Identifier)
+	e := c.MustLatestEvent(x, organization, r.Identifier)
 	console.Line()
 	console.Format("Latest Event: %s\n", e.EventIdentifier)
 

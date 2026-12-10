@@ -17,7 +17,7 @@ func (s *Server) ListLeases(
 		phrase = *r.Params.Query
 	}
 
-	result, e := s.service.Leases(phrase)
+	result, e := s.service.Leases(x, phrase)
 
 	if unavailable.Is(e) {
 		return server.ListLeases503JSONResponse{Error: e.Error()}, nil

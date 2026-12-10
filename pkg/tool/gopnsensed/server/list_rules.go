@@ -17,7 +17,7 @@ func (s *Server) ListRules(
 		phrase = *r.Params.Query
 	}
 
-	result, e := s.service.Rules(phrase)
+	result, e := s.service.Rules(x, phrase)
 
 	if unavailable.Is(e) {
 		return server.ListRules503JSONResponse{Error: e.Error()}, nil

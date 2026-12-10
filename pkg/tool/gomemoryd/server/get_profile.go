@@ -17,7 +17,7 @@ func (s *Server) GetProfile(
 	}
 
 	showDetail := r.Params.Detail != nil && *r.Params.Detail
-	result, d, e := s.service.Profile(topic, "", showDetail)
+	result, d, e := s.service.Profile(x, topic, "", showDetail)
 
 	if e != nil {
 		return server.GetProfile500JSONResponse(*s.answer(x, e)), nil

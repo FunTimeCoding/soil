@@ -17,24 +17,61 @@ import (
 )
 
 type OpnsenseClient interface {
-	Leases(phrase string) ([]*lease.Lease, error)
-	Hosts(phrase string) ([]*host.Host, error)
-	Pools(phrase string) ([]*pool.Pool, error)
-	Rules(phrase string) ([]*rule.Rule, error)
-	Aliases(phrase string) ([]*alias.Alias, error)
-	SourceNatRules(phrase string) ([]*source_nat.Rule, error)
-	Forwards(phrase string) ([]*forward.Forward, error)
-	Blocklists(phrase string) ([]*blocklist.Blocklist, error)
-	Interfaces() ([]*network_interface.Interface, error)
-	Log(limit int) ([]*log_entry.Entry, error)
-	States(phrase string) ([]*state.State, error)
-	AddHost(h *request.Host) (string, error)
+	Leases(
+		x context.Context,
+		phrase string,
+	) ([]*lease.Lease, error)
+	Hosts(
+		x context.Context,
+		phrase string,
+	) ([]*host.Host, error)
+	Pools(
+		x context.Context,
+		phrase string,
+	) ([]*pool.Pool, error)
+	Rules(
+		x context.Context,
+		phrase string,
+	) ([]*rule.Rule, error)
+	Aliases(
+		x context.Context,
+		phrase string,
+	) ([]*alias.Alias, error)
+	SourceNatRules(
+		x context.Context,
+		phrase string,
+	) ([]*source_nat.Rule, error)
+	Forwards(
+		x context.Context,
+		phrase string,
+	) ([]*forward.Forward, error)
+	Blocklists(
+		x context.Context,
+		phrase string,
+	) ([]*blocklist.Blocklist, error)
+	Interfaces(x context.Context) ([]*network_interface.Interface, error)
+	Log(
+		x context.Context,
+		limit int,
+	) ([]*log_entry.Entry, error)
+	States(
+		x context.Context,
+		phrase string,
+	) ([]*state.State, error)
+	AddHost(
+		x context.Context,
+		h *request.Host,
+	) (string, error)
 	SetHost(
+		x context.Context,
 		identifier string,
 		h *request.Host,
 	) error
-	DeleteHost(identifier string) error
-	ReconfigureDnsmasq() error
+	DeleteHost(
+		x context.Context,
+		identifier string,
+	) error
+	ReconfigureDnsmasq(x context.Context) error
 	Reachable(x context.Context) error
 	Address() string
 	Close()

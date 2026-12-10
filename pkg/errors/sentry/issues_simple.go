@@ -1,6 +1,7 @@
 package sentry
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/constant"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
@@ -9,11 +10,12 @@ import (
 )
 
 func (c *Client) IssuesSimple(
+	x context.Context,
 	organization string,
 	projects []string,
 	verbose bool,
 ) ([]*issue.Issue, error) {
-	all, e := c.OrganizationProjects(organization)
+	all, e := c.OrganizationProjects(x, organization)
 
 	if e != nil {
 		return nil, e
@@ -35,6 +37,7 @@ func (c *Client) IssuesSimple(
 		}
 
 		issues, f := c.Issues(
+			x,
 			organization,
 			p.Identifier,
 			constant.PeriodFortnight,

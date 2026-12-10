@@ -1,6 +1,7 @@
 package commit
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/system"
@@ -10,6 +11,7 @@ import (
 )
 
 func (s *Service) attempt(
+	x context.Context,
 	directory string,
 	packagePaths []string,
 	dryRun bool,
@@ -82,7 +84,7 @@ func (s *Service) attempt(
 	)
 
 	if dryRun {
-		s.retargetMemories(outs, true, r)
+		s.retargetMemories(x, outs, true, r)
 		r.MarkPlanned()
 
 		return r, nil
@@ -94,7 +96,7 @@ func (s *Service) attempt(
 		return committed, e
 	}
 
-	s.retargetMemories(outs, false, committed)
+	s.retargetMemories(context.WithoutCancel(x), outs, false, committed)
 
 	return committed, nil
 }

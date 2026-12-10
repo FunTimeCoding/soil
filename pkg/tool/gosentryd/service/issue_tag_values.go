@@ -7,15 +7,17 @@ import (
 )
 
 func (s *Service) IssueTagValues(
+	x context.Context,
 	identifier string,
 	tag string,
 	limit int,
 ) ([]response.TagValue, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]response.TagValue, error) {
+		func(y context.Context) ([]response.TagValue, error) {
 			return s.client.IssueTagValues(
+				y,
 				s.organization,
 				identifier,
 				tag,

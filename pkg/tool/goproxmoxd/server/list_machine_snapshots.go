@@ -36,6 +36,7 @@ func (s *Server) ListMachineSnapshots(
 	}
 
 	snapshots, e := s.service.ListMachineSnapshots(
+		x,
 		instance,
 		int(r.Identifier),
 		node,

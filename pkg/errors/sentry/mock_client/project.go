@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
 )
 
 func (c *Client) Project(
+	_ context.Context,
 	_ string,
 	projectSlug string,
 ) (*response.Project, error) {

@@ -15,6 +15,7 @@ func (s *Server) deleteHost(
 	identifier := r.GetString(generativeConstant.ParameterIdentifier, "")
 
 	if e := s.service.DeleteHost(
+		x,
 		identifier,
 		r.GetBool(constant.ParameterApply, true),
 	); e != nil {

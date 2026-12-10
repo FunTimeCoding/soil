@@ -19,7 +19,7 @@ func (s *Server) ListNodes(
 		return s.captureDetail(x, e)
 	}
 
-	nodes, e := s.service.ListNodes(instance)
+	nodes, e := s.service.ListNodes(x, instance)
 
 	if e != nil {
 		return s.captureDetail(x, e)

@@ -1,6 +1,7 @@
 package sentry
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/constant"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
@@ -10,6 +11,7 @@ import (
 )
 
 func (c *Client) SearchEvents(
+	x context.Context,
 	organization string,
 	query string,
 	project string,
@@ -42,6 +44,7 @@ func (c *Client) SearchEvents(
 
 	var answer response.EventSearch
 	next, e := c.basic.GetPage(
+		x,
 		fmt.Sprintf("organizations/%s/events", organization),
 		q,
 		&answer,

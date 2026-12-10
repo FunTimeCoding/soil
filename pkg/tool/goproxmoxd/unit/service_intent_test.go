@@ -12,7 +12,7 @@ func TestStartedMachineIsRecordedActive(t *testing.T) {
 	o := service_tester.New(t, service_tester.WithNetbox())
 	o.Alfa().Hypervisor.AddMachine("alfa", 101, "alfa")
 	v := o.Service()
-	_, e := v.StartMachine("alfa", 101, "")
+	_, e := v.StartMachine(t.Context(), "alfa", 101, "")
 	assert.FatalOnError(t, e)
 	assert.String(t, "active", *o.Netbox.UpdatedMachines["alfa"].Status)
 }
@@ -21,7 +21,7 @@ func TestShutDownContainerIsRecordedOffline(t *testing.T) {
 	o := service_tester.New(t, service_tester.WithNetbox())
 	o.Alfa().Hypervisor.AddContainer("alfa", 201, "bravo")
 	v := o.Service()
-	_, e := v.ShutdownContainer("alfa", 201, "")
+	_, e := v.ShutdownContainer(t.Context(), "alfa", 201, "")
 	assert.FatalOnError(t, e)
 	assert.String(t, "offline", *o.Netbox.UpdatedMachines["bravo"].Status)
 }

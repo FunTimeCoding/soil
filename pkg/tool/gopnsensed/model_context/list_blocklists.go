@@ -13,6 +13,7 @@ func (s *Server) listBlocklists(
 	r mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	result, e := s.service.Blocklists(
+		x,
 		r.GetString(generativeConstant.ParameterQuery, ""),
 	)
 

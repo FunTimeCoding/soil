@@ -10,7 +10,7 @@ func (s *Server) ReconfigureDnsmasq(
 	x context.Context,
 	_ server.ReconfigureDnsmasqRequestObject,
 ) (server.ReconfigureDnsmasqResponseObject, error) {
-	e := s.service.ReconfigureDnsmasq()
+	e := s.service.ReconfigureDnsmasq(x)
 
 	if unavailable.Is(e) {
 		return server.ReconfigureDnsmasq503JSONResponse{Error: e.Error()}, nil

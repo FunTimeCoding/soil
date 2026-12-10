@@ -36,6 +36,7 @@ func (s *Server) ResetMachine(
 	}
 
 	taskIdentifier, e := s.service.ResetMachine(
+		x,
 		instance,
 		int(r.Identifier),
 		node,

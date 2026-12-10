@@ -17,7 +17,7 @@ func (s *Server) ListAliases(
 		phrase = *r.Params.Query
 	}
 
-	result, e := s.service.Aliases(phrase)
+	result, e := s.service.Aliases(x, phrase)
 
 	if unavailable.Is(e) {
 		return server.ListAliases503JSONResponse{Error: e.Error()}, nil

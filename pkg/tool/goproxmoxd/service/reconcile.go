@@ -26,10 +26,11 @@ func (s *Service) Reconcile(
 	}
 
 	resources, e := guarded(
+		x,
 		s,
 		hypervisor,
-		func(c face.ProxmoxClient) (proxmox.ClusterResources, error) {
-			return c.ClusterResources()
+		func(y context.Context, c face.ProxmoxClient) (proxmox.ClusterResources, error) {
+			return c.ClusterResources(y)
 		},
 	)
 

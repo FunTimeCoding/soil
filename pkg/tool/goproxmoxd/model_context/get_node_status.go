@@ -22,7 +22,7 @@ func (s *Server) GetNodeStatus(
 		return s.captureDetail(x, e)
 	}
 
-	result, e := s.service.GetNodeStatus(instance, a.Node)
+	result, e := s.service.GetNodeStatus(x, instance, a.Node)
 
 	if e != nil {
 		return s.captureDetail(x, e)

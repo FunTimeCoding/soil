@@ -13,6 +13,7 @@ func (s *Server) listRules(
 	r mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	result, e := s.service.Rules(
+		x,
 		r.GetString(generativeConstant.ParameterQuery, ""),
 	)
 

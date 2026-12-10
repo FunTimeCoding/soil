@@ -22,7 +22,7 @@ func (s *Server) ListNetworks(
 		return s.captureDetail(x, e)
 	}
 
-	networks, e := s.service.ListNetworks(instance, a.Node)
+	networks, e := s.service.ListNetworks(x, instance, a.Node)
 
 	if e != nil {
 		return s.captureDetail(x, e)

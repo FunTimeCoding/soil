@@ -7,7 +7,7 @@ import (
 
 const GrantLookupTimeout = 2 * time.Second
 const (
-	GitHistoryReason    = "git %s writes history - staging, committing and publishing belong to the user; leave it to them"
+	GitHistoryReason    = "git %s writes history - committing and publishing belong to the user; leave it to them"
 	GitUnreadableReason = "git %s with a path from an expansion, a glob or stdin, or with nothing after --, cannot be read before it runs - write every path out literally"
 	GitAskReason        = "git %s rewrites the shared index or work tree: %s"
 	GitWholeTree        = "everything it covers"
@@ -31,7 +31,6 @@ const (
 
 var (
 	GitHistoryWriters = []string{
-		"add",
 		"am",
 		"cherry-pick",
 		"commit",
@@ -83,7 +82,7 @@ var (
 		"--exec-path",
 		"--super-prefix",
 	}
-	GitGrantedWriters     = []string{"add", "commit", "push"}
+	GitGrantedWriters     = []string{"commit", "push"}
 	GitRefusedPushOptions = []string{
 		"--force",
 		"--force-with-lease",

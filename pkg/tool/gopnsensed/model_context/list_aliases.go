@@ -13,6 +13,7 @@ func (s *Server) listAliases(
 	r mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	result, e := s.service.Aliases(
+		x,
 		r.GetString(generativeConstant.ParameterQuery, ""),
 	)
 

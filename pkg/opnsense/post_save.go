@@ -1,6 +1,7 @@
 package opnsense
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/opnsense/constant"
@@ -8,6 +9,7 @@ import (
 )
 
 func postSave(
+	x context.Context,
 	c *Client,
 	subject string,
 	path string,
@@ -16,7 +18,7 @@ func postSave(
 ) (*response.Save, error) {
 	var out response.Save
 
-	if e := c.basic.Post(path, body, &out); e != nil {
+	if e := c.basic.Post(x, path, body, &out); e != nil {
 		return nil, e
 	}
 

@@ -15,7 +15,13 @@ func (s *Server) SearchEvents(
 	_ mcp.CallToolRequest,
 	a argument.SearchEvents,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.SearchEvents(a.Query, a.Project, a.Limit, a.Cursor)
+	result, e := s.service.SearchEvents(
+		x,
+		a.Query,
+		a.Project,
+		a.Limit,
+		a.Cursor,
+	)
 
 	if not_found.Is(e) {
 		return response.Fail(e.Error())

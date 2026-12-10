@@ -1,6 +1,7 @@
 package document
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/connection"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/generated/client"
 	"maps"
@@ -8,6 +9,7 @@ import (
 )
 
 func (s *Service) sweep(
+	x context.Context,
 	collection string,
 	indexed map[string]client.SearchResult,
 	current map[string]bool,
@@ -23,7 +25,7 @@ func (s *Service) sweep(
 			continue
 		}
 
-		if e := s.deleteDocument(collection, path); e != nil {
+		if e := s.deleteDocument(x, collection, path); e != nil {
 			failed = append(failed, e)
 
 			if connection.Classify(e) != nil {

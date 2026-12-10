@@ -7,14 +7,15 @@ import (
 )
 
 func (s *Service) Releases(
+	x context.Context,
 	query string,
 	limit int,
 ) ([]response.Release, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]response.Release, error) {
-			return s.client.Releases(s.organization, query, limit)
+		func(y context.Context) ([]response.Release, error) {
+			return s.client.Releases(y, s.organization, query, limit)
 		},
 	)
 }

@@ -16,9 +16,9 @@ func TestStorageStatusFilled(t *testing.T) {
 		`{"data":{"type":"dir","content":"iso,snippets","enabled":1}}`,
 	)
 	c := s.Client()
-	n, e := c.Node("alfa")
+	n, e := c.Node(t.Context(), "alfa")
 	assert.FatalOnError(t, e)
-	result, e := c.Storage(n, "bravo")
+	result, e := c.Storage(t.Context(), n, "bravo")
 	assert.FatalOnError(t, e)
 	assert.String(t, "alfa", result.Node)
 	assert.String(t, "bravo", result.Name)
@@ -35,8 +35,8 @@ func TestMissingStorageNotFound(t *testing.T) {
 		"",
 	)
 	c := s.Client()
-	n, e := c.Node("alfa")
+	n, e := c.Node(t.Context(), "alfa")
 	assert.FatalOnError(t, e)
-	_, e = c.Storage(n, "bravo")
+	_, e = c.Storage(t.Context(), n, "bravo")
 	assert.True(t, not_found.Is(e))
 }

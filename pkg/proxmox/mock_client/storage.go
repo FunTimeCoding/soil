@@ -1,12 +1,14 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/proxmox/constant"
 	"github.com/luthermonson/go-proxmox"
 )
 
 func (c *Client) Storage(
+	_ context.Context,
 	n *proxmox.Node,
 	name string,
 ) (*proxmox.Storage, error) {

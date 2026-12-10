@@ -17,7 +17,7 @@ func (s *Server) ListSourceNat(
 		phrase = *r.Params.Query
 	}
 
-	result, e := s.service.SourceNatRules(phrase)
+	result, e := s.service.SourceNatRules(x, phrase)
 
 	if unavailable.Is(e) {
 		return server.ListSourceNat503JSONResponse{Error: e.Error()}, nil

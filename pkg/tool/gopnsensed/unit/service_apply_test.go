@@ -14,10 +14,10 @@ func TestAppliedWriteReconfiguresDnsmasq(t *testing.T) {
 	c := counting_source.New(mock_client.New(t))
 	defer c.Close()
 	s := service_tester.New(t, c).Service()
-	_, e := s.AddHost(request.New(), true)
+	_, e := s.AddHost(t.Context(), request.New(), true)
 	assert.FatalOnError(t, e)
-	assert.FatalOnError(t, s.SetHost("alfa", request.New(), true))
-	assert.FatalOnError(t, s.DeleteHost("alfa", true))
+	assert.FatalOnError(t, s.SetHost(t.Context(), "alfa", request.New(), true))
+	assert.FatalOnError(t, s.DeleteHost(t.Context(), "alfa", true))
 	assert.Integer(t, 3, c.Reconfigured())
 }
 
@@ -25,17 +25,21 @@ func TestDeferredWriteLeavesDnsmasqAlone(t *testing.T) {
 	c := counting_source.New(mock_client.New(t))
 	defer c.Close()
 	s := service_tester.New(t, c).Service()
-	_, e := s.AddHost(request.New(), false)
+	_, e := s.AddHost(t.Context(), request.New(), false)
 	assert.FatalOnError(t, e)
-	assert.FatalOnError(t, s.SetHost("alfa", request.New(), false))
-	assert.FatalOnError(t, s.DeleteHost("alfa", false))
+	assert.FatalOnError(t, s.SetHost(t.Context(), "alfa", request.New(), false))
+	assert.FatalOnError(t, s.DeleteHost(t.Context(), "alfa", false))
 	assert.Integer(t, 0, c.Reconfigured())
 }
 
 func TestRejectedWriteLeavesDnsmasqAlone(t *testing.T) {
 	c := counting_source.New(rejecting_host.New(t))
 	defer c.Close()
-	_, e := service_tester.New(t, c).Service().AddHost(request.New(), true)
+	_, e := service_tester.New(t, c).Service().AddHost(
+		t.Context(),
+		request.New(),
+		true,
+	)
 	assert.Error(t, e)
 	assert.Integer(t, 0, c.Reconfigured())
 }

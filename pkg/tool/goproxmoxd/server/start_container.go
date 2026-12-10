@@ -36,6 +36,7 @@ func (s *Server) StartContainer(
 	}
 
 	taskIdentifier, e := s.service.StartContainer(
+		x,
 		instance,
 		int(r.Identifier),
 		node,

@@ -27,7 +27,7 @@ func (s *Server) CreateMachine(
 		return s.captureDetail(x, e)
 	}
 
-	identifier, e := s.service.CreateMachine(instance, &a)
+	identifier, e := s.service.CreateMachine(x, instance, &a)
 
 	if e != nil {
 		if validation.Is(e) {

@@ -35,7 +35,7 @@ func (s *Server) ListContainers(
 		node = *r.Params.Node
 	}
 
-	containers, e := s.service.ListContainers(instance, node)
+	containers, e := s.service.ListContainers(x, instance, node)
 
 	switch {
 	case validation.Is(e):

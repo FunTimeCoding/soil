@@ -1,7 +1,13 @@
 package proxmox
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
-func (c *Client) StartMachine(v *proxmox.VirtualMachine) (*proxmox.Task, error) {
-	return v.Start(c.context)
+func (c *Client) StartMachine(
+	x context.Context,
+	v *proxmox.VirtualMachine,
+) (*proxmox.Task, error) {
+	return v.Start(x)
 }

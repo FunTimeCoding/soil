@@ -6,12 +6,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Rules(phrase string) ([]*rule.Rule, error) {
+func (s *Service) Rules(
+	x context.Context,
+	phrase string,
+) ([]*rule.Rule, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*rule.Rule, error) {
-			return s.client.Rules(phrase)
+		func(y context.Context) ([]*rule.Rule, error) {
+			return s.client.Rules(y, phrase)
 		},
 	)
 }

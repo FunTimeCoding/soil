@@ -12,6 +12,7 @@ func (s *Server) profile(
 	q mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	result, _, e := s.service.Profile(
+		x,
 		q.GetString(constant.Topic, ""),
 		q.GetString(constant.Scope, ""),
 		false,

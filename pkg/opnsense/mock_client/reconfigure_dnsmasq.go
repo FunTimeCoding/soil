@@ -1,5 +1,7 @@
 package mock_client
 
-func (c *Client) ReconfigureDnsmasq() error {
+import "context"
+
+func (c *Client) ReconfigureDnsmasq(context.Context) error {
 	return c.Failure
 }

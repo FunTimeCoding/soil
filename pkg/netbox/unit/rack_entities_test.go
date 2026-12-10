@@ -10,7 +10,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/netbox/rack"
 	"github.com/funtimecoding/soil/pkg/netbox/rack_role"
 	"github.com/funtimecoding/soil/pkg/netbox/rack_type"
-	"github.com/funtimecoding/soil/pkg/netbox/reservation"
 	"github.com/funtimecoding/soil/pkg/netbox/site"
 	"github.com/netbox-community/go-netbox/v4"
 	"testing"
@@ -25,6 +24,5 @@ func TestRackEntities(t *testing.T) {
 	assert.NotNil(t, rack_role.New(&netbox.RackRole{}))
 	assert.NotNil(t, rack.New(&netbox.Rack{}))
 	assert.NotNil(t, rack_type.New(&netbox.RackType{}))
-	assert.NotNil(t, reservation.New(&netbox.RackReservation{}))
 	assert.NotNil(t, site.New(&netbox.Site{}))
 }

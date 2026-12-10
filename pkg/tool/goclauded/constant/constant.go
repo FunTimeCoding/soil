@@ -207,6 +207,8 @@ const (
 	LabelRemove    = "remove"
 	LabelHeld      = "label %s already holds a value, nothing written"
 	LabelNotHeld   = "label %s does not hold %q, nothing written"
+	AllowLabel     = "allow"
+	LabelForUser   = "label %s is the user's to set, on the session's card in the web UI"
 	ChangeArrow    = "→"
 	LegacyChange   = "change"
 )

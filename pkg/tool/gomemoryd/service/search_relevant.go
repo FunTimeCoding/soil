@@ -9,6 +9,7 @@ import (
 )
 
 func (s *Service) SearchRelevant(
+	x context.Context,
 	query string,
 	limit int,
 	exclude []string,
@@ -28,10 +29,10 @@ func (s *Service) SearchRelevant(
 	var outcome *client.SearchOutcome
 
 	if e := s.guard.Attempt(
-		context.Background(),
-		func(x context.Context) error {
+		x,
+		func(y context.Context) error {
 			var f error
-			outcome, f = s.query.GetSearch(x, p)
+			outcome, f = s.query.GetSearch(y, p)
 
 			return f
 		},

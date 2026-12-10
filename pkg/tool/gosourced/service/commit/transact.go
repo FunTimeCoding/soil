@@ -22,7 +22,7 @@ func (s *Service) Transact(
 	) (*output.Results, error),
 ) (*output.Results, error) {
 	if dryRun {
-		r, e := s.attempt(directory, packagePaths, dryRun, operation)
+		r, e := s.attempt(x, directory, packagePaths, dryRun, operation)
 
 		return r, MarkSettled(directory, e)
 	}
@@ -38,7 +38,7 @@ func (s *Service) Transact(
 	var unloaded []string
 
 	for range constant.CommitAttempts - 1 {
-		r, f := s.attempt(directory, packagePaths, dryRun, operation)
+		r, f := s.attempt(x, directory, packagePaths, dryRun, operation)
 
 		if failure, okay := load_failure.As(f); okay && len(unloaded) == 0 {
 			unloaded = append(unloaded, failure.Package)
@@ -61,7 +61,7 @@ func (s *Service) Transact(
 		moved = append(moved, changed...)
 	}
 
-	r, f := s.attempt(directory, packagePaths, dryRun, operation)
+	r, f := s.attempt(x, directory, packagePaths, dryRun, operation)
 
 	if f != nil {
 		return nil, MarkSettled(directory, f)

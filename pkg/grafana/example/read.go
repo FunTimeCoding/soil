@@ -26,7 +26,7 @@ func Read() {
 		console.Format("  %s %s\n", d.Identifier, d.Title)
 	}
 
-	h, g := c.Home(x)
+	h, g := c.HomeDashboard(x)
 	errors.PanicOnError(g)
-	console.Format("Home: %+v\n", h.Meta)
+	console.Format("Home: %s\n", h)
 }

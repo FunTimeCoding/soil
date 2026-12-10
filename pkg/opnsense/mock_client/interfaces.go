@@ -1,7 +1,10 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/opnsense/network_interface"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/opnsense/network_interface"
+)
 
-func (c *Client) Interfaces() ([]*network_interface.Interface, error) {
+func (c *Client) Interfaces(context.Context) ([]*network_interface.Interface, error) {
 	return nil, c.Failure
 }

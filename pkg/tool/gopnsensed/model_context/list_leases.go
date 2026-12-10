@@ -13,6 +13,7 @@ func (s *Server) listLeases(
 	r mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	result, e := s.service.Leases(
+		x,
 		r.GetString(generativeConstant.ParameterQuery, ""),
 	)
 

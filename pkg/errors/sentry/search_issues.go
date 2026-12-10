@@ -1,6 +1,7 @@
 package sentry
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/page"
@@ -9,6 +10,7 @@ import (
 )
 
 func (c *Client) SearchIssues(
+	x context.Context,
 	organization string,
 	query string,
 	project string,
@@ -30,6 +32,7 @@ func (c *Client) SearchIssues(
 	}
 
 	return readPage[response.Issue](
+		x,
 		c.basic,
 		fmt.Sprintf("organizations/%s/issues", organization),
 		q,

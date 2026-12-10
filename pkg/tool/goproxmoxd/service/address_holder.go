@@ -1,30 +1,32 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/proxmox/face"
 	"github.com/funtimecoding/soil/pkg/proxmox/network_device"
 	"strings"
 )
 
 func (s *Service) addressHolder(
+	x context.Context,
 	c face.ProxmoxClient,
 	address string,
 	exclude int,
 ) (*int, error) {
-	nodes, e := c.Nodes()
+	nodes, e := c.Nodes(x)
 
 	if e != nil {
 		return nil, e
 	}
 
 	for _, status := range nodes {
-		node, f := c.Node(status.Node)
+		node, f := c.Node(x, status.Node)
 
 		if f != nil {
 			return nil, f
 		}
 
-		machines, g := c.Machines(node)
+		machines, g := c.Machines(x, node)
 
 		if g != nil {
 			return nil, g
@@ -37,7 +39,7 @@ func (s *Service) addressHolder(
 				continue
 			}
 
-			detail, h := c.Machine(node, current)
+			detail, h := c.Machine(x, node, current)
 
 			if h != nil {
 				return nil, h

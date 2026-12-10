@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
+)
 
 func (c *Client) Releases(
+	_ context.Context,
 	_ string,
 	_ string,
 	_ int,

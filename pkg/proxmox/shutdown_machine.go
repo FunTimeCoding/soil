@@ -1,7 +1,13 @@
 package proxmox
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
-func (c *Client) ShutdownMachine(v *proxmox.VirtualMachine) (*proxmox.Task, error) {
-	return v.Shutdown(c.context)
+func (c *Client) ShutdownMachine(
+	x context.Context,
+	v *proxmox.VirtualMachine,
+) (*proxmox.Task, error) {
+	return v.Shutdown(x)
 }

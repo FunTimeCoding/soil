@@ -1,7 +1,13 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/opnsense/rule"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/opnsense/rule"
+)
 
-func (c *Client) Rules(_ string) ([]*rule.Rule, error) {
+func (c *Client) Rules(
+	_ context.Context,
+	_ string,
+) ([]*rule.Rule, error) {
 	return nil, c.Failure
 }

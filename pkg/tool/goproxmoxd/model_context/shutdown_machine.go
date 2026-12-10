@@ -24,6 +24,7 @@ func (s *Server) ShutdownMachine(
 	}
 
 	taskIdentifier, e := s.service.ShutdownMachine(
+		x,
 		instance,
 		a.Identifier,
 		a.Node,

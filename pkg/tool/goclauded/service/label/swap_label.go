@@ -12,6 +12,10 @@ func (s *Service) SwapLabel(
 	expect string,
 	value string,
 ) (string, error) {
+	if r := refusal(key, value); r != nil {
+		return "", r
+	}
+
 	old, e := s.store.GetLabel(sessionIdentifier, key)
 
 	if e != nil {

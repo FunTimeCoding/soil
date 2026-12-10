@@ -12,7 +12,7 @@ func (s *Server) FindProjects(
 	_ mcp.CallToolRequest,
 	_ argument.FindProjects,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Projects()
+	result, e := s.service.Projects(x)
 
 	if e != nil {
 		return s.answer(x, e)

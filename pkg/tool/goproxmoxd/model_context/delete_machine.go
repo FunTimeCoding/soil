@@ -24,7 +24,7 @@ func (s *Server) DeleteMachine(
 		return s.captureDetail(x, e)
 	}
 
-	e = s.service.DeleteMachine(instance, a.Identifier, a.Node, a.Purge)
+	e = s.service.DeleteMachine(x, instance, a.Identifier, a.Node, a.Purge)
 
 	if e != nil {
 		if not_found.Is(e) || conflict.Is(e) {

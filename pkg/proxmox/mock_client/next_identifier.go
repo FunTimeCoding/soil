@@ -1,6 +1,8 @@
 package mock_client
 
-func (c *Client) NextIdentifier() (int, error) {
+import "context"
+
+func (c *Client) NextIdentifier(context.Context) (int, error) {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 	result := c.nextIdentifier

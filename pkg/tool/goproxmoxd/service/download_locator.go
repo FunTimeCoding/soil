@@ -1,8 +1,12 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/proxmox/face"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/proxmox/face"
+)
 
 func (s *Service) DownloadLocator(
+	x context.Context,
 	instance string,
 	node string,
 	storage string,
@@ -11,27 +15,28 @@ func (s *Service) DownloadLocator(
 	l string,
 ) error {
 	return s.attempt(
+		context.WithoutCancel(x),
 		instance,
-		func(c face.ProxmoxClient) error {
-			n, e := c.Node(node)
+		func(y context.Context, c face.ProxmoxClient) error {
+			n, e := c.Node(y, node)
 
 			if e != nil {
 				return e
 			}
 
-			st, e := c.Storage(n, storage)
+			st, e := c.Storage(y, n, storage)
 
 			if e != nil {
 				return e
 			}
 
-			task, e := c.DownloadLocator(st, content, filename, l)
+			task, e := c.DownloadLocator(y, st, content, filename, l)
 
 			if e != nil {
 				return e
 			}
 
-			return c.AwaitTask(task, 600)
+			return c.AwaitTask(y, task, 600)
 		},
 	)
 }

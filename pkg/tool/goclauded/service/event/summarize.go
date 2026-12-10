@@ -1,8 +1,12 @@
 package event
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
+)
 
 func (s *Service) Summarize(
+	x context.Context,
 	sessionIdentifier string,
 	name string,
 	body string,
@@ -31,7 +35,9 @@ func (s *Service) Summarize(
 		return nil
 	}
 
-	s.report(s.document.PushSummary(slug, body, metadata))
+	s.report(
+		s.document.PushSummary(context.WithoutCancel(x), slug, body, metadata),
+	)
 
 	return nil
 }

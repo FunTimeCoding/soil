@@ -11,7 +11,7 @@ func (s *Server) ListInterfaces(
 	x context.Context,
 	_ server.ListInterfacesRequestObject,
 ) (server.ListInterfacesResponseObject, error) {
-	result, e := s.service.Interfaces()
+	result, e := s.service.Interfaces(x)
 
 	if unavailable.Is(e) {
 		return server.ListInterfaces503JSONResponse{Error: e.Error()}, nil

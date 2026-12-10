@@ -6,12 +6,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Hosts(phrase string) ([]*host.Host, error) {
+func (s *Service) Hosts(
+	x context.Context,
+	phrase string,
+) ([]*host.Host, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*host.Host, error) {
-			return s.client.Hosts(phrase)
+		func(y context.Context) ([]*host.Host, error) {
+			return s.client.Hosts(y, phrase)
 		},
 	)
 }

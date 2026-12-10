@@ -36,6 +36,7 @@ func (s *Server) DeleteMachineSnapshot(
 	}
 
 	taskIdentifier, e := s.service.DeleteMachineSnapshot(
+		x,
 		instance,
 		int(r.Identifier),
 		node,

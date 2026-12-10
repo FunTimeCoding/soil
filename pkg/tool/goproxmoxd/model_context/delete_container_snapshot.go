@@ -28,6 +28,7 @@ func (s *Server) DeleteContainerSnapshot(
 	}
 
 	taskIdentifier, e := s.service.DeleteContainerSnapshot(
+		x,
 		instance,
 		a.Identifier,
 		a.Node,

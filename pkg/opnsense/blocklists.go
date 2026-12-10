@@ -1,13 +1,18 @@
 package opnsense
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/opnsense/blocklist"
 	"github.com/funtimecoding/soil/pkg/opnsense/constant"
 	"github.com/funtimecoding/soil/pkg/opnsense/response"
 )
 
-func (c *Client) Blocklists(phrase string) ([]*blocklist.Blocklist, error) {
+func (c *Client) Blocklists(
+	x context.Context,
+	phrase string,
+) ([]*blocklist.Blocklist, error) {
 	rows, e := searchRows[response.Blocklist](
+		x,
 		c,
 		constant.BlocklistSearch,
 		phrase,

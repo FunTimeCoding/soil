@@ -18,6 +18,7 @@ func TestDeleteHostReportsMissingEntry(t *testing.T) {
 		upstream_server.WithAnswer(`{"result":"not found"}`),
 	)
 	e := opnsense_tester.New(t, s.URL).DeleteHost(
+		t.Context(),
 		"00000000-0000-0000-0000-000000000000",
 	)
 	assert.True(t, not_found.Is(e))
@@ -30,7 +31,10 @@ func TestDeleteHostAcceptsDeleted(t *testing.T) {
 		upstream_server.WithTLS(),
 		upstream_server.WithAnswer(`{"result":"deleted"}`),
 	)
-	assert.FatalOnError(t, opnsense_tester.New(t, s.URL).DeleteHost("abc"))
+	assert.FatalOnError(
+		t,
+		opnsense_tester.New(t, s.URL).DeleteHost(t.Context(), "abc"),
+	)
 }
 
 func TestAddHostRejectionIsValidation(t *testing.T) {
@@ -41,7 +45,7 @@ func TestAddHostRejectionIsValidation(t *testing.T) {
 			`{"result":"failed","validations":{"host.ip":"bad address"}}`,
 		),
 	)
-	_, e := opnsense_tester.New(t, s.URL).AddHost(request.New())
+	_, e := opnsense_tester.New(t, s.URL).AddHost(t.Context(), request.New())
 	assert.True(t, validation.Is(e))
 	assert.StringContains(t, "host.ip: bad address", e.Error())
 }
@@ -52,7 +56,7 @@ func TestAddHostFailingWithoutValidationsIsFault(t *testing.T) {
 		upstream_server.WithTLS(),
 		upstream_server.WithAnswer(`{"result":"failed"}`),
 	)
-	_, e := opnsense_tester.New(t, s.URL).AddHost(request.New())
+	_, e := opnsense_tester.New(t, s.URL).AddHost(t.Context(), request.New())
 	assert.True(t, unexpected.Is(e))
 	assert.String(
 		t,
@@ -68,6 +72,7 @@ func TestSetHostOnUnknownEntryIsNotFound(t *testing.T) {
 		upstream_server.WithAnswer(`{"result":"failed"}`),
 	)
 	e := opnsense_tester.New(t, s.URL).SetHost(
+		t.Context(),
 		"00000000-0000-0000-0000-000000000000",
 		request.New(),
 	)
@@ -86,7 +91,11 @@ func TestSetHostRejectionIsValidation(t *testing.T) {
 			`{"result":"failed","validations":{"host.ip":"bad address"}}`,
 		),
 	)
-	e := opnsense_tester.New(t, s.URL).SetHost("abc", request.New())
+	e := opnsense_tester.New(t, s.URL).SetHost(
+		t.Context(),
+		"abc",
+		request.New(),
+	)
 	assert.True(t, validation.Is(e))
 	assert.StringContains(t, "host.ip: bad address", e.Error())
 }
@@ -97,7 +106,10 @@ func TestAddHostReturnsIdentifier(t *testing.T) {
 		upstream_server.WithTLS(),
 		upstream_server.WithAnswer(`{"result":"saved","uuid":"a-b-c"}`),
 	)
-	result, e := opnsense_tester.New(t, s.URL).AddHost(request.New())
+	result, e := opnsense_tester.New(t, s.URL).AddHost(
+		t.Context(),
+		request.New(),
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "a-b-c", result)
 }

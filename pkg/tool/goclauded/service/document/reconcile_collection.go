@@ -1,17 +1,19 @@
 package document
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/connection"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/stored_document"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store"
 )
 
 func (s *Service) reconcileCollection(
+	x context.Context,
 	collection string,
 	sourceType string,
 	documents []*stored_document.Document,
 ) []error {
-	existing, e := s.indexed(collection)
+	existing, e := s.indexed(x, collection)
 
 	if e != nil {
 		return []error{e}
@@ -39,6 +41,7 @@ func (s *Service) reconcileCollection(
 		}
 
 		if f := s.pushDocument(
+			x,
 			collection,
 			sourceType,
 			d.Path,
@@ -59,7 +62,7 @@ func (s *Service) reconcileCollection(
 		pushed++
 	}
 
-	swept, g := s.sweep(collection, existing, current, named)
+	swept, g := s.sweep(x, collection, existing, current, named)
 	failed = append(failed, g...)
 	s.metric.CountReconcile(collection, pushed, len(failed))
 	s.metric.CountSwept(collection, swept)

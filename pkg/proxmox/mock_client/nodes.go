@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
-func (c *Client) Nodes() (proxmox.NodeStatuses, error) {
+func (c *Client) Nodes(context.Context) (proxmox.NodeStatuses, error) {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

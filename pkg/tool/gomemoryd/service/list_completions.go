@@ -6,17 +6,17 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/generated/client"
 )
 
-func (s *Service) ListCompletions() ([]client.SearchResult, error) {
+func (s *Service) ListCompletions(x context.Context) ([]client.SearchResult, error) {
 	collection := "completions"
 	limit := 1000
 	var outcome *client.ListOutcome
 
 	if e := s.guard.Attempt(
-		context.Background(),
-		func(x context.Context) error {
+		x,
+		func(y context.Context) error {
 			var f error
 			outcome, f = s.query.GetList(
-				x,
+				y,
 				&client.GetListParams{
 					Collection: collection,
 					Metadata: &map[string]string{
@@ -37,11 +37,11 @@ func (s *Service) ListCompletions() ([]client.SearchResult, error) {
 		var document *client.SearchResult
 
 		if e := s.guard.Attempt(
-			context.Background(),
-			func(x context.Context) error {
+			x,
+			func(y context.Context) error {
 				var f error
 				document, f = s.query.GetDocument(
-					x,
+					y,
 					&client.GetDocumentParams{
 						Path: join.Slash([]string{collection, r.Path}),
 					},

@@ -1,14 +1,12 @@
 package proxmox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/web/stall_client/pool"
 	"github.com/luthermonson/go-proxmox"
 	"time"
 )
 
 type Client struct {
-	context   context.Context
 	client    *proxmox.Client
 	user      string
 	password  string

@@ -28,6 +28,7 @@ func (s *Server) RollbackContainerSnapshot(
 	}
 
 	taskIdentifier, e := s.service.RollbackContainerSnapshot(
+		x,
 		instance,
 		a.Identifier,
 		a.Node,

@@ -1,27 +1,30 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/proxmox/face"
 	gonetboxdConstant "github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
 )
 
 func (s *Service) StartMachine(
+	x context.Context,
 	instance string,
 	identifier int,
 	node string,
 ) (string, error) {
 	var name string
 	upid, e := guarded(
+		context.WithoutCancel(x),
 		s,
 		instance,
-		func(c face.ProxmoxClient) (string, error) {
-			vm, f := findMachine(c, identifier, node)
+		func(y context.Context, c face.ProxmoxClient) (string, error) {
+			vm, f := findMachine(y, c, identifier, node)
 
 			if f != nil {
 				return "", f
 			}
 
-			task, f := c.StartMachine(vm)
+			task, f := c.StartMachine(y, vm)
 
 			if f != nil {
 				return "", f
@@ -37,7 +40,11 @@ func (s *Service) StartMachine(
 		return "", e
 	}
 
-	s.recordGuest(name, gonetboxdConstant.StatusActive)
+	s.recordGuest(
+		context.WithoutCancel(x),
+		name,
+		gonetboxdConstant.StatusActive,
+	)
 
 	return upid, nil
 }

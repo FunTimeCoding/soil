@@ -7,15 +7,17 @@ import (
 )
 
 func (s *Service) UpdateIssue(
+	x context.Context,
 	identifier string,
 	status string,
 	assignedTo string,
 ) (*response.Issue, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*response.Issue, error) {
+		func(y context.Context) (*response.Issue, error) {
 			return s.client.UpdateIssue(
+				y,
 				s.organization,
 				identifier,
 				status,

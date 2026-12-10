@@ -28,7 +28,7 @@ func (s *Server) ListStorageContent(
 		return server.ListStorageContent500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	content, e := s.service.ListStorageContent(instance, r.Name, r.Storage)
+	content, e := s.service.ListStorageContent(x, instance, r.Name, r.Storage)
 
 	switch {
 	case validation.Is(e):

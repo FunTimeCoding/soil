@@ -12,7 +12,7 @@ func (s *Server) FindReleases(
 	_ mcp.CallToolRequest,
 	a argument.FindReleases,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Releases(a.Query, a.Limit)
+	result, e := s.service.Releases(x, a.Query, a.Limit)
 
 	if e != nil {
 		return s.answer(x, e)

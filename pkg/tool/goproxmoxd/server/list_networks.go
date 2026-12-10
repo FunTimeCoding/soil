@@ -29,7 +29,7 @@ func (s *Server) ListNetworks(
 		return server.ListNetworks500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	networks, e := s.service.ListNetworks(instance, r.Name)
+	networks, e := s.service.ListNetworks(x, instance, r.Name)
 
 	switch {
 	case validation.Is(e):

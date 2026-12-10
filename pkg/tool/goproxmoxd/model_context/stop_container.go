@@ -23,7 +23,12 @@ func (s *Server) StopContainer(
 		return s.captureDetail(x, e)
 	}
 
-	taskIdentifier, e := s.service.StopContainer(instance, a.Identifier, a.Node)
+	taskIdentifier, e := s.service.StopContainer(
+		x,
+		instance,
+		a.Identifier,
+		a.Node,
+	)
 
 	if e != nil {
 		if not_found.Is(e) {

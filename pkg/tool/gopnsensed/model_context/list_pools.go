@@ -13,6 +13,7 @@ func (s *Server) listPools(
 	r mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	result, e := s.service.Pools(
+		x,
 		r.GetString(generativeConstant.ParameterQuery, ""),
 	)
 

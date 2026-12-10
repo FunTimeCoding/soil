@@ -15,7 +15,12 @@ func TestProfileHeadingsReadBackServedTiers(t *testing.T) {
 	standing := o.CreateTagged("standing rule", constant.AlwaysTag)
 	retry, e := o.Service().CreateMemory(save_tester.Scoped("retry policy", ""))
 	assert.FatalOnError(t, e)
-	result, _, f := o.Service().Profile(constant.FixtureContent, "", true)
+	result, _, f := o.Service().Profile(
+		t.Context(),
+		constant.FixtureContent,
+		"",
+		true,
+	)
 	assert.FatalOnError(t, f)
 	always := profile.Headings(result.Text, constant.AlwaysSectionHeading)
 	assert.Count(t, 1, always)
@@ -32,7 +37,7 @@ func TestProfileHeadingsSkipIndexTier(t *testing.T) {
 	o.CreateTagged("standing rule", constant.AlwaysTag)
 	_, e := o.Service().CreateMemory(save_tester.Scoped("retry policy", ""))
 	assert.FatalOnError(t, e)
-	result, _, f := o.Service().Profile("", "", true)
+	result, _, f := o.Service().Profile(t.Context(), "", "", true)
 	assert.FatalOnError(t, f)
 	assert.StringContains(t, "retry policy", result.Text)
 	assert.Count(

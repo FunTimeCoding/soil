@@ -17,7 +17,7 @@ func (s *Server) ListBlocklists(
 		phrase = *r.Params.Query
 	}
 
-	result, e := s.service.Blocklists(phrase)
+	result, e := s.service.Blocklists(x, phrase)
 
 	if unavailable.Is(e) {
 		return server.ListBlocklists503JSONResponse{Error: e.Error()}, nil

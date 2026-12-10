@@ -1,12 +1,14 @@
 package mock_client
 
 import (
+	"context"
 	"fmt"
 	goproxmoxdConstant "github.com/funtimecoding/soil/pkg/tool/goproxmoxd/constant"
 	"github.com/luthermonson/go-proxmox"
 )
 
 func (c *Client) CreateMachine(
+	_ context.Context,
 	n *proxmox.Node,
 	identifier int,
 	options ...proxmox.VirtualMachineOption,

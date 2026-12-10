@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/label_tester"
@@ -70,4 +71,23 @@ func TestRestLabelReadIsEmptyForUnknownSession(t *testing.T) {
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 200, read.StatusCode())
 	assert.Count(t, 0, read.JSON200.Labels)
+}
+
+func TestRestLabelAllowForbidden(t *testing.T) {
+	s := base.New(t)
+	a := s.NewSession()
+	a.Announce("working")
+	a.CheckLive()
+	set, e := a.GeneratedClient.PostSessionLabelWithResponse(
+		a.Context,
+		a.UUID,
+		label_tester.Body(constant.AllowLabel, "curl", "reconciler"),
+	)
+	assert.FatalOnError(t, e)
+	assert.Integer(t, 403, set.StatusCode())
+	assert.String(
+		t,
+		"label allow is the user's to set, on the session's card in the web UI",
+		set.JSON403.Error,
+	)
 }

@@ -20,6 +20,7 @@ func TestGetSendsTokenToTrailingPath(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer(`[{"id":"7"}]`))
 	var out []map[string]string
 	e := sentry_tester.New(t).Basic(s.URL).Get(
+		t.Context(),
 		"organizations/alfa/issues",
 		map[string]string{"query": "is:unresolved"},
 		&out,
@@ -42,6 +43,7 @@ func TestGetValuesKeepsRepeatedFields(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer(`{"data":[]}`))
 	var out map[string]any
 	e := sentry_tester.New(t).Basic(s.URL).GetValues(
+		t.Context(),
 		"organizations/alfa/events",
 		url.Values{"field": {"id", "title"}},
 		&out,
@@ -57,6 +59,7 @@ func TestPutSendsNotation(t *testing.T) {
 	)
 	var out map[string]string
 	e := sentry_tester.New(t).Basic(s.URL).Put(
+		t.Context(),
 		"organizations/alfa/issues/7",
 		map[string]string{"status": "resolved"},
 		&out,
@@ -75,7 +78,10 @@ func TestDeleteAcceptsAccepted(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithStatus(http.StatusAccepted))
 	assert.FatalOnError(
 		t,
-		sentry_tester.New(t).Basic(s.URL).Delete("organizations/alfa/issues/7"),
+		sentry_tester.New(t).Basic(s.URL).Delete(
+			t.Context(),
+			"organizations/alfa/issues/7",
+		),
 	)
 	assert.String(t, http.MethodDelete, s.Last().Method)
 }
@@ -90,6 +96,7 @@ func TestMissingIssueIsNotFound(t *testing.T) {
 	)
 	var out map[string]any
 	e := sentry_tester.New(t).Basic(s.URL).Get(
+		t.Context(),
 		"organizations/alfa/issues/99",
 		nil,
 		&out,
@@ -107,6 +114,7 @@ func TestRefusalCarriesSentryDetail(t *testing.T) {
 	)
 	var out map[string]any
 	e := sentry_tester.New(t).Basic(s.URL).Get(
+		t.Context(),
 		"organizations/alfa/issues",
 		nil,
 		&out,
@@ -127,6 +135,7 @@ func TestRejectedQueryIsValidation(t *testing.T) {
 	)
 	var out map[string]any
 	e := sentry_tester.New(t).Basic(s.URL).Get(
+		t.Context(),
 		"organizations/alfa/issues",
 		nil,
 		&out,
@@ -141,7 +150,7 @@ func TestExpiredTokenIsFault(t *testing.T) {
 		upstream_server.WithAnswer(`{"detail":"Invalid token"}`),
 	)
 	var out map[string]any
-	e := sentry_tester.New(t).Basic(s.URL).Get("auth", nil, &out)
+	e := sentry_tester.New(t).Basic(s.URL).Get(t.Context(), "auth", nil, &out)
 	assert.True(t, unexpected.Is(e))
 }
 
@@ -153,6 +162,7 @@ func TestConflictingUpdateIsConflict(t *testing.T) {
 	)
 	var out map[string]any
 	e := sentry_tester.New(t).Basic(s.URL).Put(
+		t.Context(),
 		"organizations/alfa/issues/7",
 		map[string]string{"status": "resolved"},
 		&out,
@@ -168,6 +178,7 @@ func TestAnyOtherRefusalStaysUnexpected(t *testing.T) {
 	)
 	var out map[string]any
 	e := sentry_tester.New(t).Basic(s.URL).Get(
+		t.Context(),
 		"organizations/alfa/issues",
 		nil,
 		&out,
@@ -182,6 +193,7 @@ func TestAnswerThatIsNotNotationIsUnexpected(t *testing.T) {
 	)
 	var out map[string]any
 	e := sentry_tester.New(t).Basic(s.URL).Get(
+		t.Context(),
 		"organizations/alfa/issues",
 		nil,
 		&out,

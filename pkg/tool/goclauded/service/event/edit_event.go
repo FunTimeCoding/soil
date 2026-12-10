@@ -1,11 +1,13 @@
 package event
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/event"
 )
 
 func (s *Service) EditEvent(
+	x context.Context,
 	identifier uint,
 	message string,
 ) (*event.Event, error) {
@@ -27,7 +29,14 @@ func (s *Service) EditEvent(
 		}
 
 		if slug != "" {
-			s.report(s.document.PushSummary(slug, message, metadata))
+			s.report(
+				s.document.PushSummary(
+					context.WithoutCancel(x),
+					slug,
+					message,
+					metadata,
+				),
+			)
 		}
 	case constant.Complete:
 		topic := edited.Metadata[constant.Topic]
@@ -48,7 +57,15 @@ func (s *Service) EditEvent(
 			c, f := s.store.TopicCompletion(edited.SessionIdentifier, topic)
 
 			if f == nil && c != nil {
-				s.report(s.document.PushCompletion(slug, c, message, metadata))
+				s.report(
+					s.document.PushCompletion(
+						context.WithoutCancel(x),
+						slug,
+						c,
+						message,
+						metadata,
+					),
+				)
 			}
 		}
 	}

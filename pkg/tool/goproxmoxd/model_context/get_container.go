@@ -23,7 +23,7 @@ func (s *Server) GetContainer(
 		return s.captureDetail(x, e)
 	}
 
-	ct, e := s.service.GetContainer(instance, a.Identifier, a.Node)
+	ct, e := s.service.GetContainer(x, instance, a.Identifier, a.Node)
 
 	if e != nil {
 		if not_found.Is(e) {

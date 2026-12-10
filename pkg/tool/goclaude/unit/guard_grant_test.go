@@ -25,10 +25,6 @@ func TestGrantAllowsLabelledRepository(t *testing.T) {
 		t,
 		[]string{
 			fmt.Sprintf(
-				"git add allowed by the git-write label for %s",
-				resolved,
-			),
-			fmt.Sprintf(
 				"git commit allowed by the git-write label for %s",
 				resolved,
 			),
@@ -57,7 +53,7 @@ func TestGrantKeyedBySession(t *testing.T) {
 	assert.Integer(t, 2, code)
 	assert.StringContains(
 		t,
-		"git commit writes history - staging, committing and publishing belong to the user; leave it to them",
+		"git commit writes history - committing and publishing belong to the user; leave it to them",
 		failure,
 	)
 }
@@ -76,7 +72,7 @@ func TestGrantFollowsDirectoryOption(t *testing.T) {
 	)
 	assert.String(
 		t,
-		"git commit writes history - staging, committing and publishing belong to the user; leave it to them",
+		"git commit writes history - committing and publishing belong to the user; leave it to them",
 		reason,
 	)
 }
@@ -87,7 +83,7 @@ func TestGrantRefusesOtherRepository(t *testing.T) {
 	reason, notes := r.Check(r.Other, "git commit -m change")
 	assert.String(
 		t,
-		"git commit writes history - staging, committing and publishing belong to the user; leave it to them",
+		"git commit writes history - committing and publishing belong to the user; leave it to them",
 		reason,
 	)
 	assert.Strings(t, nil, notes)
@@ -98,7 +94,7 @@ func TestGrantRefusesWithoutLabel(t *testing.T) {
 	reason, _ := r.Check(r.Repository, "git push origin main")
 	assert.String(
 		t,
-		"git push writes history - staging, committing and publishing belong to the user; leave it to them",
+		"git push writes history - committing and publishing belong to the user; leave it to them",
 		reason,
 	)
 }
@@ -112,7 +108,7 @@ func TestGrantRefusesWritersOutsideSet(t *testing.T) {
 		assert.String(
 			t,
 			fmt.Sprintf(
-				"git %s writes history - staging, committing and publishing belong to the user; leave it to them",
+				"git %s writes history - committing and publishing belong to the user; leave it to them",
 				s,
 			),
 			reason,
@@ -143,7 +139,7 @@ func TestGrantRefusesDangerousPush(t *testing.T) {
 		reason, _ := r.Check(r.Repository, command)
 		assert.String(
 			t,
-			"git push writes history - staging, committing and publishing belong to the user; leave it to them",
+			"git push writes history - committing and publishing belong to the user; leave it to them",
 			reason,
 		)
 	}
@@ -168,7 +164,7 @@ func TestGrantRefusesUnclearTarget(t *testing.T) {
 		reason, _ := r.Check(r.Repository, command)
 		assert.String(
 			t,
-			"git commit writes history - staging, committing and publishing belong to the user; leave it to them",
+			"git commit writes history - committing and publishing belong to the user; leave it to them",
 			reason,
 		)
 	}
@@ -189,7 +185,7 @@ func TestGrantRefusesWhenDaemonUnreachable(t *testing.T) {
 func TestGitDirectoryOptionValueSkipped(t *testing.T) {
 	assert.String(
 		t,
-		"git commit writes history - staging, committing and publishing belong to the user; leave it to them",
+		"git commit writes history - committing and publishing belong to the user; leave it to them",
 		guard.BlockReason("darwin", "git --git-dir /elsewhere commit -m change"),
 	)
 }

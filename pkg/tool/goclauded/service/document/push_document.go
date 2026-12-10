@@ -6,6 +6,7 @@ import (
 )
 
 func (s *Service) pushDocument(
+	x context.Context,
 	collection string,
 	sourceType string,
 	path string,
@@ -13,10 +14,10 @@ func (s *Service) pushDocument(
 	metadata map[string][]string,
 ) error {
 	return s.queryGuard.Attempt(
-		context.Background(),
-		func(x context.Context) error {
+		x,
+		func(y context.Context) error {
 			_, e := s.query.PostDocument(
-				x,
+				y,
 				client.PostDocumentJSONRequestBody{
 					Collection: collection,
 					Path:       path,

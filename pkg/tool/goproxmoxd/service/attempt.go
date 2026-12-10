@@ -1,16 +1,21 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/proxmox/face"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/proxmox/face"
+)
 
 func (s *Service) attempt(
+	x context.Context,
 	instance string,
-	f func(face.ProxmoxClient) error,
+	f func(context.Context, face.ProxmoxClient) error,
 ) error {
 	_, e := guarded(
+		x,
 		s,
 		instance,
-		func(c face.ProxmoxClient) (bool, error) {
-			return true, f(c)
+		func(y context.Context, c face.ProxmoxClient) (bool, error) {
+			return true, f(y, c)
 		},
 	)
 

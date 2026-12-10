@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
 func (c *Client) CloneMachine(
+	_ context.Context,
 	vm *proxmox.VirtualMachine,
 	options *proxmox.VirtualMachineCloneOptions,
 ) (int, *proxmox.Task, error) {

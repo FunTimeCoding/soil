@@ -1,10 +1,13 @@
 package face
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
 type ClusterClient interface {
-	Cluster() (*proxmox.Cluster, error)
-	Version() (*proxmox.Version, error)
-	MustCluster() *proxmox.Cluster
-	MustVersion() *proxmox.Version
+	Cluster(x context.Context) (*proxmox.Cluster, error)
+	Version(x context.Context) (*proxmox.Version, error)
+	MustCluster(x context.Context) *proxmox.Cluster
+	MustVersion(x context.Context) *proxmox.Version
 }

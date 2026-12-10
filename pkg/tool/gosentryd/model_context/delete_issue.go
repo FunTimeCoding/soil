@@ -16,7 +16,7 @@ func (s *Server) DeleteIssue(
 		return response.Fail("identifier is required")
 	}
 
-	e := s.service.DeleteIssue(a.Identifier)
+	e := s.service.DeleteIssue(x, a.Identifier)
 
 	if e != nil {
 		return s.answer(x, e)

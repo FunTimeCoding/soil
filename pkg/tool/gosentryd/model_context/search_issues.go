@@ -15,7 +15,13 @@ func (s *Server) SearchIssues(
 	_ mcp.CallToolRequest,
 	a argument.SearchIssues,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.SearchIssues(a.Query, a.Project, a.Limit, a.Cursor)
+	result, e := s.service.SearchIssues(
+		x,
+		a.Query,
+		a.Project,
+		a.Limit,
+		a.Cursor,
+	)
 
 	if not_found.Is(e) {
 		return response.Fail(e.Error())

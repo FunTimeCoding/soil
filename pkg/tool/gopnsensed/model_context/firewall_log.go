@@ -13,6 +13,7 @@ func (s *Server) firewallLog(
 	r mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	result, e := s.service.Log(
+		x,
 		int(r.GetFloat(generativeConstant.ParameterLimit, 0)),
 	)
 

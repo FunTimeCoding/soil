@@ -1,8 +1,12 @@
 package basic
 
-import "net/url"
+import (
+	"context"
+	"net/url"
+)
 
 func (c *Client) Get(
+	x context.Context,
 	path string,
 	query map[string]string,
 	out any,
@@ -13,5 +17,5 @@ func (c *Client) Get(
 		values.Set(k, v)
 	}
 
-	return c.GetValues(path, values, out)
+	return c.GetValues(x, path, values, out)
 }

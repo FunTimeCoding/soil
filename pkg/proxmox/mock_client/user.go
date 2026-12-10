@@ -1,8 +1,14 @@
 package mock_client
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
-func (c *Client) User(name string) (*proxmox.User, error) {
+func (c *Client) User(
+	_ context.Context,
+	name string,
+) (*proxmox.User, error) {
 	if c.failure != nil {
 		return nil, c.failure
 	}

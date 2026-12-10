@@ -16,7 +16,7 @@ func TestReconcileCountsPushedSummary(t *testing.T) {
 		t,
 		s.Store.Store.UpsertSummary("session-1", "Ash", "indexed the corpus"),
 	)
-	assert.Count(t, 0, s.Document.ReconcileSummaries())
+	assert.Count(t, 0, s.Document.ReconcileSummaries(t.Context()))
 	assert.Float(
 		t,
 		1,
@@ -48,7 +48,7 @@ func TestReconcileRepushesSummaryWhoseMetadataChanged(t *testing.T) {
 		t,
 		s.Store.Store.UpsertSummary("session-1", "Ash", "indexed the corpus"),
 	)
-	assert.Count(t, 0, s.Document.ReconcileSummaries())
+	assert.Count(t, 0, s.Document.ReconcileSummaries(t.Context()))
 	assert.FatalOnError(
 		t,
 		s.Store.Store.Database().Exec(
@@ -56,7 +56,7 @@ func TestReconcileRepushesSummaryWhoseMetadataChanged(t *testing.T) {
 			WHERE identifier = 'session-1'`,
 		).Error,
 	)
-	assert.Count(t, 0, s.Document.ReconcileSummaries())
+	assert.Count(t, 0, s.Document.ReconcileSummaries(t.Context()))
 	assert.Count(t, 2, s.Query.Pushed)
 }
 
@@ -68,8 +68,8 @@ func TestReconcileLeavesCurrentSummaryAlone(t *testing.T) {
 		t,
 		s.Store.Store.UpsertSummary("session-1", "Ash", "indexed the corpus"),
 	)
-	assert.Count(t, 0, s.Document.ReconcileSummaries())
-	assert.Count(t, 0, s.Document.ReconcileSummaries())
+	assert.Count(t, 0, s.Document.ReconcileSummaries(t.Context()))
+	assert.Count(t, 0, s.Document.ReconcileSummaries(t.Context()))
 	assert.Count(t, 1, s.Query.Pushed)
 	assert.Float(
 		t,

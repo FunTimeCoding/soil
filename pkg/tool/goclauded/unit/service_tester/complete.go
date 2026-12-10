@@ -10,6 +10,6 @@ func (o *Tester) Complete(
 ) {
 	assert.FatalOnError(
 		o.t,
-		o.Event.Complete(sessionIdentifier, name, topic, message),
+		o.Event.Complete(o.t.Context(), sessionIdentifier, name, topic, message),
 	)
 }

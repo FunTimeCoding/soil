@@ -17,7 +17,7 @@ func (s *Server) ListHosts(
 		phrase = *r.Params.Query
 	}
 
-	result, e := s.service.Hosts(phrase)
+	result, e := s.service.Hosts(x, phrase)
 
 	if unavailable.Is(e) {
 		return server.ListHosts503JSONResponse{Error: e.Error()}, nil

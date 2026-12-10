@@ -2,8 +2,8 @@ package opnsense
 
 import "context"
 
-func (c *Client) Reachable(context.Context) error {
-	_, e := c.Interfaces()
+func (c *Client) Reachable(x context.Context) error {
+	_, e := c.Interfaces(x)
 
 	return e
 }

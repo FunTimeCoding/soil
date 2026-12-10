@@ -30,7 +30,7 @@ func (s *Server) UpdateMachine(
 	}
 
 	a := convertUpdateMachine(r)
-	e = s.service.UpdateMachine(instance, a)
+	e = s.service.UpdateMachine(x, instance, a)
 
 	switch {
 	case validation.Is(e):

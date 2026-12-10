@@ -1,26 +1,59 @@
 package face
 
-import "github.com/luthermonson/go-proxmox"
+import (
+	"context"
+	"github.com/luthermonson/go-proxmox"
+)
 
 type AccessClient interface {
-	Domains() (proxmox.Domains, error)
-	Domain(name string) (*proxmox.Domain, error)
-	Groups() (proxmox.Groups, error)
-	Group(name string) (*proxmox.Group, error)
-	Pools() ([]*proxmox.Pool, error)
-	Pool(name string) (*proxmox.Pool, error)
-	Roles() ([]*proxmox.Role, error)
-	Role(name string) (*proxmox.Permission, error)
-	Users() ([]*proxmox.User, error)
-	User(name string) (*proxmox.User, error)
-	MustDomains() proxmox.Domains
-	MustDomain(name string) *proxmox.Domain
-	MustGroups() proxmox.Groups
-	MustGroup(name string) *proxmox.Group
-	MustPools() []*proxmox.Pool
-	MustPool(name string) *proxmox.Pool
-	MustRoles() []*proxmox.Role
-	MustRole(name string) *proxmox.Permission
-	MustUsers() []*proxmox.User
-	MustUser(name string) *proxmox.User
+	Domains(x context.Context) (proxmox.Domains, error)
+	Domain(
+		x context.Context,
+		name string,
+	) (*proxmox.Domain, error)
+	Groups(x context.Context) (proxmox.Groups, error)
+	Group(
+		x context.Context,
+		name string,
+	) (*proxmox.Group, error)
+	Pools(x context.Context) ([]*proxmox.Pool, error)
+	Pool(
+		x context.Context,
+		name string,
+	) (*proxmox.Pool, error)
+	Roles(x context.Context) ([]*proxmox.Role, error)
+	Role(
+		x context.Context,
+		name string,
+	) (*proxmox.Permission, error)
+	Users(x context.Context) ([]*proxmox.User, error)
+	User(
+		x context.Context,
+		name string,
+	) (*proxmox.User, error)
+	MustDomains(x context.Context) proxmox.Domains
+	MustDomain(
+		x context.Context,
+		name string,
+	) *proxmox.Domain
+	MustGroups(x context.Context) proxmox.Groups
+	MustGroup(
+		x context.Context,
+		name string,
+	) *proxmox.Group
+	MustPools(x context.Context) []*proxmox.Pool
+	MustPool(
+		x context.Context,
+		name string,
+	) *proxmox.Pool
+	MustRoles(x context.Context) []*proxmox.Role
+	MustRole(
+		x context.Context,
+		name string,
+	) *proxmox.Permission
+	MustUsers(x context.Context) []*proxmox.User
+	MustUser(
+		x context.Context,
+		name string,
+	) *proxmox.User
 }

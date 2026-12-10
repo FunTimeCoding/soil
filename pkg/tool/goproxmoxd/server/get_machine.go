@@ -35,7 +35,7 @@ func (s *Server) GetMachine(
 		node = *r.Params.Node
 	}
 
-	vm, e := s.service.GetMachine(instance, int(r.Identifier), node)
+	vm, e := s.service.GetMachine(x, instance, int(r.Identifier), node)
 
 	switch {
 	case validation.Is(e):

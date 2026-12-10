@@ -11,7 +11,7 @@ func (s *Server) reconfigureDnsmasq(
 	x context.Context,
 	_ mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
-	if e := s.service.ReconfigureDnsmasq(); e != nil {
+	if e := s.service.ReconfigureDnsmasq(x); e != nil {
 		return s.answer(x, e)
 	}
 

@@ -29,7 +29,7 @@ func (s *Server) GetNodeStatus(
 		return server.GetNodeStatus500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	result, e := s.service.GetNodeStatus(instance, r.Name)
+	result, e := s.service.GetNodeStatus(x, instance, r.Name)
 
 	switch {
 	case validation.Is(e):

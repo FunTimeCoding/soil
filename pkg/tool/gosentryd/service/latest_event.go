@@ -6,12 +6,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) LatestEvent(issue string) (*response.Event, error) {
+func (s *Service) LatestEvent(
+	x context.Context,
+	issue string,
+) (*response.Event, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (*response.Event, error) {
-			return s.client.LatestEvent(s.organization, issue)
+		func(y context.Context) (*response.Event, error) {
+			return s.client.LatestEvent(y, s.organization, issue)
 		},
 	)
 }

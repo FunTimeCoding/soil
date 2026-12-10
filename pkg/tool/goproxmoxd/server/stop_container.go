@@ -36,6 +36,7 @@ func (s *Server) StopContainer(
 	}
 
 	taskIdentifier, e := s.service.StopContainer(
+		x,
 		instance,
 		int(r.Identifier),
 		node,
