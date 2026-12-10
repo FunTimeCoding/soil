@@ -11,7 +11,7 @@ func (s *Server) ListCables(
 	x context.Context,
 	_ server.ListCablesRequestObject,
 ) (server.ListCablesResponseObject, error) {
-	cables, e := s.service.Cables()
+	cables, e := s.service.Cables(x)
 
 	if unavailable.Is(e) {
 		return server.ListCables503JSONResponse{Error: e.Error()}, nil

@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/tunnel"
 	"github.com/funtimecoding/soil/pkg/netbox/tunnel_termination"
 )
 
 func (c *Client) CreateTunnelTermination(
+	_ context.Context,
 	_ *tunnel.Tunnel,
 	_ string,
 	_ int64,

@@ -24,6 +24,7 @@ func (s *Server) SetDeviceCustomField(
 	}
 
 	result, e := s.service.SetDeviceCustomFields(
+		x,
 		a.Device,
 		map[string]any{a.Field: values},
 	)

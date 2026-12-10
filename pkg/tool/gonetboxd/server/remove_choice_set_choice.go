@@ -13,7 +13,7 @@ func (s *Server) RemoveChoiceSetChoice(
 	x context.Context,
 	r server.RemoveChoiceSetChoiceRequestObject,
 ) (server.RemoveChoiceSetChoiceResponseObject, error) {
-	result, e := s.service.RemoveChoiceSetChoice(r.Name, r.Choice)
+	result, e := s.service.RemoveChoiceSetChoice(x, r.Name, r.Choice)
 
 	if not_found.Is(e) {
 		return server.RemoveChoiceSetChoice404JSONResponse(*clientError(e)), nil

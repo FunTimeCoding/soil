@@ -1,7 +1,13 @@
 package mock_client
 
-import "net"
+import (
+	"context"
+	"net"
+)
 
-func (c *Client) PhysicalExists(_ net.HardwareAddr) (bool, error) {
+func (c *Client) PhysicalExists(
+	_ context.Context,
+	_ net.HardwareAddr,
+) (bool, error) {
 	return false, c.Failure
 }

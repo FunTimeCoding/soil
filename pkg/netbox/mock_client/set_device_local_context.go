@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/device"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/device"
+)
 
 func (c *Client) SetDeviceLocalContext(
+	x context.Context,
 	name string,
 	payload map[string]any,
 ) (*device.Device, error) {
@@ -10,7 +14,7 @@ func (c *Client) SetDeviceLocalContext(
 		return nil, c.Failure
 	}
 
-	d, e := c.Device(name)
+	d, e := c.Device(x, name)
 
 	if e != nil {
 		return nil, e

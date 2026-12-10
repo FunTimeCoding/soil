@@ -10,7 +10,7 @@ func (s *Server) ListClusters(
 	x context.Context,
 	_ server.ListClustersRequestObject,
 ) (server.ListClustersResponseObject, error) {
-	clusters, e := s.service.Clusters()
+	clusters, e := s.service.Clusters(x)
 
 	if unavailable.Is(e) {
 		return server.ListClusters503JSONResponse{Error: e.Error()}, nil

@@ -1,16 +1,18 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) prefixAddressesOffset(
+	x context.Context,
 	prefix string,
 	offset int32,
 ) ([]netbox.IPAddress, error) {
-	result, _, e := c.client.IpamAPI.IpamIpAddressesList(c.context).Parent(
+	result, _, e := c.client.IpamAPI.IpamIpAddressesList(x).Parent(
 		[]string{prefix},
 	).Limit(
 		constant.PageLimit,

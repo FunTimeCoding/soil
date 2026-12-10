@@ -18,6 +18,7 @@ func (s *Server) SetInterfacePhysicalAddress(
 	}
 
 	result, e := s.service.SetInterfacePhysicalAddress(
+		x,
 		a.Device,
 		a.Interface,
 		a.Address,

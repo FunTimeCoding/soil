@@ -13,6 +13,7 @@ func (s *Server) CreateCable(
 	r server.CreateCableRequestObject,
 ) (server.CreateCableResponseObject, error) {
 	result, e := s.service.CreateCable(
+		x,
 		r.Body.DeviceA,
 		r.Body.InterfaceA,
 		r.Body.DeviceB,

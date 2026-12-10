@@ -17,7 +17,7 @@ func (s *Server) ListAddresses(
 		return response.Fail("name is required")
 	}
 
-	result, e := s.service.DeviceAddresses(a.Name)
+	result, e := s.service.DeviceAddresses(x, a.Name)
 
 	if e != nil {
 		return s.answerMessage(x, e, "addresses not retrieved")

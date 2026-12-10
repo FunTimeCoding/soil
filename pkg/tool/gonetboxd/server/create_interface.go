@@ -18,7 +18,13 @@ func (s *Server) CreateInterface(
 		address = *r.Body.PhysicalAddress
 	}
 
-	i, e := s.service.CreateInterface(r.Name, r.Body.Name, r.Body.Type, address)
+	i, e := s.service.CreateInterface(
+		x,
+		r.Name,
+		r.Body.Name,
+		r.Body.Type,
+		address,
+	)
 
 	if not_found.Is(e) {
 		return server.CreateInterface404JSONResponse(*clientError(e)), nil

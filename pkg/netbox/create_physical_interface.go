@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
 	"github.com/funtimecoding/soil/pkg/netbox/physical_address"
@@ -10,6 +11,7 @@ import (
 )
 
 func (c *Client) CreatePhysicalInterface(
+	x context.Context,
 	a net.HardwareAddr,
 	description string,
 	i *network.Interface,
@@ -22,7 +24,7 @@ func (c *Client) CreatePhysicalInterface(
 
 	q.SetAssignedObjectType(constant.InterfaceAddress)
 	q.SetAssignedObjectId(int64(i.Identifier))
-	result, _, e := c.client.DcimAPI.DcimMacAddressesCreate(c.context).MACAddressRequest(
+	result, _, e := c.client.DcimAPI.DcimMacAddressesCreate(x).MACAddressRequest(
 		*q,
 	).Execute()
 

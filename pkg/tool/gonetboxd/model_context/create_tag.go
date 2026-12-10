@@ -17,7 +17,7 @@ func (s *Server) CreateTag(
 		return response.Fail("name is required")
 	}
 
-	result, e := s.service.CreateTag(a.Name)
+	result, e := s.service.CreateTag(x, a.Name)
 
 	if e != nil {
 		return s.answerMessage(x, e, "tag not created")

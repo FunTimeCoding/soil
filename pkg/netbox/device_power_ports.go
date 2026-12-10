@@ -1,12 +1,16 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/power_port"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
-func (c *Client) DevicePowerPorts(device int32) ([]*power_port.Port, error) {
-	result, _, e := c.client.DcimAPI.DcimPowerPortsList(c.context).DeviceId(
+func (c *Client) DevicePowerPorts(
+	x context.Context,
+	device int32,
+) ([]*power_port.Port, error) {
+	result, _, e := c.client.DcimAPI.DcimPowerPortsList(x).DeviceId(
 		[]int32{device},
 	).Execute()
 

@@ -17,7 +17,7 @@ func (s *Server) CreateDeviceRole(
 		return response.Fail("name is required")
 	}
 
-	result, e := s.service.CreateDeviceRole(a.Name, a.VirtualMachineRole)
+	result, e := s.service.CreateDeviceRole(x, a.Name, a.VirtualMachineRole)
 
 	if e != nil {
 		return s.answerMessage(x, e, "device role not created")

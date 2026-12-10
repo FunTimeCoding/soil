@@ -11,7 +11,7 @@ func (s *Server) ListAddressRanges(
 	x context.Context,
 	_ server.ListAddressRangesRequestObject,
 ) (server.ListAddressRangesResponseObject, error) {
-	ranges, e := s.service.InternetAddressRanges()
+	ranges, e := s.service.InternetAddressRanges(x)
 
 	if unavailable.Is(e) {
 		return server.ListAddressRanges503JSONResponse{Error: e.Error()}, nil

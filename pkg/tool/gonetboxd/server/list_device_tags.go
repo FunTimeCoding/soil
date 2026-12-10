@@ -11,7 +11,7 @@ func (s *Server) ListDeviceTags(
 	x context.Context,
 	r server.ListDeviceTagsRequestObject,
 ) (server.ListDeviceTagsResponseObject, error) {
-	tags, e := s.service.DeviceTagNames(r.Name)
+	tags, e := s.service.DeviceTagNames(x, r.Name)
 
 	if not_found.Is(e) {
 		return server.ListDeviceTags404JSONResponse(*clientError(e)), nil

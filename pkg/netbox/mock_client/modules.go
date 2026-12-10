@@ -1,7 +1,10 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/module"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/module"
+)
 
-func (c *Client) Modules() ([]*module.Module, error) {
+func (c *Client) Modules(context.Context) ([]*module.Module, error) {
 	return nil, c.Failure
 }

@@ -7,14 +7,15 @@ import (
 )
 
 func (s *Service) SetDeviceCustomFields(
+	x context.Context,
 	name string,
 	fields map[string]any,
 ) (*device.Device, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*device.Device, error) {
-			return s.client.SetDeviceCustomFields(name, fields)
+		func(y context.Context) (*device.Device, error) {
+			return s.client.SetDeviceCustomFields(y, name, fields)
 		},
 	)
 }

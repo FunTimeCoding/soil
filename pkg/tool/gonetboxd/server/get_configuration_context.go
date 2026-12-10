@@ -12,7 +12,7 @@ func (s *Server) GetConfigurationContext(
 	x context.Context,
 	r server.GetConfigurationContextRequestObject,
 ) (server.GetConfigurationContextResponseObject, error) {
-	result, e := s.service.ConfigurationContextByName(r.Name)
+	result, e := s.service.ConfigurationContextByName(x, r.Name)
 
 	if not_found.Is(e) {
 		return server.GetConfigurationContext404JSONResponse(*clientError(e)), nil

@@ -11,7 +11,7 @@ func (s *Server) ListVirtualMachines(
 	x context.Context,
 	_ server.ListVirtualMachinesRequestObject,
 ) (server.ListVirtualMachinesResponseObject, error) {
-	machines, grouped, e := s.service.VirtualMachines()
+	machines, grouped, e := s.service.VirtualMachines(x)
 
 	if unavailable.Is(e) {
 		return server.ListVirtualMachines503JSONResponse{Error: e.Error()}, nil

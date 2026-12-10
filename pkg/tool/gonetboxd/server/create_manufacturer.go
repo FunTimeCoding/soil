@@ -11,7 +11,7 @@ func (s *Server) CreateManufacturer(
 	x context.Context,
 	r server.CreateManufacturerRequestObject,
 ) (server.CreateManufacturerResponseObject, error) {
-	m, e := s.service.CreateManufacturer(r.Body.Name)
+	m, e := s.service.CreateManufacturer(x, r.Body.Name)
 
 	if validation.Is(e) {
 		return server.CreateManufacturer400JSONResponse(*clientError(e)),

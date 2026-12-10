@@ -18,7 +18,7 @@ func (s *Server) CreateDeviceRole(
 		virtualMachine = *r.Body.VirtualMachine
 	}
 
-	role, e := s.service.CreateDeviceRole(r.Body.Name, virtualMachine)
+	role, e := s.service.CreateDeviceRole(x, r.Body.Name, virtualMachine)
 
 	if validation.Is(e) {
 		return server.CreateDeviceRole400JSONResponse(*clientError(e)), nil

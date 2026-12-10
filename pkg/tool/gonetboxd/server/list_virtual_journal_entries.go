@@ -23,7 +23,7 @@ func (s *Server) ListVirtualJournalEntries(
 		offset = *r.Params.Offset
 	}
 
-	result, e := s.service.VirtualJournalEntries(r.Name, limit, offset)
+	result, e := s.service.VirtualJournalEntries(x, r.Name, limit, offset)
 
 	if not_found.Is(e) {
 		return server.ListVirtualJournalEntries404JSONResponse(*clientError(e)), nil

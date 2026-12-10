@@ -12,7 +12,7 @@ func (s *Server) ListTenants(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Tenants()
+	result, e := s.service.Tenants(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "tenants not listed")

@@ -17,7 +17,7 @@ func (s *Server) RemoveDeviceTag(
 		return response.Fail("device and tag are required")
 	}
 
-	result, e := s.service.RemoveTag(a.Device, a.Tag)
+	result, e := s.service.RemoveTag(x, a.Device, a.Tag)
 
 	if e != nil {
 		return s.answerMessage(x, e, "tag not removed from device")

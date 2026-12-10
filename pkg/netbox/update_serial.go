@@ -1,15 +1,17 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 )
 
 func (c *Client) UpdateSerial(
+	x context.Context,
 	device string,
 	serial string,
 ) (*device.Device, error) {
-	d, e := c.Device(device)
+	d, e := c.Device(x, device)
 
 	if e != nil {
 		return nil, e
@@ -22,5 +24,5 @@ func (c *Client) UpdateSerial(
 
 	d.Serial = serial
 
-	return c.updateDevice(d, devicePatch(d))
+	return c.updateDevice(x, d, devicePatch(d))
 }

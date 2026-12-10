@@ -1,6 +1,7 @@
 package face
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"github.com/funtimecoding/soil/pkg/netbox/power_feed"
 	"github.com/funtimecoding/soil/pkg/netbox/power_outlet"
@@ -12,23 +13,38 @@ import (
 )
 
 type RackClient interface {
-	RackDevices(i int32) ([]*device.Device, error)
-	MustRackDevices(i int32) []*device.Device
-	MustPowerFeeds() []*power_feed.Feed
-	MustPowerOutlets() []*power_outlet.Outlet
-	MustPowerPanels() []*power_panel.Panel
-	MustPowerPorts() []*power_port.Port
-	MustRack(n string) *rack.Rack
-	MustRackRoles() []*rack_role.Role
-	MustRackTypes() []*rack_type.Type
-	MustRacks() []*rack.Rack
-	PowerFeeds() ([]*power_feed.Feed, error)
-	PowerOutlets() ([]*power_outlet.Outlet, error)
-	PowerPanels() ([]*power_panel.Panel, error)
-	PowerPorts() ([]*power_port.Port, error)
-	Rack(n string) (*rack.Rack, error)
-	RackRoles() ([]*rack_role.Role, error)
-	RackTypes() ([]*rack_type.Type, error)
-	Racks() ([]*rack.Rack, error)
-	RacksByName(n string) ([]*rack.Rack, error)
+	RackDevices(
+		x context.Context,
+		i int32,
+	) ([]*device.Device, error)
+	MustRackDevices(
+		x context.Context,
+		i int32,
+	) []*device.Device
+	MustPowerFeeds(x context.Context) []*power_feed.Feed
+	MustPowerOutlets(x context.Context) []*power_outlet.Outlet
+	MustPowerPanels(x context.Context) []*power_panel.Panel
+	MustPowerPorts(x context.Context) []*power_port.Port
+	MustRack(
+		x context.Context,
+		n string,
+	) *rack.Rack
+	MustRackRoles(x context.Context) []*rack_role.Role
+	MustRackTypes(x context.Context) []*rack_type.Type
+	MustRacks(x context.Context) []*rack.Rack
+	PowerFeeds(x context.Context) ([]*power_feed.Feed, error)
+	PowerOutlets(x context.Context) ([]*power_outlet.Outlet, error)
+	PowerPanels(x context.Context) ([]*power_panel.Panel, error)
+	PowerPorts(x context.Context) ([]*power_port.Port, error)
+	Rack(
+		x context.Context,
+		n string,
+	) (*rack.Rack, error)
+	RackRoles(x context.Context) ([]*rack_role.Role, error)
+	RackTypes(x context.Context) ([]*rack_type.Type, error)
+	Racks(x context.Context) ([]*rack.Rack, error)
+	RacksByName(
+		x context.Context,
+		n string,
+	) ([]*rack.Rack, error)
 }

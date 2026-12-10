@@ -11,7 +11,7 @@ func (s *Server) ListCustomFields(
 	x context.Context,
 	_ server.ListCustomFieldsRequestObject,
 ) (server.ListCustomFieldsResponseObject, error) {
-	result, e := s.service.CustomFields()
+	result, e := s.service.CustomFields(x)
 
 	if unavailable.Is(e) {
 		return server.ListCustomFields503JSONResponse{Error: e.Error()}, nil

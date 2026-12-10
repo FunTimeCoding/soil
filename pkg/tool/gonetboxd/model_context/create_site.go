@@ -17,7 +17,7 @@ func (s *Server) CreateSite(
 		return response.Fail("name is required")
 	}
 
-	result, e := s.service.CreateSite(a.Name)
+	result, e := s.service.CreateSite(x, a.Name)
 
 	if e != nil {
 		return s.answerMessage(x, e, "site not created")

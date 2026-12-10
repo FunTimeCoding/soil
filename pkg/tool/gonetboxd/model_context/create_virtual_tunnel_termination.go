@@ -20,6 +20,7 @@ func (s *Server) CreateVirtualTunnelTermination(
 	}
 
 	tt, e := s.service.CreateVirtualTunnelTermination(
+		x,
 		a.VirtualMachine,
 		a.Tunnel,
 		a.Interface,

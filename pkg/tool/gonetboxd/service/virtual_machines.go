@@ -8,16 +8,16 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/store/label"
 )
 
-func (s *Service) VirtualMachines() (
+func (s *Service) VirtualMachines(x context.Context) (
 	[]*virtual_machine.Machine,
 	map[int32][]*label.Label,
 	error,
 ) {
 	result, e := peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*virtual_machine.Machine, error) {
-			return s.client.VirtualMachines()
+		func(y context.Context) ([]*virtual_machine.Machine, error) {
+			return s.client.VirtualMachines(y)
 		},
 	)
 

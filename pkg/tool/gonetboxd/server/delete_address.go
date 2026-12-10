@@ -12,7 +12,7 @@ func (s *Server) DeleteAddress(
 	x context.Context,
 	r server.DeleteAddressRequestObject,
 ) (server.DeleteAddressResponseObject, error) {
-	e := s.service.DeleteInternet(r.Identifier)
+	e := s.service.DeleteInternet(x, r.Identifier)
 
 	if validation.Is(e) {
 		return server.DeleteAddress400JSONResponse(*clientError(e)), nil

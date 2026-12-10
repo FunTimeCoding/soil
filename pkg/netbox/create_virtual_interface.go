@@ -1,12 +1,14 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
 	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) CreateVirtualInterface(
+	x context.Context,
 	vm *virtual_machine.Machine,
 	name string,
 ) (*netbox.VMInterface, error) {
@@ -17,7 +19,7 @@ func (c *Client) CreateVirtualInterface(
 		name,
 	)
 	result, _, e := c.client.VirtualizationAPI.VirtualizationInterfacesCreate(
-		c.context,
+		x,
 	).WritableVMInterfaceRequest(*q).Execute()
 
 	if e != nil {

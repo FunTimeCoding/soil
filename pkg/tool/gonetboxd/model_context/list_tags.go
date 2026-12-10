@@ -12,7 +12,7 @@ func (s *Server) ListTags(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Tags()
+	result, e := s.service.Tags(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "tags not listed")

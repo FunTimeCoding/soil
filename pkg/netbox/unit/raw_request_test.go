@@ -14,7 +14,7 @@ func TestRawRequestCarriesTokenToItsServer(t *testing.T) {
 		upstream_server.WithAnswer(`{"results":[]}`),
 		upstream_server.WithObject(),
 	)
-	_, e := netbox_tester.New(t, s.URL).ChoiceSets()
+	_, e := netbox_tester.New(t, s.URL).ChoiceSets(t.Context())
 	assert.FatalOnError(t, e)
 	assert.String(
 		t,

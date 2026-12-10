@@ -13,7 +13,7 @@ func (s *Server) DeleteCable(
 	x context.Context,
 	r server.DeleteCableRequestObject,
 ) (server.DeleteCableResponseObject, error) {
-	e := s.service.DeleteCable(r.Identifier)
+	e := s.service.DeleteCable(x, r.Identifier)
 
 	if not_found.Is(e) {
 		return server.DeleteCable404JSONResponse(*clientError(e)), nil

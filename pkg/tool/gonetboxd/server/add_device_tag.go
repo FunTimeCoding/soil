@@ -13,7 +13,7 @@ func (s *Server) AddDeviceTag(
 	x context.Context,
 	r server.AddDeviceTagRequestObject,
 ) (server.AddDeviceTagResponseObject, error) {
-	d, e := s.service.AddTag(r.Name, r.Tag)
+	d, e := s.service.AddTag(x, r.Name, r.Tag)
 
 	if not_found.Is(e) {
 		return server.AddDeviceTag404JSONResponse(*clientError(e)), nil

@@ -1,12 +1,15 @@
 package netbox
 
-import "github.com/funtimecoding/soil/pkg/netbox/refusal"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/refusal"
+)
 
-func (c *Client) DeletePhysical(identifier int32) error {
-	_, e := c.client.DcimAPI.DcimMacAddressesDestroy(
-		c.context,
-		identifier,
-	).Execute()
+func (c *Client) DeletePhysical(
+	x context.Context,
+	identifier int32,
+) error {
+	_, e := c.client.DcimAPI.DcimMacAddressesDestroy(x, identifier).Execute()
 
 	return refusal.Classify(e)
 }

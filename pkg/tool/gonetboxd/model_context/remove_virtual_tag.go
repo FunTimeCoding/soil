@@ -17,7 +17,7 @@ func (s *Server) RemoveVirtualTag(
 		return response.Fail("virtual machine and tag are required")
 	}
 
-	result, e := s.service.RemoveVirtualTag(a.VirtualMachine, a.Tag)
+	result, e := s.service.RemoveVirtualTag(x, a.VirtualMachine, a.Tag)
 
 	if e != nil {
 		return s.answerMessage(x, e, "tag not removed from virtual machine")

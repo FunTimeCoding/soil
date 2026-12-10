@@ -1,5 +1,10 @@
 package mock_client
 
-func (c *Client) DeleteDevice(_ int32) error {
+import "context"
+
+func (c *Client) DeleteDevice(
+	_ context.Context,
+	_ int32,
+) error {
 	return c.Failure
 }

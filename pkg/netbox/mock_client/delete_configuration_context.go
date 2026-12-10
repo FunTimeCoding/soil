@@ -1,16 +1,20 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/configuration_context"
 	"slices"
 )
 
-func (c *Client) DeleteConfigurationContext(name string) error {
+func (c *Client) DeleteConfigurationContext(
+	x context.Context,
+	name string,
+) error {
 	if c.Failure != nil {
 		return c.Failure
 	}
 
-	v, e := c.ConfigurationContext(name)
+	v, e := c.ConfigurationContext(x, name)
 
 	if e != nil {
 		return e

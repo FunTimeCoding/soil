@@ -1,12 +1,16 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
-func (c *Client) DeviceInterfaces(device int32) ([]*network.Interface, error) {
-	result, _, e := c.client.DcimAPI.DcimInterfacesList(c.context).DeviceId(
+func (c *Client) DeviceInterfaces(
+	x context.Context,
+	device int32,
+) ([]*network.Interface, error) {
+	result, _, e := c.client.DcimAPI.DcimInterfacesList(x).DeviceId(
 		[]int32{device},
 	).Execute()
 

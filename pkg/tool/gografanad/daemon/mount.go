@@ -3,6 +3,7 @@ package daemon
 import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/tool/gografanad/generated/server"
+	"github.com/funtimecoding/soil/pkg/tool/gografanad/model_context"
 	gografanad "github.com/funtimecoding/soil/pkg/tool/gografanad/server"
 	"github.com/funtimecoding/soil/pkg/web"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
@@ -27,4 +28,5 @@ func (d *Daemon) Mount(
 			http.NewServeMux(),
 		),
 	)
+	model_context.New(d.service, r, t).Mount(g)
 }

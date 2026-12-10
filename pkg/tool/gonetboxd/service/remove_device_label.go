@@ -1,12 +1,16 @@
 package service
 
-import netboxConstant "github.com/funtimecoding/soil/pkg/netbox/constant"
+import (
+	"context"
+	netboxConstant "github.com/funtimecoding/soil/pkg/netbox/constant"
+)
 
 func (s *Service) RemoveDeviceLabel(
+	x context.Context,
 	device string,
 	key string,
 ) error {
-	d, e := s.deviceByName(device)
+	d, e := s.deviceByName(x, device)
 
 	if e != nil {
 		return e

@@ -21,7 +21,7 @@ func TestRejectedWriteIsValidation(t *testing.T) {
 			`{"slug":["site with this slug already exists."],"name":["required"]}`,
 		),
 	)
-	_, e := netbox_tester.New(t, s.URL).CreateSite("alfa")
+	_, e := netbox_tester.New(t, s.URL).CreateSite(t.Context(), "alfa")
 	assert.True(t, validation.Is(e))
 	assert.String(
 		t,
@@ -38,7 +38,7 @@ func TestMissingObjectIsNotFound(t *testing.T) {
 			`{"detail":"No Site matches the given query."}`,
 		),
 	)
-	_, e := netbox_tester.New(t, s.URL).Sites()
+	_, e := netbox_tester.New(t, s.URL).Sites(t.Context())
 	assert.True(t, not_found.Is(e))
 	assert.String(t, "No Site matches the given query.", e.Error())
 }
@@ -51,7 +51,7 @@ func TestConflictIsConflict(t *testing.T) {
 			`{"detail":"Unable to delete: dependent objects were found."}`,
 		),
 	)
-	_, e := netbox_tester.New(t, s.URL).Sites()
+	_, e := netbox_tester.New(t, s.URL).Sites(t.Context())
 	assert.True(t, conflict.Is(e))
 }
 
@@ -63,7 +63,7 @@ func TestPermissionTokenLacksIsUnexpected(t *testing.T) {
 			`{"detail":"You do not have permission to perform this action."}`,
 		),
 	)
-	_, e := netbox_tester.New(t, s.URL).Sites()
+	_, e := netbox_tester.New(t, s.URL).Sites(t.Context())
 	assert.True(t, unexpected.Is(e))
 }
 
@@ -75,6 +75,6 @@ func TestBadGatewayInFrontOfNetboxIsUnavailable(t *testing.T) {
 			"<html><body><h1>502 Bad Gateway</h1></body></html>",
 		),
 	)
-	_, e := netbox_tester.New(t, s.URL).Sites()
+	_, e := netbox_tester.New(t, s.URL).Sites(t.Context())
 	assert.True(t, unavailable.Is(e))
 }

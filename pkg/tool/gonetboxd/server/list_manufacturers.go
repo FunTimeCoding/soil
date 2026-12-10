@@ -11,7 +11,7 @@ func (s *Server) ListManufacturers(
 	x context.Context,
 	_ server.ListManufacturersRequestObject,
 ) (server.ListManufacturersResponseObject, error) {
-	manufacturers, e := s.service.Manufacturers()
+	manufacturers, e := s.service.Manufacturers(x)
 
 	if unavailable.Is(e) {
 		return server.ListManufacturers503JSONResponse{Error: e.Error()}, nil

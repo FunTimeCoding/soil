@@ -18,6 +18,7 @@ func (s *Server) CreateAddress(
 	}
 
 	result, e := s.service.CreateAddress(
+		x,
 		a.Device,
 		a.Interface,
 		a.Address,

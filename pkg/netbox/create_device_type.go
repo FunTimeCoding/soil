@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/device_type"
 	"github.com/funtimecoding/soil/pkg/netbox/manufacturer"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) CreateDeviceType(
+	x context.Context,
 	model string,
 	m *manufacturer.Manufacturer,
 ) (*device_type.Type, error) {
@@ -18,7 +20,7 @@ func (c *Client) CreateDeviceType(
 		model,
 		slug(model),
 	)
-	result, _, e := c.client.DcimAPI.DcimDeviceTypesCreate(c.context).WritableDeviceTypeRequest(
+	result, _, e := c.client.DcimAPI.DcimDeviceTypesCreate(x).WritableDeviceTypeRequest(
 		*q,
 	).Execute()
 

@@ -16,10 +16,10 @@ func TestForgottenClientReadsRacksAgain(t *testing.T) {
 		upstream_server.WithObject(),
 	)
 	c := netbox_tester.New(t, s.URL)
-	c.MustRacks()
-	c.MustRacks()
+	c.MustRacks(t.Context())
+	c.MustRacks(t.Context())
 	assert.Integer(t, 1, s.Count())
 	c.Forget()
-	c.MustRacks()
+	c.MustRacks(t.Context())
 	assert.Integer(t, 2, s.Count())
 }

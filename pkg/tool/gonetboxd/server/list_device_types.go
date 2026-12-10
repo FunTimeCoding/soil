@@ -11,7 +11,7 @@ func (s *Server) ListDeviceTypes(
 	x context.Context,
 	_ server.ListDeviceTypesRequestObject,
 ) (server.ListDeviceTypesResponseObject, error) {
-	types, e := s.service.DeviceTypes()
+	types, e := s.service.DeviceTypes(x)
 
 	if unavailable.Is(e) {
 		return server.ListDeviceTypes503JSONResponse{Error: e.Error()}, nil

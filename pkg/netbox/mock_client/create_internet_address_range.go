@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address_range"
 	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) CreateInternetAddressRange(
+	_ context.Context,
 	start string,
 	end string,
 	status string,

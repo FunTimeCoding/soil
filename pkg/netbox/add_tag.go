@@ -1,15 +1,17 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 )
 
 func (c *Client) AddTag(
+	x context.Context,
 	deviceName string,
 	tag string,
 ) (*device.Device, error) {
-	t, e := c.Tag(tag)
+	t, e := c.Tag(x, tag)
 
 	if e != nil {
 		return nil, e
@@ -23,7 +25,7 @@ func (c *Client) AddTag(
 		)
 	}
 
-	d, f := c.Device(deviceName)
+	d, f := c.Device(x, deviceName)
 
 	if f != nil {
 		return nil, f
@@ -36,7 +38,7 @@ func (c *Client) AddTag(
 
 	d.AddTag(t.Name)
 	w := devicePatch(d)
-	tags, g := c.tagsNestedRequest(d.Tags)
+	tags, g := c.tagsNestedRequest(x, d.Tags)
 
 	if g != nil {
 		return nil, g
@@ -44,5 +46,5 @@ func (c *Client) AddTag(
 
 	w.SetTags(tags)
 
-	return c.updateDevice(d, w)
+	return c.updateDevice(x, d, w)
 }

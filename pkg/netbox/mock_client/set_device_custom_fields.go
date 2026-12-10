@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"maps"
 )
 
 func (c *Client) SetDeviceCustomFields(
+	x context.Context,
 	name string,
 	fields map[string]any,
 ) (*device.Device, error) {
@@ -13,7 +15,7 @@ func (c *Client) SetDeviceCustomFields(
 		return nil, c.Failure
 	}
 
-	d, e := c.Device(name)
+	d, e := c.Device(x, name)
 
 	if e != nil {
 		return nil, e

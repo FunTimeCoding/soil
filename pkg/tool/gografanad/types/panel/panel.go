@@ -1,6 +1,9 @@
 package panel
 
-import "github.com/funtimecoding/soil/pkg/markup/ordered_map"
+import (
+	"github.com/funtimecoding/soil/pkg/markup/ordered_map"
+	"github.com/funtimecoding/soil/pkg/tool/gografanad/types/thresholds"
+)
 
 type Panel struct {
 	Stat       string                 `yaml:"stat,omitempty"`
@@ -11,6 +14,6 @@ type Panel struct {
 	Legend     string                 `yaml:"legend,omitempty"`
 	Width      string                 `yaml:"width,omitempty"`
 	Unit       string                 `yaml:"unit,omitempty"`
-	Thresholds map[string]float64     `yaml:"thresholds,omitempty"`
+	Thresholds thresholds.Thresholds  `yaml:"thresholds,omitempty"`
 	Columns    ordered_map.OrderedMap `yaml:"columns,omitempty"`
 }

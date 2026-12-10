@@ -1,12 +1,14 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address_range"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) CreateInternetAddressRange(
+	x context.Context,
 	start string,
 	end string,
 	status string,
@@ -22,7 +24,7 @@ func (c *Client) CreateInternetAddressRange(
 		q.SetDescription(description)
 	}
 
-	result, _, e := c.client.IpamAPI.IpamIpRangesCreate(c.context).WritableIPRangeRequest(
+	result, _, e := c.client.IpamAPI.IpamIpRangesCreate(x).WritableIPRangeRequest(
 		*q,
 	).Execute()
 

@@ -6,12 +6,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Prefixes() ([]*prefix.Prefix, error) {
+func (s *Service) Prefixes(x context.Context) ([]*prefix.Prefix, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*prefix.Prefix, error) {
-			return s.client.Prefixes()
+		func(y context.Context) ([]*prefix.Prefix, error) {
+			return s.client.Prefixes(y)
 		},
 	)
 }

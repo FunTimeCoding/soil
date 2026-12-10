@@ -7,16 +7,18 @@ import (
 )
 
 func (s *Service) CreateInternetAddressRange(
+	x context.Context,
 	start string,
 	end string,
 	status string,
 	description string,
 ) (*internet_address_range.Range, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*internet_address_range.Range, error) {
+		func(y context.Context) (*internet_address_range.Range, error) {
 			return s.client.CreateInternetAddressRange(
+				y,
 				start,
 				end,
 				status,

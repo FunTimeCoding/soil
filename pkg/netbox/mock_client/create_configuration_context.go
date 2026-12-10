@@ -1,12 +1,14 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/configuration_assignment"
 	"github.com/funtimecoding/soil/pkg/netbox/configuration_context"
 	"github.com/funtimecoding/soil/pkg/netbox/configuration_record"
 )
 
 func (c *Client) CreateConfigurationContext(
+	_ context.Context,
 	name string,
 	weight int32,
 	payload map[string]any,

@@ -1,12 +1,16 @@
 package netbox
 
 import (
+	"context"
 	"github.com/netbox-community/go-netbox/v4"
 	"slices"
 )
 
-func (c *Client) tagsNestedRequest(v []string) ([]netbox.NestedTagRequest, error) {
-	tags, e := c.Tags()
+func (c *Client) tagsNestedRequest(
+	x context.Context,
+	v []string,
+) ([]netbox.NestedTagRequest, error) {
+	tags, e := c.Tags(x)
 
 	if e != nil {
 		return nil, e

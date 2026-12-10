@@ -1,12 +1,16 @@
 package service
 
-import netboxConstant "github.com/funtimecoding/soil/pkg/netbox/constant"
+import (
+	"context"
+	netboxConstant "github.com/funtimecoding/soil/pkg/netbox/constant"
+)
 
 func (s *Service) RemoveVirtualLabel(
+	x context.Context,
 	machine string,
 	key string,
 ) error {
-	m, e := s.virtualMachineByName(machine)
+	m, e := s.virtualMachineByName(x, machine)
 
 	if e != nil {
 		return e

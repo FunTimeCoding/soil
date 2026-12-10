@@ -12,7 +12,7 @@ func (s *Server) CreateWirelessNetwork(
 	x context.Context,
 	r server.CreateWirelessNetworkRequestObject,
 ) (server.CreateWirelessNetworkResponseObject, error) {
-	result, e := s.service.CreateWirelessNetwork(r.Body.Name)
+	result, e := s.service.CreateWirelessNetwork(x, r.Body.Name)
 
 	if validation.Is(e) {
 		return server.CreateWirelessNetwork400JSONResponse(*clientError(e)), nil

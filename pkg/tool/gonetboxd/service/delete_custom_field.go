@@ -1,9 +1,15 @@
 package service
 
-func (s *Service) DeleteCustomField(name string) error {
-	return s.attempt(
-		func() error {
-			return s.client.DeleteCustomField(name)
+import "context"
+
+func (s *Service) DeleteCustomField(
+	x context.Context,
+	name string,
+) error {
+	return s.guard.Attempt(
+		context.WithoutCancel(x),
+		func(y context.Context) error {
+			return s.client.DeleteCustomField(y, name)
 		},
 	)
 }

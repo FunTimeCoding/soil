@@ -1,12 +1,14 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/journal_entry"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) UpdateJournalEntry(
+	x context.Context,
 	identifier int32,
 	kind string,
 	comments string,
@@ -28,7 +30,7 @@ func (c *Client) UpdateJournalEntry(
 	}
 
 	result, _, e := c.client.ExtrasAPI.
-		ExtrasJournalEntriesPartialUpdate(c.context, identifier).
+		ExtrasJournalEntriesPartialUpdate(x, identifier).
 		PatchedWritableJournalEntryRequest(*w).
 		Execute()
 

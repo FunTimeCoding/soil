@@ -17,7 +17,7 @@ func (s *Server) RemoveChoiceSetChoice(
 		return response.Fail("name and choice are required")
 	}
 
-	result, e := s.service.RemoveChoiceSetChoice(a.Name, a.Choice)
+	result, e := s.service.RemoveChoiceSetChoice(x, a.Name, a.Choice)
 
 	if e != nil {
 		return s.answerMessage(x, e, "choice not removed from choice set")

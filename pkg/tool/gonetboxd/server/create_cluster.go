@@ -12,7 +12,7 @@ func (s *Server) CreateCluster(
 	x context.Context,
 	r server.CreateClusterRequestObject,
 ) (server.CreateClusterResponseObject, error) {
-	c, e := s.service.CreateCluster(r.Body.Name, r.Body.Type, r.Body.Site)
+	c, e := s.service.CreateCluster(x, r.Body.Name, r.Body.Type, r.Body.Site)
 
 	if validation.Is(e) {
 		return server.CreateCluster400JSONResponse(*clientError(e)), nil

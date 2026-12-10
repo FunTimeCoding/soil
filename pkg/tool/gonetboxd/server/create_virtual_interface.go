@@ -13,7 +13,7 @@ func (s *Server) CreateVirtualInterface(
 	x context.Context,
 	r server.CreateVirtualInterfaceRequestObject,
 ) (server.CreateVirtualInterfaceResponseObject, error) {
-	i, e := s.service.CreateVirtualInterface(r.Name, r.Body.Name)
+	i, e := s.service.CreateVirtualInterface(x, r.Name, r.Body.Name)
 
 	if not_found.Is(e) {
 		return server.CreateVirtualInterface404JSONResponse(*clientError(e)), nil

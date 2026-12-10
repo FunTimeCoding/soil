@@ -12,7 +12,7 @@ func (s *Server) CreateLocation(
 	x context.Context,
 	r server.CreateLocationRequestObject,
 ) (server.CreateLocationResponseObject, error) {
-	result, e := s.service.CreateLocation(r.Body.Name, r.Body.Site)
+	result, e := s.service.CreateLocation(x, r.Body.Name, r.Body.Site)
 
 	if validation.Is(e) {
 		return server.CreateLocation400JSONResponse(*clientError(e)), nil

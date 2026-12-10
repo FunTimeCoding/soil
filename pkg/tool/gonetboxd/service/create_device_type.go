@@ -7,20 +7,21 @@ import (
 )
 
 func (s *Service) CreateDeviceType(
+	x context.Context,
 	model string,
 	manufacturer string,
 ) (*device_type.Type, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*device_type.Type, error) {
-			m, e := s.client.Manufacturer(manufacturer)
+		func(y context.Context) (*device_type.Type, error) {
+			m, e := s.client.Manufacturer(y, manufacturer)
 
 			if e != nil {
 				return nil, e
 			}
 
-			return s.client.CreateDeviceType(model, m)
+			return s.client.CreateDeviceType(y, model, m)
 		},
 	)
 }

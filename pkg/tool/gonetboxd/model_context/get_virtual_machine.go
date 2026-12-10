@@ -17,7 +17,7 @@ func (s *Server) GetVirtualMachine(
 		return response.Fail("virtual machine is required")
 	}
 
-	m, labels, e := s.service.VirtualMachine(a.VirtualMachine)
+	m, labels, e := s.service.VirtualMachine(x, a.VirtualMachine)
 
 	if e != nil {
 		return s.answerMessage(x, e, "virtual machine not retrieved")

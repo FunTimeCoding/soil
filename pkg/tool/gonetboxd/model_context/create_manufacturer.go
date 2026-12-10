@@ -17,7 +17,7 @@ func (s *Server) CreateManufacturer(
 		return response.Fail("name is required")
 	}
 
-	result, e := s.service.CreateManufacturer(a.Name)
+	result, e := s.service.CreateManufacturer(x, a.Name)
 
 	if e != nil {
 		return s.answerMessage(x, e, "manufacturer not created")

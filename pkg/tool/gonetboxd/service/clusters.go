@@ -6,12 +6,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Clusters() ([]*cluster.Cluster, error) {
+func (s *Service) Clusters(x context.Context) ([]*cluster.Cluster, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*cluster.Cluster, error) {
-			return s.client.Clusters()
+		func(y context.Context) ([]*cluster.Cluster, error) {
+			return s.client.Clusters(y)
 		},
 	)
 }

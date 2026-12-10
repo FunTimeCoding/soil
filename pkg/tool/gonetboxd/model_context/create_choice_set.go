@@ -23,7 +23,7 @@ func (s *Server) CreateChoiceSet(
 		choices = []string{}
 	}
 
-	result, e := s.service.CreateChoiceSet(a.Name, choices)
+	result, e := s.service.CreateChoiceSet(x, a.Name, choices)
 
 	if e != nil {
 		return s.answerMessage(x, e, "choice set not created")

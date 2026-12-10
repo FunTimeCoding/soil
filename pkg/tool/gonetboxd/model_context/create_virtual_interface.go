@@ -17,7 +17,7 @@ func (s *Server) CreateVirtualInterface(
 		return response.Fail("virtual machine and name are required")
 	}
 
-	result, e := s.service.CreateVirtualInterface(a.VirtualMachine, a.Name)
+	result, e := s.service.CreateVirtualInterface(x, a.VirtualMachine, a.Name)
 
 	if e != nil {
 		return s.answerMessage(x, e, "virtual interface not created")

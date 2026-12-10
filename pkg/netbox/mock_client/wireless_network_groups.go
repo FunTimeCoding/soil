@@ -1,7 +1,10 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/wireless_network_group"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/wireless_network_group"
+)
 
-func (c *Client) WirelessNetworkGroups() ([]*wireless_network_group.Group, error) {
+func (c *Client) WirelessNetworkGroups(context.Context) ([]*wireless_network_group.Group, error) {
 	return nil, c.Failure
 }

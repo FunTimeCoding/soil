@@ -17,7 +17,7 @@ func (s *Server) ListDeviceLabels(
 		return response.Fail("device is required")
 	}
 
-	labels, e := s.service.DeviceLabels(a.Device)
+	labels, e := s.service.DeviceLabels(x, a.Device)
 
 	if e != nil {
 		return s.answerMessage(x, e, "labels not listed for device")

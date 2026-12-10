@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/netbox/configuration_context"
 )
 
 func (c *Client) SetConfigurationContextWeight(
+	x context.Context,
 	name string,
 	weight int32,
 ) (*configuration_context.Context, error) {
@@ -13,7 +15,7 @@ func (c *Client) SetConfigurationContextWeight(
 		return nil, c.Failure
 	}
 
-	v, e := c.ConfigurationContext(name)
+	v, e := c.ConfigurationContext(x, name)
 
 	if e != nil {
 		return nil, e

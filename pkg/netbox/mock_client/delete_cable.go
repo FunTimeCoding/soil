@@ -1,8 +1,14 @@
 package mock_client
 
-import "strconv"
+import (
+	"context"
+	"strconv"
+)
 
-func (c *Client) DeleteCable(identifier int32) error {
+func (c *Client) DeleteCable(
+	_ context.Context,
+	identifier int32,
+) error {
 	if c.Failure != nil {
 		return c.Failure
 	}

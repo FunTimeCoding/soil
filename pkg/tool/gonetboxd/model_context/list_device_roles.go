@@ -12,7 +12,7 @@ func (s *Server) ListDeviceRoles(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.DeviceRoles()
+	result, e := s.service.DeviceRoles(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "device roles not listed")

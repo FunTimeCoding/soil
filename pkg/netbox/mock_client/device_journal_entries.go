@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/journal_entry"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/journal_entry"
+)
 
 func (c *Client) DeviceJournalEntries(
+	_ context.Context,
 	_ string,
 	_ int32,
 	_ int32,

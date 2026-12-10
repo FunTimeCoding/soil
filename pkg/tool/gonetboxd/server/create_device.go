@@ -25,6 +25,7 @@ func (s *Server) CreateDevice(
 	}
 
 	d, e := s.service.CreateDevice(
+		x,
 		r.Body.Name,
 		r.Body.Role,
 		r.Body.Type,

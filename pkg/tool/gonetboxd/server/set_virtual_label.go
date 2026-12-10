@@ -13,7 +13,7 @@ func (s *Server) SetVirtualLabel(
 	x context.Context,
 	r server.SetVirtualLabelRequestObject,
 ) (server.SetVirtualLabelResponseObject, error) {
-	result, e := s.service.SetVirtualLabel(r.Name, r.Key, r.Body.Value)
+	result, e := s.service.SetVirtualLabel(x, r.Name, r.Key, r.Body.Value)
 
 	if not_found.Is(e) {
 		return server.SetVirtualLabel404JSONResponse(*clientError(e)), nil

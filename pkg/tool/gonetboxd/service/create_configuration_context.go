@@ -8,16 +8,23 @@ import (
 )
 
 func (s *Service) CreateConfigurationContext(
+	x context.Context,
 	name string,
 	weight int32,
 	payload map[string]any,
 	a *configuration_assignment.Assignment,
 ) (*configuration_context.Context, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*configuration_context.Context, error) {
-			return s.client.CreateConfigurationContext(name, weight, payload, a)
+		func(y context.Context) (*configuration_context.Context, error) {
+			return s.client.CreateConfigurationContext(
+				y,
+				name,
+				weight,
+				payload,
+				a,
+			)
 		},
 	)
 }

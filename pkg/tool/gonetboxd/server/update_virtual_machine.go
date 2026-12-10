@@ -35,7 +35,7 @@ func (s *Server) UpdateVirtualMachine(
 		c.Memory = new(int32(*r.Body.Memory))
 	}
 
-	m, e := s.service.UpdateVirtualMachine(r.Name, c)
+	m, e := s.service.UpdateVirtualMachine(x, r.Name, c)
 
 	if not_found.Is(e) {
 		return server.UpdateVirtualMachine404JSONResponse(*clientError(e)), nil

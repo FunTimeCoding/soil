@@ -17,6 +17,7 @@ func (s *Server) AddVirtualJournalEntry(
 	}
 
 	result, e := s.service.AddVirtualJournalEntry(
+		x,
 		a.VirtualMachine,
 		a.Kind,
 		a.Comments,

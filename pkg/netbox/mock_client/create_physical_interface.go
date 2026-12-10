@@ -1,6 +1,7 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
 	"github.com/funtimecoding/soil/pkg/netbox/physical_address"
@@ -9,6 +10,7 @@ import (
 )
 
 func (c *Client) CreatePhysicalInterface(
+	_ context.Context,
 	a net.HardwareAddr,
 	_ string,
 	i *network.Interface,

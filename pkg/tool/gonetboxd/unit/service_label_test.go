@@ -12,9 +12,9 @@ func TestDeviceCarriesItsLabels(t *testing.T) {
 	c := o.Source
 	c.SeedDevice("core")
 	s := o.Service()
-	_, e := s.SetDeviceLabel("core", "rack", "a1")
+	_, e := s.SetDeviceLabel(t.Context(), "core", "rack", "a1")
 	assert.FatalOnError(t, e)
-	d, labels, f := s.Device("core")
+	d, labels, f := s.Device(t.Context(), "core")
 	assert.FatalOnError(t, f)
 	assert.String(t, "core", d.Name)
 	assert.Count(t, 1, labels)
@@ -28,9 +28,9 @@ func TestDevicesGroupLabelsByDevice(t *testing.T) {
 	core := c.SeedDevice("core")
 	edge := c.SeedDevice("edge")
 	s := o.Service()
-	_, e := s.SetDeviceLabel("edge", "rack", "b2")
+	_, e := s.SetDeviceLabel(t.Context(), "edge", "rack", "b2")
 	assert.FatalOnError(t, e)
-	devices, grouped, f := s.Devices("")
+	devices, grouped, f := s.Devices(t.Context(), "")
 	assert.FatalOnError(t, f)
 	assert.Count(t, 2, devices)
 	assert.Count(t, 0, grouped[core.Identifier])
@@ -43,7 +43,7 @@ func TestDevicesQueryNarrows(t *testing.T) {
 	c := o.Source
 	c.SeedDevice("core")
 	c.SeedDevice("edge")
-	devices, _, e := o.Service().Devices("ed")
+	devices, _, e := o.Service().Devices(t.Context(), "ed")
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, devices)
 	assert.String(t, "edge", devices[0].Name)
@@ -54,16 +54,17 @@ func TestRemoveDeviceLabel(t *testing.T) {
 	c := o.Source
 	c.SeedDevice("core")
 	s := o.Service()
-	_, e := s.SetDeviceLabel("core", "rack", "a1")
+	_, e := s.SetDeviceLabel(t.Context(), "core", "rack", "a1")
 	assert.FatalOnError(t, e)
-	assert.FatalOnError(t, s.RemoveDeviceLabel("core", "rack"))
-	labels, f := s.DeviceLabels("core")
+	assert.FatalOnError(t, s.RemoveDeviceLabel(t.Context(), "core", "rack"))
+	labels, f := s.DeviceLabels(t.Context(), "core")
 	assert.FatalOnError(t, f)
 	assert.Count(t, 0, labels)
 }
 
 func TestDeviceLabelRefusesUnknownDevice(t *testing.T) {
 	_, e := service_tester.New(t).Service().SetDeviceLabel(
+		t.Context(),
 		"missing",
 		"rack",
 		"a1",
@@ -77,9 +78,9 @@ func TestVirtualMachineCarriesItsLabels(t *testing.T) {
 	c := o.Source
 	c.SeedVirtualMachine("alfa")
 	s := o.Service()
-	_, e := s.SetVirtualLabel("alfa", "owner", "ops")
+	_, e := s.SetVirtualLabel(t.Context(), "alfa", "owner", "ops")
 	assert.FatalOnError(t, e)
-	m, labels, f := s.VirtualMachine("alfa")
+	m, labels, f := s.VirtualMachine(t.Context(), "alfa")
 	assert.FatalOnError(t, f)
 	assert.String(t, "alfa", m.Name)
 	assert.Count(t, 1, labels)

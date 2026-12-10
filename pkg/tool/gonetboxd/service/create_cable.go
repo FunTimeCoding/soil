@@ -7,40 +7,41 @@ import (
 )
 
 func (s *Service) CreateCable(
+	x context.Context,
 	deviceA string,
 	interfaceA string,
 	deviceB string,
 	interfaceB string,
 ) (*cable.Cable, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*cable.Cable, error) {
-			a, e := s.client.Device(deviceA)
+		func(y context.Context) (*cable.Cable, error) {
+			a, e := s.client.Device(y, deviceA)
 
 			if e != nil {
 				return nil, e
 			}
 
-			sideA, e := s.client.DeviceInterface(a, interfaceA)
+			sideA, e := s.client.DeviceInterface(y, a, interfaceA)
 
 			if e != nil {
 				return nil, e
 			}
 
-			b, e := s.client.Device(deviceB)
+			b, e := s.client.Device(y, deviceB)
 
 			if e != nil {
 				return nil, e
 			}
 
-			sideB, e := s.client.DeviceInterface(b, interfaceB)
+			sideB, e := s.client.DeviceInterface(y, b, interfaceB)
 
 			if e != nil {
 				return nil, e
 			}
 
-			return s.client.CreateCable(sideA, sideB)
+			return s.client.CreateCable(y, sideA, sideB)
 		},
 	)
 }

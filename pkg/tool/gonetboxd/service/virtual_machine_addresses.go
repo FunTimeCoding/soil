@@ -6,12 +6,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) VirtualMachineAddresses(machine string) ([]*internet_address.Address, error) {
+func (s *Service) VirtualMachineAddresses(
+	x context.Context,
+	machine string,
+) ([]*internet_address.Address, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*internet_address.Address, error) {
-			return s.client.VirtualMachineAddresses(machine)
+		func(y context.Context) ([]*internet_address.Address, error) {
+			return s.client.VirtualMachineAddresses(y, machine)
 		},
 	)
 }

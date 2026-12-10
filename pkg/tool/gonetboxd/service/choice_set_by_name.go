@@ -6,12 +6,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) ChoiceSetByName(n string) (*choice_set.Set, error) {
+func (s *Service) ChoiceSetByName(
+	x context.Context,
+	n string,
+) (*choice_set.Set, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (*choice_set.Set, error) {
-			return s.client.ChoiceSet(n)
+		func(y context.Context) (*choice_set.Set, error) {
+			return s.client.ChoiceSet(y, n)
 		},
 	)
 }

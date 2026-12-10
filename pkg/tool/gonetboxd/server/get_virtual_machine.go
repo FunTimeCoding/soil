@@ -12,7 +12,7 @@ func (s *Server) GetVirtualMachine(
 	x context.Context,
 	r server.GetVirtualMachineRequestObject,
 ) (server.GetVirtualMachineResponseObject, error) {
-	m, labels, e := s.service.VirtualMachine(r.Name)
+	m, labels, e := s.service.VirtualMachine(x, r.Name)
 
 	if not_found.Is(e) {
 		return server.GetVirtualMachine404JSONResponse(*clientError(e)), nil

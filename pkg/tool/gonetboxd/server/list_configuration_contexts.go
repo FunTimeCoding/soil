@@ -11,7 +11,7 @@ func (s *Server) ListConfigurationContexts(
 	x context.Context,
 	_ server.ListConfigurationContextsRequestObject,
 ) (server.ListConfigurationContextsResponseObject, error) {
-	result, e := s.service.ConfigurationContexts()
+	result, e := s.service.ConfigurationContexts(x)
 
 	if unavailable.Is(e) {
 		return server.ListConfigurationContexts503JSONResponse{Error: e.Error()},

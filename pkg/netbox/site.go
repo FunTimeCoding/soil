@@ -1,14 +1,18 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/ambiguous"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/site"
 )
 
-func (c *Client) Site(n string) (*site.Site, error) {
-	result, e := c.SitesByName(n)
+func (c *Client) Site(
+	x context.Context,
+	n string,
+) (*site.Site, error) {
+	result, e := c.SitesByName(x, n)
 
 	if e != nil {
 		return nil, e

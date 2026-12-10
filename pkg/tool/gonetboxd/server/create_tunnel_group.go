@@ -12,7 +12,7 @@ func (s *Server) CreateTunnelGroup(
 	x context.Context,
 	r server.CreateTunnelGroupRequestObject,
 ) (server.CreateTunnelGroupResponseObject, error) {
-	g, e := s.service.CreateTunnelGroup(r.Body.Name)
+	g, e := s.service.CreateTunnelGroup(x, r.Body.Name)
 
 	if validation.Is(e) {
 		return server.CreateTunnelGroup400JSONResponse(*clientError(e)), nil

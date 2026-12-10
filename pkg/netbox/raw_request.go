@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"encoding/json"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) rawRequest(
+	x context.Context,
 	method string,
 	path string,
 	body any,
@@ -18,7 +20,7 @@ func (c *Client) rawRequest(
 	).
 		WithMethod(method).
 		WithHeader(webConstant.ContentType, webConstant.Object).
-		WithContext(c.context)
+		WithContext(x)
 
 	if body != nil {
 		encoded, e := json.Marshal(body)

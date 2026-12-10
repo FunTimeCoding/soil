@@ -17,7 +17,7 @@ func (s *Server) ListDevices(
 		query = *r.Params.Query
 	}
 
-	devices, grouped, e := s.service.Devices(query)
+	devices, grouped, e := s.service.Devices(x, query)
 
 	if unavailable.Is(e) {
 		return server.ListDevices503JSONResponse{Error: e.Error()}, nil

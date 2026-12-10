@@ -17,7 +17,7 @@ func TestDeviceLocalContextRead(t *testing.T) {
 		netbox.WithServer(s.URL),
 	)
 	defer c.Close()
-	d, e := c.Device("bravo")
+	d, e := c.Device(t.Context(), "bravo")
 	assert.FatalOnError(t, e)
 	assert.Any(t, map[string]any{"golf": "hotel"}, d.LocalContext)
 }
@@ -32,7 +32,11 @@ func TestDeviceLocalContextPatchCarriesPayload(t *testing.T) {
 		netbox.WithServer(s.URL),
 	)
 	defer c.Close()
-	_, e := c.SetDeviceLocalContext("bravo", map[string]any{"india": "juliett"})
+	_, e := c.SetDeviceLocalContext(
+		t.Context(),
+		"bravo",
+		map[string]any{"india": "juliett"},
+	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, r.Unmatched)
 	assert.MapValue(
@@ -53,7 +57,7 @@ func TestEmptyDeviceLocalContextPatchSendsNull(t *testing.T) {
 		netbox.WithServer(s.URL),
 	)
 	defer c.Close()
-	_, e := c.SetDeviceLocalContext("bravo", map[string]any{})
+	_, e := c.SetDeviceLocalContext(t.Context(), "bravo", map[string]any{})
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, r.Unmatched)
 	assert.MapValue(t, nil, r.Patched, "local_context_data")
@@ -68,7 +72,7 @@ func TestVirtualMachineLocalContextRead(t *testing.T) {
 		netbox.WithServer(s.URL),
 	)
 	defer c.Close()
-	m, e := c.VirtualMachine("alfa")
+	m, e := c.VirtualMachine(t.Context(), "alfa")
 	assert.FatalOnError(t, e)
 	assert.Any(t, map[string]any{"golf": "hotel"}, m.LocalContext)
 }
@@ -84,6 +88,7 @@ func TestVirtualMachineLocalContextPatchCarriesPayload(t *testing.T) {
 	)
 	defer c.Close()
 	_, e := c.SetVirtualMachineLocalContext(
+		t.Context(),
 		"alfa",
 		map[string]any{"india": "juliett"},
 	)
@@ -107,7 +112,11 @@ func TestEmptyVirtualMachineLocalContextPatchSendsNull(t *testing.T) {
 		netbox.WithServer(s.URL),
 	)
 	defer c.Close()
-	_, e := c.SetVirtualMachineLocalContext("alfa", map[string]any{})
+	_, e := c.SetVirtualMachineLocalContext(
+		t.Context(),
+		"alfa",
+		map[string]any{},
+	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, r.Unmatched)
 	assert.MapValue(t, nil, r.Patched, "local_context_data")

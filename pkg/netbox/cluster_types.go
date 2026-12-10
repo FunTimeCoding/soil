@@ -1,13 +1,14 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/cluster_type"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
-func (c *Client) ClusterTypes() ([]*cluster_type.Type, error) {
+func (c *Client) ClusterTypes(x context.Context) ([]*cluster_type.Type, error) {
 	result, _, e := c.client.VirtualizationAPI.VirtualizationClusterTypesList(
-		c.context,
+		x,
 	).Execute()
 
 	if e != nil {

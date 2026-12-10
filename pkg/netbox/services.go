@@ -1,13 +1,14 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/service"
 )
 
-func (c *Client) Services() ([]*service.Service, error) {
-	result, _, e := c.client.IpamAPI.IpamServicesList(c.context).Limit(
+func (c *Client) Services(x context.Context) ([]*service.Service, error) {
+	result, _, e := c.client.IpamAPI.IpamServicesList(x).Limit(
 		constant.PageLimit,
 	).Execute()
 

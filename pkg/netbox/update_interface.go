@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/integers64"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
@@ -11,18 +12,19 @@ import (
 )
 
 func (c *Client) UpdateInterface(
+	x context.Context,
 	d *device.Device,
 	name string,
 	t netbox.InterfaceTypeValue,
 	h net.HardwareAddr,
 ) (*network.Interface, error) {
-	p, e := c.EnsurePhysical(h)
+	p, e := c.EnsurePhysical(x, h)
 
 	if e != nil {
 		return nil, e
 	}
 
-	i, f := c.DeviceInterface(d, name)
+	i, f := c.DeviceInterface(x, d, name)
 
 	if f != nil {
 		return nil, f
@@ -37,7 +39,7 @@ func (c *Client) UpdateInterface(
 	}
 
 	if !assigned {
-		_, g := c.AssignPhysicalToInterface(p, i)
+		_, g := c.AssignPhysicalToInterface(x, p, i)
 
 		if g != nil {
 			return nil, g
@@ -56,14 +58,14 @@ func (c *Client) UpdateInterface(
 			netbox.NewBriefMACAddressRequest(h.String()),
 		),
 	)
-	j, h2 := c.DeviceInterface(d, name)
+	j, h2 := c.DeviceInterface(x, d, name)
 
 	if h2 != nil {
 		return nil, h2
 	}
 
 	result, _, k := c.client.DcimAPI.DcimInterfacesUpdate(
-		c.context,
+		x,
 		j.Identifier,
 	).WritableInterfaceRequest(*q).Execute()
 

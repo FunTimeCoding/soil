@@ -7,14 +7,15 @@ import (
 )
 
 func (s *Service) CreateDeviceRole(
+	x context.Context,
 	name string,
 	virtualMachine bool,
 ) (*device_role.Role, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*device_role.Role, error) {
-			return s.client.CreateDeviceRole(name, virtualMachine)
+		func(y context.Context) (*device_role.Role, error) {
+			return s.client.CreateDeviceRole(y, name, virtualMachine)
 		},
 	)
 }

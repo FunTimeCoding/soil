@@ -1,12 +1,13 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/configuration_template"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
-func (c *Client) ConfigurationTemplates() ([]*configuration_template.Template, error) {
-	result, _, e := c.client.ExtrasAPI.ExtrasConfigTemplatesList(c.context).Execute()
+func (c *Client) ConfigurationTemplates(x context.Context) ([]*configuration_template.Template, error) {
+	result, _, e := c.client.ExtrasAPI.ExtrasConfigTemplatesList(x).Execute()
 
 	if e != nil {
 		return nil, refusal.Classify(e)

@@ -13,7 +13,7 @@ func (s *Server) AddChoiceSetChoice(
 	x context.Context,
 	r server.AddChoiceSetChoiceRequestObject,
 ) (server.AddChoiceSetChoiceResponseObject, error) {
-	result, e := s.service.AddChoiceSetChoice(r.Name, r.Choice)
+	result, e := s.service.AddChoiceSetChoice(x, r.Name, r.Choice)
 
 	if not_found.Is(e) {
 		return server.AddChoiceSetChoice404JSONResponse(*clientError(e)), nil

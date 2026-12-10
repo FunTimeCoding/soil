@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
@@ -9,6 +10,7 @@ import (
 )
 
 func (c *Client) SetInterfaceEthernetPower(
+	x context.Context,
 	d *device.Device,
 	name string,
 	mode string,
@@ -38,14 +40,14 @@ func (c *Client) SetInterfaceEthernetPower(
 		q.SetPoeType(*k)
 	}
 
-	i, e := c.DeviceInterface(d, name)
+	i, e := c.DeviceInterface(x, d, name)
 
 	if e != nil {
 		return nil, e
 	}
 
 	result, _, f := c.client.DcimAPI.DcimInterfacesPartialUpdate(
-		c.context,
+		x,
 		i.Identifier,
 	).PatchedWritableInterfaceRequest(*q).Execute()
 

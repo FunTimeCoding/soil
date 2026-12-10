@@ -11,7 +11,7 @@ func (s *Server) CreateTag(
 	x context.Context,
 	r server.CreateTagRequestObject,
 ) (server.CreateTagResponseObject, error) {
-	t, e := s.service.CreateTag(r.Body.Name)
+	t, e := s.service.CreateTag(x, r.Body.Name)
 
 	if validation.Is(e) {
 		return server.CreateTag400JSONResponse(*clientError(e)), nil

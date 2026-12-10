@@ -11,7 +11,7 @@ func (s *Server) CreateSite(
 	x context.Context,
 	r server.CreateSiteRequestObject,
 ) (server.CreateSiteResponseObject, error) {
-	i, e := s.service.CreateSite(r.Body.Name)
+	i, e := s.service.CreateSite(x, r.Body.Name)
 
 	if validation.Is(e) {
 		return server.CreateSite400JSONResponse(*clientError(e)), nil

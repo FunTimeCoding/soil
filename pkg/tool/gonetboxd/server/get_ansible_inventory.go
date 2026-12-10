@@ -23,7 +23,7 @@ func (s *Server) GetAnsibleInventory(
 		site = *r.Params.Site
 	}
 
-	result, e := s.service.AnsibleInventory(field, site)
+	result, e := s.service.AnsibleInventory(x, field, site)
 
 	if unavailable.Is(e) {
 		return server.GetAnsibleInventory503JSONResponse{Error: e.Error()}, nil

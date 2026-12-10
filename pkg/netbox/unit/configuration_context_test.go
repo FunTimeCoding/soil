@@ -20,7 +20,7 @@ func TestConfigurationContextReadsPayload(t *testing.T) {
 		netbox.WithServer(s.URL),
 	)
 	defer c.Close()
-	v, e := c.ConfigurationContext("alfa")
+	v, e := c.ConfigurationContext(t.Context(), "alfa")
 	assert.FatalOnError(t, e)
 	assert.Any(t, map[string]any{"bravo": "charlie"}, v.Payload)
 	assert.Integer(t, 1000, v.Weight)
@@ -37,6 +37,7 @@ func TestClearedAssignmentSendsEveryListEmpty(t *testing.T) {
 	)
 	defer c.Close()
 	_, e := c.SetConfigurationContextAssignment(
+		t.Context(),
 		"alfa",
 		configuration_assignment.New(),
 	)
@@ -66,6 +67,7 @@ func TestPayloadUpdateLeavesAssignmentAlone(t *testing.T) {
 	)
 	defer c.Close()
 	_, e := c.SetConfigurationContextPayload(
+		t.Context(),
 		"alfa",
 		map[string]any{"delta": "echo"},
 	)
@@ -87,6 +89,6 @@ func TestUnknownConfigurationContextIsNotFound(t *testing.T) {
 		netbox.WithServer(s.URL),
 	)
 	defer c.Close()
-	_, e := c.ConfigurationContext("delta")
+	_, e := c.ConfigurationContext(t.Context(), "delta")
 	assert.True(t, not_found.Is(e))
 }

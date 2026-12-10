@@ -1,12 +1,14 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/journal_entry"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) addJournalEntry(
+	x context.Context,
 	objectType string,
 	objectIdentifier int64,
 	kind string,
@@ -29,7 +31,7 @@ func (c *Client) addJournalEntry(
 	}
 
 	result, _, e := c.client.ExtrasAPI.
-		ExtrasJournalEntriesCreate(c.context).
+		ExtrasJournalEntriesCreate(x).
 		WritableJournalEntryRequest(*w).
 		Execute()
 

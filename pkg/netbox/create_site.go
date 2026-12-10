@@ -1,14 +1,18 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/site"
 	"github.com/netbox-community/go-netbox/v4"
 )
 
-func (c *Client) CreateSite(name string) (*site.Site, error) {
+func (c *Client) CreateSite(
+	x context.Context,
+	name string,
+) (*site.Site, error) {
 	q := netbox.NewWritableSiteRequest(name, slug(name))
-	result, _, e := c.client.DcimAPI.DcimSitesCreate(c.context).WritableSiteRequest(
+	result, _, e := c.client.DcimAPI.DcimSitesCreate(x).WritableSiteRequest(
 		*q,
 	).Execute()
 

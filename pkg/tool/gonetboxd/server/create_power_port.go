@@ -13,7 +13,7 @@ func (s *Server) CreatePowerPort(
 	x context.Context,
 	r server.CreatePowerPortRequestObject,
 ) (server.CreatePowerPortResponseObject, error) {
-	p, e := s.service.CreatePowerPort(r.Name, r.Body.Name)
+	p, e := s.service.CreatePowerPort(x, r.Name, r.Body.Name)
 
 	if not_found.Is(e) {
 		return server.CreatePowerPort404JSONResponse(*clientError(e)), nil

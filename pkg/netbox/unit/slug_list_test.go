@@ -18,7 +18,7 @@ func TestDeviceTypeListCarriesSlug(t *testing.T) {
 		netbox.WithServer(s.URL),
 	)
 	defer c.Close()
-	result, e := c.DeviceTypes()
+	result, e := c.DeviceTypes(t.Context())
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, result)
 	assert.String(t, "november", result[0].Slug)
@@ -34,7 +34,7 @@ func TestSiteListCarriesSlug(t *testing.T) {
 		netbox.WithServer(s.URL),
 	)
 	defer c.Close()
-	result, e := c.Sites()
+	result, e := c.Sites(t.Context())
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, result)
 	assert.String(t, "papa", result[0].Slug)

@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/cluster"
 	"github.com/funtimecoding/soil/pkg/netbox/cluster_type"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
@@ -9,6 +10,7 @@ import (
 )
 
 func (c *Client) CreateCluster(
+	x context.Context,
 	name string,
 	t *cluster_type.Type,
 	s *site.Site,
@@ -23,7 +25,7 @@ func (c *Client) CreateCluster(
 	q.SetScopeId(s.Identifier)
 	q.SetStatus(netbox.CLUSTERSTATUSVALUE_ACTIVE)
 	result, _, e := c.client.VirtualizationAPI.VirtualizationClustersCreate(
-		c.context,
+		x,
 	).WritableClusterRequest(*q).Execute()
 
 	if e != nil {

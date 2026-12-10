@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/cable"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/cable"
+)
 
-func (c *Client) Cables() ([]*cable.Cable, error) {
+func (c *Client) Cables(context.Context) ([]*cable.Cable, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

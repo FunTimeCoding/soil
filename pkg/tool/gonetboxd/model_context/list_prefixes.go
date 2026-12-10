@@ -12,7 +12,7 @@ func (s *Server) ListPrefixes(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Prefixes()
+	result, e := s.service.Prefixes(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "prefixes not listed")

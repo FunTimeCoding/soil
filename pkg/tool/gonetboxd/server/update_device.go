@@ -32,7 +32,7 @@ func (s *Server) UpdateDevice(
 		c.CustomFields = *r.Body.CustomFields
 	}
 
-	d, e := s.service.UpdateDevice(r.Name, c)
+	d, e := s.service.UpdateDevice(x, r.Name, c)
 
 	if not_found.Is(e) {
 		return server.UpdateDevice404JSONResponse(*clientError(e)), nil

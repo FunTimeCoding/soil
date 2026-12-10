@@ -7,15 +7,16 @@ import (
 )
 
 func (s *Service) AddDeviceJournalEntry(
+	x context.Context,
 	device string,
 	kind string,
 	comments string,
 ) (*journal_entry.Entry, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*journal_entry.Entry, error) {
-			return s.client.AddDeviceJournalEntry(device, kind, comments)
+		func(y context.Context) (*journal_entry.Entry, error) {
+			return s.client.AddDeviceJournalEntry(y, device, kind, comments)
 		},
 	)
 }

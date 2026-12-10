@@ -1,10 +1,10 @@
 package face
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address_range"
 	"github.com/funtimecoding/soil/pkg/netbox/prefix"
-	"github.com/funtimecoding/soil/pkg/netbox/reservation"
 	"github.com/funtimecoding/soil/pkg/netbox/service"
 	"github.com/funtimecoding/soil/pkg/netbox/service_template"
 	"github.com/funtimecoding/soil/pkg/netbox/site"
@@ -14,52 +14,86 @@ import (
 
 type AddressClient interface {
 	CreateAddress(
+		x context.Context,
 		interfaceIdentifier int32,
 		address string,
 		status string,
 	) (*internet_address.Address, error)
 	CreateInternetAddressRange(
+		x context.Context,
 		start string,
 		end string,
 		status string,
 		description string,
 	) (*internet_address_range.Range, error)
 	CreatePrefix(
+		x context.Context,
 		cidr string,
 		s *site.Site,
 		description string,
 	) (*prefix.Prefix, error)
-	DeleteInternet(identifier int32) error
-	DeviceAddresses(device string) ([]*internet_address.Address, error)
-	InternetAddressRanges() ([]*internet_address_range.Range, error)
-	Prefixes() ([]*prefix.Prefix, error)
+	DeleteInternet(
+		x context.Context,
+		identifier int32,
+	) error
+	DeviceAddresses(
+		x context.Context,
+		device string,
+	) ([]*internet_address.Address, error)
+	InternetAddressRanges(x context.Context) ([]*internet_address_range.Range, error)
+	Prefixes(x context.Context) ([]*prefix.Prefix, error)
 	CreateInternet(
+		x context.Context,
 		objectType string,
 		objectIdentifier int64,
 		i net.IP,
 		m net.IPMask,
 	) (*netbox.IPAddress, error)
-	FindUnusedAddress(sub *net.IPNet) (net.IP, error)
-	InternetAddresses() ([]*internet_address.Address, error)
+	FindUnusedAddress(
+		x context.Context,
+		sub *net.IPNet,
+	) (net.IP, error)
+	InternetAddresses(x context.Context) ([]*internet_address.Address, error)
 	MustCreateInternet(
+		x context.Context,
 		objectType string,
 		objectIdentifier int64,
 		i net.IP,
 		m net.IPMask,
 	) *netbox.IPAddress
-	MustDeviceAddresses(device string) []*internet_address.Address
-	MustFindUnusedAddress(sub *net.IPNet) net.IP
-	MustInternetAddressRanges() []*internet_address_range.Range
-	MustInternetAddresses() []*internet_address.Address
-	MustPrefixByDescription(d string) *prefix.Prefix
-	MustPrefixByName(n string) *prefix.Prefix
-	MustPrefixes() []*prefix.Prefix
-	MustServiceTemplates() []*service_template.Template
-	MustServices() []*service.Service
-	PrefixAddresses(prefix string) ([]*internet_address.Address, error)
-	PrefixByDescription(d string) (*prefix.Prefix, error)
-	PrefixByName(n string) (*prefix.Prefix, error)
-	Reservations() ([]*reservation.Reservation, error)
-	ServiceTemplates() ([]*service_template.Template, error)
-	Services() ([]*service.Service, error)
+	MustDeviceAddresses(
+		x context.Context,
+		device string,
+	) []*internet_address.Address
+	MustFindUnusedAddress(
+		x context.Context,
+		sub *net.IPNet,
+	) net.IP
+	MustInternetAddressRanges(x context.Context) []*internet_address_range.Range
+	MustInternetAddresses(x context.Context) []*internet_address.Address
+	MustPrefixByDescription(
+		x context.Context,
+		d string,
+	) *prefix.Prefix
+	MustPrefixByName(
+		x context.Context,
+		n string,
+	) *prefix.Prefix
+	MustPrefixes(x context.Context) []*prefix.Prefix
+	MustServiceTemplates(x context.Context) []*service_template.Template
+	MustServices(x context.Context) []*service.Service
+	PrefixAddresses(
+		x context.Context,
+		prefix string,
+	) ([]*internet_address.Address, error)
+	PrefixByDescription(
+		x context.Context,
+		d string,
+	) (*prefix.Prefix, error)
+	PrefixByName(
+		x context.Context,
+		n string,
+	) (*prefix.Prefix, error)
+	ServiceTemplates(x context.Context) ([]*service_template.Template, error)
+	Services(x context.Context) ([]*service.Service, error)
 }

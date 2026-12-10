@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
@@ -8,16 +9,17 @@ import (
 )
 
 func (c *Client) SetDevicePrimaryAddress(
+	x context.Context,
 	name string,
 	address string,
 ) (*device.Device, error) {
-	d, e := c.Device(name)
+	d, e := c.Device(x, name)
 
 	if e != nil {
 		return nil, e
 	}
 
-	addresses, f := c.DeviceAddresses(name)
+	addresses, f := c.DeviceAddresses(x, name)
 
 	if f != nil {
 		return nil, f
@@ -40,5 +42,5 @@ func (c *Client) SetDevicePrimaryAddress(
 		},
 	)
 
-	return c.updateDevice(d, q)
+	return c.updateDevice(x, d, q)
 }

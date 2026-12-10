@@ -17,7 +17,7 @@ func (s *Server) SetDeviceLabel(
 		return response.Fail("device, key and value are required")
 	}
 
-	result, e := s.service.SetDeviceLabel(a.Device, a.Key, a.Value)
+	result, e := s.service.SetDeviceLabel(x, a.Device, a.Key, a.Value)
 
 	if e != nil {
 		return s.answerMessage(x, e, "label not set on device")

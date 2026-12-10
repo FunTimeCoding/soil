@@ -14,6 +14,7 @@ func (s *Server) SetInterfacePhysicalAddress(
 	r server.SetInterfacePhysicalAddressRequestObject,
 ) (server.SetInterfacePhysicalAddressResponseObject, error) {
 	updated, e := s.service.SetInterfacePhysicalAddress(
+		x,
 		r.Name,
 		r.Interface,
 		r.Body.Address,

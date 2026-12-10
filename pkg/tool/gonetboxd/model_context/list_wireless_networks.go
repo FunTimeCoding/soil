@@ -12,7 +12,7 @@ func (s *Server) ListWirelessNetworks(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.WirelessNetworks()
+	result, e := s.service.WirelessNetworks(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "wireless networks not retrieved")

@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/cluster"
 	"github.com/funtimecoding/soil/pkg/netbox/configuration_assignment"
 	"github.com/funtimecoding/soil/pkg/netbox/configuration_request"
@@ -11,10 +12,12 @@ import (
 )
 
 func (c *Client) assignmentFields(
+	x context.Context,
 	q *configuration_request.Request,
 	a *configuration_assignment.Assignment,
 ) error {
 	roles, e := resolveIdentifiers(
+		x,
 		a.Roles,
 		c.DeviceRole,
 		func(v *device_role.Role) int32 { return v.Identifier },
@@ -25,6 +28,7 @@ func (c *Client) assignmentFields(
 	}
 
 	clusters, e := resolveIdentifiers(
+		x,
 		a.Clusters,
 		c.Cluster,
 		func(v *cluster.Cluster) int32 { return v.Identifier },
@@ -35,6 +39,7 @@ func (c *Client) assignmentFields(
 	}
 
 	platforms, e := resolveIdentifiers(
+		x,
 		a.Platforms,
 		c.Platform,
 		func(v *platform.Platform) int32 { return v.Identifier },
@@ -45,6 +50,7 @@ func (c *Client) assignmentFields(
 	}
 
 	sites, e := resolveIdentifiers(
+		x,
 		a.Sites,
 		c.Site,
 		func(v *site.Site) int32 { return v.Identifier },
@@ -55,6 +61,7 @@ func (c *Client) assignmentFields(
 	}
 
 	tenants, e := resolveIdentifiers(
+		x,
 		a.Tenants,
 		c.Tenant,
 		func(v *tenant.Tenant) int32 { return v.Identifier },
@@ -67,7 +74,7 @@ func (c *Client) assignmentFields(
 	tags := []string{}
 
 	for _, n := range a.Tags {
-		t, f := c.Tag(n)
+		t, f := c.Tag(x, n)
 
 		if f != nil {
 			return f

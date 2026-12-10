@@ -1,13 +1,17 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
 )
 
-func (c *Client) VirtualMachine(n string) (*virtual_machine.Machine, error) {
-	result, e := c.VirtualMachines()
+func (c *Client) VirtualMachine(
+	x context.Context,
+	n string,
+) (*virtual_machine.Machine, error) {
+	result, e := c.VirtualMachines(x)
 
 	if e != nil {
 		return nil, e

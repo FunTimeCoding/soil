@@ -1,14 +1,18 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/ambiguous"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/prefix"
 )
 
-func (c *Client) PrefixByName(n string) (*prefix.Prefix, error) {
-	all, e := c.Prefixes()
+func (c *Client) PrefixByName(
+	x context.Context,
+	n string,
+) (*prefix.Prefix, error) {
+	all, e := c.Prefixes(x)
 
 	if e != nil {
 		return nil, e

@@ -17,7 +17,7 @@ func (s *Server) CreatePrefix(
 		return response.Fail("prefix is required")
 	}
 
-	p, e := s.service.CreatePrefix(a.Prefix, a.Site, a.Description)
+	p, e := s.service.CreatePrefix(x, a.Prefix, a.Site, a.Description)
 
 	if e != nil {
 		return s.answerMessage(x, e, "prefix not created")

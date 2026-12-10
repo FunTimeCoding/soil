@@ -12,7 +12,7 @@ func (s *Server) ListManufacturers(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Manufacturers()
+	result, e := s.service.Manufacturers(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "manufacturers not listed")

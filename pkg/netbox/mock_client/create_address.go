@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/internet_address"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
+)
 
 func (c *Client) CreateAddress(
+	_ context.Context,
 	_ int32,
 	_ string,
 	_ string,

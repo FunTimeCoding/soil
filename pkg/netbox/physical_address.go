@@ -1,14 +1,18 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/physical_address"
 	"net"
 )
 
-func (c *Client) PhysicalAddress(a net.HardwareAddr) (*physical_address.Address, error) {
-	result, e := c.HardwarePhysicalAddresses(a)
+func (c *Client) PhysicalAddress(
+	x context.Context,
+	a net.HardwareAddr,
+) (*physical_address.Address, error) {
+	result, e := c.HardwarePhysicalAddresses(x, a)
 
 	if e != nil {
 		return nil, e

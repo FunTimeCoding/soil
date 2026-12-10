@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/rack"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/rack"
+)
 
-func (c *Client) Racks() ([]*rack.Rack, error) {
+func (c *Client) Racks(context.Context) ([]*rack.Rack, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

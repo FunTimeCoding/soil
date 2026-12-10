@@ -6,12 +6,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) CustomFields() ([]*custom_field.Field, error) {
+func (s *Service) CustomFields(x context.Context) ([]*custom_field.Field, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*custom_field.Field, error) {
-			return s.client.CustomFields()
+		func(y context.Context) ([]*custom_field.Field, error) {
+			return s.client.CustomFields(y)
 		},
 	)
 }

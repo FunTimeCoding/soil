@@ -17,7 +17,7 @@ func (s *Server) CreatePlatform(
 		return response.Fail("name is required")
 	}
 
-	result, e := s.service.CreatePlatform(a.Name)
+	result, e := s.service.CreatePlatform(x, a.Name)
 
 	if e != nil {
 		return s.answerMessage(x, e, "platform not created")

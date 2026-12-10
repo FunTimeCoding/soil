@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
@@ -9,12 +10,13 @@ import (
 )
 
 func (c *Client) MustUpdateInterface(
+	x context.Context,
 	d *device.Device,
 	name string,
 	t netbox.InterfaceTypeValue,
 	h net.HardwareAddr,
 ) *network.Interface {
-	result, e := c.UpdateInterface(d, name, t, h)
+	result, e := c.UpdateInterface(x, d, name, t, h)
 	errors.PanicOnError(e)
 
 	return result

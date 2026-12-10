@@ -11,7 +11,7 @@ func (s *Server) ListDeviceRoles(
 	x context.Context,
 	_ server.ListDeviceRolesRequestObject,
 ) (server.ListDeviceRolesResponseObject, error) {
-	roles, e := s.service.DeviceRoles()
+	roles, e := s.service.DeviceRoles(x)
 
 	if unavailable.Is(e) {
 		return server.ListDeviceRoles503JSONResponse{Error: e.Error()}, nil

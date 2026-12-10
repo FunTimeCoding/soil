@@ -7,14 +7,15 @@ import (
 )
 
 func (s *Service) CreateChoiceSet(
+	x context.Context,
 	name string,
 	choices []string,
 ) (*choice_set.Set, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*choice_set.Set, error) {
-			return s.client.CreateChoiceSet(name, choices)
+		func(y context.Context) (*choice_set.Set, error) {
+			return s.client.CreateChoiceSet(y, name, choices)
 		},
 	)
 }

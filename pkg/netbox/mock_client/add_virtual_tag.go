@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
+)
 
 func (c *Client) AddVirtualTag(
+	x context.Context,
 	name string,
 	tag string,
 ) (*virtual_machine.Machine, error) {
@@ -10,5 +14,5 @@ func (c *Client) AddVirtualTag(
 		return nil, c.Failure
 	}
 
-	return c.changeMachine("AddVirtualTag", name, tag)
+	return c.changeMachine(x, "AddVirtualTag", name, tag)
 }

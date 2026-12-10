@@ -14,6 +14,7 @@ func (s *Server) SetVirtualInterfacePhysicalAddress(
 	r server.SetVirtualInterfacePhysicalAddressRequestObject,
 ) (server.SetVirtualInterfacePhysicalAddressResponseObject, error) {
 	updated, e := s.service.SetVirtualInterfacePhysicalAddress(
+		x,
 		r.Name,
 		r.Interface,
 		r.Body.Address,

@@ -11,7 +11,7 @@ func (s *Server) ListTags(
 	x context.Context,
 	_ server.ListTagsRequestObject,
 ) (server.ListTagsResponseObject, error) {
-	tags, e := s.service.Tags()
+	tags, e := s.service.Tags(x)
 
 	if unavailable.Is(e) {
 		return server.ListTags503JSONResponse{Error: e.Error()}, nil

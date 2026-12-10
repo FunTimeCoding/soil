@@ -7,14 +7,15 @@ import (
 )
 
 func (s *Service) AddVirtualTag(
+	x context.Context,
 	name string,
 	tag string,
 ) (*virtual_machine.Machine, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*virtual_machine.Machine, error) {
-			return s.client.AddVirtualTag(name, tag)
+		func(y context.Context) (*virtual_machine.Machine, error) {
+			return s.client.AddVirtualTag(y, name, tag)
 		},
 	)
 }

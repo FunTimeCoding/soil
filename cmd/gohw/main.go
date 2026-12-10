@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/argument"
 	"github.com/funtimecoding/soil/pkg/instrument"
 	"github.com/funtimecoding/soil/pkg/netbox"
@@ -18,5 +19,5 @@ func main() {
 	a.Parse()
 	n := netbox.NewEnvironment()
 	defer n.Close()
-	gohw.Run(n, host.StripDomain(system.Hostname()))
+	gohw.Run(context.Background(), n, host.StripDomain(system.Hostname()))
 }

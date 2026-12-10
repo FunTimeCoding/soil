@@ -1,6 +1,7 @@
 package gohw
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/face"
@@ -8,10 +9,11 @@ import (
 )
 
 func Run(
+	x context.Context,
 	n face.NetBoxClient,
 	hostname string,
 ) {
-	if n.MustDevice(hostname) != nil {
+	if n.MustDevice(x, hostname) != nil {
 		return
 	}
 
@@ -19,10 +21,10 @@ func Run(
 		consoleConstant.TagIdentifier,
 	)
 	console.Format("Hostname: %s\n", hostname)
-	console.Format("Role: %s\n", n.MustDeviceRole("default").Format(f))
-	console.Format("Type: %s\n", n.MustDeviceType("default").Format(f))
-	console.Format("Site: %s\n", n.MustSite("default").Format(f))
-	console.Format("Tenant: %s\n", n.MustTenant("default").Format(f))
+	console.Format("Role: %s\n", n.MustDeviceRole(x, "default").Format(f))
+	console.Format("Type: %s\n", n.MustDeviceType(x, "default").Format(f))
+	console.Format("Site: %s\n", n.MustSite(x, "default").Format(f))
+	console.Format("Tenant: %s\n", n.MustTenant(x, "default").Format(f))
 	ip, mask, e := primaryInterface()
 
 	if e != nil {

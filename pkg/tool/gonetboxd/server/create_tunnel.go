@@ -13,6 +13,7 @@ func (s *Server) CreateTunnel(
 	r server.CreateTunnelRequestObject,
 ) (server.CreateTunnelResponseObject, error) {
 	t, e := s.service.CreateTunnel(
+		x,
 		r.Body.Name,
 		r.Body.Encapsulation,
 		r.Body.Group,

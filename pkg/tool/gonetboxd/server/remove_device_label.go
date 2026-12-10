@@ -13,7 +13,7 @@ func (s *Server) RemoveDeviceLabel(
 	x context.Context,
 	r server.RemoveDeviceLabelRequestObject,
 ) (server.RemoveDeviceLabelResponseObject, error) {
-	e := s.service.RemoveDeviceLabel(r.Name, r.Key)
+	e := s.service.RemoveDeviceLabel(x, r.Name, r.Key)
 
 	if not_found.Is(e) {
 		return server.RemoveDeviceLabel404JSONResponse(*clientError(e)), nil

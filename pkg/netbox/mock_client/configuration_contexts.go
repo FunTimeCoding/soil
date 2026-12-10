@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/configuration_context"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/configuration_context"
+)
 
-func (c *Client) ConfigurationContexts() ([]*configuration_context.Context, error) {
+func (c *Client) ConfigurationContexts(context.Context) ([]*configuration_context.Context, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

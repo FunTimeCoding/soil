@@ -20,6 +20,7 @@ func (s *Server) SetVirtualInterfacePhysicalAddress(
 	}
 
 	result, e := s.service.SetVirtualInterfacePhysicalAddress(
+		x,
 		a.VirtualMachine,
 		a.Interface,
 		a.Address,

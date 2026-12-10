@@ -19,6 +19,7 @@ func (s *Server) CreateCable(
 	}
 
 	result, e := s.service.CreateCable(
+		x,
 		a.DeviceA,
 		a.InterfaceA,
 		a.DeviceB,

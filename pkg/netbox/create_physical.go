@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/physical_address"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/netbox-community/go-netbox/v4"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) CreatePhysical(
+	x context.Context,
 	a net.HardwareAddr,
 	description string,
 ) (*physical_address.Address, error) {
@@ -17,7 +19,7 @@ func (c *Client) CreatePhysical(
 		q.SetDescription(description)
 	}
 
-	result, _, e := c.client.DcimAPI.DcimMacAddressesCreate(c.context).MACAddressRequest(
+	result, _, e := c.client.DcimAPI.DcimMacAddressesCreate(x).MACAddressRequest(
 		*q,
 	).Execute()
 

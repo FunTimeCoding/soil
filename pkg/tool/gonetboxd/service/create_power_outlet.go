@@ -7,20 +7,21 @@ import (
 )
 
 func (s *Service) CreatePowerOutlet(
+	x context.Context,
 	device string,
 	name string,
 ) (*power_outlet.Outlet, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*power_outlet.Outlet, error) {
-			d, e := s.client.Device(device)
+		func(y context.Context) (*power_outlet.Outlet, error) {
+			d, e := s.client.Device(y, device)
 
 			if e != nil {
 				return nil, e
 			}
 
-			return s.client.CreatePowerOutlet(d, name)
+			return s.client.CreatePowerOutlet(y, d, name)
 		},
 	)
 }

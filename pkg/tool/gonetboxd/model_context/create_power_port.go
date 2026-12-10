@@ -17,7 +17,7 @@ func (s *Server) CreatePowerPort(
 		return response.Fail("device and name are required")
 	}
 
-	result, e := s.service.CreatePowerPort(a.Device, a.Name)
+	result, e := s.service.CreatePowerPort(x, a.Device, a.Name)
 
 	if e != nil {
 		return s.answerMessage(x, e, "power port not created")

@@ -7,14 +7,15 @@ import (
 )
 
 func (s *Service) CreateLocation(
+	x context.Context,
 	name string,
 	siteName string,
 ) (*location.Location, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*location.Location, error) {
-			return s.client.CreateLocation(name, siteName)
+		func(y context.Context) (*location.Location, error) {
+			return s.client.CreateLocation(y, name, siteName)
 		},
 	)
 }

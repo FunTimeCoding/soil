@@ -18,6 +18,7 @@ func (s *Server) CreateAddressRange(
 	}
 
 	result, e := s.service.CreateInternetAddressRange(
+		x,
 		a.Start,
 		a.End,
 		a.Status,

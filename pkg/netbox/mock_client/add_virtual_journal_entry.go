@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/journal_entry"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/journal_entry"
+)
 
 func (c *Client) AddVirtualJournalEntry(
+	_ context.Context,
 	_ string,
 	_ string,
 	_ string,

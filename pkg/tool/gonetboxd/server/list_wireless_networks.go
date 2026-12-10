@@ -11,7 +11,7 @@ func (s *Server) ListWirelessNetworks(
 	x context.Context,
 	_ server.ListWirelessNetworksRequestObject,
 ) (server.ListWirelessNetworksResponseObject, error) {
-	networks, e := s.service.WirelessNetworks()
+	networks, e := s.service.WirelessNetworks(x)
 
 	if unavailable.Is(e) {
 		return server.ListWirelessNetworks503JSONResponse{Error: e.Error()}, nil

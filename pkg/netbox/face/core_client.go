@@ -1,6 +1,7 @@
 package face
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/source"
 	"github.com/funtimecoding/soil/pkg/netbox/system_number"
 	"github.com/funtimecoding/soil/pkg/netbox/user"
@@ -8,12 +9,12 @@ import (
 )
 
 type CoreClient interface {
-	MustSources() []*source.Source
-	MustSystemNumbers() []*system_number.Number
-	MustUserGroups() []*user_group.Group
-	MustUsers() []*user.User
-	Sources() ([]*source.Source, error)
-	SystemNumbers() ([]*system_number.Number, error)
-	UserGroups() ([]*user_group.Group, error)
-	Users() ([]*user.User, error)
+	MustSources(x context.Context) []*source.Source
+	MustSystemNumbers(x context.Context) []*system_number.Number
+	MustUserGroups(x context.Context) []*user_group.Group
+	MustUsers(x context.Context) []*user.User
+	Sources(x context.Context) ([]*source.Source, error)
+	SystemNumbers(x context.Context) ([]*system_number.Number, error)
+	UserGroups(x context.Context) ([]*user_group.Group, error)
+	Users(x context.Context) ([]*user.User, error)
 }

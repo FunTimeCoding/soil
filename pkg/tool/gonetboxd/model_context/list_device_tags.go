@@ -16,7 +16,7 @@ func (s *Server) ListDeviceTags(
 		return response.Fail("device is required")
 	}
 
-	result, e := s.service.DeviceTagNames(a.Device)
+	result, e := s.service.DeviceTagNames(x, a.Device)
 
 	if e != nil {
 		return s.answerMessage(x, e, "device tags not retrieved")

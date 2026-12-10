@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/tunnel"
 	"github.com/funtimecoding/soil/pkg/netbox/tunnel_group"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) CreateTunnel(
+	x context.Context,
 	name string,
 	encapsulation string,
 	group *tunnel_group.Group,
@@ -22,7 +24,7 @@ func (c *Client) CreateTunnel(
 		),
 	)
 	q.SetStatus(netbox.PATCHEDWRITABLETUNNELREQUESTSTATUS_ACTIVE)
-	result, _, e := c.client.VpnAPI.VpnTunnelsCreate(c.context).WritableTunnelRequest(
+	result, _, e := c.client.VpnAPI.VpnTunnelsCreate(x).WritableTunnelRequest(
 		*q,
 	).Execute()
 

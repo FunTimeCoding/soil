@@ -17,7 +17,7 @@ func (s *Server) CreateClusterType(
 		return response.Fail("name is required")
 	}
 
-	result, e := s.service.CreateClusterType(a.Name)
+	result, e := s.service.CreateClusterType(x, a.Name)
 
 	if e != nil {
 		return s.answerMessage(x, e, "cluster type not created")

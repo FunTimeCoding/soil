@@ -1,13 +1,17 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/cluster"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
-func (c *Client) ClustersByName(s string) ([]*cluster.Cluster, error) {
+func (c *Client) ClustersByName(
+	x context.Context,
+	s string,
+) ([]*cluster.Cluster, error) {
 	result, _, e := c.client.VirtualizationAPI.VirtualizationClustersList(
-		c.context,
+		x,
 	).NameIc([]string{s}).Execute()
 
 	if e != nil {

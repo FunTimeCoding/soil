@@ -1,17 +1,19 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) updateDevice(
+	x context.Context,
 	d *device.Device,
 	q *netbox.PatchedWritableDeviceWithConfigContextRequest,
 ) (*device.Device, error) {
 	result, _, e := c.client.DcimAPI.DcimDevicesPartialUpdate(
-		c.context,
+		x,
 		d.Identifier,
 	).PatchedWritableDeviceWithConfigContextRequest(*q).Execute()
 

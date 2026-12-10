@@ -20,6 +20,7 @@ func (s *Server) CreateCustomField(
 	}
 
 	result, e := s.service.CreateSelectionField(
+		x,
 		r.Body.Name,
 		label,
 		r.Body.ChoiceSet,

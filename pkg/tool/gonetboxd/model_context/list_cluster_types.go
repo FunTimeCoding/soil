@@ -12,7 +12,7 @@ func (s *Server) ListClusterTypes(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.ClusterTypes()
+	result, e := s.service.ClusterTypes(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "cluster types not listed")

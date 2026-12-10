@@ -12,7 +12,7 @@ func (s *Server) ListAddresses(
 	x context.Context,
 	r server.ListAddressesRequestObject,
 ) (server.ListAddressesResponseObject, error) {
-	addresses, e := s.service.DeviceAddresses(r.Name)
+	addresses, e := s.service.DeviceAddresses(x, r.Name)
 
 	if not_found.Is(e) {
 		return server.ListAddresses404JSONResponse(*clientError(e)), nil

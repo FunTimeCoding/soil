@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/tunnel"
 	"github.com/funtimecoding/soil/pkg/netbox/tunnel_termination"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) CreateTunnelTermination(
+	x context.Context,
 	t *tunnel.Tunnel,
 	terminationType string,
 	terminationIdentifier int64,
@@ -21,7 +23,7 @@ func (c *Client) CreateTunnelTermination(
 	)
 	q.SetTerminationId(terminationIdentifier)
 	q.SetRole(netbox.PatchedWritableTunnelTerminationRequestRole(role))
-	result, _, e := c.client.VpnAPI.VpnTunnelTerminationsCreate(c.context).WritableTunnelTerminationRequest(
+	result, _, e := c.client.VpnAPI.VpnTunnelTerminationsCreate(x).WritableTunnelTerminationRequest(
 		*q,
 	).Execute()
 

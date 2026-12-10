@@ -17,7 +17,7 @@ func (s *Server) ListInterfaces(
 		return response.Fail("name is required")
 	}
 
-	result, e := s.service.DeviceInterfaces(a.Name)
+	result, e := s.service.DeviceInterfaces(x, a.Name)
 
 	if e != nil {
 		return s.answerMessage(x, e, "interfaces not retrieved")

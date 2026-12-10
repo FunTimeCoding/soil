@@ -6,12 +6,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Platforms() ([]*platform.Platform, error) {
+func (s *Service) Platforms(x context.Context) ([]*platform.Platform, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*platform.Platform, error) {
-			return s.client.Platforms()
+		func(y context.Context) ([]*platform.Platform, error) {
+			return s.client.Platforms(y)
 		},
 	)
 }

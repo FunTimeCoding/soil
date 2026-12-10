@@ -7,14 +7,15 @@ import (
 )
 
 func (s *Service) SetVirtualMachineCustomFields(
+	x context.Context,
 	name string,
 	fields map[string]any,
 ) (*virtual_machine.Machine, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*virtual_machine.Machine, error) {
-			return s.client.SetVirtualMachineCustomFields(name, fields)
+		func(y context.Context) (*virtual_machine.Machine, error) {
+			return s.client.SetVirtualMachineCustomFields(y, name, fields)
 		},
 	)
 }

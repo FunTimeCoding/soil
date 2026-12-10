@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) CreateVirtualAddress(
+	x context.Context,
 	interfaceIdentifier int32,
 	address string,
 	status string,
@@ -20,7 +22,7 @@ func (c *Client) CreateVirtualAddress(
 		q.SetStatus(netbox.PatchedWritableIPAddressRequestStatus(status))
 	}
 
-	result, _, e := c.client.IpamAPI.IpamIpAddressesCreate(c.context).WritableIPAddressRequest(
+	result, _, e := c.client.IpamAPI.IpamIpAddressesCreate(x).WritableIPAddressRequest(
 		*q,
 	).Execute()
 

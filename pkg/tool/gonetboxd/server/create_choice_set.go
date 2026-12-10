@@ -12,7 +12,7 @@ func (s *Server) CreateChoiceSet(
 	x context.Context,
 	r server.CreateChoiceSetRequestObject,
 ) (server.CreateChoiceSetResponseObject, error) {
-	result, e := s.service.CreateChoiceSet(r.Body.Name, r.Body.Choices)
+	result, e := s.service.CreateChoiceSet(x, r.Body.Name, r.Body.Choices)
 
 	if validation.Is(e) {
 		return server.CreateChoiceSet400JSONResponse(*clientError(e)), nil

@@ -1,7 +1,9 @@
 package worker
 
+import "context"
+
 func (w *Worker) tick() []error {
-	v, e := w.intents()
+	v, e := w.intents(context.Background())
 
 	if e != nil {
 		return []error{e}

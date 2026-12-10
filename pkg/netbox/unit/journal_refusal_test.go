@@ -17,7 +17,12 @@ func TestMissingJournalEntryOnUpdateIsNotFound(t *testing.T) {
 			`{"detail":"No JournalEntry matches the given query."}`,
 		),
 	)
-	_, e := netbox_tester.New(t, s.URL).UpdateJournalEntry(9, "", "charlie")
+	_, e := netbox_tester.New(t, s.URL).UpdateJournalEntry(
+		t.Context(),
+		9,
+		"",
+		"charlie",
+	)
 	assert.True(t, not_found.Is(e))
 }
 
@@ -29,6 +34,6 @@ func TestMissingJournalEntryOnDeleteIsNotFound(t *testing.T) {
 			`{"detail":"No JournalEntry matches the given query."}`,
 		),
 	)
-	e := netbox_tester.New(t, s.URL).DeleteJournalEntry(9)
+	e := netbox_tester.New(t, s.URL).DeleteJournalEntry(t.Context(), 9)
 	assert.True(t, not_found.Is(e))
 }

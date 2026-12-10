@@ -1,12 +1,16 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 )
 
-func (c *Client) MustDevicesByMatch(s string) []*device.Device {
-	result, e := c.DevicesByMatch(s)
+func (c *Client) MustDevicesByMatch(
+	x context.Context,
+	s string,
+) []*device.Device {
+	result, e := c.DevicesByMatch(x, s)
 	errors.PanicOnError(e)
 
 	return result

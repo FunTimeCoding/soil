@@ -17,7 +17,7 @@ func (s *Server) ListVirtualAddresses(
 		return response.Fail("virtual machine is required")
 	}
 
-	result, e := s.service.VirtualMachineAddresses(a.VirtualMachine)
+	result, e := s.service.VirtualMachineAddresses(x, a.VirtualMachine)
 
 	if e != nil {
 		return s.answerMessage(x, e, "virtual machine addresses not retrieved")

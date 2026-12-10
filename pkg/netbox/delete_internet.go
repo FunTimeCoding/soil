@@ -1,12 +1,15 @@
 package netbox
 
-import "github.com/funtimecoding/soil/pkg/netbox/refusal"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/refusal"
+)
 
-func (c *Client) DeleteInternet(identifier int32) error {
-	_, e := c.client.IpamAPI.IpamIpAddressesDestroy(
-		c.context,
-		identifier,
-	).Execute()
+func (c *Client) DeleteInternet(
+	x context.Context,
+	identifier int32,
+) error {
+	_, e := c.client.IpamAPI.IpamIpAddressesDestroy(x, identifier).Execute()
 
 	return refusal.Classify(e)
 }

@@ -11,7 +11,7 @@ func (s *Server) ListClusterTypes(
 	x context.Context,
 	_ server.ListClusterTypesRequestObject,
 ) (server.ListClusterTypesResponseObject, error) {
-	types, e := s.service.ClusterTypes()
+	types, e := s.service.ClusterTypes(x)
 
 	if unavailable.Is(e) {
 		return server.ListClusterTypes503JSONResponse{Error: e.Error()}, nil

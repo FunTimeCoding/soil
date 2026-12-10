@@ -1,16 +1,20 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/choice_set"
 	"slices"
 )
 
-func (c *Client) DeleteChoiceSet(name string) error {
+func (c *Client) DeleteChoiceSet(
+	x context.Context,
+	name string,
+) error {
 	if c.Failure != nil {
 		return c.Failure
 	}
 
-	v, e := c.ChoiceSet(name)
+	v, e := c.ChoiceSet(x, name)
 
 	if e != nil {
 		return e

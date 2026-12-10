@@ -12,7 +12,7 @@ func (s *Server) ListVirtualMachines(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, grouped, e := s.service.VirtualMachines()
+	result, grouped, e := s.service.VirtualMachines(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "virtual machines not listed")

@@ -17,7 +17,7 @@ func (s *Server) CreateLocation(
 		return response.Fail("name and site are required")
 	}
 
-	result, e := s.service.CreateLocation(a.Name, a.Site)
+	result, e := s.service.CreateLocation(x, a.Name, a.Site)
 
 	if e != nil {
 		return s.answerMessage(x, e, "location not created")

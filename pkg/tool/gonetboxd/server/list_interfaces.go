@@ -12,7 +12,7 @@ func (s *Server) ListInterfaces(
 	x context.Context,
 	r server.ListInterfacesRequestObject,
 ) (server.ListInterfacesResponseObject, error) {
-	interfaces, e := s.service.DeviceInterfaces(r.Name)
+	interfaces, e := s.service.DeviceInterfaces(x, r.Name)
 
 	if not_found.Is(e) {
 		return server.ListInterfaces404JSONResponse(*clientError(e)), nil

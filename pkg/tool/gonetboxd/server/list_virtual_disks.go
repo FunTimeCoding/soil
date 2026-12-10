@@ -12,7 +12,7 @@ func (s *Server) ListVirtualDisks(
 	x context.Context,
 	r server.ListVirtualDisksRequestObject,
 ) (server.ListVirtualDisksResponseObject, error) {
-	disks, e := s.service.VirtualDisks(r.Name)
+	disks, e := s.service.VirtualDisks(x, r.Name)
 
 	if not_found.Is(e) {
 		return server.ListVirtualDisks404JSONResponse(*clientError(e)), nil

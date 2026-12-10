@@ -12,7 +12,7 @@ func (s *Server) ListTunnelTerminations(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.TunnelTerminations()
+	result, e := s.service.TunnelTerminations(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "tunnel terminations not listed")

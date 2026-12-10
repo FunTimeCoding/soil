@@ -6,12 +6,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Bookmarks() ([]*bookmark.Bookmark, error) {
+func (s *Service) Bookmarks(x context.Context) ([]*bookmark.Bookmark, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*bookmark.Bookmark, error) {
-			return s.client.Bookmarks()
+		func(y context.Context) ([]*bookmark.Bookmark, error) {
+			return s.client.Bookmarks(y)
 		},
 	)
 }

@@ -22,6 +22,7 @@ func TestUpdateVirtualInterfaceSetsPrimaryAddress(t *testing.T) {
 	)
 	defer c.Close()
 	_, e := c.UpdateVirtualInterface(
+		t.Context(),
 		netbox_tester.Alfa(),
 		"ens3",
 		network.PhysicalAddress(constant.FixturePhysicalAddress),
@@ -42,6 +43,7 @@ func TestUpdateVirtualInterfaceAssignsToVirtualInterface(t *testing.T) {
 	)
 	defer c.Close()
 	_, e := c.UpdateVirtualInterface(
+		t.Context(),
 		netbox_tester.Alfa(),
 		"ens3",
 		network.PhysicalAddress(constant.FixturePhysicalAddress),

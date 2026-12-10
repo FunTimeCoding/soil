@@ -18,10 +18,10 @@ func TestClientCloseDropsIdleConnections(t *testing.T) {
 	c := netbox_tester.New(t, s.URL)
 	a, e := net.ParseMAC(constant.FixturePhysicalAddress)
 	assert.FatalOnError(t, e)
-	_, e = c.HardwarePhysicalAddresses(a)
+	_, e = c.HardwarePhysicalAddresses(t.Context(), a)
 	assert.FatalOnError(t, e)
 	c.Close()
-	_, e = c.HardwarePhysicalAddresses(a)
+	_, e = c.HardwarePhysicalAddresses(t.Context(), a)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 2, s.Opened())
 }

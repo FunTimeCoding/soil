@@ -13,6 +13,7 @@ func TestCreateDeviceWithTenantAndTags(t *testing.T) {
 	service_tester.SeedDeviceCatalog(o.Source)
 	o.Source.SeedTenant("acme")
 	d, e := o.Service().CreateDevice(
+		t.Context(),
 		"core",
 		"server",
 		"r640",
@@ -28,7 +29,15 @@ func TestCreateDeviceWithTenantAndTags(t *testing.T) {
 func TestCreateDeviceWithoutTenant(t *testing.T) {
 	o := service_tester.New(t)
 	service_tester.SeedDeviceCatalog(o.Source)
-	d, e := o.Service().CreateDevice("core", "server", "r640", "home", "", nil)
+	d, e := o.Service().CreateDevice(
+		t.Context(),
+		"core",
+		"server",
+		"r640",
+		"home",
+		"",
+		nil,
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "no tenant", d.Tenant)
 }
@@ -39,10 +48,18 @@ func TestCreateDeviceRefusesUnknownRoleBeforeCreating(t *testing.T) {
 	c.SeedDeviceType("r640")
 	c.SeedSite("home")
 	s := o.Service()
-	_, e := s.CreateDevice("core", "server", "r640", "home", "", nil)
+	_, e := s.CreateDevice(
+		t.Context(),
+		"core",
+		"server",
+		"r640",
+		"home",
+		"",
+		nil,
+	)
 	assert.True(t, not_found.Is(e))
 	assert.String(t, "device role not found: server", e.Error())
-	devices, _, f := s.Devices("")
+	devices, _, f := s.Devices(t.Context(), "")
 	assert.FatalOnError(t, f)
 	assert.Count(t, 0, devices)
 }
@@ -52,7 +69,13 @@ func TestCreateInterfaceAttachesPhysicalAddress(t *testing.T) {
 	c := o.Source
 	c.SeedDevice("core")
 	s := o.Service()
-	i, e := s.CreateInterface("core", "eno1", "1000base-t", "02:00:00:00:00:01")
+	i, e := s.CreateInterface(
+		t.Context(),
+		"core",
+		"eno1",
+		"1000base-t",
+		"02:00:00:00:00:01",
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "eno1", i.Name)
 	assert.Strings(
@@ -66,7 +89,13 @@ func TestCreateInterfaceWithoutPhysicalAddress(t *testing.T) {
 	o := service_tester.New(t)
 	c := o.Source
 	c.SeedDevice("core")
-	_, e := o.Service().CreateInterface("core", "eno1", "1000base-t", "")
+	_, e := o.Service().CreateInterface(
+		t.Context(),
+		"core",
+		"eno1",
+		"1000base-t",
+		"",
+	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, c.Calls())
 }
@@ -76,9 +105,15 @@ func TestCreateInterfaceRefusesBadPhysicalAddressBeforeCreating(t *testing.T) {
 	c := o.Source
 	c.SeedDevice("core")
 	s := o.Service()
-	_, e := s.CreateInterface("core", "eno1", "1000base-t", "nonsense")
+	_, e := s.CreateInterface(
+		t.Context(),
+		"core",
+		"eno1",
+		"1000base-t",
+		"nonsense",
+	)
 	assert.True(t, validation.Is(e))
-	interfaces, f := s.DeviceInterfaces("core")
+	interfaces, f := s.DeviceInterfaces(t.Context(), "core")
 	assert.FatalOnError(t, f)
 	assert.Count(t, 0, interfaces)
 }
@@ -88,7 +123,13 @@ func TestCreateCableResolvesBothEnds(t *testing.T) {
 	c := o.Source
 	c.SeedInterface(c.SeedDevice("core"), "eno1")
 	c.SeedInterface(c.SeedDevice("edge"), "eno2")
-	created, e := o.Service().CreateCable("core", "eno1", "edge", "eno2")
+	created, e := o.Service().CreateCable(
+		t.Context(),
+		"core",
+		"eno1",
+		"edge",
+		"eno2",
+	)
 	assert.FatalOnError(t, e)
 	assert.NotNil(t, created)
 	assert.Strings(t, []string{"CreateCable eno1 eno2"}, c.Calls())
@@ -99,7 +140,7 @@ func TestCreateCableRefusesUnknownInterface(t *testing.T) {
 	c := o.Source
 	c.SeedInterface(c.SeedDevice("core"), "eno1")
 	c.SeedDevice("edge")
-	_, e := o.Service().CreateCable("core", "eno1", "edge", "eno2")
+	_, e := o.Service().CreateCable(t.Context(), "core", "eno1", "edge", "eno2")
 	assert.True(t, not_found.Is(e))
 	assert.String(t, "interface eno2 not found for device edge", e.Error())
 	assert.Count(t, 0, c.Calls())

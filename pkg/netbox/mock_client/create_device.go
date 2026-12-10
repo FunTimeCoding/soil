@@ -1,6 +1,7 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"github.com/funtimecoding/soil/pkg/netbox/device_role"
 	"github.com/funtimecoding/soil/pkg/netbox/device_type"
@@ -9,6 +10,7 @@ import (
 )
 
 func (c *Client) CreateDevice(
+	_ context.Context,
 	name string,
 	_ *device_role.Role,
 	tags []string,

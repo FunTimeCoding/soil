@@ -12,7 +12,7 @@ func (s *Server) ListPrefixAddresses(
 	x context.Context,
 	r server.ListPrefixAddressesRequestObject,
 ) (server.ListPrefixAddressesResponseObject, error) {
-	addresses, e := s.service.PrefixAddresses(r.Params.Prefix)
+	addresses, e := s.service.PrefixAddresses(x, r.Params.Prefix)
 
 	if validation.Is(e) {
 		return server.ListPrefixAddresses400JSONResponse(*clientError(e)), nil

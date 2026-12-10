@@ -6,12 +6,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) deviceByName(name string) (*device.Device, error) {
+func (s *Service) deviceByName(
+	x context.Context,
+	name string,
+) (*device.Device, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (*device.Device, error) {
-			return s.client.Device(name)
+		func(y context.Context) (*device.Device, error) {
+			return s.client.Device(y, name)
 		},
 	)
 }

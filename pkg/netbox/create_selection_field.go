@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/custom_field"
 	"github.com/funtimecoding/soil/pkg/netbox/custom_field_record"
@@ -9,11 +10,12 @@ import (
 )
 
 func (c *Client) CreateSelectionField(
+	x context.Context,
 	name string,
 	label string,
 	choiceSet string,
 ) (*custom_field.Field, error) {
-	s, e := c.ChoiceSet(choiceSet)
+	s, e := c.ChoiceSet(x, choiceSet)
 
 	if e != nil {
 		return nil, e
@@ -31,6 +33,7 @@ func (c *Client) CreateSelectionField(
 	result := custom_field_record.New()
 
 	if f := c.rawRequest(
+		x,
 		http.MethodPost,
 		constant.CustomFieldPath,
 		q,

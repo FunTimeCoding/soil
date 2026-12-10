@@ -18,6 +18,7 @@ func (s *Server) SetInterfaceEthernetPower(
 	}
 
 	result, e := s.service.SetInterfaceEthernetPower(
+		x,
 		a.Device,
 		a.Interface,
 		a.Mode,

@@ -12,7 +12,7 @@ func (s *Server) ListVirtualInterfaces(
 	x context.Context,
 	r server.ListVirtualInterfacesRequestObject,
 ) (server.ListVirtualInterfacesResponseObject, error) {
-	interfaces, e := s.service.VirtualInterfaces(r.Name)
+	interfaces, e := s.service.VirtualInterfaces(x, r.Name)
 
 	if not_found.Is(e) {
 		return server.ListVirtualInterfaces404JSONResponse(*clientError(e)), nil

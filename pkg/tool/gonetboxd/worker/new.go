@@ -1,6 +1,7 @@
 package worker
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/metric"
@@ -11,7 +12,7 @@ import (
 )
 
 func New(
-	intents func() ([]*intent.Intent, error),
+	intents func(context.Context) ([]*intent.Intent, error),
 	interval time.Duration,
 	l *logger.Logger,
 	y *prometheus.Registry,

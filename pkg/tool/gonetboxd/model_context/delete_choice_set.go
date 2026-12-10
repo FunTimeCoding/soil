@@ -16,7 +16,7 @@ func (s *Server) DeleteChoiceSet(
 		return response.Fail("name is required")
 	}
 
-	e := s.service.DeleteChoiceSet(a.Name)
+	e := s.service.DeleteChoiceSet(x, a.Name)
 
 	if e != nil {
 		return s.answerMessage(x, e, "choice set not deleted")

@@ -19,7 +19,12 @@ func (s *Server) AddVirtualJournalEntry(
 		kind = *r.Body.Kind
 	}
 
-	result, e := s.service.AddVirtualJournalEntry(r.Name, kind, r.Body.Comments)
+	result, e := s.service.AddVirtualJournalEntry(
+		x,
+		r.Name,
+		kind,
+		r.Body.Comments,
+	)
 
 	if not_found.Is(e) {
 		return server.AddVirtualJournalEntry404JSONResponse(*clientError(e)), nil

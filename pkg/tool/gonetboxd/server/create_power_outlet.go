@@ -13,7 +13,7 @@ func (s *Server) CreatePowerOutlet(
 	x context.Context,
 	r server.CreatePowerOutletRequestObject,
 ) (server.CreatePowerOutletResponseObject, error) {
-	o, e := s.service.CreatePowerOutlet(r.Name, r.Body.Name)
+	o, e := s.service.CreatePowerOutlet(x, r.Name, r.Body.Name)
 
 	if not_found.Is(e) {
 		return server.CreatePowerOutlet404JSONResponse(*clientError(e)), nil

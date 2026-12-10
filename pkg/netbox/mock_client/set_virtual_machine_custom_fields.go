@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
 	"maps"
 )
 
 func (c *Client) SetVirtualMachineCustomFields(
+	x context.Context,
 	name string,
 	fields map[string]any,
 ) (*virtual_machine.Machine, error) {
@@ -13,7 +15,7 @@ func (c *Client) SetVirtualMachineCustomFields(
 		return nil, c.Failure
 	}
 
-	m, e := c.VirtualMachine(name)
+	m, e := c.VirtualMachine(x, name)
 
 	if e != nil {
 		return nil, e

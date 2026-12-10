@@ -1,17 +1,21 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
 	"github.com/netbox-community/go-netbox/v4"
 )
 
-func (c *Client) PrefixAddresses(prefix string) ([]*internet_address.Address, error) {
+func (c *Client) PrefixAddresses(
+	x context.Context,
+	prefix string,
+) ([]*internet_address.Address, error) {
 	var result []netbox.IPAddress
 	var offset int32
 
 	for {
-		page, e := c.prefixAddressesOffset(prefix, offset)
+		page, e := c.prefixAddressesOffset(x, prefix, offset)
 
 		if e != nil {
 			return nil, e

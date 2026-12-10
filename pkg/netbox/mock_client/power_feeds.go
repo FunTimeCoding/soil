@@ -1,7 +1,10 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/power_feed"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/power_feed"
+)
 
-func (c *Client) PowerFeeds() ([]*power_feed.Feed, error) {
+func (c *Client) PowerFeeds(context.Context) ([]*power_feed.Feed, error) {
 	return nil, c.Failure
 }

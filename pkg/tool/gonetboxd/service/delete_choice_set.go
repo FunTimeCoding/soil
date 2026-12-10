@@ -1,9 +1,15 @@
 package service
 
-func (s *Service) DeleteChoiceSet(name string) error {
-	return s.attempt(
-		func() error {
-			return s.client.DeleteChoiceSet(name)
+import "context"
+
+func (s *Service) DeleteChoiceSet(
+	x context.Context,
+	name string,
+) error {
+	return s.guard.Attempt(
+		context.WithoutCancel(x),
+		func(y context.Context) error {
+			return s.client.DeleteChoiceSet(y, name)
 		},
 	)
 }

@@ -11,7 +11,7 @@ func (s *Server) ListSites(
 	x context.Context,
 	_ server.ListSitesRequestObject,
 ) (server.ListSitesResponseObject, error) {
-	sites, e := s.service.Sites()
+	sites, e := s.service.Sites(x)
 
 	if unavailable.Is(e) {
 		return server.ListSites503JSONResponse{Error: e.Error()}, nil

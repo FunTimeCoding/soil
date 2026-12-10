@@ -13,7 +13,7 @@ func (s *Server) RemoveVirtualLabel(
 	x context.Context,
 	r server.RemoveVirtualLabelRequestObject,
 ) (server.RemoveVirtualLabelResponseObject, error) {
-	e := s.service.RemoveVirtualLabel(r.Name, r.Key)
+	e := s.service.RemoveVirtualLabel(x, r.Name, r.Key)
 
 	if not_found.Is(e) {
 		return server.RemoveVirtualLabel404JSONResponse(*clientError(e)), nil

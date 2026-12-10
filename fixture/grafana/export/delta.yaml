@@ -3,9 +3,7 @@ panels:
 - stat: Lima Count
   query: max(lima_seconds) / 3600
   unit: h
-  thresholds:
-    red: 60
-    yellow: 26
+  thresholds: {yellow: 26, red: 60}
 - series: Mike Rate
   query: sum by (instance) (rate(mike_total[5m]))
   legend: '{{instance}}'

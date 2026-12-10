@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"github.com/funtimecoding/soil/pkg/netbox/device_role"
@@ -12,6 +13,7 @@ import (
 )
 
 func (c *Client) CreateDevice(
+	x context.Context,
 	name string,
 	o *device_role.Role,
 	tags []string,
@@ -51,7 +53,7 @@ func (c *Client) CreateDevice(
 	q.SetName(name)
 
 	if len(tags) > 0 {
-		nested, e := c.tagsNestedRequest(tags)
+		nested, e := c.tagsNestedRequest(x, tags)
 
 		if e != nil {
 			return nil, e
@@ -61,7 +63,7 @@ func (c *Client) CreateDevice(
 	}
 
 	q.SetStatus(constant.DeviceActiveStatus)
-	result, _, e := c.client.DcimAPI.DcimDevicesCreate(c.context).WritableDeviceWithConfigContextRequest(
+	result, _, e := c.client.DcimAPI.DcimDevicesCreate(x).WritableDeviceWithConfigContextRequest(
 		*q,
 	).Execute()
 

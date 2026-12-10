@@ -12,7 +12,7 @@ func (s *Server) ListTunnelGroups(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.TunnelGroups()
+	result, e := s.service.TunnelGroups(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "tunnel groups not listed")

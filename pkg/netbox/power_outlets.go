@@ -1,13 +1,14 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/power_outlet"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
-func (c *Client) PowerOutlets() ([]*power_outlet.Outlet, error) {
-	result, _, e := c.client.DcimAPI.DcimPowerOutletsList(c.context).Limit(
+func (c *Client) PowerOutlets(x context.Context) ([]*power_outlet.Outlet, error) {
+	result, _, e := c.client.DcimAPI.DcimPowerOutletsList(x).Limit(
 		constant.PageLimit,
 	).Execute()
 

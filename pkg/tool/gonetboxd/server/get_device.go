@@ -12,7 +12,7 @@ func (s *Server) GetDevice(
 	x context.Context,
 	r server.GetDeviceRequestObject,
 ) (server.GetDeviceResponseObject, error) {
-	d, labels, e := s.service.Device(r.Name)
+	d, labels, e := s.service.Device(x, r.Name)
 
 	if not_found.Is(e) {
 		return server.GetDevice404JSONResponse(*clientError(e)), nil

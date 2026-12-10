@@ -16,7 +16,7 @@ func (s *Server) DeleteCustomField(
 		return response.Fail("name is required")
 	}
 
-	e := s.service.DeleteCustomField(a.Name)
+	e := s.service.DeleteCustomField(x, a.Name)
 
 	if e != nil {
 		return s.answerMessage(x, e, "custom field not deleted")

@@ -14,6 +14,7 @@ func (s *Server) CreateVirtualTunnelTermination(
 	r server.CreateVirtualTunnelTerminationRequestObject,
 ) (server.CreateVirtualTunnelTerminationResponseObject, error) {
 	t, e := s.service.CreateVirtualTunnelTermination(
+		x,
 		r.Name,
 		r.Body.Tunnel,
 		r.Body.Interface,

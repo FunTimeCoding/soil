@@ -1,7 +1,10 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/power_port"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/power_port"
+)
 
-func (c *Client) PowerPorts() ([]*power_port.Port, error) {
+func (c *Client) PowerPorts(context.Context) ([]*power_port.Port, error) {
 	return nil, c.Failure
 }

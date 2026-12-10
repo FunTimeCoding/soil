@@ -17,7 +17,7 @@ func (s *Server) GetChoiceSet(
 		return response.Fail("name is required")
 	}
 
-	result, e := s.service.ChoiceSetByName(a.Name)
+	result, e := s.service.ChoiceSetByName(x, a.Name)
 
 	if e != nil {
 		return s.answerMessage(x, e, "choice set not retrieved")

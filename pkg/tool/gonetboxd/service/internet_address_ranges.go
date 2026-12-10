@@ -6,12 +6,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) InternetAddressRanges() ([]*internet_address_range.Range, error) {
+func (s *Service) InternetAddressRanges(x context.Context) ([]*internet_address_range.Range, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*internet_address_range.Range, error) {
-			return s.client.InternetAddressRanges()
+		func(y context.Context) ([]*internet_address_range.Range, error) {
+			return s.client.InternetAddressRanges(y)
 		},
 	)
 }

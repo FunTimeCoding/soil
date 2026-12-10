@@ -19,7 +19,7 @@ func (s *Server) AnsibleInventory(
 		field = constant.AnsibleField
 	}
 
-	result, e := s.service.AnsibleInventory(field, a.Site)
+	result, e := s.service.AnsibleInventory(x, field, a.Site)
 
 	if e != nil {
 		return s.answerMessage(x, e, "inventory not built")

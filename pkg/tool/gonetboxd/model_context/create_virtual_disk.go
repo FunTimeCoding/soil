@@ -22,6 +22,7 @@ func (s *Server) CreateVirtualDisk(
 	}
 
 	result, e := s.service.CreateVirtualDisk(
+		x,
 		a.VirtualMachine,
 		a.Name,
 		int32(a.Size),

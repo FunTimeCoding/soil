@@ -7,20 +7,21 @@ import (
 )
 
 func (s *Service) CreateVirtualMachine(
+	x context.Context,
 	name string,
 	cluster string,
 ) (*virtual_machine.Machine, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*virtual_machine.Machine, error) {
-			c, e := s.client.Cluster(cluster)
+		func(y context.Context) (*virtual_machine.Machine, error) {
+			c, e := s.client.Cluster(y, cluster)
 
 			if e != nil {
 				return nil, e
 			}
 
-			return s.client.CreateVirtualMachine(name, c)
+			return s.client.CreateVirtualMachine(y, name, c)
 		},
 	)
 }

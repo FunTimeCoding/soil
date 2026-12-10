@@ -13,7 +13,7 @@ func (s *Server) UpdateDeviceRole(
 	x context.Context,
 	r server.UpdateDeviceRoleRequestObject,
 ) (server.UpdateDeviceRoleResponseObject, error) {
-	role, e := s.service.UpdateDeviceRole(r.Name, r.Body.Name)
+	role, e := s.service.UpdateDeviceRole(x, r.Name, r.Body.Name)
 
 	if not_found.Is(e) {
 		return server.UpdateDeviceRole404JSONResponse(*clientError(e)), nil

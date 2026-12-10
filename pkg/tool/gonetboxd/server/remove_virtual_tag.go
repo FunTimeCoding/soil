@@ -13,7 +13,7 @@ func (s *Server) RemoveVirtualTag(
 	x context.Context,
 	r server.RemoveVirtualTagRequestObject,
 ) (server.RemoveVirtualTagResponseObject, error) {
-	vm, e := s.service.RemoveVirtualTag(r.Name, r.Tag)
+	vm, e := s.service.RemoveVirtualTag(x, r.Name, r.Tag)
 
 	if not_found.Is(e) {
 		return server.RemoveVirtualTag404JSONResponse(*clientError(e)), nil

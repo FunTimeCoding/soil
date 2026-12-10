@@ -8,20 +8,23 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/store/label"
 )
 
-func (s *Service) Devices(query string) (
+func (s *Service) Devices(
+	x context.Context,
+	query string,
+) (
 	[]*device.Device,
 	map[int32][]*label.Label,
 	error,
 ) {
 	result, e := peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*device.Device, error) {
+		func(y context.Context) ([]*device.Device, error) {
 			if query != "" {
-				return s.client.DevicesByMatch(query)
+				return s.client.DevicesByMatch(y, query)
 			}
 
-			return s.client.Devices()
+			return s.client.Devices(y)
 		},
 	)
 

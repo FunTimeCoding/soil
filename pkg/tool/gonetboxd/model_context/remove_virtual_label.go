@@ -16,7 +16,7 @@ func (s *Server) RemoveVirtualLabel(
 		return response.Fail("virtual machine and key are required")
 	}
 
-	if e := s.service.RemoveVirtualLabel(a.VirtualMachine, a.Key); e != nil {
+	if e := s.service.RemoveVirtualLabel(x, a.VirtualMachine, a.Key); e != nil {
 		return s.answerMessage(x, e, "label not removed from virtual machine")
 	}
 

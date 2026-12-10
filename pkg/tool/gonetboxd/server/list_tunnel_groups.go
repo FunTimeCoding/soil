@@ -11,7 +11,7 @@ func (s *Server) ListTunnelGroups(
 	x context.Context,
 	_ server.ListTunnelGroupsRequestObject,
 ) (server.ListTunnelGroupsResponseObject, error) {
-	groups, e := s.service.TunnelGroups()
+	groups, e := s.service.TunnelGroups(x)
 
 	if unavailable.Is(e) {
 		return server.ListTunnelGroups503JSONResponse{Error: e.Error()}, nil

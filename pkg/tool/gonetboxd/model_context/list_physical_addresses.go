@@ -12,7 +12,7 @@ func (s *Server) ListPhysicalAddresses(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.PhysicalAddresses()
+	result, e := s.service.PhysicalAddresses(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "physical addresses not retrieved")

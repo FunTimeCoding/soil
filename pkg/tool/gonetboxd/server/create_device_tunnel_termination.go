@@ -14,6 +14,7 @@ func (s *Server) CreateDeviceTunnelTermination(
 	r server.CreateDeviceTunnelTerminationRequestObject,
 ) (server.CreateDeviceTunnelTerminationResponseObject, error) {
 	t, e := s.service.CreateDeviceTunnelTermination(
+		x,
 		r.Name,
 		r.Body.Tunnel,
 		r.Body.Interface,

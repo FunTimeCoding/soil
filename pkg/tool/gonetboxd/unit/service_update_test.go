@@ -17,7 +17,7 @@ func TestUpdateDeviceAppliesOnlyGivenFields(t *testing.T) {
 	v := device_change.New()
 	v.Status = new(constant.StatusActive)
 	v.Serial = new("S1")
-	d, e := o.Service().UpdateDevice("core", v)
+	d, e := o.Service().UpdateDevice(t.Context(), "core", v)
 	assert.FatalOnError(t, e)
 	assert.String(t, "core", d.Name)
 	assert.Strings(
@@ -34,7 +34,7 @@ func TestUpdateDeviceRenamesLastAndReturnsRenamed(t *testing.T) {
 	v := device_change.New()
 	v.Name = new("edge")
 	v.Status = new(constant.StatusOffline)
-	d, e := o.Service().UpdateDevice("core", v)
+	d, e := o.Service().UpdateDevice(t.Context(), "core", v)
 	assert.FatalOnError(t, e)
 	assert.String(t, "edge", d.Name)
 	assert.Strings(
@@ -47,7 +47,11 @@ func TestUpdateDeviceRenamesLastAndReturnsRenamed(t *testing.T) {
 func TestUpdateDeviceRefusesUnknownDevice(t *testing.T) {
 	v := device_change.New()
 	v.Status = new(constant.StatusActive)
-	_, e := service_tester.New(t).Service().UpdateDevice("missing", v)
+	_, e := service_tester.New(t).Service().UpdateDevice(
+		t.Context(),
+		"missing",
+		v,
+	)
 	assert.True(t, not_found.Is(e))
 }
 
@@ -57,7 +61,7 @@ func TestUpdateVirtualMachineSetsRole(t *testing.T) {
 	c.SeedVirtualMachine("alfa")
 	v := machine_change.New()
 	v.Role = new("bravo")
-	m, e := o.Service().UpdateVirtualMachine("alfa", v)
+	m, e := o.Service().UpdateVirtualMachine(t.Context(), "alfa", v)
 	assert.FatalOnError(t, e)
 	assert.String(t, "alfa", m.Name)
 	assert.Strings(t, []string{"SetVirtualMachineRole alfa bravo"}, c.Calls())

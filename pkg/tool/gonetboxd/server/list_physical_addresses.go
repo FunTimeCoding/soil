@@ -11,7 +11,7 @@ func (s *Server) ListPhysicalAddresses(
 	x context.Context,
 	_ server.ListPhysicalAddressesRequestObject,
 ) (server.ListPhysicalAddressesResponseObject, error) {
-	v, e := s.service.PhysicalAddresses()
+	v, e := s.service.PhysicalAddresses(x)
 
 	if unavailable.Is(e) {
 		return server.ListPhysicalAddresses503JSONResponse{Error: e.Error()}, nil

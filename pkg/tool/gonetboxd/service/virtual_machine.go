@@ -1,17 +1,21 @@
 package service
 
 import (
+	"context"
 	netboxConstant "github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/store/label"
 )
 
-func (s *Service) VirtualMachine(name string) (
+func (s *Service) VirtualMachine(
+	x context.Context,
+	name string,
+) (
 	*virtual_machine.Machine,
 	[]*label.Label,
 	error,
 ) {
-	m, e := s.virtualMachineByName(name)
+	m, e := s.virtualMachineByName(x, name)
 
 	if e != nil {
 		return nil, nil, e

@@ -1,12 +1,14 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
 )
 
 func (c *Client) DeviceInterface(
+	_ context.Context,
 	d *device.Device,
 	name string,
 ) (*network.Interface, error) {

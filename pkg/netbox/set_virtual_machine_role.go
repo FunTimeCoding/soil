@@ -1,21 +1,23 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
 	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) SetVirtualMachineRole(
+	x context.Context,
 	name string,
 	roleName string,
 ) (*virtual_machine.Machine, error) {
-	m, e := c.VirtualMachine(name)
+	m, e := c.VirtualMachine(x, name)
 
 	if e != nil {
 		return nil, e
 	}
 
-	r, f := c.DeviceRole(roleName)
+	r, f := c.DeviceRole(x, roleName)
 
 	if f != nil {
 		return nil, f
@@ -29,5 +31,5 @@ func (c *Client) SetVirtualMachineRole(
 		},
 	)
 
-	return c.updateVirtualMachine(m, q)
+	return c.updateVirtualMachine(x, m, q)
 }

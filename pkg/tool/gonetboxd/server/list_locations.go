@@ -11,7 +11,7 @@ func (s *Server) ListLocations(
 	x context.Context,
 	_ server.ListLocationsRequestObject,
 ) (server.ListLocationsResponseObject, error) {
-	locations, e := s.service.Locations()
+	locations, e := s.service.Locations(x)
 
 	if unavailable.Is(e) {
 		return server.ListLocations503JSONResponse{Error: e.Error()}, nil

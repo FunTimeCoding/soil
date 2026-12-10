@@ -20,6 +20,7 @@ func (s *Server) CreateVirtualAddress(
 	}
 
 	result, e := s.service.CreateVirtualAddress(
+		x,
 		a.VirtualMachine,
 		a.Interface,
 		a.Address,

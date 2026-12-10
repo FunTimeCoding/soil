@@ -7,6 +7,7 @@ import (
 )
 
 func (s *Service) SetVirtualInterfacePhysicalAddress(
+	x context.Context,
 	machine string,
 	interfaceName string,
 	address string,
@@ -18,16 +19,16 @@ func (s *Service) SetVirtualInterfacePhysicalAddress(
 	}
 
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*netbox.VMInterface, error) {
-			m, f := s.client.VirtualMachine(machine)
+		func(y context.Context) (*netbox.VMInterface, error) {
+			m, f := s.client.VirtualMachine(y, machine)
 
 			if f != nil {
 				return nil, f
 			}
 
-			return s.client.UpdateVirtualInterface(m, interfaceName, h)
+			return s.client.UpdateVirtualInterface(y, m, interfaceName, h)
 		},
 	)
 }

@@ -14,6 +14,7 @@ func (s *Server) CreatePowerCable(
 	r server.CreatePowerCableRequestObject,
 ) (server.CreatePowerCableResponseObject, error) {
 	result, e := s.service.CreatePowerCable(
+		x,
 		r.Body.OutletDevice,
 		r.Body.Outlet,
 		r.Body.PortDevice,

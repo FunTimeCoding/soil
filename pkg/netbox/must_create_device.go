@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"github.com/funtimecoding/soil/pkg/netbox/device_role"
@@ -10,6 +11,7 @@ import (
 )
 
 func (c *Client) MustCreateDevice(
+	x context.Context,
 	name string,
 	o *device_role.Role,
 	tags []string,
@@ -17,7 +19,7 @@ func (c *Client) MustCreateDevice(
 	s *site.Site,
 	n *tenant.Tenant,
 ) *device.Device {
-	result, e := c.CreateDevice(name, o, tags, y, s, n)
+	result, e := c.CreateDevice(x, name, o, tags, y, s, n)
 	errors.PanicOnError(e)
 
 	return result

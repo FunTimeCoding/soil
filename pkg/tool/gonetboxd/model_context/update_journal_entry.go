@@ -17,6 +17,7 @@ func (s *Server) UpdateJournalEntry(
 	}
 
 	result, e := s.service.UpdateJournalEntry(
+		x,
 		int32(a.Identifier),
 		a.Kind,
 		a.Comments,

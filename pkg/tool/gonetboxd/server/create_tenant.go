@@ -11,7 +11,7 @@ func (s *Server) CreateTenant(
 	x context.Context,
 	r server.CreateTenantRequestObject,
 ) (server.CreateTenantResponseObject, error) {
-	t, e := s.service.CreateTenant(r.Body.Name)
+	t, e := s.service.CreateTenant(x, r.Body.Name)
 
 	if validation.Is(e) {
 		return server.CreateTenant400JSONResponse(*clientError(e)), nil

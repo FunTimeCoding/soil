@@ -1,6 +1,11 @@
 package mock_client
 
-func (c *Client) DeviceTagNames(_ string) ([]string, error) {
+import "context"
+
+func (c *Client) DeviceTagNames(
+	_ context.Context,
+	_ string,
+) ([]string, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

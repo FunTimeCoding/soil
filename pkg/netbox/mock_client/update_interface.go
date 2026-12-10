@@ -1,6 +1,7 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
 	"github.com/netbox-community/go-netbox/v4"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) UpdateInterface(
+	_ context.Context,
 	_ *device.Device,
 	_ string,
 	_ netbox.InterfaceTypeValue,

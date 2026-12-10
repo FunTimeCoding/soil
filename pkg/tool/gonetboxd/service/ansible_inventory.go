@@ -7,20 +7,21 @@ import (
 )
 
 func (s *Service) AnsibleInventory(
+	x context.Context,
 	field string,
 	site string,
 ) (*ansible_inventory.Inventory, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (*ansible_inventory.Inventory, error) {
-			machines, e := s.client.VirtualMachines()
+		func(y context.Context) (*ansible_inventory.Inventory, error) {
+			machines, e := s.client.VirtualMachines(y)
 
 			if e != nil {
 				return nil, e
 			}
 
-			devices, f := s.client.Devices()
+			devices, f := s.client.Devices(y)
 
 			if f != nil {
 				return nil, f
@@ -31,7 +32,7 @@ func (s *Service) AnsibleInventory(
 				devices = activeDevices(devices)
 			}
 
-			tunnel, g := s.tunnelAddresses(site, machines, devices)
+			tunnel, g := s.tunnelAddresses(y, site, machines, devices)
 
 			if g != nil {
 				return nil, g

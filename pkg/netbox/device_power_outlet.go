@@ -1,16 +1,18 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"github.com/funtimecoding/soil/pkg/netbox/power_outlet"
 )
 
 func (c *Client) DevicePowerOutlet(
+	x context.Context,
 	d *device.Device,
 	name string,
 ) (*power_outlet.Outlet, error) {
-	result, e := c.DevicePowerOutlets(d.Identifier)
+	result, e := c.DevicePowerOutlets(x, d.Identifier)
 
 	if e != nil {
 		return nil, e

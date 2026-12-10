@@ -13,7 +13,7 @@ func (s *Server) DeleteCustomField(
 	x context.Context,
 	r server.DeleteCustomFieldRequestObject,
 ) (server.DeleteCustomFieldResponseObject, error) {
-	e := s.service.DeleteCustomField(r.Name)
+	e := s.service.DeleteCustomField(x, r.Name)
 
 	if not_found.Is(e) {
 		return server.DeleteCustomField404JSONResponse(*clientError(e)), nil

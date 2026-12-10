@@ -23,7 +23,7 @@ func (s *Server) ListDeviceJournalEntries(
 		offset = *r.Params.Offset
 	}
 
-	result, e := s.service.DeviceJournalEntries(r.Name, limit, offset)
+	result, e := s.service.DeviceJournalEntries(x, r.Name, limit, offset)
 
 	if not_found.Is(e) {
 		return server.ListDeviceJournalEntries404JSONResponse(*clientError(e)), nil

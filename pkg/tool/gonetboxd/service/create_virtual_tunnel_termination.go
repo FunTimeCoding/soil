@@ -8,34 +8,36 @@ import (
 )
 
 func (s *Service) CreateVirtualTunnelTermination(
+	x context.Context,
 	machine string,
 	tunnel string,
 	interfaceName string,
 	role string,
 ) (*tunnel_termination.Termination, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*tunnel_termination.Termination, error) {
-			t, e := s.client.Tunnel(tunnel)
+		func(y context.Context) (*tunnel_termination.Termination, error) {
+			t, e := s.client.Tunnel(y, tunnel)
 
 			if e != nil {
 				return nil, e
 			}
 
-			m, e := s.client.VirtualMachine(machine)
+			m, e := s.client.VirtualMachine(y, machine)
 
 			if e != nil {
 				return nil, e
 			}
 
-			i, e := s.client.VirtualMachineInterface(m, interfaceName)
+			i, e := s.client.VirtualMachineInterface(y, m, interfaceName)
 
 			if e != nil {
 				return nil, e
 			}
 
 			return s.client.CreateTunnelTermination(
+				y,
 				t,
 				netboxConstant.VirtualInterfaceAddress,
 				int64(i.GetId()),

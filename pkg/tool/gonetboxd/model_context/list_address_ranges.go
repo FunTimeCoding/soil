@@ -12,7 +12,7 @@ func (s *Server) ListAddressRanges(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.InternetAddressRanges()
+	result, e := s.service.InternetAddressRanges(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "address ranges not retrieved")

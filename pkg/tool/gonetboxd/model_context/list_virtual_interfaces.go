@@ -17,7 +17,7 @@ func (s *Server) ListVirtualInterfaces(
 		return response.Fail("virtual machine is required")
 	}
 
-	result, e := s.service.VirtualInterfaces(a.VirtualMachine)
+	result, e := s.service.VirtualInterfaces(x, a.VirtualMachine)
 
 	if e != nil {
 		return s.answerMessage(x, e, "virtual interfaces not retrieved")

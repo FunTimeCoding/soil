@@ -1,8 +1,14 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/tenant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/tenant"
+)
 
-func (c *Client) CreateTenant(_ string) (*tenant.Tenant, error) {
+func (c *Client) CreateTenant(
+	_ context.Context,
+	_ string,
+) (*tenant.Tenant, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

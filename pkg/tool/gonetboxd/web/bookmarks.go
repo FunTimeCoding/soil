@@ -10,7 +10,7 @@ func (s *Server) bookmarks(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	result, e := s.service.Bookmarks()
+	result, e := s.service.Bookmarks(r.Context())
 
 	if e != nil {
 		s.view.Answer(w, r, s.reporter, e)

@@ -1,16 +1,18 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/configuration_assignment"
 	"github.com/funtimecoding/soil/pkg/netbox/configuration_context"
 	"github.com/funtimecoding/soil/pkg/netbox/configuration_request"
 )
 
 func (c *Client) SetConfigurationContextAssignment(
+	x context.Context,
 	name string,
 	a *configuration_assignment.Assignment,
 ) (*configuration_context.Context, error) {
-	v, e := c.ConfigurationContext(name)
+	v, e := c.ConfigurationContext(x, name)
 
 	if e != nil {
 		return nil, e
@@ -18,9 +20,9 @@ func (c *Client) SetConfigurationContextAssignment(
 
 	q := configuration_request.New()
 
-	if f := c.assignmentFields(q, a); f != nil {
+	if f := c.assignmentFields(x, q, a); f != nil {
 		return nil, f
 	}
 
-	return c.updateConfigurationContext(v, q)
+	return c.updateConfigurationContext(x, v, q)
 }

@@ -29,7 +29,7 @@ func (s *Server) UpdateConfigurationContext(
 	}
 
 	c.Assignment = assignmentArgument(a)
-	result, e := s.service.UpdateConfigurationContext(a.Name, c)
+	result, e := s.service.UpdateConfigurationContext(x, a.Name, c)
 
 	if e != nil {
 		return s.answerMessage(x, e, "configuration context not updated")

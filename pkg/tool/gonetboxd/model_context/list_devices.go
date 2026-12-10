@@ -13,7 +13,7 @@ func (s *Server) ListDevices(
 	_ mcp.CallToolRequest,
 	a argument.ListDevices,
 ) (*mcp.CallToolResult, error) {
-	result, grouped, e := s.service.Devices(a.Query)
+	result, grouped, e := s.service.Devices(x, a.Query)
 
 	if e != nil {
 		return s.answerMessage(x, e, "devices not listed")

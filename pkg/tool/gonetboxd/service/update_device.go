@@ -8,15 +8,17 @@ import (
 )
 
 func (s *Service) UpdateDevice(
+	x context.Context,
 	name string,
 	c *device_change.Change,
 ) (*device.Device, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*device.Device, error) {
+		func(y context.Context) (*device.Device, error) {
 			if c.PrimaryAddress != nil {
 				if _, e := s.client.SetDevicePrimaryAddress(
+					y,
 					name,
 					*c.PrimaryAddress,
 				); e != nil {
@@ -26,6 +28,7 @@ func (s *Service) UpdateDevice(
 
 			if c.Location != nil {
 				if _, e := s.client.SetDeviceLocation(
+					y,
 					name,
 					*c.Location,
 				); e != nil {
@@ -35,6 +38,7 @@ func (s *Service) UpdateDevice(
 
 			if c.Platform != nil {
 				if _, e := s.client.SetDevicePlatform(
+					y,
 					name,
 					*c.Platform,
 				); e != nil {
@@ -43,43 +47,44 @@ func (s *Service) UpdateDevice(
 			}
 
 			if c.Type != nil {
-				if _, e := s.client.SetDeviceType(name, *c.Type); e != nil {
+				if _, e := s.client.SetDeviceType(y, name, *c.Type); e != nil {
 					return nil, e
 				}
 			}
 
 			if c.Role != nil {
-				if _, e := s.client.SetDeviceRole(name, *c.Role); e != nil {
+				if _, e := s.client.SetDeviceRole(y, name, *c.Role); e != nil {
 					return nil, e
 				}
 			}
 
 			if c.Site != nil {
-				if _, e := s.client.SetDeviceSite(name, *c.Site); e != nil {
+				if _, e := s.client.SetDeviceSite(y, name, *c.Site); e != nil {
 					return nil, e
 				}
 			}
 
 			if c.Tenant != nil {
-				if _, e := s.client.SetDeviceTenant(name, *c.Tenant); e != nil {
+				if _, e := s.client.SetDeviceTenant(y, name, *c.Tenant); e != nil {
 					return nil, e
 				}
 			}
 
 			if c.Status != nil {
-				if _, e := s.client.SetDeviceStatus(name, *c.Status); e != nil {
+				if _, e := s.client.SetDeviceStatus(y, name, *c.Status); e != nil {
 					return nil, e
 				}
 			}
 
 			if c.Serial != nil {
-				if _, e := s.client.SetDeviceSerial(name, *c.Serial); e != nil {
+				if _, e := s.client.SetDeviceSerial(y, name, *c.Serial); e != nil {
 					return nil, e
 				}
 			}
 
 			if c.Description != nil {
 				if _, e := s.client.SetDeviceDescription(
+					y,
 					name,
 					*c.Description,
 				); e != nil {
@@ -89,6 +94,7 @@ func (s *Service) UpdateDevice(
 
 			if c.CustomFields != nil {
 				if _, e := s.client.SetDeviceCustomFields(
+					y,
 					name,
 					c.CustomFields,
 				); e != nil {
@@ -98,6 +104,7 @@ func (s *Service) UpdateDevice(
 
 			if c.LocalContext != nil {
 				if _, e := s.client.SetDeviceLocalContext(
+					y,
 					name,
 					*c.LocalContext,
 				); e != nil {
@@ -106,7 +113,7 @@ func (s *Service) UpdateDevice(
 			}
 
 			if c.Name != nil {
-				renamed, e := s.client.RenameDevice(name, *c.Name)
+				renamed, e := s.client.RenameDevice(y, name, *c.Name)
 
 				if e != nil {
 					return nil, e
@@ -115,7 +122,7 @@ func (s *Service) UpdateDevice(
 				name = renamed.Name
 			}
 
-			return s.client.Device(name)
+			return s.client.Device(y, name)
 		},
 	)
 }

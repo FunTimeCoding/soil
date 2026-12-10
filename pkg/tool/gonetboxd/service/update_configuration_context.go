@@ -8,19 +8,21 @@ import (
 )
 
 func (s *Service) UpdateConfigurationContext(
+	x context.Context,
 	name string,
 	c *context_change.Change,
 ) (*configuration_context.Context, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*configuration_context.Context, error) {
-			if _, e := s.client.ConfigurationContext(name); e != nil {
+		func(y context.Context) (*configuration_context.Context, error) {
+			if _, e := s.client.ConfigurationContext(y, name); e != nil {
 				return nil, e
 			}
 
 			if c.Payload != nil {
 				if _, e := s.client.SetConfigurationContextPayload(
+					y,
 					name,
 					c.Payload,
 				); e != nil {
@@ -30,6 +32,7 @@ func (s *Service) UpdateConfigurationContext(
 
 			if c.Weight != nil {
 				if _, e := s.client.SetConfigurationContextWeight(
+					y,
 					name,
 					*c.Weight,
 				); e != nil {
@@ -39,6 +42,7 @@ func (s *Service) UpdateConfigurationContext(
 
 			if c.Assignment != nil {
 				if _, e := s.client.SetConfigurationContextAssignment(
+					y,
 					name,
 					c.Assignment,
 				); e != nil {
@@ -46,7 +50,7 @@ func (s *Service) UpdateConfigurationContext(
 				}
 			}
 
-			return s.client.ConfigurationContext(name)
+			return s.client.ConfigurationContext(y, name)
 		},
 	)
 }

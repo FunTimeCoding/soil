@@ -12,7 +12,7 @@ func (s *Server) ListSites(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Sites()
+	result, e := s.service.Sites(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "sites not listed")

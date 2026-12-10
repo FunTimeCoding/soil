@@ -17,7 +17,7 @@ func (s *Server) CreateCustomField(
 		return response.Fail("name and choice set are required")
 	}
 
-	result, e := s.service.CreateSelectionField(a.Name, a.Label, a.ChoiceSet)
+	result, e := s.service.CreateSelectionField(x, a.Name, a.Label, a.ChoiceSet)
 
 	if e != nil {
 		return s.answerMessage(x, e, "custom field not created")

@@ -1,8 +1,14 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/tunnel_group"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/tunnel_group"
+)
 
-func (c *Client) TunnelGroup(_ string) (*tunnel_group.Group, error) {
+func (c *Client) TunnelGroup(
+	_ context.Context,
+	_ string,
+) (*tunnel_group.Group, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

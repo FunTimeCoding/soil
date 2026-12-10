@@ -17,7 +17,7 @@ func GitPanel(v *panel.Panel) server.GitPanel {
 	}
 
 	if len(v.Thresholds) > 0 {
-		result.Thresholds = &v.Thresholds
+		result.Thresholds = new(map[string]float64(v.Thresholds))
 	}
 
 	if len(v.Columns) > 0 {

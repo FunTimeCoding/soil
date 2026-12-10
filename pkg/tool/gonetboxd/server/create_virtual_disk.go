@@ -13,7 +13,12 @@ func (s *Server) CreateVirtualDisk(
 	x context.Context,
 	r server.CreateVirtualDiskRequestObject,
 ) (server.CreateVirtualDiskResponseObject, error) {
-	result, e := s.service.CreateVirtualDisk(r.Name, r.Body.Name, r.Body.Size)
+	result, e := s.service.CreateVirtualDisk(
+		x,
+		r.Name,
+		r.Body.Name,
+		r.Body.Size,
+	)
 
 	if not_found.Is(e) {
 		return server.CreateVirtualDisk404JSONResponse(*clientError(e)), nil

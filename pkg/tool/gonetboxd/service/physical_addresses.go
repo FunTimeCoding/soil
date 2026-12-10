@@ -6,12 +6,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) PhysicalAddresses() ([]*physical_address.Address, error) {
+func (s *Service) PhysicalAddresses(x context.Context) ([]*physical_address.Address, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*physical_address.Address, error) {
-			return s.client.PhysicalAddresses()
+		func(y context.Context) ([]*physical_address.Address, error) {
+			return s.client.PhysicalAddresses(y)
 		},
 	)
 }

@@ -17,7 +17,7 @@ func (s *Server) GetConfigurationContext(
 		return response.Fail("name is required")
 	}
 
-	result, e := s.service.ConfigurationContextByName(a.Name)
+	result, e := s.service.ConfigurationContextByName(x, a.Name)
 
 	if e != nil {
 		return s.answerMessage(x, e, "configuration context not read")

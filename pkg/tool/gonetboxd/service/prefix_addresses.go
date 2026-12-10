@@ -8,16 +8,19 @@ import (
 	"net"
 )
 
-func (s *Service) PrefixAddresses(prefix string) ([]*internet_address.Address, error) {
+func (s *Service) PrefixAddresses(
+	x context.Context,
+	prefix string,
+) ([]*internet_address.Address, error) {
 	if _, _, e := net.ParseCIDR(prefix); e != nil {
 		return nil, validation.New("prefix %s: not in CIDR notation", prefix)
 	}
 
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*internet_address.Address, error) {
-			return s.client.PrefixAddresses(prefix)
+		func(y context.Context) ([]*internet_address.Address, error) {
+			return s.client.PrefixAddresses(y, prefix)
 		},
 	)
 }

@@ -5,12 +5,13 @@ import (
 	grafanaConstant "github.com/funtimecoding/soil/pkg/grafana/constant"
 	"github.com/funtimecoding/soil/pkg/grafana/request"
 	"github.com/funtimecoding/soil/pkg/tool/gografanad/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gografanad/types/thresholds"
 )
 
 func thresholdsOf(
 	title string,
 	d *request.Defaults,
-) (map[string]float64, []string) {
+) (thresholds.Thresholds, []string) {
 	if d.Color == nil || d.Color.Mode != grafanaConstant.ThresholdColorMode ||
 		d.Thresholds == nil || len(d.Thresholds.Steps) == 0 {
 		return nil, nil
@@ -25,7 +26,7 @@ func thresholdsOf(
 		)
 	}
 
-	result := map[string]float64{}
+	result := thresholds.Thresholds{}
 
 	for _, s := range d.Thresholds.Steps[1:] {
 		if s.Value == nil {

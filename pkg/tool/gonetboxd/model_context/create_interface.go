@@ -18,6 +18,7 @@ func (s *Server) CreateInterface(
 	}
 
 	result, e := s.service.CreateInterface(
+		x,
 		a.Device,
 		a.Name,
 		a.Type,

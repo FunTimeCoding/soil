@@ -6,12 +6,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) TunnelTerminations() ([]*tunnel_termination.Termination, error) {
+func (s *Service) TunnelTerminations(x context.Context) ([]*tunnel_termination.Termination, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*tunnel_termination.Termination, error) {
-			return s.client.TunnelTerminations()
+		func(y context.Context) ([]*tunnel_termination.Termination, error) {
+			return s.client.TunnelTerminations(y)
 		},
 	)
 }

@@ -1,11 +1,15 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"strings"
 )
 
-func (c *Client) DevicesByMatch(s string) ([]*device.Device, error) {
+func (c *Client) DevicesByMatch(
+	_ context.Context,
+	s string,
+) ([]*device.Device, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

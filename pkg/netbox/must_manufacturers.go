@@ -1,12 +1,13 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/netbox/manufacturer"
 )
 
-func (c *Client) MustManufacturers() []*manufacturer.Manufacturer {
-	result, e := c.Manufacturers()
+func (c *Client) MustManufacturers(x context.Context) []*manufacturer.Manufacturer {
+	result, e := c.Manufacturers(x)
 	errors.PanicOnError(e)
 
 	return result

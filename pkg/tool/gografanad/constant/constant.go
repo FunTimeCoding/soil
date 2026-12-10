@@ -30,6 +30,13 @@ const (
 )
 
 const (
+	ListDashboards      = "list_dashboards"
+	GetDashboard        = "get_dashboard"
+	GetDashboardQueries = "get_dashboard_queries"
+	GetDashboardExport  = "get_dashboard_export"
+)
+
+const (
 	IdentifierAttribute = "identifier"
 	TitleAttribute      = "title"
 )

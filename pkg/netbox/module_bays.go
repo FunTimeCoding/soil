@@ -1,13 +1,14 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/module_bay"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
-func (c *Client) ModuleBays() ([]*module_bay.Bay, error) {
-	result, _, e := c.client.DcimAPI.DcimModuleBaysList(c.context).Limit(
+func (c *Client) ModuleBays(x context.Context) ([]*module_bay.Bay, error) {
+	result, _, e := c.client.DcimAPI.DcimModuleBaysList(x).Limit(
 		constant.PageLimit,
 	).Execute()
 

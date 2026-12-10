@@ -1,11 +1,13 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
 )
 
 func (s *Service) tunnelAddresses(
+	x context.Context,
 	site string,
 	machines []*virtual_machine.Machine,
 	devices []*device.Device,
@@ -16,7 +18,7 @@ func (s *Service) tunnelAddresses(
 		return result, nil
 	}
 
-	terminations, e := s.client.TunnelTerminations()
+	terminations, e := s.client.TunnelTerminations(x)
 
 	if e != nil {
 		return nil, e
@@ -33,7 +35,7 @@ func (s *Service) tunnelAddresses(
 			continue
 		}
 
-		addresses, f := s.client.DeviceAddresses(d.Name)
+		addresses, f := s.client.DeviceAddresses(x, d.Name)
 
 		if f != nil {
 			return nil, f
@@ -49,7 +51,7 @@ func (s *Service) tunnelAddresses(
 			continue
 		}
 
-		addresses, f := s.client.VirtualMachineAddresses(m.Name)
+		addresses, f := s.client.VirtualMachineAddresses(x, m.Name)
 
 		if f != nil {
 			return nil, f

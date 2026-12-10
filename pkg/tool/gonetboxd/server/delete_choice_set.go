@@ -13,7 +13,7 @@ func (s *Server) DeleteChoiceSet(
 	x context.Context,
 	r server.DeleteChoiceSetRequestObject,
 ) (server.DeleteChoiceSetResponseObject, error) {
-	e := s.service.DeleteChoiceSet(r.Name)
+	e := s.service.DeleteChoiceSet(x, r.Name)
 
 	if not_found.Is(e) {
 		return server.DeleteChoiceSet404JSONResponse(*clientError(e)), nil

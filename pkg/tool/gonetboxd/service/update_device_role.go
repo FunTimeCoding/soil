@@ -7,18 +7,19 @@ import (
 )
 
 func (s *Service) UpdateDeviceRole(
+	x context.Context,
 	name string,
 	newName *string,
 ) (*device_role.Role, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*device_role.Role, error) {
+		func(y context.Context) (*device_role.Role, error) {
 			if newName == nil {
-				return s.client.DeviceRole(name)
+				return s.client.DeviceRole(y, name)
 			}
 
-			return s.client.RenameDeviceRole(name, *newName)
+			return s.client.RenameDeviceRole(y, name, *newName)
 		},
 	)
 }

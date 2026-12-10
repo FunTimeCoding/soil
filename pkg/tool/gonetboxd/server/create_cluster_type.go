@@ -11,7 +11,7 @@ func (s *Server) CreateClusterType(
 	x context.Context,
 	r server.CreateClusterTypeRequestObject,
 ) (server.CreateClusterTypeResponseObject, error) {
-	t, e := s.service.CreateClusterType(r.Body.Name)
+	t, e := s.service.CreateClusterType(x, r.Body.Name)
 
 	if validation.Is(e) {
 		return server.CreateClusterType400JSONResponse(*clientError(e)),

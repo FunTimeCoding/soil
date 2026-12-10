@@ -1,12 +1,14 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/custom_field"
 	"github.com/funtimecoding/soil/pkg/netbox/custom_field_record"
 )
 
 func (c *Client) CreateSelectionField(
+	x context.Context,
 	name string,
 	label string,
 	choiceSet string,
@@ -15,7 +17,7 @@ func (c *Client) CreateSelectionField(
 		return nil, c.Failure
 	}
 
-	if _, e := c.ChoiceSet(choiceSet); e != nil {
+	if _, e := c.ChoiceSet(x, choiceSet); e != nil {
 		return nil, e
 	}
 

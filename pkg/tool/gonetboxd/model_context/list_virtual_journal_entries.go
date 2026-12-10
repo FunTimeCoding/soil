@@ -17,6 +17,7 @@ func (s *Server) ListVirtualJournalEntries(
 	}
 
 	result, e := s.service.VirtualJournalEntries(
+		x,
 		a.VirtualMachine,
 		int32(a.Limit),
 		int32(a.Offset),

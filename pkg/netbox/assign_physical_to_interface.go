@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
 	"github.com/funtimecoding/soil/pkg/netbox/physical_address"
@@ -9,6 +10,7 @@ import (
 )
 
 func (c *Client) AssignPhysicalToInterface(
+	x context.Context,
 	p *physical_address.Address,
 	i *network.Interface,
 ) (*physical_address.Address, error) {
@@ -23,7 +25,7 @@ func (c *Client) AssignPhysicalToInterface(
 	}
 
 	result, _, e := c.client.DcimAPI.DcimMacAddressesUpdate(
-		c.context,
+		x,
 		p.Identifier,
 	).MACAddressRequest(*q).Execute()
 

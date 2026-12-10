@@ -12,7 +12,7 @@ func (s *Server) DeleteJournalEntry(
 	x context.Context,
 	r server.DeleteJournalEntryRequestObject,
 ) (server.DeleteJournalEntryResponseObject, error) {
-	e := s.service.DeleteJournalEntry(r.Identifier)
+	e := s.service.DeleteJournalEntry(x, r.Identifier)
 
 	if validation.Is(e) {
 		return server.DeleteJournalEntry400JSONResponse(*clientError(e)), nil

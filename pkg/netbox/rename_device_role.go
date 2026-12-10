@@ -1,16 +1,18 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/device_role"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) RenameDeviceRole(
+	x context.Context,
 	name string,
 	newName string,
 ) (*device_role.Role, error) {
-	r, e := c.DeviceRole(name)
+	r, e := c.DeviceRole(x, name)
 
 	if e != nil {
 		return nil, e
@@ -20,7 +22,7 @@ func (c *Client) RenameDeviceRole(
 	q.SetName(newName)
 	q.SetSlug(slug(newName))
 	result, _, f := c.client.DcimAPI.DcimDeviceRolesPartialUpdate(
-		c.context,
+		x,
 		r.Identifier,
 	).PatchedWritableDeviceRoleRequest(*q).Execute()
 

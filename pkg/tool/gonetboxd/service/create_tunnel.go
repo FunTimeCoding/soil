@@ -7,21 +7,22 @@ import (
 )
 
 func (s *Service) CreateTunnel(
+	x context.Context,
 	name string,
 	encapsulation string,
 	group string,
 ) (*tunnel.Tunnel, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*tunnel.Tunnel, error) {
-			g, e := s.client.TunnelGroup(group)
+		func(y context.Context) (*tunnel.Tunnel, error) {
+			g, e := s.client.TunnelGroup(y, group)
 
 			if e != nil {
 				return nil, e
 			}
 
-			return s.client.CreateTunnel(name, encapsulation, g)
+			return s.client.CreateTunnel(y, name, encapsulation, g)
 		},
 	)
 }

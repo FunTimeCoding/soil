@@ -6,18 +6,21 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) DeviceInterfaces(device string) ([]*network.Interface, error) {
+func (s *Service) DeviceInterfaces(
+	x context.Context,
+	device string,
+) ([]*network.Interface, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*network.Interface, error) {
-			d, e := s.client.Device(device)
+		func(y context.Context) ([]*network.Interface, error) {
+			d, e := s.client.Device(y, device)
 
 			if e != nil {
 				return nil, e
 			}
 
-			return s.client.DeviceInterfaces(d.Identifier)
+			return s.client.DeviceInterfaces(y, d.Identifier)
 		},
 	)
 }

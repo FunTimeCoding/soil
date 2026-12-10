@@ -1,7 +1,13 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/internet_address"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
+)
 
-func (c *Client) InterfaceAddresses(_ int32) ([]*internet_address.Address, error) {
+func (c *Client) InterfaceAddresses(
+	_ context.Context,
+	_ int32,
+) ([]*internet_address.Address, error) {
 	return nil, c.Failure
 }

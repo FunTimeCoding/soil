@@ -12,7 +12,7 @@ func (s *Server) ListDeviceTypes(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.DeviceTypes()
+	result, e := s.service.DeviceTypes(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "device types not listed")

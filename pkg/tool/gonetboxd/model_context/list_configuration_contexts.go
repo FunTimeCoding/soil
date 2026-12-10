@@ -12,7 +12,7 @@ func (s *Server) ListConfigurationContexts(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.ConfigurationContexts()
+	result, e := s.service.ConfigurationContexts(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "configuration contexts not listed")

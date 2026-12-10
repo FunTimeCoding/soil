@@ -7,13 +7,14 @@ import (
 )
 
 func (s *Service) virtualMachineByName(
+	x context.Context,
 	name string,
 ) (*virtual_machine.Machine, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (*virtual_machine.Machine, error) {
-			return s.client.VirtualMachine(name)
+		func(y context.Context) (*virtual_machine.Machine, error) {
+			return s.client.VirtualMachine(y, name)
 		},
 	)
 }

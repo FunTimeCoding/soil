@@ -1,14 +1,16 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/physical_address"
 	"net"
 )
 
 func (c *Client) EnsurePhysical(
+	x context.Context,
 	h net.HardwareAddr,
 ) (*physical_address.Address, error) {
-	result, e := c.HardwarePhysicalAddresses(h)
+	result, e := c.HardwarePhysicalAddresses(x, h)
 
 	if e != nil {
 		return nil, e
@@ -20,5 +22,5 @@ func (c *Client) EnsurePhysical(
 		}
 	}
 
-	return c.CreatePhysical(h, "")
+	return c.CreatePhysical(x, h, "")
 }

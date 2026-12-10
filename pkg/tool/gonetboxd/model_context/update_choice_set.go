@@ -23,7 +23,7 @@ func (s *Server) UpdateChoiceSet(
 		choices = []string{}
 	}
 
-	result, e := s.service.SetChoiceSetChoices(a.Name, choices)
+	result, e := s.service.SetChoiceSetChoices(x, a.Name, choices)
 
 	if e != nil {
 		return s.answerMessage(x, e, "choice set not updated")

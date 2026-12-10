@@ -1,17 +1,18 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/device_type"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
-func (c *Client) DeviceTypes() ([]*device_type.Type, error) {
+func (c *Client) DeviceTypes(x context.Context) ([]*device_type.Type, error) {
 	if len(c.cache.DeviceTypes) != 0 {
 		return c.cache.DeviceTypes, nil
 	}
 
-	result, _, e := c.client.DcimAPI.DcimDeviceTypesList(c.context).Limit(
+	result, _, e := c.client.DcimAPI.DcimDeviceTypesList(x).Limit(
 		constant.PageLimit,
 	).Execute()
 

@@ -32,7 +32,7 @@ func (s *Server) UpdateDevice(
 	c.Description = filled(a.Description)
 	c.CustomFields = a.CustomFields
 	c.LocalContext = a.LocalContext
-	result, e := s.service.UpdateDevice(a.Device, c)
+	result, e := s.service.UpdateDevice(x, a.Device, c)
 
 	if e != nil {
 		return s.answerMessage(x, e, "device not updated")

@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/physical_address"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) AssignPhysicalToVirtualInterface(
+	x context.Context,
 	p *physical_address.Address,
 	identifier int32,
 ) (*physical_address.Address, error) {
@@ -15,7 +17,7 @@ func (c *Client) AssignPhysicalToVirtualInterface(
 	q.SetAssignedObjectType(constant.VirtualInterfaceAddress)
 	q.SetAssignedObjectId(int64(identifier))
 	result, _, e := c.client.DcimAPI.DcimMacAddressesUpdate(
-		c.context,
+		x,
 		p.Identifier,
 	).MACAddressRequest(*q).Execute()
 

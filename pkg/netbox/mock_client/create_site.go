@@ -1,8 +1,14 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/site"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/site"
+)
 
-func (c *Client) CreateSite(_ string) (*site.Site, error) {
+func (c *Client) CreateSite(
+	_ context.Context,
+	_ string,
+) (*site.Site, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

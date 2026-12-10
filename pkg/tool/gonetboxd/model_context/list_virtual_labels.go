@@ -17,7 +17,7 @@ func (s *Server) ListVirtualLabels(
 		return response.Fail("virtual machine is required")
 	}
 
-	labels, e := s.service.VirtualLabels(a.VirtualMachine)
+	labels, e := s.service.VirtualLabels(x, a.VirtualMachine)
 
 	if e != nil {
 		return s.answerMessage(x, e, "labels not listed for virtual machine")

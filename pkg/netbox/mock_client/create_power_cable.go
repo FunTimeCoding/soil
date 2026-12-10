@@ -1,6 +1,7 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/cable"
 	"github.com/funtimecoding/soil/pkg/netbox/power_outlet"
 	"github.com/funtimecoding/soil/pkg/netbox/power_port"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) CreatePowerCable(
+	_ context.Context,
 	o *power_outlet.Outlet,
 	p *power_port.Port,
 ) (*cable.Cable, error) {

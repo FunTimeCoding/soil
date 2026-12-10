@@ -1,13 +1,14 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/tunnel_termination"
 )
 
-func (c *Client) TunnelTerminations() ([]*tunnel_termination.Termination, error) {
-	result, _, e := c.client.VpnAPI.VpnTunnelTerminationsList(c.context).Limit(
+func (c *Client) TunnelTerminations(x context.Context) ([]*tunnel_termination.Termination, error) {
+	result, _, e := c.client.VpnAPI.VpnTunnelTerminationsList(x).Limit(
 		constant.PageLimit,
 	).Execute()
 

@@ -1,13 +1,14 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/front_port"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
-func (c *Client) FrontPorts() ([]*front_port.Port, error) {
-	result, _, e := c.client.DcimAPI.DcimFrontPortsList(c.context).Limit(
+func (c *Client) FrontPorts(x context.Context) ([]*front_port.Port, error) {
+	result, _, e := c.client.DcimAPI.DcimFrontPortsList(x).Limit(
 		constant.PageLimit,
 	).Execute()
 

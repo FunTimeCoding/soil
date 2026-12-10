@@ -17,7 +17,7 @@ func (s *Server) CreateTenant(
 		return response.Fail("name is required")
 	}
 
-	result, e := s.service.CreateTenant(a.Name)
+	result, e := s.service.CreateTenant(x, a.Name)
 
 	if e != nil {
 		return s.answerMessage(x, e, "tenant not created")

@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/prefix"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/site"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) CreatePrefix(
+	x context.Context,
 	cidr string,
 	s *site.Site,
 	description string,
@@ -24,7 +26,7 @@ func (c *Client) CreatePrefix(
 		q.SetDescription(description)
 	}
 
-	result, _, e := c.client.IpamAPI.IpamPrefixesCreate(c.context).WritablePrefixRequest(
+	result, _, e := c.client.IpamAPI.IpamPrefixesCreate(x).WritablePrefixRequest(
 		*q,
 	).Execute()
 

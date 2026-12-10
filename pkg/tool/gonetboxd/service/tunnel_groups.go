@@ -6,12 +6,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) TunnelGroups() ([]*tunnel_group.Group, error) {
+func (s *Service) TunnelGroups(x context.Context) ([]*tunnel_group.Group, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*tunnel_group.Group, error) {
-			return s.client.TunnelGroups()
+		func(y context.Context) ([]*tunnel_group.Group, error) {
+			return s.client.TunnelGroups(y)
 		},
 	)
 }

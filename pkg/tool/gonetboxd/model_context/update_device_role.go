@@ -17,7 +17,7 @@ func (s *Server) UpdateDeviceRole(
 		return response.Fail("role is required")
 	}
 
-	result, e := s.service.UpdateDeviceRole(a.Role, filled(a.Name))
+	result, e := s.service.UpdateDeviceRole(x, a.Role, filled(a.Name))
 
 	if e != nil {
 		return s.answerMessage(x, e, "device role not updated")

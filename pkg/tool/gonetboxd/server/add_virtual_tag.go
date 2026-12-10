@@ -12,7 +12,7 @@ func (s *Server) AddVirtualTag(
 	x context.Context,
 	r server.AddVirtualTagRequestObject,
 ) (server.AddVirtualTagResponseObject, error) {
-	vm, e := s.service.AddVirtualTag(r.Name, r.Tag)
+	vm, e := s.service.AddVirtualTag(x, r.Name, r.Tag)
 
 	if not_found.Is(e) {
 		return server.AddVirtualTag404JSONResponse(*clientError(e)), nil

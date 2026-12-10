@@ -1,7 +1,13 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/custom_field"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/custom_field"
+)
 
-func (c *Client) CustomField(_ string) (*custom_field.Field, error) {
+func (c *Client) CustomField(
+	_ context.Context,
+	_ string,
+) (*custom_field.Field, error) {
 	return nil, c.Failure
 }

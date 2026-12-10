@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/cluster"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) CreateVirtualMachine(
+	x context.Context,
 	name string,
 	cl *cluster.Cluster,
 ) (*virtual_machine.Machine, error) {
@@ -21,7 +23,7 @@ func (c *Client) CreateVirtualMachine(
 		netbox.PATCHEDWRITABLEVIRTUALMACHINEWITHCONFIGCONTEXTREQUESTSTATUS_ACTIVE,
 	)
 	result, _, e := c.client.VirtualizationAPI.VirtualizationVirtualMachinesCreate(
-		c.context,
+		x,
 	).WritableVirtualMachineWithConfigContextRequest(*q).Execute()
 
 	if e != nil {

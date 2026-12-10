@@ -1,13 +1,17 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/platform"
 )
 
-func (c *Client) Platform(n string) (*platform.Platform, error) {
-	result, e := c.Platforms()
+func (c *Client) Platform(
+	x context.Context,
+	n string,
+) (*platform.Platform, error) {
+	result, e := c.Platforms(x)
 
 	if e != nil {
 		return nil, e

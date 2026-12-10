@@ -1,7 +1,13 @@
 package mock_client
 
-import "net"
+import (
+	"context"
+	"net"
+)
 
-func (c *Client) FindUnusedAddress(_ *net.IPNet) (net.IP, error) {
+func (c *Client) FindUnusedAddress(
+	_ context.Context,
+	_ *net.IPNet,
+) (net.IP, error) {
 	return nil, c.Failure
 }

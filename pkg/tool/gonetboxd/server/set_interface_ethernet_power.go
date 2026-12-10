@@ -25,7 +25,13 @@ func (s *Server) SetInterfaceEthernetPower(
 		kind = *r.Body.Type
 	}
 
-	i, e := s.service.SetInterfaceEthernetPower(r.Name, r.Interface, mode, kind)
+	i, e := s.service.SetInterfaceEthernetPower(
+		x,
+		r.Name,
+		r.Interface,
+		mode,
+		kind,
+	)
 
 	if not_found.Is(e) {
 		return server.SetInterfaceEthernetPower404JSONResponse(

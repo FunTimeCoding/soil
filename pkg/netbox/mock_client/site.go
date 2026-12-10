@@ -1,12 +1,16 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/site"
 )
 
-func (c *Client) Site(n string) (*site.Site, error) {
+func (c *Client) Site(
+	_ context.Context,
+	n string,
+) (*site.Site, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

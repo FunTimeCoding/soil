@@ -17,7 +17,7 @@ func (s *Server) AddVirtualTag(
 		return response.Fail("virtual machine and tag are required")
 	}
 
-	result, e := s.service.AddVirtualTag(a.VirtualMachine, a.Tag)
+	result, e := s.service.AddVirtualTag(x, a.VirtualMachine, a.Tag)
 
 	if e != nil {
 		return s.answerMessage(x, e, "tag not added to virtual machine")

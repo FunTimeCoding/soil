@@ -24,6 +24,7 @@ func (s *Server) SetVirtualCustomField(
 	}
 
 	result, e := s.service.SetVirtualMachineCustomFields(
+		x,
 		a.VirtualMachine,
 		map[string]any{a.Field: values},
 	)

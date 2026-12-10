@@ -12,7 +12,7 @@ func (s *Server) CreatePlatform(
 	x context.Context,
 	r server.CreatePlatformRequestObject,
 ) (server.CreatePlatformResponseObject, error) {
-	result, e := s.service.CreatePlatform(r.Body.Name)
+	result, e := s.service.CreatePlatform(x, r.Body.Name)
 
 	if validation.Is(e) {
 		return server.CreatePlatform400JSONResponse(*clientError(e)), nil

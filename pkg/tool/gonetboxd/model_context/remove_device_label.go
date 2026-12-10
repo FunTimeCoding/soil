@@ -16,7 +16,7 @@ func (s *Server) RemoveDeviceLabel(
 		return response.Fail("device and key are required")
 	}
 
-	if e := s.service.RemoveDeviceLabel(a.Device, a.Key); e != nil {
+	if e := s.service.RemoveDeviceLabel(x, a.Device, a.Key); e != nil {
 		return s.answerMessage(x, e, "label not removed from device")
 	}
 

@@ -1,13 +1,14 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/rack_type"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
-func (c *Client) RackTypes() ([]*rack_type.Type, error) {
-	result, _, e := c.client.DcimAPI.DcimRackTypesList(c.context).Limit(
+func (c *Client) RackTypes(x context.Context) ([]*rack_type.Type, error) {
+	result, _, e := c.client.DcimAPI.DcimRackTypesList(x).Limit(
 		constant.PageLimit,
 	).Execute()
 

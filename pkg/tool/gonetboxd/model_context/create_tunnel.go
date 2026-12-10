@@ -17,7 +17,7 @@ func (s *Server) CreateTunnel(
 		return response.Fail("name, encapsulation and group are required")
 	}
 
-	t, e := s.service.CreateTunnel(a.Name, a.Encapsulation, a.Group)
+	t, e := s.service.CreateTunnel(x, a.Name, a.Encapsulation, a.Group)
 
 	if e != nil {
 		return s.answerMessage(x, e, "tunnel not created")

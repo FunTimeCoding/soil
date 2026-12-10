@@ -12,7 +12,7 @@ func (s *Server) ListCustomFields(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.CustomFields()
+	result, e := s.service.CustomFields(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "custom fields not listed")

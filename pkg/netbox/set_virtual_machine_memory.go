@@ -1,15 +1,17 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
 	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) SetVirtualMachineMemory(
+	x context.Context,
 	name string,
 	megabytes int32,
 ) (*virtual_machine.Machine, error) {
-	m, e := c.VirtualMachine(name)
+	m, e := c.VirtualMachine(x, name)
 
 	if e != nil {
 		return nil, e
@@ -19,5 +21,5 @@ func (c *Client) SetVirtualMachineMemory(
 	q.SetName(m.Name)
 	q.SetMemory(megabytes)
 
-	return c.updateVirtualMachine(m, q)
+	return c.updateVirtualMachine(x, m, q)
 }

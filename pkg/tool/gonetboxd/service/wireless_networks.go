@@ -6,12 +6,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) WirelessNetworks() ([]*wireless_network.Network, error) {
+func (s *Service) WirelessNetworks(x context.Context) ([]*wireless_network.Network, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*wireless_network.Network, error) {
-			return s.client.WirelessNetworks()
+		func(y context.Context) ([]*wireless_network.Network, error) {
+			return s.client.WirelessNetworks(y)
 		},
 	)
 }

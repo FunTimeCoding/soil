@@ -11,7 +11,7 @@ func (s *Server) ListTunnels(
 	x context.Context,
 	_ server.ListTunnelsRequestObject,
 ) (server.ListTunnelsResponseObject, error) {
-	tunnels, e := s.service.Tunnels()
+	tunnels, e := s.service.Tunnels(x)
 
 	if unavailable.Is(e) {
 		return server.ListTunnels503JSONResponse{Error: e.Error()}, nil

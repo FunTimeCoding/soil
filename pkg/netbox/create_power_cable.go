@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/cable"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/power_outlet"
@@ -10,6 +11,7 @@ import (
 )
 
 func (c *Client) CreatePowerCable(
+	x context.Context,
 	o *power_outlet.Outlet,
 	p *power_port.Port,
 ) (*cable.Cable, error) {
@@ -31,7 +33,7 @@ func (c *Client) CreatePowerCable(
 		},
 	)
 	q.SetStatus(netbox.CABLESTATUSVALUE_CONNECTED)
-	result, _, e := c.client.DcimAPI.DcimCablesCreate(c.context).WritableCableRequest(
+	result, _, e := c.client.DcimAPI.DcimCablesCreate(x).WritableCableRequest(
 		*q,
 	).Execute()
 

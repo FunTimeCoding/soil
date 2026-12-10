@@ -12,7 +12,7 @@ func (s *Server) CreateVirtualMachine(
 	x context.Context,
 	r server.CreateVirtualMachineRequestObject,
 ) (server.CreateVirtualMachineResponseObject, error) {
-	m, e := s.service.CreateVirtualMachine(r.Body.Name, r.Body.Cluster)
+	m, e := s.service.CreateVirtualMachine(x, r.Body.Name, r.Body.Cluster)
 
 	if validation.Is(e) {
 		return server.CreateVirtualMachine400JSONResponse(*clientError(e)), nil

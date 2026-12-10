@@ -1,14 +1,15 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
 )
 
-func (c *Client) VirtualMachines() ([]*virtual_machine.Machine, error) {
+func (c *Client) VirtualMachines(x context.Context) ([]*virtual_machine.Machine, error) {
 	result, _, e := c.client.VirtualizationAPI.VirtualizationVirtualMachinesList(
-		c.context,
+		x,
 	).Limit(constant.PageLimit).Execute()
 
 	if e != nil {

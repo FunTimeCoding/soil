@@ -1,6 +1,7 @@
 package face
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/tunnel"
 	"github.com/funtimecoding/soil/pkg/netbox/tunnel_group"
 	"github.com/funtimecoding/soil/pkg/netbox/tunnel_termination"
@@ -13,33 +14,47 @@ import (
 
 type NetworkClient interface {
 	CreateTunnel(
+		x context.Context,
 		name string,
 		encapsulation string,
 		group *tunnel_group.Group,
 	) (*tunnel.Tunnel, error)
-	CreateTunnelGroup(name string) (*tunnel_group.Group, error)
+	CreateTunnelGroup(
+		x context.Context,
+		name string,
+	) (*tunnel_group.Group, error)
 	CreateTunnelTermination(
+		x context.Context,
 		t *tunnel.Tunnel,
 		terminationType string,
 		terminationIdentifier int64,
 		role string,
 	) (*tunnel_termination.Termination, error)
-	CreateWirelessNetwork(ssid string) (*wireless_network.Network, error)
-	Tunnel(n string) (*tunnel.Tunnel, error)
-	TunnelGroup(n string) (*tunnel_group.Group, error)
-	TunnelGroups() ([]*tunnel_group.Group, error)
-	Tunnels() ([]*tunnel.Tunnel, error)
-	TunnelTerminations() ([]*tunnel_termination.Termination, error)
-	WirelessNetworks() ([]*wireless_network.Network, error)
-	MustTunnelGroups() []*tunnel_group.Group
-	MustTunnels() []*tunnel.Tunnel
-	MustVirtualNetworkGroups() []*virtual_network_group.Group
-	MustVirtualNetworks() []*virtual_network.Network
-	MustWirelessLinks() []*wireless_link.Link
-	MustWirelessNetworkGroups() []*wireless_network_group.Group
-	MustWirelessNetworks() []*wireless_network.Network
-	VirtualNetworkGroups() ([]*virtual_network_group.Group, error)
-	VirtualNetworks() ([]*virtual_network.Network, error)
-	WirelessLinks() ([]*wireless_link.Link, error)
-	WirelessNetworkGroups() ([]*wireless_network_group.Group, error)
+	CreateWirelessNetwork(
+		x context.Context,
+		ssid string,
+	) (*wireless_network.Network, error)
+	Tunnel(
+		x context.Context,
+		n string,
+	) (*tunnel.Tunnel, error)
+	TunnelGroup(
+		x context.Context,
+		n string,
+	) (*tunnel_group.Group, error)
+	TunnelGroups(x context.Context) ([]*tunnel_group.Group, error)
+	Tunnels(x context.Context) ([]*tunnel.Tunnel, error)
+	TunnelTerminations(x context.Context) ([]*tunnel_termination.Termination, error)
+	WirelessNetworks(x context.Context) ([]*wireless_network.Network, error)
+	MustTunnelGroups(x context.Context) []*tunnel_group.Group
+	MustTunnels(x context.Context) []*tunnel.Tunnel
+	MustVirtualNetworkGroups(x context.Context) []*virtual_network_group.Group
+	MustVirtualNetworks(x context.Context) []*virtual_network.Network
+	MustWirelessLinks(x context.Context) []*wireless_link.Link
+	MustWirelessNetworkGroups(x context.Context) []*wireless_network_group.Group
+	MustWirelessNetworks(x context.Context) []*wireless_network.Network
+	VirtualNetworkGroups(x context.Context) ([]*virtual_network_group.Group, error)
+	VirtualNetworks(x context.Context) ([]*virtual_network.Network, error)
+	WirelessLinks(x context.Context) ([]*wireless_link.Link, error)
+	WirelessNetworkGroups(x context.Context) ([]*wireless_network_group.Group, error)
 }

@@ -9,6 +9,7 @@ import (
 )
 
 func (s *Service) CreateInterface(
+	x context.Context,
 	device string,
 	name string,
 	interfaceType string,
@@ -26,16 +27,17 @@ func (s *Service) CreateInterface(
 	}
 
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*network.Interface, error) {
-			d, e := s.client.Device(device)
+		func(y context.Context) (*network.Interface, error) {
+			d, e := s.client.Device(y, device)
 
 			if e != nil {
 				return nil, e
 			}
 
 			result, e := s.client.CreateInterface(
+				y,
 				d,
 				name,
 				netbox.InterfaceTypeValue(interfaceType),
@@ -50,6 +52,7 @@ func (s *Service) CreateInterface(
 			}
 
 			if _, f := s.client.CreatePhysicalInterface(
+				y,
 				h,
 				"",
 				result,

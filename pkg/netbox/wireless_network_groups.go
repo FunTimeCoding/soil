@@ -1,13 +1,14 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/wireless_network_group"
 )
 
-func (c *Client) WirelessNetworkGroups() ([]*wireless_network_group.Group, error) {
+func (c *Client) WirelessNetworkGroups(x context.Context) ([]*wireless_network_group.Group, error) {
 	result, _, e := c.client.WirelessAPI.WirelessWirelessLanGroupsList(
-		c.context,
+		x,
 	).Execute()
 
 	if e != nil {

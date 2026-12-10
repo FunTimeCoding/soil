@@ -36,7 +36,7 @@ func (s *Server) UpdateVirtualMachine(
 		c.Memory = new(int32(a.Memory))
 	}
 
-	result, e := s.service.UpdateVirtualMachine(a.VirtualMachine, c)
+	result, e := s.service.UpdateVirtualMachine(x, a.VirtualMachine, c)
 
 	if e != nil {
 		return s.answerMessage(x, e, "virtual machine not updated")

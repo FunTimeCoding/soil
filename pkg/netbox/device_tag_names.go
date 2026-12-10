@@ -1,7 +1,12 @@
 package netbox
 
-func (c *Client) DeviceTagNames(name string) ([]string, error) {
-	d, e := c.Device(name)
+import "context"
+
+func (c *Client) DeviceTagNames(
+	x context.Context,
+	name string,
+) ([]string, error) {
+	d, e := c.Device(x, name)
 
 	if e != nil {
 		return nil, e

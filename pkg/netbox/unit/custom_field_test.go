@@ -18,7 +18,7 @@ func TestChoiceSetSendsValueLabelPairs(t *testing.T) {
 		netbox.WithServer(s.URL),
 	)
 	defer c.Close()
-	v, e := c.CreateChoiceSet("alfa", []string{"bravo", "charlie"})
+	v, e := c.CreateChoiceSet(t.Context(), "alfa", []string{"bravo", "charlie"})
 	assert.FatalOnError(t, e)
 	assert.Any(
 		t,
@@ -44,7 +44,7 @@ func TestSelectionFieldTargetsDevicesAndVirtualMachines(t *testing.T) {
 		netbox.WithServer(s.URL),
 	)
 	defer c.Close()
-	v, e := c.CreateSelectionField("delta", "", "alfa")
+	v, e := c.CreateSelectionField(t.Context(), "delta", "", "alfa")
 	assert.FatalOnError(t, e)
 	assert.Any(
 		t,
@@ -73,7 +73,7 @@ func TestAddedChoiceSetChoiceSentWithWholeList(t *testing.T) {
 		netbox.WithServer(s.URL),
 	)
 	defer c.Close()
-	_, e := c.AddChoiceSetChoice("alfa", "delta")
+	_, e := c.AddChoiceSetChoice(t.Context(), "alfa", "delta")
 	assert.FatalOnError(t, e)
 	assert.Any(
 		t,
@@ -98,7 +98,7 @@ func TestPresentChoiceSetChoiceAddedWithoutWrite(t *testing.T) {
 		netbox.WithServer(s.URL),
 	)
 	defer c.Close()
-	v, e := c.AddChoiceSetChoice("alfa", "bravo")
+	v, e := c.AddChoiceSetChoice(t.Context(), "alfa", "bravo")
 	assert.FatalOnError(t, e)
 	assert.Nil(t, r.Patched)
 	assert.Strings(t, []string{"bravo", "charlie"}, v.Choices)
@@ -114,7 +114,7 @@ func TestRemovedChoiceSetChoiceSentWithRestOfList(t *testing.T) {
 		netbox.WithServer(s.URL),
 	)
 	defer c.Close()
-	_, e := c.RemoveChoiceSetChoice("alfa", "bravo")
+	_, e := c.RemoveChoiceSetChoice(t.Context(), "alfa", "bravo")
 	assert.FatalOnError(t, e)
 	assert.Any(
 		t,
@@ -133,7 +133,7 @@ func TestAbsentChoiceSetChoiceRemovedWithoutWrite(t *testing.T) {
 		netbox.WithServer(s.URL),
 	)
 	defer c.Close()
-	v, e := c.RemoveChoiceSetChoice("alfa", "delta")
+	v, e := c.RemoveChoiceSetChoice(t.Context(), "alfa", "delta")
 	assert.FatalOnError(t, e)
 	assert.Nil(t, r.Patched)
 	assert.Strings(t, []string{"bravo", "charlie"}, v.Choices)

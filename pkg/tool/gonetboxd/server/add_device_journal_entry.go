@@ -19,7 +19,12 @@ func (s *Server) AddDeviceJournalEntry(
 		kind = *r.Body.Kind
 	}
 
-	result, e := s.service.AddDeviceJournalEntry(r.Name, kind, r.Body.Comments)
+	result, e := s.service.AddDeviceJournalEntry(
+		x,
+		r.Name,
+		kind,
+		r.Body.Comments,
+	)
 
 	if not_found.Is(e) {
 		return server.AddDeviceJournalEntry404JSONResponse(*clientError(e)), nil

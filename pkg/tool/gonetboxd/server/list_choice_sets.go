@@ -11,7 +11,7 @@ func (s *Server) ListChoiceSets(
 	x context.Context,
 	_ server.ListChoiceSetsRequestObject,
 ) (server.ListChoiceSetsResponseObject, error) {
-	result, e := s.service.ChoiceSets()
+	result, e := s.service.ChoiceSets(x)
 
 	if unavailable.Is(e) {
 		return server.ListChoiceSets503JSONResponse{Error: e.Error()}, nil

@@ -6,12 +6,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) CreateTenant(name string) (*tenant.Tenant, error) {
+func (s *Service) CreateTenant(
+	x context.Context,
+	name string,
+) (*tenant.Tenant, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*tenant.Tenant, error) {
-			return s.client.CreateTenant(name)
+		func(y context.Context) (*tenant.Tenant, error) {
+			return s.client.CreateTenant(y, name)
 		},
 	)
 }

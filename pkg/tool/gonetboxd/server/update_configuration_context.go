@@ -25,7 +25,7 @@ func (s *Server) UpdateConfigurationContext(
 		c.Assignment = convert.Assignment(r.Body.Assignment)
 	}
 
-	result, e := s.service.UpdateConfigurationContext(r.Name, c)
+	result, e := s.service.UpdateConfigurationContext(x, r.Name, c)
 
 	if not_found.Is(e) {
 		return server.UpdateConfigurationContext404JSONResponse(*clientError(e)),

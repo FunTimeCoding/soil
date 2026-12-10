@@ -1,7 +1,10 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/virtual_network"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/virtual_network"
+)
 
-func (c *Client) VirtualNetworks() ([]*virtual_network.Network, error) {
+func (c *Client) VirtualNetworks(context.Context) ([]*virtual_network.Network, error) {
 	return nil, c.Failure
 }

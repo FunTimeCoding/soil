@@ -16,7 +16,7 @@ func (s *Server) DeleteAddress(
 		return response.Fail("identifier is required")
 	}
 
-	if e := s.service.DeleteInternet(int32(a.Identifier)); e != nil {
+	if e := s.service.DeleteInternet(x, int32(a.Identifier)); e != nil {
 		return s.answerMessage(x, e, "address not deleted")
 	}
 

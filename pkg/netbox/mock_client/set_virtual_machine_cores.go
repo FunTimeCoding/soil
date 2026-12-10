@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
+)
 
 func (c *Client) SetVirtualMachineCores(
+	x context.Context,
 	name string,
 	cores float64,
 ) (*virtual_machine.Machine, error) {
@@ -14,7 +18,7 @@ func (c *Client) SetVirtualMachineCores(
 		return nil, e
 	}
 
-	m, e := c.VirtualMachine(name)
+	m, e := c.VirtualMachine(x, name)
 
 	if e != nil {
 		return nil, e

@@ -23,7 +23,7 @@ func (s *Server) UpdateJournalEntry(
 		comments = *r.Body.Comments
 	}
 
-	result, e := s.service.UpdateJournalEntry(r.Identifier, kind, comments)
+	result, e := s.service.UpdateJournalEntry(x, r.Identifier, kind, comments)
 
 	if validation.Is(e) {
 		return server.UpdateJournalEntry400JSONResponse(*clientError(e)), nil

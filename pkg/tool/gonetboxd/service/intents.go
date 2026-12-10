@@ -7,18 +7,18 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/types/intent"
 )
 
-func (s *Service) Intents() ([]*intent.Intent, error) {
+func (s *Service) Intents(x context.Context) ([]*intent.Intent, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*intent.Intent, error) {
-			devices, e := s.client.Devices()
+		func(y context.Context) ([]*intent.Intent, error) {
+			devices, e := s.client.Devices(y)
 
 			if e != nil {
 				return nil, e
 			}
 
-			machines, f := s.client.VirtualMachines()
+			machines, f := s.client.VirtualMachines(y)
 
 			if f != nil {
 				return nil, f

@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/choice_set"
 	"github.com/funtimecoding/soil/pkg/netbox/choice_set_record"
 	"github.com/funtimecoding/soil/pkg/netbox/choice_set_request"
@@ -9,6 +10,7 @@ import (
 )
 
 func (c *Client) CreateChoiceSet(
+	x context.Context,
 	name string,
 	choices []string,
 ) (*choice_set.Set, error) {
@@ -17,6 +19,7 @@ func (c *Client) CreateChoiceSet(
 	result := choice_set_record.New()
 
 	if e := c.rawRequest(
+		x,
 		http.MethodPost,
 		constant.ChoiceSetPath,
 		q,

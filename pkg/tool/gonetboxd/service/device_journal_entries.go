@@ -7,15 +7,16 @@ import (
 )
 
 func (s *Service) DeviceJournalEntries(
+	x context.Context,
 	device string,
 	limit int32,
 	offset int32,
 ) ([]*journal_entry.Entry, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*journal_entry.Entry, error) {
-			return s.client.DeviceJournalEntries(device, limit, offset)
+		func(y context.Context) ([]*journal_entry.Entry, error) {
+			return s.client.DeviceJournalEntries(y, device, limit, offset)
 		},
 	)
 }

@@ -1,13 +1,14 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/physical_address"
 	"github.com/netbox-community/go-netbox/v4"
 )
 
-func (c *Client) PhysicalAddresses() ([]*physical_address.Address, error) {
+func (c *Client) PhysicalAddresses(x context.Context) ([]*physical_address.Address, error) {
 	if len(c.cache.PhysicalAddresses) > 0 {
 		return c.cache.PhysicalAddresses, nil
 	}
@@ -16,7 +17,7 @@ func (c *Client) PhysicalAddresses() ([]*physical_address.Address, error) {
 	var offset int32
 
 	for {
-		page, e := c.physicalAddressesOffset(offset)
+		page, e := c.physicalAddressesOffset(x, offset)
 
 		if e != nil {
 			return nil, e

@@ -17,7 +17,7 @@ func (s *Server) CreateWirelessNetwork(
 		return response.Fail("name is required")
 	}
 
-	result, e := s.service.CreateWirelessNetwork(a.Name)
+	result, e := s.service.CreateWirelessNetwork(x, a.Name)
 
 	if e != nil {
 		return s.answerMessage(x, e, "wireless network not created")

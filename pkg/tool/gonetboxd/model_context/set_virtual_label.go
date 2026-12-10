@@ -17,7 +17,7 @@ func (s *Server) SetVirtualLabel(
 		return response.Fail("virtual machine, key and value are required")
 	}
 
-	result, e := s.service.SetVirtualLabel(a.VirtualMachine, a.Key, a.Value)
+	result, e := s.service.SetVirtualLabel(x, a.VirtualMachine, a.Key, a.Value)
 
 	if e != nil {
 		return s.answerMessage(x, e, "label not set on virtual machine")

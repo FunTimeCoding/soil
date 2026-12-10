@@ -4,9 +4,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/assert/fixture"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"github.com/funtimecoding/soil/pkg/strings/join"
 	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gografanad/export"
-	"github.com/funtimecoding/soil/pkg/tool/gografanad/unit/dashboard_tester"
+	"github.com/funtimecoding/soil/pkg/tool/gografanad/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gografanad/unit/service_tester"
 	"testing"
 )
@@ -14,16 +14,34 @@ import (
 func TestExportRoundTripsEverySavedDashboard(t *testing.T) {
 	s := service_tester.New(t)
 	assert.Count(t, 0, s.Apply())
-	catalog := dashboard_tester.New(t)
 
-	for _, identifier := range []string{"alfa", "bravo", "charlie"} {
+	for _, identifier := range []string{"bravo", "charlie"} {
 		x, e := s.Service().Export(t.Context(), identifier)
 		assert.FatalOnError(t, e)
 		assert.Count(t, 0, x.Dropped)
-		expected, f := export.Dump(catalog.Dashboard(identifier))
-		assert.FatalOnError(t, f)
+		expected := fixture.Read(
+			systemConstant.GrafanaPath,
+			join.Empty(identifier, constant.FileExtension),
+		)
 		assert.String(t, expected, x.File)
 	}
+}
+
+func TestExportOrdersThresholdsByValue(t *testing.T) {
+	s := service_tester.New(t)
+	assert.Count(t, 0, s.Apply())
+	x, e := s.Service().Export(t.Context(), "alfa")
+	assert.FatalOnError(t, e)
+	assert.Count(t, 0, x.Dropped)
+	assert.StringContains(t, "thresholds: {yellow: 1, red: 3}", x.File)
+}
+
+func TestExportKeepsHome(t *testing.T) {
+	s := service_tester.New(t)
+	assert.Count(t, 0, s.Apply())
+	x, e := s.Service().Export(t.Context(), "alfa")
+	assert.FatalOnError(t, e)
+	assert.StringContains(t, "home: true", x.File)
 }
 
 func TestExportBrowserEditIntoFormat(t *testing.T) {

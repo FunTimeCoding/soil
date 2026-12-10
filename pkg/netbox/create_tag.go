@@ -1,14 +1,18 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/tag"
 	"github.com/netbox-community/go-netbox/v4"
 )
 
-func (c *Client) CreateTag(name string) (*tag.Tag, error) {
+func (c *Client) CreateTag(
+	x context.Context,
+	name string,
+) (*tag.Tag, error) {
 	q := netbox.NewTagRequest(name, slug(name))
-	result, _, e := c.client.ExtrasAPI.ExtrasTagsCreate(c.context).TagRequest(
+	result, _, e := c.client.ExtrasAPI.ExtrasTagsCreate(x).TagRequest(
 		*q,
 	).Execute()
 

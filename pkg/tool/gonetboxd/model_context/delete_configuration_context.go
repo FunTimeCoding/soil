@@ -16,7 +16,7 @@ func (s *Server) DeleteConfigurationContext(
 		return response.Fail("name is required")
 	}
 
-	e := s.service.DeleteConfigurationContext(a.Name)
+	e := s.service.DeleteConfigurationContext(x, a.Name)
 
 	if e != nil {
 		return s.answerMessage(x, e, "configuration context not deleted")

@@ -17,7 +17,7 @@ func (s *Server) ListVirtualDisks(
 		return response.Fail("virtual machine is required")
 	}
 
-	result, e := s.service.VirtualDisks(a.VirtualMachine)
+	result, e := s.service.VirtualDisks(x, a.VirtualMachine)
 
 	if e != nil {
 		return s.answerMessage(x, e, "virtual disks not retrieved")

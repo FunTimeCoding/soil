@@ -1,12 +1,14 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/device_role"
 )
 
 func (c *Client) RenameDeviceRole(
+	_ context.Context,
 	name string,
 	newName string,
 ) (*device_role.Role, error) {

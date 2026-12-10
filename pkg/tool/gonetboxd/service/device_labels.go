@@ -1,12 +1,16 @@
 package service
 
 import (
+	"context"
 	netboxConstant "github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/store/label"
 )
 
-func (s *Service) DeviceLabels(device string) ([]*label.Label, error) {
-	d, e := s.deviceByName(device)
+func (s *Service) DeviceLabels(
+	x context.Context,
+	device string,
+) ([]*label.Label, error) {
+	d, e := s.deviceByName(x, device)
 
 	if e != nil {
 		return nil, e

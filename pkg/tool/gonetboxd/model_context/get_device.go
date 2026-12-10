@@ -17,7 +17,7 @@ func (s *Server) GetDevice(
 		return response.Fail("name is required")
 	}
 
-	d, labels, e := s.service.Device(a.Name)
+	d, labels, e := s.service.Device(x, a.Name)
 
 	if e != nil {
 		return s.answerMessage(x, e, "device not retrieved")

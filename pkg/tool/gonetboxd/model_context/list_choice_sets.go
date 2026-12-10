@@ -12,7 +12,7 @@ func (s *Server) ListChoiceSets(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.ChoiceSets()
+	result, e := s.service.ChoiceSets(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "choice sets not listed")

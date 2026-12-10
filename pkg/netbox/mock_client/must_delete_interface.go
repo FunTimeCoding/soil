@@ -1,7 +1,13 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
-func (c *Client) MustDeleteInterface(identifier int32) {
-	errors.PanicOnError(c.DeleteInterface(identifier))
+func (c *Client) MustDeleteInterface(
+	x context.Context,
+	identifier int32,
+) {
+	errors.PanicOnError(c.DeleteInterface(x, identifier))
 }

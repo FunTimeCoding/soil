@@ -12,7 +12,7 @@ func (s *Server) ListVirtualLabels(
 	x context.Context,
 	r server.ListVirtualLabelsRequestObject,
 ) (server.ListVirtualLabelsResponseObject, error) {
-	labels, e := s.service.VirtualLabels(r.Name)
+	labels, e := s.service.VirtualLabels(x, r.Name)
 
 	if not_found.Is(e) {
 		return server.ListVirtualLabels404JSONResponse(*clientError(e)), nil

@@ -12,7 +12,7 @@ func (s *Server) ListPowerOutlets(
 	x context.Context,
 	r server.ListPowerOutletsRequestObject,
 ) (server.ListPowerOutletsResponseObject, error) {
-	outlets, e := s.service.DevicePowerOutlets(r.Name)
+	outlets, e := s.service.DevicePowerOutlets(x, r.Name)
 
 	if not_found.Is(e) {
 		return server.ListPowerOutlets404JSONResponse(*clientError(e)), nil

@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) CreateInterface(
+	x context.Context,
 	d *device.Device,
 	name string,
 	t netbox.InterfaceTypeValue,
@@ -19,7 +21,7 @@ func (c *Client) CreateInterface(
 		name,
 		t,
 	)
-	result, _, e := c.client.DcimAPI.DcimInterfacesCreate(c.context).WritableInterfaceRequest(
+	result, _, e := c.client.DcimAPI.DcimInterfacesCreate(x).WritableInterfaceRequest(
 		*q,
 	).Execute()
 

@@ -1,8 +1,14 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/internet_address"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
+)
 
-func (c *Client) VirtualMachineAddresses(machine string) ([]*internet_address.Address, error) {
+func (c *Client) VirtualMachineAddresses(
+	_ context.Context,
+	machine string,
+) ([]*internet_address.Address, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

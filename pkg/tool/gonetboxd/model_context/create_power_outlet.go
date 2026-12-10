@@ -17,7 +17,7 @@ func (s *Server) CreatePowerOutlet(
 		return response.Fail("device and name are required")
 	}
 
-	result, e := s.service.CreatePowerOutlet(a.Device, a.Name)
+	result, e := s.service.CreatePowerOutlet(x, a.Device, a.Name)
 
 	if e != nil {
 		return s.answerMessage(x, e, "power outlet not created")

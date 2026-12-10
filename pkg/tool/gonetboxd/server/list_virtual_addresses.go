@@ -12,7 +12,7 @@ func (s *Server) ListVirtualAddresses(
 	x context.Context,
 	r server.ListVirtualAddressesRequestObject,
 ) (server.ListVirtualAddressesResponseObject, error) {
-	addresses, e := s.service.VirtualMachineAddresses(r.Name)
+	addresses, e := s.service.VirtualMachineAddresses(x, r.Name)
 
 	if not_found.Is(e) {
 		return server.ListVirtualAddresses404JSONResponse(*clientError(e)), nil

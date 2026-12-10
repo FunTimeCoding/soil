@@ -7,19 +7,20 @@ import (
 )
 
 func (s *Service) DevicePowerOutlets(
+	x context.Context,
 	device string,
 ) ([]*power_outlet.Outlet, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*power_outlet.Outlet, error) {
-			d, e := s.client.Device(device)
+		func(y context.Context) ([]*power_outlet.Outlet, error) {
+			d, e := s.client.Device(y, device)
 
 			if e != nil {
 				return nil, e
 			}
 
-			return s.client.DevicePowerOutlets(d.Identifier)
+			return s.client.DevicePowerOutlets(y, d.Identifier)
 		},
 	)
 }

@@ -1,15 +1,17 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/choice_set"
 	"slices"
 )
 
 func (c *Client) AddChoiceSetChoice(
+	x context.Context,
 	name string,
 	choice string,
 ) (*choice_set.Set, error) {
-	v, e := c.ChoiceSet(name)
+	v, e := c.ChoiceSet(x, name)
 
 	if e != nil {
 		return nil, e
@@ -19,5 +21,5 @@ func (c *Client) AddChoiceSetChoice(
 		return v, nil
 	}
 
-	return c.patchChoiceSet(v, append(v.Choices, choice))
+	return c.patchChoiceSet(x, v, append(v.Choices, choice))
 }

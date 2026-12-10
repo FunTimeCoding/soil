@@ -21,6 +21,7 @@ func (s *Server) CreateConfigurationContext(
 	}
 
 	result, e := s.service.CreateConfigurationContext(
+		x,
 		r.Body.Name,
 		weight,
 		r.Body.Payload,

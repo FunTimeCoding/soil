@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/choice_set"
 	"slices"
 )
 
 func (c *Client) RemoveChoiceSetChoice(
+	x context.Context,
 	name string,
 	choice string,
 ) (*choice_set.Set, error) {
@@ -13,7 +15,7 @@ func (c *Client) RemoveChoiceSetChoice(
 		return nil, c.Failure
 	}
 
-	v, e := c.ChoiceSet(name)
+	v, e := c.ChoiceSet(x, name)
 
 	if e != nil {
 		return nil, e

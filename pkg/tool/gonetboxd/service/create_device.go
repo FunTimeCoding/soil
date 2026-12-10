@@ -8,6 +8,7 @@ import (
 )
 
 func (s *Service) CreateDevice(
+	x context.Context,
 	name string,
 	role string,
 	deviceType string,
@@ -16,22 +17,22 @@ func (s *Service) CreateDevice(
 	tags []string,
 ) (*device.Device, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*device.Device, error) {
-			r, e := s.client.DeviceRole(role)
+		func(y context.Context) (*device.Device, error) {
+			r, e := s.client.DeviceRole(y, role)
 
 			if e != nil {
 				return nil, e
 			}
 
-			t, e := s.client.DeviceType(deviceType)
+			t, e := s.client.DeviceType(y, deviceType)
 
 			if e != nil {
 				return nil, e
 			}
 
-			i, e := s.client.Site(site)
+			i, e := s.client.Site(y, site)
 
 			if e != nil {
 				return nil, e
@@ -40,14 +41,14 @@ func (s *Service) CreateDevice(
 			var n *tenant.Tenant
 
 			if tenantName != "" {
-				n, e = s.client.Tenant(tenantName)
+				n, e = s.client.Tenant(y, tenantName)
 
 				if e != nil {
 					return nil, e
 				}
 			}
 
-			return s.client.CreateDevice(name, r, tags, t, i, n)
+			return s.client.CreateDevice(y, name, r, tags, t, i, n)
 		},
 	)
 }

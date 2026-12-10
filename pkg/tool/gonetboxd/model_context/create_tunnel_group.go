@@ -17,7 +17,7 @@ func (s *Server) CreateTunnelGroup(
 		return response.Fail("name is required")
 	}
 
-	g, e := s.service.CreateTunnelGroup(a.Name)
+	g, e := s.service.CreateTunnelGroup(x, a.Name)
 
 	if e != nil {
 		return s.answerMessage(x, e, "tunnel group not created")

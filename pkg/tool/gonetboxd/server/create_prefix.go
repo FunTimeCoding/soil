@@ -24,7 +24,7 @@ func (s *Server) CreatePrefix(
 		description = *r.Body.Description
 	}
 
-	p, e := s.service.CreatePrefix(r.Body.Prefix, site, description)
+	p, e := s.service.CreatePrefix(x, r.Body.Prefix, site, description)
 
 	if validation.Is(e) {
 		return server.CreatePrefix400JSONResponse(*clientError(e)), nil

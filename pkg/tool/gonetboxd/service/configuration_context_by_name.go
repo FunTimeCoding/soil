@@ -7,13 +7,14 @@ import (
 )
 
 func (s *Service) ConfigurationContextByName(
+	x context.Context,
 	n string,
 ) (*configuration_context.Context, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) (*configuration_context.Context, error) {
-			return s.client.ConfigurationContext(n)
+		func(y context.Context) (*configuration_context.Context, error) {
+			return s.client.ConfigurationContext(y, n)
 		},
 	)
 }

@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/choice_set"
 	"github.com/funtimecoding/soil/pkg/netbox/choice_set_record"
 )
 
 func (c *Client) CreateChoiceSet(
+	_ context.Context,
 	name string,
 	choices []string,
 ) (*choice_set.Set, error) {

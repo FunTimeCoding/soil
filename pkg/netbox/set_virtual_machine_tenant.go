@@ -1,21 +1,23 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
 	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) SetVirtualMachineTenant(
+	x context.Context,
 	name string,
 	tenantName string,
 ) (*virtual_machine.Machine, error) {
-	m, e := c.VirtualMachine(name)
+	m, e := c.VirtualMachine(x, name)
 
 	if e != nil {
 		return nil, e
 	}
 
-	n, f := c.Tenant(tenantName)
+	n, f := c.Tenant(x, tenantName)
 
 	if f != nil {
 		return nil, f
@@ -29,5 +31,5 @@ func (c *Client) SetVirtualMachineTenant(
 		),
 	)
 
-	return c.updateVirtualMachine(m, q)
+	return c.updateVirtualMachine(x, m, q)
 }

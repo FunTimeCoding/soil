@@ -6,18 +6,21 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) VirtualInterfaces(machine string) ([]*network.Interface, error) {
+func (s *Service) VirtualInterfaces(
+	x context.Context,
+	machine string,
+) ([]*network.Interface, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*network.Interface, error) {
-			m, e := s.client.VirtualMachine(machine)
+		func(y context.Context) ([]*network.Interface, error) {
+			m, e := s.client.VirtualMachine(y, machine)
 
 			if e != nil {
 				return nil, e
 			}
 
-			return s.client.VirtualMachineInterfaces(m)
+			return s.client.VirtualMachineInterfaces(y, m)
 		},
 	)
 }

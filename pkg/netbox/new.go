@@ -1,7 +1,6 @@
 package netbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/netbox/cache"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
@@ -20,10 +19,9 @@ func New(
 ) *Client {
 	errors.FatalOnEmpty(token, "token")
 	result := &Client{
-		context: context.Background(),
-		client:  netbox.NewAPIClientFor(l.String(), token),
-		base:    l,
-		cache:   cache.New(),
+		client: netbox.NewAPIClientFor(l.String(), token),
+		base:   l,
+		cache:  cache.New(),
 	}
 
 	for _, f := range o {

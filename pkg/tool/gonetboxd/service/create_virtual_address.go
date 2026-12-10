@@ -7,28 +7,29 @@ import (
 )
 
 func (s *Service) CreateVirtualAddress(
+	x context.Context,
 	machine string,
 	interfaceName string,
 	address string,
 	status string,
 ) (*internet_address.Address, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*internet_address.Address, error) {
-			m, e := s.client.VirtualMachine(machine)
+		func(y context.Context) (*internet_address.Address, error) {
+			m, e := s.client.VirtualMachine(y, machine)
 
 			if e != nil {
 				return nil, e
 			}
 
-			i, e := s.client.VirtualMachineInterface(m, interfaceName)
+			i, e := s.client.VirtualMachineInterface(y, m, interfaceName)
 
 			if e != nil {
 				return nil, e
 			}
 
-			return s.client.CreateVirtualAddress(i.GetId(), address, status)
+			return s.client.CreateVirtualAddress(y, i.GetId(), address, status)
 		},
 	)
 }

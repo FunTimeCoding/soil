@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/device"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/device"
+)
 
 func (c *Client) SetDeviceLocation(
+	x context.Context,
 	name string,
 	locationName string,
 ) (*device.Device, error) {
@@ -10,5 +14,5 @@ func (c *Client) SetDeviceLocation(
 		return nil, c.Failure
 	}
 
-	return c.changeDevice("SetDeviceLocation", name, locationName)
+	return c.changeDevice(x, "SetDeviceLocation", name, locationName)
 }

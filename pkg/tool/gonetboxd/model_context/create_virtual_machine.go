@@ -17,7 +17,7 @@ func (s *Server) CreateVirtualMachine(
 		return response.Fail("name and cluster are required")
 	}
 
-	result, e := s.service.CreateVirtualMachine(a.Name, a.Cluster)
+	result, e := s.service.CreateVirtualMachine(x, a.Name, a.Cluster)
 
 	if e != nil {
 		return s.answerMessage(x, e, "virtual machine not created")

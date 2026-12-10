@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/virtual_disk"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/virtual_disk"
+)
 
 func (c *Client) CreateVirtualDisk(
+	x context.Context,
 	machine string,
 	name string,
 	size int32,
@@ -15,7 +19,7 @@ func (c *Client) CreateVirtualDisk(
 		return nil, e
 	}
 
-	m, e := c.VirtualMachine(machine)
+	m, e := c.VirtualMachine(x, machine)
 
 	if e != nil {
 		return nil, e

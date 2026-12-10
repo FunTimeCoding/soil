@@ -1,7 +1,10 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/wireless_link"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/wireless_link"
+)
 
-func (c *Client) WirelessLinks() ([]*wireless_link.Link, error) {
+func (c *Client) WirelessLinks(context.Context) ([]*wireless_link.Link, error) {
 	return nil, c.Failure
 }

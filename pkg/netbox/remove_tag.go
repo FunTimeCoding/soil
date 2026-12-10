@@ -1,15 +1,17 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 )
 
 func (c *Client) RemoveTag(
+	x context.Context,
 	deviceName string,
 	tag string,
 ) (*device.Device, error) {
-	d, e := c.Device(deviceName)
+	d, e := c.Device(x, deviceName)
 
 	if e != nil {
 		return nil, e
@@ -22,7 +24,7 @@ func (c *Client) RemoveTag(
 
 	d.RemoveTag(tag)
 	w := devicePatch(d)
-	tags, f := c.tagsNestedRequest(d.Tags)
+	tags, f := c.tagsNestedRequest(x, d.Tags)
 
 	if f != nil {
 		return nil, f
@@ -30,5 +32,5 @@ func (c *Client) RemoveTag(
 
 	w.SetTags(tags)
 
-	return c.updateDevice(d, w)
+	return c.updateDevice(x, d, w)
 }

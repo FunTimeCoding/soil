@@ -12,7 +12,7 @@ func (s *Server) ListLocations(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Locations()
+	result, e := s.service.Locations(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "locations not retrieved")

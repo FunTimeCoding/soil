@@ -1,12 +1,13 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/netbox/rack"
 )
 
-func (c *Client) MustRacks() []*rack.Rack {
-	result, e := c.Racks()
+func (c *Client) MustRacks(x context.Context) []*rack.Rack {
+	result, e := c.Racks(x)
 	errors.PanicOnError(e)
 
 	return result

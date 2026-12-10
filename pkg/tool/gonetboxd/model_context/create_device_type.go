@@ -17,7 +17,7 @@ func (s *Server) CreateDeviceType(
 		return response.Fail("model and manufacturer are required")
 	}
 
-	result, e := s.service.CreateDeviceType(a.Model, a.Manufacturer)
+	result, e := s.service.CreateDeviceType(x, a.Model, a.Manufacturer)
 
 	if e != nil {
 		return s.answerMessage(x, e, "device type not created")

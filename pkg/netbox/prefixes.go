@@ -1,17 +1,18 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/prefix"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
-func (c *Client) Prefixes() ([]*prefix.Prefix, error) {
+func (c *Client) Prefixes(x context.Context) ([]*prefix.Prefix, error) {
 	if len(c.cache.Prefixes) != 0 {
 		return c.cache.Prefixes, nil
 	}
 
-	result, _, e := c.client.IpamAPI.IpamPrefixesList(c.context).Limit(
+	result, _, e := c.client.IpamAPI.IpamPrefixesList(x).Limit(
 		constant.PageLimit,
 	).Execute()
 

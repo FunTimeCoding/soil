@@ -1,6 +1,7 @@
 package face
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
@@ -11,94 +12,142 @@ import (
 
 type InterfaceClient interface {
 	CreateInterface(
+		x context.Context,
 		d *device.Device,
 		name string,
 		t netbox.InterfaceTypeValue,
 	) (*network.Interface, error)
 	CreatePhysicalInterface(
+		x context.Context,
 		a net.HardwareAddr,
 		description string,
 		i *network.Interface,
 	) (*physical_address.Address, error)
 	SetInterfaceEthernetPower(
+		x context.Context,
 		d *device.Device,
 		name string,
 		mode string,
 		kind string,
 	) (*network.Interface, error)
 	UpdateInterface(
+		x context.Context,
 		d *device.Device,
 		name string,
 		t netbox.InterfaceTypeValue,
 		h net.HardwareAddr,
 	) (*network.Interface, error)
-	PhysicalAddresses() ([]*physical_address.Address, error)
+	PhysicalAddresses(x context.Context) ([]*physical_address.Address, error)
 	DeviceInterface(
+		x context.Context,
 		d *device.Device,
 		name string,
 	) (*network.Interface, error)
-	DeviceInterfaces(device int32) ([]*network.Interface, error)
+	DeviceInterfaces(
+		x context.Context,
+		device int32,
+	) ([]*network.Interface, error)
 	AssignPhysicalToInterface(
+		x context.Context,
 		p *physical_address.Address,
 		i *network.Interface,
 	) (*physical_address.Address, error)
 	CreateInterfacePhysical(
+		x context.Context,
 		d *device.Device,
 		name string,
 		t netbox.InterfaceTypeValue,
 		h net.HardwareAddr,
 	) (*network.Interface, error)
 	CreatePhysical(
+		x context.Context,
 		a net.HardwareAddr,
 		description string,
 	) (*physical_address.Address, error)
-	DeleteInterface(identifier int32) error
-	DeleteInterfaceByName(
-		d *device.Device,
-		name string,
+	DeleteInterface(
+		x context.Context,
+		identifier int32,
 	) error
-	DeletePhysical(identifier int32) error
+	DeletePhysical(
+		x context.Context,
+		identifier int32,
+	) error
 	DeviceInterfaceExists(
+		x context.Context,
 		d *device.Device,
 		name string,
 	) (bool, error)
 	EnsurePhysical(
+		x context.Context,
 		h net.HardwareAddr,
 	) (*physical_address.Address, error)
-	InterfaceAddresses(interfaceIdentifier int32) ([]*internet_address.Address, error)
+	InterfaceAddresses(
+		x context.Context,
+		interfaceIdentifier int32,
+	) ([]*internet_address.Address, error)
 	MustCreateInterface(
+		x context.Context,
 		d *device.Device,
 		name string,
 		t netbox.InterfaceTypeValue,
 	) *network.Interface
 	MustCreatePhysical(
+		x context.Context,
 		a net.HardwareAddr,
 		description string,
 	) *physical_address.Address
-	MustDeleteInterface(identifier int32)
+	MustDeleteInterface(
+		x context.Context,
+		identifier int32,
+	)
 	MustDeviceInterface(
+		x context.Context,
 		d *device.Device,
 		name string,
 	) *network.Interface
-	MustDeviceInterfaces(device int32) []*network.Interface
-	MustInterfaceAddresses(interfaceIdentifier int32) []*internet_address.Address
-	MustPhysicalAddress(a net.HardwareAddr) *physical_address.Address
-	MustPhysicalAddresses() []*physical_address.Address
-	MustHardwarePhysicalAddresses(a net.HardwareAddr) []*physical_address.Address
+	MustDeviceInterfaces(
+		x context.Context,
+		device int32,
+	) []*network.Interface
+	MustInterfaceAddresses(
+		x context.Context,
+		interfaceIdentifier int32,
+	) []*internet_address.Address
+	MustPhysicalAddress(
+		x context.Context,
+		a net.HardwareAddr,
+	) *physical_address.Address
+	MustPhysicalAddresses(x context.Context) []*physical_address.Address
+	MustHardwarePhysicalAddresses(
+		x context.Context,
+		a net.HardwareAddr,
+	) []*physical_address.Address
 	MustUpdateInterface(
+		x context.Context,
 		d *device.Device,
 		name string,
 		t netbox.InterfaceTypeValue,
 		h net.HardwareAddr,
 	) *network.Interface
 	MustUpdatePhysicalAddress(
+		x context.Context,
 		a *physical_address.Address,
 		i *network.Interface,
 	) *physical_address.Address
-	PhysicalAddress(a net.HardwareAddr) (*physical_address.Address, error)
-	HardwarePhysicalAddresses(a net.HardwareAddr) ([]*physical_address.Address, error)
-	PhysicalExists(a net.HardwareAddr) (bool, error)
+	PhysicalAddress(
+		x context.Context,
+		a net.HardwareAddr,
+	) (*physical_address.Address, error)
+	HardwarePhysicalAddresses(
+		x context.Context,
+		a net.HardwareAddr,
+	) ([]*physical_address.Address, error)
+	PhysicalExists(
+		x context.Context,
+		a net.HardwareAddr,
+	) (bool, error)
 	UpdatePhysicalAddress(
+		x context.Context,
 		a *physical_address.Address,
 		i *network.Interface,
 	) (*physical_address.Address, error)

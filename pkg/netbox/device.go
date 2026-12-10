@@ -1,13 +1,17 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 )
 
-func (c *Client) Device(n string) (*device.Device, error) {
-	result, e := c.DevicesByName(n)
+func (c *Client) Device(
+	x context.Context,
+	n string,
+) (*device.Device, error) {
+	result, e := c.DevicesByName(x, n)
 
 	if e != nil {
 		return nil, e

@@ -1,13 +1,17 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/netbox-community/go-netbox/v4"
 )
 
-func (c *Client) internetAddressesOffset(offset int32) ([]netbox.IPAddress, error) {
-	result, _, e := c.client.IpamAPI.IpamIpAddressesList(c.context).Limit(
+func (c *Client) internetAddressesOffset(
+	x context.Context,
+	offset int32,
+) ([]netbox.IPAddress, error) {
+	result, _, e := c.client.IpamAPI.IpamIpAddressesList(x).Limit(
 		constant.PageLimit,
 	).Offset(
 		offset,

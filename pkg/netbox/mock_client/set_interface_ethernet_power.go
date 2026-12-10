@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
 )
 
 func (c *Client) SetInterfaceEthernetPower(
+	x context.Context,
 	d *device.Device,
 	name string,
 	mode string,
@@ -15,7 +17,7 @@ func (c *Client) SetInterfaceEthernetPower(
 		return nil, c.Failure
 	}
 
-	i, e := c.DeviceInterface(d, name)
+	i, e := c.DeviceInterface(x, d, name)
 
 	if e != nil {
 		return nil, e

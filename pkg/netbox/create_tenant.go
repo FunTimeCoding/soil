@@ -1,14 +1,18 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/tenant"
 	"github.com/netbox-community/go-netbox/v4"
 )
 
-func (c *Client) CreateTenant(name string) (*tenant.Tenant, error) {
+func (c *Client) CreateTenant(
+	x context.Context,
+	name string,
+) (*tenant.Tenant, error) {
 	q := netbox.NewTenantRequest(name, slug(name))
-	result, _, e := c.client.TenancyAPI.TenancyTenantsCreate(c.context).TenantRequest(
+	result, _, e := c.client.TenancyAPI.TenancyTenantsCreate(x).TenantRequest(
 		*q,
 	).Execute()
 

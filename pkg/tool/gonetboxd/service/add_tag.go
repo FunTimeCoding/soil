@@ -7,14 +7,15 @@ import (
 )
 
 func (s *Service) AddTag(
+	x context.Context,
 	deviceName string,
 	tag string,
 ) (*device.Device, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*device.Device, error) {
-			return s.client.AddTag(deviceName, tag)
+		func(y context.Context) (*device.Device, error) {
+			return s.client.AddTag(y, deviceName, tag)
 		},
 	)
 }

@@ -21,6 +21,7 @@ func (s *Server) CreatePowerCable(
 	}
 
 	result, e := s.service.CreatePowerCable(
+		x,
 		a.OutletDevice,
 		a.Outlet,
 		a.PortDevice,

@@ -12,7 +12,7 @@ func (s *Server) ListCables(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Cables()
+	result, e := s.service.Cables(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "cables not retrieved")

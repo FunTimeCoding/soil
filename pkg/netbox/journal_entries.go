@@ -1,12 +1,14 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/journal_entry"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
 func (c *Client) journalEntries(
+	x context.Context,
 	objectType string,
 	objectIdentifier int32,
 	limit int32,
@@ -17,7 +19,7 @@ func (c *Client) journalEntries(
 	}
 
 	result, _, e := c.client.ExtrasAPI.
-		ExtrasJournalEntriesList(c.context).
+		ExtrasJournalEntriesList(x).
 		AssignedObjectType(objectType).
 		AssignedObjectId([]int32{objectIdentifier}).
 		Ordering("-created").

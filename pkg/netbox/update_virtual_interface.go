@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/integers64"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
@@ -10,17 +11,18 @@ import (
 )
 
 func (c *Client) UpdateVirtualInterface(
+	x context.Context,
 	vm *virtual_machine.Machine,
 	name string,
 	h net.HardwareAddr,
 ) (*netbox.VMInterface, error) {
-	p, e := c.EnsurePhysical(h)
+	p, e := c.EnsurePhysical(x, h)
 
 	if e != nil {
 		return nil, e
 	}
 
-	i, f := c.VirtualMachineInterface(vm, name)
+	i, f := c.VirtualMachineInterface(x, vm, name)
 
 	if f != nil {
 		return nil, f
@@ -30,7 +32,7 @@ func (c *Client) UpdateVirtualInterface(
 		integers64.To32(p.ObjectIdentifier) == i.GetId()
 
 	if !assigned {
-		if _, g := c.AssignPhysicalToVirtualInterface(p, i.GetId()); g != nil {
+		if _, g := c.AssignPhysicalToVirtualInterface(x, p, i.GetId()); g != nil {
 			return nil, g
 		}
 	}
@@ -47,7 +49,7 @@ func (c *Client) UpdateVirtualInterface(
 		),
 	)
 	result, _, k := c.client.VirtualizationAPI.VirtualizationInterfacesUpdate(
-		c.context,
+		x,
 		i.GetId(),
 	).WritableVMInterfaceRequest(*q).Execute()
 

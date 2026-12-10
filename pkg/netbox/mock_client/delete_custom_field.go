@@ -1,13 +1,17 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/custom_field"
 	"slices"
 )
 
-func (c *Client) DeleteCustomField(name string) error {
+func (c *Client) DeleteCustomField(
+	x context.Context,
+	name string,
+) error {
 	if c.Failure != nil {
 		return c.Failure
 	}

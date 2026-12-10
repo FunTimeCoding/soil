@@ -1,13 +1,17 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/netbox-community/go-netbox/v4"
 )
 
-func (c *Client) physicalAddressesOffset(offset int32) ([]netbox.MACAddress, error) {
-	result, _, e := c.client.DcimAPI.DcimMacAddressesList(c.context).Limit(
+func (c *Client) physicalAddressesOffset(
+	x context.Context,
+	offset int32,
+) ([]netbox.MACAddress, error) {
+	result, _, e := c.client.DcimAPI.DcimMacAddressesList(x).Limit(
 		constant.PageLimit,
 	).Offset(
 		offset,

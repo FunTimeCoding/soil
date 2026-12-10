@@ -1,17 +1,19 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_disk"
 	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) CreateVirtualDisk(
+	x context.Context,
 	machine string,
 	name string,
 	size int32,
 ) (*virtual_disk.Disk, error) {
-	m, e := c.VirtualMachine(machine)
+	m, e := c.VirtualMachine(x, machine)
 
 	if e != nil {
 		return nil, e
@@ -23,7 +25,7 @@ func (c *Client) CreateVirtualDisk(
 		size,
 	)
 	result, _, f := c.client.VirtualizationAPI.VirtualizationVirtualDisksCreate(
-		c.context,
+		x,
 	).VirtualDiskRequest(*q).Execute()
 
 	if f != nil {

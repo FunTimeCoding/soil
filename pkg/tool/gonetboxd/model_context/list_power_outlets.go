@@ -17,7 +17,7 @@ func (s *Server) ListPowerOutlets(
 		return response.Fail("device is required")
 	}
 
-	result, e := s.service.DevicePowerOutlets(a.Device)
+	result, e := s.service.DevicePowerOutlets(x, a.Device)
 
 	if e != nil {
 		return s.answerMessage(x, e, "power outlets not retrieved")

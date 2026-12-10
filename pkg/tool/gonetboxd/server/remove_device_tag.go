@@ -14,7 +14,7 @@ func (s *Server) RemoveDeviceTag(
 	x context.Context,
 	r server.RemoveDeviceTagRequestObject,
 ) (server.RemoveDeviceTagResponseObject, error) {
-	d, e := s.service.RemoveTag(r.Name, r.Tag)
+	d, e := s.service.RemoveTag(x, r.Name, r.Tag)
 
 	if not_found.Is(e) {
 		return server.RemoveDeviceTag404JSONResponse(*clientError(e)), nil

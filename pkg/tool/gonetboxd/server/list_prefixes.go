@@ -11,7 +11,7 @@ func (s *Server) ListPrefixes(
 	x context.Context,
 	_ server.ListPrefixesRequestObject,
 ) (server.ListPrefixesResponseObject, error) {
-	prefixes, e := s.service.Prefixes()
+	prefixes, e := s.service.Prefixes(x)
 
 	if unavailable.Is(e) {
 		return server.ListPrefixes503JSONResponse{Error: e.Error()}, nil

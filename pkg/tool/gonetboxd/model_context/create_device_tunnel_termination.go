@@ -18,6 +18,7 @@ func (s *Server) CreateDeviceTunnelTermination(
 	}
 
 	tt, e := s.service.CreateDeviceTunnelTermination(
+		x,
 		a.Device,
 		a.Tunnel,
 		a.Interface,

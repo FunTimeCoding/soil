@@ -1,13 +1,17 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/custom_field"
 )
 
-func (c *Client) CustomField(n string) (*custom_field.Field, error) {
-	result, e := c.CustomFields()
+func (c *Client) CustomField(
+	x context.Context,
+	n string,
+) (*custom_field.Field, error) {
+	result, e := c.CustomFields(x)
 
 	if e != nil {
 		return nil, e

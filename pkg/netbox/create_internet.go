@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/netbox-community/go-netbox/v4"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) CreateInternet(
+	x context.Context,
 	objectType string,
 	objectIdentifier int64,
 	i net.IP,
@@ -18,7 +20,7 @@ func (c *Client) CreateInternet(
 	q := netbox.NewWritableIPAddressRequest(address)
 	q.SetAssignedObjectType(objectType)
 	q.SetAssignedObjectId(objectIdentifier)
-	result, _, e := c.client.IpamAPI.IpamIpAddressesCreate(c.context).WritableIPAddressRequest(
+	result, _, e := c.client.IpamAPI.IpamIpAddressesCreate(x).WritableIPAddressRequest(
 		*q,
 	).Execute()
 	console.Format("Create address result: %+v\n", result)

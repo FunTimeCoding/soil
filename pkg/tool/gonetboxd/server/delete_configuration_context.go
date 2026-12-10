@@ -13,7 +13,7 @@ func (s *Server) DeleteConfigurationContext(
 	x context.Context,
 	r server.DeleteConfigurationContextRequestObject,
 ) (server.DeleteConfigurationContextResponseObject, error) {
-	e := s.service.DeleteConfigurationContext(r.Name)
+	e := s.service.DeleteConfigurationContext(x, r.Name)
 
 	if not_found.Is(e) {
 		return server.DeleteConfigurationContext404JSONResponse(*clientError(e)),

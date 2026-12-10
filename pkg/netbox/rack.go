@@ -1,14 +1,18 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/ambiguous"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/rack"
 )
 
-func (c *Client) Rack(n string) (*rack.Rack, error) {
-	result, e := c.RacksByName(n)
+func (c *Client) Rack(
+	x context.Context,
+	n string,
+) (*rack.Rack, error) {
+	result, e := c.RacksByName(x, n)
 
 	if e != nil {
 		return nil, e

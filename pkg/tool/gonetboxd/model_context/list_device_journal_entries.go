@@ -17,6 +17,7 @@ func (s *Server) ListDeviceJournalEntries(
 	}
 
 	result, e := s.service.DeviceJournalEntries(
+		x,
 		a.Device,
 		int32(a.Limit),
 		int32(a.Offset),

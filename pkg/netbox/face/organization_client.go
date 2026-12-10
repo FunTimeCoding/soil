@@ -1,6 +1,7 @@
 package face
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/contact"
 	"github.com/funtimecoding/soil/pkg/netbox/contact_group"
 	"github.com/funtimecoding/soil/pkg/netbox/contact_role"
@@ -16,55 +17,108 @@ import (
 
 type OrganizationClient interface {
 	CreateDeviceRole(
+		x context.Context,
 		name string,
 		virtualMachine bool,
 	) (*device_role.Role, error)
-	RenameDeviceRole(name string, newName string) (*device_role.Role, error)
+	RenameDeviceRole(
+		x context.Context,
+		name string, newName string,
+	) (*device_role.Role, error)
 	CreateDeviceType(
+		x context.Context,
 		model string,
 		m *manufacturer.Manufacturer,
 	) (*device_type.Type, error)
 	CreateLocation(
+		x context.Context,
 		name string,
 		siteName string,
 	) (*location.Location, error)
-	CreateManufacturer(name string) (*manufacturer.Manufacturer, error)
-	CreatePlatform(name string) (*platform.Platform, error)
-	CreateSite(name string) (*site.Site, error)
-	CreateTenant(name string) (*tenant.Tenant, error)
-	DeviceRole(n string) (*device_role.Role, error)
-	DeviceRoles() ([]*device_role.Role, error)
-	DeviceType(n string) (*device_type.Type, error)
-	DeviceTypes() ([]*device_type.Type, error)
-	Locations() ([]*location.Location, error)
-	Manufacturer(n string) (*manufacturer.Manufacturer, error)
-	Manufacturers() ([]*manufacturer.Manufacturer, error)
-	Platforms() ([]*platform.Platform, error)
-	Site(n string) (*site.Site, error)
-	Sites() ([]*site.Site, error)
-	Tenant(n string) (*tenant.Tenant, error)
-	Tenants() ([]*tenant.Tenant, error)
-	ContactGroups() ([]*contact_group.Group, error)
-	ContactRoles() ([]*contact_role.Role, error)
-	Contacts() ([]*contact.Contact, error)
-	Location(n string) (*location.Location, error)
-	MustContactGroups() []*contact_group.Group
-	MustContactRoles() []*contact_role.Role
-	MustContacts() []*contact.Contact
-	MustDeviceRole(n string) *device_role.Role
-	MustDeviceRoles() []*device_role.Role
-	MustDeviceType(n string) *device_type.Type
-	MustDeviceTypes() []*device_type.Type
-	MustLocations() []*location.Location
-	MustManufacturers() []*manufacturer.Manufacturer
-	MustPlatforms() []*platform.Platform
-	MustSite(n string) *site.Site
-	MustSites() []*site.Site
-	MustTenant(n string) *tenant.Tenant
-	MustTenantGroups() []*tenant_group.Group
-	MustTenants() []*tenant.Tenant
-	Platform(n string) (*platform.Platform, error)
-	SitesByMatch(m string) ([]*site.Site, error)
-	SitesByName(n string) ([]*site.Site, error)
-	TenantGroups() ([]*tenant_group.Group, error)
+	CreateManufacturer(
+		x context.Context,
+		name string,
+	) (*manufacturer.Manufacturer, error)
+	CreatePlatform(
+		x context.Context,
+		name string,
+	) (*platform.Platform, error)
+	CreateSite(
+		x context.Context,
+		name string,
+	) (*site.Site, error)
+	CreateTenant(
+		x context.Context,
+		name string,
+	) (*tenant.Tenant, error)
+	DeviceRole(
+		x context.Context,
+		n string,
+	) (*device_role.Role, error)
+	DeviceRoles(x context.Context) ([]*device_role.Role, error)
+	DeviceType(
+		x context.Context,
+		n string,
+	) (*device_type.Type, error)
+	DeviceTypes(x context.Context) ([]*device_type.Type, error)
+	Locations(x context.Context) ([]*location.Location, error)
+	Manufacturer(
+		x context.Context,
+		n string,
+	) (*manufacturer.Manufacturer, error)
+	Manufacturers(x context.Context) ([]*manufacturer.Manufacturer, error)
+	Platforms(x context.Context) ([]*platform.Platform, error)
+	Site(
+		x context.Context,
+		n string,
+	) (*site.Site, error)
+	Sites(x context.Context) ([]*site.Site, error)
+	Tenant(
+		x context.Context,
+		n string,
+	) (*tenant.Tenant, error)
+	Tenants(x context.Context) ([]*tenant.Tenant, error)
+	ContactGroups(x context.Context) ([]*contact_group.Group, error)
+	ContactRoles(x context.Context) ([]*contact_role.Role, error)
+	Contacts(x context.Context) ([]*contact.Contact, error)
+	Location(
+		x context.Context,
+		n string,
+	) (*location.Location, error)
+	MustContactGroups(x context.Context) []*contact_group.Group
+	MustContactRoles(x context.Context) []*contact_role.Role
+	MustContacts(x context.Context) []*contact.Contact
+	MustDeviceRole(
+		x context.Context,
+		n string,
+	) *device_role.Role
+	MustDeviceRoles(x context.Context) []*device_role.Role
+	MustDeviceType(
+		x context.Context,
+		n string,
+	) *device_type.Type
+	MustDeviceTypes(x context.Context) []*device_type.Type
+	MustLocations(x context.Context) []*location.Location
+	MustManufacturers(x context.Context) []*manufacturer.Manufacturer
+	MustPlatforms(x context.Context) []*platform.Platform
+	MustSite(
+		x context.Context,
+		n string,
+	) *site.Site
+	MustSites(x context.Context) []*site.Site
+	MustTenant(
+		x context.Context,
+		n string,
+	) *tenant.Tenant
+	MustTenantGroups(x context.Context) []*tenant_group.Group
+	MustTenants(x context.Context) []*tenant.Tenant
+	Platform(
+		x context.Context,
+		n string,
+	) (*platform.Platform, error)
+	SitesByName(
+		x context.Context,
+		n string,
+	) ([]*site.Site, error)
+	TenantGroups(x context.Context) ([]*tenant_group.Group, error)
 }

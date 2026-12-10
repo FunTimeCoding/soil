@@ -1,14 +1,18 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/netbox/module_bay"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
-func (c *Client) DeviceModuleBays(device string) ([]*module_bay.Bay, error) {
+func (c *Client) DeviceModuleBays(
+	x context.Context,
+	device string,
+) ([]*module_bay.Bay, error) {
 	console.Format("Name: %s\n", device)
-	result, _, e := c.client.DcimAPI.DcimModuleBaysList(c.context).Device(
+	result, _, e := c.client.DcimAPI.DcimModuleBaysList(x).Device(
 		[]*string{&device},
 	).Execute()
 

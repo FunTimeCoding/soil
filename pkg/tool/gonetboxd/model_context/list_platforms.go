@@ -12,7 +12,7 @@ func (s *Server) ListPlatforms(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Platforms()
+	result, e := s.service.Platforms(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "platforms not retrieved")

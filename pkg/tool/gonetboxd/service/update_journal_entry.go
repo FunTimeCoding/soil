@@ -7,15 +7,16 @@ import (
 )
 
 func (s *Service) UpdateJournalEntry(
+	x context.Context,
 	identifier int32,
 	kind string,
 	comments string,
 ) (*journal_entry.Entry, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*journal_entry.Entry, error) {
-			return s.client.UpdateJournalEntry(identifier, kind, comments)
+		func(y context.Context) (*journal_entry.Entry, error) {
+			return s.client.UpdateJournalEntry(y, identifier, kind, comments)
 		},
 	)
 }

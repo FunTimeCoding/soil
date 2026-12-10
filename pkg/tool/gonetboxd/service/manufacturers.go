@@ -6,12 +6,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (s *Service) Manufacturers() ([]*manufacturer.Manufacturer, error) {
+func (s *Service) Manufacturers(x context.Context) ([]*manufacturer.Manufacturer, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
-		func(context.Context) ([]*manufacturer.Manufacturer, error) {
-			return s.client.Manufacturers()
+		func(y context.Context) ([]*manufacturer.Manufacturer, error) {
+			return s.client.Manufacturers(y)
 		},
 	)
 }

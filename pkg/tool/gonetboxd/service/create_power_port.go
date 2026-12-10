@@ -7,20 +7,21 @@ import (
 )
 
 func (s *Service) CreatePowerPort(
+	x context.Context,
 	device string,
 	name string,
 ) (*power_port.Port, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*power_port.Port, error) {
-			d, e := s.client.Device(device)
+		func(y context.Context) (*power_port.Port, error) {
+			d, e := s.client.Device(y, device)
 
 			if e != nil {
 				return nil, e
 			}
 
-			return s.client.CreatePowerPort(d, name)
+			return s.client.CreatePowerPort(y, d, name)
 		},
 	)
 }

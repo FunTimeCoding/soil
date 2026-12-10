@@ -17,7 +17,7 @@ func (s *Server) AddDeviceTag(
 		return response.Fail("device and tag are required")
 	}
 
-	result, e := s.service.AddTag(a.Device, a.Tag)
+	result, e := s.service.AddTag(x, a.Device, a.Tag)
 
 	if e != nil {
 		return s.answerMessage(x, e, "tag not added to device")

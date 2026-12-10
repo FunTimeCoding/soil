@@ -17,7 +17,7 @@ func (s *Server) ListPrefixAddresses(
 		return response.Fail("prefix is required")
 	}
 
-	result, e := s.service.PrefixAddresses(a.Prefix)
+	result, e := s.service.PrefixAddresses(x, a.Prefix)
 
 	if e != nil {
 		return s.answerMessage(x, e, "addresses not listed")

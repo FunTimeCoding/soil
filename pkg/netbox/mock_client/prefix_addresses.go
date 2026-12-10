@@ -1,6 +1,7 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
 	"maps"
@@ -8,7 +9,10 @@ import (
 	"slices"
 )
 
-func (c *Client) PrefixAddresses(prefix string) ([]*internet_address.Address, error) {
+func (c *Client) PrefixAddresses(
+	_ context.Context,
+	prefix string,
+) ([]*internet_address.Address, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

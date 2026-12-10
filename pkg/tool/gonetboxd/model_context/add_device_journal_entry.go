@@ -16,7 +16,12 @@ func (s *Server) AddDeviceJournalEntry(
 		return response.Fail("device and comments are required")
 	}
 
-	result, e := s.service.AddDeviceJournalEntry(a.Device, a.Kind, a.Comments)
+	result, e := s.service.AddDeviceJournalEntry(
+		x,
+		a.Device,
+		a.Kind,
+		a.Comments,
+	)
 
 	if e != nil {
 		return s.answerMessage(x, e, "journal entry not added to device")

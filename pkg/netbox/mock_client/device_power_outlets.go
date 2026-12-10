@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/netbox/power_outlet"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/power_outlet"
+)
 
 func (c *Client) DevicePowerOutlets(
+	_ context.Context,
 	device int32,
 ) ([]*power_outlet.Outlet, error) {
 	if c.Failure != nil {

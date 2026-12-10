@@ -12,7 +12,7 @@ func (s *Server) CreateDeviceType(
 	x context.Context,
 	r server.CreateDeviceTypeRequestObject,
 ) (server.CreateDeviceTypeResponseObject, error) {
-	t, e := s.service.CreateDeviceType(r.Body.Model, r.Body.Manufacturer)
+	t, e := s.service.CreateDeviceType(x, r.Body.Model, r.Body.Manufacturer)
 
 	if validation.Is(e) {
 		return server.CreateDeviceType400JSONResponse(*clientError(e)), nil

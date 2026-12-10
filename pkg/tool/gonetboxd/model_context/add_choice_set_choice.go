@@ -17,7 +17,7 @@ func (s *Server) AddChoiceSetChoice(
 		return response.Fail("name and choice are required")
 	}
 
-	result, e := s.service.AddChoiceSetChoice(a.Name, a.Choice)
+	result, e := s.service.AddChoiceSetChoice(x, a.Name, a.Choice)
 
 	if e != nil {
 		return s.answerMessage(x, e, "choice not added to choice set")

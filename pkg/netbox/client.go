@@ -1,7 +1,6 @@
 package netbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/cache"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/requester"
@@ -11,7 +10,6 @@ import (
 )
 
 type Client struct {
-	context   context.Context
 	client    *netbox.APIClient
 	base      *locator.Locator
 	cache     *cache.Cache

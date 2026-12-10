@@ -1,6 +1,7 @@
 package netbox
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"github.com/funtimecoding/soil/pkg/netbox/power_outlet"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) CreatePowerOutlet(
+	x context.Context,
 	d *device.Device,
 	name string,
 ) (*power_outlet.Outlet, error) {
@@ -17,7 +19,7 @@ func (c *Client) CreatePowerOutlet(
 		netbox.BriefDeviceRequestAsBriefInterfaceRequestDevice(v),
 		name,
 	)
-	result, _, e := c.client.DcimAPI.DcimPowerOutletsCreate(c.context).WritablePowerOutletRequest(
+	result, _, e := c.client.DcimAPI.DcimPowerOutletsCreate(x).WritablePowerOutletRequest(
 		*q,
 	).Execute()
 

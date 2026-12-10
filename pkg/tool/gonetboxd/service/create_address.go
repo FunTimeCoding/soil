@@ -7,28 +7,29 @@ import (
 )
 
 func (s *Service) CreateAddress(
+	x context.Context,
 	device string,
 	interfaceName string,
 	address string,
 	status string,
 ) (*internet_address.Address, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*internet_address.Address, error) {
-			d, e := s.client.Device(device)
+		func(y context.Context) (*internet_address.Address, error) {
+			d, e := s.client.Device(y, device)
 
 			if e != nil {
 				return nil, e
 			}
 
-			i, e := s.client.DeviceInterface(d, interfaceName)
+			i, e := s.client.DeviceInterface(y, d, interfaceName)
 
 			if e != nil {
 				return nil, e
 			}
 
-			return s.client.CreateAddress(i.Identifier, address, status)
+			return s.client.CreateAddress(y, i.Identifier, address, status)
 		},
 	)
 }

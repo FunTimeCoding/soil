@@ -19,7 +19,7 @@ func TestDeviceTypePatchCarriesTypeIdentifier(t *testing.T) {
 		netbox.WithServer(s.URL),
 	)
 	defer c.Close()
-	_, e := c.SetDeviceType("bravo", "november")
+	_, e := c.SetDeviceType(t.Context(), "bravo", "november")
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, r.Unmatched)
 	assert.MapValue(t, 9.0, r.Patched, "device_type")
@@ -35,7 +35,7 @@ func TestDeviceRolePatchCarriesRoleIdentifier(t *testing.T) {
 		netbox.WithServer(s.URL),
 	)
 	defer c.Close()
-	_, e := c.SetDeviceRole("bravo", "oscar")
+	_, e := c.SetDeviceRole(t.Context(), "bravo", "oscar")
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, r.Unmatched)
 	assert.MapValue(t, 10.0, r.Patched, "role")
@@ -51,7 +51,7 @@ func TestDeviceRoleRenameCarriesDerivedSlug(t *testing.T) {
 		netbox.WithServer(s.URL),
 	)
 	defer c.Close()
-	result, e := c.RenameDeviceRole("oscar", "Quebec Romeo")
+	result, e := c.RenameDeviceRole(t.Context(), "oscar", "Quebec Romeo")
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, r.Unmatched)
 	assert.MapValue(t, "Quebec Romeo", r.Patched, constant.NameField)
@@ -69,7 +69,7 @@ func TestDeviceSitePatchCarriesSiteIdentifier(t *testing.T) {
 		netbox.WithServer(s.URL),
 	)
 	defer c.Close()
-	_, e := c.SetDeviceSite("bravo", "papa")
+	_, e := c.SetDeviceSite(t.Context(), "bravo", "papa")
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, r.Unmatched)
 	assert.MapValue(t, 11.0, r.Patched, constant.SiteField)

@@ -13,8 +13,8 @@ open work in a seed of its own. An item leaves this seed when it is done.
 1. Request contexts into the guarded services
    (`error-handling/infrastructure.md`, Peers): calls a caller starts still pass
    `context.Background()` to `go:pkg/peer.Guarded` or `Guard.Attempt` at each
-   call, or inside the pooled helper, in gonetboxd, gopnsensed, goproxmoxd and
-   gosentryd, and in single calls - gomemoryd's profile reads, gosentryd's
+   call, or inside the pooled helper, in gopnsensed, goproxmoxd and gosentryd,
+   and in single calls - gomemoryd's profile reads, gosentryd's
    `DeleteIssue`, gosourced's memory retarget and goclauded's document pushes
    from `complete` and `summarize`. The work no caller starts keeps its own:
    godashboardd's refresh, gobatteryd's poll, gogithubd's worker, goterraformd's
@@ -27,8 +27,8 @@ open work in a seed of its own. An item leaves this seed when it is done.
    threads one - a caller's context that stops at the guard only makes
    `Attempt` abandon a trial whose failure was real. goatlassiand, gobandd,
    gosublimed, goitermd, gogated, godirectoryd, gosaltd, gosecretd,
-   gojellyfind, goladybirdd, gohabiticad, gochromed, gographd, golinkaced and
-   gomattermostd are done and are the shape to copy;
+   gojellyfind, goladybirdd, gohabiticad, gochromed, gographd, golinkaced,
+   gomattermostd and gonetboxd are done and are the shape to copy;
    `go:pkg/directory` is the one for an upstream library taking no context,
    dialing with `x` and closing the connection when the caller hangs up,
    `go:pkg/browser/ladybird` the one for a socket, writing with `x` and no
@@ -41,14 +41,18 @@ open work in a seed of its own. An item leaves this seed when it is done.
    and a tick both start takes the caller's context under `WithoutCancel` and
    the tick's own, as gomattermostd's monitor pass does. `New` dialing at
    construction keeps `Background` until construction takes a context, in
-   `go:pkg/chat/mattermost` as in Jira. Daemons sharing a library go in the
-   sitting that converts it. A daemon goes in one sitting:
+   `go:pkg/chat/mattermost` as in Jira. A library with a raw path beside its
+   generated client proves each, as `go:pkg/netbox` does. Daemons sharing a
+   library go in the sitting that converts it. A daemon goes in one sitting:
 
    - Survey: the client's methods and what each reaches, then its callers
      counted by receiver - the face's methods as well as the client's, under
      every build tag - in soil, mint and pine (`~/src/pine`, on its own soil
-     pin). A method nothing calls is a deletion to ask about; with nothing to
-     ask, the build follows the survey without a go
+     pin, its newest commits sometimes on a second remote, so name the tree
+     searched). A method nothing calls is a deletion to ask about; type-checking
+     pine against the working soil through a copied modfile names any deleted
+     method it still calls. With nothing to ask, the build follows the survey
+     without a go
    - The library client first: each method takes `x` down to its transport,
      the face and the mock following, and a test at the transport that a
      cancelled caller never reaches the server, proven by an overlay that

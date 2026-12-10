@@ -8,15 +8,17 @@ import (
 )
 
 func (s *Service) UpdateVirtualMachine(
+	x context.Context,
 	name string,
 	c *machine_change.Change,
 ) (*virtual_machine.Machine, error) {
 	return peer.Guarded(
-		context.Background(),
+		context.WithoutCancel(x),
 		s.guard,
-		func(context.Context) (*virtual_machine.Machine, error) {
+		func(y context.Context) (*virtual_machine.Machine, error) {
 			if c.PrimaryAddress != nil {
 				if _, e := s.client.SetVirtualMachinePrimaryAddress(
+					y,
 					name,
 					*c.PrimaryAddress,
 				); e != nil {
@@ -26,6 +28,7 @@ func (s *Service) UpdateVirtualMachine(
 
 			if c.Platform != nil {
 				if _, e := s.client.SetVirtualMachinePlatform(
+					y,
 					name,
 					*c.Platform,
 				); e != nil {
@@ -35,6 +38,7 @@ func (s *Service) UpdateVirtualMachine(
 
 			if c.Role != nil {
 				if _, e := s.client.SetVirtualMachineRole(
+					y,
 					name,
 					*c.Role,
 				); e != nil {
@@ -44,6 +48,7 @@ func (s *Service) UpdateVirtualMachine(
 
 			if c.Tenant != nil {
 				if _, e := s.client.SetVirtualMachineTenant(
+					y,
 					name,
 					*c.Tenant,
 				); e != nil {
@@ -53,6 +58,7 @@ func (s *Service) UpdateVirtualMachine(
 
 			if c.Cores != nil {
 				if _, e := s.client.SetVirtualMachineCores(
+					y,
 					name,
 					*c.Cores,
 				); e != nil {
@@ -62,6 +68,7 @@ func (s *Service) UpdateVirtualMachine(
 
 			if c.Memory != nil {
 				if _, e := s.client.SetVirtualMachineMemory(
+					y,
 					name,
 					*c.Memory,
 				); e != nil {
@@ -71,6 +78,7 @@ func (s *Service) UpdateVirtualMachine(
 
 			if c.Status != nil {
 				if _, e := s.client.SetVirtualMachineStatus(
+					y,
 					name,
 					*c.Status,
 				); e != nil {
@@ -80,6 +88,7 @@ func (s *Service) UpdateVirtualMachine(
 
 			if c.CustomFields != nil {
 				if _, e := s.client.SetVirtualMachineCustomFields(
+					y,
 					name,
 					c.CustomFields,
 				); e != nil {
@@ -89,6 +98,7 @@ func (s *Service) UpdateVirtualMachine(
 
 			if c.LocalContext != nil {
 				if _, e := s.client.SetVirtualMachineLocalContext(
+					y,
 					name,
 					*c.LocalContext,
 				); e != nil {
@@ -97,7 +107,7 @@ func (s *Service) UpdateVirtualMachine(
 			}
 
 			if c.Name != nil {
-				renamed, e := s.client.RenameVirtualMachine(name, *c.Name)
+				renamed, e := s.client.RenameVirtualMachine(y, name, *c.Name)
 
 				if e != nil {
 					return nil, e
@@ -106,7 +116,7 @@ func (s *Service) UpdateVirtualMachine(
 				name = renamed.Name
 			}
 
-			return s.client.VirtualMachine(name)
+			return s.client.VirtualMachine(y, name)
 		},
 	)
 }
