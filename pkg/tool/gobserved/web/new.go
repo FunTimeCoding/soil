@@ -1,0 +1,41 @@
+package web
+
+import (
+	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
+	"github.com/funtimecoding/soil/pkg/web/layout"
+	"github.com/funtimecoding/soil/pkg/web/view"
+)
+
+func New(
+	m *metric.Service,
+	i *instance.Inventory,
+	r face.Reporter,
+) *Server {
+	var instances []string
+	var grafanas int
+
+	for _, v := range i.Instances {
+		if v.Prometheus != nil {
+			instances = append(instances, v.Name)
+		}
+
+		if v.Grafana != nil {
+			grafanas++
+		}
+	}
+
+	return &Server{
+		metric:       m,
+		instances:    instances,
+		namedGrafana: grafanas > 1,
+		reporter:     r,
+		view: view.New(
+			layout.New(constant.Identity, webConstant.ThemePhosphor, favicon).
+				WithStyle(constant.InlineStyle),
+		),
+	}
+}

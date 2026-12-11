@@ -4,13 +4,14 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/prometheus/face"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/target"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/directory"
 )
 
 func (s *Service) buildDirectory(
 	x context.Context,
 	c face.PrometheusClient,
-) ([]*target.Target, error) {
+	instance string,
+) (*directory.Directory, error) {
 	series, e := c.Query(constant.DirectoryQuery, s.clock())
 
 	if e != nil {
@@ -35,5 +36,13 @@ func (s *Service) buildDirectory(
 		return nil, h
 	}
 
-	return assemble(series, indexScraped(scraped), named, users), nil
+	used, missed := s.source.Usage(x, instance)
+	missed = append(missed, sourceUsers(x, c, used, users)...)
+	targets := assemble(series, indexScraped(scraped), named, users)
+
+	if i, okay := s.inventory.Find(instance); okay && i.Prometheus != nil {
+		mark(targets, i.Prometheus)
+	}
+
+	return directory.New(targets, missed), nil
 }

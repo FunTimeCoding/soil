@@ -21,7 +21,7 @@ func (s *Service) CreateTab(
 		context.WithoutCancel(x),
 		s.guard,
 		func(y context.Context) (string, error) {
-			return s.source.CreateTab(y, l)
+			return s.chromium.CreateTab(y, l)
 		},
 	)
 

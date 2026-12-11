@@ -12,29 +12,29 @@ import (
 
 func TestCloseTabResolvesByTitle(t *testing.T) {
 	o := service_tester.New(t)
-	o.Source.AddTab("alfa", "Alfa Portal", "https://alfa.example")
-	o.Source.AddTab("bravo", "Bravo Wiki", "https://bravo.example")
+	o.Chromium.AddTab("alfa", "Alfa Portal", "https://alfa.example")
+	o.Chromium.AddTab("bravo", "Bravo Wiki", "https://bravo.example")
 	result, e := o.Service().CloseTab(
 		t.Context(),
 		selector.New("", "Bravo", ""),
 	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "bravo", result.Identifier)
-	tabs, f := o.Source.Tabs(t.Context())
+	tabs, f := o.Chromium.Tabs(t.Context())
 	assert.FatalOnError(t, f)
 	assert.Integer(t, 1, len(tabs))
 }
 
 func TestCloseTabAnswersUnknownTab(t *testing.T) {
 	o := service_tester.New(t)
-	o.Source.AddTab("alfa", "Alfa Portal", "https://alfa.example")
+	o.Chromium.AddTab("alfa", "Alfa Portal", "https://alfa.example")
 	_, e := o.Service().CloseTab(t.Context(), selector.New("charlie", "", ""))
 	assert.True(t, not_found.Is(e))
 }
 
 func TestClickBeforeSnapshotAnswersNotFound(t *testing.T) {
 	o := service_tester.New(t)
-	o.Source.AddTab("alfa", "Alfa Portal", "https://alfa.example")
+	o.Chromium.AddTab("alfa", "Alfa Portal", "https://alfa.example")
 	_, e := o.Service().Click(
 		t.Context(),
 		selector.New("", "", ""),
@@ -54,7 +54,7 @@ func TestFillRequiresValue(t *testing.T) {
 
 func TestScreenshotSavesToDownloadDirectory(t *testing.T) {
 	o := service_tester.New(t)
-	o.Source.AddTab("alfa", "Alfa Portal", "https://alfa.example")
+	o.Chromium.AddTab("alfa", "Alfa Portal", "https://alfa.example")
 	result, e := o.Service().Screenshot(t.Context(), selector.New("", "", ""))
 	assert.FatalOnError(t, e)
 	assert.FileExists(t, result.Path)

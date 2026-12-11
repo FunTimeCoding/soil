@@ -12,6 +12,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/forbidden_call"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/forbidden_import"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/forwarding_function"
+	"github.com/funtimecoding/soil/pkg/lint/analyzer/mock_embed"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/naming"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/nil_assertion"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/nil_dependency"
@@ -67,6 +68,7 @@ func check(
 	file_identity.Check(p, results)
 	type_receiver.Check(p, results)
 	tester_receiver.Check(p, results)
+	mock_embed.Check(p, results)
 	tester_function.Check(p, results)
 	test_article.Check(p, results)
 	nil_assertion.Check(p, results)

@@ -37,7 +37,7 @@ func (o *Tester) Service() *metric.Service {
 		},
 	)
 	o.t.Cleanup(p.Close)
-	o.service = metric.New(p, o.Clock)
+	o.service = metric.New(p, o.Inventory(), o.Source, o.Clock)
 
 	return o.service
 }

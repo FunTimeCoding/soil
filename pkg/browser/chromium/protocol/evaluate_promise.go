@@ -3,7 +3,6 @@ package protocol
 import (
 	"context"
 	"github.com/chromedp/chromedp"
-	"github.com/funtimecoding/soil/pkg/browser/chromium"
 )
 
 func (p *Protocol) EvaluatePromise(
@@ -21,5 +20,5 @@ func (p *Protocol) EvaluatePromise(
 		return e
 	}
 
-	return chromium.Decode(value, result)
+	return Decode(value, result)
 }

@@ -12,6 +12,7 @@ import (
 func candidates(
 	p *packages.Package,
 	body *ast.BlockStmt,
+	s *Summaries,
 ) []resource_candidate.Candidate {
 	var result []resource_candidate.Candidate
 	ast.Inspect(
@@ -38,7 +39,7 @@ func candidates(
 
 				o, okay := p.TypesInfo.Defs[i].(*types.Var)
 
-				if !okay || !carriesObligation(o.Type()) {
+				if !okay || !s.obligates(o.Type()) {
 					continue
 				}
 

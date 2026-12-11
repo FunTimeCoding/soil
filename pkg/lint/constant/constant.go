@@ -113,6 +113,7 @@ const (
 	AssertHelperPrefix = "assert"
 	AssertTestingType  = "*testing.T"
 	TesterSuffix       = "_tester"
+	MockPrefix         = "mock_"
 
 	TesterFunctionMinimum = 2
 

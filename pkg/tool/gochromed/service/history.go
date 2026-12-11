@@ -17,5 +17,5 @@ func (s *Service) History(
 		return nil, e
 	}
 
-	return peer.Guarded(x, s.guard, s.source.Page(t.Identifier).History)
+	return peer.Guarded(x, s.guard, s.chromium.Page(t.Identifier).History)
 }

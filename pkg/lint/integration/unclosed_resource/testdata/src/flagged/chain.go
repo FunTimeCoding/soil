@@ -10,19 +10,22 @@ func DroppedBuiltChain() {
 
 type Pool struct {
 	view *View
+	done chan struct{}
 }
 
 type View struct{}
 
 func newPool() *Pool {
-	return &Pool{view: &View{}}
+	return &Pool{view: &View{}, done: make(chan struct{})}
 }
 
 func (p *Pool) View() *View {
 	return p.view
 }
 
-func (p *Pool) Close() {}
+func (p *Pool) Close() {
+	close(p.done)
+}
 
 func DroppedLentView() *View {
 	return newPool().View()

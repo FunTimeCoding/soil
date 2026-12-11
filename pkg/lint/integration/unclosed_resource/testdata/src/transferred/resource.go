@@ -1,9 +1,13 @@
 package example
 
-type Resource struct{}
-
-func open() *Resource {
-	return &Resource{}
+type Resource struct {
+	done chan struct{}
 }
 
-func (r *Resource) Close() {}
+func open() *Resource {
+	return &Resource{done: make(chan struct{})}
+}
+
+func (r *Resource) Close() {
+	close(r.done)
+}

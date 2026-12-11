@@ -10,4 +10,5 @@ type Panel struct {
 	FieldConfiguration *FieldConfiguration `json:"fieldConfig,omitzero"`
 	Options            any                 `json:"options,omitzero"`
 	Transformations    []*Transformation   `json:"transformations,omitzero"`
+	Panels             []*Panel            `json:"panels,omitzero"`
 }

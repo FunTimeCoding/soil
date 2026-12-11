@@ -38,7 +38,7 @@ func checkArguments(
 
 				if !okay || s.takes(f, i) ||
 					s.handedOn(c, f, i, sinks, returned) ||
-					!carriesObligation(p.TypesInfo.TypeOf(owner)) ||
+					!s.obligates(p.TypesInfo.TypeOf(owner)) ||
 					!s.freshRoot(p, owner) ||
 					s.isUnowned(
 						p,

@@ -14,12 +14,12 @@ func New(
 	l *logger.Logger,
 	r face.Reporter,
 ) *Daemon {
-	c := o.Source()
+	c := o.Chromium()
 	g := peer.New(constant.ChromiumPeer, c.Address(), c, l, r)
 
 	return &Daemon{
-		source:  c,
-		guard:   g,
-		service: service.New(c, g, o.DownloadDirectory),
+		chromium: c,
+		guard:    g,
+		service:  service.New(c, g, o.DownloadDirectory),
 	}
 }

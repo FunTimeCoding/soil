@@ -3,6 +3,7 @@ package unclosed_resource
 type Summaries struct {
 	arranges map[string]bool
 	disposes map[string]map[int]bool
+	inert    map[string]bool
 	releases map[string]map[string]bool
 	shared   map[string]bool
 	lends    map[string]bool

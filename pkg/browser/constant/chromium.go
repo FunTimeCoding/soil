@@ -1,6 +1,10 @@
 package constant
 
+import "time"
+
 const (
+	ChromiumTargetTimeout = 10 * time.Second
+
 	ChromiumHostEnvironment = "CHROMIUM_HOST"
 	ChromiumPortEnvironment = "CHROMIUM_PORT"
 	ChromiumDefaultPort     = 9222

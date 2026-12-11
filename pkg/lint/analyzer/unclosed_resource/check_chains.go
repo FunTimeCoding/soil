@@ -33,7 +33,7 @@ func checkChains(
 
 			owner, okay := ast.Unparen(selector.X).(*ast.CallExpr)
 
-			if !okay || !carriesObligation(p.TypesInfo.TypeOf(owner)) ||
+			if !okay || !s.obligates(p.TypesInfo.TypeOf(owner)) ||
 				!s.freshRoot(p, owner) ||
 				s.isUnowned(
 					p,
@@ -44,7 +44,7 @@ func checkChains(
 			}
 
 			if f := callee(p, c); f == nil || s.selfFor(f) ||
-				s.lendsFor(f) && carriesObligation(p.TypesInfo.TypeOf(c)) ||
+				s.lendsFor(f) && s.obligates(p.TypesInfo.TypeOf(c)) ||
 				s.isReleasing(p, selector) {
 				return true
 			}

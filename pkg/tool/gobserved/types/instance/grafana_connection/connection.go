@@ -9,4 +9,5 @@ type Connection struct {
 	Dashboards        string            `yaml:"dashboards"`
 	Folder            string            `yaml:"folder"`
 	Datasources       map[string]string `yaml:"datasources"`
+	Reads             map[string]string `yaml:"reads"`
 }

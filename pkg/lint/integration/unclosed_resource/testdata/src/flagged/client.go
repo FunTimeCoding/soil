@@ -1,11 +1,15 @@
 package example
 
-type Client struct{}
+type Client struct {
+	done chan struct{}
+}
 
 func newClient() *Client {
-	return &Client{}
+	return &Client{done: make(chan struct{})}
 }
 
 func (c *Client) Work() {}
 
-func (c *Client) Close() {}
+func (c *Client) Close() {
+	close(c.done)
+}

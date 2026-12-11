@@ -64,6 +64,13 @@ its context's error, and `c.Entered(c.Search)` closes once it is reached, so a
 test can close a worker mid-call
 (`TestClosingClockCancelsPlateRefreshInFlight`).
 
+A capability a test needs goes into the mock: a failure, a hold, a call log
+through `Calls()`, or a scripted page, which
+`go:pkg/browser/chromium/protocol/mock_protocol.Protocol` takes as a behaviour.
+No type embeds a `mock_<face>` to add one: the wrapper's override drifts from
+the mock it hides, and every test copying it copies the drift. `mock_embed`
+holds it.
+
 One helper builds a double with a `Close` and closes it on cleanup. A client
 too costly to build per test is shared behind a lease whose `Close` does
 nothing, and closed in `TestMain` after `m.Run()`, as goqueryd's reranker is

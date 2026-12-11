@@ -16,5 +16,5 @@ func (s *Service) Snapshot(
 		return nil, e
 	}
 
-	return s.observe(x, t.Identifier, s.source.Page(t.Identifier))
+	return s.observe(x, t.Identifier, s.chromium.Page(t.Identifier))
 }

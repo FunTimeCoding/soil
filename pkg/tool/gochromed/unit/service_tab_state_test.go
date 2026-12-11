@@ -13,8 +13,8 @@ import (
 
 func TestTabStatesHidesLoadedTabsButCountsThem(t *testing.T) {
 	o := service_tester.New(t)
-	o.Source.AddTab("alfa", "Alfa", "https://alfa.example")
-	o.Source.AddTab("bravo", "Bravo", "https://bravo.example")
+	o.Chromium.AddTab("alfa", "Alfa", "https://alfa.example")
+	o.Chromium.AddTab("bravo", "Bravo", "https://bravo.example")
 	o.SeedPage("alfa", constant.TabStateLoaded)
 	o.SeedPage("bravo", "loading")
 	v, e := o.Service().TabStates(t.Context(), selector.New("", "", ""), false)
@@ -28,8 +28,8 @@ func TestTabStatesHidesLoadedTabsButCountsThem(t *testing.T) {
 
 func TestTabStatesIncludesLoadedTabsWhenAsked(t *testing.T) {
 	o := service_tester.New(t)
-	o.Source.AddTab("alfa", "Alfa", "https://alfa.example")
-	o.Source.AddTab("bravo", "Bravo", "https://bravo.example")
+	o.Chromium.AddTab("alfa", "Alfa", "https://alfa.example")
+	o.Chromium.AddTab("bravo", "Bravo", "https://bravo.example")
 	o.SeedPage("alfa", constant.TabStateLoaded)
 	o.SeedPage("bravo", "loading")
 	v, e := o.Service().TabStates(t.Context(), selector.New("", "", ""), true)
@@ -39,8 +39,8 @@ func TestTabStatesIncludesLoadedTabsWhenAsked(t *testing.T) {
 
 func TestTabStatesSkipsIframeTargets(t *testing.T) {
 	o := service_tester.New(t)
-	o.Source.AddTab("alfa", "Alfa", "https://alfa.example/laan1995.pdf")
-	o.Source.AddIframe("frame", "Alfa", "https://alfa.example/laan1995.pdf")
+	o.Chromium.AddTab("alfa", "Alfa", "https://alfa.example/laan1995.pdf")
+	o.Chromium.AddIframe("frame", "Alfa", "https://alfa.example/laan1995.pdf")
 	o.SeedPage("alfa", "loading")
 	o.SeedPage("frame", "loading")
 	v, e := o.Service().TabStates(t.Context(), selector.New("", "", ""), false)
@@ -52,7 +52,7 @@ func TestTabStatesSkipsIframeTargets(t *testing.T) {
 
 func TestTabStatesReportsFrozenTabAsAsleep(t *testing.T) {
 	o := service_tester.New(t)
-	o.Source.AddTab("alfa", "Alfa", "https://alfa.example")
+	o.Chromium.AddTab("alfa", "Alfa", "https://alfa.example")
 	o.SeedFailingPage(
 		"alfa",
 		remediable.Wrap(
@@ -70,7 +70,7 @@ func TestTabStatesReportsFrozenTabAsAsleep(t *testing.T) {
 
 func TestTabStatesPassesOnBrokenBrowser(t *testing.T) {
 	o := service_tester.New(t)
-	o.Source.AddTab("alfa", "Alfa", "https://alfa.example")
+	o.Chromium.AddTab("alfa", "Alfa", "https://alfa.example")
 	o.SeedFailingPage("alfa", timeout.Format("websocket gone"))
 	_, e := o.Service().TabStates(t.Context(), selector.New("", "", ""), false)
 	assert.True(t, timeout.Is(e))
@@ -78,8 +78,8 @@ func TestTabStatesPassesOnBrokenBrowser(t *testing.T) {
 
 func TestTabStatesReportsOneTabByTitle(t *testing.T) {
 	o := service_tester.New(t)
-	o.Source.AddTab("alfa", "Alfa", "https://alfa.example")
-	o.Source.AddTab("bravo", "Bravo", "https://bravo.example")
+	o.Chromium.AddTab("alfa", "Alfa", "https://alfa.example")
+	o.Chromium.AddTab("bravo", "Bravo", "https://bravo.example")
 	o.SeedPage("alfa", "loading")
 	o.SeedPage("bravo", "interactive")
 	v, e := o.Service().TabStates(
@@ -96,7 +96,7 @@ func TestTabStatesReportsOneTabByTitle(t *testing.T) {
 
 func TestTabStatesReportsSelectedTabThoughLoaded(t *testing.T) {
 	o := service_tester.New(t)
-	o.Source.AddTab("alfa", "Alfa", "https://alfa.example")
+	o.Chromium.AddTab("alfa", "Alfa", "https://alfa.example")
 	o.SeedPage("alfa", constant.TabStateLoaded)
 	v, e := o.Service().TabStates(
 		t.Context(),
@@ -111,7 +111,7 @@ func TestTabStatesReportsSelectedTabThoughLoaded(t *testing.T) {
 
 func TestTabStatesRefusesUnknownTab(t *testing.T) {
 	o := service_tester.New(t)
-	o.Source.AddTab("alfa", "Alfa", "https://alfa.example")
+	o.Chromium.AddTab("alfa", "Alfa", "https://alfa.example")
 	o.SeedPage("alfa", "loading")
 	_, e := o.Service().TabStates(
 		t.Context(),

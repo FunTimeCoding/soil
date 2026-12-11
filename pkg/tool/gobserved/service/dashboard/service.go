@@ -14,6 +14,8 @@ type Service struct {
 	guard      *peer.Guard
 	dashboards []*dashboard.Dashboard
 	settings   *grafana_connection.Connection
+	instance   string
+	paired     bool
 	logger     *logger.Logger
 	applied    atomic.Bool
 }

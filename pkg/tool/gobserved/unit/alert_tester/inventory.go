@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance/connection"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance/prometheus_connection"
 	"maps"
 	"slices"
 )
@@ -17,7 +18,7 @@ func (o *Tester) Inventory() *instance.Inventory {
 		i.Alertmanager = connection.New(
 			join.Empty("alertmanager.", name, ".example"),
 		)
-		i.Prometheus = connection.New(
+		i.Prometheus = prometheus_connection.New(
 			join.Empty("prometheus.", name, ".example"),
 		)
 		result = append(result, *i)

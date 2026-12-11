@@ -21,7 +21,7 @@ func (s *Service) Download(
 
 	if f := s.guard.Attempt(
 		x,
-		func(y context.Context) error { return s.source.Wake(y, t.Identifier) },
+		func(y context.Context) error { return s.chromium.Wake(y, t.Identifier) },
 	); f != nil {
 		return nil, f
 	}
@@ -43,7 +43,7 @@ func (s *Service) Download(
 		x,
 		s.guard,
 		func(y context.Context) ([]byte, error) {
-			return s.source.Page(t.Identifier).Resource(y, t.Locator)
+			return s.chromium.Page(t.Identifier).Resource(y, t.Locator)
 		},
 	)
 

@@ -13,14 +13,14 @@ import (
 
 func TestDownloadWritesResourceUnderGivenName(t *testing.T) {
 	o := service_tester.New(t)
-	o.Source.AddTab(
+	o.Chromium.AddTab(
 		"alfa",
 		"Habituation of female sexual arousal",
 		"https://alfa.example/laan1995.pdf",
 	)
 	p := mock_protocol.New()
 	p.SetResource([]byte("%PDF-1.3\nbody"))
-	o.Source.SetPage("alfa", p)
+	o.Chromium.SetPage("alfa", p)
 	v, e := o.Service().Download(
 		t.Context(),
 		selector.New("alfa", "", ""),
@@ -37,14 +37,14 @@ func TestDownloadWritesResourceUnderGivenName(t *testing.T) {
 
 func TestDownloadWithoutNameTakesLastLocatorSegment(t *testing.T) {
 	o := service_tester.New(t)
-	o.Source.AddTab(
+	o.Chromium.AddTab(
 		"alfa",
 		"Multinational survey",
 		"https://alfa.example/storage/dace/waldinger2005.pdf?view=FitH",
 	)
 	p := mock_protocol.New()
 	p.SetResource([]byte("%PDF-1.4\n"))
-	o.Source.SetPage("alfa", p)
+	o.Chromium.SetPage("alfa", p)
 	v, e := o.Service().Download(t.Context(), selector.New("alfa", "", ""), "")
 	assert.FatalOnError(t, e)
 	assert.String(t, "waldinger2005.pdf", filepath.Base(v.Path))
@@ -52,14 +52,14 @@ func TestDownloadWithoutNameTakesLastLocatorSegment(t *testing.T) {
 
 func TestDownloadWithoutNameDecodesLocatorEscape(t *testing.T) {
 	o := service_tester.New(t)
-	o.Source.AddTab(
+	o.Chromium.AddTab(
 		"alfa",
 		"Habituation",
 		"file:///shelf/arousal%20habituation.pdf",
 	)
 	p := mock_protocol.New()
 	p.SetResource([]byte("%PDF-1.3\n"))
-	o.Source.SetPage("alfa", p)
+	o.Chromium.SetPage("alfa", p)
 	v, e := o.Service().Download(t.Context(), selector.New("alfa", "", ""), "")
 	assert.FatalOnError(t, e)
 	assert.String(t, "arousal habituation.pdf", filepath.Base(v.Path))
@@ -67,7 +67,7 @@ func TestDownloadWithoutNameDecodesLocatorEscape(t *testing.T) {
 
 func TestDownloadReportsBlockPageMediaTypeUnderPdfName(t *testing.T) {
 	o := service_tester.New(t)
-	o.Source.AddTab(
+	o.Chromium.AddTab(
 		"alfa",
 		"Are you a robot?",
 		"https://alfa.example/laan1995.pdf",
@@ -76,7 +76,7 @@ func TestDownloadReportsBlockPageMediaTypeUnderPdfName(t *testing.T) {
 	p.SetResource(
 		[]byte("<!DOCTYPE html><html><body>Are you a robot? No</body></html>"),
 	)
-	o.Source.SetPage("alfa", p)
+	o.Chromium.SetPage("alfa", p)
 	v, e := o.Service().Download(
 		t.Context(),
 		selector.New("alfa", "", ""),
@@ -88,22 +88,22 @@ func TestDownloadReportsBlockPageMediaTypeUnderPdfName(t *testing.T) {
 
 func TestDownloadTakesPageOverIframeSharingLocator(t *testing.T) {
 	o := service_tester.New(t)
-	o.Source.AddIframe(
+	o.Chromium.AddIframe(
 		"frame",
 		"laan1995.pdf",
 		"https://alfa.example/laan1995.pdf",
 	)
-	o.Source.AddTab(
+	o.Chromium.AddTab(
 		"document",
 		"laan1995.pdf",
 		"https://alfa.example/laan1995.pdf",
 	)
 	frame := mock_protocol.New()
 	frame.SetResource([]byte("<!DOCTYPE html><html></html>"))
-	o.Source.SetPage("frame", frame)
+	o.Chromium.SetPage("frame", frame)
 	page := mock_protocol.New()
 	page.SetResource([]byte("%PDF-1.3\n"))
-	o.Source.SetPage("document", page)
+	o.Chromium.SetPage("document", page)
 	v, e := o.Service().Download(
 		t.Context(),
 		selector.New("", "", "laan1995.pdf"),
@@ -115,10 +115,10 @@ func TestDownloadTakesPageOverIframeSharingLocator(t *testing.T) {
 
 func TestDownloadWithoutNameOrLocatorSegmentFails(t *testing.T) {
 	o := service_tester.New(t)
-	o.Source.AddTab("alfa", "Shelf", "https://alfa.example/")
+	o.Chromium.AddTab("alfa", "Shelf", "https://alfa.example/")
 	p := mock_protocol.New()
 	p.SetResource([]byte("%PDF-1.3\n"))
-	o.Source.SetPage("alfa", p)
+	o.Chromium.SetPage("alfa", p)
 	_, e := o.Service().Download(t.Context(), selector.New("alfa", "", ""), "")
 	assert.True(t, not_found.Is(e))
 }

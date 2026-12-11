@@ -9,5 +9,5 @@ func (o *Tester) SeedPage(
 	o.t.Helper()
 	p := mock_protocol.New()
 	p.SetEvaluation(ready)
-	o.Source.SetPage(identifier, p)
+	o.Chromium.SetPage(identifier, p)
 }

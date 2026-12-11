@@ -31,7 +31,7 @@ func (s *Service) Fill(
 		return nil, f
 	}
 
-	p := s.source.Page(t.Identifier)
+	p := s.chromium.Page(t.Identifier)
 
 	if g := s.guard.Attempt(
 		context.WithoutCancel(x),

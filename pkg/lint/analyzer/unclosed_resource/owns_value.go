@@ -20,7 +20,7 @@ func ownsValue(
 
 		return owned[o]
 	case *ast.CallExpr:
-		return carriesObligation(p.TypesInfo.TypeOf(v)) &&
+		return s.obligates(p.TypesInfo.TypeOf(v)) &&
 			!s.isUnowned(p, body, resource_candidate.Candidate{Call: v})
 	}
 

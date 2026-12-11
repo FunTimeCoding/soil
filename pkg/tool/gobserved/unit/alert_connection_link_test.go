@@ -22,3 +22,13 @@ func TestInstanceConnectionReadsEndpointAndLink(t *testing.T) {
 	assert.Integer(t, 9090, i.Prometheus.Port)
 	assert.String(t, "", i.Prometheus.Link.Host)
 }
+
+func TestInstancePrometheusReadsOwnAndFavourites(t *testing.T) {
+	var i instance.Instance
+	errors.PanicOnError(
+		yaml.Unmarshal([]byte(constant.FixtureInventoryEntry), &i),
+	)
+	assert.String(t, "prometheus-operated.observability", i.Prometheus.Host)
+	assert.Strings(t, []string{"tango"}, i.Prometheus.Own)
+	assert.Strings(t, []string{"host", "alloy"}, i.Prometheus.Favourites)
+}

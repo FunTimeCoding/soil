@@ -6,6 +6,7 @@ func FromFacts(summaries []*fact.Summary) *Summaries {
 	result := &Summaries{
 		arranges: make(map[string]bool),
 		disposes: make(map[string]map[int]bool),
+		inert:    make(map[string]bool),
 		releases: make(map[string]map[string]bool),
 		shared:   make(map[string]bool),
 		lends:    make(map[string]bool),
@@ -58,6 +59,10 @@ func FromFacts(summaries []*fact.Summary) *Summaries {
 
 		for k, all := range s.Arranging {
 			arranging[k] = append(arranging[k], all...)
+		}
+
+		for _, k := range s.Inert {
+			result.inert[k] = true
 		}
 
 		for _, k := range s.Shared {

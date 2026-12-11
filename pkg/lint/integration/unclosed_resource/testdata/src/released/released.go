@@ -70,14 +70,18 @@ func NewOwner() *Owner {
 	return &Owner{service: newService()}
 }
 
-type Stream struct{}
+type Stream struct {
+	done chan struct{}
+}
 
 func (s *Stream) Close() error {
+	close(s.done)
+
 	return nil
 }
 
 func openStream() *Stream {
-	return &Stream{}
+	return &Stream{done: make(chan struct{})}
 }
 
 type Closer struct {

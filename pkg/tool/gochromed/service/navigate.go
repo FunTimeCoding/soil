@@ -24,7 +24,7 @@ func (s *Service) Navigate(
 	return s.guard.Attempt(
 		context.WithoutCancel(x),
 		func(y context.Context) error {
-			return s.source.Page(t.Identifier).Navigate(y, l)
+			return s.chromium.Page(t.Identifier).Navigate(y, l)
 		},
 	)
 }

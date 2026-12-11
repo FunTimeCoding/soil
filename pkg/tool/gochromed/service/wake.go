@@ -19,7 +19,7 @@ func (s *Service) Wake(
 	if f := s.guard.Attempt(
 		context.WithoutCancel(x),
 		func(y context.Context) error {
-			return s.source.Wake(y, t.Identifier)
+			return s.chromium.Wake(y, t.Identifier)
 		},
 	); f != nil {
 		return nil, f

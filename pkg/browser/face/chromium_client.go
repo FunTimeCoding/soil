@@ -29,6 +29,7 @@ type ChromiumClient interface {
 		s string,
 	) *tab.Tab
 	MustTabs(x context.Context) []*tab.Tab
+	Page(identifier string) ChromiumProtocolClient
 	Run(
 		x context.Context,
 		steps ...chromedp.Action[chromedp.Void],

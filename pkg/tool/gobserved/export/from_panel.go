@@ -44,7 +44,7 @@ func fromPanel(p *request.Panel) (*panel.Panel, []string) {
 	}
 
 	if expected := expectedSource(kind); p.Datasource != nil &&
-		p.Datasource.Type != expected {
+		p.Datasource.Type != "" && p.Datasource.Type != expected {
 		dropped = append(
 			dropped,
 			fmt.Sprintf(

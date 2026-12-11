@@ -19,6 +19,10 @@ func Extract(p *packages.Package) *fact.Summary {
 		if _, okay := methods[constant.CloseMethod]; okay {
 			result.Releases[typeKey(t)] = releasedFields(p, methods)
 			closeEquivalents(p, t, methods, result)
+
+			if inert(p, t, methods) {
+				result.Inert = append(result.Inert, typeKey(t))
+			}
 		}
 	}
 

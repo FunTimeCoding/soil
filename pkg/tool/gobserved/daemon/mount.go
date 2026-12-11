@@ -37,4 +37,5 @@ func (d *Daemon) Mount(
 		r,
 		t,
 	).Mount(g)
+	d.web.Mount(g)
 }

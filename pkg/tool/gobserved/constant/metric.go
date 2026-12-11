@@ -1,5 +1,10 @@
 package constant
 
+import (
+	"regexp"
+	"time"
+)
+
 const (
 	Query       = "query"
 	QueryRange  = "query_range"
@@ -14,8 +19,23 @@ const (
 	DirectoryQuery     = `count by (job, namespace, __name__) ({__name__=~".+"})`
 	AlertUser          = "alert"
 	RecordUser         = "record"
+	DashboardUser      = "dash"
 	InstancePeer       = "prometheus"
 )
+
+var (
+	MacroPattern = regexp.MustCompile(
+		`\$\{?__(rate_interval|interval|range)\}?`,
+	)
+	RangeVariablePattern = regexp.MustCompile(`\[\$\{?\w+\}?\]`)
+)
+
+const (
+	MacroDuration = "5m"
+	RangeDuration = "[5m]"
+)
+
+const DirectoryLifetime = time.Minute
 
 var MetricTools = []string{
 	Query,

@@ -6,7 +6,7 @@ import (
 	"golang.org/x/tools/go/packages"
 )
 
-func carriesFrom(
+func (s *Summaries) carriesFrom(
 	p *packages.Package,
 	e ast.Expr,
 	o *types.Var,
@@ -15,5 +15,5 @@ func carriesFrom(
 		return false
 	}
 
-	return carriesObligation(p.TypesInfo.TypeOf(e))
+	return s.obligates(p.TypesInfo.TypeOf(e))
 }

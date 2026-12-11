@@ -21,7 +21,7 @@ func (s *Service) ReadBody(
 		x,
 		s.guard,
 		func(y context.Context) (string, error) {
-			return s.source.Page(t.Identifier).Body(y)
+			return s.chromium.Page(t.Identifier).Body(y)
 		},
 	)
 

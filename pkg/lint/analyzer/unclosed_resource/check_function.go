@@ -14,9 +14,9 @@ func checkFunction(
 	body *ast.BlockStmt,
 	s *Summaries,
 ) {
-	for _, c := range candidates(p, body) {
+	for _, c := range candidates(p, body, s) {
 		if closes(p, body, c.Object, s) ||
-			escapes(p, body, c.Object, carriesFrom) ||
+			escapes(p, body, c.Object, s.carriesFrom) ||
 			s.isUnowned(p, body, c) {
 			continue
 		}
@@ -37,6 +37,7 @@ func checkFunction(
 	checkChains(p, results, body, s)
 	checkArguments(p, results, body, s)
 	owned := ownedLocals(p, body, s)
+	checkEmbeds(p, results, body, s, owned)
 
 	for _, t := range transfers(p, body) {
 		if ownsValue(p, body, s, owned, t.Value) &&

@@ -19,7 +19,7 @@ func (s *Service) CloseTab(
 	if f := s.guard.Attempt(
 		context.WithoutCancel(x),
 		func(y context.Context) error {
-			return s.source.CloseTab(y, t.Identifier)
+			return s.chromium.CloseTab(y, t.Identifier)
 		},
 	); f != nil {
 		return nil, f

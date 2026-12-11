@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/prometheus/result/generic/float"
 	"github.com/funtimecoding/soil/pkg/prometheus/result/generic/integer"
 	"github.com/funtimecoding/soil/pkg/prometheus/rule/rule_list"
+	"github.com/funtimecoding/soil/pkg/prometheus/types/selector"
 	"github.com/prometheus/client_golang/api/prometheus/v1"
 	"time"
 )
@@ -104,10 +105,10 @@ type PrometheusClient interface {
 	QueryVector(q string) (float64, error)
 	Reachable(x context.Context) error
 	Rules() (*rule_list.List, error)
-	SelectedMetrics(
+	Selectors(
 		x context.Context,
 		query string,
-	) ([]string, error)
+	) ([]*selector.Selector, error)
 	Series() (v1.TSDBResult, error)
 	Status() (v1.RuntimeinfoResult, error)
 	Targets() (v1.TargetsResult, error)

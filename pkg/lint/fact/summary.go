@@ -7,6 +7,7 @@ type Summary struct {
 	Disposes  map[string][]int          `json:"disposes"`
 	Forwards  map[string][]Forward      `json:"forwards"`
 	Releases  map[string][]Release      `json:"releases"`
+	Inert     []string                  `json:"inert"`
 	Shared    []string                  `json:"shared"`
 	Lends     []string                  `json:"lends"`
 	Self      []string                  `json:"self"`

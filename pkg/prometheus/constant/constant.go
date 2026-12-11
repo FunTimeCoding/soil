@@ -16,6 +16,12 @@ const (
 	NodeNameKey    = "name"
 )
 const (
+	MatchEqual    = "="
+	MatchNotEqual = "!="
+	MatchRegex    = "=~"
+	MatchNotRegex = "!~"
+)
+const (
 	HostEnvironment     = "PROMETHEUS_HOST"
 	PortEnvironment     = "PROMETHEUS_PORT"
 	UserEnvironment     = "PROMETHEUS_USER"

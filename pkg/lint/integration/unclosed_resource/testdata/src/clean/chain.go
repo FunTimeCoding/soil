@@ -1,9 +1,11 @@
 package example
 
-type Chained struct{}
+type Chained struct {
+	done chan struct{}
+}
 
 func newChained() *Chained {
-	return &Chained{}
+	return &Chained{done: make(chan struct{})}
 }
 
 func (c *Chained) With() *Chained {
@@ -12,7 +14,9 @@ func (c *Chained) With() *Chained {
 
 func (c *Chained) Work() {}
 
-func (c *Chained) Close() {}
+func (c *Chained) Close() {
+	close(c.done)
+}
 
 func ClosedChain() {
 	newChained().Close()

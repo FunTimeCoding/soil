@@ -20,8 +20,10 @@ const (
 )
 
 const (
-	PrometheusType = "prometheus"
-	LokiType       = "loki"
+	PrometheusType  = "prometheus"
+	LokiType        = "loki"
+	MixedDatasource = "-- Mixed --"
+	VariablePrefix  = "$"
 )
 
 const (

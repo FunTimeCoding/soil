@@ -1,13 +1,13 @@
 package service
 
 import (
+	"github.com/funtimecoding/soil/pkg/browser/face"
 	"github.com/funtimecoding/soil/pkg/peer"
-	"github.com/funtimecoding/soil/pkg/tool/gochromed/face"
 	"sync"
 )
 
 type Service struct {
-	source            face.ChromiumSource
+	chromium          face.ChromiumClient
 	guard             *peer.Guard
 	downloadDirectory string
 	snapshotCache     map[string]map[string]int64

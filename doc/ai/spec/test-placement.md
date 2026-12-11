@@ -78,7 +78,7 @@ role. Helpers are named for their role:
 | `<subject>_tester` | builds the subject, or asserts on what it produces |
 | `<peer>_server` | a fake network peer: type `Server`, `New(t, ...)` |
 | `mock_<face>` | implements a client's whole face (`testing/double.md`) |
-| `<behaviour>_<role>` | a stand-in for one behaviour, like `failing_writer` |
+| `<behaviour>_<role>` | a stand-in for one small interface no mock serves, like `failing_writer` |
 | `base` | builds the daemon stack |
 | `command_tester` | runs a command-line tool's commands |
 

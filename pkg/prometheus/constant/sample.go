@@ -8,7 +8,10 @@ const FixtureParsedQuery = `{"status": "success", "data": {
 		"args": [{"type": "matrixSelector", "name": "charlie_total", "range": 300000}]
 	},
 	"rhs": {"type": "binaryExpr",
-		"lhs": {"type": "vectorSelector", "name": "bravo_total"},
+		"lhs": {"type": "vectorSelector", "name": "bravo_total", "matchers": [
+			{"name": "job", "type": "=", "value": "delta"},
+			{"name": "__name__", "type": "=", "value": "bravo_total"}
+		]},
 		"rhs": {"type": "binaryExpr",
 			"lhs": {"type": "vectorSelector", "name": "alfa"},
 			"rhs": {"type": "vectorSelector", "name": "alfa"}

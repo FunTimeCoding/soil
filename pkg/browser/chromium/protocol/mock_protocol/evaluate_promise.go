@@ -3,9 +3,13 @@ package mock_protocol
 import "context"
 
 func (p *Protocol) EvaluatePromise(
-	_ context.Context,
-	_ string,
-	_ any,
+	x context.Context,
+	expression string,
+	out any,
 ) error {
+	if p.behaviour != nil {
+		return p.behaviour.EvaluatePromise(x, expression, out)
+	}
+
 	return nil
 }

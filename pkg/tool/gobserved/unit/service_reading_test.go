@@ -88,6 +88,20 @@ func TestQueriesFromGrafanaModel(t *testing.T) {
 	assert.String(t, "table", q[4].Kind)
 }
 
+func TestQueriesWalkCollapsedRows(t *testing.T) {
+	s := service_tester.New(t)
+	s.Client.AddModel(
+		`{"uid":"papa","title":"Papa","panels":[{"title":"Quebec","type":"row",
+			"panels":[{"title":"Romeo","type":"stat","datasource":"Prometheus",
+			"targets":[{"expr":"sierra"}]}]}]}`,
+	)
+	q, e := s.Service().Queries(t.Context(), "papa")
+	assert.FatalOnError(t, e)
+	assert.Count(t, 1, q)
+	assert.String(t, "Romeo", q[0].Title)
+	assert.String(t, "sierra", q[0].Query)
+}
+
 func TestQueriesUnknownNotFound(t *testing.T) {
 	_, e := service_tester.New(t).Service().Queries(t.Context(), "alfa")
 	assert.True(t, not_found.Is(e))

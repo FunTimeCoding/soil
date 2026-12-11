@@ -58,23 +58,31 @@ func newEmbedder(c *Chained) *Embedder {
 	return &Embedder{Chained: c}
 }
 
+func (e *Embedder) Close() {
+	e.Chained.Close()
+}
+
 func PassedToEmbedder() {
 	e := newEmbedder(newChained())
 	defer e.Close()
 }
 
-type body struct{}
+type body struct {
+	done chan struct{}
+}
 
 func (b *body) Read([]byte) (int, error) {
 	return 0, nil
 }
 
 func (b *body) Close() error {
+	close(b.done)
+
 	return nil
 }
 
 func newBody() *body {
-	return &body{}
+	return &body{done: make(chan struct{})}
 }
 
 func Requested() {

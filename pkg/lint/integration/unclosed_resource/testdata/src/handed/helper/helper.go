@@ -2,13 +2,17 @@ package helper
 
 import "sync"
 
-type Resource struct{}
-
-func Open() *Resource {
-	return &Resource{}
+type Resource struct {
+	done chan struct{}
 }
 
-func (r *Resource) Close() {}
+func Open() *Resource {
+	return &Resource{done: make(chan struct{})}
+}
+
+func (r *Resource) Close() {
+	close(r.done)
+}
 
 type Holder struct {
 	Resource *Resource

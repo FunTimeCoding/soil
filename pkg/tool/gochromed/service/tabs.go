@@ -7,5 +7,5 @@ import (
 )
 
 func (s *Service) Tabs(x context.Context) ([]*tab.Tab, error) {
-	return peer.Guarded(x, s.guard, s.source.Tabs)
+	return peer.Guarded(x, s.guard, s.chromium.Tabs)
 }

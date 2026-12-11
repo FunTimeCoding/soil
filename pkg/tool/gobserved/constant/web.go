@@ -1,0 +1,25 @@
+package constant
+
+const (
+	DirectoryTitle       = "Metric directory"
+	DirectoryIdentifier  = "directory"
+	DirectoryTarget      = "#directory"
+	FilterLabel          = "Filter"
+	FilterPlaceholder    = "filter by job, namespace, metric or help"
+	OursTitle            = "Ours"
+	ExportersTitle       = "Exporters"
+	UnresolvedTitle      = "Unresolved dashboard queries"
+	NoPrometheus         = "No instance in the inventory has a Prometheus."
+	MetricColumn         = "Metric"
+	TypeColumn           = "Type"
+	HelpColumn           = "Help"
+	UsersColumn          = "Users"
+	DashboardColumn      = "Dashboard"
+	PanelColumn          = "Panel"
+	ReasonColumn         = "Reason"
+	InstanceColumn       = "Instance"
+	OwnChip              = "ours"
+	FavouriteChip        = "favourite"
+	DirectoryTargetClass = "directory-target"
+	DirectoryCountClass  = "directory-count"
+)

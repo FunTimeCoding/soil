@@ -13,6 +13,8 @@ func (c *Client) Authenticate(
 	account string,
 	password string,
 ) (*entry.Entry, error) {
+	c.record("Authenticate", account)
+
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

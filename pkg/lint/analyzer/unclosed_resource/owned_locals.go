@@ -13,7 +13,7 @@ func ownedLocals(
 ) map[*types.Var]bool {
 	result := make(map[*types.Var]bool)
 
-	for _, c := range candidates(p, body) {
+	for _, c := range candidates(p, body, s) {
 		if closes(p, body, c.Object, s) || s.isUnowned(p, body, c) {
 			continue
 		}

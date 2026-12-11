@@ -83,6 +83,36 @@ func TestExportReportsWhatFormatCannotKeep(t *testing.T) {
 	)
 }
 
+func TestExportLegacyDatasourceNameKept(t *testing.T) {
+	s := service_tester.New(t)
+	s.Client.AddModel(
+		`{"uid":"papa","title":"Papa","panels":[{"title":"Quebec","type":"stat",
+			"datasource":"Prometheus","targets":[{"expr":"romeo"}]}]}`,
+	)
+	x, e := s.Service().Export(t.Context(), "papa")
+	assert.FatalOnError(t, e)
+	assert.Count(t, 0, x.Dropped)
+	assert.StringContains(t, "- stat: Quebec\n  query: romeo\n", x.File)
+}
+
+func TestExportRowPanelsKept(t *testing.T) {
+	s := service_tester.New(t)
+	s.Client.AddModel(
+		`{"uid":"papa","title":"Papa","panels":[{"title":"Quebec","type":"row",
+			"gridPos":{"x":0,"y":0,"w":24,"h":1},"panels":[{"title":"Romeo",
+			"type":"stat","gridPos":{"x":0,"y":1,"w":6,"h":4},
+			"targets":[{"expr":"sierra"}]}]}]}`,
+	)
+	x, e := s.Service().Export(t.Context(), "papa")
+	assert.FatalOnError(t, e)
+	assert.StringContains(t, "- stat: Romeo\n  query: sierra\n", x.File)
+	assert.Strings(
+		t,
+		[]string{"Quebec: kind row not in the format, left out"},
+		x.Dropped,
+	)
+}
+
 func TestExportUnknownNotFound(t *testing.T) {
 	_, e := service_tester.New(t).Service().Export(t.Context(), "echo")
 	assert.True(t, not_found.Is(e))

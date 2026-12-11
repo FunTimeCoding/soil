@@ -1,17 +1,17 @@
 package service
 
 import (
+	"github.com/funtimecoding/soil/pkg/browser/face"
 	"github.com/funtimecoding/soil/pkg/peer"
-	"github.com/funtimecoding/soil/pkg/tool/gochromed/face"
 )
 
 func New(
-	c face.ChromiumSource,
+	c face.ChromiumClient,
 	g *peer.Guard,
 	downloadDirectory string,
 ) *Service {
 	return &Service{
-		source:            c,
+		chromium:          c,
 		guard:             g,
 		downloadDirectory: downloadDirectory,
 		snapshotCache:     make(map[string]map[string]int64),

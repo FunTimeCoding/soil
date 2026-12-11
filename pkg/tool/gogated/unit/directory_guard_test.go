@@ -2,16 +2,16 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/directory/mock_client"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/unit/base"
-	"github.com/funtimecoding/soil/pkg/tool/gogated/unit/counted_directory"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/unit/directory_tester"
 	"testing"
 )
 
 func TestDirectoryOutageHoldsNextLoginOff(t *testing.T) {
-	d := counted_directory.New()
+	d := mock_client.New("")
 	d.AddEntry("unique-1", "member", "member@example.test", "secret", true)
 	d.Failure = directory_tester.Down()
 	b := base.New(t, base.WithDirectory(d))
@@ -26,5 +26,5 @@ func TestDirectoryOutageHoldsNextLoginOff(t *testing.T) {
 		assert.True(t, unavailable.Is(e))
 	}
 
-	assert.Integer(t, 1, d.Authentications)
+	assert.Strings(t, []string{"Authenticate member"}, d.Calls())
 }

@@ -27,12 +27,12 @@ func (s *Server) metricDirectory(
 	}
 
 	if a.Job == "" {
-		return response.SuccessAny(metric_convert.TargetSummaries(v))
+		return response.SuccessAny(metric_convert.DirectorySummary(v))
 	}
 
 	var chosen []*target.Target
 
-	for _, t := range v {
+	for _, t := range v.Targets {
 		if t.Job == a.Job && (a.Namespace == "" || t.Namespace == a.Namespace) {
 			chosen = append(chosen, t)
 		}

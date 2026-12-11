@@ -2,9 +2,7 @@ package dashboard
 
 import (
 	"context"
-	"fmt"
-	"github.com/funtimecoding/soil/pkg/grafana/request"
-	"github.com/funtimecoding/soil/pkg/notation"
+	"github.com/funtimecoding/soil/pkg/grafana/reading"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/panel_query"
 )
 
@@ -12,21 +10,15 @@ func (s *Service) Queries(
 	x context.Context,
 	identifier string,
 ) ([]*panel_query.PanelQuery, error) {
-	d, e := s.live(x, identifier)
+	model, e := s.model(x, identifier)
 
 	if e != nil {
 		return nil, e
 	}
 
-	var model request.Dashboard
-
-	if f := notation.DecodeBytes(notation.Marshal(d.Model), &model); f != nil {
-		return nil, fmt.Errorf("read dashboard model %s: %w", identifier, f)
-	}
-
 	var result []*panel_query.PanelQuery
 
-	for _, p := range model.Panels {
+	for _, p := range reading.Panels(model) {
 		for _, t := range p.Targets {
 			result = append(
 				result,

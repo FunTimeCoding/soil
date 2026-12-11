@@ -15,7 +15,7 @@ func TestCreateTabAnswersLoadedState(t *testing.T) {
 	o := service_tester.New(t)
 	p := mock_protocol.New()
 	p.SetEvaluation(constant.TabStateLoaded)
-	o.Source.SetPage("tab1", p)
+	o.Chromium.SetPage("tab1", p)
 	v, e := o.Service().CreateTab(
 		t.Context(),
 		"https://alfa.example/laan1995.pdf",
@@ -30,7 +30,7 @@ func TestCreateTabAnswersUnfinishedLoad(t *testing.T) {
 	o := service_tester.New(t)
 	p := mock_protocol.New()
 	p.SetEvaluation("loading")
-	o.Source.SetPage("tab1", p)
+	o.Chromium.SetPage("tab1", p)
 	v, e := o.Service().CreateTab(
 		t.Context(),
 		"https://alfa.example/laan1995.pdf",
@@ -49,7 +49,7 @@ func TestCreateTabAnswersUnreachableTabAsAsleep(t *testing.T) {
 			"a sleeping tab answers once activated",
 		),
 	)
-	o.Source.SetPage("tab1", p)
+	o.Chromium.SetPage("tab1", p)
 	v, e := o.Service().CreateTab(
 		t.Context(),
 		"https://alfa.example/laan1995.pdf",
@@ -62,7 +62,7 @@ func TestCreateTabPassesOnBrokenBrowser(t *testing.T) {
 	o := service_tester.New(t)
 	p := mock_protocol.New()
 	p.SetFailure(timeout.Format("websocket gone"))
-	o.Source.SetPage("tab1", p)
+	o.Chromium.SetPage("tab1", p)
 	_, e := o.Service().CreateTab(
 		t.Context(),
 		"https://alfa.example/laan1995.pdf",

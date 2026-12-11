@@ -2,6 +2,7 @@ package export
 
 import (
 	"fmt"
+	"github.com/funtimecoding/soil/pkg/grafana/reading"
 	"github.com/funtimecoding/soil/pkg/grafana/request"
 	"github.com/funtimecoding/soil/pkg/notation"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/dashboard"
@@ -20,13 +21,14 @@ func New(
 		return nil, fmt.Errorf("read dashboard model %s: %w", identifier, e)
 	}
 
-	slices.SortStableFunc(m.Panels, byPosition)
+	panels := reading.Panels(&m)
+	slices.SortStableFunc(panels, byPosition)
 	result := dashboard.New(identifier)
 	result.Title = m.Title
 	result.Home = home
 	var dropped []string
 
-	for _, p := range m.Panels {
+	for _, p := range panels {
 		kept, notes := fromPanel(p)
 		dropped = append(dropped, notes...)
 

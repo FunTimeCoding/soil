@@ -10,7 +10,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/option"
-	"github.com/funtimecoding/soil/pkg/web"
 	"github.com/funtimecoding/soil/pkg/web/guard"
 )
 
@@ -36,6 +35,6 @@ func Run(
 			func(g *guard.Mux) {
 				d.Mount(r, t, g)
 			},
-		).WithMiddleware(web.RecoveryMiddleware(r)).WithProtected(),
+		).WithMiddleware(d.Recovery(r)).WithProtected(),
 	).RunUntilSignal()
 }

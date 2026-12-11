@@ -26,7 +26,7 @@ func (d *Daemon) addGrafana(
 		l,
 		r,
 	)
-	s := dashboard.New(c, g, o.Dashboards[i.Name], i.Grafana, l)
+	s := dashboard.New(c, g, o.Dashboards[i.Name], i, l)
 	d.dashboards.Add(i.Name, s)
 	d.guards = append(d.guards, g)
 

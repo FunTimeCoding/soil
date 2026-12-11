@@ -10,6 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance/connection"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance/prometheus_connection"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"net"
 	"net/http"
@@ -34,7 +35,7 @@ func (o *Tester) Serving(payload string) *alert.Service {
 	i := instance.New("alfa")
 	i.Alertmanager = connection.New("127.0.0.1")
 	i.Alertmanager.Port = s.Listener.Addr().(*net.TCPAddr).Port
-	i.Prometheus = connection.New("127.0.0.1")
+	i.Prometheus = prometheus_connection.New("127.0.0.1")
 
 	return pooled(
 		o.t,

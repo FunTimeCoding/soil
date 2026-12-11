@@ -26,7 +26,7 @@ func (s *Service) Evaluate(
 	if f := s.guard.Attempt(
 		context.WithoutCancel(x),
 		func(y context.Context) error {
-			return s.source.Page(t.Identifier).EvaluatePromise(
+			return s.chromium.Page(t.Identifier).EvaluatePromise(
 				y,
 				expression,
 				&result,

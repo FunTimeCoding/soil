@@ -1,9 +1,6 @@
 package metric_convert
 
-import (
-	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/target"
-)
+import "github.com/funtimecoding/soil/pkg/tool/gobserved/types/target"
 
 func Targets(v []*target.Target) []*SlimTarget {
 	result := []*SlimTarget{}
@@ -15,7 +12,7 @@ func Targets(v []*target.Target) []*SlimTarget {
 			slim := &SlimMetric{Name: m.Name, Type: m.Type, Help: m.Help}
 
 			for _, u := range m.Users {
-				slim.Users = append(slim.Users, join.Space(u.Kind, u.Name))
+				slim.Users = append(slim.Users, userLabel(u))
 			}
 
 			s.Metrics = append(s.Metrics, slim)

@@ -4,20 +4,21 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/prometheus/face"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/reader"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/user"
 )
 
 func ruleUsers(
 	x context.Context,
 	c face.PrometheusClient,
-) (map[string][]*user.User, error) {
+) (map[string][]*reader.Reader, error) {
 	rules, e := c.Rules()
 
 	if e != nil {
 		return nil, e
 	}
 
-	result := make(map[string][]*user.User)
+	result := make(map[string][]*reader.Reader)
 
 	for _, r := range rules.Get() {
 		kind := constant.RecordUser
@@ -26,14 +27,16 @@ func ruleUsers(
 			kind = constant.AlertUser
 		}
 
-		names, f := c.SelectedMetrics(x, r.Query)
+		selectors, f := c.Selectors(x, r.Query)
 
 		if f != nil {
 			return nil, f
 		}
 
-		for _, n := range names {
-			result[n] = append(result[n], user.New(kind, r.Name))
+		u := user.New(kind, r.Name)
+
+		for _, s := range selectors {
+			result[s.Name] = append(result[s.Name], reader.New(u, s))
 		}
 	}
 

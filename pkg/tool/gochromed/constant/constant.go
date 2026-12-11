@@ -14,8 +14,6 @@ var Identity = identity.New(
 )
 
 const (
-	TargetTimeout = 10 * time.Second
-
 	ChromiumPeer = "chromium browser"
 
 	TabStateAsleep  = "asleep"

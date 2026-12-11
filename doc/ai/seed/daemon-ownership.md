@@ -10,38 +10,31 @@ open work in a seed of its own. An item leaves this seed when it is done.
 
 ## Order
 
-1. Ownership follows construction, as `unclosed_resource` reads it: the
-   builder closes what it built, and a type with `Close` owns what that
-   `Close` reaches. The analyzer is right on both counts below; the code is
-   reshaped to it, with no analyzer change and no closer registry - outside a
-   test, the daemon's `Close` is the lifetime boundary, and a registry would let
-   a resource shorter-lived than the daemon wait for shutdown unflagged.
+1. Ownership governs resources, and a test double that holds nothing is not
+   one. Every option already carries factories, so a daemon builds and closes
+   its clients; the tests are where ownership splits. A mock's `New(t)`
+   registers its own release, and a nested tester (a `base.Server` embedding
+   its `service_tester.Tester`) hands that mock to a daemon closing it again -
+   92 such seams - because the analyzer reads anything with `Close` as a
+   resource. A mock's `Close` only records, so the claim is false, not the
+   seams. The outermost tester is the test's composition root, as `Run` is
+   the daemon's: it owns the test's resources, and the daemon owns what its
+   factories build. In order:
 
-   - A type never embeds a closable it does not own: the promoted `Close`
-     claims the ownership, so every caller is flagged unless the type
-     registers the release a second time - and that second registration is
-     what every embedder here carries. Removing it while the embed stays only
-     moves the flag to the callers, some of them in integration tests. Left
-     are gochromed's: its mock embeds chromium's to satisfy a face embedding
-     chromium's face, and `go:pkg/tool/gochromed/browser.Browser` embeds the
-     `ChromiumClient` it is handed; how that face composes is read before
-     either changes.
+   `unclosed_resource` already derives a type whose `Close` releases nothing
+   (`inert`) and carries no obligation for it, and `mock_embed` keeps a
+   double from being wrapped. Left:
 
-     An embedder owns what it embeds when its own `Close` releases it - a test
-     server built around `httptest`, `go:pkg/directory/link.Link` taking the
-     connection it is handed - and the rule allows that. The check is written
-     and lands last, once no embed remains: it flags an embedded field of a
-     type with `Close` that the embedder does not own, whether filled from an
-     arranging call or handed in. Without the `Close` condition it also names
-     embedded bundles that are not closable, such as a `service_tester.Tester`
-     whose constructor arranges what it holds - embedding one claims nothing.
-     Run before landing, it names every embedder left
-   - A daemon closes only what it built: its options carry factories, and a
-     finished client handed in is borrowed. A test seam building a daemon from
-     finished clients the daemon then closes has two owners, which the analyzer
-     cannot see. Which daemons and seams do that is not surveyed; they move to
-     factories, `service-tool/daemon.md` gains the rule, and a check holds it -
-     a rule only written down is copied around as often as it is kept
+   - The recording mocks drop their `t.Cleanup` and the `t` it needed
+     (`New(t)` becomes `New()`), in waves through gosourced
+   - A real client handed to a daemon by a tester that also releases it moves
+     to the factory building it from the tester's fake server: gomattermostd's
+     testers (the Mattermost client and goclauded's), and gofirefoxd's
+     `firefox.New()` built outside its factory
+   - A check flags a factory closure returning a resource it did not build,
+     `service-tool/daemon.md` gains the rule, and `testing/double.md`'s "a
+     double with a `Close` closed on cleanup" narrows to doubles holding a
+     resource
 2. `gocheck audit --daemon` lists no daemon here, but no repository's
    `goaudit.yaml` sets `daemon: true`, so the check runs only when asked
 3. goaudit's `error_response_on_non_500` allows 503 too, so its name no

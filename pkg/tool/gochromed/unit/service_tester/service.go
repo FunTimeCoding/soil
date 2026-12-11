@@ -13,13 +13,13 @@ func (o *Tester) Service() *service.Service {
 	if o.service == nil {
 		g := peer.New(
 			constant.ChromiumPeer,
-			o.Source.Address(),
-			o.Source,
+			o.Chromium.Address(),
+			o.Chromium,
 			logger.New(o.t.Context()),
 			o.Reporter,
 		)
 		o.t.Cleanup(g.Close)
-		o.service = service.New(o.Source, g, o.t.TempDir())
+		o.service = service.New(o.Chromium, g, o.t.TempDir())
 	}
 
 	return o.service

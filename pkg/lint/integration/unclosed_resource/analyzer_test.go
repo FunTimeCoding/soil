@@ -3,6 +3,7 @@ package unclosed_resource
 import (
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/testutil"
 	"github.com/funtimecoding/soil/pkg/lint/unit/lint_tester"
+	"github.com/funtimecoding/soil/pkg/strings/join"
 	"testing"
 )
 
@@ -61,6 +62,41 @@ func TestArrangedByConstructor(t *testing.T) {
 		lint_tester.New(t).UnclosedResource("testdata/src/arranged"),
 		0,
 	)
+}
+
+func TestEmbeddedWithoutOwnership(t *testing.T) {
+	results := lint_tester.New(t).UnclosedResource("testdata/src/embedded")
+	testutil.AssertBlocked(t, results, 3)
+	testutil.AssertBlockedContains(
+		t,
+		results,
+		"Arranged embeds newServer(t), which it neither builds nor releases",
+	)
+	testutil.AssertBlockedContains(
+		t,
+		results,
+		"Handed embeds s, which it neither builds nor releases",
+	)
+	testutil.AssertBlockedContains(
+		t,
+		results,
+		"Assigned embeds s, which it neither builds nor releases",
+	)
+}
+
+func TestInertTypesCarryNoObligation(t *testing.T) {
+	results := lint_tester.New(t).UnclosedResource("testdata/src/inert")
+	testutil.AssertBlocked(t, results, 14)
+
+	for _, name := range []string{
+		"a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n",
+	} {
+		testutil.AssertBlockedContains(
+			t,
+			results,
+			join.Empty(name, " is never closed"),
+		)
+	}
 }
 
 func TestTransferredWithoutRelease(t *testing.T) {

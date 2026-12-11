@@ -15,6 +15,12 @@ registered server or worker a second time. When registration depends on a
 condition, keep the lifecycle in a variable and add to it; `RunUntilSignal`
 closes it either way.
 
+The builder closes what it built, and a type owns what its `Close` reaches.
+Embedding a closable promotes its `Close`, which claims that ownership, so a
+type embeds one only when it built it or declares a `Close` of its own that
+releases it; a test double arranged for release, or a client handed in, goes in
+a named field. `unclosed_resource` holds it.
+
 ## Workers
 
 A worker is a `face.Worker`: `Start()` and `Close()`. `Close` ends what the

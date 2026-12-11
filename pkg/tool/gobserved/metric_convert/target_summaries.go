@@ -11,6 +11,8 @@ func TargetSummaries(v []*target.Target) []*SlimTargetSummary {
 			&SlimTargetSummary{
 				Job:       t.Job,
 				Namespace: t.Namespace,
+				Own:       t.Own,
+				Favourite: t.Favourite,
 				Metrics:   len(t.Metrics),
 				Used:      t.Used(),
 			},

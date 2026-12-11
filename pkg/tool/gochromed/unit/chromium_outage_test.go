@@ -31,5 +31,5 @@ func TestDaemonHandsOutChromiumGuard(t *testing.T) {
 func TestDaemonClosesClientItBuilt(t *testing.T) {
 	s := base.New(t)
 	s.Daemon().Close()
-	assert.Integer(t, 1, s.Source.Closed())
+	assert.Integer(t, 1, s.Chromium.Closed())
 }

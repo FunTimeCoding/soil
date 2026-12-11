@@ -12,7 +12,7 @@ func (s *Service) readyState(
 	identifier string,
 ) (string, error) {
 	var result string
-	e := s.source.Page(identifier).WithTimeout(
+	e := s.chromium.Page(identifier).WithTimeout(
 		constant.TabStateTimeout,
 	).Evaluate(x, browserConstant.ChromiumReadyStateExpression, &result)
 

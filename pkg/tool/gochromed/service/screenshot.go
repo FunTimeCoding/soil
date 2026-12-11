@@ -17,7 +17,7 @@ func (s *Service) Screenshot(
 		return nil, e
 	}
 
-	b, f := peer.Guarded(x, s.guard, s.source.Page(t.Identifier).Screenshot)
+	b, f := peer.Guarded(x, s.guard, s.chromium.Page(t.Identifier).Screenshot)
 
 	if f != nil {
 		return nil, f

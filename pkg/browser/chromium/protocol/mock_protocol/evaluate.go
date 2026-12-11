@@ -6,12 +6,16 @@ import (
 )
 
 func (p *Protocol) Evaluate(
-	_ context.Context,
-	_ string,
+	x context.Context,
+	expression string,
 	out any,
 ) error {
 	if p.failure != nil {
 		return p.failure
+	}
+
+	if p.behaviour != nil {
+		return p.behaviour.Evaluate(x, expression, out)
 	}
 
 	if p.evaluation == nil {

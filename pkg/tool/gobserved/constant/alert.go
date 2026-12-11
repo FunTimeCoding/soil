@@ -12,6 +12,8 @@ alertmanager:
 prometheus:
   host: prometheus-operated.observability
   port: 9090
+  own: [tango]
+  favourites: [host, alloy]
 `
 	AlertParameter   = "alert"
 	ListAlerts       = "list_alerts"
