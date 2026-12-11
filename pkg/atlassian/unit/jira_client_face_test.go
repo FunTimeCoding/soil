@@ -10,7 +10,7 @@ import (
 
 func TestJiraClientAndItsMockShareFace(t *testing.T) {
 	var c *jira.Client
-	m := mock_client.New(t)
+	m := mock_client.New()
 	faces := []face.JiraClient{c, m}
 	assert.Count(t, 2, faces)
 }

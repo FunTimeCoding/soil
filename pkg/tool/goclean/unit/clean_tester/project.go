@@ -10,7 +10,7 @@ import (
 
 func Project(t *testing.T) *mock_client.Client {
 	t.Helper()
-	c := mock_client.New(t)
+	c := mock_client.New()
 	c.SeedBranch(gitConstant.MainBranch, constant.FixtureMainHash)
 	c.SeedPipeline(
 		1,

@@ -14,7 +14,7 @@ func New(
 ) *Tester {
 	t.Helper()
 	result := &Tester{
-		instances: map[string]*mock_client.Client{"alfa": mock_client.New(t)},
+		instances: map[string]*mock_client.Client{"alfa": mock_client.New()},
 		Reporter:  memory.New(),
 		Source:    mock_usage_source.New(),
 		Clock:     time.Now,

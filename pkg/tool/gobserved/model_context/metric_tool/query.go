@@ -29,5 +29,7 @@ func (s *Server) query(
 		return s.answer(x, e)
 	}
 
-	return response.SuccessAny(metric_convert.QueryResult(v))
+	return response.SuccessAny(
+		metric_convert.QueryResult(v, int(a.Limit), int(a.Offset)),
+	)
 }

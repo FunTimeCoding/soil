@@ -11,8 +11,8 @@ func New(t *testing.T) *Tester {
 	t.Helper()
 
 	return &Tester{
-		Client:     ladybirdMock.New(t),
-		Credential: gocredentialdMock.New(t),
+		Client:     ladybirdMock.New(),
+		Credential: gocredentialdMock.New(),
 		Reporter:   memory.New(),
 		t:          t,
 	}

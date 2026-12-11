@@ -15,7 +15,7 @@ func Mirror(
 	c face.Client,
 ) *mock_client.Client {
 	t.Helper()
-	result := mock_client.New(t)
+	result := mock_client.New()
 	limit := constant.PageMaximum
 	cursor := 0
 

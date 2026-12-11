@@ -23,7 +23,7 @@ func TestUnknownItemIsAnsweredNotFound(t *testing.T) {
 }
 
 func TestRejectedCommandIsAnsweredAsBadRequest(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.Fail(
 		m.PlaybackCommand,
 		validation.New("One or more validation errors occurred."),

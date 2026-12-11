@@ -23,7 +23,7 @@ func TestRequestCarriesStoredAccessToken(t *testing.T) {
 	)
 	c := graph_tester.New(t).Client(
 		s,
-		mock_token_store.New(t, graph_tester.Valid()),
+		mock_token_store.New(graph_tester.Valid()),
 	)
 	assert.FatalOnError(t, c.Reachable(t.Context()))
 	x := s.Exchanges(constant.ProfilePath)
@@ -36,7 +36,7 @@ func TestExpiredTokenRefreshedAndSaved(t *testing.T) {
 	s := graph_server.New(t).
 		Route(constant.ProfilePath, http.StatusOK, graph_tester.Profile()).
 		Route(graph_tester.TokenPath(), http.StatusOK, graph_tester.Refreshed())
-	store := mock_token_store.New(t, graph_tester.Expired())
+	store := mock_token_store.New(graph_tester.Expired())
 	assert.FatalOnError(
 		t,
 		graph_tester.New(t).Client(s, store).Reachable(t.Context()),
@@ -62,7 +62,7 @@ func TestRefreshedTokenServesNextCall(t *testing.T) {
 		Route(graph_tester.TokenPath(), http.StatusOK, graph_tester.Refreshed())
 	c := graph_tester.New(t).Client(
 		s,
-		mock_token_store.New(t, graph_tester.Expired()),
+		mock_token_store.New(graph_tester.Expired()),
 	)
 	assert.FatalOnError(t, c.Reachable(t.Context()))
 	assert.FatalOnError(t, c.Reachable(t.Context()))
@@ -77,7 +77,7 @@ func TestNewerSignInInStoreReplacesTokenInMemory(t *testing.T) {
 		Route(constant.ProfilePath, http.StatusOK, graph_tester.Profile()).
 		Route(constant.ProfilePath, http.StatusOK, graph_tester.Profile()).
 		Route(graph_tester.TokenPath(), http.StatusOK, graph_tester.Refreshed())
-	store := mock_token_store.New(t, graph_tester.Valid())
+	store := mock_token_store.New(graph_tester.Valid())
 	c := graph_tester.New(t).Client(s, store)
 	assert.FatalOnError(t, c.Reachable(t.Context()))
 	assert.FatalOnError(
@@ -100,7 +100,7 @@ func TestMissingTokenNotConfigured(t *testing.T) {
 		http.StatusOK,
 		graph_tester.Profile(),
 	)
-	e := graph_tester.New(t).Client(s, mock_token_store.New(t, nil)).Reachable(
+	e := graph_tester.New(t).Client(s, mock_token_store.New(nil)).Reachable(
 		t.Context(),
 	)
 	assert.True(t, not_configured.Is(e))
@@ -164,7 +164,7 @@ func TestFailedSaveKeepsFreshToken(t *testing.T) {
 	s := graph_server.New(t).
 		Route(constant.ProfilePath, http.StatusOK, graph_tester.Profile()).
 		Route(graph_tester.TokenPath(), http.StatusOK, graph_tester.Refreshed())
-	store := mock_token_store.New(t, graph_tester.Expired())
+	store := mock_token_store.New(graph_tester.Expired())
 	store.SaveFailure = errors.New("keychain locked")
 	c := graph_tester.New(t).Client(s, store)
 	e := c.Reachable(t.Context())
@@ -189,7 +189,7 @@ func TestRefusedTokenRenewedOnce(t *testing.T) {
 		t,
 		graph_tester.New(t).Client(
 			s,
-			mock_token_store.New(t, graph_tester.Valid()),
+			mock_token_store.New(graph_tester.Valid()),
 		).Reachable(t.Context()),
 	)
 	assert.Count(t, 1, s.Exchanges(graph_tester.TokenPath()))
@@ -201,7 +201,7 @@ func TestRefusedTokenRenewedOnce(t *testing.T) {
 func TestMissingResourceNotFound(t *testing.T) {
 	e := graph_tester.New(t).Client(
 		graph_server.New(t),
-		mock_token_store.New(t, graph_tester.Valid()),
+		mock_token_store.New(graph_tester.Valid()),
 	).Reachable(t.Context())
 	assert.True(t, not_found.Is(e))
 }

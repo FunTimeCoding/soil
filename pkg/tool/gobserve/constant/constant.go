@@ -23,3 +23,8 @@ const (
 )
 
 const CopyableUsage = "Disable OSC8 links and add a copyable link instead"
+const (
+	DashboardUsage = "dashboard"
+	InstanceFlag   = "instance"
+	InstanceUsage  = "Inventory instance whose Grafana to read; optional where one instance has a Grafana"
+)

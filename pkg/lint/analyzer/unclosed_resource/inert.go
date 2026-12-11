@@ -11,23 +11,34 @@ func inert(
 	p *packages.Package,
 	t *types.TypeName,
 	methods map[string]*ast.FuncDecl,
-) bool {
+) (bool, []string) {
 	s, okay := t.Type().Underlying().(*types.Struct)
 
 	if !okay {
-		return false
+		return false, nil
 	}
 
+	var held []string
+
 	for f := range s.Fields() {
-		if carriesObligation(f.Type()) ||
-			carriesObligation(elementType(f.Type())) {
-			return false
+		for _, h := range []types.Type{f.Type(), elementType(f.Type())} {
+			if !carriesObligation(h) {
+				continue
+			}
+
+			k, named := heldType(h)
+
+			if !named {
+				return false, nil
+			}
+
+			held = append(held, k)
 		}
 	}
 
 	for _, m := range methods {
 		if startsGoroutine(m.Body) {
-			return false
+			return false, nil
 		}
 	}
 
@@ -56,5 +67,5 @@ func inert(
 		},
 	)
 
-	return result
+	return result, held
 }

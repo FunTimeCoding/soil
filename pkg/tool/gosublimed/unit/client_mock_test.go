@@ -20,14 +20,14 @@ func TestMockAnswersEveryViewAsDaemonDoes(t *testing.T) {
 		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
-	m := mock_client.New(t)
+	m := mock_client.New()
 	served := client_tester.ViewAnswers(t.Context(), c)
 	assert.Count(t, 19, served)
 	assert.Strings(t, served, client_tester.ViewAnswers(t.Context(), m))
 }
 
 func TestMockFailsOnlyMethodItIsToldTo(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.Fail(m.GetView, errors.New("view refused"))
 	_, e := m.GetViews(t.Context())
 	assert.FatalOnError(t, e)

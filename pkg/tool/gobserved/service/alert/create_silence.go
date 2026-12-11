@@ -3,6 +3,7 @@ package alert
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/prometheus/face"
+	"github.com/prometheus/alertmanager/pkg/labels"
 	"time"
 )
 
@@ -10,6 +11,7 @@ func (s *Service) CreateSilence(
 	x context.Context,
 	instance string,
 	alert string,
+	narrow labels.Matchers,
 	comment string,
 	d time.Duration,
 ) (string, error) {
@@ -24,7 +26,7 @@ func (s *Service) CreateSilence(
 		x,
 		instance,
 		func(c face.AlertmanagerClient) (string, error) {
-			return c.SetSilence(alert, comment, d, r)
+			return c.SetMatcherSilence(alert, narrow, comment, d, r)
 		},
 	)
 }

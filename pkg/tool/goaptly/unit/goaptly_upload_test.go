@@ -12,7 +12,7 @@ import (
 )
 
 func TestUploadSkipHeldHeldVersionSkipped(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	c.SeedVersions(constant.DefaultRepository, "alfa", "1.1.0")
 	output, _, code := command_tester.New(t).Run(
 		c,
@@ -29,7 +29,7 @@ func TestUploadSkipHeldHeldVersionSkipped(t *testing.T) {
 }
 
 func TestUploadSkipHeldNewVersionUploaded(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	c.SeedVersions(constant.DefaultRepository, "alfa", "1.1.0")
 	_, _, code := command_tester.New(t).Run(
 		c,
@@ -45,7 +45,7 @@ func TestUploadSkipHeldNewVersionUploaded(t *testing.T) {
 }
 
 func TestUploadSkipHeldFailedLookupNotUploaded(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	c.Fail(errors.Format("aptly refused", "test"))
 	_, failure, code := command_tester.New(t).Run(
 		c,
@@ -62,7 +62,7 @@ func TestUploadSkipHeldFailedLookupNotUploaded(t *testing.T) {
 }
 
 func TestUploadWithoutSkipHeldHeldVersionUploaded(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	c.SeedVersions(constant.DefaultRepository, "alfa", "1.1.0")
 	command_tester.New(t).Run(
 		c,

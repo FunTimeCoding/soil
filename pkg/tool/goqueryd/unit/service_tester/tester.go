@@ -19,9 +19,9 @@ type Tester struct {
 	Reporter   *memory.Memory
 	Path       string
 	EmbedModel string
-	embedder   face.ReachableEmbedder
-	reranker   queryd.Reranker
-	counter    queryd.EmbedCounter
+	embedder   func() face.ReachableEmbedder
+	reranker   func() queryd.Reranker
+	counter    func() queryd.EmbedCounter
 	service    *service.Service
 	daemon     *daemon.Daemon
 	served     *model_context_server.Server

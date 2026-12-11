@@ -5,6 +5,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert_filter"
+	prometheusConstant "github.com/funtimecoding/soil/pkg/prometheus/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/silence_request"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/unit/alert_tester"
 	"github.com/funtimecoding/soil/pkg/web/outage_tester"
 	"testing"
@@ -21,17 +23,24 @@ func TestAlertsAnswerFromNamedInstance(t *testing.T) {
 
 func TestSilencesAnswerFromNamedInstance(t *testing.T) {
 	s := alert_tester.New(t, alert_tester.WithRefusingBravo()).Service()
-	_, e := s.Silences(t.Context(), "alfa", false)
+	_, e := s.Silences(t.Context(), "alfa", false, "")
 	assert.FatalOnError(t, e)
-	_, f := s.Silences(t.Context(), "bravo", false)
+	_, f := s.Silences(t.Context(), "bravo", false, "")
 	assert.True(t, validation.Is(f))
 }
 
 func TestCreateSilenceAnswersFromNamedInstance(t *testing.T) {
 	s := alert_tester.New(t, alert_tester.WithRefusingBravo()).Service()
-	_, e := s.CreateSilence(t.Context(), "alfa", "Watchdog", "", time.Hour)
+	_, e := s.CreateSilence(t.Context(), "alfa", "Watchdog", nil, "", time.Hour)
 	assert.FatalOnError(t, e)
-	_, f := s.CreateSilence(t.Context(), "bravo", "Watchdog", "", time.Hour)
+	_, f := s.CreateSilence(
+		t.Context(),
+		"bravo",
+		"Watchdog",
+		nil,
+		"",
+		time.Hour,
+	)
 	assert.True(t, validation.Is(f))
 }
 
@@ -64,7 +73,7 @@ func TestCreateSilenceReadsItsRulesFromPrometheusPeer(t *testing.T) {
 	o := alert_tester.New(t)
 	o.Alfa().Prometheus.Failure = validation.New("bad rules request")
 	s := o.Service()
-	_, e := s.CreateSilence(t.Context(), "alfa", "Watchdog", "", time.Hour)
+	_, e := s.CreateSilence(t.Context(), "alfa", "Watchdog", nil, "", time.Hour)
 	assert.True(t, validation.Is(e))
 }
 
@@ -75,7 +84,7 @@ func TestPrometheusOutageLeavesAlertmanagerAnswering(t *testing.T) {
 	_, _, e := s.Alerts(t.Context(), "alfa", alert_filter.New())
 	assert.True(t, unavailable.Is(e))
 	assert.StringContains(t, "prometheus:alfa unreachable since", e.Error())
-	_, f := s.Silences(t.Context(), "alfa", false)
+	_, f := s.Silences(t.Context(), "alfa", false, "")
 	assert.FatalOnError(t, f)
 }
 
@@ -83,10 +92,44 @@ func TestUnreachableAlertmanagerFailsFastWithoutBeingAskedAgain(t *testing.T) {
 	o := alert_tester.New(t)
 	o.Alfa().Alertmanager.Fail(outage_tester.RefusedDial())
 	s := o.Service()
-	_, e := s.Silences(t.Context(), "alfa", false)
+	_, e := s.Silences(t.Context(), "alfa", false, "")
 	assert.True(t, unavailable.Is(e))
 	o.Alfa().Alertmanager.Fail(nil)
-	_, f := s.Silences(t.Context(), "alfa", false)
+	_, f := s.Silences(t.Context(), "alfa", false, "")
 	assert.True(t, unavailable.Is(f))
 	assert.StringContains(t, "alertmanager:alfa unreachable since", f.Error())
+}
+
+func TestSilencesFilteredByRuleOrMatchers(t *testing.T) {
+	s := alert_tester.New(t).Serving(prometheusConstant.FixtureNarrowedSilences)
+	byRule, e := s.Silences(t.Context(), "alfa", false, "Hotel")
+	assert.FatalOnError(t, e)
+	assert.Count(t, 1, byRule)
+	byMatch, f := s.Silences(t.Context(), "alfa", false, "quebec")
+	assert.FatalOnError(t, f)
+	assert.Count(t, 1, byMatch)
+	none, g := s.Silences(t.Context(), "alfa", false, "zulu")
+	assert.FatalOnError(t, g)
+	assert.Count(t, 0, none)
+}
+
+func TestSetSilenceNeedsAlert(t *testing.T) {
+	s := alert_tester.New(t).Service()
+	_, e := s.SetSilence(
+		t.Context(),
+		"alfa",
+		silence_request.New("", "", "", ""),
+	)
+	assert.True(t, validation.Is(e))
+}
+
+func TestSetSilenceRefusesInvalidDuration(t *testing.T) {
+	s := alert_tester.New(t).Service()
+	_, e := s.SetSilence(
+		t.Context(),
+		"alfa",
+		silence_request.New("Watchdog", "", "", "soon"),
+	)
+	assert.True(t, validation.Is(e))
+	assert.StringContains(t, "invalid duration", e.Error())
 }

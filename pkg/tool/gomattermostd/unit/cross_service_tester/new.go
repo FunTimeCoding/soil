@@ -28,9 +28,8 @@ func New(
 	r := memory.New()
 	o := option.New()
 	o.LitePath = filepath.Join(t.TempDir(), "mattermost.db")
-	o.Mattermost = func() chat.MattermostClient { return upstream.Client }
-	k := claude.Client()
-	o.Connector = func() face.Client { return k }
+	o.Mattermost = func() chat.MattermostClient { return upstream.NewClient() }
+	o.Connector = func() face.Client { return claude.NewClient() }
 	o.DebounceWindow = window
 	o.PurgeWindow = 365 * 24 * time.Hour
 	o.FlushInterval = constant.FixtureFlushInterval

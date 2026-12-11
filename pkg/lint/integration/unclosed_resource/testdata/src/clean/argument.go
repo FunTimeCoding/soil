@@ -18,21 +18,6 @@ func (k *Keeper) Close() {
 	k.chained.Close()
 }
 
-type Option struct {
-	Chained func() *Chained
-}
-
-func newOption(c *Chained) *Option {
-	result := &Option{}
-	result.Chained = func() *Chained { return c }
-
-	return result
-}
-
-func factory(c *Chained) func() *Chained {
-	return func() *Chained { return c }
-}
-
 func PassedToCloser() {
 	closeChained(newChained())
 }
@@ -40,14 +25,6 @@ func PassedToCloser() {
 func PassedToKeeper() {
 	k := newKeeper(newChained())
 	defer k.Close()
-}
-
-func PassedToOption() *Option {
-	return newOption(newChained())
-}
-
-func PassedToFactory() func() *Chained {
-	return factory(newChained())
 }
 
 type Embedder struct {

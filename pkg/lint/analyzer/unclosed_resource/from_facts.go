@@ -1,6 +1,9 @@
 package unclosed_resource
 
-import "github.com/funtimecoding/soil/pkg/lint/fact"
+import (
+	"github.com/funtimecoding/soil/pkg/lint/fact"
+	"maps"
+)
 
 func FromFacts(summaries []*fact.Summary) *Summaries {
 	result := &Summaries{
@@ -13,18 +16,15 @@ func FromFacts(summaries []*fact.Summary) *Summaries {
 		self:     make(map[string]bool),
 		spent:    make(map[string]bool),
 		wraps:    make(map[string]map[int]bool),
-		yields:   make(map[string]map[int]map[string]bool),
-		draws:    make(map[string]map[int]map[string]bool),
 	}
 	delegate := make(map[string][]string)
 	forward := make(map[string][]fact.Forward)
 	wrapping := make(map[string][]fact.Forward)
-	yielding := make(map[string][]fact.FieldForward)
-	drawing := make(map[string][]fact.FieldForward)
 	arranging := make(map[string][]fact.Condition)
 	spentVia := make(map[string][]string)
 	lendsVia := make(map[string][]string)
 	release := make(map[string][]fact.Release)
+	inertIf := make(map[string][]string)
 
 	for _, s := range summaries {
 		for _, k := range s.Arranges {
@@ -49,14 +49,6 @@ func FromFacts(summaries []*fact.Summary) *Summaries {
 			wrapping[k] = append(wrapping[k], all...)
 		}
 
-		for k, all := range s.Yields {
-			yielding[k] = append(yielding[k], all...)
-		}
-
-		for k, all := range s.Draws {
-			drawing[k] = append(drawing[k], all...)
-		}
-
 		for k, all := range s.Arranging {
 			arranging[k] = append(arranging[k], all...)
 		}
@@ -64,6 +56,8 @@ func FromFacts(summaries []*fact.Summary) *Summaries {
 		for _, k := range s.Inert {
 			result.inert[k] = true
 		}
+
+		maps.Copy(inertIf, s.InertIf)
 
 		for _, k := range s.Shared {
 			result.shared[k] = true
@@ -98,6 +92,8 @@ func FromFacts(summaries []*fact.Summary) *Summaries {
 		}
 	}
 
+	result.settleInert(inertIf)
+
 	for changed := true; changed; {
 		changed = false
 
@@ -108,10 +104,6 @@ func FromFacts(summaries []*fact.Summary) *Summaries {
 					changed = true
 				}
 			}
-		}
-
-		if result.markFields(yielding, drawing) {
-			changed = true
 		}
 
 		for f, all := range wrapping {

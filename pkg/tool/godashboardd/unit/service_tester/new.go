@@ -13,7 +13,7 @@ func New(
 ) *Tester {
 	t.Helper()
 	result := &Tester{
-		Prometheus: mock_client.New(t),
+		Prometheus: mock_client.New(),
 		Reporter:   memory.New(),
 		board:      FixtureBoard(),
 		litePath:   filepath.Join(t.TempDir(), "godashboardd.db"),

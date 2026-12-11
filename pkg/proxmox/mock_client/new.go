@@ -3,11 +3,9 @@ package mock_client
 import (
 	"github.com/funtimecoding/soil/pkg/proxmox/node_status"
 	"github.com/luthermonson/go-proxmox"
-	"testing"
 )
 
-func New(t *testing.T) *Client {
-	t.Helper()
+func New() *Client {
 	result := &Client{
 		nodes:              make(map[string]*proxmox.Node),
 		nodeStatuses:       make(map[string]*node_status.Status),
@@ -22,7 +20,6 @@ func New(t *testing.T) *Client {
 		version:            &proxmox.Version{},
 		nextIdentifier:     100,
 	}
-	t.Cleanup(result.Close)
 
 	return result
 }

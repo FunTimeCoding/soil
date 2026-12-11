@@ -29,16 +29,16 @@ func New(
 		var port int
 		port, result.listener = result.claim()
 		t.Cleanup(result.release)
-		result.signer = authorization_tester.Client(
-			t,
-			locator.New(webConstant.Localhost).
-				Insecure().
-				Port(port).
-				Path(webConstant.CallbackPath).
-				String(),
-		)
+		callback := locator.New(webConstant.Localhost).
+			Insecure().
+			Port(port).
+			Path(webConstant.CallbackPath).
+			String()
+		result.signer = authorization_tester.Client(t, callback)
 		result.User = authorization_tester.User()
-		w.Authorization = func() *client.Client { return result.signer }
+		w.Authorization = func() *client.Client {
+			return authorization_tester.Client(t, callback)
+		}
 	}
 
 	serve(t, result, w, setup)

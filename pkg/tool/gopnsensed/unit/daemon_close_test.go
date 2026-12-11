@@ -14,7 +14,7 @@ import (
 )
 
 func TestDaemonClosesClientItBuilt(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	o := option.New()
 	o.Source = func() face.OpnsenseClient { return c }
 	daemon.New(o, logger.New(t.Context()), memory.New()).Close()
@@ -22,7 +22,7 @@ func TestDaemonClosesClientItBuilt(t *testing.T) {
 }
 
 func TestDaemonLeavesNothingRunning(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	before := goleak.IgnoreCurrent()
 	base.New(t, c).Daemon().Close()
 	goleak.VerifyNone(t, before)

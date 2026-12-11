@@ -11,9 +11,9 @@ func New(t *testing.T) *Server {
 	t.Helper()
 
 	return &Server{
-		NationalDatabase: nvdMock.New(t),
-		SecurityTracker:  debianMock.New(t),
-		ExtendedTracker:  debianMock.New(t),
+		NationalDatabase: nvdMock.New(),
+		SecurityTracker:  debianMock.New(),
+		ExtendedTracker:  debianMock.New(),
 		Reporter:         memory.New(),
 		t:                t,
 	}

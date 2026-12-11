@@ -12,7 +12,7 @@ import (
 
 func TestRemovalPrintsNothingOnSuccess(t *testing.T) {
 	for _, arguments := range command_tester.Removals() {
-		c := mock_client.New(t)
+		c := mock_client.New()
 		var output, failure string
 		var code int
 		stray := assert.Capture(
@@ -34,7 +34,7 @@ func TestRemovalPrintsNothingOnSuccess(t *testing.T) {
 
 func TestFailedRemovalExitsWithItsMessage(t *testing.T) {
 	for _, arguments := range command_tester.Removals() {
-		c := mock_client.New(t)
+		c := mock_client.New()
 		c.Failure = errors.New("foxtrot")
 		_, failure, code := command_tester.New(t).Run(c, arguments...)
 		assert.Integer(t, 1, code)
@@ -44,7 +44,7 @@ func TestFailedRemovalExitsWithItsMessage(t *testing.T) {
 }
 
 func TestListPrefixAddressesEmitsHoldersInsidePrefix(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	alfa := "alfa"
 	bravo := "bravo"
 	c.AddressList = []*client.Address{
@@ -64,7 +64,7 @@ func TestListPrefixAddressesEmitsHoldersInsidePrefix(t *testing.T) {
 }
 
 func TestListDevicesEmitsDevices(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	c.DeviceList = []*client.Device{{Identifier: 7, Name: "alfa"}}
 	output, _, code := command_tester.New(t).Run(c, "list-devices")
 	assert.Integer(t, 0, code)

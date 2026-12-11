@@ -15,7 +15,7 @@ import (
 )
 
 func TestPrefixAddressesNameWhatHoldsEach(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	vip := m.SeedHostAddress("alfa", "192.0.2.5/32", "dcim.interface", 1)
 	vip.Role = "vip"
 	vip.DomainName = "bravo.example.org"
@@ -42,7 +42,7 @@ func TestPrefixAddressesNameWhatHoldsEach(t *testing.T) {
 }
 
 func TestPrefixAddressesRefuseNonCidrBeforeNetBox(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.Failure = unavailable.Format("netbox down")
 	_, e := client_tester.New(t, m).ListPrefixAddresses(
 		context.Background(),
@@ -74,13 +74,13 @@ func TestPrefixAddressesToolNamesHolder(t *testing.T) {
 }
 
 func TestDaemonMockListsPrefixLikeDaemon(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.SeedHostAddress("alfa", "192.0.2.5/32", "dcim.interface", 1)
 	m.SeedHostAddress("bravo", "192.0.2.130/32", "dcim.interface", 2)
 	daemon := client_tester.New(t, m)
 	every, e := daemon.ListPrefixAddresses(context.Background(), "192.0.2.0/24")
 	assert.FatalOnError(t, e)
-	mock := gonetboxdMock.New(t)
+	mock := gonetboxdMock.New()
 	mock.AddressList = every
 
 	for _, c := range []face.Client{daemon, mock} {

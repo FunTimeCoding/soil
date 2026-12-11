@@ -21,8 +21,6 @@ const (
 	DisposesCondition = "disposes"
 	ReleasesCondition = "releases"
 	WrapsCondition    = "wraps"
-	DrawsCondition    = "draws"
-	RelaysCondition   = "relays"
 	AnyField          = "<any>"
 	DirectivePrefix   = "//go:"
 	ByValueDirective  = "//goanalyze:by-value"

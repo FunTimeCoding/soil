@@ -1,17 +1,12 @@
 package mock_client
 
-import (
-	"github.com/funtimecoding/soil/pkg/openbao/status"
-	"testing"
-)
+import "github.com/funtimecoding/soil/pkg/openbao/status"
 
-func New(t *testing.T) *Client {
-	t.Helper()
+func New() *Client {
 	result := &Client{
 		status:  status.New(true, false, "2.7.1"),
 		secrets: map[string]map[string]string{},
 	}
-	t.Cleanup(result.Close)
 
 	return result
 }

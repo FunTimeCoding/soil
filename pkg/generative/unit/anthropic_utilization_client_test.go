@@ -76,6 +76,6 @@ func TestUtilizationClientAndMockHoldFace(t *testing.T) {
 		locator.NewOrigin(outage_tester.New(t).RefusedAddress()),
 	)
 	defer c.Close()
-	m := mock_client.New(t)
+	m := mock_client.New()
 	assert.Count(t, 2, []face.AnthropicClient{c, m})
 }

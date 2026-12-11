@@ -1,14 +1,9 @@
 package mock_client
 
-import (
-	"github.com/funtimecoding/soil/pkg/relational/types/result"
-	"testing"
-)
+import "github.com/funtimecoding/soil/pkg/relational/types/result"
 
-func New(t *testing.T) *Client {
-	t.Helper()
+func New() *Client {
 	c := &Client{results: make(map[string]*result.Result)}
-	t.Cleanup(c.Close)
 
 	return c
 }

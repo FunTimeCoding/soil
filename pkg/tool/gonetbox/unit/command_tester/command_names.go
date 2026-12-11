@@ -8,7 +8,7 @@ import (
 
 func (o *Tester) CommandNames() []string {
 	o.t.Helper()
-	c := mock_client.New(o.t)
+	c := mock_client.New()
 	defer c.Close()
 	var result []string
 

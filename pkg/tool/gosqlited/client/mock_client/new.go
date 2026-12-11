@@ -1,17 +1,12 @@
 package mock_client
 
-import (
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/generated/client"
-	"testing"
-)
+import "github.com/funtimecoding/soil/pkg/tool/gosqlited/generated/client"
 
-func New(t *testing.T) *Client {
-	t.Helper()
+func New() *Client {
 	result := &Client{
 		Result:    &client.QueryResult{},
 		Execution: &client.Execution{},
 	}
-	t.Cleanup(result.Close)
 
 	return result
 }

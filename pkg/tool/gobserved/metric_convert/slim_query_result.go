@@ -5,6 +5,7 @@ type SlimQueryResult struct {
 	Vector   []SlimSample `json:"vector,omitempty"`
 	Matrix   []SlimStream `json:"matrix,omitempty"`
 	Scalar   *SlimPoint   `json:"scalar,omitempty"`
+	Total    int          `json:"total"`
 	Warnings []string     `json:"warnings,omitempty"`
 	Notices  []string     `json:"notices,omitempty"`
 }

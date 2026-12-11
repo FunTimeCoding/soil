@@ -37,3 +37,18 @@ func TestModelContextAlertsNeedSelectedInstance(t *testing.T) {
 	assert.String(t, "prometheus.alfa.example", listed[0].Host)
 	assert.False(t, listed[1].Active)
 }
+
+func TestModelContextCreateSilenceRefusesInvalidMatchers(t *testing.T) {
+	c := base.New(t, base.WithoutGrafana(), base.WithAlert()).Tools()
+	assert.StringContains(
+		t,
+		"invalid matchers",
+		c.MustCallToolError(
+			constant.CreateSilence,
+			map[string]any{
+				constant.AlertParameter:    "Watchdog",
+				constant.MatchersParameter: `instance="quebec`,
+			},
+		),
+	)
+}

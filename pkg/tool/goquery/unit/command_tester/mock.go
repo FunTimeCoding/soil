@@ -8,7 +8,7 @@ import (
 
 func (o *Tester) Mock() *mock_client.Client {
 	o.t.Helper()
-	result := mock_client.New(o.t)
+	result := mock_client.New()
 	_, e := result.PostDocument(
 		o.t.Context(),
 		client.PostDocumentJSONRequestBody{

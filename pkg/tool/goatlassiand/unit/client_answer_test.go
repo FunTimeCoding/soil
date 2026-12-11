@@ -12,7 +12,7 @@ import (
 )
 
 func TestClientSeesUnknownIssueAsNotFound(t *testing.T) {
-	j := mock_client.New(t)
+	j := mock_client.New()
 	j.Fail(j.Issue, not_found.Format("Issue does not exist"))
 	_, e := client_tester.New(t).Client(j).GetIssue(
 		context.Background(),
@@ -24,7 +24,7 @@ func TestClientSeesUnknownIssueAsNotFound(t *testing.T) {
 }
 
 func TestClientSeesRejectedQueryAsValidation(t *testing.T) {
-	j := mock_client.New(t)
+	j := mock_client.New()
 	j.Fail(j.Search, validation.New("Error in the JQL Query"))
 	_, e := client_tester.New(t).Client(j).SearchIssues(
 		context.Background(),
@@ -36,7 +36,7 @@ func TestClientSeesRejectedQueryAsValidation(t *testing.T) {
 }
 
 func TestClientSeesOutageAsNeitherNotFoundNorEmpty(t *testing.T) {
-	j := mock_client.New(t)
+	j := mock_client.New()
 	j.Fail(j.Search, detail_error.New("Service unavailable", "503"))
 	result, e := client_tester.New(t).Client(j).SearchIssues(
 		context.Background(),
@@ -49,6 +49,6 @@ func TestClientSeesOutageAsNeitherNotFoundNorEmpty(t *testing.T) {
 }
 
 func TestClientReachesGoatlassiand(t *testing.T) {
-	c := client_tester.New(t).Client(mock_client.New(t))
+	c := client_tester.New(t).Client(mock_client.New())
 	assert.FatalOnError(t, c.Reachable(context.Background()))
 }

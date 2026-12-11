@@ -16,7 +16,7 @@ import (
 func TestOpnsenseOutageIsAnsweredUnavailableWithoutCaptureOverRest(
 	t *testing.T,
 ) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	c.Failure = outage_tester.RefusedDial()
 	r := memory.New()
 	s := client_tester.New(t, c, base.WithReporter(r))
@@ -30,7 +30,7 @@ func TestOpnsenseOutageIsAnsweredUnavailableWithoutCaptureOverRest(
 }
 
 func TestOpnsenseOutageFailsToolWithoutCapture(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	c.Failure = outage_tester.RefusedDial()
 	b := base.New(t, c)
 	v := b.Tools()
@@ -43,13 +43,13 @@ func TestOpnsenseOutageFailsToolWithoutCapture(t *testing.T) {
 }
 
 func TestDaemonHandsOutOpnsenseGuard(t *testing.T) {
-	_, okay := base.New(t, mock_client.New(t)).Daemon().Workers()[0].(*peer.Guard)
+	_, okay := base.New(t, mock_client.New()).Daemon().Workers()[0].(*peer.Guard)
 	assert.True(t, okay)
 }
 
 func TestWaitAnswersOnceOpnsenseAnswers(t *testing.T) {
 	assert.FatalOnError(
 		t,
-		base.New(t, mock_client.New(t)).Daemon().Wait(t.Context()),
+		base.New(t, mock_client.New()).Daemon().Wait(t.Context()),
 	)
 }

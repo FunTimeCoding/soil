@@ -93,13 +93,13 @@ func TestDiscordClientAndItsMockShareFace(t *testing.T) {
 	s := upstream_server.New(t)
 	faces := []face.DiscordClient{
 		discord_client_tester.New(t).Client(s.URL),
-		mock_client.New(t, 7, "bravo"),
+		mock_client.New(7, "bravo"),
 	}
 	assert.Count(t, 2, faces)
 }
 
 func TestDiscordMockClearDeletesEveryMessage(t *testing.T) {
-	c := mock_client.New(t, 7, "bravo")
+	c := mock_client.New(7, "bravo")
 	c.AddMessage(5, 1, "first")
 	c.AddMessage(5, 2, "second")
 	assert.Integer(t, 2, c.MustClear(5))
@@ -107,7 +107,7 @@ func TestDiscordMockClearDeletesEveryMessage(t *testing.T) {
 }
 
 func TestDiscordMockChannelLookup(t *testing.T) {
-	c := mock_client.New(t, 7, "bravo")
+	c := mock_client.New(7, "bravo")
 	c.AddChannel(3, 4, "general")
 	assert.String(t, "general", c.MustChannel(4).Name())
 	_, e := c.Channel(9)

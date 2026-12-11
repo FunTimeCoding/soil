@@ -20,7 +20,7 @@ func TestMockAnswersUnknownSecretAsDaemonDoes(t *testing.T) {
 		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
-	m := mock_client.New(t)
+	m := mock_client.New()
 	x := t.Context()
 
 	for _, f := range []face.Client{c, m} {

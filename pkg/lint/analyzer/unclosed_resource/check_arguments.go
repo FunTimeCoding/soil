@@ -16,8 +16,6 @@ func checkArguments(
 	body *ast.BlockStmt,
 	s *Summaries,
 ) {
-	sinks := callSinks(p, body)
-	returned := returnedCalls(p, body)
 	ast.Inspect(
 		body,
 		func(n ast.Node) bool {
@@ -37,7 +35,6 @@ func checkArguments(
 				owner, okay := ast.Unparen(a).(*ast.CallExpr)
 
 				if !okay || s.takes(f, i) ||
-					s.handedOn(c, f, i, sinks, returned) ||
 					!s.obligates(p.TypesInfo.TypeOf(owner)) ||
 					!s.freshRoot(p, owner) ||
 					s.isUnowned(

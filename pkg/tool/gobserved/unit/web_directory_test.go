@@ -23,6 +23,61 @@ func TestPageListsTargetsFolded(t *testing.T) {
 	m.AssertClassesStyled(page)
 }
 
+func TestPageFoldedTargetCarriesNoTable(t *testing.T) {
+	s := base.New(t, base.WithMetric())
+	s.Metric.SeedDirectory()
+	page := s.Served().Body(t, "/")
+	m := markup_tester.New(t)
+	m.AssertCount(0, page, "details.directory-target tr")
+	m.AssertAttribute(
+		"/target?instance=alfa&job=foxtrot&namespace=",
+		page,
+		"details.directory-target:last-of-type",
+		"hx-get",
+	)
+	m.AssertAttribute(
+		"toggle once",
+		page,
+		"details.directory-target",
+		"hx-trigger",
+	)
+	m.AssertAttribute(
+		"find .directory-body",
+		page,
+		"details.directory-target",
+		"hx-target",
+	)
+	m.AssertAttribute(
+		"/?instance=alfa&query=alfa",
+		page,
+		"details.directory-target .directory-body a",
+		"href",
+	)
+}
+
+func TestTargetRouteAnswersItsTable(t *testing.T) {
+	s := base.New(t, base.WithMetric())
+	s.Metric.SeedDirectory()
+	fragment := s.Served().ExtendedBody(
+		t,
+		"/target?instance=alfa&job=alfa&namespace=bravo",
+	)
+	assert.False(t, strings.Contains(fragment, "<html"))
+	m := markup_tester.New(t)
+	m.AssertCount(3, fragment, "tbody tr")
+	m.AssertText("alert Hotel", fragment, "td .chip")
+}
+
+func TestTargetRouteUnknownTargetNotFound(t *testing.T) {
+	s := base.New(t, base.WithMetric())
+	s.Metric.SeedDirectory()
+	assert.Integer(
+		t,
+		http.StatusNotFound,
+		s.Served().Status(t, "/target?instance=alfa&job=zulu&namespace="),
+	)
+}
+
 func TestPageFilterOpensWhatMatches(t *testing.T) {
 	s := base.New(t, base.WithMetric())
 	s.Metric.SeedDirectory()
@@ -30,6 +85,8 @@ func TestPageFilterOpensWhatMatches(t *testing.T) {
 	m := markup_tester.New(t)
 	m.AssertCount(1, page, "details.directory-target")
 	m.AssertCount(1, page, "details.directory-target[open]")
+	m.AssertCount(0, page, "details.directory-target[hx-get]")
+	m.AssertCount(1, page, "details.directory-target tbody tr")
 	m.AssertText("charlie", page, "td mark.highlight")
 	m.AssertAttribute("charlie", page, "form.entry input[name=query]", "value")
 }

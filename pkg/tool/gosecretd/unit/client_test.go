@@ -46,7 +46,7 @@ func TestClientCoversEveryOperation(t *testing.T) {
 func TestClientAndMockHoldFace(t *testing.T) {
 	c := client.New(locator.New("gosecretd.test"), bearer.New("token"))
 	defer c.Close()
-	m := mock_client.New(t)
+	m := mock_client.New()
 
 	for _, f := range []face.Client{c, m} {
 		assert.NotNil(t, f)

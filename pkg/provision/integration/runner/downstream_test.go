@@ -56,7 +56,7 @@ func TestApplyWithChangesTriggersDownstream(t *testing.T) {
 }
 
 func TestDownstreamWithRunQueuedIsNotCaptured(t *testing.T) {
-	c := mock_client.New(t, "alfa")
+	c := mock_client.New("alfa")
 	c.Fail(c.PostTrigger, conflict.Format("run already queued"))
 	s := runner_tester.New(t, runner_tester.WithDownstream(c))
 	response := make(chan *trigger.Result, 1)

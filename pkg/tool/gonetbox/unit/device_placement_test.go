@@ -8,7 +8,7 @@ import (
 )
 
 func TestUpdateDeviceTypeRoleAndSiteFlagsSent(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	defer c.Close()
 	_, _, code := command_tester.New(t).Run(
 		c,

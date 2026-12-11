@@ -2,6 +2,7 @@ package guard
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/guard/git_call"
+	"github.com/funtimecoding/soil/pkg/tool/goclaude/guard/github_call"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/guard/ripgrep_call"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/guard/shell_script"
 	"strings"
@@ -20,6 +21,10 @@ func AskReason(command string) string {
 	}
 
 	if r := ripgrep_call.AskReason(s, command); r != "" {
+		reasons = append(reasons, r)
+	}
+
+	if r := github_call.AskReason(s, command); r != "" {
 		reasons = append(reasons, r)
 	}
 

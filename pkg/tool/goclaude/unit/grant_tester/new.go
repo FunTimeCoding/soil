@@ -10,7 +10,7 @@ func New(t *testing.T) *Tester {
 	t.Helper()
 	result := &Tester{
 		t:         t,
-		Mock:      mock_client.New(t),
+		Mock:      mock_client.New(),
 		Session:   "grant-session",
 		Directory: t.TempDir(),
 	}

@@ -10,7 +10,7 @@ import (
 
 func TestSentryClientAndItsMockShareFace(t *testing.T) {
 	c := sentry_tester.New(t).Client("https://sentry.example")
-	m := mock_client.New(t)
+	m := mock_client.New()
 	faces := []face.SentryClient{c, m}
 	assert.Count(t, 2, faces)
 }

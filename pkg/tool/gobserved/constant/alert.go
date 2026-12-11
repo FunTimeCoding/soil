@@ -15,12 +15,13 @@ prometheus:
   own: [tango]
   favourites: [host, alloy]
 `
-	AlertParameter   = "alert"
-	ListAlerts       = "list_alerts"
-	ListSilences     = "list_silences"
-	CreateSilence    = "create_silence"
-	DeleteSilence    = "delete_silence"
-	GetStatus        = "get_status"
-	AlertmanagerPeer = "alertmanager"
-	PrometheusPeer   = "prometheus"
+	AlertParameter    = "alert"
+	MatchersParameter = "matchers"
+	ListAlerts        = "list_alerts"
+	ListSilences      = "list_silences"
+	CreateSilence     = "create_silence"
+	DeleteSilence     = "delete_silence"
+	GetStatus         = "get_status"
+	AlertmanagerPeer  = "alertmanager"
+	PrometheusPeer    = "prometheus"
 )

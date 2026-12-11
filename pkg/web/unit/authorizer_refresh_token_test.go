@@ -59,7 +59,7 @@ func TestRefreshTokenParallelRefreshesKeepSignIn(t *testing.T) {
 
 func TestRefreshTokenWithoutSignInNamesLogin(t *testing.T) {
 	o := refresh_token_tester.New(t)
-	_, e := o.Token(o.Authorizer(t.TempDir(), mock_token_store.New(t, nil)))
+	_, e := o.Token(o.Authorizer(t.TempDir(), mock_token_store.New(nil)))
 	assert.String(
 		t,
 		join.Empty("not signed in at ", o.Gate.Issuer(), ": run gogate login"),

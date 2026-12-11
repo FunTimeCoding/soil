@@ -41,4 +41,5 @@ const (
 	TriggerType   = "keyup changed delay:200ms"
 	TriggerForm   = "input delay:200ms, submit"
 	TriggerShown  = "intersect once"
+	TriggerOpened = "toggle once"
 )

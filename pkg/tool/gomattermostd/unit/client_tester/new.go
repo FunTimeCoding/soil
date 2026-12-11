@@ -1,6 +1,7 @@
 package client_tester
 
 import (
+	"github.com/funtimecoding/soil/pkg/chat/face"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost_client_tester"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
@@ -42,7 +43,9 @@ func New(
 		t,
 		service_tester.New(
 			t,
-			service_tester.WithMattermost(upstream.Client),
+			service_tester.WithMattermost(
+				func() face.MattermostClient { return upstream.NewClient() },
+			),
 		).Daemon(),
 		memory.New(),
 	)

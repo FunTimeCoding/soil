@@ -22,7 +22,7 @@ func New(
 
 	result := &Tester{
 		Directory: p.directory,
-		Memory:    mock_client.New(t),
+		Memory:    mock_client.New(),
 		Reporter:  memory.New(),
 		t:         t,
 	}

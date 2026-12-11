@@ -9,7 +9,7 @@ import (
 )
 
 func TestMockAnswersAffectedSystemsLikeDaemon(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	x := t.Context()
 	m.SeedAffectedSystems(
 		&client.AffectedSystems{

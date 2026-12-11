@@ -98,7 +98,7 @@ func TestDiscordDirectMessageOpensChannel(t *testing.T) {
 }
 
 func TestDiscordMockReplyReferencesMessage(t *testing.T) {
-	c := mock_client.New(t, 7, "bravo")
+	c := mock_client.New(7, "bravo")
 	m := c.MustPostSimple(5, "hello")
 	r := c.MustReply(m, "again")
 	assert.Any(t, m.Identifier, *r.Raw.MessageReference.MessageID)
@@ -106,7 +106,7 @@ func TestDiscordMockReplyReferencesMessage(t *testing.T) {
 }
 
 func TestDiscordMockReactMissingMessageNotFound(t *testing.T) {
-	c := mock_client.New(t, 7, "bravo")
+	c := mock_client.New(7, "bravo")
 	c.MustReact(c.MustPostSimple(6, "x"), "👍")
 	assert.Count(t, 1, c.Reacted)
 	e := c.React(message.New(&discord.Message{ID: 99, ChannelID: 6}), "👍")

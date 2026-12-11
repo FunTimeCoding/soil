@@ -54,6 +54,36 @@ func (s *Server) registerCertificates() {
 	)
 	s.server.AddTool(
 		mcp.NewTool(
+			constant.CheckCertificate,
+			mcp.WithDescription(
+				"Connect to an endpoint from this daemon and read the certificate chain it serves: each certificate's names, validity and fingerprint, whether the public roots and whether this authority's chain verify it, and the record when this authority issued it. A server that cannot be reached or upgraded is reported in failure.",
+			),
+			mcp.WithString(
+				constant.HostParameter,
+				mcp.Required(),
+				mcp.Description("A name or an address."),
+			),
+			mcp.WithNumber(
+				constant.PortParameter,
+				mcp.Description("The TCP port (default: 443)."),
+			),
+			mcp.WithString(
+				constant.ServerNameParameter,
+				mcp.Description(
+					"The name sent and verified (default: the host).",
+				),
+			),
+			mcp.WithString(
+				constant.UpgradeParameter,
+				mcp.Description(
+					"smtp or postgres to upgrade a plain connection first; empty for TLS from the start.",
+				),
+			),
+		),
+		mcp.NewTypedToolHandler(s.checkCertificate),
+	)
+	s.server.AddTool(
+		mcp.NewTool(
 			constant.RevokeCertificate,
 			mcp.WithDescription(
 				"Revoke a certificate. The record is kept and appears in the revocation list of its issuer.",

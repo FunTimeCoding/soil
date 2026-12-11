@@ -50,7 +50,7 @@ func (o *Tester) Serving(payload string) *alert.Service {
 			)
 		},
 		func(*instance.Instance) face.PrometheusClient {
-			return mock_client.New(o.t)
+			return mock_client.New()
 		},
 		memory.New(),
 	)

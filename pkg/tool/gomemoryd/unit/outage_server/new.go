@@ -20,7 +20,7 @@ func New(
 	r *memory.Memory,
 ) (*model_context_server.Server, func() error) {
 	t.Helper()
-	q := mock_client.New(t)
+	q := mock_client.New()
 	q.Failure = outage_tester.RefusedDial()
 	o := option.New()
 	o.LitePath = filepath.Join(t.TempDir(), "memory.db")

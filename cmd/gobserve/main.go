@@ -20,6 +20,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/common"
 	"github.com/funtimecoding/soil/pkg/tool/gobserve"
 	gobserveConstant "github.com/funtimecoding/soil/pkg/tool/gobserve/constant"
+	observeClient "github.com/funtimecoding/soil/pkg/tool/gobserved/client"
+	observeFace "github.com/funtimecoding/soil/pkg/tool/gobserved/face"
 )
 
 func main() {
@@ -34,6 +36,7 @@ func main() {
 		return client.NewEnvironment()
 	}
 	c.Opsgenie = func() *opsgenie.Client { return common.Opsgenie() }
+	c.Observe = func() observeFace.Client { return observeClient.NewEnvironment() }
 	l := option.New()
 	l.Namespaces = environment.Slice(
 		prometheusConstant.LokiNamespaceEnvironment,

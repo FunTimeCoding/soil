@@ -13,7 +13,7 @@ func New(
 ) *Server {
 	t.Helper()
 	result := &Server{
-		Memory:         mock_client.New(t),
+		Memory:         mock_client.New(),
 		Reporter:       memory.New(),
 		inventory:      inventory.New(),
 		indexDirectory: t.TempDir(),

@@ -17,5 +17,11 @@ func (c *Client) GetDashboardExport(
 		return nil, c.Failure
 	}
 
-	return &client.Export{Dropped: []string{}}, nil
+	result := c.Exported
+
+	if result.Dropped == nil {
+		result.Dropped = []string{}
+	}
+
+	return &result, nil
 }

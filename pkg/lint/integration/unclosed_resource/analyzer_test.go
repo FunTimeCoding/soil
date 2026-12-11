@@ -9,7 +9,12 @@ import (
 
 func TestFlagged(t *testing.T) {
 	results := lint_tester.New(t).UnclosedResource("testdata/src/flagged")
-	testutil.AssertBlocked(t, results, 19)
+	testutil.AssertBlocked(t, results, 20)
+	testutil.AssertBlockedContains(
+		t,
+		results,
+		"factory Make returns c, which it did not build",
+	)
 	testutil.AssertBlockedContains(t, results, "PanicClose(r.Body)")
 	testutil.AssertBlockedContains(t, results, "local is never closed")
 	testutil.AssertBlockedContains(t, results, "c is never closed")
@@ -86,16 +91,33 @@ func TestEmbeddedWithoutOwnership(t *testing.T) {
 
 func TestInertTypesCarryNoObligation(t *testing.T) {
 	results := lint_tester.New(t).UnclosedResource("testdata/src/inert")
-	testutil.AssertBlocked(t, results, 14)
+	testutil.AssertBlocked(t, results, 15)
 
 	for _, name := range []string{
 		"a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n",
+		"o",
 	} {
 		testutil.AssertBlockedContains(
 			t,
 			results,
 			join.Empty(name, " is never closed"),
 		)
+	}
+}
+
+func TestFactoryReturnsWhatItBuilds(t *testing.T) {
+	results := lint_tester.New(t).UnclosedResource("testdata/src/factory")
+	testutil.AssertBlocked(t, results, 9)
+
+	for _, returned := range []string{
+		"returns r,",
+		"returns h.resource,",
+		"returns arranged(t),",
+		"returns c,",
+		"returns k,",
+		"returns a,",
+	} {
+		testutil.AssertBlockedContains(t, results, returned)
 	}
 }
 

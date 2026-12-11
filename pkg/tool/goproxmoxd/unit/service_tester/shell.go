@@ -11,7 +11,7 @@ func (o *Tester) shell(i *instance.Instance) (face.SSHClient, error) {
 		return o.Instance(i.Name).Shell, nil
 	}
 
-	result := mock_client.New(o.t)
+	result := mock_client.New()
 	o.dialled = append(o.dialled, result)
 
 	return result, nil

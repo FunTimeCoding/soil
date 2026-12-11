@@ -25,6 +25,28 @@ type Client interface {
 		instance string,
 		identifier string,
 	) (*client.Export, error)
+	GetAlerts(
+		x context.Context,
+		p *client.GetAlertsParams,
+	) (*client.AlertResult, error)
+	GetSilences(
+		x context.Context,
+		p *client.GetSilencesParams,
+	) (*client.SilenceResult, error)
+	PostSilence(
+		x context.Context,
+		instance string,
+		v client.SilenceRequest,
+	) (string, error)
+	DeleteSilence(
+		x context.Context,
+		instance string,
+		identifier string,
+	) error
+	GetRules(
+		x context.Context,
+		p *client.GetRulesParams,
+	) (*client.RuleResult, error)
 	Reachable(x context.Context) error
 	Address() string
 	Close()

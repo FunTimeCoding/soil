@@ -15,13 +15,13 @@ import (
 func TestClientAndItsMockShareFace(t *testing.T) {
 	c := prometheus.New("127.0.0.1", 0, false, "", "")
 	t.Cleanup(c.Close)
-	m := mock_client.New(t)
+	m := mock_client.New()
 	faces := []face.PrometheusClient{c, m}
 	assert.Count(t, 2, faces)
 }
 
 func TestMockAnswersWhatWasSeeded(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	r := query_result.New(nil, nil, nil)
 	m.SeedResult(constant.Up, r)
 	m.SeedFloat("free", 0.25)
@@ -34,7 +34,7 @@ func TestMockAnswersWhatWasSeeded(t *testing.T) {
 }
 
 func TestMockFailsEveryCallOnFailure(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.SeedFloat("free", 0.25)
 	m.Failure = unavailable.Format("prometheus maintenance")
 	_, e := m.QueryFloat("free", time.Now())

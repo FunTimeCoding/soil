@@ -1,7 +1,6 @@
 package web
 
 import (
-	inventoryConstant "github.com/funtimecoding/soil/pkg/inventory/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/web/directory_page"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
@@ -26,12 +25,7 @@ func (s *Server) directory(
 	}
 
 	values := q.URL.Query()
-	instance := values.Get(inventoryConstant.InstanceParameter)
-
-	if instance == "" {
-		instance = s.instances[0]
-	}
-
+	instance := s.instance(values)
 	d, e := s.metric.CachedDirectory(q.Context(), instance)
 
 	if e != nil {

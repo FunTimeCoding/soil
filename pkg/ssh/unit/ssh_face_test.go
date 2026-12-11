@@ -13,7 +13,7 @@ import (
 
 func TestClientAndItsMockKeepSSHFace(t *testing.T) {
 	c := ssh.NewWithPassword("alfa", "alfa.example", "secret", false)
-	m := mock_client.New(t)
+	m := mock_client.New()
 	clients := []face.SSHClient{c, m}
 	m.Close()
 	assert.Count(t, 2, clients)

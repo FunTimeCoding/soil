@@ -25,7 +25,7 @@ func TestClearDeletesRootsAndReplies(t *testing.T) {
 				CreateAt: 2,
 			},
 		),
-	).Client
+	).Client()
 	n, e := c.Clear(t.Context(), &model.Channel{Id: "echo"})
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 2, n)
@@ -48,7 +48,7 @@ func TestClearOldKeepsNewestAndRecent(t *testing.T) {
 			&model.Post{Id: "recent", UserId: "bot", CreateAt: 200},
 			&model.Post{Id: "newest", UserId: "bot", CreateAt: 300},
 		),
-	).Client
+	).Client()
 	n, skipped, e := c.ClearOld(
 		t.Context(),
 		&model.Channel{Id: "echo"},

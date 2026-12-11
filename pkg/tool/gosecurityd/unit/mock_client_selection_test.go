@@ -10,7 +10,7 @@ import (
 )
 
 func TestMockSelectsSystemsLikeDaemon(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	x := t.Context()
 
 	for name, labels := range map[string]map[string]string{

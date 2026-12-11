@@ -18,7 +18,7 @@ import (
 func TestTeamsClientAndMockShareFace(t *testing.T) {
 	faces := []face.TeamsClient{
 		teams_tester.New(t, graph_server.New(t)),
-		mock_client.New(t),
+		mock_client.New(),
 	}
 	assert.Count(t, 2, faces)
 }

@@ -12,7 +12,7 @@ import (
 )
 
 func TestClientReadsProject(t *testing.T) {
-	j := mock_client.New(t)
+	j := mock_client.New()
 	j.AddProject(&jira.Project{Key: "ALFA", Name: "Alfa Operations"})
 	p, e := client_tester.New(t).Client(j).GetProject(t.Context(), "ALFA")
 	assert.FatalOnError(t, e)
@@ -21,7 +21,7 @@ func TestClientReadsProject(t *testing.T) {
 }
 
 func TestClientSeesUnknownProjectAsNotFound(t *testing.T) {
-	_, e := client_tester.New(t).Client(mock_client.New(t)).GetProject(
+	_, e := client_tester.New(t).Client(mock_client.New()).GetProject(
 		t.Context(),
 		"BRAVO",
 	)
@@ -29,7 +29,7 @@ func TestClientSeesUnknownProjectAsNotFound(t *testing.T) {
 }
 
 func TestClientReadsBody(t *testing.T) {
-	spaces, e := client_tester.New(t).Client(mock_client.New(t)).ListSpaces(
+	spaces, e := client_tester.New(t).Client(mock_client.New()).ListSpaces(
 		context.Background(),
 	)
 	assert.FatalOnError(t, e)
@@ -39,7 +39,7 @@ func TestClientReadsBody(t *testing.T) {
 func TestClientAcceptsNoContent(t *testing.T) {
 	assert.FatalOnError(
 		t,
-		client_tester.New(t).Client(mock_client.New(t)).TransitionIssue(
+		client_tester.New(t).Client(mock_client.New()).TransitionIssue(
 			context.Background(),
 			"ALFA-1",
 			"bravo",
@@ -48,7 +48,7 @@ func TestClientAcceptsNoContent(t *testing.T) {
 }
 
 func TestClientRefusesFailedWrite(t *testing.T) {
-	j := mock_client.New(t)
+	j := mock_client.New()
 	j.Fail(j.Transition, detail_error.New("Transition is not valid", "400"))
 	e := client_tester.New(t).Client(j).TransitionIssue(
 		context.Background(),

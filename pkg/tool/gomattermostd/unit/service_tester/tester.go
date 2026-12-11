@@ -14,8 +14,8 @@ type Tester struct {
 	Mattermost *mock_client.Client
 	Reporter   *memory.Memory
 	Path       string
-	client     chat.MattermostClient
-	connector  goclauded.Client
+	client     func() chat.MattermostClient
+	connector  func() goclauded.Client
 	monitor    bool
 	service    *service.Service
 	daemon     *daemon.Daemon

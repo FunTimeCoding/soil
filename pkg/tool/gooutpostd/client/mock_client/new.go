@@ -1,14 +1,9 @@
 package mock_client
 
-import (
-	"github.com/funtimecoding/soil/pkg/tool/gooutpostd/generated/client"
-	"testing"
-)
+import "github.com/funtimecoding/soil/pkg/tool/gooutpostd/generated/client"
 
-func New(t *testing.T) *Client {
-	t.Helper()
+func New() *Client {
 	result := &Client{HostValue: &client.Host{}}
-	t.Cleanup(result.Close)
 
 	return result
 }

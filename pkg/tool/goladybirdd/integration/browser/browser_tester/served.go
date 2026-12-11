@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/tool/gocredentiald/client/mock_client"
 	credentialFace "github.com/funtimecoding/soil/pkg/tool/gocredentiald/face"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/daemon"
@@ -14,7 +15,7 @@ import (
 )
 
 func (b *Tester) Served(
-	k credentialFace.Client,
+	k *mock_client.Client,
 	r *memory.Memory,
 ) *model_context_server.Server {
 	b.t.Helper()

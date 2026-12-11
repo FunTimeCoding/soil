@@ -1,19 +1,39 @@
 package unit
 
 import (
+	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/unit/publish_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gosecret"
+	"net"
 	"net/url"
 	"path/filepath"
 	"testing"
 )
 
 func TestEveryToolIsRegistered(t *testing.T) {
-	assert.Count(t, 12, base.New(t).Tools().ListTools())
+	assert.Count(t, 13, base.New(t).Tools().ListTools())
+}
+
+func TestCheckCertificateThroughToolsReportsFailure(t *testing.T) {
+	l, e := net.Listen("tcp", "127.0.0.1:0")
+	assert.FatalOnError(t, e)
+	port := l.Addr().(*net.TCPAddr).Port
+	assert.FatalOnError(t, l.Close())
+	answer := base.New(t).Tools().MustCallTool(
+		constant.CheckCertificate,
+		map[string]any{
+			constant.HostParameter:    "127.0.0.1",
+			constant.PortParameter:    port,
+			constant.UpgradeParameter: constant.UpgradeMail,
+		},
+	)
+	assert.StringContains(t, `"starttls": "smtp"`, answer)
+	assert.StringContains(t, fmt.Sprintf(`"port": %d`, port), answer)
+	assert.StringContains(t, "connection refused", answer)
 }
 
 func TestChainIsBuiltThroughTools(t *testing.T) {

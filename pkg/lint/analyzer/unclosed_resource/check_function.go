@@ -38,6 +38,7 @@ func checkFunction(
 	checkArguments(p, results, body, s)
 	owned := ownedLocals(p, body, s)
 	checkEmbeds(p, results, body, s, owned)
+	checkFactories(p, results, body, s)
 
 	for _, t := range transfers(p, body) {
 		if ownsValue(p, body, s, owned, t.Value) &&

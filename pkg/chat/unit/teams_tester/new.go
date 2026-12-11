@@ -16,7 +16,7 @@ func New(
 	result := teams.New(
 		graph_tester.New(t).Client(
 			s,
-			mock_token_store.New(t, graph_tester.Valid()),
+			mock_token_store.New(graph_tester.Valid()),
 		),
 	)
 	t.Cleanup(result.Close)

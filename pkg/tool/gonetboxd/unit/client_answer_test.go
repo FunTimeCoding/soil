@@ -13,7 +13,7 @@ import (
 )
 
 func TestClientReadsDaemon(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.SeedDevice("alfa")
 	c := client_tester.New(t, m)
 	v, e := c.GetDevice(context.Background(), "alfa")
@@ -23,7 +23,7 @@ func TestClientReadsDaemon(t *testing.T) {
 }
 
 func TestClientAnswersUnknownDeviceAsNotFound(t *testing.T) {
-	_, e := client_tester.New(t, mock_client.New(t)).GetDevice(
+	_, e := client_tester.New(t, mock_client.New()).GetDevice(
 		context.Background(),
 		"alfa",
 	)
@@ -31,7 +31,7 @@ func TestClientAnswersUnknownDeviceAsNotFound(t *testing.T) {
 }
 
 func TestClientAnswersRejectedCreateAsValidation(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.Fail(m.CreateSite, validation.New("slug: exists"))
 	_, e := client_tester.New(t, m).CreateSite(context.Background(), "alfa")
 	assert.True(t, validation.Is(e))
@@ -39,7 +39,7 @@ func TestClientAnswersRejectedCreateAsValidation(t *testing.T) {
 }
 
 func TestClientAnswersRefusedTokenAsReported(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.Fail(m.CreateSite, unexpected.Format("netbox status 403: no permission"))
 	_, e := client_tester.New(t, m).CreateSite(context.Background(), "alfa")
 	assert.True(t, reported.Is(e))

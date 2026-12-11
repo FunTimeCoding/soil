@@ -13,7 +13,7 @@ import (
 )
 
 func TestMockClaimsReleasesAndStreams(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	x := t.Context()
 	_, e := m.PutClaim(x, "jira-ABC-1", "alfa@host.example")
 	assert.FatalOnError(t, e)
@@ -38,7 +38,7 @@ func TestMockClaimsReleasesAndStreams(t *testing.T) {
 }
 
 func TestMockFailsEveryOperation(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.Failure = errors.New("alfa")
 	x := t.Context()
 	assert.Error(t, m.Reachable(x))

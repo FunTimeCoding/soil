@@ -2,12 +2,17 @@ package metric_convert
 
 import (
 	"fmt"
+	"github.com/funtimecoding/soil/pkg/generative/model_context/paginate"
 	"github.com/funtimecoding/soil/pkg/prometheus/query_result"
 	"github.com/prometheus/common/model"
 	"time"
 )
 
-func QueryResult(r *query_result.Result) *SlimQueryResult {
+func QueryResult(
+	r *query_result.Result,
+	limit int,
+	offset int,
+) *SlimQueryResult {
 	result := &SlimQueryResult{
 		Type:     r.Value.Type().String(),
 		Warnings: r.Warnings,
@@ -16,7 +21,9 @@ func QueryResult(r *query_result.Result) *SlimQueryResult {
 
 	switch t := r.Value.(type) {
 	case model.Vector:
-		for _, s := range t {
+		result.Total = len(t)
+
+		for _, s := range paginate.Slice(t, limit, offset) {
 			result.Vector = append(
 				result.Vector,
 				SlimSample{
@@ -27,7 +34,9 @@ func QueryResult(r *query_result.Result) *SlimQueryResult {
 			)
 		}
 	case model.Matrix:
-		for _, s := range t {
+		result.Total = len(t)
+
+		for _, s := range paginate.Slice(t, limit, offset) {
 			stream := SlimStream{Metric: metricToMap(s.Metric)}
 
 			for _, p := range s.Values {
@@ -43,6 +52,7 @@ func QueryResult(r *query_result.Result) *SlimQueryResult {
 			result.Matrix = append(result.Matrix, stream)
 		}
 	case *model.Scalar:
+		result.Total = 1
 		result.Scalar = &SlimPoint{
 			Value:     t.Value.String(),
 			Timestamp: t.Timestamp.Time().Format(time.RFC3339),

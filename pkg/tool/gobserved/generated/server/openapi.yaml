@@ -167,16 +167,448 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /api/alerts:
+    get:
+      operationId: getAlerts
+      parameters:
+      - $ref: "#/components/parameters/Instance"
+      - name: active
+        in: query
+        description: Include active alerts; all states when no state is named.
+        schema:
+          type: boolean
+      - name: silenced
+        in: query
+        schema:
+          type: boolean
+      - name: inhibited
+        in: query
+        schema:
+          type: boolean
+      - name: unprocessed
+        in: query
+        schema:
+          type: boolean
+      - name: filter
+        in: query
+        description: Comma-separated label matchers, as Alertmanager takes them.
+        schema:
+          type: string
+      - name: receiver
+        in: query
+        description: Regex on the receiver.
+        schema:
+          type: string
+      - $ref: "#/components/parameters/Limit"
+      - $ref: "#/components/parameters/Offset"
+      responses:
+        "200":
+          description: The alerts, their total and their severity and state counts.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AlertResult"
+        "400":
+          description: Several instances have the part and none was named, or the request is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No such instance, it lacks the part asked for, or no such silence.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: The upstream is down.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to read the upstream.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /api/silences:
+    get:
+      operationId: getSilences
+      parameters:
+      - $ref: "#/components/parameters/Instance"
+      - name: expired
+        in: query
+        description: Include expired silences.
+        schema:
+          type: boolean
+      - name: filter
+        in: query
+        description: Substring of the rule name or the matchers.
+        schema:
+          type: string
+      - $ref: "#/components/parameters/Limit"
+      - $ref: "#/components/parameters/Offset"
+      responses:
+        "200":
+          description: The silences and their total.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SilenceResult"
+        "400":
+          description: Several instances have the part and none was named, or the request is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No such instance, it lacks the part asked for, or no such silence.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: The upstream is down.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to read the upstream.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    post:
+      operationId: postSilence
+      parameters:
+      - $ref: "#/components/parameters/Instance"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SilenceRequest"
+      responses:
+        "201":
+          description: The silence set, or the same matchers' silence extended.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SilenceCreated"
+        "400":
+          description: Several instances have the part and none was named, or the request is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No such instance, it lacks the part asked for, or no such silence.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: The upstream is down.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to read the upstream.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /api/silences/{identifier}:
+    delete:
+      operationId: deleteSilence
+      parameters:
+      - name: identifier
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: "#/components/parameters/Instance"
+      responses:
+        "204":
+          description: The silence expired; Alertmanager keeps it, marked expired.
+        "400":
+          description: Several instances have the part and none was named, or the request is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No such instance, it lacks the part asked for, or no such silence.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: The upstream is down.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to read the upstream.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /api/rules:
+    get:
+      operationId: getRules
+      parameters:
+      - $ref: "#/components/parameters/Instance"
+      - name: type
+        in: query
+        description: alert, record or all; alert when not named.
+        schema:
+          type: string
+      - name: name
+        in: query
+        description: Substring of the rule name.
+        schema:
+          type: string
+      - name: group
+        in: query
+        description: Substring of the rule group.
+        schema:
+          type: string
+      - name: state
+        in: query
+        description: pending, firing or inactive.
+        schema:
+          type: string
+      - $ref: "#/components/parameters/Limit"
+      - $ref: "#/components/parameters/Offset"
+      responses:
+        "200":
+          description: The rules with their evaluation health and alerts, and their total.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RuleResult"
+        "400":
+          description: Several instances have the part and none was named, or the request is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No such instance, it lacks the part asked for, or no such silence.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: The upstream is down.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to read the upstream.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   parameters:
     Instance:
       name: instance
       in: query
       required: false
-      description: Inventory instance; optional where one instance has a Grafana.
+      description: Inventory instance; optional where only one instance has the part asked for.
       schema:
         type: string
+    Limit:
+      name: limit
+      in: query
+      required: false
+      description: Most entries to answer; all when not named.
+      schema:
+        type: integer
+    Offset:
+      name: offset
+      in: query
+      required: false
+      description: Entries to skip.
+      schema:
+        type: integer
   schemas:
+    AlertResult:
+      type: object
+      required: [alerts, total, severity, state]
+      properties:
+        alerts:
+          type: array
+          items:
+            $ref: "#/components/schemas/Alert"
+        total:
+          type: integer
+        severity:
+          $ref: "#/components/schemas/SeverityCount"
+        state:
+          $ref: "#/components/schemas/StateCount"
+    Alert:
+      type: object
+      required: [name, state, severity, summary, fingerprint, start, receivers]
+      properties:
+        name:
+          type: string
+        state:
+          type: string
+        severity:
+          type: string
+        summary:
+          type: string
+        fingerprint:
+          type: string
+        start:
+          type: string
+        receivers:
+          type: array
+          items:
+            type: string
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+        link:
+          type: string
+    SeverityCount:
+      type: object
+      required: [critical, warning, information]
+      properties:
+        critical:
+          type: integer
+        warning:
+          type: integer
+        information:
+          type: integer
+    StateCount:
+      type: object
+      required: [active, suppressed]
+      properties:
+        active:
+          type: integer
+        suppressed:
+          type: integer
+    SilenceResult:
+      type: object
+      required: [silences, total]
+      properties:
+        silences:
+          type: array
+          items:
+            $ref: "#/components/schemas/Silence"
+        total:
+          type: integer
+    Silence:
+      type: object
+      required: [identifier, state, rule, match, author, comment, start, end]
+      properties:
+        identifier:
+          type: string
+        state:
+          type: string
+        rule:
+          type: string
+        match:
+          type: string
+        author:
+          type: string
+        comment:
+          type: string
+        start:
+          type: string
+        end:
+          type: string
+        remaining:
+          type: string
+        link:
+          type: string
+    SilenceRequest:
+      type: object
+      required: [alert]
+      properties:
+        alert:
+          type: string
+        matchers:
+          type: string
+        comment:
+          type: string
+        duration:
+          type: string
+    SilenceCreated:
+      type: object
+      required: [identifier]
+      properties:
+        identifier:
+          type: string
+    RuleResult:
+      type: object
+      required: [rules, total]
+      properties:
+        rules:
+          type: array
+          items:
+            $ref: "#/components/schemas/Rule"
+        total:
+          type: integer
+    Rule:
+      type: object
+      required: [name, group, type, health, query]
+      properties:
+        name:
+          type: string
+        group:
+          type: string
+        type:
+          type: string
+        state:
+          type: string
+        health:
+          type: string
+        query:
+          type: string
+        severity:
+          type: string
+        duration:
+          type: integer
+        last_evaluation:
+          type: string
+        evaluation_time:
+          type: number
+          format: double
+        last_error:
+          type: string
+        alerts:
+          type: array
+          items:
+            $ref: "#/components/schemas/RuleAlert"
+    RuleAlert:
+      type: object
+      required: [state, active_at, value]
+      properties:
+        state:
+          type: string
+        active_at:
+          type: string
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+        annotations:
+          type: object
+          additionalProperties:
+            type: string
+        value:
+          type: string
     Export:
       type: object
       required: [file, dropped]

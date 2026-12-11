@@ -18,7 +18,7 @@ import (
 )
 
 func TestDaemonClosesClientItBuilt(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	o := option.New()
 	o.Source = func() face.GitHubClient { return c }
 	daemon.New(o, logger.New(t.Context()), memory.New(), metric.New()).Close()
@@ -59,7 +59,7 @@ github_workflow_run_status{branch="main",conclusion="success",owner="alfa",repo=
 
 func TestDaemonLeavesNothingRunning(t *testing.T) {
 	before := goleak.IgnoreCurrent()
-	s := mock_client.New(t)
+	s := mock_client.New()
 	o := option.New()
 	o.Source = func() face.GitHubClient { return s }
 	d := daemon.New(o, logger.New(t.Context()), memory.New(), metric.New())

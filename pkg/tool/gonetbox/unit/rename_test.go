@@ -9,7 +9,7 @@ import (
 )
 
 func TestUpdateDeviceNameFlags(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	defer c.Close()
 	_, _, code := command_tester.New(t).Run(
 		c,
@@ -26,7 +26,7 @@ func TestUpdateDeviceNameFlags(t *testing.T) {
 }
 
 func TestUpdateVirtualMachineNameFlags(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	defer c.Close()
 	_, _, code := command_tester.New(t).Run(
 		c,
@@ -43,7 +43,7 @@ func TestUpdateVirtualMachineNameFlags(t *testing.T) {
 }
 
 func TestUpdateDeviceRoleNameFlag(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	defer c.Close()
 	_, _, code := command_tester.New(t).Run(
 		c,
@@ -61,7 +61,7 @@ func TestUpdateDeviceRoleNameFlag(t *testing.T) {
 }
 
 func TestUpdateDeviceRoleWithoutNameSendsNone(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	defer c.Close()
 	_, _, code := command_tester.New(t).Run(c, "update-device-role", "alfa")
 	assert.Integer(t, 0, code)

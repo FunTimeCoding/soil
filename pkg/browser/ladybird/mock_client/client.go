@@ -7,7 +7,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/request"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/response"
 	"sync"
-	"sync/atomic"
 )
 
 type Client struct {
@@ -26,5 +25,5 @@ type Client struct {
 	provided    []string
 	cleared     []string
 	image       []byte
-	closed      atomic.Bool
+	closed      bool
 }

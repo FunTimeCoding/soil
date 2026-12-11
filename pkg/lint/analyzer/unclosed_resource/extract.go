@@ -20,8 +20,10 @@ func Extract(p *packages.Package) *fact.Summary {
 			result.Releases[typeKey(t)] = releasedFields(p, methods)
 			closeEquivalents(p, t, methods, result)
 
-			if inert(p, t, methods) {
+			if okay, held := inert(p, t, methods); okay && len(held) == 0 {
 				result.Inert = append(result.Inert, typeKey(t))
+			} else if okay {
+				result.InertIf[typeKey(t)] = held
 			}
 		}
 	}
@@ -47,9 +49,6 @@ func Extract(p *packages.Package) *fact.Summary {
 			extractDisposals(p, f, o, result)
 			extractTakes(p, f, o, result)
 			extractWraps(p, f, o, result)
-			extractYields(p, f, o, result)
-			extractDraws(p, f, o, result)
-			extractRelays(p, f, o, result)
 
 			if returnsSelf(p, f) {
 				result.Self = append(result.Self, k)

@@ -14,8 +14,8 @@ func New(
 ) *Tester {
 	t.Helper()
 	result := &Tester{
-		Jira:       jiraMock.New(t),
-		Confluence: confluenceMock.New(t),
+		Jira:       jiraMock.New(),
+		Confluence: confluenceMock.New(),
 		Reporter:   memory.New(),
 		notifier:   notifier.New(),
 		t:          t,

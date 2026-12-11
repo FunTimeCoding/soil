@@ -11,7 +11,7 @@ import (
 )
 
 func TestMockAnswersStatusItWasGiven(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.SetStatus(&client.Status{Instance: "alfa", Power: "on"})
 	s, e := m.GetStatus(
 		context.Background(),
@@ -27,7 +27,7 @@ func TestMockAnswersStatusItWasGiven(t *testing.T) {
 }
 
 func TestMockRecordsPowerRequestsUntilTold(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.SetStatus(&client.Status{Instance: "alfa", Power: "on"})
 	r, e := m.RequestPower(
 		context.Background(),

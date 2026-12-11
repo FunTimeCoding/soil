@@ -32,7 +32,7 @@ func TestClaudeSessionRenewsOnlyRenewable(t *testing.T) {
 		"alfa",
 		"bravo",
 		t.TempDir(),
-		mock_token_store.New(t, &oauth2.Token{RefreshToken: "charlie"}),
+		mock_token_store.New(&oauth2.Token{RefreshToken: "charlie"}),
 	)
 	defer signed.Close()
 	_, renewing := claude_session.New("Kilo", signed).(face.Renewable)

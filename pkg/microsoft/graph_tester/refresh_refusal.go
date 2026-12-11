@@ -16,7 +16,5 @@ func (g *Tester) RefreshRefusal(
 		Route(constant.ProfilePath, http.StatusOK, Profile()).
 		Route(TokenPath(), http.StatusBadRequest, Refusal(code, directory))
 
-	return g.Client(s, mock_token_store.New(g.t, Expired())).Reachable(
-		g.t.Context(),
-	)
+	return g.Client(s, mock_token_store.New(Expired())).Reachable(g.t.Context())
 }

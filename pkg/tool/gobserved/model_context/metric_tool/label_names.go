@@ -45,5 +45,7 @@ func (s *Server) labelNames(
 		return s.answer(x, e)
 	}
 
-	return response.SuccessAny(metric_convert.LabelResult(v))
+	return response.SuccessAny(
+		metric_convert.LabelResult(v, int(a.Limit), int(a.Offset)),
+	)
 }

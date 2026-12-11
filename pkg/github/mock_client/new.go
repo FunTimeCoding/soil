@@ -1,14 +1,9 @@
 package mock_client
 
-import (
-	"github.com/funtimecoding/soil/pkg/github/run"
-	"testing"
-)
+import "github.com/funtimecoding/soil/pkg/github/run"
 
-func New(t *testing.T) *Client {
-	t.Helper()
+func New() *Client {
 	result := &Client{runs: make(map[string][]*run.Run)}
-	t.Cleanup(result.Close)
 
 	return result
 }

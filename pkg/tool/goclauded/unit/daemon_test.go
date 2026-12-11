@@ -64,7 +64,7 @@ func TestDaemonMigratesFreshDatabase(t *testing.T) {
 
 func TestUtilizationFallbackGuardsItsPeer(t *testing.T) {
 	o := peer_tester.New(t).DaemonOption()
-	u := mock_client.New(t)
+	u := mock_client.New()
 	o.UtilizationFallback = true
 	o.Utilization = func() face.AnthropicClient { return u }
 	d := daemon.New(
@@ -88,7 +88,7 @@ func TestUtilizationFallbackGuardsItsPeer(t *testing.T) {
 
 func TestUtilizationClockReadsOptionsCredential(t *testing.T) {
 	o := peer_tester.New(t).DaemonOption()
-	u := mock_client.New(t)
+	u := mock_client.New()
 	u.Result = utilization.Parse(
 		[]byte(fixture.Read(systemConstant.ClaudePath, "utilization.json")),
 	)

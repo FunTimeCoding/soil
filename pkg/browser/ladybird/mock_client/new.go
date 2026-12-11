@@ -3,11 +3,9 @@ package mock_client
 import (
 	"encoding/json"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/message"
-	"testing"
 )
 
-func New(t *testing.T) *Client {
-	t.Helper()
+func New() *Client {
 	result := &Client{
 		results:     make(map[string]json.RawMessage),
 		refusals:    make(map[string]error),
@@ -15,7 +13,6 @@ func New(t *testing.T) *Client {
 		intercepts:  make(map[string]string),
 		image:       []byte("png"),
 	}
-	t.Cleanup(result.Close)
 
 	return result
 }

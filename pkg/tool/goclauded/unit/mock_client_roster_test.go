@@ -12,7 +12,7 @@ func TestMockEmptyRosterMatchesClient(t *testing.T) {
 	assert.FatalOnError(t, e)
 	assert.NotNil(t, client)
 	assert.Count(t, 0, client)
-	mock, f := mock_client.New(t).RecentSessions(25)
+	mock, f := mock_client.New().RecentSessions(25)
 	assert.FatalOnError(t, f)
 	assert.NotNil(t, mock)
 	assert.Count(t, 0, mock)

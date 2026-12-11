@@ -26,7 +26,7 @@ func New(
 	t.Helper()
 	d := peer_tester.New(t)
 	d.Reporter = r
-	u := mock_client.New(t)
+	u := mock_client.New()
 
 	switch peer {
 	case constant.MemoryPeer:

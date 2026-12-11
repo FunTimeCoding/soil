@@ -12,12 +12,12 @@ import (
 func TestHubClientsSatisfyFace(t *testing.T) {
 	var c face.DockerHubClient = hub.New()
 	defer c.Close()
-	var m face.DockerHubClient = mock_client.New(t)
+	var m face.DockerHubClient = mock_client.New()
 	assert.NotNil(t, m)
 }
 
 func TestMockAnswersSeededTagsAndMissesLikeClient(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.SeedTags("library/foxtrot", "1.0-alpine")
 	tags, e := m.Tags("library/foxtrot")
 	assert.FatalOnError(t, e)

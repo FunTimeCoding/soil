@@ -10,37 +10,12 @@ open work in a seed of its own. An item leaves this seed when it is done.
 
 ## Order
 
-1. Ownership governs resources, and a test double that holds nothing is not
-   one. Every option already carries factories, so a daemon builds and closes
-   its clients; the tests are where ownership splits. A mock's `New(t)`
-   registers its own release, and a nested tester (a `base.Server` embedding
-   its `service_tester.Tester`) hands that mock to a daemon closing it again -
-   92 such seams - because the analyzer reads anything with `Close` as a
-   resource. A mock's `Close` only records, so the claim is false, not the
-   seams. The outermost tester is the test's composition root, as `Run` is
-   the daemon's: it owns the test's resources, and the daemon owns what its
-   factories build. In order:
-
-   `unclosed_resource` already derives a type whose `Close` releases nothing
-   (`inert`) and carries no obligation for it, and `mock_embed` keeps a
-   double from being wrapped. Left:
-
-   - The recording mocks drop their `t.Cleanup` and the `t` it needed
-     (`New(t)` becomes `New()`), in waves through gosourced
-   - A real client handed to a daemon by a tester that also releases it moves
-     to the factory building it from the tester's fake server: gomattermostd's
-     testers (the Mattermost client and goclauded's), and gofirefoxd's
-     `firefox.New()` built outside its factory
-   - A check flags a factory closure returning a resource it did not build,
-     `service-tool/daemon.md` gains the rule, and `testing/double.md`'s "a
-     double with a `Close` closed on cleanup" narrows to doubles holding a
-     resource
-2. `gocheck audit --daemon` lists no daemon here, but no repository's
+1. `gocheck audit --daemon` lists no daemon here, but no repository's
    `goaudit.yaml` sets `daemon: true`, so the check runs only when asked
-3. goaudit's `error_response_on_non_500` allows 503 too, so its name no
+2. goaudit's `error_response_on_non_500` allows 503 too, so its name no
    longer says what it checks; `missing_capture_fail` is met by
    `answer_message.go` too, yet its text still names `capture_fail.go`
-4. Selection rides on the MCP session of the legacy protocol versions.
+3. Selection rides on the MCP session of the legacy protocol versions.
    Protocol version 2026-07-28 drops protocol-level sessions, so moving to
    it needs another home for the choice
 

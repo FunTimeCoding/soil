@@ -16,7 +16,7 @@ import (
 func TestHabiticaClientAndItsMockShareFace(t *testing.T) {
 	c := habitica.New("habitica.example", "alfa-user", "bravo-token")
 	defer c.Close()
-	m := mock_client.New(t)
+	m := mock_client.New()
 	faces := []face.HabiticaClient{c, m}
 	assert.Count(t, 2, faces)
 }

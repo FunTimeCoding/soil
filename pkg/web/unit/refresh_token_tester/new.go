@@ -21,7 +21,6 @@ func New(t *testing.T) *Tester {
 		t:    t,
 		Gate: gate,
 		Store: mock_token_store.New(
-			t,
 			&oauth2.Token{RefreshToken: signed.RefreshToken},
 		),
 	}

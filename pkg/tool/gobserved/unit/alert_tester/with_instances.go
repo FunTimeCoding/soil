@@ -11,8 +11,8 @@ func WithInstances(names ...string) Option {
 
 		for _, n := range names {
 			o.instances[n] = &Clients{
-				Alertmanager: mock_client.New(o.t),
-				Prometheus:   prometheusMock.New(o.t),
+				Alertmanager: mock_client.New(),
+				Prometheus:   prometheusMock.New(),
 			}
 		}
 	}

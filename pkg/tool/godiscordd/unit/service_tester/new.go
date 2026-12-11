@@ -10,7 +10,7 @@ func New(t *testing.T) *Tester {
 	t.Helper()
 
 	return &Tester{
-		Discord:  mock_client.New(t, 7, "kilo"),
+		Discord:  mock_client.New(7, "kilo"),
 		Reporter: memory.New(),
 		t:        t,
 	}

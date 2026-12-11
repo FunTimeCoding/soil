@@ -10,7 +10,7 @@ func (o *Tester) OutpostClient(
 	hardwareAddresses []string,
 ) *mock_client.Client {
 	o.t.Helper()
-	result := mock_client.New(o.t)
+	result := mock_client.New()
 	result.HostValue = &client.Host{
 		Hostname:          hostname,
 		Platform:          "linux",

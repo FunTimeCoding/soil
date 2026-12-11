@@ -9,7 +9,7 @@ import (
 )
 
 func TestSetInterfaceEthernetPowerCarriesType(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	defer c.Close()
 	_, _, code := command_tester.New(t).Run(
 		c,
@@ -31,7 +31,7 @@ func TestSetInterfaceEthernetPowerCarriesType(t *testing.T) {
 }
 
 func TestSetInterfaceEthernetPowerWithoutTypeSendsNone(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	defer c.Close()
 	_, _, code := command_tester.New(t).Run(
 		c,
@@ -49,7 +49,7 @@ func TestSetInterfaceEthernetPowerWithoutTypeSendsNone(t *testing.T) {
 }
 
 func TestSetInterfaceEthernetPowerWithoutModeClears(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	defer c.Close()
 	_, _, code := command_tester.New(t).Run(
 		c,

@@ -32,9 +32,47 @@ func TestOperationsOnGrafanaOutage(t *testing.T) {
 		},
 		spec,
 		webConstant.OutageReaches,
-		nil,
+		outage_server.Elsewhere(
+			constant.AlertOperations,
+			constant.RuleOperations,
+		),
 		map[string]string{"identifier": "echo"},
-		nil,
+		map[string]string{"PostSilence": constant.FixtureSilenceBody},
+	)
+}
+
+func TestOperationsOnAlertmanagerOutage(t *testing.T) {
+	spec, e := server.GetSpec()
+	assert.FatalOnError(t, e)
+	outage_tester.New(t).Operations(
+		func(r *memory.Memory) (*model_context_server.Server, func() error) {
+			return outage_server.New(t, r).Alertmanager(
+				constant.AlertmanagerPeer,
+			)
+		},
+		spec,
+		webConstant.OutageReaches,
+		outage_server.Elsewhere(
+			constant.DashboardOperations,
+			constant.RuleOperations,
+		),
+		map[string]string{"identifier": "echo"},
+		map[string]string{"PostSilence": constant.FixtureSilenceBody},
+	)
+}
+
+func TestOperationsOnPrometheusOutage(t *testing.T) {
+	spec, e := server.GetSpec()
+	assert.FatalOnError(t, e)
+	outage_tester.New(t).Operations(
+		func(r *memory.Memory) (*model_context_server.Server, func() error) {
+			return outage_server.New(t, r).Prometheus()
+		},
+		spec,
+		webConstant.OutageElsewhere,
+		outage_server.Reaching(constant.RuleOperations),
+		map[string]string{"identifier": "echo"},
+		map[string]string{"PostSilence": constant.FixtureSilenceBody},
 	)
 }
 

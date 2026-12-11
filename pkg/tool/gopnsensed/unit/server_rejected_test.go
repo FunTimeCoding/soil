@@ -14,7 +14,7 @@ import (
 
 func TestRejectedHostIsAnsweredAsBadRequest(t *testing.T) {
 	m := memory.New()
-	o := mock_client.New(t)
+	o := mock_client.New()
 	o.Fail(o.AddHost, validation.New("host rejected: ip: invalid address"))
 	c := client_tester.New(t, o, base.WithReporter(m))
 	_, e := c.AddHost(context.Background(), client.HostRequest{}, true)

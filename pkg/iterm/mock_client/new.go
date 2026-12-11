@@ -1,18 +1,13 @@
 package mock_client
 
-import (
-	"github.com/funtimecoding/soil/pkg/iterm/screen"
-	"testing"
-)
+import "github.com/funtimecoding/soil/pkg/iterm/screen"
 
-func New(t *testing.T) *Client {
-	t.Helper()
+func New() *Client {
 	result := &Client{
 		screens:        map[string]*screen.Screen{},
 		keys:           map[string][]string{},
 		nextIdentifier: 1,
 	}
-	t.Cleanup(result.Close)
 
 	return result
 }

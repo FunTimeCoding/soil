@@ -106,3 +106,21 @@ const (
 	BaseColor     = "green"
 	Reference     = "A"
 )
+
+var (
+	DashboardOperations = []string{
+		"GetDashboards",
+		"GetDashboard",
+		"GetDashboardQueries",
+		"GetDashboardExport",
+	}
+	AlertOperations = []string{
+		"GetAlerts",
+		"GetSilences",
+		"PostSilence",
+		"DeleteSilence",
+	}
+	RuleOperations = []string{"GetRules"}
+)
+
+const FixtureSilenceBody = `{"alert":"Watchdog"}`

@@ -23,6 +23,27 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// Alert defines model for Alert.
+type Alert struct {
+	Fingerprint string             `json:"fingerprint"`
+	Labels      *map[string]string `json:"labels,omitempty"`
+	Link        *string            `json:"link,omitempty"`
+	Name        string             `json:"name"`
+	Receivers   []string           `json:"receivers"`
+	Severity    string             `json:"severity"`
+	Start       string             `json:"start"`
+	State       string             `json:"state"`
+	Summary     string             `json:"summary"`
+}
+
+// AlertResult defines model for AlertResult.
+type AlertResult struct {
+	Alerts   []Alert       `json:"alerts"`
+	Severity SeverityCount `json:"severity"`
+	State    StateCount    `json:"state"`
+	Total    int           `json:"total"`
+}
+
 // Column defines model for Column.
 type Column struct {
 	Label string `json:"label"`
@@ -90,35 +111,202 @@ type PanelQuery struct {
 	Title string `json:"title"`
 }
 
+// Rule defines model for Rule.
+type Rule struct {
+	Alerts         *[]RuleAlert `json:"alerts,omitempty"`
+	Duration       *int         `json:"duration,omitempty"`
+	EvaluationTime *float64     `json:"evaluation_time,omitempty"`
+	Group          string       `json:"group"`
+	Health         string       `json:"health"`
+	LastError      *string      `json:"last_error,omitempty"`
+	LastEvaluation *string      `json:"last_evaluation,omitempty"`
+	Name           string       `json:"name"`
+	Query          string       `json:"query"`
+	Severity       *string      `json:"severity,omitempty"`
+	State          *string      `json:"state,omitempty"`
+	Type           string       `json:"type"`
+}
+
+// RuleAlert defines model for RuleAlert.
+type RuleAlert struct {
+	ActiveAt    string             `json:"active_at"`
+	Annotations *map[string]string `json:"annotations,omitempty"`
+	Labels      *map[string]string `json:"labels,omitempty"`
+	State       string             `json:"state"`
+	Value       string             `json:"value"`
+}
+
+// RuleResult defines model for RuleResult.
+type RuleResult struct {
+	Rules []Rule `json:"rules"`
+	Total int    `json:"total"`
+}
+
+// SeverityCount defines model for SeverityCount.
+type SeverityCount struct {
+	Critical    int `json:"critical"`
+	Information int `json:"information"`
+	Warning     int `json:"warning"`
+}
+
+// Silence defines model for Silence.
+type Silence struct {
+	Author     string  `json:"author"`
+	Comment    string  `json:"comment"`
+	End        string  `json:"end"`
+	Identifier string  `json:"identifier"`
+	Link       *string `json:"link,omitempty"`
+	Match      string  `json:"match"`
+	Remaining  *string `json:"remaining,omitempty"`
+	Rule       string  `json:"rule"`
+	Start      string  `json:"start"`
+	State      string  `json:"state"`
+}
+
+// SilenceCreated defines model for SilenceCreated.
+type SilenceCreated struct {
+	Identifier string `json:"identifier"`
+}
+
+// SilenceRequest defines model for SilenceRequest.
+type SilenceRequest struct {
+	Alert    string  `json:"alert"`
+	Comment  *string `json:"comment,omitempty"`
+	Duration *string `json:"duration,omitempty"`
+	Matchers *string `json:"matchers,omitempty"`
+}
+
+// SilenceResult defines model for SilenceResult.
+type SilenceResult struct {
+	Silences []Silence `json:"silences"`
+	Total    int       `json:"total"`
+}
+
+// StateCount defines model for StateCount.
+type StateCount struct {
+	Active     int `json:"active"`
+	Suppressed int `json:"suppressed"`
+}
+
 // Instance defines model for Instance.
 type Instance = string
 
+// Limit defines model for Limit.
+type Limit = int
+
+// Offset defines model for Offset.
+type Offset = int
+
+// GetAlertsParams defines parameters for GetAlerts.
+type GetAlertsParams struct {
+	// Instance Inventory instance; optional where only one instance has the part asked for.
+	Instance *Instance `form:"instance,omitempty" json:"instance,omitempty"`
+
+	// Active Include active alerts; all states when no state is named.
+	Active      *bool `form:"active,omitempty" json:"active,omitempty"`
+	Silenced    *bool `form:"silenced,omitempty" json:"silenced,omitempty"`
+	Inhibited   *bool `form:"inhibited,omitempty" json:"inhibited,omitempty"`
+	Unprocessed *bool `form:"unprocessed,omitempty" json:"unprocessed,omitempty"`
+
+	// Filter Comma-separated label matchers, as Alertmanager takes them.
+	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
+
+	// Receiver Regex on the receiver.
+	Receiver *string `form:"receiver,omitempty" json:"receiver,omitempty"`
+
+	// Limit Most entries to answer; all when not named.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Offset Entries to skip.
+	Offset *Offset `form:"offset,omitempty" json:"offset,omitempty"`
+}
+
 // GetDashboardsParams defines parameters for GetDashboards.
 type GetDashboardsParams struct {
-	// Instance Inventory instance; optional where one instance has a Grafana.
+	// Instance Inventory instance; optional where only one instance has the part asked for.
 	Instance *Instance `form:"instance,omitempty" json:"instance,omitempty"`
 }
 
 // GetDashboardParams defines parameters for GetDashboard.
 type GetDashboardParams struct {
-	// Instance Inventory instance; optional where one instance has a Grafana.
+	// Instance Inventory instance; optional where only one instance has the part asked for.
 	Instance *Instance `form:"instance,omitempty" json:"instance,omitempty"`
 }
 
 // GetDashboardExportParams defines parameters for GetDashboardExport.
 type GetDashboardExportParams struct {
-	// Instance Inventory instance; optional where one instance has a Grafana.
+	// Instance Inventory instance; optional where only one instance has the part asked for.
 	Instance *Instance `form:"instance,omitempty" json:"instance,omitempty"`
 }
 
 // GetDashboardQueriesParams defines parameters for GetDashboardQueries.
 type GetDashboardQueriesParams struct {
-	// Instance Inventory instance; optional where one instance has a Grafana.
+	// Instance Inventory instance; optional where only one instance has the part asked for.
 	Instance *Instance `form:"instance,omitempty" json:"instance,omitempty"`
 }
 
+// GetRulesParams defines parameters for GetRules.
+type GetRulesParams struct {
+	// Instance Inventory instance; optional where only one instance has the part asked for.
+	Instance *Instance `form:"instance,omitempty" json:"instance,omitempty"`
+
+	// Type alert, record or all; alert when not named.
+	Type *string `form:"type,omitempty" json:"type,omitempty"`
+
+	// Name Substring of the rule name.
+	Name *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// Group Substring of the rule group.
+	Group *string `form:"group,omitempty" json:"group,omitempty"`
+
+	// State pending, firing or inactive.
+	State *string `form:"state,omitempty" json:"state,omitempty"`
+
+	// Limit Most entries to answer; all when not named.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Offset Entries to skip.
+	Offset *Offset `form:"offset,omitempty" json:"offset,omitempty"`
+}
+
+// GetSilencesParams defines parameters for GetSilences.
+type GetSilencesParams struct {
+	// Instance Inventory instance; optional where only one instance has the part asked for.
+	Instance *Instance `form:"instance,omitempty" json:"instance,omitempty"`
+
+	// Expired Include expired silences.
+	Expired *bool `form:"expired,omitempty" json:"expired,omitempty"`
+
+	// Filter Substring of the rule name or the matchers.
+	Filter *string `form:"filter,omitempty" json:"filter,omitempty"`
+
+	// Limit Most entries to answer; all when not named.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Offset Entries to skip.
+	Offset *Offset `form:"offset,omitempty" json:"offset,omitempty"`
+}
+
+// PostSilenceParams defines parameters for PostSilence.
+type PostSilenceParams struct {
+	// Instance Inventory instance; optional where only one instance has the part asked for.
+	Instance *Instance `form:"instance,omitempty" json:"instance,omitempty"`
+}
+
+// DeleteSilenceParams defines parameters for DeleteSilence.
+type DeleteSilenceParams struct {
+	// Instance Inventory instance; optional where only one instance has the part asked for.
+	Instance *Instance `form:"instance,omitempty" json:"instance,omitempty"`
+}
+
+// PostSilenceJSONRequestBody defines body for PostSilence for application/json ContentType.
+type PostSilenceJSONRequestBody = SilenceRequest
+
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
+
+	// (GET /api/alerts)
+	GetAlerts(w http.ResponseWriter, r *http.Request, params GetAlertsParams)
 
 	// (GET /api/dashboards)
 	GetDashboards(w http.ResponseWriter, r *http.Request, params GetDashboardsParams)
@@ -131,6 +319,18 @@ type ServerInterface interface {
 
 	// (GET /api/dashboards/{identifier}/queries)
 	GetDashboardQueries(w http.ResponseWriter, r *http.Request, identifier string, params GetDashboardQueriesParams)
+
+	// (GET /api/rules)
+	GetRules(w http.ResponseWriter, r *http.Request, params GetRulesParams)
+
+	// (GET /api/silences)
+	GetSilences(w http.ResponseWriter, r *http.Request, params GetSilencesParams)
+
+	// (POST /api/silences)
+	PostSilence(w http.ResponseWriter, r *http.Request, params PostSilenceParams)
+
+	// (DELETE /api/silences/{identifier})
+	DeleteSilence(w http.ResponseWriter, r *http.Request, identifier string, params DeleteSilenceParams)
 }
 
 // ServerInterfaceWrapper converts contexts to parameters.
@@ -141,6 +341,143 @@ type ServerInterfaceWrapper struct {
 }
 
 type MiddlewareFunc func(http.Handler) http.Handler
+
+// GetAlerts operation middleware
+func (siw *ServerInterfaceWrapper) GetAlerts(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetAlertsParams
+
+	// ------------- Optional query parameter "instance" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "instance", r.URL.Query(), &params.Instance, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "instance"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "instance", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "active" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "active", r.URL.Query(), &params.Active, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "active"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "active", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "silenced" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "silenced", r.URL.Query(), &params.Silenced, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "silenced"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "silenced", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "inhibited" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "inhibited", r.URL.Query(), &params.Inhibited, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "inhibited"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inhibited", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "unprocessed" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "unprocessed", r.URL.Query(), &params.Unprocessed, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "unprocessed"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "unprocessed", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "filter" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "filter", r.URL.Query(), &params.Filter, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "filter"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "filter", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "receiver" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "receiver", r.URL.Query(), &params.Receiver, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "receiver"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "receiver", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "offset" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "offset", r.URL.Query(), &params.Offset, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "offset"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "offset", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetAlerts(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
 
 // GetDashboards operation middleware
 func (siw *ServerInterfaceWrapper) GetDashboards(w http.ResponseWriter, r *http.Request) {
@@ -301,6 +638,277 @@ func (siw *ServerInterfaceWrapper) GetDashboardQueries(w http.ResponseWriter, r 
 	handler.ServeHTTP(w, r)
 }
 
+// GetRules operation middleware
+func (siw *ServerInterfaceWrapper) GetRules(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetRulesParams
+
+	// ------------- Optional query parameter "instance" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "instance", r.URL.Query(), &params.Instance, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "instance"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "instance", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "type" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "type", r.URL.Query(), &params.Type, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "type"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "type", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "name" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "name", r.URL.Query(), &params.Name, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "name"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "name", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "group" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "group", r.URL.Query(), &params.Group, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "group"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "group", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "state" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "state", r.URL.Query(), &params.State, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "state"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "state", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "offset" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "offset", r.URL.Query(), &params.Offset, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "offset"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "offset", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetRules(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetSilences operation middleware
+func (siw *ServerInterfaceWrapper) GetSilences(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetSilencesParams
+
+	// ------------- Optional query parameter "instance" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "instance", r.URL.Query(), &params.Instance, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "instance"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "instance", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "expired" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "expired", r.URL.Query(), &params.Expired, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "expired"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "expired", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "filter" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "filter", r.URL.Query(), &params.Filter, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "filter"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "filter", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "offset" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "offset", r.URL.Query(), &params.Offset, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "offset"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "offset", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetSilences(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PostSilence operation middleware
+func (siw *ServerInterfaceWrapper) PostSilence(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params PostSilenceParams
+
+	// ------------- Optional query parameter "instance" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "instance", r.URL.Query(), &params.Instance, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "instance"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "instance", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostSilence(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteSilence operation middleware
+func (siw *ServerInterfaceWrapper) DeleteSilence(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "identifier" -------------
+	var identifier string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "identifier", r.PathValue("identifier"), &identifier, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "identifier", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteSilenceParams
+
+	// ------------- Optional query parameter "instance" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "instance", r.URL.Query(), &params.Instance, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "instance"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "instance", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteSilence(w, r, identifier, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 type UnescapedCookieParamError struct {
 	ParamName string
 	Err       error
@@ -425,8 +1033,91 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/dashboards/{identifier}", wrapper.GetDashboard)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/dashboards/{identifier}/queries", wrapper.GetDashboardQueries)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/dashboards/{identifier}/export", wrapper.GetDashboardExport)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/alerts", wrapper.GetAlerts)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/silences", wrapper.GetSilences)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/silences", wrapper.PostSilence)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/silences/{identifier}", wrapper.DeleteSilence)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/rules", wrapper.GetRules)
 
 	return m
+}
+
+type GetAlertsRequestObject struct {
+	Params GetAlertsParams
+}
+
+type GetAlertsResponseObject interface {
+	VisitGetAlertsResponse(w http.ResponseWriter) error
+}
+
+type GetAlerts200JSONResponse AlertResult
+
+func (response GetAlerts200JSONResponse) VisitGetAlertsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAlerts400JSONResponse Error
+
+func (response GetAlerts400JSONResponse) VisitGetAlertsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAlerts404JSONResponse Error
+
+func (response GetAlerts404JSONResponse) VisitGetAlertsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAlerts500JSONResponse ErrorResponse
+
+func (response GetAlerts500JSONResponse) VisitGetAlertsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAlerts503JSONResponse Error
+
+func (response GetAlerts503JSONResponse) VisitGetAlertsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
 }
 
 type GetDashboardsRequestObject struct {
@@ -744,8 +1435,319 @@ func (response GetDashboardQueries503JSONResponse) VisitGetDashboardQueriesRespo
 	return err
 }
 
+type GetRulesRequestObject struct {
+	Params GetRulesParams
+}
+
+type GetRulesResponseObject interface {
+	VisitGetRulesResponse(w http.ResponseWriter) error
+}
+
+type GetRules200JSONResponse RuleResult
+
+func (response GetRules200JSONResponse) VisitGetRulesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetRules400JSONResponse Error
+
+func (response GetRules400JSONResponse) VisitGetRulesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetRules404JSONResponse Error
+
+func (response GetRules404JSONResponse) VisitGetRulesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetRules500JSONResponse ErrorResponse
+
+func (response GetRules500JSONResponse) VisitGetRulesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetRules503JSONResponse Error
+
+func (response GetRules503JSONResponse) VisitGetRulesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSilencesRequestObject struct {
+	Params GetSilencesParams
+}
+
+type GetSilencesResponseObject interface {
+	VisitGetSilencesResponse(w http.ResponseWriter) error
+}
+
+type GetSilences200JSONResponse SilenceResult
+
+func (response GetSilences200JSONResponse) VisitGetSilencesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSilences400JSONResponse Error
+
+func (response GetSilences400JSONResponse) VisitGetSilencesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSilences404JSONResponse Error
+
+func (response GetSilences404JSONResponse) VisitGetSilencesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSilences500JSONResponse ErrorResponse
+
+func (response GetSilences500JSONResponse) VisitGetSilencesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSilences503JSONResponse Error
+
+func (response GetSilences503JSONResponse) VisitGetSilencesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostSilenceRequestObject struct {
+	Params PostSilenceParams
+	Body   *PostSilenceJSONRequestBody
+}
+
+type PostSilenceResponseObject interface {
+	VisitPostSilenceResponse(w http.ResponseWriter) error
+}
+
+type PostSilence201JSONResponse SilenceCreated
+
+func (response PostSilence201JSONResponse) VisitPostSilenceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostSilence400JSONResponse Error
+
+func (response PostSilence400JSONResponse) VisitPostSilenceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostSilence404JSONResponse Error
+
+func (response PostSilence404JSONResponse) VisitPostSilenceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostSilence500JSONResponse ErrorResponse
+
+func (response PostSilence500JSONResponse) VisitPostSilenceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostSilence503JSONResponse Error
+
+func (response PostSilence503JSONResponse) VisitPostSilenceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteSilenceRequestObject struct {
+	Identifier string `json:"identifier"`
+	Params     DeleteSilenceParams
+}
+
+type DeleteSilenceResponseObject interface {
+	VisitDeleteSilenceResponse(w http.ResponseWriter) error
+}
+
+type DeleteSilence204Response struct {
+}
+
+func (response DeleteSilence204Response) VisitDeleteSilenceResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteSilence400JSONResponse Error
+
+func (response DeleteSilence400JSONResponse) VisitDeleteSilenceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteSilence404JSONResponse Error
+
+func (response DeleteSilence404JSONResponse) VisitDeleteSilenceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteSilence500JSONResponse ErrorResponse
+
+func (response DeleteSilence500JSONResponse) VisitDeleteSilenceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteSilence503JSONResponse Error
+
+func (response DeleteSilence503JSONResponse) VisitDeleteSilenceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
+
+	// (GET /api/alerts)
+	GetAlerts(ctx context.Context, request GetAlertsRequestObject) (GetAlertsResponseObject, error)
 
 	// (GET /api/dashboards)
 	GetDashboards(ctx context.Context, request GetDashboardsRequestObject) (GetDashboardsResponseObject, error)
@@ -758,6 +1760,18 @@ type StrictServerInterface interface {
 
 	// (GET /api/dashboards/{identifier}/queries)
 	GetDashboardQueries(ctx context.Context, request GetDashboardQueriesRequestObject) (GetDashboardQueriesResponseObject, error)
+
+	// (GET /api/rules)
+	GetRules(ctx context.Context, request GetRulesRequestObject) (GetRulesResponseObject, error)
+
+	// (GET /api/silences)
+	GetSilences(ctx context.Context, request GetSilencesRequestObject) (GetSilencesResponseObject, error)
+
+	// (POST /api/silences)
+	PostSilence(ctx context.Context, request PostSilenceRequestObject) (PostSilenceResponseObject, error)
+
+	// (DELETE /api/silences/{identifier})
+	DeleteSilence(ctx context.Context, request DeleteSilenceRequestObject) (DeleteSilenceResponseObject, error)
 }
 
 type StrictHandlerFunc func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error)
@@ -797,6 +1811,32 @@ type strictHandler struct {
 	ssi         StrictServerInterface
 	middlewares []StrictMiddlewareFunc
 	options     StrictHTTPServerOptions
+}
+
+// GetAlerts operation middleware
+func (sh *strictHandler) GetAlerts(w http.ResponseWriter, r *http.Request, params GetAlertsParams) {
+	var request GetAlertsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetAlerts(ctx, request.(GetAlertsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetAlerts")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetAlertsResponseObject); ok {
+		if err := validResponse.VisitGetAlertsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
 }
 
 // GetDashboards operation middleware
@@ -906,29 +1946,159 @@ func (sh *strictHandler) GetDashboardQueries(w http.ResponseWriter, r *http.Requ
 	}
 }
 
+// GetRules operation middleware
+func (sh *strictHandler) GetRules(w http.ResponseWriter, r *http.Request, params GetRulesParams) {
+	var request GetRulesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetRules(ctx, request.(GetRulesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetRules")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetRulesResponseObject); ok {
+		if err := validResponse.VisitGetRulesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetSilences operation middleware
+func (sh *strictHandler) GetSilences(w http.ResponseWriter, r *http.Request, params GetSilencesParams) {
+	var request GetSilencesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetSilences(ctx, request.(GetSilencesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetSilences")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetSilencesResponseObject); ok {
+		if err := validResponse.VisitGetSilencesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// PostSilence operation middleware
+func (sh *strictHandler) PostSilence(w http.ResponseWriter, r *http.Request, params PostSilenceParams) {
+	var request PostSilenceRequestObject
+
+	request.Params = params
+
+	var body PostSilenceJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PostSilence(ctx, request.(PostSilenceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PostSilence")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PostSilenceResponseObject); ok {
+		if err := validResponse.VisitPostSilenceResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteSilence operation middleware
+func (sh *strictHandler) DeleteSilence(w http.ResponseWriter, r *http.Request, identifier string, params DeleteSilenceParams) {
+	var request DeleteSilenceRequestObject
+
+	request.Identifier = identifier
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteSilence(ctx, request.(DeleteSilenceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteSilence")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteSilenceResponseObject); ok {
+		if err := validResponse.VisitDeleteSilenceResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // Base64 encoded, compressed with deflate, json marshaled OpenAPI spec.
 // Stored as a slice of fixed-width chunks rather than one concatenated
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
+	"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",
+	"Z3ru9/8NAAD//w==",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

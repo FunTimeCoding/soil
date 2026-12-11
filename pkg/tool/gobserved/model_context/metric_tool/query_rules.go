@@ -3,12 +3,10 @@ package metric_tool
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
-	prometheusConstant "github.com/funtimecoding/soil/pkg/prometheus/constant"
-	"github.com/funtimecoding/soil/pkg/prometheus/rule"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/metric_convert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/model_context/metric_tool/argument"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/rule_query"
 	"github.com/mark3labs/mcp-go/mcp"
-	"strings"
 )
 
 func (s *Server) queryRules(
@@ -22,54 +20,17 @@ func (s *Server) queryRules(
 		return s.answer(x, e)
 	}
 
-	v, e := s.service.Rules(x, instance)
+	v, e := s.service.SelectRules(
+		x,
+		instance,
+		rule_query.New(a.Type, a.Name, a.Group, a.State),
+	)
 
 	if e != nil {
 		return s.answer(x, e)
 	}
 
-	ruleType := a.Type
-
-	if ruleType == "" {
-		ruleType = prometheusConstant.AlertType
-	}
-
-	switch ruleType {
-	case prometheusConstant.AlertType, prometheusConstant.RecordType, prometheusConstant.AllType:
-	default:
-		return response.Fail(
-			"invalid type: %s (expected alert, record, or all)",
-			ruleType,
-		)
-	}
-
-	var filtered []*rule.Rule
-
-	for _, r := range v {
-		if ruleType == prometheusConstant.AlertType && !r.IsAlert() {
-			continue
-		}
-
-		if ruleType == prometheusConstant.RecordType && !r.IsRecord() {
-			continue
-		}
-
-		if a.Name != "" && !strings.Contains(r.Name, a.Name) {
-			continue
-		}
-
-		if a.Group != "" && !strings.Contains(r.Group, a.Group) {
-			continue
-		}
-
-		if a.State != "" && r.State != a.State {
-			continue
-		}
-
-		filtered = append(filtered, r)
-	}
-
 	return response.SuccessAny(
-		metric_convert.NewRuleResult(filtered, int(a.Limit), int(a.Offset)),
+		metric_convert.RuleResult(v, int(a.Limit), int(a.Offset)),
 	)
 }

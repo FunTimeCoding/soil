@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/client/mock_client"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/face"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/unit/service_tester"
 	"github.com/funtimecoding/soil/pkg/web/outage_tester"
@@ -16,10 +17,10 @@ func New(
 	peer string,
 ) (*model_context_server.Server, func() error) {
 	t.Helper()
-	k := mock_client.New(t)
+	k := mock_client.New()
 	o := service_tester.New(
 		t,
-		service_tester.WithConnector(k),
+		service_tester.WithConnector(func() face.Client { return k }),
 		service_tester.WithMonitor(),
 		service_tester.WithReporter(r),
 	)

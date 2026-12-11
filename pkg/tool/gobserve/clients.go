@@ -6,6 +6,7 @@ import (
 	kubernetesFace "github.com/funtimecoding/soil/pkg/kubernetes/face"
 	"github.com/funtimecoding/soil/pkg/prometheus/face"
 	"github.com/funtimecoding/soil/pkg/prometheus/loki"
+	observeFace "github.com/funtimecoding/soil/pkg/tool/gobserved/face"
 )
 
 type Clients struct {
@@ -15,4 +16,5 @@ type Clients struct {
 	Sentry       func() sentryFace.SentryClient
 	Kubernetes   func() kubernetesFace.KubernetesClient
 	Opsgenie     func() *opsgenie.Client
+	Observe      func() observeFace.Client
 }

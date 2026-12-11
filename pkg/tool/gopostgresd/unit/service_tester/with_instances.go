@@ -7,7 +7,7 @@ func WithInstances(names ...string) Option {
 		o.instances = map[string]*mock_client.Client{}
 
 		for _, n := range names {
-			o.instances[n] = mock_client.New(o.t)
+			o.instances[n] = mock_client.New()
 		}
 	}
 }

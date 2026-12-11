@@ -127,6 +127,17 @@ func (l *Late) Close() {
 
 func newLate() *Late { return &Late{} }
 
+type ParentOfResource struct {
+	channel *Channel
+	closed  int
+}
+
+func (p *ParentOfResource) Close() {
+	p.closed++
+}
+
+func newParentOfResource() *ParentOfResource { return &ParentOfResource{} }
+
 func newTrying() *Trying { return &Trying{} }
 
 func newGlobal() *Global { return &Global{} }
@@ -168,5 +179,6 @@ func DroppedNear() {
 	l := newAssigned()
 	m := newCounter()
 	n := newLate()
-	inspect(a, b, c, d, e, f, g, h, i, j, k, l, m, n)
+	o := newParentOfResource()
+	inspect(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o)
 }

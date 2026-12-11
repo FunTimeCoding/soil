@@ -85,6 +85,36 @@ const (
 	Publish            = "publish"
 	RootCertificate    = "root_certificate"
 	RevocationList     = "revocation_list"
+	CheckCertificate   = "check_certificate"
+)
+
+const (
+	PortParameter       = "port"
+	ServerNameParameter = "server_name"
+	UpgradeParameter    = "starttls"
+	UpgradeMail         = "smtp"
+	UpgradeDatabase     = "postgres"
+	DefaultPort         = 443
+	CheckTimeout        = 10 * time.Second
+	MailGreeting        = "EHLO check.invalid\r\n"
+	MailUpgrade         = "STARTTLS\r\n"
+	MailReady           = "220"
+	MailAccepted        = "250"
+	MailOffer           = "STARTTLS"
+	DatabaseRequest     = 80877103
+	DatabaseAccepted    = 'S'
+	FingerprintFormat   = "%02X"
+	FingerprintJoin     = ":"
+)
+
+const (
+	UpgradeUnknown   = "starttls %q is neither smtp nor postgres"
+	MailRefused      = "mail server answered %q where %s was expected"
+	MailWithoutOffer = "mail server offers no STARTTLS"
+	DatabaseRefused  = "database server refused TLS, answering %q"
+	ChainEmpty       = "the server presented no certificate"
+	AuthorityMissing = "no authority is held to verify against"
+	PortOutsideRange = "port %d is outside 1 to 65535"
 )
 
 const (
@@ -133,6 +163,8 @@ const (
 const (
 	FixtureProject            = 1
 	FixtureClusterAuthority   = "cluster"
+	FixtureRefusalOffer       = "offer"
+	FixtureRefusalAnswer      = "answer"
 	FixtureCountry            = "XX"
 	FixtureProvince           = "Example Province"
 	FixtureOrganization       = "Example"

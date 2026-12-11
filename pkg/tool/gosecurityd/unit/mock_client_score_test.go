@@ -8,7 +8,7 @@ import (
 )
 
 func TestMockNarrowsByScoreLikeDaemon(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	x := t.Context()
 	high := 9.8
 	low := 5.0

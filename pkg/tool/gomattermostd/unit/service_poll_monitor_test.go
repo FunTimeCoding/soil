@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/chat/face"
 	"github.com/funtimecoding/soil/pkg/errors/classify"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/unit/service_tester"
@@ -31,7 +32,9 @@ func TestPollInitializesOnceMattermostAnswers(t *testing.T) {
 	s := service_tester.New(
 		t,
 		service_tester.WithMonitor(),
-		service_tester.WithMattermost(m),
+		service_tester.WithMattermost(
+			func() face.MattermostClient { return m },
+		),
 	).Service()
 	m.Failure = service_tester.Fault()
 	assert.Count(t, 1, s.PollMonitor())

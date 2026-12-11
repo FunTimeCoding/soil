@@ -22,4 +22,8 @@ const (
 	FavouriteChip        = "favourite"
 	DirectoryTargetClass = "directory-target"
 	DirectoryCountClass  = "directory-count"
+	DirectoryBodyClass   = "directory-body"
+	DirectoryBodyTarget  = "find .directory-body"
+	TargetPath           = "/target"
+	LoadMetrics          = "show metrics"
 )

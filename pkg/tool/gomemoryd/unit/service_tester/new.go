@@ -14,7 +14,7 @@ func New(
 ) *Tester {
 	t.Helper()
 	result := &Tester{
-		Indexer:  mock_client.New(t),
+		Indexer:  mock_client.New(),
 		Reporter: memory.New(),
 		Path:     filepath.Join(t.TempDir(), "memory.db"),
 		clock:    time.Now,

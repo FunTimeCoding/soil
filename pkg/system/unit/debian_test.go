@@ -29,12 +29,12 @@ func TestAptlyClientSatisfiesRepositoryFace(t *testing.T) {
 }
 
 func TestAptlyMockSatisfiesRepositoryFace(t *testing.T) {
-	var v face.Repository = mock_client.New(t)
+	var v face.Repository = mock_client.New()
 	assert.NotNil(t, v)
 }
 
 func TestAptlyMockServesSeededVersions(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	c.SeedVersions("stable", "foxtrot", "1.2.5", "1.2.3", "1.2.0")
 	v, e := c.Versions("stable", "foxtrot")
 	assert.FatalOnError(t, e)
@@ -43,7 +43,7 @@ func TestAptlyMockServesSeededVersions(t *testing.T) {
 }
 
 func TestAptlyMockLatestVersionTakesFirst(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	c.SeedVersions("stable", "foxtrot", "1.2.5", "1.2.3")
 	v, e := c.LatestVersion("stable", "foxtrot")
 	assert.FatalOnError(t, e)
@@ -51,14 +51,14 @@ func TestAptlyMockLatestVersionTakesFirst(t *testing.T) {
 }
 
 func TestAptlyMockReportsAbsentPackage(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	v, e := c.LatestVersion("stable", "absent")
 	assert.FatalOnError(t, e)
 	assert.String(t, "", v)
 }
 
 func TestAptlyMockPropagatesFailure(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	c.Fail(errors.New("repository unreachable"))
 	_, e := c.Versions("stable", "foxtrot")
 	assert.Error(t, e)

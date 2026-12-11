@@ -3,9 +3,15 @@ package server
 import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/dashboard_set"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
 )
 
 type Server struct {
 	dashboards *dashboard_set.Set
+	metric     *metric.Service
+	alert      *alert.Service
+	inventory  *instance.Inventory
 	reporter   face.Reporter
 }

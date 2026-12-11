@@ -8,7 +8,7 @@ import (
 )
 
 func TestUpdateDeviceLocalContextFlagDecoded(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	defer c.Close()
 	_, _, code := command_tester.New(t).Run(
 		c,
@@ -26,7 +26,7 @@ func TestUpdateDeviceLocalContextFlagDecoded(t *testing.T) {
 }
 
 func TestUpdateDeviceWithoutLocalContextFlagSendsNone(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	defer c.Close()
 	_, _, code := command_tester.New(t).Run(
 		c,
@@ -42,7 +42,7 @@ func TestUpdateDeviceWithoutLocalContextFlagSendsNone(t *testing.T) {
 func TestUpdateVirtualMachineEmptyLocalContextFlagSendsEmptyObject(
 	t *testing.T,
 ) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	defer c.Close()
 	_, _, code := command_tester.New(t).Run(
 		c,
@@ -56,7 +56,7 @@ func TestUpdateVirtualMachineEmptyLocalContextFlagSendsEmptyObject(
 }
 
 func TestMalformedLocalContextFlagPanicsBeforeRequest(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	defer c.Close()
 	assert.PanicContains(
 		t,

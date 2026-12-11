@@ -13,7 +13,7 @@ import (
 func TestUsageClientAndItsMockShareFace(t *testing.T) {
 	c := client.New("nextcloud.test", 443, true, "token")
 	defer c.Close()
-	m := mock_client.New(t)
+	m := mock_client.New()
 	faces := []face.UsageClient{c, m}
 	assert.Count(t, 2, faces)
 }

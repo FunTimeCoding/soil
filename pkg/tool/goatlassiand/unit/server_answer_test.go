@@ -19,7 +19,7 @@ func TestUnknownIssueIsAnsweredNotFoundUncaptured(t *testing.T) {
 }
 
 func TestRejectedQueryIsAnsweredBadRequestUncaptured(t *testing.T) {
-	j := mock_client.New(t)
+	j := mock_client.New()
 	j.Fail(j.Search, validation.New("Error in the JQL Query"))
 	c, m := client_tester.New(t).Reported(j)
 	_, e := c.SearchIssues(context.Background(), "bravo =", nil)

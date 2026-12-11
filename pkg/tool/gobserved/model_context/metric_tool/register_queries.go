@@ -11,12 +11,20 @@ func (s *Server) registerQueries() {
 		mcp.NewTool(
 			constant.Query,
 			mcp.WithDescription(
-				"Execute an instant PromQL query against the active instance.",
+				"Execute an instant PromQL query against the active instance. Answers the total series before paging.",
 			),
 			mcp.WithString(
 				generativeConstant.ParameterQuery,
 				mcp.Required(),
 				mcp.Description("PromQL query expression"),
+			),
+			mcp.WithNumber(
+				generativeConstant.ParameterLimit,
+				mcp.Description("Maximum number of series to return"),
+			),
+			mcp.WithNumber(
+				generativeConstant.ParameterOffset,
+				mcp.Description("Number of series to skip"),
 			),
 		),
 		mcp.NewTypedToolHandler(s.query),
@@ -25,7 +33,7 @@ func (s *Server) registerQueries() {
 		mcp.NewTool(
 			constant.QueryRange,
 			mcp.WithDescription(
-				"Execute a range PromQL query. Returns time series data.",
+				"Execute a range PromQL query. Returns time series data and the total series before paging.",
 			),
 			mcp.WithString(
 				generativeConstant.ParameterQuery,
@@ -44,6 +52,14 @@ func (s *Server) registerQueries() {
 			mcp.WithNumber(
 				"step",
 				mcp.Description("Query step in seconds (default 60)"),
+			),
+			mcp.WithNumber(
+				generativeConstant.ParameterLimit,
+				mcp.Description("Maximum number of series to return"),
+			),
+			mcp.WithNumber(
+				generativeConstant.ParameterOffset,
+				mcp.Description("Number of series to skip"),
 			),
 		),
 		mcp.NewTypedToolHandler(s.queryRange),

@@ -18,7 +18,7 @@ func New(
 	r *memory.Memory,
 ) (*model_context_server.Server, func() error) {
 	t.Helper()
-	downstream := provisionMock.New(t, "alfa.example")
+	downstream := provisionMock.New("alfa.example")
 	downstream.Fail(downstream.Reachable, outage_tester.RefusedDial())
 	downstream.Fail(downstream.PostTrigger, outage_tester.RefusedDial())
 	s := base.New(

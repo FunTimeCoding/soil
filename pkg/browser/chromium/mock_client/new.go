@@ -1,14 +1,9 @@
 package mock_client
 
-import (
-	"github.com/funtimecoding/soil/pkg/browser/face"
-	"testing"
-)
+import "github.com/funtimecoding/soil/pkg/browser/face"
 
-func New(t *testing.T) *Client {
-	t.Helper()
+func New() *Client {
 	result := &Client{pages: make(map[string]face.ChromiumProtocolClient)}
-	t.Cleanup(result.Close)
 
 	return result
 }

@@ -17,9 +17,9 @@ func New(t *testing.T) *Peers {
 	return &Peers{
 		t:          t,
 		Client:     c,
-		Query:      queryMock.New(t),
+		Query:      queryMock.New(),
 		Notifier:   mock_notifier.New(),
-		MemoryPeer: memoryMock.New(t),
+		MemoryPeer: memoryMock.New(),
 		Reporter:   memory.New(),
 		Harbor:     c.Harbor,
 		Source:     t.TempDir(),

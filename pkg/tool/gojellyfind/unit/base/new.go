@@ -12,11 +12,10 @@ func New(
 ) *Server {
 	t.Helper()
 	result := &Server{
-		Source:   mock_client.New(t),
+		Source:   mock_client.New(),
 		Reporter: memory.New(),
 		t:        t,
 	}
-	result.source = result.Source
 
 	for _, f := range o {
 		f(result)

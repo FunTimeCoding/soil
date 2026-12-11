@@ -9,8 +9,10 @@ import (
 )
 
 type Tester struct {
-	Client     *mattermost.Client
+	client     *mattermost.Client
+	building   sync.Once
 	server     *httptest.Server
+	options    []mattermost.Option
 	t          *testing.T
 	connection *websocket.Conn
 	accepted   int

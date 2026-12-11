@@ -71,7 +71,11 @@ No type embeds a `mock_<face>` to add one: the wrapper's override drifts from
 the mock it hides, and every test copying it copies the drift. `mock_embed`
 holds it.
 
-One helper builds a double with a `Close` and closes it on cleanup. A client
+A mock whose `Close` only records owns nothing, so its `New()` takes no `t`
+and registers no cleanup: a daemon handed it closes it as production closes a
+client, and the record is what the test asserts; `unclosed_resource` asks no
+owner to close it. A double holding a resource - a pipe, a socket, a server - is
+built by one helper that closes it on cleanup. A client
 too costly to build per test is shared behind a lease whose `Close` does
 nothing, and closed in `TestMain` after `m.Run()`, as goqueryd's reranker is
 (`go:pkg/tool/goqueryd/unit/shared_reranker.Lease`):

@@ -9,13 +9,13 @@ import (
 )
 
 func TestMockAnswersUnknownMachineAsNotFound(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	_, e := m.GetMachine(t.Context(), 999, &client.GetMachineParams{})
 	assert.True(t, not_found.Is(e))
 }
 
 func TestMockRefusesWriteToMissingMachine(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	_, e := m.StartMachine(t.Context(), 999, &client.StartMachineParams{})
 	assert.True(t, not_found.Is(e))
 	_, f := m.CreateMachineSnapshot(
@@ -28,7 +28,7 @@ func TestMockRefusesWriteToMissingMachine(t *testing.T) {
 }
 
 func TestMockStartsMachineItCreated(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	created, e := m.CreateMachine(
 		t.Context(),
 		&client.CreateMachineParams{},

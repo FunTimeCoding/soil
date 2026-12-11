@@ -1,14 +1,9 @@
 package mock_client
 
-import (
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/target"
-	"testing"
-)
+import "github.com/funtimecoding/soil/pkg/tool/goclauded/types/target"
 
-func New(t *testing.T) *Client {
-	t.Helper()
+func New() *Client {
 	result := &Client{sessions: []*target.Target{}}
-	t.Cleanup(result.Close)
 
 	return result
 }

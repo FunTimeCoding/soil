@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/silence"
 	"github.com/funtimecoding/soil/pkg/prometheus/rule/rule_list"
 	"github.com/prometheus/alertmanager/api/v2/models"
+	"github.com/prometheus/alertmanager/pkg/labels"
 	"time"
 )
 
@@ -59,6 +60,13 @@ type AlertmanagerClient interface {
 	Receivers() ([]*models.Receiver, error)
 	SetSilence(
 		alert string,
+		comment string,
+		d time.Duration,
+		r *rule_list.List,
+	) (string, error)
+	SetMatcherSilence(
+		alert string,
+		narrow labels.Matchers,
 		comment string,
 		d time.Duration,
 		r *rule_list.List,

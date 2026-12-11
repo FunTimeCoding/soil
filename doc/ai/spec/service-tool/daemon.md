@@ -29,7 +29,12 @@ the client's face, set to the real constructor in `option.New()`, or in `main`
 when the environment decides whether there is one. The daemon calls the
 factory once and closes what it returns when that has a `Close`. It is not
 handed a finished client, since whoever closed one would be closing something
-it didn't build. A pooled client's factory takes the instance -
+it didn't build, so a factory builds what it returns. A tester wires a daemon
+the same way: a recording mock, which owns nothing, is returned as it is, and a
+real client is built inside the factory - a tester's slot for one takes a
+factory, not a client - so the tester never releases it too.
+`unclosed_resource` flags a factory returning a resource it did not build. A
+pooled client's factory takes the instance -
 `func(*instance.Instance) (face.<Name>Source, error)` - which is the build
 function `pool.New` takes.
 

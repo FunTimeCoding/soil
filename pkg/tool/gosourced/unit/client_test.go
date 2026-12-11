@@ -12,7 +12,7 @@ import (
 
 func TestClientAndItsMockKeepFace(t *testing.T) {
 	r := client.New(locator.New("localhost").Insecure(), bearer.New("india"))
-	m := mock_client.New(t)
+	m := mock_client.New()
 	clients := []face.Client{r, m}
 
 	for _, c := range clients {

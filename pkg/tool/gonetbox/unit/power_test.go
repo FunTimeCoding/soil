@@ -10,7 +10,7 @@ import (
 )
 
 func TestListPowerOutletsEmitsConnections(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	defer c.Close()
 	c.PowerOutletList = []*client.PowerOutlet{
 		{

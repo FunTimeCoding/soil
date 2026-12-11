@@ -1,15 +1,10 @@
 package mock_client
 
-import (
-	"github.com/funtimecoding/soil/pkg/failure"
-	"testing"
-)
+import "github.com/funtimecoding/soil/pkg/failure"
 
-func New(t *testing.T) *Client {
-	t.Helper()
+func New() *Client {
 	result := &Client{next: 1}
 	result.failures = failure.New(result.GetViews)
-	t.Cleanup(result.Close)
 
 	return result
 }

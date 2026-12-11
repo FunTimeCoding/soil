@@ -14,7 +14,7 @@ import (
 )
 
 func TestMissingPostIsAnsweredNotFound(t *testing.T) {
-	m := mock_client.New(t, "kilo")
+	m := mock_client.New("kilo")
 	c, r := base.GeneratedClient(t, m)
 	result, e := c.GetThreadWithResponse(t.Context(), "alfa")
 	assert.FatalOnError(t, e)
@@ -25,7 +25,7 @@ func TestMissingPostIsAnsweredNotFound(t *testing.T) {
 }
 
 func TestRefusedPostIsAnsweredForbidden(t *testing.T) {
-	m := mock_client.New(t, "kilo")
+	m := mock_client.New("kilo")
 	m.Failure = forbidden.Format("no access to alfa")
 	c, r := base.GeneratedClient(t, m)
 	result, e := c.GetPostReactionsWithResponse(t.Context(), "alfa")
@@ -37,7 +37,7 @@ func TestRefusedPostIsAnsweredForbidden(t *testing.T) {
 }
 
 func TestUnavailableMattermostIsAnsweredUnavailable(t *testing.T) {
-	m := mock_client.New(t, "kilo")
+	m := mock_client.New("kilo")
 	m.Failure = unavailable.Format("mattermost maintenance")
 	c, r := base.GeneratedClient(t, m)
 	result, e := c.GetChannelPostsWithResponse(
@@ -51,7 +51,7 @@ func TestUnavailableMattermostIsAnsweredUnavailable(t *testing.T) {
 }
 
 func TestMattermostFaultIsCaptured(t *testing.T) {
-	m := mock_client.New(t, "kilo")
+	m := mock_client.New("kilo")
 	m.Failure = service_tester.Fault()
 	c, r := base.GeneratedClient(t, m)
 	result, e := c.GetThreadWithResponse(t.Context(), "alfa")

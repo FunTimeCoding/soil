@@ -41,7 +41,7 @@ func TestClientCoversEveryOperation(t *testing.T) {
 func TestClientAndMockHoldFace(t *testing.T) {
 	c := client.New(locator.New("goprocessd.test"), bearer.New("token"))
 	defer c.Close()
-	m := mock_client.New(t)
+	m := mock_client.New()
 	faces := []face.Client{c, m}
 	assert.Count(t, 2, faces)
 }

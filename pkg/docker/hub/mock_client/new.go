@@ -1,14 +1,9 @@
 package mock_client
 
-import (
-	"github.com/funtimecoding/soil/pkg/docker/hub/tag"
-	"testing"
-)
+import "github.com/funtimecoding/soil/pkg/docker/hub/tag"
 
-func New(t *testing.T) *Client {
-	t.Helper()
+func New() *Client {
 	result := &Client{tags: map[string][]*tag.Tag{}}
-	t.Cleanup(result.Close)
 
 	return result
 }

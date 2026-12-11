@@ -13,7 +13,7 @@ import (
 )
 
 func TestDaemonLeavesNothingRunning(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	o := option.New()
 	o.Source = func() face.OpenbaoClient { return c }
 	before := goleak.IgnoreCurrent()

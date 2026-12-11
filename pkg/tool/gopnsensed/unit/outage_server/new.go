@@ -15,7 +15,7 @@ func New(
 	r *memory.Memory,
 ) (*model_context_server.Server, func() error) {
 	t.Helper()
-	c := mock_client.New(t)
+	c := mock_client.New()
 	c.Failure = outage_tester.RefusedDial()
 	s := base.New(t, c, base.WithReporter(r))
 

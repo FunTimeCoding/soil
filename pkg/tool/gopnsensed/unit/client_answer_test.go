@@ -13,14 +13,14 @@ import (
 )
 
 func TestClientReadsDaemon(t *testing.T) {
-	c := client_tester.New(t, mock_client.New(t))
+	c := client_tester.New(t, mock_client.New())
 	_, e := c.ListLeases(context.Background(), "")
 	assert.FatalOnError(t, e)
 	assert.FatalOnError(t, c.Reachable(context.Background()))
 }
 
 func TestClientAnswersRejectedHostAsValidation(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.Fail(m.AddHost, validation.New("host rejected: ip: invalid address"))
 	c := client_tester.New(t, m)
 	_, e := c.AddHost(context.Background(), client.HostRequest{}, true)
@@ -29,7 +29,7 @@ func TestClientAnswersRejectedHostAsValidation(t *testing.T) {
 }
 
 func TestClientAnswersUnknownHostAsNotFound(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.Fail(m.DeleteHost, not_found.New(opnsenseConstant.HostSubject, "alfa"))
 	c := client_tester.New(t, m)
 	assert.True(
@@ -40,7 +40,7 @@ func TestClientAnswersUnknownHostAsNotFound(t *testing.T) {
 }
 
 func TestClientAcceptsNoContentWrite(t *testing.T) {
-	c := client_tester.New(t, mock_client.New(t))
+	c := client_tester.New(t, mock_client.New())
 	assert.FatalOnError(
 		t,
 		c.SetHost(context.Background(), "alfa", client.HostRequest{}, false),

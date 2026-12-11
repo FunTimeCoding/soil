@@ -38,6 +38,20 @@ const FixtureSilences = `[{
 	"matchers": []
 }]`
 
+const FixtureNarrowedSilences = `[{
+	"id": "India",
+	"status": {"state": "active"},
+	"createdBy": "Bravo",
+	"comment": "Charlie",
+	"startsAt": "2026-01-01T00:00:00Z",
+	"endsAt": "2026-01-01T01:00:00Z",
+	"updatedAt": "2026-01-01T00:00:00Z",
+	"matchers": [
+		{"name": "alertname", "value": "Hotel", "isRegex": false, "isEqual": true},
+		{"name": "instance", "value": "quebec", "isRegex": false, "isEqual": true}
+	]
+}]`
+
 const FixtureSuppressedAndUnratedAlerts = `[
 	{
 		"annotations": {},

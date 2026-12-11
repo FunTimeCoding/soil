@@ -16,7 +16,7 @@ import (
 
 func TestLiveCleanDeletesClosedSite(t *testing.T) {
 	b := browser_tester.New(t)
-	v := b.Served(mock_client.New(t), memory.New())
+	v := b.Served(mock_client.New(), memory.New())
 	c := v.Connect(t)
 	alfa := cookie_server.New(t)
 	bravo := cookie_server.New(t)
@@ -63,7 +63,7 @@ func TestLiveCleanDeletesClosedSite(t *testing.T) {
 
 func TestLiveCleanSparesWhitelistedSite(t *testing.T) {
 	b := browser_tester.New(t)
-	v := b.Served(mock_client.New(t), memory.New())
+	v := b.Served(mock_client.New(), memory.New())
 	c := v.Connect(t)
 	v.PostBody(
 		t,

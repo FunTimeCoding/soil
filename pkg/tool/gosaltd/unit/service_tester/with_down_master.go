@@ -8,7 +8,7 @@ import (
 
 func WithDownMaster() Option {
 	return func(o *Tester) {
-		c := mock_client.New(o.t)
+		c := mock_client.New()
 		c.Fail(c.Reachable, outage_tester.RefusedDial())
 		c.Fail(c.Keys, outage_tester.RefusedDial())
 		c.Fail(c.Minions, outage_tester.RefusedDial())

@@ -14,14 +14,14 @@ func TestCloseAndRefreshDoNotRace(t *testing.T) {
 	w.Go(
 		func() {
 			for range 20 {
-				if e := r.Client.RefreshSocket(t.Context()); e != nil {
+				if e := r.Client().RefreshSocket(t.Context()); e != nil {
 					return
 				}
 			}
 		},
 	)
-	r.Client.Close()
+	r.Client().Close()
 	w.Wait()
-	assert.Error(t, r.Client.RefreshSocket(t.Context()))
-	assert.Nil(t, r.Client.WebSocket())
+	assert.Error(t, r.Client().RefreshSocket(t.Context()))
+	assert.Nil(t, r.Client().WebSocket())
 }

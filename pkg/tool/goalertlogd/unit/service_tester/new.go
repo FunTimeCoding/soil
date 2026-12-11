@@ -17,7 +17,7 @@ func New(
 	t.Helper()
 	result := &Tester{
 		Path:         filepath.Join(t.TempDir(), "goalertlogd.db"),
-		Alertmanager: mock_client.New(t),
+		Alertmanager: mock_client.New(),
 		Reporter:     memory.New(),
 		clock:        time.Now,
 		retention:    constant.Retention,

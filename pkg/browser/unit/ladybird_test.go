@@ -20,7 +20,7 @@ import (
 func TestLadybirdClientAndMockMatchFace(t *testing.T) {
 	clients := []face.LadybirdClient{
 		ladybird.New(ladybird_option.New()),
-		mock_client.New(t),
+		mock_client.New(),
 	}
 	assert.Count(t, 2, clients)
 }

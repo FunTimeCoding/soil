@@ -7,7 +7,7 @@ import (
 
 func (o *Tester) Mock() *mock_client.Client {
 	o.t.Helper()
-	result := mock_client.New(o.t)
+	result := mock_client.New()
 	result.ProcessList = []client.Process{
 		{Name: "alfa", Running: true},
 		{Name: "bravo"},

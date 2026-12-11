@@ -123,7 +123,7 @@ func TestReadCommandsEmitDaemonResults(t *testing.T) {
 
 func TestFlagAndMitigateTakeRemediationSubjects(t *testing.T) {
 	o := command_tester.New(t)
-	c := mock_client.New(t)
+	c := mock_client.New()
 	subject := "upgrade:trixie:tango-utils"
 	_, _, flagged := o.Run(c, "flag", subject, "--note", "rolling out")
 	assert.Integer(t, 0, flagged)

@@ -18,7 +18,7 @@ import (
 
 func TestCredentialOfferFillsLogin(t *testing.T) {
 	b := browser_tester.New(t)
-	k := mock_client.New(t)
+	k := mock_client.New()
 	k.HostEntries["127.0.0.1"] = []client.Entry{
 		{Identifier: "e1", Title: "Gate", User: "bravo@gate.example"},
 	}

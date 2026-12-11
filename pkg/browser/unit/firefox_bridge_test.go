@@ -19,7 +19,7 @@ import (
 func TestClientAndItsMockShareFace(t *testing.T) {
 	c := firefox.New()
 	t.Cleanup(c.Close)
-	m := mock_client.New(t)
+	m := mock_client.New()
 	faces := []face.FirefoxClient{c, m}
 	assert.Count(t, 2, faces)
 }

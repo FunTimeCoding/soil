@@ -1,14 +1,9 @@
 package mock_client
 
-import (
-	"github.com/funtimecoding/soil/pkg/nextcloud/usage"
-	"testing"
-)
+import "github.com/funtimecoding/soil/pkg/nextcloud/usage"
 
-func New(t *testing.T) *Client {
-	t.Helper()
+func New() *Client {
 	result := &Client{usage: usage.New(0, 0)}
-	t.Cleanup(result.Close)
 
 	return result
 }

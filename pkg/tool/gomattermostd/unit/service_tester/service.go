@@ -27,7 +27,8 @@ func (o *Tester) Service() *service.Service {
 	o.t.Cleanup(func() { relational.CloseMapper(m) })
 	migrate.AutoMigrate(m)
 	s := store.New(m)
-	c := o.client
+	c := o.client()
+	o.t.Cleanup(c.Close)
 	g := peer.New(constant.MattermostPeer, c.Host(), c, l, o.Reporter)
 	o.t.Cleanup(g.Close)
 	o.service = service.New(
@@ -40,7 +41,9 @@ func (o *Tester) Service() *service.Service {
 		p.PurgeWindow,
 	)
 
-	if k := o.connector; k != nil {
+	if o.connector != nil {
+		k := o.connector()
+		o.t.Cleanup(k.Close)
 		h := peer.New(constant.RosterPeer, k.Address(), k, l, o.Reporter)
 		o.t.Cleanup(h.Close)
 		w := watcher.New(c, g, s, l, o.Reporter).WithBackoff(

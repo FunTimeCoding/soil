@@ -3,11 +3,9 @@ package mock_client
 import (
 	"github.com/funtimecoding/soil/pkg/failure"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/generated/client"
-	"testing"
 )
 
-func New(t *testing.T) *Client {
-	t.Helper()
+func New() *Client {
 	result := &Client{
 		Posts:      map[string][]*client.Post{},
 		Reactions:  map[string][]string{},
@@ -15,7 +13,6 @@ func New(t *testing.T) *Client {
 		Unresolved: map[string][]client.Thread{},
 	}
 	result.failures = failure.New(result.GetPostReactions)
-	t.Cleanup(result.Close)
 
 	return result
 }

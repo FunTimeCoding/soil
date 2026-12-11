@@ -15,7 +15,7 @@ import (
 
 func TestDaemonLeavesNothingRunning(t *testing.T) {
 	before := goleak.IgnoreCurrent()
-	c := mock_client.New(t)
+	c := mock_client.New()
 	o := option.New()
 	o.Source = func() face.TeamsClient { return c }
 	d := daemon.New(o, logger.New(t.Context()), memory.New())

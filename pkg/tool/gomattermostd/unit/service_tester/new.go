@@ -1,6 +1,7 @@
 package service_tester
 
 import (
+	"github.com/funtimecoding/soil/pkg/chat/face"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost/mock_client"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"path/filepath"
@@ -12,12 +13,12 @@ func New(
 	o ...Option,
 ) *Tester {
 	t.Helper()
-	m := mock_client.New(t, "kilo")
+	m := mock_client.New("kilo")
 	result := &Tester{
 		Mattermost: m,
 		Reporter:   memory.New(),
 		Path:       filepath.Join(t.TempDir(), "mattermost.db"),
-		client:     m,
+		client:     func() face.MattermostClient { return m },
 		t:          t,
 	}
 

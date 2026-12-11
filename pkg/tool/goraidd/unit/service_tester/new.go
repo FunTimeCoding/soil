@@ -14,7 +14,7 @@ func New(
 ) *Tester {
 	t.Helper()
 	result := &Tester{
-		Parser:   mock_client.New(t),
+		Parser:   mock_client.New(),
 		Reporter: memory.New(),
 		LogCache: t.TempDir(),
 		Output:   t.TempDir(),

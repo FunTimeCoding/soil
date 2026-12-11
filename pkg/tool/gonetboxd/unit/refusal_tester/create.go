@@ -15,7 +15,7 @@ func Create(
 	refusal error,
 ) (int, int) {
 	t.Helper()
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.Fail(m.CreateSite, refusal)
 	s := base.New(t, service_tester.WithClient(m))
 	response, e := s.GeneratedClient().CreateSiteWithResponse(

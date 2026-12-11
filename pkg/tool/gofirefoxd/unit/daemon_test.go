@@ -26,10 +26,14 @@ func TestDaemonClosesItsClientOnce(t *testing.T) {
 
 func TestDaemonLeavesNothingRunningWithExtensionConnected(t *testing.T) {
 	before := goleak.IgnoreCurrent()
-	c := firefox.New()
+	var c *firefox.Client
 	o := option.New()
 	o.DownloadDirectory = t.TempDir()
-	o.Client = func() face.FirefoxClient { return c }
+	o.Client = func() face.FirefoxClient {
+		c = firefox.New()
+
+		return c
+	}
 	d := daemon.New(o)
 	m := http.NewServeMux()
 	d.MountBridge(guard.New(m, nil))

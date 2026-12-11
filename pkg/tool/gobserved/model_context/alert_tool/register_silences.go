@@ -35,12 +35,18 @@ func (s *Server) registerSilences() {
 		mcp.NewTool(
 			constant.CreateSilence,
 			mcp.WithDescription(
-				"Create or extend a silence for an alert rule. Validates that the rule exists. If a silence already exists for the rule, it extends it.",
+				"Create or extend a silence for an alert rule, optionally narrowed by matchers. Validates that the rule exists. A silence with the same matchers is extended rather than duplicated.",
 			),
 			mcp.WithString(
 				constant.AlertParameter,
 				mcp.Required(),
 				mcp.Description("Alert rule name to silence"),
+			),
+			mcp.WithString(
+				constant.MatchersParameter,
+				mcp.Description(
+					"Matchers narrowing the rule, in Alertmanager syntax: instance=\"node-1\", namespace=~\"web|api\"",
+				),
 			),
 			mcp.WithString("comment", mcp.Description("Silence comment")),
 			mcp.WithString(

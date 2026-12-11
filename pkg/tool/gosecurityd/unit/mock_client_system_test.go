@@ -10,7 +10,7 @@ import (
 )
 
 func TestMockStoresSnapshotsLikeDaemon(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	x := t.Context()
 	assert.True(
 		t,
@@ -73,7 +73,7 @@ func TestMockStoresSnapshotsLikeDaemon(t *testing.T) {
 }
 
 func TestMockAnswersSeededDetailAndGroups(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.SeedSystemDetail(
 		&client.SystemDetail{
 			Summary: client.SystemSummary{Name: "quebec", Clean: true},

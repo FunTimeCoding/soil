@@ -17,7 +17,7 @@ func TestClientClassifiesRefusals(t *testing.T) {
 	c := mattermost_client_tester.New(
 		t,
 		mattermost_client_tester.StatusUpstream,
-	).Client
+	).Client()
 	_, e := c.FindPost(t.Context(), "forbidden")
 	assert.True(t, forbidden.Is(e))
 	_, f := c.FindPost(t.Context(), "missing")
@@ -30,7 +30,7 @@ func TestUnauthorizedTokenStaysFault(t *testing.T) {
 	c := mattermost_client_tester.New(
 		t,
 		mattermost_client_tester.StatusUpstream,
-	).Client
+	).Client()
 	_, e := c.FindPost(t.Context(), "unauthorized")
 	assert.True(t, classify.Reportable(e))
 	_, okay := e.(*detail_error.Detail)
@@ -41,7 +41,7 @@ func TestUnknownStatusKeepsItsDetail(t *testing.T) {
 	c := mattermost_client_tester.New(
 		t,
 		mattermost_client_tester.StatusUpstream,
-	).Client
+	).Client()
 	_, e := c.FindPost(t.Context(), "teapot")
 	d, okay := e.(*detail_error.Detail)
 	assert.True(t, okay)
@@ -52,7 +52,7 @@ func TestTruncatedBodyIsDropped(t *testing.T) {
 	c := mattermost_client_tester.New(
 		t,
 		mattermost_client_tester.StatusUpstream,
-	).Client
+	).Client()
 	_, e := c.FindPost(t.Context(), "truncated")
 	assert.True(t, dropped.Is(e))
 }
@@ -61,7 +61,7 @@ func TestEmptyRefusalKeepsItsStatus(t *testing.T) {
 	c := mattermost_client_tester.New(
 		t,
 		mattermost_client_tester.StatusUpstream,
-	).Client
+	).Client()
 	_, e := c.FindPost(t.Context(), "hollow")
 	assert.True(t, not_found.Is(e))
 }
@@ -71,7 +71,8 @@ func TestTransportFailureKeepsItsCause(t *testing.T) {
 		t,
 		mattermost_client_tester.StatusUpstream,
 	)
+	c := r.Client()
 	r.Stop()
-	_, e := r.Client.FindPost(t.Context(), "missing")
+	_, e := c.FindPost(t.Context(), "missing")
 	assert.NotNil(t, connection.Classify(e))
 }

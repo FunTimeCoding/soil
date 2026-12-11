@@ -9,7 +9,7 @@ import (
 )
 
 func TestMockReturnsEachMachinesOwnDisks(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	alfa := m.SeedSizedVirtualMachine("alfa", 4, 8192, "charlie")
 	bravo := m.SeedVirtualMachine("bravo")
 	m.SeedVirtualDisk(alfa, "root", 40960, map[string]any{"tier": "delta"})
@@ -28,7 +28,7 @@ func TestMockReturnsEachMachinesOwnDisks(t *testing.T) {
 }
 
 func TestSizedMachineCarriesItsCoresMemoryAndSite(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.SeedSizedVirtualMachine("alfa", 4, 8192, "charlie")
 	v, e := m.VirtualMachine(t.Context(), "alfa")
 	assert.FatalOnError(t, e)
@@ -38,7 +38,7 @@ func TestSizedMachineCarriesItsCoresMemoryAndSite(t *testing.T) {
 }
 
 func TestCreatedDiskIsReturnedWithItsMachine(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	alfa := m.SeedVirtualMachine("alfa")
 	_, e := m.CreateVirtualDisk(t.Context(), "alfa", "swap", 4096)
 	assert.FatalOnError(t, e)
@@ -51,7 +51,7 @@ func TestCreatedDiskIsReturnedWithItsMachine(t *testing.T) {
 }
 
 func TestCoresAndMemoryAreSetOnMachine(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.SeedSizedVirtualMachine("alfa", 2, 4096, "echo")
 	_, e := m.SetVirtualMachineCores(t.Context(), "alfa", 8)
 	assert.FatalOnError(t, e)
@@ -66,7 +66,7 @@ func TestCoresAndMemoryAreSetOnMachine(t *testing.T) {
 }
 
 func TestDisksFailOnTheirOwn(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	alfa := m.SeedVirtualMachine("alfa")
 	m.Fail(m.VirtualMachineDisks, unavailable.Format("netbox: down"))
 	_, e := m.VirtualMachineDisks(t.Context(), alfa)

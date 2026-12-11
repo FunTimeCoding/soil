@@ -11,7 +11,7 @@ func (o *Tester) DispatchWatcher() *Watcher {
 	o.t.Helper()
 	s := o.Store()
 	r := memory.New()
-	chat := mock_client.New(o.t, "selfuser")
+	chat := mock_client.New("selfuser")
 	result := &Watcher{
 		Watcher: watcher.New(
 			chat,

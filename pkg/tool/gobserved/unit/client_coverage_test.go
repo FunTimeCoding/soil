@@ -41,6 +41,6 @@ func TestClientCoversEveryOperation(t *testing.T) {
 func TestDaemonClientAndMockHoldFace(t *testing.T) {
 	c := client.New(locator.New("gobserved.test"), bearer.New("token"))
 	defer c.Close()
-	faces := []face.Client{c, mock_client.New(t)}
+	faces := []face.Client{c, mock_client.New()}
 	assert.Count(t, 2, faces)
 }

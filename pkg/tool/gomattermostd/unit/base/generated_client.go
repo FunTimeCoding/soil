@@ -3,6 +3,7 @@ package base
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/chat/face"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/mock_client"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
@@ -15,13 +16,18 @@ import (
 
 func GeneratedClient(
 	t *testing.T,
-	m face.MattermostClient,
+	m *mock_client.Client,
 ) (*client.ClientWithResponses, *memory.Memory) {
 	t.Helper()
 	r := memory.New()
 	s := model_context_server.Mount(
 		t,
-		service_tester.New(t, service_tester.WithMattermost(m)).Daemon(),
+		service_tester.New(
+			t,
+			service_tester.WithMattermost(
+				func() face.MattermostClient { return m },
+			),
+		).Daemon(),
 		r,
 	)
 	c, e := client.NewClientWithResponses(

@@ -15,7 +15,7 @@ import (
 
 func TestDaemonWithAnsibleProbesDaily(t *testing.T) {
 	s := base.New(t)
-	a := mock_client.New(t, constant.AnsiblePeer)
+	a := mock_client.New(constant.AnsiblePeer)
 	o := s.Option()
 	o.Ansible = func() face.Client { return a }
 	d := daemon.New(o, logger.New(t.Context()), s.Reporter)

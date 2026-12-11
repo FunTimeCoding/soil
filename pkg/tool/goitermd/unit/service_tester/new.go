@@ -12,7 +12,7 @@ func New(
 ) *Tester {
 	t.Helper()
 	result := &Tester{
-		Source:   mock_client.New(t),
+		Source:   mock_client.New(),
 		Reporter: memory.New(),
 		t:        t,
 	}

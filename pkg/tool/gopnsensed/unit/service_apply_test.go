@@ -10,7 +10,7 @@ import (
 )
 
 func TestAppliedWriteReconfiguresDnsmasq(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	s := service_tester.New(t, c).Service()
 	_, e := s.AddHost(t.Context(), request.New(), true)
 	assert.FatalOnError(t, e)
@@ -29,7 +29,7 @@ func TestAppliedWriteReconfiguresDnsmasq(t *testing.T) {
 }
 
 func TestDeferredWriteLeavesDnsmasqAlone(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	s := service_tester.New(t, c).Service()
 	_, e := s.AddHost(t.Context(), request.New(), false)
 	assert.FatalOnError(t, e)
@@ -39,7 +39,7 @@ func TestDeferredWriteLeavesDnsmasqAlone(t *testing.T) {
 }
 
 func TestRejectedWriteLeavesDnsmasqAlone(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	c.Fail(c.AddHost, validation.New("host rejected: ip: invalid address"))
 	_, e := service_tester.New(t, c).Service().AddHost(
 		t.Context(),

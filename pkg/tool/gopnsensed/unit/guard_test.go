@@ -7,7 +7,7 @@ import (
 )
 
 func TestGuard(t *testing.T) {
-	v := base.New(t, mock_client.New(t)).Served()
+	v := base.New(t, mock_client.New()).Served()
 	v.VerifyBase(t)
 	v.VerifyModelContext(t)
 }

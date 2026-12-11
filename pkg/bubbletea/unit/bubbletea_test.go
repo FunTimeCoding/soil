@@ -26,7 +26,7 @@ func TestConstructors(t *testing.T) {
 	owned := monitor.New(
 		false,
 		true,
-		mock_client.New(t),
+		mock_client.New(),
 		nil,
 		"alfa",
 		"bravo",

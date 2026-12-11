@@ -10,7 +10,7 @@ import (
 )
 
 func TestRejectedHostIsAnsweredQuietlyOverModelContext(t *testing.T) {
-	o := mock_client.New(t)
+	o := mock_client.New()
 	o.Fail(o.AddHost, validation.New("host rejected: ip: invalid address"))
 	b := base.New(t, o)
 	c := b.Tools()

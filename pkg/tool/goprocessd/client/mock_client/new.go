@@ -1,11 +1,7 @@
 package mock_client
 
-import "testing"
-
-func New(t *testing.T) *Client {
-	t.Helper()
+func New() *Client {
 	result := &Client{Logs: map[string][]string{}, Older: map[string]int{}}
-	t.Cleanup(result.Close)
 
 	return result
 }

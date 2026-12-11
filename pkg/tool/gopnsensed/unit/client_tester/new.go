@@ -3,7 +3,7 @@ package client_tester
 import (
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/network"
-	"github.com/funtimecoding/soil/pkg/opnsense/face"
+	"github.com/funtimecoding/soil/pkg/opnsense/mock_client"
 	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/gopnsensed/client"
 	"github.com/funtimecoding/soil/pkg/tool/gopnsensed/unit/base"
@@ -17,7 +17,7 @@ import (
 
 func New(
 	t *testing.T,
-	source face.OpnsenseClient,
+	source *mock_client.Client,
 	o ...base.Option,
 ) *client.Client {
 	t.Helper()

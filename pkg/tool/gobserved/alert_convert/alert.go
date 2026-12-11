@@ -2,21 +2,19 @@ package alert_convert
 
 import (
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/server"
 	"maps"
 	"time"
 )
 
-func Alert(a *alert.Alert) *SlimAlert {
+func Alert(a *alert.Alert) server.Alert {
 	var start string
 
 	if a.Start != nil {
 		start = a.Start.Format(time.RFC3339)
 	}
 
-	labels := make(map[string]string, len(a.Remaining))
-	maps.Copy(labels, a.Remaining)
-
-	return &SlimAlert{
+	result := server.Alert{
 		Name:        a.Name,
 		State:       a.State,
 		Severity:    a.Severity,
@@ -24,7 +22,17 @@ func Alert(a *alert.Alert) *SlimAlert {
 		Fingerprint: a.Fingerprint,
 		Start:       start,
 		Receivers:   a.Receivers,
-		Labels:      labels,
-		Link:        a.Link,
 	}
+
+	if len(a.Remaining) > 0 {
+		labels := make(map[string]string, len(a.Remaining))
+		maps.Copy(labels, a.Remaining)
+		result.Labels = &labels
+	}
+
+	if a.Link != "" {
+		result.Link = new(a.Link)
+	}
+
+	return result
 }

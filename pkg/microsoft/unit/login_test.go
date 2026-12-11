@@ -20,7 +20,7 @@ func TestLoginSavesDeviceToken(t *testing.T) {
 			graph_tester.DeviceCode(900),
 		).
 		Route(graph_tester.TokenPath(), http.StatusOK, graph_tester.Refreshed())
-	store := mock_token_store.New(t, nil)
+	store := mock_token_store.New(nil)
 	var shown string
 	assert.FatalOnError(
 		t,
@@ -83,7 +83,7 @@ func TestExpiredDeviceCodeInvalid(t *testing.T) {
 			http.StatusBadRequest,
 			graph_tester.Refusal("authorization_pending", "AADSTS70016"),
 		)
-	e := graph_tester.New(t).Client(s, mock_token_store.New(t, nil)).Login(
+	e := graph_tester.New(t).Client(s, mock_token_store.New(nil)).Login(
 		t.Context(),
 		func(*oauth2.DeviceAuthResponse) {},
 	)

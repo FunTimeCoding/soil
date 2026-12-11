@@ -1,5 +1,8 @@
 package mock_client
 
 func (c *Client) Closed() bool {
-	return c.closed.Load()
+	c.mutex.Lock()
+	defer c.mutex.Unlock()
+
+	return c.closed
 }

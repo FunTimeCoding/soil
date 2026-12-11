@@ -40,5 +40,7 @@ func (s *Server) queryRange(
 		return s.answer(x, f)
 	}
 
-	return response.SuccessAny(metric_convert.QueryResult(v))
+	return response.SuccessAny(
+		metric_convert.QueryResult(v, int(a.Limit), int(a.Offset)),
+	)
 }

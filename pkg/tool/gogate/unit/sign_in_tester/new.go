@@ -14,7 +14,7 @@ func New(t *testing.T) *Tester {
 	result := &Tester{
 		t:      t,
 		Gate:   gate,
-		Store:  mock_token_store.New(t, nil),
+		Store:  mock_token_store.New(nil),
 		opened: make(chan string, 1),
 	}
 	result.SignIn = sign_in.New(

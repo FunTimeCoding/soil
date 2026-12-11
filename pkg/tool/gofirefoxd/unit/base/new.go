@@ -12,7 +12,7 @@ import (
 
 func New(t *testing.T) *Server {
 	t.Helper()
-	c := mock_client.New(t)
+	c := mock_client.New()
 	o := option.New()
 	o.DownloadDirectory = t.TempDir()
 	o.Client = func() face.FirefoxClient { return c }

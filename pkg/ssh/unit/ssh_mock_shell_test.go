@@ -9,7 +9,7 @@ import (
 )
 
 func TestMockShellStreamShown(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.SetStream([]byte("alfa\r\nbravo"))
 	s := screen.New(3, 10)
 	h, e := m.Shell(s)
@@ -25,7 +25,7 @@ func TestMockShellStreamShown(t *testing.T) {
 }
 
 func TestMockShellFailure(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.Fail(m.Shell, errors.New("refused"))
 	_, e := m.Shell(screen.New(1, 1))
 	assert.Error(t, e)

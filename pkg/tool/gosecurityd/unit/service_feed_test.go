@@ -12,7 +12,7 @@ import (
 
 func TestFeedStoresEachProbedHost(t *testing.T) {
 	o := security_tester.New(t)
-	a := mock_client.New(t, constant.AnsiblePeer)
+	a := mock_client.New(constant.AnsiblePeer)
 	a.SetHostResults(
 		[]client.HostCommandResult{
 			{
@@ -45,7 +45,7 @@ func TestFeedStoresEachProbedHost(t *testing.T) {
 
 func TestFeedReturnsAnsibleRefusal(t *testing.T) {
 	o := security_tester.New(t)
-	a := mock_client.New(t, constant.AnsiblePeer)
+	a := mock_client.New(constant.AnsiblePeer)
 	a.Fail(
 		a.PostHostCommand,
 		not_found.New("host command", constant.ProbeHostCommand),

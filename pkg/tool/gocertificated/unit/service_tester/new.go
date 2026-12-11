@@ -13,7 +13,7 @@ func New(
 ) *Tester {
 	t.Helper()
 	result := &Tester{
-		Forge:    mock_client.New(t),
+		Forge:    mock_client.New(),
 		Reporter: memory.New(),
 		Clock:    time.Now,
 		t:        t,

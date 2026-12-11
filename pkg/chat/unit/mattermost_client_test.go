@@ -80,7 +80,7 @@ func TestPostsFollowsPastCappedPageAndMerges(t *testing.T) {
 			)
 		},
 	)
-	posts, e := r.Client.Posts(
+	posts, e := r.Client().Posts(
 		t.Context(),
 		&model.Channel{Id: "alfa"},
 		time.UnixMilli(1000),
@@ -149,7 +149,7 @@ func TestPostsIncludesRepliesAndAttachmentOnlyPosts(t *testing.T) {
 			)
 		},
 	)
-	posts, e := r.Client.Posts(
+	posts, e := r.Client().Posts(
 		t.Context(),
 		&model.Channel{Id: "alfa"},
 		time.UnixMilli(1000),
@@ -170,16 +170,16 @@ func TestPostsIncludesRepliesAndAttachmentOnlyPosts(t *testing.T) {
 
 func TestRefreshSocketReturnsDialError(t *testing.T) {
 	r := mattermost_client_tester.New(t, func(_ *http.ServeMux) {})
-	before := r.Client.WebSocket()
+	before := r.Client().WebSocket()
 	defer before.Close()
 	r.Refuse(1)
-	e := r.Client.RefreshSocket(t.Context())
+	e := r.Client().RefreshSocket(t.Context())
 	assert.Error(t, e)
 	assert.StringContains(t, "bad handshake", e.Error())
-	assert.True(t, before == r.Client.WebSocket())
+	assert.True(t, before == r.Client().WebSocket())
 	assert.Integer(t, 1, r.Accepted())
-	assert.FatalOnError(t, r.Client.RefreshSocket(t.Context()))
-	after := r.Client.WebSocket()
+	assert.FatalOnError(t, r.Client().RefreshSocket(t.Context()))
+	after := r.Client().WebSocket()
 	defer after.Close()
 	assert.True(t, before != after)
 	assert.Integer(t, 2, r.Accepted())
@@ -187,7 +187,7 @@ func TestRefreshSocketReturnsDialError(t *testing.T) {
 
 func TestSocketDeliversPushedEvent(t *testing.T) {
 	r := mattermost_client_tester.New(t, func(_ *http.ServeMux) {})
-	w := r.Client.WebSocket()
+	w := r.Client().WebSocket()
 	w.Listen()
 	defer w.Close()
 	v := &model.WebSocketEvent{}
@@ -239,7 +239,7 @@ func TestCancelledCallerNeverReachesMattermost(t *testing.T) {
 	)
 	x, cancel := context.WithCancel(t.Context())
 	cancel()
-	_, e := r.Client.FindPost(x, "alfa")
+	_, e := r.Client().FindPost(x, "alfa")
 	assert.ErrorIs(t, e, context.Canceled)
 	assert.Integer(t, 0, int(hits.Load()))
 }

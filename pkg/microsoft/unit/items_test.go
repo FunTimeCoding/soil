@@ -13,7 +13,7 @@ func TestItemsFollowNextLink(t *testing.T) {
 	s := g.Paged()
 	items, e := g.Client(
 		s,
-		mock_token_store.New(t, graph_tester.Valid()),
+		mock_token_store.New(graph_tester.Valid()),
 	).Items(t.Context(), "/v1.0/items", nil, 0)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 4, items)
@@ -28,7 +28,7 @@ func TestItemsStopAtLimit(t *testing.T) {
 	s := g.Paged()
 	items, e := g.Client(
 		s,
-		mock_token_store.New(t, graph_tester.Valid()),
+		mock_token_store.New(graph_tester.Valid()),
 	).Items(t.Context(), "/v1.0/items", nil, 2)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 2, items)
@@ -39,7 +39,7 @@ func TestItemsTruncateToLimit(t *testing.T) {
 	g := graph_tester.New(t)
 	items, e := g.Client(
 		g.Paged(),
-		mock_token_store.New(t, graph_tester.Valid()),
+		mock_token_store.New(graph_tester.Valid()),
 	).Items(t.Context(), "/v1.0/items", nil, 3)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 3, items)
@@ -53,7 +53,7 @@ func TestCancelledCallerNeverReachesGraph(t *testing.T) {
 	cancel()
 	_, e := g.Client(
 		s,
-		mock_token_store.New(t, graph_tester.Valid()),
+		mock_token_store.New(graph_tester.Valid()),
 	).Items(x, "/v1.0/items", nil, 0)
 	assert.ErrorIs(t, e, context.Canceled)
 	assert.Count(t, 0, s.Exchanges("/v1.0/items"))

@@ -22,7 +22,7 @@ func TestRejectedCreateIsBadRequestWithoutSentry(t *testing.T) {
 }
 
 func TestRefusedChoiceRemovalBadRequestWithoutSentry(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.Fail(
 		m.RemoveChoiceSetChoice,
 		validation.New(
@@ -64,7 +64,7 @@ func TestConflictWithoutConflictAnswerIsCaptured(t *testing.T) {
 }
 
 func TestRejectedCreateIsQuietToolFailure(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.Fail(m.CreateSite, validation.New("slug: exists"))
 	s := base.New(t, service_tester.WithClient(m))
 	c := s.Tools()

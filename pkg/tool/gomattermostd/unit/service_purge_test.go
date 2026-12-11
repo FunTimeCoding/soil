@@ -9,7 +9,7 @@ import (
 )
 
 func TestPurgeDropsStaleOnlyAndForgetsRoot(t *testing.T) {
-	sink, k := worker_tester.New(t).Sink()
+	sink, k := worker_tester.New(t).SinkConnector()
 	o := service_tester.New(t, service_tester.WithConnector(k))
 	o.Mattermost.AddPost("alfa")
 	o.Mattermost.AddPost("charlie")
@@ -33,7 +33,7 @@ func TestPurgeDropsStaleOnlyAndForgetsRoot(t *testing.T) {
 }
 
 func TestPurgeIsQuietWhenNothingIsStale(t *testing.T) {
-	sink, k := worker_tester.New(t).Sink()
+	sink, k := worker_tester.New(t).SinkConnector()
 	o := service_tester.New(t, service_tester.WithConnector(k))
 	o.Mattermost.AddPost("alfa")
 	s := o.Service()
@@ -44,7 +44,7 @@ func TestPurgeIsQuietWhenNothingIsStale(t *testing.T) {
 }
 
 func TestPurgeKeepsWatchingRootLiveSubscriberHolds(t *testing.T) {
-	sink, k := worker_tester.New(t).Sink()
+	sink, k := worker_tester.New(t).SinkConnector()
 	o := service_tester.New(t, service_tester.WithConnector(k))
 	o.Mattermost.AddPost("alfa")
 	s := o.Service()

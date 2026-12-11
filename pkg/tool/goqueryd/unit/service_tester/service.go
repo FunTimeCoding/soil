@@ -20,10 +20,16 @@ func (o *Tester) Service() *service.Service {
 	l := logger.New(o.t.Context())
 	d := connection.New(l, o.Path)
 	o.t.Cleanup(func() { errors.PanicClose(d) })
+	e := o.embedder()
+	o.t.Cleanup(e.Close)
+	r := o.reranker()
+	o.t.Cleanup(func() { errors.PanicClose(r) })
+	c := o.counter()
+	o.t.Cleanup(func() { errors.PanicClose(c) })
 	g := peer.New(
 		constant.EmbedderPeer,
 		constant.FixtureEmbedTarget,
-		o.embedder,
+		e,
 		l,
 		o.Reporter,
 	)
@@ -31,10 +37,10 @@ func (o *Tester) Service() *service.Service {
 	o.service = service.New(
 		o.EmbedModel,
 		store.New(d, o.EmbedModel),
-		o.embedder,
+		e,
 		g,
-		o.reranker,
-		o.counter,
+		r,
+		c,
 	)
 
 	return o.service

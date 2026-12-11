@@ -42,7 +42,7 @@ func TestClientAndItsMockKeepFace(t *testing.T) {
 		locator.New(webConstant.Localhost).Port(1).Insecure(),
 		bearer.New("alfa"),
 	)
-	m := mock_client.New(t, "bravo")
+	m := mock_client.New("bravo")
 	clients := []face.Client{c, m}
 
 	for _, v := range clients {

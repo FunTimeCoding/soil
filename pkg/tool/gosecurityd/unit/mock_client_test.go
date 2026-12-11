@@ -12,7 +12,7 @@ import (
 )
 
 func TestMockAnswersVulnerabilityLikeDaemon(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.SeedVulnerability(
 		&client.Vulnerability{
 			Identifier: vulnerabilityConstant.FixtureIdentifier,
@@ -32,7 +32,7 @@ func TestMockAnswersVulnerabilityLikeDaemon(t *testing.T) {
 }
 
 func TestMockNarrowsDebianStatusByRelease(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	m.SeedDebianStatus(
 		&client.DebianStatus{
 			Identifier: vulnerabilityConstant.FixtureIdentifier,
@@ -60,7 +60,7 @@ func TestMockNarrowsDebianStatusByRelease(t *testing.T) {
 }
 
 func TestMockFlagsLikeDaemon(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	x := t.Context()
 	b := client.FlagRequest{Identifier: vulnerabilityConstant.FixtureIdentifier}
 	_, e := m.FlagVulnerability(x, b)

@@ -9,5 +9,5 @@ import (
 func New(t *testing.T) *Tester {
 	t.Helper()
 
-	return &Tester{Chromium: mock_client.New(t), Reporter: memory.New(), t: t}
+	return &Tester{Chromium: mock_client.New(), Reporter: memory.New(), t: t}
 }

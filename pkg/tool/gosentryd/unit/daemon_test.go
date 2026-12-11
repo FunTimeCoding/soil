@@ -15,7 +15,7 @@ import (
 
 func TestDaemonLeavesNothingRunning(t *testing.T) {
 	before := goleak.IgnoreCurrent()
-	c := mock_client.New(t)
+	c := mock_client.New()
 	o := option.New()
 	o.Organization = "test"
 	o.Host = "sentry.test"

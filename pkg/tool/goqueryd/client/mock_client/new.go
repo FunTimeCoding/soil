@@ -1,14 +1,9 @@
 package mock_client
 
-import (
-	"github.com/funtimecoding/soil/pkg/tool/goqueryd/generated/client"
-	"testing"
-)
+import "github.com/funtimecoding/soil/pkg/tool/goqueryd/generated/client"
 
-func New(t *testing.T) *Client {
-	t.Helper()
+func New() *Client {
 	result := &Client{documents: map[string]*client.SearchResult{}}
-	t.Cleanup(result.Close)
 
 	return result
 }

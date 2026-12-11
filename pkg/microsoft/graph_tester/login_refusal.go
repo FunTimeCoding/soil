@@ -12,7 +12,7 @@ func (g *Tester) LoginRefusal(code string) (*mock_token_store.Store, error) {
 	s := graph_server.New(g.t).
 		Route(DevicePath(), http.StatusOK, DeviceCode(900)).
 		Route(TokenPath(), http.StatusBadRequest, Refusal(code, "AADSTS70000"))
-	store := mock_token_store.New(g.t, nil)
+	store := mock_token_store.New(nil)
 
 	return store, g.Client(s, store).Login(
 		g.t.Context(),

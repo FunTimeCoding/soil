@@ -13,7 +13,7 @@ import (
 func TestArgocdClientAndItsMockShareFace(t *testing.T) {
 	c := argocd.New("argocd.test", 443, true, "token")
 	defer c.Close()
-	m := mock_client.New(t)
+	m := mock_client.New()
 	faces := []face.ArgocdClient{c, m}
 	assert.Count(t, 2, faces)
 }

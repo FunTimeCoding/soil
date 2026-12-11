@@ -8,7 +8,7 @@ import (
 
 func (o *Tester) Fleet() *mock_client.Client {
 	o.t.Helper()
-	result := mock_client.New(o.t)
+	result := mock_client.New()
 
 	for name, group := range map[string]string{"alfa": "red", "bravo": "blue"} {
 		labels := map[string]string{"group": group}

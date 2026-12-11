@@ -11,7 +11,7 @@ import (
 )
 
 func TestStartUpRunWaitsForMasterAndHappensOnce(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	c.Fail(c.Reachable, outage_tester.RefusedDial())
 	_, r := service_tester.New(
 		t,
@@ -32,7 +32,7 @@ func TestStartUpRunWaitsForMasterAndHappensOnce(t *testing.T) {
 }
 
 func TestShutdownDuringOutageWritesNoStartUpRun(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	c.Fail(c.Reachable, outage_tester.RefusedDial())
 	v, r := service_tester.New(
 		t,

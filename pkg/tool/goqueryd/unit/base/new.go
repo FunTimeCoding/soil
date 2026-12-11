@@ -1,9 +1,10 @@
 package base
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
 	"github.com/funtimecoding/soil/pkg/generative/ollama"
+	queryd "github.com/funtimecoding/soil/pkg/tool/goqueryd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/unit/service_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/unit/shared_reranker"
 	"testing"
@@ -11,14 +12,14 @@ import (
 
 func New(t *testing.T) *Server {
 	t.Helper()
-	e := ollama.NewEnvironment()
-	t.Cleanup(e.Close)
-	k := shared_reranker.Lease()
-	t.Cleanup(func() { errors.PanicClose(k) })
 	s := service_tester.New(
 		t,
-		service_tester.WithEmbedder(e),
-		service_tester.WithReranker(k),
+		service_tester.WithEmbedder(
+			func() face.ReachableEmbedder { return ollama.NewEnvironment() },
+		),
+		service_tester.WithReranker(
+			func() queryd.Reranker { return shared_reranker.Lease() },
+		),
 	)
 	d := s.Daemon()
 	result := &Server{

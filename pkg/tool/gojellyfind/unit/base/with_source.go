@@ -1,9 +1,9 @@
 package base
 
-import "github.com/funtimecoding/soil/pkg/jellyfin/face"
+import "github.com/funtimecoding/soil/pkg/jellyfin/mock_client"
 
-func WithSource(c face.JellyfinClient) Option {
+func WithSource(c *mock_client.Client) Option {
 	return func(s *Server) {
-		s.source = c
+		s.Source = c
 	}
 }

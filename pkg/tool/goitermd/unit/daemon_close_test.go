@@ -14,7 +14,7 @@ import (
 )
 
 func TestDaemonClosesClientItBuilt(t *testing.T) {
-	c := mock_client.New(t)
+	c := mock_client.New()
 	o := option.New()
 	o.Source = func() face.ItermClient { return c }
 	daemon.New(o, logger.New(t.Context()), memory.New()).Close()

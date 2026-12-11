@@ -2,10 +2,11 @@ package alert_convert
 
 import (
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/silence"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/server"
 	"time"
 )
 
-func Silence(s *silence.Silence) *SlimSilence {
+func Silence(s *silence.Silence) server.Silence {
 	var start, end string
 
 	if s.Start != nil {
@@ -16,13 +17,7 @@ func Silence(s *silence.Silence) *SlimSilence {
 		end = s.End.Format(time.RFC3339)
 	}
 
-	var remaining string
-
-	if r := s.Remain(); r > 0 {
-		remaining = r.Round(time.Second).String()
-	}
-
-	return &SlimSilence{
+	result := server.Silence{
 		Identifier: s.Identifier,
 		State:      s.State,
 		Rule:       s.Rule,
@@ -31,7 +26,15 @@ func Silence(s *silence.Silence) *SlimSilence {
 		Comment:    s.Comment,
 		Start:      start,
 		End:        end,
-		Remaining:  remaining,
-		Link:       s.Link,
 	}
+
+	if r := s.Remain(); r > 0 {
+		result.Remaining = new(r.Round(time.Second).String())
+	}
+
+	if s.Link != "" {
+		result.Link = new(s.Link)
+	}
+
+	return result
 }

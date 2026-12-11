@@ -9,7 +9,7 @@ import (
 )
 
 func TestMockListsAndDeletesChannelsPosts(t *testing.T) {
-	m := mock_client.New(t, "charlie")
+	m := mock_client.New("charlie")
 	m.AddChannelPost("alfa", "bravo")
 	m.AddChannelPost("delta", "echo")
 	posts, e := m.RecentPosts(
@@ -27,7 +27,7 @@ func TestMockListsAndDeletesChannelsPosts(t *testing.T) {
 }
 
 func TestMockPostsToLookedUpChannelByIdentifier(t *testing.T) {
-	m := mock_client.New(t, "charlie")
+	m := mock_client.New("charlie")
 
 	for _, h := range []*model.Channel{
 		m.MustChannelByName(t.Context(), nil, "alfa"),

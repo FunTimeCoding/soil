@@ -3,11 +3,9 @@ package mock_client
 import (
 	"github.com/funtimecoding/soil/pkg/failure"
 	"github.com/funtimecoding/soil/pkg/tool/gojellyfind/generated/client"
-	"testing"
 )
 
-func New(t *testing.T) *Client {
-	t.Helper()
+func New() *Client {
 	result := &Client{
 		Episodes:  map[string][]*client.Item{},
 		Tracks:    map[string][]*client.Item{},
@@ -16,7 +14,6 @@ func New(t *testing.T) *Client {
 		Volumes:   map[string][]int{},
 	}
 	result.failures = failure.New(result.GetItem)
-	t.Cleanup(result.Close)
 
 	return result
 }

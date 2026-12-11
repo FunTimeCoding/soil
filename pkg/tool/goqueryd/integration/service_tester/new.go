@@ -1,9 +1,10 @@
 package service_tester
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/generative/ollama"
 	"github.com/funtimecoding/soil/pkg/generative/ollama/reachable_skip"
+	queryd "github.com/funtimecoding/soil/pkg/tool/goqueryd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/unit/service_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/unit/shared_reranker"
 	"testing"
@@ -12,17 +13,17 @@ import (
 func New(t *testing.T) *Tester {
 	t.Helper()
 	reachable_skip.Skip(t)
-	e := ollama.NewEnvironment()
-	t.Cleanup(e.Close)
-	k := shared_reranker.Lease()
-	t.Cleanup(func() { errors.PanicClose(k) })
 
 	return &Tester{
 		t: t,
 		Service: service_tester.New(
 			t,
-			service_tester.WithEmbedder(e),
-			service_tester.WithReranker(k),
+			service_tester.WithEmbedder(
+				func() face.ReachableEmbedder { return ollama.NewEnvironment() },
+			),
+			service_tester.WithReranker(
+				func() queryd.Reranker { return shared_reranker.Lease() },
+			),
 		).Service(),
 	}
 }

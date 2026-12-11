@@ -2,12 +2,10 @@ package mock_client
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/generated/client"
-	"testing"
 	"time"
 )
 
-func New(t *testing.T) *Client {
-	t.Helper()
+func New() *Client {
 	result := &Client{
 		vulnerabilities: map[string]*client.Vulnerability{},
 		statuses:        map[string]*client.DebianStatus{},
@@ -16,7 +14,6 @@ func New(t *testing.T) *Client {
 		details:         map[string]*client.SystemDetail{},
 		affected:        map[string]*client.AffectedSystems{},
 	}
-	t.Cleanup(result.Close)
 
 	return result
 }

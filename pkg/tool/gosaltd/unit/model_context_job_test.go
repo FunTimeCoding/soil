@@ -11,7 +11,7 @@ import (
 )
 
 func TestExecuteStartsJobReadBackByIdentifier(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	s := base.New(
 		t,
 		service_tester.WithMaster(func() face.SaltClient { return m }),
@@ -42,7 +42,7 @@ func TestExecuteStartsJobReadBackByIdentifier(t *testing.T) {
 }
 
 func TestUnknownJobIsNotFound(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	s := base.New(
 		t,
 		service_tester.WithMaster(func() face.SaltClient { return m }),

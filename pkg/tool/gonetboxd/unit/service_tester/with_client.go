@@ -1,8 +1,8 @@
 package service_tester
 
-import "github.com/funtimecoding/soil/pkg/netbox/face"
+import "github.com/funtimecoding/soil/pkg/netbox/mock_client"
 
-func WithClient(c face.NetBoxClient) Option {
+func WithClient(c *mock_client.Client) Option {
 	return func(o *Tester) {
 		o.client = c
 	}

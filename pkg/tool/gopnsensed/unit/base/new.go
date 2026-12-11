@@ -2,13 +2,13 @@ package base
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
-	"github.com/funtimecoding/soil/pkg/opnsense/face"
+	"github.com/funtimecoding/soil/pkg/opnsense/mock_client"
 	"testing"
 )
 
 func New(
 	t *testing.T,
-	source face.OpnsenseClient,
+	source *mock_client.Client,
 	o ...Option,
 ) *Server {
 	t.Helper()

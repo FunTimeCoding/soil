@@ -1,7 +1,6 @@
 package base
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/face"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/base"
 	"net/http"
 	"testing"
@@ -19,12 +18,11 @@ func New(
 		f(p)
 	}
 
-	var k face.Client
+	var claude *base.Server
 
 	if p.connector {
-		claude := base.New(t)
-		k = claude.Client()
+		claude = base.New(t)
 	}
 
-	return serve(t, configure, k)
+	return serve(t, configure, claude)
 }

@@ -8,7 +8,7 @@ import (
 )
 
 func TestMockListsSeededRemediationLikeDaemon(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	x := t.Context()
 	m.SeedRemediationItem(
 		client.RemediationItem{Subject: "upgrade:trixie:victor", TopScore: 9.8},

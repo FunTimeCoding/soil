@@ -10,7 +10,7 @@ import (
 )
 
 func TestClientAndItsMockShareFace(t *testing.T) {
-	m := mock_client.New(t)
+	m := mock_client.New()
 	faces := []face.Client{
 		client_tester.New(t, func(_ *http.ServeMux) {}).Client,
 		m,

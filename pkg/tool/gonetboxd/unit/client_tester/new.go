@@ -2,7 +2,7 @@ package client_tester
 
 import (
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
-	"github.com/funtimecoding/soil/pkg/netbox/face"
+	"github.com/funtimecoding/soil/pkg/netbox/mock_client"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/client"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/unit/service_tester"
@@ -14,7 +14,7 @@ import (
 
 func New(
 	t *testing.T,
-	s face.NetBoxClient,
+	s *mock_client.Client,
 ) *client.Client {
 	t.Helper()
 	result := client.New(
