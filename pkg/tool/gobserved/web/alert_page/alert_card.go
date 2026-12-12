@@ -3,6 +3,7 @@ package alert_page
 import (
 	"fmt"
 	"github.com/docker/go-units"
+	monitorConstant "github.com/funtimecoding/soil/pkg/monitor/constant"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert"
 	prometheusConstant "github.com/funtimecoding/soil/pkg/prometheus/constant"
 	soilTime "github.com/funtimecoding/soil/pkg/time"
@@ -19,7 +20,7 @@ func alertCard(
 	now time.Time,
 ) gomponents.Node {
 	result := card.New(a.Name).
-		Identifier(a.Fingerprint).
+		Identifier(monitorConstant.GoAlert.StringIdentifier(a.Fingerprint)).
 		Preserve().
 		Accent(accent(a.Severity)).
 		Subtitle(subtitle(a))

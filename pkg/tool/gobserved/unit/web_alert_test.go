@@ -44,6 +44,22 @@ func TestActiveCardLeadsToAlertmanager(t *testing.T) {
 	assert.StringContains(t, "November", body)
 	assert.StringContains(t, "critical", body)
 	assert.StringContains(t, "var(--bad)", body)
+	m.AssertCount(1, body, "article#alert-lima")
+}
+
+func TestCardSubtitleNamesRepeatedValueOnce(t *testing.T) {
+	o := overview.New()
+	o.Read = true
+	a := alert.NewBasic(
+		"quebec",
+		"Romeo",
+		prometheusConstant.WarningSeverity,
+		"",
+	)
+	a.Labels = models.LabelSet{"job": "sierra", "service": "sierra"}
+	o.Alerts = []*alert.Alert{a}
+	body := web_tester.New(t).Render(alert_page.Active(o, time.Now()))
+	assert.StringContains(t, `<p class="card-subtitle">sierra</p>`, body)
 }
 
 func TestSuppressedAlertFoldedNotActive(t *testing.T) {

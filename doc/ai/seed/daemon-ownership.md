@@ -14,7 +14,7 @@ open work in a seed of its own. An item leaves this seed when it is done.
    `go:pkg/worker`'s `Poll` and the per-daemon copies beside it capture only
    what `go:pkg/errors/classify.Reportable` says, which keeps `forbidden` quiet,
    and log a line instead. That is a condition, not a fault, so it closes
-   through `peer-metrics.md` - a series per guard by class, and an alert on
+   through peer metrics - a series per guard by class, and an alert on
    `forbidden` - and the reporters keep `Reportable` for faults. Once those
    alerts stand, the log line beside each goes and the copies fold into one
    helper. The sites:
@@ -56,6 +56,11 @@ open work in a seed of its own. An item leaves this seed when it is done.
   gains it when a test needs it
 - gosecretd's `Merge` and `Remove` read the whole secret and put it back, so
   two writers at once can lose a key; KV v2's `Patch` merges on the server
+- goproxmoxd keeps its own inventory of hypervisors (`--inventory`, through
+  `go:pkg/inventory`) beside NetBox's devices, which it already reaches through
+  gonetboxd - two lists of one thing, which is why a node NetBox holds offline
+  stays a guarded instance. Deriving the instances from NetBox would leave one;
+  band and gopostgresd keep inventories of the same shape
 - gopostgresd's backup create runs `pg_dump` through the `Dump` seam outside
   the instance's guard, so a dump during an outage fails on its own error path
   rather than answering `unavailable`, and does not open the guard. Running it

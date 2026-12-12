@@ -64,7 +64,7 @@ func (s *Server) registerLabels() {
 			mcp.WithString(
 				"match",
 				mcp.Required(),
-				mcp.Description("Stream selector, such as {namespace=\"bot\"}"),
+				mcp.Description("Stream selector, such as {container=\"bot\"}"),
 			),
 			mcp.WithString(
 				"since",

@@ -11,7 +11,7 @@ func (s *Server) registerQueries() {
 		mcp.NewTool(
 			constant.QueryLogs,
 			mcp.WithDescription(
-				"Read log lines from Loki with a LogQL selector and pipeline, such as {namespace=\"bot\"} | json | http_route=\"/sentry\". Newest first; structured lines answer their fields. limited says the limit cut the answer.",
+				"Read log lines from Loki with a LogQL selector and pipeline, such as {container=\"bot\"} | json | http_route=\"/sentry\". Newest first; structured lines answer their fields. limited says the limit cut the answer.",
 			),
 			mcp.WithString(
 				generativeConstant.ParameterQuery,
