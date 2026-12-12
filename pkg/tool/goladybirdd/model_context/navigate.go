@@ -13,7 +13,7 @@ func (s *Server) Navigate(
 	a argument.Navigate,
 ) (*mcp.CallToolResult, error) {
 	if e := s.service.Navigate(x, a.TabIdentifier, a.Locator); e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.Success("navigated to %s", a.Locator)

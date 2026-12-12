@@ -10,12 +10,17 @@ open work in a seed of its own. An item leaves this seed when it is done.
 
 ## Order
 
-1. `gocheck audit --daemon` lists no daemon here, but no repository's
-   `goaudit.yaml` sets `daemon: true`, so the check runs only when asked
-2. goaudit's `error_response_on_non_500` allows 503 too, so its name no
-   longer says what it checks; `missing_capture_fail` is met by
-   `answer_message.go` too, yet its text still names `capture_fail.go`
-3. Selection rides on the MCP session of the legacy protocol versions.
+1. A token missing a privilege, met by work no caller started, reaches no one:
+   `go:pkg/worker`'s `Poll` and the per-daemon copies beside it capture only
+   what `go:pkg/errors/classify.Reportable` says, which keeps `forbidden` quiet,
+   and log a line instead. That is a condition, not a fault, so it closes
+   through `peer-metrics.md` - a series per guard by class, and an alert on
+   `forbidden` - and the reporters keep `Reportable` for faults. Once those
+   alerts stand, the log line beside each goes and the copies fold into one
+   helper. The sites:
+   `grep -rln 'classify.Reportable' --include=*.go pkg | grep -vE '/(server|model_context|web)/|_test.go'`
+   (`go:pkg/generative/mark/response` is MCP's own answer and stays)
+2. Selection rides on the MCP session of the legacy protocol versions.
    Protocol version 2026-07-28 drops protocol-level sessions, so moving to
    it needs another home for the choice
 
@@ -27,8 +32,9 @@ open work in a seed of its own. An item leaves this seed when it is done.
   in a repository:
   `grep -rnE '\.(First|Take)\(' --include=*.go pkg/tool/*/store | grep -v _test.go`
 - golinkaced's mock still answers stubs; it takes gosublimed's shape and a
-  shared-answers test. `pkg/linkace`'s `FromDaemon` converters went once mint
-  and pine were ruled out as callers; its `Format` methods are reached only
+  shared-answers test. `pkg/linkace`'s `FromDaemon` converters went once the
+  downstream repositories were ruled out as callers; its `Format` methods are
+  reached only
   through reflection, which `deadcode` counts as live, so they wait for the
   reference count of exported declarations
 - Mock methods answering `nil, nil` where the client returns a value, each
@@ -43,7 +49,7 @@ open work in a seed of its own. An item leaves this seed when it is done.
   (`github.com/funtimecoding/soil/pkg/chat/mattermost/mock_client`)
 - Most of the Proxmox mock's methods ignore `SetFailure`, many of
   `github.com/funtimecoding/soil/pkg/gitlab/mock_client`'s never consult its
-  `failure`, and
+  `Failure`, and
   `RequestPowerState`, `ScreenService`, `ScreenSettings`, `Consent`, `Setup`,
   `EnableListener` and `EnableScreenService` of
   `github.com/funtimecoding/soil/pkg/band/mock_client` ignore it too - each
@@ -52,14 +58,13 @@ open work in a seed of its own. An item leaves this seed when it is done.
   two writers at once can lose a key; KV v2's `Patch` merges on the server
 - gopostgresd's backup create runs `pg_dump` through the `Dump` seam outside
   the instance's guard, so a dump during an outage fails on its own error path
-  rather than answering `unavailable`, and does not open the guard
+  rather than answering `unavailable`, and does not open the guard. Running it
+  through the guard only makes a known outage fail fast; to open the guard the
+  dump has to name its own connection failure, which is `pg_dump`'s text and
+  not one `go:pkg/errors/connection.Classify` knows - a probe of what it prints
+  first. Restore may share the shape
 - A pointer answered `nil, nil` by a mock is mechanically detectable; a
   goanalyze check on mock methods would replace the list above
-- REST and MCP still decide an expected error with no class differently: MCP's
-  `go:pkg/generative/mark/response.AnswerMessage` honours
-  `go:pkg/errors/classify.Reportable`, while REST's
-  `go:pkg/errors/classify.Capture` skips only a caller-left error. No other
-  expected error reaches REST today
 - Upstream clients: client-go answers GitLab's 404 with a sentinel, so
   pkg/gitlab's not-found carries "Not Found" rather than GitLab's message;
   pkg/gitlab retries a 429, a 5xx and a refused dial five times with backoff -
@@ -82,31 +87,53 @@ open work in a seed of its own. An item leaves this seed when it is done.
   hold's `Close` up to gorilla's 45 s `HandshakeTimeout`; gomattermostd's
   watcher looks up an event's author over the client inside the socket's
   callback
-- godirectoryd's web submits show `e.Error()` through `go:pkg/web/form.Redirect`
-  without a class check, so an unexpected failure reads as a form refusal
-- Surfaces still deciding on an error: goproxmoxd's MCP `captureDetail` tests
-  `proxmox.ErrNotAuthorized` and `proxmox.ErrTimeout`, and gochromed's and
-  goladybirdd's classify transport, where the client should (`external-api.md`,
-  Translate at the boundary); gobandd's REST `captureDetail` replaces every
-  message but an `unexpected` one with a generic text, where the message is the
-  error's own (`README.md`, Answering an error). Every other surface answers
-  through `answer` and `answerMessage`
-- gosourced's MCP handlers answer through its own `captureFail`, which answers
-  by class and decides one case itself: a `load_failure` is answered quietly
-  while the broken package is fresh and captured once nothing in it changed for
-  `go:pkg/tool/gosourced/constant.LoadSettled`. The class table has no
-  load-failure class, and a class's capture is fixed, so "quiet while edited
-  toward, captured once settled" cannot be said there yet - that is what folding
-  `captureFail` into `answer` waits on
-- gocertificated's `policy.Validate` checks a caller's distinguished name with
-  `PanicOnEmpty`, so a request leaving out a required field such as the country
-  is a captured panic rather than a `validation` answer
+- Web form submits still calling `go:pkg/web/form.Redirect` themselves move onto
+  `view.AnswerForm` (`service-tool/web.md`, Form Errors), as godirectoryd's and
+  gocertificated's did: those without a class check show a fault as a form
+  refusal that reaches no one, and the rest write the check by hand. What is
+  left in a repository:
+  `grep -rln 'form\.\(Redirect\|IdentifierRedirect\)' --include=*.go pkg/tool | grep -v _test`.
+  A daemon's own form-answer helper folds into it rather than beside it. Once
+  soil and its consumers read zero, a goanalyze restricted call keeps
+  `form.Redirect` and `form.IdentifierRedirect` to `go:pkg/web/view`, so no
+  submit decides by hand again - whether the restricted-call mechanism exists as
+  the `First`/`Take` line above assumes is checked first
+- Upstream statuses are classified in three shapes -
+  `go:pkg/web/refusal.Table`'s `With`, the requester's `WithStatus`, and
+  hand-written switches in `go:pkg/proxmox/refusal_transport` (403 and the
+  body-dependent 500s), `go:pkg/gitlab`'s `wrapError` (412) and
+  `go:pkg/openbao/refusal.Classify` (503 only) - and why a client deviates from
+  the default rows is written nowhere. A client classing a 403 `forbidden`
+  claims its upstream's 403 is about something the caller chose, the one case
+  `external-api.md` allows:
+  `grep -rn 'ForbiddenClass\|StatusForbidden:' --include=*.go pkg | grep -vE '_test.go|pkg/errors/|/refusal/(new_daemon_table|classed)\.go'`.
+  One classification point per client through the table, `WithRefusal` where the
+  body changes the meaning, and each deviation pinned by a test carrying the
+  upstream's real answer, as `go:pkg/proxmox/unit`'s refusal test does
+- The ladybird client does not survive its socket dropping:
+  `go:pkg/browser/ladybird`'s `readLoop` returns on a failed read and tells no
+  one, so a request in flight waits out `LadybirdSendTimeout` and answers
+  `timeout` rather than `dropped`, and later writes fail with the socket
+  library's closed-connection error, which `go:pkg/errors/connection.Classify`
+  likely does not know (its `kind` names neither `net.ErrClosed` nor a websocket
+  close). goladybirdd's guard reads only what `Classify` knows as an outage, so
+  each such call is captured as unexpected. A probe first - a `Drop` on
+  `pkg/browser/unit/bidi_server` - to see what the client returns. `Open`
+  panics on a failed dial
+- `go:pkg/browser/chromium/protocol`'s `run` hands back what `chromedp.Run`
+  returns mid-call unclassified, where a client returns classified errors
+  (`external-api.md`, Translate at the boundary); only its dial (`dialFailure`)
+  and its own timeout are classified. A dropped socket is likely one
+  `connection.Classify` knows, but no fake DevTools server exists to show it -
+  the chromium tests have only a closed port. gochromed's `readyState`, behind
+  `tab_state`, calls the page around the guard, so a dead browser seen there
+  answers captured and does not open the guard; whether that is meant is open
 - gosproutd's MCP checks a decision's understanding, looks up a seed by name
   and bounds a position before calling the service, and `Clear`,
   `SetPosition`, `Reorder` and `Seeds` return no error, so a store failure
   panics inside them - its B loop
 - goansibled's `unit` package builds its fixture with `git init`, `clone` and
-  `push` (`service_tester.NewFixture`), which crosses the line
+  `push` (`service_tester.New` through its `fixture`), which crosses the line
   `test-placement.md` draws for `<path>/unit/`
 
 ## Untested
@@ -146,5 +173,5 @@ open work in a seed of its own. An item leaves this seed when it is done.
   makes `fsnotify` fail); MCP session end clearing the selection in the
   daemons using `WithSessionEnd` (the hook is tested in
   `github.com/funtimecoding/soil/pkg/generative`)
-- goaudit does not see a client built inside the `Mount` closure, or a
+- goaudit does not see a client built inside the daemon's `Mount`, or a
   worker `Close` unsafe twice

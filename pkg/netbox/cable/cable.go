@@ -1,9 +1,9 @@
 package cable
 
-import "github.com/netbox-community/go-netbox/v4"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
 type Cable struct {
-	Identifier  int32
+	Identifier  int64
 	Name        string
 	Description string
 	Status      string

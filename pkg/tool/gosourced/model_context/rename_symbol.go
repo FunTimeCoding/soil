@@ -45,7 +45,7 @@ func (s *Server) renameSymbol(
 	)
 
 	if e != nil {
-		return s.captureFail(x, e)
+		return s.answer(x, e)
 	}
 
 	return answerConcerns(r)

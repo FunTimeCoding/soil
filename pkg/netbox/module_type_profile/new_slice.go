@@ -1,6 +1,6 @@
 package module_type_profile
 
-import "github.com/netbox-community/go-netbox/v4"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
 func NewSlice(v []netbox.ModuleTypeProfile) []*Profile {
 	var result []*Profile

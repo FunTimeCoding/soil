@@ -2,7 +2,6 @@ package resolve
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/errors/load_failure"
 	"github.com/funtimecoding/soil/pkg/source/resolve/option"
 	"go/token"
 	"golang.org/x/tools/go/packages"
@@ -38,7 +37,7 @@ func Load(
 	if o.Strict {
 		for _, p := range result {
 			for _, f := range p.Errors {
-				return nil, nil, load_failure.New(p.PkgPath, f)
+				return nil, nil, LoadFailure(p, f)
 			}
 		}
 	}

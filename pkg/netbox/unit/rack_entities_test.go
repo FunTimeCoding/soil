@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/location"
 	"github.com/funtimecoding/soil/pkg/netbox/power_feed"
 	"github.com/funtimecoding/soil/pkg/netbox/power_outlet"
@@ -11,7 +12,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/netbox/rack_role"
 	"github.com/funtimecoding/soil/pkg/netbox/rack_type"
 	"github.com/funtimecoding/soil/pkg/netbox/site"
-	"github.com/netbox-community/go-netbox/v4"
 	"testing"
 )
 

@@ -1,6 +1,6 @@
 package tunnel_termination
 
-import "github.com/netbox-community/go-netbox/v4"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
 func New(v *netbox.TunnelTermination) *Termination {
 	return &Termination{

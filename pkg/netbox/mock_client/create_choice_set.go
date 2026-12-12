@@ -3,7 +3,7 @@ package mock_client
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/choice_set"
-	"github.com/funtimecoding/soil/pkg/netbox/choice_set_record"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 )
 
 func (c *Client) CreateChoiceSet(
@@ -15,8 +15,8 @@ func (c *Client) CreateChoiceSet(
 		return nil, c.Failure
 	}
 
-	v := choice_set_record.New()
-	v.Identifier = c.nextIdentifier()
+	v := netbox.NewCustomFieldChoiceSetWithDefaults()
+	v.Id = c.nextIdentifier()
 	v.Name = name
 	result := choice_set.New(v)
 	result.Choices = choices

@@ -1,6 +1,6 @@
 package tag
 
-import "github.com/netbox-community/go-netbox/v4"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
 func Names(v []netbox.NestedTag) []string {
 	var result []string

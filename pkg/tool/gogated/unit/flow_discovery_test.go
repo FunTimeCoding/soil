@@ -34,6 +34,7 @@ func TestDiscoveryIncludesEndpoints(t *testing.T) {
 	assert.StringContains(t, "/token", d.TokenEndpoint)
 	assert.StringContains(t, "/jwks", d.SigningKeysLocator)
 	assert.StringContains(t, "/register", d.RegistrationEndpoint)
+	assert.StringContains(t, "/userinfo", d.UserDetailEndpoint)
 }
 
 func TestJWKSReturnsKey(t *testing.T) {

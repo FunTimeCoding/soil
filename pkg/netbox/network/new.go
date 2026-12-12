@@ -2,9 +2,9 @@ package network
 
 import (
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/network"
 	networkConstant "github.com/funtimecoding/soil/pkg/network/constant"
-	"github.com/netbox-community/go-netbox/v4"
 	"net"
 )
 
@@ -25,7 +25,7 @@ func New(i *netbox.Interface) *Interface {
 		h = networkConstant.NullPhysicalAddress
 	}
 
-	var t netbox.InterfaceTypeValue
+	var t netbox.BulkInterfaceRequestType
 
 	if i.Type.Value != nil {
 		t = *i.Type.Value

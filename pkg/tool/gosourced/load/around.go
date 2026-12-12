@@ -1,7 +1,6 @@
 package load
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors/load_failure"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/source/resolve/option"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
@@ -33,7 +32,7 @@ func Around(
 
 		if reached[p.PkgPath] ||
 			reached[strings.TrimSuffix(p.PkgPath, constant.TestClauseSuffix)] {
-			return nil, nil, load_failure.New(p.PkgPath, p.Errors[0])
+			return nil, nil, resolve.LoadFailure(p, p.Errors[0])
 		}
 	}
 

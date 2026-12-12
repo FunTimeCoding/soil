@@ -19,7 +19,12 @@ func (s *Service) SignRequest(
 		return nil, e
 	}
 
-	q := armor.DecodeSigningRequest([]byte(b.Request))
+	q, g := armor.DecodeSigningRequest([]byte(b.Request))
+
+	if g != nil {
+		return nil, g
+	}
+
 	n := distinguished_name.From(q.Subject)
 	r := issue_request.New()
 	r.Kind = constant.CertificateKind(b.Kind)
@@ -32,10 +37,17 @@ func (s *Service) SignRequest(
 		return nil, f
 	}
 
-	return s.save(
-		material.New(a.Sign(r, q.PublicKey), nil),
-		r.Kind,
-		"",
-		b.Authority,
-	)
+	replaces := text(b.Replaces)
+
+	if f := s.checkPredecessor(replaces); f != nil {
+		return nil, f
+	}
+
+	c, h := a.Sign(r, q.PublicKey)
+
+	if h != nil {
+		return nil, h
+	}
+
+	return s.save(material.New(c, nil), r.Kind, "", b.Authority, replaces)
 }

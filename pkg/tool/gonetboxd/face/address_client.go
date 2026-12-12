@@ -12,7 +12,31 @@ type AddressClient interface {
 		interfaceName string,
 		address string,
 		status string,
+		domainName string,
 	) (client.Address, error)
+	CreateService(
+		x context.Context,
+		body client.CreateServiceRequest,
+	) (client.Service, error)
+	DeleteService(
+		x context.Context,
+		identifier int64,
+	) error
+	ListServices(
+		x context.Context,
+		device string,
+		machine string,
+	) ([]*client.Service, error)
+	UpdateAddress(
+		x context.Context,
+		identifier int64,
+		body client.UpdateAddressRequest,
+	) (client.Address, error)
+	UpdateService(
+		x context.Context,
+		identifier int64,
+		body client.UpdateServiceRequest,
+	) (client.Service, error)
 	CreateAddressRange(
 		x context.Context,
 		start string,
@@ -28,7 +52,7 @@ type AddressClient interface {
 	) (client.Prefix, error)
 	DeleteAddress(
 		x context.Context,
-		identifier int32,
+		identifier int64,
 	) error
 	ListAddressRanges(
 		x context.Context,

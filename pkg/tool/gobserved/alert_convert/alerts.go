@@ -6,7 +6,7 @@ import (
 )
 
 func Alerts(v []*alert.Alert) []server.Alert {
-	var result []server.Alert
+	result := []server.Alert{}
 
 	for _, a := range v {
 		result = append(result, Alert(a))

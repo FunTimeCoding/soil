@@ -10,7 +10,7 @@ import (
 
 func (s *Service) VirtualMachines(x context.Context) (
 	[]*virtual_machine.Machine,
-	map[int32][]*label.Label,
+	map[int64][]*label.Label,
 	error,
 ) {
 	result, e := peer.Guarded(
@@ -25,7 +25,7 @@ func (s *Service) VirtualMachines(x context.Context) (
 		return nil, nil, e
 	}
 
-	identifiers := make([]int32, 0, len(result))
+	identifiers := make([]int64, 0, len(result))
 
 	for _, m := range result {
 		identifiers = append(identifiers, m.Identifier)

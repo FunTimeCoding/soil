@@ -11,10 +11,10 @@ import (
 
 func New() *Client {
 	result := &Client{
-		interfaces: make(map[int32][]*network.Interface),
-		outlets:    make(map[int32][]*power_outlet.Outlet),
-		ports:      make(map[int32][]*power_port.Port),
-		disks:      make(map[int32][]*virtual_disk.Disk),
+		interfaces: make(map[int64][]*network.Interface),
+		outlets:    make(map[int64][]*power_outlet.Outlet),
+		ports:      make(map[int64][]*power_port.Port),
+		disks:      make(map[int64][]*virtual_disk.Disk),
 		addresses:  make(map[string][]*internet_address.Address),
 	}
 	result.failures = failure.New(result.Racks)

@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/component/entry"
 	"maragu.dev/gomponents"
 	"net/url"
+	"strconv"
 )
 
 func IssueForm(
@@ -54,5 +55,17 @@ func IssueForm(
 			values.Get(constant.HostParameter),
 		).
 		Placeholder("comma separated names and addresses").
+		Number(
+			constant.ValidDayParameter,
+			"Validity in days",
+			values.Get(constant.ValidDayParameter),
+		).
+		Placeholder(strconv.Itoa(constant.LeafValidityDay)).
+		Text(
+			constant.ReplacesParameter,
+			"Replaces",
+			values.Get(constant.ReplacesParameter),
+		).
+		Placeholder("serial of the certificate this one renews").
 		Node()
 }

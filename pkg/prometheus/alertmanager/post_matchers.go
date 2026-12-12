@@ -13,11 +13,12 @@ import (
 func (c *Client) postMatchers(
 	identifier string,
 	matchers models.Matchers,
+	author string,
 	comment string,
 	start time.Time,
 	end time.Time,
 ) (string, error) {
-	if c.author == "" {
+	if author == "" {
 		return "", validation.New("silence author is required")
 	}
 
@@ -29,7 +30,7 @@ func (c *Client) postMatchers(
 	p.Silence = &models.PostableSilence{
 		ID:        identifier,
 		Comment:   &comment,
-		CreatedBy: &c.author,
+		CreatedBy: &author,
 		Matchers:  matchers,
 		StartsAt:  new(soilTime.Scan(start)),
 		EndsAt:    new(soilTime.Scan(end)),

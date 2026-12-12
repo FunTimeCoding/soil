@@ -13,8 +13,11 @@ func NewRoot(
 	name *distinguished_name.Name,
 	year int,
 	start time.Time,
-) *Authority {
-	policy.New(constant.KindRoot).Validate(name)
+) (*Authority, error) {
+	if e := policy.New(constant.KindRoot).Validate(name); e != nil {
+		return nil, e
+	}
+
 	r := issue_request.New()
 	r.Kind = constant.KindRoot
 	r.Name = name
@@ -23,5 +26,5 @@ func NewRoot(
 	t := newTemplate(r)
 	k := newKey()
 
-	return New(material.New(newCertificate(t, t, k.Public(), k), k))
+	return New(material.New(newCertificate(t, t, k.Public(), k), k)), nil
 }

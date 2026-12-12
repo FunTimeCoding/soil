@@ -7,9 +7,13 @@ import (
 
 func (c *Client) CreateCustomField(
 	_ context.Context,
-	_ string,
-	_ string,
-	_ string,
+	body client.CreateCustomFieldRequest,
 ) (client.CustomField, error) {
-	return client.CustomField{}, c.Failure
+	if c.Failure != nil {
+		return client.CustomField{}, c.Failure
+	}
+
+	c.CreatedFields = append(c.CreatedFields, body)
+
+	return client.CustomField{}, nil
 }

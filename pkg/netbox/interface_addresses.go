@@ -9,12 +9,12 @@ import (
 
 func (c *Client) InterfaceAddresses(
 	x context.Context,
-	interfaceIdentifier int32,
+	interfaceIdentifier int64,
 ) ([]*internet_address.Address, error) {
 	result, _, e := c.client.IpamAPI.IpamIpAddressesList(x).Limit(
 		constant.PageLimit,
 	).InterfaceId(
-		[]int32{interfaceIdentifier},
+		[]int64{interfaceIdentifier},
 	).Execute()
 
 	if e != nil {

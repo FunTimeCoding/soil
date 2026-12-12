@@ -8,13 +8,15 @@ import (
 
 func New(
 	host string,
+	port int,
+	secure bool,
 	user string,
 	password string,
 	verbose bool,
 ) *Client {
 	return &Client{
 		basic: basic.New(
-			locator.New(host).Base(constant.LokiBase),
+			locator.NewEndpoint(host, port, secure).Base(constant.LokiBase),
 			user,
 			password,
 			verbose,

@@ -21,7 +21,7 @@ func (s *Server) DeriveHardwareAddress(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	address, holder, g := s.service.DeriveHardwareAddress(
@@ -35,7 +35,7 @@ func (s *Server) DeriveHardwareAddress(
 			return response.Fail("%s", g)
 		}
 
-		return s.captureDetail(x, g)
+		return s.answer(x, g)
 	}
 
 	return response.SuccessAny(

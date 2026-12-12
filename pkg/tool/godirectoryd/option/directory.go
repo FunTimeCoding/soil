@@ -7,6 +7,7 @@ import (
 
 type Directory struct {
 	option.Web
+	Metric option.Web
 	Host   string
 	Source func() face.DirectoryClient
 }

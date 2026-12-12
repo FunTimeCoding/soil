@@ -3,7 +3,6 @@ package classify
 import (
 	"context"
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/errors/caller_left"
 	"github.com/funtimecoding/soil/pkg/face"
 )
 
@@ -15,7 +14,7 @@ func Capture(
 ) (string, string) {
 	text := Message(e, message)
 
-	if caller_left.Is(e) {
+	if expected(e) {
 		return text, ""
 	}
 

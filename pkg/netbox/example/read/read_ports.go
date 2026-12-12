@@ -37,10 +37,8 @@ func readPorts(
 		console.Format("PowerPort: %s\n", p.Format(f))
 	}
 
-	if false {
-		for _, p := range n.MustFrontPorts(x) {
-			console.Format("FrontPort: %s\n", p.Format(f))
-		}
+	for _, p := range n.MustFrontPorts(x) {
+		console.Format("FrontPort: %s\n", p.Format(f))
 	}
 
 	for _, p := range n.MustRearPorts(x) {

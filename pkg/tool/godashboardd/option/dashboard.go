@@ -10,6 +10,7 @@ import (
 
 type Dashboard struct {
 	option.Web
+	Metric          option.Web
 	Board           *board.Board
 	PostgresLocator string
 	LitePath        string

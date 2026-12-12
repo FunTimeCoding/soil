@@ -16,7 +16,7 @@ func (s *Server) Wake(
 	t, e := s.service.Wake(x, selector.New(a.TabIdentifier, a.Title, a.Locator))
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.Success("woke tab: %s", t.Title)

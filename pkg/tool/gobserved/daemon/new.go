@@ -2,16 +2,26 @@ package daemon
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/event/notifier"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/generative/model_context/selection"
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/relational"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/dashboard_set"
+	observeFace "github.com/funtimecoding/soil/pkg/tool/gobserved/face"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/option"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/log"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/overview"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/web"
+	"github.com/funtimecoding/soil/pkg/web/authorization/access_token"
+	"github.com/funtimecoding/soil/pkg/web/authorization/known_user/migrate"
+	"github.com/funtimecoding/soil/pkg/web/authorization/known_user/store"
+	"github.com/funtimecoding/soil/pkg/worker"
 )
 
 func New(
@@ -22,21 +32,56 @@ func New(
 	errors.PanicOnError(instance.CheckReads(o.Inventory))
 	p := pool.New(o.Inventory, prometheusBuilder(o, l, r))
 	a := pool.New(o.Inventory, alertmanagerBuilder(o, l, r))
+	k := pool.New(o.Inventory, lokiBuilder(o, l, r))
 	dashboards := dashboard_set.New()
 	m := metric.New(p, o.Inventory, dashboards, o.Clock)
+	d := relational.Open(l, o.PostgresLocator, o.LitePath)
+	migrate.AutoMigrate(d)
+	known := store.New(d)
+	var people observeFace.UserDetail
+	var verifier *access_token.Verifier
+
+	if o.Issuer != "" {
+		verifier = access_token.New(o.Issuer, constant.Identity.Name())
+		people = verifier
+	}
+
+	n := notifier.New()
+	alerts := alert.New(a, p, o.Clock, people, known)
+	var alerting []string
+
+	for _, i := range o.Inventory.Instances {
+		if i.Alertmanager != nil {
+			alerting = append(alerting, i.Name)
+		}
+	}
+
+	watch := overview.New(alerts, alerting, n)
 	result := &Daemon{
 		inventory:    o.Inventory,
 		selection:    selection.New(),
 		prometheus:   p,
 		alertmanager: a,
+		loki:         k,
 		metric:       m,
-		alert:        alert.New(a, p),
+		log:          log.New(k, o.Clock),
+		alert:        alerts,
 		dashboards:   dashboards,
-		web:          web.New(m, o.Inventory, r),
+		web:          web.New(m, watch, n, o.Inventory, r),
+		database:     d,
+		known:        known,
+		verifier:     verifier,
 	}
 
 	for k := range o.Inventory.Instances {
 		result.addInstance(o, &o.Inventory.Instances[k], l, r)
+	}
+
+	if len(alerting) > 0 {
+		result.clocks = append(
+			result.clocks,
+			worker.New(watch.Refresh, l, r, constant.AlertPollInterval),
+		)
 	}
 
 	return result

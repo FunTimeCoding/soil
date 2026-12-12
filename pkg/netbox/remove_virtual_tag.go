@@ -2,9 +2,9 @@ package netbox
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) RemoveVirtualTag(
@@ -19,7 +19,7 @@ func (c *Client) RemoveVirtualTag(
 	}
 
 	vm.RemoveTag(tag)
-	q := netbox.NewPatchedWritableVirtualMachineWithConfigContextRequest()
+	q := netbox.NewPatchedWritableVirtualMachineRequest()
 	q.SetName(vm.Name)
 	tags, f := c.tagsNestedRequest(x, vm.Tags)
 
@@ -31,7 +31,7 @@ func (c *Client) RemoveVirtualTag(
 	result, _, g := c.client.VirtualizationAPI.VirtualizationVirtualMachinesPartialUpdate(
 		x,
 		vm.Identifier,
-	).PatchedWritableVirtualMachineWithConfigContextRequest(*q).Execute()
+	).PatchedWritableVirtualMachineRequest(*q).Execute()
 
 	if g != nil {
 		return nil, refusal.Classify(g)

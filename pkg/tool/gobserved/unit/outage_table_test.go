@@ -124,3 +124,14 @@ func TestToolsOnAlertingPrometheusOutage(t *testing.T) {
 		outage_server.RangeStart(),
 	)
 }
+
+func TestToolsOnLokiOutage(t *testing.T) {
+	outage_tester.New(t).Tools(
+		func(r *memory.Memory) (*model_context_server.Server, func() error) {
+			return outage_server.New(t, r).Loki()
+		},
+		webConstant.OutageElsewhere,
+		outage_server.Reaching(constant.LogTools),
+		nil,
+	)
+}

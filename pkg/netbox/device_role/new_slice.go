@@ -1,6 +1,6 @@
 package device_role
 
-import "github.com/netbox-community/go-netbox/v4"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
 func NewSlice(v []netbox.DeviceRole) []*Role {
 	var result []*Role

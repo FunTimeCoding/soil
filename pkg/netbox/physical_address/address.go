@@ -1,13 +1,13 @@
 package physical_address
 
 import (
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/types/virtual_interface"
-	"github.com/netbox-community/go-netbox/v4"
 	"net"
 )
 
 type Address struct {
-	Identifier       int32
+	Identifier       int64
 	Name             string
 	Address          net.HardwareAddr
 	ObjectType       string

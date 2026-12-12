@@ -17,6 +17,6 @@ func (c *Client) Series(series string) (string, error) {
 		).SetInteger64(
 			webConstant.ParameterEnd,
 			now.Unix(),
-		).Set("match[]", series).String(),
+		).Set(constant.LokiMatchParameter, series).String(),
 	)
 }

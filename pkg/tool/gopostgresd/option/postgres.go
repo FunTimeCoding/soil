@@ -10,6 +10,7 @@ import (
 
 type Postgres struct {
 	option.Web
+	Metric          option.Web
 	Inventory       *instance.Inventory
 	Client          func(*instance.Instance) (face.PostgresClient, error)
 	BackupDirectory string

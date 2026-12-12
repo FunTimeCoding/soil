@@ -4,7 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
-	"github.com/netbox-community/go-netbox/v4"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 )
 
 func (c *Client) UnsetSerial(
@@ -22,7 +22,7 @@ func (c *Client) UnsetSerial(
 		console.Format("set serial raw device: %+v\n", d.Raw)
 	}
 
-	w := netbox.NewPatchedWritableDeviceWithConfigContextRequest()
+	w := netbox.NewPatchedWritableDeviceRequest()
 	w.SetName(d.Name)
 	w.SetSerial("")
 

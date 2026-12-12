@@ -2,7 +2,7 @@ package internet_address
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/netbox-community/go-netbox/v4"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"net"
 )
 

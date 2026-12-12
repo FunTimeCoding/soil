@@ -3,7 +3,7 @@ package netbox
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
-	"github.com/netbox-community/go-netbox/v4"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 )
 
 func (c *Client) SetDeviceType(
@@ -23,10 +23,8 @@ func (c *Client) SetDeviceType(
 		return nil, f
 	}
 
-	q := netbox.NewPatchedWritableDeviceWithConfigContextRequest()
-	q.SetDeviceType(
-		netbox.DeviceBayTemplateRequestDeviceType{Int32: &t.Identifier},
-	)
+	q := netbox.NewPatchedWritableDeviceRequest()
+	q.SetDeviceType(t.Identifier)
 
 	return c.updateDevice(x, d, q)
 }

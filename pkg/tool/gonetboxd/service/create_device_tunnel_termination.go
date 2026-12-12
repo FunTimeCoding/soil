@@ -40,7 +40,7 @@ func (s *Service) CreateDeviceTunnelTermination(
 				y,
 				t,
 				netboxConstant.InterfaceAddress,
-				int64(i.Identifier),
+				i.Identifier,
 				role,
 			)
 		},

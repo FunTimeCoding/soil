@@ -15,11 +15,11 @@ import (
 type RackClient interface {
 	RackDevices(
 		x context.Context,
-		i int32,
+		i int64,
 	) ([]*device.Device, error)
 	MustRackDevices(
 		x context.Context,
-		i int32,
+		i int64,
 	) []*device.Device
 	MustPowerFeeds(x context.Context) []*power_feed.Feed
 	MustPowerOutlets(x context.Context) []*power_outlet.Outlet

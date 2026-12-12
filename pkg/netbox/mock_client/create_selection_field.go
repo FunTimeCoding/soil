@@ -4,7 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/custom_field"
-	"github.com/funtimecoding/soil/pkg/netbox/custom_field_record"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 )
 
 func (c *Client) CreateSelectionField(
@@ -12,6 +12,7 @@ func (c *Client) CreateSelectionField(
 	name string,
 	label string,
 	choiceSet string,
+	objectTypes []string,
 ) (*custom_field.Field, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
@@ -21,15 +22,13 @@ func (c *Client) CreateSelectionField(
 		return nil, e
 	}
 
-	v := custom_field_record.New()
-	v.Identifier = c.nextIdentifier()
+	kind := netbox.BulkCustomFieldRequestType(constant.MultipleSelection)
+	v := netbox.NewCustomFieldWithDefaults()
+	v.Id = c.nextIdentifier()
 	v.Name = name
-	v.Label = label
-	v.Kind.Value = constant.MultipleSelection
-	v.ObjectTypes = []string{
-		constant.DeviceObject,
-		constant.VirtualMachineObject,
-	}
+	v.SetLabel(label)
+	v.Type.Value = &kind
+	v.ObjectTypes = objectTypes
 	result := custom_field.New(v)
 	result.ChoiceSet = choiceSet
 	c.fields = append(c.fields, result)

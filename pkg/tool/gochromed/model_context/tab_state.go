@@ -21,7 +21,7 @@ func (s *Server) TabState(
 	)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	var tabs []*tab_response.Response

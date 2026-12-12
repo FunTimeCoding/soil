@@ -1946,7 +1946,7 @@ paths:
               $ref: "#/components/schemas/CreateCustomFieldRequest"
       responses:
         "201":
-          description: Created multiple-selection custom field on devices and virtual machines.
+          description: Created custom field.
           content:
             application/json:
               schema:
@@ -2818,7 +2818,7 @@ paths:
         required: true
         schema:
           type: integer
-          format: int32
+          format: int64
         description: Cable identifier, as list-cables shows it.
       responses:
         "204":
@@ -3595,7 +3595,7 @@ paths:
         required: true
         schema:
           type: integer
-          format: int32
+          format: int64
         description: Journal entry identifier.
       requestBody:
         required: true
@@ -3636,7 +3636,7 @@ paths:
         required: true
         schema:
           type: integer
-          format: int32
+          format: int64
         description: Journal entry identifier.
       responses:
         "204":
@@ -3665,7 +3665,223 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /api/services:
+    get:
+      operationId: listServices
+      parameters:
+      - name: device
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Only the services of this device.
+      - name: virtualMachine
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Only the services of this virtual machine.
+      responses:
+        "200":
+          description: Services, every one or one parent's.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  nullable: true
+                  allOf:
+                  - $ref: "#/components/schemas/Service"
+        "400":
+          description: NetBox refused the request.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to list services.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: NetBox is unreachable.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
+      operationId: createService
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateServiceRequest"
+      responses:
+        "201":
+          description: Created service.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Service"
+        "400":
+          description: NetBox refused the request.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: The named object does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to create service.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: NetBox is unreachable.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/services/{identifier}:
+    patch:
+      operationId: updateService
+      parameters:
+      - name: identifier
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+        description: Service identifier.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateServiceRequest"
+      responses:
+        "200":
+          description: Updated service.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Service"
+        "400":
+          description: NetBox refused the request.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: The service does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to update service.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: NetBox is unreachable.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      operationId: deleteService
+      parameters:
+      - name: identifier
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+        description: Service identifier.
+      responses:
+        "204":
+          description: Service deleted.
+        "400":
+          description: NetBox refused the request.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: The service does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to delete service.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: NetBox is unreachable.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /api/addresses/{identifier}:
+    patch:
+      operationId: updateAddress
+      parameters:
+      - name: identifier
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+        description: IP address identifier.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateAddressRequest"
+      responses:
+        "200":
+          description: Updated address.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Address"
+        "400":
+          description: NetBox refused the request.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: The address does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to update address.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: NetBox is unreachable.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
     delete:
       operationId: deleteAddress
       parameters:
@@ -3674,7 +3890,7 @@ paths:
         required: true
         schema:
           type: integer
-          format: int32
+          format: int64
         description: IP address identifier.
       responses:
         "204":
@@ -3713,7 +3929,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
         role:
@@ -3764,7 +3980,7 @@ components:
           type: string
         objectIdentifier:
           type: integer
-          format: int32
+          format: int64
         objectName:
           type: string
         interface:
@@ -3790,7 +4006,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         address:
           type: string
         interface:
@@ -3803,7 +4019,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
         description:
@@ -3826,7 +4042,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         address:
           type: string
         name:
@@ -3856,7 +4072,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
         slug:
@@ -3870,7 +4086,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
         slug:
@@ -3885,7 +4101,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
         slug:
@@ -3912,7 +4128,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
         slug:
@@ -3926,7 +4142,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         model:
           type: string
         slug:
@@ -3982,6 +4198,111 @@ components:
         status:
           type: string
           description: Address status (active, dhcp, reserved). Defaults to active.
+        domainName:
+          type: string
+          description: The DNS name the address answers to, NetBox's dns_name.
+    UpdateAddressRequest:
+      type: object
+      properties:
+        domainName:
+          type: string
+          description: NetBox's dns_name; empty clears it.
+        status:
+          type: string
+          description: Address status (active, reserved, deprecated, dhcp, slaac).
+        description:
+          type: string
+    Service:
+      type: object
+      required:
+      - identifier
+      - name
+      - protocol
+      - ports
+      properties:
+        identifier:
+          type: integer
+          format: int64
+        name:
+          type: string
+        protocol:
+          type: string
+        ports:
+          type: array
+          items:
+            type: integer
+            format: int32
+        device:
+          type: string
+          description: The device it runs on, when its parent is a device.
+        virtualMachine:
+          type: string
+          description: The virtual machine it runs on, when its parent is one.
+        addresses:
+          type: array
+          items:
+            type: string
+          description: The addresses it listens on, without a mask.
+        description:
+          type: string
+        domainNameOverride:
+          type: string
+          description: The name its clients reach it by, where that differs from its addresses' dns_name.
+    CreateServiceRequest:
+      type: object
+      required:
+      - name
+      - protocol
+      - ports
+      properties:
+        name:
+          type: string
+        device:
+          type: string
+          description: Device it runs on; exactly one of device and virtualMachine.
+        virtualMachine:
+          type: string
+          description: Virtual machine it runs on; exactly one of device and virtualMachine.
+        protocol:
+          type: string
+          description: tcp, udp or sctp.
+        ports:
+          type: array
+          items:
+            type: integer
+            format: int32
+        addresses:
+          type: array
+          items:
+            type: string
+          description: Addresses it listens on, each one its parent holds.
+        description:
+          type: string
+        domainNameOverride:
+          type: string
+    UpdateServiceRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        protocol:
+          type: string
+        ports:
+          type: array
+          items:
+            type: integer
+            format: int32
+          description: Replaces the whole list.
+        addresses:
+          type: array
+          items:
+            type: string
+          description: Replaces the whole list; each one its parent holds.
+        description:
+          type: string
+        domainNameOverride:
+          type: string
+          description: Empty clears it.
     CreateDeviceRequest:
       type: object
       required:
@@ -4017,7 +4338,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         prefix:
           type: string
         description:
@@ -4047,7 +4368,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
         slug:
@@ -4060,7 +4381,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
         type:
@@ -4075,7 +4396,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
         cluster:
@@ -4198,7 +4519,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         start:
           type: string
         end:
@@ -4232,7 +4553,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
         slug:
@@ -4258,7 +4579,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
         slug:
@@ -4271,7 +4592,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
     VirtualDisk:
@@ -4283,7 +4604,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
         size:
@@ -4338,7 +4659,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
     CreateVirtualInterfaceRequest:
@@ -4374,7 +4695,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         kind:
           type: string
         comments:
@@ -4406,7 +4727,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
         slug:
@@ -4420,7 +4741,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
         slug:
@@ -4433,7 +4754,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
         status:
@@ -4473,7 +4794,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
         device:
@@ -4494,7 +4815,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
         device:
@@ -4544,7 +4865,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
         encapsulation:
@@ -4558,7 +4879,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         tunnel:
           type: string
         role:
@@ -4612,7 +4933,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
         weight:
@@ -4637,7 +4958,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
         choices:
@@ -4682,7 +5003,7 @@ components:
       properties:
         identifier:
           type: integer
-          format: int32
+          format: int64
         name:
           type: string
         label:
@@ -4699,15 +5020,22 @@ components:
       type: object
       required:
       - name
-      - choiceSet
       properties:
         name:
           type: string
         label:
           type: string
+        kind:
+          type: string
+          description: multiselect (the default) or text.
+        objectTypes:
+          type: array
+          items:
+            type: string
+          description: Any of device, machine and service; devices and virtual machines when left out.
         choiceSet:
           type: string
-          description: Choice set the field selects from (must already exist).
+          description: Choice set a multiselect field selects from (must already exist); a text field takes none.
     ConfigurationAssignment:
       type: object
       description: Objects this context applies to, by name. Empty everywhere applies it to everything.

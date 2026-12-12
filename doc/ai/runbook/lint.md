@@ -140,9 +140,7 @@ Findings in files you never opened, inside that subtree, are yours.
   `string_constant`, and goaudit allows `<path>/constant/` only directly
   under `pkg/<domain>` or `pkg/tool/<name>`, so a test package's values
   stay literals
-- Against another repository, `gocheck` and its verbs take `--root`.
-  `gocheck audit --daemon` (or `daemon: true`) also arms `missing_daemon`,
-  listing the daemons not yet on `<path>/daemon/`
+- Against another repository, `gocheck` and its verbs take `--root`
 
 ### Changing a check
 

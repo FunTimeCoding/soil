@@ -27,4 +27,5 @@ type Guard struct {
 	trying   bool
 	delay    time.Duration
 	retry    time.Time
+	outcomes map[string]uint64
 }

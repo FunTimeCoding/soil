@@ -1,8 +1,8 @@
 package device
 
-import "github.com/netbox-community/go-netbox/v4"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
-func NewSlice(v []netbox.DeviceWithConfigContext) []*Device {
+func NewSlice(v []netbox.Device) []*Device {
 	var result []*Device
 
 	for _, e := range v {

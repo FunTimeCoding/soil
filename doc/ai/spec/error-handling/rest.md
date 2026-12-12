@@ -76,11 +76,11 @@ func (s *Server) answerMessage(
 }
 ```
 
-Reaching `classify.Capture` on REST means a fault, so it reports. A quiet
+Reaching `classify.Capture` on REST means a fault, so it reports - unless the
+error says it is expected (`README.md`, `Expected() true`), as a caller that
+left or a package still being edited does: that answers without a report, the
+same as over MCP. A quiet
 class arriving there is an operation missing its branch, reported under
 `missing <class> branch: <error>` so the issue says what to add. An external
 process's output reaches Sentry as the error's own context
 (`infrastructure.md`, External processes and batch file removal).
-
-Daemons not yet moved still carry `captureFail`, which builds the same
-`ErrorResponse` with the message it is given.

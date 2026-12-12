@@ -7,7 +7,8 @@ import (
 
 func (c *Client) CreateAddress(
 	_ context.Context,
-	_ int32,
+	_ int64,
+	_ string,
 	_ string,
 	_ string,
 ) (*internet_address.Address, error) {

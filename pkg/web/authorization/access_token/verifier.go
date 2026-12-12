@@ -11,5 +11,6 @@ type Verifier struct {
 	audience string
 	pool     *pool.Pool
 	mutex    sync.Mutex
+	provider *oidc.Provider
 	verifier *oidc.IDTokenVerifier
 }

@@ -22,9 +22,7 @@ type CustomizationClient interface {
 	) (client.ConfigurationContext, error)
 	CreateCustomField(
 		x context.Context,
-		name string,
-		label string,
-		choiceSet string,
+		body client.CreateCustomFieldRequest,
 	) (client.CustomField, error)
 	DeleteChoiceSet(
 		x context.Context,

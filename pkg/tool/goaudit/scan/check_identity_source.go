@@ -47,7 +47,7 @@ func checkIdentitySource(
 		}
 	}
 
-	c := parse.FindCall(v.Values[0], "identity", "New")
+	c := parse.FindCall(v.Values[0], "identity", constant.NewFunction)
 
 	if c == nil {
 		return []*concern.Concern{

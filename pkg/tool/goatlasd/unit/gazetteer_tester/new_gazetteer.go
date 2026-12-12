@@ -8,10 +8,10 @@ import (
 func NewGazetteer() *gazetteer.Gazetteer {
 	device := "198.51.100.8/24"
 	deviceKind := "dcim.device"
-	deviceIdentifier := int32(41)
+	deviceIdentifier := int64(41)
 	deviceName := "delta"
 	machineKind := "virtualization.virtualmachine"
-	machineIdentifier := int32(2)
+	machineIdentifier := int64(2)
 	machineName := "echo"
 	machineInterface := "ens3"
 

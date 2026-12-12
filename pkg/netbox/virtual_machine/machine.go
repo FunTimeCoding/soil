@@ -1,9 +1,9 @@
 package virtual_machine
 
-import "github.com/netbox-community/go-netbox/v4"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
 type Machine struct {
-	Identifier     int32
+	Identifier     int64
 	Name           string
 	Cluster        string
 	Site           string
@@ -14,5 +14,5 @@ type Machine struct {
 	Configuration  map[string]any
 	LocalContext   map[string]any
 	CustomFields   map[string]any
-	Raw            *netbox.VirtualMachineWithConfigContext
+	Raw            *netbox.VirtualMachine
 }

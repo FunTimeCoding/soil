@@ -7,10 +7,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/netbox/console_port"
 	"github.com/funtimecoding/soil/pkg/netbox/console_server_port"
 	"github.com/funtimecoding/soil/pkg/netbox/front_port"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
 	"github.com/funtimecoding/soil/pkg/netbox/physical_address"
 	"github.com/funtimecoding/soil/pkg/netbox/rear_port"
-	"github.com/netbox-community/go-netbox/v4"
 	"testing"
 )
 

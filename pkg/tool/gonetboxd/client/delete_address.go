@@ -4,7 +4,7 @@ import "context"
 
 func (c *Client) DeleteAddress(
 	x context.Context,
-	identifier int32,
+	identifier int64,
 ) error {
 	r, e := c.client.DeleteAddressWithResponse(x, identifier)
 

@@ -2,7 +2,7 @@ package mock_client
 
 import (
 	"github.com/funtimecoding/soil/pkg/netbox/device"
-	"github.com/netbox-community/go-netbox/v4"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 )
 
 func (c *Client) SeedAddressedDevice(
@@ -13,11 +13,12 @@ func (c *Client) SeedAddressedDevice(
 	v := newDevice(c.nextIdentifier(), name, tags, nil).Raw
 	v.SetPrimaryIp4(
 		*netbox.NewBriefIPAddress(
+			address,
+			address,
+			*netbox.NewBriefIPAddressFamilyWithDefaults(),
 			0,
+			nil,
 			"",
-			address,
-			*netbox.NewAggregateFamilyWithDefaults(),
-			address,
 		),
 	)
 	result := device.New(v)

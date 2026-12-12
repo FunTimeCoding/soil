@@ -14,4 +14,10 @@ type Client struct {
 	Updated             map[string]client.UpdateDeviceRequest
 	UpdatedMachines     map[string]client.UpdateVirtualMachineRequest
 	UpdatedRoles        map[string]client.UpdateDeviceRoleRequest
+	ServiceList         []*client.Service
+	CreatedServices     []client.CreateServiceRequest
+	UpdatedServices     map[int64]client.UpdateServiceRequest
+	UpdatedAddresses    map[int64]client.UpdateAddressRequest
+	CreatedFields       []client.CreateCustomFieldRequest
+	ListedServices      []string
 }

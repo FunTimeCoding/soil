@@ -9,6 +9,7 @@ import (
 
 type Security struct {
 	option.Web
+	Metric            option.Web
 	PostgresLocator   string
 	LitePath          string
 	CacheDirectory    string

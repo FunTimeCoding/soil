@@ -47,7 +47,7 @@ func (s *Server) applyPattern(
 	)
 
 	if f != nil {
-		return s.captureFail(x, f)
+		return s.answer(x, f)
 	}
 
 	if apply == nil {

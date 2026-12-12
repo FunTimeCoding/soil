@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/metric"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/option"
@@ -20,6 +21,7 @@ func Run(
 ) error {
 	r := i.Reporter()
 	l := logger.New(context.Background())
+	m := metric.New()
 	d := daemon.New(o, l, r)
 
 	if !d.HasClusters() {
@@ -29,6 +31,7 @@ func Run(
 	}
 
 	defer d.Close()
+	m.Peers(d.Workers())
 	c := lifecycle.New(l)
 	c.WithWorkers(d.Workers()...)
 	c.WithServer(
@@ -40,6 +43,8 @@ func Run(
 				d.Mount(r, i.Recorder(), g)
 			},
 		).WithMiddleware(web.RecoveryMiddleware(r)),
+	).WithServer(
+		server.New(constant.Identity, &o.Metric, r, m.Mount),
 	).RunUntilSignal()
 
 	return nil

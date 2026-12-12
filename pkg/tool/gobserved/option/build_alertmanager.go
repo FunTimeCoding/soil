@@ -7,9 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
 )
 
-func BuildAlertmanager(
-	author string,
-) func(*instance.Instance) (face.AlertmanagerClient, error) {
+func BuildAlertmanager() func(*instance.Instance) (face.AlertmanagerClient, error) {
 	return func(i *instance.Instance) (face.AlertmanagerClient, error) {
 		c := i.Alertmanager
 
@@ -20,7 +18,7 @@ func BuildAlertmanager(
 			)
 		}
 
-		o := []alertmanager.Option{alertmanager.WithAuthor(author)}
+		var o []alertmanager.Option
 
 		if l := c.Link; l.Host != "" {
 			o = append(o, alertmanager.WithLink(l.Host, l.Port, l.Secure))

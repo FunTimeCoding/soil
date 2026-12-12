@@ -7,7 +7,7 @@ import (
 
 func (c *Client) UpdateJournalEntry(
 	_ context.Context,
-	_ int32,
+	_ int64,
 	_ string,
 	_ string,
 ) (client.JournalEntry, error) {

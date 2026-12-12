@@ -4,8 +4,8 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/cluster"
 	"github.com/funtimecoding/soil/pkg/netbox/configuration_assignment"
-	"github.com/funtimecoding/soil/pkg/netbox/configuration_request"
 	"github.com/funtimecoding/soil/pkg/netbox/device_role"
+	"github.com/funtimecoding/soil/pkg/netbox/face"
 	"github.com/funtimecoding/soil/pkg/netbox/platform"
 	"github.com/funtimecoding/soil/pkg/netbox/site"
 	"github.com/funtimecoding/soil/pkg/netbox/tenant"
@@ -13,14 +13,14 @@ import (
 
 func (c *Client) assignmentFields(
 	x context.Context,
-	q *configuration_request.Request,
+	q face.Assignable,
 	a *configuration_assignment.Assignment,
 ) error {
 	roles, e := resolveIdentifiers(
 		x,
 		a.Roles,
 		c.DeviceRole,
-		func(v *device_role.Role) int32 { return v.Identifier },
+		func(v *device_role.Role) int64 { return v.Identifier },
 	)
 
 	if e != nil {
@@ -31,7 +31,7 @@ func (c *Client) assignmentFields(
 		x,
 		a.Clusters,
 		c.Cluster,
-		func(v *cluster.Cluster) int32 { return v.Identifier },
+		func(v *cluster.Cluster) int64 { return v.Identifier },
 	)
 
 	if e != nil {
@@ -42,7 +42,7 @@ func (c *Client) assignmentFields(
 		x,
 		a.Platforms,
 		c.Platform,
-		func(v *platform.Platform) int32 { return v.Identifier },
+		func(v *platform.Platform) int64 { return v.Identifier },
 	)
 
 	if e != nil {
@@ -53,7 +53,7 @@ func (c *Client) assignmentFields(
 		x,
 		a.Sites,
 		c.Site,
-		func(v *site.Site) int32 { return v.Identifier },
+		func(v *site.Site) int64 { return v.Identifier },
 	)
 
 	if e != nil {
@@ -64,7 +64,7 @@ func (c *Client) assignmentFields(
 		x,
 		a.Tenants,
 		c.Tenant,
-		func(v *tenant.Tenant) int32 { return v.Identifier },
+		func(v *tenant.Tenant) int64 { return v.Identifier },
 	)
 
 	if e != nil {
@@ -83,12 +83,12 @@ func (c *Client) assignmentFields(
 		tags = append(tags, t.Raw.GetSlug())
 	}
 
-	q.Roles = &roles
-	q.Clusters = &clusters
-	q.Platforms = &platforms
-	q.Sites = &sites
-	q.Tenants = &tenants
-	q.Tags = &tags
+	q.SetRoles(roles)
+	q.SetClusters(clusters)
+	q.SetPlatforms(platforms)
+	q.SetSites(sites)
+	q.SetTenants(tenants)
+	q.SetTags(tags)
 
 	return nil
 }

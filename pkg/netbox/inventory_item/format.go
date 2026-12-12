@@ -10,7 +10,7 @@ func (i *Item) Format(f *option.Format) string {
 	s := status.New(f)
 
 	if f.HasTag(consoleConstant.TagIdentifier) {
-		s.Integer32(i.Identifier)
+		s.Integer64(i.Identifier)
 	}
 
 	s.String(i.formatName(f)).RawList(i.Raw)

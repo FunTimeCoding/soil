@@ -9,7 +9,7 @@ import (
 )
 
 func (p *Page) Form() gomponents.Node {
-	return entry.New(webConstant.RootPath, constant.DirectoryTitle).
+	return entry.New(constant.MetricsPath, constant.DirectoryTitle).
 		Query().
 		Inline().
 		Hidden(inventoryConstant.InstanceParameter, p.instance).

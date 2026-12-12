@@ -7,7 +7,7 @@ import (
 
 func (c *Client) DeleteInterface(
 	x context.Context,
-	identifier int32,
+	identifier int64,
 ) error {
 	_, e := c.client.DcimAPI.DcimInterfacesDestroy(x, identifier).Execute()
 

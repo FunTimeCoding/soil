@@ -21,7 +21,7 @@ func (s *Server) History(
 	)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	var b strings.Builder

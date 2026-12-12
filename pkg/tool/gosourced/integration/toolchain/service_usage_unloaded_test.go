@@ -5,7 +5,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/load_failure"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/integration/toolchain/usage_tester"
+	"path/filepath"
 	"testing"
+	"time"
 )
 
 func TestUsageSkipsBrokenCallerPackage(t *testing.T) {
@@ -75,6 +77,22 @@ func TestUsageFailsOnBrokenTypePackage(t *testing.T) {
 	failure, okay := load_failure.As(e)
 	assert.True(t, okay)
 	assert.String(t, "example/pkg/service", failure.Package)
+	assert.True(t, failure.Expected())
+}
+
+func TestUsageFailureOnUntouchedPackageIsSettled(t *testing.T) {
+	o := usage_tester.New(t).Prepare()
+	s := system_tester.New(t)
+	s.Write(
+		o.Directory,
+		"pkg/service/broken.go",
+		"package service\n\nfunc broken() {\n\tundefinedCall()\n}\n",
+	)
+	s.Age(filepath.Join(o.Directory, "pkg/service"), time.Now().Add(-time.Hour))
+	_, e := o.Usage.Usage(o.Directory, "example/pkg/service", "Service")
+	failure, okay := load_failure.As(e)
+	assert.True(t, okay)
+	assert.False(t, failure.Expected())
 }
 
 func TestUsageSkipsBrokenTestOfTypePackage(t *testing.T) {

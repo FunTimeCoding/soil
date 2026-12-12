@@ -1,6 +1,6 @@
 package rack_role
 
-import "github.com/netbox-community/go-netbox/v4"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
 func NewSlice(v []netbox.RackRole) []*Role {
 	var result []*Role

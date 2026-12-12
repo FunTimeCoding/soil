@@ -1,8 +1,8 @@
 package mock_client
 
 import (
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/rack"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) SeedRack(
@@ -13,7 +13,7 @@ func (c *Client) SeedRack(
 	v := netbox.NewRackWithDefaults()
 	v.SetId(c.nextIdentifier())
 	v.SetName(name)
-	v.SetSite(*netbox.NewBriefSite(0, "", place, place, place))
+	v.SetSite(*netbox.NewBriefSite(place, 0, place, place, ""))
 	v.SetUHeight(height)
 	c.racks = append(c.racks, rack.New(v))
 }

@@ -36,7 +36,7 @@ func (s *Server) addImport(
 	)
 
 	if e != nil {
-		return s.captureFail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.Success(formatConcerns(r.Entries))

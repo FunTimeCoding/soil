@@ -54,7 +54,7 @@ func RegisteredTools(
 			continue
 		}
 
-		if len(parse.FindCalls(f, "instance_tool", "New")) > 0 {
+		if len(parse.FindCalls(f, "instance_tool", constant.NewFunction)) > 0 {
 			names = append(
 				names,
 				inventoryConstant.ListInstances,

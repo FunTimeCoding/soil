@@ -8,7 +8,7 @@ import (
 
 func LabeledDevices(
 	v []*device.Device,
-	grouped map[int32][]*label.Label,
+	grouped map[int64][]*label.Label,
 ) []*server.Device {
 	result := make([]*server.Device, 0, len(v))
 

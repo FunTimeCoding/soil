@@ -39,7 +39,7 @@ func (s *Server) matchPattern(
 	)
 
 	if f != nil {
-		return s.captureFail(x, f)
+		return s.answer(x, f)
 	}
 
 	if match == nil {

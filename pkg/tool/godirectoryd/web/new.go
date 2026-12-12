@@ -1,6 +1,7 @@
 package web
 
 import (
+	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/service"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
@@ -9,9 +10,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/view"
 )
 
-func New(v *service.Service) *Server {
+func New(
+	v *service.Service,
+	r face.Reporter,
+) *Server {
 	return &Server{
-		service: v,
+		service:  v,
+		reporter: r,
 		view: view.New(
 			layout.New(constant.Identity, webConstant.ThemePhosphor, favicon).
 				WithItems(

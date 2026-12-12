@@ -1,0 +1,60 @@
+{
+  "paths": {
+    "/api/dcim/devices/": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {"$ref": "#/components/schemas/Alfa"},
+                    {"$ref": "#/components/schemas/Device"},
+                    {"$ref": "#/components/schemas/BriefModule"}
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Alfa": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "parent",
+          "interface_count",
+          "description",
+          "data_path",
+          "primary_ip"
+        ],
+        "properties": {
+          "id": {"type": "integer"},
+          "name": {"type": "string"},
+          "parent": {"type": "string", "nullable": true},
+          "interface_count": {"type": "integer"},
+          "description": {"type": "string"},
+          "data_path": {"type": "string"},
+          "primary_ip": {"type": "string"},
+          "front_image": {"type": "string", "format": "binary", "nullable": true},
+          "bravo_image": {"type": "string", "format": "binary", "nullable": true}
+        }
+      },
+      "Device": {
+        "type": "object",
+        "required": ["id", "url", "display", "name", "description", "serial"],
+        "properties": {}
+      },
+      "BriefModule": {
+        "type": "object",
+        "required": ["id", "url", "display", "device", "module_bay"],
+        "properties": {}
+      }
+    }
+  }
+}

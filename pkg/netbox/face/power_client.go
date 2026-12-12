@@ -31,7 +31,7 @@ type PowerClient interface {
 	) (*power_outlet.Outlet, error)
 	DevicePowerOutlets(
 		x context.Context,
-		device int32,
+		device int64,
 	) ([]*power_outlet.Outlet, error)
 	DevicePowerPort(
 		x context.Context,
@@ -40,6 +40,6 @@ type PowerClient interface {
 	) (*power_port.Port, error)
 	DevicePowerPorts(
 		x context.Context,
-		device int32,
+		device int64,
 	) ([]*power_port.Port, error)
 }

@@ -3,10 +3,10 @@ package physical_address
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/types/virtual_interface"
 	"github.com/funtimecoding/soil/pkg/network"
 	"github.com/funtimecoding/soil/pkg/notation"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func New(a *netbox.MACAddress) *Address {

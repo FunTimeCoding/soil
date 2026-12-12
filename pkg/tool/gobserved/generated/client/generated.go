@@ -24,10 +24,13 @@ type Alert struct {
 	Link        *string            `json:"link,omitempty"`
 	Name        string             `json:"name"`
 	Receivers   []string           `json:"receivers"`
-	Severity    string             `json:"severity"`
-	Start       string             `json:"start"`
-	State       string             `json:"state"`
-	Summary     string             `json:"summary"`
+
+	// Runbook The runbook its rule's annotation names, when it names one.
+	Runbook  *string `json:"runbook,omitempty"`
+	Severity string  `json:"severity"`
+	Start    string  `json:"start"`
+	State    string  `json:"state"`
+	Summary  string  `json:"summary"`
 }
 
 // AlertResult defines model for AlertResult.
@@ -151,10 +154,16 @@ type Silence struct {
 	Identifier string  `json:"identifier"`
 	Link       *string `json:"link,omitempty"`
 	Match      string  `json:"match"`
-	Remaining  *string `json:"remaining,omitempty"`
-	Rule       string  `json:"rule"`
-	Start      string  `json:"start"`
-	State      string  `json:"state"`
+
+	// Matching Current alerts the silence matches while it is in force.
+	Matching int `json:"matching"`
+
+	// Permanent The comment carries the permanent tag; checks hide it unless asked for all.
+	Permanent bool    `json:"permanent"`
+	Remaining *string `json:"remaining,omitempty"`
+	Rule      string  `json:"rule"`
+	Start     string  `json:"start"`
+	State     string  `json:"state"`
 }
 
 // SilenceCreated defines model for SilenceCreated.

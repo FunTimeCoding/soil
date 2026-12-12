@@ -7,7 +7,7 @@ import (
 
 func (c *Client) DeleteInternet(
 	x context.Context,
-	identifier int32,
+	identifier int64,
 ) error {
 	_, e := c.client.IpamAPI.IpamIpAddressesDestroy(x, identifier).Execute()
 

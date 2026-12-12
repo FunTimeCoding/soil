@@ -2,8 +2,8 @@ package mock_client
 
 import (
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) SeedHostAddress(
@@ -13,6 +13,7 @@ func (c *Client) SeedHostAddress(
 	objectIdentifier int64,
 ) *internet_address.Address {
 	v := netbox.NewIPAddressWithDefaults()
+	v.SetId(c.nextIdentifier())
 	v.SetAddress(address)
 	v.SetDisplay(address)
 	v.SetAssignedObjectType(objectType)

@@ -123,6 +123,7 @@ type CertificateBody struct {
 	CommonName string    `json:"commonName"`
 	Host       *[]string `json:"host,omitempty"`
 	Kind       LeafKind  `json:"kind"`
+	Replaces   *string   `json:"replaces,omitempty"`
 	ValidDay   *int      `json:"validDay,omitempty"`
 }
 
@@ -139,6 +140,7 @@ type CertificateResponse struct {
 	NotAfter    time.Time       `json:"notAfter"`
 	NotBefore   time.Time       `json:"notBefore"`
 	PrivateKey  *string         `json:"privateKey,omitempty"`
+	Replaces    *string         `json:"replaces,omitempty"`
 	RevokedAt   *time.Time      `json:"revokedAt,omitempty"`
 	Serial      string          `json:"serial"`
 }
@@ -173,6 +175,7 @@ type PublicationResponse struct {
 type SigningRequestBody struct {
 	Authority string   `json:"authority"`
 	Kind      LeafKind `json:"kind"`
+	Replaces  *string  `json:"replaces,omitempty"`
 	Request   string   `json:"request"`
 	ValidDay  *int     `json:"validDay,omitempty"`
 }

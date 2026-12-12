@@ -2,12 +2,12 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
 	"github.com/funtimecoding/soil/pkg/netbox/prefix"
 	"github.com/funtimecoding/soil/pkg/netbox/service"
 	"github.com/funtimecoding/soil/pkg/netbox/service_template"
 	"github.com/funtimecoding/soil/pkg/netbox/system_number"
-	"github.com/netbox-community/go-netbox/v4"
 	"testing"
 )
 

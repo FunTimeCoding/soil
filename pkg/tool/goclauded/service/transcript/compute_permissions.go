@@ -19,8 +19,6 @@ func (s *Service) computePermissions(days int) (*permission.Report, error) {
 
 	for _, e := range s.Sessions() {
 		active := false
-		var prefixes []string
-		looked := false
 
 		for _, c := range s.ToolCalls(e.Identifier) {
 			when, f := time.Parse(time.RFC3339Nano, c.Timestamp)
@@ -69,19 +67,6 @@ func (s *Service) computePermissions(days int) (*permission.Report, error) {
 				return nil, g
 			}
 
-			if !looked {
-				looked = true
-				callsign, h := s.store.SessionCallsign(e.Identifier)
-
-				if h != nil {
-					return nil, h
-				}
-
-				if callsign != "" {
-					prefixes = []string{scratch.Prefix(callsign)}
-				}
-			}
-
 			directory := c.Directory
 
 			if directory == "" {
@@ -92,10 +77,8 @@ func (s *Service) computePermissions(days int) (*permission.Report, error) {
 				project,
 				scratch.Roots(e.WorkDirectory, directories),
 				directory,
-			).
-				WithScratchPrefixes(prefixes...).
-				WithRepositories(
-					append([]string{e.WorkDirectory}, directories...)...)
+			).WithRepositories(
+				append([]string{e.WorkDirectory}, directories...)...)
 			p.Cleared = w.Allows(c.Detail)
 			p.Blockers = w.Blockers()
 		}

@@ -25,9 +25,7 @@ func (s *Server) GetStatus(
 	}
 
 	if e != nil {
-		return server.GetStatus500JSONResponse(
-			*s.captureFail(x, e, e.Error()),
-		), nil
+		return server.GetStatus500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	v, f := s.service.Status(x, instance)
@@ -45,7 +43,7 @@ func (s *Server) GetStatus(
 	}
 
 	if f != nil {
-		return server.GetStatus500JSONResponse(*s.captureDetail(x, f)), nil
+		return server.GetStatus500JSONResponse(*s.answer(x, f)), nil
 	}
 
 	return server.GetStatus200JSONResponse{

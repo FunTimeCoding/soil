@@ -4,14 +4,18 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/overview"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/layout"
+	"github.com/funtimecoding/soil/pkg/web/layout/navigation_item"
 	"github.com/funtimecoding/soil/pkg/web/view"
 )
 
 func New(
 	m *metric.Service,
+	o *overview.Service,
+	n face.EventNotifier,
 	i *instance.Inventory,
 	r face.Reporter,
 ) *Server {
@@ -30,12 +34,21 @@ func New(
 
 	return &Server{
 		metric:       m,
+		overview:     o,
+		notifier:     n,
 		instances:    instances,
 		namedGrafana: grafanas > 1,
 		reporter:     r,
 		view: view.New(
 			layout.New(constant.Identity, webConstant.ThemePhosphor, favicon).
-				WithStyle(constant.InlineStyle),
+				WithStyle(constant.InlineStyle).
+				WithLiveEndpoint(webConstant.LivePath).
+				WithItems(
+					navigation_item.New(
+						constant.MetricsPath,
+						constant.MetricsTitle,
+					),
+				),
 		),
 	}
 }

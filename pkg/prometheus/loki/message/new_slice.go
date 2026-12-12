@@ -10,7 +10,7 @@ func NewSlice(v *query_result.Result) ([]*Message, *message_meta.Meta) {
 
 	for _, e := range v.Result {
 		for _, a := range e.Values {
-			result = append(result, New(a, &e.Stream))
+			result = append(result, New(a, e.Stream))
 		}
 	}
 

@@ -2,11 +2,8 @@ package netbox
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/custom_field"
-	"github.com/funtimecoding/soil/pkg/netbox/custom_field_record"
-	"github.com/funtimecoding/soil/pkg/netbox/custom_field_request"
-	"net/http"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 )
 
 func (c *Client) CreateSelectionField(
@@ -14,6 +11,7 @@ func (c *Client) CreateSelectionField(
 	name string,
 	label string,
 	choiceSet string,
+	objectTypes []string,
 ) (*custom_field.Field, error) {
 	s, e := c.ChoiceSet(x, choiceSet)
 
@@ -21,26 +19,13 @@ func (c *Client) CreateSelectionField(
 		return nil, e
 	}
 
-	q := custom_field_request.New()
-	q.Name = name
-	q.Label = label
-	q.Kind = constant.MultipleSelection
-	q.ObjectTypes = []string{
-		constant.DeviceObject,
-		constant.VirtualMachineObject,
-	}
-	q.ChoiceSet = s.Identifier
-	result := custom_field_record.New()
+	q := netbox.NewWritableCustomFieldRequest(name, objectTypes)
+	q.SetType(netbox.PATCHEDWRITABLECUSTOMFIELDREQUESTTYPE_MULTISELECT)
+	q.SetChoiceSet(s.Identifier)
 
-	if f := c.rawRequest(
-		x,
-		http.MethodPost,
-		constant.CustomFieldPath,
-		q,
-		result,
-	); f != nil {
-		return nil, f
+	if label != "" {
+		q.SetLabel(label)
 	}
 
-	return custom_field.New(result), nil
+	return c.createField(x, q)
 }

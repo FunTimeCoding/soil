@@ -8,10 +8,10 @@ import (
 
 func (c *Client) DevicePowerOutlets(
 	x context.Context,
-	device int32,
+	device int64,
 ) ([]*power_outlet.Outlet, error) {
 	result, _, e := c.client.DcimAPI.DcimPowerOutletsList(x).DeviceId(
-		[]int32{device},
+		[]int64{device},
 	).Execute()
 
 	if e != nil {

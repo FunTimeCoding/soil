@@ -8,11 +8,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/instrument"
 	"github.com/funtimecoding/soil/pkg/kubernetes/client"
 	kubernetesFace "github.com/funtimecoding/soil/pkg/kubernetes/face"
-	"github.com/funtimecoding/soil/pkg/prometheus"
 	"github.com/funtimecoding/soil/pkg/prometheus/amtool"
 	"github.com/funtimecoding/soil/pkg/prometheus/check/loki/option"
 	prometheusConstant "github.com/funtimecoding/soil/pkg/prometheus/constant"
-	"github.com/funtimecoding/soil/pkg/prometheus/face"
 	"github.com/funtimecoding/soil/pkg/prometheus/loki"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/system/environment"
@@ -28,8 +26,6 @@ func main() {
 	s := instrument.NewCommandLine(gobserveConstant.Identity)
 	defer func() { s.Flush(recover()) }()
 	c := gobserve.NewClients()
-	c.Alertmanager = func() face.AlertmanagerClient { return common.Alertmanager() }
-	c.Prometheus = func() face.PrometheusClient { return prometheus.NewEnvironment() }
 	c.Loki = func() *loki.Client { return loki.NewEnvironment(false) }
 	c.Sentry = func() sentryFace.SentryClient { return sentry.NewEnvironment() }
 	c.Kubernetes = func() kubernetesFace.KubernetesClient {

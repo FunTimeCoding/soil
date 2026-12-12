@@ -7,6 +7,7 @@ import (
 
 type Server struct {
 	option.Web
+	Metric       option.Web
 	Organization string
 	Host         string
 	Source       func() face.SentryClient

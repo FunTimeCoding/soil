@@ -13,7 +13,7 @@ func (s *Service) Devices(
 	query string,
 ) (
 	[]*device.Device,
-	map[int32][]*label.Label,
+	map[int64][]*label.Label,
 	error,
 ) {
 	result, e := peer.Guarded(
@@ -32,7 +32,7 @@ func (s *Service) Devices(
 		return nil, nil, e
 	}
 
-	identifiers := make([]int32, 0, len(result))
+	identifiers := make([]int64, 0, len(result))
 
 	for _, d := range result {
 		identifiers = append(identifiers, d.Identifier)

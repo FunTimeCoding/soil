@@ -5,5 +5,4 @@ type Audit struct {
 	WorkDirectory string
 	Table         bool
 	Web           bool
-	Daemon        bool
 }

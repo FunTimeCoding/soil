@@ -7,6 +7,7 @@ import (
 
 type Habitica struct {
 	option.Web
+	Metric option.Web
 	Host   string
 	Source func() face.HabiticaClient
 }

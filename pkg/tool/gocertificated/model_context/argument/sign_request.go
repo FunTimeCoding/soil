@@ -5,4 +5,5 @@ type SignRequest struct {
 	Kind      string  `json:"kind"`
 	Request   string  `json:"request"`
 	ValidDay  float64 `json:"valid_day"`
+	Replaces  string  `json:"replaces"`
 }

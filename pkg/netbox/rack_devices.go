@@ -8,10 +8,10 @@ import (
 
 func (c *Client) RackDevices(
 	x context.Context,
-	i int32,
+	i int64,
 ) ([]*device.Device, error) {
 	result, _, e := c.client.DcimAPI.DcimDevicesList(x).RackId(
-		[]int32{i},
+		[]int64{i},
 	).Execute()
 
 	if e != nil {

@@ -23,7 +23,7 @@ type TagJournalClient interface {
 	) (client.Tag, error)
 	DeleteJournalEntry(
 		x context.Context,
-		identifier int32,
+		identifier int64,
 	) error
 	ListDeviceJournalEntries(
 		x context.Context,
@@ -60,7 +60,7 @@ type TagJournalClient interface {
 	) (client.Label, error)
 	UpdateJournalEntry(
 		x context.Context,
-		identifier int32,
+		identifier int64,
 		kind string,
 		comments string,
 	) (client.JournalEntry, error)

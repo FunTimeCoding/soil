@@ -3,9 +3,12 @@ package instance
 import "fmt"
 
 func (i *Instance) Validate() error {
-	if i.Prometheus == nil && i.Alertmanager == nil && i.Grafana == nil {
+	if i.Prometheus == nil &&
+		i.Alertmanager == nil &&
+		i.Grafana == nil &&
+		i.Loki == nil {
 		return fmt.Errorf(
-			"instance %s names no prometheus, alertmanager or grafana",
+			"instance %s names no prometheus, alertmanager, grafana or loki",
 			i.Name,
 		)
 	}

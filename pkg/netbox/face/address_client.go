@@ -2,23 +2,57 @@ package face
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/address_change"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address_range"
 	"github.com/funtimecoding/soil/pkg/netbox/prefix"
 	"github.com/funtimecoding/soil/pkg/netbox/service"
+	"github.com/funtimecoding/soil/pkg/netbox/service_change"
+	"github.com/funtimecoding/soil/pkg/netbox/service_request"
 	"github.com/funtimecoding/soil/pkg/netbox/service_template"
 	"github.com/funtimecoding/soil/pkg/netbox/site"
-	"github.com/netbox-community/go-netbox/v4"
 	"net"
 )
 
 type AddressClient interface {
 	CreateAddress(
 		x context.Context,
-		interfaceIdentifier int32,
+		interfaceIdentifier int64,
 		address string,
 		status string,
+		domainName string,
 	) (*internet_address.Address, error)
+	CreateService(
+		x context.Context,
+		r *service_request.Request,
+	) (*service.Service, error)
+	DeleteService(
+		x context.Context,
+		identifier int64,
+	) error
+	DeviceServices(
+		x context.Context,
+		device string,
+	) ([]*service.Service, error)
+	ServiceByIdentifier(
+		x context.Context,
+		identifier int64,
+	) (*service.Service, error)
+	UpdateAddress(
+		x context.Context,
+		identifier int64,
+		d *address_change.Change,
+	) (*internet_address.Address, error)
+	UpdateService(
+		x context.Context,
+		identifier int64,
+		d *service_change.Change,
+	) (*service.Service, error)
+	VirtualMachineServices(
+		x context.Context,
+		machine string,
+	) ([]*service.Service, error)
 	CreateInternetAddressRange(
 		x context.Context,
 		start string,
@@ -34,7 +68,7 @@ type AddressClient interface {
 	) (*prefix.Prefix, error)
 	DeleteInternet(
 		x context.Context,
-		identifier int32,
+		identifier int64,
 	) error
 	DeviceAddresses(
 		x context.Context,

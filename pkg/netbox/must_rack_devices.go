@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustRackDevices(
 	x context.Context,
-	i int32,
+	i int64,
 ) []*device.Device {
 	result, e := c.RackDevices(x, i)
 	errors.PanicOnError(e)

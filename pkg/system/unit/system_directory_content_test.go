@@ -23,6 +23,7 @@ func TestDirectoryContent(t *testing.T) {
 			"limit",
 			"markdown",
 			"memory",
+			"netbox_schema",
 			"notation",
 			"salt",
 			"search",

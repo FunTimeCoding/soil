@@ -1,8 +1,8 @@
 package usage
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors/load_failure"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
+	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/result"
 	"slices"
@@ -26,7 +26,7 @@ func (s *Service) Usage(
 	if home == nil {
 		for _, p := range broken {
 			if p.PkgPath == packagePath {
-				return nil, load_failure.New(p.PkgPath, p.Errors[0])
+				return nil, resolve.LoadFailure(p, p.Errors[0])
 			}
 		}
 

@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) SetDevicePrimaryAddress(
@@ -35,12 +35,8 @@ func (c *Client) SetDevicePrimaryAddress(
 		)
 	}
 
-	q := netbox.NewPatchedWritableDeviceWithConfigContextRequest()
-	q.SetPrimaryIp4(
-		netbox.DeviceWithConfigContextRequestPrimaryIp4{
-			Int32: &match.Identifier,
-		},
-	)
+	q := netbox.NewPatchedWritableDeviceRequest()
+	q.SetPrimaryIp4(match.Identifier)
 
 	return c.updateDevice(x, d, q)
 }

@@ -8,7 +8,7 @@ import (
 
 func (c *Client) UpdateJournalEntry(
 	x context.Context,
-	identifier int32,
+	identifier int64,
 	kind string,
 	comments string,
 ) (client.JournalEntry, error) {

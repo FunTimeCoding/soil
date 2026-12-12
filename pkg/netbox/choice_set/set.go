@@ -1,10 +1,10 @@
 package choice_set
 
-import "github.com/funtimecoding/soil/pkg/netbox/choice_set_record"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
 type Set struct {
-	Identifier int32
+	Identifier int64
 	Name       string
 	Choices    []string
-	Raw        *choice_set_record.Record
+	Raw        *netbox.CustomFieldChoiceSet
 }

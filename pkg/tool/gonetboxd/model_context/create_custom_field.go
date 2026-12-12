@@ -13,11 +13,18 @@ func (s *Server) CreateCustomField(
 	_ mcp.CallToolRequest,
 	a argument.CreateCustomField,
 ) (*mcp.CallToolResult, error) {
-	if a.Name == "" || a.ChoiceSet == "" {
-		return response.Fail("name and choice set are required")
+	if a.Name == "" {
+		return response.Fail("name is required")
 	}
 
-	result, e := s.service.CreateSelectionField(x, a.Name, a.Label, a.ChoiceSet)
+	result, e := s.service.CreateCustomField(
+		x,
+		a.Name,
+		a.Label,
+		a.Kind,
+		a.ObjectTypes,
+		a.ChoiceSet,
+	)
 
 	if e != nil {
 		return s.answerMessage(x, e, "custom field not created")

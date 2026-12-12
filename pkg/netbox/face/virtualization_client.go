@@ -5,13 +5,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/netbox/cluster"
 	"github.com/funtimecoding/soil/pkg/netbox/cluster_group"
 	"github.com/funtimecoding/soil/pkg/netbox/cluster_type"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
 	"github.com/funtimecoding/soil/pkg/netbox/physical_address"
 	"github.com/funtimecoding/soil/pkg/netbox/site"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_disk"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
-	"github.com/netbox-community/go-netbox/v4"
 	"net"
 )
 
@@ -44,9 +44,10 @@ type VirtualizationClient interface {
 	) (*netbox.VMInterface, error)
 	CreateVirtualAddress(
 		x context.Context,
-		interfaceIdentifier int32,
+		interfaceIdentifier int64,
 		address string,
 		status string,
+		domainName string,
 	) (*internet_address.Address, error)
 	CreateVirtualDisk(
 		x context.Context,
@@ -129,7 +130,7 @@ type VirtualizationClient interface {
 	AssignPhysicalToVirtualInterface(
 		x context.Context,
 		p *physical_address.Address,
-		identifier int32,
+		identifier int64,
 	) (*physical_address.Address, error)
 	ClusterGroups(x context.Context) ([]*cluster_group.Group, error)
 	ClustersByName(

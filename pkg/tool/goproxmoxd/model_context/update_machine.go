@@ -21,17 +21,17 @@ func (s *Server) UpdateMachine(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	e = s.service.UpdateMachine(x, instance, &a)
 
 	if e != nil {
 		if not_found.Is(e) || validation.Is(e) {
-			return s.captureDetail(x, e)
+			return s.answer(x, e)
 		}
 
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.Success("updated")

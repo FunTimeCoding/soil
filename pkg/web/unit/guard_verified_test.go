@@ -111,3 +111,43 @@ func TestWebOptionReadsIssuer(t *testing.T) {
 	w.Read(a)
 	assert.String(t, "https://issuer.test", w.Issuer)
 }
+
+func TestGuardVerifiedTokenReachesRoute(t *testing.T) {
+	m := http.NewServeMux()
+	var seen string
+	guard.New(m, []string{"alfa"}).
+		WithVerifier(
+			accepting_verifier.New("bravo", actor.NewUser("charlie")),
+		).
+		Token(
+			"/target",
+			func(
+				_ http.ResponseWriter,
+				q *http.Request,
+			) {
+				seen = guard.AccessToken(q.Context())
+			},
+		)
+	assert.Integer(t, http.StatusOK, web_tester.New(t).Request(m, "bravo"))
+	assert.String(t, "bravo", seen)
+}
+
+func TestGuardServiceTokenNotPassedOn(t *testing.T) {
+	m := http.NewServeMux()
+	seen := "delta"
+	guard.New(m, []string{"alfa"}).
+		WithVerifier(
+			accepting_verifier.New("bravo", actor.NewUser("charlie")),
+		).
+		Token(
+			"/target",
+			func(
+				_ http.ResponseWriter,
+				q *http.Request,
+			) {
+				seen = guard.AccessToken(q.Context())
+			},
+		)
+	assert.Integer(t, http.StatusOK, web_tester.New(t).Request(m, "alfa"))
+	assert.String(t, "", seen)
+}

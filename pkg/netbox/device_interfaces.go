@@ -8,10 +8,10 @@ import (
 
 func (c *Client) DeviceInterfaces(
 	x context.Context,
-	device int32,
+	device int64,
 ) ([]*network.Interface, error) {
 	result, _, e := c.client.DcimAPI.DcimInterfacesList(x).DeviceId(
-		[]int32{device},
+		[]int64{device},
 	).Execute()
 
 	if e != nil {

@@ -1,5 +1,7 @@
 package daemon
 
+import "github.com/funtimecoding/soil/pkg/relational"
+
 func (d *Daemon) Close() {
 	for _, c := range d.clocks {
 		c.Close()
@@ -11,4 +13,11 @@ func (d *Daemon) Close() {
 
 	d.alertmanager.Close()
 	d.prometheus.Close()
+	d.loki.Close()
+
+	if d.verifier != nil {
+		d.verifier.Close()
+	}
+
+	relational.CloseMapper(d.database)
 }

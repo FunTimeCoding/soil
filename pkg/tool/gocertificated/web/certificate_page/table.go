@@ -16,6 +16,7 @@ func Table(records []record.Record) gomponents.Node {
 			rows,
 			html.Tr(
 				html.Td(gomponents.Text(r.CommonName)),
+				html.Td(html.Code(gomponents.Text(r.Serial))),
 				html.Td(gomponents.Text(r.Kind)),
 				html.Td(gomponents.Text(r.Issuer)),
 				layout.TimeCell(r.End),
@@ -24,7 +25,14 @@ func Table(records []record.Record) gomponents.Node {
 		)
 	}
 
-	return table.New("Common name", "Kind", "Issuer", "Expires", "State").
+	return table.New(
+		"Common name",
+		"Serial",
+		"Kind",
+		"Issuer",
+		"Expires",
+		"State",
+	).
 		Rows(rows).
 		Empty("Nothing issued yet.").
 		Node()

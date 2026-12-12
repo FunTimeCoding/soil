@@ -35,7 +35,7 @@ func TestBrokenCallerNamesItself(t *testing.T) {
 	failure, okay := load_failure.As(e)
 	assert.True(t, okay)
 	assert.String(t, "example/pkg/broken", failure.Package)
-	assert.False(t, failure.Settled)
+	assert.True(t, failure.Expected())
 }
 
 func TestBrokenCallerNobodyTouchesIsSettled(t *testing.T) {
@@ -68,7 +68,7 @@ func TestBrokenCallerNobodyTouchesIsSettled(t *testing.T) {
 	)
 	failure, okay := load_failure.As(e)
 	assert.True(t, okay)
-	assert.True(t, failure.Settled)
+	assert.False(t, failure.Expected())
 }
 
 func TestBrokenPackageOutsideReachDoesNotBlock(t *testing.T) {

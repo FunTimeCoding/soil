@@ -1,9 +1,9 @@
 package classify
 
 func Reportable(e error) bool {
-	if a := Answer(e); a != nil {
-		return a.Captured
+	if Class(e) == "" && expected(e) {
+		return false
 	}
 
-	return !expected(e)
+	return Answer(e).Captured
 }

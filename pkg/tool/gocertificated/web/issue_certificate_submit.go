@@ -2,11 +2,10 @@ package web
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/errors/classify"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/generated/server"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/store/record"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/web/certificate_page"
-	"github.com/funtimecoding/soil/pkg/web/form"
 	"net/http"
 )
 
@@ -21,20 +20,25 @@ func (s *Server) issueCertificateSubmit(
 		CommonName: r.PostFormValue(constant.CommonNameParameter),
 	}
 	optionalList(&b.Host, r.PostFormValue(constant.HostParameter))
-	result, key, e := s.service.IssueCertificate(b)
+	optionalText(&b.Replaces, r.PostFormValue(constant.ReplacesParameter))
+	var result *record.Record
+	var key string
+	e := optionalNumber(
+		&b.ValidDay,
+		r.PostFormValue(constant.ValidDayParameter),
+	)
 
-	if e != nil && classify.Reportable(e) {
-		s.view.Answer(w, r, s.reporter, e)
-
-		return
+	if e == nil {
+		result, key, e = s.service.IssueCertificate(b)
 	}
 
 	if e != nil {
-		form.Redirect(
+		s.view.AnswerForm(
 			w,
 			r,
+			s.reporter,
+			e,
 			constant.IssueCertificatePath,
-			e.Error(),
 			r.PostForm,
 		)
 

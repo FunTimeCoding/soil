@@ -13,8 +13,10 @@ func main() {
 	defer func() { s.Flush(recover()) }()
 	a := argument.NewInstance(godiscorddConstant.Identity)
 	a.Web()
+	a.Metric()
 	a.Parse()
 	o := option.New()
+	o.Metric.Address = a.MetricAddress()
 	o.Read(a)
 	godiscordd.Run(o, s)
 }

@@ -36,3 +36,5 @@ var Answers = map[string]*answer.Answer{
 	ReportedClass:      answer.NewUncaptured(http.StatusBadGateway),
 	RemediableClass:    answer.NewUncaptured(http.StatusConflict),
 }
+
+var UnclassifiedAnswer = answer.NewCaptured(http.StatusInternalServerError)

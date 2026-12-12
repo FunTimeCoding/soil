@@ -3,7 +3,6 @@ package alert
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert"
-	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert/advanced_option"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert/statistic"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert_filter"
 )
@@ -19,25 +18,5 @@ func (s *Service) Alerts(
 		return nil, nil, e
 	}
 
-	p, e := s.pool.Client(instance)
-
-	if e != nil {
-		return nil, nil, e
-	}
-
-	o := advanced_option.New()
-	o.All = true
-	var v []*alert.Alert
-	var t *statistic.Statistic
-	g := p.AlertmanagerGuard().Attempt(
-		x,
-		func(context.Context) error {
-			var h error
-			v, t, h = p.Alertmanager().Alerts(o, f, r)
-
-			return h
-		},
-	)
-
-	return v, t, g
+	return s.read(x, instance, f, r)
 }

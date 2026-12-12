@@ -13,12 +13,6 @@ func (s *Server) answer(
 	w http.ResponseWriter,
 	e error,
 ) {
-	status := http.StatusInternalServerError
-
-	if a := classify.Answer(e); a != nil {
-		status = a.Status
-	}
-
 	result := failure.New(classify.Message(e, ""))
 
 	if classify.Reportable(e) {
@@ -26,6 +20,6 @@ func (s *Server) answer(
 	}
 
 	web.ObjectHeader(w)
-	w.WriteHeader(status)
+	w.WriteHeader(classify.Answer(e).Status)
 	web.Encode(w, result)
 }

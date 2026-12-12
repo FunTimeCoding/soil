@@ -46,7 +46,7 @@ func (s *Server) findReferences(
 		)
 
 		if f != nil {
-			return s.captureFail(x, f)
+			return s.answer(x, f)
 		}
 
 		if references == nil {
@@ -68,7 +68,7 @@ func (s *Server) findReferences(
 	)
 
 	if f != nil {
-		return s.captureFail(x, f)
+		return s.answer(x, f)
 	}
 
 	if references == nil {

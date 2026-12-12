@@ -14,6 +14,7 @@ func createVirtualAddress(
 ) *cobra.Command {
 	var interfaceName string
 	var status string
+	var domainName string
 	result := &cobra.Command{
 		Use:   "create-virtual-address [vm] [address]",
 		Short: "Assign an IP address to a virtual machine interface",
@@ -29,10 +30,17 @@ func createVirtualAddress(
 					interfaceName,
 					arguments[1],
 					status,
+					domainName,
 				),
 			)
 		},
 	}
+	result.Flags().StringVar(
+		&domainName,
+		"dns-name",
+		"",
+		"the DNS name the address answers to",
+	)
 	result.Flags().StringVar(
 		&interfaceName,
 		"interface",

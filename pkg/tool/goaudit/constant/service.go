@@ -1,7 +1,6 @@
 package constant
 
 const (
-	DaemonFlag               = "daemon"
 	MissingDaemonKey         = "missing_daemon"
 	MissingDaemonText        = "lifecycle daemon without daemon/ - see service-tool/daemon.md"
 	MissingServiceKey        = "missing_service"
@@ -18,6 +17,11 @@ const (
 	SurfaceHoldsDaemonText   = "%s imports the daemon - a surface gets the services it calls; see service-tool/daemon.md, Services"
 	ServiceImportsMapperKey  = "service_imports_mapper"
 	ServiceImportsMapperText = "%s imports gorm - a transaction belongs to the store's Atomically; see service-tool/daemon.md, Stores"
+	UnmeasuredPeersKey       = "unmeasured_peers"
+	UnmeasuredPeersText      = "run.go serves a registry but never hands the daemon's workers to its Peers - see error-handling/infrastructure.md, Peers"
+	MetricPackage            = "metric"
+	NewFunction              = "New"
+	PeersMethod              = "Peers"
 	DaemonDirectory          = "daemon"
 	DaemonPackage            = "daemon"
 	DaemonCloseFile          = "close.go"

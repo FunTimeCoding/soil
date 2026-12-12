@@ -7,5 +7,6 @@ import (
 
 type Discord struct {
 	option.Web
+	Metric  option.Web
 	Discord func() face.DiscordClient
 }

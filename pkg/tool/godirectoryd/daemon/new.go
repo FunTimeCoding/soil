@@ -19,5 +19,5 @@ func New(
 	g := peer.New(constant.DirectoryPeer, o.Host, d, l, r)
 	s := service.New(d, g)
 
-	return &Daemon{guard: g, service: s, web: web.New(s)}
+	return &Daemon{guard: g, service: s, web: web.New(s, r)}
 }

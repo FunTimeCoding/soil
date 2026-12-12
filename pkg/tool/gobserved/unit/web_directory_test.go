@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/unit/metric_tester"
 	"github.com/funtimecoding/soil/pkg/web/markup_tester"
@@ -13,7 +14,7 @@ import (
 func TestPageListsTargetsFolded(t *testing.T) {
 	s := base.New(t, base.WithMetric(metric_tester.WithOwn("bravo")))
 	s.Metric.SeedDirectory()
-	page := s.Served().Body(t, "/")
+	page := s.Served().Body(t, constant.MetricsPath)
 	m := markup_tester.New(t)
 	m.AssertCount(3, page, "details.directory-target")
 	m.AssertCount(0, page, "details.directory-target[open]")
@@ -26,7 +27,7 @@ func TestPageListsTargetsFolded(t *testing.T) {
 func TestPageFoldedTargetCarriesNoTable(t *testing.T) {
 	s := base.New(t, base.WithMetric())
 	s.Metric.SeedDirectory()
-	page := s.Served().Body(t, "/")
+	page := s.Served().Body(t, constant.MetricsPath)
 	m := markup_tester.New(t)
 	m.AssertCount(0, page, "details.directory-target tr")
 	m.AssertAttribute(
@@ -48,7 +49,7 @@ func TestPageFoldedTargetCarriesNoTable(t *testing.T) {
 		"hx-target",
 	)
 	m.AssertAttribute(
-		"/?instance=alfa&query=alfa",
+		"/metrics?instance=alfa&query=alfa",
 		page,
 		"details.directory-target .directory-body a",
 		"href",
@@ -81,7 +82,7 @@ func TestTargetRouteUnknownTargetNotFound(t *testing.T) {
 func TestPageFilterOpensWhatMatches(t *testing.T) {
 	s := base.New(t, base.WithMetric())
 	s.Metric.SeedDirectory()
-	page := s.Served().Body(t, "/?query=charlie")
+	page := s.Served().Body(t, "/metrics?query=charlie")
 	m := markup_tester.New(t)
 	m.AssertCount(1, page, "details.directory-target")
 	m.AssertCount(1, page, "details.directory-target[open]")
@@ -94,7 +95,7 @@ func TestPageFilterOpensWhatMatches(t *testing.T) {
 func TestPageFormFollowsTyping(t *testing.T) {
 	s := base.New(t, base.WithMetric())
 	s.Metric.SeedDirectory()
-	page := s.Served().Body(t, "/")
+	page := s.Served().Body(t, constant.MetricsPath)
 	m := markup_tester.New(t)
 	m.AssertAttribute("true", page, "form.entry", "hx-push-url")
 	m.AssertAttribute("#directory", page, "form.entry", "hx-target")
@@ -104,7 +105,7 @@ func TestPageFormFollowsTyping(t *testing.T) {
 func TestPageAnswersRegionToExtendedRequest(t *testing.T) {
 	s := base.New(t, base.WithMetric())
 	s.Metric.SeedDirectory()
-	fragment := s.Served().ExtendedBody(t, "/?query=golf")
+	fragment := s.Served().ExtendedBody(t, "/metrics?query=golf")
 	assert.False(t, strings.Contains(fragment, "<html"))
 	assert.False(t, strings.Contains(fragment, "form"))
 	assert.StringContains(t, "foxtrot", fragment)
@@ -116,12 +117,12 @@ func TestPagePicksBetweenSeveralInstances(t *testing.T) {
 		base.WithMetric(metric_tester.WithInstances("alfa", "bravo")),
 	)
 	s.Metric.SeedDirectory()
-	page := s.Served().Body(t, "/")
+	page := s.Served().Body(t, constant.MetricsPath)
 	m := markup_tester.New(t)
 	m.AssertCount(2, page, "nav a.chip")
 	m.AssertText("alfa", page, "nav a.chip[aria-current]")
 	m.AssertAttribute(
-		"/?instance=bravo",
+		"/metrics?instance=bravo",
 		page,
 		"nav a.chip:not([aria-current])",
 		"href",
@@ -131,7 +132,11 @@ func TestPagePicksBetweenSeveralInstances(t *testing.T) {
 func TestPageNoPickerForOneInstance(t *testing.T) {
 	s := base.New(t, base.WithMetric())
 	s.Metric.SeedDirectory()
-	markup_tester.New(t).AssertCount(0, s.Served().Body(t, "/"), "nav a.chip")
+	markup_tester.New(t).AssertCount(
+		0,
+		s.Served().Body(t, constant.MetricsPath),
+		"nav a.chip",
+	)
 }
 
 func TestPageUnknownInstanceNotFound(t *testing.T) {
@@ -139,7 +144,7 @@ func TestPageUnknownInstanceNotFound(t *testing.T) {
 	assert.Integer(
 		t,
 		http.StatusNotFound,
-		s.Served().Status(t, "/?instance=zulu"),
+		s.Served().Status(t, "/metrics?instance=zulu"),
 	)
 }
 
@@ -150,7 +155,7 @@ func TestPageListsUnresolvedQueries(t *testing.T) {
 			"datasource":"$datasource","targets":[{"expr":"romeo"}]}]}`,
 	)
 	s.Metric.SeedDirectory()
-	page := s.Served().Body(t, "/")
+	page := s.Served().Body(t, constant.MetricsPath)
 	assert.StringContains(t, "Unresolved dashboard queries", page)
 	assert.StringContains(t, "datasource variable $datasource", page)
 }
@@ -165,12 +170,12 @@ func TestPageNamesDashboardWithoutGrafanaWhenOnlyOne(t *testing.T) {
 	)
 	s.Metric.SeedDirectory()
 	s.Metric.Alfa().SeedSelected("romeo", "echo")
-	page := s.Served().Body(t, "/?query=echo")
+	page := s.Served().Body(t, "/metrics?query=echo")
 	markup_tester.New(t).AssertText("dash Papa", page, "td .chip")
 }
 
 func TestPageWithoutPrometheusSaysSo(t *testing.T) {
-	page := base.New(t).Served().Body(t, "/")
+	page := base.New(t).Served().Body(t, constant.MetricsPath)
 	assert.StringContains(
 		t,
 		"No instance in the inventory has a Prometheus",

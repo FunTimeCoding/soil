@@ -8,6 +8,7 @@ import (
 
 type Certificate struct {
 	option.Web
+	Metric             option.Web
 	PostgresLocator    string
 	LitePath           string
 	Project            string

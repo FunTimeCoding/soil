@@ -2,8 +2,8 @@ package netbox
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) SetVirtualMachineRole(
@@ -23,13 +23,9 @@ func (c *Client) SetVirtualMachineRole(
 		return nil, f
 	}
 
-	q := netbox.NewPatchedWritableVirtualMachineWithConfigContextRequest()
+	q := netbox.NewPatchedWritableVirtualMachineRequest()
 	q.SetName(m.Name)
-	q.SetRole(
-		netbox.PatchedWritableVirtualMachineWithConfigContextRequestRole{
-			Int32: &r.Identifier,
-		},
-	)
+	q.SetRole(r.Identifier)
 
 	return c.updateVirtualMachine(x, m, q)
 }

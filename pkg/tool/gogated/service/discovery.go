@@ -14,6 +14,11 @@ func (s *Service) Discovery() *response.Discovery {
 	d.SigningKeysLocator = fmt.Sprintf("%s/jwks", s.issuer)
 	d.RegistrationEndpoint = fmt.Sprintf("%s/register", s.issuer)
 	d.EndSessionEndpoint = fmt.Sprintf("%s%s", s.issuer, constant.LogoutPath)
+	d.UserDetailEndpoint = fmt.Sprintf(
+		"%s%s",
+		s.issuer,
+		constant.UserDetailPath,
+	)
 	d.ScopesSupported = []string{
 		constant.ScopeOpenIdentity,
 		constant.ScopeOfflineAccess,

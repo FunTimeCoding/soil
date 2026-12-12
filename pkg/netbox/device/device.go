@@ -1,9 +1,9 @@
 package device
 
-import "github.com/netbox-community/go-netbox/v4"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
 type Device struct {
-	Identifier     int32
+	Identifier     int64
 	Name           string
 	Role           string
 	Type           string
@@ -18,5 +18,5 @@ type Device struct {
 	LocalContext   map[string]any
 	CustomFields   map[string]any
 	Link           string
-	Raw            *netbox.DeviceWithConfigContext
+	Raw            *netbox.Device
 }

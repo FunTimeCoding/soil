@@ -13,7 +13,7 @@ func (c *Client) VirtualMachineInterfaces(
 ) ([]*network.Interface, error) {
 	result, _, e := c.client.VirtualizationAPI.VirtualizationInterfacesList(
 		x,
-	).VirtualMachineId([]int32{m.Identifier}).Execute()
+	).VirtualMachineId([]int64{m.Identifier}).Execute()
 
 	if e != nil {
 		return nil, refusal.Classify(e)

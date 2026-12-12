@@ -6,7 +6,7 @@ import (
 )
 
 func Silences(v []*silence.Silence) []server.Silence {
-	var result []server.Silence
+	result := []server.Silence{}
 
 	for _, s := range v {
 		result = append(result, Silence(s))

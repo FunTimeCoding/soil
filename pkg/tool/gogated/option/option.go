@@ -8,6 +8,7 @@ import (
 
 type Option struct {
 	option.Web
+	Metric                option.Web
 	PostgresLocator       string
 	LitePath              string
 	Secret                string

@@ -2,8 +2,8 @@ package netbox
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) SetVirtualMachinePlatform(
@@ -23,9 +23,9 @@ func (c *Client) SetVirtualMachinePlatform(
 		return nil, f
 	}
 
-	q := netbox.NewPatchedWritableVirtualMachineWithConfigContextRequest()
+	q := netbox.NewPatchedWritableVirtualMachineRequest()
 	q.SetName(m.Name)
-	q.SetPlatform(netbox.DeviceTypeRequestDefaultPlatform{Int32: &p.Identifier})
+	q.SetPlatform(p.Identifier)
 
 	return c.updateVirtualMachine(x, m, q)
 }

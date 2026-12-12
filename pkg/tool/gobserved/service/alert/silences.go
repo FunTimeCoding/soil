@@ -18,7 +18,13 @@ func (s *Service) Silences(
 		x,
 		instance,
 		func(c face.AlertmanagerClient) ([]*silence.Silence, error) {
-			return c.Silences(expired)
+			v, e := c.Silences(expired)
+
+			if e != nil {
+				return nil, e
+			}
+
+			return s.matched(c, v)
 		},
 	)
 

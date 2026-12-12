@@ -2,12 +2,12 @@ package device
 
 import (
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/helper"
 	"github.com/funtimecoding/soil/pkg/netbox/tag"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
-func New(v *netbox.DeviceWithConfigContext) *Device {
+func New(v *netbox.Device) *Device {
 	var address string
 	var name string
 	var tenant string

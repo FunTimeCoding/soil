@@ -1,5 +1,30 @@
 package constant
 
+const FixtureServiceRecord = `{
+  "id": 4,
+  "url": "https://netbox.example.org/api/ipam/services/4/",
+  "display": "delta",
+  "parent_object_type": "dcim.device",
+  "parent_object_id": 3,
+  "parent": {"id": 3, "name": "alfa"},
+  "name": "delta",
+  "protocol": {"value": "tcp", "label": "TCP"},
+  "ports": [8080],
+  "ipaddresses": [
+    {
+      "id": 7,
+      "url": "https://netbox.example.org/api/ipam/ip-addresses/7/",
+      "display": "192.0.2.7/32",
+      "family": {"value": 4, "label": "IPv4"},
+      "address": "192.0.2.7/32",
+      "nat_outside": [],
+      "description": ""
+    }
+  ],
+  "description": "",
+  "custom_fields": {"dns_name_override": "delta.example.org"}
+}`
+
 const FixtureMacList = `{
   "count": 1,
   "results": [
@@ -7,7 +32,8 @@ const FixtureMacList = `{
       "id": 2602,
       "url": "http://example/api/dcim/mac-addresses/2602/",
       "display": "02:00:00:00:00:01",
-      "mac_address": "02:00:00:00:00:01"
+      "mac_address": "02:00:00:00:00:01",
+      "is_primary": false
     }
   ]
 }`
@@ -18,7 +44,8 @@ const FixtureMacRecord = `{
   "display": "02:00:00:00:00:01",
   "mac_address": "02:00:00:00:00:01",
   "assigned_object_type": "virtualization.vminterface",
-  "assigned_object_id": 1
+  "assigned_object_id": 1,
+  "is_primary": false
 }`
 
 const FixtureVirtualInterfaceList = `{
@@ -72,6 +99,8 @@ const FixtureConfigurationContextList = `{
 
 const FixtureChoiceSet = `{
   "id": 1,
+  "url": "http://example/api/extras/custom-field-choice-sets/1/",
+  "display": "alfa",
   "name": "alfa",
   "description": "",
   "extra_choices": [["bravo", "bravo"], ["charlie", "charlie"]]
@@ -82,6 +111,8 @@ const FixtureChoiceSetList = `{
   "results": [
     {
       "id": 1,
+      "url": "http://example/api/extras/custom-field-choice-sets/1/",
+      "display": "alfa",
       "name": "alfa",
       "description": "",
       "extra_choices": [["bravo", "bravo"], ["charlie", "charlie"]]
@@ -91,11 +122,20 @@ const FixtureChoiceSetList = `{
 
 const FixtureCustomField = `{
   "id": 2,
+  "url": "http://example/api/extras/custom-fields/2/",
+  "display": "delta",
   "name": "delta",
   "label": "",
   "type": {"value": "multiselect", "label": "Multiple selection"},
+  "data_type": "array",
+  "status": {"value": "active", "label": "Active"},
   "object_types": ["dcim.device", "virtualization.virtualmachine"],
-  "choice_set": {"id": 1, "name": "alfa"}
+  "choice_set": {
+    "id": 1,
+    "url": "http://example/api/extras/custom-field-choice-sets/1/",
+    "display": "alfa",
+    "name": "alfa"
+  }
 }`
 
 const FixtureVirtualInterface = `{
@@ -118,6 +158,7 @@ const FixtureDevice = `{
   "url": "http://example/api/dcim/devices/3/",
   "display": "bravo",
   "name": "bravo",
+  "description": "",
   "device_type": {
     "id": 1,
     "url": "http://example/api/dcim/device-types/1/",
@@ -167,6 +208,7 @@ const FixtureDeviceList = `{
       "url": "http://example/api/dcim/devices/3/",
       "display": "bravo",
       "name": "bravo",
+      "description": "",
       "device_type": {
         "id": 1,
         "url": "http://example/api/dcim/device-types/1/",
@@ -304,6 +346,7 @@ const FixtureInterface = `{
   "connected_endpoints_reachable": false,
   "count_ipaddresses": 0,
   "count_fhrp_groups": 0,
+  "bridge_interfaces": [],
   "_occupied": false
 }`
 
@@ -328,6 +371,7 @@ const FixtureInterfaceList = `{
       "connected_endpoints_reachable": false,
       "count_ipaddresses": 0,
       "count_fhrp_groups": 0,
+      "bridge_interfaces": [],
       "_occupied": false
     }
   ]

@@ -89,13 +89,25 @@ func (s *Server) registerChoiceSets() {
 		mcp.NewTool(
 			constant.CreateCustomField,
 			mcp.WithDescription(
-				"Create a multiple-selection NetBox custom field on devices and virtual machines, choosing from a choice set",
+				"Create a NetBox custom field - multiselect from a choice set, or text - on devices, virtual machines or services",
 			),
 			name,
 			mcp.WithString(
+				constant.Kind,
+				mcp.Description("multiselect (the default) or text"),
+			),
+			mcp.WithArray(
+				constant.ObjectTypes,
+				mcp.WithStringItems(),
+				mcp.Description(
+					"Any of device, machine and service; devices and virtual machines when left out",
+				),
+			),
+			mcp.WithString(
 				constant.ChoiceSet,
-				mcp.Required(),
-				mcp.Description("Choice set the field selects from"),
+				mcp.Description(
+					"Choice set a multiselect field selects from; a text field takes none",
+				),
 			),
 			mcp.WithString(constant.Label, mcp.Description("Display label")),
 		),

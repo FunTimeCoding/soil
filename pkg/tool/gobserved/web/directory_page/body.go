@@ -21,7 +21,7 @@ func (p *Page) body(t *target.Target) gomponents.Node {
 	v.Set(webConstant.ParameterQuery, t.Job)
 
 	return load.New(
-		fmt.Sprintf("%s?%s", webConstant.RootPath, v.Encode()),
+		fmt.Sprintf("%s?%s", constant.MetricsPath, v.Encode()),
 		constant.LoadMetrics,
 	).Node()
 }

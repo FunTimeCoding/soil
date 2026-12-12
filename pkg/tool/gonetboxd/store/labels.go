@@ -7,7 +7,7 @@ import (
 
 func (s *Store) Labels(
 	objectType string,
-	objectIdentifier int32,
+	objectIdentifier int64,
 ) ([]*label.Label, error) {
 	var result []*label.Label
 

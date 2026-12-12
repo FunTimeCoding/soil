@@ -7,8 +7,10 @@ import (
 
 func (c *Client) GetRules(
 	_ context.Context,
-	_ *client.GetRulesParams,
+	p *client.GetRulesParams,
 ) (*client.RuleResult, error) {
+	c.RulesAsked = append(c.RulesAsked, *p)
+
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

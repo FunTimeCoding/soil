@@ -7,7 +7,7 @@ import (
 
 func (c *Client) RackDevices(
 	_ context.Context,
-	_ int32,
+	_ int64,
 ) ([]*device.Device, error) {
 	return nil, c.Failure
 }

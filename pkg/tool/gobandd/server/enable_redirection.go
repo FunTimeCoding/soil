@@ -25,9 +25,7 @@ func (s *Server) EnableRedirection(
 	}
 
 	if e != nil {
-		return server.EnableRedirection500JSONResponse(
-			*s.captureFail(x, e, e.Error()),
-		), nil
+		return server.EnableRedirection500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	enabled, f := s.service.EnableRedirection(x, instance)
@@ -45,9 +43,7 @@ func (s *Server) EnableRedirection(
 	}
 
 	if f != nil {
-		return server.EnableRedirection500JSONResponse(
-			*s.captureDetail(x, f),
-		), nil
+		return server.EnableRedirection500JSONResponse(*s.answer(x, f)), nil
 	}
 
 	if enabled == nil {

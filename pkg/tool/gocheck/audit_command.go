@@ -4,7 +4,6 @@ import (
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit"
-	goauditConstant "github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	goauditOption "github.com/funtimecoding/soil/pkg/tool/goaudit/option"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/option"
@@ -45,12 +44,6 @@ func auditCommand(
 		argumentConstant.Web,
 		false,
 		"Print what each web frontend uses",
-	)
-	f.BoolVar(
-		&a.Daemon,
-		goauditConstant.DaemonFlag,
-		false,
-		"Report lifecycle daemons without daemon/ (default on where strata/tool/goaudit.yaml sets daemon: true)",
 	)
 
 	return result

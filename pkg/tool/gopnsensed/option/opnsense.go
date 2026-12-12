@@ -7,5 +7,6 @@ import (
 
 type Opnsense struct {
 	option.Web
+	Metric option.Web
 	Source func() face.OpnsenseClient
 }

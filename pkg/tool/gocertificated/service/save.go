@@ -11,9 +11,11 @@ func (s *Service) save(
 	kind constant.CertificateKind,
 	name string,
 	issuer string,
+	replaces string,
 ) (*record.Record, error) {
 	r := record.New(kind, name, m)
 	r.Issuer = issuer
+	r.Replaces = replaces
 
 	return r, s.store.Create(*r)
 }

@@ -25,7 +25,7 @@ type ErrorResponse struct {
 // Place defines model for Place.
 type Place struct {
 	Count      int    `json:"count"`
-	Identifier *int32 `json:"identifier,omitempty"`
+	Identifier *int64 `json:"identifier,omitempty"`
 	Kind       string `json:"kind"`
 	Name       string `json:"name"`
 }
@@ -35,7 +35,7 @@ type Placement struct {
 	Kind            string    `json:"kind"`
 	Name            string    `json:"name"`
 	Package         *string   `json:"package,omitempty"`
-	PlaceIdentifier *int32    `json:"placeIdentifier,omitempty"`
+	PlaceIdentifier *int64    `json:"placeIdentifier,omitempty"`
 	PlaceKind       *string   `json:"placeKind,omitempty"`
 	PlaceName       *string   `json:"placeName,omitempty"`
 	Scope           *string   `json:"scope,omitempty"`
@@ -49,7 +49,7 @@ type Sighting struct {
 	Address         string    `json:"address"`
 	HardwareAddress string    `json:"hardwareAddress"`
 	Hostname        *string   `json:"hostname,omitempty"`
-	PlaceIdentifier *int32    `json:"placeIdentifier,omitempty"`
+	PlaceIdentifier *int64    `json:"placeIdentifier,omitempty"`
 	PlaceKind       *string   `json:"placeKind,omitempty"`
 	PlaceName       *string   `json:"placeName,omitempty"`
 	Reserved        bool      `json:"reserved"`

@@ -3,9 +3,9 @@ package netbox
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) VirtualMachineInterface(
@@ -15,7 +15,7 @@ func (c *Client) VirtualMachineInterface(
 ) (*netbox.VMInterface, error) {
 	result, _, e := c.client.VirtualizationAPI.VirtualizationInterfacesList(
 		x,
-	).VirtualMachineId([]int32{vm.Identifier}).Execute()
+	).VirtualMachineId([]int64{vm.Identifier}).Execute()
 
 	if e != nil {
 		return nil, refusal.Classify(e)

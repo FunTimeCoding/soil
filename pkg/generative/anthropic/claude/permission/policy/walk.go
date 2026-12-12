@@ -8,7 +8,6 @@ import (
 type Walk struct {
 	rules         []*allowlist.Rule
 	roots         []string
-	prefixes      []string
 	repositories  []string
 	configuration []string
 	origin        string

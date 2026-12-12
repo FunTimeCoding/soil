@@ -21,19 +21,19 @@ func (p *Protocol) NeedReload(
 		return true
 	}
 
-	y, done := scope.Within(x, t)
-	defer done()
-	attach, cancelAttach := context.WithTimeout(y, 1*time.Second)
-	defer cancelAttach()
+	attached := make(chan error, 1)
+	go func() { attached <- scope.Attach(t) }()
 
-	if e := chromedp.Do(attach); e != nil {
-		if errors.Deadline(e) {
-			console.Line("  Timeout run")
+	select {
+	case <-attached:
+	case <-time.After(1 * time.Second):
+		console.Line("  Timeout run")
 
-			return true
-		}
+		return true
 	}
 
+	y, done := scope.Within(x, t)
+	defer done()
 	resource, cancelResource := context.WithTimeout(y, 1*time.Second)
 	defer cancelResource()
 

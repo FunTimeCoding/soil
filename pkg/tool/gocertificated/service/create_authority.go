@@ -43,12 +43,13 @@ func (s *Service) CreateAuthority(
 	}
 
 	if kind == constant.KindRoot {
-		return s.save(
-			authority.NewRoot(n, year, s.clock()).Material(),
-			kind,
-			b.Name,
-			"",
-		)
+		root, j := authority.NewRoot(n, year, s.clock())
+
+		if j != nil {
+			return nil, j
+		}
+
+		return s.save(root.Material(), kind, b.Name, "", "")
 	}
 
 	parent, f := s.authorityOf(constant.RootAuthority)
@@ -70,6 +71,11 @@ func (s *Service) CreateAuthority(
 	r.PermittedKind = permitted
 	r.Start = s.clock()
 	r.ValidYear = year
+	m, k := parent.Issue(r)
 
-	return s.save(parent.Issue(r), kind, b.Name, constant.RootAuthority)
+	if k != nil {
+		return nil, k
+	}
+
+	return s.save(m, kind, b.Name, constant.RootAuthority, "")
 }

@@ -1,0 +1,11 @@
+{
+  "paths": {
+    "/api/dcim/devices/": {
+      "get": {"responses": {"200": {"description": "alfa"}}}
+    },
+    "/api/circuits/circuits/": {
+      "get": {"responses": {"200": {"description": "bravo"}}}
+    }
+  },
+  "components": {"schemas": {}}
+}

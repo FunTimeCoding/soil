@@ -13,5 +13,6 @@ func New() *Observe {
 		Clock:         time.Now,
 		Grafana:       BuildGrafana,
 		Prometheus:    BuildPrometheus,
+		Loki:          BuildLoki,
 	}
 }

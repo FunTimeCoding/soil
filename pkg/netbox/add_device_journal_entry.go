@@ -21,7 +21,7 @@ func (c *Client) AddDeviceJournalEntry(
 	return c.addJournalEntry(
 		x,
 		constant.DeviceAddress,
-		int64(d.Identifier),
+		d.Identifier,
 		kind,
 		comments,
 	)

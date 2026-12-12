@@ -35,7 +35,7 @@ func (s *Server) DownloadLocator(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	e = s.service.DownloadLocator(
@@ -49,7 +49,7 @@ func (s *Server) DownloadLocator(
 	)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.Success("downloaded")

@@ -19,7 +19,7 @@ func (s *Server) CloseTab(
 	)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.Success("closed tab: %s", t.Title)

@@ -25,6 +25,7 @@ func (s *Server) CreateVirtualAddress(
 		a.Interface,
 		a.Address,
 		a.Status,
+		a.DomainName,
 	)
 
 	if e != nil {

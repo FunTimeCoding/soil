@@ -4,8 +4,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/log/log_tester"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
-	"github.com/netbox-community/go-netbox/v4"
 	"testing"
 )
 
@@ -17,9 +17,9 @@ func TestInternetAddressReadsDeviceHolder(t *testing.T) {
 		"name":   "eth0",
 		"device": map[string]any{"name": "alfa"},
 	}
-	role := netbox.IPADDRESSROLEVALUE_VIP
+	role := netbox.BULKIPADDRESSREQUESTROLE_VIP
 	v.SetRole(netbox.IPAddressRole{Value: &role})
-	status := netbox.IPADDRESSSTATUSVALUE_ACTIVE
+	status := netbox.BULKIPADDRESSREQUESTSTATUS_ACTIVE
 	v.SetStatus(netbox.IPAddressStatus{Value: &status})
 	v.SetDnsName("bravo.example.org")
 	v.SetDescription("charlie")

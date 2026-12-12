@@ -20,7 +20,7 @@ func (s *Server) Evaluate(
 	)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.SuccessAny(result)

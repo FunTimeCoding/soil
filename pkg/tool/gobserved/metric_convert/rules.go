@@ -6,7 +6,7 @@ import (
 )
 
 func Rules(v []*rule.Rule) []server.Rule {
-	var result []server.Rule
+	result := []server.Rule{}
 
 	for _, r := range v {
 		result = append(result, Rule(r))

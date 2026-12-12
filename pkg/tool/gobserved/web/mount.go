@@ -9,6 +9,8 @@ import (
 
 func (s *Server) Mount(g *guard.Mux) {
 	s.view.Mount(g)
-	g.SessionOrOpen(route.Get(webConstant.RootPattern), s.directory)
+	g.SessionOrOpen(route.Get(webConstant.RootPattern), s.alert)
+	g.SessionOrOpen(route.Get(constant.MetricsPath), s.directory)
 	g.SessionOrOpen(route.Get(constant.TargetPath), s.target)
+	g.SessionOrOpen(route.Get(webConstant.LivePath), s.event())
 }

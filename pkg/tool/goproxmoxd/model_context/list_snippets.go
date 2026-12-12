@@ -16,13 +16,13 @@ func (s *Server) ListSnippets(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	entries, e := s.service.ListSnippets(instance)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	rows := make([]proxResponse.Snippet, 0, len(entries))

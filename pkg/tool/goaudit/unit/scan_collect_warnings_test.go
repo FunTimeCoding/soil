@@ -89,7 +89,7 @@ func TestWarningMissingMountGo(t *testing.T) {
 	)
 }
 
-func TestWarningMissingCaptureFail(t *testing.T) {
+func TestWarningMissingAnswerMessage(t *testing.T) {
 	v := fstest.MapFS{}
 	v["pkg/tool/gotestd/model_context/mount.go"] = &fstest.MapFile{
 		Data: []byte("package model_context\n"),
@@ -101,12 +101,12 @@ func TestWarningMissingCaptureFail(t *testing.T) {
 		Data: []byte("package gotestd\n"),
 	}
 	scan_tester.New(t).Concern(
-		constant.MissingCaptureFailKey,
+		constant.MissingAnswerMessageKey,
 		scan.Services(v, "test", audit_configuration.New())[0],
 	)
 }
 
-func TestAnswerMessageSatisfiesCaptureCheck(t *testing.T) {
+func TestAnswerMessagePresentIsClean(t *testing.T) {
 	v := fstest.MapFS{}
 	v["pkg/tool/gotestd/model_context/mount.go"] = &fstest.MapFile{
 		Data: []byte("package model_context\n"),
@@ -121,7 +121,27 @@ func TestAnswerMessageSatisfiesCaptureCheck(t *testing.T) {
 		Data: []byte("package gotestd\n"),
 	}
 	scan_tester.New(t).NoConcern(
-		constant.MissingCaptureFailKey,
+		constant.MissingAnswerMessageKey,
+		scan.Services(v, "test", audit_configuration.New())[0],
+	)
+}
+
+func TestCaptureFailAloneIsFlagged(t *testing.T) {
+	v := fstest.MapFS{}
+	v["pkg/tool/gotestd/model_context/mount.go"] = &fstest.MapFile{
+		Data: []byte("package model_context\n"),
+	}
+	v["pkg/tool/gotestd/model_context/capture_fail.go"] = &fstest.MapFile{
+		Data: []byte("package model_context\n"),
+	}
+	v["pkg/tool/gotestd/option/o.go"] = &fstest.MapFile{
+		Data: []byte("package option\n"),
+	}
+	v["pkg/tool/gotestd/run.go"] = &fstest.MapFile{
+		Data: []byte("package gotestd\n"),
+	}
+	scan_tester.New(t).Concern(
+		constant.MissingAnswerMessageKey,
 		scan.Services(v, "test", audit_configuration.New())[0],
 	)
 }

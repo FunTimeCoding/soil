@@ -5,11 +5,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/netbox/contact"
 	"github.com/funtimecoding/soil/pkg/netbox/contact_group"
 	"github.com/funtimecoding/soil/pkg/netbox/contact_role"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/tenant"
 	"github.com/funtimecoding/soil/pkg/netbox/tenant_group"
 	"github.com/funtimecoding/soil/pkg/netbox/user"
 	"github.com/funtimecoding/soil/pkg/netbox/user_group"
-	"github.com/netbox-community/go-netbox/v4"
 	"testing"
 )
 

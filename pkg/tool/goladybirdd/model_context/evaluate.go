@@ -15,7 +15,7 @@ func (s *Server) Evaluate(
 	result, e := s.service.Evaluate(x, a.TabIdentifier, a.Expression)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.Success("%s", result)

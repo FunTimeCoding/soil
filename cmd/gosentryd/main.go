@@ -15,8 +15,10 @@ func main() {
 	defer func() { s.Flush(recover()) }()
 	a := argument.NewInstance(gosentrydConstant.Identity)
 	a.Web()
+	a.Metric()
 	a.Parse()
 	o := option.New()
+	o.Metric.Address = a.MetricAddress()
 	o.Read(a)
 	o.Organization = environment.Required(
 		errorsConstant.OrganizationEnvironment,

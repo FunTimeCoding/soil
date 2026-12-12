@@ -23,10 +23,11 @@ func TestCommandCoversEveryOperation(t *testing.T) {
 
 func TestEveryCommandHasOperation(t *testing.T) {
 	operations := command_tester.New(t).OperationCommands()
+	local := command_tester.LocalCommands()
 	var extra []string
 
 	for _, name := range command_tester.New(t).CommandNames() {
-		if !slices.Contains(operations, name) {
+		if !slices.Contains(operations, name) && !slices.Contains(local, name) {
 			extra = append(extra, name)
 		}
 	}

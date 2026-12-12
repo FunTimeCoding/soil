@@ -68,7 +68,8 @@ The error's class answers the first two:
 MCP answers every class as a tool failure, reported where the Sentry column
 says yes. A reported answer carries `ErrorResponse` with its event identifier,
 an unreported one `Error`, and nothing reported is also logged. The table is
-code - `Answers` in `go:pkg/errors/constant`, read through
+code - `Answers` in `go:pkg/errors/constant`, with `UnclassifiedAnswer` as its
+last row, read through
 `go:pkg/errors/classify` (`Class`, `Answer`, `Reportable`, `Message`,
 `Capture`) - and both surfaces (`mcp.md`, `rest.md`) and the `error_answer`
 analyzer read it.
@@ -105,7 +106,8 @@ lowest layer that can name the fix wraps the cause, and the layers above pass
 it on unchanged; `classify.Class` tries `remediable` first, and a guard doesn't
 count it as an outage. A layer wraps only what it can name: a timeout it can't
 explain stays a timeout. `Expected() true` remains for what is expected and has
-no remedy, such as a caller that left.
+no remedy, such as a caller that left, or a package that does not load while
+its files are still changing (`go:pkg/errors/load_failure`).
 
 ## An answer it cannot give
 

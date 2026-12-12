@@ -1,9 +1,9 @@
 package virtual_network
 
-import "github.com/netbox-community/go-netbox/v4"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
 type Network struct {
-	Identifier int32
+	Identifier int64
 	Name       string
 	Raw        *netbox.VLAN
 }

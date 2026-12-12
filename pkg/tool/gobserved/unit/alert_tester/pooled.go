@@ -9,10 +9,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/alertmanager_peered"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
+	observeFace "github.com/funtimecoding/soil/pkg/tool/gobserved/face"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/prometheus_peered"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
 	"testing"
+	"time"
 )
 
 func pooled(
@@ -21,6 +23,9 @@ func pooled(
 	alertmanager func(*instance.Instance) face.AlertmanagerClient,
 	prometheus func(*instance.Instance) face.PrometheusClient,
 	r *memory.Memory,
+	clock func() time.Time,
+	userDetail observeFace.UserDetail,
+	known observeFace.KnownUsers,
 ) *alert.Service {
 	t.Helper()
 	l := logger.New(t.Context())
@@ -61,5 +66,5 @@ func pooled(
 	)
 	t.Cleanup(p.Close)
 
-	return alert.New(a, p)
+	return alert.New(a, p, clock, userDetail, known)
 }

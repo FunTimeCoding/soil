@@ -15,6 +15,7 @@ func TestServedAlertsRoundTrip(t *testing.T) {
 	v, e := s.DaemonClient().GetAlerts(t.Context(), &client.GetAlertsParams{})
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 0, v.Total)
+	assert.NotNil(t, v.Alerts)
 }
 
 func TestServedAlertsNeedInstanceWhereSeveral(t *testing.T) {
@@ -42,6 +43,7 @@ func TestServedSilencesRoundTrip(t *testing.T) {
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 0, v.Total)
+	assert.NotNil(t, v.Silences)
 }
 
 func TestServedSilencePosted(t *testing.T) {
@@ -92,6 +94,14 @@ func TestServedRulesRoundTrip(t *testing.T) {
 	)
 	assert.FatalOnError(t, f)
 	assert.Integer(t, 2, every.Total)
+}
+
+func TestServedRulesWithoutRulesAnswerEmptyList(t *testing.T) {
+	s := base.New(t, base.WithoutGrafana(), base.WithMetric())
+	v, e := s.DaemonClient().GetRules(t.Context(), &client.GetRulesParams{})
+	assert.FatalOnError(t, e)
+	assert.Integer(t, 0, v.Total)
+	assert.NotNil(t, v.Rules)
 }
 
 func TestServedRulesSkipInstancesWithoutPrometheus(t *testing.T) {

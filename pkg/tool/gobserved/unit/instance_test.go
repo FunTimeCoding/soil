@@ -16,6 +16,12 @@ func TestInstanceWithoutPartsRefused(t *testing.T) {
 	assert.StringContains(t, "alfa", e.Error())
 }
 
+func TestInstanceWithLokiAloneAccepted(t *testing.T) {
+	i := instance.New("alfa")
+	i.Loki = connection.New("bravo")
+	assert.FatalOnError(t, i.Validate())
+}
+
 func TestInstanceOwnedGrafanaWithoutDirectoryRefused(t *testing.T) {
 	i := instance.New("alfa")
 	i.Grafana = grafana_connection.New("")

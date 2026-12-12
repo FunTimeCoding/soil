@@ -2,6 +2,7 @@ package alert_convert
 
 import (
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert"
+	prometheusConstant "github.com/funtimecoding/soil/pkg/prometheus/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/server"
 	"maps"
 	"time"
@@ -32,6 +33,10 @@ func Alert(a *alert.Alert) server.Alert {
 
 	if a.Link != "" {
 		result.Link = new(a.Link)
+	}
+
+	if a.Runbook != "" && a.Runbook != prometheusConstant.None {
+		result.Runbook = new(a.Runbook)
 	}
 
 	return result

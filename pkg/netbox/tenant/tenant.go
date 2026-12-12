@@ -1,9 +1,9 @@
 package tenant
 
-import "github.com/netbox-community/go-netbox/v4"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
 type Tenant struct {
-	Identifier int32
+	Identifier int64
 	Group      string
 	Name       string
 	Slug       string

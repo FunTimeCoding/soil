@@ -3,10 +3,10 @@ package face
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
 	"github.com/funtimecoding/soil/pkg/netbox/physical_address"
-	"github.com/netbox-community/go-netbox/v4"
 	"net"
 )
 
@@ -15,7 +15,7 @@ type InterfaceClient interface {
 		x context.Context,
 		d *device.Device,
 		name string,
-		t netbox.InterfaceTypeValue,
+		t netbox.BulkInterfaceRequestType,
 	) (*network.Interface, error)
 	CreatePhysicalInterface(
 		x context.Context,
@@ -34,7 +34,7 @@ type InterfaceClient interface {
 		x context.Context,
 		d *device.Device,
 		name string,
-		t netbox.InterfaceTypeValue,
+		t netbox.BulkInterfaceRequestType,
 		h net.HardwareAddr,
 	) (*network.Interface, error)
 	PhysicalAddresses(x context.Context) ([]*physical_address.Address, error)
@@ -45,7 +45,7 @@ type InterfaceClient interface {
 	) (*network.Interface, error)
 	DeviceInterfaces(
 		x context.Context,
-		device int32,
+		device int64,
 	) ([]*network.Interface, error)
 	AssignPhysicalToInterface(
 		x context.Context,
@@ -56,7 +56,7 @@ type InterfaceClient interface {
 		x context.Context,
 		d *device.Device,
 		name string,
-		t netbox.InterfaceTypeValue,
+		t netbox.BulkInterfaceRequestType,
 		h net.HardwareAddr,
 	) (*network.Interface, error)
 	CreatePhysical(
@@ -66,11 +66,11 @@ type InterfaceClient interface {
 	) (*physical_address.Address, error)
 	DeleteInterface(
 		x context.Context,
-		identifier int32,
+		identifier int64,
 	) error
 	DeletePhysical(
 		x context.Context,
-		identifier int32,
+		identifier int64,
 	) error
 	DeviceInterfaceExists(
 		x context.Context,
@@ -83,13 +83,13 @@ type InterfaceClient interface {
 	) (*physical_address.Address, error)
 	InterfaceAddresses(
 		x context.Context,
-		interfaceIdentifier int32,
+		interfaceIdentifier int64,
 	) ([]*internet_address.Address, error)
 	MustCreateInterface(
 		x context.Context,
 		d *device.Device,
 		name string,
-		t netbox.InterfaceTypeValue,
+		t netbox.BulkInterfaceRequestType,
 	) *network.Interface
 	MustCreatePhysical(
 		x context.Context,
@@ -98,7 +98,7 @@ type InterfaceClient interface {
 	) *physical_address.Address
 	MustDeleteInterface(
 		x context.Context,
-		identifier int32,
+		identifier int64,
 	)
 	MustDeviceInterface(
 		x context.Context,
@@ -107,11 +107,11 @@ type InterfaceClient interface {
 	) *network.Interface
 	MustDeviceInterfaces(
 		x context.Context,
-		device int32,
+		device int64,
 	) []*network.Interface
 	MustInterfaceAddresses(
 		x context.Context,
-		interfaceIdentifier int32,
+		interfaceIdentifier int64,
 	) []*internet_address.Address
 	MustPhysicalAddress(
 		x context.Context,
@@ -126,7 +126,7 @@ type InterfaceClient interface {
 		x context.Context,
 		d *device.Device,
 		name string,
-		t netbox.InterfaceTypeValue,
+		t netbox.BulkInterfaceRequestType,
 		h net.HardwareAddr,
 	) *network.Interface
 	MustUpdatePhysicalAddress(

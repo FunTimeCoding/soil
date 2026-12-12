@@ -7,6 +7,7 @@ import (
 
 type Atlassian struct {
 	option.Web
+	Metric     option.Web
 	Project    []string
 	Jira       func() face.JiraClient
 	Confluence func() face.ConfluenceClient

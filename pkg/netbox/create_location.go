@@ -2,9 +2,9 @@ package netbox
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/location"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) CreateLocation(
@@ -18,11 +18,7 @@ func (c *Client) CreateLocation(
 		return nil, e
 	}
 
-	q := netbox.NewWritableLocationRequest(
-		name,
-		slug(name),
-		netbox.DeviceWithConfigContextRequestSite{Int32: &s.Identifier},
-	)
+	q := netbox.NewWritableLocationRequest(name, s.Identifier, slug(name))
 	result, _, f := c.client.DcimAPI.DcimLocationsCreate(x).WritableLocationRequest(
 		*q,
 	).Execute()

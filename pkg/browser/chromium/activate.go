@@ -36,6 +36,7 @@ func (c *Client) Activate(
 	t2 := time.Now()
 	t, e := c.TargetContext(targetIdentifier)
 	errors.PanicOnError(e)
+	errors.PanicOnError(scope.Attach(t))
 	z, finish := scope.Within(x, t)
 	defer finish()
 	_, e = chromedp.Call(z, page.Reload, page.ReloadParams{})

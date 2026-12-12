@@ -16,5 +16,6 @@ type Silence struct {
 	End               *time.Time
 	Rule              string
 	Link              string
+	Matching          int
 	Raw               *models.GettableSilence
 }

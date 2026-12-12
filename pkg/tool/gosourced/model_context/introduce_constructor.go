@@ -38,7 +38,7 @@ func (s *Server) introduceConstructor(
 	)
 
 	if f != nil {
-		return s.captureFail(x, f)
+		return s.answer(x, f)
 	}
 
 	if c == nil {

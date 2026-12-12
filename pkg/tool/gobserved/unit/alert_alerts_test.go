@@ -10,6 +10,7 @@ import (
 
 func TestAlertsListSuppressedAndUnratedAlerts(t *testing.T) {
 	s := alert_tester.New(t).Serving(
+		"[]",
 		prometheusConstant.FixtureSuppressedAndUnratedAlerts,
 	)
 	v, _, e := s.Alerts(t.Context(), "alfa", alert_filter.New())

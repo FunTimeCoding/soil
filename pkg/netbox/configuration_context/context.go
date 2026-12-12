@@ -1,9 +1,9 @@
 package configuration_context
 
-import "github.com/funtimecoding/soil/pkg/netbox/configuration_record"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
 type Context struct {
-	Identifier  int32
+	Identifier  int64
 	Name        string
 	Weight      int32
 	Description string
@@ -15,5 +15,5 @@ type Context struct {
 	Sites       []string
 	Tenants     []string
 	Tags        []string
-	Raw         *configuration_record.Record
+	Raw         *netbox.ConfigContext
 }

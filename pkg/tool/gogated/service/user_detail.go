@@ -1,0 +1,52 @@
+package service
+
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/forbidden"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/types/token_session"
+	"github.com/ory/fosite"
+)
+
+func (s *Service) UserDetail(
+	x context.Context,
+	token string,
+) (map[string]any, error) {
+	_, q, e := s.provider.IntrospectToken(
+		x,
+		token,
+		fosite.AccessToken,
+		token_session.Stub(),
+	)
+
+	if e != nil {
+		return nil, e
+	}
+
+	granted := q.GetGrantedScopes()
+
+	if !granted.Has(constant.ScopeOpenIdentity) {
+		return nil, forbidden.Format(
+			"the token was not granted %s",
+			constant.ScopeOpenIdentity,
+		)
+	}
+
+	subject := q.GetSession().GetSubject()
+	u, f := s.store.UserByIdentifier(subject)
+
+	if f != nil {
+		return nil, f
+	}
+
+	if u == nil {
+		return nil, fosite.ErrRequestUnauthorized.WithHint(
+			"No user holds this token.",
+		)
+	}
+
+	result := u.IdentityClaims(granted)
+	result[constant.ClaimSubject] = subject
+
+	return result, nil
+}

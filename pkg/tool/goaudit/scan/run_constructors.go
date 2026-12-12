@@ -18,6 +18,7 @@ func runConstructors(f *ast.File) []string {
 			continue
 		}
 
+		locals := localNames(g)
 		ast.Inspect(
 			g.Body,
 			func(n ast.Node) bool {
@@ -35,11 +36,12 @@ func runConstructors(f *ast.File) []string {
 
 				i, okay := m.X.(*ast.Ident)
 
-				if !okay || slices.Contains(constant.RunPlumbing, i.Name) {
+				if !okay || locals[i.Name] ||
+					slices.Contains(constant.RunPlumbing, i.Name) {
 					return true
 				}
 
-				if !strings.HasPrefix(m.Sel.Name, "New") &&
+				if !strings.HasPrefix(m.Sel.Name, constant.NewFunction) &&
 					!strings.HasPrefix(m.Sel.Name, constant.OpenPrefix) {
 					return true
 				}

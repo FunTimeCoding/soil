@@ -15,7 +15,7 @@ func (s *Server) Snapshot(
 	v, e := s.service.Snapshot(x, a.TabIdentifier)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.Success("%s", show(v))

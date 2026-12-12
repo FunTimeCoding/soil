@@ -2,6 +2,7 @@ package constant
 
 import (
 	"github.com/funtimecoding/soil/pkg/identity"
+	netboxConstant "github.com/funtimecoding/soil/pkg/netbox/constant"
 	"time"
 )
 
@@ -115,6 +116,18 @@ const (
 	GetChoiceSet                       = "get_choice_set"
 	ListDeviceTags                     = "list_device_tags"
 	DeleteAddress                      = "delete_address"
+	UpdateAddress                      = "update_address"
+	ListServices                       = "list_services"
+	CreateService                      = "create_service"
+	UpdateService                      = "update_service"
+	DeleteService                      = "delete_service"
+
+	Protocol           = "protocol"
+	Ports              = "ports"
+	Addresses          = "addresses"
+	DomainName         = "domain_name"
+	DomainNameOverride = "domain_name_override"
+	ObjectTypes        = "object_types"
 
 	PrimaryAddress = "primary_address"
 	Location       = "location"
@@ -212,6 +225,26 @@ const (
 	DeviceKind   = "device"
 	MachineKind  = "virtual_machine"
 )
+
+const (
+	FieldOnDevice  = "device"
+	FieldOnMachine = "machine"
+	FieldOnService = "service"
+
+	FieldKindUnknown    = "custom field kind %q is neither multiselect nor text"
+	FieldObjectUnknown  = "custom field object type %q is none of device, machine, service"
+	ChoiceSetMissing    = "a multiselect field needs a choice set"
+	ChoiceSetNotTaken   = "a text field takes no choice set"
+	ParentNotOne        = "a service runs on exactly one of a device and a virtual machine"
+	ServiceAddressHeld  = "%s holds no address %s"
+	ServiceAddressShape = "%q is not an address"
+)
+
+var FieldObjects = map[string]string{
+	FieldOnDevice:  netboxConstant.DeviceObject,
+	FieldOnMachine: netboxConstant.VirtualMachineObject,
+	FieldOnService: netboxConstant.ServiceObject,
+}
 
 const ScopeNameKey = "name"
 const NetBoxPeer = "netbox upstream"

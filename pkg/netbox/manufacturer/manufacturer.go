@@ -1,9 +1,9 @@
 package manufacturer
 
-import "github.com/netbox-community/go-netbox/v4"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
 type Manufacturer struct {
-	Identifier int32
+	Identifier int64
 	Name       string
 	Slug       string
 	Raw        *netbox.Manufacturer

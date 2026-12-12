@@ -19,13 +19,13 @@ func (s *Server) ListNetworks(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	networks, e := s.service.ListNetworks(x, instance, a.Node)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.SuccessAny(networks)

@@ -11,6 +11,7 @@ func (c *Client) CreateAddress(
 	_ string,
 	_ string,
 	_ string,
+	_ string,
 ) (client.Address, error) {
 	return client.Address{}, c.Failure
 }

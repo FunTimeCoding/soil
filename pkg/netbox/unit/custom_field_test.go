@@ -3,6 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/netbox"
+	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/fixture"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"testing"
@@ -44,7 +45,13 @@ func TestSelectionFieldTargetsDevicesAndVirtualMachines(t *testing.T) {
 		netbox.WithServer(s.URL),
 	)
 	defer c.Close()
-	v, e := c.CreateSelectionField(t.Context(), "delta", "", "alfa")
+	v, e := c.CreateSelectionField(
+		t.Context(),
+		"delta",
+		"",
+		"alfa",
+		[]string{constant.DeviceObject, constant.VirtualMachineObject},
+	)
 	assert.FatalOnError(t, e)
 	assert.Any(
 		t,
@@ -61,6 +68,35 @@ func TestSelectionFieldTargetsDevicesAndVirtualMachines(t *testing.T) {
 	)
 	assert.String(t, "alfa", v.ChoiceSet)
 	assert.String(t, "multiselect", v.Kind)
+}
+
+func TestTextFieldOnServicesCarriesNoChoiceSet(t *testing.T) {
+	r := fixture.NewRecorder()
+	s := fixture.NewServer(r)
+	defer s.Close()
+	c := netbox.New(
+		locator.New("netbox.example.org"),
+		"token",
+		netbox.WithServer(s.URL),
+	)
+	defer c.Close()
+	_, e := c.CreateTextField(
+		t.Context(),
+		"echo",
+		"Echo",
+		[]string{constant.ServiceObject},
+	)
+	assert.FatalOnError(t, e)
+	assert.Any(
+		t,
+		map[string]any{
+			"name":         "echo",
+			"label":        "Echo",
+			"type":         "text",
+			"object_types": []any{"ipam.service"},
+		},
+		r.Created,
+	)
 }
 
 func TestAddedChoiceSetChoiceSentWithWholeList(t *testing.T) {

@@ -111,7 +111,7 @@ components:
           type: string
         placeIdentifier:
           type: integer
-          format: int32
+          format: int64
         placeName:
           type: string
         seen:
@@ -140,7 +140,7 @@ components:
           type: string
         placeIdentifier:
           type: integer
-          format: int32
+          format: int64
         placeName:
           type: string
         seen:
@@ -159,7 +159,7 @@ components:
           type: string
         identifier:
           type: integer
-          format: int32
+          format: int64
         count:
           type: integer
     ErrorResponse:

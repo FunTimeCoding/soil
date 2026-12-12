@@ -3,7 +3,7 @@ package netbox
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/configuration_context"
-	"github.com/funtimecoding/soil/pkg/netbox/configuration_request"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 )
 
 func (c *Client) SetConfigurationContextPayload(
@@ -17,8 +17,8 @@ func (c *Client) SetConfigurationContextPayload(
 		return nil, e
 	}
 
-	q := configuration_request.New()
-	q.Payload = &payload
+	q := netbox.NewPatchedConfigContextRequest()
+	q.SetData(payload)
 
 	return c.updateConfigurationContext(x, v, q)
 }

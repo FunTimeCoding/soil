@@ -15,17 +15,28 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 )
 
-func (o *Tester) Serving(payload string) *alert.Service {
+func (o *Tester) Serving(
+	silences string,
+	alerts string,
+) *alert.Service {
 	o.t.Helper()
 	s := httptest.NewServer(
 		http.HandlerFunc(
 			func(
 				w http.ResponseWriter,
-				_ *http.Request,
+				q *http.Request,
 			) {
 				w.Header().Set(webConstant.ContentType, webConstant.Object)
+				payload := silences
+
+				if strings.HasSuffix(q.URL.Path, "/alerts") {
+					payload = alerts
+					o.Asked = append(o.Asked, q.URL.Query())
+				}
+
 				_, e := w.Write([]byte(payload))
 				errors.PanicOnError(e)
 			},
@@ -53,5 +64,8 @@ func (o *Tester) Serving(payload string) *alert.Service {
 			return mock_client.New()
 		},
 		memory.New(),
+		o.clock,
+		o.userDetail,
+		o.known,
 	)
 }

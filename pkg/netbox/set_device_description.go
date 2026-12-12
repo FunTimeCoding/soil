@@ -3,7 +3,7 @@ package netbox
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
-	"github.com/netbox-community/go-netbox/v4"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 )
 
 func (c *Client) SetDeviceDescription(
@@ -17,7 +17,7 @@ func (c *Client) SetDeviceDescription(
 		return nil, e
 	}
 
-	q := netbox.NewPatchedWritableDeviceWithConfigContextRequest()
+	q := netbox.NewPatchedWritableDeviceRequest()
 	q.SetDescription(description)
 
 	return c.updateDevice(x, d, q)

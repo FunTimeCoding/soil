@@ -16,8 +16,10 @@ func main() {
 	defer func() { s.Flush(recover()) }()
 	a := argument.NewInstance(gopostgresdConstant.Identity)
 	gopostgresd.Arguments(a)
+	a.Metric()
 	a.Parse()
 	o := option.New()
+	o.Metric.Address = a.MetricAddress()
 	o.Read(a)
 	o.Inventory = inventory.Load[instance.Instance](
 		a.GetString(argumentConstant.Inventory),

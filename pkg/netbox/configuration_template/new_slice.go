@@ -1,6 +1,6 @@
 package configuration_template
 
-import "github.com/netbox-community/go-netbox/v4"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
 func NewSlice(v []netbox.ConfigTemplate) []*Template {
 	var result []*Template

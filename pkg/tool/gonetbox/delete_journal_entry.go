@@ -24,7 +24,7 @@ func deleteJournalEntry(
 			identifier, e := strconv.Atoi(arguments[0])
 			errors.PanicOnError(e)
 			t.EmitDone(
-				c.DeleteJournalEntry(context.Background(), int32(identifier)),
+				c.DeleteJournalEntry(context.Background(), int64(identifier)),
 			)
 		},
 	}

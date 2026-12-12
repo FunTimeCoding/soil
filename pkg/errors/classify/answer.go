@@ -6,5 +6,9 @@ import (
 )
 
 func Answer(e error) *answer.Answer {
-	return constant.Answers[Class(e)]
+	if a, okay := constant.Answers[Class(e)]; okay {
+		return a
+	}
+
+	return constant.UnclassifiedAnswer
 }

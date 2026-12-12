@@ -17,7 +17,7 @@ func (s *Server) directory(
 		s.view.RenderPage(
 			w,
 			constant.DirectoryTitle,
-			webConstant.RootPath,
+			constant.MetricsPath,
 			html.P(gomponents.Text(constant.NoPrometheus)),
 		)
 
@@ -51,7 +51,7 @@ func (s *Server) directory(
 	s.view.RenderPage(
 		w,
 		constant.DirectoryTitle,
-		webConstant.RootPath,
+		constant.MetricsPath,
 		page.Picker(),
 		page.Form(),
 		html.Div(html.ID(constant.DirectoryIdentifier), page.Region()),

@@ -3,7 +3,6 @@ package web
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/constant"
-	"github.com/funtimecoding/soil/pkg/web/form"
 	"net/http"
 	"net/url"
 )
@@ -18,7 +17,7 @@ func (s *Server) deleteGroupSubmit(
 		r.Context(),
 		r.FormValue(constant.NameField),
 	); e != nil {
-		form.Redirect(w, r, constant.GroupPath, e.Error(), url.Values{})
+		s.view.AnswerForm(w, r, s.reporter, e, constant.GroupPath, url.Values{})
 
 		return
 	}

@@ -101,7 +101,10 @@ func TestUnreachableAlertmanagerFailsFastWithoutBeingAskedAgain(t *testing.T) {
 }
 
 func TestSilencesFilteredByRuleOrMatchers(t *testing.T) {
-	s := alert_tester.New(t).Serving(prometheusConstant.FixtureNarrowedSilences)
+	s := alert_tester.New(t).Serving(
+		prometheusConstant.FixtureNarrowedSilences,
+		"[]",
+	)
 	byRule, e := s.Silences(t.Context(), "alfa", false, "Hotel")
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, byRule)

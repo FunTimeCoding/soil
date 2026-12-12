@@ -7,7 +7,7 @@ import (
 
 func (c *Client) InterfaceAddresses(
 	_ context.Context,
-	_ int32,
+	_ int64,
 ) ([]*internet_address.Address, error) {
 	return nil, c.Failure
 }

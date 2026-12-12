@@ -25,13 +25,13 @@ func (s *Server) registerAlerts() {
 				),
 			),
 			mcp.WithString(
-				"silenced",
+				constant.Silenced,
 				mcp.Description(
 					"Include silenced alerts (true/false, default true)",
 				),
 			),
 			mcp.WithString(
-				"inhibited",
+				constant.Inhibited,
 				mcp.Description(
 					"Include inhibited alerts (true/false, default true)",
 				),

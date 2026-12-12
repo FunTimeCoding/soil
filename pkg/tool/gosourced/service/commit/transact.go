@@ -22,9 +22,7 @@ func (s *Service) Transact(
 	) (*output.Results, error),
 ) (*output.Results, error) {
 	if dryRun {
-		r, e := s.attempt(x, directory, packagePaths, dryRun, operation)
-
-		return r, MarkSettled(directory, e)
+		return s.attempt(x, directory, packagePaths, dryRun, operation)
 	}
 
 	g, e := s.turns.Take(x, turn.Session(x))
@@ -47,7 +45,7 @@ func (s *Service) Transact(
 		}
 
 		if f != nil {
-			return nil, MarkSettled(directory, f)
+			return nil, f
 		}
 
 		changed := ConcurrentWrites(r)
@@ -64,7 +62,7 @@ func (s *Service) Transact(
 	r, f := s.attempt(x, directory, packagePaths, dryRun, operation)
 
 	if f != nil {
-		return nil, MarkSettled(directory, f)
+		return nil, f
 	}
 
 	ReportTurn(r, g, moved, unloaded)

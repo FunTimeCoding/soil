@@ -2,9 +2,7 @@ package netbox
 
 import (
 	"context"
-	"fmt"
-	"github.com/funtimecoding/soil/pkg/netbox/constant"
-	"net/http"
+	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
 func (c *Client) DeleteChoiceSet(
@@ -17,11 +15,10 @@ func (c *Client) DeleteChoiceSet(
 		return e
 	}
 
-	return c.rawRequest(
+	_, f := c.client.ExtrasAPI.ExtrasCustomFieldChoiceSetsDestroy(
 		x,
-		http.MethodDelete,
-		fmt.Sprintf("%s%d/", constant.ChoiceSetPath, v.Identifier),
-		nil,
-		nil,
-	)
+		v.Identifier,
+	).Execute()
+
+	return refusal.Classify(f)
 }

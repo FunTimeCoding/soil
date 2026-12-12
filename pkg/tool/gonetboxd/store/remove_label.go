@@ -8,7 +8,7 @@ import (
 
 func (s *Store) RemoveLabel(
 	objectType string,
-	objectIdentifier int32,
+	objectIdentifier int64,
 	key string,
 ) error {
 	result := s.database.

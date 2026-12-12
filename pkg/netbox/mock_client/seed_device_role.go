@@ -2,7 +2,7 @@ package mock_client
 
 import (
 	"github.com/funtimecoding/soil/pkg/netbox/device_role"
-	"github.com/netbox-community/go-netbox/v4"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 )
 
 func (c *Client) SeedDeviceRole(name string) {

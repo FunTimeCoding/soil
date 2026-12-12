@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/tunnel"
 	"github.com/funtimecoding/soil/pkg/netbox/tunnel_group"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_network"
@@ -9,7 +10,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/netbox/wireless_link"
 	"github.com/funtimecoding/soil/pkg/netbox/wireless_network"
 	"github.com/funtimecoding/soil/pkg/netbox/wireless_network_group"
-	"github.com/netbox-community/go-netbox/v4"
 	"testing"
 )
 

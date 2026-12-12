@@ -11,4 +11,5 @@ type Instance struct {
 	Prometheus   *prometheus_connection.Connection `yaml:"prometheus"`
 	Alertmanager *connection.Connection            `yaml:"alertmanager"`
 	Grafana      *grafana_connection.Connection    `yaml:"grafana"`
+	Loki         *connection.Connection            `yaml:"loki"`
 }

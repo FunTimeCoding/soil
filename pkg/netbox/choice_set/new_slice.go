@@ -1,8 +1,8 @@
 package choice_set
 
-import "github.com/funtimecoding/soil/pkg/netbox/choice_set_record"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
-func NewSlice(v []choice_set_record.Record) []*Set {
+func NewSlice(v []netbox.CustomFieldChoiceSet) []*Set {
 	var result []*Set
 
 	for i := range v {

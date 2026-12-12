@@ -12,11 +12,5 @@ func (w *Walk) encloses(path string) bool {
 		}
 	}
 
-	for _, prefix := range w.prefixes {
-		if strings.HasPrefix(path, prefix) {
-			return true
-		}
-	}
-
 	return false
 }

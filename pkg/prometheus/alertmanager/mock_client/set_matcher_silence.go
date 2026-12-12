@@ -9,9 +9,16 @@ import (
 func (c *Client) SetMatcherSilence(
 	_ string,
 	_ labels.Matchers,
+	author string,
 	_ string,
 	_ time.Duration,
 	_ *rule_list.List,
 ) (string, error) {
-	return "", c.failure
+	if c.failure != nil {
+		return "", c.failure
+	}
+
+	c.Authors = append(c.Authors, author)
+
+	return "", nil
 }

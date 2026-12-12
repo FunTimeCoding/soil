@@ -11,5 +11,5 @@ func (c *Client) SetSilence(
 	d time.Duration,
 	r *rule_list.List,
 ) (string, error) {
-	return c.SetMatcherSilence(alert, nil, comment, d, r)
+	return c.SetMatcherSilence(alert, nil, c.author, comment, d, r)
 }

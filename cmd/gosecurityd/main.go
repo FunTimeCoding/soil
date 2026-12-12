@@ -32,8 +32,10 @@ func main() {
 		gosecuritydConstant.TrackerStaleAfter,
 		gosecuritydConstant.TrackerStaleUsage,
 	)
+	a.Metric()
 	a.Parse()
 	o := option.New()
+	o.Metric.Address = a.MetricAddress()
 	o.Read(a)
 	o.CacheDirectory = gosecuritydConstant.Identity.StorageDirectory(
 		system.Home(),

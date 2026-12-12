@@ -24,13 +24,13 @@ func (s *Server) ListStorageContent(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	content, e := s.service.ListStorageContent(x, instance, a.Node, a.Storage)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	rows := make([]proxResponse.StorageContent, len(content))

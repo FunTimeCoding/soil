@@ -29,7 +29,7 @@ func (s *Server) findLiterals(
 	r, literals, f := s.pattern.FindLiterals(directory, a.PackagePath, a.Type)
 
 	if f != nil {
-		return s.captureFail(x, f)
+		return s.answer(x, f)
 	}
 
 	if literals == nil {

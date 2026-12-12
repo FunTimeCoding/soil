@@ -6,4 +6,5 @@ type Client struct {
 	alerts  []*alert.Alert
 	failure error
 	Closed  int
+	Authors []string
 }

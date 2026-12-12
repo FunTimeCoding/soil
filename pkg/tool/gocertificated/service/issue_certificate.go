@@ -31,8 +31,19 @@ func (s *Service) IssueCertificate(
 		return nil, "", f
 	}
 
-	m := a.Issue(r)
-	result, g := s.save(m, r.Kind, "", b.Authority)
+	replaces := text(b.Replaces)
+
+	if f := s.checkPredecessor(replaces); f != nil {
+		return nil, "", f
+	}
+
+	m, h := a.Issue(r)
+
+	if h != nil {
+		return nil, "", h
+	}
+
+	result, g := s.save(m, r.Kind, "", b.Authority, replaces)
 
 	if g != nil {
 		return nil, "", g

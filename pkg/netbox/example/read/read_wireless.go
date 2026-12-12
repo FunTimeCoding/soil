@@ -21,9 +21,7 @@ func readWireless(
 		console.Format("WirelessNetwork: %s\n", e.Format(f))
 	}
 
-	if false {
-		for _, l := range n.MustWirelessLinks(x) {
-			console.Format("WirelessLink: %s\n", l.Format(f))
-		}
+	for _, l := range n.MustWirelessLinks(x) {
+		console.Format("WirelessLink: %s\n", l.Format(f))
 	}
 }

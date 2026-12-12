@@ -88,25 +88,28 @@ func errorHandlingConcerns(
 					continue
 				}
 
-				if code == "500" && r == "Error" {
+				captured, uncaptured := statusCapture(code)
+
+				if captured && !uncaptured && r == "Error" {
 					result = append(
 						result,
 						concern.NewPackage(
-							constant.ErrorOnServerErrorKey,
+							constant.ErrorOnCapturedStatusKey,
 							fmt.Sprintf(
-								"%s: 500 references Error (expected ErrorResponse)",
+								"%s: %s references Error, but every answer with that status is captured (expected ErrorResponse)",
 								op.OperationIdentifier,
+								code,
 							),
 							path,
 						),
 					)
 				}
 
-				if code != "500" && code != "503" && r == "ErrorResponse" {
+				if !captured && r == "ErrorResponse" {
 					if isSuppressed(
 						suppress,
 						op.OperationIdentifier,
-						constant.ErrorResponseOnNon500Key,
+						constant.ErrorResponseOnUncapturedStatusKey,
 					) {
 						continue
 					}
@@ -114,9 +117,9 @@ func errorHandlingConcerns(
 					result = append(
 						result,
 						concern.NewPackage(
-							constant.ErrorResponseOnNon500Key,
+							constant.ErrorResponseOnUncapturedStatusKey,
 							fmt.Sprintf(
-								"%s: %s references ErrorResponse (expected Error)",
+								"%s: %s references ErrorResponse, but no captured answer has that status (expected Error)",
 								op.OperationIdentifier,
 								code,
 							),

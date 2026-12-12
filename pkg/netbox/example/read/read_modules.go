@@ -33,9 +33,7 @@ func readModules(
 		console.Format("InventoryItem: %s\n", i.Format(f))
 	}
 
-	if false {
-		for _, i := range n.MustModuleBays(x) {
-			console.Format("ModuleBay: %s\n", i.Format(f))
-		}
+	for _, i := range n.MustModuleBays(x) {
+		console.Format("ModuleBay: %s\n", i.Format(f))
 	}
 }

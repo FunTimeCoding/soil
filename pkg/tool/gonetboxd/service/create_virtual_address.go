@@ -12,6 +12,7 @@ func (s *Service) CreateVirtualAddress(
 	interfaceName string,
 	address string,
 	status string,
+	domainName string,
 ) (*internet_address.Address, error) {
 	return peer.Guarded(
 		context.WithoutCancel(x),
@@ -29,7 +30,13 @@ func (s *Service) CreateVirtualAddress(
 				return nil, e
 			}
 
-			return s.client.CreateVirtualAddress(y, i.GetId(), address, status)
+			return s.client.CreateVirtualAddress(
+				y,
+				i.GetId(),
+				address,
+				status,
+				domainName,
+			)
 		},
 	)
 }

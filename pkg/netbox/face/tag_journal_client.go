@@ -37,7 +37,7 @@ type TagJournalClient interface {
 	) (*tag.Tag, error)
 	DeleteJournalEntry(
 		x context.Context,
-		identifier int32,
+		identifier int64,
 	) error
 	DeviceJournalEntries(
 		x context.Context,
@@ -62,7 +62,7 @@ type TagJournalClient interface {
 	Tags(x context.Context) ([]*tag.Tag, error)
 	UpdateJournalEntry(
 		x context.Context,
-		identifier int32,
+		identifier int64,
 		kind string,
 		comments string,
 	) (*journal_entry.Entry, error)

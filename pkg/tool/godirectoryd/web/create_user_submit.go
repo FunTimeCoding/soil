@@ -3,7 +3,6 @@ package web
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/constant"
-	"github.com/funtimecoding/soil/pkg/web/form"
 	"net/http"
 	"net/url"
 )
@@ -24,12 +23,13 @@ func (s *Server) createUserSubmit(
 	)
 
 	if e != nil {
-		form.IdentifierRedirect(
+		s.view.AnswerIdentifiedForm(
 			w,
 			r,
+			s.reporter,
+			e,
 			constant.UserPath,
 			constant.CreateUserForm,
-			e.Error(),
 			url.Values{
 				constant.AccountField: {account},
 				constant.NameField:    {r.FormValue(constant.NameField)},

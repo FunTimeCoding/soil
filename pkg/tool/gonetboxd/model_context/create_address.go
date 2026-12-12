@@ -23,6 +23,7 @@ func (s *Server) CreateAddress(
 		a.Interface,
 		a.Address,
 		a.Status,
+		a.DomainName,
 	)
 
 	if e != nil {

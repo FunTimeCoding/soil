@@ -19,7 +19,7 @@ type CablingClient interface {
 	) (*cable.Cable, error)
 	DeleteCable(
 		x context.Context,
-		identifier int32,
+		identifier int64,
 	) error
 	ConsolePorts(x context.Context) ([]*console_port.Port, error)
 	ConsoleServerPorts(x context.Context) ([]*console_server_port.Port, error)

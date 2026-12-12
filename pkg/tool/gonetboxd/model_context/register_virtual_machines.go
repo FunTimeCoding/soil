@@ -79,6 +79,10 @@ func (s *Server) registerVirtualMachines() {
 					"Address status, e.g. active or reserved (optional)",
 				),
 			),
+			mcp.WithString(
+				constant.DomainName,
+				mcp.Description("The DNS name it answers to (optional)"),
+			),
 		),
 		mcp.NewTypedToolHandler(s.CreateVirtualAddress),
 	)

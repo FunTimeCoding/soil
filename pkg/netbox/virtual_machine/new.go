@@ -1,11 +1,11 @@
 package virtual_machine
 
 import (
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/tag"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
-func New(v *netbox.VirtualMachineWithConfigContext) *Machine {
+func New(v *netbox.VirtualMachine) *Machine {
 	var cluster string
 
 	if v.Cluster.IsSet() {

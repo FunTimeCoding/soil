@@ -3,10 +3,8 @@ package netbox
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/choice_set"
-	"github.com/funtimecoding/soil/pkg/netbox/choice_set_record"
-	"github.com/funtimecoding/soil/pkg/netbox/choice_set_request"
-	"github.com/funtimecoding/soil/pkg/netbox/constant"
-	"net/http"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
+	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
 func (c *Client) CreateChoiceSet(
@@ -14,18 +12,16 @@ func (c *Client) CreateChoiceSet(
 	name string,
 	choices []string,
 ) (*choice_set.Set, error) {
-	q := choice_set_request.New(choices)
-	q.Name = name
-	result := choice_set_record.New()
-
-	if e := c.rawRequest(
+	q := netbox.NewWritableCustomFieldChoiceSetRequest(
+		extraChoices(choices),
+		name,
+	)
+	result, _, e := c.client.ExtrasAPI.ExtrasCustomFieldChoiceSetsCreate(
 		x,
-		http.MethodPost,
-		constant.ChoiceSetPath,
-		q,
-		result,
-	); e != nil {
-		return nil, e
+	).WritableCustomFieldChoiceSetRequest(*q).Execute()
+
+	if e != nil {
+		return nil, refusal.Classify(e)
 	}
 
 	return choice_set.New(result), nil

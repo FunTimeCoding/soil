@@ -3,7 +3,7 @@ package refusal
 import (
 	"errors"
 	"github.com/funtimecoding/soil/pkg/errors/connection"
-	"github.com/netbox-community/go-netbox/v4"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 )
 
 func Classify(e error) error {
@@ -21,5 +21,11 @@ func Classify(e error) error {
 		return e
 	}
 
-	return New(status(g.Error()), reason(g.Body(), g.Error()))
+	code := status(g.Error())
+
+	if code == 0 {
+		return New(code, g.Error())
+	}
+
+	return New(code, reason(g.Body(), g.Error()))
 }

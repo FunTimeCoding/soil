@@ -1,12 +1,12 @@
 package internet_address
 
 import (
-	"github.com/netbox-community/go-netbox/v4"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"net"
 )
 
 type Address struct {
-	Identifier       int32
+	Identifier       int64
 	Name             string
 	Address          net.IP
 	Network          *net.IPNet

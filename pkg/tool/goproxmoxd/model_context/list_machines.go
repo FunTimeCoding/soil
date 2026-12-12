@@ -16,13 +16,13 @@ func (s *Server) ListMachines(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	machines, e := s.service.ListMachines(x, instance, a.Node)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	rows := make([]proxResponse.Machine, len(machines))

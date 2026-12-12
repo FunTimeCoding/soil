@@ -8,16 +8,8 @@ import (
 
 func (c *Client) CreateCustomField(
 	x context.Context,
-	name string,
-	label string,
-	choiceSet string,
+	body client.CreateCustomFieldRequest,
 ) (client.CustomField, error) {
-	body := client.CreateCustomFieldRequest{Name: name, ChoiceSet: choiceSet}
-
-	if label != "" {
-		body.Label = &label
-	}
-
 	r, e := c.client.CreateCustomFieldWithResponse(x, body)
 
 	if e != nil {

@@ -1,0 +1,48 @@
+package alert_page
+
+import (
+	"fmt"
+	prometheusConstant "github.com/funtimecoding/soil/pkg/prometheus/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/overview"
+)
+
+func Summary(o *overview.Overview) []string {
+	if !o.Read {
+		return nil
+	}
+
+	counts := map[string]int{}
+	var quiet int
+
+	for _, a := range o.Alerts {
+		if a.Suppressed() {
+			quiet++
+
+			continue
+		}
+
+		counts[a.Severity]++
+	}
+
+	var result []string
+
+	for _, s := range prometheusConstant.Severities {
+		if counts[s] > 0 {
+			result = append(result, fmt.Sprintf("%d %s", counts[s], s))
+		}
+	}
+
+	if len(result) == 0 {
+		result = append(result, "nothing firing")
+	}
+
+	if quiet > 0 {
+		result = append(result, fmt.Sprintf("%d silenced or inhibited", quiet))
+	}
+
+	for _, i := range o.Down {
+		result = append(result, fmt.Sprintf("%s unreachable", i))
+	}
+
+	return result
+}

@@ -1,9 +1,16 @@
 package service
 
-import "github.com/netbox-community/go-netbox/v4"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
 type Service struct {
-	Identifier int32
-	Name       string
-	Raw        *netbox.Service
+	Identifier         int64
+	Name               string
+	Protocol           string
+	Ports              []int32
+	ParentType         string
+	Parent             string
+	Addresses          []string
+	Description        string
+	DomainNameOverride string
+	Raw                *netbox.Service
 }

@@ -1,8 +1,8 @@
 package configuration_context
 
-import "github.com/funtimecoding/soil/pkg/netbox/configuration_record"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
-func NewSlice(v []configuration_record.Record) []*Context {
+func NewSlice(v []netbox.ConfigContext) []*Context {
 	var result []*Context
 
 	for i := range v {

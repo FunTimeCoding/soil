@@ -148,7 +148,6 @@ const (
 	PointerCacheContext = "pointer_cache"
 	TurnReported        = time.Second
 	CommitAttempts      = 3
-	LoadSettled         = 10 * time.Minute
 )
 
 var LintSources = []string{

@@ -31,11 +31,17 @@ func (d *Daemon) Mount(
 	model_context.New(
 		d.metric,
 		d.alert,
+		d.log,
 		d.dashboards,
 		d.inventory,
 		d.selection,
 		r,
 		t,
 	).Mount(g)
+
+	if g.HasSession() {
+		g.SignedIn(d.known.Record)
+	}
+
 	d.web.Mount(g)
 }

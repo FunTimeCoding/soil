@@ -43,12 +43,7 @@ func TestCreatePowerOutletCarriesDeviceAndName(t *testing.T) {
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, r.Unmatched)
 	assert.MapValue(t, "india", r.Created, constant.NameField)
-	assert.MapValue(
-		t,
-		map[string]any{"name": "bravo"},
-		r.Created,
-		constant.DeviceField,
-	)
+	assert.MapValue(t, 3.0, r.Created, constant.DeviceField)
 }
 
 func TestCreatePowerPortCarriesDeviceAndName(t *testing.T) {
@@ -67,12 +62,7 @@ func TestCreatePowerPortCarriesDeviceAndName(t *testing.T) {
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, r.Unmatched)
 	assert.MapValue(t, "juliett", r.Created, constant.NameField)
-	assert.MapValue(
-		t,
-		map[string]any{"name": "bravo"},
-		r.Created,
-		constant.DeviceField,
-	)
+	assert.MapValue(t, 3.0, r.Created, constant.DeviceField)
 	assert.String(t, "kilo", p.Device)
 }
 

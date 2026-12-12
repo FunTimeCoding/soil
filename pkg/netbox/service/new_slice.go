@@ -1,12 +1,12 @@
 package service
 
-import "github.com/netbox-community/go-netbox/v4"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
 func NewSlice(v []netbox.Service) []*Service {
 	var result []*Service
 
-	for _, e := range v {
-		result = append(result, New(&e))
+	for i := range v {
+		result = append(result, New(&v[i]))
 	}
 
 	return result

@@ -3,7 +3,7 @@ package netbox
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
-	"github.com/netbox-community/go-netbox/v4"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 )
 
 func (c *Client) SetDeviceStatus(
@@ -17,8 +17,8 @@ func (c *Client) SetDeviceStatus(
 		return nil, e
 	}
 
-	q := netbox.NewPatchedWritableDeviceWithConfigContextRequest()
-	q.SetStatus(netbox.DeviceStatusValue(status))
+	q := netbox.NewPatchedWritableDeviceRequest()
+	q.SetStatus(netbox.BulkDeviceRequestStatus(status))
 
 	return c.updateDevice(x, d, q)
 }

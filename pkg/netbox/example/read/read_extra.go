@@ -25,10 +25,8 @@ func readExtra(
 		console.Format("Bookmark: %s\n", b.Format(f))
 	}
 
-	if false {
-		for _, c := range n.MustConfigurationContexts(x) {
-			console.Format("ConfigContext: %s\n", c.Format(f))
-		}
+	for _, c := range n.MustConfigurationContexts(x) {
+		console.Format("ConfigContext: %s\n", c.Format(f))
 	}
 
 	for _, t := range n.MustConfigurationTemplates(x) {

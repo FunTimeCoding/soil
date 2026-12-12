@@ -3,7 +3,7 @@ package netbox
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/configuration_context"
-	"github.com/funtimecoding/soil/pkg/netbox/configuration_request"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 )
 
 func (c *Client) SetConfigurationContextWeight(
@@ -17,8 +17,8 @@ func (c *Client) SetConfigurationContextWeight(
 		return nil, e
 	}
 
-	q := configuration_request.New()
-	q.Weight = &weight
+	q := netbox.NewPatchedConfigContextRequest()
+	q.SetWeight(weight)
 
 	return c.updateConfigurationContext(x, v, q)
 }

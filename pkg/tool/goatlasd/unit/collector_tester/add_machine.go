@@ -7,7 +7,7 @@ import (
 
 func AddMachine(
 	f *mock_client.Client,
-	identifier int32,
+	identifier int64,
 	name string,
 	labels *[]*client.Label,
 ) {

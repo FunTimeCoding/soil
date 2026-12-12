@@ -3,9 +3,9 @@ package netbox
 import (
 	"context"
 	"fmt"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) SetVirtualMachinePrimaryAddress(
@@ -35,13 +35,9 @@ func (c *Client) SetVirtualMachinePrimaryAddress(
 		)
 	}
 
-	q := netbox.NewPatchedWritableVirtualMachineWithConfigContextRequest()
+	q := netbox.NewPatchedWritableVirtualMachineRequest()
 	q.SetName(m.Name)
-	q.SetPrimaryIp4(
-		netbox.DeviceWithConfigContextRequestPrimaryIp4{
-			Int32: &match.Identifier,
-		},
-	)
+	q.SetPrimaryIp4(match.Identifier)
 
 	return c.updateVirtualMachine(x, m, q)
 }

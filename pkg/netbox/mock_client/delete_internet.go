@@ -4,7 +4,7 @@ import "context"
 
 func (c *Client) DeleteInternet(
 	_ context.Context,
-	_ int32,
+	_ int64,
 ) error {
 	if c.Failure != nil {
 		return c.Failure

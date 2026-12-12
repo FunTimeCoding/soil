@@ -1,15 +1,17 @@
 package configuration_context
 
-import "github.com/funtimecoding/soil/pkg/netbox/configuration_record"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
-func New(v *configuration_record.Record) *Context {
+func New(v *netbox.ConfigContext) *Context {
+	payload, _ := v.Data.(map[string]any)
+
 	return &Context{
-		Identifier:  v.Identifier,
+		Identifier:  v.Id,
 		Name:        v.Name,
-		Weight:      v.Weight,
-		Description: v.Description,
-		Active:      v.Active,
-		Payload:     v.Payload,
+		Weight:      v.GetWeight(),
+		Description: v.GetDescription(),
+		Active:      v.GetIsActive(),
+		Payload:     payload,
 		Roles:       names(v.Roles),
 		Clusters:    names(v.Clusters),
 		Platforms:   names(v.Platforms),

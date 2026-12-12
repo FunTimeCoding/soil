@@ -1,12 +1,13 @@
 package configuration_context
 
-import "github.com/funtimecoding/soil/pkg/netbox/configuration_record"
-
-func names(v []configuration_record.Named) []string {
+func names[T any, P interface {
+	*T
+	GetName() string
+}](v []T) []string {
 	result := []string{}
 
-	for _, n := range v {
-		result = append(result, n.Name)
+	for i := range v {
+		result = append(result, P(&v[i]).GetName())
 	}
 
 	return result

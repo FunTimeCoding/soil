@@ -3,9 +3,9 @@ package mock_client
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/cable"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/power_outlet"
 	"github.com/funtimecoding/soil/pkg/netbox/power_port"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) CreatePowerCable(

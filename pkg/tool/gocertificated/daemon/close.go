@@ -6,6 +6,7 @@ import (
 )
 
 func (d *Daemon) Close() {
+	d.gauge.Close()
 	d.guard.Close()
 
 	if c, okay := d.forge.(face.Closer); okay {

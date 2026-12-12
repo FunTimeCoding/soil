@@ -55,6 +55,8 @@ func TestConstructors(t *testing.T) {
 	assert.NotNil(t, b)
 	l := loki.New(
 		stringsConstant.UpperAlfa,
+		0,
+		true,
 		stringsConstant.UpperBravo,
 		stringsConstant.UpperCharlie,
 		false,

@@ -1,8 +1,8 @@
 package mock_client
 
 import (
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) SeedSizedVirtualMachine(
@@ -11,12 +11,12 @@ func (c *Client) SeedSizedVirtualMachine(
 	memory int32,
 	place string,
 ) *virtual_machine.Machine {
-	v := netbox.NewVirtualMachineWithConfigContextWithDefaults()
+	v := netbox.NewVirtualMachineWithDefaults()
 	v.SetId(c.nextIdentifier())
 	v.SetName(name)
 	v.SetVcpus(cores)
 	v.SetMemory(memory)
-	v.SetSite(*netbox.NewBriefSite(0, "", place, place, place))
+	v.SetSite(*netbox.NewBriefSite(place, 0, place, place, ""))
 	result := virtual_machine.New(v)
 	c.machines = append(c.machines, result)
 

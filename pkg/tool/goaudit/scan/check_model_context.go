@@ -22,11 +22,10 @@ func (s *Service) checkModelContext(
 		s.addConcern(constant.MissingMountKey, constant.MissingMountText, path)
 	}
 
-	if !vfs.Exists(v, filepath.Join(mc, constant.CaptureFile)) &&
-		!vfs.Exists(v, filepath.Join(mc, constant.AnswerMessageFile)) {
+	if !vfs.Exists(v, filepath.Join(mc, constant.AnswerMessageFile)) {
 		s.addConcern(
-			constant.MissingCaptureFailKey,
-			constant.MissingCaptureFailText,
+			constant.MissingAnswerMessageKey,
+			constant.MissingAnswerMessageText,
 			path,
 		)
 	}

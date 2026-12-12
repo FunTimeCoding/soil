@@ -7,7 +7,7 @@ import (
 
 func (c *Client) DeleteDevice(
 	x context.Context,
-	identifier int32,
+	identifier int64,
 ) error {
 	_, e := c.client.DcimAPI.DcimDevicesDestroy(x, identifier).Execute()
 

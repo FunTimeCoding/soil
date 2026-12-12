@@ -3,8 +3,8 @@ package directory_page
 import (
 	"fmt"
 	inventoryConstant "github.com/funtimecoding/soil/pkg/inventory/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/web/component/chip"
-	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"maragu.dev/gomponents"
 	"maragu.dev/gomponents/html"
 	"net/url"
@@ -21,7 +21,7 @@ func (p *Page) Picker() gomponents.Node {
 		v := url.Values{}
 		v.Set(inventoryConstant.InstanceParameter, name)
 		c := chip.New(name).Link(
-			fmt.Sprintf("%s?%s", webConstant.RootPath, v.Encode()),
+			fmt.Sprintf("%s?%s", constant.MetricsPath, v.Encode()),
 		)
 
 		if name == p.instance {

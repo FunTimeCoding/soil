@@ -15,10 +15,11 @@ A worker runs each iteration through `recovery.Recovery` from
 `pkg/errors/sentry/recovery`, built in its constructor; `w.recovery.Run(w.poll)`
 reports a panic and keeps the loop going.
 
-A web handler answers a service error by class through `view.Answer`, except
-validation errors on a form, which re-render the form instead
-(`service-tool/web.md`, Form Errors). A web package exposes a `Recovery`
-delegate wrapping `view.Recovery`, so a panicking error of a quiet class is
+A web handler answers a service error by class through `view.Answer`, and a
+form submit through `view.AnswerForm`, which sends a quiet class back to the
+form instead (`service-tool/web.md`, Form Errors). A web package exposes a
+`Recovery` delegate wrapping `view.Recovery`, so a panicking error of a quiet
+class is
 shown without being reported. A daemon without a web package uses
 `web.RecoveryMiddleware`, a plain 500 on purpose: on REST, a quiet class
 reaching it means an operation is missing its branch.
@@ -61,6 +62,22 @@ caller to answer by class. A caller answers `unavailable` as itself - a 503
 over REST, a tool failure naming the peer - and leaves the reporting to the
 guard, which has already done it. `Do` additionally reports each distinct
 refusal once, for a caller that reports nothing itself.
+
+A refusal or an outage is a condition rather than a fault, so its home is a
+series an alert reads. The guard counts what each caller got back - `ok`, or
+the error's class, `unclassified` when it has none - and leaves a call its
+caller abandoned uncounted, since it says nothing about the peer. `Outcomes`
+hands the counts out and `Unavailable` the state; the guard knows nothing of
+Prometheus. A daemon serving a registry hands its workers to it in `Run`, the
+same ones the lifecycle gets:
+
+```go
+m.Peers(d.Workers())
+```
+
+`go:pkg/metric.Metric.Peers` registers `peer_up{peer}` and
+`peer_calls_total{peer, class}` over every guard and hold among them, read at
+scrape time. goaudit's `unmeasured_peers` holds the line.
 
 A tick collecting from several peers returns each failure separately, because
 `errors.Join` classifies as its first match and one outage would hide a real

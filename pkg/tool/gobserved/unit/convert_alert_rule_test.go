@@ -15,6 +15,7 @@ func TestConvertedAlertLeavesEmptyOptionalsOut(t *testing.T) {
 	assert.String(t, "Sierra", v.Name)
 	assert.Nil(t, v.Link)
 	assert.Nil(t, v.Labels)
+	assert.Nil(t, v.Runbook)
 }
 
 func TestConvertedAlertCarriesLinkAndLabels(t *testing.T) {
@@ -38,4 +39,12 @@ func TestConvertedRuleWithoutAlertsLeavesThemOut(t *testing.T) {
 	assert.String(t, "alert", v.Type)
 	assert.Nil(t, v.Alerts)
 	assert.Nil(t, v.Duration)
+}
+
+func TestConvertedAlertCarriesRunbook(t *testing.T) {
+	a := alert.NewBasic("lima", "Sierra", "", "")
+	a.Runbook = "https://romeo.example"
+	v := alert_convert.Alert(a)
+	assert.FatalNotNil(t, v.Runbook)
+	assert.String(t, "https://romeo.example", *v.Runbook)
 }

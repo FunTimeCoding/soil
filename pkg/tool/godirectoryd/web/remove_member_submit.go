@@ -3,7 +3,6 @@ package web
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/constant"
-	"github.com/funtimecoding/soil/pkg/web/form"
 	"net/http"
 	"net/url"
 )
@@ -20,12 +19,13 @@ func (s *Server) removeMemberSubmit(
 	)
 
 	if e != nil {
-		form.IdentifierRedirect(
+		s.view.AnswerIdentifiedForm(
 			w,
 			r,
+			s.reporter,
+			e,
 			constant.GroupPath,
 			constant.MemberForm,
-			e.Error(),
 			url.Values{
 				constant.GroupField:   {r.FormValue(constant.GroupField)},
 				constant.AccountField: {r.FormValue(constant.AccountField)},

@@ -7,29 +7,17 @@ import (
 	"testing/fstest"
 )
 
-func TestMissingDaemonFlaggedWhenArmed(t *testing.T) {
+func TestMissingDaemonFlagged(t *testing.T) {
 	v := scan_tester.Daemon(constant.FixtureClosedRun)
 	delete(v, "pkg/tool/gotestd/daemon/daemon.go")
 	scan_tester.New(t).Concern(
 		constant.MissingDaemonKey,
-		scan_tester.New(t).One(v, true),
-	)
-}
-
-func TestMissingDaemonQuietWhenDisarmed(t *testing.T) {
-	v := scan_tester.Daemon(constant.FixtureClosedRun)
-	delete(v, "pkg/tool/gotestd/daemon/daemon.go")
-	scan_tester.New(t).NoConcern(
-		constant.MissingDaemonKey,
-		scan_tester.New(t).One(v, false),
+		scan_tester.New(t).One(v),
 	)
 }
 
 func TestMissingDaemonQuietWithDaemon(t *testing.T) {
-	s := scan_tester.New(t).One(
-		scan_tester.Daemon(constant.FixtureClosedRun),
-		true,
-	)
+	s := scan_tester.New(t).One(scan_tester.Daemon(constant.FixtureClosedRun))
 	scan_tester.New(t).NoConcern(constant.MissingDaemonKey, s)
 }
 
@@ -38,15 +26,12 @@ func TestMissingServiceBesideDaemon(t *testing.T) {
 	delete(v, "pkg/tool/gotestd/service/service.go")
 	scan_tester.New(t).Concern(
 		constant.MissingServiceKey,
-		scan_tester.New(t).One(v, false),
+		scan_tester.New(t).One(v),
 	)
 }
 
 func TestServiceBesideDaemonClean(t *testing.T) {
-	s := scan_tester.New(t).One(
-		scan_tester.Daemon(constant.FixtureClosedRun),
-		false,
-	)
+	s := scan_tester.New(t).One(scan_tester.Daemon(constant.FixtureClosedRun))
 	scan_tester.New(t).NoConcern(constant.MissingServiceKey, s)
 }
 
@@ -57,7 +42,7 @@ func TestMixedServiceFlagged(t *testing.T) {
 	}
 	scan_tester.New(t).Concern(
 		constant.MixedServiceKey,
-		scan_tester.New(t).One(v, false),
+		scan_tester.New(t).One(v),
 	)
 }
 
@@ -68,7 +53,7 @@ func TestResultPackageBesideServiceClean(t *testing.T) {
 	}
 	scan_tester.New(t).NoConcern(
 		constant.MixedServiceKey,
-		scan_tester.New(t).One(v, false),
+		scan_tester.New(t).One(v),
 	)
 }
 
@@ -81,7 +66,7 @@ func TestSeveralServicesWithoutCodeClean(t *testing.T) {
 	v["pkg/tool/gotestd/service/loan/service.go"] = &fstest.MapFile{
 		Data: []byte("package loan\n\ntype Service struct{}\n"),
 	}
-	s := scan_tester.New(t).One(v, false)
+	s := scan_tester.New(t).One(v)
 	scan_tester.New(t).NoConcern(constant.MixedServiceKey, s)
 	scan_tester.New(t).NoConcern(constant.MissingServiceKey, s)
 }
@@ -94,7 +79,7 @@ func TestServiceImportingMapperFlagged(t *testing.T) {
 	}
 	scan_tester.New(t).Concern(
 		constant.ServiceImportsMapperKey,
-		scan_tester.New(t).One(v, false),
+		scan_tester.New(t).One(v),
 	)
 }
 
@@ -107,15 +92,12 @@ func TestDaemonImportingMapperClean(t *testing.T) {
 	}
 	scan_tester.New(t).NoConcern(
 		constant.ServiceImportsMapperKey,
-		scan_tester.New(t).One(v, false),
+		scan_tester.New(t).One(v),
 	)
 }
 
 func TestRunBuildingClockFlagged(t *testing.T) {
-	s := scan_tester.New(t).One(
-		scan_tester.Daemon(constant.FixtureClockRun),
-		false,
-	)
+	s := scan_tester.New(t).One(scan_tester.Daemon(constant.FixtureClockRun))
 	scan_tester.New(t).Concern(constant.RunBuildsClockKey, s)
 	scan_tester.New(t).NoConcern(constant.RunBuildsClientKey, s)
 }
@@ -125,25 +107,43 @@ func TestRunBuildingClockQuietBeforeDaemon(t *testing.T) {
 	delete(v, "pkg/tool/gotestd/daemon/daemon.go")
 	scan_tester.New(t).NoConcern(
 		constant.RunBuildsClockKey,
-		scan_tester.New(t).One(v, true),
+		scan_tester.New(t).One(v),
 	)
 }
 
 func TestRunBuildingClientFlagged(t *testing.T) {
-	s := scan_tester.New(t).One(
-		scan_tester.Daemon(constant.FixtureClientRun),
-		false,
-	)
+	s := scan_tester.New(t).One(scan_tester.Daemon(constant.FixtureClientRun))
 	scan_tester.New(t).Concern(constant.RunBuildsClientKey, s)
 }
 
 func TestRunBuildingOnlyDaemonClean(t *testing.T) {
-	s := scan_tester.New(t).One(
-		scan_tester.Daemon(constant.FixtureClosedRun),
-		false,
-	)
+	s := scan_tester.New(t).One(scan_tester.Daemon(constant.FixtureClosedRun))
 	scan_tester.New(t).NoConcern(constant.RunBuildsClientKey, s)
 	scan_tester.New(t).NoConcern(constant.RunBuildsClockKey, s)
+}
+
+func TestRunCallingLocalsOpenOrNewClean(t *testing.T) {
+	scan_tester.New(t).NoConcern(
+		constant.RunBuildsClientKey,
+		scan_tester.New(t).One(
+			scan_tester.Daemon(constant.FixtureLocalOpenRun),
+		),
+	)
+}
+
+func TestRegistryWithoutPeersFlagged(t *testing.T) {
+	s := scan_tester.New(t).One(scan_tester.Daemon(constant.FixtureMeteredRun))
+	scan_tester.New(t).Concern(constant.UnmeasuredPeersKey, s)
+}
+
+func TestRegistryWithPeersClean(t *testing.T) {
+	s := scan_tester.New(t).One(scan_tester.Daemon(constant.FixtureMeasuredRun))
+	scan_tester.New(t).NoConcern(constant.UnmeasuredPeersKey, s)
+}
+
+func TestNoRegistryNoPeersClean(t *testing.T) {
+	s := scan_tester.New(t).One(scan_tester.Daemon(constant.FixtureClosedRun))
+	scan_tester.New(t).NoConcern(constant.UnmeasuredPeersKey, s)
 }
 
 func TestDaemonNotClosedFlagged(t *testing.T) {
@@ -153,7 +153,7 @@ func TestDaemonNotClosedFlagged(t *testing.T) {
 	}
 	scan_tester.New(t).Concern(
 		constant.DaemonNotClosedKey,
-		scan_tester.New(t).One(v, false),
+		scan_tester.New(t).One(v),
 	)
 }
 
@@ -164,7 +164,7 @@ func TestDaemonClosedClean(t *testing.T) {
 	}
 	scan_tester.New(t).NoConcern(
 		constant.DaemonNotClosedKey,
-		scan_tester.New(t).One(v, false),
+		scan_tester.New(t).One(v),
 	)
 }
 
@@ -177,7 +177,7 @@ func TestSurfaceHoldingDaemonFlagged(t *testing.T) {
 	}
 	scan_tester.New(t).Concern(
 		constant.SurfaceHoldsDaemonKey,
-		scan_tester.New(t).One(v, false),
+		scan_tester.New(t).One(v),
 	)
 }
 
@@ -190,7 +190,7 @@ func TestSurfaceHoldingServiceClean(t *testing.T) {
 	}
 	scan_tester.New(t).NoConcern(
 		constant.SurfaceHoldsDaemonKey,
-		scan_tester.New(t).One(v, false),
+		scan_tester.New(t).One(v),
 	)
 }
 
@@ -201,7 +201,7 @@ func TestMountOutsideDaemonFlagged(t *testing.T) {
 	}
 	scan_tester.New(t).Concern(
 		constant.MissingServiceMountKey,
-		scan_tester.New(t).One(v, false),
+		scan_tester.New(t).One(v),
 	)
 }
 
@@ -212,6 +212,6 @@ func TestMountInDaemonClean(t *testing.T) {
 	}
 	scan_tester.New(t).NoConcern(
 		constant.MissingServiceMountKey,
-		scan_tester.New(t).One(v, false),
+		scan_tester.New(t).One(v),
 	)
 }

@@ -4,7 +4,7 @@ import "github.com/funtimecoding/soil/pkg/tool/gonetboxd/store/label"
 
 func (s *Store) SetLabel(
 	objectType string,
-	objectIdentifier int32,
+	objectIdentifier int64,
 	key string,
 	value string,
 ) (*label.Label, error) {

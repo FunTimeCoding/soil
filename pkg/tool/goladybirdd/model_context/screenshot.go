@@ -15,7 +15,7 @@ func (s *Server) Screenshot(
 	path, e := s.service.Screenshot(x, a.TabIdentifier)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.SuccessAny(map[string]any{"path": path})

@@ -8,7 +8,7 @@ import (
 func (c *Client) AssignPhysicalToVirtualInterface(
 	_ context.Context,
 	_ *physical_address.Address,
-	_ int32,
+	_ int64,
 ) (*physical_address.Address, error) {
 	return nil, c.Failure
 }

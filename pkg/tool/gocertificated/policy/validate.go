@@ -1,23 +1,30 @@
 package policy
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/distinguished_name"
 )
 
-func (p *Policy) Validate(n *distinguished_name.Name) {
-	errors.PanicOnEmpty(n.CommonName, constant.CommonNameLabel)
-
-	if p.RequireCountry {
-		errors.PanicOnEmpty(n.Country, constant.CountryLabel)
+func (p *Policy) Validate(n *distinguished_name.Name) error {
+	if n.CommonName == "" {
+		return validation.New(constant.FieldRequired, constant.CommonNameLabel)
 	}
 
-	if p.RequireProvince {
-		errors.PanicOnEmpty(n.Province, constant.ProvinceLabel)
+	if p.RequireCountry && n.Country == "" {
+		return validation.New(constant.FieldRequired, constant.CountryLabel)
 	}
 
-	if p.RequireOrganization {
-		errors.PanicOnEmpty(n.Organization, constant.OrganizationLabel)
+	if p.RequireProvince && n.Province == "" {
+		return validation.New(constant.FieldRequired, constant.ProvinceLabel)
 	}
+
+	if p.RequireOrganization && n.Organization == "" {
+		return validation.New(
+			constant.FieldRequired,
+			constant.OrganizationLabel,
+		)
+	}
+
+	return nil
 }

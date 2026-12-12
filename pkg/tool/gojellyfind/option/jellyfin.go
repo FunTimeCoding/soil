@@ -7,5 +7,6 @@ import (
 
 type Jellyfin struct {
 	option.Web
+	Metric option.Web
 	Source func() face.JellyfinClient
 }

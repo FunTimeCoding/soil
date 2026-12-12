@@ -7,7 +7,7 @@ import (
 
 func (c *Client) MustDeleteInterface(
 	x context.Context,
-	identifier int32,
+	identifier int64,
 ) {
 	errors.PanicOnError(c.DeleteInterface(x, identifier))
 }

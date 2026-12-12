@@ -114,7 +114,7 @@ func TestHttpErrorClean(t *testing.T) {
 	scan_tester.New(t).NoConcern(constant.HttpErrorInStrictKey, s[0])
 }
 
-func TestMissingServerCaptureFailFlagged(t *testing.T) {
+func TestMissingServerAnswerMessageFlagged(t *testing.T) {
 	v := fstest.MapFS{}
 	v["pkg/tool/gotestd/generated/server/config.yaml"] = &fstest.MapFile{
 		Data: []byte("generate:\n  strict-server: true\n"),
@@ -137,10 +137,39 @@ func TestMissingServerCaptureFailFlagged(t *testing.T) {
 	}
 	s := scan.Services(v, "test", audit_configuration.New())
 	assert.Integer(t, 1, len(s))
-	scan_tester.New(t).Concern(constant.MissingServerCaptureFailKey, s[0])
+	scan_tester.New(t).Concern(constant.MissingServerAnswerMessageKey, s[0])
 }
 
-func TestMissingServerCaptureFailSkipsRecoveryOnly(t *testing.T) {
+func TestServerCaptureFailAloneIsFlagged(t *testing.T) {
+	v := fstest.MapFS{}
+	v["pkg/tool/gotestd/generated/server/config.yaml"] = &fstest.MapFile{
+		Data: []byte("generate:\n  strict-server: true\n"),
+	}
+	v["pkg/tool/gotestd/generated/server/openapi.yaml"] = &fstest.MapFile{
+		Data: []byte(
+			"---\npaths:\n  /api/test:\n    get:\n      operationId: getTest\n      responses:\n        \"500\":\n          description: error\n",
+		),
+	}
+	v["pkg/tool/gotestd/server/server.go"] = &fstest.MapFile{
+		Data: []byte(
+			"package server\n\ntype Server struct {\n\treporter any\n}\n",
+		),
+	}
+	v["pkg/tool/gotestd/server/capture_fail.go"] = &fstest.MapFile{
+		Data: []byte("package server\n"),
+	}
+	v["pkg/tool/gotestd/option/o.go"] = &fstest.MapFile{
+		Data: []byte("package option\n"),
+	}
+	v["pkg/tool/gotestd/run.go"] = &fstest.MapFile{
+		Data: []byte("package gotestd\n"),
+	}
+	s := scan.Services(v, "test", audit_configuration.New())
+	assert.Integer(t, 1, len(s))
+	scan_tester.New(t).Concern(constant.MissingServerAnswerMessageKey, s[0])
+}
+
+func TestMissingServerAnswerMessageSkipsRecoveryOnly(t *testing.T) {
 	v := fstest.MapFS{}
 	v["pkg/tool/gotestd/generated/server/config.yaml"] = &fstest.MapFile{
 		Data: []byte("generate:\n  strict-server: true\n"),
@@ -161,7 +190,7 @@ func TestMissingServerCaptureFailSkipsRecoveryOnly(t *testing.T) {
 	}
 	s := scan.Services(v, "test", audit_configuration.New())
 	assert.Integer(t, 1, len(s))
-	scan_tester.New(t).NoConcern(constant.MissingServerCaptureFailKey, s[0])
+	scan_tester.New(t).NoConcern(constant.MissingServerAnswerMessageKey, s[0])
 }
 
 func TestMissingCaptureDetailFlagged(t *testing.T) {

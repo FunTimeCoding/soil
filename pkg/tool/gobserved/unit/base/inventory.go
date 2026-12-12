@@ -24,5 +24,9 @@ func (s *Server) Inventory() *instance.Inventory {
 		result = append(result, s.Alert.Inventory().Instances...)
 	}
 
+	if s.Log != nil {
+		result = append(result, s.Log.Inventory().Instances...)
+	}
+
 	return inventory.New[instance.Instance](result...)
 }

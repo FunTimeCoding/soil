@@ -74,3 +74,26 @@ const FixtureSuppressedAndUnratedAlerts = `[
 		"labels": {"alertname": "Bravo", "severity": "none"}
 	}
 ]`
+
+const FixtureHotelAlerts = `[
+	{
+		"annotations": {},
+		"endsAt": "2026-01-01T02:00:00Z",
+		"fingerprint": "juliett",
+		"receivers": [{"name": "Charlie"}],
+		"startsAt": "2026-01-01T00:00:00Z",
+		"status": {"inhibitedBy": [], "silencedBy": ["India"], "state": "suppressed"},
+		"updatedAt": "2026-01-01T00:00:00Z",
+		"labels": {"alertname": "Hotel", "instance": "quebec", "severity": "warning"}
+	},
+	{
+		"annotations": {},
+		"endsAt": "2026-01-01T02:00:00Z",
+		"fingerprint": "kilo",
+		"receivers": [{"name": "Charlie"}],
+		"startsAt": "2026-01-01T00:00:00Z",
+		"status": {"inhibitedBy": [], "silencedBy": [], "state": "active"},
+		"updatedAt": "2026-01-01T00:00:00Z",
+		"labels": {"alertname": "Hotel", "instance": "papa", "severity": "warning"}
+	}
+]`

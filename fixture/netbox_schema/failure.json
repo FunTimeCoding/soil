@@ -1,0 +1,14 @@
+{
+  "paths": {
+    "/api/dcim/devices/": {
+      "post": {
+        "responses": {
+          "201": {"description": "alfa"},
+          "400": {"description": "bravo"},
+          "500": {"description": "charlie"}
+        }
+      }
+    }
+  },
+  "components": {"schemas": {}}
+}

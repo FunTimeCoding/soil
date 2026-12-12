@@ -2,9 +2,9 @@ package service
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
 	"github.com/funtimecoding/soil/pkg/peer"
-	"github.com/netbox-community/go-netbox/v4"
 	"net"
 )
 
@@ -40,7 +40,7 @@ func (s *Service) CreateInterface(
 				y,
 				d,
 				name,
-				netbox.InterfaceTypeValue(interfaceType),
+				netbox.BulkInterfaceRequestType(interfaceType),
 			)
 
 			if e != nil {

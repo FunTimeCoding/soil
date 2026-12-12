@@ -31,5 +31,5 @@ func (g *Mux) authorize(q *http.Request) (*http.Request, bool) {
 		return q, false
 	}
 
-	return withCallsign(WithPrincipal(q, a)), true
+	return withCallsign(WithAccessToken(WithPrincipal(q, a), token)), true
 }

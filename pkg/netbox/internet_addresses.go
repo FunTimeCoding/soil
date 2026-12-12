@@ -4,8 +4,8 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) InternetAddresses(x context.Context) ([]*internet_address.Address, error) {

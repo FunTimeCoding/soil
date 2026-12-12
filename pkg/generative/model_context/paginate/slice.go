@@ -5,10 +5,12 @@ func Slice[T any](
 	limit int,
 	offset int,
 ) []T {
-	if offset > 0 && offset < len(v) {
+	if offset >= len(v) {
+		return v[len(v):]
+	}
+
+	if offset > 0 {
 		v = v[offset:]
-	} else if offset >= len(v) {
-		return nil
 	}
 
 	if limit > 0 && limit < len(v) {

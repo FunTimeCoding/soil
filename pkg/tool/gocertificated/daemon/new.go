@@ -3,9 +3,11 @@ package daemon
 import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/metric"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/issued_gauge"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/option"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/publish"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/service"
@@ -17,6 +19,7 @@ func New(
 	o *option.Certificate,
 	l *logger.Logger,
 	r face.Reporter,
+	m *metric.Metric,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
 	f := o.Forge()
@@ -39,7 +42,14 @@ func New(
 		database: d,
 		forge:    f,
 		guard:    g,
-		service:  s,
-		web:      web.New(s, r),
+		gauge: issued_gauge.New(
+			s.Live,
+			constant.GaugeInterval,
+			l,
+			m.Registry(),
+			r,
+		),
+		service: s,
+		web:     web.New(s, r),
 	}
 }

@@ -7,9 +7,9 @@ import (
 
 func (s *Store) GroupedLabels(
 	objectType string,
-	identifiers []int32,
-) (map[int32][]*label.Label, error) {
-	result := map[int32][]*label.Label{}
+	identifiers []int64,
+) (map[int64][]*label.Label, error) {
+	result := map[int64][]*label.Label{}
 
 	if len(identifiers) == 0 {
 		return result, nil

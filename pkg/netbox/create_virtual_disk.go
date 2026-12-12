@@ -2,9 +2,9 @@ package netbox
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_disk"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) CreateVirtualDisk(
@@ -19,11 +19,7 @@ func (c *Client) CreateVirtualDisk(
 		return nil, e
 	}
 
-	q := netbox.NewVirtualDiskRequest(
-		netbox.PatchedVirtualDiskRequestVirtualMachine{Int32: &m.Identifier},
-		name,
-		size,
-	)
+	q := netbox.NewVirtualDiskRequest(name, size, m.Identifier)
 	result, _, f := c.client.VirtualizationAPI.VirtualizationVirtualDisksCreate(
 		x,
 	).VirtualDiskRequest(*q).Execute()

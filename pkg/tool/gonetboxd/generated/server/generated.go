@@ -28,7 +28,7 @@ type Address struct {
 	Description    *string `json:"description,omitempty"`
 	Device         *string `json:"device,omitempty"`
 	DomainName     *string `json:"domainName,omitempty"`
-	Identifier     int32   `json:"identifier"`
+	Identifier     int64   `json:"identifier"`
 	Interface      *string `json:"interface,omitempty"`
 	Name           *string `json:"name,omitempty"`
 	ObjectType     *string `json:"objectType,omitempty"`
@@ -40,14 +40,14 @@ type Address struct {
 // AddressRange defines model for AddressRange.
 type AddressRange struct {
 	End        string  `json:"end"`
-	Identifier int32   `json:"identifier"`
+	Identifier int64   `json:"identifier"`
 	Start      string  `json:"start"`
 	Status     *string `json:"status,omitempty"`
 }
 
 // Cable defines model for Cable.
 type Cable struct {
-	Identifier int32   `json:"identifier"`
+	Identifier int64   `json:"identifier"`
 	Link       *string `json:"link,omitempty"`
 	Name       string  `json:"name"`
 	SideA      *string `json:"sideA,omitempty"`
@@ -58,13 +58,13 @@ type Cable struct {
 // ChoiceSet defines model for ChoiceSet.
 type ChoiceSet struct {
 	Choices    []string `json:"choices"`
-	Identifier int32    `json:"identifier"`
+	Identifier int64    `json:"identifier"`
 	Name       string   `json:"name"`
 }
 
 // Cluster defines model for Cluster.
 type Cluster struct {
-	Identifier int32   `json:"identifier"`
+	Identifier int64   `json:"identifier"`
 	Name       string  `json:"name"`
 	Site       *string `json:"site,omitempty"`
 	Type       *string `json:"type,omitempty"`
@@ -72,7 +72,7 @@ type Cluster struct {
 
 // ClusterType defines model for ClusterType.
 type ClusterType struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 	Slug       string `json:"slug"`
 }
@@ -94,7 +94,7 @@ type ConfigurationContext struct {
 	// Assignment Objects this context applies to, by name. Empty everywhere applies it to everything.
 	Assignment  ConfigurationAssignment `json:"assignment"`
 	Description *string                 `json:"description,omitempty"`
-	Identifier  int32                   `json:"identifier"`
+	Identifier  int64                   `json:"identifier"`
 	Name        string                  `json:"name"`
 
 	// Payload The JSON this context contributes to every object it applies to, netbox's data block.
@@ -121,6 +121,9 @@ type CreateAddressRangeRequest struct {
 type CreateAddressRequest struct {
 	// Address IP address in CIDR notation (e.g. 192.168.1.10/24).
 	Address string `json:"address"`
+
+	// DomainName The DNS name the address answers to, NetBox's dns_name.
+	DomainName *string `json:"domainName,omitempty"`
 
 	// Interface Interface name on the device (e.g. eno1).
 	Interface string `json:"interface"`
@@ -175,10 +178,16 @@ type CreateConfigurationContextRequest struct {
 
 // CreateCustomFieldRequest defines model for CreateCustomFieldRequest.
 type CreateCustomFieldRequest struct {
-	// ChoiceSet Choice set the field selects from (must already exist).
-	ChoiceSet string  `json:"choiceSet"`
-	Label     *string `json:"label,omitempty"`
-	Name      string  `json:"name"`
+	// ChoiceSet Choice set a multiselect field selects from (must already exist); a text field takes none.
+	ChoiceSet *string `json:"choiceSet,omitempty"`
+
+	// Kind multiselect (the default) or text.
+	Kind  *string `json:"kind,omitempty"`
+	Label *string `json:"label,omitempty"`
+	Name  string  `json:"name"`
+
+	// ObjectTypes Any of device, machine and service; devices and virtual machines when left out.
+	ObjectTypes *[]string `json:"objectTypes,omitempty"`
 }
 
 // CreateDeviceRequest defines model for CreateDeviceRequest.
@@ -288,6 +297,25 @@ type CreatePrefixRequest struct {
 	Site *string `json:"site,omitempty"`
 }
 
+// CreateServiceRequest defines model for CreateServiceRequest.
+type CreateServiceRequest struct {
+	// Addresses Addresses it listens on, each one its parent holds.
+	Addresses   *[]string `json:"addresses,omitempty"`
+	Description *string   `json:"description,omitempty"`
+
+	// Device Device it runs on; exactly one of device and virtualMachine.
+	Device             *string `json:"device,omitempty"`
+	DomainNameOverride *string `json:"domainNameOverride,omitempty"`
+	Name               string  `json:"name"`
+	Ports              []int32 `json:"ports"`
+
+	// Protocol tcp, udp or sctp.
+	Protocol string `json:"protocol"`
+
+	// VirtualMachine Virtual machine it runs on; exactly one of device and virtualMachine.
+	VirtualMachine *string `json:"virtualMachine,omitempty"`
+}
+
 // CreateTunnelRequest defines model for CreateTunnelRequest.
 type CreateTunnelRequest struct {
 	// Encapsulation Encapsulation type (e.g. wireguard, gre, openvpn).
@@ -339,7 +367,7 @@ type CreateVirtualMachineRequest struct {
 // CustomField defines model for CustomField.
 type CustomField struct {
 	ChoiceSet   *string  `json:"choiceSet,omitempty"`
-	Identifier  int32    `json:"identifier"`
+	Identifier  int64    `json:"identifier"`
 	Kind        string   `json:"kind"`
 	Label       *string  `json:"label,omitempty"`
 	Name        string   `json:"name"`
@@ -353,7 +381,7 @@ type Device struct {
 
 	// CustomFields Custom field values by field name.
 	CustomFields *map[string]interface{} `json:"customFields,omitempty"`
-	Identifier   int32                   `json:"identifier"`
+	Identifier   int64                   `json:"identifier"`
 	Labels       *[]*Label               `json:"labels,omitempty"`
 	Link         *string                 `json:"link,omitempty"`
 
@@ -372,7 +400,7 @@ type Device struct {
 
 // DeviceRole defines model for DeviceRole.
 type DeviceRole struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 	Slug       string `json:"slug"`
 
@@ -382,7 +410,7 @@ type DeviceRole struct {
 
 // DeviceType defines model for DeviceType.
 type DeviceType struct {
-	Identifier   int32   `json:"identifier"`
+	Identifier   int64   `json:"identifier"`
 	Manufacturer *string `json:"manufacturer,omitempty"`
 	Model        string  `json:"model"`
 	Slug         string  `json:"slug"`
@@ -417,7 +445,7 @@ type Interface struct {
 
 	// EthernetPowerType The standard, such as type1-ieee802.3af or passive-24v-2pair.
 	EthernetPowerType *string `json:"ethernetPowerType,omitempty"`
-	Identifier        int32   `json:"identifier"`
+	Identifier        int64   `json:"identifier"`
 	Name              string  `json:"name"`
 	PhysicalAddress   *string `json:"physicalAddress,omitempty"`
 	Type              *string `json:"type,omitempty"`
@@ -427,7 +455,7 @@ type Interface struct {
 type JournalEntry struct {
 	Comments   string  `json:"comments"`
 	Created    *string `json:"created,omitempty"`
-	Identifier int32   `json:"identifier"`
+	Identifier int64   `json:"identifier"`
 	Kind       *string `json:"kind,omitempty"`
 }
 
@@ -439,14 +467,14 @@ type Label struct {
 
 // Location defines model for Location.
 type Location struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 	Slug       string `json:"slug"`
 }
 
 // Manufacturer defines model for Manufacturer.
 type Manufacturer struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 	Slug       string `json:"slug"`
 }
@@ -454,7 +482,7 @@ type Manufacturer struct {
 // PhysicalAddress defines model for PhysicalAddress.
 type PhysicalAddress struct {
 	Address    string  `json:"address"`
-	Identifier int32   `json:"identifier"`
+	Identifier int64   `json:"identifier"`
 	Interface  *string `json:"interface,omitempty"`
 }
 
@@ -462,7 +490,7 @@ type PhysicalAddress struct {
 type PhysicalAddressOwner struct {
 	Address          string  `json:"address"`
 	Interface        *string `json:"interface,omitempty"`
-	ObjectIdentifier *int32  `json:"objectIdentifier,omitempty"`
+	ObjectIdentifier *int64  `json:"objectIdentifier,omitempty"`
 	ObjectKind       *string `json:"objectKind,omitempty"`
 	ObjectName       *string `json:"objectName,omitempty"`
 }
@@ -474,7 +502,7 @@ type PhysicalAddressRequest struct {
 
 // Platform defines model for Platform.
 type Platform struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 	Slug       string `json:"slug"`
 }
@@ -489,7 +517,7 @@ type PowerOutlet struct {
 
 	// Device Device the outlet sits on.
 	Device     string `json:"device"`
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 }
 
@@ -497,16 +525,36 @@ type PowerOutlet struct {
 type PowerPort struct {
 	// Device Device the port sits on.
 	Device     string `json:"device"`
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 }
 
 // Prefix defines model for Prefix.
 type Prefix struct {
 	Description *string `json:"description,omitempty"`
-	Identifier  int32   `json:"identifier"`
+	Identifier  int64   `json:"identifier"`
 	Prefix      string  `json:"prefix"`
 	Site        *string `json:"site,omitempty"`
+}
+
+// Service defines model for Service.
+type Service struct {
+	// Addresses The addresses it listens on, without a mask.
+	Addresses   *[]string `json:"addresses,omitempty"`
+	Description *string   `json:"description,omitempty"`
+
+	// Device The device it runs on, when its parent is a device.
+	Device *string `json:"device,omitempty"`
+
+	// DomainNameOverride The name its clients reach it by, where that differs from its addresses' dns_name.
+	DomainNameOverride *string `json:"domainNameOverride,omitempty"`
+	Identifier         int64   `json:"identifier"`
+	Name               string  `json:"name"`
+	Ports              []int32 `json:"ports"`
+	Protocol           string  `json:"protocol"`
+
+	// VirtualMachine The virtual machine it runs on, when its parent is one.
+	VirtualMachine *string `json:"virtualMachine,omitempty"`
 }
 
 // SetLabelRequest defines model for SetLabelRequest.
@@ -516,21 +564,21 @@ type SetLabelRequest struct {
 
 // Site defines model for Site.
 type Site struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 	Slug       string `json:"slug"`
 }
 
 // Tag defines model for Tag.
 type Tag struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 	Slug       string `json:"slug"`
 }
 
 // Tenant defines model for Tenant.
 type Tenant struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 	Slug       string `json:"slug"`
 }
@@ -539,24 +587,35 @@ type Tenant struct {
 type Tunnel struct {
 	Encapsulation *string `json:"encapsulation,omitempty"`
 	Group         *string `json:"group,omitempty"`
-	Identifier    int32   `json:"identifier"`
+	Identifier    int64   `json:"identifier"`
 	Name          string  `json:"name"`
 }
 
 // TunnelGroup defines model for TunnelGroup.
 type TunnelGroup struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 	Slug       string `json:"slug"`
 }
 
 // TunnelTermination defines model for TunnelTermination.
 type TunnelTermination struct {
-	Identifier            int32   `json:"identifier"`
+	Identifier            int64   `json:"identifier"`
 	Role                  *string `json:"role,omitempty"`
 	TerminationIdentifier *int64  `json:"terminationIdentifier,omitempty"`
 	TerminationType       *string `json:"terminationType,omitempty"`
 	Tunnel                *string `json:"tunnel,omitempty"`
+}
+
+// UpdateAddressRequest defines model for UpdateAddressRequest.
+type UpdateAddressRequest struct {
+	Description *string `json:"description,omitempty"`
+
+	// DomainName NetBox's dns_name; empty clears it.
+	DomainName *string `json:"domainName,omitempty"`
+
+	// Status Address status (active, reserved, deprecated, dhcp, slaac).
+	Status *string `json:"status,omitempty"`
 }
 
 // UpdateChoiceSetRequest defines model for UpdateChoiceSetRequest.
@@ -629,6 +688,21 @@ type UpdateJournalEntryRequest struct {
 	Kind     *string `json:"kind,omitempty"`
 }
 
+// UpdateServiceRequest defines model for UpdateServiceRequest.
+type UpdateServiceRequest struct {
+	// Addresses Replaces the whole list; each one its parent holds.
+	Addresses   *[]string `json:"addresses,omitempty"`
+	Description *string   `json:"description,omitempty"`
+
+	// DomainNameOverride Empty clears it.
+	DomainNameOverride *string `json:"domainNameOverride,omitempty"`
+	Name               *string `json:"name,omitempty"`
+
+	// Ports Replaces the whole list.
+	Ports    *[]int32 `json:"ports,omitempty"`
+	Protocol *string  `json:"protocol,omitempty"`
+}
+
 // UpdateVirtualMachineRequest defines model for UpdateVirtualMachineRequest.
 type UpdateVirtualMachineRequest struct {
 	// Cores Virtual CPU count.
@@ -664,14 +738,14 @@ type UpdateVirtualMachineRequest struct {
 
 // VirtualDisk defines model for VirtualDisk.
 type VirtualDisk struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 	Size       int32  `json:"size"`
 }
 
 // VirtualInterface defines model for VirtualInterface.
 type VirtualInterface struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 }
 
@@ -684,7 +758,7 @@ type VirtualMachine struct {
 
 	// CustomFields Custom field values by field name.
 	CustomFields *map[string]interface{} `json:"customFields,omitempty"`
-	Identifier   int32                   `json:"identifier"`
+	Identifier   int64                   `json:"identifier"`
 	Labels       *[]*Label               `json:"labels,omitempty"`
 
 	// LocalContext The virtual machine's own context data, merged over every configuration context.
@@ -699,7 +773,7 @@ type VirtualMachine struct {
 
 // WirelessNetwork defines model for WirelessNetwork.
 type WirelessNetwork struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 }
 
@@ -733,6 +807,15 @@ type GetAnsibleInventoryParams struct {
 	Site *string `form:"site,omitempty" json:"site,omitempty"`
 }
 
+// ListServicesParams defines parameters for ListServices.
+type ListServicesParams struct {
+	// Device Only the services of this device.
+	Device *string `form:"device,omitempty" json:"device,omitempty"`
+
+	// VirtualMachine Only the services of this virtual machine.
+	VirtualMachine *string `form:"virtualMachine,omitempty" json:"virtualMachine,omitempty"`
+}
+
 // ListVirtualJournalEntriesParams defines parameters for ListVirtualJournalEntries.
 type ListVirtualJournalEntriesParams struct {
 	// Limit Maximum entries to return.
@@ -744,6 +827,9 @@ type ListVirtualJournalEntriesParams struct {
 
 // CreateAddressRangeJSONRequestBody defines body for CreateAddressRange for application/json ContentType.
 type CreateAddressRangeJSONRequestBody = CreateAddressRangeRequest
+
+// UpdateAddressJSONRequestBody defines body for UpdateAddress for application/json ContentType.
+type UpdateAddressJSONRequestBody = UpdateAddressRequest
 
 // CreateCableJSONRequestBody defines body for CreateCable for application/json ContentType.
 type CreateCableJSONRequestBody = CreateCableRequest
@@ -829,6 +915,12 @@ type CreatePowerCableJSONRequestBody = CreatePowerCableRequest
 // CreatePrefixJSONRequestBody defines body for CreatePrefix for application/json ContentType.
 type CreatePrefixJSONRequestBody = CreatePrefixRequest
 
+// CreateServiceJSONRequestBody defines body for CreateService for application/json ContentType.
+type CreateServiceJSONRequestBody = CreateServiceRequest
+
+// UpdateServiceJSONRequestBody defines body for UpdateService for application/json ContentType.
+type UpdateServiceJSONRequestBody = UpdateServiceRequest
+
 // CreateSiteJSONRequestBody defines body for CreateSite for application/json ContentType.
 type CreateSiteJSONRequestBody = CreateNameRequest
 
@@ -887,7 +979,10 @@ type ServerInterface interface {
 	ListPrefixAddresses(w http.ResponseWriter, r *http.Request, params ListPrefixAddressesParams)
 
 	// (DELETE /api/addresses/{identifier})
-	DeleteAddress(w http.ResponseWriter, r *http.Request, identifier int32)
+	DeleteAddress(w http.ResponseWriter, r *http.Request, identifier int64)
+
+	// (PATCH /api/addresses/{identifier})
+	UpdateAddress(w http.ResponseWriter, r *http.Request, identifier int64)
 
 	// (GET /api/cables)
 	ListCables(w http.ResponseWriter, r *http.Request)
@@ -896,7 +991,7 @@ type ServerInterface interface {
 	CreateCable(w http.ResponseWriter, r *http.Request)
 
 	// (DELETE /api/cables/{identifier})
-	DeleteCable(w http.ResponseWriter, r *http.Request, identifier int32)
+	DeleteCable(w http.ResponseWriter, r *http.Request, identifier int64)
 
 	// (GET /api/choice-sets)
 	ListChoiceSets(w http.ResponseWriter, r *http.Request)
@@ -1040,10 +1135,10 @@ type ServerInterface interface {
 	GetAnsibleInventory(w http.ResponseWriter, r *http.Request, params GetAnsibleInventoryParams)
 
 	// (DELETE /api/journal-entries/{identifier})
-	DeleteJournalEntry(w http.ResponseWriter, r *http.Request, identifier int32)
+	DeleteJournalEntry(w http.ResponseWriter, r *http.Request, identifier int64)
 
 	// (PATCH /api/journal-entries/{identifier})
-	UpdateJournalEntry(w http.ResponseWriter, r *http.Request, identifier int32)
+	UpdateJournalEntry(w http.ResponseWriter, r *http.Request, identifier int64)
 
 	// (GET /api/locations)
 	ListLocations(w http.ResponseWriter, r *http.Request)
@@ -1074,6 +1169,18 @@ type ServerInterface interface {
 
 	// (POST /api/prefixes)
 	CreatePrefix(w http.ResponseWriter, r *http.Request)
+
+	// (GET /api/services)
+	ListServices(w http.ResponseWriter, r *http.Request, params ListServicesParams)
+
+	// (POST /api/services)
+	CreateService(w http.ResponseWriter, r *http.Request)
+
+	// (DELETE /api/services/{identifier})
+	DeleteService(w http.ResponseWriter, r *http.Request, identifier int64)
+
+	// (PATCH /api/services/{identifier})
+	UpdateService(w http.ResponseWriter, r *http.Request, identifier int64)
 
 	// (GET /api/sites)
 	ListSites(w http.ResponseWriter, r *http.Request)
@@ -1249,9 +1356,9 @@ func (siw *ServerInterfaceWrapper) DeleteAddress(w http.ResponseWriter, r *http.
 	_ = err
 
 	// ------------- Path parameter "identifier" -------------
-	var identifier int32
+	var identifier int64
 
-	err = runtime.BindStyledParameterWithOptions("simple", "identifier", r.PathValue("identifier"), &identifier, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int32", ValueIsUnescaped: true})
+	err = runtime.BindStyledParameterWithOptions("simple", "identifier", r.PathValue("identifier"), &identifier, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
 	if err != nil {
 		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "identifier", Err: err})
 		return
@@ -1259,6 +1366,32 @@ func (siw *ServerInterfaceWrapper) DeleteAddress(w http.ResponseWriter, r *http.
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.DeleteAddress(w, r, identifier)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateAddress operation middleware
+func (siw *ServerInterfaceWrapper) UpdateAddress(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "identifier" -------------
+	var identifier int64
+
+	err = runtime.BindStyledParameterWithOptions("simple", "identifier", r.PathValue("identifier"), &identifier, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "identifier", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateAddress(w, r, identifier)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -1303,9 +1436,9 @@ func (siw *ServerInterfaceWrapper) DeleteCable(w http.ResponseWriter, r *http.Re
 	_ = err
 
 	// ------------- Path parameter "identifier" -------------
-	var identifier int32
+	var identifier int64
 
-	err = runtime.BindStyledParameterWithOptions("simple", "identifier", r.PathValue("identifier"), &identifier, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int32", ValueIsUnescaped: true})
+	err = runtime.BindStyledParameterWithOptions("simple", "identifier", r.PathValue("identifier"), &identifier, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
 	if err != nil {
 		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "identifier", Err: err})
 		return
@@ -2499,9 +2632,9 @@ func (siw *ServerInterfaceWrapper) DeleteJournalEntry(w http.ResponseWriter, r *
 	_ = err
 
 	// ------------- Path parameter "identifier" -------------
-	var identifier int32
+	var identifier int64
 
-	err = runtime.BindStyledParameterWithOptions("simple", "identifier", r.PathValue("identifier"), &identifier, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int32", ValueIsUnescaped: true})
+	err = runtime.BindStyledParameterWithOptions("simple", "identifier", r.PathValue("identifier"), &identifier, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
 	if err != nil {
 		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "identifier", Err: err})
 		return
@@ -2525,9 +2658,9 @@ func (siw *ServerInterfaceWrapper) UpdateJournalEntry(w http.ResponseWriter, r *
 	_ = err
 
 	// ------------- Path parameter "identifier" -------------
-	var identifier int32
+	var identifier int64
 
-	err = runtime.BindStyledParameterWithOptions("simple", "identifier", r.PathValue("identifier"), &identifier, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int32", ValueIsUnescaped: true})
+	err = runtime.BindStyledParameterWithOptions("simple", "identifier", r.PathValue("identifier"), &identifier, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
 	if err != nil {
 		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "identifier", Err: err})
 		return
@@ -2675,6 +2808,118 @@ func (siw *ServerInterfaceWrapper) CreatePrefix(w http.ResponseWriter, r *http.R
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.CreatePrefix(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListServices operation middleware
+func (siw *ServerInterfaceWrapper) ListServices(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListServicesParams
+
+	// ------------- Optional query parameter "device" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "device", r.URL.Query(), &params.Device, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "device"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "device", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "virtualMachine" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "virtualMachine", r.URL.Query(), &params.VirtualMachine, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "virtualMachine"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "virtualMachine", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListServices(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateService operation middleware
+func (siw *ServerInterfaceWrapper) CreateService(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateService(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteService operation middleware
+func (siw *ServerInterfaceWrapper) DeleteService(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "identifier" -------------
+	var identifier int64
+
+	err = runtime.BindStyledParameterWithOptions("simple", "identifier", r.PathValue("identifier"), &identifier, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "identifier", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteService(w, r, identifier)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateService operation middleware
+func (siw *ServerInterfaceWrapper) UpdateService(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "identifier" -------------
+	var identifier int64
+
+	err = runtime.BindStyledParameterWithOptions("simple", "identifier", r.PathValue("identifier"), &identifier, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "identifier", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateService(w, r, identifier)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -3627,7 +3872,12 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/virtual-machines/{name}/journal-entries", wrapper.AddVirtualJournalEntry)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/journal-entries/{identifier}", wrapper.DeleteJournalEntry)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/api/journal-entries/{identifier}", wrapper.UpdateJournalEntry)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/services", wrapper.ListServices)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/services", wrapper.CreateService)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/services/{identifier}", wrapper.DeleteService)
+	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/api/services/{identifier}", wrapper.UpdateService)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/addresses/{identifier}", wrapper.DeleteAddress)
+	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/api/addresses/{identifier}", wrapper.UpdateAddress)
 
 	return m
 }
@@ -3810,7 +4060,7 @@ func (response ListPrefixAddresses503JSONResponse) VisitListPrefixAddressesRespo
 }
 
 type DeleteAddressRequestObject struct {
-	Identifier int32 `json:"identifier"`
+	Identifier int64 `json:"identifier"`
 }
 
 type DeleteAddressResponseObject interface {
@@ -3870,6 +4120,85 @@ func (response DeleteAddress500JSONResponse) VisitDeleteAddressResponse(w http.R
 type DeleteAddress503JSONResponse Error
 
 func (response DeleteAddress503JSONResponse) VisitDeleteAddressResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAddressRequestObject struct {
+	Identifier int64 `json:"identifier"`
+	Body       *UpdateAddressJSONRequestBody
+}
+
+type UpdateAddressResponseObject interface {
+	VisitUpdateAddressResponse(w http.ResponseWriter) error
+}
+
+type UpdateAddress200JSONResponse Address
+
+func (response UpdateAddress200JSONResponse) VisitUpdateAddressResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAddress400JSONResponse Error
+
+func (response UpdateAddress400JSONResponse) VisitUpdateAddressResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAddress404JSONResponse Error
+
+func (response UpdateAddress404JSONResponse) VisitUpdateAddressResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAddress500JSONResponse ErrorResponse
+
+func (response UpdateAddress500JSONResponse) VisitUpdateAddressResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAddress503JSONResponse Error
+
+func (response UpdateAddress503JSONResponse) VisitUpdateAddressResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -3995,7 +4324,7 @@ func (response CreateCable503JSONResponse) VisitCreateCableResponse(w http.Respo
 }
 
 type DeleteCableRequestObject struct {
-	Identifier int32 `json:"identifier"`
+	Identifier int64 `json:"identifier"`
 }
 
 type DeleteCableResponseObject interface {
@@ -7343,7 +7672,7 @@ func (response GetAnsibleInventory503JSONResponse) VisitGetAnsibleInventoryRespo
 }
 
 type DeleteJournalEntryRequestObject struct {
-	Identifier int32 `json:"identifier"`
+	Identifier int64 `json:"identifier"`
 }
 
 type DeleteJournalEntryResponseObject interface {
@@ -7415,7 +7744,7 @@ func (response DeleteJournalEntry503JSONResponse) VisitDeleteJournalEntryRespons
 }
 
 type UpdateJournalEntryRequestObject struct {
-	Identifier int32 `json:"identifier"`
+	Identifier int64 `json:"identifier"`
 	Body       *UpdateJournalEntryJSONRequestBody
 }
 
@@ -8047,6 +8376,299 @@ func (response CreatePrefix500JSONResponse) VisitCreatePrefixResponse(w http.Res
 type CreatePrefix503JSONResponse Error
 
 func (response CreatePrefix503JSONResponse) VisitCreatePrefixResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListServicesRequestObject struct {
+	Params ListServicesParams
+}
+
+type ListServicesResponseObject interface {
+	VisitListServicesResponse(w http.ResponseWriter) error
+}
+
+type ListServices200JSONResponse []*Service
+
+func (response ListServices200JSONResponse) VisitListServicesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListServices400JSONResponse Error
+
+func (response ListServices400JSONResponse) VisitListServicesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListServices500JSONResponse ErrorResponse
+
+func (response ListServices500JSONResponse) VisitListServicesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListServices503JSONResponse Error
+
+func (response ListServices503JSONResponse) VisitListServicesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateServiceRequestObject struct {
+	Body *CreateServiceJSONRequestBody
+}
+
+type CreateServiceResponseObject interface {
+	VisitCreateServiceResponse(w http.ResponseWriter) error
+}
+
+type CreateService201JSONResponse Service
+
+func (response CreateService201JSONResponse) VisitCreateServiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateService400JSONResponse Error
+
+func (response CreateService400JSONResponse) VisitCreateServiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateService404JSONResponse Error
+
+func (response CreateService404JSONResponse) VisitCreateServiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateService500JSONResponse ErrorResponse
+
+func (response CreateService500JSONResponse) VisitCreateServiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateService503JSONResponse Error
+
+func (response CreateService503JSONResponse) VisitCreateServiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteServiceRequestObject struct {
+	Identifier int64 `json:"identifier"`
+}
+
+type DeleteServiceResponseObject interface {
+	VisitDeleteServiceResponse(w http.ResponseWriter) error
+}
+
+type DeleteService204Response struct {
+}
+
+func (response DeleteService204Response) VisitDeleteServiceResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteService400JSONResponse Error
+
+func (response DeleteService400JSONResponse) VisitDeleteServiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteService404JSONResponse Error
+
+func (response DeleteService404JSONResponse) VisitDeleteServiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteService500JSONResponse ErrorResponse
+
+func (response DeleteService500JSONResponse) VisitDeleteServiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteService503JSONResponse Error
+
+func (response DeleteService503JSONResponse) VisitDeleteServiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateServiceRequestObject struct {
+	Identifier int64 `json:"identifier"`
+	Body       *UpdateServiceJSONRequestBody
+}
+
+type UpdateServiceResponseObject interface {
+	VisitUpdateServiceResponse(w http.ResponseWriter) error
+}
+
+type UpdateService200JSONResponse Service
+
+func (response UpdateService200JSONResponse) VisitUpdateServiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateService400JSONResponse Error
+
+func (response UpdateService400JSONResponse) VisitUpdateServiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateService404JSONResponse Error
+
+func (response UpdateService404JSONResponse) VisitUpdateServiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateService500JSONResponse ErrorResponse
+
+func (response UpdateService500JSONResponse) VisitUpdateServiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateService503JSONResponse Error
+
+func (response UpdateService503JSONResponse) VisitUpdateServiceResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -10191,6 +10813,9 @@ type StrictServerInterface interface {
 	// (DELETE /api/addresses/{identifier})
 	DeleteAddress(ctx context.Context, request DeleteAddressRequestObject) (DeleteAddressResponseObject, error)
 
+	// (PATCH /api/addresses/{identifier})
+	UpdateAddress(ctx context.Context, request UpdateAddressRequestObject) (UpdateAddressResponseObject, error)
+
 	// (GET /api/cables)
 	ListCables(ctx context.Context, request ListCablesRequestObject) (ListCablesResponseObject, error)
 
@@ -10376,6 +11001,18 @@ type StrictServerInterface interface {
 
 	// (POST /api/prefixes)
 	CreatePrefix(ctx context.Context, request CreatePrefixRequestObject) (CreatePrefixResponseObject, error)
+
+	// (GET /api/services)
+	ListServices(ctx context.Context, request ListServicesRequestObject) (ListServicesResponseObject, error)
+
+	// (POST /api/services)
+	CreateService(ctx context.Context, request CreateServiceRequestObject) (CreateServiceResponseObject, error)
+
+	// (DELETE /api/services/{identifier})
+	DeleteService(ctx context.Context, request DeleteServiceRequestObject) (DeleteServiceResponseObject, error)
+
+	// (PATCH /api/services/{identifier})
+	UpdateService(ctx context.Context, request UpdateServiceRequestObject) (UpdateServiceResponseObject, error)
 
 	// (GET /api/sites)
 	ListSites(ctx context.Context, request ListSitesRequestObject) (ListSitesResponseObject, error)
@@ -10595,7 +11232,7 @@ func (sh *strictHandler) ListPrefixAddresses(w http.ResponseWriter, r *http.Requ
 }
 
 // DeleteAddress operation middleware
-func (sh *strictHandler) DeleteAddress(w http.ResponseWriter, r *http.Request, identifier int32) {
+func (sh *strictHandler) DeleteAddress(w http.ResponseWriter, r *http.Request, identifier int64) {
 	var request DeleteAddressRequestObject
 
 	request.Identifier = identifier
@@ -10613,6 +11250,39 @@ func (sh *strictHandler) DeleteAddress(w http.ResponseWriter, r *http.Request, i
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(DeleteAddressResponseObject); ok {
 		if err := validResponse.VisitDeleteAddressResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateAddress operation middleware
+func (sh *strictHandler) UpdateAddress(w http.ResponseWriter, r *http.Request, identifier int64) {
+	var request UpdateAddressRequestObject
+
+	request.Identifier = identifier
+
+	var body UpdateAddressJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateAddress(ctx, request.(UpdateAddressRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateAddress")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateAddressResponseObject); ok {
+		if err := validResponse.VisitUpdateAddressResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -10676,7 +11346,7 @@ func (sh *strictHandler) CreateCable(w http.ResponseWriter, r *http.Request) {
 }
 
 // DeleteCable operation middleware
-func (sh *strictHandler) DeleteCable(w http.ResponseWriter, r *http.Request, identifier int32) {
+func (sh *strictHandler) DeleteCable(w http.ResponseWriter, r *http.Request, identifier int64) {
 	var request DeleteCableRequestObject
 
 	request.Identifier = identifier
@@ -12050,7 +12720,7 @@ func (sh *strictHandler) GetAnsibleInventory(w http.ResponseWriter, r *http.Requ
 }
 
 // DeleteJournalEntry operation middleware
-func (sh *strictHandler) DeleteJournalEntry(w http.ResponseWriter, r *http.Request, identifier int32) {
+func (sh *strictHandler) DeleteJournalEntry(w http.ResponseWriter, r *http.Request, identifier int64) {
 	var request DeleteJournalEntryRequestObject
 
 	request.Identifier = identifier
@@ -12076,7 +12746,7 @@ func (sh *strictHandler) DeleteJournalEntry(w http.ResponseWriter, r *http.Reque
 }
 
 // UpdateJournalEntry operation middleware
-func (sh *strictHandler) UpdateJournalEntry(w http.ResponseWriter, r *http.Request, identifier int32) {
+func (sh *strictHandler) UpdateJournalEntry(w http.ResponseWriter, r *http.Request, identifier int64) {
 	var request UpdateJournalEntryRequestObject
 
 	request.Identifier = identifier
@@ -12376,6 +13046,122 @@ func (sh *strictHandler) CreatePrefix(w http.ResponseWriter, r *http.Request) {
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(CreatePrefixResponseObject); ok {
 		if err := validResponse.VisitCreatePrefixResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListServices operation middleware
+func (sh *strictHandler) ListServices(w http.ResponseWriter, r *http.Request, params ListServicesParams) {
+	var request ListServicesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListServices(ctx, request.(ListServicesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListServices")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListServicesResponseObject); ok {
+		if err := validResponse.VisitListServicesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateService operation middleware
+func (sh *strictHandler) CreateService(w http.ResponseWriter, r *http.Request) {
+	var request CreateServiceRequestObject
+
+	var body CreateServiceJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateService(ctx, request.(CreateServiceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateService")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateServiceResponseObject); ok {
+		if err := validResponse.VisitCreateServiceResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteService operation middleware
+func (sh *strictHandler) DeleteService(w http.ResponseWriter, r *http.Request, identifier int64) {
+	var request DeleteServiceRequestObject
+
+	request.Identifier = identifier
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteService(ctx, request.(DeleteServiceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteService")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteServiceResponseObject); ok {
+		if err := validResponse.VisitDeleteServiceResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateService operation middleware
+func (sh *strictHandler) UpdateService(w http.ResponseWriter, r *http.Request, identifier int64) {
+	var request UpdateServiceRequestObject
+
+	request.Identifier = identifier
+
+	var body UpdateServiceJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateService(ctx, request.(UpdateServiceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateService")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateServiceResponseObject); ok {
+		if err := validResponse.VisitUpdateServiceResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -13301,125 +14087,135 @@ func (sh *strictHandler) CreateWirelessNetwork(w http.ResponseWriter, r *http.Re
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
+	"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",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

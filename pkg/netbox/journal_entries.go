@@ -10,7 +10,7 @@ import (
 func (c *Client) journalEntries(
 	x context.Context,
 	objectType string,
-	objectIdentifier int32,
+	objectIdentifier int64,
 	limit int32,
 	offset int32,
 ) ([]*journal_entry.Entry, error) {
@@ -20,8 +20,8 @@ func (c *Client) journalEntries(
 
 	result, _, e := c.client.ExtrasAPI.
 		ExtrasJournalEntriesList(x).
-		AssignedObjectType(objectType).
-		AssignedObjectId([]int32{objectIdentifier}).
+		AssignedObjectType([]string{objectType}).
+		AssignedObjectId([]int64{objectIdentifier}).
 		Ordering("-created").
 		Limit(limit).
 		Offset(offset).

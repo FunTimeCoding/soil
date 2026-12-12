@@ -20,11 +20,14 @@ func main() {
 	a.Web()
 	a.Metric()
 	a.Inventory()
+	a.Database()
 	a.Parse()
 	o := option.New()
 	o.Read(a)
+	o.PostgresLocator = a.GetString(argumentConstant.Postgres)
+	o.LitePath = a.GetString(argumentConstant.Lite)
 	o.Metric.Address = a.MetricAddress()
-	o.Alertmanager = option.BuildAlertmanager(system.User().Username)
+	o.Alertmanager = option.BuildAlertmanager()
 	o.Inventory = inventory.Load[instance.Instance](
 		a.GetString(argumentConstant.Inventory),
 	)

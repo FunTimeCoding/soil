@@ -2,12 +2,11 @@ package netbox
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/integers64"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
-	"github.com/netbox-community/go-netbox/v4"
 	"net"
 )
 
@@ -15,7 +14,7 @@ func (c *Client) UpdateInterface(
 	x context.Context,
 	d *device.Device,
 	name string,
-	t netbox.InterfaceTypeValue,
+	t netbox.BulkInterfaceRequestType,
 	h net.HardwareAddr,
 ) (*network.Interface, error) {
 	p, e := c.EnsurePhysical(x, h)
@@ -33,7 +32,7 @@ func (c *Client) UpdateInterface(
 	var assigned bool
 
 	if p.ObjectType == constant.InterfaceAddress {
-		if integers64.To32(p.ObjectIdentifier) == i.Identifier {
+		if p.ObjectIdentifier == i.Identifier {
 			assigned = true
 		}
 	}
@@ -46,18 +45,8 @@ func (c *Client) UpdateInterface(
 		}
 	}
 
-	v := netbox.NewBriefDeviceRequest()
-	v.SetName(d.Name)
-	q := netbox.NewWritableInterfaceRequest(
-		netbox.BriefDeviceRequestAsBriefInterfaceRequestDevice(v),
-		name,
-		t,
-	)
-	q.SetPrimaryMacAddress(
-		netbox.BriefMACAddressRequestAsInterfaceRequestPrimaryMacAddress(
-			netbox.NewBriefMACAddressRequest(h.String()),
-		),
-	)
+	q := netbox.NewWritableInterfaceRequest(d.Identifier, name, t)
+	q.SetPrimaryMacAddress(p.Identifier)
 	j, h2 := c.DeviceInterface(x, d, name)
 
 	if h2 != nil {

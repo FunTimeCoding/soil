@@ -9,6 +9,8 @@ func (g *Guard) Attempt(
 	trial, e := g.admit()
 
 	if e != nil {
+		g.count(e)
+
 		return e
 	}
 
@@ -35,9 +37,12 @@ func (g *Guard) Attempt(
 
 	if h := g.Unavailable(); h != nil {
 		g.awaken()
+		g.count(h)
 
 		return h
 	}
+
+	g.count(refused)
 
 	return refused
 }

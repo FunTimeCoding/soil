@@ -1,6 +1,6 @@
 package physical_address
 
-import "github.com/netbox-community/go-netbox/v4"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
 func NewSlice(v []netbox.MACAddress) []*Address {
 	var result []*Address

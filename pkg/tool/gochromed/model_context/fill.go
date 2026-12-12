@@ -25,7 +25,7 @@ func (s *Server) Fill(
 	v, e := s.service.Fill(x, r)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	if !r.Snapshot {

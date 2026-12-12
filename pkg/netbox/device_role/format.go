@@ -10,7 +10,7 @@ func (r *Role) Format(f *option.Format) string {
 	s := status.New(f)
 
 	if f.HasTag(consoleConstant.TagIdentifier) {
-		s.Integer32(r.Identifier)
+		s.Integer64(r.Identifier)
 	}
 
 	s.String(r.formatName(f)).RawList(r.Raw)

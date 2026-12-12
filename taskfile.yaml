@@ -108,6 +108,33 @@ tasks:
     - cd pkg/tool/gotelemetryd/generated/client && oapi-codegen --config config.yaml ../server/openapi.yaml
     - cd pkg/tool/gotelemetryd/generated/server && oapi-codegen --config config.yaml openapi.yaml
     silent: true
+  generate-netbox:
+    # NetBox commits contrib/openapi.json at each release tag; the version
+    # follows the NetBox instance. The schema stays in tmp, only the client
+    # it generates is kept.
+    vars:
+      VERSION: v4.7.6
+      SCHEMA: tmp/netbox-schema
+      OUT: pkg/netbox/generated/client
+    cmds:
+    - |
+      mkdir -p {{.SCHEMA}}
+      curl -fsSL 'https://raw.githubusercontent.com/netbox-community/netbox/{{.VERSION}}/contrib/openapi.json' -o {{.SCHEMA}}/openapi.json
+      go run ./cmd/gonetbox schema --source {{.SCHEMA}}/openapi.json --output {{.SCHEMA}}/reshaped.json
+      rm -rf {{.OUT}}
+      mkdir -p {{.OUT}}
+      printf '%s\n' go.mod go.sum README.md git_push.sh .travis.yml 'api/**' .gitignore 'docs/**' 'test/**' \
+        > {{.OUT}}/.openapi-generator-ignore
+      openapi-generator generate \
+        -i {{.SCHEMA}}/reshaped.json \
+        -g go \
+        -o {{.OUT}} \
+        --inline-schema-options RESOLVE_INLINE_ENUMS=true \
+        --additional-properties=packageName=netbox,withGoMod=false,disallowAdditionalPropertiesIfNotPresent=false,generateInterfaces=true,enumClassPrefix=true,useDefaultValuesForRequiredVars=true \
+        --global-property apiTests=false,modelTests=false,apiDocs=false,modelDocs=false \
+        > /dev/null
+      rm -rf {{.OUT}}/.openapi-generator {{.OUT}}/.openapi-generator-ignore {{.SCHEMA}}
+    silent: true
   build: {cmds: ['go run cmd/gobuild/main.go build'], silent: true}
   update: {cmds: ['gomodule update'], silent: true}
   update-library: {cmds: [true], silent: true}

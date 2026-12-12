@@ -8,7 +8,7 @@ import (
 
 func LabeledVirtualMachines(
 	v []*virtual_machine.Machine,
-	grouped map[int32][]*label.Label,
+	grouped map[int64][]*label.Label,
 ) []*server.VirtualMachine {
 	result := make([]*server.VirtualMachine, 0, len(v))
 

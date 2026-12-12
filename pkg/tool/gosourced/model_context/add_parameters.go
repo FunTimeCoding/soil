@@ -60,7 +60,7 @@ func (s *Server) addParameters(
 	)
 
 	if e != nil {
-		return s.captureFail(x, e)
+		return s.answer(x, e)
 	}
 
 	return answerConcerns(r)

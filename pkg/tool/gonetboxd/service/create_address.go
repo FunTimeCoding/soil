@@ -12,6 +12,7 @@ func (s *Service) CreateAddress(
 	interfaceName string,
 	address string,
 	status string,
+	domainName string,
 ) (*internet_address.Address, error) {
 	return peer.Guarded(
 		context.WithoutCancel(x),
@@ -29,7 +30,13 @@ func (s *Service) CreateAddress(
 				return nil, e
 			}
 
-			return s.client.CreateAddress(y, i.Identifier, address, status)
+			return s.client.CreateAddress(
+				y,
+				i.Identifier,
+				address,
+				status,
+				domainName,
+			)
 		},
 	)
 }

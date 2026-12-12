@@ -2,9 +2,9 @@ package network
 
 import (
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/network"
 	networkConstant "github.com/funtimecoding/soil/pkg/network/constant"
-	"github.com/netbox-community/go-netbox/v4"
 	"net"
 )
 

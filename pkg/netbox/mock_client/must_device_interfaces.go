@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustDeviceInterfaces(
 	x context.Context,
-	device int32,
+	device int64,
 ) []*network.Interface {
 	result, e := c.DeviceInterfaces(x, device)
 	errors.PanicOnError(e)

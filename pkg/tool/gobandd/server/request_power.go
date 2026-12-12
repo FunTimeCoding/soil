@@ -26,9 +26,7 @@ func (s *Server) RequestPower(
 	}
 
 	if e != nil {
-		return server.RequestPower500JSONResponse(
-			*s.captureFail(x, e, e.Error()),
-		), nil
+		return server.RequestPower500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	change, f := s.service.Power(
@@ -55,7 +53,7 @@ func (s *Server) RequestPower(
 	}
 
 	if f != nil {
-		return server.RequestPower500JSONResponse(*s.captureDetail(x, f)), nil
+		return server.RequestPower500JSONResponse(*s.answer(x, f)), nil
 	}
 
 	return server.RequestPower200JSONResponse{

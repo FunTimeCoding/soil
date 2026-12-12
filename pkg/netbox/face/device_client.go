@@ -85,7 +85,7 @@ type DeviceClient interface {
 	) (*device.Device, error)
 	DeleteDevice(
 		x context.Context,
-		identifier int32,
+		identifier int64,
 	) error
 	DeviceExists(
 		x context.Context,

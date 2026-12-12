@@ -21,7 +21,7 @@ func (c *Client) AddVirtualJournalEntry(
 	return c.addJournalEntry(
 		x,
 		constant.VirtualMachineAddress,
-		int64(m.Identifier),
+		m.Identifier,
 		kind,
 		comments,
 	)

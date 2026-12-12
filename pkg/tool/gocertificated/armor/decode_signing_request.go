@@ -2,16 +2,35 @@ package armor
 
 import (
 	"crypto/x509"
-	"github.com/funtimecoding/soil/pkg/errors"
+	"encoding/pem"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 )
 
-func DecodeSigningRequest(b []byte) *x509.CertificateRequest {
-	r, e := x509.ParseCertificateRequest(
-		decodeBlock(b, constant.SigningRequestBlock),
-	)
-	errors.PanicOnError(e)
-	errors.PanicOnError(r.CheckSignature())
+func DecodeSigningRequest(b []byte) (*x509.CertificateRequest, error) {
+	block, _ := pem.Decode(b)
 
-	return r
+	if block == nil {
+		return nil, validation.New(constant.RequestNotArmored)
+	}
+
+	if block.Type != constant.SigningRequestBlock {
+		return nil, validation.New(
+			constant.RequestBlockMismatch,
+			block.Type,
+			constant.SigningRequestBlock,
+		)
+	}
+
+	r, e := x509.ParseCertificateRequest(block.Bytes)
+
+	if e != nil {
+		return nil, validation.New(constant.RequestUnparsable, e)
+	}
+
+	if f := r.CheckSignature(); f != nil {
+		return nil, validation.New(constant.RequestSignatureRefused, f)
+	}
+
+	return r, nil
 }

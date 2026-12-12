@@ -141,11 +141,7 @@ func TestRenameSymbolNamesPackageThatDoesNotLoad(t *testing.T) {
 			"new_name":     "IsGenerated",
 		},
 	)
-	assert.StringContains(
-		t,
-		"module does not load: example/pkg/broken",
-		e.Error(),
-	)
+	assert.StringContains(t, "does not load: example/pkg/broken", e.Error())
 }
 
 func TestRenameSymbolToUnexportedBlocked(t *testing.T) {

@@ -11,6 +11,7 @@ import (
 func (c *Client) SetMatcherSilence(
 	alert string,
 	narrow labels.Matchers,
+	author string,
 	comment string,
 	d time.Duration,
 	r *rule_list.List,
@@ -45,8 +46,15 @@ func (c *Client) SetMatcherSilence(
 	t := time.Now()
 
 	if s == nil {
-		return c.postMatchers("", matchers, comment, t, t.Add(d))
+		return c.postMatchers("", matchers, author, comment, t, t.Add(d))
 	}
 
-	return c.postMatchers(s.Identifier, matchers, comment, *s.Start, t.Add(d))
+	return c.postMatchers(
+		s.Identifier,
+		matchers,
+		author,
+		comment,
+		*s.Start,
+		t.Add(d),
+	)
 }

@@ -37,6 +37,13 @@ type CustomizationClient interface {
 		name string,
 		label string,
 		choiceSet string,
+		objectTypes []string,
+	) (*custom_field.Field, error)
+	CreateTextField(
+		x context.Context,
+		name string,
+		label string,
+		objectTypes []string,
 	) (*custom_field.Field, error)
 	CustomFields(x context.Context) ([]*custom_field.Field, error)
 	DeleteChoiceSet(

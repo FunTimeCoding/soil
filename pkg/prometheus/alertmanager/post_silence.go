@@ -12,6 +12,7 @@ func (c *Client) PostSilence(
 	return c.postMatchers(
 		identifier,
 		silenceMatchers(alert, nil),
+		c.author,
 		comment,
 		start,
 		end,

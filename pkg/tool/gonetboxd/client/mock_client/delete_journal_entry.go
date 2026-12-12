@@ -4,7 +4,7 @@ import "context"
 
 func (c *Client) DeleteJournalEntry(
 	_ context.Context,
-	_ int32,
+	_ int64,
 ) error {
 	return c.Failure
 }

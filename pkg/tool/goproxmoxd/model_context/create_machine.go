@@ -24,17 +24,17 @@ func (s *Server) CreateMachine(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	identifier, e := s.service.CreateMachine(x, instance, &a)
 
 	if e != nil {
 		if validation.Is(e) {
-			return s.captureDetail(x, e)
+			return s.answer(x, e)
 		}
 
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.SuccessAny(

@@ -4,6 +4,7 @@ func (s *Server) register() {
 	s.registerDevices()
 	s.registerInterfaces()
 	s.registerAddressing()
+	s.registerServices()
 	s.registerCatalog()
 	s.registerClusters()
 	s.registerVirtualMachines()

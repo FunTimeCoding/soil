@@ -4,7 +4,7 @@ import "context"
 
 func (s *Service) DeleteCable(
 	x context.Context,
-	identifier int32,
+	identifier int64,
 ) error {
 	return s.guard.Attempt(
 		context.WithoutCancel(x),

@@ -23,7 +23,7 @@ func (s *Server) Click(
 	)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	if !observe {

@@ -21,5 +21,9 @@ func Certificate(r *record.Record) *server.CertificateResponse {
 		result.Host = &h
 	}
 
+	if r.Replaces != "" {
+		result.Replaces = &r.Replaces
+	}
+
 	return result
 }

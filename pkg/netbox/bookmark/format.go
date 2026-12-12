@@ -10,7 +10,7 @@ func (b *Bookmark) Format(f *option.Format) string {
 	s := status.New(f)
 
 	if f.HasTag(consoleConstant.TagIdentifier) {
-		s.Integer32(b.Identifier)
+		s.Integer64(b.Identifier)
 	}
 
 	s.String(b.Display).String(b.ObjectType).String(b.Link).RawList(b.Raw)

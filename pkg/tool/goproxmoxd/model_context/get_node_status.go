@@ -19,13 +19,13 @@ func (s *Server) GetNodeStatus(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	result, e := s.service.GetNodeStatus(x, instance, a.Node)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.SuccessAny(result)

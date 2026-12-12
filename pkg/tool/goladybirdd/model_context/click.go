@@ -16,7 +16,7 @@ func (s *Server) Click(
 	v, e := s.service.Click(x, a.TabIdentifier, a.UID, observe)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	if !observe {

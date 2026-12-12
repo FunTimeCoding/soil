@@ -13,5 +13,8 @@ const (
 	FixtureUnclosedRun         = "package gotestd\n\nfunc Run() {\n\td := daemon.New()\n\tlifecycle.New()\n}\n"
 	FixtureClockRun            = "package gotestd\n\nfunc Run() {\n\td := daemon.New()\n\tdefer d.Close()\n\tlifecycle.New().WithWorker(worker.New())\n}\n"
 	FixtureClientRun           = "package gotestd\n\nfunc Run() {\n\tc := alfa.NewClient()\n\td := daemon.New(c)\n\tdefer d.Close()\n\tlifecycle.New()\n}\n"
+	FixtureLocalOpenRun        = "package gotestd\n\nfunc Run(o *option.Option) {\n\td := daemon.New()\n\tdefer d.Close()\n\tc := lifecycle.New()\n\tc.NewServer()\n\to.OpenStore()\n\tserver.New(func(g *guard.Mux) {\n\t\tg.OpenMount(\"/\")\n\t})\n}\n"
+	FixtureMeteredRun          = "package gotestd\n\nfunc Run() {\n\tm := metric.New()\n\td := daemon.New(m.Registry())\n\tdefer d.Close()\n\tlifecycle.New().WithWorkers(d.Workers()...)\n}\n"
+	FixtureMeasuredRun         = "package gotestd\n\nfunc Run() {\n\tm := metric.New()\n\td := daemon.New(m.Registry())\n\tdefer d.Close()\n\tm.Peers(d.Workers())\n\tlifecycle.New().WithWorkers(d.Workers()...)\n}\n"
 	FixtureMapperService       = "package book\n\nimport \"gorm.io/gorm\"\n\ntype Service struct{ mapper *gorm.DB }\n"
 )

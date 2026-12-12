@@ -11,11 +11,14 @@ import (
 
 type Observe struct {
 	option.Web
-	Metric       option.Web
-	Inventory    *instance.Inventory
-	Dashboards   map[string][]*dashboard.Dashboard
-	Clock        func() time.Time
-	Grafana      func(*instance.Instance) grafanaFace.GrafanaClient
-	Prometheus   func(*instance.Instance) (face.PrometheusClient, error)
-	Alertmanager func(*instance.Instance) (face.AlertmanagerClient, error)
+	Metric          option.Web
+	Inventory       *instance.Inventory
+	PostgresLocator string
+	LitePath        string
+	Dashboards      map[string][]*dashboard.Dashboard
+	Clock           func() time.Time
+	Grafana         func(*instance.Instance) grafanaFace.GrafanaClient
+	Prometheus      func(*instance.Instance) (face.PrometheusClient, error)
+	Alertmanager    func(*instance.Instance) (face.AlertmanagerClient, error)
+	Loki            func(*instance.Instance) (face.LokiClient, error)
 }

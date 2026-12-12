@@ -18,7 +18,8 @@ A `constant` package has one name across the tree. Your own domain's
 do), is imported plain. Every other `constant` carries its domain, collision or
 not: `webConstant`, `consoleConstant`, `stringsConstant`. A snake_case domain
 joins lower camel, `goModConstant`, and the global `pkg/constant` takes the
-module's name: `soil` in soil, `mint` in mint.
+module's name: `soil` in soil, a downstream repository's own name in that
+repository.
 
 Any other package takes an alias only when names collide in the same file. The
 plain name goes, in order, to the standard library, the import sharing the

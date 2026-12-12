@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
+	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
 )
 
@@ -12,18 +13,13 @@ func (s *Server) CreateVirtualAddress(
 	x context.Context,
 	r server.CreateVirtualAddressRequestObject,
 ) (server.CreateVirtualAddressResponseObject, error) {
-	status := ""
-
-	if r.Body.Status != nil {
-		status = *r.Body.Status
-	}
-
 	a, e := s.service.CreateVirtualAddress(
 		x,
 		r.Name,
 		r.Body.Interface,
 		r.Body.Address,
-		status,
+		text(r.Body.Status),
+		text(r.Body.DomainName),
 	)
 
 	if not_found.Is(e) {
@@ -42,8 +38,5 @@ func (s *Server) CreateVirtualAddress(
 		return server.CreateVirtualAddress500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	return server.CreateVirtualAddress201JSONResponse{
-		Identifier: a.Identifier,
-		Address:    a.Address.String(),
-	}, nil
+	return server.CreateVirtualAddress201JSONResponse(*convert.Address(a)), nil
 }

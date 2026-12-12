@@ -480,6 +480,9 @@ components:
             type: string
         link:
           type: string
+        runbook:
+          type: string
+          description: The runbook its rule's annotation names, when it names one.
     SeverityCount:
       type: object
       required: [critical, warning, information]
@@ -510,7 +513,17 @@ components:
           type: integer
     Silence:
       type: object
-      required: [identifier, state, rule, match, author, comment, start, end]
+      required:
+        - identifier
+        - state
+        - rule
+        - match
+        - author
+        - comment
+        - start
+        - end
+        - matching
+        - permanent
       properties:
         identifier:
           type: string
@@ -520,6 +533,12 @@ components:
           type: string
         match:
           type: string
+        matching:
+          type: integer
+          description: Current alerts the silence matches while it is in force.
+        permanent:
+          type: boolean
+          description: The comment carries the permanent tag; checks hide it unless asked for all.
         author:
           type: string
         comment:

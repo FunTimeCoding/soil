@@ -2,8 +2,8 @@ package service
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/peer"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (s *Service) CreateVirtualInterface(

@@ -2,11 +2,10 @@ package netbox
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/integers64"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
-	"github.com/netbox-community/go-netbox/v4"
 	"net"
 )
 
@@ -29,7 +28,7 @@ func (c *Client) UpdateVirtualInterface(
 	}
 
 	assigned := p.ObjectType == constant.VirtualInterfaceAddress &&
-		integers64.To32(p.ObjectIdentifier) == i.GetId()
+		p.ObjectIdentifier == i.GetId()
 
 	if !assigned {
 		if _, g := c.AssignPhysicalToVirtualInterface(x, p, i.GetId()); g != nil {
@@ -37,17 +36,8 @@ func (c *Client) UpdateVirtualInterface(
 		}
 	}
 
-	q := netbox.NewWritableVMInterfaceRequest(
-		netbox.BriefVirtualMachineRequestAsPatchedVirtualDiskRequestVirtualMachine(
-			netbox.NewBriefVirtualMachineRequest(vm.Name),
-		),
-		name,
-	)
-	q.SetPrimaryMacAddress(
-		netbox.BriefMACAddressRequestAsInterfaceRequestPrimaryMacAddress(
-			netbox.NewBriefMACAddressRequest(h.String()),
-		),
-	)
+	q := netbox.NewWritableVMInterfaceRequest(name, vm.Identifier)
+	q.SetPrimaryMacAddress(p.Identifier)
 	result, _, k := c.client.VirtualizationAPI.VirtualizationInterfacesUpdate(
 		x,
 		i.GetId(),

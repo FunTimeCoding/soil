@@ -4,30 +4,31 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/netbox/ansible_inventory"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
-	"github.com/netbox-community/go-netbox/v4"
 	"testing"
 )
 
 func TestAnsibleInventoryGroupsHostsByField(t *testing.T) {
-	m := netbox.NewVirtualMachineWithConfigContextWithDefaults()
+	m := netbox.NewVirtualMachineWithDefaults()
 	m.SetName("alfa")
 	m.SetCustomFields(
 		map[string]any{"ansible_playbook": []any{"echo", "foxtrot"}},
 	)
 	m.SetPrimaryIp4(
 		*netbox.NewBriefIPAddress(
+			"192.168.0.5/24",
+			"192.168.0.5/24",
+			netbox.BriefIPAddressFamily{},
 			1,
+			nil,
 			"",
-			"192.168.0.5/24",
-			netbox.AggregateFamily{},
-			"192.168.0.5/24",
 		),
 	)
-	d := netbox.NewDeviceWithConfigContextWithDefaults()
+	d := netbox.NewDeviceWithDefaults()
 	d.SetName("bravo")
 	d.SetCustomFields(map[string]any{"ansible_playbook": []any{"echo"}})
-	unmanaged := netbox.NewVirtualMachineWithConfigContextWithDefaults()
+	unmanaged := netbox.NewVirtualMachineWithDefaults()
 	unmanaged.SetName("charlie")
 	assert.String(
 		t,
@@ -56,7 +57,7 @@ func TestAnsibleInventoryGroupsHostsByField(t *testing.T) {
 }
 
 func TestAnsibleInventoryGroupsHostsBySelectionValue(t *testing.T) {
-	m := netbox.NewVirtualMachineWithConfigContextWithDefaults()
+	m := netbox.NewVirtualMachineWithDefaults()
 	m.SetName("alfa")
 	m.SetCustomFields(
 		map[string]any{
@@ -66,7 +67,7 @@ func TestAnsibleInventoryGroupsHostsBySelectionValue(t *testing.T) {
 			},
 		},
 	)
-	d := netbox.NewDeviceWithConfigContextWithDefaults()
+	d := netbox.NewDeviceWithDefaults()
 	d.SetName("bravo")
 	d.SetCustomFields(
 		map[string]any{
@@ -94,16 +95,17 @@ func TestAnsibleInventoryGroupsHostsBySelectionValue(t *testing.T) {
 }
 
 func TestAnsibleInventoryCarriesContextVariables(t *testing.T) {
-	m := netbox.NewVirtualMachineWithConfigContextWithDefaults()
+	m := netbox.NewVirtualMachineWithDefaults()
 	m.SetName("alfa")
 	m.SetCustomFields(map[string]any{"ansible_playbook": []any{"echo"}})
 	m.SetPrimaryIp4(
 		*netbox.NewBriefIPAddress(
+			"192.168.0.5/24",
+			"192.168.0.5/24",
+			netbox.BriefIPAddressFamily{},
 			1,
+			nil,
 			"",
-			"192.168.0.5/24",
-			netbox.AggregateFamily{},
-			"192.168.0.5/24",
 		),
 	)
 	m.SetConfigContext(
@@ -115,16 +117,17 @@ func TestAnsibleInventoryCarriesContextVariables(t *testing.T) {
 			"backup": map[string]any{"ansible_port": 22},
 		},
 	)
-	d := netbox.NewDeviceWithConfigContextWithDefaults()
+	d := netbox.NewDeviceWithDefaults()
 	d.SetName("bravo")
 	d.SetCustomFields(map[string]any{"ansible_playbook": []any{"echo"}})
 	d.SetPrimaryIp4(
 		*netbox.NewBriefIPAddress(
+			"192.168.0.6/24",
+			"192.168.0.6/24",
+			netbox.BriefIPAddressFamily{},
 			2,
+			nil,
 			"",
-			"192.168.0.6/24",
-			netbox.AggregateFamily{},
-			"192.168.0.6/24",
 		),
 	)
 	d.SetConfigContext(
@@ -155,28 +158,30 @@ func TestAnsibleInventoryCarriesContextVariables(t *testing.T) {
 }
 
 func TestAnsibleInventoryDialsTunnelAddress(t *testing.T) {
-	d := netbox.NewDeviceWithConfigContextWithDefaults()
+	d := netbox.NewDeviceWithDefaults()
 	d.SetName("alfa")
 	d.SetCustomFields(map[string]any{"ansible_playbook": []any{"echo"}})
 	d.SetPrimaryIp4(
 		*netbox.NewBriefIPAddress(
+			"203.0.113.5/32",
+			"203.0.113.5/32",
+			netbox.BriefIPAddressFamily{},
 			1,
+			nil,
 			"",
-			"203.0.113.5/32",
-			netbox.AggregateFamily{},
-			"203.0.113.5/32",
 		),
 	)
-	e := netbox.NewDeviceWithConfigContextWithDefaults()
+	e := netbox.NewDeviceWithDefaults()
 	e.SetName("bravo")
 	e.SetCustomFields(map[string]any{"ansible_playbook": []any{"echo"}})
 	e.SetPrimaryIp4(
 		*netbox.NewBriefIPAddress(
+			"192.168.0.6/24",
+			"192.168.0.6/24",
+			netbox.BriefIPAddressFamily{},
 			2,
+			nil,
 			"",
-			"192.168.0.6/24",
-			netbox.AggregateFamily{},
-			"192.168.0.6/24",
 		),
 	)
 	assert.String(
@@ -200,7 +205,7 @@ func TestAnsibleInventoryDialsTunnelAddress(t *testing.T) {
 }
 
 func TestAnsibleInventoryContextOverridesTunnelAddress(t *testing.T) {
-	d := netbox.NewDeviceWithConfigContextWithDefaults()
+	d := netbox.NewDeviceWithDefaults()
 	d.SetName("alfa")
 	d.SetCustomFields(map[string]any{"ansible_playbook": []any{"echo"}})
 	d.SetConfigContext(

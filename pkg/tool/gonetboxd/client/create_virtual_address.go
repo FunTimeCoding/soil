@@ -12,6 +12,7 @@ func (c *Client) CreateVirtualAddress(
 	interfaceName string,
 	address string,
 	status string,
+	domainName string,
 ) (client.Address, error) {
 	body := client.CreateAddressRequest{
 		Interface: interfaceName,
@@ -20,6 +21,10 @@ func (c *Client) CreateVirtualAddress(
 
 	if status != "" {
 		body.Status = &status
+	}
+
+	if domainName != "" {
+		body.DomainName = &domainName
 	}
 
 	r, e := c.client.CreateVirtualAddressWithResponse(x, vmName, body)

@@ -1,8 +1,8 @@
 package virtual_machine
 
-import "github.com/netbox-community/go-netbox/v4"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
-func NewSlice(v []netbox.VirtualMachineWithConfigContext) []*Machine {
+func NewSlice(v []netbox.VirtualMachine) []*Machine {
 	var result []*Machine
 
 	for _, e := range v {

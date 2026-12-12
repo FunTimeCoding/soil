@@ -23,8 +23,10 @@ func main() {
 		"Enable write operations against the clusters",
 	)
 	a.Database()
+	a.Metric()
 	a.Parse()
 	o := option.New()
+	o.Metric.Address = a.MetricAddress()
 	o.Read(a)
 	o.Arm = a.GetBoolean(argumentConstant.Arm)
 	o.PostgresLocator = a.GetString(argumentConstant.Postgres)

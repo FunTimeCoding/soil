@@ -14,6 +14,9 @@ const (
 
 	ClosedReason       = "connection closed"
 	NotConnectedReason = "not connected"
+
+	OkayOutcome         = "ok"
+	UnclassifiedOutcome = "unclassified"
 )
 
 const (

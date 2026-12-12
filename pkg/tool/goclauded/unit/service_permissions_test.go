@@ -184,7 +184,7 @@ func TestPermissionsMergeEverySettingsFile(t *testing.T) {
 	assert.Count(t, 0, r.Rows)
 }
 
-func TestPermissionsScratchCoversAdditionalDirectoriesAndOwnPrefix(t *testing.T) {
+func TestPermissionsScratchCoversAdditionalDirectoriesNotSystemTemporary(t *testing.T) {
 	t.Setenv(soil.HomeEnvironment, t.TempDir())
 	x := service_tester.New(t)
 	project := t.TempDir()
@@ -208,7 +208,6 @@ func TestPermissionsScratchCoversAdditionalDirectoriesAndOwnPrefix(t *testing.T)
 	for _, command := range []string{
 		fmt.Sprintf("ls doc > %s", filepath.Join(other, "tmp", "list.txt")),
 		"ls doc > /tmp/alfa-list.txt",
-		"ls doc > /tmp/bravo-list.txt",
 	} {
 		x.Client.AddToolCall(
 			"session-a",
@@ -225,12 +224,12 @@ func TestPermissionsScratchCoversAdditionalDirectoriesAndOwnPrefix(t *testing.T)
 	x.Store.AdvanceTo(permission_tester.Now())
 	r, e := x.Transcript.Permissions(7)
 	assert.FatalOnError(t, e)
-	assert.Integer(t, 2, r.Cleared)
+	assert.Integer(t, 1, r.Cleared)
 	assert.Count(t, 1, r.Rows)
 	assert.String(t, "(redirect outside scratch)", r.Rows[0].Blocker)
 	assert.Strings(
 		t,
-		[]string{"ls doc > /tmp/bravo-list.txt"},
+		[]string{"ls doc > /tmp/alfa-list.txt"},
 		r.Rows[0].Commands,
 	)
 }

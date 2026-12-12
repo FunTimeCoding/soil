@@ -18,6 +18,12 @@ changing a spec, run `task generate`; a new daemon adds its two `oapi-codegen`
 lines to the `generate` task in `taskfile.yaml`. The lint tools skip generated
 files on their own.
 
+A vendor's client is the other kind: generated from a spec someone else
+publishes, with openapi-generator rather than `oapi-codegen`, by its own
+`generate-<vendor>` task. `pkg/netbox/generated/client` comes from NetBox's
+spec at the release the instance runs, reshaped first by `gonetbox schema`;
+the spec is fetched per run and never committed, the generated code is.
+
 ## The server
 
 `server/` holds a plain struct, with nothing embedded, carrying the services

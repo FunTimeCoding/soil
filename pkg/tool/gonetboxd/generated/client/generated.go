@@ -22,7 +22,7 @@ type Address struct {
 	Description    *string `json:"description,omitempty"`
 	Device         *string `json:"device,omitempty"`
 	DomainName     *string `json:"domainName,omitempty"`
-	Identifier     int32   `json:"identifier"`
+	Identifier     int64   `json:"identifier"`
 	Interface      *string `json:"interface,omitempty"`
 	Name           *string `json:"name,omitempty"`
 	ObjectType     *string `json:"objectType,omitempty"`
@@ -34,14 +34,14 @@ type Address struct {
 // AddressRange defines model for AddressRange.
 type AddressRange struct {
 	End        string  `json:"end"`
-	Identifier int32   `json:"identifier"`
+	Identifier int64   `json:"identifier"`
 	Start      string  `json:"start"`
 	Status     *string `json:"status,omitempty"`
 }
 
 // Cable defines model for Cable.
 type Cable struct {
-	Identifier int32   `json:"identifier"`
+	Identifier int64   `json:"identifier"`
 	Link       *string `json:"link,omitempty"`
 	Name       string  `json:"name"`
 	SideA      *string `json:"sideA,omitempty"`
@@ -52,13 +52,13 @@ type Cable struct {
 // ChoiceSet defines model for ChoiceSet.
 type ChoiceSet struct {
 	Choices    []string `json:"choices"`
-	Identifier int32    `json:"identifier"`
+	Identifier int64    `json:"identifier"`
 	Name       string   `json:"name"`
 }
 
 // Cluster defines model for Cluster.
 type Cluster struct {
-	Identifier int32   `json:"identifier"`
+	Identifier int64   `json:"identifier"`
 	Name       string  `json:"name"`
 	Site       *string `json:"site,omitempty"`
 	Type       *string `json:"type,omitempty"`
@@ -66,7 +66,7 @@ type Cluster struct {
 
 // ClusterType defines model for ClusterType.
 type ClusterType struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 	Slug       string `json:"slug"`
 }
@@ -88,7 +88,7 @@ type ConfigurationContext struct {
 	// Assignment Objects this context applies to, by name. Empty everywhere applies it to everything.
 	Assignment  ConfigurationAssignment `json:"assignment"`
 	Description *string                 `json:"description,omitempty"`
-	Identifier  int32                   `json:"identifier"`
+	Identifier  int64                   `json:"identifier"`
 	Name        string                  `json:"name"`
 
 	// Payload The JSON this context contributes to every object it applies to, netbox's data block.
@@ -115,6 +115,9 @@ type CreateAddressRangeRequest struct {
 type CreateAddressRequest struct {
 	// Address IP address in CIDR notation (e.g. 192.168.1.10/24).
 	Address string `json:"address"`
+
+	// DomainName The DNS name the address answers to, NetBox's dns_name.
+	DomainName *string `json:"domainName,omitempty"`
 
 	// Interface Interface name on the device (e.g. eno1).
 	Interface string `json:"interface"`
@@ -169,10 +172,16 @@ type CreateConfigurationContextRequest struct {
 
 // CreateCustomFieldRequest defines model for CreateCustomFieldRequest.
 type CreateCustomFieldRequest struct {
-	// ChoiceSet Choice set the field selects from (must already exist).
-	ChoiceSet string  `json:"choiceSet"`
-	Label     *string `json:"label,omitempty"`
-	Name      string  `json:"name"`
+	// ChoiceSet Choice set a multiselect field selects from (must already exist); a text field takes none.
+	ChoiceSet *string `json:"choiceSet,omitempty"`
+
+	// Kind multiselect (the default) or text.
+	Kind  *string `json:"kind,omitempty"`
+	Label *string `json:"label,omitempty"`
+	Name  string  `json:"name"`
+
+	// ObjectTypes Any of device, machine and service; devices and virtual machines when left out.
+	ObjectTypes *[]string `json:"objectTypes,omitempty"`
 }
 
 // CreateDeviceRequest defines model for CreateDeviceRequest.
@@ -282,6 +291,25 @@ type CreatePrefixRequest struct {
 	Site *string `json:"site,omitempty"`
 }
 
+// CreateServiceRequest defines model for CreateServiceRequest.
+type CreateServiceRequest struct {
+	// Addresses Addresses it listens on, each one its parent holds.
+	Addresses   *[]string `json:"addresses,omitempty"`
+	Description *string   `json:"description,omitempty"`
+
+	// Device Device it runs on; exactly one of device and virtualMachine.
+	Device             *string `json:"device,omitempty"`
+	DomainNameOverride *string `json:"domainNameOverride,omitempty"`
+	Name               string  `json:"name"`
+	Ports              []int32 `json:"ports"`
+
+	// Protocol tcp, udp or sctp.
+	Protocol string `json:"protocol"`
+
+	// VirtualMachine Virtual machine it runs on; exactly one of device and virtualMachine.
+	VirtualMachine *string `json:"virtualMachine,omitempty"`
+}
+
 // CreateTunnelRequest defines model for CreateTunnelRequest.
 type CreateTunnelRequest struct {
 	// Encapsulation Encapsulation type (e.g. wireguard, gre, openvpn).
@@ -333,7 +361,7 @@ type CreateVirtualMachineRequest struct {
 // CustomField defines model for CustomField.
 type CustomField struct {
 	ChoiceSet   *string  `json:"choiceSet,omitempty"`
-	Identifier  int32    `json:"identifier"`
+	Identifier  int64    `json:"identifier"`
 	Kind        string   `json:"kind"`
 	Label       *string  `json:"label,omitempty"`
 	Name        string   `json:"name"`
@@ -347,7 +375,7 @@ type Device struct {
 
 	// CustomFields Custom field values by field name.
 	CustomFields *map[string]interface{} `json:"customFields,omitempty"`
-	Identifier   int32                   `json:"identifier"`
+	Identifier   int64                   `json:"identifier"`
 	Labels       *[]*Label               `json:"labels,omitempty"`
 	Link         *string                 `json:"link,omitempty"`
 
@@ -366,7 +394,7 @@ type Device struct {
 
 // DeviceRole defines model for DeviceRole.
 type DeviceRole struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 	Slug       string `json:"slug"`
 
@@ -376,7 +404,7 @@ type DeviceRole struct {
 
 // DeviceType defines model for DeviceType.
 type DeviceType struct {
-	Identifier   int32   `json:"identifier"`
+	Identifier   int64   `json:"identifier"`
 	Manufacturer *string `json:"manufacturer,omitempty"`
 	Model        string  `json:"model"`
 	Slug         string  `json:"slug"`
@@ -411,7 +439,7 @@ type Interface struct {
 
 	// EthernetPowerType The standard, such as type1-ieee802.3af or passive-24v-2pair.
 	EthernetPowerType *string `json:"ethernetPowerType,omitempty"`
-	Identifier        int32   `json:"identifier"`
+	Identifier        int64   `json:"identifier"`
 	Name              string  `json:"name"`
 	PhysicalAddress   *string `json:"physicalAddress,omitempty"`
 	Type              *string `json:"type,omitempty"`
@@ -421,7 +449,7 @@ type Interface struct {
 type JournalEntry struct {
 	Comments   string  `json:"comments"`
 	Created    *string `json:"created,omitempty"`
-	Identifier int32   `json:"identifier"`
+	Identifier int64   `json:"identifier"`
 	Kind       *string `json:"kind,omitempty"`
 }
 
@@ -433,14 +461,14 @@ type Label struct {
 
 // Location defines model for Location.
 type Location struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 	Slug       string `json:"slug"`
 }
 
 // Manufacturer defines model for Manufacturer.
 type Manufacturer struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 	Slug       string `json:"slug"`
 }
@@ -448,7 +476,7 @@ type Manufacturer struct {
 // PhysicalAddress defines model for PhysicalAddress.
 type PhysicalAddress struct {
 	Address    string  `json:"address"`
-	Identifier int32   `json:"identifier"`
+	Identifier int64   `json:"identifier"`
 	Interface  *string `json:"interface,omitempty"`
 }
 
@@ -456,7 +484,7 @@ type PhysicalAddress struct {
 type PhysicalAddressOwner struct {
 	Address          string  `json:"address"`
 	Interface        *string `json:"interface,omitempty"`
-	ObjectIdentifier *int32  `json:"objectIdentifier,omitempty"`
+	ObjectIdentifier *int64  `json:"objectIdentifier,omitempty"`
 	ObjectKind       *string `json:"objectKind,omitempty"`
 	ObjectName       *string `json:"objectName,omitempty"`
 }
@@ -468,7 +496,7 @@ type PhysicalAddressRequest struct {
 
 // Platform defines model for Platform.
 type Platform struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 	Slug       string `json:"slug"`
 }
@@ -483,7 +511,7 @@ type PowerOutlet struct {
 
 	// Device Device the outlet sits on.
 	Device     string `json:"device"`
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 }
 
@@ -491,16 +519,36 @@ type PowerOutlet struct {
 type PowerPort struct {
 	// Device Device the port sits on.
 	Device     string `json:"device"`
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 }
 
 // Prefix defines model for Prefix.
 type Prefix struct {
 	Description *string `json:"description,omitempty"`
-	Identifier  int32   `json:"identifier"`
+	Identifier  int64   `json:"identifier"`
 	Prefix      string  `json:"prefix"`
 	Site        *string `json:"site,omitempty"`
+}
+
+// Service defines model for Service.
+type Service struct {
+	// Addresses The addresses it listens on, without a mask.
+	Addresses   *[]string `json:"addresses,omitempty"`
+	Description *string   `json:"description,omitempty"`
+
+	// Device The device it runs on, when its parent is a device.
+	Device *string `json:"device,omitempty"`
+
+	// DomainNameOverride The name its clients reach it by, where that differs from its addresses' dns_name.
+	DomainNameOverride *string `json:"domainNameOverride,omitempty"`
+	Identifier         int64   `json:"identifier"`
+	Name               string  `json:"name"`
+	Ports              []int32 `json:"ports"`
+	Protocol           string  `json:"protocol"`
+
+	// VirtualMachine The virtual machine it runs on, when its parent is one.
+	VirtualMachine *string `json:"virtualMachine,omitempty"`
 }
 
 // SetLabelRequest defines model for SetLabelRequest.
@@ -510,21 +558,21 @@ type SetLabelRequest struct {
 
 // Site defines model for Site.
 type Site struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 	Slug       string `json:"slug"`
 }
 
 // Tag defines model for Tag.
 type Tag struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 	Slug       string `json:"slug"`
 }
 
 // Tenant defines model for Tenant.
 type Tenant struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 	Slug       string `json:"slug"`
 }
@@ -533,24 +581,35 @@ type Tenant struct {
 type Tunnel struct {
 	Encapsulation *string `json:"encapsulation,omitempty"`
 	Group         *string `json:"group,omitempty"`
-	Identifier    int32   `json:"identifier"`
+	Identifier    int64   `json:"identifier"`
 	Name          string  `json:"name"`
 }
 
 // TunnelGroup defines model for TunnelGroup.
 type TunnelGroup struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 	Slug       string `json:"slug"`
 }
 
 // TunnelTermination defines model for TunnelTermination.
 type TunnelTermination struct {
-	Identifier            int32   `json:"identifier"`
+	Identifier            int64   `json:"identifier"`
 	Role                  *string `json:"role,omitempty"`
 	TerminationIdentifier *int64  `json:"terminationIdentifier,omitempty"`
 	TerminationType       *string `json:"terminationType,omitempty"`
 	Tunnel                *string `json:"tunnel,omitempty"`
+}
+
+// UpdateAddressRequest defines model for UpdateAddressRequest.
+type UpdateAddressRequest struct {
+	Description *string `json:"description,omitempty"`
+
+	// DomainName NetBox's dns_name; empty clears it.
+	DomainName *string `json:"domainName,omitempty"`
+
+	// Status Address status (active, reserved, deprecated, dhcp, slaac).
+	Status *string `json:"status,omitempty"`
 }
 
 // UpdateChoiceSetRequest defines model for UpdateChoiceSetRequest.
@@ -623,6 +682,21 @@ type UpdateJournalEntryRequest struct {
 	Kind     *string `json:"kind,omitempty"`
 }
 
+// UpdateServiceRequest defines model for UpdateServiceRequest.
+type UpdateServiceRequest struct {
+	// Addresses Replaces the whole list; each one its parent holds.
+	Addresses   *[]string `json:"addresses,omitempty"`
+	Description *string   `json:"description,omitempty"`
+
+	// DomainNameOverride Empty clears it.
+	DomainNameOverride *string `json:"domainNameOverride,omitempty"`
+	Name               *string `json:"name,omitempty"`
+
+	// Ports Replaces the whole list.
+	Ports    *[]int32 `json:"ports,omitempty"`
+	Protocol *string  `json:"protocol,omitempty"`
+}
+
 // UpdateVirtualMachineRequest defines model for UpdateVirtualMachineRequest.
 type UpdateVirtualMachineRequest struct {
 	// Cores Virtual CPU count.
@@ -658,14 +732,14 @@ type UpdateVirtualMachineRequest struct {
 
 // VirtualDisk defines model for VirtualDisk.
 type VirtualDisk struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 	Size       int32  `json:"size"`
 }
 
 // VirtualInterface defines model for VirtualInterface.
 type VirtualInterface struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 }
 
@@ -678,7 +752,7 @@ type VirtualMachine struct {
 
 	// CustomFields Custom field values by field name.
 	CustomFields *map[string]interface{} `json:"customFields,omitempty"`
-	Identifier   int32                   `json:"identifier"`
+	Identifier   int64                   `json:"identifier"`
 	Labels       *[]*Label               `json:"labels,omitempty"`
 
 	// LocalContext The virtual machine's own context data, merged over every configuration context.
@@ -693,7 +767,7 @@ type VirtualMachine struct {
 
 // WirelessNetwork defines model for WirelessNetwork.
 type WirelessNetwork struct {
-	Identifier int32  `json:"identifier"`
+	Identifier int64  `json:"identifier"`
 	Name       string `json:"name"`
 }
 
@@ -727,6 +801,15 @@ type GetAnsibleInventoryParams struct {
 	Site *string `form:"site,omitempty" json:"site,omitempty"`
 }
 
+// ListServicesParams defines parameters for ListServices.
+type ListServicesParams struct {
+	// Device Only the services of this device.
+	Device *string `form:"device,omitempty" json:"device,omitempty"`
+
+	// VirtualMachine Only the services of this virtual machine.
+	VirtualMachine *string `form:"virtualMachine,omitempty" json:"virtualMachine,omitempty"`
+}
+
 // ListVirtualJournalEntriesParams defines parameters for ListVirtualJournalEntries.
 type ListVirtualJournalEntriesParams struct {
 	// Limit Maximum entries to return.
@@ -738,6 +821,9 @@ type ListVirtualJournalEntriesParams struct {
 
 // CreateAddressRangeJSONRequestBody defines body for CreateAddressRange for application/json ContentType.
 type CreateAddressRangeJSONRequestBody = CreateAddressRangeRequest
+
+// UpdateAddressJSONRequestBody defines body for UpdateAddress for application/json ContentType.
+type UpdateAddressJSONRequestBody = UpdateAddressRequest
 
 // CreateCableJSONRequestBody defines body for CreateCable for application/json ContentType.
 type CreateCableJSONRequestBody = CreateCableRequest
@@ -822,6 +908,12 @@ type CreatePowerCableJSONRequestBody = CreatePowerCableRequest
 
 // CreatePrefixJSONRequestBody defines body for CreatePrefix for application/json ContentType.
 type CreatePrefixJSONRequestBody = CreatePrefixRequest
+
+// CreateServiceJSONRequestBody defines body for CreateService for application/json ContentType.
+type CreateServiceJSONRequestBody = CreateServiceRequest
+
+// UpdateServiceJSONRequestBody defines body for UpdateService for application/json ContentType.
+type UpdateServiceJSONRequestBody = UpdateServiceRequest
 
 // CreateSiteJSONRequestBody defines body for CreateSite for application/json ContentType.
 type CreateSiteJSONRequestBody = CreateNameRequest
@@ -957,7 +1049,15 @@ type ClientInterface interface {
 	ListPrefixAddresses(ctx context.Context, params *ListPrefixAddressesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteAddress performs a DELETE /api/addresses/{identifier} (the `DeleteAddress` operationId) request.
-	DeleteAddress(ctx context.Context, identifier int32, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteAddress(ctx context.Context, identifier int64, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateAddressWithBody performs a PATCH /api/addresses/{identifier} (the `UpdateAddress` operationId) request,
+	// with any type of body and a specified content type.
+	UpdateAddressWithBody(ctx context.Context, identifier int64, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateAddress performs a PATCH /api/addresses/{identifier} (the `UpdateAddress` operationId) request.
+	// Takes a body of the `application/json` content type.
+	UpdateAddress(ctx context.Context, identifier int64, body UpdateAddressJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListCables performs a GET /api/cables (the `ListCables` operationId) request.
 	ListCables(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -971,7 +1071,7 @@ type ClientInterface interface {
 	CreateCable(ctx context.Context, body CreateCableJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteCable performs a DELETE /api/cables/{identifier} (the `DeleteCable` operationId) request.
-	DeleteCable(ctx context.Context, identifier int32, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteCable(ctx context.Context, identifier int64, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListChoiceSets performs a GET /api/choice-sets (the `ListChoiceSets` operationId) request.
 	ListChoiceSets(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -1220,15 +1320,15 @@ type ClientInterface interface {
 	GetAnsibleInventory(ctx context.Context, params *GetAnsibleInventoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteJournalEntry performs a DELETE /api/journal-entries/{identifier} (the `DeleteJournalEntry` operationId) request.
-	DeleteJournalEntry(ctx context.Context, identifier int32, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteJournalEntry(ctx context.Context, identifier int64, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateJournalEntryWithBody performs a PATCH /api/journal-entries/{identifier} (the `UpdateJournalEntry` operationId) request,
 	// with any type of body and a specified content type.
-	UpdateJournalEntryWithBody(ctx context.Context, identifier int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateJournalEntryWithBody(ctx context.Context, identifier int64, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateJournalEntry performs a PATCH /api/journal-entries/{identifier} (the `UpdateJournalEntry` operationId) request.
 	// Takes a body of the `application/json` content type.
-	UpdateJournalEntry(ctx context.Context, identifier int32, body UpdateJournalEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateJournalEntry(ctx context.Context, identifier int64, body UpdateJournalEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListLocations performs a GET /api/locations (the `ListLocations` operationId) request.
 	ListLocations(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -1284,6 +1384,28 @@ type ClientInterface interface {
 	// CreatePrefix performs a POST /api/prefixes (the `CreatePrefix` operationId) request.
 	// Takes a body of the `application/json` content type.
 	CreatePrefix(ctx context.Context, body CreatePrefixJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListServices performs a GET /api/services (the `ListServices` operationId) request.
+	ListServices(ctx context.Context, params *ListServicesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateServiceWithBody performs a POST /api/services (the `CreateService` operationId) request,
+	// with any type of body and a specified content type.
+	CreateServiceWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateService performs a POST /api/services (the `CreateService` operationId) request.
+	// Takes a body of the `application/json` content type.
+	CreateService(ctx context.Context, body CreateServiceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteService performs a DELETE /api/services/{identifier} (the `DeleteService` operationId) request.
+	DeleteService(ctx context.Context, identifier int64, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateServiceWithBody performs a PATCH /api/services/{identifier} (the `UpdateService` operationId) request,
+	// with any type of body and a specified content type.
+	UpdateServiceWithBody(ctx context.Context, identifier int64, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateService performs a PATCH /api/services/{identifier} (the `UpdateService` operationId) request.
+	// Takes a body of the `application/json` content type.
+	UpdateService(ctx context.Context, identifier int64, body UpdateServiceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListSites performs a GET /api/sites (the `ListSites` operationId) request.
 	ListSites(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -1512,8 +1634,36 @@ func (c *Client) ListPrefixAddresses(ctx context.Context, params *ListPrefixAddr
 }
 
 // DeleteAddress performs a DELETE /api/addresses/{identifier} (the `DeleteAddress` operationId) request.
-func (c *Client) DeleteAddress(ctx context.Context, identifier int32, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) DeleteAddress(ctx context.Context, identifier int64, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteAddressRequest(c.Server, identifier)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateAddressWithBody performs a PATCH /api/addresses/{identifier} (the `UpdateAddress` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) UpdateAddressWithBody(ctx context.Context, identifier int64, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAddressRequestWithBody(c.Server, identifier, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateAddress performs a PATCH /api/addresses/{identifier} (the `UpdateAddress` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) UpdateAddress(ctx context.Context, identifier int64, body UpdateAddressJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAddressRequest(c.Server, identifier, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1566,7 +1716,7 @@ func (c *Client) CreateCable(ctx context.Context, body CreateCableJSONRequestBod
 }
 
 // DeleteCable performs a DELETE /api/cables/{identifier} (the `DeleteCable` operationId) request.
-func (c *Client) DeleteCable(ctx context.Context, identifier int32, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) DeleteCable(ctx context.Context, identifier int64, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteCableRequest(c.Server, identifier)
 	if err != nil {
 		return nil, err
@@ -2505,7 +2655,7 @@ func (c *Client) GetAnsibleInventory(ctx context.Context, params *GetAnsibleInve
 }
 
 // DeleteJournalEntry performs a DELETE /api/journal-entries/{identifier} (the `DeleteJournalEntry` operationId) request.
-func (c *Client) DeleteJournalEntry(ctx context.Context, identifier int32, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) DeleteJournalEntry(ctx context.Context, identifier int64, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteJournalEntryRequest(c.Server, identifier)
 	if err != nil {
 		return nil, err
@@ -2519,7 +2669,7 @@ func (c *Client) DeleteJournalEntry(ctx context.Context, identifier int32, reqEd
 
 // UpdateJournalEntryWithBody performs a PATCH /api/journal-entries/{identifier} (the `UpdateJournalEntry` operationId) request,
 // with any type of body and a specified content type.
-func (c *Client) UpdateJournalEntryWithBody(ctx context.Context, identifier int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) UpdateJournalEntryWithBody(ctx context.Context, identifier int64, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateJournalEntryRequestWithBody(c.Server, identifier, contentType, body)
 	if err != nil {
 		return nil, err
@@ -2533,7 +2683,7 @@ func (c *Client) UpdateJournalEntryWithBody(ctx context.Context, identifier int3
 
 // UpdateJournalEntry performs a PATCH /api/journal-entries/{identifier} (the `UpdateJournalEntry` operationId) request.
 // Takes a body of the `application/json` content type.
-func (c *Client) UpdateJournalEntry(ctx context.Context, identifier int32, body UpdateJournalEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) UpdateJournalEntry(ctx context.Context, identifier int64, body UpdateJournalEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateJournalEntryRequest(c.Server, identifier, body)
 	if err != nil {
 		return nil, err
@@ -2740,6 +2890,88 @@ func (c *Client) CreatePrefixWithBody(ctx context.Context, contentType string, b
 // Takes a body of the `application/json` content type.
 func (c *Client) CreatePrefix(ctx context.Context, body CreatePrefixJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreatePrefixRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListServices performs a GET /api/services (the `ListServices` operationId) request.
+func (c *Client) ListServices(ctx context.Context, params *ListServicesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListServicesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateServiceWithBody performs a POST /api/services (the `CreateService` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) CreateServiceWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateServiceRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateService performs a POST /api/services (the `CreateService` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) CreateService(ctx context.Context, body CreateServiceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateServiceRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteService performs a DELETE /api/services/{identifier} (the `DeleteService` operationId) request.
+func (c *Client) DeleteService(ctx context.Context, identifier int64, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteServiceRequest(c.Server, identifier)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateServiceWithBody performs a PATCH /api/services/{identifier} (the `UpdateService` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) UpdateServiceWithBody(ctx context.Context, identifier int64, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateServiceRequestWithBody(c.Server, identifier, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateService performs a PATCH /api/services/{identifier} (the `UpdateService` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) UpdateService(ctx context.Context, identifier int64, body UpdateServiceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateServiceRequest(c.Server, identifier, body)
 	if err != nil {
 		return nil, err
 	}
@@ -3509,12 +3741,12 @@ func NewListPrefixAddressesRequest(server string, params *ListPrefixAddressesPar
 }
 
 // NewDeleteAddressRequest constructs an http.Request for the DeleteAddress method
-func NewDeleteAddressRequest(server string, identifier int32) (*http.Request, error) {
+func NewDeleteAddressRequest(server string, identifier int64) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
 
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "identifier", identifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int32"})
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "identifier", identifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int64"})
 	if err != nil {
 		return nil, err
 	}
@@ -3538,6 +3770,53 @@ func NewDeleteAddressRequest(server string, identifier int32) (*http.Request, er
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewUpdateAddressRequest calls the generic UpdateAddress builder with application/json body
+func NewUpdateAddressRequest(server string, identifier int64, body UpdateAddressJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateAddressRequestWithBody(server, identifier, "application/json", bodyReader)
+}
+
+// NewUpdateAddressRequestWithBody constructs an http.Request for the UpdateAddress method, with any body, and a specified content type
+func NewUpdateAddressRequestWithBody(server string, identifier int64, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "identifier", identifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int64"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/addresses/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -3610,12 +3889,12 @@ func NewCreateCableRequestWithBody(server string, contentType string, body io.Re
 }
 
 // NewDeleteCableRequest constructs an http.Request for the DeleteCable method
-func NewDeleteCableRequest(server string, identifier int32) (*http.Request, error) {
+func NewDeleteCableRequest(server string, identifier int64) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
 
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "identifier", identifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int32"})
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "identifier", identifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int64"})
 	if err != nil {
 		return nil, err
 	}
@@ -5557,12 +5836,12 @@ func NewGetAnsibleInventoryRequest(server string, params *GetAnsibleInventoryPar
 }
 
 // NewDeleteJournalEntryRequest constructs an http.Request for the DeleteJournalEntry method
-func NewDeleteJournalEntryRequest(server string, identifier int32) (*http.Request, error) {
+func NewDeleteJournalEntryRequest(server string, identifier int64) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
 
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "identifier", identifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int32"})
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "identifier", identifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int64"})
 	if err != nil {
 		return nil, err
 	}
@@ -5591,7 +5870,7 @@ func NewDeleteJournalEntryRequest(server string, identifier int32) (*http.Reques
 }
 
 // NewUpdateJournalEntryRequest calls the generic UpdateJournalEntry builder with application/json body
-func NewUpdateJournalEntryRequest(server string, identifier int32, body UpdateJournalEntryJSONRequestBody) (*http.Request, error) {
+func NewUpdateJournalEntryRequest(server string, identifier int64, body UpdateJournalEntryJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
@@ -5602,12 +5881,12 @@ func NewUpdateJournalEntryRequest(server string, identifier int32, body UpdateJo
 }
 
 // NewUpdateJournalEntryRequestWithBody constructs an http.Request for the UpdateJournalEntry method, with any body, and a specified content type
-func NewUpdateJournalEntryRequestWithBody(server string, identifier int32, contentType string, body io.Reader) (*http.Request, error) {
+func NewUpdateJournalEntryRequestWithBody(server string, identifier int64, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
 
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "identifier", identifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int32"})
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "identifier", identifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int64"})
 	if err != nil {
 		return nil, err
 	}
@@ -5963,6 +6242,193 @@ func NewCreatePrefixRequestWithBody(server string, contentType string, body io.R
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListServicesRequest constructs an http.Request for the ListServices method
+func NewListServicesRequest(server string, params *ListServicesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/services")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Device != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "device", *params.Device, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.VirtualMachine != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "virtualMachine", *params.VirtualMachine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateServiceRequest calls the generic CreateService builder with application/json body
+func NewCreateServiceRequest(server string, body CreateServiceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateServiceRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateServiceRequestWithBody constructs an http.Request for the CreateService method, with any body, and a specified content type
+func NewCreateServiceRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/services")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteServiceRequest constructs an http.Request for the DeleteService method
+func NewDeleteServiceRequest(server string, identifier int64) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "identifier", identifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int64"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/services/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateServiceRequest calls the generic UpdateService builder with application/json body
+func NewUpdateServiceRequest(server string, identifier int64, body UpdateServiceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateServiceRequestWithBody(server, identifier, "application/json", bodyReader)
+}
+
+// NewUpdateServiceRequestWithBody constructs an http.Request for the UpdateService method, with any body, and a specified content type
+func NewUpdateServiceRequestWithBody(server string, identifier int64, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "identifier", identifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int64"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/services/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -7291,7 +7757,17 @@ type ClientWithResponsesInterface interface {
 	// DeleteAddressWithResponse performs a DELETE /api/addresses/{identifier} (the `DeleteAddress` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	DeleteAddressWithResponse(ctx context.Context, identifier int32, reqEditors ...RequestEditorFn) (*DeleteAddressResponse, error)
+	DeleteAddressWithResponse(ctx context.Context, identifier int64, reqEditors ...RequestEditorFn) (*DeleteAddressResponse, error)
+
+	// UpdateAddressWithBodyWithResponse performs a PATCH /api/addresses/{identifier} (the `UpdateAddress` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UpdateAddressWithBodyWithResponse(ctx context.Context, identifier int64, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAddressResponse, error)
+
+	// UpdateAddressWithResponse performs a PATCH /api/addresses/{identifier} (the `UpdateAddress` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	UpdateAddressWithResponse(ctx context.Context, identifier int64, body UpdateAddressJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAddressResponse, error)
 
 	// ListCablesWithResponse performs a GET /api/cables (the `ListCables` operationId) request.
 	//
@@ -7311,7 +7787,7 @@ type ClientWithResponsesInterface interface {
 	// DeleteCableWithResponse performs a DELETE /api/cables/{identifier} (the `DeleteCable` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	DeleteCableWithResponse(ctx context.Context, identifier int32, reqEditors ...RequestEditorFn) (*DeleteCableResponse, error)
+	DeleteCableWithResponse(ctx context.Context, identifier int64, reqEditors ...RequestEditorFn) (*DeleteCableResponse, error)
 
 	// ListChoiceSetsWithResponse performs a GET /api/choice-sets (the `ListChoiceSets` operationId) request.
 	//
@@ -7656,17 +8132,17 @@ type ClientWithResponsesInterface interface {
 	// DeleteJournalEntryWithResponse performs a DELETE /api/journal-entries/{identifier} (the `DeleteJournalEntry` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	DeleteJournalEntryWithResponse(ctx context.Context, identifier int32, reqEditors ...RequestEditorFn) (*DeleteJournalEntryResponse, error)
+	DeleteJournalEntryWithResponse(ctx context.Context, identifier int64, reqEditors ...RequestEditorFn) (*DeleteJournalEntryResponse, error)
 
 	// UpdateJournalEntryWithBodyWithResponse performs a PATCH /api/journal-entries/{identifier} (the `UpdateJournalEntry` operationId) request,
 	// with any type of body and a specified content type.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	UpdateJournalEntryWithBodyWithResponse(ctx context.Context, identifier int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateJournalEntryResponse, error)
+	UpdateJournalEntryWithBodyWithResponse(ctx context.Context, identifier int64, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateJournalEntryResponse, error)
 
 	// UpdateJournalEntryWithResponse performs a PATCH /api/journal-entries/{identifier} (the `UpdateJournalEntry` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	UpdateJournalEntryWithResponse(ctx context.Context, identifier int32, body UpdateJournalEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateJournalEntryResponse, error)
+	UpdateJournalEntryWithResponse(ctx context.Context, identifier int64, body UpdateJournalEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateJournalEntryResponse, error)
 
 	// ListLocationsWithResponse performs a GET /api/locations (the `ListLocations` operationId) request.
 	//
@@ -7742,6 +8218,36 @@ type ClientWithResponsesInterface interface {
 	// CreatePrefixWithResponse performs a POST /api/prefixes (the `CreatePrefix` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	CreatePrefixWithResponse(ctx context.Context, body CreatePrefixJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePrefixResponse, error)
+
+	// ListServicesWithResponse performs a GET /api/services (the `ListServices` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListServicesWithResponse(ctx context.Context, params *ListServicesParams, reqEditors ...RequestEditorFn) (*ListServicesResponse, error)
+
+	// CreateServiceWithBodyWithResponse performs a POST /api/services (the `CreateService` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	CreateServiceWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateServiceResponse, error)
+
+	// CreateServiceWithResponse performs a POST /api/services (the `CreateService` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	CreateServiceWithResponse(ctx context.Context, body CreateServiceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateServiceResponse, error)
+
+	// DeleteServiceWithResponse performs a DELETE /api/services/{identifier} (the `DeleteService` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	DeleteServiceWithResponse(ctx context.Context, identifier int64, reqEditors ...RequestEditorFn) (*DeleteServiceResponse, error)
+
+	// UpdateServiceWithBodyWithResponse performs a PATCH /api/services/{identifier} (the `UpdateService` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UpdateServiceWithBodyWithResponse(ctx context.Context, identifier int64, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateServiceResponse, error)
+
+	// UpdateServiceWithResponse performs a PATCH /api/services/{identifier} (the `UpdateService` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	UpdateServiceWithResponse(ctx context.Context, identifier int64, body UpdateServiceJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateServiceResponse, error)
 
 	// ListSitesWithResponse performs a GET /api/sites (the `ListSites` operationId) request.
 	//
@@ -8214,6 +8720,75 @@ func (r DeleteAddressResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r DeleteAddressResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateAddressResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Address
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateAddressResponse) GetJSON200() *Address {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateAddressResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdateAddressResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdateAddressResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r UpdateAddressResponse) GetJSON503() *Error {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateAddressResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateAddressResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateAddressResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateAddressResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -12134,6 +12709,268 @@ func (r CreatePrefixResponse) ContentType() string {
 	return ""
 }
 
+type ListServicesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]*Service
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListServicesResponse) GetJSON200() *[]*Service {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListServicesResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListServicesResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r ListServicesResponse) GetJSON503() *Error {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r ListServicesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListServicesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListServicesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListServicesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateServiceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Service
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateServiceResponse) GetJSON201() *Service {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateServiceResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CreateServiceResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CreateServiceResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r CreateServiceResponse) GetJSON503() *Error {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateServiceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateServiceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateServiceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateServiceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteServiceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeleteServiceResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DeleteServiceResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeleteServiceResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r DeleteServiceResponse) GetJSON503() *Error {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteServiceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteServiceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteServiceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteServiceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateServiceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Service
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateServiceResponse) GetJSON200() *Service {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateServiceResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdateServiceResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdateServiceResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r UpdateServiceResponse) GetJSON503() *Error {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateServiceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateServiceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateServiceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateServiceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListSitesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -14193,12 +15030,34 @@ func (c *ClientWithResponses) ListPrefixAddressesWithResponse(ctx context.Contex
 // DeleteAddressWithResponse performs a DELETE /api/addresses/{identifier} (the `DeleteAddress` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) DeleteAddressWithResponse(ctx context.Context, identifier int32, reqEditors ...RequestEditorFn) (*DeleteAddressResponse, error) {
+func (c *ClientWithResponses) DeleteAddressWithResponse(ctx context.Context, identifier int64, reqEditors ...RequestEditorFn) (*DeleteAddressResponse, error) {
 	rsp, err := c.DeleteAddress(ctx, identifier, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseDeleteAddressResponse(rsp)
+}
+
+// UpdateAddressWithBodyWithResponse performs a PATCH /api/addresses/{identifier} (the `UpdateAddress` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpdateAddressWithBodyWithResponse(ctx context.Context, identifier int64, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAddressResponse, error) {
+	rsp, err := c.UpdateAddressWithBody(ctx, identifier, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAddressResponse(rsp)
+}
+
+// UpdateAddressWithResponse performs a PATCH /api/addresses/{identifier} (the `UpdateAddress` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpdateAddressWithResponse(ctx context.Context, identifier int64, body UpdateAddressJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAddressResponse, error) {
+	rsp, err := c.UpdateAddress(ctx, identifier, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAddressResponse(rsp)
 }
 
 // ListCablesWithResponse performs a GET /api/cables (the `ListCables` operationId) request.
@@ -14237,7 +15096,7 @@ func (c *ClientWithResponses) CreateCableWithResponse(ctx context.Context, body 
 // DeleteCableWithResponse performs a DELETE /api/cables/{identifier} (the `DeleteCable` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) DeleteCableWithResponse(ctx context.Context, identifier int32, reqEditors ...RequestEditorFn) (*DeleteCableResponse, error) {
+func (c *ClientWithResponses) DeleteCableWithResponse(ctx context.Context, identifier int64, reqEditors ...RequestEditorFn) (*DeleteCableResponse, error) {
 	rsp, err := c.DeleteCable(ctx, identifier, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -14996,7 +15855,7 @@ func (c *ClientWithResponses) GetAnsibleInventoryWithResponse(ctx context.Contex
 // DeleteJournalEntryWithResponse performs a DELETE /api/journal-entries/{identifier} (the `DeleteJournalEntry` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) DeleteJournalEntryWithResponse(ctx context.Context, identifier int32, reqEditors ...RequestEditorFn) (*DeleteJournalEntryResponse, error) {
+func (c *ClientWithResponses) DeleteJournalEntryWithResponse(ctx context.Context, identifier int64, reqEditors ...RequestEditorFn) (*DeleteJournalEntryResponse, error) {
 	rsp, err := c.DeleteJournalEntry(ctx, identifier, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -15008,7 +15867,7 @@ func (c *ClientWithResponses) DeleteJournalEntryWithResponse(ctx context.Context
 // with any type of body and a specified content type.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) UpdateJournalEntryWithBodyWithResponse(ctx context.Context, identifier int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateJournalEntryResponse, error) {
+func (c *ClientWithResponses) UpdateJournalEntryWithBodyWithResponse(ctx context.Context, identifier int64, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateJournalEntryResponse, error) {
 	rsp, err := c.UpdateJournalEntryWithBody(ctx, identifier, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -15018,7 +15877,7 @@ func (c *ClientWithResponses) UpdateJournalEntryWithBodyWithResponse(ctx context
 
 // UpdateJournalEntryWithResponse performs a PATCH /api/journal-entries/{identifier} (the `UpdateJournalEntry` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) UpdateJournalEntryWithResponse(ctx context.Context, identifier int32, body UpdateJournalEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateJournalEntryResponse, error) {
+func (c *ClientWithResponses) UpdateJournalEntryWithResponse(ctx context.Context, identifier int64, body UpdateJournalEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateJournalEntryResponse, error) {
 	rsp, err := c.UpdateJournalEntry(ctx, identifier, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -15189,6 +16048,72 @@ func (c *ClientWithResponses) CreatePrefixWithResponse(ctx context.Context, body
 		return nil, err
 	}
 	return ParseCreatePrefixResponse(rsp)
+}
+
+// ListServicesWithResponse performs a GET /api/services (the `ListServices` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListServicesWithResponse(ctx context.Context, params *ListServicesParams, reqEditors ...RequestEditorFn) (*ListServicesResponse, error) {
+	rsp, err := c.ListServices(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListServicesResponse(rsp)
+}
+
+// CreateServiceWithBodyWithResponse performs a POST /api/services (the `CreateService` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CreateServiceWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateServiceResponse, error) {
+	rsp, err := c.CreateServiceWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateServiceResponse(rsp)
+}
+
+// CreateServiceWithResponse performs a POST /api/services (the `CreateService` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CreateServiceWithResponse(ctx context.Context, body CreateServiceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateServiceResponse, error) {
+	rsp, err := c.CreateService(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateServiceResponse(rsp)
+}
+
+// DeleteServiceWithResponse performs a DELETE /api/services/{identifier} (the `DeleteService` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) DeleteServiceWithResponse(ctx context.Context, identifier int64, reqEditors ...RequestEditorFn) (*DeleteServiceResponse, error) {
+	rsp, err := c.DeleteService(ctx, identifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteServiceResponse(rsp)
+}
+
+// UpdateServiceWithBodyWithResponse performs a PATCH /api/services/{identifier} (the `UpdateService` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpdateServiceWithBodyWithResponse(ctx context.Context, identifier int64, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateServiceResponse, error) {
+	rsp, err := c.UpdateServiceWithBody(ctx, identifier, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateServiceResponse(rsp)
+}
+
+// UpdateServiceWithResponse performs a PATCH /api/services/{identifier} (the `UpdateService` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpdateServiceWithResponse(ctx context.Context, identifier int64, body UpdateServiceJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateServiceResponse, error) {
+	rsp, err := c.UpdateService(ctx, identifier, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateServiceResponse(rsp)
 }
 
 // ListSitesWithResponse performs a GET /api/sites (the `ListSites` operationId) request.
@@ -15872,6 +16797,60 @@ func ParseDeleteAddressResponse(rsp *http.Response) (*DeleteAddressResponse, err
 			return nil, err
 		}
 		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateAddressResponse parses an HTTP response from a UpdateAddressWithResponse call
+func ParseUpdateAddressResponse(rsp *http.Response) (*UpdateAddressResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateAddressResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Address
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ErrorResponse
@@ -18874,6 +19853,211 @@ func ParseCreatePrefixResponse(rsp *http.Response) (*CreatePrefixResponse, error
 			return nil, err
 		}
 		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListServicesResponse parses an HTTP response from a ListServicesWithResponse call
+func ParseListServicesResponse(rsp *http.Response) (*ListServicesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListServicesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []*Service
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateServiceResponse parses an HTTP response from a CreateServiceWithResponse call
+func ParseCreateServiceResponse(rsp *http.Response) (*CreateServiceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateServiceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Service
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteServiceResponse parses an HTTP response from a DeleteServiceWithResponse call
+func ParseDeleteServiceResponse(rsp *http.Response) (*DeleteServiceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteServiceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateServiceResponse parses an HTTP response from a UpdateServiceWithResponse call
+func ParseUpdateServiceResponse(rsp *http.Response) (*UpdateServiceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateServiceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Service
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ErrorResponse

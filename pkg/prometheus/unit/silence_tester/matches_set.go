@@ -2,8 +2,8 @@ package silence_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert"
-	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/check/silence/matcher"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/silence"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/silence/matcher"
 	"github.com/prometheus/alertmanager/api/v2/models"
 	"time"
 )

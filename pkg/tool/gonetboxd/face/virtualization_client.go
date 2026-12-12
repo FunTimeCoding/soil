@@ -33,6 +33,7 @@ type VirtualizationClient interface {
 		interfaceName string,
 		address string,
 		status string,
+		domainName string,
 	) (client.Address, error)
 	CreateVirtualDisk(
 		x context.Context,

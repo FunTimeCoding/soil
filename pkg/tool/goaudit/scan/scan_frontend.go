@@ -17,7 +17,7 @@ func scanFrontend(
 	construct := parseWebFile(v, filepath.Join(web, constant.NewFileName))
 
 	if construct == nil ||
-		!parse.HasCall(construct, constant.LayoutImport, "New") {
+		!parse.HasCall(construct, constant.LayoutImport, constant.NewFunction) {
 		return nil
 	}
 
@@ -28,7 +28,7 @@ func scanFrontend(
 		vfs.Exists(v, filepath.Join(web, constant.FaviconFile)),
 	)
 	name, _ := parse.ImportName(construct, constant.LayoutImport)
-	layouts := parse.FindCalls(construct, name, "New")
+	layouts := parse.FindCalls(construct, name, constant.NewFunction)
 
 	if len(layouts) > 0 && len(layouts[0].Args) > 1 {
 		f.Theme = themeName(layouts[0].Args[1])

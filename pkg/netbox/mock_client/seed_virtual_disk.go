@@ -1,9 +1,9 @@
 package mock_client
 
 import (
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_disk"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) SeedVirtualDisk(
@@ -18,7 +18,7 @@ func (c *Client) SeedVirtualDisk(
 	v.SetSize(size)
 	v.SetCustomFields(fields)
 	v.SetVirtualMachine(
-		*netbox.NewBriefVirtualMachine(m.Identifier, "", m.Name, m.Name),
+		*netbox.NewBriefVirtualMachine(m.Name, m.Identifier, m.Name, ""),
 	)
 	result := virtual_disk.New(v)
 	c.disks[m.Identifier] = append(c.disks[m.Identifier], result)

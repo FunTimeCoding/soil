@@ -67,6 +67,7 @@ type AlertmanagerClient interface {
 	SetMatcherSilence(
 		alert string,
 		narrow labels.Matchers,
+		author string,
 		comment string,
 		d time.Duration,
 		r *rule_list.List,

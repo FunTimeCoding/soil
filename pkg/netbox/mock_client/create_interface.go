@@ -3,15 +3,15 @@ package mock_client
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) CreateInterface(
 	_ context.Context,
 	d *device.Device,
 	name string,
-	t netbox.InterfaceTypeValue,
+	t netbox.BulkInterfaceRequestType,
 ) (*network.Interface, error) {
 	if c.Failure != nil {
 		return nil, c.Failure

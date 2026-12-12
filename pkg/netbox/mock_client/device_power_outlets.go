@@ -7,7 +7,7 @@ import (
 
 func (c *Client) DevicePowerOutlets(
 	_ context.Context,
-	device int32,
+	device int64,
 ) ([]*power_outlet.Outlet, error) {
 	if c.Failure != nil {
 		return nil, c.Failure

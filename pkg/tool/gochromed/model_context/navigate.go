@@ -18,7 +18,7 @@ func (s *Server) Navigate(
 		selector.New(a.TabIdentifier, "", ""),
 		a.Locator,
 	); e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.Success("navigated to %s", a.Locator)

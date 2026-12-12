@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/option"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"path/filepath"
 )
 
 func (s *Server) Daemon() *daemon.Daemon {
@@ -19,6 +20,8 @@ func (s *Server) Daemon() *daemon.Daemon {
 		o.Grafana = func(*instance.Instance) face.GrafanaClient { return s.Client }
 		o.Prometheus = s.prometheus
 		o.Alertmanager = s.alertmanager
+		o.Loki = s.loki
+		o.LitePath = filepath.Join(s.t.TempDir(), "observe.db")
 
 		if s.Metric != nil {
 			o.Clock = s.Metric.Clock

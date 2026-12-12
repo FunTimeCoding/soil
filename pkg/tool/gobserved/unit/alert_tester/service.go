@@ -23,6 +23,9 @@ func (o *Tester) Service() *alert.Service {
 			return o.Instance(i.Name).Prometheus
 		},
 		o.Reporter,
+		o.clock,
+		o.userDetail,
+		o.known,
 	)
 
 	return o.service

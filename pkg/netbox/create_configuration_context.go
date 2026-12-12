@@ -4,10 +4,8 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/configuration_assignment"
 	"github.com/funtimecoding/soil/pkg/netbox/configuration_context"
-	"github.com/funtimecoding/soil/pkg/netbox/configuration_record"
-	"github.com/funtimecoding/soil/pkg/netbox/configuration_request"
-	"github.com/funtimecoding/soil/pkg/netbox/constant"
-	"net/http"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
+	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
 func (c *Client) CreateConfigurationContext(
@@ -17,25 +15,19 @@ func (c *Client) CreateConfigurationContext(
 	payload map[string]any,
 	a *configuration_assignment.Assignment,
 ) (*configuration_context.Context, error) {
-	q := configuration_request.New()
-	q.Name = name
-	q.Weight = &weight
-	q.Payload = &payload
+	q := netbox.NewConfigContextRequest(payload, name)
+	q.SetWeight(weight)
 
 	if e := c.assignmentFields(x, q, a); e != nil {
 		return nil, e
 	}
 
-	result := configuration_record.New()
-
-	if f := c.rawRequest(
+	result, _, f := c.client.ExtrasAPI.ExtrasConfigContextsCreate(
 		x,
-		http.MethodPost,
-		constant.ConfigurationContextPath,
-		q,
-		result,
-	); f != nil {
-		return nil, f
+	).ConfigContextRequest(*q).Execute()
+
+	if f != nil {
+		return nil, refusal.Classify(f)
 	}
 
 	return configuration_context.New(result), nil

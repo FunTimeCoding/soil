@@ -20,7 +20,6 @@ func Run(o *option.Audit) bool {
 	}
 
 	configuration := audit_configuration.Load(system.FirstFile(paths...))
-	configuration.Daemon = configuration.Daemon || o.Daemon
 	failed := false
 
 	for _, root := range o.Roots {

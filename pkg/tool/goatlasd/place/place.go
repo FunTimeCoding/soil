@@ -2,6 +2,6 @@ package place
 
 type Place struct {
 	Kind       string
-	Identifier int32
+	Identifier int64
 	Name       string
 }

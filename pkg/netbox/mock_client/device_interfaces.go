@@ -7,7 +7,7 @@ import (
 
 func (c *Client) DeviceInterfaces(
 	_ context.Context,
-	device int32,
+	device int64,
 ) ([]*network.Interface, error) {
 	if c.Failure != nil {
 		return nil, c.Failure

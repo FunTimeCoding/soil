@@ -1,8 +1,8 @@
 package mock_client
 
 import (
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/tunnel_termination"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) SeedTunnelTermination(

@@ -1,6 +1,6 @@
 package network
 
-import "github.com/netbox-community/go-netbox/v4"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
 func NewVirtualSlice(v []netbox.VMInterface) []*Interface {
 	var result []*Interface

@@ -95,6 +95,7 @@ const (
 	ClaimEmail                  = "email"
 	ClaimEmailVerified          = "email_verified"
 	ClaimPreferredUsername      = "preferred_username"
+	ClaimSubject                = "sub"
 	AuthMethodClientSecretPost  = "client_secret_post"
 	AuthMethodClientSecretBasic = "client_secret_basic"
 	AuthMethodNone              = "none"

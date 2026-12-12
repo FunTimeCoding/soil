@@ -1,6 +1,6 @@
 package tag
 
-import "github.com/netbox-community/go-netbox/v4"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
 func New(t *netbox.Tag) *Tag {
 	return &Tag{

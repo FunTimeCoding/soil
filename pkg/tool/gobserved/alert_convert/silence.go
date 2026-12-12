@@ -22,6 +22,8 @@ func Silence(s *silence.Silence) server.Silence {
 		State:      s.State,
 		Rule:       s.Rule,
 		Match:      s.Match,
+		Matching:   s.Matching,
+		Permanent:  s.IsPermanent(),
 		Author:     s.Author,
 		Comment:    s.Comment,
 		Start:      start,

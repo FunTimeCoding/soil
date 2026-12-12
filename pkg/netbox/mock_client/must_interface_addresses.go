@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustInterfaceAddresses(
 	x context.Context,
-	interfaceIdentifier int32,
+	interfaceIdentifier int64,
 ) []*internet_address.Address {
 	result, e := c.InterfaceAddresses(x, interfaceIdentifier)
 	errors.PanicOnError(e)

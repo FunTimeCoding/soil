@@ -7,14 +7,9 @@ import (
 	"testing/fstest"
 )
 
-func (o *Tester) One(
-	v fstest.MapFS,
-	daemon bool,
-) *scan.Service {
+func (o *Tester) One(v fstest.MapFS) *scan.Service {
 	o.t.Helper()
-	c := audit_configuration.New()
-	c.Daemon = daemon
-	result := scan.Services(v, "test", c)
+	result := scan.Services(v, "test", audit_configuration.New())
 	assert.Integer(o.t, 1, len(result))
 
 	return result[0]

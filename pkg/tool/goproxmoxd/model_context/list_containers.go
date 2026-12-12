@@ -16,13 +16,13 @@ func (s *Server) ListContainers(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	containers, e := s.service.ListContainers(x, instance, a.Node)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	rows := make([]proxResponse.Container, len(containers))

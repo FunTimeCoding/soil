@@ -2,7 +2,7 @@ package constant
 
 import (
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
-	"github.com/netbox-community/go-netbox/v4"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"regexp"
 )
 
@@ -51,10 +51,12 @@ const (
 	DeviceTypeKind           = "device type"
 	LocationKind             = "location"
 	ManufacturerKind         = "manufacturer"
+	InternetAddressKind      = "address"
 	PhysicalAddressKind      = "physical address"
 	PlatformKind             = "platform"
 	PrefixKind               = "prefix"
 	RackKind                 = "rack"
+	ServiceKind              = "service"
 	SiteKind                 = "site"
 	TenantKind               = "tenant"
 	TunnelGroupKind          = "tunnel group"
@@ -63,13 +65,6 @@ const (
 
 	Interface = "/api"
 
-	ConfigurationContextPath     = "/api/extras/config-contexts/"
-	ConfigurationContextListPath = "/api/extras/config-contexts/?limit=1000"
-	ChoiceSetPath                = "/api/extras/custom-field-choice-sets/"
-	ChoiceSetListPath            = "/api/extras/custom-field-choice-sets/?limit=1000"
-	CustomFieldPath              = "/api/extras/custom-fields/"
-	CustomFieldListPath          = "/api/extras/custom-fields/?limit=1000"
-
 	InventoryAll      = "all"
 	InventoryChildren = "children"
 	InventoryHosts    = "hosts"
@@ -77,9 +72,19 @@ const (
 	InventoryContext  = "ansible"
 
 	MultipleSelection    = "multiselect"
+	TextField            = "text"
 	SelectionValue       = "value"
 	DeviceObject         = "dcim.device"
 	VirtualMachineObject = "virtualization.virtualmachine"
+	ServiceObject        = "ipam.service"
+
+	DomainNameOverrideField = "dns_name_override"
+
+	TokenFormat   = "Token %v"
+	LanguageValue = "en-US"
+
+	ProtocolUnknown      = "protocol %q is neither tcp, udp nor sctp"
+	AddressStatusUnknown = "address status %q is none of active, reserved, deprecated, dhcp, slaac"
 
 	SignatureHeader = "X-Hook-Signature"
 
@@ -119,9 +124,11 @@ var (
 
 	PhysicalAddressTargets = []string{InterfaceAddress, VirtualInterfaceAddress}
 
+	ServiceProtocols = []string{"tcp", "udp", "sctp"}
+
 	NonSlug = regexp.MustCompile(`[^a-z0-9-]`)
 
-	InterfaceTypes = []netbox.InterfaceTypeValue{
+	InterfaceTypes = []netbox.BulkInterfaceRequestType{
 		InterfaceVirtual,
 		InterfaceFastEthernet,
 		Interface1000BaseT,

@@ -7,7 +7,7 @@ import (
 
 func (c *Client) DeletePhysical(
 	x context.Context,
-	identifier int32,
+	identifier int64,
 ) error {
 	_, e := c.client.DcimAPI.DcimMacAddressesDestroy(x, identifier).Execute()
 

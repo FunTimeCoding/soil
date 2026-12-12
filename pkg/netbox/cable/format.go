@@ -10,7 +10,7 @@ func (c *Cable) Format(f *option.Format) string {
 	s := status.New(f)
 
 	if f.HasTag(consoleConstant.TagIdentifier) {
-		s.Integer32(c.Identifier)
+		s.Integer64(c.Identifier)
 	}
 
 	s.String(c.formatName(f), c.Description).RawList(c.Raw)

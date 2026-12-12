@@ -25,7 +25,7 @@ func (s *Server) CloneMachine(
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	options := &proxmox.VirtualMachineCloneOptions{Name: a.Name}
@@ -56,10 +56,10 @@ func (s *Server) CloneMachine(
 
 	if e != nil {
 		if not_found.Is(e) {
-			return s.captureDetail(x, e)
+			return s.answer(x, e)
 		}
 
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.SuccessAny(

@@ -15,4 +15,5 @@ type Record struct {
 	End         time.Time  `gorm:"index;column:not_after"`
 	Revoked     *time.Time `gorm:"column:revoked_at"`
 	Published   *time.Time `gorm:"column:published_at"`
+	Replaces    string     `gorm:"index;column:replaces;not null;default:''"`
 }

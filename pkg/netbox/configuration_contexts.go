@@ -3,22 +3,17 @@ package netbox
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/configuration_context"
-	"github.com/funtimecoding/soil/pkg/netbox/configuration_record"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
-	"net/http"
+	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
 func (c *Client) ConfigurationContexts(x context.Context) ([]*configuration_context.Context, error) {
-	var result configuration_record.Page
+	result, _, e := c.client.ExtrasAPI.ExtrasConfigContextsList(x).Limit(
+		constant.PageLimit,
+	).Execute()
 
-	if e := c.rawRequest(
-		x,
-		http.MethodGet,
-		constant.ConfigurationContextListPath,
-		nil,
-		&result,
-	); e != nil {
-		return nil, e
+	if e != nil {
+		return nil, refusal.Classify(e)
 	}
 
 	return configuration_context.NewSlice(result.Results), nil

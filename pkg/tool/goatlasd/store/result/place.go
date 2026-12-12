@@ -3,6 +3,6 @@ package result
 type Place struct {
 	Name       string
 	Kind       string
-	Identifier int32
+	Identifier int64
 	Count      int
 }

@@ -4,21 +4,16 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/custom_field"
-	"github.com/funtimecoding/soil/pkg/netbox/custom_field_record"
-	"net/http"
+	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
 func (c *Client) CustomFields(x context.Context) ([]*custom_field.Field, error) {
-	var result custom_field_record.Page
+	result, _, e := c.client.ExtrasAPI.ExtrasCustomFieldsList(x).Limit(
+		constant.PageLimit,
+	).Execute()
 
-	if e := c.rawRequest(
-		x,
-		http.MethodGet,
-		constant.CustomFieldListPath,
-		nil,
-		&result,
-	); e != nil {
-		return nil, e
+	if e != nil {
+		return nil, refusal.Classify(e)
 	}
 
 	return custom_field.NewSlice(result.Results), nil

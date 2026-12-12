@@ -26,7 +26,7 @@ func TestVirtualMachineCustomFieldRoundTrip(t *testing.T) {
 	assert.Integer(t, http.StatusCreated, set.StatusCode())
 	field, e := c.CreateCustomFieldWithResponse(
 		x,
-		client.CreateCustomFieldRequest{Name: "bravo", ChoiceSet: "alfa"},
+		client.CreateCustomFieldRequest{Name: "bravo", ChoiceSet: new("alfa")},
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, http.StatusCreated, field.StatusCode())
@@ -88,7 +88,7 @@ func TestCustomFieldOnMissingChoiceSetIsNotFound(t *testing.T) {
 	s := base.New(t)
 	response, e := s.GeneratedClient().CreateCustomFieldWithResponse(
 		context.Background(),
-		client.CreateCustomFieldRequest{Name: "bravo", ChoiceSet: "alfa"},
+		client.CreateCustomFieldRequest{Name: "bravo", ChoiceSet: new("alfa")},
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, http.StatusNotFound, response.StatusCode())

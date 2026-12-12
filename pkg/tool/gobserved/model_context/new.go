@@ -8,8 +8,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/dashboard_set"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/model_context/alert_tool"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/model_context/log_tool"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/model_context/metric_tool"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/log"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
 )
@@ -17,6 +19,7 @@ import (
 func New(
 	m *metric.Service,
 	a *alert.Service,
+	l *log.Service,
 	v *dashboard_set.Set,
 	i *instance.Inventory,
 	n *selection.Selection,
@@ -34,6 +37,7 @@ func New(
 	result.register()
 	metric_tool.Register(result.server, m, result.instances, r)
 	alert_tool.Register(result.server, a, result.instances, r)
+	log_tool.Register(result.server, l, result.instances, r)
 
 	return result
 }

@@ -32,7 +32,7 @@ type ErrorResponse struct {
 // Place defines model for Place.
 type Place struct {
 	Count      int    `json:"count"`
-	Identifier *int32 `json:"identifier,omitempty"`
+	Identifier *int64 `json:"identifier,omitempty"`
 	Kind       string `json:"kind"`
 	Name       string `json:"name"`
 }
@@ -42,7 +42,7 @@ type Placement struct {
 	Kind            string    `json:"kind"`
 	Name            string    `json:"name"`
 	Package         *string   `json:"package,omitempty"`
-	PlaceIdentifier *int32    `json:"placeIdentifier,omitempty"`
+	PlaceIdentifier *int64    `json:"placeIdentifier,omitempty"`
 	PlaceKind       *string   `json:"placeKind,omitempty"`
 	PlaceName       *string   `json:"placeName,omitempty"`
 	Scope           *string   `json:"scope,omitempty"`
@@ -56,7 +56,7 @@ type Sighting struct {
 	Address         string    `json:"address"`
 	HardwareAddress string    `json:"hardwareAddress"`
 	Hostname        *string   `json:"hostname,omitempty"`
-	PlaceIdentifier *int32    `json:"placeIdentifier,omitempty"`
+	PlaceIdentifier *int64    `json:"placeIdentifier,omitempty"`
 	PlaceKind       *string   `json:"placeKind,omitempty"`
 	PlaceName       *string   `json:"placeName,omitempty"`
 	Reserved        bool      `json:"reserved"`
@@ -593,19 +593,19 @@ func (sh *strictHandler) ListSightings(w http.ResponseWriter, r *http.Request, p
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"1FZBb9s8DP0rgr7v6CVZi11822HAig1D0e5WFIMiMbFaW1QpJkVQ5L8Pkhwnae00QYcOuxmSSD7ykY9+",
-	"khobjw4cB1k+yaAraFT6/EKEdAXBowsQDzyhB2IL6RridfzglQdZysBk3VyuCwlLcPzLGnBsZxb6Hq0L",
-	"SfCwsARGljetrx7L22JjidM70BzdX9ZK9+DRuHC8E8o6hjlQtNiHMkNqFOcX52ey6DG4t870puZUA6+n",
-	"k161XooW2GAmDWTY+9mciqCQXul7NR+4i4EuTq1Csvo2BCTd/hhCEzT6gRsAtwfAKIYPbFPJXr7GBel+",
-	"R0ugYNG9TkfroyOkpScB6aPl2s4rjo5esKKMIQihF06lyDwqgs+H3mDgYQLfnSSCALSEXdMpYg3K/UGi",
-	"hsh4Xq+iq+4OsEGWolvrZpgCWq7j3RwV1ypEq6435MfRZDSJANGDU97KUp6nozgxXCWexsrbsd8MYzqa",
-	"QxrKSL5ii+7CyFJ+t4Evt8+iB1INMFCQ5c2TNBA0Wc858hXEEmgWjGLrXKATXNkgDCytBoEklpZ4oWrR",
-	"KF1ZByMZU5OlfFgArTb9WmYuY0WSRPdW+kgIsaZiuso4MiFDQTu63h5VK6KVdfMctpWrwWRbNTsU+DY1",
-	"SlpPibOzySQvAsetpirva6sTgeO7kLVi688yNMnwf4KZLOV/4+0uHLeLcLzV6HXXhIpIrXIP7me+bY5C",
-	"IBkgMLHOqQiCK3Ai6WL+jJmOotdPJ+I+BHd/afdA/FnBlhQRGAmExkVthEMWUxAEyoyi5brYGYwjhqId",
-	"3Pfg42gudrrO73DTYGBRozJgxMxS4H+Bh9CupcNUXHevTpCnuJeC4EqxIAhYLyGeOhTWxT8ypJXIwjs0",
-	"rguna2WbrNjPB7bbKYelIoPI8ZNM4HOhfLNAvotidL8PRzTp15Rz0uO0F0A44Eek+yH92PxB/J2G3bTg",
-	"4X5dr38HAAD//w==",
+	"1FZPb9s+DP0qgn6/o5dkfw++7TBgxYahaHcrikGRmFitLaoUkyIo8t0HSY6TtHaaoEOH3QxJJB/5yEc/",
+	"SI2NRweOgywfZNAVNCp9fiFCuoDg0QWIB57QA7GFdA3xOn7wyoMsZWCybi7XhYQlOP5lDTi2Mwt9j9aF",
+	"JLhbWAIjy6vWV4/ldbGxxOkNaI7uz2ule/BoXDjeCWUdwxwoWuxDmSE1ivOLTx9k0WNwa53pTc2pBp5P",
+	"J71qvRQtsMFMGsiw97M5FUEhvdK3aj5wFwOdnVqFZPVtCEi6/TGEJmj0AzcAbg+AUQxv2KaSPX2NC9L9",
+	"jpZAwaJ7no7WR0dIS08C0kfLpZ1XHB09YUUZQxBCL5xKkblXBJ8PvcHAwwS+OkkEAWgJu6ZTxBqU+4NE",
+	"DZHxuF5FV90dYIMsRbfWzTAFtFzHuzkqrlWIVl1vyLejyWgSAaIHp7yVpXyfjuLEcJV4Gitvx34zjOlo",
+	"DmkoI/mKLbozI0v53QY+3z6LHkg1wEBBllcP0kDQZD3nyBcQS6BZMIqtc4FOcGWDMLC0GgSSWFrihapF",
+	"o3RlHYxkTE2W8m4BtNr0a5m5jBVJEt1b6SMhxJqK6SrjyIQMBe3oenlUrYhW1s1z2FauBpNt1exQ4OvU",
+	"KGk9Jc7eTSZ5EThuNVV5X1udCBzfhKwVW3+WoUmG/xPMZCn/G2934bhdhOOtRq+7JlREapV7cD/zbXMU",
+	"AskAgYl1TkUQXIETSRfzZ8x0FL1+PBH3Ibj7S7sH4s8KtqSIwEggNC5qIxyymIIgUGYULdfFzmAcMRTt",
+	"4L4GH0dzsdN1foebBgOLGpUBI2aWAv8LPIR2LR2m4rJ7dYI8xb0UBFeKBUHAegnx1KGwLv6RIa1EFt6h",
+	"cV04XSvbZMV+PLDdTjksFRlEjp9kAh8L5YsF8lUUo/t9OKJJv6ackx6nvQDCAd8j3Q7px+YP4u807KYF",
+	"D/frev07AAD//w==",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

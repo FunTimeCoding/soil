@@ -39,6 +39,12 @@ func (s *Server) registerIssuance() {
 				constant.ValidDayParameter,
 				mcp.Description("Validity in days (default 90)."),
 			),
+			mcp.WithString(
+				constant.ReplacesParameter,
+				mcp.Description(
+					"Serial of the certificate this one renews. The predecessor stays valid and unrevoked, and stops being watched for expiry.",
+				),
+			),
 		),
 		mcp.NewTypedToolHandler(s.issueCertificate),
 	)
@@ -68,6 +74,12 @@ func (s *Server) registerIssuance() {
 			mcp.WithNumber(
 				constant.ValidDayParameter,
 				mcp.Description("Validity in days (default 90)."),
+			),
+			mcp.WithString(
+				constant.ReplacesParameter,
+				mcp.Description(
+					"Serial of the certificate this one renews. The predecessor stays valid and unrevoked, and stops being watched for expiry.",
+				),
 			),
 		),
 		mcp.NewTypedToolHandler(s.signRequest),

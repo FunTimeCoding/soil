@@ -17,8 +17,8 @@ func New(
 		Use:   constant.Identity.Usage(),
 		Short: constant.Identity.Description(),
 	}
-	result.AddCommand(alertCommand(c))
-	result.AddCommand(silenceCommand(c))
+	result.AddCommand(alertCommand(c, t))
+	result.AddCommand(silenceCommand(c, t))
 	result.AddCommand(dashboardCommand(c, t))
 	result.AddCommand(logCommand(c, l))
 	result.AddCommand(sentryCommand(c, t))

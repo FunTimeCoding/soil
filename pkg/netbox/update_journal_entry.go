@@ -2,14 +2,14 @@ package netbox
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/journal_entry"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) UpdateJournalEntry(
 	x context.Context,
-	identifier int32,
+	identifier int64,
 	kind string,
 	comments string,
 ) (*journal_entry.Entry, error) {
@@ -20,7 +20,7 @@ func (c *Client) UpdateJournalEntry(
 	}
 
 	if kind != "" {
-		v, e := netbox.NewJournalEntryKindValueFromValue(kind)
+		v, e := netbox.NewBulkJournalEntryRequestKindFromValue(kind)
 
 		if e != nil {
 			return nil, e

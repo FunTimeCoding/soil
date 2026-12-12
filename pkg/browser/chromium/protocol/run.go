@@ -28,13 +28,13 @@ func run[T any](
 	defer done()
 
 	if p.timeout <= 0 {
-		return chromedp.Run(y, a)
+		return runAttached(t, y, a)
 	}
 
 	var result T
 	finished := make(chan error, 1)
 	go func() {
-		v, e := chromedp.Run(y, a)
+		v, e := runAttached(t, y, a)
 		result = v
 		finished <- e
 	}()

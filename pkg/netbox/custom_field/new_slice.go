@@ -1,8 +1,8 @@
 package custom_field
 
-import "github.com/funtimecoding/soil/pkg/netbox/custom_field_record"
+import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
-func NewSlice(v []custom_field_record.Record) []*Field {
+func NewSlice(v []netbox.CustomField) []*Field {
 	var result []*Field
 
 	for i := range v {

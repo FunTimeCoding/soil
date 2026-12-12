@@ -50,7 +50,7 @@ type DeviceClient interface {
 	) (client.Interface, error)
 	DeleteCable(
 		x context.Context,
-		identifier int32,
+		identifier int64,
 	) error
 	CreatePowerCable(
 		x context.Context,

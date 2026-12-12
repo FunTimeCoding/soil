@@ -3,9 +3,9 @@ package mock_client
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
 	"github.com/funtimecoding/soil/pkg/netbox/physical_address"
-	"github.com/netbox-community/go-netbox/v4"
 	"net"
 )
 
@@ -25,7 +25,7 @@ func (c *Client) CreatePhysicalInterface(
 	v.SetDisplay(a.String())
 	v.SetMacAddress(a.String())
 	v.SetAssignedObjectType(constant.InterfaceAddress)
-	v.SetAssignedObjectId(int64(i.Identifier))
+	v.SetAssignedObjectId(i.Identifier)
 
 	return physical_address.New(v), nil
 }

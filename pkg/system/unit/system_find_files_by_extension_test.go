@@ -14,5 +14,5 @@ func TestFindFilesByExtension(t *testing.T) {
 		system.FindDirectoryUp(system.WorkDirectory(), gitConstant.Directory),
 		constant.FixturePath,
 	)
-	assert.Count(t, 28, system.FindExtensionFiles(fixture, ".json"))
+	assert.Count(t, 34, system.FindExtensionFiles(fixture, ".json"))
 }

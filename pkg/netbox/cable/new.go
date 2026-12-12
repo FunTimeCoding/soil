@@ -1,8 +1,8 @@
 package cable
 
 import (
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/helper"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func New(v *netbox.Cable) *Cable {

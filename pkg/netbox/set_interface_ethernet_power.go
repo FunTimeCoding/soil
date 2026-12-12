@@ -4,9 +4,9 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) SetInterfaceEthernetPower(
@@ -21,7 +21,7 @@ func (c *Client) SetInterfaceEthernetPower(
 	q.SetPoeTypeNil()
 
 	if mode != "" {
-		m, e := netbox.NewInterfaceTemplateRequestPoeModeFromValue(mode)
+		m, e := netbox.NewPatchedWritableInterfaceRequestPoeModeFromValue(mode)
 
 		if e != nil {
 			return nil, validation.New("ethernet power mode %s: %v", mode, e)
@@ -31,7 +31,7 @@ func (c *Client) SetInterfaceEthernetPower(
 	}
 
 	if kind != "" {
-		k, e := netbox.NewInterfaceTemplateRequestPoeTypeFromValue(kind)
+		k, e := netbox.NewPatchedWritableInterfaceRequestPoeTypeFromValue(kind)
 
 		if e != nil {
 			return nil, validation.New("ethernet power type %s: %v", kind, e)

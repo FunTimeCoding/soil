@@ -15,7 +15,7 @@ func (s *Server) CreateTab(
 	v, e := s.service.CreateTab(x, a.Locator)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.SuccessAny(

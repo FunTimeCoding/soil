@@ -13,17 +13,19 @@ func (s *Server) CreateCustomField(
 	x context.Context,
 	r server.CreateCustomFieldRequestObject,
 ) (server.CreateCustomFieldResponseObject, error) {
-	var label string
+	var objects []string
 
-	if r.Body.Label != nil {
-		label = *r.Body.Label
+	if r.Body.ObjectTypes != nil {
+		objects = *r.Body.ObjectTypes
 	}
 
-	result, e := s.service.CreateSelectionField(
+	result, e := s.service.CreateCustomField(
 		x,
 		r.Body.Name,
-		label,
-		r.Body.ChoiceSet,
+		text(r.Body.Label),
+		text(r.Body.Kind),
+		objects,
+		text(r.Body.ChoiceSet),
 	)
 
 	if not_found.Is(e) {

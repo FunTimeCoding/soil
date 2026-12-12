@@ -18,13 +18,15 @@ func TestDaemonOneGuardPerPrometheus(t *testing.T) {
 	assert.Count(t, 2, s.Daemon().Workers())
 }
 
-func TestDaemonAlertmanagerGuardBesidePrometheusGuard(t *testing.T) {
+func TestDaemonAlertmanagerGuardBesidePrometheusGuardAndAlertClock(
+	t *testing.T,
+) {
 	s := base.New(
 		t,
 		base.WithoutGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa", "bravo")),
 	)
-	assert.Count(t, 4, s.Daemon().Workers())
+	assert.Count(t, 5, s.Daemon().Workers())
 }
 
 func TestDaemonGrafanaGuardBesideApplyClock(t *testing.T) {

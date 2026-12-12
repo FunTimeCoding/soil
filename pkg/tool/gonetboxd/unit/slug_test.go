@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/netbox/cluster_type"
 	"github.com/funtimecoding/soil/pkg/netbox/device_role"
 	"github.com/funtimecoding/soil/pkg/netbox/device_type"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/location"
 	"github.com/funtimecoding/soil/pkg/netbox/manufacturer"
 	"github.com/funtimecoding/soil/pkg/netbox/platform"
@@ -13,7 +14,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/netbox/tenant"
 	"github.com/funtimecoding/soil/pkg/netbox/tunnel_group"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
-	"github.com/netbox-community/go-netbox/v4"
 	"testing"
 )
 

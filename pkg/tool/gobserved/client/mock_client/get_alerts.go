@@ -7,8 +7,10 @@ import (
 
 func (c *Client) GetAlerts(
 	_ context.Context,
-	_ *client.GetAlertsParams,
+	p *client.GetAlertsParams,
 ) (*client.AlertResult, error) {
+	c.AlertsAsked = append(c.AlertsAsked, *p)
+
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

@@ -45,9 +45,12 @@ request, rather than a plain-text 500.
 
 ## Form Errors
 
-A validation error is not a panic. A full-page form bounces back through
-`form.Redirect` with the message and the submitted values, and the page
-renders `form.ErrorText` as a `layout.Alert` above the repopulated form. An
+A validation error is not a panic. A full-page form answers its submit through
+`view.AnswerForm` (or `AnswerIdentifiedForm` for a page holding several
+forms): a quiet class bounces back through `form.Redirect` with the message
+and the submitted values, and a fault renders the error page and is reported,
+so a broken peer never reads as a refusal. The page renders `form.ErrorText`
+as a `layout.Alert` above the repopulated form. An
 HTMX-swapped form re-renders with the alert inside the swap target. The
 mapping from sentinel to message stays in the service, next to the sentinel.
 

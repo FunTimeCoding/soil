@@ -118,6 +118,32 @@ const (
 )
 
 const (
+	FieldRequired           = "%s is required"
+	RequestNotArmored       = "signing request is not PEM-armored"
+	RequestBlockMismatch    = "signing request holds a %s block, not a %s"
+	RequestUnparsable       = "signing request: %v"
+	RequestSignatureRefused = "signing request signature: %v"
+)
+
+const (
+	IssuedMetric   = "certificate_issued_not_after"
+	IssuedHelp     = "Unix time a certificate issued here expires, for every one neither revoked nor replaced"
+	SerialLabel    = "serial"
+	SubjectLabel   = "subject"
+	AuthorityLabel = "authority"
+	KindLabel      = "kind"
+	GaugeInterval  = 5 * time.Minute
+)
+
+const ReplacesColumn = "replaces"
+const (
+	ReplacesUnknown   = "replaces %s, which was never issued here"
+	ReplacesAuthority = "replaces %s, an authority - an authority rotates by revocation"
+	ReplacesTaken     = "replaces %s, which %s already replaces"
+	ValidDayNotNumber = "validity %q is not a whole number of days"
+)
+
+const (
 	AuthorityParameter     = "authority"
 	KindParameter          = "kind"
 	CommonNameParameter    = "common_name"
@@ -134,6 +160,7 @@ const (
 	ValidDayParameter      = "valid_day"
 	RevokedParameter       = "revoked"
 	ExpiresBeforeParameter = "expires_before"
+	ReplacesParameter      = "replaces"
 )
 
 const (
@@ -188,4 +215,5 @@ const (
 	FixtureCodeCommonName     = "Example Code Signing CA"
 	FixtureCodeDomain         = "invalid"
 	FixtureSignerCommonName   = "builder"
+	FixtureUnknownSerial      = "ffff"
 )

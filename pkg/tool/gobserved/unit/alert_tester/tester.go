@@ -2,13 +2,20 @@ package alert_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/face"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
+	"net/url"
 	"testing"
+	"time"
 )
 
 type Tester struct {
-	Reporter  *memory.Memory
-	instances map[string]*Clients
-	service   *alert.Service
-	t         *testing.T
+	Reporter   *memory.Memory
+	Asked      []url.Values
+	instances  map[string]*Clients
+	service    *alert.Service
+	clock      func() time.Time
+	userDetail face.UserDetail
+	known      face.KnownUsers
+	t          *testing.T
 }

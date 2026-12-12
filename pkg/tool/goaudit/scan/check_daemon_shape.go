@@ -42,6 +42,15 @@ func (s *Service) checkDaemonShape(
 		)
 	}
 
+	if callsFunction(f, constant.MetricPackage, constant.NewFunction) &&
+		!callsFunction(f, "", constant.PeersMethod) {
+		s.addConcern(
+			constant.UnmeasuredPeersKey,
+			constant.UnmeasuredPeersText,
+			path,
+		)
+	}
+
 	if vfs.Exists(
 		v,
 		filepath.Join(path, constant.DaemonDirectory, constant.DaemonCloseFile),

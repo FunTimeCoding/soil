@@ -1,12 +1,12 @@
 package bookmark
 
 import (
-	"github.com/netbox-community/go-netbox/v4"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"time"
 )
 
 type Bookmark struct {
-	Identifier       int32
+	Identifier       int64
 	Display          string
 	ObjectType       string
 	ObjectIdentifier int64

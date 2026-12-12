@@ -31,5 +31,6 @@ func New(
 		context:  x,
 		cancel:   cancel,
 		clock:    time.Now,
+		outcomes: map[string]uint64{},
 	}
 }

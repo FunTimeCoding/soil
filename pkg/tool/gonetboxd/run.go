@@ -23,6 +23,7 @@ func Run(
 	m := metric.New()
 	d := daemon.New(o, l, r, m)
 	defer d.Close()
+	m.Peers(d.Workers())
 	errors.PanicOnError(d.Wait(context.Background()))
 	c := lifecycle.New(l)
 	c.WithWorkers(d.Workers()...)

@@ -46,7 +46,7 @@ func (s *Service) checkServerPatterns(
 		}
 	}
 
-	s.checkServerCaptureFail(v, path)
+	s.checkServerAnswerMessage(v, path)
 
 	if wraps {
 		s.checkServerCaptureDetail(v, path)

@@ -21,10 +21,8 @@ func readIPAM(
 		console.Format("Services: %s\n", s.Format(f))
 	}
 
-	if false {
-		for _, g := range n.MustVirtualNetworkGroups(x) {
-			console.Format("VirtualNetworkGroup: %s\n", g.Format(f))
-		}
+	for _, g := range n.MustVirtualNetworkGroups(x) {
+		console.Format("VirtualNetworkGroup: %s\n", g.Format(f))
 	}
 
 	for _, e := range n.MustVirtualNetworks(x) {

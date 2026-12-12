@@ -26,6 +26,12 @@ func (d *Daemon) addInstance(
 		d.pooled = append(d.pooled, a.AlertmanagerGuard())
 	}
 
+	if i.Loki != nil {
+		k, e := d.loki.Client(i.Name)
+		errors.PanicOnError(e)
+		d.pooled = append(d.pooled, k.Guard())
+	}
+
 	if i.Grafana != nil {
 		d.addGrafana(o, i, l, r)
 	}

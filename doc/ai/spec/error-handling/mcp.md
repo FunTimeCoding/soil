@@ -74,11 +74,6 @@ single-step tool calls `answer(x, e)`; the tool's own name is not a context.
 An inline class branch before the answer goes when the answer says the same
 or better, and stays when it rewords or reclassifies the error.
 
-Daemons not yet moved still carry `captureFail`, which reports every error
-with the message it is given through `response.CaptureFail`, and
-`captureDetail`, which hands to `response.Answer`, the same table under the
-old names.
-
 ## Typed errors from clients
 
 `detail_error.Detail` (`pkg/web/detail_error/`) carries an upstream's `Detail`

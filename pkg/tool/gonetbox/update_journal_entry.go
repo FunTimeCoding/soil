@@ -28,7 +28,7 @@ func updateJournalEntry(
 			t.EmitValue(
 				c.UpdateJournalEntry(
 					context.Background(),
-					int32(identifier),
+					int64(identifier),
 					kind,
 					comments,
 				),

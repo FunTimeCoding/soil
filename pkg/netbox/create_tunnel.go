@@ -2,10 +2,10 @@ package netbox
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/tunnel"
 	"github.com/funtimecoding/soil/pkg/netbox/tunnel_group"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) CreateTunnel(
@@ -15,15 +15,11 @@ func (c *Client) CreateTunnel(
 	group *tunnel_group.Group,
 ) (*tunnel.Tunnel, error) {
 	q := netbox.NewWritableTunnelRequest(
+		netbox.BulkTunnelRequestEncapsulation(encapsulation),
 		name,
-		netbox.PatchedWritableTunnelRequestEncapsulation(encapsulation),
 	)
-	q.SetGroup(
-		netbox.BriefTunnelGroupRequestAsPatchedWritableTunnelRequestGroup(
-			netbox.NewBriefTunnelGroupRequest(group.Name, group.Raw.GetSlug()),
-		),
-	)
-	q.SetStatus(netbox.PATCHEDWRITABLETUNNELREQUESTSTATUS_ACTIVE)
+	q.SetGroup(group.Identifier)
+	q.SetStatus(netbox.BULKTUNNELREQUESTSTATUS_ACTIVE)
 	result, _, e := c.client.VpnAPI.VpnTunnelsCreate(x).WritableTunnelRequest(
 		*q,
 	).Execute()

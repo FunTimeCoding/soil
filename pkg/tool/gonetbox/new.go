@@ -21,6 +21,7 @@ func New(
 	addTagCommands(t, c, result)
 	addNetworkCommands(t, c, result)
 	addPowerCommands(t, c, result)
+	result.AddCommand(schema(t))
 
 	return result
 }

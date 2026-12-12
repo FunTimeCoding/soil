@@ -6,10 +6,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"github.com/funtimecoding/soil/pkg/netbox/device_role"
 	"github.com/funtimecoding/soil/pkg/netbox/device_type"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/site"
 	"github.com/funtimecoding/soil/pkg/netbox/tenant"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) CreateDevice(
@@ -21,33 +21,14 @@ func (c *Client) CreateDevice(
 	s *site.Site,
 	n *tenant.Tenant,
 ) (*device.Device, error) {
-	q := netbox.NewWritableDeviceWithConfigContextRequest(
-		netbox.BriefDeviceTypeRequestAsDeviceBayTemplateRequestDeviceType(
-			netbox.NewBriefDeviceTypeRequest(
-				netbox.BriefManufacturerRequestAsBriefDeviceTypeRequestManufacturer(
-					netbox.NewBriefManufacturerRequest(
-						y.Raw.Manufacturer.Name,
-						y.Raw.Manufacturer.Slug,
-					),
-				),
-				y.Model,
-				y.Raw.Slug,
-			),
-		),
-		netbox.BriefDeviceRoleRequestAsDeviceWithConfigContextRequestRole(
-			netbox.NewBriefDeviceRoleRequest(o.Name, o.Raw.Slug),
-		),
-		netbox.BriefSiteRequestAsDeviceWithConfigContextRequestSite(
-			netbox.NewBriefSiteRequest(s.Name, s.Raw.Slug),
-		),
+	q := netbox.NewWritableDeviceRequest(
+		y.Identifier,
+		o.Identifier,
+		s.Identifier,
 	)
 
 	if n != nil {
-		q.SetTenant(
-			netbox.BriefTenantRequestAsASNRangeRequestTenant(
-				netbox.NewBriefTenantRequest(n.Name, n.Raw.Slug),
-			),
-		)
+		q.SetTenant(n.Identifier)
 	}
 
 	q.SetName(name)
@@ -63,7 +44,7 @@ func (c *Client) CreateDevice(
 	}
 
 	q.SetStatus(constant.DeviceActiveStatus)
-	result, _, e := c.client.DcimAPI.DcimDevicesCreate(x).WritableDeviceWithConfigContextRequest(
+	result, _, e := c.client.DcimAPI.DcimDevicesCreate(x).WritableDeviceRequest(
 		*q,
 	).Execute()
 

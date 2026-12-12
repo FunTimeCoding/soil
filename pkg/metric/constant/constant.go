@@ -11,4 +11,11 @@ const (
 	UpstreamMetric = "upstream_request_duration_seconds"
 	UpstreamHelp   = "Calls to upstream hosts by response code, or failure kind when no response arrived"
 	IdentityLabel  = "identity"
+
+	PeerUpMetric    = "peer_up"
+	PeerUpHelp      = "Whether a guarded peer answers: 0 while it is in an outage"
+	PeerCallsMetric = "peer_calls_total"
+	PeerCallsHelp   = "Calls through a peer's guard by the class of what the caller got back"
+	PeerLabel       = "peer"
+	ClassLabel      = "class"
 )

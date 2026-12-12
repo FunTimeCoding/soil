@@ -21,6 +21,7 @@ const (
 	RecordUser         = "record"
 	DashboardUser      = "dash"
 	InstancePeer       = "prometheus"
+	LokiPeer           = "loki"
 )
 
 var (
@@ -48,3 +49,20 @@ var MetricTools = []string{
 }
 
 var SampleSuffixes = []string{"_bucket", "_count", "_sum"}
+
+const (
+	QueryLogs       = "query_logs"
+	QueryLogMetric  = "query_log_metric"
+	LogLabelNames   = "log_label_names"
+	LogLabelValues  = "log_label_values"
+	LogSeries       = "log_series"
+	LogDefaultLimit = 100
+)
+
+var LogTools = []string{
+	QueryLogs,
+	QueryLogMetric,
+	LogLabelNames,
+	LogLabelValues,
+	LogSeries,
+}

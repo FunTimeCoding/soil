@@ -17,7 +17,7 @@ func (s *Server) ListTabs(
 	tabs, e := s.service.Tabs(x)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	var result []*tab_response.Response

@@ -50,6 +50,7 @@ const (
 	LimitPath                   = "limit"
 	MarkdownPath                = "markdown"
 	MemoryPath                  = "memory"
+	NetBoxSchemaPath            = "netbox_schema"
 	NotationPath                = "notation"
 	SaltPath                    = "salt"
 	SearchPath                  = "search"

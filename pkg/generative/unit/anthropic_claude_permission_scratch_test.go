@@ -1,74 +1,10 @@
 package unit
 
 import (
-	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
-	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude/permission/scratch"
-	"github.com/funtimecoding/soil/pkg/generative/unit/policy_tester"
-	"path/filepath"
 	"testing"
 )
-
-func TestPolicyRedirectUnderScratchPrefixAllowed(t *testing.T) {
-	p := policy_tester.New(t)
-	prefix := filepath.Join(t.TempDir(), "alfa-")
-	assert.True(
-		t,
-		p.AllowsWithPrefix(
-			prefix,
-			fmt.Sprintf("grep -c x doc/guide/a.md > %sreport.txt", prefix),
-		),
-	)
-	assert.True(
-		t,
-		p.AllowsWithPrefix(
-			prefix,
-			fmt.Sprintf("grep -c x doc/guide/a.md > %swork/count.txt", prefix),
-		),
-	)
-}
-
-func TestPolicyRedirectBesideScratchPrefixBlocked(t *testing.T) {
-	p := policy_tester.New(t)
-	directory := t.TempDir()
-	prefix := filepath.Join(directory, "alfa-")
-
-	for _, target := range []string{
-		filepath.Join(directory, "alfabet.txt"),
-		filepath.Join(directory, "bravo-report.txt"),
-		filepath.Join(
-			directory,
-			"alfa-work",
-			soil.ParentDirectory,
-			soil.ParentDirectory,
-			"report.txt",
-		),
-	} {
-		assert.False(
-			t,
-			p.AllowsWithPrefix(
-				prefix,
-				fmt.Sprintf("grep -c x doc/guide/a.md > %s", target),
-			),
-		)
-	}
-}
-
-func TestPolicyRedirectUnderPrefixBlockedWithoutIt(t *testing.T) {
-	p := policy_tester.New(t)
-	prefix := filepath.Join(t.TempDir(), "alfa-")
-	assert.False(
-		t,
-		p.Allows(
-			fmt.Sprintf("grep -c x doc/guide/a.md > %sreport.txt", prefix),
-		),
-	)
-}
-
-func TestScratchPrefixLowercased(t *testing.T) {
-	assert.String(t, "/tmp/alfa-", scratch.Prefix("Alfa"))
-}
 
 func TestScratchRootsIncludeEachDirectory(t *testing.T) {
 	assert.Strings(

@@ -19,7 +19,7 @@ func (s *Server) ReadBody(
 	)
 
 	if e != nil {
-		return s.captureDetail(x, e)
+		return s.answer(x, e)
 	}
 
 	return response.SuccessAny(

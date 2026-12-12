@@ -26,6 +26,8 @@ func TestOperationsOnNetBoxOutage(t *testing.T) {
 		map[string]string{
 			"SetInterfacePhysicalAddress":        address,
 			"SetVirtualInterfacePhysicalAddress": address,
+			"CreateCustomField":                  `{"name":"alfa","choiceSet":"bravo"}`,
+			"CreateService":                      `{"name":"delta","device":"alfa","protocol":"tcp","ports":[8080]}`,
 		},
 	)
 }
@@ -46,6 +48,13 @@ func TestToolsOnNetBoxOutage(t *testing.T) {
 			"set_virtual_interface_physical_address": {
 				"address": "00:00:5e:00:53:01",
 			},
+			"create_custom_field": {"choice_set": "bravo"},
+			"create_service": {
+				"device":   "alfa",
+				"protocol": "tcp",
+				"ports":    []any{25},
+			},
+			"update_address": {"domain_name": "alfa.example.org"},
 		},
 	)
 }

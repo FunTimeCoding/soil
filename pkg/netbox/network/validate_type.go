@@ -2,12 +2,12 @@ package network
 
 import (
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
-	"github.com/netbox-community/go-netbox/v4"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"log"
 	"slices"
 )
 
-func validateType(t netbox.InterfaceTypeValue) {
+func validateType(t netbox.BulkInterfaceRequestType) {
 	if !slices.Contains(constant.InterfaceTypes, t) {
 		log.Panicf("unexpected interface type: %s", t)
 	}

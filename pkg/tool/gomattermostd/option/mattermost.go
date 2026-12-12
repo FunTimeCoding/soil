@@ -10,6 +10,7 @@ import (
 
 type Mattermost struct {
 	webOption.Web
+	Metric           webOption.Web
 	LitePath         string
 	PostgresLocator  string
 	Mattermost       func() chat.MattermostClient

@@ -26,7 +26,14 @@ func (s *Service) CreateSilence(
 		x,
 		instance,
 		func(c face.AlertmanagerClient) (string, error) {
-			return c.SetMatcherSilence(alert, narrow, comment, d, r)
+			return c.SetMatcherSilence(
+				alert,
+				narrow,
+				s.author(x),
+				comment,
+				d,
+				r,
+			)
 		},
 	)
 }

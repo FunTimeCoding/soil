@@ -23,7 +23,7 @@ func deleteCable(
 		) {
 			identifier, e := strconv.Atoi(arguments[0])
 			errors.PanicOnError(e)
-			t.EmitDone(c.DeleteCable(context.Background(), int32(identifier)))
+			t.EmitDone(c.DeleteCable(context.Background(), int64(identifier)))
 		},
 	}
 }

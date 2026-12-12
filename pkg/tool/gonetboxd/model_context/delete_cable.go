@@ -16,7 +16,7 @@ func (s *Server) DeleteCable(
 		return response.Fail("identifier is required")
 	}
 
-	if e := s.service.DeleteCable(x, int32(a.Identifier)); e != nil {
+	if e := s.service.DeleteCable(x, int64(a.Identifier)); e != nil {
 		return s.answerMessage(x, e, "cable not deleted")
 	}
 

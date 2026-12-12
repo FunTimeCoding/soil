@@ -2,8 +2,8 @@ package netbox
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
-	"github.com/netbox-community/go-netbox/v4"
 )
 
 func (c *Client) SetVirtualMachineCores(
@@ -17,7 +17,7 @@ func (c *Client) SetVirtualMachineCores(
 		return nil, e
 	}
 
-	q := netbox.NewPatchedWritableVirtualMachineWithConfigContextRequest()
+	q := netbox.NewPatchedWritableVirtualMachineRequest()
 	q.SetName(m.Name)
 	q.SetVcpus(cores)
 

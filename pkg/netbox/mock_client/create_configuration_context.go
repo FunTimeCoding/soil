@@ -4,7 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/configuration_assignment"
 	"github.com/funtimecoding/soil/pkg/netbox/configuration_context"
-	"github.com/funtimecoding/soil/pkg/netbox/configuration_record"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 )
 
 func (c *Client) CreateConfigurationContext(
@@ -18,12 +18,12 @@ func (c *Client) CreateConfigurationContext(
 		return nil, c.Failure
 	}
 
-	v := configuration_record.New()
-	v.Identifier = c.nextIdentifier()
+	v := netbox.NewConfigContextWithDefaults()
+	v.Id = c.nextIdentifier()
 	v.Name = name
-	v.Weight = weight
-	v.Active = true
-	v.Payload = payload
+	v.SetWeight(weight)
+	v.SetIsActive(true)
+	v.Data = payload
 	result := configuration_context.New(v)
 	assign(result, a)
 	c.contexts = append(c.contexts, result)

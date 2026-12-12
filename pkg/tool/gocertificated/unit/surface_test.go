@@ -1,10 +1,12 @@
 package unit
 
 import (
+	"encoding/json"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/unit/publish_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gosecret"
@@ -12,6 +14,7 @@ import (
 	"net/url"
 	"path/filepath"
 	"testing"
+	"time"
 )
 
 func TestEveryToolIsRegistered(t *testing.T) {
@@ -72,6 +75,33 @@ func TestIssuedCertificateReturnsItsKeyOnce(t *testing.T) {
 		t,
 		"PRIVATE KEY",
 		c.MustCallTool(constant.ListCertificates, map[string]any{}),
+	)
+}
+
+func TestRenewalThroughToolsNamesPredecessor(t *testing.T) {
+	s := base.New(t)
+	s.CreateRoot()
+	s.CreateCluster()
+	c := s.Tools()
+	issue := map[string]any{
+		constant.AuthorityParameter:  constant.FixtureClusterAuthority,
+		constant.KindParameter:       string(constant.KindServer),
+		constant.CommonNameParameter: constant.FixtureCommonName,
+		constant.HostParameter:       []any{constant.FixtureHost},
+	}
+	var predecessor server.CertificateResponse
+	assert.FatalOnError(
+		t,
+		json.Unmarshal(
+			[]byte(c.MustCallTool(constant.IssueCertificate, issue)),
+			&predecessor,
+		),
+	)
+	issue[constant.ReplacesParameter] = predecessor.Serial
+	assert.StringContains(
+		t,
+		fmt.Sprintf(`"replaces": %q`, predecessor.Serial),
+		c.MustCallTool(constant.IssueCertificate, issue),
 	)
 }
 
@@ -293,6 +323,77 @@ func TestIssuedKeyIsShownOnceThenNeverAgain(t *testing.T) {
 		"PRIVATE KEY",
 		s.Page(constant.CertificatesPath),
 	)
+}
+
+func TestRenewalThroughFormNamesPredecessor(t *testing.T) {
+	s := base.New(t)
+	s.Submit(constant.CreateAuthorityPath, base.RootValues())
+	s.Submit(constant.CreateAuthorityPath, base.ClusterValues())
+	s.Submit(constant.IssueCertificatePath, base.LeafValues())
+	var issued []server.CertificateResponse
+	assert.FatalOnError(
+		t,
+		json.Unmarshal(
+			[]byte(
+				s.Tools().MustCallTool(
+					constant.ListCertificates,
+					map[string]any{
+						constant.KindParameter: string(constant.KindServer),
+					},
+				),
+			),
+			&issued,
+		),
+	)
+	assert.Count(t, 1, issued)
+	assert.StringContains(
+		t,
+		issued[0].Serial,
+		s.Page(constant.CertificatesPath),
+	)
+	renewal := base.LeafValues()
+	renewal.Set(constant.ReplacesParameter, issued[0].Serial)
+	renewal.Set(constant.ValidDayParameter, "30")
+	assert.StringContains(
+		t,
+		"PRIVATE KEY",
+		s.Submit(constant.IssueCertificatePath, renewal),
+	)
+	var both []server.CertificateResponse
+	assert.FatalOnError(
+		t,
+		json.Unmarshal(
+			[]byte(
+				s.Tools().MustCallTool(
+					constant.ListCertificates,
+					map[string]any{
+						constant.KindParameter: string(constant.KindServer),
+					},
+				),
+			),
+			&both,
+		),
+	)
+	assert.Count(t, 2, both)
+	successor := both[0]
+	assert.FatalNotNil(t, successor.Replaces)
+	assert.String(t, issued[0].Serial, *successor.Replaces)
+	assert.Duration(
+		t,
+		721*time.Hour,
+		successor.NotAfter.Sub(successor.NotBefore),
+	)
+}
+
+func TestFormValidityNotNumberKeepsValues(t *testing.T) {
+	s := base.New(t)
+	s.Submit(constant.CreateAuthorityPath, base.RootValues())
+	s.Submit(constant.CreateAuthorityPath, base.ClusterValues())
+	values := base.LeafValues()
+	values.Set(constant.ValidDayParameter, "ninety")
+	page := s.Submit(constant.IssueCertificatePath, values)
+	assert.StringContains(t, "not a whole number of days", page)
+	assert.StringContains(t, "service.example.org", page)
 }
 
 func TestPublishButtonCommitsChain(t *testing.T) {

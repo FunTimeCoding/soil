@@ -1,0 +1,57 @@
+{
+  "paths": {
+    "/api/dcim/devices/": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Alfa"}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Alfa": {
+        "type": "object",
+        "properties": {
+          "status": {"type": "string", "enum": ["active", null]},
+          "kind": {
+            "type": "object",
+            "properties": {
+              "value": {"type": "string", "enum": ["bravo", null]}
+            }
+          },
+          "name": {
+            "oneOf": [
+              {"type": "string"},
+              {"type": "string", "format": "hostname"}
+            ]
+          },
+          "mixed": {"oneOf": [{"type": "string"}, {"type": "integer"}]},
+          "site": {
+            "oneOf": [
+              {"type": "integer", "format": "int64"},
+              {"$ref": "#/components/schemas/Bravo"}
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {"type": "integer", "format": "int64"},
+                {"$ref": "#/components/schemas/Bravo"}
+              ]
+            }
+          },
+          "port": {"oneOf": [{"type": "integer"}, {"type": "string"}]}
+        }
+      },
+      "Bravo": {"type": "object"}
+    }
+  }
+}

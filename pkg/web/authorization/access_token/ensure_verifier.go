@@ -22,6 +22,7 @@ func (v *Verifier) ensureVerifier() (*oidc.IDTokenVerifier, error) {
 		return nil, e
 	}
 
+	v.provider = p
 	v.verifier = p.Verifier(&oidc.Config{ClientID: v.audience})
 
 	return v.verifier, nil

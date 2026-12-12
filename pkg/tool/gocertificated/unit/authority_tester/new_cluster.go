@@ -1,6 +1,7 @@
 package authority_tester
 
 import (
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/authority"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/distinguished_name"
@@ -17,6 +18,8 @@ func NewCluster(root *authority.Authority) *authority.Authority {
 	r.Constraint = NewClusterConstraint()
 	r.Start = time.Now()
 	r.ValidYear = constant.IntermediateValidityYear
+	m, e := root.Issue(r)
+	errors.PanicOnError(e)
 
-	return authority.New(root.Issue(r))
+	return authority.New(m)
 }

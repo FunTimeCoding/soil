@@ -2,7 +2,7 @@ package tenant
 
 import (
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
-	"github.com/netbox-community/go-netbox/v4"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 )
 
 func New(t *netbox.Tenant) *Tenant {

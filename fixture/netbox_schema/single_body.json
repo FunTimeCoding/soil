@@ -1,0 +1,42 @@
+{
+  "paths": {
+    "/api/dcim/devices/": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {"$ref": "#/components/schemas/Alfa"},
+                  {"type": "array", "items": {"$ref": "#/components/schemas/Alfa"}}
+                ]
+              }
+            }
+          }
+        },
+        "responses": {"201": {"description": "alfa"}}
+      },
+      "put": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {"$ref": "#/components/schemas/Alfa"},
+                  {"$ref": "#/components/schemas/Bravo"}
+                ]
+              }
+            }
+          }
+        },
+        "responses": {"200": {"description": "bravo"}}
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Alfa": {"type": "object"},
+      "Bravo": {"type": "object"}
+    }
+  }
+}

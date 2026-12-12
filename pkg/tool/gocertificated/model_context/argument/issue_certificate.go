@@ -6,4 +6,5 @@ type IssueCertificate struct {
 	CommonName string   `json:"common_name"`
 	Host       []string `json:"host"`
 	ValidDay   float64  `json:"valid_day"`
+	Replaces   string   `json:"replaces"`
 }

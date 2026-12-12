@@ -12,7 +12,7 @@ func (s *Server) DeleteJournalEntry(
 	_ mcp.CallToolRequest,
 	a argument.Identifier,
 ) (*mcp.CallToolResult, error) {
-	if e := s.service.DeleteJournalEntry(x, int32(a.Identifier)); e != nil {
+	if e := s.service.DeleteJournalEntry(x, int64(a.Identifier)); e != nil {
 		return s.answerMessage(x, e, "journal entry not deleted")
 	}
 
