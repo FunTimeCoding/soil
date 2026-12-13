@@ -18,12 +18,10 @@ func FiringAlert(
 		prometheusConstant.WarningSeverity,
 		"",
 	)
-	result.Labels = models.LabelSet{}
+	result.Labels = models.LabelSet{prometheusConstant.AlertnameLabel: name}
 	maps.Copy(result.Labels, labels)
-	raw := models.LabelSet{prometheusConstant.AlertnameLabel: name}
-	maps.Copy(raw, labels)
 	result.Raw = &models.GettableAlert{}
-	result.Raw.Labels = raw
+	result.Raw.Labels = maps.Clone(result.Labels)
 
 	return result
 }

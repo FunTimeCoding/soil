@@ -26,6 +26,7 @@ func TestDetailShowsAlertRuleAndLinks(t *testing.T) {
 		map[string]string{"instance": "charlie"},
 	)
 	a.Raw.Annotations = models.LabelSet{"description": "delta"}
+	a.Raw.Labels["region"] = "lima"
 	a.Link = "https://alertmanager.example/#/alerts?echo"
 	a.Runbook = "https://runbook.example/foxtrot"
 	o.Alerts = append(o.Alerts, a)

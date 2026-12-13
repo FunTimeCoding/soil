@@ -1,21 +1,21 @@
 package web
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
+	prometheusConstant "github.com/funtimecoding/soil/pkg/prometheus/constant"
 	"github.com/prometheus/alertmanager/pkg/labels"
+	"maps"
+	"slices"
 )
 
 func narrow(l map[string]string) (labels.Matchers, error) {
 	var result labels.Matchers
 
-	for _, k := range constant.NarrowLabels {
-		v := l[k]
-
-		if v == "" {
+	for _, k := range slices.Sorted(maps.Keys(l)) {
+		if k == prometheusConstant.AlertnameLabel {
 			continue
 		}
 
-		m, e := labels.NewMatcher(labels.MatchEqual, k, v)
+		m, e := labels.NewMatcher(labels.MatchEqual, k, l[k])
 
 		if e != nil {
 			return nil, e

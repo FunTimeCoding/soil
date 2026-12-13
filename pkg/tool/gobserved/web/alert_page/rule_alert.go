@@ -15,10 +15,6 @@ func ruleAlert(
 	}
 
 	for _, v := range r.RawAlert.Alerts {
-		if len(v.Labels) != len(a.Raw.Labels) {
-			continue
-		}
-
 		same := true
 
 		for k, w := range v.Labels {

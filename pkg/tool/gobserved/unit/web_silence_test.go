@@ -94,7 +94,7 @@ func TestPermanentSilencesFolded(t *testing.T) {
 	assert.StringContains(t, "1 permanent", body)
 }
 
-func TestCardSilenceNarrowedToIdentifyingLabels(t *testing.T) {
+func TestCardSilenceMatchesWholeAlert(t *testing.T) {
 	s := base.New(t, base.WithoutGrafana(), base.WithAlert())
 	s.Alert.Alfa().Alertmanager.Add(
 		alert_tester.FiringAlert(
@@ -116,7 +116,11 @@ func TestCardSilenceNarrowedToIdentifyingLabels(t *testing.T) {
 	assert.Integer(t, http.StatusOK, status)
 	m := s.Alert.Alfa().Alertmanager
 	assert.Strings(t, []string{"Bravo"}, m.Silenced)
-	assert.String(t, `{instance="charlie",job="echo"}`, m.Narrowed[0].String())
+	assert.String(
+		t,
+		`{instance="charlie",job="echo",pod="delta"}`,
+		m.Narrowed[0].String(),
+	)
 	assert.Strings(t, []string{"from the overview"}, m.Comments)
 	assert.Any(t, []time.Duration{24 * time.Hour}, m.Durations)
 }

@@ -17,7 +17,6 @@ const (
 
 var (
 	SilenceSpans = []time.Duration{time.Hour, 24 * time.Hour, Week}
-	NarrowLabels = []string{"instance", "namespace", "job", "node", "service"}
 )
 
 const (
