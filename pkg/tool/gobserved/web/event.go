@@ -40,6 +40,36 @@ func (s *Server) event() http.HandlerFunc {
 				)
 			}
 
+			if subs.Has(constant.PendingAlertsEvent) {
+				layout.PushEvent(
+					w,
+					constant.PendingAlertsEvent,
+					alert_page.Pending(o),
+				)
+			}
+
+			if subs.Has(constant.SilencesEvent) {
+				layout.PushEvent(
+					w,
+					constant.SilencesEvent,
+					alert_page.Silences(o),
+				)
+			}
+
+			if subs.Has(constant.AlertDetailEvent) {
+				fingerprint := r.URL.Query().Get(constant.FingerprintParameter)
+				layout.PushEvent(
+					w,
+					constant.AlertDetailEvent,
+					alert_page.Detail(
+						o,
+						fingerprint,
+						s.graphLink(o, fingerprint),
+						now,
+					),
+				)
+			}
+
 			if subs.Has(constant.SuppressedAlertsEvent) {
 				layout.PushEvent(
 					w,

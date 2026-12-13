@@ -416,6 +416,107 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /api/logs:
+    get:
+      operationId: getLogs
+      parameters:
+      - $ref: "#/components/parameters/Instance"
+      - name: query
+        in: query
+        required: true
+        description: LogQL log query, a selector and its pipeline.
+        schema:
+          type: string
+      - name: start
+        in: query
+        description: RFC3339 or a duration back; an hour back when not named.
+        schema:
+          type: string
+      - name: end
+        in: query
+        description: RFC3339 or a duration back; now when not named.
+        schema:
+          type: string
+      - name: limit
+        in: query
+        description: Most lines; 100 when not named, at most 5000.
+        schema:
+          type: integer
+      responses:
+        "200":
+          description: The lines newest first, and whether the limit cut them.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LogResult"
+        "400":
+          description: Several instances have the part and none was named, or the request is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No such instance, or it lacks the part asked for.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: The upstream is down.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to read the upstream.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /api/logs/metric:
+    get:
+      operationId: getLogMetric
+      parameters:
+      - $ref: "#/components/parameters/Instance"
+      - name: query
+        in: query
+        required: true
+        description: LogQL metric query, evaluated now.
+        schema:
+          type: string
+      - $ref: "#/components/parameters/Limit"
+      - $ref: "#/components/parameters/Offset"
+      responses:
+        "200":
+          description: The samples and their total.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LogMetricResult"
+        "400":
+          description: Several instances have the part and none was named, or the request is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No such instance, or it lacks the part asked for.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: The upstream is down.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to read the upstream.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   parameters:
     Instance:
@@ -599,6 +700,7 @@ components:
           type: string
         duration:
           type: integer
+          description: Seconds the condition holds before an alerting rule fires, its for.
         last_evaluation:
           type: string
         evaluation_time:
@@ -723,6 +825,55 @@ components:
         kind:
           type: string
         query:
+          type: string
+    LogResult:
+      type: object
+      required: [entries]
+      properties:
+        entries:
+          type: array
+          items:
+            $ref: "#/components/schemas/LogEntry"
+        limited:
+          type: boolean
+    LogEntry:
+      type: object
+      required: [time, labels]
+      properties:
+        time:
+          type: string
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+        line:
+          type: string
+        fields:
+          type: object
+          additionalProperties: true
+    LogMetricResult:
+      type: object
+      required: [type, samples, total]
+      properties:
+        type:
+          type: string
+        samples:
+          type: array
+          items:
+            $ref: "#/components/schemas/LogSample"
+        total:
+          type: integer
+    LogSample:
+      type: object
+      required: [labels, value, time]
+      properties:
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+        value:
+          type: string
+        time:
           type: string
     Error:
       type: object

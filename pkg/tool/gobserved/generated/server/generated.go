@@ -107,6 +107,34 @@ type GitPanel struct {
 	Unit       *string             `json:"unit,omitempty"`
 }
 
+// LogEntry defines model for LogEntry.
+type LogEntry struct {
+	Fields *map[string]interface{} `json:"fields,omitempty"`
+	Labels map[string]string       `json:"labels"`
+	Line   *string                 `json:"line,omitempty"`
+	Time   string                  `json:"time"`
+}
+
+// LogMetricResult defines model for LogMetricResult.
+type LogMetricResult struct {
+	Samples []LogSample `json:"samples"`
+	Total   int         `json:"total"`
+	Type    string      `json:"type"`
+}
+
+// LogResult defines model for LogResult.
+type LogResult struct {
+	Entries []LogEntry `json:"entries"`
+	Limited *bool      `json:"limited,omitempty"`
+}
+
+// LogSample defines model for LogSample.
+type LogSample struct {
+	Labels map[string]string `json:"labels"`
+	Time   string            `json:"time"`
+	Value  string            `json:"value"`
+}
+
 // PanelQuery defines model for PanelQuery.
 type PanelQuery struct {
 	Kind  string `json:"kind"`
@@ -116,18 +144,20 @@ type PanelQuery struct {
 
 // Rule defines model for Rule.
 type Rule struct {
-	Alerts         *[]RuleAlert `json:"alerts,omitempty"`
-	Duration       *int         `json:"duration,omitempty"`
-	EvaluationTime *float64     `json:"evaluation_time,omitempty"`
-	Group          string       `json:"group"`
-	Health         string       `json:"health"`
-	LastError      *string      `json:"last_error,omitempty"`
-	LastEvaluation *string      `json:"last_evaluation,omitempty"`
-	Name           string       `json:"name"`
-	Query          string       `json:"query"`
-	Severity       *string      `json:"severity,omitempty"`
-	State          *string      `json:"state,omitempty"`
-	Type           string       `json:"type"`
+	Alerts *[]RuleAlert `json:"alerts,omitempty"`
+
+	// Duration Seconds the condition holds before an alerting rule fires, its for.
+	Duration       *int     `json:"duration,omitempty"`
+	EvaluationTime *float64 `json:"evaluation_time,omitempty"`
+	Group          string   `json:"group"`
+	Health         string   `json:"health"`
+	LastError      *string  `json:"last_error,omitempty"`
+	LastEvaluation *string  `json:"last_evaluation,omitempty"`
+	Name           string   `json:"name"`
+	Query          string   `json:"query"`
+	Severity       *string  `json:"severity,omitempty"`
+	State          *string  `json:"state,omitempty"`
+	Type           string   `json:"type"`
 }
 
 // RuleAlert defines model for RuleAlert.
@@ -254,6 +284,39 @@ type GetDashboardQueriesParams struct {
 	Instance *Instance `form:"instance,omitempty" json:"instance,omitempty"`
 }
 
+// GetLogsParams defines parameters for GetLogs.
+type GetLogsParams struct {
+	// Instance Inventory instance; optional where only one instance has the part asked for.
+	Instance *Instance `form:"instance,omitempty" json:"instance,omitempty"`
+
+	// Query LogQL log query, a selector and its pipeline.
+	Query string `form:"query" json:"query"`
+
+	// Start RFC3339 or a duration back; an hour back when not named.
+	Start *string `form:"start,omitempty" json:"start,omitempty"`
+
+	// End RFC3339 or a duration back; now when not named.
+	End *string `form:"end,omitempty" json:"end,omitempty"`
+
+	// Limit Most lines; 100 when not named, at most 5000.
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetLogMetricParams defines parameters for GetLogMetric.
+type GetLogMetricParams struct {
+	// Instance Inventory instance; optional where only one instance has the part asked for.
+	Instance *Instance `form:"instance,omitempty" json:"instance,omitempty"`
+
+	// Query LogQL metric query, evaluated now.
+	Query string `form:"query" json:"query"`
+
+	// Limit Most entries to answer; all when not named.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Offset Entries to skip.
+	Offset *Offset `form:"offset,omitempty" json:"offset,omitempty"`
+}
+
 // GetRulesParams defines parameters for GetRules.
 type GetRulesParams struct {
 	// Instance Inventory instance; optional where only one instance has the part asked for.
@@ -328,6 +391,12 @@ type ServerInterface interface {
 
 	// (GET /api/dashboards/{identifier}/queries)
 	GetDashboardQueries(w http.ResponseWriter, r *http.Request, identifier string, params GetDashboardQueriesParams)
+
+	// (GET /api/logs)
+	GetLogs(w http.ResponseWriter, r *http.Request, params GetLogsParams)
+
+	// (GET /api/logs/metric)
+	GetLogMetric(w http.ResponseWriter, r *http.Request, params GetLogMetricParams)
 
 	// (GET /api/rules)
 	GetRules(w http.ResponseWriter, r *http.Request, params GetRulesParams)
@@ -638,6 +707,163 @@ func (siw *ServerInterfaceWrapper) GetDashboardQueries(w http.ResponseWriter, r 
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.GetDashboardQueries(w, r, identifier, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetLogs operation middleware
+func (siw *ServerInterfaceWrapper) GetLogs(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetLogsParams
+
+	// ------------- Optional query parameter "instance" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "instance", r.URL.Query(), &params.Instance, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "instance"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "instance", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "query" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "query", r.URL.Query(), &params.Query, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "query"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "query", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "start" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "start", r.URL.Query(), &params.Start, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "start"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "start", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "end" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "end", r.URL.Query(), &params.End, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "end"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "end", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetLogs(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetLogMetric operation middleware
+func (siw *ServerInterfaceWrapper) GetLogMetric(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetLogMetricParams
+
+	// ------------- Optional query parameter "instance" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "instance", r.URL.Query(), &params.Instance, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "instance"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "instance", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "query" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "query", r.URL.Query(), &params.Query, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "query"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "query", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "offset" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "offset", r.URL.Query(), &params.Offset, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "offset"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "offset", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetLogMetric(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -1047,6 +1273,8 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/silences", wrapper.PostSilence)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/silences/{identifier}", wrapper.DeleteSilence)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/rules", wrapper.GetRules)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/logs", wrapper.GetLogs)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/logs/metric", wrapper.GetLogMetric)
 
 	return m
 }
@@ -1444,6 +1672,162 @@ func (response GetDashboardQueries503JSONResponse) VisitGetDashboardQueriesRespo
 	return err
 }
 
+type GetLogsRequestObject struct {
+	Params GetLogsParams
+}
+
+type GetLogsResponseObject interface {
+	VisitGetLogsResponse(w http.ResponseWriter) error
+}
+
+type GetLogs200JSONResponse LogResult
+
+func (response GetLogs200JSONResponse) VisitGetLogsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetLogs400JSONResponse Error
+
+func (response GetLogs400JSONResponse) VisitGetLogsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetLogs404JSONResponse Error
+
+func (response GetLogs404JSONResponse) VisitGetLogsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetLogs500JSONResponse ErrorResponse
+
+func (response GetLogs500JSONResponse) VisitGetLogsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetLogs503JSONResponse Error
+
+func (response GetLogs503JSONResponse) VisitGetLogsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetLogMetricRequestObject struct {
+	Params GetLogMetricParams
+}
+
+type GetLogMetricResponseObject interface {
+	VisitGetLogMetricResponse(w http.ResponseWriter) error
+}
+
+type GetLogMetric200JSONResponse LogMetricResult
+
+func (response GetLogMetric200JSONResponse) VisitGetLogMetricResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetLogMetric400JSONResponse Error
+
+func (response GetLogMetric400JSONResponse) VisitGetLogMetricResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetLogMetric404JSONResponse Error
+
+func (response GetLogMetric404JSONResponse) VisitGetLogMetricResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetLogMetric500JSONResponse ErrorResponse
+
+func (response GetLogMetric500JSONResponse) VisitGetLogMetricResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetLogMetric503JSONResponse Error
+
+func (response GetLogMetric503JSONResponse) VisitGetLogMetricResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetRulesRequestObject struct {
 	Params GetRulesParams
 }
@@ -1770,6 +2154,12 @@ type StrictServerInterface interface {
 	// (GET /api/dashboards/{identifier}/queries)
 	GetDashboardQueries(ctx context.Context, request GetDashboardQueriesRequestObject) (GetDashboardQueriesResponseObject, error)
 
+	// (GET /api/logs)
+	GetLogs(ctx context.Context, request GetLogsRequestObject) (GetLogsResponseObject, error)
+
+	// (GET /api/logs/metric)
+	GetLogMetric(ctx context.Context, request GetLogMetricRequestObject) (GetLogMetricResponseObject, error)
+
 	// (GET /api/rules)
 	GetRules(ctx context.Context, request GetRulesRequestObject) (GetRulesResponseObject, error)
 
@@ -1955,6 +2345,58 @@ func (sh *strictHandler) GetDashboardQueries(w http.ResponseWriter, r *http.Requ
 	}
 }
 
+// GetLogs operation middleware
+func (sh *strictHandler) GetLogs(w http.ResponseWriter, r *http.Request, params GetLogsParams) {
+	var request GetLogsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetLogs(ctx, request.(GetLogsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetLogs")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetLogsResponseObject); ok {
+		if err := validResponse.VisitGetLogsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetLogMetric operation middleware
+func (sh *strictHandler) GetLogMetric(w http.ResponseWriter, r *http.Request, params GetLogMetricParams) {
+	var request GetLogMetricRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetLogMetric(ctx, request.(GetLogMetricRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetLogMetric")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetLogMetricResponseObject); ok {
+		if err := validResponse.VisitGetLogMetricResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // GetRules operation middleware
 func (sh *strictHandler) GetRules(w http.ResponseWriter, r *http.Request, params GetRulesParams) {
 	var request GetRulesRequestObject
@@ -2072,44 +2514,50 @@ func (sh *strictHandler) DeleteSilence(w http.ResponseWriter, r *http.Request, i
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
-	"zys8f2N47vf/DQAA//8=",
+	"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",
+	"2lbhKyqNMrlpZ/M8m+dXNs/d7n8BAAD//w==",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

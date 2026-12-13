@@ -21,6 +21,7 @@ type Entry struct {
 	reset         bool
 	query         bool
 	live          bool
+	preserve      bool
 	class         string
 	buttonClass   string
 	hidden        []gomponents.Node

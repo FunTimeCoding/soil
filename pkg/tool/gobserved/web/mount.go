@@ -13,4 +13,28 @@ func (s *Server) Mount(g *guard.Mux) {
 	g.SessionOrOpen(route.Get(constant.MetricsPath), s.directory)
 	g.SessionOrOpen(route.Get(constant.TargetPath), s.target)
 	g.SessionOrOpen(route.Get(webConstant.LivePath), s.event())
+	g.SessionOrOpen(
+		route.Get(constant.AlertPath, "/{", constant.FingerprintParameter, "}"),
+		s.alertDetail,
+	)
+	g.SessionOrOpen(
+		route.Post(
+			constant.AlertPath,
+			"/{",
+			constant.FingerprintParameter,
+			"}",
+			constant.SilencePath,
+		),
+		s.silenceSubmit,
+	)
+	g.SessionOrOpen(
+		route.Post(
+			constant.SilencePath,
+			"/{",
+			constant.IdentifierParameter,
+			"}",
+			constant.ExpireSuffix,
+		),
+		s.expireSubmit,
+	)
 }

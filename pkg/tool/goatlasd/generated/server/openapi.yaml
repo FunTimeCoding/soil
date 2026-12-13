@@ -85,6 +85,67 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /api/presences:
+    get:
+      operationId: listPresences
+      responses:
+        "200":
+          description: The presence each place last announced, ordered by place.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Presence"
+        "500":
+          description: The presence store could not be read.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /api/presences/{place}:
+    put:
+      operationId: announcePresence
+      parameters:
+      - name: place
+        in: path
+        required: true
+        description: The device or virtual machine announcing itself, by its inventory name.
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PresenceAnnouncement"
+      responses:
+        "204":
+          description: The presence was recorded.
+        "400":
+          description: The state is not one a place announces.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: The inventory holds no place by that name.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: The inventory could not be read to resolve the place.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: The presence could not be recorded.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     Placement:
@@ -162,6 +223,53 @@ components:
           format: int64
         count:
           type: integer
+    PresenceAnnouncement:
+      type: object
+      required:
+      - state
+      - since
+      properties:
+        state:
+          type: string
+          enum:
+          - asleep
+          - awake
+          - dark_wake
+        since:
+          type: string
+          format: date-time
+    Presence:
+      type: object
+      required:
+      - placeKind
+      - placeIdentifier
+      - placeName
+      - state
+      - since
+      - seen
+      properties:
+        placeKind:
+          type: string
+        placeIdentifier:
+          type: integer
+          format: int64
+        placeName:
+          type: string
+        state:
+          type: string
+        since:
+          type: string
+          format: date-time
+        seen:
+          type: string
+          format: date-time
+    Error:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          type: string
     ErrorResponse:
       type: object
       required:

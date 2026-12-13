@@ -2,7 +2,6 @@ package rule
 
 import (
 	"github.com/funtimecoding/soil/pkg/prometheus/constant"
-	soilStrings "github.com/funtimecoding/soil/pkg/strings"
 	"strings"
 )
 
@@ -11,30 +10,14 @@ func (r *Rule) parse() *Rule {
 		return r
 	}
 
-	for k, v := range r.RawAlert.Labels {
-		switch k {
-		case constant.SeverityKey:
-			r.Severity = string(v)
-		}
-	}
+	a := r.RawAlert.Annotations
+	r.Severity = string(r.RawAlert.Labels[constant.SeverityKey])
+	r.Summary = string(a[constant.SummaryKey])
+	r.Description = strings.TrimSpace(string(a[constant.DescriptionKey]))
+	r.Runbook = string(a[constant.RunbookKey])
 
-	for k, v := range r.RawAlert.Annotations {
-		switch k {
-		case constant.SummaryKey:
-			r.Summary = string(v)
-		case constant.DescriptionKey:
-			r.Description = strings.TrimSpace(string(v))
-		case constant.DurationKey:
-			r.Duration = soilStrings.MustToInteger(string(v))
-		case constant.RunbookKey:
-			r.Runbook = string(v)
-		case constant.DocumentationKey:
-			r.Runbook = string(v)
-		}
-
-		if r.Runbook != "" {
-			break
-		}
+	if r.Runbook == "" {
+		r.Runbook = string(a[constant.DocumentationKey])
 	}
 
 	return r

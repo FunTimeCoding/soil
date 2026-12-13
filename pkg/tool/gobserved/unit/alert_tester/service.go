@@ -13,7 +13,7 @@ func (o *Tester) Service() *alert.Service {
 		return o.service
 	}
 
-	o.service = pooled(
+	o.service, o.metric = pooled(
 		o.t,
 		o.Inventory(),
 		func(i *instance.Instance) face.AlertmanagerClient {

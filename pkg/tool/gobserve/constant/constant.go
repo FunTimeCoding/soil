@@ -11,7 +11,8 @@ var Identity = identity.New(
 const (
 	AlertUsage        = "alert"
 	SilenceUsage      = "silence"
-	LogUsage          = "log [namespace]"
+	LogCommand        = "log"
+	LogUsage          = "log [container]"
 	SentryUsage       = "sentry"
 	IssueUsage        = "issue [short identifier]"
 	ReleaseUsage      = "release"
@@ -24,7 +25,8 @@ const (
 
 const CopyableUsage = "Disable OSC8 links and add a copyable link instead"
 const (
-	DashboardUsage = "dashboard"
-	InstanceFlag   = "instance"
-	InstanceUsage  = "Inventory instance whose Grafana to read; optional where one instance has a Grafana"
+	DashboardUsage    = "dashboard"
+	InstanceFlag      = "instance"
+	InstanceUsage     = "Inventory instance whose Grafana to read; optional where one instance has a Grafana"
+	LokiInstanceUsage = "Inventory instance whose Loki to read; optional where one instance has a Loki"
 )

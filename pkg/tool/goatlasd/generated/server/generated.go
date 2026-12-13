@@ -23,6 +23,32 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// Defines values for PresenceAnnouncementState.
+const (
+	Asleep   PresenceAnnouncementState = "asleep"
+	Awake    PresenceAnnouncementState = "awake"
+	DarkWake PresenceAnnouncementState = "dark_wake"
+)
+
+// Valid indicates whether the value is a known member of the PresenceAnnouncementState enum.
+func (e PresenceAnnouncementState) Valid() bool {
+	switch e {
+	case Asleep:
+		return true
+	case Awake:
+		return true
+	case DarkWake:
+		return true
+	default:
+		return false
+	}
+}
+
+// Error defines model for Error.
+type Error struct {
+	Error string `json:"error"`
+}
+
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {
 	Error           string `json:"error"`
@@ -50,6 +76,25 @@ type Placement struct {
 	Source          string    `json:"source"`
 	Version         *string   `json:"version,omitempty"`
 }
+
+// Presence defines model for Presence.
+type Presence struct {
+	PlaceIdentifier int64     `json:"placeIdentifier"`
+	PlaceKind       string    `json:"placeKind"`
+	PlaceName       string    `json:"placeName"`
+	Seen            time.Time `json:"seen"`
+	Since           time.Time `json:"since"`
+	State           string    `json:"state"`
+}
+
+// PresenceAnnouncement defines model for PresenceAnnouncement.
+type PresenceAnnouncement struct {
+	Since time.Time                 `json:"since"`
+	State PresenceAnnouncementState `json:"state"`
+}
+
+// PresenceAnnouncementState defines model for PresenceAnnouncement.State.
+type PresenceAnnouncementState string
 
 // Sighting defines model for Sighting.
 type Sighting struct {
@@ -85,6 +130,9 @@ type ListSightingsParams struct {
 	Place *string `form:"place,omitempty" json:"place,omitempty"`
 }
 
+// AnnouncePresenceJSONRequestBody defines body for AnnouncePresence for application/json ContentType.
+type AnnouncePresenceJSONRequestBody = PresenceAnnouncement
+
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
 
@@ -93,6 +141,12 @@ type ServerInterface interface {
 
 	// (GET /api/places)
 	ListPlaces(w http.ResponseWriter, r *http.Request)
+
+	// (GET /api/presences)
+	ListPresences(w http.ResponseWriter, r *http.Request)
+
+	// (PUT /api/presences/{place})
+	AnnouncePresence(w http.ResponseWriter, r *http.Request, place string)
 
 	// (GET /api/sightings)
 	ListSightings(w http.ResponseWriter, r *http.Request, params ListSightingsParams)
@@ -171,6 +225,46 @@ func (siw *ServerInterfaceWrapper) ListPlaces(w http.ResponseWriter, r *http.Req
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ListPlaces(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListPresences operation middleware
+func (siw *ServerInterfaceWrapper) ListPresences(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListPresences(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// AnnouncePresence operation middleware
+func (siw *ServerInterfaceWrapper) AnnouncePresence(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "place" -------------
+	var place string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "place", r.PathValue("place"), &place, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "place", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.AnnouncePresence(w, r, place)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -349,6 +443,8 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/placements", wrapper.ListPlacements)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/sightings", wrapper.ListSightings)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/places", wrapper.ListPlaces)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/presences", wrapper.ListPresences)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/presences/{place}", wrapper.AnnouncePresence)
 
 	return m
 }
@@ -424,6 +520,114 @@ func (response ListPlaces500JSONResponse) VisitListPlacesResponse(w http.Respons
 	return err
 }
 
+type ListPresencesRequestObject struct {
+}
+
+type ListPresencesResponseObject interface {
+	VisitListPresencesResponse(w http.ResponseWriter) error
+}
+
+type ListPresences200JSONResponse []Presence
+
+func (response ListPresences200JSONResponse) VisitListPresencesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListPresences500JSONResponse ErrorResponse
+
+func (response ListPresences500JSONResponse) VisitListPresencesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnnouncePresenceRequestObject struct {
+	Place string `json:"place"`
+	Body  *AnnouncePresenceJSONRequestBody
+}
+
+type AnnouncePresenceResponseObject interface {
+	VisitAnnouncePresenceResponse(w http.ResponseWriter) error
+}
+
+type AnnouncePresence204Response struct {
+}
+
+func (response AnnouncePresence204Response) VisitAnnouncePresenceResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type AnnouncePresence400JSONResponse Error
+
+func (response AnnouncePresence400JSONResponse) VisitAnnouncePresenceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnnouncePresence404JSONResponse Error
+
+func (response AnnouncePresence404JSONResponse) VisitAnnouncePresenceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnnouncePresence500JSONResponse ErrorResponse
+
+func (response AnnouncePresence500JSONResponse) VisitAnnouncePresenceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnnouncePresence503JSONResponse Error
+
+func (response AnnouncePresence503JSONResponse) VisitAnnouncePresenceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ListSightingsRequestObject struct {
 	Params ListSightingsParams
 }
@@ -468,6 +672,12 @@ type StrictServerInterface interface {
 
 	// (GET /api/places)
 	ListPlaces(ctx context.Context, request ListPlacesRequestObject) (ListPlacesResponseObject, error)
+
+	// (GET /api/presences)
+	ListPresences(ctx context.Context, request ListPresencesRequestObject) (ListPresencesResponseObject, error)
+
+	// (PUT /api/presences/{place})
+	AnnouncePresence(ctx context.Context, request AnnouncePresenceRequestObject) (AnnouncePresenceResponseObject, error)
 
 	// (GET /api/sightings)
 	ListSightings(ctx context.Context, request ListSightingsRequestObject) (ListSightingsResponseObject, error)
@@ -562,6 +772,63 @@ func (sh *strictHandler) ListPlaces(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+// ListPresences operation middleware
+func (sh *strictHandler) ListPresences(w http.ResponseWriter, r *http.Request) {
+	var request ListPresencesRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListPresences(ctx, request.(ListPresencesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListPresences")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListPresencesResponseObject); ok {
+		if err := validResponse.VisitListPresencesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// AnnouncePresence operation middleware
+func (sh *strictHandler) AnnouncePresence(w http.ResponseWriter, r *http.Request, place string) {
+	var request AnnouncePresenceRequestObject
+
+	request.Place = place
+
+	var body AnnouncePresenceJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.AnnouncePresence(ctx, request.(AnnouncePresenceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "AnnouncePresence")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(AnnouncePresenceResponseObject); ok {
+		if err := validResponse.VisitAnnouncePresenceResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ListSightings operation middleware
 func (sh *strictHandler) ListSightings(w http.ResponseWriter, r *http.Request, params ListSightingsParams) {
 	var request ListSightingsRequestObject
@@ -593,19 +860,23 @@ func (sh *strictHandler) ListSightings(w http.ResponseWriter, r *http.Request, p
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"1FZPb9s+DP0qgn6/o5dkfw++7TBgxYahaHcrikGRmFitLaoUkyIo8t0HSY6TtHaaoEOH3QxJJB/5yEc/",
-	"SI2NRweOgywfZNAVNCp9fiFCuoDg0QWIB57QA7GFdA3xOn7wyoMsZWCybi7XhYQlOP5lDTi2Mwt9j9aF",
-	"JLhbWAIjy6vWV4/ldbGxxOkNaI7uz2ule/BoXDjeCWUdwxwoWuxDmSE1ivOLTx9k0WNwa53pTc2pBp5P",
-	"J71qvRQtsMFMGsiw97M5FUEhvdK3aj5wFwOdnVqFZPVtCEi6/TGEJmj0AzcAbg+AUQxv2KaSPX2NC9L9",
-	"jpZAwaJ7no7WR0dIS08C0kfLpZ1XHB09YUUZQxBCL5xKkblXBJ8PvcHAwwS+OkkEAWgJu6ZTxBqU+4NE",
-	"DZHxuF5FV90dYIMsRbfWzTAFtFzHuzkqrlWIVl1vyLejyWgSAaIHp7yVpXyfjuLEcJV4Gitvx34zjOlo",
-	"DmkoI/mKLbozI0v53QY+3z6LHkg1wEBBllcP0kDQZD3nyBcQS6BZMIqtc4FOcGWDMLC0GgSSWFrihapF",
-	"o3RlHYxkTE2W8m4BtNr0a5m5jBVJEt1b6SMhxJqK6SrjyIQMBe3oenlUrYhW1s1z2FauBpNt1exQ4OvU",
-	"KGk9Jc7eTSZ5EThuNVV5X1udCBzfhKwVW3+WoUmG/xPMZCn/G2934bhdhOOtRq+7JlREapV7cD/zbXMU",
-	"AskAgYl1TkUQXIETSRfzZ8x0FL1+PBH3Ibj7S7sH4s8KtqSIwEggNC5qIxyymIIgUGYULdfFzmAcMRTt",
-	"4L4GH0dzsdN1foebBgOLGpUBI2aWAv8LPIR2LR2m4rJ7dYI8xb0UBFeKBUHAegnx1KGwLv6RIa1EFt6h",
-	"cV04XSvbZMV+PLDdTjksFRlEjp9kAh8L5YsF8lUUo/t9OKJJv6ackx6nvQDCAd8j3Q7px+YP4u807KYF",
-	"D/frev07AAD//w==",
+	"1FdNj9s2EP0rBNujarvNpgfdUqBAgxZFkPQWBAFXHFuMJY52OPLCWOi/F6QoyV5LttwsvOjJhsSPN/Pe",
+	"zDw9yQzLCi1YdjJ9ki7LoVTh7+9ESP5PRVgBsYHwGLrHvK9AptIxGbuRTZNIgofaEGiZfo7LviTdMrz/",
+	"BhnLJmnP/QiuQutg/vmJhB1Y/mo0WDZrA7NBjOwcw/WhUNkIngxrywdXGcuwAfI7jqGskUrF7Ypf72Qy",
+	"smFrrB4NzaoSLocTVsVTkghsMpISWtjH0VyLIJGVyrZqM/HOX/T+2iyEXX9OAQlv/55C4zKsJt4A2CMA",
+	"WjH8xCak7HQ11pSNH7QDcgbtZTriGT0hkZ4AZJQWAgd2TGOvkMfrsmUi7JnLWfEMOQ/4T5V0iL87sMMx",
+	"I8XvrMXaThXBfw0HbF164MoVAJVMpHpUW79FK9p+Df+/JJdEcxTKWAyfzCZnv/UEt9KawLlRQnNF+lER",
+	"vDu3Bh1P1/nNNei5oh0cbr1HLEDZF6znqZp9nq+kz+4BsEml+WONXWO40HDh321QcaGc39W3EPnzYrVY",
+	"eYBYgVWVkal8Ex75xsp54GmpKrOsup4dHm0gyNaTr9igfa9lKv8yjj8My/wJpEpgICfTz09Sg8vIVNze",
+	"/BF8CjIWjGI4XKAVnBsnNOxMBgJJ7AxxrQpRqiw3FhbShyZT+VAD7bu2lrZc+owEhzCa6ZkQfE7F/b7F",
+	"0RIydWlP1/ffmimivbGb9to41SaDjUPv3MVfglCCiwmc/bJatX7Bcuw6qqoKkwUCl99cO1KG8wxDGTb+",
+	"SLCWqfxhOVixZfRhy2GUN70IFZHatxo8jnwQRyKQNBBon+eQBME5WBHGZ/vXR7rwp769Evc5uMfebgTi",
+	"PzkMpAjHSCAyrAstLLK4B0Gg9MLvbJKDwphRFLFwb8HHbC4OVFcdcFOiY1Gg0qDF2pDj/wUPcbReoKJf",
+	"dRM2Okc1g5AQcVwvQGV5rItCORYq+gV9WjivxE2H9Cpqlk8BchOsQz1CUeeL+sRdGCIeyuSk6LLm5W3Y",
+	"QbFOfNYMO2Gs/+JC2sc2E7usH3mnE2WYz0w1XGy5DzU4/g31/sUYGXWNzbF18NCaE03f+Z8z7D0qJwgy",
+	"rykdhHT30kKaElDwmcK4IBr0ZEW9d1J3Ec/dbfAMisix0B5WxBOMgOLXnEcdW8+q7IC2t6s3t07TScl7",
+	"P0PgsNiFCd53p6EPuPjlcL5Ff+pXXeEg/aeDa4nqMaAncQDceuMpR1XbrFCmbE318wLvbf95N9eCaO8P",
+	"Tg6fe9nv9rA3MXX9F96MsfVHiDlY5mDdQVjgR6TtlMXrPvJep5Y6CZ6fW03zbwAAAP//",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

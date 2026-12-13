@@ -48,3 +48,11 @@ func TestConvertedAlertCarriesRunbook(t *testing.T) {
 	assert.FatalNotNil(t, v.Runbook)
 	assert.String(t, "https://romeo.example", *v.Runbook)
 }
+
+func TestConvertedRuleCarriesItsFor(t *testing.T) {
+	r := rule.NewAlert(
+		&v1.AlertingRule{Name: "Romeo", Duration: 300},
+		&v1.RuleGroup{Name: "sierra"},
+	)
+	assert.Integer(t, 300, *metric_convert.Rule(r).Duration)
+}

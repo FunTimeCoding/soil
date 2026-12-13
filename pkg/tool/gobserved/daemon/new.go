@@ -49,14 +49,21 @@ func New(
 	n := notifier.New()
 	alerts := alert.New(a, p, o.Clock, people, known)
 	var alerting []string
+	var ruling []string
 
 	for _, i := range o.Inventory.Instances {
-		if i.Alertmanager != nil {
-			alerting = append(alerting, i.Name)
+		if i.Alertmanager == nil {
+			continue
+		}
+
+		alerting = append(alerting, i.Name)
+
+		if i.Prometheus != nil {
+			ruling = append(ruling, i.Name)
 		}
 	}
 
-	watch := overview.New(alerts, alerting, n)
+	watch := overview.New(alerts, m, alerting, ruling, n)
 	result := &Daemon{
 		inventory:    o.Inventory,
 		selection:    selection.New(),
@@ -67,7 +74,7 @@ func New(
 		log:          log.New(k, o.Clock),
 		alert:        alerts,
 		dashboards:   dashboards,
-		web:          web.New(m, watch, n, o.Inventory, r),
+		web:          web.New(m, alerts, watch, n, o.Inventory, r),
 		database:     d,
 		known:        known,
 		verifier:     verifier,

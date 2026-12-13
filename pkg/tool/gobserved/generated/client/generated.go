@@ -101,6 +101,34 @@ type GitPanel struct {
 	Unit       *string             `json:"unit,omitempty"`
 }
 
+// LogEntry defines model for LogEntry.
+type LogEntry struct {
+	Fields *map[string]interface{} `json:"fields,omitempty"`
+	Labels map[string]string       `json:"labels"`
+	Line   *string                 `json:"line,omitempty"`
+	Time   string                  `json:"time"`
+}
+
+// LogMetricResult defines model for LogMetricResult.
+type LogMetricResult struct {
+	Samples []LogSample `json:"samples"`
+	Total   int         `json:"total"`
+	Type    string      `json:"type"`
+}
+
+// LogResult defines model for LogResult.
+type LogResult struct {
+	Entries []LogEntry `json:"entries"`
+	Limited *bool      `json:"limited,omitempty"`
+}
+
+// LogSample defines model for LogSample.
+type LogSample struct {
+	Labels map[string]string `json:"labels"`
+	Time   string            `json:"time"`
+	Value  string            `json:"value"`
+}
+
 // PanelQuery defines model for PanelQuery.
 type PanelQuery struct {
 	Kind  string `json:"kind"`
@@ -110,18 +138,20 @@ type PanelQuery struct {
 
 // Rule defines model for Rule.
 type Rule struct {
-	Alerts         *[]RuleAlert `json:"alerts,omitempty"`
-	Duration       *int         `json:"duration,omitempty"`
-	EvaluationTime *float64     `json:"evaluation_time,omitempty"`
-	Group          string       `json:"group"`
-	Health         string       `json:"health"`
-	LastError      *string      `json:"last_error,omitempty"`
-	LastEvaluation *string      `json:"last_evaluation,omitempty"`
-	Name           string       `json:"name"`
-	Query          string       `json:"query"`
-	Severity       *string      `json:"severity,omitempty"`
-	State          *string      `json:"state,omitempty"`
-	Type           string       `json:"type"`
+	Alerts *[]RuleAlert `json:"alerts,omitempty"`
+
+	// Duration Seconds the condition holds before an alerting rule fires, its for.
+	Duration       *int     `json:"duration,omitempty"`
+	EvaluationTime *float64 `json:"evaluation_time,omitempty"`
+	Group          string   `json:"group"`
+	Health         string   `json:"health"`
+	LastError      *string  `json:"last_error,omitempty"`
+	LastEvaluation *string  `json:"last_evaluation,omitempty"`
+	Name           string   `json:"name"`
+	Query          string   `json:"query"`
+	Severity       *string  `json:"severity,omitempty"`
+	State          *string  `json:"state,omitempty"`
+	Type           string   `json:"type"`
 }
 
 // RuleAlert defines model for RuleAlert.
@@ -246,6 +276,39 @@ type GetDashboardExportParams struct {
 type GetDashboardQueriesParams struct {
 	// Instance Inventory instance; optional where only one instance has the part asked for.
 	Instance *Instance `form:"instance,omitempty" json:"instance,omitempty"`
+}
+
+// GetLogsParams defines parameters for GetLogs.
+type GetLogsParams struct {
+	// Instance Inventory instance; optional where only one instance has the part asked for.
+	Instance *Instance `form:"instance,omitempty" json:"instance,omitempty"`
+
+	// Query LogQL log query, a selector and its pipeline.
+	Query string `form:"query" json:"query"`
+
+	// Start RFC3339 or a duration back; an hour back when not named.
+	Start *string `form:"start,omitempty" json:"start,omitempty"`
+
+	// End RFC3339 or a duration back; now when not named.
+	End *string `form:"end,omitempty" json:"end,omitempty"`
+
+	// Limit Most lines; 100 when not named, at most 5000.
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetLogMetricParams defines parameters for GetLogMetric.
+type GetLogMetricParams struct {
+	// Instance Inventory instance; optional where only one instance has the part asked for.
+	Instance *Instance `form:"instance,omitempty" json:"instance,omitempty"`
+
+	// Query LogQL metric query, evaluated now.
+	Query string `form:"query" json:"query"`
+
+	// Limit Most entries to answer; all when not named.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Offset Entries to skip.
+	Offset *Offset `form:"offset,omitempty" json:"offset,omitempty"`
 }
 
 // GetRulesParams defines parameters for GetRules.
@@ -394,6 +457,12 @@ type ClientInterface interface {
 	// GetDashboardQueries performs a GET /api/dashboards/{identifier}/queries (the `GetDashboardQueries` operationId) request.
 	GetDashboardQueries(ctx context.Context, identifier string, params *GetDashboardQueriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetLogs performs a GET /api/logs (the `GetLogs` operationId) request.
+	GetLogs(ctx context.Context, params *GetLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetLogMetric performs a GET /api/logs/metric (the `GetLogMetric` operationId) request.
+	GetLogMetric(ctx context.Context, params *GetLogMetricParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetRules performs a GET /api/rules (the `GetRules` operationId) request.
 	GetRules(ctx context.Context, params *GetRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -467,6 +536,32 @@ func (c *Client) GetDashboardExport(ctx context.Context, identifier string, para
 // GetDashboardQueries performs a GET /api/dashboards/{identifier}/queries (the `GetDashboardQueries` operationId) request.
 func (c *Client) GetDashboardQueries(ctx context.Context, identifier string, params *GetDashboardQueriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDashboardQueriesRequest(c.Server, identifier, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetLogs performs a GET /api/logs (the `GetLogs` operationId) request.
+func (c *Client) GetLogs(ctx context.Context, params *GetLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetLogsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetLogMetric performs a GET /api/logs/metric (the `GetLogMetric` operationId) request.
+func (c *Client) GetLogMetric(ctx context.Context, params *GetLogMetricParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetLogMetricRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -931,6 +1026,190 @@ func NewGetDashboardQueriesRequest(server string, identifier string, params *Get
 	return req, nil
 }
 
+// NewGetLogsRequest constructs an http.Request for the GetLogs method
+func NewGetLogsRequest(server string, params *GetLogsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/logs")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Instance != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "instance", *params.Instance, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Start != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "start", *params.Start, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.End != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "end", *params.End, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetLogMetricRequest constructs an http.Request for the GetLogMetric method
+func NewGetLogMetricRequest(server string, params *GetLogMetricParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/logs/metric")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Instance != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "instance", *params.Instance, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Offset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offset", *params.Offset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetRulesRequest constructs an http.Request for the GetRules method
 func NewGetRulesRequest(server string, params *GetRulesParams) (*http.Request, error) {
 	var err error
@@ -1356,6 +1635,16 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	GetDashboardQueriesWithResponse(ctx context.Context, identifier string, params *GetDashboardQueriesParams, reqEditors ...RequestEditorFn) (*GetDashboardQueriesResponse, error)
 
+	// GetLogsWithResponse performs a GET /api/logs (the `GetLogs` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetLogsWithResponse(ctx context.Context, params *GetLogsParams, reqEditors ...RequestEditorFn) (*GetLogsResponse, error)
+
+	// GetLogMetricWithResponse performs a GET /api/logs/metric (the `GetLogMetric` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetLogMetricWithResponse(ctx context.Context, params *GetLogMetricParams, reqEditors ...RequestEditorFn) (*GetLogMetricResponse, error)
+
 	// GetRulesWithResponse performs a GET /api/rules (the `GetRules` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -1727,6 +2016,144 @@ func (r GetDashboardQueriesResponse) ContentType() string {
 	return ""
 }
 
+type GetLogsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *LogResult
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetLogsResponse) GetJSON200() *LogResult {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetLogsResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetLogsResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetLogsResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r GetLogsResponse) GetJSON503() *Error {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r GetLogsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetLogsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetLogsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetLogsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetLogMetricResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *LogMetricResult
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetLogMetricResponse) GetJSON200() *LogMetricResult {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetLogMetricResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetLogMetricResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetLogMetricResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r GetLogMetricResponse) GetJSON503() *Error {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r GetLogMetricResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetLogMetricResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetLogMetricResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetLogMetricResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetRulesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -2051,6 +2478,28 @@ func (c *ClientWithResponses) GetDashboardQueriesWithResponse(ctx context.Contex
 	return ParseGetDashboardQueriesResponse(rsp)
 }
 
+// GetLogsWithResponse performs a GET /api/logs (the `GetLogs` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetLogsWithResponse(ctx context.Context, params *GetLogsParams, reqEditors ...RequestEditorFn) (*GetLogsResponse, error) {
+	rsp, err := c.GetLogs(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetLogsResponse(rsp)
+}
+
+// GetLogMetricWithResponse performs a GET /api/logs/metric (the `GetLogMetric` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetLogMetricWithResponse(ctx context.Context, params *GetLogMetricParams, reqEditors ...RequestEditorFn) (*GetLogMetricResponse, error) {
+	rsp, err := c.GetLogMetric(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetLogMetricResponse(rsp)
+}
+
 // GetRulesWithResponse performs a GET /api/rules (the `GetRules` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -2338,6 +2787,114 @@ func ParseGetDashboardQueriesResponse(rsp *http.Response) (*GetDashboardQueriesR
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest []PanelQuery
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetLogsResponse parses an HTTP response from a GetLogsWithResponse call
+func ParseGetLogsResponse(rsp *http.Response) (*GetLogsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetLogsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest LogResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetLogMetricResponse parses an HTTP response from a GetLogMetricWithResponse call
+func ParseGetLogMetricResponse(rsp *http.Response) (*GetLogMetricResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetLogMetricResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest LogMetricResult
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

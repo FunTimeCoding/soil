@@ -25,4 +25,5 @@ const (
 	ChromiumFixtureHungPromise       = "new Promise(() => {})"
 	ChromiumFixtureSum               = "1 + 1"
 	ChromiumFixtureTimer             = "new Promise(r => setTimeout(() => r('timer'), 10))"
+	ChromiumFixtureBlockingLoop      = "(() => { const e = Date.now() + 4000; while (Date.now() < e) {} return 1 })()"
 )

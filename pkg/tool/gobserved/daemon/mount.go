@@ -20,7 +20,14 @@ func (d *Daemon) Mount(
 		webConstant.InterfacePath,
 		server.HandlerFromMux(
 			server.NewStrictHandler(
-				gobserved.New(d.dashboards, d.metric, d.alert, d.inventory, r),
+				gobserved.New(
+					d.dashboards,
+					d.metric,
+					d.alert,
+					d.log,
+					d.inventory,
+					r,
+				),
 				[]server.StrictMiddlewareFunc{
 					web.RecordingMiddleware[server.StrictHandlerFunc](t),
 				},

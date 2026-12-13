@@ -13,6 +13,7 @@ import (
 	processCollector "github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/process"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
 	atlas "github.com/funtimecoding/soil/pkg/tool/goatlasd/face"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/metric"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/option"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/service"
@@ -24,6 +25,7 @@ import (
 	opnsense "github.com/funtimecoding/soil/pkg/tool/gopnsensed/face"
 	goprocessdConstant "github.com/funtimecoding/soil/pkg/tool/goprocessd/constant"
 	process "github.com/funtimecoding/soil/pkg/tool/goprocessd/face"
+	"github.com/prometheus/client_golang/prometheus"
 	"path/filepath"
 	"testing"
 )
@@ -53,11 +55,13 @@ func New(t *testing.T) *Tester {
 	kg := guard(t, constant.SourceKubernetes, k.Address(), k, l, r)
 	pg := guard(t, goprocessdConstant.Identity.Name(), p.Address(), p, l, r)
 	dg := guard(t, gopnsensedConstant.Identity.Name(), d.Address(), d, l, r)
+	s := store.New(m)
+	y := prometheus.NewRegistry()
 
 	return &Tester{
 		Option: o,
 		Service: service.New(
-			store.New(m),
+			s,
 			n,
 			ng,
 			[]atlas.Collector{
@@ -67,7 +71,10 @@ func New(t *testing.T) *Tester {
 			},
 			lease.New(d, dg),
 			o.Retention,
+			metric.New(y),
 		),
+		Store:      s,
+		Registry:   y,
 		Netbox:     n,
 		Kubernetes: k,
 		Lease:      d,

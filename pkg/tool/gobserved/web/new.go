@@ -3,6 +3,7 @@ package web
 import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/overview"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
@@ -14,6 +15,7 @@ import (
 
 func New(
 	m *metric.Service,
+	a *alert.Service,
 	o *overview.Service,
 	n face.EventNotifier,
 	i *instance.Inventory,
@@ -34,6 +36,7 @@ func New(
 
 	return &Server{
 		metric:       m,
+		alerts:       a,
 		overview:     o,
 		notifier:     n,
 		instances:    instances,

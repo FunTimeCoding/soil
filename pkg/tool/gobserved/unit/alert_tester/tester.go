@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/face"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
 	"net/url"
 	"testing"
 	"time"
@@ -14,6 +15,7 @@ type Tester struct {
 	Asked      []url.Values
 	instances  map[string]*Clients
 	service    *alert.Service
+	metric     *metric.Service
 	clock      func() time.Time
 	userDetail face.UserDetail
 	known      face.KnownUsers

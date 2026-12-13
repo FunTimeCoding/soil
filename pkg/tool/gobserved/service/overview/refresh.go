@@ -12,19 +12,29 @@ func (s *Service) Refresh(x context.Context) []error {
 	var errs []error
 
 	for _, i := range s.instances {
-		v, e := s.alert.Firing(x, i)
+		if e := s.readAlertmanager(x, i, result); e != nil {
+			result.Down = append(result.Down, i)
+			errs = append(errs, e)
+		}
+	}
+
+	for _, i := range s.ruling {
+		v, e := s.metric.Rules(x, i)
 
 		if e != nil {
-			result.Down = append(result.Down, i)
+			result.RulesDown = append(result.RulesDown, i)
 			errs = append(errs, e)
 
 			continue
 		}
 
-		result.Alerts = append(result.Alerts, v...)
+		result.Rules[i] = v
+		result.Pending = append(result.Pending, pendingOf(v)...)
 	}
 
 	sortAlerts(result.Alerts)
+	sortPending(result.Pending)
+	sortSilences(result.Silences)
 	s.mutex.Lock()
 	previous := s.current
 	s.current = result
@@ -32,7 +42,10 @@ func (s *Service) Refresh(x context.Context) []error {
 
 	if !previous.Read ||
 		!slices.Equal(previous.Down, result.Down) ||
-		!slices.EqualFunc(previous.Alerts, result.Alerts, sameAlert) {
+		!slices.Equal(previous.RulesDown, result.RulesDown) ||
+		!slices.EqualFunc(previous.Alerts, result.Alerts, sameAlert) ||
+		!slices.EqualFunc(previous.Pending, result.Pending, samePending) ||
+		!slices.EqualFunc(previous.Silences, result.Silences, sameSilence) {
 		s.notifier.NotifyDebounced()
 	}
 

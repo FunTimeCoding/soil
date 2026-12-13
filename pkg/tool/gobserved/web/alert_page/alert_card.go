@@ -23,11 +23,8 @@ func alertCard(
 		Identifier(monitorConstant.GoAlert.StringIdentifier(a.Fingerprint)).
 		Preserve().
 		Accent(accent(a.Severity)).
-		Subtitle(subtitle(a))
-
-	if a.Link != "" {
-		result.Link(a.Link)
-	}
+		Subtitle(subtitle(a.Labels))
+	result.Link(DetailPath(a.Fingerprint))
 
 	if a.Start != nil {
 		result.Meta(
@@ -64,6 +61,10 @@ func alertCard(
 				gomponents.Text(constant.RunbookLabel),
 			),
 		)
+	}
+
+	if !a.Suppressed() {
+		result.Footer(silenceButtons(a.Fingerprint)...)
 	}
 
 	return result.Node()

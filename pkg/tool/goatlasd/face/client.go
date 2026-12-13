@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/generated/client"
+	"time"
 )
 
 type Client interface {
@@ -21,5 +22,12 @@ type Client interface {
 		place string,
 		unclaimed bool,
 	) ([]client.Sighting, error)
+	ListPresences(x context.Context) ([]client.Presence, error)
+	AnnouncePresence(
+		x context.Context,
+		place string,
+		state string,
+		since time.Time,
+	) error
 	Close()
 }

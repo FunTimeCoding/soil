@@ -12,6 +12,7 @@ func NewAlert(
 		Query:    u.Query,
 		Health:   u.Health,
 		State:    u.State,
+		Duration: int(u.Duration),
 		RawAlert: u,
 		RawGroup: g,
 	}

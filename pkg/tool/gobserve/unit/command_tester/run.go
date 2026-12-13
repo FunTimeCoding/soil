@@ -1,7 +1,6 @@
 package command_tester
 
 import (
-	"github.com/funtimecoding/soil/pkg/prometheus/check/loki/option"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/terminal/terminal_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gobserve"
@@ -17,7 +16,7 @@ func (o *Tester) Run(arguments ...string) (string, string, int) {
 	return terminal_tester.Run(
 		o.t,
 		func(t *terminal.Terminal) *cobra.Command {
-			return gobserve.New(c, option.New(), "", t)
+			return gobserve.New(c, o.Log, "", t)
 		},
 		arguments...,
 	)

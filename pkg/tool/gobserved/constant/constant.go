@@ -121,6 +121,7 @@ var (
 		"DeleteSilence",
 	}
 	RuleOperations = []string{"GetRules"}
+	LogOperations  = []string{"GetLogs", "GetLogMetric"}
 )
 
 const FixtureSilenceBody = `{"alert":"Watchdog"}`

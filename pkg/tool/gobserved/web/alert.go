@@ -23,6 +23,8 @@ func (s *Server) alert(
 		webConstant.RootPath,
 		subscription.Query(
 			constant.ActiveAlertsEvent,
+			constant.PendingAlertsEvent,
+			constant.SilencesEvent,
 			constant.SuppressedAlertsEvent,
 			constant.SummaryEvent,
 		),
@@ -30,6 +32,14 @@ func (s *Server) alert(
 		html.Div(
 			extended.StreamSwap(constant.ActiveAlertsEvent),
 			alert_page.Active(o, now),
+		),
+		html.Div(
+			extended.StreamSwap(constant.PendingAlertsEvent),
+			alert_page.Pending(o),
+		),
+		html.Div(
+			extended.StreamSwap(constant.SilencesEvent),
+			alert_page.Silences(o),
 		),
 		html.Div(
 			extended.StreamSwap(constant.SuppressedAlertsEvent),

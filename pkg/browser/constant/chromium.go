@@ -4,6 +4,7 @@ import "time"
 
 const (
 	ChromiumTargetTimeout = 10 * time.Second
+	ChromiumReloadCheck   = 2 * time.Second
 
 	ChromiumHostEnvironment = "CHROMIUM_HOST"
 	ChromiumPortEnvironment = "CHROMIUM_PORT"

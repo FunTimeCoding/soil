@@ -1,6 +1,7 @@
 package daemon
 
 import (
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
@@ -9,6 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/label"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
 	atlas "github.com/funtimecoding/soil/pkg/tool/goatlasd/face"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/metric"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/option"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/service"
@@ -53,6 +55,7 @@ func New(
 		result.addLease(o)
 	}
 
+	m := metric.New(y)
 	result.service = service.New(
 		store.New(d),
 		n,
@@ -60,9 +63,11 @@ func New(
 		result.collectors,
 		result.lease,
 		o.Retention,
+		m,
 	)
+	errors.PanicOnError(result.service.RestorePresences())
 	result.web = web.New(result.service)
-	result.clock = worker.New(result.service.Collect, o.Interval, l, y, r)
+	result.clock = worker.New(result.service.Collect, o.Interval, l, m, r)
 
 	return result
 }

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/generative/model_context/paginate"
 	"github.com/funtimecoding/soil/pkg/prometheus/loki/basic/query_result"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/server"
 	"time"
 )
 
@@ -11,8 +12,8 @@ func MetricResult(
 	r *query_result.Result,
 	limit int,
 	offset int,
-) *SlimMetricResult {
-	samples := []SlimSample{}
+) *server.LogMetricResult {
+	samples := []server.LogSample{}
 
 	for _, v := range r.Result {
 		if len(v.Value) != 2 {
@@ -27,7 +28,7 @@ func MetricResult(
 
 		samples = append(
 			samples,
-			SlimSample{
+			server.LogSample{
 				Labels: v.Metric,
 				Value:  fmt.Sprint(v.Value[1]),
 				Time:   at,
@@ -35,7 +36,7 @@ func MetricResult(
 		)
 	}
 
-	return &SlimMetricResult{
+	return &server.LogMetricResult{
 		Type:    r.ResultType,
 		Samples: paginate.Slice(samples, limit, offset),
 		Total:   len(samples),

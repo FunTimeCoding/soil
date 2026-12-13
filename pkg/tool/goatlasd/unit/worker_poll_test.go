@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/metric"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/service_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/worker"
 	"github.com/prometheus/client_golang/prometheus"
@@ -28,7 +29,7 @@ func TestPollCountsFailuresPerSource(t *testing.T) {
 		v.Service.Collect,
 		constant.FixtureInterval,
 		logger.New(context.Background()),
-		y,
+		metric.New(y),
 		r,
 	)
 	defer w.Close()
@@ -66,7 +67,7 @@ func TestPollReportsNothingForAwayPeer(t *testing.T) {
 		v.Service.Collect,
 		constant.FixtureInterval,
 		logger.New(context.Background()),
-		prometheus.NewRegistry(),
+		metric.New(prometheus.NewRegistry()),
 		r,
 	)
 	defer w.Close()

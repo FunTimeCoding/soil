@@ -8,5 +8,5 @@ import (
 func Series() {
 	c := loki.NewEnvironment(false)
 	defer c.Close()
-	console.Format("Series: %s\n", c.MustSeries(`{namespace="bot"}`))
+	console.Format("Series: %s\n", c.MustSeries(`{container="bot"}`))
 }

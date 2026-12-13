@@ -47,8 +47,7 @@ func (o *Tester) Serving(
 	i.Alertmanager = connection.New("127.0.0.1")
 	i.Alertmanager.Port = s.Listener.Addr().(*net.TCPAddr).Port
 	i.Prometheus = prometheus_connection.New("127.0.0.1")
-
-	return pooled(
+	result, _ := pooled(
 		o.t,
 		inventory.New[instance.Instance](*i),
 		func(i *instance.Instance) face.AlertmanagerClient {
@@ -68,4 +67,6 @@ func (o *Tester) Serving(
 		o.userDetail,
 		o.known,
 	)
+
+	return result
 }

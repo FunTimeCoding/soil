@@ -3,10 +3,9 @@ package log_tool
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
-	prometheusConstant "github.com/funtimecoding/soil/pkg/prometheus/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/log_convert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/model_context/log_tool/argument"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/log"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 
@@ -19,16 +18,7 @@ func (s *Server) logs(
 		return response.Fail("query is required")
 	}
 
-	limit := int(a.Limit)
-
-	if limit <= 0 {
-		limit = constant.LogDefaultLimit
-	}
-
-	if limit > prometheusConstant.LokiMaximumLimit {
-		limit = prometheusConstant.LokiMaximumLimit
-	}
-
+	limit := log.Limit(int(a.Limit))
 	instance, e := s.instances.Resolve(x)
 
 	if e != nil {

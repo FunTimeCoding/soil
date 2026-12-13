@@ -9,4 +9,6 @@ type Metric struct {
 	sweptSightings  *prometheus.CounterVec
 	failures        *prometheus.CounterVec
 	seconds         *prometheus.HistogramVec
+	presence        *prometheus.GaugeVec
+	announcements   *prometheus.CounterVec
 }

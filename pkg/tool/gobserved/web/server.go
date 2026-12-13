@@ -2,6 +2,7 @@ package web
 
 import (
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/overview"
 	"github.com/funtimecoding/soil/pkg/web/view"
@@ -9,6 +10,7 @@ import (
 
 type Server struct {
 	metric       *metric.Service
+	alerts       *alert.Service
 	overview     *overview.Service
 	notifier     face.EventNotifier
 	instances    []string

@@ -40,8 +40,16 @@ func Summary(o *overview.Overview) []string {
 		result = append(result, fmt.Sprintf("%d silenced or inhibited", quiet))
 	}
 
+	if len(o.Pending) > 0 {
+		result = append(result, fmt.Sprintf("%d pending", len(o.Pending)))
+	}
+
 	for _, i := range o.Down {
 		result = append(result, fmt.Sprintf("%s unreachable", i))
+	}
+
+	for _, i := range o.RulesDown {
+		result = append(result, fmt.Sprintf("%s Prometheus unreachable", i))
 	}
 
 	return result

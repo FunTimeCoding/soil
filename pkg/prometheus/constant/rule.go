@@ -7,7 +7,6 @@ const (
 
 	SummaryKey       = "summary"
 	DescriptionKey   = "description"
-	DurationKey      = "duration"
 	RunbookKey       = "runbook_url"
 	DocumentationKey = "docs"
 

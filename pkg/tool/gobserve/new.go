@@ -1,15 +1,15 @@
 package gobserve
 
 import (
-	"github.com/funtimecoding/soil/pkg/prometheus/check/loki/option"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gobserve/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gobserve/log_check/option"
 	"github.com/spf13/cobra"
 )
 
 func New(
 	c *Clients,
-	l *option.Loki,
+	l *option.Log,
 	amtoolDirectory string,
 	t *terminal.Terminal,
 ) *cobra.Command {
@@ -20,7 +20,7 @@ func New(
 	result.AddCommand(alertCommand(c, t))
 	result.AddCommand(silenceCommand(c, t))
 	result.AddCommand(dashboardCommand(c, t))
-	result.AddCommand(logCommand(c, l))
+	result.AddCommand(logCommand(c, l, t))
 	result.AddCommand(sentryCommand(c, t))
 	result.AddCommand(kubernetesCommand(c))
 	result.AddCommand(opsgenieCommand(c))

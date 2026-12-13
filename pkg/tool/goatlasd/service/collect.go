@@ -12,6 +12,7 @@ func (s *Service) Collect(x context.Context) ([]*outcome.Outcome, error) {
 		return nil, e
 	}
 
+	s.gazetteer.Store(g)
 	var result []*outcome.Outcome
 
 	for _, c := range s.collectors {

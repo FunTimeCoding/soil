@@ -17,7 +17,7 @@ func QueryRange() {
 	end := time.Now()
 	start := end.Add(-24 * time.Hour)
 	r, m := c.MustQueryRange(
-		`{namespace="bot"} | json | msg="request_start", http_route="/github"`,
+		`{container="bot"} | json | msg="request_start", http_route="/github"`,
 		start,
 		end,
 		constant.LokiMaximumLimit,

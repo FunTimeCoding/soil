@@ -101,3 +101,18 @@ func TestAlertRulesFiringAsksFiringRules(t *testing.T) {
 	assert.String(t, "firing", *o.Observe.RulesAsked[0].State)
 	assert.Count(t, 0, o.Observe.AlertsAsked)
 }
+
+func TestAlertRulesPrintTheirFor(t *testing.T) {
+	o := command_tester.New(t)
+	o.Observe.Rules.Rules = []client.Rule{
+		{
+			Name:     "Papa",
+			Group:    "quebec",
+			Type:     "alert",
+			Health:   "ok",
+			Duration: new(600),
+		},
+	}
+	output, _, _ := o.Run(constant.AlertUsage, "--rules")
+	assert.StringContains(t, "for 10m0s", output)
+}

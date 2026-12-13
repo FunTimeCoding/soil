@@ -27,6 +27,16 @@ func TestEntryIsLabelledFormThatWorksWithoutScript(t *testing.T) {
 	)
 }
 
+func TestPreservedEntryKeepsItsIdentifiedForm(t *testing.T) {
+	assert.String(
+		t,
+		`<form class="entry" id="alfa" hx-preserve="true" method="post" action="/bravo"><button type="submit">Go</button></form>`,
+		web_tester.New(t).Render(
+			entry.New("/bravo", "Go").Identifier("alfa").Preserve().Node(),
+		),
+	)
+}
+
 func TestFileFieldMakesEntryMultipartForm(t *testing.T) {
 	assert.String(
 		t,

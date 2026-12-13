@@ -35,6 +35,7 @@ func TestOperationsOnGrafanaOutage(t *testing.T) {
 		outage_server.Elsewhere(
 			constant.AlertOperations,
 			constant.RuleOperations,
+			constant.LogOperations,
 		),
 		map[string]string{"identifier": "echo"},
 		map[string]string{"PostSilence": constant.FixtureSilenceBody},
@@ -55,6 +56,7 @@ func TestOperationsOnAlertmanagerOutage(t *testing.T) {
 		outage_server.Elsewhere(
 			constant.DashboardOperations,
 			constant.RuleOperations,
+			constant.LogOperations,
 		),
 		map[string]string{"identifier": "echo"},
 		map[string]string{"PostSilence": constant.FixtureSilenceBody},
@@ -122,6 +124,21 @@ func TestToolsOnAlertingPrometheusOutage(t *testing.T) {
 			[]string{constant.ListAlerts, constant.CreateSilence},
 		),
 		outage_server.RangeStart(),
+	)
+}
+
+func TestOperationsOnLokiOutage(t *testing.T) {
+	spec, e := server.GetSpec()
+	assert.FatalOnError(t, e)
+	outage_tester.New(t).Operations(
+		func(r *memory.Memory) (*model_context_server.Server, func() error) {
+			return outage_server.New(t, r).Loki()
+		},
+		spec,
+		webConstant.OutageElsewhere,
+		outage_server.Reaching(constant.LogOperations),
+		map[string]string{"identifier": "echo"},
+		map[string]string{"PostSilence": constant.FixtureSilenceBody},
 	)
 }
 

@@ -7,6 +7,7 @@ import (
 
 func New(r *prometheus.Registry) *Metric {
 	label := []string{constant.MetricSourceLabel}
+	held := []string{constant.MetricPlaceLabel, constant.MetricStateLabel}
 	m := &Metric{
 		placements: prometheus.NewGaugeVec(
 			prometheus.GaugeOpts{
@@ -51,6 +52,20 @@ func New(r *prometheus.Registry) *Metric {
 			},
 			label,
 		),
+		presence: prometheus.NewGaugeVec(
+			prometheus.GaugeOpts{
+				Name: "atlas_presence",
+				Help: "The presence a place last announced, 1 for the state it holds",
+			},
+			held,
+		),
+		announcements: prometheus.NewCounterVec(
+			prometheus.CounterOpts{
+				Name: "atlas_presence_announcements_total",
+				Help: "Presence announcements a place made, by the state announced",
+			},
+			held,
+		),
 	}
 	r.MustRegister(
 		m.placements,
@@ -59,6 +74,8 @@ func New(r *prometheus.Registry) *Metric {
 		m.sweptSightings,
 		m.failures,
 		m.seconds,
+		m.presence,
+		m.announcements,
 	)
 
 	return m

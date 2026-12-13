@@ -4,7 +4,7 @@ const (
 	LokiHostEnvironment      = "LOKI_HOST"
 	LokiUserEnvironment      = "LOKI_USER"
 	LokiPasswordEnvironment  = "LOKI_PASSWORD"
-	LokiNamespaceEnvironment = "LOKI_NAMESPACE"
+	LokiContainerEnvironment = "LOKI_CONTAINER"
 	LokiExcludeEnvironment   = "LOKI_EXCLUDE"
 	LokiPortEnvironment      = "LOKI_PORT"
 	LokiInsecureEnvironment  = "LOKI_INSECURE"

@@ -3,6 +3,7 @@ package entry
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/web/constant"
+	"github.com/funtimecoding/soil/pkg/web/extended"
 	"github.com/funtimecoding/soil/pkg/web/layout"
 	"maragu.dev/gomponents"
 	"maragu.dev/gomponents/html"
@@ -49,6 +50,7 @@ func (e *Entry) Node() gomponents.Node {
 	return html.Form(
 		html.Class(strings.Join(classes, " ")),
 		gomponents.If(e.identifier != "", html.ID(e.identifier)),
+		gomponents.If(e.preserve, extended.Preserve()),
 		html.Method(e.method()),
 		html.Action(e.path),
 		gomponents.If(e.carriesFile(), html.EncType(constant.Form)),

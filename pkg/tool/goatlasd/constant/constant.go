@@ -52,11 +52,25 @@ const (
 	HostnameColumn        = "hostname"
 	ReservedColumn        = "reserved"
 
+	StateColumn = "state"
+	SinceColumn = "since"
+
 	PlacementIndex = "create unique index if not exists placement_attribution on placement (source, kind, scope, name, place_kind, place_identifier)"
 	SightingIndex  = "create unique index if not exists sighting_host on sighting (source, hardware_address)"
+	PresenceIndex  = "create unique index if not exists presence_place on presence (place_kind, place_identifier)"
 
 	PlacementOrder = "place_name, scope, name"
 	SightingOrder  = "place_name, hostname, address"
+	PresenceOrder  = "place_name"
+
+	PresenceAsleep   = "asleep"
+	PresenceAwake    = "awake"
+	PresenceDarkWake = "dark_wake"
+
+	PresenceStateFormat = "presence state not known: %s"
+
+	MetricPlaceLabel = "place"
+	MetricStateLabel = "state"
 
 	OutpostTargetFailedFormat = "outpost %s failed: %v\n"
 	OutpostEveryTargetFailed  = "every outpost failed: %s"
@@ -102,4 +116,12 @@ const (
 	FixtureRetention = time.Hour
 )
 
-var FixtureOutpostNames = []string{"alfa", "bravo", "charlie"}
+var (
+	FixtureOutpostNames  = []string{"alfa", "bravo", "charlie"}
+	FixturePresenceSince = time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
+	PresenceStates       = []string{
+		PresenceAsleep,
+		PresenceAwake,
+		PresenceDarkWake,
+	}
+)

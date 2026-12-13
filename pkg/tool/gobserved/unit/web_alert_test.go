@@ -25,7 +25,7 @@ func TestRootServesAlertOverviewBesideMetrics(t *testing.T) {
 	)
 }
 
-func TestActiveCardLeadsToAlertmanager(t *testing.T) {
+func TestActiveCardLeadsToItsDetail(t *testing.T) {
 	o := overview.New()
 	o.Read = true
 	a := alert.NewBasic(
@@ -39,7 +39,7 @@ func TestActiveCardLeadsToAlertmanager(t *testing.T) {
 	o.Alerts = []*alert.Alert{a}
 	body := web_tester.New(t).Render(alert_page.Active(o, time.Now()))
 	m := markup_tester.New(t)
-	m.AssertAttribute(a.Link, body, "article a[href]", "href")
+	m.AssertAttribute("/alert/lima", body, "article a[href]", "href")
 	assert.StringContains(t, "oscar · papa", body)
 	assert.StringContains(t, "November", body)
 	assert.StringContains(t, "critical", body)

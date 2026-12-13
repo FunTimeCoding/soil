@@ -2,74 +2,31 @@ package protocol
 
 import (
 	"context"
-	"github.com/chromedp/cdproto/cdp"
-	"github.com/chromedp/cdproto/page"
 	"github.com/chromedp/chromedp"
-	"github.com/funtimecoding/soil/pkg/browser/chromium/scope"
-	"github.com/funtimecoding/soil/pkg/console"
-	"github.com/funtimecoding/soil/pkg/errors"
-	"time"
+	"github.com/funtimecoding/soil/pkg/browser/constant"
+	"github.com/funtimecoding/soil/pkg/errors/timeout"
+	"sync/atomic"
 )
 
 func (p *Protocol) NeedReload(
 	x context.Context,
 	locator string,
 ) bool {
-	t, f := p.target()
+	var reached atomic.Bool
+	content := resourceContent(locator)
+	_, e := runWithin(
+		x,
+		p,
+		constant.ChromiumReloadCheck,
+		func(
+			o context.Context,
+			s *chromedp.Target,
+		) ([]byte, error) {
+			reached.Store(true)
 
-	if f != nil {
-		return true
-	}
+			return content(o, s)
+		},
+	)
 
-	attached := make(chan error, 1)
-	go func() { attached <- scope.Attach(t) }()
-
-	select {
-	case <-attached:
-	case <-time.After(1 * time.Second):
-		console.Line("  Timeout run")
-
-		return true
-	}
-
-	y, done := scope.Within(x, t)
-	defer done()
-	resource, cancelResource := context.WithTimeout(y, 1*time.Second)
-	defer cancelResource()
-
-	if e := chromedp.Do(
-		resource,
-		chromedp.Func(
-			func(
-				o context.Context,
-				s *chromedp.Target,
-			) error {
-				t, e := cdp.Call(o, s, page.GetResourceTree, cdp.Empty{})
-
-				if e != nil {
-					return e
-				}
-
-				_, e = cdp.Call(
-					o,
-					s,
-					page.GetResourceContent,
-					page.GetResourceContentParams{
-						FrameID: t.FrameTree.Frame.ID,
-						URL:     locator,
-					},
-				)
-
-				return e
-			},
-		),
-	); e != nil {
-		if errors.Deadline(e) {
-			console.Line("  Timeout resource")
-
-			return true
-		}
-	}
-
-	return false
+	return timeout.Is(e) || e != nil && !reached.Load()
 }

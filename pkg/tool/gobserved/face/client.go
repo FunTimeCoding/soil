@@ -47,6 +47,14 @@ type Client interface {
 		x context.Context,
 		p *client.GetRulesParams,
 	) (*client.RuleResult, error)
+	GetLogs(
+		x context.Context,
+		p *client.GetLogsParams,
+	) (*client.LogResult, error)
+	GetLogMetric(
+		x context.Context,
+		p *client.GetLogMetricParams,
+	) (*client.LogMetricResult, error)
 	Reachable(x context.Context) error
 	Address() string
 	Close()

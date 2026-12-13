@@ -22,7 +22,7 @@ func (r *Rule) Format(f *option.Format) string {
 	}
 
 	if r.Duration > 0 {
-		s.Line("  Duration: %d", r.Duration)
+		s.Line("  For: %s", time.Duration(r.Duration)*time.Second)
 	}
 
 	if !slices.Contains(constant.RuleHealths, r.Health) {

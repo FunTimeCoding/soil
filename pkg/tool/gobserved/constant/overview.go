@@ -8,6 +8,7 @@ const (
 	OverviewTitle         = "Alerts"
 	ActiveAlertsEvent     = "active-alerts"
 	SuppressedAlertsEvent = "suppressed-alerts"
+	PendingAlertsEvent    = "pending-alerts"
 	SummaryEvent          = "summary"
 	NothingFiring         = "Nothing firing."
 	FirstReadPending      = "Waiting for the first read of Alertmanager."
