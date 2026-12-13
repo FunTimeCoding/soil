@@ -126,3 +126,39 @@ func TestSummaryCountsBySeverityAndSuppression(t *testing.T) {
 		alert_page.Summary(o),
 	)
 }
+
+func TestCardSubtitleFallsBackToAlertsOwnLabels(t *testing.T) {
+	o := overview.New()
+	o.Read = true
+	a := alert.NewBasic(
+		"tango",
+		"Uniform",
+		prometheusConstant.WarningSeverity,
+		"",
+	)
+	a.Labels = models.LabelSet{
+		prometheusConstant.AlertnameLabel:  "Uniform",
+		prometheusConstant.SeverityLabel:   "warning",
+		prometheusConstant.PrometheusLabel: "victor",
+		"ref":                              "whiskey",
+		"project":                          "xray",
+		"source":                           "yankee",
+	}
+	o.Alerts = []*alert.Alert{a}
+	body := web_tester.New(t).Render(alert_page.Active(o, time.Now()))
+	assert.StringContains(
+		t,
+		`<p class="card-subtitle">xray · whiskey · yankee</p>`,
+		body,
+	)
+}
+
+func TestCardSubtitlePrefersIdentifyingLabels(t *testing.T) {
+	o := overview.New()
+	o.Read = true
+	a := alert.NewBasic("zulu", "Alfa", prometheusConstant.WarningSeverity, "")
+	a.Labels = models.LabelSet{"instance": "bravo", "project": "charlie"}
+	o.Alerts = []*alert.Alert{a}
+	body := web_tester.New(t).Render(alert_page.Active(o, time.Now()))
+	assert.StringContains(t, `<p class="card-subtitle">bravo</p>`, body)
+}

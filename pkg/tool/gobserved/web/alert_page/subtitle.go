@@ -3,17 +3,24 @@ package alert_page
 import (
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
+	"maps"
 	"slices"
 	"strings"
 )
 
 func subtitle(labels map[string]string) string {
-	var parts []string
+	parts := labelValues(labels, constant.IdentifyingLabels)
 
-	for _, k := range constant.IdentifyingLabels {
-		if v := labels[k]; v != "" && !slices.Contains(parts, v) {
-			parts = append(parts, v)
+	if len(parts) == 0 {
+		var own []string
+
+		for _, k := range slices.Sorted(maps.Keys(labels)) {
+			if !slices.Contains(constant.ParsedLabels, k) {
+				own = append(own, k)
+			}
 		}
+
+		parts = labelValues(labels, own)
 	}
 
 	return strings.Join(parts, stringsConstant.SpacedMiddot)

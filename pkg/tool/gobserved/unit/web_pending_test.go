@@ -57,3 +57,21 @@ func TestSummaryCountsPendingAndUnreachablePrometheus(t *testing.T) {
 		alert_page.Summary(o),
 	)
 }
+
+func TestPendingRowFallsBackToRulesOwnLabels(t *testing.T) {
+	o := overview.New()
+	o.Read = true
+	o.Pending = []*pending.Pending{
+		{
+			Rule: "Delta",
+			Labels: map[string]string{
+				"alertname": "Delta",
+				"severity":  "warning",
+				"project":   "echo",
+			},
+		},
+	}
+	body := web_tester.New(t).Render(alert_page.Pending(o))
+	assert.StringContains(t, "<td>echo</td>", body)
+	assert.StringNotContains(t, "warning", body)
+}
