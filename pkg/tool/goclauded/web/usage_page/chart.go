@@ -2,8 +2,8 @@ package usage_page
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/usage_window"
-	"github.com/funtimecoding/soil/pkg/web/chart"
-	"github.com/funtimecoding/soil/pkg/web/chart/series"
+	"github.com/funtimecoding/soil/pkg/web/component/chart"
+	"github.com/funtimecoding/soil/pkg/web/component/chart/series"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"maragu.dev/gomponents"
 	"maragu.dev/gomponents/html"
@@ -34,5 +34,5 @@ func Chart(window *usage_window.Window) gomponents.Node {
 		WithSeries(weekly, fable).
 		WithGuide().
 		WithProjection().
-		Render()
+		Node()
 }

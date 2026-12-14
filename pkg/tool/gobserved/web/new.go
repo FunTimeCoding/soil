@@ -2,6 +2,7 @@ package web
 
 import (
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
@@ -44,7 +45,9 @@ func New(
 		reporter:     r,
 		view: view.New(
 			layout.New(constant.Identity, webConstant.ThemePhosphor, favicon).
-				WithStyle(constant.InlineStyle).
+				WithStyle(
+					join.Empty(constant.InlineStyle, webConstant.ChartStyle),
+				).
 				WithLiveEndpoint(webConstant.LivePath).
 				WithItems(
 					navigation_item.New(

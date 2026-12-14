@@ -1,0 +1,43 @@
+package alert_tester
+
+import (
+	"github.com/funtimecoding/soil/pkg/inventory/pool"
+	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/strings/join"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/loki_peered"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/log"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+)
+
+func (o *Tester) Log() *log.Service {
+	o.t.Helper()
+
+	if o.log != nil {
+		return o.log
+	}
+
+	l := logger.New(o.t.Context())
+	k := pool.New(
+		o.Inventory(),
+		func(i *instance.Instance) (*loki_peered.Peered, error) {
+			c := o.Instance(i.Name).Loki
+
+			return loki_peered.New(
+				c,
+				peer.New(
+					join.Colon(constant.LokiPeer, i.Name),
+					i.Loki.Host,
+					c,
+					l,
+					o.Reporter,
+				),
+			), nil
+		},
+	)
+	o.t.Cleanup(k.Close)
+	o.log = log.New(k, o.clock)
+
+	return o.log
+}

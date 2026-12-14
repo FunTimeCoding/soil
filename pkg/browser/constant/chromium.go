@@ -19,6 +19,8 @@ const (
 	ChromiumNotationPath = "/json"
 	ChromiumVersionPath  = "/json/version"
 
+	ChromiumNoCodeSignClone = "--disable-features=MacAppCodeSignClone"
+
 	ChromiumTabNotFound = "tab not found"
 	ChromiumBrowserTab  = "browser tab"
 	ChromiumTimedOut    = "did not answer within %s"

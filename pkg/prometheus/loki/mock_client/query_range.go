@@ -19,5 +19,9 @@ func (c *Client) QueryRange(
 		return nil, nil, c.Failure
 	}
 
+	if answer, okay := c.answers[query]; okay {
+		return answer, nil, nil
+	}
+
 	return c.Messages, nil, nil
 }

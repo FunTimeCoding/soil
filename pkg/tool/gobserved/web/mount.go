@@ -18,6 +18,26 @@ func (s *Server) Mount(g *guard.Mux) {
 		s.alertDetail,
 	)
 	g.SessionOrOpen(
+		route.Get(
+			constant.AlertPath,
+			"/{",
+			constant.FingerprintParameter,
+			"}",
+			constant.ChartSuffix,
+		),
+		s.alertChart,
+	)
+	g.SessionOrOpen(
+		route.Get(
+			constant.AlertPath,
+			"/{",
+			constant.FingerprintParameter,
+			"}",
+			constant.AlertLogSuffix,
+		),
+		s.alertLog,
+	)
+	g.SessionOrOpen(
 		route.Post(
 			constant.AlertPath,
 			"/{",

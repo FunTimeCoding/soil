@@ -47,5 +47,7 @@ func (s *Server) alertDetail(
 				time.Now(),
 			),
 		),
+		alert_page.ChartRegion(fingerprint),
+		alert_page.LogRegion(fingerprint),
 	)
 }

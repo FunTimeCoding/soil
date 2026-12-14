@@ -10,8 +10,9 @@ const ChartStyle = `
 .chart-projection { stroke-width: 1.5; stroke-dasharray: 3 4; opacity: 0.8; }
 .chart-label { fill: var(--chart-label, rgba(128,128,128,0.9)); font-size: 10px; stroke: none; }
 .chart-label-value { text-anchor: end; }
-.chart-label-day { text-anchor: middle; }
+.chart-label-time { text-anchor: middle; }
 .chart-projection-label { font-size: 11px; }
+.chart-threshold { stroke: var(--chart-threshold, rgba(220,80,80,0.75)); color: var(--chart-threshold, rgba(220,80,80,0.75)); stroke-width: 1.5; stroke-dasharray: 5 4; }
 .chart-legend { display: flex; gap: 1.2em; font-size: 0.85em; margin-top: 0.3em; }
 .chart-legend-item { display: inline-flex; align-items: center; gap: 0.4em; }
 .chart-legend-dot { width: 0.7em; height: 0.7em; border-radius: 50%; display: inline-block; background: currentColor; }

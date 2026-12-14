@@ -21,6 +21,7 @@ func (o *Tester) Inventory() *instance.Inventory {
 		i.Prometheus = prometheus_connection.New(
 			join.Empty("prometheus.", name, ".example"),
 		)
+		i.Loki = connection.New(join.Empty("loki.", name, ".example"))
 		result = append(result, *i)
 	}
 

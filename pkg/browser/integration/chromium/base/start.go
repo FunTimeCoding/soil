@@ -17,6 +17,7 @@ func (s *Stack) Start() {
 		"--no-first-run",
 		"--no-default-browser-check",
 		"--disable-gpu",
+		constant.ChromiumNoCodeSignClone,
 		constant.ChromiumFixtureStartPage,
 	)
 	waitReady(s.T, s.pool.Client(), s.Port)

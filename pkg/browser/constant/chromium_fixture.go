@@ -15,6 +15,9 @@ const (
 	ChromiumFixtureAbsentTab = "nowhere"
 	ChromiumFixtureStartPage = "about:blank"
 
+	ChromiumFixtureCloneParent    = "X"
+	ChromiumFixtureCloneDirectory = "com.brave.Browser.code_sign_clone"
+
 	ChromiumFixtureHeavyRowCount    = 4000
 	ChromiumFixtureWatchBuffer      = 16
 	ChromiumFixtureSharedCycleCount = 10

@@ -7,6 +7,7 @@ import (
 
 type Client struct {
 	Messages []*message.Message
+	answers  map[string][]*message.Message
 	Result   *query_result.Result
 	Names    []string
 	Series   []map[string]string

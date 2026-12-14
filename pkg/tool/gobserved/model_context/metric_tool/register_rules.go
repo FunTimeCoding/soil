@@ -1,6 +1,7 @@
 package metric_tool
 
 import (
+	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/mark3labs/mcp-go/mcp"
 )
@@ -13,7 +14,7 @@ func (s *Server) registerRules() {
 				"List rules with evaluation health, per-alert state, and activeAt timestamps. Defaults to alerting rules only. Useful for debugging why alerts are or aren't firing.",
 			),
 			mcp.WithString(
-				"name",
+				generativeConstant.ParameterName,
 				mcp.Description("Filter by rule name (substring match)"),
 			),
 			mcp.WithString(

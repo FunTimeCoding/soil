@@ -11,5 +11,9 @@ func (s *Server) loki(i *instance.Instance) (face.LokiClient, error) {
 		return s.Log.Instance(i.Name), nil
 	}
 
+	if s.Alert != nil && s.Alert.Has(i.Name) {
+		return s.Alert.Instance(i.Name).Loki, nil
+	}
+
 	return nil, not_found.Format("instance %s has no loki", i.Name)
 }

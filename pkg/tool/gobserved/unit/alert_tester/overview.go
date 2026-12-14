@@ -11,5 +11,12 @@ func (o *Tester) Overview(
 ) *overview.Service {
 	o.t.Helper()
 
-	return overview.New(o.Service(), o.Metric(), instances, instances, n)
+	return overview.New(
+		o.Service(),
+		o.Metric(),
+		o.Log(),
+		instances,
+		instances,
+		n,
+	)
 }

@@ -2,7 +2,6 @@ package log
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/prometheus/face"
 	"github.com/funtimecoding/soil/pkg/prometheus/loki/message"
 )
 
@@ -20,14 +19,5 @@ func (s *Service) Logs(
 		return nil, e
 	}
 
-	return guarded(
-		s,
-		x,
-		instance,
-		func(c face.LokiClient) ([]*message.Message, error) {
-			v, _, f := c.QueryRange(query, from, to, limit)
-
-			return v, f
-		},
-	)
+	return s.LogsWindow(x, instance, query, from, to, limit)
 }

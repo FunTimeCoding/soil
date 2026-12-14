@@ -66,7 +66,8 @@ func New(
 		}
 	}
 
-	watch := overview.New(alerts, m, alerting, ruling, n)
+	logs := log.New(k, o.Clock)
+	watch := overview.New(alerts, m, logs, alerting, ruling, n)
 	result := &Daemon{
 		inventory:    o.Inventory,
 		selection:    selection.New(),
@@ -74,7 +75,7 @@ func New(
 		alertmanager: a,
 		loki:         k,
 		metric:       m,
-		log:          log.New(k, o.Clock),
+		log:          logs,
 		alert:        alerts,
 		dashboards:   dashboards,
 		web:          web.New(m, alerts, watch, n, o.Inventory, r),

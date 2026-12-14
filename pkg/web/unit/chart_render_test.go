@@ -2,8 +2,8 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/web/chart"
-	"github.com/funtimecoding/soil/pkg/web/chart/series"
+	"github.com/funtimecoding/soil/pkg/web/component/chart"
+	"github.com/funtimecoding/soil/pkg/web/component/chart/series"
 	"github.com/funtimecoding/soil/pkg/web/web_tester"
 	"testing"
 	"time"
@@ -21,7 +21,7 @@ func TestChartStepPath(t *testing.T) {
 			WithSeries(weekly).
 			WithGuide().
 			WithProjection().
-			Render(),
+			Node(),
 	)
 	assert.StringContains(
 		t,
@@ -43,7 +43,7 @@ func TestChartProjectionCapped(t *testing.T) {
 			WithNow(start.Add(24 * time.Hour)).
 			WithSeries(weekly).
 			WithProjection().
-			Render(),
+			Node(),
 	)
 	assert.StringContains(t, ">100%<", markup)
 }
