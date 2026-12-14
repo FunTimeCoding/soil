@@ -4,7 +4,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/chat/face"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost_client_tester"
-	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/client"
@@ -39,16 +38,14 @@ func New(
 		},
 		mattermost.WithTeam("tango"),
 	)
-	s := model_context_server.Mount(
+	v := service_tester.New(
 		t,
-		service_tester.New(
-			t,
-			service_tester.WithMattermost(
-				func() face.MattermostClient { return upstream.NewClient() },
-			),
-		).Daemon(),
-		memory.New(),
+		service_tester.WithMattermost(
+			func() face.MattermostClient { return upstream.NewClient() },
+		),
 	)
+	s := model_context_server.New(t, v.Web())
+	s.Mount(v.Daemon())
 	c := client.New(
 		locator.New(webConstant.Localhost).Port(s.Port).Insecure(),
 		bearer.New(generativeConstant.ModelContextTestToken),

@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/mock_client"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/gosentryd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gosentryd/option"
 	"github.com/funtimecoding/soil/pkg/tool/gosentryd/unit/base"
@@ -20,7 +21,12 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 	o.Organization = "test"
 	o.Host = "sentry.test"
 	o.Source = func() face.SentryClient { return c }
-	d := daemon.New(o, logger.New(t.Context()), memory.New())
+	d := daemon.New(
+		o,
+		logger.New(t.Context()),
+		memory.New(),
+		mock_recorder.New(),
+	)
 	workers := d.Workers()
 
 	for _, w := range workers {

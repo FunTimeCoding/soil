@@ -6,30 +6,26 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
-	"github.com/funtimecoding/soil/pkg/provision"
 	"github.com/funtimecoding/soil/pkg/provision/client"
 	"github.com/funtimecoding/soil/pkg/provision/client/mock_client"
 	"github.com/funtimecoding/soil/pkg/provision/constant"
 	"github.com/funtimecoding/soil/pkg/provision/mock_runner"
+	"github.com/funtimecoding/soil/pkg/provision/server"
 	"github.com/funtimecoding/soil/pkg/provision/types/host_event"
 	"github.com/funtimecoding/soil/pkg/provision/types/trigger"
 	"github.com/funtimecoding/soil/pkg/provision/unit/runner_tester"
 	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
-	"github.com/funtimecoding/soil/pkg/web/guard"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/option"
 	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
 	"testing"
 )
 
 func TestApplyWithChangesTriggersDownstream(t *testing.T) {
 	n := mock_runner.New()
-	v := model_context_server.New(
-		t,
-		func(g *guard.Mux) {
-			provision.Mount(n, memory.New(), mock_recorder.New(), g)
-		},
-	)
+	v := model_context_server.New(t, option.New(""))
+	v.Serve(server.New(n, memory.New(), mock_recorder.New()).Mount)
 	defer v.Close()
 	c := client.New(
 		locator.New(webConstant.Localhost).Port(v.Port).Insecure(),
@@ -68,12 +64,8 @@ func TestDownstreamWithRunQueuedIsNotCaptured(t *testing.T) {
 
 func TestRefusedDownstreamIsCaptured(t *testing.T) {
 	n := mock_runner.New()
-	v := model_context_server.New(
-		t,
-		func(g *guard.Mux) {
-			provision.Mount(n, memory.New(), mock_recorder.New(), g)
-		},
-	)
+	v := model_context_server.New(t, option.New(""))
+	v.Serve(server.New(n, memory.New(), mock_recorder.New()).Mount)
 	defer v.Close()
 	c := client.New(
 		locator.New(webConstant.Localhost).Port(v.Port).Insecure(),

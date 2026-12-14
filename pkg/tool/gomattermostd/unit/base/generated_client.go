@@ -19,17 +19,14 @@ func GeneratedClient(
 	m *mock_client.Client,
 ) (*client.ClientWithResponses, *memory.Memory) {
 	t.Helper()
-	r := memory.New()
-	s := model_context_server.Mount(
+	v := service_tester.New(
 		t,
-		service_tester.New(
-			t,
-			service_tester.WithMattermost(
-				func() face.MattermostClient { return m },
-			),
-		).Daemon(),
-		r,
+		service_tester.WithMattermost(
+			func() face.MattermostClient { return m },
+		),
 	)
+	s := model_context_server.New(t, v.Web())
+	s.Mount(v.Daemon())
 	c, e := client.NewClientWithResponses(
 		s.Address(webConstant.RootPath),
 		client.WithHTTPClient(s.Client()),
@@ -39,5 +36,5 @@ func GeneratedClient(
 	)
 	assert.FatalOnError(t, e)
 
-	return c, r
+	return c, v.Reporter
 }

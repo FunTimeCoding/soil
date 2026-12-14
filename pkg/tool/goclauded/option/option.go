@@ -24,6 +24,7 @@ type Option struct {
 	MonitorUsage           bool
 	UtilizationFallback    bool
 	ChannelAlways          bool
+	ChannelHold            time.Duration
 	Clock                  func() time.Time
 	Claude                 func() face.ClaudeSource
 	Memory                 func() memoryd.Client

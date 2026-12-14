@@ -2,6 +2,7 @@ package open_server_tester
 
 import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/generative/constant"
 	generative "github.com/funtimecoding/soil/pkg/generative/model_context/server"
 	"github.com/funtimecoding/soil/pkg/web/authorization/access_token"
@@ -16,8 +17,10 @@ func New(t *testing.T) *Tester {
 	m := http.NewServeMux()
 	v := access_token.New(constant.FixtureIssuer, "delta")
 	t.Cleanup(v.Close)
+	s := server.NewMCPServer("probe", soil.DefaultVersion)
+	t.Cleanup(func() { errors.PanicClose(s) })
 	generative.New(
-		server.NewMCPServer("probe", soil.DefaultVersion),
+		s,
 		generative.WithOpenAuthentication(
 			constant.FixtureResource,
 			constant.FixtureIssuer,

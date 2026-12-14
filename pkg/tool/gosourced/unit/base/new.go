@@ -2,6 +2,7 @@ package base
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
+	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
 	"github.com/funtimecoding/soil/pkg/source/inventory"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/client/mock_client"
 	"testing"
@@ -23,6 +24,9 @@ func New(
 	for _, f := range o {
 		f(result)
 	}
+
+	result.option = result.daemonOption()
+	result.served = model_context_server.New(t, &result.option.Web)
 
 	return result
 }

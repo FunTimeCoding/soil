@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/provision/server"
 	"github.com/funtimecoding/soil/pkg/provision/store"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/strings/join"
@@ -11,6 +12,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/event_store"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/migrate"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/option"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/runner"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/service"
@@ -21,6 +23,7 @@ func New(
 	o *option.Ansible,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 	y *prometheus.Registry,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
@@ -49,6 +52,8 @@ func New(
 	}
 
 	result.service = service.New(s, v, result.runner)
+	result.server = server.New(result.service, r, t)
+	result.modelContext = model_context.New(result.service, r, t, l)
 
 	return result
 }

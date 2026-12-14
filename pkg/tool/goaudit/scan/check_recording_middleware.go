@@ -4,58 +4,59 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"go/ast"
 	"io/fs"
+	"path/filepath"
 )
 
 func (s *Service) checkRecordingMiddleware(
 	v fs.FS,
 	path string,
 ) {
-	for _, name := range mountFiles(path) {
-		f := parseWebFile(v, name)
+	if !s.Generated || !s.Server {
+		return
+	}
 
-		if f == nil {
-			continue
-		}
+	f := parseWebFile(
+		v,
+		filepath.Join(path, constant.ServerDirectory, constant.NewFileName),
+	)
 
-		flagged := false
-		ast.Inspect(
-			f,
-			func(n ast.Node) bool {
-				if flagged {
-					return false
-				}
-
-				c, okay := n.(*ast.CallExpr)
-
-				if !okay {
-					return true
-				}
-
-				m, okay := c.Fun.(*ast.SelectorExpr)
-
-				if !okay ||
-					m.Sel.Name != "NewStrictHandler" ||
-					len(c.Args) < 2 {
-					return true
-				}
-
-				if !hasRecordingMiddleware(c.Args[1]) {
-					s.addConcern(
-						constant.StrictMiddlewareKey,
-						constant.StrictMiddlewareText,
-						path,
-					)
-					flagged = true
-
-					return false
-				}
-
-				return true
-			},
+	if f == nil || !callsFunction(f, "", constant.StrictConstructor) {
+		s.addConcern(
+			constant.UnbuiltStrictServerKey,
+			constant.UnbuiltStrictServerText,
+			path,
 		)
 
-		if flagged {
-			return
-		}
+		return
+	}
+
+	names := recorderParameters(f)
+	recorded := false
+	ast.Inspect(
+		f,
+		func(n ast.Node) bool {
+			c, okay := n.(*ast.CallExpr)
+
+			if !okay || recorded {
+				return !recorded
+			}
+
+			m, okay := c.Fun.(*ast.SelectorExpr)
+
+			if okay && m.Sel.Name == constant.StrictConstructor &&
+				len(c.Args) >= 2 && hasRecordingMiddleware(c.Args[1], names) {
+				recorded = true
+			}
+
+			return true
+		},
+	)
+
+	if !recorded {
+		s.addConcern(
+			constant.StrictMiddlewareKey,
+			constant.StrictMiddlewareText,
+			path,
+		)
 	}
 }

@@ -13,6 +13,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/metric"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/option"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/server"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/store"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/web"
@@ -25,6 +26,7 @@ func New(
 	o *option.Atlas,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 	y *prometheus.Registry,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
@@ -68,6 +70,7 @@ func New(
 	errors.PanicOnError(result.service.RestorePresences())
 	result.web = web.New(result.service)
 	result.clock = worker.New(result.service.Collect, o.Interval, l, m, r)
+	result.server = server.New(result.service, r, t)
 
 	return result
 }

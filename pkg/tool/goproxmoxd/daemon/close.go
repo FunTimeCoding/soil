@@ -2,6 +2,7 @@ package daemon
 
 func (d *Daemon) Close() {
 	d.worker.Close()
+	d.modelContext.Close()
 
 	if d.netbox != nil {
 		d.reconciler.Close()

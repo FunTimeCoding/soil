@@ -8,26 +8,28 @@ import (
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/web/authorization/authorization_tester"
 	"github.com/funtimecoding/soil/pkg/web/guard"
-	"github.com/funtimecoding/soil/pkg/web/option"
-	"github.com/funtimecoding/soil/pkg/web/stall_client"
-	"testing"
 )
 
-func serve(
-	t *testing.T,
-	s *Server,
-	w *option.Web,
-	setup func(*guard.Mux),
-) {
-	t.Helper()
+func (s *Server) Serve(setup func(*guard.Mux)) {
+	s.t.Helper()
+
+	if s.Mounted() {
+		panic("model context server served twice")
+	}
+
+	if s.signOn {
+		s.signer = authorization_tester.Client(s.t, s.callback)
+	}
+
 	p, n := s.claim()
 	b := lifecycle.New(logger.New(context.Background())).WithServer(
-		server.New(identity.Example(), w, memory.New(), setup).WithListener(n),
+		server.New(identity.Example(), s.web, memory.New(), setup).
+			WithListener(n),
 	)
 	b.Run()
-	assert.Listen(t, p)
+	assert.Listen(s.t, p)
 	s.Port = p
 	s.Lifecycle = b
-	s.pool = stall_client.New().Build()
 }

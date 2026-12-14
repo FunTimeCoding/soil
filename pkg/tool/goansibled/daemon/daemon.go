@@ -2,7 +2,9 @@ package daemon
 
 import (
 	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/provision/server"
 	"github.com/funtimecoding/soil/pkg/system/reaper"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/runner"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/service"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
@@ -17,5 +19,7 @@ type Daemon struct {
 	inventory      face.Client
 	inventoryGuard *peer.Guard
 	service        *service.Service
+	modelContext   *model_context.Server
 	closeOnce      sync.Once
+	server         *server.Server
 }

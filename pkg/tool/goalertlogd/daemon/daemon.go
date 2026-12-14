@@ -3,6 +3,8 @@ package daemon
 import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/prometheus/face"
+	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/model_context"
+	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/server"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/web"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/worker"
@@ -15,7 +17,9 @@ type Daemon struct {
 	alertmanager face.AlertmanagerClient
 	guard        *peer.Guard
 	service      *service.Service
+	modelContext *model_context.Server
 	web          *web.Server
 	clock        *worker.Worker
 	closeOnce    sync.Once
+	server       *server.Server
 }

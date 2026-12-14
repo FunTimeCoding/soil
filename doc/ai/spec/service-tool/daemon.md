@@ -14,10 +14,11 @@ in `new.go`, `clocks.go`, `workers.go` and `close.go`.
 Every daemon has one `daemon.Daemon`, small ones included. It is the only
 owner `Run` holds: it builds everything, closes what it built, and does no
 work of its own. It takes configuration - the option, a logger, a reporter,
-and a metric registry when its workers export gauges - and builds the rest in
-order: the database (`relational.Open`, `migrate.AutoMigrate`, then the
-stores, `database.md`), the clients, pools and peer guards, and then each
-service from the parts that service uses.
+a recorder when it serves a surface, and a metric registry when its workers
+export gauges - and builds the rest in order: the database (`relational.Open`,
+`migrate.AutoMigrate`, then the stores, `database.md`), the clients, pools and
+peer guards, each service from the parts that service uses, and then each
+surface over its services (Surfaces, below).
 
 Each thing the daemon owns sits in exactly one field, because the same guard
 in two fields reads as an owner that is never closed. `Close` closes
@@ -51,6 +52,24 @@ A daemon with required peers has a `Wait` that waits on each required peer's
 guard in turn. `Run` calls it right after building the daemon and panics on
 its error, so the daemon serves only once every required peer answers
 (`error-handling/infrastructure.md`, Peers).
+
+## Surfaces
+
+Each surface package builds itself in its `New` from the services it calls,
+the reporter and the recorder, and mounts itself in its `Mount(g)`: REST in
+`<path>/server/` builds its strict handler, wrapped in
+`web.RecordingMiddleware` on that recorder, and keeps it as `interfaceTree`,
+token-mounted on `InterfacePath`; MCP in `<path>/model_context/` builds its
+server through the mark builder `WithRecorder` (`model-context.md`); the web
+surface in `<path>/web/` builds its views (`web.md`). The daemon builds each
+surface in its own `New`, holds it in one field named after its package, and
+its `Mount(g)` only mounts them, so the recorder enters the daemon once and
+reaches every surface from there. A surface that holds a resource has a
+`Close` the daemon's `Close` calls, as the MCP server does. A surface serving
+a second listener has a mount method for it, such as goprocessd's REST
+`MountLocal`. goaudit holds this: `unbuilt_strict_server`,
+`strict_middleware`, `unrecorded_model_context` and `dropped_recorder`
+(goaudit's design, Wiring).
 
 ## Faces
 

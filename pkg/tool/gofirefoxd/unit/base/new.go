@@ -5,6 +5,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/browser/firefox/mock_client"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
+	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/gofirefoxd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gofirefoxd/option"
 	"testing"
@@ -16,17 +18,18 @@ func New(t *testing.T) *Server {
 	o := option.New()
 	o.DownloadDirectory = t.TempDir()
 	o.Client = func() face.FirefoxClient { return c }
-	d := daemon.New(o)
-	t.Cleanup(d.Close)
+	s := model_context_server.New(t, &o.Web)
 	r := memory.New()
-	result := &Server{
+	d := daemon.New(o, logger.New(t.Context()), r, mock_recorder.New())
+	t.Cleanup(d.Close)
+	s.Mount(d)
+
+	return &Server{
 		Source:        c,
 		Daemon:        d,
 		Reporter:      r,
 		Directory:     o.DownloadDirectory,
 		t:             t,
-		ContextServer: model_context_server.Mount(t, d, r),
+		ContextServer: s,
 	}
-
-	return result
 }

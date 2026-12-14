@@ -7,7 +7,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/migrate"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/option"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/server"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/debian"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/flag"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/overview"
@@ -27,6 +29,7 @@ func New(
 	o *option.Security,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 ) *Daemon {
 	m := relational.Open(l, o.PostgresLocator, o.LitePath)
 	migrate.AutoMigrate(m)
@@ -92,6 +95,7 @@ func New(
 		system:           y,
 		score:            c,
 		remediation:      w,
+		modelContext:     model_context.New(v, d, f, y, c, w, r, t, l),
 		web:              web.New(v, d, f, overview.New(f, d), y, c, w, r),
 		clock:            worker.New(d.Refresh, l, r, constant.RefreshInterval),
 		scoreClock:       worker.New(c.Sync, l, r, constant.ScoreInterval),
@@ -100,6 +104,17 @@ func New(
 	if o.Ansible != nil {
 		result.withFeed(o.Ansible(), l, r)
 	}
+
+	result.server = server.New(
+		result.vulnerability,
+		result.debian,
+		result.flag,
+		result.system,
+		result.score,
+		result.remediation,
+		r,
+		t,
+	)
 
 	return result
 }

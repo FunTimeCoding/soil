@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/generative/model_context/selection"
 	"github.com/funtimecoding/soil/pkg/inventory/instance_tool"
@@ -170,6 +171,7 @@ func TestModelContextPermissionsCoverEveryInstanceToolRegistration(
 	t *testing.T,
 ) {
 	s := server.NewMCPServer("test", "0")
+	defer errors.PanicClose(s)
 	instance_tool.New(
 		instance_tester.Inventory(
 			constant.FixtureAlfaInstance,

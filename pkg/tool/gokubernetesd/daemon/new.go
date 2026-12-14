@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/option"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/port_forward/registry"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/service"
@@ -17,6 +18,7 @@ func New(
 	o *option.Server,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
 	clusters := o.Clusters()
@@ -33,13 +35,14 @@ func New(
 	}
 
 	forwards := registry.New()
+	s := service.New(clusters, guards, store.New(d), forwards, r)
 
 	return &Daemon{
-		database: d,
-		clusters: clusters,
-		guards:   guards,
-		forwards: forwards,
-		service:  service.New(clusters, guards, store.New(d), forwards, r),
-		armed:    o.Arm,
+		database:     d,
+		clusters:     clusters,
+		guards:       guards,
+		forwards:     forwards,
+		service:      s,
+		modelContext: model_context.New(s, o.Arm, r, t, l),
 	}
 }

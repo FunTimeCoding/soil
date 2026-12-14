@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	credentialFace "github.com/funtimecoding/soil/pkg/tool/gocredentiald/face"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/message_worker"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/service/browser"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/service/whitelist"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/web"
@@ -18,6 +19,7 @@ type Daemon struct {
 	guard           *peer.Guard
 	browser         *browser.Service
 	whitelist       *whitelist.Service
+	modelContext    *model_context.Server
 	web             *web.Server
 	credential      credentialFace.Client
 	credentialGuard *peer.Guard

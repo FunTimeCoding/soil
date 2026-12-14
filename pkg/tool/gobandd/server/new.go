@@ -2,14 +2,29 @@ package server
 
 import (
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/tool/gobandd/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/service"
+	"github.com/funtimecoding/soil/pkg/web"
+	"net/http"
 )
 
 func New(
 	s *service.Service,
 	i *instance.Inventory,
 	r face.Reporter,
+	t face.Recorder,
 ) *Server {
-	return &Server{service: s, inventory: i, reporter: r}
+	result := &Server{service: s, inventory: i, reporter: r}
+	result.interfaceTree = server.HandlerFromMux(
+		server.NewStrictHandler(
+			result,
+			[]server.StrictMiddlewareFunc{
+				web.RecordingMiddleware[server.StrictHandlerFunc](t),
+			},
+		),
+		http.NewServeMux(),
+	)
+
+	return result
 }

@@ -17,7 +17,7 @@ func TestPollChannelStallsOnceAtThreshold(t *testing.T) {
 		upstream_server.WithStatus(http.StatusInternalServerError),
 	)
 	c := client_tester.New(t, u.URL)
-	s, k := channel_tester.New()
+	s, k := channel_tester.New(t)
 	failures := 0
 
 	for range 5 {
@@ -47,7 +47,7 @@ func TestPollChannelResumesAndDeliversAfterStall(t *testing.T) {
 		upstream_server.WithObject(),
 	)
 	c := client_tester.New(t, u.URL)
-	s, k := channel_tester.New()
+	s, k := channel_tester.New(t)
 	failures := 0
 
 	for range 4 {
@@ -77,7 +77,7 @@ func TestPollChannelSuccessResetsCount(t *testing.T) {
 		upstream_server.WithObject(),
 	)
 	c := client_tester.New(t, u.URL)
-	s, k := channel_tester.New()
+	s, k := channel_tester.New(t)
 	failures := 0
 
 	for range 5 {

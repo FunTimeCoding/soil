@@ -3,7 +3,6 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
-	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/unit/base"
 	"github.com/funtimecoding/soil/pkg/web/guard"
 	"net/http"
@@ -16,11 +15,7 @@ func TestMalformedNumberIsNotReported(t *testing.T) {
 	r := s.Reporter
 	d := s.Daemon()
 	m := http.NewServeMux()
-	d.Mount(
-		r,
-		mock_recorder.New(),
-		guard.New(m, []string{generativeConstant.ModelContextTestToken}),
-	)
+	d.Mount(guard.New(m, []string{generativeConstant.ModelContextTestToken}))
 	w := httptest.NewRecorder()
 	d.Recovery(r)(m).ServeHTTP(
 		w,

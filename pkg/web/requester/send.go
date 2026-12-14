@@ -23,7 +23,7 @@ func (r *Requester) Send(q *request.Request) (*http.Response, error) {
 			return nil, e
 		}
 
-		response, e := r.clientFor(q).Do(h)
+		response, e := r.client(q).Do(h)
 		retry := q.Idempotent() && attempt < constant.Retries &&
 			q.Context.Err() == nil
 

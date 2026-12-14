@@ -10,6 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/migrate"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/option"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/store"
@@ -23,6 +24,7 @@ func New(
 	o *option.Gitlab,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 	y *prometheus.Registry,
 ) *Daemon {
 	p := pool.New(o.Inventory, peeredBuilder(o, l, r))
@@ -62,6 +64,15 @@ func New(
 			worker.New(s.SweepRoster, l, r, o.SweepInterval),
 		)
 	}
+
+	result.modelContext = model_context.New(
+		s,
+		result.inventory,
+		result.selection,
+		r,
+		t,
+		l,
+	)
 
 	return result
 }

@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/iterm/face"
 	"github.com/funtimecoding/soil/pkg/iterm/mock_client"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/goitermd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/goitermd/option"
 	"github.com/funtimecoding/soil/pkg/tool/goitermd/unit/base"
@@ -17,7 +18,7 @@ func TestDaemonClosesClientItBuilt(t *testing.T) {
 	c := mock_client.New()
 	o := option.New()
 	o.Source = func() face.ItermClient { return c }
-	daemon.New(o, logger.New(t.Context()), memory.New()).Close()
+	daemon.New(o, logger.New(t.Context()), memory.New(), mock_recorder.New()).Close()
 	assert.Integer(t, 1, c.Closed())
 }
 

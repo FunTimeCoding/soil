@@ -3,10 +3,13 @@ package server
 import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/dashboard_set"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/log"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"github.com/funtimecoding/soil/pkg/web"
+	"net/http"
 )
 
 func New(
@@ -16,8 +19,9 @@ func New(
 	l *log.Service,
 	i *instance.Inventory,
 	r face.Reporter,
+	t face.Recorder,
 ) *Server {
-	return &Server{
+	result := &Server{
 		dashboards: v,
 		metric:     m,
 		alert:      a,
@@ -25,4 +29,15 @@ func New(
 		inventory:  i,
 		reporter:   r,
 	}
+	result.interfaceTree = server.HandlerFromMux(
+		server.NewStrictHandler(
+			result,
+			[]server.StrictMiddlewareFunc{
+				web.RecordingMiddleware[server.StrictHandlerFunc](t),
+			},
+		),
+		http.NewServeMux(),
+	)
+
+	return result
 }

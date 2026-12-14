@@ -1,11 +1,9 @@
 package gofirefoxd
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
-	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/gofirefoxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gofirefoxd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gofirefoxd/option"
@@ -18,9 +16,11 @@ func Run(
 	s face.Instrument,
 ) {
 	r := s.Reporter()
-	d := daemon.New(o)
+	t := s.Recorder()
+	l := s.Logger()
+	d := daemon.New(o, l, r, t)
 	defer d.Close()
-	lifecycle.New(logger.New(context.Background())).WithServer(
+	lifecycle.New(l).WithServer(
 		server.New(
 			constant.Identity,
 			&o.Bridge,
@@ -33,7 +33,7 @@ func Run(
 			&o.Web,
 			r,
 			func(g *guard.Mux) {
-				d.Mount(r, s.Recorder(), g)
+				d.Mount(g)
 			},
 		).WithMiddleware(web.RecoveryMiddleware(r)),
 	).RunUntilSignal()

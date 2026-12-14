@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/errors/not_selected"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/generative/model_context/selection"
@@ -19,6 +20,7 @@ import (
 
 func TestInstanceToolStaysHiddenWithOneInstance(t *testing.T) {
 	s := server.NewMCPServer("test", "0")
+	defer errors.PanicClose(s)
 	instance_tool.New(
 		instance_tester.Inventory("alfa"),
 		selection.New(),
@@ -29,6 +31,7 @@ func TestInstanceToolStaysHiddenWithOneInstance(t *testing.T) {
 
 func TestInstanceToolRegistersWithTwoInstances(t *testing.T) {
 	s := server.NewMCPServer("test", "0")
+	defer errors.PanicClose(s)
 	instance_tool.New(
 		instance_tester.Inventory("alfa", "bravo"),
 		selection.New(),
@@ -46,6 +49,7 @@ func TestInstanceToolRegistersWithTwoInstances(t *testing.T) {
 
 func TestInstanceToolUseInstanceSelectsForSession(t *testing.T) {
 	s := server.NewMCPServer("test", "0")
+	defer errors.PanicClose(s)
 	v := instance_tool.New(
 		instance_tester.Inventory("alfa", "bravo"),
 		selection.New(),
@@ -69,6 +73,7 @@ func TestInstanceToolUseInstanceSelectsForSession(t *testing.T) {
 
 func TestInstanceToolUseInstanceRefusesEmptyAndUnknown(t *testing.T) {
 	s := server.NewMCPServer("test", "0")
+	defer errors.PanicClose(s)
 	v := instance_tool.New(
 		instance_tester.Inventory("alfa", "bravo"),
 		selection.New(),
@@ -117,6 +122,7 @@ func TestInstanceToolCapturesCallWithoutSession(t *testing.T) {
 
 func TestInstanceToolListMarksActiveInstance(t *testing.T) {
 	s := server.NewMCPServer("test", "0")
+	defer errors.PanicClose(s)
 	v := instance_tool.New(
 		instance_tester.Inventory("alfa", "bravo"),
 		selection.New(),

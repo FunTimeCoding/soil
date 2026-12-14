@@ -13,6 +13,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/message_worker"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/migrate"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/navigation"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/option"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/service/browser"
@@ -29,6 +30,7 @@ func New(
 	o *option.Ladybird,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
 	migrate.AutoMigrate(d)
@@ -36,10 +38,10 @@ func New(
 	v := whitelist.New(store.New(d), profileDatabase(o.ProfilePath), n)
 	cleanProfile(v, l, r)
 	w := navigation.New(constant.NavigationWindow, constant.NavigationLimit)
-	t := tab_map.New(o.CleanDelay, time.Now)
+	m := tab_map.New(o.CleanDelay, time.Now)
 	messages := make(chan *message.Reply, constant.CredentialQueue)
 	blocked := make(chan *message.Reply, constant.BlockedQueue)
-	c := o.Client(dispatch(w, t, messages, blocked))
+	c := o.Client(dispatch(w, m, messages, blocked))
 	x := context.Background()
 	errors.PanicOnError(c.Subscribe(x, navigation.Events()...))
 	errors.PanicOnError(
@@ -56,7 +58,7 @@ func New(
 	}
 
 	g := peer.New(constant.LadybirdPeer, c.Address(), c, l, r)
-	k := cleaner.New(c, g, v, t)
+	k := cleaner.New(c, g, v, m)
 	result := &Daemon{
 		database:  d,
 		client:    c,
@@ -68,6 +70,7 @@ func New(
 		sweeper:   worker.New(k.Sweep, l, r, constant.SweepInterval),
 		watcher:   worker.New(v.Watch, l, r, constant.ProfileWatchInterval),
 	}
+	result.modelContext = model_context.New(result.browser, r, t, l)
 
 	if o.Credential != nil {
 		result.withCredential(o, secret, messages, l, r)

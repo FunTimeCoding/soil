@@ -8,7 +8,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/migrate"
+	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/option"
+	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/server"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/store"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/web"
@@ -19,6 +21,7 @@ func New(
 	o *option.Netbox,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 	m *metric.Metric,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
@@ -31,6 +34,8 @@ func New(
 		guard:    g,
 		service:  service.New(store.New(d), c, g),
 	}
+	result.server = server.New(result.service, r, t)
+	result.modelContext = model_context.New(result.service, r, t, l)
 	result.web = web.New(result.service, r)
 
 	if o.PowerIntent {

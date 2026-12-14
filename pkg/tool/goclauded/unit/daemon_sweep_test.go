@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/peer_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/store_tester"
@@ -23,6 +24,7 @@ func TestSessionPastItsWindowIsNotSweptWhenDaemonStarts(t *testing.T) {
 		o,
 		logger.New(t.Context()),
 		memory.New(),
+		mock_recorder.New(),
 		prometheus.NewRegistry(),
 	)
 	t.Cleanup(d.Close)

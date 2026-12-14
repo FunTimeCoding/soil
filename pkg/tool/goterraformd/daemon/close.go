@@ -5,6 +5,7 @@ import "github.com/funtimecoding/soil/pkg/relational"
 func (d *Daemon) Close() {
 	d.closeOnce.Do(
 		func() {
+			d.modelContext.Close()
 			d.runner.Close()
 			<-d.runner.Finished()
 

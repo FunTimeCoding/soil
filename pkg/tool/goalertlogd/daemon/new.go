@@ -8,7 +8,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/option"
+	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/server"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/store"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/web"
@@ -19,6 +21,7 @@ func New(
 	o *option.Log,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 	m *metric.Metric,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
@@ -37,6 +40,7 @@ func New(
 		o.Clock,
 		n,
 	)
+	result.modelContext = model_context.New(result.service, r, t, l)
 	result.web = web.New(result.service, n)
 	result.clock = worker.New(
 		result.service.Record,
@@ -45,6 +49,7 @@ func New(
 		m.Registry(),
 		r,
 	)
+	result.server = server.New(result.service, r, t)
 
 	return result
 }

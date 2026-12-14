@@ -12,7 +12,12 @@ func (s *Service) checkServerAnswerMessage(
 	v fs.FS,
 	path string,
 ) {
-	specPath := filepath.Join(path, "generated", "server", "openapi.yaml")
+	specPath := filepath.Join(
+		path,
+		constant.GeneratedDirectory,
+		constant.ServerDirectory,
+		"openapi.yaml",
+	)
 
 	if !vfs.Exists(v, specPath) {
 		return
@@ -24,7 +29,7 @@ func (s *Service) checkServerAnswerMessage(
 		return
 	}
 
-	server := filepath.Join(path, "server")
+	server := filepath.Join(path, constant.ServerDirectory)
 
 	if vfs.Exists(v, filepath.Join(server, constant.AnswerMessageFile)) {
 		return

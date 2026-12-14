@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/habitica/face"
 	"github.com/funtimecoding/soil/pkg/habitica/mock_client"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/gohabiticad/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gohabiticad/option"
 	"github.com/funtimecoding/soil/pkg/tool/gohabiticad/unit/base"
@@ -19,7 +20,12 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 	o := option.New()
 	o.Host = "habitica.test"
 	o.Source = func() face.HabiticaClient { return c }
-	d := daemon.New(o, logger.New(t.Context()), memory.New())
+	d := daemon.New(
+		o,
+		logger.New(t.Context()),
+		memory.New(),
+		mock_recorder.New(),
+	)
 	workers := d.Workers()
 
 	for _, w := range workers {

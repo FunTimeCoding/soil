@@ -18,7 +18,7 @@ func (s *Server) Service() *service.Service {
 		return s.service
 	}
 
-	o := s.daemonOption()
+	o := s.option
 	m := s.Database()
 	migrate.AutoMigrate(m)
 	s.store = store.New(m)

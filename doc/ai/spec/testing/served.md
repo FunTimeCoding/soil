@@ -5,9 +5,25 @@ every guarded daemon runs. Read it before writing a test that goes through
 `Mount`, or one that opens an HTTP connection.
 
 A test that needs the daemon served starts the production `Mount` through
-`generative/model_context_server.New(t, setup)` on a dynamic port, and talks to
-it through the daemon's generated REST client on `s.Client()`, which parses
-typed responses, so no test hand-rolls JSON getters. A raw lifecycle server
+`generative/model_context_server` on a dynamic port, and talks to it through
+the daemon's generated REST client on `s.Client()`, which parses typed
+responses, so no test hand-rolls JSON getters.
+
+The harness serves the daemon's own web option, as `Run` serves `&o.Web`.
+`New(t, &o.Web, ...)` only configures: it writes the test token into the
+option, and sign-on with `WithSignOn()`, before the daemon is built from it, so
+a daemon reading its configuration in `New` sees what the mux serves
+(`go:pkg/tool/gomaintlogd/unit/base.New`). `Mount(d)` then serves the daemon
+on that option, and `Serve(setup)` serves a bare setup; anything that runs,
+the listener's server and the sign-on fake, starts there. A test without a
+daemon hands `New` a fresh `option.New("")`.
+
+A base that builds its daemon on first use holds the option it builds once,
+right after its `With…` options, and creates the harness on it in its own
+`New`, so nothing can build the daemon first; its `Served()` mounts when
+`Mounted()` says it has not, and a second serve panics
+(`go:pkg/tool/goalertlogd/unit/base`). State the option reads is set through a
+`With…` option, never changed after construction. A raw lifecycle server
 (`system.FindUnusedPort`, `assert.Listen`) is only for testing the lifecycle
 itself.
 
@@ -55,7 +71,7 @@ and `Target(path)` builds a request for a path on the server.
 
 Every guarded daemon has `<path>/unit/guard_test.go`, in package `unit`. It
 starts the production `Mount` on a dynamic port through
-`generative/model_context_server.New(t, setup)` - with `WithSignOn()` for a
+`generative/model_context_server` - with `WithSignOn()` for a
 daemon that signs on, against an Entra fake started per test - and asserts the
 whole authorization contract with the battery's methods, mirroring what the
 mount serves:

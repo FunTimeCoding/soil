@@ -1,0 +1,20 @@
+package base
+
+import (
+	"github.com/funtimecoding/soil/pkg/postgres/face"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/dump/mock_dump"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/option"
+)
+
+func (s *Server) daemonOption() *option.Postgres {
+	result := option.New()
+	result.Inventory = s.Inventory()
+	result.BackupDirectory = s.BackupDirectory
+	result.Dump = mock_dump.New()
+	result.Client = func(i *instance.Instance) (face.PostgresClient, error) {
+		return s.Instance(i.Name), nil
+	}
+
+	return result
+}

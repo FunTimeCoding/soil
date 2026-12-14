@@ -15,6 +15,7 @@ func (s *Service) checkDaemonShape(
 	path string,
 ) {
 	s.checkServiceLayout(v, path)
+	s.checkDaemonRecorder(v, path)
 	f := parseWebFile(v, filepath.Join(path, "run.go"))
 
 	if f == nil {

@@ -10,6 +10,7 @@ func (d *Daemon) Close() {
 			}
 
 			d.worker.Close()
+			d.modelContext.Close()
 
 			if d.connector != nil {
 				d.rosterGuard.Close()

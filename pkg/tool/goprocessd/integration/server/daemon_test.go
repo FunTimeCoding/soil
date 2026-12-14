@@ -2,6 +2,9 @@ package server
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
+	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/environment"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/option"
@@ -26,7 +29,12 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 		),
 	)
 	before := goleak.IgnoreCurrent()
-	d := daemon.New(o)
+	d := daemon.New(
+		o,
+		logger.New(t.Context()),
+		memory.New(),
+		mock_recorder.New(),
+	)
 	workers := d.Workers()
 
 	for _, w := range workers {

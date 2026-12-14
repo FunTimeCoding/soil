@@ -16,7 +16,7 @@ func (r *Requester) Exchange(q *request.Request) (*http.Response, error) {
 		return nil, e
 	}
 
-	result, f := r.clientFor(q).Do(h)
+	result, f := r.client(q).Do(h)
 
 	if f != nil {
 		return nil, transportFailure(h, f)

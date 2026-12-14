@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/chat/teams/mock_client"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/gographd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gographd/option"
 	"github.com/funtimecoding/soil/pkg/tool/gographd/unit/base"
@@ -18,7 +19,12 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 	c := mock_client.New()
 	o := option.New()
 	o.Source = func() face.TeamsClient { return c }
-	d := daemon.New(o, logger.New(t.Context()), memory.New())
+	d := daemon.New(
+		o,
+		logger.New(t.Context()),
+		memory.New(),
+		mock_recorder.New(),
+	)
 	workers := d.Workers()
 
 	for _, w := range workers {

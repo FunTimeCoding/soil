@@ -9,8 +9,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	gonetboxdConstant "github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/option"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/reconciler"
+	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/server"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/web"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/worker"
@@ -21,6 +23,7 @@ func New(
 	o *option.Proxmox,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 	y *prometheus.Registry,
 ) *Daemon {
 	p := pool.New(o.Inventory, peeredBuilder(o, l, r))
@@ -32,14 +35,17 @@ func New(
 
 	shells := pool.New(o.Inventory, o.Shell)
 	v := service.New(p, shells, o.Inventory, l, r)
+	n := selection.New()
 	result := &Daemon{
-		inventory: o.Inventory,
-		pool:      p,
-		shells:    shells,
-		selection: selection.New(),
-		service:   v,
-		worker:    worker.New(v.Refresh, constant.PollInterval, y, l, r),
-		web:       web.New(o.Inventory, v),
+		inventory:    o.Inventory,
+		pool:         p,
+		shells:       shells,
+		selection:    n,
+		service:      v,
+		server:       server.New(v, o.Inventory, r, t),
+		modelContext: model_context.New(v, o.Inventory, n, r, t, l),
+		worker:       worker.New(v.Refresh, constant.PollInterval, y, l, r),
+		web:          web.New(o.Inventory, v),
 	}
 
 	if o.Netbox == nil {

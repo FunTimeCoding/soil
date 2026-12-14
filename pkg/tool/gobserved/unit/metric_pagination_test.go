@@ -59,7 +59,7 @@ func TestLabelResultPagesValues(t *testing.T) {
 }
 
 func TestModelContextQueryPages(t *testing.T) {
-	c, m := base.New(t).Clocked()
+	c, m := base.New(t, base.WithClockedMetric()).Clocked()
 	m.SeedResult(
 		"delta",
 		query_result.New(

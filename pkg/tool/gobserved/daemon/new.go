@@ -11,7 +11,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/dashboard_set"
 	observeFace "github.com/funtimecoding/soil/pkg/tool/gobserved/face"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/option"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/server"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/log"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
@@ -28,6 +30,7 @@ func New(
 	o *option.Observe,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 ) *Daemon {
 	errors.PanicOnError(instance.CheckReads(o.Inventory))
 	p := pool.New(o.Inventory, prometheusBuilder(o, l, r))
@@ -79,6 +82,17 @@ func New(
 		known:        known,
 		verifier:     verifier,
 	}
+	result.modelContext = model_context.New(
+		result.metric,
+		result.alert,
+		result.log,
+		result.dashboards,
+		result.inventory,
+		result.selection,
+		r,
+		t,
+		l,
+	)
 
 	for k := range o.Inventory.Instances {
 		result.addInstance(o, &o.Inventory.Instances[k], l, r)
@@ -90,6 +104,16 @@ func New(
 			worker.New(watch.Refresh, l, r, constant.AlertPollInterval),
 		)
 	}
+
+	result.server = server.New(
+		result.dashboards,
+		result.metric,
+		result.alert,
+		result.log,
+		result.inventory,
+		r,
+		t,
+	)
 
 	return result
 }

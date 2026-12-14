@@ -3,6 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	soil "github.com/funtimecoding/soil/pkg/constant"
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/generative/constant"
 	generative "github.com/funtimecoding/soil/pkg/generative/model_context/server"
 	"github.com/funtimecoding/soil/pkg/generative/unit/open_server_tester"
@@ -48,8 +49,10 @@ func TestModelContextOpenAuthenticationNeedsVerifier(t *testing.T) {
 		t,
 		"without a token verifier",
 		func() {
+			m := server.NewMCPServer("probe", soil.DefaultVersion)
+			defer errors.PanicClose(m)
 			generative.New(
-				server.NewMCPServer("probe", soil.DefaultVersion),
+				m,
 				generative.WithOpenAuthentication(
 					constant.FixtureResource,
 					constant.FixtureIssuer,

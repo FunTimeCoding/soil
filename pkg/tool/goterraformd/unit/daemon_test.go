@@ -10,6 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/provision/client/mock_client"
 	provisionFace "github.com/funtimecoding/soil/pkg/provision/face"
 	"github.com/funtimecoding/soil/pkg/system/reaper"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd/option"
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd/unit/base"
@@ -55,6 +56,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 		o,
 		logger.New(t.Context()),
 		memory.New(),
+		mock_recorder.New(),
 		prometheus.NewRegistry(),
 	)
 	workers := d.Workers()

@@ -11,7 +11,10 @@ func (s *Service) checkServerCaptureDetail(
 	v fs.FS,
 	path string,
 ) {
-	if vfs.Exists(v, filepath.Join(path, "server", "capture_detail.go")) {
+	if vfs.Exists(
+		v,
+		filepath.Join(path, constant.ServerDirectory, "capture_detail.go"),
+	) {
 		return
 	}
 

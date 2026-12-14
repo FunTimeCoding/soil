@@ -1,7 +1,7 @@
 package logger
 
-import "github.com/funtimecoding/soil/pkg/web/request_context"
+import "github.com/funtimecoding/soil/pkg/log/face"
 
-func (l *Logger) Request(c *request_context.Context) {
+func (l *Logger) Request(c face.Webhook) {
 	c.LogWebhook(l.context, l.structured)
 }

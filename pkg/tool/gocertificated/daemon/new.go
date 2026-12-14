@@ -8,8 +8,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/issued_gauge"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/option"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/publish"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/service"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/store"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/web"
@@ -19,6 +21,7 @@ func New(
 	o *option.Certificate,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 	m *metric.Metric,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
@@ -37,8 +40,7 @@ func New(
 		),
 		o.Clock,
 	)
-
-	return &Daemon{
+	result := &Daemon{
 		database: d,
 		forge:    f,
 		guard:    g,
@@ -49,7 +51,11 @@ func New(
 			m.Registry(),
 			r,
 		),
-		service: s,
-		web:     web.New(s, r),
+		service:      s,
+		modelContext: model_context.New(s, r, t, l),
+		web:          web.New(s, r),
 	}
+	result.server = server.New(result.service, r, t)
+
+	return result
 }

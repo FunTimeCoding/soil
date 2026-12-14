@@ -21,6 +21,12 @@ the daemon - and closes none of them (`service-tool/daemon.md`, Services). It
 builds the server through `pkg/generative/mark/server`, which brings panic
 recovery, telemetry through `WithRecorder`, and input schema validation.
 
+The MCP server it builds has a `Close`, so the package's `Server` has one that
+releases it. The daemon builds the package in its own `New`, taking the
+recorder beside the reporter, holds it in one field, mounts it in `Mount` and
+closes it in `Close`, as it does every other surface it owns
+(`service-tool/daemon.md`, Surfaces).
+
 `register.go` makes one `AddTool` call per tool, each handler in its own file;
 a large daemon splits it into `register_<group>.go` files. Tool names and
 tool-specific parameter names are constants in the daemon's `constant/`, and a

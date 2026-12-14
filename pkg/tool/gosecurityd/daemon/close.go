@@ -13,6 +13,7 @@ func (d *Daemon) Close() {
 
 			d.scoreClock.Close()
 			d.clock.Close()
+			d.modelContext.Close()
 			d.extendedGuard.Close()
 			d.trackerGuard.Close()
 			d.nationalGuard.Close()

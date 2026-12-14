@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	soil "github.com/funtimecoding/soil/pkg/constant"
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/generative/model_context/example/mark/option"
 	"github.com/funtimecoding/soil/pkg/generative/model_context/server"
@@ -23,6 +24,7 @@ func Run(o *option.Mark) {
 		soil.DefaultVersion,
 		mark.WithToolCapabilities(false),
 	)
+	defer errors.PanicClose(s)
 	s.AddTool(
 		mcp.NewTool(
 			constant.ModelContextGreetTool,

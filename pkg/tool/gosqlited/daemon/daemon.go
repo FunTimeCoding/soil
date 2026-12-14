@@ -5,6 +5,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/face"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/model_context"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/server"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/backup"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/catalog"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/query"
@@ -12,11 +14,13 @@ import (
 )
 
 type Daemon struct {
-	inventory *instance.Inventory
-	pool      *pool.Pool[instance.Instance, *instance.Instance, face.Connection]
-	selection *selection.Selection
-	catalog   *catalog.Service
-	query     *query.Service
-	backup    *backup.Service
-	web       *web.Server
+	inventory    *instance.Inventory
+	pool         *pool.Pool[instance.Instance, *instance.Instance, face.Connection]
+	selection    *selection.Selection
+	catalog      *catalog.Service
+	query        *query.Service
+	backup       *backup.Service
+	modelContext *model_context.Server
+	web          *web.Server
+	server       *server.Server
 }

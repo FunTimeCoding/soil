@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/cluster"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/daemon"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/option"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/service"
 	dynamicFake "k8s.io/client-go/dynamic/fake"
 	kubernetesFake "k8s.io/client-go/kubernetes/fake"
@@ -18,6 +19,7 @@ type Tester struct {
 	clusters  map[string]*cluster.Cluster
 	arm       bool
 	litePath  string
+	option    *option.Server
 	service   *service.Service
 	daemon    *daemon.Daemon
 	t         *testing.T

@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/generative/mark/server"
 	"github.com/funtimecoding/soil/pkg/generative/model_context/selection"
+	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/file"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/module"
@@ -22,12 +23,14 @@ func New(
 	y *symbol.Service,
 	r face.Reporter,
 	t face.Recorder,
+	l *logger.Logger,
 ) *Server {
 	chosen := selection.New()
 	result := &Server{
+		logger: l,
 		server: server.New(constant.Identity, r).WithRecorder(t).WithSessionEnd(
 			chosen.Clear,
-		).Server(),
+		).WithLogger(l).Server(),
 		file:      f,
 		module:    m,
 		packages:  p,

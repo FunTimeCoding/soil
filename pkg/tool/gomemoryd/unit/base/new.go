@@ -16,16 +16,17 @@ func New(
 ) *Server {
 	t.Helper()
 	o := service_tester.New(t, option...)
+	s := model_context_server.New(t, o.Web())
+	s.Mount(o.Daemon())
 	d := connection.New(logger.New(t.Context()), o.Path)
 	t.Cleanup(func() { errors.PanicClose(d) })
-	result := &Server{
+
+	return &Server{
 		t:             t,
 		database:      d,
 		store:         store.New(d),
 		indexer:       o.Indexer,
 		Reporter:      o.Reporter,
-		ContextServer: model_context_server.Mount(t, o.Daemon(), o.Reporter),
+		ContextServer: s,
 	}
-
-	return result
 }

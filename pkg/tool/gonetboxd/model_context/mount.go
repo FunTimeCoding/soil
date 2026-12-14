@@ -6,5 +6,5 @@ import (
 )
 
 func (s *Server) Mount(g *guard.Mux) {
-	server.New(s.server).Setup(g)
+	server.New(s.server, server.WithLogger(s.logger.Slog())).Setup(g)
 }

@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/linkace/face"
 	"github.com/funtimecoding/soil/pkg/linkace/mock_client"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/golinkaced/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/golinkaced/option"
 	"github.com/funtimecoding/soil/pkg/tool/golinkaced/unit/base"
@@ -28,7 +29,12 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 	c := mock_client.New()
 	o := option.New()
 	o.Source = func() face.LinkAceClient { return c }
-	d := daemon.New(o, logger.New(t.Context()), memory.New())
+	d := daemon.New(
+		o,
+		logger.New(t.Context()),
+		memory.New(),
+		mock_recorder.New(),
+	)
 	workers := d.Workers()
 
 	for _, w := range workers {

@@ -13,7 +13,12 @@ func (s *Service) checkStrictServer(
 	v fs.FS,
 	path string,
 ) {
-	specFile := filepath.Join(path, "generated", "server", "openapi.yaml")
+	specFile := filepath.Join(
+		path,
+		constant.GeneratedDirectory,
+		constant.ServerDirectory,
+		"openapi.yaml",
+	)
 
 	if !vfs.Exists(v, specFile) {
 		return
@@ -21,8 +26,8 @@ func (s *Service) checkStrictServer(
 
 	configurationFile := filepath.Join(
 		path,
-		"generated",
-		"server",
+		constant.GeneratedDirectory,
+		constant.ServerDirectory,
 		"config.yaml",
 	)
 

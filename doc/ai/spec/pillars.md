@@ -13,17 +13,22 @@ wiring to copy is `pkg/tool/gonetboxd/run.go` (`service-tool/README.md`, Run).
 
 | Pillar | Built in | Reaches |
 |--------|----------|---------|
-| Reporter | `main`, the instrument's reporter | workers, recovery, MCP |
-| Logger | `Run`, `logger.New(ctx)` | workers, the lifecycle |
+| Reporter | `main`, the instrument's reporter | workers, recovery, every surface |
+| Logger | `main`, the instrument's logger | workers, the lifecycle, the MCP surface |
 | Recovery | each layer, from logger and reporter | servers, workers, tools |
 | Telemetry | `main`, the instrument's recorder | REST and MCP surfaces |
 
-`main` builds the instrument with `instrument.New`, which bundles the reporter
-and the recorder behind one constructor and one deferred flush
+`main` builds the instrument with `instrument.New`, the daemon's outward
+observability in one place - the reporter (Sentry), the recorder (telemetry)
+and the logger (Loki) - behind one constructor and one deferred flush
 (`entrypoint.md`, The instrument). `Run` takes it as `face.Instrument` rather
 than on the option, since an option holds configuration and not constructed
-dependencies. It pulls `Reporter()` and `Recorder()` where it wires them, and
-builds the logger.
+dependencies. It pulls `Reporter()`, `Recorder()` and `Logger()` and hands them
+to `daemon.New`; it builds nothing itself, which goaudit's `run_builds_client`
+holds. The daemon gives each surface the pillars it uses
+(`service-tool/daemon.md`, Surfaces): the MCP surface's mark builder and
+transport log through the logger rather than `slog.Default()`
+(`logging.md`).
 
 ## Built unconditionally
 

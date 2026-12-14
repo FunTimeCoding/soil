@@ -26,6 +26,7 @@ func serveChannel(
 			_ []string,
 		) {
 			s := channel.New(constant.Identity, constant.ChannelInstructions, r)
+			defer s.Close()
 			go runChannel(
 				c,
 				s,

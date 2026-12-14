@@ -3,7 +3,6 @@ package client_tester
 import (
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/network"
-	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/gohabiticad/client"
 	"github.com/funtimecoding/soil/pkg/tool/gohabiticad/unit/base"
 	"github.com/funtimecoding/soil/pkg/web/guard"
@@ -22,8 +21,6 @@ func New(
 	t.Helper()
 	m := http.NewServeMux()
 	b.Daemon().Mount(
-		b.Reporter,
-		mock_recorder.New(),
 		guard.New(m, []string{generativeConstant.ModelContextTestToken}),
 	)
 	s := httptest.NewServer(m)

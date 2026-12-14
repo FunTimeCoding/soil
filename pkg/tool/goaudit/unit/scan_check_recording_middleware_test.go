@@ -1,154 +1,46 @@
 package unit
 
 import (
-	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan"
-	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/audit_configuration"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/unit/scan_tester"
 	"testing"
-	"testing/fstest"
 )
 
-func TestRecordingMiddlewareNilFlagged(t *testing.T) {
-	v := fstest.MapFS{}
-	v["pkg/tool/gotestd/server/s.go"] = &fstest.MapFile{
-		Data: []byte("package server\n"),
-	}
-	v["pkg/tool/gotestd/option/o.go"] = &fstest.MapFile{
-		Data: []byte("package option\n"),
-	}
-	v["pkg/tool/gotestd/run.go"] = &fstest.MapFile{
-		Data: []byte("package gotestd\n"),
-	}
-	v["pkg/tool/gotestd/mount.go"] = &fstest.MapFile{
-		Data: []byte(
-			`package gotestd
-
-func Mount(g *guard.Mux) {
-	g.TokenMount(
-		constant.InterfacePath,
-		generated.HandlerFromMux(
-			generated.NewStrictHandler(server.New(s, r), nil),
-			http.NewServeMux(),
-		),
+func TestStrictServerWithoutMiddlewareFlagged(t *testing.T) {
+	s := scan_tester.New(t).One(
+		scan_tester.StrictServer(constant.FixtureUnrecordedServer),
 	)
-}
-`,
-		),
-	}
-	s := scan.Services(v, "test", audit_configuration.New())
-	assert.Integer(t, 1, len(s))
-	scan_tester.New(t).Concern(constant.StrictMiddlewareKey, s[0])
+	scan_tester.New(t).Concern(constant.StrictMiddlewareKey, s)
 }
 
-func TestRecordingMiddlewareDaemonMountFlagged(t *testing.T) {
-	v := fstest.MapFS{}
-	v["pkg/tool/gotestd/server/s.go"] = &fstest.MapFile{
-		Data: []byte("package server\n"),
-	}
-	v["pkg/tool/gotestd/option/o.go"] = &fstest.MapFile{
-		Data: []byte("package option\n"),
-	}
-	v["pkg/tool/gotestd/run.go"] = &fstest.MapFile{
-		Data: []byte("package gotestd\n"),
-	}
-	v["pkg/tool/gotestd/daemon/mount.go"] = &fstest.MapFile{
-		Data: []byte(
-			`package daemon
-
-func (d *Daemon) Mount(g *guard.Mux) {
-	g.TokenMount(
-		constant.InterfacePath,
-		generated.HandlerFromMux(
-			generated.NewStrictHandler(server.New(s, r), nil),
-			http.NewServeMux(),
-		),
+func TestStrictServerRecordingIntoMockFlagged(t *testing.T) {
+	s := scan_tester.New(t).One(
+		scan_tester.StrictServer(constant.FixtureMockRecordedServer),
 	)
-}
-`,
-		),
-	}
-	s := scan.Services(v, "test", audit_configuration.New())
-	assert.Integer(t, 1, len(s))
-	scan_tester.New(t).Concern(constant.StrictMiddlewareKey, s[0])
+	scan_tester.New(t).Concern(constant.StrictMiddlewareKey, s)
 }
 
-func TestRecordingMiddlewareInlineFlagged(t *testing.T) {
-	v := fstest.MapFS{}
-	v["pkg/tool/gotestd/server/s.go"] = &fstest.MapFile{
-		Data: []byte("package server\n"),
-	}
-	v["pkg/tool/gotestd/option/o.go"] = &fstest.MapFile{
-		Data: []byte("package option\n"),
-	}
-	v["pkg/tool/gotestd/run.go"] = &fstest.MapFile{
-		Data: []byte("package gotestd\n"),
-	}
-	v["pkg/tool/gotestd/mount.go"] = &fstest.MapFile{
-		Data: []byte(
-			`package gotestd
-
-func Mount(g *guard.Mux) {
-	g.TokenMount(
-		constant.InterfacePath,
-		generated.HandlerFromMux(
-			generated.NewStrictHandler(
-				server.New(s, r),
-				[]generated.StrictMiddlewareFunc{
-					func(
-						f generated.StrictHandlerFunc,
-						operation string,
-					) generated.StrictHandlerFunc {
-						return f
-					},
-				},
-			),
-			http.NewServeMux(),
-		),
+func TestStrictServerRecordingThroughParameterClean(t *testing.T) {
+	s := scan_tester.New(t).One(
+		scan_tester.StrictServer(constant.FixtureRecordedServer),
 	)
-}
-`,
-		),
-	}
-	s := scan.Services(v, "test", audit_configuration.New())
-	assert.Integer(t, 1, len(s))
-	scan_tester.New(t).Concern(constant.StrictMiddlewareKey, s[0])
+	scan_tester.New(t).NoConcern(constant.StrictMiddlewareKey, s)
+	scan_tester.New(t).NoConcern(constant.UnbuiltStrictServerKey, s)
 }
 
-func TestRecordingMiddlewareClean(t *testing.T) {
-	v := fstest.MapFS{}
-	v["pkg/tool/gotestd/server/s.go"] = &fstest.MapFile{
-		Data: []byte("package server\n"),
-	}
-	v["pkg/tool/gotestd/option/o.go"] = &fstest.MapFile{
-		Data: []byte("package option\n"),
-	}
-	v["pkg/tool/gotestd/run.go"] = &fstest.MapFile{
-		Data: []byte("package gotestd\n"),
-	}
-	v["pkg/tool/gotestd/mount.go"] = &fstest.MapFile{
-		Data: []byte(
-			`package gotestd
-
-func Mount(g *guard.Mux) {
-	g.TokenMount(
-		constant.InterfacePath,
-		generated.HandlerFromMux(
-			generated.NewStrictHandler(
-				server.New(s, r),
-				[]generated.StrictMiddlewareFunc{
-					web.RecordingMiddleware[generated.StrictHandlerFunc](t),
-				},
-			),
-			http.NewServeMux(),
-		),
+func TestStrictServerBuiltElsewhereFlagged(t *testing.T) {
+	s := scan_tester.New(t).One(
+		scan_tester.StrictServer(constant.FixtureUnbuiltServer),
 	)
+	scan_tester.New(t).Concern(constant.UnbuiltStrictServerKey, s)
+	scan_tester.New(t).NoConcern(constant.StrictMiddlewareKey, s)
 }
-`,
-		),
-	}
-	s := scan.Services(v, "test", audit_configuration.New())
-	assert.Integer(t, 1, len(s))
-	scan_tester.New(t).NoConcern(constant.StrictMiddlewareKey, s[0])
+
+func TestServerWithoutGeneratedQuiet(t *testing.T) {
+	v := scan_tester.StrictServer(constant.FixtureUnbuiltServer)
+	delete(v, "pkg/tool/gotestd/generated/server/server.go")
+	scan_tester.New(t).NoConcern(
+		constant.UnbuiltStrictServerKey,
+		scan_tester.New(t).One(v),
+	)
 }

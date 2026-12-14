@@ -5,7 +5,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/browser/face"
 	"github.com/funtimecoding/soil/pkg/browser/firefox"
 	"github.com/funtimecoding/soil/pkg/browser/unit/extension_peer"
+	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
+	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/gofirefoxd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gofirefoxd/option"
 	"github.com/funtimecoding/soil/pkg/tool/gofirefoxd/unit/base"
@@ -34,7 +37,12 @@ func TestDaemonLeavesNothingRunningWithExtensionConnected(t *testing.T) {
 
 		return c
 	}
-	d := daemon.New(o)
+	d := daemon.New(
+		o,
+		logger.New(t.Context()),
+		memory.New(),
+		mock_recorder.New(),
+	)
 	m := http.NewServeMux()
 	d.MountBridge(guard.New(m, nil))
 	s := httptest.NewServer(m)

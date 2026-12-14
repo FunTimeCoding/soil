@@ -6,7 +6,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational/lite/connection"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/option"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/server"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/web"
@@ -18,6 +20,7 @@ func New(
 	o *option.Memory,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 ) *Daemon {
 	d := connection.New(l, o.LitePath)
 	q := o.Query()
@@ -43,6 +46,7 @@ func New(
 		o.Clock,
 		r,
 	)
+	result.modelContext = model_context.New(result.service, r, t, l)
 	result.web = web.New(result.service, r)
 	result.clock = worker.New(
 		result.service.Reconcile,
@@ -50,6 +54,7 @@ func New(
 		r,
 		constant.ReconcileInterval,
 	)
+	result.server = server.New(result.service, result.hiddenTag, r, t)
 
 	return result
 }

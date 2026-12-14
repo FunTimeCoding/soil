@@ -3,7 +3,6 @@ package scan
 import (
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"github.com/funtimecoding/soil/pkg/vfs"
-	"go/ast"
 	"io/fs"
 	"path/filepath"
 )
@@ -40,27 +39,26 @@ func (s *Service) checkModelContext(
 		return
 	}
 
-	ast.Inspect(
+	if callsFunction(f, "", constant.RawServerFunction) {
+		s.addConcern(
+			constant.RawModelContextServerKey,
+			constant.RawModelContextServerText,
+			path,
+		)
+
+		return
+	}
+
+	if !passesName(
 		f,
-		func(n ast.Node) bool {
-			c, okay := n.(*ast.CallExpr)
-
-			if !okay {
-				return true
-			}
-
-			if m, okay := c.Fun.(*ast.SelectorExpr); okay &&
-				m.Sel.Name == "NewMCPServer" {
-				s.addConcern(
-					constant.RawModelContextServerKey,
-					constant.RawModelContextServerText,
-					path,
-				)
-
-				return false
-			}
-
-			return true
-		},
-	)
+		"",
+		constant.WithRecorderMethod,
+		recorderParameters(f),
+	) {
+		s.addConcern(
+			constant.UnrecordedModelContextKey,
+			constant.UnrecordedModelContextText,
+			path,
+		)
+	}
 }

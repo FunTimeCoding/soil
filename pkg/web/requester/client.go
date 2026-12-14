@@ -5,12 +5,12 @@ import (
 	"net/http"
 )
 
-func (r *Requester) clientFor(q *request.Request) *http.Client {
+func (r *Requester) client(q *request.Request) *http.Client {
 	if !q.Halting {
-		return r.client
+		return r.poolClient
 	}
 
-	result := *r.client
+	result := *r.poolClient
 	result.CheckRedirect = func(
 		*http.Request,
 		[]*http.Request,

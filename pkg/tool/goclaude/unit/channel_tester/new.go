@@ -5,10 +5,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/model_context/channel"
 	"github.com/funtimecoding/soil/pkg/generative/model_context/channel/mock_sink"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/constant"
+	"testing"
 )
 
-func New() (*channel.Server, *mock_sink.Sink) {
+func New(t *testing.T) (*channel.Server, *mock_sink.Sink) {
+	t.Helper()
 	k := mock_sink.New()
+	result := channel.New(constant.Identity, "", memory.New()).WithSink(k)
+	t.Cleanup(result.Close)
 
-	return channel.New(constant.Identity, "", memory.New()).WithSink(k), k
+	return result, k
 }

@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/gauge"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/metric"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/migrate"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/option"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/cruise"
@@ -32,6 +33,7 @@ func (d *Daemon) build(
 	o *option.Option,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 	y *prometheus.Registry,
 ) {
 	n := o.Notifier()
@@ -91,6 +93,19 @@ func (d *Daemon) build(
 	)
 	d.roster = roster.New(s, d.message, d.session, cache, n, o.Clock, l)
 	d.startup = startup.New(d.roster, d.transcript, d.search)
+	d.modelContext = model_context.New(
+		d.roster,
+		d.label,
+		d.message,
+		d.cruise,
+		d.event,
+		d.memory,
+		d.usage,
+		d.search,
+		r,
+		l,
+		t,
+	)
 	d.web = web.New(
 		d.roster,
 		d.session,

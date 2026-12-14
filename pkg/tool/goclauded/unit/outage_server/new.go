@@ -11,7 +11,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/peer_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/store_tester"
-	"github.com/funtimecoding/soil/pkg/web/guard"
+	"github.com/funtimecoding/soil/pkg/web/option"
 	"github.com/funtimecoding/soil/pkg/web/outage_tester"
 	"github.com/prometheus/client_golang/prometheus"
 	"path/filepath"
@@ -42,14 +42,16 @@ func New(
 	o := d.Option(path, s.Clock())
 	o.UtilizationFallback = true
 	o.Utilization = func() face.AnthropicClient { return u }
-	g := daemon.New(o, logger.New(t.Context()), r, prometheus.NewRegistry())
-	t.Cleanup(g.Close)
-	result := model_context_server.New(
-		t,
-		func(m *guard.Mux) {
-			g.Mount(r, constant.ChannelHold, mock_recorder.New(), m)
-		},
+	g := daemon.New(
+		o,
+		logger.New(t.Context()),
+		r,
+		mock_recorder.New(),
+		prometheus.NewRegistry(),
 	)
+	t.Cleanup(g.Close)
+	result := model_context_server.New(t, option.New(""))
+	result.Mount(g)
 
 	return result, outage_tester.New(t).Guard(g.Workers(), peer).Unavailable
 }

@@ -1,6 +1,7 @@
 package daemon
 
 import (
+	"github.com/funtimecoding/soil/pkg/tool/goflightd/server"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/service"
 	"github.com/funtimecoding/soil/pkg/worker"
 	"gorm.io/gorm"
@@ -12,4 +13,5 @@ type Daemon struct {
 	service   *service.Service
 	clocks    []*worker.Worker
 	closeOnce sync.Once
+	server    *server.Server
 }

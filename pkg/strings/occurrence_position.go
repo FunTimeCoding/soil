@@ -1,14 +1,14 @@
 package strings
 
-func IndexOfSkip(
+func OccurrencePosition(
 	value string,
 	s []string,
-	skip int,
+	occurrence int,
 ) int {
 	for k, v := range s {
 		if value == v {
-			if skip > 0 {
-				skip--
+			if occurrence > 0 {
+				occurrence--
 
 				continue
 			}

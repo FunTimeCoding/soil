@@ -13,6 +13,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/relational/lite"
 	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/peer_tester"
@@ -30,6 +31,7 @@ func TestDaemonClosesBothPeerClientsOnce(t *testing.T) {
 		p.DaemonOption(),
 		logger.New(t.Context()),
 		memory.New(),
+		mock_recorder.New(),
 		prometheus.NewRegistry(),
 	)
 	d.Close()
@@ -44,6 +46,7 @@ func TestDaemonMigratesFreshDatabase(t *testing.T) {
 		o,
 		logger.New(t.Context()),
 		memory.New(),
+		mock_recorder.New(),
 		prometheus.NewRegistry(),
 	).Close()
 	d := lite.New(logger.New(t.Context()), o.LitePath)
@@ -71,6 +74,7 @@ func TestUtilizationFallbackGuardsItsPeer(t *testing.T) {
 		o,
 		logger.New(t.Context()),
 		memory.New(),
+		mock_recorder.New(),
 		prometheus.NewRegistry(),
 	)
 	workers := d.Workers()
@@ -101,6 +105,7 @@ func TestUtilizationClockReadsOptionsCredential(t *testing.T) {
 		o,
 		logger.New(t.Context()),
 		memory.New(),
+		mock_recorder.New(),
 		prometheus.NewRegistry(),
 	)
 	t.Cleanup(d.Close)
@@ -124,6 +129,7 @@ func TestDaemonHandsOutItsGuardsFirst(t *testing.T) {
 		o,
 		logger.New(t.Context()),
 		memory.New(),
+		mock_recorder.New(),
 		prometheus.NewRegistry(),
 	)
 	t.Cleanup(d.Close)
@@ -143,6 +149,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 		o,
 		logger.New(t.Context()),
 		memory.New(),
+		mock_recorder.New(),
 		prometheus.NewRegistry(),
 	)
 	workers := append(d.Workers(), d.Stopper())

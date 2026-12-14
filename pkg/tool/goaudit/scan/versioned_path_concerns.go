@@ -17,7 +17,12 @@ func versionedPathConcerns(
 	v fs.FS,
 	path string,
 ) []*concern.Concern {
-	file := filepath.Join(path, "generated", "server", "openapi.yaml")
+	file := filepath.Join(
+		path,
+		constant.GeneratedDirectory,
+		constant.ServerDirectory,
+		"openapi.yaml",
+	)
 
 	if !vfs.Exists(v, file) {
 		return nil

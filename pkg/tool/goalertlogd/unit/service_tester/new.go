@@ -29,5 +29,7 @@ func New(
 		f(result)
 	}
 
+	result.option = result.daemonOption()
+
 	return result
 }

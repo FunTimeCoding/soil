@@ -3,6 +3,7 @@ package service_tester
 import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
 	queryd "github.com/funtimecoding/soil/pkg/tool/goqueryd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/mock_embedder"
@@ -35,6 +36,9 @@ func New(
 	for _, f := range o {
 		f(result)
 	}
+
+	result.option = result.daemonOption()
+	result.served = model_context_server.New(t, &result.option.Web)
 
 	return result
 }

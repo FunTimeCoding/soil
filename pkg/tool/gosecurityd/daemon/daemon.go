@@ -3,6 +3,8 @@ package daemon
 import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	provision "github.com/funtimecoding/soil/pkg/provision/face"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model_context"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/server"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/debian"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/feed"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/flag"
@@ -31,6 +33,7 @@ type Daemon struct {
 	system           *system.Service
 	score            *score.Service
 	remediation      *remediation.Service
+	modelContext     *model_context.Server
 	web              *web.Server
 	clock            *worker.Worker
 	scoreClock       *worker.Worker
@@ -39,4 +42,5 @@ type Daemon struct {
 	feed             *feed.Service
 	feedClock        *worker.Worker
 	closeOnce        sync.Once
+	server           *server.Server
 }

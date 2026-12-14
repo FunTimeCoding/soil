@@ -6,7 +6,7 @@ import (
 	"os"
 )
 
-func (t *Tool) InstallUsage(f *pflag.FlagSet) {
+func (t *Tool) SetFlagUsage(f *pflag.FlagSet) {
 	f.Usage = func() {
 		writer.Print(
 			os.Stderr,

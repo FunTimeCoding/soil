@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/option"
 	"path/filepath"
@@ -17,16 +18,16 @@ func New(
 	t.Helper()
 	l := option.New()
 	l.LitePath = filepath.Join(t.TempDir(), "maintenance.db")
+	s := model_context_server.New(t, &l.Web, o...)
 	r := memory.New()
-	d := daemon.New(l, logger.New(t.Context()), r)
+	d := daemon.New(l, logger.New(t.Context()), r, mock_recorder.New())
 	t.Cleanup(d.Close)
-	result := &Server{
+	s.Mount(d)
+
+	return &Server{
 		Reporter:      r,
 		LitePath:      l.LitePath,
 		t:             t,
-		ContextServer: model_context_server.Mount(t, d, r, o...),
+		ContextServer: s,
 	}
-	t.Cleanup(result.ContextServer.Close)
-
-	return result
 }

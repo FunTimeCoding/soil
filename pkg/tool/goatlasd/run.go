@@ -1,11 +1,9 @@
 package goatlasd
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
-	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/metric"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/daemon"
@@ -18,9 +16,10 @@ func Run(
 	i face.Instrument,
 ) {
 	r := i.Reporter()
-	l := logger.New(context.Background())
+	t := i.Recorder()
+	l := i.Logger()
 	e := metric.New()
-	d := daemon.New(o, l, r, e.Registry())
+	d := daemon.New(o, l, r, t, e.Registry())
 	defer d.Close()
 	e.Peers(d.Workers())
 	c := lifecycle.New(l)
@@ -33,7 +32,7 @@ func Run(
 			&o.Web,
 			r,
 			func(g *guard.Mux) {
-				d.Mount(r, i.Recorder(), g)
+				d.Mount(g)
 			},
 		).WithMiddleware(d.Recovery(r)).WithProtected(),
 	).RunUntilSignal()

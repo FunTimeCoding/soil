@@ -3,6 +3,7 @@ package model_context
 import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/inventory/instance_tool"
+	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/backup"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/catalog"
@@ -17,4 +18,5 @@ type Server struct {
 	backup    *backup.Service
 	instances *instance_tool.Tool[instance.Instance, *instance.Instance]
 	reporter  face.Reporter
+	logger    *logger.Logger
 }

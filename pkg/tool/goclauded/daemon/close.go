@@ -16,6 +16,7 @@ func (d *Daemon) Close() {
 
 			d.gauge.Close()
 			d.watcher.Close()
+			d.modelContext.Close()
 			d.memoryGuard.Close()
 			d.queryGuard.Close()
 

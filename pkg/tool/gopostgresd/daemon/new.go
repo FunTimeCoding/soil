@@ -9,7 +9,9 @@ import (
 	backupStore "github.com/funtimecoding/soil/pkg/relational/backup"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/backup_role"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/option"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/server"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/service/backup"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/service/catalog"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/service/query"
@@ -20,6 +22,7 @@ func New(
 	o *option.Postgres,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 ) *Daemon {
 	p := pool.New(o.Inventory, peeredBuilder(o, l, r))
 
@@ -35,14 +38,27 @@ func New(
 		o.Dump,
 		o.Clock,
 	)
-
-	return &Daemon{
-		inventory: o.Inventory,
-		pool:      p,
-		selection: selection.New(),
-		catalog:   catalog.New(p),
-		query:     query.New(p),
-		backup:    b,
-		web:       web.New(backup_role.New(b, o.Inventory), r),
+	n := selection.New()
+	c := catalog.New(p)
+	q := query.New(p)
+	result := &Daemon{
+		inventory:    o.Inventory,
+		pool:         p,
+		selection:    n,
+		catalog:      c,
+		query:        q,
+		backup:       b,
+		modelContext: model_context.New(c, q, b, o.Inventory, n, r, t, l),
+		web:          web.New(backup_role.New(b, o.Inventory), r),
 	}
+	result.server = server.New(
+		result.catalog,
+		result.query,
+		result.backup,
+		result.inventory,
+		r,
+		t,
+	)
+
+	return result
 }

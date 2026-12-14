@@ -17,7 +17,8 @@ func (o *Tester) Reported(
 ) (*client.Client, *memory.Memory) {
 	o.t.Helper()
 	v := service_tester.New(o.t, service_tester.WithJira(j))
-	s := model_context_server.Mount(o.t, v.Daemon(), v.Reporter)
+	s := model_context_server.New(o.t, v.Web())
+	s.Mount(v.Daemon())
 	result := client.New(
 		locator.New(webConstant.Localhost).Port(s.Port).Insecure(),
 		bearer.New(generativeConstant.ModelContextTestToken),

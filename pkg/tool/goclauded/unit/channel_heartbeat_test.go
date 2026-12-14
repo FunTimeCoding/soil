@@ -15,7 +15,7 @@ func TestQuietChannelNeverStalls(t *testing.T) {
 	s := base.New(t, base.WithHold(constant.FixtureChannelHold))
 	r := s.Check("session-1")
 	c := s.Client()
-	server, k := channel_tester.Sink()
+	server, k := channel_tester.Sink(t)
 	failures := 0
 
 	for range 6 {
@@ -32,7 +32,7 @@ func TestQuietChannelStillDeliversAfterHolds(t *testing.T) {
 	r1 := s.Check("session-1")
 	r2 := s.Store.EnsureSession("session-2")
 	c := s.Client()
-	server, k := channel_tester.Sink()
+	server, k := channel_tester.Sink(t)
 	failures := 0
 
 	for range 3 {

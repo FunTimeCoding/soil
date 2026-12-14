@@ -5,8 +5,8 @@ import "github.com/funtimecoding/soil/pkg/generative/model_context_server"
 func (s *Server) Served() *model_context_server.Server {
 	s.t.Helper()
 
-	if s.served == nil {
-		s.served = model_context_server.Mount(s.t, s.daemon, s.Reporter)
+	if !s.served.Mounted() {
+		s.served.Mount(s.daemon)
 	}
 
 	return s.served

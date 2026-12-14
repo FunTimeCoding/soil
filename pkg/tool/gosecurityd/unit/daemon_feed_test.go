@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/provision/client/mock_client"
 	"github.com/funtimecoding/soil/pkg/provision/face"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/unit/base"
@@ -18,7 +19,7 @@ func TestDaemonWithAnsibleProbesDaily(t *testing.T) {
 	a := mock_client.New(constant.AnsiblePeer)
 	o := s.Option()
 	o.Ansible = func() face.Client { return a }
-	d := daemon.New(o, logger.New(t.Context()), s.Reporter)
+	d := daemon.New(o, logger.New(t.Context()), s.Reporter, mock_recorder.New())
 	workers := d.Workers()
 	assert.Count(t, 7, workers)
 

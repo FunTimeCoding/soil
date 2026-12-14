@@ -18,7 +18,7 @@ func (s *Service) checkServerPatterns(
 		return
 	}
 
-	serverPath := filepath.Join(path, "server")
+	serverPath := filepath.Join(path, constant.ServerDirectory)
 	wraps := false
 
 	for _, name := range vfs.MustNames(v, serverPath) {

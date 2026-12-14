@@ -8,7 +8,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/migrate"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/option"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/service"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/store"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/web"
@@ -18,6 +20,7 @@ func New(
 	o *option.Option,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
 	migrate.AutoMigrate(d)
@@ -62,7 +65,9 @@ func New(
 		result.directory,
 		result.directoryGuard,
 	).WithClock(o.Clock)
+	result.server = server.New(result.service, r)
 	result.web = web.New(result.service, result.authorization, r)
+	result.modelContext = model_context.New(result.service, r, t, l)
 
 	return result
 }

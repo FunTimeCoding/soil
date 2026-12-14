@@ -7,7 +7,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/alertmanager_peered"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/dashboard_set"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/loki_peered"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/prometheus_peered"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/server"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/log"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
@@ -29,6 +31,7 @@ type Daemon struct {
 	log          *log.Service
 	alert        *alert.Service
 	dashboards   *dashboard_set.Set
+	modelContext *model_context.Server
 	web          *web.Server
 	database     *gorm.DB
 	known        *store.Store
@@ -36,4 +39,5 @@ type Daemon struct {
 	pooled       []*peer.Guard
 	guards       []*peer.Guard
 	clocks       []*worker.Worker
+	server       *server.Server
 }

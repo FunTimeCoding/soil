@@ -31,6 +31,10 @@ func lentFrom(
 			return true
 		}
 
+		if unownedHolder(o) {
+			return true
+		}
+
 		if visited[o] {
 			return false
 		}
@@ -60,7 +64,7 @@ func lentFrom(
 		r := rootIdentifier(p, v)
 		_, parameter := indices[r]
 
-		return parameter || isPackageVariable(r)
+		return parameter || isPackageVariable(r) || unownedHolder(r)
 	case *ast.UnaryExpr:
 		c, okay := ast.Unparen(v.X).(*ast.CompositeLit)
 

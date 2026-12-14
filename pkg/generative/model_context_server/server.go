@@ -4,17 +4,22 @@ import (
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/web/authorization/client"
 	"github.com/funtimecoding/soil/pkg/web/authorization/signed_user"
+	"github.com/funtimecoding/soil/pkg/web/option"
 	"github.com/funtimecoding/soil/pkg/web/stall_client/pool"
 	"net"
 	"sync"
+	"testing"
 )
 
 type Server struct {
 	Port      int
 	Lifecycle *lifecycle.Lifecycle
 	User      *signed_user.User
+	t         *testing.T
+	web       *option.Web
 	pool      *pool.Pool
 	signOn    bool
+	callback  string
 	signer    *client.Client
 	listener  net.Listener
 	closed    sync.Once

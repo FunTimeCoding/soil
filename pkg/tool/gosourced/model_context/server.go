@@ -3,6 +3,7 @@ package model_context
 import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/generative/model_context/selection"
+	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/file"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/module"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/packages"
@@ -22,4 +23,5 @@ type Server struct {
 	symbol    *symbol.Service
 	selection *selection.Selection
 	reporter  face.Reporter
+	logger    *logger.Logger
 }

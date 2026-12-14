@@ -97,11 +97,12 @@ looks like printed is `entrypoint.md`, Exits.
 
 ## Mounting
 
-`daemon/mount.go` holds the daemon's `Mount`, which hands each surface the
-services it calls and takes the reporter, the recorder and the `*guard.Mux`
-last. REST is the strict handler wrapped in `web.RecordingMiddleware`, built
-on a fresh mux through `HandlerFromMux` and token-mounted at `route:/api/`
-(`webConstant.InterfacePath`); MCP and the web mount on the same mux.
+`<path>/server/new.go` builds the REST surface: the strict handler wrapped in
+`web.RecordingMiddleware` on the recorder `New` takes, built on a fresh mux
+through `HandlerFromMux` and kept as `interfaceTree`, which the server's
+`Mount(g)` token-mounts at `route:/api/` (`webConstant.InterfacePath`). The
+daemon builds it in its `New` and its `Mount(g)` mounts it beside MCP and the
+web on the same mux (`service-tool/daemon.md`, Surfaces).
 
 Every route the daemon serves goes through `Mount`, and the routes a spec
 defines are registered by `HandlerFromMux`, not by hand. A route registered in

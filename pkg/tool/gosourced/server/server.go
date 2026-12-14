@@ -7,13 +7,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/module"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/usage"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace"
+	"net/http"
 )
 
 type Server struct {
-	usage     *usage.Service
-	check     *check.Service
-	diff      *diff.Service
-	module    *module.Service
-	workspace *workspace.Service
-	reporter  face.Reporter
+	usage         *usage.Service
+	check         *check.Service
+	diff          *diff.Service
+	module        *module.Service
+	workspace     *workspace.Service
+	reporter      face.Reporter
+	interfaceTree http.Handler
 }

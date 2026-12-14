@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
 	"github.com/funtimecoding/soil/pkg/identity"
 	"github.com/funtimecoding/soil/pkg/web/guard"
+	"github.com/funtimecoding/soil/pkg/web/option"
 	"sync"
 	"testing"
 )
@@ -22,8 +23,8 @@ func TestMarkServerSessionEndFiresOnClose(t *testing.T) {
 			ended = append(ended, session)
 		},
 	).Server()
-	v := model_context_server.New(
-		t,
+	v := model_context_server.New(t, option.New(""))
+	v.Serve(
 		func(g *guard.Mux) {
 			server.New(s).Setup(g)
 		},

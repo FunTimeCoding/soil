@@ -1,10 +1,9 @@
 package service_tester
 
 import (
-	"github.com/funtimecoding/soil/pkg/chat/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/godiscordd/daemon"
-	"github.com/funtimecoding/soil/pkg/tool/godiscordd/option"
 )
 
 func (o *Tester) Daemon() *daemon.Daemon {
@@ -14,9 +13,12 @@ func (o *Tester) Daemon() *daemon.Daemon {
 		return o.daemon
 	}
 
-	p := option.New()
-	p.Discord = func() face.DiscordClient { return o.Discord }
-	o.daemon = daemon.New(p, logger.New(o.t.Context()), o.Reporter)
+	o.daemon = daemon.New(
+		o.option,
+		logger.New(o.t.Context()),
+		o.Reporter,
+		mock_recorder.New(),
+	)
 	o.t.Cleanup(o.daemon.Close)
 
 	return o.daemon

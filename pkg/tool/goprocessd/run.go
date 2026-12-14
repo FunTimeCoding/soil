@@ -1,11 +1,9 @@
 package goprocessd
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
-	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/option"
@@ -20,17 +18,18 @@ func Run(
 ) {
 	r := i.Reporter()
 	t := i.Recorder()
-	d := daemon.New(o)
+	l := i.Logger()
+	d := daemon.New(o, l, r, t)
 	defer d.Close()
-	l := lifecycle.New(logger.New(context.Background()))
-	l.WithWorkers(d.Workers()...)
-	l.WithServer(
+	c := lifecycle.New(l)
+	c.WithWorkers(d.Workers()...)
+	c.WithServer(
 		server.New(
 			constant.Identity,
 			&o.Web,
 			r,
 			func(g *guard.Mux) {
-				d.Mount(r, t, g)
+				d.Mount(g)
 			},
 		).WithMiddleware(web.RecoveryMiddleware(r)),
 	).WithServer(
@@ -38,11 +37,11 @@ func Run(
 			constant.Identity,
 			&o.Local,
 			r,
-			func(g *guard.Mux) { d.MountLocal(r, t, g) },
+			func(g *guard.Mux) { d.MountLocal(g) },
 		).WithListener(socket.Listen(socket.Path(o.Home, o.ProcfilePath))).
 			WithMiddleware(web.RecoveryMiddleware(r)),
 	)
-	l.Run()
+	c.Run()
 	WaitForStop(d.Done())
-	l.Close()
+	c.Close()
 }

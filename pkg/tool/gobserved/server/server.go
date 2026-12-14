@@ -7,13 +7,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/log"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"net/http"
 )
 
 type Server struct {
-	dashboards *dashboard_set.Set
-	metric     *metric.Service
-	alert      *alert.Service
-	log        *log.Service
-	inventory  *instance.Inventory
-	reporter   face.Reporter
+	dashboards    *dashboard_set.Set
+	metric        *metric.Service
+	alert         *alert.Service
+	log           *log.Service
+	inventory     *instance.Inventory
+	reporter      face.Reporter
+	interfaceTree http.Handler
 }

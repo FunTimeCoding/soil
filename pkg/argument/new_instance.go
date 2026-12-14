@@ -7,7 +7,7 @@ import (
 
 func NewInstance(i *identity.Tool) *Instance {
 	f := pflag.NewFlagSet(i.Name(), pflag.ContinueOnError)
-	i.InstallUsage(f)
+	i.SetFlagUsage(f)
 
 	return &Instance{identity: i, flags: f}
 }

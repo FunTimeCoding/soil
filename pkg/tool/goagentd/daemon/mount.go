@@ -1,30 +1,7 @@
 package daemon
 
-import (
-	"github.com/funtimecoding/soil/pkg/face"
-	"github.com/funtimecoding/soil/pkg/tool/goagentd/generated/server"
-	goagentd "github.com/funtimecoding/soil/pkg/tool/goagentd/server"
-	"github.com/funtimecoding/soil/pkg/web"
-	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
-	"github.com/funtimecoding/soil/pkg/web/guard"
-	"net/http"
-)
+import "github.com/funtimecoding/soil/pkg/web/guard"
 
-func (d *Daemon) Mount(
-	r face.Reporter,
-	t face.Recorder,
-	g *guard.Mux,
-) {
-	g.TokenMount(
-		webConstant.InterfacePath,
-		server.HandlerFromMux(
-			server.NewStrictHandler(
-				goagentd.New(d.service, r),
-				[]server.StrictMiddlewareFunc{
-					web.RecordingMiddleware[server.StrictHandlerFunc](t),
-				},
-			),
-			http.NewServeMux(),
-		),
-	)
+func (d *Daemon) Mount(g *guard.Mux) {
+	d.server.Mount(g)
 }

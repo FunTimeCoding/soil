@@ -1,8 +1,9 @@
 package base
 
 import (
+	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/daemon"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/option"
 )
 
 func (s *Server) Daemon() *daemon.Daemon {
@@ -12,12 +13,12 @@ func (s *Server) Daemon() *daemon.Daemon {
 		return s.daemon
 	}
 
-	o := option.New()
-	o.Inventory = s.Inventory()
-	o.BackupDirectory = s.BackupDirectory
-	o.Holders = s.Held
-	o.Clock = s.Now
-	s.daemon = daemon.New(o, s.Reporter)
+	s.daemon = daemon.New(
+		s.option,
+		logger.New(s.t.Context()),
+		s.Reporter,
+		mock_recorder.New(),
+	)
 	s.t.Cleanup(s.daemon.Close)
 
 	return s.daemon

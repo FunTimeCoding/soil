@@ -2,6 +2,7 @@ package base
 
 import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/daemon"
 	"github.com/prometheus/client_golang/prometheus"
 )
@@ -14,6 +15,7 @@ func (s *Server) Daemon() *daemon.Daemon {
 			s.Option,
 			logger.New(s.t.Context()),
 			s.Reporter,
+			mock_recorder.New(),
 			prometheus.NewRegistry(),
 		)
 		s.t.Cleanup(s.daemon.Close)

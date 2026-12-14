@@ -3,6 +3,7 @@ package base
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
+	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/client"
@@ -32,9 +33,10 @@ func New(
 		os.WriteFile(o.ProcfilePath, []byte(procfileContent), 0644),
 	)
 	errors.PanicOnError(os.WriteFile(o.EnvrcPath, []byte(envrcContent), 0755))
-	d := daemon.New(o)
+	r := memory.New()
+	d := daemon.New(o, logger.New(t.Context()), r, mock_recorder.New())
 	m := http.NewServeMux()
-	d.MountLocal(memory.New(), mock_recorder.New(), guard.New(m, nil))
+	d.MountLocal(guard.New(m, nil))
 	l := socket.Listen(socket.Path(o.Home, o.ProcfilePath))
 	h := &http.Server{Handler: m}
 	go func() { errors.PanicOnUnclean(h.Serve(l)) }()

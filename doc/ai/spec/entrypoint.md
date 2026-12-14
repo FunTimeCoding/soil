@@ -126,8 +126,9 @@ install modes run without them.
 
 `main` starts with the instrument - `instrument.New` for a daemon,
 `instrument.NewCommandLine` for a command-line tool - and defers its flush, as
-both examples above do. A daemon's `Run` takes it as `face.Instrument`; a flat
-tool hands it to `a.Instrument(s)` before parsing; a cobra tool to
+both examples above do. It holds the reporter, the recorder and the logger. A
+daemon's `Run` takes it as `face.Instrument` and pulls all three from it; a
+flat tool hands it to `a.Instrument(s)` before parsing; a cobra tool to
 `argument.CobraInstrument`. Logger and recovery wiring is in `pillars.md`.
 
 A binary whose environment we don't control records no telemetry and starts

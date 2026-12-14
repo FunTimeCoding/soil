@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/guard"
 	"github.com/funtimecoding/soil/pkg/web/locator"
+	"github.com/funtimecoding/soil/pkg/web/option"
 	"github.com/funtimecoding/soil/pkg/web/route"
 	"testing"
 )
@@ -40,6 +41,10 @@ func New(
 	result.client = c
 	result.served = model_context_server.New(
 		t,
+		option.New(""),
+		model_context_server.WithListener(result.listener),
+	)
+	result.served.Serve(
 		func(g *guard.Mux) {
 			c.Mount(g)
 			g.Session(route.Get(constant.RootPattern), subjectPage)
@@ -54,7 +59,6 @@ func New(
 				subjectPage,
 			)
 		},
-		model_context_server.WithListener(result.listener),
 	)
 
 	return result

@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
 	"github.com/funtimecoding/soil/pkg/web/authorization/signed_user"
 	"github.com/funtimecoding/soil/pkg/web/guard"
+	"github.com/funtimecoding/soil/pkg/web/option"
 	"github.com/funtimecoding/soil/pkg/web/route"
 	"io"
 	"net/http"
@@ -15,6 +16,10 @@ import (
 func TestServedSignOnHandsTestUserToSessionRoute(t *testing.T) {
 	s := model_context_server.New(
 		t,
+		option.New(""),
+		model_context_server.WithSignOn(),
+	)
+	s.Serve(
 		func(g *guard.Mux) {
 			g.Session(
 				route.Get("/who"),
@@ -27,7 +32,6 @@ func TestServedSignOnHandsTestUserToSessionRoute(t *testing.T) {
 				},
 			)
 		},
-		model_context_server.WithSignOn(),
 	)
 	r, e := s.UnsignedRequester(t).Exchange(s.SignedTarget(t, "/who"))
 	assert.FatalOnError(t, e)
@@ -42,6 +46,10 @@ func TestServedSignInReachesMountedHook(t *testing.T) {
 	var signed []*signed_user.User
 	s := model_context_server.New(
 		t,
+		option.New(""),
+		model_context_server.WithSignOn(),
+	)
+	s.Serve(
 		func(g *guard.Mux) {
 			g.SignedIn(
 				func(u *signed_user.User) error {
@@ -61,7 +69,6 @@ func TestServedSignInReachesMountedHook(t *testing.T) {
 				},
 			)
 		},
-		model_context_server.WithSignOn(),
 	)
 	c := s.SignIn(t)
 	assert.Count(t, 1, signed)

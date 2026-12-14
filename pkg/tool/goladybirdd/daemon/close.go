@@ -6,6 +6,7 @@ func (d *Daemon) Close() {
 	d.watcher.Close()
 	d.sweeper.Close()
 	d.blanks.Close()
+	d.modelContext.Close()
 
 	if d.credential != nil {
 		d.messages.Close()

@@ -9,6 +9,8 @@ func (d *Daemon) Close() {
 				c.Close()
 			}
 
+			d.modelContext.Close()
+
 			if d.watcher != nil {
 				d.watcher.Close()
 				d.service.FlushDrained(d.watcher.Drain())

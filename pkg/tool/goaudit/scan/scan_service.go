@@ -21,10 +21,16 @@ func scanService(
 		v,
 		filepath.Join(path, constant.ModelContextDirectory),
 	)
-	s.Server = vfs.DirectoryExists(v, filepath.Join(path, "server"))
+	s.Server = vfs.DirectoryExists(
+		v,
+		filepath.Join(path, constant.ServerDirectory),
+	)
 	s.Web = vfs.DirectoryExists(v, filepath.Join(path, constant.WebDirectory))
 	s.Store = vfs.DirectoryExists(v, filepath.Join(path, "store"))
-	s.Generated = vfs.DirectoryExists(v, filepath.Join(path, "generated"))
+	s.Generated = vfs.DirectoryExists(
+		v,
+		filepath.Join(path, constant.GeneratedDirectory),
+	)
 	s.Convert = vfs.DirectoryExists(v, filepath.Join(path, "convert"))
 	s.Client = vfs.DirectoryExists(v, filepath.Join(path, "client"))
 	s.Types = vfs.DirectoryExists(v, filepath.Join(path, "types"))

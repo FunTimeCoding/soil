@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/option"
+	"github.com/funtimecoding/soil/pkg/tool/goflightd/server"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/store"
 	"github.com/funtimecoding/soil/pkg/worker"
@@ -16,6 +17,7 @@ func New(
 	o *option.Flight,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
 	migrate.AutoMigrate(d)
@@ -55,6 +57,8 @@ func New(
 			"wdutil requires passwordless sudo",
 		)
 	}
+
+	result.server = server.New(result.service, r, t)
 
 	return result
 }

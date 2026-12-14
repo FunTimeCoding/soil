@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/option"
+	"github.com/funtimecoding/soil/pkg/tool/goraidd/server"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/store"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/web"
@@ -17,6 +18,7 @@ func New(
 	o *option.Raid,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
 	p := o.Parser()
@@ -54,6 +56,7 @@ func New(
 		v.EnrichExisting,
 		v.Cleanup,
 	)
+	result.server = server.New(result.service, r, t)
 
 	return result
 }

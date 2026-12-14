@@ -3,6 +3,7 @@ package service_tester
 import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/metric"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/daemon"
 )
 
@@ -14,9 +15,10 @@ func (o *Tester) Daemon() *daemon.Daemon {
 	}
 
 	o.daemon = daemon.New(
-		o.daemonOption(),
+		o.option,
 		logger.New(o.t.Context()),
 		o.Reporter,
+		mock_recorder.New(),
 		metric.New(),
 	)
 	o.t.Cleanup(o.daemon.Close)

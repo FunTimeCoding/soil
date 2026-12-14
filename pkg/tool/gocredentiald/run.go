@@ -1,11 +1,9 @@
 package gocredentiald
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
-	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/gocredentiald/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocredentiald/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gocredentiald/option"
@@ -19,15 +17,16 @@ func Run(
 ) {
 	r := i.Reporter()
 	t := i.Recorder()
-	l := logger.New(context.Background())
-	d := daemon.New(o, l, r)
+	l := i.Logger()
+	d := daemon.New(o, l, r, t)
+	defer d.Close()
 	lifecycle.New(l).WithServer(
 		server.New(
 			constant.Identity,
 			&o.Web,
 			r,
 			func(g *guard.Mux) {
-				d.Mount(r, t, g)
+				d.Mount(g)
 			},
 		).WithMiddleware(web.RecoveryMiddleware(r)),
 	).RunUntilSignal()

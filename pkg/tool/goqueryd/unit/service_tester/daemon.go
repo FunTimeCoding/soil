@@ -2,6 +2,7 @@ package service_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/daemon"
 	"github.com/prometheus/client_golang/prometheus"
 )
@@ -14,9 +15,10 @@ func (o *Tester) Daemon() *daemon.Daemon {
 	}
 
 	o.daemon = daemon.New(
-		o.daemonOption(),
+		o.option,
 		logger.New(o.t.Context()),
 		o.Reporter,
+		mock_recorder.New(),
 		prometheus.NewRegistry(),
 	)
 	o.t.Cleanup(o.daemon.Close)

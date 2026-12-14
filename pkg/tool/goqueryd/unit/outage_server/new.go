@@ -17,11 +17,9 @@ func New(
 	q := service_tester.New(t, service_tester.WithReporter(r))
 	q.Embedder.Fail(outage_tester.RefusedDial())
 	q.Embedder.FailEmbedding(outage_tester.RefusedDial())
-	d := q.Daemon()
-	result := model_context_server.Mount(t, d, r)
 
-	return result, outage_tester.New(t).Guard(
-		d.Workers(),
+	return q.Served(), outage_tester.New(t).Guard(
+		q.Daemon().Workers(),
 		constant.EmbedderPeer,
 	).Unavailable
 }

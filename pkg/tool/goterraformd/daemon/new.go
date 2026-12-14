@@ -6,11 +6,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	provisionFace "github.com/funtimecoding/soil/pkg/provision/face"
 	"github.com/funtimecoding/soil/pkg/provision/migrate"
+	"github.com/funtimecoding/soil/pkg/provision/server"
 	"github.com/funtimecoding/soil/pkg/provision/store"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/system/reaper"
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goterraformd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd/option"
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd/runner"
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd/service"
@@ -21,6 +23,7 @@ func New(
 	o *option.Terraform,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 	y *prometheus.Registry,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
@@ -57,6 +60,8 @@ func New(
 		targets,
 	)
 	result.service = service.New(s, result.runner)
+	result.server = server.New(result.service, r, t)
+	result.modelContext = model_context.New(result.service, r, t, l)
 
 	return result
 }

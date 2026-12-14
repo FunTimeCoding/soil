@@ -11,6 +11,7 @@ func (d *Daemon) Close() {
 		g.Close()
 	}
 
+	d.modelContext.Close()
 	d.alertmanager.Close()
 	d.prometheus.Close()
 	d.loki.Close()

@@ -7,8 +7,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/migrate"
+	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/monitor"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/option"
+	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/server"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/store"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/watcher"
@@ -20,6 +22,7 @@ func New(
 	o *option.Mattermost,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
 	migrate.AutoMigrate(d)
@@ -59,6 +62,9 @@ func New(
 			worker.NewEvery(v.PollMonitor, l, r, o.Monitor.Interval),
 		)
 	}
+
+	result.modelContext = model_context.New(v, r, t, l)
+	result.server = server.New(result.service, r, t)
 
 	return result
 }

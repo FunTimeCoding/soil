@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/chat/mattermost_client_tester"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/face"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/constant"
@@ -35,7 +36,7 @@ func New(
 	o.FlushInterval = constant.FixtureFlushInterval
 	o.ReconnectMinimum = constant.FixtureReconnectMinimum
 	o.ReconnectMaximum = constant.FixtureReconnectMaximum
-	d := daemon.New(o, logger.New(t.Context()), r)
+	d := daemon.New(o, logger.New(t.Context()), r, mock_recorder.New())
 	t.Cleanup(d.Close)
 
 	return &Tester{

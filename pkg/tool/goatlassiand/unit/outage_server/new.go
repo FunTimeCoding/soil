@@ -28,8 +28,9 @@ func New(
 		o.Confluence.Failure = outage_tester.RefusedDial()
 	}
 
+	result := model_context_server.New(t, o.Web())
 	d := o.Daemon()
-	result := model_context_server.Mount(t, d, r)
+	result.Mount(d)
 
 	return result, outage_tester.New(t).Guard(d.Workers(), peer).Unavailable
 }

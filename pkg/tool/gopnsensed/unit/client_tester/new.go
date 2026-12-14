@@ -4,7 +4,6 @@ import (
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/network"
 	"github.com/funtimecoding/soil/pkg/opnsense/mock_client"
-	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/gopnsensed/client"
 	"github.com/funtimecoding/soil/pkg/tool/gopnsensed/unit/base"
 	"github.com/funtimecoding/soil/pkg/web/guard"
@@ -24,8 +23,6 @@ func New(
 	b := base.New(t, source, o...)
 	m := http.NewServeMux()
 	b.Daemon().Mount(
-		b.Reporter,
-		mock_recorder.New(),
 		guard.New(m, []string{generativeConstant.ModelContextTestToken}),
 	)
 	v := httptest.NewServer(m)

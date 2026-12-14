@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/network/constant"
 	"github.com/funtimecoding/soil/pkg/network/probe_tool/argument"
 	"github.com/funtimecoding/soil/pkg/network/unit/name_server"
@@ -14,6 +15,7 @@ import (
 
 func TestProbeToolRegistersFourTools(t *testing.T) {
 	s := server.NewMCPServer("test", "0")
+	defer errors.PanicClose(s)
 	probe_tester.New(t).Tool().Register(s)
 	var names []string
 

@@ -24,7 +24,7 @@ func (s *Service) checkTopLevelResponse(
 	}
 
 	if s.ModelContext && !s.Convert &&
-		!vfs.DirectoryExists(v, filepath.Join(path, "server")) {
+		!vfs.DirectoryExists(v, filepath.Join(path, constant.ServerDirectory)) {
 		s.addConcern(
 			constant.TopLevelResponseModelContextKey,
 			constant.TopLevelResponseModelContextText,

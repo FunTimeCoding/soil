@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
 	"github.com/funtimecoding/soil/pkg/inventory"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/dump"
@@ -35,15 +36,20 @@ func (o *Tester) Serve(
 		constant.ApplicationNameEnvironment,
 		container,
 	)
-	d := daemon.New(p, logger.New(o.t.Context()), memory.New())
-	o.t.Cleanup(d.Close)
-	r := memory.New()
-	s := model_context_server.Mount(
+	s := model_context_server.New(
 		o.t,
-		d,
-		r,
+		&p.Web,
 		model_context_server.WithSignOn(),
 	)
+	d := daemon.New(
+		p,
+		logger.New(o.t.Context()),
+		memory.New(),
+		mock_recorder.New(),
+	)
+	o.t.Cleanup(d.Close)
+	r := memory.New()
+	s.Mount(d)
 	result, e := client.NewClientWithResponses(
 		s.Address(webConstant.RootPath),
 		client.WithHTTPClient(s.Client()),

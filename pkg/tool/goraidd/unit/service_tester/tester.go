@@ -3,6 +3,7 @@ package service_tester
 import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/daemon"
+	"github.com/funtimecoding/soil/pkg/tool/goraidd/option"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/client/mock_client"
 	"testing"
@@ -17,6 +18,7 @@ type Tester struct {
 	Elite    string
 	litePath string
 	clock    func() time.Time
+	option   *option.Raid
 	service  *service.Service
 	daemon   *daemon.Daemon
 	t        *testing.T

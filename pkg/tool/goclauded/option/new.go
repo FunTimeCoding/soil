@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/utilization"
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	generative "github.com/funtimecoding/soil/pkg/generative/face"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	memoryClient "github.com/funtimecoding/soil/pkg/tool/gomemoryd/client"
 	memoryd "github.com/funtimecoding/soil/pkg/tool/gomemoryd/face"
 	queryClient "github.com/funtimecoding/soil/pkg/tool/goqueryd/client"
@@ -17,11 +18,12 @@ import (
 
 func New() *Option {
 	return &Option{
-		Clock:    func() time.Time { return time.Now().UTC() },
-		Memory:   func() memoryd.Client { return memoryClient.NewEnvironment() },
-		Query:    func() queryd.Client { return queryClient.NewEnvironment() },
-		Notifier: func() soilFace.EventNotifier { return notifier.New() },
-		Browser:  chromium.NewEnvironment,
+		ChannelHold: constant.ChannelHold,
+		Clock:       func() time.Time { return time.Now().UTC() },
+		Memory:      func() memoryd.Client { return memoryClient.NewEnvironment() },
+		Query:       func() queryd.Client { return queryClient.NewEnvironment() },
+		Notifier:    func() soilFace.EventNotifier { return notifier.New() },
+		Browser:     chromium.NewEnvironment,
 		Utilization: func() generative.AnthropicClient {
 			return utilization.New(
 				locator.New(generativeConstant.AnthropicServiceHost),

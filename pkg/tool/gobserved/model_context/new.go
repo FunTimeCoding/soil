@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/mark/server"
 	"github.com/funtimecoding/soil/pkg/generative/model_context/selection"
 	"github.com/funtimecoding/soil/pkg/inventory/instance_tool"
+	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/dashboard_set"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/model_context/alert_tool"
@@ -19,17 +20,19 @@ import (
 func New(
 	m *metric.Service,
 	a *alert.Service,
-	l *log.Service,
+	g *log.Service,
 	v *dashboard_set.Set,
 	i *instance.Inventory,
 	n *selection.Selection,
 	r face.Reporter,
 	t face.Recorder,
+	l *logger.Logger,
 ) *Server {
 	result := &Server{
+		logger: l,
 		server: server.New(constant.Identity, r).WithInstructions(
 			instance_tool.Instructions(constant.Identity, len(i.Instances)),
-		).WithRecorder(t).WithSessionEnd(n.Clear).Server(),
+		).WithRecorder(t).WithSessionEnd(n.Clear).WithLogger(l).Server(),
 		dashboards: v,
 		instances:  instance_tool.New(i, n, r),
 		reporter:   r,
@@ -37,7 +40,7 @@ func New(
 	result.register()
 	metric_tool.Register(result.server, m, result.instances, r)
 	alert_tool.Register(result.server, a, result.instances, r)
-	log_tool.Register(result.server, l, result.instances, r)
+	log_tool.Register(result.server, g, result.instances, r)
 
 	return result
 }

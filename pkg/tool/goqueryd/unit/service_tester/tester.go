@@ -8,6 +8,7 @@ import (
 	queryd "github.com/funtimecoding/soil/pkg/tool/goqueryd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/mock_embedder"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/mock_reranker"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/option"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/service"
 	"testing"
 )
@@ -22,6 +23,7 @@ type Tester struct {
 	embedder   func() face.ReachableEmbedder
 	reranker   func() queryd.Reranker
 	counter    func() queryd.EmbedCounter
+	option     *option.Query
 	service    *service.Service
 	daemon     *daemon.Daemon
 	served     *model_context_server.Server

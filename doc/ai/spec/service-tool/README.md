@@ -76,9 +76,10 @@ func Run(
 	i face.Instrument,
 ) {
 	r := i.Reporter()
-	l := logger.New(context.Background())
+	t := i.Recorder()
+	l := i.Logger()
 	m := metric.New()
-	d := daemon.New(o, l, r, m)
+	d := daemon.New(o, l, r, t, m)
 	defer d.Close()
 	errors.PanicOnError(d.Wait(context.Background()))
 	c := lifecycle.New(l)
@@ -90,9 +91,7 @@ func Run(
 			constant.Identity,
 			&o.Web,
 			r,
-			func(g *guard.Mux) {
-				d.Mount(r, i.Recorder(), g)
-			},
+			d.Mount,
 		).WithMiddleware(d.Recovery(r)),
 	).RunUntilSignal()
 }
@@ -119,11 +118,12 @@ server mounts its own routes.
 
 ## Mount
 
-`daemon/mount.go` holds the daemon's `Mount`, which owns everything the daemon
-serves - the REST tree, the MCP mount, the web mount. It hands each surface the
-services that surface calls, takes the reporter and the recorder, and takes the
-`*guard.Mux` last. A daemon with a second listener has a mount method for it
-beside `Mount`, such as `MountLocal`.
+`daemon/mount.go` holds the daemon's `Mount(g *guard.Mux)`, which mounts
+everything the daemon serves - the REST tree, the MCP surface, the web surface -
+and builds nothing: each surface was built in `New` and mounts itself
+(`daemon.md`, Surfaces). It is `face.Mountable`, the shape the test harness
+serves. A daemon with a second listener has a mount method for it beside
+`Mount`, such as `MountLocal`, which mounts what that listener serves.
 
 `Mount` is the production surface: the guard battery in
 `<path>/unit/guard_test.go` starts it and asserts the whole authorization

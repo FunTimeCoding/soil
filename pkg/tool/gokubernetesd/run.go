@@ -1,12 +1,10 @@
 package gokubernetesd
 
 import (
-	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
-	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/metric"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/daemon"
@@ -20,9 +18,10 @@ func Run(
 	i face.Instrument,
 ) error {
 	r := i.Reporter()
-	l := logger.New(context.Background())
+	t := i.Recorder()
+	l := i.Logger()
 	m := metric.New()
-	d := daemon.New(o, l, r)
+	d := daemon.New(o, l, r, t)
 
 	if !d.HasClusters() {
 		d.Close()
@@ -40,7 +39,7 @@ func Run(
 			&o.Web,
 			r,
 			func(g *guard.Mux) {
-				d.Mount(r, i.Recorder(), g)
+				d.Mount(g)
 			},
 		).WithMiddleware(web.RecoveryMiddleware(r)),
 	).WithServer(

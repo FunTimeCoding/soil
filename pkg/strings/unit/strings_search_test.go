@@ -62,7 +62,7 @@ func TestIndexOfSkip(t *testing.T) {
 	assert.Integer(
 		t,
 		1,
-		strings.IndexOfSkip(
+		strings.OccurrencePosition(
 			constant.UpperBravo,
 			[]string{
 				constant.UpperAlfa,
@@ -76,7 +76,7 @@ func TestIndexOfSkip(t *testing.T) {
 	assert.Integer(
 		t,
 		3,
-		strings.IndexOfSkip(
+		strings.OccurrencePosition(
 			constant.UpperBravo,
 			[]string{
 				constant.UpperAlfa,

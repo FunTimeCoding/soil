@@ -5,10 +5,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/provision/migrate"
+	"github.com/funtimecoding/soil/pkg/provision/server"
 	"github.com/funtimecoding/soil/pkg/provision/store"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/system/reaper"
 	"github.com/funtimecoding/soil/pkg/tool/gosaltd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gosaltd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gosaltd/option"
 	"github.com/funtimecoding/soil/pkg/tool/gosaltd/runner"
 	"github.com/funtimecoding/soil/pkg/tool/gosaltd/service"
@@ -19,6 +21,7 @@ func New(
 	o *option.Salt,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 	y *prometheus.Registry,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
@@ -36,6 +39,8 @@ func New(
 		runner:   runner.New(o, s, l, r, p, c, g),
 	}
 	result.service = service.New(s, result.runner, c, g)
+	result.server = server.New(result.service, r, t)
+	result.modelContext = model_context.New(result.service, r, t, l)
 
 	return result
 }

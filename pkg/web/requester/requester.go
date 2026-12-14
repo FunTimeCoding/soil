@@ -13,7 +13,7 @@ import (
 type Requester struct {
 	base       *locator.Locator
 	pool       *pool.Pool
-	client     *http.Client
+	poolClient *http.Client
 	userAgent  string
 	header     map[string]string
 	authorizer face.Authorizer

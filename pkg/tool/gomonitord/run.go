@@ -1,11 +1,9 @@
 package gomonitord
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
-	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/gomonitord/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomonitord/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gomonitord/option"
@@ -18,8 +16,9 @@ func Run(
 	i face.Instrument,
 ) {
 	r := i.Reporter()
-	l := logger.New(context.Background())
-	d := daemon.New(o, l)
+	t := i.Recorder()
+	l := i.Logger()
+	d := daemon.New(o, l, r, t)
 	defer d.Close()
 	lifecycle.New(l).WithServer(
 		server.New(
@@ -27,7 +26,7 @@ func Run(
 			&o.Web,
 			r,
 			func(g *guard.Mux) {
-				d.Mount(r, i.Recorder(), g)
+				d.Mount(g)
 			},
 		).WithMiddleware(web.RecoveryMiddleware(r)),
 	).RunUntilSignal()

@@ -10,7 +10,7 @@ import (
 
 func TestPanickingToolAnswersReadableErrorWithEventIdentifier(t *testing.T) {
 	r := identified_reporter.New("echo")
-	c := server_tester.Panicking(t, r)
+	c := server_tester.New(t).Panicking(r)
 	q := mcp.CallToolRequest{}
 	q.Params.Name = "golf"
 	result, e := c.CallTool(t.Context(), q)
@@ -26,7 +26,7 @@ func TestPanickingToolAnswersReadableErrorWithEventIdentifier(t *testing.T) {
 
 func TestPanickingResourceAnswersErrorWithEventIdentifier(t *testing.T) {
 	r := identified_reporter.New("foxtrot")
-	c := server_tester.Panicking(t, r)
+	c := server_tester.New(t).Panicking(r)
 	q := mcp.ReadResourceRequest{}
 	q.Params.URI = "test://charlie"
 	_, e := c.ReadResource(t.Context(), q)

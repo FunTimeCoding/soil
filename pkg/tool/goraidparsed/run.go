@@ -1,11 +1,9 @@
 package goraidparsed
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
-	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/option"
@@ -18,15 +16,16 @@ func Run(
 	s face.Instrument,
 ) {
 	r := s.Reporter()
-	l := logger.New(context.Background())
-	d := daemon.New(o, l)
+	t := s.Recorder()
+	l := s.Logger()
+	d := daemon.New(o, l, r, t)
 	lifecycle.New(l).WithServer(
 		server.New(
 			constant.Identity,
 			&o.Web,
 			r,
 			func(g *guard.Mux) {
-				d.Mount(r, s.Recorder(), g)
+				d.Mount(g)
 			},
 		).WithMiddleware(web.RecoveryMiddleware(r)),
 	).RunUntilSignal()

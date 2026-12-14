@@ -6,6 +6,7 @@ func (d *Daemon) Close() {
 	d.closeOnce.Do(
 		func() {
 			d.clock.Close()
+			d.modelContext.Close()
 			d.guard.Close()
 			d.embedder.Close()
 			errors.LogClose(d.reranker)

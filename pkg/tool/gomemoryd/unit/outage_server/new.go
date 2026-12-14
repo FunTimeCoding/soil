@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/system"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/option"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/client/mock_client"
@@ -27,9 +28,10 @@ func New(
 	o.Query = func() face.Client { return q }
 	o.ReferenceRoot = t.TempDir()
 	o.Home = system.Home()
-	d := daemon.New(o, logger.New(t.Context()), r)
+	result := model_context_server.New(t, &o.Web)
+	d := daemon.New(o, logger.New(t.Context()), r, mock_recorder.New())
 	t.Cleanup(d.Close)
-	result := model_context_server.Mount(t, d, r)
+	result.Mount(d)
 
 	return result, outage_tester.New(t).Guard(
 		d.Workers(),

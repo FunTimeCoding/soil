@@ -34,8 +34,7 @@ func TestDaemonGrafanaGuardBesideApplyClock(t *testing.T) {
 }
 
 func TestDaemonReadOnlyGrafanaWithoutClock(t *testing.T) {
-	s := base.New(t)
-	s.ReadOnly()
+	s := base.New(t, base.WithReadOnly())
 	assert.Count(t, 1, s.Daemon().Workers())
 }
 

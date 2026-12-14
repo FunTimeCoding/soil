@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/lease"
 	atlas "github.com/funtimecoding/soil/pkg/tool/goatlasd/face"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/server"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/web"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/worker"
@@ -28,4 +29,5 @@ type Daemon struct {
 	logger      *logger.Logger
 	reporter    face.Reporter
 	closeOnce   sync.Once
+	server      *server.Server
 }

@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/score"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/system"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/vulnerability"
+	"net/http"
 )
 
 type Server struct {
@@ -18,4 +19,5 @@ type Server struct {
 	score         *score.Service
 	remediation   *remediation.Service
 	reporter      face.Reporter
+	interfaceTree http.Handler
 }

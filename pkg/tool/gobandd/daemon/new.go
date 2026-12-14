@@ -7,7 +7,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/tool/gobandd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/option"
+	"github.com/funtimecoding/soil/pkg/tool/gobandd/server"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/service"
 	gonetboxdConstant "github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
 )
@@ -16,6 +18,7 @@ func New(
 	o *option.Band,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 ) *Daemon {
 	p := pool.New(o.Inventory, peeredBuilder(o, l, r))
 
@@ -42,6 +45,16 @@ func New(
 		)
 		result.service.WithNetbox(result.netbox, result.netboxGuard)
 	}
+
+	result.modelContext = model_context.New(
+		result.service,
+		result.inventory,
+		result.selection,
+		r,
+		t,
+		l,
+	)
+	result.server = server.New(result.service, result.inventory, r, t)
 
 	return result
 }

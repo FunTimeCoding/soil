@@ -5,10 +5,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/generative/model_context/selection"
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
+	"github.com/funtimecoding/soil/pkg/log/logger"
 	backupStore "github.com/funtimecoding/soil/pkg/relational/backup"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/backup_role"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/option"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/server"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/backup"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/catalog"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/query"
@@ -17,7 +20,9 @@ import (
 
 func New(
 	o *option.Lite,
+	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 ) *Daemon {
 	p := pool.New(o.Inventory, o.Connect)
 
@@ -33,14 +38,27 @@ func New(
 		o.Holders,
 		o.Clock,
 	)
-
-	return &Daemon{
-		inventory: o.Inventory,
-		pool:      p,
-		selection: selection.New(),
-		catalog:   catalog.New(p),
-		query:     query.New(p),
-		backup:    b,
-		web:       web.New(backup_role.New(b, o.Inventory), r),
+	n := selection.New()
+	c := catalog.New(p)
+	q := query.New(p)
+	result := &Daemon{
+		inventory:    o.Inventory,
+		pool:         p,
+		selection:    n,
+		catalog:      c,
+		query:        q,
+		backup:       b,
+		modelContext: model_context.New(c, q, b, o.Inventory, n, r, t, l),
+		web:          web.New(backup_role.New(b, o.Inventory), r),
 	}
+	result.server = server.New(
+		result.catalog,
+		result.query,
+		result.backup,
+		result.inventory,
+		r,
+		t,
+	)
+
+	return result
 }

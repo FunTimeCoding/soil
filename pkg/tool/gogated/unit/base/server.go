@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/daemon"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/option"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/service"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/store"
 	"gorm.io/gorm"
@@ -20,6 +21,7 @@ type Server struct {
 	litePath  string
 	port      int
 	listener  net.Listener
+	option    *option.Option
 	daemon    *daemon.Daemon
 	database  *gorm.DB
 	store     *store.Store

@@ -9,7 +9,10 @@ import (
 
 func TestFlagged(t *testing.T) {
 	results := lint_tester.New(t).UnclosedResource("testdata/src/flagged")
-	testutil.AssertBlocked(t, results, 20)
+	testutil.AssertBlocked(t, results, 23)
+	testutil.AssertBlockedContains(t, results, "owned is never closed")
+	testutil.AssertBlockedContains(t, results, "fromAny is never closed")
+	testutil.AssertBlockedContains(t, results, "fromSlice is never closed")
 	testutil.AssertBlockedContains(
 		t,
 		results,

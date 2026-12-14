@@ -17,9 +17,9 @@ import (
 )
 
 func TestModelContextServerLegacyProtocol(t *testing.T) {
-	s := server.NewStdioServer(
-		server.NewMCPServer("probe", soil.DefaultVersion),
-	)
+	m := server.NewMCPServer("probe", soil.DefaultVersion)
+	defer errors.PanicClose(m)
+	s := server.NewStdioServer(m)
 	s.SetContextFunc(generative.LegacyProtocol)
 	inputReader, inputWriter := io.Pipe()
 	defer errors.PanicClose(inputReader)

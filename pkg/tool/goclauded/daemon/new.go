@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational/lite/connection"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/option"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/server"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/stopper"
 	"github.com/prometheus/client_golang/prometheus"
 	"path/filepath"
@@ -19,6 +20,7 @@ func New(
 	o *option.Option,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 	y *prometheus.Registry,
 ) *Daemon {
 	start := time.Now()
@@ -54,9 +56,24 @@ func New(
 		)
 	}
 
-	result.build(o, l, r, y)
+	result.build(o, l, r, t, y)
 	result.startup.Prepare()
 	l.Structured(constant.DaemonStarted, "elapsed", time.Since(start).Seconds())
+	result.server = server.New(
+		result.roster,
+		result.session,
+		result.label,
+		result.message,
+		result.cruise,
+		result.event,
+		result.transcript,
+		result.usage,
+		result.search,
+		result.logger,
+		r,
+		t,
+		o.ChannelHold,
+	)
 
 	return result
 }

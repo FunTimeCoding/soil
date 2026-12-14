@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/face"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/daemon"
@@ -32,15 +33,16 @@ func serve(
 		o.Connector = func() face.Client { return claude.NewClient() }
 	}
 
-	d := daemon.New(o, logger.New(t.Context()), r)
+	s := model_context_server.New(t, &o.Web)
+	d := daemon.New(o, logger.New(t.Context()), r, mock_recorder.New())
 	t.Cleanup(d.Close)
-	result := &Server{
+	s.Mount(d)
+
+	return &Server{
 		Upstream:      upstream,
 		Store:         worker_tester.New(t).StoreOnFile(o.LitePath),
 		Reporter:      r,
-		ContextServer: model_context_server.Mount(t, d, r),
+		ContextServer: s,
 		t:             t,
 	}
-
-	return result
 }

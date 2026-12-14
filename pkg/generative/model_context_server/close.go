@@ -4,7 +4,10 @@ func (s *Server) Close() {
 	s.closed.Do(
 		func() {
 			s.pool.Close()
-			s.Lifecycle.Close()
+
+			if s.Lifecycle != nil {
+				s.Lifecycle.Close()
+			}
 
 			if s.signer != nil {
 				s.signer.Close()
