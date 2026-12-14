@@ -1,16 +1,17 @@
 package store
 
 import (
-	"github.com/ory/fosite"
+	"authelia.com/provider/oauth2"
 	"time"
 )
 
 func toRequester(
-	r fosite.Requester,
-) (string, string, string, string, string, time.Time) {
+	r oauth2.Requester,
+) (string, string, string, string, string, string, time.Time) {
 	return r.GetID(),
-		marshalScopes(r.GetRequestedScopes()),
-		marshalScopes(r.GetGrantedScopes()),
+		marshalArguments(r.GetRequestedScopes()),
+		marshalArguments(r.GetGrantedScopes()),
+		marshalArguments(r.GetGrantedAudience()),
 		marshalSession(r.GetSession()),
 		marshalForm(r.GetRequestForm()),
 		r.GetRequestedAt()

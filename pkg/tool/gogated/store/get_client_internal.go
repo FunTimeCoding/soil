@@ -1,24 +1,24 @@
 package store
 
 import (
+	"authelia.com/provider/oauth2"
 	"errors"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/client"
-	"github.com/funtimecoding/soil/pkg/tool/gogated/store/fosite_client"
-	"github.com/ory/fosite"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/store/provider_client"
 	"gorm.io/gorm"
 )
 
-func (s *Store) getClientInternal(identifier string) (fosite.Client, error) {
+func (s *Store) getClientInternal(identifier string) (oauth2.Client, error) {
 	var row client.Client
 	e := s.mapper.Where("identifier = ?", identifier).First(&row).Error
 
 	if e != nil {
 		if errors.Is(e, gorm.ErrRecordNotFound) {
-			return nil, fosite.ErrNotFound
+			return nil, oauth2.ErrNotFound
 		}
 
 		return nil, e
 	}
 
-	return fosite_client.New(&row), nil
+	return provider_client.New(&row), nil
 }

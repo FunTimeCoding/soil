@@ -2,16 +2,17 @@ package store
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/gogated/model/refresh_token"
+	"gorm.io/gorm"
 )
 
 func (s *Store) RotateRefreshToken(
 	_ context.Context,
 	requestIdentifier string,
-	_ string,
+	signature string,
 ) error {
-	return s.mapper.Model(refresh_token.Stub()).Where(
-		"request_identifier = ?",
-		requestIdentifier,
-	).Update("active", false).Error
+	return s.mapper.Transaction(
+		func(t *gorm.DB) error {
+			return rotate(t, requestIdentifier, signature)
+		},
+	)
 }

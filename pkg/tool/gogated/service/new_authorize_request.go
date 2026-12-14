@@ -1,12 +1,12 @@
 package service
 
 import (
-	"github.com/ory/fosite"
+	"authelia.com/provider/oauth2"
 	"net/http"
 )
 
 func (s *Service) NewAuthorizeRequest(
 	r *http.Request,
-) (fosite.AuthorizeRequester, error) {
+) (oauth2.AuthorizeRequester, error) {
 	return s.provider.NewAuthorizeRequest(r.Context(), r)
 }

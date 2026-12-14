@@ -22,11 +22,13 @@ func Hooks(
 			a any,
 		) {
 			if q, okay := a.(*mcp.CallToolRequest); okay {
-				l.Info(
-					fmt.Sprintf("%s %s", q.Method, q.Params.Name),
-					"arguments",
-					q.Params.Arguments,
-				)
+				message := fmt.Sprintf("%s %s", q.Method, q.Params.Name)
+
+				if verbose {
+					l.Info(message, "arguments", q.Params.Arguments)
+				} else {
+					l.Info(message)
+				}
 
 				return
 			}

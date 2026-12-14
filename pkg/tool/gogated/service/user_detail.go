@@ -1,11 +1,11 @@
 package service
 
 import (
+	"authelia.com/provider/oauth2"
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/forbidden"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/types/token_session"
-	"github.com/ory/fosite"
 )
 
 func (s *Service) UserDetail(
@@ -15,7 +15,7 @@ func (s *Service) UserDetail(
 	_, q, e := s.provider.IntrospectToken(
 		x,
 		token,
-		fosite.AccessToken,
+		oauth2.AccessToken,
 		token_session.Stub(),
 	)
 
@@ -40,7 +40,7 @@ func (s *Service) UserDetail(
 	}
 
 	if u == nil {
-		return nil, fosite.ErrRequestUnauthorized.WithHint(
+		return nil, oauth2.ErrRequestUnauthorized.WithHint(
 			"No user holds this token.",
 		)
 	}

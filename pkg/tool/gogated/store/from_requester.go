@@ -1,7 +1,7 @@
 package store
 
 import (
-	"github.com/ory/fosite"
+	"authelia.com/provider/oauth2"
 	"time"
 )
 
@@ -10,25 +10,27 @@ func fromRequester(
 	clientIdentifier string,
 	scopes string,
 	grantedScopes string,
+	grantedAudiences string,
 	session string,
 	form string,
 	requestedAt time.Time,
-	s fosite.Session,
-	clientGetter func(string) (fosite.Client, error),
-) (fosite.Requester, error) {
+	s oauth2.Session,
+	clientGetter func(string) (oauth2.Client, error),
+) (oauth2.Requester, error) {
 	c, e := clientGetter(clientIdentifier)
 
 	if e != nil {
 		return nil, e
 	}
 
-	return &fosite.Request{
-		ID:             requestIdentifier,
-		RequestedAt:    requestedAt,
-		Client:         c,
-		RequestedScope: unmarshalScopes(scopes),
-		GrantedScope:   unmarshalScopes(grantedScopes),
-		Form:           unmarshalForm(form),
-		Session:        unmarshalSession(session, s),
+	return &oauth2.Request{
+		ID:              requestIdentifier,
+		RequestedAt:     requestedAt,
+		Client:          c,
+		RequestedScope:  unmarshalArguments(scopes),
+		GrantedScope:    unmarshalArguments(grantedScopes),
+		GrantedAudience: unmarshalArguments(grantedAudiences),
+		Form:            unmarshalForm(form),
+		Session:         unmarshalSession(session, s),
 	}, nil
 }

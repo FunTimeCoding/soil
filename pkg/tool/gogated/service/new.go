@@ -20,7 +20,7 @@ func New(
 ) *Service {
 	return &Service{
 		store:          s,
-		provider:       provider(secret, issuer, s, signingKey),
+		provider:       provider(secret, issuer, s, signingKey, keyIdentifier),
 		webAuthn:       webAuthn(issuer),
 		signingKey:     signingKey,
 		keyIdentifier:  keyIdentifier,

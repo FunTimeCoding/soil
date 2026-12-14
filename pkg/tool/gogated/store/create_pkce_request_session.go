@@ -1,18 +1,18 @@
 package store
 
 import (
+	"authelia.com/provider/oauth2"
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/proof_key"
-	"github.com/ory/fosite"
 )
 
 func (s *Store) CreatePKCERequestSession(
 	_ context.Context,
 	signature string,
-	q fosite.Requester,
+	q oauth2.Requester,
 ) error {
 	clientIdentifier := q.GetClient().GetID()
-	requestIdentifier, scopes, grantedScopes, session, form, requestedAt := toRequester(
+	requestIdentifier, scopes, grantedScopes, grantedAudiences, session, form, requestedAt := toRequester(
 		q,
 	)
 
@@ -23,6 +23,7 @@ func (s *Store) CreatePKCERequestSession(
 			clientIdentifier,
 			scopes,
 			grantedScopes,
+			grantedAudiences,
 			session,
 			form,
 			requestedAt,

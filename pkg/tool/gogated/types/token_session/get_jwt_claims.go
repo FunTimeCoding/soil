@@ -1,15 +1,7 @@
 package token_session
 
-import (
-	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
-	"github.com/ory/fosite/token/jwt"
-)
+import "authelia.com/provider/oauth2/token/jwt"
 
 func (s *Session) GetJWTClaims() jwt.JWTClaimsContainer {
-	return &jwt.JWTClaims{
-		Subject: s.Subject,
-		Extra: map[string]any{
-			webConstant.ClientIdentifierClaim: s.ClientIdentifier,
-		},
-	}
+	return &jwt.JWTClaims{Subject: s.Subject}
 }

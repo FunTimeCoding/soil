@@ -1,22 +1,22 @@
 package store
 
 import (
+	"authelia.com/provider/oauth2"
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/client"
-	"github.com/funtimecoding/soil/pkg/tool/gogated/store/fosite_client"
-	"github.com/ory/fosite"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/store/provider_client"
 )
 
 func (s *Store) GetClient(
 	_ context.Context,
 	identifier string,
-) (fosite.Client, error) {
+) (oauth2.Client, error) {
 	var row client.Client
 	e := s.mapper.Where("identifier = ?", identifier).First(&row).Error
 
 	if e != nil {
-		return nil, fosite.ErrNotFound
+		return nil, oauth2.ErrNotFound
 	}
 
-	return fosite_client.New(&row), nil
+	return provider_client.New(&row), nil
 }

@@ -51,7 +51,6 @@ const (
 	DirectoryPeer              = "directory"
 	RedirectOrAudienceRequired = "a client needs a redirect locator or a daemon to call"
 	AudienceRequired           = "a machine token names the daemon it opens in audience"
-	AudienceNotListed          = "the client does not list %s in its audiences"
 	NameRequired               = "a client calling daemons needs its daemon's name"
 	ClientTaken                = "client %s already exists"
 	CleanFailed                = "clean deferred: %v"

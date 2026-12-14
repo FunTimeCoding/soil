@@ -1,15 +1,15 @@
 package service
 
 import (
-	"github.com/ory/fosite"
+	"authelia.com/provider/oauth2"
 	"net/http"
 )
 
 func (s *Service) WriteAccessResponse(
 	r *http.Request,
 	w http.ResponseWriter,
-	accessRequest fosite.AccessRequester,
-	accessResponse fosite.AccessResponder,
+	accessRequest oauth2.AccessRequester,
+	accessResponse oauth2.AccessResponder,
 ) {
 	s.provider.WriteAccessResponse(
 		r.Context(),

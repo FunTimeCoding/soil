@@ -1,13 +1,13 @@
 package service
 
 import (
+	"authelia.com/provider/oauth2"
+	"authelia.com/provider/oauth2/compose"
+	"authelia.com/provider/oauth2/token/jwt"
 	"context"
 	"crypto/rsa"
-	"github.com/funtimecoding/soil/pkg/tool/gogated/service/audience_strategy"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/store"
-	"github.com/ory/fosite"
-	"github.com/ory/fosite/compose"
-	"github.com/ory/fosite/token/jwt"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/store/provider_storage"
 	"time"
 )
 
@@ -16,37 +16,43 @@ func provider(
 	issuer string,
 	s *store.Store,
 	signingKey *rsa.PrivateKey,
-) fosite.OAuth2Provider {
-	c := &fosite.Config{
-		GlobalSecret:          []byte(secret),
-		AccessTokenLifespan:   time.Hour,
-		RefreshTokenLifespan:  30 * 24 * time.Hour,
-		AuthorizeCodeLifespan: 10 * time.Minute,
-		IDTokenIssuer:         issuer,
-		AccessTokenIssuer:     issuer,
-		EnforcePKCE:           true,
-		ScopeStrategy:         fosite.WildcardScopeStrategy,
+	keyIdentifier string,
+) oauth2.Provider {
+	c := &oauth2.Config{
+		GlobalSecret:                         []byte(secret),
+		AccessTokenLifespan:                  time.Hour,
+		RefreshTokenLifespan:                 30 * 24 * time.Hour,
+		AuthorizeCodeLifespan:                10 * time.Minute,
+		Issuer:                               issuer,
+		EnforcePKCE:                          true,
+		EnforceJWTProfileAccessTokens:        true,
+		JWTProfileAccessTokenDefaultAudience: []string{issuer},
+		RedirectSecureChecker:                oauth2.IsRedirectURISecure,
+		ScopeStrategy:                        oauth2.WildcardScopeStrategy,
 	}
 	keyGetter := func(context.Context) (any, error) {
 		return signingKey, nil
 	}
+	signer := &jwt.DefaultStrategy{
+		Config: c,
+		Issuer: signingIssuer(signingKey, keyIdentifier),
+	}
 
 	return compose.Compose(
 		c,
-		s,
+		provider_storage.New(s),
 		&compose.CommonStrategy{
-			CoreStrategy: audience_strategy.New(
-				compose.NewOAuth2JWTStrategy(
-					keyGetter,
-					compose.NewOAuth2HMACStrategy(c),
-					c,
-				),
+			CoreStrategy: compose.NewOAuth2JWTStrategy(
+				signer,
+				compose.NewOAuth2HMACStrategy(c),
+				c,
 			),
 			OpenIDConnectTokenStrategy: compose.NewOpenIDConnectStrategy(
 				keyGetter,
+				signer,
 				c,
 			),
-			Signer: &jwt.DefaultSigner{GetPrivateKey: keyGetter},
+			Strategy: signer,
 		},
 		compose.OAuth2AuthorizeExplicitFactory,
 		compose.OAuth2PKCEFactory,

@@ -1,20 +1,20 @@
 package store
 
 import (
+	"authelia.com/provider/oauth2"
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/refresh_token"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/types/token_session"
-	"github.com/ory/fosite"
 )
 
 func (s *Store) CreateRefreshTokenSession(
 	_ context.Context,
 	signature string,
 	_ string,
-	q fosite.Requester,
+	q oauth2.Requester,
 ) error {
 	clientIdentifier := q.GetClient().GetID()
-	requestIdentifier, scopes, grantedScopes, session, form, requestedAt := toRequester(
+	requestIdentifier, scopes, grantedScopes, grantedAudiences, session, form, requestedAt := toRequester(
 		q,
 	)
 
@@ -26,6 +26,7 @@ func (s *Store) CreateRefreshTokenSession(
 			token_session.AuthenticationSession(q.GetSession()),
 			scopes,
 			grantedScopes,
+			grantedAudiences,
 			session,
 			form,
 			requestedAt,

@@ -1,12 +1,12 @@
 package server
 
 import (
+	"authelia.com/provider/oauth2"
 	"errors"
-	"github.com/ory/fosite"
 )
 
 func tokenRefused(e error) bool {
-	var refusal *fosite.RFC6749Error
+	var refusal *oauth2.RFC6749Error
 
 	return errors.As(e, &refusal)
 }

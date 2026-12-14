@@ -15,5 +15,13 @@ func (s *Service) Clean() []error {
 		result = append(result, e)
 	}
 
+	if e := s.store.CleanExpiredUsedChallenges(); e != nil {
+		result = append(result, e)
+	}
+
+	if e := s.store.CleanExpiredUsedNonces(); e != nil {
+		result = append(result, e)
+	}
+
 	return result
 }

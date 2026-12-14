@@ -1,8 +1,8 @@
 package token_session
 
-import "github.com/ory/fosite"
+import "authelia.com/provider/oauth2"
 
-func AuthenticationSession(s fosite.Session) string {
+func AuthenticationSession(s oauth2.Session) string {
 	if t, okay := s.(*Session); okay {
 		return t.AuthenticationSession
 	}

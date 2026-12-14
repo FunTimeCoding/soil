@@ -1,10 +1,10 @@
 package server
 
 import (
+	"authelia.com/provider/oauth2"
 	"github.com/funtimecoding/soil/pkg/errors/forbidden"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"github.com/funtimecoding/soil/pkg/web"
-	"github.com/ory/fosite"
 	"net/http"
 )
 
@@ -12,7 +12,7 @@ func (s *Server) userDetail(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	token := fosite.AccessTokenFromRequest(r)
+	token := oauth2.AccessTokenFromRequest(r)
 
 	if token == "" {
 		challenge(w, http.StatusUnauthorized, "")

@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gogated/types/result"
 	"github.com/google/uuid"
 	"net/http"
+	"net/url"
 )
 
 func (o *Tester) ResumeAs(
@@ -13,6 +14,7 @@ func (o *Tester) ResumeAs(
 	redirectLocator string,
 	authenticationCookie *http.Cookie,
 	scope string,
+	extra url.Values,
 ) *result.Authorize {
 	o.t.Helper()
 	verifier := fmt.Sprintf("%s%s", uuid.New(), uuid.New())
@@ -24,7 +26,7 @@ func (o *Tester) ResumeAs(
 			scope,
 			state,
 			computeCodeChallenge(verifier),
-		).WithCookie(authenticationCookie),
+		).WithParameters(extra).WithCookie(authenticationCookie),
 	)
 	errors.PanicClose(r.Body)
 

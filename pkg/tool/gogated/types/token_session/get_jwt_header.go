@@ -1,8 +1,8 @@
 package token_session
 
 import (
+	"authelia.com/provider/oauth2/token/jwt"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
-	"github.com/ory/fosite/token/jwt"
 )
 
 func (s *Session) GetJWTHeader() *jwt.Headers {

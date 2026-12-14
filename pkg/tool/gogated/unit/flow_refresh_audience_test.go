@@ -55,3 +55,92 @@ func TestRefreshRefusesUnlistedDaemon(t *testing.T) {
 	)
 	assert.Integer(t, http.StatusBadRequest, status)
 }
+
+func TestRefreshRefusesDaemonListedAfterSignIn(t *testing.T) {
+	o := flow_tester.New(t)
+	c := o.DaemonClient("alfa", "http://localhost/callback", "bravo")
+	signed := o.ExchangeCode(
+		c.ClientIdentifier,
+		c.ClientSecret,
+		o.Authorize(c.ClientIdentifier, "http://localhost/callback"),
+	)
+	o.UpdateAudiences(c.ClientIdentifier, "bravo", "charlie")
+	status, _ := o.RefreshFor(
+		c.ClientIdentifier,
+		c.ClientSecret,
+		signed.RefreshToken,
+		"charlie",
+	)
+	assert.Integer(t, http.StatusBadRequest, status)
+}
+
+func TestSignInGrantsCurrentListing(t *testing.T) {
+	o := flow_tester.New(t)
+	c := o.DaemonClient("alfa", "http://localhost/callback", "bravo")
+	o.UpdateAudiences(c.ClientIdentifier, "bravo", "charlie")
+	signed := o.ExchangeCode(
+		c.ClientIdentifier,
+		c.ClientSecret,
+		o.Authorize(c.ClientIdentifier, "http://localhost/callback"),
+	)
+	status, charlie := o.RefreshFor(
+		c.ClientIdentifier,
+		c.ClientSecret,
+		signed.RefreshToken,
+		"charlie",
+	)
+	assert.Integer(t, http.StatusOK, status)
+	_, e := o.VerifyAccessToken(charlie.AccessToken, "charlie")
+	assert.FatalOnError(t, e)
+}
+
+func TestSignInTokenNamesGateOnly(t *testing.T) {
+	o := flow_tester.New(t)
+	c := o.DaemonClient("alfa", "http://localhost/callback", "bravo")
+	signed := o.ExchangeCode(
+		c.ClientIdentifier,
+		c.ClientSecret,
+		o.Authorize(c.ClientIdentifier, "http://localhost/callback"),
+	)
+	_, e := o.VerifyAccessToken(signed.AccessToken, o.Issuer())
+	assert.FatalOnError(t, e)
+	_, f := o.VerifyAccessToken(signed.AccessToken, "bravo")
+	assert.Error(t, f)
+}
+
+func TestRefreshNamingNothingNamesGateOnly(t *testing.T) {
+	o := flow_tester.New(t)
+	c := o.DaemonClient("alfa", "http://localhost/callback", "bravo")
+	signed := o.ExchangeCode(
+		c.ClientIdentifier,
+		c.ClientSecret,
+		o.Authorize(c.ClientIdentifier, "http://localhost/callback"),
+	)
+	refreshed := o.RefreshToken(
+		c.ClientIdentifier,
+		c.ClientSecret,
+		signed.RefreshToken,
+	)
+	_, e := o.VerifyAccessToken(refreshed.AccessToken, o.Issuer())
+	assert.FatalOnError(t, e)
+	_, f := o.VerifyAccessToken(refreshed.AccessToken, "bravo")
+	assert.Error(t, f)
+}
+
+func TestStoredAccessTokenRecordsNamedAudienceOnly(t *testing.T) {
+	o := flow_tester.New(t)
+	c := o.DaemonClient("alfa", "http://localhost/callback", "bravo", "charlie")
+	signed := o.ExchangeCode(
+		c.ClientIdentifier,
+		c.ClientSecret,
+		o.Authorize(c.ClientIdentifier, "http://localhost/callback"),
+	)
+	status, _ := o.RefreshFor(
+		c.ClientIdentifier,
+		c.ClientSecret,
+		signed.RefreshToken,
+		"bravo",
+	)
+	assert.Integer(t, http.StatusOK, status)
+	assert.Strings(t, []string{o.Issuer(), "bravo"}, o.StoredAccessAudiences())
+}

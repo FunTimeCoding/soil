@@ -8,6 +8,7 @@ type AuthorizationCode struct {
 	ClientIdentifier  string    `gorm:"column:client_identifier"`
 	Scopes            string    `gorm:"column:scopes"`
 	GrantedScopes     string    `gorm:"column:granted_scopes"`
+	GrantedAudiences  string    `gorm:"column:granted_audiences"`
 	Session           string    `gorm:"column:session_data"`
 	Form              string    `gorm:"column:form_data"`
 	Active            bool      `gorm:"column:active"`

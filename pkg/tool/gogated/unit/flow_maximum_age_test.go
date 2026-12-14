@@ -49,3 +49,18 @@ func TestMaximumAgeWithinResumes(t *testing.T) {
 func TestFreshPageOpensAfterSignInThroughGate(t *testing.T) {
 	assert.Integer(t, http.StatusOK, flow_tester.New(t).FreshPage())
 }
+
+func TestMaximumAgeWithinIssuesIdentityToken(t *testing.T) {
+	o := flow_tester.New(t)
+	r := o.Register([]string{"http://localhost/callback"})
+	first := o.Authorize(r.ClientIdentifier, "http://localhost/callback")
+	resumed := o.ResumeAs(
+		r.ClientIdentifier,
+		"http://localhost/callback",
+		first.AuthenticationCookie,
+		"openid offline",
+		url.Values{constant.MaxAgeParameter: {"3600"}},
+	)
+	tokens := o.ExchangeCode(r.ClientIdentifier, r.ClientSecret, resumed)
+	assert.True(t, tokens.IdentityToken != "")
+}

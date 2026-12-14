@@ -1,14 +1,14 @@
 package service
 
 import (
-	"github.com/ory/fosite"
+	"authelia.com/provider/oauth2"
 	"net/http"
 )
 
 func (s *Service) WriteAuthorizeError(
 	r *http.Request,
 	w http.ResponseWriter,
-	authorizeRequest fosite.AuthorizeRequester,
+	authorizeRequest oauth2.AuthorizeRequester,
 	e error,
 ) {
 	s.provider.WriteAuthorizeError(r.Context(), w, authorizeRequest, e)

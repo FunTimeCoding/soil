@@ -129,6 +129,7 @@ func TestSingleSignOnTokenCarriesProfile(t *testing.T) {
 			"http://localhost/callback",
 			first.AuthenticationCookie,
 			"openid profile",
+			nil,
 		),
 	)
 	c := o.IdentityClaims(r.ClientIdentifier, token.IdentityToken)

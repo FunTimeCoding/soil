@@ -1,24 +1,24 @@
 package store
 
 import (
+	"authelia.com/provider/oauth2"
 	"context"
 	"errors"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/authorization_code"
-	"github.com/ory/fosite"
 	"gorm.io/gorm"
 )
 
 func (s *Store) GetAuthorizeCodeSession(
 	_ context.Context,
 	code string,
-	i fosite.Session,
-) (fosite.Requester, error) {
+	i oauth2.Session,
+) (oauth2.Requester, error) {
 	var row authorization_code.AuthorizationCode
 	e := s.mapper.Where("signature = ?", code).First(&row).Error
 
 	if e != nil {
 		if errors.Is(e, gorm.ErrRecordNotFound) {
-			return nil, fosite.ErrNotFound
+			return nil, oauth2.ErrNotFound
 		}
 
 		return nil, e
@@ -29,11 +29,12 @@ func (s *Store) GetAuthorizeCodeSession(
 		row.ClientIdentifier,
 		row.Scopes,
 		row.GrantedScopes,
+		row.GrantedAudiences,
 		row.Session,
 		row.Form,
 		row.RequestedAt,
 		i,
-		func(identifier string) (fosite.Client, error) {
+		func(identifier string) (oauth2.Client, error) {
 			return s.getClientInternal(identifier)
 		},
 	)
@@ -43,7 +44,7 @@ func (s *Store) GetAuthorizeCodeSession(
 	}
 
 	if !row.Active {
-		return r, fosite.ErrInvalidatedAuthorizeCode
+		return r, oauth2.ErrInvalidatedAuthorizeCode
 	}
 
 	return r, nil

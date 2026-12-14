@@ -1,16 +1,16 @@
 package store
 
 import (
+	"authelia.com/provider/oauth2"
 	"encoding/json"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/types/token_session"
-	"github.com/ory/fosite"
 )
 
 func unmarshalSession(
 	s string,
-	e fosite.Session,
-) fosite.Session {
+	e oauth2.Session,
+) oauth2.Session {
 	if s == "" {
 		return e
 	}

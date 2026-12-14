@@ -70,6 +70,7 @@ func TestSignOutEndsSingleSignOnRefreshToken(t *testing.T) {
 			"http://localhost/callback",
 			a.AuthenticationCookie,
 			"openid offline",
+			nil,
 		),
 	)
 	o.Logout(a.AuthenticationCookie)

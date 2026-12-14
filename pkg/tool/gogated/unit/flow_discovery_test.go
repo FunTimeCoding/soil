@@ -46,3 +46,18 @@ func TestJWKSReturnsKey(t *testing.T) {
 	assert.String(t, "RS256", keys.Keys[0].Algorithm)
 	assert.StringContains(t, "-", keys.Keys[0].KeyIdentifier)
 }
+
+func TestAccessTokenNamesPublishedKey(t *testing.T) {
+	o := flow_tester.New(t)
+	r := o.Register([]string{"http://localhost/callback"})
+	tokens := o.ExchangeCode(
+		r.ClientIdentifier,
+		r.ClientSecret,
+		o.Authorize(r.ClientIdentifier, "http://localhost/callback"),
+	)
+	assert.String(
+		t,
+		o.SigningKeys().Keys[0].KeyIdentifier,
+		o.TokenKeyIdentifier(tokens.AccessToken),
+	)
+}

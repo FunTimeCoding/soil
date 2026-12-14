@@ -1,10 +1,10 @@
 package server
 
 import (
+	"authelia.com/provider/oauth2"
+	"authelia.com/provider/oauth2/token/jwt"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/user"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/types/token_session"
-	"github.com/ory/fosite"
-	"github.com/ory/fosite/token/jwt"
 	"net/http"
 	"time"
 )
@@ -12,7 +12,7 @@ import (
 func (s *Server) issueCode(
 	w http.ResponseWriter,
 	r *http.Request,
-	authorizeRequest fosite.AuthorizeRequester,
+	authorizeRequest oauth2.AuthorizeRequester,
 	u *user.User,
 	authenticationSession string,
 	authenticatedAt time.Time,
@@ -22,20 +22,21 @@ func (s *Server) issueCode(
 		authorizeRequest.GrantScope(scope)
 	}
 
+	for _, audience := range authorizeRequest.GetClient().GetAudience() {
+		authorizeRequest.GrantAudience(audience)
+	}
+
 	authorizeResponse, e := s.service.NewAuthorizeResponse(
 		r,
 		authorizeRequest,
 		token_session.New(
 			authenticationSession,
-			authorizeRequest.GetClient().GetID(),
 			&jwt.IDTokenClaims{
-				Subject:     u.Identifier,
-				AuthTime:    authenticatedAt,
-				RequestedAt: requestedAt,
-				Extra: u.IdentityClaims(
-					authorizeRequest.GetGrantedScopes(),
-				),
+				Subject:  u.Identifier,
+				AuthTime: jwt.NewNumericDate(authenticatedAt),
+				Extra:    u.IdentityClaims(authorizeRequest.GetGrantedScopes()),
 			},
+			requestedAt,
 		),
 	)
 
