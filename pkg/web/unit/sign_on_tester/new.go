@@ -3,6 +3,7 @@ package sign_on_tester
 import (
 	"github.com/funtimecoding/soil/pkg/microsoft/identity_server"
 	"github.com/funtimecoding/soil/pkg/web/authorization/relying_server"
+	"github.com/funtimecoding/soil/pkg/web/certificate_tester"
 	"testing"
 )
 
@@ -23,6 +24,7 @@ func New(
 
 				return r.Identifier, r.Secret
 			},
+			certificate_tester.New(t),
 		),
 		t: t,
 	}

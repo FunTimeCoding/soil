@@ -9,10 +9,10 @@ import (
 
 func TestLoginPageOffersPasskey(t *testing.T) {
 	o := flow_tester.New(t)
-	reg := o.Register([]string{"http://localhost/callback"})
+	reg := o.Register([]string{"https://localhost/callback"})
 	_, body := o.Login(
 		reg.ClientIdentifier,
-		"http://localhost/callback",
+		"https://localhost/callback",
 		constant.FixtureMail,
 		"wrong",
 		constant.SourceLocal,

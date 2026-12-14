@@ -29,6 +29,7 @@ func (o *Tester) relyingParty() *relying_server.Server {
 
 			return r.ClientIdentifier, r.ClientSecret
 		},
+		o.server.Certificate(),
 	)
 
 	return o.party

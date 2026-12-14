@@ -1,6 +1,7 @@
 package gomodule
 
 import (
+	"github.com/coreos/go-semver/semver"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/project"
 	"github.com/funtimecoding/soil/pkg/system"
@@ -9,7 +10,7 @@ import (
 
 func updateGitLabFile(
 	directory string,
-	goVersion string,
+	v *semver.Version,
 ) {
 	path := filepath.Join(directory, soil.GitLabFile)
 
@@ -19,9 +20,9 @@ func updateGitLabFile(
 
 	system.SaveFile(
 		path,
-		project.ReplaceGoImageVersion(
+		project.RaiseGolangVersion(
 			system.MustReadFile(directory, soil.GitLabFile),
-			goVersion,
+			v,
 		),
 	)
 }

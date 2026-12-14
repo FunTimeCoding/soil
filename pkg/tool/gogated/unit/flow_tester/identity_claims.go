@@ -10,7 +10,10 @@ func (o *Tester) IdentityClaims(
 	token string,
 ) *Claims {
 	o.t.Helper()
-	p, e := oidc.NewProvider(o.t.Context(), o.server.Issuer())
+	p, e := oidc.NewProvider(
+		oidc.ClientContext(o.t.Context(), o.server.Served().Client()),
+		o.server.Issuer(),
+	)
 	assert.FatalOnError(o.t, e)
 	verified, e := p.Verifier(&oidc.Config{ClientID: clientIdentifier}).Verify(
 		o.t.Context(),

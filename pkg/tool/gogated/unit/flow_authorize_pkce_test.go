@@ -8,10 +8,10 @@ import (
 
 func TestFullAuthorizationCodeFlow(t *testing.T) {
 	o := flow_tester.New(t)
-	r := o.Register([]string{"http://localhost/callback"})
+	r := o.Register([]string{"https://localhost/callback"})
 	authorization := o.Authorize(
 		r.ClientIdentifier,
-		"http://localhost/callback",
+		"https://localhost/callback",
 	)
 
 	if authorization.Code == "" {

@@ -25,6 +25,7 @@ return &Client{
 | Builder | Does |
 |---------|------|
 | `Insecure()` | skips TLS verification |
+| `Trust(roots)` | verifies TLS against these roots instead of the system's |
 | `Long()` | waits 30 minutes for response headers instead of 30 seconds |
 | `Timeout(d)` | bounds each whole request |
 | `Traced()` | sends the Sentry trace along (`generated-api.md`) |

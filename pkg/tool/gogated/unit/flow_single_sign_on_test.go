@@ -12,8 +12,8 @@ import (
 
 func TestSingleSignOnSkipsLoginForm(t *testing.T) {
 	o := flow_tester.New(t)
-	r := o.Register([]string{"http://localhost/callback"})
-	first := o.Authorize(r.ClientIdentifier, "http://localhost/callback")
+	r := o.Register([]string{"https://localhost/callback"})
+	first := o.Authorize(r.ClientIdentifier, "https://localhost/callback")
 
 	if first.AuthenticationCookie == nil {
 		t.Fatal("expected authentication cookie after login")
@@ -21,7 +21,7 @@ func TestSingleSignOnSkipsLoginForm(t *testing.T) {
 
 	response := o.ResumeAuthorize(
 		r.ClientIdentifier,
-		"http://localhost/callback",
+		"https://localhost/callback",
 		first.AuthenticationCookie,
 		nil,
 	)
@@ -45,10 +45,10 @@ func TestSingleSignOnSkipsLoginForm(t *testing.T) {
 
 func TestSingleSignOnWithoutCookieRendersForm(t *testing.T) {
 	o := flow_tester.New(t)
-	r := o.Register([]string{"http://localhost/callback"})
+	r := o.Register([]string{"https://localhost/callback"})
 	response := o.ResumeAuthorize(
 		r.ClientIdentifier,
-		"http://localhost/callback",
+		"https://localhost/callback",
 		nil,
 		nil,
 	)
@@ -59,11 +59,11 @@ func TestSingleSignOnWithoutCookieRendersForm(t *testing.T) {
 
 func TestPromptLoginForcesReauthentication(t *testing.T) {
 	o := flow_tester.New(t)
-	r := o.Register([]string{"http://localhost/callback"})
-	first := o.Authorize(r.ClientIdentifier, "http://localhost/callback")
+	r := o.Register([]string{"https://localhost/callback"})
+	first := o.Authorize(r.ClientIdentifier, "https://localhost/callback")
 	response := o.ResumeAuthorize(
 		r.ClientIdentifier,
-		"http://localhost/callback",
+		"https://localhost/callback",
 		first.AuthenticationCookie,
 		url.Values{constant.PromptParameter: {constant.PromptLogin}},
 	)

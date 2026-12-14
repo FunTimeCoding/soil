@@ -18,7 +18,7 @@ func TestClientCredentialsOpensItsDaemonAsService(t *testing.T) {
 		c.ClientIdentifier,
 		c.ClientSecret,
 		"bravo",
-	)
+	).WithTrust(o.Roots())
 	t.Cleanup(a.Close)
 	status, shown := o.DaemonActor("bravo", a)
 	assert.Integer(t, http.StatusOK, status)
@@ -27,11 +27,11 @@ func TestClientCredentialsOpensItsDaemonAsService(t *testing.T) {
 
 func TestDaemonClientSignsUserInAndCallsAsItself(t *testing.T) {
 	o := flow_tester.New(t)
-	c := o.DaemonClient("alfa", "http://localhost/callback", "bravo")
+	c := o.DaemonClient("alfa", "https://localhost/callback", "bravo")
 	token := o.ExchangeCode(
 		c.ClientIdentifier,
 		c.ClientSecret,
-		o.Authorize(c.ClientIdentifier, "http://localhost/callback"),
+		o.Authorize(c.ClientIdentifier, "https://localhost/callback"),
 	)
 	verified, e := o.VerifyAccessToken(token.AccessToken, "")
 	assert.FatalOnError(t, e)
@@ -42,7 +42,7 @@ func TestDaemonClientSignsUserInAndCallsAsItself(t *testing.T) {
 		c.ClientIdentifier,
 		c.ClientSecret,
 		"bravo",
-	)
+	).WithTrust(o.Roots())
 	t.Cleanup(a.Close)
 	status, shown := o.DaemonActor("bravo", a)
 	assert.Integer(t, http.StatusOK, status)
@@ -57,7 +57,7 @@ func TestClientCredentialsReusesItsToken(t *testing.T) {
 		c.ClientIdentifier,
 		c.ClientSecret,
 		"bravo",
-	)
+	).WithTrust(o.Roots())
 	t.Cleanup(a.Close)
 	first := o.Authorization(a)
 	assert.String(t, first, o.Authorization(a))
@@ -71,7 +71,7 @@ func TestClientCredentialsRenewFetchesFreshToken(t *testing.T) {
 		c.ClientIdentifier,
 		c.ClientSecret,
 		"bravo",
-	)
+	).WithTrust(o.Roots())
 	t.Cleanup(a.Close)
 	before := o.Authorization(a)
 	assert.FatalOnError(t, a.Renew())
@@ -86,7 +86,7 @@ func TestClientCredentialsWrongSecretRefused(t *testing.T) {
 		c.ClientIdentifier,
 		"delta",
 		"bravo",
-	)
+	).WithTrust(o.Roots())
 	t.Cleanup(a.Close)
 	assert.Error(
 		t,

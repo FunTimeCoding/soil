@@ -2,6 +2,7 @@ package model_context_server
 
 import (
 	"context"
+	"crypto/tls"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/identity"
@@ -24,6 +25,11 @@ func (s *Server) Serve(setup func(*guard.Mux)) {
 	}
 
 	p, n := s.claim()
+
+	if s.certificate != nil {
+		n = tls.NewListener(n, s.certificate.Configuration())
+	}
+
 	b := lifecycle.New(logger.New(context.Background())).WithServer(
 		server.New(identity.Example(), s.web, memory.New(), setup).
 			WithListener(n),

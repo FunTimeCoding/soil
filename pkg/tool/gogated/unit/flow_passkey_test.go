@@ -13,10 +13,10 @@ import (
 
 func TestPasskeySignInRedirectsWithCode(t *testing.T) {
 	o := flow_tester.New(t)
-	reg := o.Register([]string{"http://localhost/callback"})
+	reg := o.Register([]string{"https://localhost/callback"})
 	key := passkey_tester.New(t)
 	handle := key.Enrol(o.Base(), o.AdministratorIdentifier(), "laptop")
-	login := o.OpenLogin(reg.ClientIdentifier, "http://localhost/callback")
+	login := o.OpenLogin(reg.ClientIdentifier, "https://localhost/callback")
 	status, location, _ := o.PasskeyFinish(
 		login,
 		key.Sign(
@@ -37,27 +37,27 @@ func TestPasskeySignInRedirectsWithCode(t *testing.T) {
 
 func TestPasskeyBeginConditionalForAutofill(t *testing.T) {
 	o := flow_tester.New(t)
-	reg := o.Register([]string{"http://localhost/callback"})
-	login := o.OpenLogin(reg.ClientIdentifier, "http://localhost/callback")
+	reg := o.Register([]string{"https://localhost/callback"})
+	login := o.OpenLogin(reg.ClientIdentifier, "https://localhost/callback")
 	assert.String(t, "conditional", o.PasskeyMediation(login, "conditional"))
 }
 
 func TestPasskeyBeginOtherMediationIsModal(t *testing.T) {
 	o := flow_tester.New(t)
-	reg := o.Register([]string{"http://localhost/callback"})
-	login := o.OpenLogin(reg.ClientIdentifier, "http://localhost/callback")
+	reg := o.Register([]string{"https://localhost/callback"})
+	login := o.OpenLogin(reg.ClientIdentifier, "https://localhost/callback")
 	assert.String(t, "", o.PasskeyMediation(login, "silent"))
 }
 
 func TestPasskeyRejectionRendersLoginForm(t *testing.T) {
 	o := flow_tester.New(t)
-	reg := o.Register([]string{"http://localhost/callback"})
+	reg := o.Register([]string{"https://localhost/callback"})
 	handle := passkey_tester.New(t).Enrol(
 		o.Base(),
 		o.AdministratorIdentifier(),
 		"laptop",
 	)
-	login := o.OpenLogin(reg.ClientIdentifier, "http://localhost/callback")
+	login := o.OpenLogin(reg.ClientIdentifier, "https://localhost/callback")
 	status, _, body := o.PasskeyFinish(
 		login,
 		passkey_tester.New(t).Sign(
@@ -74,10 +74,10 @@ func TestPasskeyRejectionRendersLoginForm(t *testing.T) {
 
 func TestPasskeySignInEndsLoginSession(t *testing.T) {
 	o := flow_tester.New(t)
-	reg := o.Register([]string{"http://localhost/callback"})
+	reg := o.Register([]string{"https://localhost/callback"})
 	key := passkey_tester.New(t)
 	handle := key.Enrol(o.Base(), o.AdministratorIdentifier(), "laptop")
-	login := o.OpenLogin(reg.ClientIdentifier, "http://localhost/callback")
+	login := o.OpenLogin(reg.ClientIdentifier, "https://localhost/callback")
 	status, _, _ := o.PasskeyFinish(
 		login,
 		key.Sign(
@@ -100,8 +100,8 @@ func TestPasskeySignInEndsLoginSession(t *testing.T) {
 
 func TestPasswordSignInEndsLoginSession(t *testing.T) {
 	o := flow_tester.New(t)
-	reg := o.Register([]string{"http://localhost/callback"})
-	login := o.OpenLogin(reg.ClientIdentifier, "http://localhost/callback")
+	reg := o.Register([]string{"https://localhost/callback"})
+	login := o.OpenLogin(reg.ClientIdentifier, "https://localhost/callback")
 	first, _ := o.PostLogin(
 		login,
 		constant.FixtureMail,

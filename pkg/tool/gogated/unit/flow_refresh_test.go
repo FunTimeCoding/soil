@@ -7,8 +7,8 @@ import (
 
 func TestRefreshTokenGrantsNewTokens(t *testing.T) {
 	o := flow_tester.New(t)
-	reg := o.Register([]string{"http://localhost/callback"})
-	auth := o.Authorize(reg.ClientIdentifier, "http://localhost/callback")
+	reg := o.Register([]string{"https://localhost/callback"})
+	auth := o.Authorize(reg.ClientIdentifier, "https://localhost/callback")
 	tokens := o.ExchangeCode(reg.ClientIdentifier, reg.ClientSecret, auth)
 	refreshed := o.RefreshToken(
 		reg.ClientIdentifier,

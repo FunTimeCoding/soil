@@ -72,6 +72,7 @@ func TestDownstreamWithoutTokenCallsThroughGate(t *testing.T) {
 	)
 	host, port := upstream_server.HostPort(t, s.URL)
 	t.Setenv(webConstant.AuthorizationIssuerEnvironment, gate.Issuer())
+	t.Setenv(webConstant.AuthorizationTrustFileEnvironment, gate.TrustPath())
 	t.Setenv(
 		webConstant.AuthorizationClientIdentifierEnvironment,
 		m.ClientIdentifier,

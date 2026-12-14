@@ -10,7 +10,10 @@ func (o *Tester) VerifyAccessToken(
 	audience string,
 ) (*oidc.IDToken, error) {
 	o.t.Helper()
-	provider, e := oidc.NewProvider(o.t.Context(), o.server.Issuer())
+	provider, e := oidc.NewProvider(
+		oidc.ClientContext(o.t.Context(), o.server.Served().Client()),
+		o.server.Issuer(),
+	)
 	assert.FatalOnError(o.t, e)
 
 	return provider.Verifier(

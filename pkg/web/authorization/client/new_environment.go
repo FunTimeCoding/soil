@@ -3,11 +3,12 @@ package client
 import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/system/environment"
+	"github.com/funtimecoding/soil/pkg/web/authorization/trust"
 	"github.com/funtimecoding/soil/pkg/web/constant"
 )
 
 func NewEnvironment() *Client {
-	return New(
+	result := New(
 		environment.Required(constant.AuthorizationIssuerEnvironment),
 		environment.Required(constant.AuthorizationClientIdentifierEnvironment),
 		environment.Required(constant.AuthorizationClientSecretEnvironment),
@@ -27,4 +28,10 @@ func NewEnvironment() *Client {
 			constant.AuthorizationDefaultScope,
 		),
 	)
+
+	if roots := trust.Environment(); roots != nil {
+		result.WithTrust(roots)
+	}
+
+	return result
 }

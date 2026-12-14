@@ -15,9 +15,17 @@ func (o *Tester) Login() (string, error) {
 		names <- name
 		failures <- e
 	}()
+	var opened string
+
+	select {
+	case opened = <-o.opened:
+	case e := <-failures:
+		return <-names, e
+	}
+
 	p := stall_client.New().Build()
 	defer p.Close()
-	r, e := p.Client().Get(o.Gate.Browse(<-o.opened))
+	r, e := p.Client().Get(o.Gate.Browse(opened))
 	assert.FatalOnError(o.t, e)
 	errors.PanicClose(r.Body)
 

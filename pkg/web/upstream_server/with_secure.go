@@ -1,6 +1,6 @@
 package upstream_server
 
-func WithTLS() Option {
+func WithSecure() Option {
 	return func(s *Server) {
 		s.secure = true
 	}

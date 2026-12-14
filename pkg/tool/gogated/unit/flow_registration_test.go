@@ -8,17 +8,17 @@ import (
 
 func TestRegistrationReturnsClientCredentials(t *testing.T) {
 	o := flow_tester.New(t)
-	result := o.Register([]string{"http://localhost/callback"})
+	result := o.Register([]string{"https://localhost/callback"})
 	assert.StringContains(t, "-", result.ClientIdentifier)
 	assert.StringContains(t, "-", result.ClientSecret)
 	assert.Integer(t, 1, len(result.RedirectLocators))
-	assert.String(t, "http://localhost/callback", result.RedirectLocators[0])
+	assert.String(t, "https://localhost/callback", result.RedirectLocators[0])
 }
 
 func TestRegistrationCreatesUniqueClients(t *testing.T) {
 	o := flow_tester.New(t)
-	first := o.Register([]string{"http://localhost/a"})
-	second := o.Register([]string{"http://localhost/b"})
+	first := o.Register([]string{"https://localhost/a"})
+	second := o.Register([]string{"https://localhost/b"})
 
 	if first.ClientIdentifier == second.ClientIdentifier {
 		t.Fatal("expected different client identifiers")

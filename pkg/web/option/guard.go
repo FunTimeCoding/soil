@@ -17,6 +17,11 @@ func (w *Web) Guard(
 
 	if w.Issuer != "" {
 		v := access_token.New(w.Issuer, audience)
+
+		if w.Trust != nil {
+			v.WithTrust(w.Trust)
+		}
+
 		result.WithVerifier(v)
 		release = append(release, v.Close)
 	}

@@ -11,6 +11,7 @@ func (s *Server) daemonOption() *option.Option {
 	result.LitePath = s.litePath
 	result.Secret = constant.FixtureSecret
 	result.Issuer = s.Issuer()
+	result.Trust = s.certificate.Roots()
 	result.SuperUserMail = constant.FixtureMail
 	result.SuperUserPassword = constant.FixturePassword
 	result.AdminClientIdentifier = constant.FixtureAdminClient

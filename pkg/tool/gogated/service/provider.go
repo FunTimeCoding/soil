@@ -27,7 +27,6 @@ func provider(
 		EnforcePKCE:                          true,
 		EnforceJWTProfileAccessTokens:        true,
 		JWTProfileAccessTokenDefaultAudience: []string{issuer},
-		RedirectSecureChecker:                oauth2.IsRedirectURISecure,
 		ScopeStrategy:                        oauth2.WildcardScopeStrategy,
 	}
 	keyGetter := func(context.Context) (any, error) {

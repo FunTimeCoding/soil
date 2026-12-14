@@ -1,12 +1,14 @@
 package stall_client
 
 import (
+	"crypto/x509"
 	"github.com/prometheus/client_golang/prometheus"
 	"time"
 )
 
 type Builder struct {
 	insecure bool
+	roots    *x509.CertPool
 	browser  bool
 	long     bool
 	timeout  time.Duration

@@ -27,6 +27,7 @@ func (o *Tester) DaemonActor(
 	o.t.Helper()
 	w := option.New("", "foxtrot")
 	w.Issuer = o.server.Issuer()
+	w.Trust = o.Roots()
 	port, l := system.ClaimPort()
 	s := server.New(
 		identity.New(daemon, "", ""),

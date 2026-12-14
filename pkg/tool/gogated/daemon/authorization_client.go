@@ -8,7 +8,7 @@ import (
 )
 
 func authorizationClient(o *option.Option) *client.Client {
-	return client.New(
+	result := client.New(
 		o.Issuer,
 		o.AdminClientIdentifier,
 		o.AdminClientSecret,
@@ -16,4 +16,10 @@ func authorizationClient(o *option.Option) *client.Client {
 		join.Empty(o.Issuer, webConstant.CallbackPath),
 		client.DeriveKey(o.Secret),
 	)
+
+	if o.Trust != nil {
+		result.WithTrust(o.Trust)
+	}
+
+	return result
 }

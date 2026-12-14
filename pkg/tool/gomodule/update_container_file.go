@@ -22,10 +22,7 @@ func updateContainerFile(
 		return
 	}
 
-	d := project.ReplaceGoFromVersion(
-		system.MustReadFile(directory, file),
-		v.String(),
-	)
+	d := project.RaiseGolangVersion(system.MustReadFile(directory, file), v)
 	c := github.New(token)
 	defer c.Close()
 

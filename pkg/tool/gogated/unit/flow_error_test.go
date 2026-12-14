@@ -9,11 +9,11 @@ import (
 
 func TestInvalidCodeFails(t *testing.T) {
 	o := flow_tester.New(t)
-	reg := o.Register([]string{"http://localhost/callback"})
+	reg := o.Register([]string{"https://localhost/callback"})
 	form := url.Values{
 		"grant_type":    {"authorization_code"},
 		"code":          {"invalid-code"},
-		"redirect_uri":  {"http://localhost/callback"},
+		"redirect_uri":  {"https://localhost/callback"},
 		"client_id":     {reg.ClientIdentifier},
 		"client_secret": {reg.ClientSecret},
 		"code_verifier": {"anything"},
@@ -27,8 +27,8 @@ func TestInvalidCodeFails(t *testing.T) {
 
 func TestReplayedCodeFails(t *testing.T) {
 	o := flow_tester.New(t)
-	reg := o.Register([]string{"http://localhost/callback"})
-	auth := o.Authorize(reg.ClientIdentifier, "http://localhost/callback")
+	reg := o.Register([]string{"https://localhost/callback"})
+	auth := o.Authorize(reg.ClientIdentifier, "https://localhost/callback")
 	_ = o.ExchangeCode(reg.ClientIdentifier, reg.ClientSecret, auth)
 	form := url.Values{
 		"grant_type":    {"authorization_code"},

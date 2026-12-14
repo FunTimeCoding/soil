@@ -27,6 +27,19 @@ right after its `With…` options, and creates the harness on it in its own
 (`system.FindUnusedPort`, `assert.Listen`) is only for testing the lifecycle
 itself.
 
+A served surface that production reaches over https is served the same way in
+tests: `WithSecure(c)` serves the listener over TLS with a test certificate from
+`go:pkg/web/certificate_tester.New`, its addresses answer `https`, and its pool
+trusts the certificate's roots
+(`TestModelContextServerSecureAnswersOverVerifiedConnection`). One certificate
+per test stands in for an internal authority: every server in the test serves
+it, and every client reaching them gets `WithTrust(c.Roots())`, the web option's
+`Trust`, or - for a test of the environment path - the certificate's `Path` in
+`AUTHORIZATION_TRUST_FILE`, so TLS is verified rather than skipped. Gate's test
+base serves its issuer this way, and soil's `relying_server` its relying party
+(`go:pkg/tool/gogated/unit/base.New`); a fake upstream takes
+`go:pkg/web/upstream_server.WithSecure` instead.
+
 A not-found answer through the daemon client can't tell a missing record from a
 missing route, because the route's own 404 reads as `not_found` too. So the
 double records what it was asked, and the test asserts the ask.

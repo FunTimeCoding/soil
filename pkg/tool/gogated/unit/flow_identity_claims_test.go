@@ -13,13 +13,13 @@ import (
 
 func TestTokenCarriesLocalAccountProfileAndMail(t *testing.T) {
 	o := flow_tester.New(t)
-	r := o.RegisterFleet("http://localhost/callback")
+	r := o.RegisterFleet("https://localhost/callback")
 	token := o.ExchangeCode(
 		r.ClientIdentifier,
 		r.ClientSecret,
 		o.AuthorizeAs(
 			r.ClientIdentifier,
-			"http://localhost/callback",
+			"https://localhost/callback",
 			"openid profile email",
 			constant.FixtureMail,
 			constant.FixturePassword,
@@ -38,13 +38,13 @@ func TestTokenCarriesDirectoryMailAsVerified(t *testing.T) {
 	d := mock_client.New("")
 	d.AddEntry("unique-1", "member", "member@example.test", "secret", true)
 	o := flow_tester.New(t, base.WithDirectory(d))
-	r := o.RegisterFleet("http://localhost/callback")
+	r := o.RegisterFleet("https://localhost/callback")
 	token := o.ExchangeCode(
 		r.ClientIdentifier,
 		r.ClientSecret,
 		o.AuthorizeAs(
 			r.ClientIdentifier,
-			"http://localhost/callback",
+			"https://localhost/callback",
 			"openid profile email",
 			"member",
 			"secret",
@@ -61,10 +61,10 @@ func TestSingleSignOnStopsWhenDirectoryDropsMember(t *testing.T) {
 	d := mock_client.New("")
 	d.AddEntry("unique-1", "member", "member@example.test", "secret", true)
 	o := flow_tester.New(t, base.WithDirectory(d))
-	r := o.RegisterFleet("http://localhost/callback")
+	r := o.RegisterFleet("https://localhost/callback")
 	first := o.AuthorizeAs(
 		r.ClientIdentifier,
-		"http://localhost/callback",
+		"https://localhost/callback",
 		constant.ScopeOpenIdentity,
 		"member",
 		"secret",
@@ -73,7 +73,7 @@ func TestSingleSignOnStopsWhenDirectoryDropsMember(t *testing.T) {
 	d.SetMember("member", false)
 	response := o.ResumeAuthorize(
 		r.ClientIdentifier,
-		"http://localhost/callback",
+		"https://localhost/callback",
 		first.AuthenticationCookie,
 		nil,
 	)
@@ -92,13 +92,13 @@ func TestSeededAdminClientAllowsProfileAndMail(t *testing.T) {
 
 func TestTokenLeavesProfileOutWithoutScope(t *testing.T) {
 	o := flow_tester.New(t)
-	r := o.RegisterFleet("http://localhost/callback")
+	r := o.RegisterFleet("https://localhost/callback")
 	token := o.ExchangeCode(
 		r.ClientIdentifier,
 		r.ClientSecret,
 		o.AuthorizeAs(
 			r.ClientIdentifier,
-			"http://localhost/callback",
+			"https://localhost/callback",
 			constant.ScopeOpenIdentity,
 			constant.FixtureMail,
 			constant.FixturePassword,
@@ -112,10 +112,10 @@ func TestTokenLeavesProfileOutWithoutScope(t *testing.T) {
 
 func TestSingleSignOnTokenCarriesProfile(t *testing.T) {
 	o := flow_tester.New(t)
-	r := o.RegisterFleet("http://localhost/callback")
+	r := o.RegisterFleet("https://localhost/callback")
 	first := o.AuthorizeAs(
 		r.ClientIdentifier,
-		"http://localhost/callback",
+		"https://localhost/callback",
 		constant.ScopeOpenIdentity,
 		constant.FixtureMail,
 		constant.FixturePassword,
@@ -126,7 +126,7 @@ func TestSingleSignOnTokenCarriesProfile(t *testing.T) {
 		r.ClientSecret,
 		o.ResumeAs(
 			r.ClientIdentifier,
-			"http://localhost/callback",
+			"https://localhost/callback",
 			first.AuthenticationCookie,
 			"openid profile",
 			nil,

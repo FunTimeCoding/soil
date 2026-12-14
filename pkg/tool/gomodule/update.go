@@ -4,11 +4,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/console"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/go_mod"
+	"github.com/funtimecoding/soil/pkg/project"
 	"github.com/funtimecoding/soil/pkg/runtime"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/strings/join/key_value"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/terminal"
+	"github.com/funtimecoding/soil/pkg/tool/gomodule/configuration"
+	"github.com/funtimecoding/soil/pkg/tool/gomodule/constant"
 )
 
 func update(
@@ -19,6 +22,18 @@ func update(
 	continueOnError bool,
 	token string,
 ) {
+	images := configuration.Load(directory).GolangImage
+
+	if missing := project.MissingFiles(directory, images); len(missing) > 0 {
+		t.Exitf(
+			"golang_image in %s lists missing files: %s\n",
+			constant.ConfigurationPath,
+			join.Comma(missing),
+		)
+
+		return
+	}
+
 	if len(exclusives) > 0 {
 		console.Format("Exclusive matches: %s\n", join.Comma(exclusives))
 	}
@@ -46,5 +61,6 @@ func update(
 		key_value.Equals(soil.VersionArgument, v.String()),
 	)
 	updateContainerFile(directory, v, token)
-	updateGitLabFile(directory, v.String())
+	updateGitLabFile(directory, v)
+	project.RaiseGolangFiles(directory, images, v)
 }

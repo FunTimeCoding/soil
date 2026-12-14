@@ -55,6 +55,7 @@ func TestEnvironmentWithoutTokenCallsThroughGate(t *testing.T) {
 	t.Setenv(constant.TokenEnvironment, "")
 	assert.FatalOnError(t, os.Unsetenv(constant.TokenEnvironment))
 	t.Setenv(webConstant.AuthorizationIssuerEnvironment, gate.Issuer())
+	t.Setenv(webConstant.AuthorizationTrustFileEnvironment, gate.TrustPath())
 	t.Setenv(
 		webConstant.AuthorizationClientIdentifierEnvironment,
 		m.ClientIdentifier,

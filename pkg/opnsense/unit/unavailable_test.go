@@ -12,7 +12,7 @@ import (
 func TestRestartingOpnsenseIsUnavailable(t *testing.T) {
 	s := upstream_server.New(
 		t,
-		upstream_server.WithTLS(),
+		upstream_server.WithSecure(),
 		upstream_server.WithStatus(http.StatusServiceUnavailable),
 	)
 	_, e := opnsense_tester.New(t, s.URL).Leases(t.Context(), "")

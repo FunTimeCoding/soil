@@ -24,11 +24,11 @@ func TestMachineTokenNamesClientAndDaemon(t *testing.T) {
 
 func TestUserAccessTokenNamesUserAndClient(t *testing.T) {
 	o := flow_tester.New(t)
-	r := o.RegisterFleet("http://localhost/callback")
+	r := o.RegisterFleet("https://localhost/callback")
 	token := o.ExchangeCode(
 		r.ClientIdentifier,
 		r.ClientSecret,
-		o.Authorize(r.ClientIdentifier, "http://localhost/callback"),
+		o.Authorize(r.ClientIdentifier, "https://localhost/callback"),
 	)
 	verified, e := o.VerifyAccessToken(token.AccessToken, "")
 	assert.FatalOnError(t, e)
@@ -56,11 +56,11 @@ func TestMachineTokenOpensOnlyItsDaemon(t *testing.T) {
 
 func TestIdentityTokenRefusedAsAccess(t *testing.T) {
 	o := flow_tester.New(t)
-	r := o.RegisterFleet("http://localhost/callback")
+	r := o.RegisterFleet("https://localhost/callback")
 	token := o.ExchangeCode(
 		r.ClientIdentifier,
 		r.ClientSecret,
-		o.Authorize(r.ClientIdentifier, "http://localhost/callback"),
+		o.Authorize(r.ClientIdentifier, "https://localhost/callback"),
 	)
 	status, _ := o.DaemonActor(
 		r.ClientIdentifier,
@@ -81,4 +81,20 @@ func TestMachineTokenNeedsDaemon(t *testing.T) {
 	c := o.MachineClient("alfa", "bravo")
 	status, _ := o.MachineToken(c, "")
 	assert.Integer(t, http.StatusBadRequest, status)
+}
+
+func TestClientAssertionRefused(t *testing.T) {
+	o := flow_tester.New(t)
+	c := o.MachineClient("alfa", "bravo")
+	status, refusal := o.AssertionToken(c.ClientIdentifier, true, "bravo")
+	assert.Integer(t, http.StatusUnauthorized, status)
+	assert.String(t, "invalid_client", refusal)
+}
+
+func TestClientAssertionWithoutIdentifierRefused(t *testing.T) {
+	o := flow_tester.New(t)
+	c := o.MachineClient("alfa", "bravo")
+	status, refusal := o.AssertionToken(c.ClientIdentifier, false, "bravo")
+	assert.Integer(t, http.StatusUnauthorized, status)
+	assert.String(t, "invalid_client", refusal)
 }

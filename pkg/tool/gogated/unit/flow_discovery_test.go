@@ -10,7 +10,7 @@ import (
 func TestDiscoveryNamesServedAddressAsIssuer(t *testing.T) {
 	o := flow_tester.New(t)
 	d := o.Discovery()
-	assert.String(t, fmt.Sprintf("http://localhost:%d", o.Port()), d.Issuer)
+	assert.String(t, fmt.Sprintf("https://localhost:%d", o.Port()), d.Issuer)
 }
 
 func TestDiscoveryAdvertisesProfileAndMail(t *testing.T) {
@@ -49,11 +49,11 @@ func TestJWKSReturnsKey(t *testing.T) {
 
 func TestAccessTokenNamesPublishedKey(t *testing.T) {
 	o := flow_tester.New(t)
-	r := o.Register([]string{"http://localhost/callback"})
+	r := o.Register([]string{"https://localhost/callback"})
 	tokens := o.ExchangeCode(
 		r.ClientIdentifier,
 		r.ClientSecret,
-		o.Authorize(r.ClientIdentifier, "http://localhost/callback"),
+		o.Authorize(r.ClientIdentifier, "https://localhost/callback"),
 	)
 	assert.String(
 		t,

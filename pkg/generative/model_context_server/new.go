@@ -5,7 +5,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/authorization/authorization_tester"
 	"github.com/funtimecoding/soil/pkg/web/authorization/client"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
-	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/option"
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
 	"testing"
@@ -17,12 +16,19 @@ func New(
 	o ...Option,
 ) *Server {
 	t.Helper()
-	result := &Server{t: t, web: w, pool: stall_client.New().Build()}
+	result := &Server{t: t, web: w}
 
 	for _, f := range o {
 		f(result)
 	}
 
+	b := stall_client.New()
+
+	if result.certificate != nil {
+		b.Trust(result.certificate.Roots())
+	}
+
+	result.pool = b.Build()
 	w.ServiceTokens = []string{constant.ModelContextTestToken}
 	w.Authorization = nil
 
@@ -30,9 +36,7 @@ func New(
 		var port int
 		port, result.listener = result.claim()
 		t.Cleanup(result.release)
-		result.callback = locator.New(webConstant.Localhost).
-			Insecure().
-			Port(port).
+		result.callback = result.origin(port).
 			Path(webConstant.CallbackPath).
 			String()
 		result.User = authorization_tester.User()

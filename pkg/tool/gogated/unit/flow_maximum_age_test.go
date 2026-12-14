@@ -16,12 +16,12 @@ import (
 func TestMaximumAgeExceededAsksAgain(t *testing.T) {
 	c := clock_tester.NewAt(time.Now())
 	o := flow_tester.New(t, base.WithClock(c.Now))
-	r := o.Register([]string{"http://localhost/callback"})
-	first := o.Authorize(r.ClientIdentifier, "http://localhost/callback")
+	r := o.Register([]string{"https://localhost/callback"})
+	first := o.Authorize(r.ClientIdentifier, "https://localhost/callback")
 	c.Advance(10 * time.Minute)
 	response := o.ResumeAuthorize(
 		r.ClientIdentifier,
-		"http://localhost/callback",
+		"https://localhost/callback",
 		first.AuthenticationCookie,
 		url.Values{constant.MaxAgeParameter: {"300"}},
 	)
@@ -33,12 +33,12 @@ func TestMaximumAgeExceededAsksAgain(t *testing.T) {
 func TestMaximumAgeWithinResumes(t *testing.T) {
 	c := clock_tester.NewAt(time.Now())
 	o := flow_tester.New(t, base.WithClock(c.Now))
-	r := o.Register([]string{"http://localhost/callback"})
-	first := o.Authorize(r.ClientIdentifier, "http://localhost/callback")
+	r := o.Register([]string{"https://localhost/callback"})
+	first := o.Authorize(r.ClientIdentifier, "https://localhost/callback")
 	c.Advance(10 * time.Minute)
 	response := o.ResumeAuthorize(
 		r.ClientIdentifier,
-		"http://localhost/callback",
+		"https://localhost/callback",
 		first.AuthenticationCookie,
 		url.Values{constant.MaxAgeParameter: {"3600"}},
 	)
@@ -52,11 +52,11 @@ func TestFreshPageOpensAfterSignInThroughGate(t *testing.T) {
 
 func TestMaximumAgeWithinIssuesIdentityToken(t *testing.T) {
 	o := flow_tester.New(t)
-	r := o.Register([]string{"http://localhost/callback"})
-	first := o.Authorize(r.ClientIdentifier, "http://localhost/callback")
+	r := o.Register([]string{"https://localhost/callback"})
+	first := o.Authorize(r.ClientIdentifier, "https://localhost/callback")
 	resumed := o.ResumeAs(
 		r.ClientIdentifier,
-		"http://localhost/callback",
+		"https://localhost/callback",
 		first.AuthenticationCookie,
 		"openid offline",
 		url.Values{constant.MaxAgeParameter: {"3600"}},

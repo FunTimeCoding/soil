@@ -15,11 +15,11 @@ func TestLoginWhileDirectoryIsAwaySaysSo(t *testing.T) {
 	d := mock_client.New("")
 	d.AddEntry("unique-1", "member", "member@example.test", "secret", true)
 	o := flow_tester.New(t, base.WithDirectory(d))
-	reg := o.Register([]string{"http://localhost/callback"})
+	reg := o.Register([]string{"https://localhost/callback"})
 	d.Failure = directory_tester.Down()
 	status, body := o.Login(
 		reg.ClientIdentifier,
-		"http://localhost/callback",
+		"https://localhost/callback",
 		"member",
 		"secret",
 		constant.SourceDirectory,
@@ -33,10 +33,10 @@ func TestWrongDirectoryPasswordIsStillRejected(t *testing.T) {
 	d := mock_client.New("")
 	d.AddEntry("unique-1", "member", "member@example.test", "secret", true)
 	o := flow_tester.New(t, base.WithDirectory(d))
-	reg := o.Register([]string{"http://localhost/callback"})
+	reg := o.Register([]string{"https://localhost/callback"})
 	status, body := o.Login(
 		reg.ClientIdentifier,
-		"http://localhost/callback",
+		"https://localhost/callback",
 		"member",
 		"wrong",
 		constant.SourceDirectory,
@@ -49,10 +49,10 @@ func TestLocalLoginWorksWhileDirectoryIsAway(t *testing.T) {
 	d := mock_client.New("")
 	d.Failure = directory_tester.Down()
 	o := flow_tester.New(t, base.WithDirectory(d))
-	reg := o.Register([]string{"http://localhost/callback"})
+	reg := o.Register([]string{"https://localhost/callback"})
 	status, _ := o.Login(
 		reg.ClientIdentifier,
-		"http://localhost/callback",
+		"https://localhost/callback",
 		constant.FixtureMail,
 		constant.FixturePassword,
 		constant.SourceLocal,

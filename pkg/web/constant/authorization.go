@@ -13,6 +13,7 @@ const (
 	AuthorizationClientSecretEnvironment     = "AUTHORIZATION_CLIENT_SECRET"
 	AuthorizationEncryptionSecretEnvironment = "AUTHORIZATION_ENCRYPTION_SECRET"
 	AuthorizationScopeEnvironment            = "AUTHORIZATION_SCOPE"
+	AuthorizationTrustFileEnvironment        = "AUTHORIZATION_TRUST_FILE"
 	CredentialMissingFormat                  = "%s not set, nor %s, %s and %s for gate, nor a sign-in: run gogate login\n"
 	CredentialFixtureChildEnvironment        = "CREDENTIAL_FIXTURE_CHILD"
 	SignInClient                             = "gogate"

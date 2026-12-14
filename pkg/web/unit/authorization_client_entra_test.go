@@ -75,9 +75,27 @@ func TestProtectedPageSendsItsPathToSignIn(t *testing.T) {
 }
 
 func TestCookiesStayPlainOverHttp(t *testing.T) {
+	c := client.New(
+		"http://issuer.example",
+		"delta",
+		"hotel",
+		constant.SignInPath,
+		"http://service.example/callback",
+		client.DeriveKey("foxtrot"),
+	)
+	t.Cleanup(c.Close)
+	assert.False(
+		t,
+		c.UserCookie(
+			signed_user.New("golf", "", "", "", time.Now().Add(time.Hour)),
+		).Secure,
+	)
+}
+
+func TestCookiesSecureThroughSignIn(t *testing.T) {
 	o := sign_on_tester.New(t)
-	assert.False(t, o.FlowCookie(o.Start("")).Secure)
-	assert.False(t, o.UserCookie(o.SignIn("")).Secure)
+	assert.True(t, o.FlowCookie(o.Start("")).Secure)
+	assert.True(t, o.UserCookie(o.SignIn("")).Secure)
 }
 
 func TestCookiesSecureOverHttps(t *testing.T) {

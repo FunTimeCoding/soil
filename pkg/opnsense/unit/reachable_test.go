@@ -11,7 +11,7 @@ import (
 func TestProbeAnswersWhenOpnsenseAnswers(t *testing.T) {
 	s := upstream_server.New(
 		t,
-		upstream_server.WithTLS(),
+		upstream_server.WithSecure(),
 		upstream_server.WithAnswer("{}"),
 	)
 	assert.FatalOnError(t, opnsense_tester.New(t, s.URL).Reachable(t.Context()))
@@ -20,7 +20,7 @@ func TestProbeAnswersWhenOpnsenseAnswers(t *testing.T) {
 func TestDeadKeyFailsProbe(t *testing.T) {
 	s := upstream_server.New(
 		t,
-		upstream_server.WithTLS(),
+		upstream_server.WithSecure(),
 		upstream_server.WithStatus(http.StatusUnauthorized),
 	)
 	assert.Error(t, opnsense_tester.New(t, s.URL).Reachable(t.Context()))

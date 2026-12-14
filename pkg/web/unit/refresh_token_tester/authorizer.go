@@ -16,7 +16,7 @@ func (o *Tester) Authorizer(
 		"bravo",
 		directory,
 		store,
-	)
+	).WithTrust(o.Gate.Roots())
 	o.t.Cleanup(result.Close)
 
 	return result

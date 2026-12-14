@@ -14,5 +14,5 @@ func (s *Server) Issuer() string {
 		s.t.Cleanup(s.release)
 	}
 
-	return locator.New(webConstant.Localhost).Insecure().Port(s.port).String()
+	return locator.New(webConstant.Localhost).Port(s.port).String()
 }

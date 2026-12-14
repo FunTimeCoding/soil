@@ -32,13 +32,16 @@ func (b *Builder) Build() *pool.Pool {
 		},
 	}
 
-	if b.insecure {
-		t.TLSClientConfig = &tls.Config{InsecureSkipVerify: true}
+	if b.insecure || b.roots != nil {
+		t.TLSClientConfig = &tls.Config{
+			InsecureSkipVerify: b.insecure,
+			RootCAs:            b.roots,
+		}
 	}
 
 	if b.browser {
 		t.ForceAttemptHTTP2 = false
-		t.DialTLSContext = browserDial(d, b.insecure)
+		t.DialTLSContext = browserDial(d, b.insecure, b.roots)
 	}
 
 	if b.socket != "" {

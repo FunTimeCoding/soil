@@ -11,7 +11,7 @@ import (
 func TestCancelledCallerNeverReachesProxmox(t *testing.T) {
 	s := upstream_server.New(
 		t,
-		upstream_server.WithTLS(),
+		upstream_server.WithSecure(),
 		upstream_server.WithAnswer(`{"data":{}}`),
 	)
 	host, port := upstream_server.HostPort(t, s.URL)

@@ -23,7 +23,7 @@ func New(t *testing.T) *Tester {
 		t.TempDir(),
 		result.Store,
 		func(locator string) { result.opened <- locator },
-	)
+	).WithTrust(gate.Roots())
 	t.Cleanup(result.SignIn.Close)
 
 	return result

@@ -14,7 +14,7 @@ import (
 func TestDeleteHostReportsMissingEntry(t *testing.T) {
 	s := upstream_server.New(
 		t,
-		upstream_server.WithTLS(),
+		upstream_server.WithSecure(),
 		upstream_server.WithAnswer(`{"result":"not found"}`),
 	)
 	e := opnsense_tester.New(t, s.URL).DeleteHost(
@@ -28,7 +28,7 @@ func TestDeleteHostReportsMissingEntry(t *testing.T) {
 func TestDeleteHostAcceptsDeleted(t *testing.T) {
 	s := upstream_server.New(
 		t,
-		upstream_server.WithTLS(),
+		upstream_server.WithSecure(),
 		upstream_server.WithAnswer(`{"result":"deleted"}`),
 	)
 	assert.FatalOnError(
@@ -40,7 +40,7 @@ func TestDeleteHostAcceptsDeleted(t *testing.T) {
 func TestAddHostRejectionIsValidation(t *testing.T) {
 	s := upstream_server.New(
 		t,
-		upstream_server.WithTLS(),
+		upstream_server.WithSecure(),
 		upstream_server.WithAnswer(
 			`{"result":"failed","validations":{"host.ip":"bad address"}}`,
 		),
@@ -53,7 +53,7 @@ func TestAddHostRejectionIsValidation(t *testing.T) {
 func TestAddHostFailingWithoutValidationsIsFault(t *testing.T) {
 	s := upstream_server.New(
 		t,
-		upstream_server.WithTLS(),
+		upstream_server.WithSecure(),
 		upstream_server.WithAnswer(`{"result":"failed"}`),
 	)
 	_, e := opnsense_tester.New(t, s.URL).AddHost(t.Context(), request.New())
@@ -68,7 +68,7 @@ func TestAddHostFailingWithoutValidationsIsFault(t *testing.T) {
 func TestSetHostOnUnknownEntryIsNotFound(t *testing.T) {
 	s := upstream_server.New(
 		t,
-		upstream_server.WithTLS(),
+		upstream_server.WithSecure(),
 		upstream_server.WithAnswer(`{"result":"failed"}`),
 	)
 	e := opnsense_tester.New(t, s.URL).SetHost(
@@ -86,7 +86,7 @@ func TestSetHostOnUnknownEntryIsNotFound(t *testing.T) {
 func TestSetHostRejectionIsValidation(t *testing.T) {
 	s := upstream_server.New(
 		t,
-		upstream_server.WithTLS(),
+		upstream_server.WithSecure(),
 		upstream_server.WithAnswer(
 			`{"result":"failed","validations":{"host.ip":"bad address"}}`,
 		),
@@ -103,7 +103,7 @@ func TestSetHostRejectionIsValidation(t *testing.T) {
 func TestAddHostReturnsIdentifier(t *testing.T) {
 	s := upstream_server.New(
 		t,
-		upstream_server.WithTLS(),
+		upstream_server.WithSecure(),
 		upstream_server.WithAnswer(`{"result":"saved","uuid":"a-b-c"}`),
 	)
 	result, e := opnsense_tester.New(t, s.URL).AddHost(

@@ -11,7 +11,7 @@ import (
 func TestCancelledCallerNeverReachesOpnsense(t *testing.T) {
 	s := upstream_server.New(
 		t,
-		upstream_server.WithTLS(),
+		upstream_server.WithSecure(),
 		upstream_server.WithAnswer(`{"rows":[]}`),
 	)
 	x, cancel := context.WithCancel(t.Context())

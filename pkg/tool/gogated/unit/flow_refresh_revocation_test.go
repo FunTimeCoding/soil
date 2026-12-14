@@ -17,7 +17,7 @@ func TestRefreshStopsWhenDirectoryDropsMember(t *testing.T) {
 	d := mock_client.New("")
 	d.AddEntry("unique-1", "member", "member@example.test", "secret", true)
 	o := flow_tester.New(t, base.WithDirectory(d))
-	r := o.RegisterFleet("http://localhost/callback")
+	r := o.RegisterFleet("https://localhost/callback")
 	_, token := o.SignedIn(r, "member", "secret", constant.SourceDirectory)
 	d.SetMember("member", false)
 	status, refusal := o.RefreshAttempt(
@@ -32,7 +32,7 @@ func TestRefreshStopsWhenDirectoryDropsMember(t *testing.T) {
 
 func TestSignOutEndsRotatedRefreshToken(t *testing.T) {
 	o := flow_tester.New(t)
-	r := o.RegisterFleet("http://localhost/callback")
+	r := o.RegisterFleet("https://localhost/callback")
 	a, token := o.SignedIn(
 		r,
 		constant.FixtureMail,
@@ -55,7 +55,7 @@ func TestSignOutEndsRotatedRefreshToken(t *testing.T) {
 
 func TestSignOutEndsSingleSignOnRefreshToken(t *testing.T) {
 	o := flow_tester.New(t)
-	r := o.RegisterFleet("http://localhost/callback")
+	r := o.RegisterFleet("https://localhost/callback")
 	a, _ := o.SignedIn(
 		r,
 		constant.FixtureMail,
@@ -67,7 +67,7 @@ func TestSignOutEndsSingleSignOnRefreshToken(t *testing.T) {
 		r.ClientSecret,
 		o.ResumeAs(
 			r.ClientIdentifier,
-			"http://localhost/callback",
+			"https://localhost/callback",
 			a.AuthenticationCookie,
 			"openid offline",
 			nil,
@@ -86,7 +86,7 @@ func TestRefreshWaitsWhileDirectoryIsAway(t *testing.T) {
 	d := mock_client.New("")
 	d.AddEntry("unique-1", "member", "member@example.test", "secret", true)
 	o := flow_tester.New(t, base.WithDirectory(d))
-	r := o.RegisterFleet("http://localhost/callback")
+	r := o.RegisterFleet("https://localhost/callback")
 	_, token := o.SignedIn(r, "member", "secret", constant.SourceDirectory)
 	d.Failure = directory_tester.Down()
 	status, refusal := o.RefreshAttempt(
@@ -101,7 +101,7 @@ func TestRefreshWaitsWhileDirectoryIsAway(t *testing.T) {
 
 func TestReplayedRefreshTokenIsRefused(t *testing.T) {
 	o := flow_tester.New(t)
-	r := o.RegisterFleet("http://localhost/callback")
+	r := o.RegisterFleet("https://localhost/callback")
 	_, token := o.SignedIn(
 		r,
 		constant.FixtureMail,
@@ -121,7 +121,7 @@ func TestReplayedRefreshTokenIsRefused(t *testing.T) {
 
 func TestRefreshStopsAfterSignOut(t *testing.T) {
 	o := flow_tester.New(t)
-	r := o.RegisterFleet("http://localhost/callback")
+	r := o.RegisterFleet("https://localhost/callback")
 	a, token := o.SignedIn(
 		r,
 		constant.FixtureMail,
@@ -140,7 +140,7 @@ func TestRefreshStopsAfterSignOut(t *testing.T) {
 
 func TestSignOutLeavesOtherSessionRefreshing(t *testing.T) {
 	o := flow_tester.New(t)
-	r := o.RegisterFleet("http://localhost/callback")
+	r := o.RegisterFleet("https://localhost/callback")
 	laptop, _ := o.SignedIn(
 		r,
 		constant.FixtureMail,
@@ -164,7 +164,7 @@ func TestSignOutLeavesOtherSessionRefreshing(t *testing.T) {
 
 func TestRevokingOtherSessionsKeepsCurrentRefreshing(t *testing.T) {
 	o := flow_tester.New(t)
-	r := o.RegisterFleet("http://localhost/callback")
+	r := o.RegisterFleet("https://localhost/callback")
 	laptop, kept := o.SignedIn(
 		r,
 		constant.FixtureMail,
@@ -195,7 +195,7 @@ func TestRevokingOtherSessionsKeepsCurrentRefreshing(t *testing.T) {
 func TestRefreshEndsThirtyDaysAfterSignIn(t *testing.T) {
 	c := clock_tester.NewAt(time.Now())
 	o := flow_tester.New(t, base.WithClock(c.Now))
-	r := o.RegisterFleet("http://localhost/callback")
+	r := o.RegisterFleet("https://localhost/callback")
 	_, token := o.SignedIn(
 		r,
 		constant.FixtureMail,

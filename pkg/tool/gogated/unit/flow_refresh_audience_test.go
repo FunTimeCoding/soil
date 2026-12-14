@@ -9,11 +9,16 @@ import (
 
 func TestRefreshNamesOneListedDaemon(t *testing.T) {
 	o := flow_tester.New(t)
-	c := o.DaemonClient("alfa", "http://localhost/callback", "bravo", "charlie")
+	c := o.DaemonClient(
+		"alfa",
+		"https://localhost/callback",
+		"bravo",
+		"charlie",
+	)
 	signed := o.ExchangeCode(
 		c.ClientIdentifier,
 		c.ClientSecret,
-		o.Authorize(c.ClientIdentifier, "http://localhost/callback"),
+		o.Authorize(c.ClientIdentifier, "https://localhost/callback"),
 	)
 	_, e := o.VerifyAccessToken(signed.AccessToken, "bravo")
 	assert.Error(t, e)
@@ -41,11 +46,11 @@ func TestRefreshNamesOneListedDaemon(t *testing.T) {
 
 func TestRefreshRefusesUnlistedDaemon(t *testing.T) {
 	o := flow_tester.New(t)
-	c := o.DaemonClient("alfa", "http://localhost/callback", "bravo")
+	c := o.DaemonClient("alfa", "https://localhost/callback", "bravo")
 	signed := o.ExchangeCode(
 		c.ClientIdentifier,
 		c.ClientSecret,
-		o.Authorize(c.ClientIdentifier, "http://localhost/callback"),
+		o.Authorize(c.ClientIdentifier, "https://localhost/callback"),
 	)
 	status, _ := o.RefreshFor(
 		c.ClientIdentifier,
@@ -58,11 +63,11 @@ func TestRefreshRefusesUnlistedDaemon(t *testing.T) {
 
 func TestRefreshRefusesDaemonListedAfterSignIn(t *testing.T) {
 	o := flow_tester.New(t)
-	c := o.DaemonClient("alfa", "http://localhost/callback", "bravo")
+	c := o.DaemonClient("alfa", "https://localhost/callback", "bravo")
 	signed := o.ExchangeCode(
 		c.ClientIdentifier,
 		c.ClientSecret,
-		o.Authorize(c.ClientIdentifier, "http://localhost/callback"),
+		o.Authorize(c.ClientIdentifier, "https://localhost/callback"),
 	)
 	o.UpdateAudiences(c.ClientIdentifier, "bravo", "charlie")
 	status, _ := o.RefreshFor(
@@ -76,12 +81,12 @@ func TestRefreshRefusesDaemonListedAfterSignIn(t *testing.T) {
 
 func TestSignInGrantsCurrentListing(t *testing.T) {
 	o := flow_tester.New(t)
-	c := o.DaemonClient("alfa", "http://localhost/callback", "bravo")
+	c := o.DaemonClient("alfa", "https://localhost/callback", "bravo")
 	o.UpdateAudiences(c.ClientIdentifier, "bravo", "charlie")
 	signed := o.ExchangeCode(
 		c.ClientIdentifier,
 		c.ClientSecret,
-		o.Authorize(c.ClientIdentifier, "http://localhost/callback"),
+		o.Authorize(c.ClientIdentifier, "https://localhost/callback"),
 	)
 	status, charlie := o.RefreshFor(
 		c.ClientIdentifier,
@@ -96,11 +101,11 @@ func TestSignInGrantsCurrentListing(t *testing.T) {
 
 func TestSignInTokenNamesGateOnly(t *testing.T) {
 	o := flow_tester.New(t)
-	c := o.DaemonClient("alfa", "http://localhost/callback", "bravo")
+	c := o.DaemonClient("alfa", "https://localhost/callback", "bravo")
 	signed := o.ExchangeCode(
 		c.ClientIdentifier,
 		c.ClientSecret,
-		o.Authorize(c.ClientIdentifier, "http://localhost/callback"),
+		o.Authorize(c.ClientIdentifier, "https://localhost/callback"),
 	)
 	_, e := o.VerifyAccessToken(signed.AccessToken, o.Issuer())
 	assert.FatalOnError(t, e)
@@ -110,11 +115,11 @@ func TestSignInTokenNamesGateOnly(t *testing.T) {
 
 func TestRefreshNamingNothingNamesGateOnly(t *testing.T) {
 	o := flow_tester.New(t)
-	c := o.DaemonClient("alfa", "http://localhost/callback", "bravo")
+	c := o.DaemonClient("alfa", "https://localhost/callback", "bravo")
 	signed := o.ExchangeCode(
 		c.ClientIdentifier,
 		c.ClientSecret,
-		o.Authorize(c.ClientIdentifier, "http://localhost/callback"),
+		o.Authorize(c.ClientIdentifier, "https://localhost/callback"),
 	)
 	refreshed := o.RefreshToken(
 		c.ClientIdentifier,
@@ -129,11 +134,16 @@ func TestRefreshNamingNothingNamesGateOnly(t *testing.T) {
 
 func TestStoredAccessTokenRecordsNamedAudienceOnly(t *testing.T) {
 	o := flow_tester.New(t)
-	c := o.DaemonClient("alfa", "http://localhost/callback", "bravo", "charlie")
+	c := o.DaemonClient(
+		"alfa",
+		"https://localhost/callback",
+		"bravo",
+		"charlie",
+	)
 	signed := o.ExchangeCode(
 		c.ClientIdentifier,
 		c.ClientSecret,
-		o.Authorize(c.ClientIdentifier, "http://localhost/callback"),
+		o.Authorize(c.ClientIdentifier, "https://localhost/callback"),
 	)
 	status, _ := o.RefreshFor(
 		c.ClientIdentifier,
