@@ -46,7 +46,11 @@ func New(
 		view: view.New(
 			layout.New(constant.Identity, webConstant.ThemePhosphor, favicon).
 				WithStyle(
-					join.Empty(constant.InlineStyle, webConstant.ChartStyle),
+					join.Empty(
+						constant.InlineStyle,
+						webConstant.ChartStyle,
+						webConstant.StripStyle,
+					),
 				).
 				WithLiveEndpoint(webConstant.LivePath).
 				WithItems(

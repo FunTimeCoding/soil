@@ -49,5 +49,6 @@ func (s *Server) alertDetail(
 		),
 		alert_page.ChartRegion(fingerprint),
 		alert_page.LogRegion(fingerprint),
+		alert_page.HistoryRegion(fingerprint),
 	)
 }

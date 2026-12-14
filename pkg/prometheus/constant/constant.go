@@ -99,7 +99,9 @@ const (
 )
 
 const (
-	AlertnameLabel = model.AlertNameLabel
+	AlertnameLabel  = model.AlertNameLabel
+	AlertStateLabel = "alertstate"
+	AlertsMetric    = "ALERTS"
 
 	SummaryLabel     = "summary"
 	DescriptionLabel = "description"

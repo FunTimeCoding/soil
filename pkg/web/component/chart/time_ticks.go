@@ -1,14 +1,16 @@
 package chart
 
 import (
-	"github.com/funtimecoding/soil/pkg/web/constant"
+	"github.com/funtimecoding/soil/pkg/web/time_tick"
 	"maragu.dev/gomponents"
 )
 
 func (c *Chart) timeTicks() []gomponents.Node {
-	if c.end.Sub(c.start) > constant.ChartHourSpan {
-		return c.dayTicks()
+	var result []gomponents.Node
+
+	for _, t := range time_tick.Ticks(c.start, c.end) {
+		result = append(result, c.tick(t.At, t.Label)...)
 	}
 
-	return c.hourTicks()
+	return result
 }

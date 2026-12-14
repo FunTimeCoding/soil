@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-func (o *Tester) LogOverview(labels map[string]string) *overview.Service {
+func (o *Tester) LabelledOverview(labels map[string]string) *overview.Service {
 	o.t.Helper()
 	fired := FiringAlert("alfa", "Bravo", labels)
 	started := ChartNow().Add(-10 * time.Minute)

@@ -13,7 +13,7 @@ func svgText(
 	value string,
 ) gomponents.Node {
 	return gomponents.El(
-		constant.ChartTextElement,
+		constant.TextElement,
 		gomponents.Attr("x", fmt.Sprintf("%.1f", x)),
 		gomponents.Attr("y", fmt.Sprintf("%.1f", y)),
 		gomponents.Attr("class", class),

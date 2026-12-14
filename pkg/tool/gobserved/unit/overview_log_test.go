@@ -12,7 +12,9 @@ import (
 
 func TestAlertLogsPodEventsAndLines(t *testing.T) {
 	a := alert_tester.New(t)
-	s := a.LogOverview(map[string]string{"namespace": "delta", "pod": "echo"})
+	s := a.LabelledOverview(
+		map[string]string{"namespace": "delta", "pod": "echo"},
+	)
 	a.Alfa().Loki.Answer(
 		`{job="loki.source.kubernetes_events", kind="Pod", name="echo", namespace="delta"}`,
 		message.NewDecoded(
@@ -43,7 +45,7 @@ func TestAlertLogsPodEventsAndLines(t *testing.T) {
 
 func TestAlertLogsContainerNarrowsLines(t *testing.T) {
 	a := alert_tester.New(t)
-	s := a.LogOverview(
+	s := a.LabelledOverview(
 		map[string]string{
 			"namespace": "delta",
 			"pod":       "echo",
@@ -64,7 +66,7 @@ func TestAlertLogsContainerNarrowsLines(t *testing.T) {
 
 func TestAlertLogsDeploymentEventsWithoutLines(t *testing.T) {
 	a := alert_tester.New(t)
-	s := a.LogOverview(
+	s := a.LabelledOverview(
 		map[string]string{"namespace": "delta", "deployment": "hotel"},
 	)
 	l, e := s.AlertLogs(t.Context(), "alfa", alert_tester.ChartNow())
@@ -82,7 +84,7 @@ func TestAlertLogsDeploymentEventsWithoutLines(t *testing.T) {
 
 func TestAlertLogsNodeEventsWithoutNamespace(t *testing.T) {
 	a := alert_tester.New(t)
-	s := a.LogOverview(map[string]string{"node": "india"})
+	s := a.LabelledOverview(map[string]string{"node": "india"})
 	_, e := s.AlertLogs(t.Context(), "alfa", alert_tester.ChartNow())
 	assert.FatalOnError(t, e)
 	assert.Strings(
@@ -96,7 +98,7 @@ func TestAlertLogsNodeEventsWithoutNamespace(t *testing.T) {
 
 func TestAlertLogsUnnamedAsksNothing(t *testing.T) {
 	a := alert_tester.New(t)
-	s := a.LogOverview(map[string]string{"instance": "juliett:9100"})
+	s := a.LabelledOverview(map[string]string{"instance": "juliett:9100"})
 	l, e := s.AlertLogs(t.Context(), "alfa", alert_tester.ChartNow())
 	assert.FatalOnError(t, e)
 	assert.False(t, l.Named)
@@ -106,7 +108,9 @@ func TestAlertLogsUnnamedAsksNothing(t *testing.T) {
 
 func TestAlertLogsRepeatedEventsFolded(t *testing.T) {
 	a := alert_tester.New(t)
-	s := a.LogOverview(map[string]string{"namespace": "delta", "pod": "echo"})
+	s := a.LabelledOverview(
+		map[string]string{"namespace": "delta", "pod": "echo"},
+	)
 	labels := map[string]string{
 		"reason":   "FailedScheduling",
 		"severity": "Warning",
@@ -141,7 +145,9 @@ func TestAlertLogsRepeatedEventsFolded(t *testing.T) {
 
 func TestAlertLogsCapped(t *testing.T) {
 	a := alert_tester.New(t)
-	s := a.LogOverview(map[string]string{"namespace": "delta", "pod": "echo"})
+	s := a.LabelledOverview(
+		map[string]string{"namespace": "delta", "pod": "echo"},
+	)
 	_, e := s.AlertLogs(t.Context(), "alfa", alert_tester.ChartNow())
 	assert.FatalOnError(t, e)
 	assert.Integers(t, []int{20, 40}, a.Alfa().Loki.Limits)
@@ -149,7 +155,9 @@ func TestAlertLogsCapped(t *testing.T) {
 
 func TestAlertLogsStructuredLevelRead(t *testing.T) {
 	a := alert_tester.New(t)
-	s := a.LogOverview(map[string]string{"namespace": "delta", "pod": "echo"})
+	s := a.LabelledOverview(
+		map[string]string{"namespace": "delta", "pod": "echo"},
+	)
 	a.Alfa().Loki.Answer(
 		`{namespace="delta", pod="echo"}`,
 		message.NewDecoded(
@@ -168,14 +176,18 @@ func TestAlertLogsStructuredLevelRead(t *testing.T) {
 
 func TestAlertLogsUnknownAlertNotFound(t *testing.T) {
 	a := alert_tester.New(t)
-	s := a.LogOverview(map[string]string{"namespace": "delta", "pod": "echo"})
+	s := a.LabelledOverview(
+		map[string]string{"namespace": "delta", "pod": "echo"},
+	)
 	_, e := s.AlertLogs(t.Context(), "missing", alert_tester.ChartNow())
 	assert.True(t, not_found.Is(e))
 }
 
 func TestAlertLogsLokiFailureAnswered(t *testing.T) {
 	a := alert_tester.New(t)
-	s := a.LogOverview(map[string]string{"namespace": "delta", "pod": "echo"})
+	s := a.LabelledOverview(
+		map[string]string{"namespace": "delta", "pod": "echo"},
+	)
 	a.Alfa().Loki.Failure = errors.New("loki refused")
 	_, e := s.AlertLogs(t.Context(), "alfa", alert_tester.ChartNow())
 	assert.Error(t, e)
@@ -183,7 +195,9 @@ func TestAlertLogsLokiFailureAnswered(t *testing.T) {
 
 func TestAlertLogsNewestFirstAcrossStreams(t *testing.T) {
 	a := alert_tester.New(t)
-	s := a.LogOverview(map[string]string{"namespace": "delta", "pod": "echo"})
+	s := a.LabelledOverview(
+		map[string]string{"namespace": "delta", "pod": "echo"},
+	)
 	older := alert_tester.ChartNow().Add(-5 * time.Minute)
 	a.Alfa().Loki.Answer(
 		`{job="loki.source.kubernetes_events", kind="Pod", name="echo", namespace="delta"}`,
@@ -223,7 +237,9 @@ func TestAlertLogsNewestFirstAcrossStreams(t *testing.T) {
 
 func TestAlertLogsSameReasonOtherMessageApart(t *testing.T) {
 	a := alert_tester.New(t)
-	s := a.LogOverview(map[string]string{"namespace": "delta", "pod": "echo"})
+	s := a.LabelledOverview(
+		map[string]string{"namespace": "delta", "pod": "echo"},
+	)
 	labels := map[string]string{"reason": "BackOff"}
 	a.Alfa().Loki.Answer(
 		`{job="loki.source.kubernetes_events", kind="Pod", name="echo", namespace="delta"}`,

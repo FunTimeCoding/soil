@@ -17,6 +17,7 @@ type Client struct {
 	targetsMetadata []v1.MetricMetadata
 	metadata        map[string][]v1.Metadata
 	rules           []*rule.Rule
+	status          v1.RuntimeinfoResult
 	moments         []time.Time
 	mutex           sync.Mutex
 	Failure         error
