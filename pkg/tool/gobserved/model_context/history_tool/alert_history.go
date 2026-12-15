@@ -1,0 +1,44 @@
+package history_tool
+
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/generative/mark/response"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/history_convert"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/model_context/history_tool/argument"
+	"github.com/mark3labs/mcp-go/mcp"
+)
+
+func (s *Server) alertHistory(
+	x context.Context,
+	_ mcp.CallToolRequest,
+	a argument.AlertHistory,
+) (*mcp.CallToolResult, error) {
+	w, e := historyWindow(a.Start, a.End)
+
+	if e != nil {
+		return s.answer(x, e)
+	}
+
+	var v []record.Record
+
+	if a.Name == "" {
+		v, e = s.reader.Recent(w)
+	} else {
+		v, e = s.reader.ByName(a.Name)
+		v = within(v, w)
+	}
+
+	if e != nil {
+		return s.answer(x, e)
+	}
+
+	limit := int(a.Limit)
+
+	if limit <= 0 {
+		limit = constant.HistoryPageLimit
+	}
+
+	return response.SuccessAny(history_convert.Page(v, limit, int(a.Offset)))
+}

@@ -1,9 +1,9 @@
 package server
 
 import (
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/store/record"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/store/record"
 )
 
 func toResponse(records []record.Record) []server.AlertsResponse {

@@ -18,5 +18,7 @@ func (o *Tester) Overview(
 		instances,
 		instances,
 		n,
+		o.recorder(),
+		o.clock,
 	)
 }

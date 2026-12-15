@@ -12,9 +12,17 @@ func (s *Service) Refresh(x context.Context) []error {
 	var errs []error
 
 	for _, i := range s.instances {
-		if e := s.readAlertmanager(x, i, result); e != nil {
+		v, e := s.readAlertmanager(x, i, result)
+
+		if e != nil {
 			result.Down = append(result.Down, i)
 			errs = append(errs, e)
+
+			continue
+		}
+
+		if _, f := s.recorder.Observe(i, v, s.clock()); f != nil {
+			errs = append(errs, f)
 		}
 	}
 
@@ -38,6 +46,7 @@ func (s *Service) Refresh(x context.Context) []error {
 	s.mutex.Lock()
 	previous := s.current
 	s.current = result
+	s.lastRead = s.clock()
 	s.mutex.Unlock()
 
 	if !previous.Read ||

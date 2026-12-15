@@ -8,7 +8,7 @@ import (
 	"strings"
 )
 
-func subtitle(labels map[string]string) string {
+func Subtitle(labels map[string]string) string {
 	parts := labelValues(labels, constant.IdentifyingLabels)
 
 	if len(parts) == 0 {

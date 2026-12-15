@@ -26,3 +26,5 @@ const (
 	WeekDays  int = 7
 	MonthDays     = WeekDays * MonthWeeks
 )
+
+const NoSpan = "-"

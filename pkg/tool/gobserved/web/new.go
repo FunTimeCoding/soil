@@ -2,6 +2,7 @@ package web
 
 import (
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/reader"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
@@ -18,6 +19,7 @@ func New(
 	m *metric.Service,
 	a *alert.Service,
 	o *overview.Service,
+	h *reader.Reader,
 	n face.EventNotifier,
 	i *instance.Inventory,
 	r face.Reporter,
@@ -39,6 +41,7 @@ func New(
 		metric:       m,
 		alerts:       a,
 		overview:     o,
+		history:      h,
 		notifier:     n,
 		instances:    instances,
 		namedGrafana: grafanas > 1,
@@ -57,6 +60,10 @@ func New(
 					navigation_item.New(
 						constant.MetricsPath,
 						constant.MetricsTitle,
+					),
+					navigation_item.New(
+						constant.HistoryPath,
+						constant.HistoryTitle,
 					),
 				),
 		),

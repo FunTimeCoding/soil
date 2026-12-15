@@ -13,6 +13,7 @@ const (
 	SilenceUsage      = "silence"
 	LogCommand        = "log"
 	LogUsage          = "log [container]"
+	HistoryUsage      = "history"
 	SentryUsage       = "sentry"
 	IssueUsage        = "issue [short identifier]"
 	ReleaseUsage      = "release"

@@ -11,6 +11,11 @@ type Client struct {
 	Exported       client.Export
 	Logs           map[string]client.LogResult
 	LogMetric      client.LogMetricResult
+	History        []client.HistoryRecord
+	Tops           []client.HistoryTop
+	HistoryStatus  client.HistoryStatus
+	HistoryNamed   []string
+	TopAsked       []client.GetHistoryTopParams
 	Posted         []client.SilenceRequest
 	AlertsAsked    []client.GetAlertsParams
 	RulesAsked     []client.GetRulesParams

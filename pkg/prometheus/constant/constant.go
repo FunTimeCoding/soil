@@ -168,3 +168,13 @@ var ExampleGroups = []string{
 	"pushgateway",
 	"reloader",
 }
+
+const (
+	HistoryNameColumn  = "name"
+	HistoryRetention   = 30 * 24 * time.Hour
+	HistoryRecentSpan  = time.Hour
+	HistoryTopSpan     = 7 * 24 * time.Hour
+	HistoryTopDefault  = 25
+	HistoryPageDefault = 5
+	HistoryPageMaximum = 25
+)

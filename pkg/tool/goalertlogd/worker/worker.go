@@ -2,8 +2,8 @@ package worker
 
 import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/outcome"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/types/metric"
-	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/types/outcome"
 	"github.com/funtimecoding/soil/pkg/worker"
 )
 

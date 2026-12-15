@@ -16,12 +16,12 @@ func episodeRow(
 ) gomponents.Node {
 	return html.Tr(
 		html.Td(gomponents.Text(time.FormatCompact(e.Start))),
-		html.Td(gomponents.Text(episodeLength(e.End.Sub(e.Start)))),
-		html.Td(gomponents.Text(subtitle(e.Labels))),
+		html.Td(gomponents.Text(time.FormatSpan(e.End.Sub(e.Start)))),
+		html.Td(gomponents.Text(Subtitle(e.Labels))),
 		html.Td(
 			gomponents.If(
 				e.Own,
-				badge.New(constant.HistoryOwnLabel).Color(accent(severity)).Node(),
+				badge.New(constant.HistoryOwnLabel).Color(Accent(severity)).Node(),
 			),
 			gomponents.If(
 				e.Firing,

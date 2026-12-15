@@ -41,12 +41,12 @@ func (s *Server) registerQueries() {
 				mcp.Description("PromQL query expression"),
 			),
 			mcp.WithString(
-				"start",
+				constant.StartParameter,
 				mcp.Required(),
 				mcp.Description("Start time (RFC3339 or duration like 1h)"),
 			),
 			mcp.WithString(
-				"end",
+				constant.EndParameter,
 				mcp.Description("End time (RFC3339, default now)"),
 			),
 			mcp.WithNumber(

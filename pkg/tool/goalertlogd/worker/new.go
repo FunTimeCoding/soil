@@ -3,8 +3,8 @@ package worker
 import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/outcome"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/types/metric"
-	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/types/outcome"
 	"github.com/funtimecoding/soil/pkg/worker"
 	"github.com/prometheus/client_golang/prometheus"
 	"time"

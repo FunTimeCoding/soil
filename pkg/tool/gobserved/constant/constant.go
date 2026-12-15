@@ -120,8 +120,16 @@ var (
 		"PostSilence",
 		"DeleteSilence",
 	}
-	RuleOperations = []string{"GetRules"}
-	LogOperations  = []string{"GetLogs", "GetLogMetric"}
+	RuleOperations    = []string{"GetRules"}
+	LogOperations     = []string{"GetLogs", "GetLogMetric"}
+	HistoryOperations = []string{
+		"GetHistory",
+		"GetHistoryAfter",
+		"GetHistoryByIdentifier",
+		"GetHistoryRecent",
+		"GetHistoryTop",
+		"GetHistoryStatus",
+	}
 )
 
 const FixtureSilenceBody = `{"alert":"Watchdog"}`

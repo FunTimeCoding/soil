@@ -5,7 +5,7 @@ import (
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 )
 
-func accent(severity string) string {
+func Accent(severity string) string {
 	switch severity {
 	case prometheusConstant.CriticalSeverity:
 		return webConstant.BadColor

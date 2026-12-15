@@ -1,7 +1,8 @@
 package dashboard_page
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/types/top"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/top"
+	"github.com/funtimecoding/soil/pkg/time"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/web/alert_page"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/web/component"
 	"github.com/funtimecoding/soil/pkg/web/component/table"
@@ -23,7 +24,7 @@ func Top(records []top.Record) gomponents.Node {
 					),
 				),
 				html.Td(gomponents.Textf("%d", r.Count)),
-				html.Td(gomponents.Text(duration(r.AverageDuration))),
+				html.Td(gomponents.Text(time.FormatSpan(r.AverageDuration))),
 				html.Td(gomponents.Textf("%d", r.CurrentlyFiring)),
 				html.Td(component.SeverityBadge(r.Severity)),
 			),

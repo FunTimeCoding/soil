@@ -12,7 +12,7 @@ import (
 func pendingRow(p *pending.Pending) gomponents.Node {
 	return html.Tr(
 		html.Td(gomponents.Text(p.Rule)),
-		html.Td(gomponents.Text(subtitle(p.Labels))),
+		html.Td(gomponents.Text(Subtitle(p.Labels))),
 		html.Td(
 			badge.New(join.Empty("fires ~", time.FormatCompact(p.Fires))).
 				Quiet().

@@ -517,6 +517,178 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /api/history:
+    get:
+      operationId: getHistory
+      description: Every recorded firing of the named alert, newest first.
+      parameters:
+      - name: name
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: The alert's records.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HistoryRecord"
+        "500":
+          description: Failed to read the history.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /api/history/after:
+    get:
+      operationId: getHistoryAfter
+      description: Records with an identifier above the given one, ascending - a cursor walk for consumers.
+      parameters:
+      - name: identifier
+        in: query
+        required: true
+        schema:
+          type: integer
+          minimum: 0
+      - name: limit
+        in: query
+        required: false
+        description: Records per page; 5 when omitted, at most 25.
+        schema:
+          type: integer
+          minimum: 1
+      responses:
+        "200":
+          description: The next records after the identifier.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HistoryRecord"
+        "500":
+          description: Failed to read the history.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /api/history/by-identifier:
+    get:
+      operationId: getHistoryByIdentifier
+      description: Records by identifier, ascending; unknown or pruned identifiers are absent from the result.
+      parameters:
+      - name: identifier
+        in: query
+        required: true
+        description: Repeatable; at most 25 are read.
+        schema:
+          type: array
+          items:
+            type: integer
+      responses:
+        "200":
+          description: The records that exist.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HistoryRecord"
+        "500":
+          description: Failed to read the history.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /api/history/recent:
+    get:
+      operationId: getHistoryRecent
+      description: Records started in the window; the last hour when neither end is named.
+      parameters:
+      - name: start
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+      - name: end
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+      responses:
+        "200":
+          description: The records started in the window, oldest first.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HistoryRecord"
+        "500":
+          description: Failed to read the history.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /api/history/top:
+    get:
+      operationId: getHistoryTop
+      description: The most frequent alerts in the window; the last week when neither end is named.
+      parameters:
+      - name: "n"
+        in: query
+        required: false
+        description: How many; 25 when omitted.
+        schema:
+          type: integer
+      - name: start
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+      - name: end
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+      responses:
+        "200":
+          description: The alerts by how often they fired.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HistoryTop"
+        "500":
+          description: Failed to read the history.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /api/history/status:
+    get:
+      operationId: getHistoryStatus
+      responses:
+        "200":
+          description: How many records, the newest identifier and the last read.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoryStatus"
+        "500":
+          description: Failed to read the history.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   parameters:
     Instance:
@@ -880,6 +1052,78 @@ components:
       required: [error]
       properties:
         error:
+          type: string
+    HistoryRecord:
+      type: object
+      required:
+      - identifier
+      - instance
+      - fingerprint
+      - name
+      - severity
+      - summary
+      - labels
+      - start
+      - status
+      properties:
+        identifier:
+          type: integer
+        instance:
+          description: The instance whose Alertmanager the alert fired on.
+          type: string
+        fingerprint:
+          type: string
+        name:
+          type: string
+        severity:
+          type: string
+        summary:
+          type: string
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+        start:
+          type: string
+        end:
+          type: string
+        status:
+          type: string
+          enum:
+          - firing
+          - resolved
+    HistoryTop:
+      type: object
+      required:
+      - name
+      - count
+      - averageDuration
+      - currentlyFiring
+      - severity
+      properties:
+        name:
+          type: string
+        count:
+          type: integer
+        averageDuration:
+          type: string
+        currentlyFiring:
+          type: integer
+        severity:
+          type: string
+    HistoryStatus:
+      type: object
+      required:
+      - totalRecords
+      - latestIdentifier
+      properties:
+        totalRecords:
+          type: integer
+        latestIdentifier:
+          description: The newest record's identifier, 0 when there are none - where a new consumer starts its cursor.
+          type: integer
+        lastPoll:
+          description: When the overview last read the Alertmanagers.
           type: string
     ErrorResponse:
       type: object

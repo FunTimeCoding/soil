@@ -11,8 +11,10 @@ import (
 )
 
 func History(h *alert_history.History) gomponents.Node {
+	title := html.H4(gomponents.Text(constant.HistoryTitle))
+
 	if len(h.Episodes) == 0 {
-		return absent(constant.HistoryQuiet)
+		return html.Section(title, absent(constant.HistoryQuiet))
 	}
 
 	s := strip.New(h.Start, h.End)
@@ -22,7 +24,7 @@ func History(h *alert_history.History) gomponents.Node {
 		v := span.New(e.Start, e.End, episodeTitle(e))
 
 		if e.Own {
-			v.Accent(accent(h.Severity))
+			v.Accent(Accent(h.Severity))
 		}
 
 		s.WithSpans(v)
@@ -32,5 +34,9 @@ func History(h *alert_history.History) gomponents.Node {
 		}
 	}
 
-	return html.Div(s.Node(), table.New().Headerless().Rows(rows).Node())
+	return html.Section(
+		title,
+		s.Node(),
+		table.New().Headerless().Rows(rows).Node(),
+	)
 }

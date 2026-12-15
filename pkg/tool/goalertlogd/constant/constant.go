@@ -2,6 +2,7 @@ package constant
 
 import (
 	"github.com/funtimecoding/soil/pkg/identity"
+	prometheusConstant "github.com/funtimecoding/soil/pkg/prometheus/constant"
 	"time"
 )
 
@@ -16,8 +17,6 @@ var Identity = identity.New(
 const (
 	PollInterval = time.Minute
 	Retention    = 30 * 24 * time.Hour
-	RecentSpan   = time.Hour
-	TopSpan      = 7 * 24 * time.Hour
 )
 
 const (
@@ -39,8 +38,8 @@ const (
 	RecentTitle    = "Recent"
 	RecentPath     = "/recent"
 
-	PageDefault = 5
-	PageMaximum = 25
+	PageDefault = prometheusConstant.HistoryPageDefault
+	PageMaximum = prometheusConstant.HistoryPageMaximum
 
 	DateFormat = "2006-01-02T15:04:05Z07:00"
 	Firing     = "firing"
@@ -58,6 +57,5 @@ const (
 
 	AlertsPath    = "/alerts"
 	NameParameter = "name"
-	NameColumn    = "name"
 	FilterFormat  = "2006-01-02T15:04"
 )

@@ -22,8 +22,8 @@ func alertCard(
 	result := card.New(a.Name).
 		Identifier(monitorConstant.GoAlert.StringIdentifier(a.Fingerprint)).
 		Preserve().
-		Accent(accent(a.Severity)).
-		Subtitle(subtitle(a.Labels))
+		Accent(Accent(a.Severity)).
+		Subtitle(Subtitle(a.Labels))
 	result.Link(DetailPath(a.Fingerprint))
 
 	if a.Start != nil {
@@ -41,7 +41,7 @@ func alertCard(
 	}
 
 	badges := []gomponents.Node{
-		badge.New(a.Severity).Color(accent(a.Severity)).Node(),
+		badge.New(a.Severity).Color(Accent(a.Severity)).Node(),
 	}
 
 	if len(a.SilencedBy()) > 0 {

@@ -19,13 +19,13 @@ func (s *Server) registerQueries() {
 				mcp.Description("LogQL log query"),
 			),
 			mcp.WithString(
-				"start",
+				constant.StartParameter,
 				mcp.Description(
 					"Start time (RFC3339 or a duration back like 1h, default 1h)",
 				),
 			),
 			mcp.WithString(
-				"end",
+				constant.EndParameter,
 				mcp.Description(
 					"End time (RFC3339 or a duration back, default now)",
 				),

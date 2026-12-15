@@ -3,11 +3,11 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/store"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/store/record"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/time/clock_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/generated/client"
-	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/store"
-	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/store/record"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/unit/service_tester"
 	"testing"

@@ -1,10 +1,10 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/goalertlogd/store/record"
+import "github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/store/record"
 
 func (s *Service) NewerAlerts(
 	identifier uint,
 	limit int,
 ) ([]record.Record, error) {
-	return s.store.Newer(identifier, limit)
+	return s.reader.Newer(identifier, limit)
 }

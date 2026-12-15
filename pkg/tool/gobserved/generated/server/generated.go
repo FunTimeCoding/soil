@@ -23,6 +23,24 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// Defines values for HistoryRecordStatus.
+const (
+	Firing   HistoryRecordStatus = "firing"
+	Resolved HistoryRecordStatus = "resolved"
+)
+
+// Valid indicates whether the value is a known member of the HistoryRecordStatus enum.
+func (e HistoryRecordStatus) Valid() bool {
+	switch e {
+	case Firing:
+		return true
+	case Resolved:
+		return true
+	default:
+		return false
+	}
+}
+
 // Alert defines model for Alert.
 type Alert struct {
 	Fingerprint string             `json:"fingerprint"`
@@ -105,6 +123,44 @@ type GitPanel struct {
 	Thresholds *map[string]float64 `json:"thresholds,omitempty"`
 	Title      string              `json:"title"`
 	Unit       *string             `json:"unit,omitempty"`
+}
+
+// HistoryRecord defines model for HistoryRecord.
+type HistoryRecord struct {
+	End         *string `json:"end,omitempty"`
+	Fingerprint string  `json:"fingerprint"`
+	Identifier  int     `json:"identifier"`
+
+	// Instance The instance whose Alertmanager the alert fired on.
+	Instance string              `json:"instance"`
+	Labels   map[string]string   `json:"labels"`
+	Name     string              `json:"name"`
+	Severity string              `json:"severity"`
+	Start    string              `json:"start"`
+	Status   HistoryRecordStatus `json:"status"`
+	Summary  string              `json:"summary"`
+}
+
+// HistoryRecordStatus defines model for HistoryRecord.Status.
+type HistoryRecordStatus string
+
+// HistoryStatus defines model for HistoryStatus.
+type HistoryStatus struct {
+	// LastPoll When the overview last read the Alertmanagers.
+	LastPoll *string `json:"lastPoll,omitempty"`
+
+	// LatestIdentifier The newest record's identifier, 0 when there are none - where a new consumer starts its cursor.
+	LatestIdentifier int `json:"latestIdentifier"`
+	TotalRecords     int `json:"totalRecords"`
+}
+
+// HistoryTop defines model for HistoryTop.
+type HistoryTop struct {
+	AverageDuration string `json:"averageDuration"`
+	Count           int    `json:"count"`
+	CurrentlyFiring int    `json:"currentlyFiring"`
+	Name            string `json:"name"`
+	Severity        string `json:"severity"`
 }
 
 // LogEntry defines model for LogEntry.
@@ -284,6 +340,39 @@ type GetDashboardQueriesParams struct {
 	Instance *Instance `form:"instance,omitempty" json:"instance,omitempty"`
 }
 
+// GetHistoryParams defines parameters for GetHistory.
+type GetHistoryParams struct {
+	Name string `form:"name" json:"name"`
+}
+
+// GetHistoryAfterParams defines parameters for GetHistoryAfter.
+type GetHistoryAfterParams struct {
+	Identifier int `form:"identifier" json:"identifier"`
+
+	// Limit Records per page; 5 when omitted, at most 25.
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetHistoryByIdentifierParams defines parameters for GetHistoryByIdentifier.
+type GetHistoryByIdentifierParams struct {
+	// Identifier Repeatable; at most 25 are read.
+	Identifier []int `form:"identifier" json:"identifier"`
+}
+
+// GetHistoryRecentParams defines parameters for GetHistoryRecent.
+type GetHistoryRecentParams struct {
+	Start *time.Time `form:"start,omitempty" json:"start,omitempty"`
+	End   *time.Time `form:"end,omitempty" json:"end,omitempty"`
+}
+
+// GetHistoryTopParams defines parameters for GetHistoryTop.
+type GetHistoryTopParams struct {
+	// N How many; 25 when omitted.
+	N     *int       `form:"n,omitempty" json:"n,omitempty"`
+	Start *time.Time `form:"start,omitempty" json:"start,omitempty"`
+	End   *time.Time `form:"end,omitempty" json:"end,omitempty"`
+}
+
 // GetLogsParams defines parameters for GetLogs.
 type GetLogsParams struct {
 	// Instance Inventory instance; optional where only one instance has the part asked for.
@@ -391,6 +480,24 @@ type ServerInterface interface {
 
 	// (GET /api/dashboards/{identifier}/queries)
 	GetDashboardQueries(w http.ResponseWriter, r *http.Request, identifier string, params GetDashboardQueriesParams)
+
+	// (GET /api/history)
+	GetHistory(w http.ResponseWriter, r *http.Request, params GetHistoryParams)
+
+	// (GET /api/history/after)
+	GetHistoryAfter(w http.ResponseWriter, r *http.Request, params GetHistoryAfterParams)
+
+	// (GET /api/history/by-identifier)
+	GetHistoryByIdentifier(w http.ResponseWriter, r *http.Request, params GetHistoryByIdentifierParams)
+
+	// (GET /api/history/recent)
+	GetHistoryRecent(w http.ResponseWriter, r *http.Request, params GetHistoryRecentParams)
+
+	// (GET /api/history/status)
+	GetHistoryStatus(w http.ResponseWriter, r *http.Request)
+
+	// (GET /api/history/top)
+	GetHistoryTop(w http.ResponseWriter, r *http.Request, params GetHistoryTopParams)
 
 	// (GET /api/logs)
 	GetLogs(w http.ResponseWriter, r *http.Request, params GetLogsParams)
@@ -707,6 +814,237 @@ func (siw *ServerInterfaceWrapper) GetDashboardQueries(w http.ResponseWriter, r 
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.GetDashboardQueries(w, r, identifier, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetHistory operation middleware
+func (siw *ServerInterfaceWrapper) GetHistory(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetHistoryParams
+
+	// ------------- Required query parameter "name" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "name", r.URL.Query(), &params.Name, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "name"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "name", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetHistory(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetHistoryAfter operation middleware
+func (siw *ServerInterfaceWrapper) GetHistoryAfter(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetHistoryAfterParams
+
+	// ------------- Required query parameter "identifier" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "identifier", r.URL.Query(), &params.Identifier, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "identifier"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "identifier", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetHistoryAfter(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetHistoryByIdentifier operation middleware
+func (siw *ServerInterfaceWrapper) GetHistoryByIdentifier(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetHistoryByIdentifierParams
+
+	// ------------- Required query parameter "identifier" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "identifier", r.URL.Query(), &params.Identifier, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "identifier"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "identifier", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetHistoryByIdentifier(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetHistoryRecent operation middleware
+func (siw *ServerInterfaceWrapper) GetHistoryRecent(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetHistoryRecentParams
+
+	// ------------- Optional query parameter "start" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "start", r.URL.Query(), &params.Start, runtime.BindQueryParameterOptions{Type: "string", Format: "date-time"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "start"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "start", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "end" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "end", r.URL.Query(), &params.End, runtime.BindQueryParameterOptions{Type: "string", Format: "date-time"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "end"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "end", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetHistoryRecent(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetHistoryStatus operation middleware
+func (siw *ServerInterfaceWrapper) GetHistoryStatus(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetHistoryStatus(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetHistoryTop operation middleware
+func (siw *ServerInterfaceWrapper) GetHistoryTop(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetHistoryTopParams
+
+	// ------------- Optional query parameter "n" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "n", r.URL.Query(), &params.N, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "n"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "n", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "start" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "start", r.URL.Query(), &params.Start, runtime.BindQueryParameterOptions{Type: "string", Format: "date-time"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "start"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "start", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "end" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "end", r.URL.Query(), &params.End, runtime.BindQueryParameterOptions{Type: "string", Format: "date-time"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "end"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "end", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetHistoryTop(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -1275,6 +1613,12 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/rules", wrapper.GetRules)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/logs", wrapper.GetLogs)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/logs/metric", wrapper.GetLogMetric)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/history", wrapper.GetHistory)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/history/after", wrapper.GetHistoryAfter)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/history/by-identifier", wrapper.GetHistoryByIdentifier)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/history/recent", wrapper.GetHistoryRecent)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/history/top", wrapper.GetHistoryTop)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/history/status", wrapper.GetHistoryStatus)
 
 	return m
 }
@@ -1668,6 +2012,221 @@ func (response GetDashboardQueries503JSONResponse) VisitGetDashboardQueriesRespo
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetHistoryRequestObject struct {
+	Params GetHistoryParams
+}
+
+type GetHistoryResponseObject interface {
+	VisitGetHistoryResponse(w http.ResponseWriter) error
+}
+
+type GetHistory200JSONResponse []HistoryRecord
+
+func (response GetHistory200JSONResponse) VisitGetHistoryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetHistory500JSONResponse ErrorResponse
+
+func (response GetHistory500JSONResponse) VisitGetHistoryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetHistoryAfterRequestObject struct {
+	Params GetHistoryAfterParams
+}
+
+type GetHistoryAfterResponseObject interface {
+	VisitGetHistoryAfterResponse(w http.ResponseWriter) error
+}
+
+type GetHistoryAfter200JSONResponse []HistoryRecord
+
+func (response GetHistoryAfter200JSONResponse) VisitGetHistoryAfterResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetHistoryAfter500JSONResponse ErrorResponse
+
+func (response GetHistoryAfter500JSONResponse) VisitGetHistoryAfterResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetHistoryByIdentifierRequestObject struct {
+	Params GetHistoryByIdentifierParams
+}
+
+type GetHistoryByIdentifierResponseObject interface {
+	VisitGetHistoryByIdentifierResponse(w http.ResponseWriter) error
+}
+
+type GetHistoryByIdentifier200JSONResponse []HistoryRecord
+
+func (response GetHistoryByIdentifier200JSONResponse) VisitGetHistoryByIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetHistoryByIdentifier500JSONResponse ErrorResponse
+
+func (response GetHistoryByIdentifier500JSONResponse) VisitGetHistoryByIdentifierResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetHistoryRecentRequestObject struct {
+	Params GetHistoryRecentParams
+}
+
+type GetHistoryRecentResponseObject interface {
+	VisitGetHistoryRecentResponse(w http.ResponseWriter) error
+}
+
+type GetHistoryRecent200JSONResponse []HistoryRecord
+
+func (response GetHistoryRecent200JSONResponse) VisitGetHistoryRecentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetHistoryRecent500JSONResponse ErrorResponse
+
+func (response GetHistoryRecent500JSONResponse) VisitGetHistoryRecentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetHistoryStatusRequestObject struct {
+}
+
+type GetHistoryStatusResponseObject interface {
+	VisitGetHistoryStatusResponse(w http.ResponseWriter) error
+}
+
+type GetHistoryStatus200JSONResponse HistoryStatus
+
+func (response GetHistoryStatus200JSONResponse) VisitGetHistoryStatusResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetHistoryStatus500JSONResponse ErrorResponse
+
+func (response GetHistoryStatus500JSONResponse) VisitGetHistoryStatusResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetHistoryTopRequestObject struct {
+	Params GetHistoryTopParams
+}
+
+type GetHistoryTopResponseObject interface {
+	VisitGetHistoryTopResponse(w http.ResponseWriter) error
+}
+
+type GetHistoryTop200JSONResponse []HistoryTop
+
+func (response GetHistoryTop200JSONResponse) VisitGetHistoryTopResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetHistoryTop500JSONResponse ErrorResponse
+
+func (response GetHistoryTop500JSONResponse) VisitGetHistoryTopResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -2154,6 +2713,24 @@ type StrictServerInterface interface {
 	// (GET /api/dashboards/{identifier}/queries)
 	GetDashboardQueries(ctx context.Context, request GetDashboardQueriesRequestObject) (GetDashboardQueriesResponseObject, error)
 
+	// (GET /api/history)
+	GetHistory(ctx context.Context, request GetHistoryRequestObject) (GetHistoryResponseObject, error)
+
+	// (GET /api/history/after)
+	GetHistoryAfter(ctx context.Context, request GetHistoryAfterRequestObject) (GetHistoryAfterResponseObject, error)
+
+	// (GET /api/history/by-identifier)
+	GetHistoryByIdentifier(ctx context.Context, request GetHistoryByIdentifierRequestObject) (GetHistoryByIdentifierResponseObject, error)
+
+	// (GET /api/history/recent)
+	GetHistoryRecent(ctx context.Context, request GetHistoryRecentRequestObject) (GetHistoryRecentResponseObject, error)
+
+	// (GET /api/history/status)
+	GetHistoryStatus(ctx context.Context, request GetHistoryStatusRequestObject) (GetHistoryStatusResponseObject, error)
+
+	// (GET /api/history/top)
+	GetHistoryTop(ctx context.Context, request GetHistoryTopRequestObject) (GetHistoryTopResponseObject, error)
+
 	// (GET /api/logs)
 	GetLogs(ctx context.Context, request GetLogsRequestObject) (GetLogsResponseObject, error)
 
@@ -2345,6 +2922,160 @@ func (sh *strictHandler) GetDashboardQueries(w http.ResponseWriter, r *http.Requ
 	}
 }
 
+// GetHistory operation middleware
+func (sh *strictHandler) GetHistory(w http.ResponseWriter, r *http.Request, params GetHistoryParams) {
+	var request GetHistoryRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetHistory(ctx, request.(GetHistoryRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetHistory")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetHistoryResponseObject); ok {
+		if err := validResponse.VisitGetHistoryResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetHistoryAfter operation middleware
+func (sh *strictHandler) GetHistoryAfter(w http.ResponseWriter, r *http.Request, params GetHistoryAfterParams) {
+	var request GetHistoryAfterRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetHistoryAfter(ctx, request.(GetHistoryAfterRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetHistoryAfter")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetHistoryAfterResponseObject); ok {
+		if err := validResponse.VisitGetHistoryAfterResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetHistoryByIdentifier operation middleware
+func (sh *strictHandler) GetHistoryByIdentifier(w http.ResponseWriter, r *http.Request, params GetHistoryByIdentifierParams) {
+	var request GetHistoryByIdentifierRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetHistoryByIdentifier(ctx, request.(GetHistoryByIdentifierRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetHistoryByIdentifier")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetHistoryByIdentifierResponseObject); ok {
+		if err := validResponse.VisitGetHistoryByIdentifierResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetHistoryRecent operation middleware
+func (sh *strictHandler) GetHistoryRecent(w http.ResponseWriter, r *http.Request, params GetHistoryRecentParams) {
+	var request GetHistoryRecentRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetHistoryRecent(ctx, request.(GetHistoryRecentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetHistoryRecent")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetHistoryRecentResponseObject); ok {
+		if err := validResponse.VisitGetHistoryRecentResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetHistoryStatus operation middleware
+func (sh *strictHandler) GetHistoryStatus(w http.ResponseWriter, r *http.Request) {
+	var request GetHistoryStatusRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetHistoryStatus(ctx, request.(GetHistoryStatusRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetHistoryStatus")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetHistoryStatusResponseObject); ok {
+		if err := validResponse.VisitGetHistoryStatusResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetHistoryTop operation middleware
+func (sh *strictHandler) GetHistoryTop(w http.ResponseWriter, r *http.Request, params GetHistoryTopParams) {
+	var request GetHistoryTopRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetHistoryTop(ctx, request.(GetHistoryTopRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetHistoryTop")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetHistoryTopResponseObject); ok {
+		if err := validResponse.VisitGetHistoryTopResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // GetLogs operation middleware
 func (sh *strictHandler) GetLogs(w http.ResponseWriter, r *http.Request, params GetLogsParams) {
 	var request GetLogsRequestObject
@@ -2514,50 +3245,62 @@ func (sh *strictHandler) DeleteSilence(w http.ResponseWriter, r *http.Request, i
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
-	"2lbhKyqNMrlpZ/M8m+dXNs/d7n8BAAD//w==",
+	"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",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

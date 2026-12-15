@@ -18,7 +18,7 @@ func silenceRow(s *silence.Silence) gomponents.Node {
 
 	if s.Matching == 0 {
 		matching = badge.New(constant.StaleSilence).
-			Color(accent(prometheusConstant.WarningSeverity))
+			Color(Accent(prometheusConstant.WarningSeverity))
 	}
 
 	var ends string

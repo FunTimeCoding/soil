@@ -17,6 +17,24 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// Defines values for HistoryRecordStatus.
+const (
+	Firing   HistoryRecordStatus = "firing"
+	Resolved HistoryRecordStatus = "resolved"
+)
+
+// Valid indicates whether the value is a known member of the HistoryRecordStatus enum.
+func (e HistoryRecordStatus) Valid() bool {
+	switch e {
+	case Firing:
+		return true
+	case Resolved:
+		return true
+	default:
+		return false
+	}
+}
+
 // Alert defines model for Alert.
 type Alert struct {
 	Fingerprint string             `json:"fingerprint"`
@@ -99,6 +117,44 @@ type GitPanel struct {
 	Thresholds *map[string]float64 `json:"thresholds,omitempty"`
 	Title      string              `json:"title"`
 	Unit       *string             `json:"unit,omitempty"`
+}
+
+// HistoryRecord defines model for HistoryRecord.
+type HistoryRecord struct {
+	End         *string `json:"end,omitempty"`
+	Fingerprint string  `json:"fingerprint"`
+	Identifier  int     `json:"identifier"`
+
+	// Instance The instance whose Alertmanager the alert fired on.
+	Instance string              `json:"instance"`
+	Labels   map[string]string   `json:"labels"`
+	Name     string              `json:"name"`
+	Severity string              `json:"severity"`
+	Start    string              `json:"start"`
+	Status   HistoryRecordStatus `json:"status"`
+	Summary  string              `json:"summary"`
+}
+
+// HistoryRecordStatus defines model for HistoryRecord.Status.
+type HistoryRecordStatus string
+
+// HistoryStatus defines model for HistoryStatus.
+type HistoryStatus struct {
+	// LastPoll When the overview last read the Alertmanagers.
+	LastPoll *string `json:"lastPoll,omitempty"`
+
+	// LatestIdentifier The newest record's identifier, 0 when there are none - where a new consumer starts its cursor.
+	LatestIdentifier int `json:"latestIdentifier"`
+	TotalRecords     int `json:"totalRecords"`
+}
+
+// HistoryTop defines model for HistoryTop.
+type HistoryTop struct {
+	AverageDuration string `json:"averageDuration"`
+	Count           int    `json:"count"`
+	CurrentlyFiring int    `json:"currentlyFiring"`
+	Name            string `json:"name"`
+	Severity        string `json:"severity"`
 }
 
 // LogEntry defines model for LogEntry.
@@ -276,6 +332,39 @@ type GetDashboardExportParams struct {
 type GetDashboardQueriesParams struct {
 	// Instance Inventory instance; optional where only one instance has the part asked for.
 	Instance *Instance `form:"instance,omitempty" json:"instance,omitempty"`
+}
+
+// GetHistoryParams defines parameters for GetHistory.
+type GetHistoryParams struct {
+	Name string `form:"name" json:"name"`
+}
+
+// GetHistoryAfterParams defines parameters for GetHistoryAfter.
+type GetHistoryAfterParams struct {
+	Identifier int `form:"identifier" json:"identifier"`
+
+	// Limit Records per page; 5 when omitted, at most 25.
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetHistoryByIdentifierParams defines parameters for GetHistoryByIdentifier.
+type GetHistoryByIdentifierParams struct {
+	// Identifier Repeatable; at most 25 are read.
+	Identifier []int `form:"identifier" json:"identifier"`
+}
+
+// GetHistoryRecentParams defines parameters for GetHistoryRecent.
+type GetHistoryRecentParams struct {
+	Start *time.Time `form:"start,omitempty" json:"start,omitempty"`
+	End   *time.Time `form:"end,omitempty" json:"end,omitempty"`
+}
+
+// GetHistoryTopParams defines parameters for GetHistoryTop.
+type GetHistoryTopParams struct {
+	// N How many; 25 when omitted.
+	N     *int       `form:"n,omitempty" json:"n,omitempty"`
+	Start *time.Time `form:"start,omitempty" json:"start,omitempty"`
+	End   *time.Time `form:"end,omitempty" json:"end,omitempty"`
 }
 
 // GetLogsParams defines parameters for GetLogs.
@@ -457,6 +546,34 @@ type ClientInterface interface {
 	// GetDashboardQueries performs a GET /api/dashboards/{identifier}/queries (the `GetDashboardQueries` operationId) request.
 	GetDashboardQueries(ctx context.Context, identifier string, params *GetDashboardQueriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetHistory performs a GET /api/history (the `GetHistory` operationId) request.
+	//
+	// Every recorded firing of the named alert, newest first.
+	GetHistory(ctx context.Context, params *GetHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetHistoryAfter performs a GET /api/history/after (the `GetHistoryAfter` operationId) request.
+	//
+	// Records with an identifier above the given one, ascending - a cursor walk for consumers.
+	GetHistoryAfter(ctx context.Context, params *GetHistoryAfterParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetHistoryByIdentifier performs a GET /api/history/by-identifier (the `GetHistoryByIdentifier` operationId) request.
+	//
+	// Records by identifier, ascending; unknown or pruned identifiers are absent from the result.
+	GetHistoryByIdentifier(ctx context.Context, params *GetHistoryByIdentifierParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetHistoryRecent performs a GET /api/history/recent (the `GetHistoryRecent` operationId) request.
+	//
+	// Records started in the window; the last hour when neither end is named.
+	GetHistoryRecent(ctx context.Context, params *GetHistoryRecentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetHistoryStatus performs a GET /api/history/status (the `GetHistoryStatus` operationId) request.
+	GetHistoryStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetHistoryTop performs a GET /api/history/top (the `GetHistoryTop` operationId) request.
+	//
+	// The most frequent alerts in the window; the last week when neither end is named.
+	GetHistoryTop(ctx context.Context, params *GetHistoryTopParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetLogs performs a GET /api/logs (the `GetLogs` operationId) request.
 	GetLogs(ctx context.Context, params *GetLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -536,6 +653,94 @@ func (c *Client) GetDashboardExport(ctx context.Context, identifier string, para
 // GetDashboardQueries performs a GET /api/dashboards/{identifier}/queries (the `GetDashboardQueries` operationId) request.
 func (c *Client) GetDashboardQueries(ctx context.Context, identifier string, params *GetDashboardQueriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDashboardQueriesRequest(c.Server, identifier, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetHistory performs a GET /api/history (the `GetHistory` operationId) request.
+//
+// Every recorded firing of the named alert, newest first.
+func (c *Client) GetHistory(ctx context.Context, params *GetHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetHistoryRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetHistoryAfter performs a GET /api/history/after (the `GetHistoryAfter` operationId) request.
+//
+// Records with an identifier above the given one, ascending - a cursor walk for consumers.
+func (c *Client) GetHistoryAfter(ctx context.Context, params *GetHistoryAfterParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetHistoryAfterRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetHistoryByIdentifier performs a GET /api/history/by-identifier (the `GetHistoryByIdentifier` operationId) request.
+//
+// Records by identifier, ascending; unknown or pruned identifiers are absent from the result.
+func (c *Client) GetHistoryByIdentifier(ctx context.Context, params *GetHistoryByIdentifierParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetHistoryByIdentifierRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetHistoryRecent performs a GET /api/history/recent (the `GetHistoryRecent` operationId) request.
+//
+// Records started in the window; the last hour when neither end is named.
+func (c *Client) GetHistoryRecent(ctx context.Context, params *GetHistoryRecentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetHistoryRecentRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetHistoryStatus performs a GET /api/history/status (the `GetHistoryStatus` operationId) request.
+func (c *Client) GetHistoryStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetHistoryStatusRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetHistoryTop performs a GET /api/history/top (the `GetHistoryTop` operationId) request.
+//
+// The most frequent alerts in the window; the last week when neither end is named.
+func (c *Client) GetHistoryTop(ctx context.Context, params *GetHistoryTopParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetHistoryTopRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -1003,6 +1208,343 @@ func NewGetDashboardQueriesRequest(server string, identifier string, params *Get
 		if params.Instance != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "instance", *params.Instance, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetHistoryRequest constructs an http.Request for the GetHistory method
+func NewGetHistoryRequest(server string, params *GetHistoryParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/history")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetHistoryAfterRequest constructs an http.Request for the GetHistoryAfter method
+func NewGetHistoryAfterRequest(server string, params *GetHistoryAfterParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/history/after")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "identifier", params.Identifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetHistoryByIdentifierRequest constructs an http.Request for the GetHistoryByIdentifier method
+func NewGetHistoryByIdentifierRequest(server string, params *GetHistoryByIdentifierParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/history/by-identifier")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Identifier != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "identifier", params.Identifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetHistoryRecentRequest constructs an http.Request for the GetHistoryRecent method
+func NewGetHistoryRecentRequest(server string, params *GetHistoryRecentParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/history/recent")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Start != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "start", *params.Start, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.End != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "end", *params.End, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetHistoryStatusRequest constructs an http.Request for the GetHistoryStatus method
+func NewGetHistoryStatusRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/history/status")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetHistoryTopRequest constructs an http.Request for the GetHistoryTop method
+func NewGetHistoryTopRequest(server string, params *GetHistoryTopParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/history/top")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.N != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "n", *params.N, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Start != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "start", *params.Start, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.End != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "end", *params.End, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -1635,6 +2177,46 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	GetDashboardQueriesWithResponse(ctx context.Context, identifier string, params *GetDashboardQueriesParams, reqEditors ...RequestEditorFn) (*GetDashboardQueriesResponse, error)
 
+	// GetHistoryWithResponse performs a GET /api/history (the `GetHistory` operationId) request.
+	//
+	// Every recorded firing of the named alert, newest first.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetHistoryWithResponse(ctx context.Context, params *GetHistoryParams, reqEditors ...RequestEditorFn) (*GetHistoryResponse, error)
+
+	// GetHistoryAfterWithResponse performs a GET /api/history/after (the `GetHistoryAfter` operationId) request.
+	//
+	// Records with an identifier above the given one, ascending - a cursor walk for consumers.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetHistoryAfterWithResponse(ctx context.Context, params *GetHistoryAfterParams, reqEditors ...RequestEditorFn) (*GetHistoryAfterResponse, error)
+
+	// GetHistoryByIdentifierWithResponse performs a GET /api/history/by-identifier (the `GetHistoryByIdentifier` operationId) request.
+	//
+	// Records by identifier, ascending; unknown or pruned identifiers are absent from the result.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetHistoryByIdentifierWithResponse(ctx context.Context, params *GetHistoryByIdentifierParams, reqEditors ...RequestEditorFn) (*GetHistoryByIdentifierResponse, error)
+
+	// GetHistoryRecentWithResponse performs a GET /api/history/recent (the `GetHistoryRecent` operationId) request.
+	//
+	// Records started in the window; the last hour when neither end is named.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetHistoryRecentWithResponse(ctx context.Context, params *GetHistoryRecentParams, reqEditors ...RequestEditorFn) (*GetHistoryRecentResponse, error)
+
+	// GetHistoryStatusWithResponse performs a GET /api/history/status (the `GetHistoryStatus` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetHistoryStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetHistoryStatusResponse, error)
+
+	// GetHistoryTopWithResponse performs a GET /api/history/top (the `GetHistoryTop` operationId) request.
+	//
+	// The most frequent alerts in the window; the last week when neither end is named.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetHistoryTopWithResponse(ctx context.Context, params *GetHistoryTopParams, reqEditors ...RequestEditorFn) (*GetHistoryTopResponse, error)
+
 	// GetLogsWithResponse performs a GET /api/logs (the `GetLogs` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -2010,6 +2592,294 @@ func (r GetDashboardQueriesResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetDashboardQueriesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetHistoryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]HistoryRecord
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetHistoryResponse) GetJSON200() *[]HistoryRecord {
+	return r.JSON200
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetHistoryResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetHistoryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetHistoryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetHistoryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetHistoryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetHistoryAfterResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]HistoryRecord
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetHistoryAfterResponse) GetJSON200() *[]HistoryRecord {
+	return r.JSON200
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetHistoryAfterResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetHistoryAfterResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetHistoryAfterResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetHistoryAfterResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetHistoryAfterResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetHistoryByIdentifierResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]HistoryRecord
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetHistoryByIdentifierResponse) GetJSON200() *[]HistoryRecord {
+	return r.JSON200
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetHistoryByIdentifierResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetHistoryByIdentifierResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetHistoryByIdentifierResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetHistoryByIdentifierResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetHistoryByIdentifierResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetHistoryRecentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]HistoryRecord
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetHistoryRecentResponse) GetJSON200() *[]HistoryRecord {
+	return r.JSON200
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetHistoryRecentResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetHistoryRecentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetHistoryRecentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetHistoryRecentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetHistoryRecentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetHistoryStatusResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *HistoryStatus
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetHistoryStatusResponse) GetJSON200() *HistoryStatus {
+	return r.JSON200
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetHistoryStatusResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetHistoryStatusResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetHistoryStatusResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetHistoryStatusResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetHistoryStatusResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetHistoryTopResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]HistoryTop
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetHistoryTopResponse) GetJSON200() *[]HistoryTop {
+	return r.JSON200
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetHistoryTopResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetHistoryTopResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetHistoryTopResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetHistoryTopResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetHistoryTopResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -2478,6 +3348,82 @@ func (c *ClientWithResponses) GetDashboardQueriesWithResponse(ctx context.Contex
 	return ParseGetDashboardQueriesResponse(rsp)
 }
 
+// GetHistoryWithResponse performs a GET /api/history (the `GetHistory` operationId) request.
+//
+// Every recorded firing of the named alert, newest first.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetHistoryWithResponse(ctx context.Context, params *GetHistoryParams, reqEditors ...RequestEditorFn) (*GetHistoryResponse, error) {
+	rsp, err := c.GetHistory(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetHistoryResponse(rsp)
+}
+
+// GetHistoryAfterWithResponse performs a GET /api/history/after (the `GetHistoryAfter` operationId) request.
+//
+// Records with an identifier above the given one, ascending - a cursor walk for consumers.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetHistoryAfterWithResponse(ctx context.Context, params *GetHistoryAfterParams, reqEditors ...RequestEditorFn) (*GetHistoryAfterResponse, error) {
+	rsp, err := c.GetHistoryAfter(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetHistoryAfterResponse(rsp)
+}
+
+// GetHistoryByIdentifierWithResponse performs a GET /api/history/by-identifier (the `GetHistoryByIdentifier` operationId) request.
+//
+// Records by identifier, ascending; unknown or pruned identifiers are absent from the result.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetHistoryByIdentifierWithResponse(ctx context.Context, params *GetHistoryByIdentifierParams, reqEditors ...RequestEditorFn) (*GetHistoryByIdentifierResponse, error) {
+	rsp, err := c.GetHistoryByIdentifier(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetHistoryByIdentifierResponse(rsp)
+}
+
+// GetHistoryRecentWithResponse performs a GET /api/history/recent (the `GetHistoryRecent` operationId) request.
+//
+// Records started in the window; the last hour when neither end is named.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetHistoryRecentWithResponse(ctx context.Context, params *GetHistoryRecentParams, reqEditors ...RequestEditorFn) (*GetHistoryRecentResponse, error) {
+	rsp, err := c.GetHistoryRecent(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetHistoryRecentResponse(rsp)
+}
+
+// GetHistoryStatusWithResponse performs a GET /api/history/status (the `GetHistoryStatus` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetHistoryStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetHistoryStatusResponse, error) {
+	rsp, err := c.GetHistoryStatus(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetHistoryStatusResponse(rsp)
+}
+
+// GetHistoryTopWithResponse performs a GET /api/history/top (the `GetHistoryTop` operationId) request.
+//
+// The most frequent alerts in the window; the last week when neither end is named.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetHistoryTopWithResponse(ctx context.Context, params *GetHistoryTopParams, reqEditors ...RequestEditorFn) (*GetHistoryTopResponse, error) {
+	rsp, err := c.GetHistoryTop(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetHistoryTopResponse(rsp)
+}
+
 // GetLogsWithResponse performs a GET /api/logs (the `GetLogs` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -2819,6 +3765,204 @@ func ParseGetDashboardQueriesResponse(rsp *http.Response) (*GetDashboardQueriesR
 			return nil, err
 		}
 		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetHistoryResponse parses an HTTP response from a GetHistoryWithResponse call
+func ParseGetHistoryResponse(rsp *http.Response) (*GetHistoryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetHistoryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []HistoryRecord
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetHistoryAfterResponse parses an HTTP response from a GetHistoryAfterWithResponse call
+func ParseGetHistoryAfterResponse(rsp *http.Response) (*GetHistoryAfterResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetHistoryAfterResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []HistoryRecord
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetHistoryByIdentifierResponse parses an HTTP response from a GetHistoryByIdentifierWithResponse call
+func ParseGetHistoryByIdentifierResponse(rsp *http.Response) (*GetHistoryByIdentifierResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetHistoryByIdentifierResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []HistoryRecord
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetHistoryRecentResponse parses an HTTP response from a GetHistoryRecentWithResponse call
+func ParseGetHistoryRecentResponse(rsp *http.Response) (*GetHistoryRecentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetHistoryRecentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []HistoryRecord
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetHistoryStatusResponse parses an HTTP response from a GetHistoryStatusWithResponse call
+func ParseGetHistoryStatusResponse(rsp *http.Response) (*GetHistoryStatusResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetHistoryStatusResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest HistoryStatus
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetHistoryTopResponse parses an HTTP response from a GetHistoryTopWithResponse call
+func ParseGetHistoryTopResponse(rsp *http.Response) (*GetHistoryTopResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetHistoryTopResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []HistoryTop
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
 
 	}
 

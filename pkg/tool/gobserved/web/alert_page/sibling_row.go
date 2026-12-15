@@ -11,7 +11,7 @@ func siblingRow(a *alert.Alert) gomponents.Node {
 		html.Td(
 			html.A(
 				html.Href(DetailPath(a.Fingerprint)),
-				gomponents.Text(subtitle(a.Labels)),
+				gomponents.Text(Subtitle(a.Labels)),
 			),
 		),
 		html.Td(gomponents.Text(a.State)),

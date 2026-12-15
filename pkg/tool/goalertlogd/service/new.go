@@ -3,8 +3,10 @@ package service
 import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/reader"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/recorder"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/store"
 	prometheus "github.com/funtimecoding/soil/pkg/prometheus/face"
-	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/store"
 	"time"
 )
 
@@ -17,10 +19,10 @@ func New(
 	n face.EventNotifier,
 ) *Service {
 	return &Service{
-		store:        s,
+		recorder:     recorder.New(s, retention),
+		reader:       reader.New(s, clock),
 		alertmanager: a,
 		guard:        g,
-		retention:    retention,
 		clock:        clock,
 		notifier:     n,
 	}

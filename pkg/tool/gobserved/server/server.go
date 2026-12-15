@@ -2,10 +2,12 @@ package server
 
 import (
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/reader"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/dashboard_set"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/log"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/overview"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
 	"net/http"
 )
@@ -15,6 +17,8 @@ type Server struct {
 	metric        *metric.Service
 	alert         *alert.Service
 	log           *log.Service
+	overview      *overview.Service
+	history       *reader.Reader
 	inventory     *instance.Inventory
 	reporter      face.Reporter
 	interfaceTree http.Handler

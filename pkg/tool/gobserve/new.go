@@ -21,6 +21,7 @@ func New(
 	result.AddCommand(silenceCommand(c, t))
 	result.AddCommand(dashboardCommand(c, t))
 	result.AddCommand(logCommand(c, l, t))
+	result.AddCommand(historyCommand(c, t))
 	result.AddCommand(sentryCommand(c, t))
 	result.AddCommand(kubernetesCommand(c))
 	result.AddCommand(opsgenieCommand(c))

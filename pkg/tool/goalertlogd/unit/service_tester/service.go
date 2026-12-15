@@ -3,10 +3,10 @@ package service_tester
 import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/store"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/service"
-	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/store"
 )
 
 func (o *Tester) Service() *service.Service {

@@ -7,6 +7,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/model_context/selection"
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/reader"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/recorder"
+	historyStore "github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/store"
+	prometheusConstant "github.com/funtimecoding/soil/pkg/prometheus/constant"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/dashboard_set"
@@ -41,6 +45,8 @@ func New(
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
 	migrate.AutoMigrate(d)
 	known := store.New(d)
+	records := historyStore.New(d)
+	history := reader.New(records, o.Clock)
 	var people observeFace.UserDetail
 	var verifier *access_token.Verifier
 
@@ -67,7 +73,16 @@ func New(
 	}
 
 	logs := log.New(k, o.Clock)
-	watch := overview.New(alerts, m, logs, alerting, ruling, n)
+	watch := overview.New(
+		alerts,
+		m,
+		logs,
+		alerting,
+		ruling,
+		n,
+		recorder.New(records, prometheusConstant.HistoryRetention),
+		o.Clock,
+	)
 	result := &Daemon{
 		inventory:    o.Inventory,
 		selection:    selection.New(),
@@ -77,8 +92,9 @@ func New(
 		metric:       m,
 		log:          logs,
 		alert:        alerts,
+		overview:     watch,
 		dashboards:   dashboards,
-		web:          web.New(m, alerts, watch, n, o.Inventory, r),
+		web:          web.New(m, alerts, watch, history, n, o.Inventory, r),
 		database:     d,
 		known:        known,
 		verifier:     verifier,
@@ -87,6 +103,7 @@ func New(
 		result.metric,
 		result.alert,
 		result.log,
+		history,
 		result.dashboards,
 		result.inventory,
 		result.selection,
@@ -111,6 +128,8 @@ func New(
 		result.metric,
 		result.alert,
 		result.log,
+		watch,
+		history,
 		result.inventory,
 		r,
 		t,

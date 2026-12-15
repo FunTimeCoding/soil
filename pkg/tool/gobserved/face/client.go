@@ -55,6 +55,27 @@ type Client interface {
 		x context.Context,
 		p *client.GetLogMetricParams,
 	) (*client.LogMetricResult, error)
+	GetHistory(
+		x context.Context,
+		p *client.GetHistoryParams,
+	) ([]client.HistoryRecord, error)
+	GetHistoryAfter(
+		x context.Context,
+		p *client.GetHistoryAfterParams,
+	) ([]client.HistoryRecord, error)
+	GetHistoryByIdentifier(
+		x context.Context,
+		p *client.GetHistoryByIdentifierParams,
+	) ([]client.HistoryRecord, error)
+	GetHistoryRecent(
+		x context.Context,
+		p *client.GetHistoryRecentParams,
+	) ([]client.HistoryRecord, error)
+	GetHistoryTop(
+		x context.Context,
+		p *client.GetHistoryTopParams,
+	) ([]client.HistoryTop, error)
+	GetHistoryStatus(x context.Context) (*client.HistoryStatus, error)
 	Reachable(x context.Context) error
 	Address() string
 	Close()

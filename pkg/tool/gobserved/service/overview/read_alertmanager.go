@@ -2,6 +2,7 @@ package overview
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/overview"
 )
 
@@ -9,17 +10,17 @@ func (s *Service) readAlertmanager(
 	x context.Context,
 	instance string,
 	result *overview.Overview,
-) error {
+) ([]*alert.Alert, error) {
 	v, e := s.alert.Firing(x, instance)
 
 	if e != nil {
-		return e
+		return nil, e
 	}
 
 	w, f := s.alert.Silences(x, instance, false, "")
 
 	if f != nil {
-		return f
+		return nil, f
 	}
 
 	for _, a := range v {
@@ -33,5 +34,5 @@ func (s *Service) readAlertmanager(
 	result.Alerts = append(result.Alerts, v...)
 	result.Silences = append(result.Silences, w...)
 
-	return nil
+	return v, nil
 }

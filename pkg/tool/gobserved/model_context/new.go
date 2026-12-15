@@ -6,9 +6,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/model_context/selection"
 	"github.com/funtimecoding/soil/pkg/inventory/instance_tool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/reader"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/dashboard_set"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/model_context/alert_tool"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/model_context/history_tool"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/model_context/log_tool"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/model_context/metric_tool"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
@@ -21,6 +23,7 @@ func New(
 	m *metric.Service,
 	a *alert.Service,
 	g *log.Service,
+	h *reader.Reader,
 	v *dashboard_set.Set,
 	i *instance.Inventory,
 	n *selection.Selection,
@@ -41,6 +44,7 @@ func New(
 	metric_tool.Register(result.server, m, result.instances, r)
 	alert_tool.Register(result.server, a, result.instances, r)
 	log_tool.Register(result.server, g, result.instances, r)
+	history_tool.Register(result.server, h, r)
 
 	return result
 }

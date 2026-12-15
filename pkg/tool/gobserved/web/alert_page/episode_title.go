@@ -10,9 +10,9 @@ import (
 func episodeTitle(e *alert_history.Episode) string {
 	return strings.Join(
 		[]string{
-			subtitle(e.Labels),
+			Subtitle(e.Labels),
 			time.FormatCompact(e.Start),
-			episodeLength(e.End.Sub(e.Start)),
+			time.FormatSpan(e.End.Sub(e.Start)),
 		},
 		stringsConstant.SpacedMiddot,
 	)

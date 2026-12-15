@@ -1,7 +1,7 @@
 package alert_page
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/store/record"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/store/record"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/web/component"
 	"github.com/funtimecoding/soil/pkg/web/component/table"
 	"github.com/funtimecoding/soil/pkg/web/layout"

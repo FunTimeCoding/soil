@@ -13,6 +13,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/log"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/overview"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/web"
 	"github.com/funtimecoding/soil/pkg/web/authorization/access_token"
@@ -30,6 +31,7 @@ type Daemon struct {
 	metric       *metric.Service
 	log          *log.Service
 	alert        *alert.Service
+	overview     *overview.Service
 	dashboards   *dashboard_set.Set
 	modelContext *model_context.Server
 	web          *web.Server

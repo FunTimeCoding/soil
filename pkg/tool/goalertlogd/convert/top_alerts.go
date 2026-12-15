@@ -1,8 +1,8 @@
 package convert
 
 import (
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/top"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/types/top"
 )
 
 func TopAlerts(records []top.Record) []server.TopAlertsResponse {

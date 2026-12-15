@@ -16,4 +16,16 @@ const (
 	HistoryQuiet       = "The rule did not fire in the window."
 	HistoryUnreachable = "Prometheus did not answer, so the history is left out."
 	HistoryOwnLabel    = "this alert"
+	HistoryTitle       = "History"
 )
+
+const (
+	AlertHistory     = "alert_history"
+	TopAlerts        = "top_alerts"
+	StartParameter   = "start"
+	EndParameter     = "end"
+	HistoryCount     = "count"
+	HistoryPageLimit = 100
+)
+
+var HistoryTools = []string{AlertHistory, TopAlerts}

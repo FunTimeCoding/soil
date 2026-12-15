@@ -12,6 +12,7 @@ func TestModelContextListsTools(t *testing.T) {
 	assert.Strings(
 		t,
 		[]string{
+			"alert_history",
 			"create_silence",
 			"delete_silence",
 			"get_dashboard",
@@ -33,6 +34,7 @@ func TestModelContextListsTools(t *testing.T) {
 			"query_range",
 			"query_rules",
 			"series",
+			"top_alerts",
 		},
 		base.New(t).Tools().ToolNames(),
 	)

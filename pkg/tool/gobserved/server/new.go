@@ -2,11 +2,13 @@ package server
 
 import (
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/reader"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/dashboard_set"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/log"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/overview"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
 	"github.com/funtimecoding/soil/pkg/web"
 	"net/http"
@@ -17,6 +19,8 @@ func New(
 	m *metric.Service,
 	a *alert.Service,
 	l *log.Service,
+	o *overview.Service,
+	h *reader.Reader,
 	i *instance.Inventory,
 	r face.Reporter,
 	t face.Recorder,
@@ -26,6 +30,8 @@ func New(
 		metric:     m,
 		alert:      a,
 		log:        l,
+		overview:   o,
+		history:    h,
 		inventory:  i,
 		reporter:   r,
 	}

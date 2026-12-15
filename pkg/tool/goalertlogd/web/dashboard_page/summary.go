@@ -2,8 +2,8 @@ package dashboard_page
 
 import (
 	"fmt"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/status"
 	"github.com/funtimecoding/soil/pkg/time"
-	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/types/status"
 	stdTime "time"
 )
 

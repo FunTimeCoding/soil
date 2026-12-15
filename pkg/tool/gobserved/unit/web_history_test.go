@@ -26,6 +26,7 @@ func TestHistoryQuietSentence(t *testing.T) {
 		),
 	)
 	assert.StringContains(t, "did not fire in the window", body)
+	markup_tester.New(t).AssertText("History", body, "section > h4")
 	assert.False(t, strings.Contains(body, "<svg"))
 }
 
@@ -62,6 +63,7 @@ func TestHistoryOwnAccentedOthersQuiet(t *testing.T) {
 		"style",
 	)
 	m.AssertCount(2, body, "tr")
+	m.AssertText("History", body, "section > h4")
 	assert.StringContains(t, "this alert", body)
 	assert.StringContains(t, ">firing<", body)
 	assert.StringContains(t, "1h35m", body)
