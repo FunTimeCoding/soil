@@ -2,6 +2,7 @@ package server
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/errors/ambiguous"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
@@ -27,7 +28,7 @@ func (s *Server) UpdateService(
 		return server.UpdateService404JSONResponse(*clientError(e)), nil
 	}
 
-	if validation.Is(e) {
+	if validation.Is(e) || ambiguous.Is(e) {
 		return server.UpdateService400JSONResponse(*clientError(e)), nil
 	}
 

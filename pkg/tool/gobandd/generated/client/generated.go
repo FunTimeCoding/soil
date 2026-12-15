@@ -110,6 +110,12 @@ type PowerResult struct {
 	// Power The power state the firmware reported when the request was made.
 	Power string `json:"power"`
 
+	// RecordFailure Why NetBox's status could not be set; the power request went through regardless.
+	RecordFailure *string `json:"record_failure,omitempty"`
+
+	// RecordedStatus The status NetBox now holds for the device, set from the operation; absent when nothing was recorded.
+	RecordedStatus *string `json:"recorded_status,omitempty"`
+
 	// Requested The power state requested from the firmware.
 	Requested string `json:"requested"`
 }

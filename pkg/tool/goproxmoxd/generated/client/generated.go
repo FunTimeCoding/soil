@@ -53,9 +53,12 @@ type ContainerDetail struct {
 	Memory      *int    `json:"memory,omitempty"`
 	Name        string  `json:"name"`
 	Node        *string `json:"node,omitempty"`
-	Status      *string `json:"status,omitempty"`
-	Tags        *string `json:"tags,omitempty"`
-	Uptime      *int64  `json:"uptime,omitempty"`
+
+	// Onboot Whether the container starts when its node boots
+	Onboot *bool   `json:"onboot,omitempty"`
+	Status *string `json:"status,omitempty"`
+	Tags   *string `json:"tags,omitempty"`
+	Uptime *int64  `json:"uptime,omitempty"`
 }
 
 // CreateMachineRequest defines model for CreateMachineRequest.
@@ -151,11 +154,14 @@ type MachineDetail struct {
 	Name           string           `json:"name"`
 	NetworkDevices *[]NetworkDevice `json:"network_devices,omitempty"`
 	Node           *string          `json:"node,omitempty"`
-	OsType         *string          `json:"osType,omitempty"`
-	Sockets        *int             `json:"sockets,omitempty"`
-	Status         *string          `json:"status,omitempty"`
-	Tags           *string          `json:"tags,omitempty"`
-	Uptime         *int64           `json:"uptime,omitempty"`
+
+	// Onboot Whether the machine starts when its node boots
+	Onboot  *bool   `json:"onboot,omitempty"`
+	OsType  *string `json:"osType,omitempty"`
+	Sockets *int    `json:"sockets,omitempty"`
+	Status  *string `json:"status,omitempty"`
+	Tags    *string `json:"tags,omitempty"`
+	Uptime  *int64  `json:"uptime,omitempty"`
 }
 
 // MemoryInfo defines model for MemoryInfo.
@@ -212,6 +218,16 @@ type NodeStatus struct {
 	RootFilesystem *MemoryInfo `json:"rootFilesystem,omitempty"`
 	Swap           *MemoryInfo `json:"swap,omitempty"`
 	Uptime         *int        `json:"uptime,omitempty"`
+}
+
+// PowerTaskResult defines model for PowerTaskResult.
+type PowerTaskResult struct {
+	// RecordFailure Why NetBox's status could not be set; the power request went through regardless.
+	RecordFailure *string `json:"record_failure,omitempty"`
+
+	// RecordedStatus The status NetBox now holds for the guest, set from the operation; absent when nothing was recorded.
+	RecordedStatus *string `json:"recorded_status,omitempty"`
+	TaskId         string  `json:"taskId"`
 }
 
 // ReconcileChange defines model for ReconcileChange.
@@ -4382,7 +4398,7 @@ type ShutdownContainerResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TaskResult
+	JSON200 *PowerTaskResult
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *Error
 	// JSON403 the response for an HTTP 403 `application/json` response
@@ -4398,7 +4414,7 @@ type ShutdownContainerResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ShutdownContainerResponse) GetJSON200() *TaskResult {
+func (r ShutdownContainerResponse) GetJSON200() *PowerTaskResult {
 	return r.JSON200
 }
 
@@ -4790,7 +4806,7 @@ type StartContainerResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TaskResult
+	JSON200 *PowerTaskResult
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *Error
 	// JSON403 the response for an HTTP 403 `application/json` response
@@ -4806,7 +4822,7 @@ type StartContainerResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r StartContainerResponse) GetJSON200() *TaskResult {
+func (r StartContainerResponse) GetJSON200() *PowerTaskResult {
 	return r.JSON200
 }
 
@@ -4873,7 +4889,7 @@ type StopContainerResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TaskResult
+	JSON200 *PowerTaskResult
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *Error
 	// JSON403 the response for an HTTP 403 `application/json` response
@@ -4889,7 +4905,7 @@ type StopContainerResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r StopContainerResponse) GetJSON200() *TaskResult {
+func (r StopContainerResponse) GetJSON200() *PowerTaskResult {
 	return r.JSON200
 }
 
@@ -5633,7 +5649,7 @@ type ShutdownMachineResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TaskResult
+	JSON200 *PowerTaskResult
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *Error
 	// JSON403 the response for an HTTP 403 `application/json` response
@@ -5649,7 +5665,7 @@ type ShutdownMachineResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ShutdownMachineResponse) GetJSON200() *TaskResult {
+func (r ShutdownMachineResponse) GetJSON200() *PowerTaskResult {
 	return r.JSON200
 }
 
@@ -6041,7 +6057,7 @@ type StartMachineResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TaskResult
+	JSON200 *PowerTaskResult
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *Error
 	// JSON403 the response for an HTTP 403 `application/json` response
@@ -6057,7 +6073,7 @@ type StartMachineResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r StartMachineResponse) GetJSON200() *TaskResult {
+func (r StartMachineResponse) GetJSON200() *PowerTaskResult {
 	return r.JSON200
 }
 
@@ -6124,7 +6140,7 @@ type StopMachineResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *TaskResult
+	JSON200 *PowerTaskResult
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *Error
 	// JSON403 the response for an HTTP 403 `application/json` response
@@ -6140,7 +6156,7 @@ type StopMachineResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r StopMachineResponse) GetJSON200() *TaskResult {
+func (r StopMachineResponse) GetJSON200() *PowerTaskResult {
 	return r.JSON200
 }
 
@@ -7623,7 +7639,7 @@ func ParseShutdownContainerResponse(rsp *http.Response) (*ShutdownContainerRespo
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TaskResult
+		var dest PowerTaskResult
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -7956,7 +7972,7 @@ func ParseStartContainerResponse(rsp *http.Response) (*StartContainerResponse, e
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TaskResult
+		var dest PowerTaskResult
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -8024,7 +8040,7 @@ func ParseStopContainerResponse(rsp *http.Response) (*StopContainerResponse, err
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TaskResult
+		var dest PowerTaskResult
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -8634,7 +8650,7 @@ func ParseShutdownMachineResponse(rsp *http.Response) (*ShutdownMachineResponse,
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TaskResult
+		var dest PowerTaskResult
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -8967,7 +8983,7 @@ func ParseStartMachineResponse(rsp *http.Response) (*StartMachineResponse, error
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TaskResult
+		var dest PowerTaskResult
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -9035,7 +9051,7 @@ func ParseStopMachineResponse(rsp *http.Response) (*StopMachineResponse, error) 
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TaskResult
+		var dest PowerTaskResult
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

@@ -8,6 +8,7 @@ func (d *Daemon) Close() {
 		return
 	}
 
+	d.promoter.Close()
 	d.netboxGuard.Close()
 	d.netbox.Close()
 }

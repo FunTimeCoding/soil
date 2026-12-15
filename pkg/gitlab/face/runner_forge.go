@@ -27,7 +27,7 @@ type RunnerForge interface {
 	MustRunnerJobs(
 		x context.Context,
 		runner int64,
-		stopAfter int,
+		limit int,
 	) []*job.Job
 	MustRunners(
 		x context.Context,
@@ -40,7 +40,7 @@ type RunnerForge interface {
 	RunnerJobs(
 		x context.Context,
 		runner int64,
-		stopAfter int,
+		limit int,
 	) ([]*job.Job, error)
 	Runners(
 		x context.Context,

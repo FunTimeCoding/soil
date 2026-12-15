@@ -13,7 +13,7 @@ func span(
 	b *block.Block,
 	start int,
 ) (*Match, string) {
-	line := lineAt(content, start)
+	line := lineNumber(content, start)
 	end := len(content)
 
 	if b.Closing != constant.ToEndMarker {

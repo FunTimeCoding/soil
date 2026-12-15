@@ -1,7 +1,7 @@
 package system
 
 func (s *Service) Delete(name string) error {
-	v, e := s.store.SystemByName(name)
+	v, e := s.store.System(name)
 
 	if e != nil {
 		return e

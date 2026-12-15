@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/proxmox/face"
 	gonetboxdConstant "github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/power_task"
 )
 
 func (s *Service) StopMachine(
@@ -11,7 +12,7 @@ func (s *Service) StopMachine(
 	instance string,
 	identifier int,
 	node string,
-) (string, error) {
+) (*power_task.Task, error) {
 	var name string
 	upid, e := guarded(
 		context.WithoutCancel(x),
@@ -37,14 +38,16 @@ func (s *Service) StopMachine(
 	)
 
 	if e != nil {
-		return "", e
+		return nil, e
 	}
 
+	result := power_task.New(upid)
 	s.recordGuest(
 		context.WithoutCancel(x),
 		name,
 		gonetboxdConstant.StatusOffline,
+		result,
 	)
 
-	return upid, nil
+	return result, nil
 }

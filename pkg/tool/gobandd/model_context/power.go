@@ -30,9 +30,10 @@ func (s *Server) power(
 	}
 
 	return response.Success(
-		"%s requested on %s (was %s)",
+		"%s requested on %s (was %s)%s",
 		change.Requested,
 		instance,
 		change.Power,
+		recordClause(change),
 	)
 }

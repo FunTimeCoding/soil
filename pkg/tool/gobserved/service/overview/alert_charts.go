@@ -16,7 +16,7 @@ func (s *Service) AlertCharts(
 ) ([]*alert_chart.Chart, error) {
 	o := s.Current()
 	a, instance := o.FindAlert(fingerprint)
-	r := o.RuleOf(fingerprint)
+	r := o.Rule(fingerprint)
 
 	if a == nil || r == nil {
 		return nil, not_found.New(constant.ChartAlertKind, fingerprint)

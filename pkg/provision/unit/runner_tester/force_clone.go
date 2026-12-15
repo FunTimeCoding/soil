@@ -7,7 +7,7 @@ import (
 
 func (o *Tester) ForceClone() {
 	o.t.Helper()
-	o.WaitForApply(1)
+	o.AwaitApply(1)
 	o.BreakRemote()
 
 	for range constant.RunnerHealThreshold {

@@ -20,7 +20,7 @@ func TestWaitEndsWhenEveryProcessHasExited(t *testing.T) {
 	done := make(chan struct{})
 	returned := make(chan struct{})
 	go func() {
-		goprocessd.WaitForStop(done)
+		goprocessd.AwaitStop(done)
 		close(returned)
 	}()
 	close(done)

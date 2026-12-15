@@ -10,7 +10,7 @@ func (s *Service) RemoveDeviceLabel(
 	device string,
 	key string,
 ) error {
-	d, e := s.deviceByName(x, device)
+	d, e := s.netboxDevice(x, device)
 
 	if e != nil {
 		return e

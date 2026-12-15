@@ -37,7 +37,7 @@ func (s *Service) Refresh(x context.Context) []error {
 		}
 
 		result.Rules[i] = v
-		result.Pending = append(result.Pending, pendingOf(v)...)
+		result.Pending = append(result.Pending, pendingAlerts(v)...)
 	}
 
 	sortAlerts(result.Alerts)

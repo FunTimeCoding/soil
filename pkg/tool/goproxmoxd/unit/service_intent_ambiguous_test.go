@@ -28,8 +28,9 @@ func TestSameNamedGuestIsNeverRecordedOnStart(t *testing.T) {
 	)
 	o.AmbiguousFloor()
 	v := o.Service()
-	_, e := v.StartMachine(t.Context(), "alfa", 101, "")
+	p, e := v.StartMachine(t.Context(), "alfa", 101, "")
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, o.Netbox.UpdatedMachines)
 	assert.Count(t, 0, m.Events())
+	assert.String(t, "netbox holds the name twice", p.RecordFailure)
 }

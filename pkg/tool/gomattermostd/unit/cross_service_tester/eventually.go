@@ -7,5 +7,5 @@ import (
 
 func (o *Tester) Eventually(condition func() bool) {
 	o.t.Helper()
-	wait_tester.Until(o.t, condition, chatConstant.MattermostSocketWait)
+	wait_tester.Await(o.t, condition, chatConstant.MattermostSocketWait)
 }

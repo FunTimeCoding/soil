@@ -2,6 +2,7 @@ package server
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/errors/ambiguous"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
@@ -13,6 +14,10 @@ func (s *Server) ListVirtualLabels(
 	r server.ListVirtualLabelsRequestObject,
 ) (server.ListVirtualLabelsResponseObject, error) {
 	labels, e := s.service.VirtualLabels(x, r.Name)
+
+	if ambiguous.Is(e) {
+		return server.ListVirtualLabels400JSONResponse(*clientError(e)), nil
+	}
 
 	if not_found.Is(e) {
 		return server.ListVirtualLabels404JSONResponse(*clientError(e)), nil

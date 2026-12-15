@@ -46,7 +46,7 @@ func (o *Tester) Service() *service.Service {
 		},
 	)
 	o.service = service.New(s, r)
-	o.waitForApply()
+	o.awaitApply()
 
 	return o.service
 }

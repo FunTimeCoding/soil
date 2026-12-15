@@ -22,14 +22,14 @@ func TestMockAnswersDirectoryAsDaemonDoes(t *testing.T) {
 	)
 	defer c.Close()
 	m := mock_client.New()
-	served := client_tester.DirectoryAnswers(t.Context(), c)
+	served := client_tester.DirectoryOutcomes(t.Context(), c)
 	assert.Count(t, 25, served)
-	assert.Strings(t, served, client_tester.DirectoryAnswers(t.Context(), m))
+	assert.Strings(t, served, client_tester.DirectoryOutcomes(t.Context(), m))
 }
 
 func TestMockKeepsPasswordItWasGiven(t *testing.T) {
 	m := mock_client.New()
-	client_tester.DirectoryAnswers(t.Context(), m)
+	client_tester.DirectoryOutcomes(t.Context(), m)
 	assert.Count(t, 0, m.Passwords)
 	_, e := m.PostUser(
 		t.Context(),

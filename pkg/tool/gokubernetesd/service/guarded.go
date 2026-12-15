@@ -13,7 +13,7 @@ func guarded[T any](
 	f func(*cluster.Cluster) (T, error),
 ) (T, error) {
 	var result T
-	c, e := s.ClusterByName(clusterName)
+	c, e := s.Cluster(clusterName)
 
 	if e != nil {
 		return result, e

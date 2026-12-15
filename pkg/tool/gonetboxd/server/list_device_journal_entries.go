@@ -2,6 +2,7 @@ package server
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/errors/ambiguous"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
@@ -24,6 +25,10 @@ func (s *Server) ListDeviceJournalEntries(
 	}
 
 	result, e := s.service.DeviceJournalEntries(x, r.Name, limit, offset)
+
+	if ambiguous.Is(e) {
+		return server.ListDeviceJournalEntries400JSONResponse(*clientError(e)), nil
+	}
 
 	if not_found.Is(e) {
 		return server.ListDeviceJournalEntries404JSONResponse(*clientError(e)), nil

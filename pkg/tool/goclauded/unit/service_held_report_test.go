@@ -33,7 +33,7 @@ func TestPermissionsHoldReportUntilRefresh(t *testing.T) {
 			time.Hour,
 		),
 	)
-	x.Store.AdvanceTo(permission_tester.Now())
+	x.Store.SetClock(permission_tester.Now())
 	r, e := x.Transcript.Permissions(7)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 1, r.Prompts)

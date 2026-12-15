@@ -20,6 +20,8 @@ const (
 	RevealSecret    = "reveal_secret"
 	PutSecret       = "put_secret"
 	RemoveSecretKey = "remove_secret_key"
+	DeleteSecret    = "delete_secret"
+	HoldsKeysFormat = "%s still holds %s; remove its keys first"
 )
 
 const (

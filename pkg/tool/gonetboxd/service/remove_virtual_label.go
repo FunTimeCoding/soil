@@ -10,7 +10,7 @@ func (s *Service) RemoveVirtualLabel(
 	machine string,
 	key string,
 ) error {
-	m, e := s.virtualMachineByName(x, machine)
+	m, e := s.netboxVirtualMachine(x, machine)
 
 	if e != nil {
 		return e

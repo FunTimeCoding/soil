@@ -784,7 +784,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/TaskResult"
+                $ref: "#/components/schemas/PowerTaskResult"
         "404":
           description: Machine not found.
           content:
@@ -845,7 +845,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/TaskResult"
+                $ref: "#/components/schemas/PowerTaskResult"
         "404":
           description: Machine not found.
           content:
@@ -906,7 +906,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/TaskResult"
+                $ref: "#/components/schemas/PowerTaskResult"
         "404":
           description: Machine not found.
           content:
@@ -1078,7 +1078,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/TaskResult"
+                $ref: "#/components/schemas/PowerTaskResult"
         "404":
           description: Container not found.
           content:
@@ -1139,7 +1139,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/TaskResult"
+                $ref: "#/components/schemas/PowerTaskResult"
         "404":
           description: Container not found.
           content:
@@ -1200,7 +1200,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/TaskResult"
+                $ref: "#/components/schemas/PowerTaskResult"
         "404":
           description: Container not found.
           content:
@@ -2166,6 +2166,9 @@ components:
           type: integer
         cores:
           type: integer
+        onboot:
+          type: boolean
+          description: Whether the machine starts when its node boots
         network_devices:
           type: array
           items:
@@ -2270,6 +2273,9 @@ components:
           type: integer
         memory:
           type: integer
+        onboot:
+          type: boolean
+          description: Whether the container starts when its node boots
     TaskResult:
       type: object
       required:
@@ -2277,6 +2283,19 @@ components:
       properties:
         taskId:
           type: string
+    PowerTaskResult:
+      type: object
+      required:
+      - taskId
+      properties:
+        taskId:
+          type: string
+        recorded_status:
+          type: string
+          description: The status NetBox now holds for the guest, set from the operation; absent when nothing was recorded.
+        record_failure:
+          type: string
+          description: Why NetBox's status could not be set; the power request went through regardless.
     ReconcilePlan:
       type: object
       required: [hypervisor, written, changes, unknown, ambiguous]

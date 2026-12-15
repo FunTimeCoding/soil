@@ -23,7 +23,7 @@ func unique(
 	var lines []string
 
 	for _, o := range offsets {
-		lines = append(lines, fmt.Sprint(lineAt(content, o)))
+		lines = append(lines, fmt.Sprint(lineNumber(content, o)))
 	}
 
 	return 0, fmt.Sprintf(

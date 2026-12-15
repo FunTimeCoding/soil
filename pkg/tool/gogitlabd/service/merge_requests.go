@@ -1,47 +1,46 @@
 package service
 
 import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
+	gitlabConstant "github.com/funtimecoding/soil/pkg/gitlab/constant"
+	"github.com/funtimecoding/soil/pkg/gitlab/face"
 	"github.com/funtimecoding/soil/pkg/gitlab/merge_request"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/request_key"
+	"github.com/funtimecoding/soil/pkg/gitlab/merge_request_filter"
 	"slices"
 )
 
-func MergeRequests(
-	assigned []*merge_request.Request,
-	reviewing []*merge_request.Request,
-) []*merge_request.Request {
-	seen := make(map[request_key.Key]bool)
-	result := make([]*merge_request.Request, 0, len(assigned)+len(reviewing))
+func (s *Service) MergeRequests(
+	x context.Context,
+	instance string,
+	f *merge_request_filter.Filter,
+) ([]*merge_request.Request, error) {
+	switch {
+	case f.Limit < 1 || f.Limit > gitlabConstant.RequestLimitMaximum:
+		return nil, validation.New(
+			"limit must be between 1 and %d: %d",
+			gitlabConstant.RequestLimitMaximum,
+			f.Limit,
+		)
+	case f.Offset < 0:
+		return nil, validation.New("offset must not be negative: %d", f.Offset)
+	case f.State != gitlabConstant.AllState &&
+		!slices.Contains(gitlabConstant.RequestStates, f.State):
 
-	for _, r := range slices.Concat(assigned, reviewing) {
-		k := request_key.Key{Project: r.Project, Identifier: r.Identifier}
-
-		if seen[k] {
-			continue
-		}
-
-		seen[k] = true
-		result = append(result, r)
+		return nil, validation.New("unknown state: %s", f.State)
+	case f.OrderBy != gitlabConstant.UpdatedOrder && f.OrderBy != gitlabConstant.CreatedOrder:
+		return nil, validation.New("unknown order: %s", f.OrderBy)
 	}
 
-	slices.SortFunc(
-		result,
+	return guarded(
+		x,
+		s,
+		instance,
 		func(
-			a *merge_request.Request,
-			b *merge_request.Request,
-		) int {
-			if a.Create == nil || b.Create == nil {
-				return 0
-			}
-
-			return b.Create.Compare(*a.Create)
+			y context.Context,
+			c face.GitLabClient,
+		) ([]*merge_request.Request, error) {
+			return c.MergeRequests(y, f)
 		},
 	)
-
-	if len(result) > constant.RequestLimit {
-		result = result[:constant.RequestLimit]
-	}
-
-	return result
 }

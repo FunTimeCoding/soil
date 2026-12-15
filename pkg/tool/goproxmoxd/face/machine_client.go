@@ -63,17 +63,17 @@ type MachineClient interface {
 		x context.Context,
 		identifier int64,
 		p *client.ShutdownMachineParams,
-	) (*client.TaskResult, error)
+	) (*client.PowerTaskResult, error)
 	StartMachine(
 		x context.Context,
 		identifier int64,
 		p *client.StartMachineParams,
-	) (*client.TaskResult, error)
+	) (*client.PowerTaskResult, error)
 	StopMachine(
 		x context.Context,
 		identifier int64,
 		p *client.StopMachineParams,
-	) (*client.TaskResult, error)
+	) (*client.PowerTaskResult, error)
 	UpdateMachine(
 		x context.Context,
 		identifier int64,

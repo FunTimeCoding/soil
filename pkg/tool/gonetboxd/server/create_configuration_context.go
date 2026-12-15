@@ -2,6 +2,7 @@ package server
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/errors/ambiguous"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
@@ -33,7 +34,7 @@ func (s *Server) CreateConfigurationContext(
 			nil
 	}
 
-	if validation.Is(e) {
+	if validation.Is(e) || ambiguous.Is(e) {
 		return server.CreateConfigurationContext400JSONResponse(*clientError(e)), nil
 	}
 

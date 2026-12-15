@@ -9,9 +9,9 @@ import (
 func (c *Client) MustRunnerJobs(
 	x context.Context,
 	runner int64,
-	stopAfter int,
+	limit int,
 ) []*job.Job {
-	result, e := c.RunnerJobs(x, runner, stopAfter)
+	result, e := c.RunnerJobs(x, runner, limit)
 	errors.PanicOnError(e)
 
 	return result

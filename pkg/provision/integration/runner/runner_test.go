@@ -88,23 +88,23 @@ func TestDrainChannelsOnStop(t *testing.T) {
 
 func TestTriggerCallsApply(t *testing.T) {
 	s := runner_tester.New(t)
-	s.WaitForApply(1)
+	s.AwaitApply(1)
 	s.Trigger(trigger.Request{})
-	s.WaitForApply(2)
+	s.AwaitApply(2)
 	assert.String(t, "manual", s.LastApply().TriggerSource)
 }
 
 func TestTriggerWithParameters(t *testing.T) {
 	s := runner_tester.New(t)
-	s.WaitForApply(1)
+	s.AwaitApply(1)
 	s.Trigger(trigger.Request{Parameters: map[string]any{"target": "specific"}})
-	s.WaitForApply(2)
+	s.AwaitApply(2)
 	assert.String(t, "specific", s.LastApply().Parameters["target"].(string))
 }
 
 func TestSynchronousTrigger(t *testing.T) {
 	s := runner_tester.New(t)
-	s.WaitForApply(1)
+	s.AwaitApply(1)
 	response := make(chan *trigger.Result, 1)
 	s.Trigger(trigger.Request{Response: response})
 	result := <-response
@@ -114,7 +114,7 @@ func TestSynchronousTrigger(t *testing.T) {
 
 func TestCloneFilemodeOff(t *testing.T) {
 	s := runner_tester.New(t)
-	s.WaitForApply(1)
+	s.AwaitApply(1)
 	c := run.New()
 	c.Directory = s.CloneDirectory
 	c.Start("git", "config", "core.filemode")
@@ -141,7 +141,7 @@ func TestForcedCloneWithoutCopyModesLeavesCopiedModes(t *testing.T) {
 
 func TestSyncNoChanges(t *testing.T) {
 	s := runner_tester.New(t)
-	s.WaitForApply(1)
+	s.AwaitApply(1)
 	result := s.Sync()
 	assert.False(t, result.Changed)
 	assert.FatalOnError(t, result.Error)
@@ -149,7 +149,7 @@ func TestSyncNoChanges(t *testing.T) {
 
 func TestSyncRemovesStaleIndexLock(t *testing.T) {
 	s := runner_tester.New(t)
-	s.WaitForApply(1)
+	s.AwaitApply(1)
 	lock := filepath.Join(s.CloneDirectory, constant.RunnerIndexLock)
 	system.WriteFile(lock, nil, 0o644)
 	s.PushCommit("tracked.txt", "after lock")
@@ -166,7 +166,7 @@ func TestSyncRemovesStaleIndexLock(t *testing.T) {
 
 func TestSyncHealsLocalDrift(t *testing.T) {
 	s := runner_tester.New(t)
-	s.WaitForApply(1)
+	s.AwaitApply(1)
 	s.PushCommit("tracked.txt", "first")
 	result := s.Sync()
 	assert.True(t, result.Changed)
@@ -189,7 +189,7 @@ func TestSyncHealsLocalDrift(t *testing.T) {
 
 func TestSyncHealsCorruptRepository(t *testing.T) {
 	s := runner_tester.New(t)
-	s.WaitForApply(1)
+	s.AwaitApply(1)
 	assert.FatalOnError(
 		t,
 		os.RemoveAll(filepath.Join(s.CloneDirectory, ".git")),
@@ -207,7 +207,7 @@ func TestSyncHealsCorruptRepository(t *testing.T) {
 
 func TestRepeatedFetchFailureForcesCloneOnValidRepository(t *testing.T) {
 	s := runner_tester.New(t)
-	s.WaitForApply(1)
+	s.AwaitApply(1)
 	s.BreakRemote()
 
 	for range constant.RunnerHealThreshold {
@@ -224,7 +224,7 @@ func TestRepeatedFetchFailureForcesCloneOnValidRepository(t *testing.T) {
 
 func TestQuarantinePrunesThoseOlderThanItsRetention(t *testing.T) {
 	s := runner_tester.New(t)
-	s.WaitForApply(1)
+	s.AwaitApply(1)
 	expired := join.Empty(
 		s.CloneDirectory,
 		constant.RunnerQuarantineSuffix,
@@ -258,7 +258,7 @@ func TestQuarantinePrunesThoseOlderThanItsRetention(t *testing.T) {
 
 func TestFetchFailureBelowThresholdKeepsRepository(t *testing.T) {
 	s := runner_tester.New(t)
-	s.WaitForApply(1)
+	s.AwaitApply(1)
 	s.BreakRemote()
 	assert.Error(t, s.Sync().Error)
 	quarantined, e := filepath.Glob(

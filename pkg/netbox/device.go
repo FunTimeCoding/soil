@@ -2,6 +2,7 @@ package netbox
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/errors/ambiguous"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
@@ -17,23 +18,24 @@ func (c *Client) Device(
 		return nil, e
 	}
 
-	if len(result) > 1 {
-		for _, r := range result {
-			if r.Name == n {
-				return r, nil
-			}
+	var exact []*device.Device
+
+	for _, r := range result {
+		if r.Name == n {
+			exact = append(exact, r)
 		}
-
-		return nil, not_found.Format(
-			"no exact match for device %s among %d results",
-			n,
-			len(result),
-		)
 	}
 
-	if len(result) == 0 {
+	switch len(exact) {
+	case 0:
 		return nil, not_found.New(constant.DeviceKind, n)
+	case 1:
+		return exact[0], nil
 	}
 
-	return result[0], nil
+	return nil, ambiguous.Format(
+		constant.HeldTwiceFormat,
+		constant.DeviceKind,
+		n,
+	)
 }

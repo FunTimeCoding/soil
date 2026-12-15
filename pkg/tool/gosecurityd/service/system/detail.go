@@ -3,7 +3,7 @@ package system
 import "github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/system_result"
 
 func (s *Service) Detail(name string) (*system_result.Detail, error) {
-	v, e := s.store.SystemByName(name)
+	v, e := s.store.System(name)
 
 	if e != nil {
 		return nil, e

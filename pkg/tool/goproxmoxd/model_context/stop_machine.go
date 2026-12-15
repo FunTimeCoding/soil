@@ -23,12 +23,7 @@ func (s *Server) StopMachine(
 		return s.answer(x, e)
 	}
 
-	taskIdentifier, e := s.service.StopMachine(
-		x,
-		instance,
-		a.Identifier,
-		a.Node,
-	)
+	task, e := s.service.StopMachine(x, instance, a.Identifier, a.Node)
 
 	if e != nil {
 		if not_found.Is(e) {
@@ -38,5 +33,5 @@ func (s *Server) StopMachine(
 		return s.answer(x, e)
 	}
 
-	return response.SuccessAny(map[string]string{"task_id": taskIdentifier})
+	return response.SuccessAny(powerTaskAnswer(task))
 }

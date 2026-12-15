@@ -53,7 +53,7 @@ func (s *Server) ListMergeRequests(
 	f.TargetBranch = a.TargetBranch
 	f.Search = a.Search
 	f.Draft = a.Draft
-	v, e := s.service.MergeRequestsOf(x, instance, f)
+	v, e := s.service.MergeRequests(x, instance, f)
 
 	if e != nil {
 		return s.answerMessage(x, e, "")

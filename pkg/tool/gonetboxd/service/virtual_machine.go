@@ -15,7 +15,7 @@ func (s *Service) VirtualMachine(
 	[]*label.Label,
 	error,
 ) {
-	m, e := s.virtualMachineByName(x, name)
+	m, e := s.netboxVirtualMachine(x, name)
 
 	if e != nil {
 		return nil, nil, e

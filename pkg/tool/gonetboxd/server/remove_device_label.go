@@ -2,6 +2,7 @@ package server
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/errors/ambiguous"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
@@ -19,7 +20,7 @@ func (s *Server) RemoveDeviceLabel(
 		return server.RemoveDeviceLabel404JSONResponse(*clientError(e)), nil
 	}
 
-	if validation.Is(e) {
+	if validation.Is(e) || ambiguous.Is(e) {
 		return server.RemoveDeviceLabel400JSONResponse(*clientError(e)), nil
 	}
 

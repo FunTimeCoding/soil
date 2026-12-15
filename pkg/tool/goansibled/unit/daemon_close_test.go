@@ -11,7 +11,7 @@ func TestCloseWaitsForRunInFlightToRecordItself(t *testing.T) {
 	s := base.New(t)
 	s.Hold()
 	s.Start()
-	s.WaitForRunning()
+	s.AwaitRunning()
 	closed := make(chan struct{})
 	go func() {
 		s.Daemon().Close()
@@ -41,7 +41,7 @@ func TestStartAbandonsRunPreviousProcessLeftRunning(t *testing.T) {
 	s := base.New(t)
 	s.Hold()
 	s.Start()
-	s.WaitForRunning()
+	s.AwaitRunning()
 	s.Reload()
 	runs := s.StoredRuns()
 	assert.String(t, "error", runs[0].Status)

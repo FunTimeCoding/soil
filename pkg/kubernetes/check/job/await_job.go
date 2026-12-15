@@ -16,5 +16,5 @@ func awaitJob(
 	time.Sleep(10 * time.Second)
 	printJobs(k, namespace)
 	console.Line("Wait for job")
-	errors.PanicOnError(k.WaitForJob(namespace, job, 0))
+	errors.PanicOnError(k.AwaitJob(namespace, job, 0))
 }

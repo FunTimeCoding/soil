@@ -11,5 +11,5 @@ func Eventually(
 	condition func() bool,
 ) {
 	t.Helper()
-	wait_tester.Until(t, condition, soil.FixtureSignalWait)
+	wait_tester.Await(t, condition, soil.FixtureSignalWait)
 }

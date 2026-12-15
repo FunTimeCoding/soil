@@ -12,7 +12,7 @@ import (
 func (s *Server) AwaitDone(c *goagentd.Client) client.StatusResponse {
 	s.t.Helper()
 	var result client.StatusResponse
-	wait_tester.Until(
+	wait_tester.Await(
 		s.t,
 		func() bool {
 			r, e := c.GetStatus(s.t.Context())

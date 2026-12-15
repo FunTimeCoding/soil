@@ -52,7 +52,7 @@ func (s *Service) CreateAuthority(
 		return s.save(root.Material(), kind, b.Name, "", "")
 	}
 
-	parent, f := s.authorityOf(constant.RootAuthority)
+	parent, f := s.signingAuthority(constant.RootAuthority)
 
 	if f != nil {
 		return nil, f

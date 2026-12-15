@@ -292,6 +292,12 @@ components:
         requested:
           type: string
           description: The power state requested from the firmware.
+        recorded_status:
+          type: string
+          description: The status NetBox now holds for the device, set from the operation; absent when nothing was recorded.
+        record_failure:
+          type: string
+          description: Why NetBox's status could not be set; the power request went through regardless.
     Error:
       type: object
       required: [error]

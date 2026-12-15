@@ -49,7 +49,7 @@ func (s *Service) Power(
 		return nil, e
 	}
 
-	s.recordIntent(w, instance, operation)
+	s.recordIntent(w, instance, operation, result)
 
 	return result, nil
 }

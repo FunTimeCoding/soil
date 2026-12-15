@@ -192,7 +192,7 @@ func TestIssuedLeafVerifiesAgainstChain(t *testing.T) {
 	)
 	assert.FatalOnError(t, e)
 	assert.StringContains(t, "PRIVATE KEY", key)
-	root, cluster := service_tester.ChainOf(v)
+	root, cluster := service_tester.ChainAuthorities(v)
 	assert.FatalOnError(
 		t,
 		authority_tester.Verify(
@@ -226,7 +226,7 @@ func TestForeignNameStillFailsThroughService(t *testing.T) {
 		),
 	)
 	assert.FatalOnError(t, e)
-	root, cluster := service_tester.ChainOf(v)
+	root, cluster := service_tester.ChainAuthorities(v)
 	assert.Error(
 		t,
 		authority_tester.Verify(
@@ -250,7 +250,7 @@ func TestSignedRequestVerifiesAndStoresNoKey(t *testing.T) {
 	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "", r.Key)
-	root, cluster := service_tester.ChainOf(v)
+	root, cluster := service_tester.ChainAuthorities(v)
 	assert.FatalOnError(
 		t,
 		authority_tester.Verify(

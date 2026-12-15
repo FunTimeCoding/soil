@@ -18,5 +18,5 @@ func (d *Daemon) Workers() []face.Worker {
 		return result
 	}
 
-	return append(result, d.netboxGuard)
+	return append(result, d.netboxGuard, d.promoter)
 }

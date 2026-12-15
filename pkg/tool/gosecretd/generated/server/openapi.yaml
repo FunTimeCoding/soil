@@ -142,6 +142,53 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+    delete:
+      operationId: deleteSecret
+      description: Deletes an emptied secret with its whole history; a secret that still holds keys is refused, so values are only ever removed one key at a time.
+      parameters:
+      - name: path
+        in: query
+        required: true
+        schema:
+          type: string
+        description: Secret path.
+      responses:
+        "200":
+          description: The secret is gone, every version with it.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SecretPath"
+        "400":
+          description: The path is malformed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No secret at the path.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: The secret still holds keys; remove them first.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to delete the secret.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: OpenBao is unreachable or sealed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /api/secret/value:
     get:
       operationId: revealSecret
@@ -284,6 +331,12 @@ components:
         key:
           type: string
         value:
+          type: string
+    SecretPath:
+      type: object
+      required: [path]
+      properties:
+        path:
           type: string
     Error:
       type: object

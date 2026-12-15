@@ -6,7 +6,7 @@ func (s *Server) graphLink(
 	o *overview.Overview,
 	fingerprint string,
 ) string {
-	r := o.RuleOf(fingerprint)
+	r := o.Rule(fingerprint)
 
 	if r == nil {
 		return ""

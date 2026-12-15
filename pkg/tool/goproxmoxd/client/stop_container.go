@@ -10,7 +10,7 @@ func (c *Client) StopContainer(
 	x context.Context,
 	identifier int64,
 	p *client.StopContainerParams,
-) (*client.TaskResult, error) {
+) (*client.PowerTaskResult, error) {
 	r, e := c.client.StopContainerWithResponse(x, identifier, p)
 
 	if e != nil {

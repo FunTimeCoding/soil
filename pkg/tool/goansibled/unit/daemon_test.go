@@ -31,7 +31,7 @@ func TestUnreachableInventoryIsLeftToGuard(t *testing.T) {
 	s := base.New(t)
 	s.UnreachableInventory()
 	s.Start()
-	r := s.WaitForRun()
+	r := s.AwaitRun()
 	assert.String(t, "error", r.Status)
 	assert.String(t, "inventory", r.Scope)
 	assert.Count(t, 0, s.Reporter.Events())
@@ -48,7 +48,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 		w.Start()
 	}
 
-	s.WaitForRun()
+	s.AwaitRun()
 
 	for _, w := range workers {
 		w.Close()

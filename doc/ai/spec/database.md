@@ -70,7 +70,7 @@ store. Tests build the same way on `lite.NewMemory()` (`testing/README.md`).
 A store looks up one row with `go:pkg/relational.FetchOne`, which answers a
 miss as `not_found` with the kind and identifier it is given. The store builds
 the query and passes in the record to fill. From
-`pkg/tool/gosecurityd/store/system_by_name.go`:
+`pkg/tool/gosecurityd/store/system.go`:
 
 ```go
 var result system.System

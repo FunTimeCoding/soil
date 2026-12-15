@@ -10,7 +10,7 @@ func (c *Client) StartMachine(
 	x context.Context,
 	identifier int64,
 	p *client.StartMachineParams,
-) (*client.TaskResult, error) {
+) (*client.PowerTaskResult, error) {
 	r, e := c.client.StartMachineWithResponse(x, identifier, p)
 
 	if e != nil {

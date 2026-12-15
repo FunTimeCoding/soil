@@ -7,10 +7,10 @@ import (
 	"testing"
 )
 
-func TestModelContextOffersSixTools(t *testing.T) {
+func TestModelContextOffersSevenTools(t *testing.T) {
 	s := base.New(t)
 	c := s.Tools()
-	assert.Count(t, 6, c.ListTools())
+	assert.Count(t, 7, c.ListTools())
 }
 
 func TestStatusReportsSeal(t *testing.T) {

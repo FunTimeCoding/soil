@@ -12,7 +12,7 @@ func (s *Service) SetVirtualLabel(
 	key string,
 	value string,
 ) (*label.Label, error) {
-	m, e := s.virtualMachineByName(x, machine)
+	m, e := s.netboxVirtualMachine(x, machine)
 
 	if e != nil {
 		return nil, e

@@ -10,6 +10,8 @@ func (c *Client) StartContainer(
 	_ context.Context,
 	identifier int64,
 	_ *client.StartContainerParams,
-) (*client.TaskResult, error) {
-	return c.setContainerStatus(identifier, proxmoxConstant.RunningStatus)
+) (*client.PowerTaskResult, error) {
+	return powerTask(
+		c.setContainerStatus(identifier, proxmoxConstant.RunningStatus),
+	)
 }

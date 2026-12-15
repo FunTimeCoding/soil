@@ -22,7 +22,7 @@ func TestApplySendsHostEventsDownstream(t *testing.T) {
 		service_tester.WithDownstream(d),
 	)
 	s.Start()
-	s.WaitForRuns(1)
+	s.AwaitRuns(1)
 	assert.Eventually(t, func() bool { return d.Calls() >= 1 })
 	triggered := d.Triggered()
 	assert.Any(
@@ -50,10 +50,10 @@ func TestRestartingDownstreamIsHeldOffAndNotCaptured(t *testing.T) {
 		service_tester.WithDownstream(d),
 	)
 	s.Start()
-	s.WaitForRuns(1)
+	s.AwaitRuns(1)
 	assert.Eventually(t, func() bool { return d.Calls() >= 1 })
 	s.TriggerServed()
-	s.WaitForRuns(2)
+	s.AwaitRuns(2)
 	assert.Integer(t, 1, d.Calls())
 	assert.Count(t, 0, s.Reporter.Events())
 }

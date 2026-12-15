@@ -120,7 +120,7 @@ func TestPermissionsRankBlockersOfLastWeek(t *testing.T) {
 		"session-c",
 		permission_tester.Call("Bash", "ls doc", "config", "rule", 9*day),
 	)
-	x.Store.AdvanceTo(permission_tester.Now())
+	x.Store.SetClock(permission_tester.Now())
 	r, e := x.Transcript.Permissions(7)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 7, r.Days)
@@ -177,7 +177,7 @@ func TestPermissionsMergeEverySettingsFile(t *testing.T) {
 			time.Hour,
 		),
 	)
-	x.Store.AdvanceTo(permission_tester.Now())
+	x.Store.SetClock(permission_tester.Now())
 	r, e := x.Transcript.Permissions(7)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 2, r.Cleared)
@@ -221,7 +221,7 @@ func TestPermissionsScratchCoversAdditionalDirectoriesNotSystemTemporary(t *test
 		)
 	}
 
-	x.Store.AdvanceTo(permission_tester.Now())
+	x.Store.SetClock(permission_tester.Now())
 	r, e := x.Transcript.Permissions(7)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 1, r.Cleared)
@@ -272,7 +272,7 @@ func TestPermissionsRowNamesItsNewestDistinctCommands(t *testing.T) {
 		)
 	}
 
-	x.Store.AdvanceTo(permission_tester.Now())
+	x.Store.SetClock(permission_tester.Now())
 	r, e := x.Transcript.Permissions(7)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, r.Rows)
@@ -315,7 +315,7 @@ func TestPermissionsRefuseUnreadableSettingsFile(t *testing.T) {
 			time.Hour,
 		),
 	)
-	x.Store.AdvanceTo(permission_tester.Now())
+	x.Store.SetClock(permission_tester.Now())
 	_, e := x.Transcript.Permissions(7)
 	assert.Error(t, e)
 }
@@ -352,7 +352,7 @@ func TestPermissionsBreakReasonTieAlphabetically(t *testing.T) {
 			time.Hour,
 		),
 	)
-	x.Store.AdvanceTo(permission_tester.Now())
+	x.Store.SetClock(permission_tester.Now())
 	r, e := x.Transcript.Permissions(7)
 	assert.FatalOnError(t, e)
 	assert.String(t, "bashMiss:no-rule-match", r.Rows[0].Reason)

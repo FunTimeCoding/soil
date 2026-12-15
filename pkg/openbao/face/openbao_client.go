@@ -20,6 +20,10 @@ type OpenbaoClient interface {
 		path string,
 		values map[string]string,
 	) error
+	Delete(
+		x context.Context,
+		path string,
+	) error
 	Reachable(x context.Context) error
 	Address() string
 	Close()

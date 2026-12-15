@@ -7,7 +7,7 @@ import (
 
 func (s *Stack) AssertTabGone(identifier string) {
 	s.T.Helper()
-	wait_tester.Until(
+	wait_tester.Await(
 		s.T,
 		func() bool { return !s.TabAlive(identifier) },
 		5*time.Second,

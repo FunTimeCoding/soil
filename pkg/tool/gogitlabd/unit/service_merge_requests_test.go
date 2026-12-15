@@ -11,21 +11,21 @@ import (
 	"time"
 )
 
-func TestMergeRequestsOfLimitOutOfRange(t *testing.T) {
+func TestMergeRequestsLimitOutOfRange(t *testing.T) {
 	s := service_tester.New(t).Service()
 
 	for _, limit := range []int{0, 101} {
 		f := merge_request_filter.New(7)
 		f.Limit = limit
-		_, e := s.MergeRequestsOf(t.Context(), constant.FixtureInstance, f)
+		_, e := s.MergeRequests(t.Context(), constant.FixtureInstance, f)
 		assert.True(t, validation.Is(e))
 	}
 }
 
-func TestMergeRequestsOfNegativeOffsetInvalid(t *testing.T) {
+func TestMergeRequestsNegativeOffsetInvalid(t *testing.T) {
 	f := merge_request_filter.New(7)
 	f.Offset = -1
-	_, e := service_tester.New(t).Service().MergeRequestsOf(
+	_, e := service_tester.New(t).Service().MergeRequests(
 		t.Context(),
 		constant.FixtureInstance,
 		f,
@@ -33,10 +33,10 @@ func TestMergeRequestsOfNegativeOffsetInvalid(t *testing.T) {
 	assert.True(t, validation.Is(e))
 }
 
-func TestMergeRequestsOfUnknownStateInvalid(t *testing.T) {
+func TestMergeRequestsUnknownStateInvalid(t *testing.T) {
 	f := merge_request_filter.New(7)
 	f.State = "open"
-	_, e := service_tester.New(t).Service().MergeRequestsOf(
+	_, e := service_tester.New(t).Service().MergeRequests(
 		t.Context(),
 		constant.FixtureInstance,
 		f,
@@ -44,10 +44,10 @@ func TestMergeRequestsOfUnknownStateInvalid(t *testing.T) {
 	assert.True(t, validation.Is(e))
 }
 
-func TestMergeRequestsOfUnknownOrderInvalid(t *testing.T) {
+func TestMergeRequestsUnknownOrderInvalid(t *testing.T) {
 	f := merge_request_filter.New(7)
 	f.OrderBy = "title"
-	_, e := service_tester.New(t).Service().MergeRequestsOf(
+	_, e := service_tester.New(t).Service().MergeRequests(
 		t.Context(),
 		constant.FixtureInstance,
 		f,
@@ -55,7 +55,7 @@ func TestMergeRequestsOfUnknownOrderInvalid(t *testing.T) {
 	assert.True(t, validation.Is(e))
 }
 
-func TestMergeRequestsOfAllStatesWithFilter(t *testing.T) {
+func TestMergeRequestsAllStatesWithFilter(t *testing.T) {
 	o := service_tester.New(t)
 	now := time.Now()
 	o.Alfa().SeedRequest(7, 1, gitlabConstant.OpenedState, "one", "delta", now)
@@ -64,7 +64,7 @@ func TestMergeRequestsOfAllStatesWithFilter(t *testing.T) {
 	f := merge_request_filter.New(7)
 	f.State = gitlabConstant.AllState
 	f.Author = "echo"
-	result, e := o.Service().MergeRequestsOf(
+	result, e := o.Service().MergeRequests(
 		t.Context(),
 		constant.FixtureInstance,
 		f,

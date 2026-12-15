@@ -101,4 +101,18 @@ func (s *Server) register() {
 		),
 		mcp.NewTypedToolHandler(s.RemoveSecretKey),
 	)
+	s.server.AddTool(
+		mcp.NewTool(
+			constant.DeleteSecret,
+			mcp.WithDescription(
+				"Delete an emptied secret with its whole history. A secret that still holds keys is refused, naming them: remove its keys first with remove_secret_key. Removing a key keeps its value in the secret's older versions; deleting the emptied secret is what erases them.",
+			),
+			mcp.WithString(
+				constant.PathParameter,
+				mcp.Required(),
+				mcp.Description("Secret path: <namespace>/<secret-name>."),
+			),
+		),
+		mcp.NewTypedToolHandler(s.DeleteSecret),
+	)
 }

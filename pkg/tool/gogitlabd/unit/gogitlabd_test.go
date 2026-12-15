@@ -128,7 +128,7 @@ func TestModelContextResponseJobOmitsProjectAndRaw(t *testing.T) {
 }
 
 func TestMergeRequestsUnionKeepsBothRoles(t *testing.T) {
-	r := service.MergeRequests(
+	r := service.DistinctRequests(
 		[]*merge_request.Request{gitlab_tester.Request(1, 10, "assigned", 1)},
 		[]*merge_request.Request{gitlab_tester.Request(2, 20, "reviewing", 2)},
 	)
@@ -136,7 +136,7 @@ func TestMergeRequestsUnionKeepsBothRoles(t *testing.T) {
 }
 
 func TestMergeRequestsDeduplicatesAcrossRoles(t *testing.T) {
-	r := service.MergeRequests(
+	r := service.DistinctRequests(
 		[]*merge_request.Request{gitlab_tester.Request(1, 10, "both", 1)},
 		[]*merge_request.Request{gitlab_tester.Request(1, 10, "both", 1)},
 	)
@@ -144,7 +144,7 @@ func TestMergeRequestsDeduplicatesAcrossRoles(t *testing.T) {
 }
 
 func TestMergeRequestsSeparatesSameIdentifierInDifferentProjects(t *testing.T) {
-	r := service.MergeRequests(
+	r := service.DistinctRequests(
 		[]*merge_request.Request{gitlab_tester.Request(1, 10, "first", 1)},
 		[]*merge_request.Request{gitlab_tester.Request(2, 10, "second", 2)},
 	)
@@ -152,7 +152,7 @@ func TestMergeRequestsSeparatesSameIdentifierInDifferentProjects(t *testing.T) {
 }
 
 func TestMergeRequestsNewestFirst(t *testing.T) {
-	r := service.MergeRequests(
+	r := service.DistinctRequests(
 		[]*merge_request.Request{
 			gitlab_tester.Request(1, 10, "older", 9),
 			gitlab_tester.Request(1, 11, "newest", 1),
@@ -164,7 +164,7 @@ func TestMergeRequestsNewestFirst(t *testing.T) {
 }
 
 func TestMergeRequestsCapsAtThree(t *testing.T) {
-	r := service.MergeRequests(
+	r := service.DistinctRequests(
 		[]*merge_request.Request{
 			gitlab_tester.Request(1, 10, "one", 1),
 			gitlab_tester.Request(1, 11, "two", 2),

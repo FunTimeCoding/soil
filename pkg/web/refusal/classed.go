@@ -1,10 +1,12 @@
 package refusal
 
 import (
+	"github.com/funtimecoding/soil/pkg/errors/ambiguous"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	errorsConstant "github.com/funtimecoding/soil/pkg/errors/constant"
 	"github.com/funtimecoding/soil/pkg/errors/forbidden"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"github.com/funtimecoding/soil/pkg/errors/not_selected"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
@@ -17,6 +19,10 @@ func Classed(
 	switch class {
 	case errorsConstant.ValidationClass:
 		return validation.New("%s", message)
+	case errorsConstant.AmbiguousClass:
+		return ambiguous.Format("%s", message)
+	case errorsConstant.NotSelectedClass:
+		return not_selected.Format("%s", message)
 	case errorsConstant.NotFoundClass:
 		return not_found.Format("%s", message)
 	case errorsConstant.ConflictClass:

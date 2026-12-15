@@ -12,7 +12,7 @@ func (s *Stack) OpenTab(route string) string {
 	identifier, e := s.Client.CreateTab(s.T.Context(), s.Locator(route))
 	assert.FatalOnError(s.T, e)
 	title := strings.TrimPrefix(route, "/")
-	wait_tester.Until(
+	wait_tester.Await(
 		s.T,
 		func() bool {
 			for _, t := range s.tabs() {

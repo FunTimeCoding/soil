@@ -42,15 +42,15 @@ type ContainerClient interface {
 		x context.Context,
 		identifier int64,
 		p *client.ShutdownContainerParams,
-	) (*client.TaskResult, error)
+	) (*client.PowerTaskResult, error)
 	StartContainer(
 		x context.Context,
 		identifier int64,
 		p *client.StartContainerParams,
-	) (*client.TaskResult, error)
+	) (*client.PowerTaskResult, error)
 	StopContainer(
 		x context.Context,
 		identifier int64,
 		p *client.StopContainerParams,
-	) (*client.TaskResult, error)
+	) (*client.PowerTaskResult, error)
 }

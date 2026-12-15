@@ -20,6 +20,10 @@ type Client interface {
 		x context.Context,
 		p *client.RevealSecretParams,
 	) (*client.SecretValue, error)
+	DeleteSecret(
+		x context.Context,
+		p *client.DeleteSecretParams,
+	) (*client.SecretPath, error)
 	DeleteSecretValue(
 		x context.Context,
 		p *client.DeleteSecretValueParams,

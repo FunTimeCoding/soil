@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
+	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/model_context/argument"
 	"github.com/mark3labs/mcp-go/mcp"
 )
@@ -33,5 +34,5 @@ func (s *Server) GetMachine(
 		return s.answer(x, e)
 	}
 
-	return response.SuccessAny(machineDetail(vm))
+	return response.SuccessAny(convert.MachineDetail(vm))
 }

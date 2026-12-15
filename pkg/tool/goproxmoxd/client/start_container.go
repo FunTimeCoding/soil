@@ -10,7 +10,7 @@ func (c *Client) StartContainer(
 	x context.Context,
 	identifier int64,
 	p *client.StartContainerParams,
-) (*client.TaskResult, error) {
+) (*client.PowerTaskResult, error) {
 	r, e := c.client.StartContainerWithResponse(x, identifier, p)
 
 	if e != nil {

@@ -8,7 +8,7 @@ import (
 )
 
 func New(
-	embedModel string,
+	modelName string,
 	s *store.Store,
 	m face.ReachableEmbedder,
 	g *peer.Guard,
@@ -16,7 +16,7 @@ func New(
 	c queryd.EmbedCounter,
 ) *Service {
 	return &Service{
-		model:    embedModelByName(embedModel),
+		model:    embedModel(modelName),
 		store:    s,
 		embedder: m,
 		guard:    g,

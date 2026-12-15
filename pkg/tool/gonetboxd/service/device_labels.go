@@ -10,7 +10,7 @@ func (s *Service) DeviceLabels(
 	x context.Context,
 	device string,
 ) ([]*label.Label, error) {
-	d, e := s.deviceByName(x, device)
+	d, e := s.netboxDevice(x, device)
 
 	if e != nil {
 		return nil, e

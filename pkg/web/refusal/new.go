@@ -23,6 +23,10 @@ func New(
 		return remediable.Format(remedy, "%s: %s", operation, reason)
 	}
 
+	if class := BodyClass(body); class != "" {
+		return Classed(class, fmt.Sprintf("%s: %s", operation, reason))
+	}
+
 	if e := NewDaemonTable().Classify(
 		r.StatusCode,
 		fmt.Sprintf("%s: %s", operation, reason),

@@ -48,7 +48,7 @@ func TestDaemonCredentialMessageReachesService(t *testing.T) {
 	}
 
 	s.Client.Emit(s.Message("alfa", `{"kind":"offers"}`))
-	wait_tester.Until(
+	wait_tester.Await(
 		t,
 		func() bool { return len(s.Client.Calls()) == 1 },
 		5*time.Second,

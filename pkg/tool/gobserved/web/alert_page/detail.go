@@ -31,7 +31,7 @@ func Detail(
 	}
 
 	nodes := []gomponents.Node{
-		alertFacts(a, o.RuleOf(fingerprint), now).Node(),
+		alertFacts(a, o.Rule(fingerprint), now).Node(),
 		detailLinks(a, graph),
 	}
 
@@ -62,7 +62,7 @@ func Detail(
 
 	var silences []gomponents.Node
 
-	for _, s := range o.SilencesOf(a) {
+	for _, s := range o.AlertSilences(a) {
 		silences = append(silences, silenceRow(s))
 	}
 

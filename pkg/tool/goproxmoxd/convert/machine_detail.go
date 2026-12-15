@@ -26,6 +26,8 @@ func MachineDetail(v *proxmox.VirtualMachine) *server.MachineDetail {
 	}
 
 	if v.VirtualMachineConfig != nil {
+		result.Onboot = new(bool(v.VirtualMachineConfig.OnBoot))
+
 		if v.VirtualMachineConfig.Description != "" {
 			result.Description = &v.VirtualMachineConfig.Description
 		}

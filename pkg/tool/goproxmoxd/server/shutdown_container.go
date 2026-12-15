@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_selected"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
+	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/generated/server"
 )
 
@@ -35,12 +36,7 @@ func (s *Server) ShutdownContainer(
 		node = *r.Params.Node
 	}
 
-	taskIdentifier, e := s.service.ShutdownContainer(
-		x,
-		instance,
-		int(r.Identifier),
-		node,
-	)
+	task, e := s.service.ShutdownContainer(x, instance, int(r.Identifier), node)
 
 	switch {
 	case validation.Is(e):
@@ -57,5 +53,7 @@ func (s *Server) ShutdownContainer(
 		return server.ShutdownContainer500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	return server.ShutdownContainer200JSONResponse{TaskId: taskIdentifier}, nil
+	return server.ShutdownContainer200JSONResponse(
+		convert.PowerTaskResult(task),
+	), nil
 }

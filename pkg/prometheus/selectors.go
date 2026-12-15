@@ -37,5 +37,5 @@ func (c *Client) Selectors(
 		return nil, fmt.Errorf("parse query answer: %w", g)
 	}
 
-	return selectorsOf(answer.Tree, nil), nil
+	return treeSelectors(answer.Tree, nil), nil
 }

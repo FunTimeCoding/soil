@@ -16,7 +16,7 @@ func (s *Server) UseCluster(
 		return response.Fail("cluster is required")
 	}
 
-	if _, e := s.service.ClusterByName(a.Cluster); e != nil {
+	if _, e := s.service.Cluster(a.Cluster); e != nil {
 		return s.answer(x, e)
 	}
 

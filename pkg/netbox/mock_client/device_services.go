@@ -14,5 +14,5 @@ func (c *Client) DeviceServices(
 		return nil, c.Failure
 	}
 
-	return c.servicesOf(constant.DeviceObject, device), nil
+	return c.parentServices(constant.DeviceObject, device), nil
 }

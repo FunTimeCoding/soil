@@ -12,7 +12,7 @@ import (
 func (s *Service) IssueCertificate(
 	b *server.CertificateBody,
 ) (*record.Record, string, error) {
-	a, e := s.authorityOf(b.Authority)
+	a, e := s.signingAuthority(b.Authority)
 
 	if e != nil {
 		return nil, "", e

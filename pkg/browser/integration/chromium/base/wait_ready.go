@@ -16,7 +16,7 @@ func waitReady(
 ) {
 	t.Helper()
 	locator := fmt.Sprintf("http://localhost:%d/json/version", port)
-	wait_tester.Until(
+	wait_tester.Await(
 		t,
 		func() bool {
 			response, e := c.Get(locator)

@@ -26,7 +26,7 @@ func region(
 		Block:   b,
 		Offset:  offset,
 		Length:  len(b.Search),
-		Line:    lineAt(content, offset),
+		Line:    lineNumber(content, offset),
 		Replace: b.Replace,
 	}, ""
 }

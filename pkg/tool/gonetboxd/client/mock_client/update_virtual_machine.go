@@ -2,6 +2,7 @@ package mock_client
 
 import (
 	"context"
+	netboxConstant "github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/client"
 )
 
@@ -12,6 +13,16 @@ func (c *Client) UpdateVirtualMachine(
 ) (client.VirtualMachine, error) {
 	if c.Failure != nil {
 		return client.VirtualMachine{}, c.Failure
+	}
+
+	var names []string
+
+	for _, m := range c.VirtualMachineList {
+		names = append(names, m.Name)
+	}
+
+	if e := heldTwice(names, netboxConstant.VirtualMachineKind, name); e != nil {
+		return client.VirtualMachine{}, e
 	}
 
 	if c.UpdatedMachines == nil {

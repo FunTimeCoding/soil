@@ -29,7 +29,7 @@ func insert(
 	return &Match{
 		Block:   b,
 		Offset:  at,
-		Line:    lineAt(content, anchor),
+		Line:    lineNumber(content, anchor),
 		Replace: text,
 		Anchor:  anchor,
 	}

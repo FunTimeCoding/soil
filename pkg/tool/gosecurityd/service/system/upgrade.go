@@ -30,7 +30,7 @@ func (s *Service) Upgrade(
 		}
 
 		for _, host := range g.Hosts {
-			v, f := s.store.SystemByName(host.Name)
+			v, f := s.store.System(host.Name)
 
 			if f != nil {
 				return nil, f

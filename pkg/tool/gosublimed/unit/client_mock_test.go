@@ -21,9 +21,9 @@ func TestMockAnswersEveryViewAsDaemonDoes(t *testing.T) {
 	)
 	defer c.Close()
 	m := mock_client.New()
-	served := client_tester.ViewAnswers(t.Context(), c)
+	served := client_tester.ViewOutcomes(t.Context(), c)
 	assert.Count(t, 19, served)
-	assert.Strings(t, served, client_tester.ViewAnswers(t.Context(), m))
+	assert.Strings(t, served, client_tester.ViewOutcomes(t.Context(), m))
 }
 
 func TestMockFailsOnlyMethodItIsToldTo(t *testing.T) {

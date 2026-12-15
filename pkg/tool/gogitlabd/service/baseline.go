@@ -11,7 +11,7 @@ func (s *Service) baseline(
 	k *watched_request.Key,
 	v *snapshot.Snapshot,
 ) error {
-	notes, e := s.notesAfter(x, k, 0)
+	notes, e := s.requestNotes(x, k, 0)
 
 	if e != nil {
 		return e

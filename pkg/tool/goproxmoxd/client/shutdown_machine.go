@@ -10,7 +10,7 @@ func (c *Client) ShutdownMachine(
 	x context.Context,
 	identifier int64,
 	p *client.ShutdownMachineParams,
-) (*client.TaskResult, error) {
+) (*client.PowerTaskResult, error) {
 	r, e := c.client.ShutdownMachineWithResponse(x, identifier, p)
 
 	if e != nil {

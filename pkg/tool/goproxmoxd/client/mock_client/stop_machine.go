@@ -10,6 +10,8 @@ func (c *Client) StopMachine(
 	_ context.Context,
 	identifier int64,
 	_ *client.StopMachineParams,
-) (*client.TaskResult, error) {
-	return c.setMachineStatus(identifier, proxmoxConstant.StoppedStatus)
+) (*client.PowerTaskResult, error) {
+	return powerTask(
+		c.setMachineStatus(identifier, proxmoxConstant.StoppedStatus),
+	)
 }

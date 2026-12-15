@@ -42,6 +42,6 @@ func Run(
 			WithMiddleware(web.RecoveryMiddleware(r)),
 	)
 	c.Run()
-	WaitForStop(d.Done())
+	AwaitStop(d.Done())
 	c.Close()
 }

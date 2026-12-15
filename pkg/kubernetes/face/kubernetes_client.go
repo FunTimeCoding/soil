@@ -147,7 +147,7 @@ type KubernetesClient interface {
 	) error
 	UpdateNetworkPolicy(np *networking.NetworkPolicy) error
 	Validate() error
-	WaitForJob(
+	AwaitJob(
 		namespace string,
 		name string,
 		limit time.Duration,

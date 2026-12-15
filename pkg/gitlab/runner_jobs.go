@@ -10,7 +10,7 @@ import (
 func (c *Client) RunnerJobs(
 	x context.Context,
 	runner int64,
-	stopAfter int,
+	limit int,
 ) ([]*job.Job, error) {
 	var result []*gitlab.Job
 	number := int64(1)
@@ -37,10 +37,10 @@ func (c *Client) RunnerJobs(
 			break
 		}
 
-		if stopAfter > 0 && len(result) >= stopAfter {
+		if limit > 0 && len(result) >= limit {
 			result = job.Deduplicate(result)
 
-			if len(result) >= stopAfter {
+			if len(result) >= limit {
 				break
 			}
 		}

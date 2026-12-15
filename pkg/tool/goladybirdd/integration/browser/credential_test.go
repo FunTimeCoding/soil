@@ -36,7 +36,7 @@ func TestCredentialOfferFillsLogin(t *testing.T) {
 		map[string]any{"url": join.Empty(b.Site(), "/login")},
 	)
 	evaluate("document.getElementById('pass').focus()")
-	wait_tester.Until(
+	wait_tester.Await(
 		t,
 		func() bool {
 			return strings.Contains(
@@ -47,7 +47,7 @@ func TestCredentialOfferFillsLogin(t *testing.T) {
 		10*time.Second,
 	)
 	b.Keys("")
-	wait_tester.Until(
+	wait_tester.Await(
 		t,
 		func() bool {
 			return strings.Contains(

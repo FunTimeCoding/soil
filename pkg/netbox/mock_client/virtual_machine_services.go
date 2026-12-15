@@ -14,5 +14,5 @@ func (c *Client) VirtualMachineServices(
 		return nil, c.Failure
 	}
 
-	return c.servicesOf(constant.VirtualMachineObject, machine), nil
+	return c.parentServices(constant.VirtualMachineObject, machine), nil
 }

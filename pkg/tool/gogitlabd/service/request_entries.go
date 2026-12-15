@@ -23,7 +23,7 @@ func (s *Service) requestEntries(
 
 	var result []*request_entry.Entry
 
-	for _, r := range MergeRequests(assigned, reviewing) {
+	for _, r := range DistinctRequests(assigned, reviewing) {
 		result = append(result, request_entry.New(instance, r))
 	}
 

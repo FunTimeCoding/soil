@@ -49,6 +49,7 @@ func New(
 	result.AddCommand(revealCommand(t, c))
 	result.AddCommand(putCommand(t, c))
 	result.AddCommand(removeCommand(t, c))
+	result.AddCommand(deleteCommand(t, c))
 	result.AddCommand(migrateCommand(t, c))
 
 	return result

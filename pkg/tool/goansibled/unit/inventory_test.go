@@ -87,7 +87,7 @@ func TestApplyAsksInventoryForItsSite(t *testing.T) {
 		service_tester.WithSite("kilo"),
 	)
 	o.Service()
-	assert.String(t, "success", o.WaitForRun().Status)
+	assert.String(t, "success", o.AwaitRun().Status)
 }
 
 func TestApplyFailsWhenNetboxInventoryFails(t *testing.T) {
@@ -103,7 +103,7 @@ func TestApplyFailsWhenNetboxInventoryFails(t *testing.T) {
 		),
 	)
 	o.Service()
-	r := o.WaitForRun()
+	r := o.AwaitRun()
 	assert.String(t, "error", r.Status)
 	assert.String(t, "inventory", r.Scope)
 	assert.String(
@@ -119,7 +119,7 @@ func TestApplyFailsWhenNetboxInventoryFails(t *testing.T) {
 func TestApplyWithoutNetboxUsesDefaultInventory(t *testing.T) {
 	o := service_tester.New(t, nil)
 	o.Service()
-	r := o.WaitForRun()
+	r := o.AwaitRun()
 	assert.String(t, "success", r.Status)
 	arguments, okay := o.Captured(constant.FixtureArguments)
 	assert.True(t, okay)

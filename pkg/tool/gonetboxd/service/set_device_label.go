@@ -12,7 +12,7 @@ func (s *Service) SetDeviceLabel(
 	key string,
 	value string,
 ) (*label.Label, error) {
-	d, e := s.deviceByName(x, device)
+	d, e := s.netboxDevice(x, device)
 
 	if e != nil {
 		return nil, e

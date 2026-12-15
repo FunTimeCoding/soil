@@ -10,7 +10,7 @@ func (c *Client) ShutdownContainer(
 	x context.Context,
 	identifier int64,
 	p *client.ShutdownContainerParams,
-) (*client.TaskResult, error) {
+) (*client.PowerTaskResult, error) {
 	r, e := c.client.ShutdownContainerWithResponse(x, identifier, p)
 
 	if e != nil {

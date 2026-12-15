@@ -10,7 +10,7 @@ import (
 func (o *Tester) AwaitDone() *run_result.Result {
 	o.t.Helper()
 	var result *run_result.Result
-	wait_tester.Until(
+	wait_tester.Await(
 		o.t,
 		func() bool {
 			result = o.Service().Status()

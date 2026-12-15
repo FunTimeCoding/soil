@@ -56,9 +56,19 @@ func (s *Server) RequestPower(
 		return server.RequestPower500JSONResponse(*s.answer(x, f)), nil
 	}
 
-	return server.RequestPower200JSONResponse{
+	result := server.RequestPower200JSONResponse{
 		Instance:  instance,
 		Power:     change.Power,
 		Requested: change.Requested,
-	}, nil
+	}
+
+	if change.Recorded != "" {
+		result.RecordedStatus = &change.Recorded
+	}
+
+	if change.RecordFailure != "" {
+		result.RecordFailure = &change.RecordFailure
+	}
+
+	return result, nil
 }

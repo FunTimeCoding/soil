@@ -7,11 +7,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/tool/gobandd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/option"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/server"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/service"
 	gonetboxdConstant "github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
+	"github.com/funtimecoding/soil/pkg/worker"
 )
 
 func New(
@@ -44,6 +46,12 @@ func New(
 			r,
 		)
 		result.service.WithNetbox(result.netbox, result.netboxGuard)
+		result.promoter = worker.New(
+			result.promote(l),
+			l,
+			r,
+			constant.PromoteInterval,
+		)
 	}
 
 	result.modelContext = model_context.New(

@@ -14,9 +14,16 @@ lean on the net (`service-tool/client.md`).
 
 The OpenAPI spec defines two error schemas (`generated-api.md`):
 
-- `Error`: an `error` string, for an answer Sentry doesn't hear of, and an
+- `Error`: an `error` string, for an answer Sentry doesn't hear of, an
   optional `remedy`, which a `remediable` answer fills with
-  `remediable.Remedy(e)` so the caller's `refusal.New` rebuilds it
+  `remediable.Remedy(e)` so the caller's `refusal.New` rebuilds it, and an
+  optional `class`, which a client answer fills with `classify.Carried(e)`.
+  `validation`, `ambiguous` and `not_selected` share the 400, so the status
+  alone loses which; `refusal.New` takes a carried class
+  (`go:pkg/errors/constant.CarriedClasses`) before the status code
+  (`TestRefusalTakesCarriedClassOverStatus`). A daemon fills it through one
+  `clientError` helper - gonetboxd's is the example - rather than inline
+  `Error{Error: ...}` literals
 - `ErrorResponse`: `error` and `event_identifier`, for a reported answer
 
 ## The 4xx answers

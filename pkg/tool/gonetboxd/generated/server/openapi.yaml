@@ -54,6 +54,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Device"
+        "400":
+          description: More than one object holds the name.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "404":
           description: Device not found.
           content:
@@ -139,6 +145,12 @@ paths:
                   nullable: true
                   allOf:
                   - $ref: "#/components/schemas/Interface"
+        "400":
+          description: More than one object holds the name.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "404":
           description: The named object does not exist.
           content:
@@ -178,6 +190,12 @@ paths:
                   nullable: true
                   allOf:
                   - $ref: "#/components/schemas/Address"
+        "400":
+          description: More than one object holds the name.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "404":
           description: The named object does not exist.
           content:
@@ -653,6 +671,12 @@ paths:
                   nullable: true
                   allOf:
                   - $ref: "#/components/schemas/PowerOutlet"
+        "400":
+          description: More than one object holds the name.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "404":
           description: The named object does not exist.
           content:
@@ -1123,6 +1147,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/VirtualMachine"
+        "400":
+          description: More than one object holds the name.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "404":
           description: The named object does not exist.
           content:
@@ -1208,6 +1238,12 @@ paths:
                   nullable: true
                   allOf:
                   - $ref: "#/components/schemas/Interface"
+        "400":
+          description: More than one object holds the name.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "404":
           description: The named object does not exist.
           content:
@@ -1247,6 +1283,12 @@ paths:
                   nullable: true
                   allOf:
                   - $ref: "#/components/schemas/Address"
+        "400":
+          description: More than one object holds the name.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "404":
           description: The named object does not exist.
           content:
@@ -2096,6 +2138,12 @@ paths:
                 type: array
                 items:
                   type: string
+        "400":
+          description: More than one object holds the name.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "404":
           description: The named object does not exist.
           content:
@@ -2568,6 +2616,12 @@ paths:
                   nullable: true
                   allOf:
                   - $ref: "#/components/schemas/VirtualDisk"
+        "400":
+          description: More than one object holds the name.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "404":
           description: The named object does not exist.
           content:
@@ -3133,6 +3187,12 @@ paths:
                   nullable: true
                   allOf:
                   - $ref: "#/components/schemas/Label"
+        "400":
+          description: More than one object holds the name.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "404":
           description: The named object does not exist.
           content:
@@ -3273,6 +3333,12 @@ paths:
                   nullable: true
                   allOf:
                   - $ref: "#/components/schemas/Label"
+        "400":
+          description: More than one object holds the name.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "404":
           description: The named object does not exist.
           content:
@@ -3425,6 +3491,12 @@ paths:
                   nullable: true
                   allOf:
                   - $ref: "#/components/schemas/JournalEntry"
+        "400":
+          description: More than one object holds the name.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "404":
           description: The named object does not exist.
           content:
@@ -3522,6 +3594,12 @@ paths:
                   nullable: true
                   allOf:
                   - $ref: "#/components/schemas/JournalEntry"
+        "400":
+          description: More than one object holds the name.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "404":
           description: The named object does not exist.
           content:
@@ -5099,6 +5177,9 @@ components:
       properties:
         error:
           type: string
+        class:
+          type: string
+          description: The error's class when the status code alone does not say it - validation, ambiguous and not_selected share the 400.
     ErrorResponse:
       type: object
       required: [error, event_identifier]

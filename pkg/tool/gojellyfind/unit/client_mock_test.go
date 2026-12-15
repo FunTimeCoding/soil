@@ -23,15 +23,15 @@ func TestMockAnswersEveryCallAsDaemonDoes(t *testing.T) {
 	defer c.Close()
 	m := mock_client.New()
 	client_tester.SeedMock(m)
-	served := client_tester.MediaAnswers(t.Context(), c)
+	served := client_tester.MediaOutcomes(t.Context(), c)
 	assert.Count(t, 19, served)
-	assert.Strings(t, served, client_tester.MediaAnswers(t.Context(), m))
+	assert.Strings(t, served, client_tester.MediaOutcomes(t.Context(), m))
 }
 
 func TestMockRecordsEveryWriteItAccepts(t *testing.T) {
 	m := mock_client.New()
 	client_tester.SeedMock(m)
-	client_tester.MediaAnswers(t.Context(), m)
+	client_tester.MediaOutcomes(t.Context(), m)
 	assert.Count(t, 1, m.Played["session-1"])
 	assert.Count(t, 1, m.Commanded["session-1"])
 	assert.Integers(t, []int{40}, m.Volumes["session-1"])

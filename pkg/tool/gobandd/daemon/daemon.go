@@ -10,6 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/server"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
+	"github.com/funtimecoding/soil/pkg/worker"
 )
 
 type Daemon struct {
@@ -18,6 +19,7 @@ type Daemon struct {
 	selection    *selection.Selection
 	netbox       face.Client
 	netboxGuard  *peer.Guard
+	promoter     *worker.Worker
 	service      *service.Service
 	modelContext *model_context.Server
 	server       *server.Server

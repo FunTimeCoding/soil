@@ -8,7 +8,7 @@ import (
 )
 
 func fromPanel(p *request.Panel) (*panel.Panel, []string) {
-	kind := kindOf(p.Type)
+	kind := panelKind(p.Type)
 
 	if kind == "" {
 		return nil, []string{
@@ -58,7 +58,7 @@ func fromPanel(p *request.Panel) (*panel.Panel, []string) {
 
 	if p.FieldConfiguration != nil && p.FieldConfiguration.Defaults != nil {
 		result.Unit = p.FieldConfiguration.Defaults.Unit
-		thresholds, notes := thresholdsOf(
+		thresholds, notes := panelThresholds(
 			p.Title,
 			p.FieldConfiguration.Defaults,
 		)
@@ -66,12 +66,12 @@ func fromPanel(p *request.Panel) (*panel.Panel, []string) {
 		dropped = append(dropped, notes...)
 	}
 
-	width, notes := widthOf(p, kind)
+	width, notes := panelWidth(p, kind)
 	result.Width = width
 	dropped = append(dropped, notes...)
 
 	if kind == constant.TableKind {
-		columns, more := columnsOf(p.Title, p.Transformations)
+		columns, more := panelColumns(p.Title, p.Transformations)
 		result.Columns = columns
 		dropped = append(dropped, more...)
 	} else if len(p.Transformations) > 0 {

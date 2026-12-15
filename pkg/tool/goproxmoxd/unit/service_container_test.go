@@ -28,12 +28,7 @@ func TestShutdownContainerMissing(t *testing.T) {
 func TestStartContainerFound(t *testing.T) {
 	o := service_tester.New(t)
 	o.Alfa().Hypervisor.AddContainer("alfa", 101, "target-container")
-	taskIdentifier, e := o.Service().StartContainer(
-		t.Context(),
-		"alfa",
-		101,
-		"alfa",
-	)
+	task, e := o.Service().StartContainer(t.Context(), "alfa", 101, "alfa")
 	assert.FatalOnError(t, e)
-	assert.StringContains(t, "ct-start", taskIdentifier)
+	assert.StringContains(t, "ct-start", task.Identifier)
 }

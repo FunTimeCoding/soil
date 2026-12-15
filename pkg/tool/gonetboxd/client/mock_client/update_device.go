@@ -2,6 +2,7 @@ package mock_client
 
 import (
 	"context"
+	netboxConstant "github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/client"
 )
 
@@ -12,6 +13,16 @@ func (c *Client) UpdateDevice(
 ) (client.Device, error) {
 	if c.Failure != nil {
 		return client.Device{}, c.Failure
+	}
+
+	var names []string
+
+	for _, d := range c.DeviceList {
+		names = append(names, d.Name)
+	}
+
+	if e := heldTwice(names, netboxConstant.DeviceKind, name); e != nil {
+		return client.Device{}, e
 	}
 
 	if c.Updated == nil {

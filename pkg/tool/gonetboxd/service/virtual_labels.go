@@ -10,7 +10,7 @@ func (s *Service) VirtualLabels(
 	x context.Context,
 	machine string,
 ) ([]*label.Label, error) {
-	m, e := s.virtualMachineByName(x, machine)
+	m, e := s.netboxVirtualMachine(x, machine)
 
 	if e != nil {
 		return nil, e

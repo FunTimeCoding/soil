@@ -13,7 +13,7 @@ import (
 func TestHostEventsLimitPlaybooksToLiveHosts(t *testing.T) {
 	o := service_tester.New(t, nil)
 	o.Service()
-	o.WaitForRun()
+	o.AwaitRun()
 	runs := o.TriggerHosts(
 		[]*host_event.Event{
 			host_event.New("alfa", provisionConstant.HostUpdate),
@@ -31,7 +31,7 @@ func TestHostEventsLimitPlaybooksToLiveHosts(t *testing.T) {
 func TestHostEventsReachingNoLiveHostSkipRun(t *testing.T) {
 	o := service_tester.New(t, nil)
 	o.Service()
-	o.WaitForRun()
+	o.AwaitRun()
 	runs := o.TriggerHosts(
 		[]*host_event.Event{
 			host_event.New("delta", provisionConstant.HostDelete),

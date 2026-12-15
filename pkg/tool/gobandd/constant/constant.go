@@ -5,7 +5,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/identity/paragraph"
 	inventoryConstant "github.com/funtimecoding/soil/pkg/inventory/constant"
 	gonetboxdConstant "github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
+	"time"
 )
+
+const PromoteInterval = time.Hour
 
 var Identity = identity.New(
 	"gobandd",

@@ -70,7 +70,7 @@ func TestFoundRunRenderedFromEvents(t *testing.T) {
 		nil,
 		service_tester.WithEvents(constant.FixtureRunEvents),
 	)
-	r, e := o.Service().Find(o.WaitForRun().Identifier)
+	r, e := o.Service().Find(o.AwaitRun().Identifier)
 	assert.FatalOnError(t, e)
 	assert.True(t, strings.HasPrefix(r.Output, "\nPLAY [Alfa play] *"))
 	assert.StringContains(t, "TASK [Bravo command] (3.0s) *", r.Output)
@@ -79,7 +79,7 @@ func TestFoundRunRenderedFromEvents(t *testing.T) {
 func TestFoundRunWithoutEventsKeepsStoredOutput(t *testing.T) {
 	o := service_tester.New(t, nil)
 	o.Service()
-	o.WaitForRun()
+	o.AwaitRun()
 	r, e := o.Service().Find(o.LegacyRun("PLAY [bravo] ***"))
 	assert.FatalOnError(t, e)
 	assert.String(t, "PLAY [bravo] ***", r.Output)

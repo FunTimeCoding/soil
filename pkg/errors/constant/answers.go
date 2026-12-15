@@ -21,6 +21,17 @@ const (
 	RemediableClass    = "remediable"
 )
 
+const ClassField = "class"
+
+var CarriedClasses = []string{
+	ValidationClass,
+	AmbiguousClass,
+	NotSelectedClass,
+	NotFoundClass,
+	ConflictClass,
+	ForbiddenClass,
+}
+
 var Answers = map[string]*answer.Answer{
 	ValidationClass:    answer.NewUncaptured(http.StatusBadRequest),
 	AmbiguousClass:     answer.NewUncaptured(http.StatusBadRequest),

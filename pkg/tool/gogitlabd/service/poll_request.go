@@ -48,7 +48,7 @@ func (s *Service) pollRequest(
 	var events []*request_event.Event
 
 	if after.NotesMoved(before) {
-		notes, g := s.notesAfter(x, k, before.LastNote)
+		notes, g := s.requestNotes(x, k, before.LastNote)
 
 		if g != nil {
 			return []error{g}

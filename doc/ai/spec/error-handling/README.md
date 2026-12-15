@@ -65,6 +65,10 @@ The error's class answers the first two:
 | `not_configured` | 500 `ErrorResponse` | yes |
 | anything else | 500 `ErrorResponse` | yes |
 
+A client answer's `Error` also names its class, so a peer reading it rebuilds
+the class rather than guessing from a status code three classes share
+(`rest.md`, Schemas).
+
 MCP answers every class as a tool failure, reported where the Sentry column
 says yes. A reported answer carries `ErrorResponse` with its event identifier,
 an unreported one `Error`, and nothing reported is also logged. The table is

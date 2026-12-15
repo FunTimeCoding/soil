@@ -9,7 +9,7 @@ import (
 )
 
 func (s *Service) RevocationList(name string) ([]byte, error) {
-	a, e := s.authorityOf(name)
+	a, e := s.signingAuthority(name)
 
 	if e != nil {
 		return nil, e

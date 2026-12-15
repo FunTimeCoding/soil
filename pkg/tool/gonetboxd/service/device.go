@@ -11,7 +11,7 @@ func (s *Service) Device(
 	x context.Context,
 	name string,
 ) (*device.Device, []*label.Label, error) {
-	d, e := s.deviceByName(x, name)
+	d, e := s.netboxDevice(x, name)
 
 	if e != nil {
 		return nil, nil, e

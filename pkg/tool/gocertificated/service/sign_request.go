@@ -13,7 +13,7 @@ import (
 func (s *Service) SignRequest(
 	b *server.SigningRequestBody,
 ) (*record.Record, error) {
-	a, e := s.authorityOf(b.Authority)
+	a, e := s.signingAuthority(b.Authority)
 
 	if e != nil {
 		return nil, e

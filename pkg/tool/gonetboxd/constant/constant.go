@@ -252,3 +252,10 @@ const (
 	StatusActive  = "active"
 	StatusOffline = "offline"
 )
+
+const (
+	RecordUnreachable = "netbox unreachable"
+	RecordNotFound    = "not in netbox"
+	RecordAmbiguous   = "netbox holds the name twice"
+	RecordFailed      = "netbox update failed"
+)

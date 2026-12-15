@@ -20,7 +20,7 @@ func TestPlaybookRunStoresEveryEventLine(t *testing.T) {
 		service_tester.WithEvents(constant.FixtureRunEvents),
 	)
 	o.Service()
-	r := o.WaitForRun()
+	r := o.AwaitRun()
 	lines := o.StoredLines(r.Identifier)
 	assert.Count(t, 24, lines)
 	assert.Integer(t, 1, lines[0].Sequence)
@@ -35,7 +35,7 @@ func TestPlaybookRunProjectsTaskPerHost(t *testing.T) {
 		service_tester.WithEvents(constant.FixtureRunEvents),
 	)
 	o.Service()
-	r := o.WaitForRun()
+	r := o.AwaitRun()
 	var actual []string
 
 	for _, v := range o.StoredTasks(r.Identifier) {
@@ -53,7 +53,7 @@ func TestPlaybookRunProjectsTaskPerHost(t *testing.T) {
 func TestPlaybookRunUsesEventCallback(t *testing.T) {
 	o := service_tester.New(t, nil)
 	o.Service()
-	o.WaitForRun()
+	o.AwaitRun()
 	callback, okay := o.Captured(constant.FixtureCallback)
 	assert.True(t, okay)
 	assert.String(t, "goansibled_jsonl", callback)

@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_selected"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
+	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/generated/server"
 )
 
@@ -35,12 +36,7 @@ func (s *Server) StartMachine(
 		node = *r.Params.Node
 	}
 
-	taskIdentifier, e := s.service.StartMachine(
-		x,
-		instance,
-		int(r.Identifier),
-		node,
-	)
+	task, e := s.service.StartMachine(x, instance, int(r.Identifier), node)
 
 	switch {
 	case validation.Is(e):
@@ -57,5 +53,5 @@ func (s *Server) StartMachine(
 		return server.StartMachine500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	return server.StartMachine200JSONResponse{TaskId: taskIdentifier}, nil
+	return server.StartMachine200JSONResponse(convert.PowerTaskResult(task)), nil
 }

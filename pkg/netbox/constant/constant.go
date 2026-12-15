@@ -13,6 +13,8 @@ const (
 	PublicHostEnvironment = "NET_BOX_PUBLIC_HOST"
 	TokenEnvironment      = "NET_BOX_TOKEN" // #nosec G101
 
+	HeldTwiceFormat = "netbox holds more than one %s named %s"
+
 	NoName           = "no name"
 	NoGroup          = "no group"
 	NoTenant         = "no tenant"

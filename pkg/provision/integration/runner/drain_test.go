@@ -14,23 +14,23 @@ import (
 
 func TestStopWaitsForApplyInFlight(t *testing.T) {
 	s := runner_tester.New(t, runner_tester.WithHeld())
-	s.WaitForApply(1)
+	s.AwaitApply(1)
 	s.Stop()
 	s.ExpectRunning()
 	s.Release()
-	s.WaitForFinish()
+	s.AwaitFinish()
 	assert.Integer(t, 1, s.ApplyCount())
 }
 
 func TestStopAnswersTriggerQueuedDuringApply(t *testing.T) {
 	for range 10 {
 		s := runner_tester.New(t, runner_tester.WithHeld())
-		s.WaitForApply(1)
+		s.AwaitApply(1)
 		response := make(chan *trigger.Result, 1)
 		s.Trigger(trigger.Request{Response: response})
 		s.Stop()
 		s.Release()
-		s.WaitForFinish()
+		s.AwaitFinish()
 		assert.Integer(t, 1, s.ApplyCount())
 		assert.Error(t, (<-response).Error)
 	}
@@ -38,24 +38,24 @@ func TestStopAnswersTriggerQueuedDuringApply(t *testing.T) {
 
 func TestInterruptStopsApplyProcess(t *testing.T) {
 	s := runner_tester.New(t, runner_tester.WithSleeper())
-	s.WaitForApply(1)
+	s.AwaitApply(1)
 	s.Stop()
 	s.ExpectRunning()
 	s.Runner.Interrupt()
-	s.WaitForFinish()
+	s.AwaitFinish()
 }
 
 func TestStopTwice(t *testing.T) {
 	s := runner_tester.New(t)
-	s.WaitForApply(1)
+	s.AwaitApply(1)
 	s.Stop()
 	s.Stop()
-	s.WaitForFinish()
+	s.AwaitFinish()
 }
 
 func TestLifecycleWaitsForApplyWithinGrace(t *testing.T) {
 	s := runner_tester.New(t, runner_tester.WithHeld())
-	s.WaitForApply(1)
+	s.AwaitApply(1)
 	l := lifecycle.New(logger.New(context.Background())).WithWorker(s.Runner)
 	start := time.Now()
 	time.AfterFunc(200*time.Millisecond, s.Release)
@@ -67,7 +67,7 @@ func TestLifecycleWaitsForApplyWithinGrace(t *testing.T) {
 
 func TestLifecycleInterruptsApplyAtGrace(t *testing.T) {
 	s := runner_tester.New(t, runner_tester.WithSleeper())
-	s.WaitForApply(1)
+	s.AwaitApply(1)
 	l := lifecycle.New(logger.New(context.Background())).WithGrace(
 		lifecycleConstant.InterruptMargin + 200*time.Millisecond,
 	).WithWorker(s.Runner)
