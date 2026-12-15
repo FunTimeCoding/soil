@@ -12,5 +12,15 @@ func (c *Client) GetHistoryStatus(
 		return nil, c.Failure
 	}
 
-	return &c.HistoryStatus, nil
+	if e := c.failures.Caller(); e != nil {
+		return nil, e
+	}
+
+	result := &client.HistoryStatus{TotalRecords: len(c.records)}
+
+	for _, r := range c.records {
+		result.LatestIdentifier = max(result.LatestIdentifier, r.Identifier)
+	}
+
+	return result, nil
 }

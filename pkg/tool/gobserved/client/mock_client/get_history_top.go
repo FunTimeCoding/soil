@@ -15,5 +15,9 @@ func (c *Client) GetHistoryTop(
 		return nil, c.Failure
 	}
 
+	if e := c.failures.Caller(); e != nil {
+		return nil, e
+	}
+
 	return c.Tops, nil
 }

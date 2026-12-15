@@ -3,6 +3,7 @@ package mock_client
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/client"
+	"slices"
 )
 
 func (c *Client) GetHistory(
@@ -15,5 +16,17 @@ func (c *Client) GetHistory(
 		return nil, c.Failure
 	}
 
-	return c.History, nil
+	if e := c.failures.Caller(); e != nil {
+		return nil, e
+	}
+
+	result := []client.HistoryRecord{}
+
+	for _, r := range slices.Backward(c.records) {
+		if r.Name == p.Name {
+			result = append(result, r)
+		}
+	}
+
+	return result, nil
 }

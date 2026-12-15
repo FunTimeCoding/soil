@@ -5,16 +5,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserve/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserve/unit/command_tester"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/client"
 	"testing"
 	"time"
 )
 
 func TestHistoryRecentPrintsRecords(t *testing.T) {
 	o := command_tester.New(t)
-	o.Observe.History = []client.HistoryRecord{
-		{Identifier: 1, Instance: "alfa", Name: "Bravo"},
-	}
+	o.Observe.SeedHistory("alfa", "Bravo", nil, time.Now())
 	output, failure, code := o.Run(constant.HistoryUsage, "recent")
 	assert.StringContains(t, `"instance":"alfa"`, output)
 	assert.String(t, "", failure)

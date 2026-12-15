@@ -1,6 +1,9 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/tool/gobserved/generated/client"
+import (
+	"github.com/funtimecoding/soil/pkg/failure"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/client"
+)
 
 type Client struct {
 	Failure        error
@@ -11,9 +14,10 @@ type Client struct {
 	Exported       client.Export
 	Logs           map[string]client.LogResult
 	LogMetric      client.LogMetricResult
-	History        []client.HistoryRecord
+	identifier     int
+	records        []client.HistoryRecord
+	failures       *failure.Failure
 	Tops           []client.HistoryTop
-	HistoryStatus  client.HistoryStatus
 	HistoryNamed   []string
 	TopAsked       []client.GetHistoryTopParams
 	Posted         []client.SilenceRequest

@@ -3,6 +3,7 @@ package mock_client
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/client"
+	"slices"
 )
 
 func (c *Client) GetHistoryRecent(
@@ -13,5 +14,9 @@ func (c *Client) GetHistoryRecent(
 		return nil, c.Failure
 	}
 
-	return c.History, nil
+	if e := c.failures.Caller(); e != nil {
+		return nil, e
+	}
+
+	return slices.Clone(c.records), nil
 }
