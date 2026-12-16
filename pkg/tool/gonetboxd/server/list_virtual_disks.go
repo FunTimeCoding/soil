@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ListVirtualDisks(
@@ -16,15 +17,15 @@ func (s *Server) ListVirtualDisks(
 	disks, e := s.service.VirtualDisks(x, r.Name)
 
 	if ambiguous.Is(e) {
-		return server.ListVirtualDisks400JSONResponse(*clientError(e)), nil
+		return server.ListVirtualDisks400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.ListVirtualDisks404JSONResponse(*clientError(e)), nil
+		return server.ListVirtualDisks404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.ListVirtualDisks503JSONResponse{Error: e.Error()}, nil
+		return server.ListVirtualDisks503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

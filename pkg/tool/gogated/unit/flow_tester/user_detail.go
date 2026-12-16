@@ -16,14 +16,14 @@ func (o *Tester) UserDetail(token string) (int, string, map[string]any) {
 
 	if token != "" {
 		q.WithHeader(
-			webConstant.Authorization,
+			webConstant.AuthorizationHeader,
 			fmt.Sprintf("%s %s", constant.BearerScheme, token),
 		)
 	}
 
 	r := o.Exchange(q)
 	defer errors.PanicClose(r.Body)
-	challenge := r.Header.Get(webConstant.Authenticate)
+	challenge := r.Header.Get(webConstant.ChallengeHeader)
 
 	if r.StatusCode != http.StatusOK {
 		return r.StatusCode, challenge, nil

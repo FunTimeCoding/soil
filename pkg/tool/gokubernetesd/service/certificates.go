@@ -15,7 +15,7 @@ func (s *Service) Certificates(
 		x,
 		clusterName,
 		func(c *cluster.Cluster) ([]response.CertificateSummary, error) {
-			return clusterCertificates(x, c)
+			return c.Certificates(x)
 		},
 	)
 }

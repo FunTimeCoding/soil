@@ -18,7 +18,7 @@ func (s *Server) ListMergeRequests(
 		return response.Fail("project is required")
 	}
 
-	since, e := parseSince(a.UpdatedAfter, time.Now())
+	since, e := parseAge(a.UpdateMaximumAge, time.Now())
 
 	if e != nil {
 		return s.answerMessage(x, e, "")
@@ -40,8 +40,8 @@ func (s *Server) ListMergeRequests(
 		f.Limit = a.Limit
 	}
 
-	if a.OrderBy != "" {
-		f.OrderBy = a.OrderBy
+	if a.Order != "" {
+		f.Order = a.Order
 	}
 
 	f.Offset = a.Offset

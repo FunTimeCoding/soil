@@ -10,7 +10,7 @@ func (s *Service) UpdateIssue(
 	x context.Context,
 	identifier string,
 	status string,
-	assignedTo string,
+	assignee string,
 ) (*response.Issue, error) {
 	return peer.Guarded(
 		context.WithoutCancel(x),
@@ -21,7 +21,7 @@ func (s *Service) UpdateIssue(
 				s.organization,
 				identifier,
 				status,
-				assignedTo,
+				assignee,
 			)
 		},
 	)

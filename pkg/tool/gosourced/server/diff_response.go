@@ -11,17 +11,17 @@ func diffResponse(
 	withText bool,
 ) server.DiffResponse {
 	result := server.DiffResponse{
-		Counts:       []server.ClassCount{},
-		Entries:      []server.Entry{},
-		FromUnparsed: append([]string{}, r.FromUnparsed...),
-		ToUnparsed:   append([]string{}, r.ToUnparsed...),
-		Modules:      []server.ModuleRange{},
+		Counts:         []server.ClassCount{},
+		Entries:        []server.Entry{},
+		SourceUnparsed: append([]string{}, r.SourceUnparsed...),
+		TargetUnparsed: append([]string{}, r.TargetUnparsed...),
+		Modules:        []server.ModuleRange{},
 	}
 
 	for _, m := range r.Modules {
 		result.Modules = append(
 			result.Modules,
-			server.ModuleRange{Name: m.Name, From: m.From, To: m.To},
+			server.ModuleRange{Name: m.Name, Source: m.Source, Target: m.Target},
 		)
 	}
 
@@ -38,9 +38,9 @@ func diffResponse(
 		}
 
 		v := server.Entry{
-			Class: e.Class,
-			From:  location(e.Source),
-			To:    location(e.Target),
+			Class:  e.Class,
+			Source: location(e.Source),
+			Target: location(e.Target),
 		}
 
 		if withText {

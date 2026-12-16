@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gomonitord/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) DeleteClaim(
@@ -13,7 +14,7 @@ func (s *Server) DeleteClaim(
 	e := s.service.Release(r.Params.Item, r.Params.Owner)
 
 	if validation.Is(e) {
-		return server.DeleteClaim400JSONResponse{Error: e.Error()}, nil
+		return server.DeleteClaim400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

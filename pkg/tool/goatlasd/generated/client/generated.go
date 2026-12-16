@@ -14,6 +14,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"github.com/oapi-codegen/runtime"
 )
 
@@ -38,10 +39,31 @@ func (e PresenceAnnouncementState) Valid() bool {
 	}
 }
 
-// Error defines model for Error.
-type Error struct {
-	Error string `json:"error"`
+// Dependency defines model for Dependency.
+type Dependency struct {
+	// Host The host of the peer's address.
+	Host string `json:"host"`
+
+	// Job The calling daemon, as Prometheus scrapes it.
+	Job string `json:"job"`
+
+	// Peer The guarded peer the caller dials.
+	Peer            string `json:"peer"`
+	PlaceIdentifier *int64 `json:"placeIdentifier,omitempty"`
+
+	// PlaceKind The place the host resolves to; absent when no place holds it.
+	PlaceKind *string `json:"placeKind,omitempty"`
+	PlaceName *string `json:"placeName,omitempty"`
+
+	// Resting Whether the place sleeps or is not active in NetBox, so the peer's absence is expected.
+	Resting bool `json:"resting"`
+
+	// Seen When the caller last reported the peer.
+	Seen time.Time `json:"seen"`
 }
+
+// Error defines model for Error.
+type Error = error_response.Error
 
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {
@@ -101,6 +123,12 @@ type Sighting struct {
 	Reserved        bool      `json:"reserved"`
 	Seen            time.Time `json:"seen"`
 	Source          string    `json:"source"`
+}
+
+// ListDependenciesParams defines parameters for ListDependencies.
+type ListDependenciesParams struct {
+	// Place Restrict to dependencies dialed at this device or virtual machine.
+	Place *string `form:"place,omitempty" json:"place,omitempty"`
 }
 
 // ListPlacementsParams defines parameters for ListPlacements.
@@ -201,6 +229,9 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 // The interface specification for the client above.
 type ClientInterface interface {
 
+	// ListDependencies performs a GET /api/dependencies (the `ListDependencies` operationId) request.
+	ListDependencies(ctx context.Context, params *ListDependenciesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListPlacements performs a GET /api/placements (the `ListPlacements` operationId) request.
 	ListPlacements(ctx context.Context, params *ListPlacementsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -220,6 +251,19 @@ type ClientInterface interface {
 
 	// ListSightings performs a GET /api/sightings (the `ListSightings` operationId) request.
 	ListSightings(ctx context.Context, params *ListSightingsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+}
+
+// ListDependencies performs a GET /api/dependencies (the `ListDependencies` operationId) request.
+func (c *Client) ListDependencies(ctx context.Context, params *ListDependenciesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDependenciesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
 }
 
 // ListPlacements performs a GET /api/placements (the `ListPlacements` operationId) request.
@@ -300,6 +344,60 @@ func (c *Client) ListSightings(ctx context.Context, params *ListSightingsParams,
 		return nil, err
 	}
 	return c.Client.Do(req)
+}
+
+// NewListDependenciesRequest constructs an http.Request for the ListDependencies method
+func NewListDependenciesRequest(server string, params *ListDependenciesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/dependencies")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Place != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "place", *params.Place, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
 }
 
 // NewListPlacementsRequest constructs an http.Request for the ListPlacements method
@@ -591,6 +689,11 @@ func WithBaseURL(baseURL string) ClientOption {
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
 
+	// ListDependenciesWithResponse performs a GET /api/dependencies (the `ListDependencies` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListDependenciesWithResponse(ctx context.Context, params *ListDependenciesParams, reqEditors ...RequestEditorFn) (*ListDependenciesResponse, error)
+
 	// ListPlacementsWithResponse performs a GET /api/placements (the `ListPlacements` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -620,6 +723,54 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ListSightingsWithResponse(ctx context.Context, params *ListSightingsParams, reqEditors ...RequestEditorFn) (*ListSightingsResponse, error)
+}
+
+type ListDependenciesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]Dependency
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDependenciesResponse) GetJSON200() *[]Dependency {
+	return r.JSON200
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListDependenciesResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDependenciesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDependenciesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDependenciesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDependenciesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
 }
 
 type ListPlacementsResponse struct {
@@ -876,6 +1027,17 @@ func (r ListSightingsResponse) ContentType() string {
 	return ""
 }
 
+// ListDependenciesWithResponse performs a GET /api/dependencies (the `ListDependencies` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListDependenciesWithResponse(ctx context.Context, params *ListDependenciesParams, reqEditors ...RequestEditorFn) (*ListDependenciesResponse, error) {
+	rsp, err := c.ListDependencies(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDependenciesResponse(rsp)
+}
+
 // ListPlacementsWithResponse performs a GET /api/placements (the `ListPlacements` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -940,6 +1102,39 @@ func (c *ClientWithResponses) ListSightingsWithResponse(ctx context.Context, par
 		return nil, err
 	}
 	return ParseListSightingsResponse(rsp)
+}
+
+// ParseListDependenciesResponse parses an HTTP response from a ListDependenciesWithResponse call
+func ParseListDependenciesResponse(rsp *http.Response) (*ListDependenciesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDependenciesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []Dependency
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
 }
 
 // ParseListPlacementsResponse parses an HTTP response from a ListPlacementsWithResponse call

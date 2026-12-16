@@ -17,7 +17,7 @@ func (s *Service) RolloutRestart(
 		x,
 		clusterName,
 		func(c *cluster.Cluster) error {
-			return rolloutRestartOn(x, c, resourceType, name, namespace)
+			return c.RolloutRestart(x, resourceType, name, namespace)
 		},
 	)
 }

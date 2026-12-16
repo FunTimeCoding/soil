@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ListDeviceTags(
@@ -15,15 +16,15 @@ func (s *Server) ListDeviceTags(
 	tags, e := s.service.DeviceTagNames(x, r.Name)
 
 	if ambiguous.Is(e) {
-		return server.ListDeviceTags400JSONResponse(*clientError(e)), nil
+		return server.ListDeviceTags400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.ListDeviceTags404JSONResponse(*clientError(e)), nil
+		return server.ListDeviceTags404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.ListDeviceTags503JSONResponse{Error: e.Error()}, nil
+		return server.ListDeviceTags503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

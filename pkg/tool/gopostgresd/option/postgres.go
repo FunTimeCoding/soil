@@ -14,6 +14,7 @@ type Postgres struct {
 	Inventory       *instance.Inventory
 	Client          func(*instance.Instance) (face.PostgresClient, error)
 	BackupDirectory string
+	BackupKeep      time.Duration
 	Dump            gopostgresd.Dump
 	Clock           func() time.Time
 }

@@ -80,5 +80,6 @@ func New(t *testing.T) *Tester {
 		Lease:      d,
 		Process:    p,
 		Reporter:   r,
+		test:       t,
 	}
 }

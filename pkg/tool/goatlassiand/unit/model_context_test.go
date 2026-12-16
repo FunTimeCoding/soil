@@ -540,12 +540,12 @@ func TestFullDraftLifecycle(t *testing.T) {
 		map[string]any{"identifier": "1", "status": "current"},
 	)
 	assert.StringContains(t, "current", published)
-	afterPublish := c.MustCallTool(
+	publishedPage := c.MustCallTool(
 		constant.ConfluenceGetPage,
 		map[string]any{"identifier": "1"},
 	)
-	assert.StringContains(t, "current", afterPublish)
-	assert.StringContains(t, "Draft content", afterPublish)
+	assert.StringContains(t, "current", publishedPage)
+	assert.StringContains(t, "Draft content", publishedPage)
 	overlay := c.MustCallTool(
 		constant.ConfluenceSetPageStatus,
 		map[string]any{"identifier": "1", "status": "draft"},

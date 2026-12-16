@@ -13,7 +13,7 @@ func (l *Lexer) emitMarked(
 	text := delimiter
 
 	for _, m := range []string{constant.TrimMarker, constant.KeepMarker} {
-		if l.markerAt(l.offset+length, m) {
+		if l.hasMarker(l.offset+length, m) {
 			text = join.Empty(text, m)
 		}
 	}

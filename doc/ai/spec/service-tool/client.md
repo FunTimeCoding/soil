@@ -40,7 +40,7 @@ and a twin with none is deleted before the client's full face is written, so
 the face carries no operation nobody calls. Every consumer of an upstream
 client moves onto its full face and mock in the change that writes them.
 
-A method that composes other calls, such as `ProjectsWithFile` or
+A method that composes other calls, such as `FileProjects` or
 `TagRunners`, calls the plain variants and returns the first error. A method
 body never calls a Must variant: the panic is the caller's choice, and a plain
 signature that panics underneath breaks the MCP and REST callers the pair

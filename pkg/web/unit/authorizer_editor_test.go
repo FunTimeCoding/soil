@@ -15,9 +15,17 @@ func TestAuthorizerEditorAsksAuthorizerEachRequest(t *testing.T) {
 	edit := web.AuthorizerEditor(a)
 	first := httptest.NewRequest(http.MethodGet, constant.RootPath, nil)
 	assert.FatalOnError(t, edit(t.Context(), first))
-	assert.String(t, "Bearer alfa", first.Header.Get(constant.Authorization))
+	assert.String(
+		t,
+		"Bearer alfa",
+		first.Header.Get(constant.AuthorizationHeader),
+	)
 	assert.FatalOnError(t, a.Renew())
 	second := httptest.NewRequest(http.MethodGet, constant.RootPath, nil)
 	assert.FatalOnError(t, edit(t.Context(), second))
-	assert.String(t, "Bearer fresh", second.Header.Get(constant.Authorization))
+	assert.String(
+		t,
+		"Bearer fresh",
+		second.Header.Get(constant.AuthorizationHeader),
+	)
 }

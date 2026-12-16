@@ -21,7 +21,7 @@ func (s *Server) Generate(names ...string) (int, string) {
 				[]byte(url.Values{constant.FileNameField: names}.Encode()),
 			).
 			WithContext(s.t.Context()).
-			StopAtRedirect(),
+			HaltRedirects(),
 	)
 	assert.FatalOnError(s.t, e)
 	defer errors.LogClose(r.Body)

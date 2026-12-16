@@ -7,9 +7,13 @@ import (
 )
 
 func (c *Client) GetStatus(
-	_ context.Context,
+	x context.Context,
 	p *client.GetStatusParams,
 ) (*client.Status, error) {
+	if e := x.Err(); e != nil {
+		return nil, e
+	}
+
 	if c.Failure != nil {
 		return nil, c.Failure
 	}
@@ -28,6 +32,10 @@ func (c *Client) GetStatus(
 
 	if !found {
 		return nil, not_found.Format("instance %s", name)
+	}
+
+	if c.afterStatus != nil {
+		c.afterStatus()
 	}
 
 	return result, nil

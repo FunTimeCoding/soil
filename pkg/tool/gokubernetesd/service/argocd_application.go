@@ -17,7 +17,7 @@ func (s *Service) ArgocdApplication(
 		x,
 		clusterName,
 		func(c *cluster.Cluster) (*argocd_detail.Detail, error) {
-			return argocdApplicationOn(x, c, name, unfiltered)
+			return c.ArgocdApplication(x, name, unfiltered)
 		},
 	)
 }

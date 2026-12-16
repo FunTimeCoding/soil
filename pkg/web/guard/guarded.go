@@ -21,7 +21,7 @@ func (g *Mux) guarded(
 
 			if !okay {
 				if challenge != "" {
-					w.Header().Set(constant.Authenticate, challenge)
+					w.Header().Set(constant.ChallengeHeader, challenge)
 				}
 
 				http.Error(w, constant.Unauthorized, http.StatusUnauthorized)

@@ -7,5 +7,6 @@ type InventoryMarkup interface {
 		x context.Context,
 		field string,
 		site string,
+		tenant string,
 	) (string, error)
 }

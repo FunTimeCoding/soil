@@ -14,10 +14,10 @@ func newGenerated(
 	c := netbox.NewConfiguration()
 	c.Servers[0].URL = host
 	c.AddDefaultHeader(
-		webConstant.Authorization,
+		webConstant.AuthorizationHeader,
 		fmt.Sprintf(constant.TokenFormat, token),
 	)
-	c.AddDefaultHeader(webConstant.AcceptLanguage, constant.LanguageValue)
+	c.AddDefaultHeader(webConstant.AcceptLanguageHeader, constant.LanguageValue)
 
 	return netbox.NewAPIClient(c)
 }

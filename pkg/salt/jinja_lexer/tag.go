@@ -22,20 +22,20 @@ func (l *Lexer) tag(
 		}
 
 		if len(l.brackets) == 0 {
-			if l.markerAt(l.offset, join.Empty(constant.TrimMarker, end)) {
+			if l.hasMarker(l.offset, join.Empty(constant.TrimMarker, end)) {
 				l.trimNext = true
 				l.emitAndAdvance(endKind, join.Empty(constant.TrimMarker, end))
 
 				return nil
 			}
 
-			if l.markerAt(l.offset, join.Empty(constant.KeepMarker, end)) {
+			if l.hasMarker(l.offset, join.Empty(constant.KeepMarker, end)) {
 				l.emitAndAdvance(endKind, join.Empty(constant.KeepMarker, end))
 
 				return nil
 			}
 
-			if l.markerAt(l.offset, end) {
+			if l.hasMarker(l.offset, end) {
 				l.emitAndAdvance(endKind, end)
 
 				return nil

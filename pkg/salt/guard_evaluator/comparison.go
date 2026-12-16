@@ -15,9 +15,9 @@ func comparison(
 		return equality(left, right)
 	case constant.CompareOperands["!="]:
 		return negation(equality(left, right))
-	case constant.OperandIn:
+	case constant.OperandMembership:
 		return membership(left, right)
-	case constant.OperandNotIn:
+	case constant.OperandNonMembership:
 		return negation(membership(left, right))
 	}
 

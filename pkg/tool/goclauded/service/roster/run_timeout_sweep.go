@@ -1,6 +1,8 @@
 package roster
 
-func (s *Service) RunTimeoutSweep() []error {
+import "context"
+
+func (s *Service) RunTimeoutSweep(context.Context) []error {
 	result := s.sweepInactivity()
 	result = append(result, s.sweepCompleteTimeout()...)
 	s.sweepCallsignRelease()

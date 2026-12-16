@@ -35,5 +35,6 @@ func NewGazetteer() *gazetteer.Gazetteer {
 				Interface:        &machineInterface,
 			},
 		},
+		nil,
 	)
 }

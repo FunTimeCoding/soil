@@ -5,8 +5,8 @@ type Option struct {
 	Surface string
 	Actor   string
 	Kind    string
-	Since   string
-	Until   string
+	Start   string
+	End     string
 	Limit   int
 	Offset  int
 }

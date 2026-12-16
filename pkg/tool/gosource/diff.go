@@ -14,8 +14,8 @@ func diff(
 	t *terminal.Terminal,
 ) *cobra.Command {
 	var module string
-	var from string
-	var to string
+	var source string
+	var target string
 	var text bool
 	result := &cobra.Command{
 		Use:   "diff",
@@ -27,7 +27,7 @@ func diff(
 		) {
 			r, e := c.GetDiff(
 				context.Background(),
-				diffParameters(module, from, to, text),
+				diffParameters(module, source, target, text),
 			)
 
 			if e != nil {
@@ -48,16 +48,16 @@ func diff(
 		"module name from the gosourced inventory (required)",
 	)
 	result.Flags().StringVar(
-		&from,
-		constant.FromFlag,
+		&source,
+		constant.SourceFlag,
 		"",
-		"revision to compare from, HEAD when empty",
+		"source revision, HEAD when empty",
 	)
 	result.Flags().StringVar(
-		&to,
-		constant.ToFlag,
+		&target,
+		constant.TargetFlag,
 		"",
-		"revision to compare to, the staged index when empty",
+		"target revision, the staged index when empty",
 	)
 	result.Flags().BoolVar(
 		&text,

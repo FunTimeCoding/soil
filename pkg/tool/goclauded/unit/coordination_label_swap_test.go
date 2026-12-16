@@ -15,6 +15,7 @@ func TestClaimTakesEmptyLabel(t *testing.T) {
 	a.Announce("working")
 	c := s.Client()
 	claimed, e := c.ClaimLabel(
+		t.Context(),
 		a.UUID,
 		constant.FixtureLabelKey,
 		"watch",
@@ -32,9 +33,16 @@ func TestClaimLeavesDeclaredLabelAlone(t *testing.T) {
 	c := s.Client()
 	assert.FatalOnError(
 		t,
-		c.SetLabel(a.UUID, constant.FixtureLabelKey, "bravo", "operator"),
+		c.SetLabel(
+			t.Context(),
+			a.UUID,
+			constant.FixtureLabelKey,
+			"bravo",
+			"operator",
+		),
 	)
 	claimed, e := c.ClaimLabel(
+		t.Context(),
 		a.UUID,
 		constant.FixtureLabelKey,
 		"watch",
@@ -51,6 +59,7 @@ func TestReleaseLeavesRedeclaredLabelAlone(t *testing.T) {
 	a.Announce("working")
 	c := s.Client()
 	_, e := c.ClaimLabel(
+		t.Context(),
 		a.UUID,
 		constant.FixtureLabelKey,
 		"watch",
@@ -59,9 +68,16 @@ func TestReleaseLeavesRedeclaredLabelAlone(t *testing.T) {
 	assert.FatalOnError(t, e)
 	assert.FatalOnError(
 		t,
-		c.SetLabel(a.UUID, constant.FixtureLabelKey, "none", "operator"),
+		c.SetLabel(
+			t.Context(),
+			a.UUID,
+			constant.FixtureLabelKey,
+			"none",
+			"operator",
+		),
 	)
 	released, f := c.ReleaseLabel(
+		t.Context(),
 		a.UUID,
 		constant.FixtureLabelKey,
 		"watch",
@@ -78,6 +94,7 @@ func TestReleaseRemovesItsOwnLabel(t *testing.T) {
 	a.Announce("working")
 	c := s.Client()
 	_, e := c.ClaimLabel(
+		t.Context(),
 		a.UUID,
 		constant.FixtureLabelKey,
 		"watch",
@@ -85,6 +102,7 @@ func TestReleaseRemovesItsOwnLabel(t *testing.T) {
 	)
 	assert.FatalOnError(t, e)
 	released, f := c.ReleaseLabel(
+		t.Context(),
 		a.UUID,
 		constant.FixtureLabelKey,
 		"watch",
@@ -104,13 +122,20 @@ func TestApplyMovesLabelFromIdleHolder(t *testing.T) {
 	c := s.Client()
 	assert.FatalOnError(
 		t,
-		c.SetLabel(b.UUID, constant.FixtureLabelKey, "watch", "reconciler"),
+		c.SetLabel(
+			t.Context(),
+			b.UUID,
+			constant.FixtureLabelKey,
+			"watch",
+			"reconciler",
+		),
 	)
 	plan := label_holder_tester.Choose(
 		label_holder_tester.Active(a.UUID, ""),
 		label_holder_tester.Idle(b.UUID, "watch"),
 	)
 	holder, e := label_holder.Apply(
+		t.Context(),
 		c,
 		plan,
 		label_holder_tester.Rule(),
@@ -130,6 +155,7 @@ func TestApplyAdoptsBesideCompatibleValue(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		c.SetLabel(
+			t.Context(),
 			a.UUID,
 			constant.FixtureLabelKey,
 			constant.FixtureCompatible,
@@ -137,6 +163,7 @@ func TestApplyAdoptsBesideCompatibleValue(t *testing.T) {
 		),
 	)
 	holder, e := label_holder.Apply(
+		t.Context(),
 		c,
 		label_holder_tester.ChooseBeside(
 			constant.FixtureCompatible,

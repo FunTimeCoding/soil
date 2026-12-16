@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gojellyfind/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PlaybackCommand(
@@ -21,15 +22,15 @@ func (s *Server) PlaybackCommand(
 	e := s.service.PlaybackCommand(x, r.Identifier, r.Body.Command, seek)
 
 	if validation.Is(e) {
-		return server.PlaybackCommand400JSONResponse{Error: e.Error()}, nil
+		return server.PlaybackCommand400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.PlaybackCommand404JSONResponse{Error: e.Error()}, nil
+		return server.PlaybackCommand404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.PlaybackCommand503JSONResponse{Error: e.Error()}, nil
+		return server.PlaybackCommand503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

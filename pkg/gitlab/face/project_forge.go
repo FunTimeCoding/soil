@@ -53,7 +53,7 @@ type ProjectForge interface {
 		namespace string,
 		name string,
 	) (*project.Project, error)
-	ProjectsWithFile(
+	FileProjects(
 		x context.Context,
 		path string,
 		caseInsensitive bool,

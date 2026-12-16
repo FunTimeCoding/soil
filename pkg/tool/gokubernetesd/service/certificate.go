@@ -18,7 +18,7 @@ func (s *Service) Certificate(
 		x,
 		clusterName,
 		func(c *cluster.Cluster) (*certificate_detail.Detail, error) {
-			return certificateOn(x, c, name, namespace, unfiltered)
+			return c.Certificate(x, name, namespace, unfiltered)
 		},
 	)
 }

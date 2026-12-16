@@ -16,16 +16,16 @@ func (s *Service) Timeline(
 	fetch := a.Limit + a.Offset
 	w := window.Whole()
 
-	if a.Since != "" {
-		t, e := time.Parse(time.RFC3339, a.Since)
+	if a.Start != "" {
+		t, e := time.Parse(time.RFC3339, a.Start)
 
 		if e == nil {
 			w.WithStart(t)
 		}
 	}
 
-	if a.Before != "" {
-		t, e := time.Parse(time.RFC3339, a.Before)
+	if a.End != "" {
+		t, e := time.Parse(time.RFC3339, a.End)
 
 		if e == nil {
 			w.WithEnd(t)
@@ -70,7 +70,7 @@ func (s *Service) Timeline(
 	}
 
 	if len(a.Kinds) == 0 || hasMemoryKind(a.Kinds) {
-		entries = append(entries, s.memory.FetchVersions(x, a.Since, fetch)...)
+		entries = append(entries, s.memory.FetchVersions(x, a.Start, fetch)...)
 	}
 
 	return timeline.Merge(entries, a.Limit, a.Offset), nil

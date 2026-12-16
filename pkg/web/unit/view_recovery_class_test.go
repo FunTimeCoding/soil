@@ -52,10 +52,14 @@ func TestRecoveredConflictFragmentKeepsItsHeader(t *testing.T) {
 	)
 	recorder := httptest.NewRecorder()
 	request := httptest.NewRequest(http.MethodGet, constant.RootPath, nil)
-	request.Header.Set(constant.ExtendedRequest, "true")
+	request.Header.Set(constant.ExtendedRequestHeader, "true")
 	wrapped.ServeHTTP(recorder, request)
 	assert.Integer(t, http.StatusConflict, recorder.Code)
-	assert.String(t, "true", recorder.Header().Get(constant.NotificationItem))
+	assert.String(
+		t,
+		"true",
+		recorder.Header().Get(constant.NotificationItemHeader),
+	)
 }
 
 func TestRenderToClientThatLeftIsNotCaptured(t *testing.T) {

@@ -16,6 +16,9 @@ const (
 	PeerUpHelp      = "Whether a guarded peer answers: 0 while it is in an outage"
 	PeerCallsMetric = "peer_calls_total"
 	PeerCallsHelp   = "Calls through a peer's guard by the class of what the caller got back"
+	PeerHostMetric  = "peer_host"
+	PeerHostHelp    = "Where a guarded peer is dialed: the host of its address"
 	PeerLabel       = "peer"
 	ClassLabel      = "class"
+	HostLabel       = "host"
 )

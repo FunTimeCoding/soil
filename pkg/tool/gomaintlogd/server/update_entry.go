@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/store/entry"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/types/change"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) UpdateEntry(
@@ -22,11 +23,11 @@ func (s *Server) UpdateEntry(
 	result, e := s.service.Update(uint(r.Id), c)
 
 	if validation.Is(e) {
-		return server.UpdateEntry400JSONResponse{Error: e.Error()}, nil
+		return server.UpdateEntry400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.UpdateEntry404JSONResponse{Error: e.Error()}, nil
+		return server.UpdateEntry404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

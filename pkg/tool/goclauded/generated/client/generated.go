@@ -14,6 +14,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"github.com/oapi-codegen/runtime"
 )
 
@@ -221,9 +222,7 @@ type EditSessionRequest struct {
 }
 
 // Error defines model for Error.
-type Error struct {
-	Error string `json:"error"`
-}
+type Error = error_response.Error
 
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {
@@ -721,8 +720,8 @@ type GetSessionsSearchParams struct {
 	Limit *int      `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// DeleteSessionByIdentifierParams defines parameters for DeleteSessionByIdentifier.
-type DeleteSessionByIdentifierParams struct {
+// DeleteSessionParams defines parameters for DeleteSession.
+type DeleteSessionParams struct {
 	Confirm *string `form:"confirm,omitempty" json:"confirm,omitempty"`
 }
 
@@ -957,9 +956,6 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	PostSessionEnd(ctx context.Context, body PostSessionEndJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteSession performs a DELETE /api/session/{callsign} (the `DeleteSession` operationId) request.
-	DeleteSession(ctx context.Context, callsign string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// GetSessions performs a GET /api/sessions (the `GetSessions` operationId) request.
 	GetSessions(ctx context.Context, params *GetSessionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -986,8 +982,8 @@ type ClientInterface interface {
 	// GetSessionsSearch performs a GET /api/sessions/search (the `GetSessionsSearch` operationId) request.
 	GetSessionsSearch(ctx context.Context, params *GetSessionsSearchParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteSessionByIdentifier performs a DELETE /api/sessions/{identifier} (the `DeleteSessionByIdentifier` operationId) request.
-	DeleteSessionByIdentifier(ctx context.Context, identifier string, params *DeleteSessionByIdentifierParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// DeleteSession performs a DELETE /api/sessions/{identifier} (the `DeleteSession` operationId) request.
+	DeleteSession(ctx context.Context, identifier string, params *DeleteSessionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostSessionContextWithBody performs a POST /api/sessions/{identifier}/context (the `PostSessionContext` operationId) request,
 	// with any type of body and a specified content type.
@@ -1425,19 +1421,6 @@ func (c *Client) PostSessionEnd(ctx context.Context, body PostSessionEndJSONRequ
 	return c.Client.Do(req)
 }
 
-// DeleteSession performs a DELETE /api/session/{callsign} (the `DeleteSession` operationId) request.
-func (c *Client) DeleteSession(ctx context.Context, callsign string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteSessionRequest(c.Server, callsign)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // GetSessions performs a GET /api/sessions (the `GetSessions` operationId) request.
 func (c *Client) GetSessions(ctx context.Context, params *GetSessionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSessionsRequest(c.Server, params)
@@ -1544,9 +1527,9 @@ func (c *Client) GetSessionsSearch(ctx context.Context, params *GetSessionsSearc
 	return c.Client.Do(req)
 }
 
-// DeleteSessionByIdentifier performs a DELETE /api/sessions/{identifier} (the `DeleteSessionByIdentifier` operationId) request.
-func (c *Client) DeleteSessionByIdentifier(ctx context.Context, identifier string, params *DeleteSessionByIdentifierParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteSessionByIdentifierRequest(c.Server, identifier, params)
+// DeleteSession performs a DELETE /api/sessions/{identifier} (the `DeleteSession` operationId) request.
+func (c *Client) DeleteSession(ctx context.Context, identifier string, params *DeleteSessionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteSessionRequest(c.Server, identifier, params)
 	if err != nil {
 		return nil, err
 	}
@@ -2703,40 +2686,6 @@ func NewPostSessionEndRequestWithBody(server string, contentType string, body io
 	return req, nil
 }
 
-// NewDeleteSessionRequest constructs an http.Request for the DeleteSession method
-func NewDeleteSessionRequest(server string, callsign string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "callsign", callsign, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/session/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewGetSessionsRequest constructs an http.Request for the GetSessions method
 func NewGetSessionsRequest(server string, params *GetSessionsParams) (*http.Request, error) {
 	var err error
@@ -3099,8 +3048,8 @@ func NewGetSessionsSearchRequest(server string, params *GetSessionsSearchParams)
 	return req, nil
 }
 
-// NewDeleteSessionByIdentifierRequest constructs an http.Request for the DeleteSessionByIdentifier method
-func NewDeleteSessionByIdentifierRequest(server string, identifier string, params *DeleteSessionByIdentifierParams) (*http.Request, error) {
+// NewDeleteSessionRequest constructs an http.Request for the DeleteSession method
+func NewDeleteSessionRequest(server string, identifier string, params *DeleteSessionParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -4099,11 +4048,6 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	PostSessionEndWithResponse(ctx context.Context, body PostSessionEndJSONRequestBody, reqEditors ...RequestEditorFn) (*PostSessionEndResponse, error)
 
-	// DeleteSessionWithResponse performs a DELETE /api/session/{callsign} (the `DeleteSession` operationId) request.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	DeleteSessionWithResponse(ctx context.Context, callsign string, reqEditors ...RequestEditorFn) (*DeleteSessionResponse, error)
-
 	// GetSessionsWithResponse performs a GET /api/sessions (the `GetSessions` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -4144,10 +4088,10 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	GetSessionsSearchWithResponse(ctx context.Context, params *GetSessionsSearchParams, reqEditors ...RequestEditorFn) (*GetSessionsSearchResponse, error)
 
-	// DeleteSessionByIdentifierWithResponse performs a DELETE /api/sessions/{identifier} (the `DeleteSessionByIdentifier` operationId) request.
+	// DeleteSessionWithResponse performs a DELETE /api/sessions/{identifier} (the `DeleteSession` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	DeleteSessionByIdentifierWithResponse(ctx context.Context, identifier string, params *DeleteSessionByIdentifierParams, reqEditors ...RequestEditorFn) (*DeleteSessionByIdentifierResponse, error)
+	DeleteSessionWithResponse(ctx context.Context, identifier string, params *DeleteSessionParams, reqEditors ...RequestEditorFn) (*DeleteSessionResponse, error)
 
 	// PostSessionContextWithBodyWithResponse performs a POST /api/sessions/{identifier}/context (the `PostSessionContext` operationId) request,
 	// with any type of body and a specified content type.
@@ -5164,47 +5108,6 @@ func (r PostSessionEndResponse) ContentType() string {
 	return ""
 }
 
-type DeleteSessionResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *ErrorResponse
-}
-
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r DeleteSessionResponse) GetJSON500() *ErrorResponse {
-	return r.JSON500
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteSessionResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteSessionResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteSessionResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteSessionResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type GetSessionsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -5541,7 +5444,7 @@ func (r GetSessionsSearchResponse) ContentType() string {
 	return ""
 }
 
-type DeleteSessionByIdentifierResponse struct {
+type DeleteSessionResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
@@ -5553,27 +5456,27 @@ type DeleteSessionByIdentifierResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r DeleteSessionByIdentifierResponse) GetJSON200() *DeletionResult {
+func (r DeleteSessionResponse) GetJSON200() *DeletionResult {
 	return r.JSON200
 }
 
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
-func (r DeleteSessionByIdentifierResponse) GetJSON409() *Error {
+func (r DeleteSessionResponse) GetJSON409() *Error {
 	return r.JSON409
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r DeleteSessionByIdentifierResponse) GetJSON500() *ErrorResponse {
+func (r DeleteSessionResponse) GetJSON500() *ErrorResponse {
 	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
-func (r DeleteSessionByIdentifierResponse) GetBody() []byte {
+func (r DeleteSessionResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r DeleteSessionByIdentifierResponse) Status() string {
+func (r DeleteSessionResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -5581,7 +5484,7 @@ func (r DeleteSessionByIdentifierResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r DeleteSessionByIdentifierResponse) StatusCode() int {
+func (r DeleteSessionResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -5589,7 +5492,7 @@ func (r DeleteSessionByIdentifierResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteSessionByIdentifierResponse) ContentType() string {
+func (r DeleteSessionResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -6790,17 +6693,6 @@ func (c *ClientWithResponses) PostSessionEndWithResponse(ctx context.Context, bo
 	return ParsePostSessionEndResponse(rsp)
 }
 
-// DeleteSessionWithResponse performs a DELETE /api/session/{callsign} (the `DeleteSession` operationId) request.
-//
-// Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) DeleteSessionWithResponse(ctx context.Context, callsign string, reqEditors ...RequestEditorFn) (*DeleteSessionResponse, error) {
-	rsp, err := c.DeleteSession(ctx, callsign, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteSessionResponse(rsp)
-}
-
 // GetSessionsWithResponse performs a GET /api/sessions (the `GetSessions` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -6889,15 +6781,15 @@ func (c *ClientWithResponses) GetSessionsSearchWithResponse(ctx context.Context,
 	return ParseGetSessionsSearchResponse(rsp)
 }
 
-// DeleteSessionByIdentifierWithResponse performs a DELETE /api/sessions/{identifier} (the `DeleteSessionByIdentifier` operationId) request.
+// DeleteSessionWithResponse performs a DELETE /api/sessions/{identifier} (the `DeleteSession` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) DeleteSessionByIdentifierWithResponse(ctx context.Context, identifier string, params *DeleteSessionByIdentifierParams, reqEditors ...RequestEditorFn) (*DeleteSessionByIdentifierResponse, error) {
-	rsp, err := c.DeleteSessionByIdentifier(ctx, identifier, params, reqEditors...)
+func (c *ClientWithResponses) DeleteSessionWithResponse(ctx context.Context, identifier string, params *DeleteSessionParams, reqEditors ...RequestEditorFn) (*DeleteSessionResponse, error) {
+	rsp, err := c.DeleteSession(ctx, identifier, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseDeleteSessionByIdentifierResponse(rsp)
+	return ParseDeleteSessionResponse(rsp)
 }
 
 // PostSessionContextWithBodyWithResponse performs a POST /api/sessions/{identifier}/context (the `PostSessionContext` operationId) request,
@@ -7797,35 +7689,6 @@ func ParsePostSessionEndResponse(rsp *http.Response) (*PostSessionEndResponse, e
 	return response, nil
 }
 
-// ParseDeleteSessionResponse parses an HTTP response from a DeleteSessionWithResponse call
-func ParseDeleteSessionResponse(rsp *http.Response) (*DeleteSessionResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteSessionResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 200:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest ErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseGetSessionsResponse parses an HTTP response from a GetSessionsWithResponse call
 func ParseGetSessionsResponse(rsp *http.Response) (*GetSessionsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -8060,15 +7923,15 @@ func ParseGetSessionsSearchResponse(rsp *http.Response) (*GetSessionsSearchRespo
 	return response, nil
 }
 
-// ParseDeleteSessionByIdentifierResponse parses an HTTP response from a DeleteSessionByIdentifierWithResponse call
-func ParseDeleteSessionByIdentifierResponse(rsp *http.Response) (*DeleteSessionByIdentifierResponse, error) {
+// ParseDeleteSessionResponse parses an HTTP response from a DeleteSessionWithResponse call
+func ParseDeleteSessionResponse(rsp *http.Response) (*DeleteSessionResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &DeleteSessionByIdentifierResponse{
+	response := &DeleteSessionResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}

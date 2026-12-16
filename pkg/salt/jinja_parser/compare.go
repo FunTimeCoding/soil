@@ -19,12 +19,12 @@ func (p *Parser) compare() *expression.Expression {
 			constant.CompareOperands[t.Text] != "":
 			operator = constant.CompareOperands[t.Text]
 			p.next()
-		case p.isName(constant.KeywordIn):
-			operator = constant.OperandIn
+		case p.isName(constant.KeywordMembership):
+			operator = constant.OperandMembership
 			p.next()
-		case p.isName(constant.KeywordNot) &&
-			p.isAhead(1, constant.TokenKindName, constant.KeywordIn):
-			operator = constant.OperandNotIn
+		case p.isName(constant.KeywordNegation) &&
+			p.isAhead(1, constant.TokenKindName, constant.KeywordMembership):
+			operator = constant.OperandNonMembership
 			p.next()
 			p.next()
 		}
@@ -33,7 +33,11 @@ func (p *Parser) compare() *expression.Expression {
 			break
 		}
 
-		o := at(t, constant.ExpressionKindOperand, p.additive())
+		o := positionedExpression(
+			t,
+			constant.ExpressionKindOperand,
+			p.additive(),
+		)
 		o.Name = operator
 		operands = append(operands, o)
 	}
@@ -42,5 +46,8 @@ func (p *Parser) compare() *expression.Expression {
 		return operands[0]
 	}
 
-	return at(start, constant.ExpressionKindCompare, operands...)
+	return positionedExpression(
+		start,
+		constant.ExpressionKindCompare,
+		operands...)
 }

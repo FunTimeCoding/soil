@@ -49,11 +49,11 @@ const (
 	LadybirdDestroyedEvent         = "browsingContext.contextDestroyed"
 	LadybirdRequestEvent           = "network.beforeRequestSent"
 
-	LadybirdTabType            = "tab"
-	LadybirdBeforeRequestPhase = "beforeRequestSent"
-	LadybirdBlankPageType      = "text/html"
-	LadybirdBlankPage          = "<title>cleaning</title>"
-	LadybirdBlankLocator       = "about:blank"
+	LadybirdTabType       = "tab"
+	LadybirdRequestPhase  = "beforeRequestSent"
+	LadybirdBlankPageType = "text/html"
+	LadybirdBlankPage     = "<title>cleaning</title>"
+	LadybirdBlankLocator  = "about:blank"
 
 	LadybirdKeySource      = "key"
 	LadybirdKeyboardSource = "keyboard"

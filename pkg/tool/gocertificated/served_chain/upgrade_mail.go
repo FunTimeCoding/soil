@@ -35,7 +35,7 @@ func upgradeMail(c net.Conn) error {
 	}
 
 	if !offered {
-		return errors.New(constant.MailWithoutOffer)
+		return errors.New(constant.MailOfferMissing)
 	}
 
 	if _, f := io.WriteString(c, constant.MailUpgrade); f != nil {

@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) CreateDeviceRole(
@@ -21,11 +22,11 @@ func (s *Server) CreateDeviceRole(
 	role, e := s.service.CreateDeviceRole(x, r.Body.Name, virtualMachine)
 
 	if validation.Is(e) {
-		return server.CreateDeviceRole400JSONResponse(*clientError(e)), nil
+		return server.CreateDeviceRole400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.CreateDeviceRole503JSONResponse{Error: e.Error()}, nil
+		return server.CreateDeviceRole503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

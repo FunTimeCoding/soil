@@ -24,7 +24,7 @@ func historyAlerts(
 			t.EmitValue(
 				o.GetHistory(
 					context.Background(),
-					&client.GetHistoryParams{Name: arguments[0]},
+					&client.GetHistoryParams{Name: &arguments[0]},
 				),
 			)
 		},

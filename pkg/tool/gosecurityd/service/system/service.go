@@ -10,12 +10,12 @@ import (
 )
 
 type Service struct {
-	store             *store.Store
-	debian            *debian.Service
-	score             *score.Service
-	clock             func() time.Time
-	staleAfter        time.Duration
-	trackerStaleAfter time.Duration
-	cache             map[string]*matched.Matched
-	mutex             sync.Mutex
+	store              *store.Store
+	debian             *debian.Service
+	score              *score.Service
+	clock              func() time.Time
+	snapshotMaximumAge time.Duration
+	trackerMaximumAge  time.Duration
+	cache              map[string]*matched.Matched
+	mutex              sync.Mutex
 }

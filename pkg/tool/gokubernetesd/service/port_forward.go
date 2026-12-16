@@ -44,7 +44,7 @@ func (s *Service) PortForward(
 		x,
 		clusterName,
 		func(c *cluster.Cluster) (*port_forward.Forward, error) {
-			return s.portForwardOn(c, q, plural)
+			return s.launchForward(c, q, plural)
 		},
 	)
 }

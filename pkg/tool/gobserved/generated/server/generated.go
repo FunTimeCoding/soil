@@ -19,6 +19,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/oapi-codegen/runtime"
 )
@@ -91,9 +92,7 @@ type DashboardDetail struct {
 }
 
 // Error defines model for Error.
-type Error struct {
-	Error string `json:"error"`
-}
+type Error = error_response.Error
 
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {
@@ -342,21 +341,17 @@ type GetDashboardQueriesParams struct {
 
 // GetHistoryParams defines parameters for GetHistory.
 type GetHistoryParams struct {
-	Name string `form:"name" json:"name"`
-}
+	// Name Every firing of the named alert, newest first.
+	Name *string `form:"name,omitempty" json:"name,omitempty"`
 
-// GetHistoryAfterParams defines parameters for GetHistoryAfter.
-type GetHistoryAfterParams struct {
-	Identifier int `form:"identifier" json:"identifier"`
+	// After Records with an identifier above this one, ascending - a cursor walk for consumers.
+	After *int `form:"after,omitempty" json:"after,omitempty"`
 
-	// Limit Records per page; 5 when omitted, at most 25.
+	// Limit Records per page with after; 5 when omitted, at most 25.
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
-}
 
-// GetHistoryByIdentifierParams defines parameters for GetHistoryByIdentifier.
-type GetHistoryByIdentifierParams struct {
-	// Identifier Repeatable; at most 25 are read.
-	Identifier []int `form:"identifier" json:"identifier"`
+	// Identifier Repeatable, at most 25 read; the records that exist, ascending - unknown or pruned identifiers are absent.
+	Identifier *[]int `form:"identifier,omitempty" json:"identifier,omitempty"`
 }
 
 // GetHistoryRecentParams defines parameters for GetHistoryRecent.
@@ -483,12 +478,6 @@ type ServerInterface interface {
 
 	// (GET /api/history)
 	GetHistory(w http.ResponseWriter, r *http.Request, params GetHistoryParams)
-
-	// (GET /api/history/after)
-	GetHistoryAfter(w http.ResponseWriter, r *http.Request, params GetHistoryAfterParams)
-
-	// (GET /api/history/by-identifier)
-	GetHistoryByIdentifier(w http.ResponseWriter, r *http.Request, params GetHistoryByIdentifierParams)
 
 	// (GET /api/history/recent)
 	GetHistoryRecent(w http.ResponseWriter, r *http.Request, params GetHistoryRecentParams)
@@ -832,9 +821,9 @@ func (siw *ServerInterfaceWrapper) GetHistory(w http.ResponseWriter, r *http.Req
 	// Parameter object where we will unmarshal all parameters from the context
 	var params GetHistoryParams
 
-	// ------------- Required query parameter "name" -------------
+	// ------------- Optional query parameter "name" -------------
 
-	err = runtime.BindQueryParameterWithOptions("form", true, true, "name", r.URL.Query(), &params.Name, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "name", r.URL.Query(), &params.Name, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
@@ -845,35 +834,15 @@ func (siw *ServerInterfaceWrapper) GetHistory(w http.ResponseWriter, r *http.Req
 		return
 	}
 
-	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.GetHistory(w, r, params)
-	}))
+	// ------------- Optional query parameter "after" -------------
 
-	for _, middleware := range siw.HandlerMiddlewares {
-		handler = middleware(handler)
-	}
-
-	handler.ServeHTTP(w, r)
-}
-
-// GetHistoryAfter operation middleware
-func (siw *ServerInterfaceWrapper) GetHistoryAfter(w http.ResponseWriter, r *http.Request) {
-
-	var err error
-	_ = err
-
-	// Parameter object where we will unmarshal all parameters from the context
-	var params GetHistoryAfterParams
-
-	// ------------- Required query parameter "identifier" -------------
-
-	err = runtime.BindQueryParameterWithOptions("form", true, true, "identifier", r.URL.Query(), &params.Identifier, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "after", r.URL.Query(), &params.After, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
-			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "identifier"})
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "after"})
 		} else {
-			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "identifier", Err: err})
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "after", Err: err})
 		}
 		return
 	}
@@ -891,29 +860,9 @@ func (siw *ServerInterfaceWrapper) GetHistoryAfter(w http.ResponseWriter, r *htt
 		return
 	}
 
-	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.GetHistoryAfter(w, r, params)
-	}))
+	// ------------- Optional query parameter "identifier" -------------
 
-	for _, middleware := range siw.HandlerMiddlewares {
-		handler = middleware(handler)
-	}
-
-	handler.ServeHTTP(w, r)
-}
-
-// GetHistoryByIdentifier operation middleware
-func (siw *ServerInterfaceWrapper) GetHistoryByIdentifier(w http.ResponseWriter, r *http.Request) {
-
-	var err error
-	_ = err
-
-	// Parameter object where we will unmarshal all parameters from the context
-	var params GetHistoryByIdentifierParams
-
-	// ------------- Required query parameter "identifier" -------------
-
-	err = runtime.BindQueryParameterWithOptions("form", true, true, "identifier", r.URL.Query(), &params.Identifier, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "identifier", r.URL.Query(), &params.Identifier, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
@@ -925,7 +874,7 @@ func (siw *ServerInterfaceWrapper) GetHistoryByIdentifier(w http.ResponseWriter,
 	}
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.GetHistoryByIdentifier(w, r, params)
+		siw.Handler.GetHistory(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -1614,8 +1563,6 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/logs", wrapper.GetLogs)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/logs/metric", wrapper.GetLogMetric)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/history", wrapper.GetHistory)
-	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/history/after", wrapper.GetHistoryAfter)
-	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/history/by-identifier", wrapper.GetHistoryByIdentifier)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/history/recent", wrapper.GetHistoryRecent)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/history/top", wrapper.GetHistoryTop)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/history/status", wrapper.GetHistoryStatus)
@@ -2038,81 +1985,23 @@ func (response GetHistory200JSONResponse) VisitGetHistoryResponse(w http.Respons
 	return err
 }
 
+type GetHistory400JSONResponse Error
+
+func (response GetHistory400JSONResponse) VisitGetHistoryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetHistory500JSONResponse ErrorResponse
 
 func (response GetHistory500JSONResponse) VisitGetHistoryResponse(w http.ResponseWriter) error {
-
-	var buf bytes.Buffer
-	if err := json.NewEncoder(&buf).Encode(response); err != nil {
-		return err
-	}
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(500)
-	_, err := buf.WriteTo(w)
-	return err
-}
-
-type GetHistoryAfterRequestObject struct {
-	Params GetHistoryAfterParams
-}
-
-type GetHistoryAfterResponseObject interface {
-	VisitGetHistoryAfterResponse(w http.ResponseWriter) error
-}
-
-type GetHistoryAfter200JSONResponse []HistoryRecord
-
-func (response GetHistoryAfter200JSONResponse) VisitGetHistoryAfterResponse(w http.ResponseWriter) error {
-
-	var buf bytes.Buffer
-	if err := json.NewEncoder(&buf).Encode(response); err != nil {
-		return err
-	}
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(200)
-	_, err := buf.WriteTo(w)
-	return err
-}
-
-type GetHistoryAfter500JSONResponse ErrorResponse
-
-func (response GetHistoryAfter500JSONResponse) VisitGetHistoryAfterResponse(w http.ResponseWriter) error {
-
-	var buf bytes.Buffer
-	if err := json.NewEncoder(&buf).Encode(response); err != nil {
-		return err
-	}
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(500)
-	_, err := buf.WriteTo(w)
-	return err
-}
-
-type GetHistoryByIdentifierRequestObject struct {
-	Params GetHistoryByIdentifierParams
-}
-
-type GetHistoryByIdentifierResponseObject interface {
-	VisitGetHistoryByIdentifierResponse(w http.ResponseWriter) error
-}
-
-type GetHistoryByIdentifier200JSONResponse []HistoryRecord
-
-func (response GetHistoryByIdentifier200JSONResponse) VisitGetHistoryByIdentifierResponse(w http.ResponseWriter) error {
-
-	var buf bytes.Buffer
-	if err := json.NewEncoder(&buf).Encode(response); err != nil {
-		return err
-	}
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(200)
-	_, err := buf.WriteTo(w)
-	return err
-}
-
-type GetHistoryByIdentifier500JSONResponse ErrorResponse
-
-func (response GetHistoryByIdentifier500JSONResponse) VisitGetHistoryByIdentifierResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -2716,12 +2605,6 @@ type StrictServerInterface interface {
 	// (GET /api/history)
 	GetHistory(ctx context.Context, request GetHistoryRequestObject) (GetHistoryResponseObject, error)
 
-	// (GET /api/history/after)
-	GetHistoryAfter(ctx context.Context, request GetHistoryAfterRequestObject) (GetHistoryAfterResponseObject, error)
-
-	// (GET /api/history/by-identifier)
-	GetHistoryByIdentifier(ctx context.Context, request GetHistoryByIdentifierRequestObject) (GetHistoryByIdentifierResponseObject, error)
-
 	// (GET /api/history/recent)
 	GetHistoryRecent(ctx context.Context, request GetHistoryRecentRequestObject) (GetHistoryRecentResponseObject, error)
 
@@ -2941,58 +2824,6 @@ func (sh *strictHandler) GetHistory(w http.ResponseWriter, r *http.Request, para
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(GetHistoryResponseObject); ok {
 		if err := validResponse.VisitGetHistoryResponse(w); err != nil {
-			sh.options.ResponseErrorHandlerFunc(w, r, err)
-		}
-	} else if response != nil {
-		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
-	}
-}
-
-// GetHistoryAfter operation middleware
-func (sh *strictHandler) GetHistoryAfter(w http.ResponseWriter, r *http.Request, params GetHistoryAfterParams) {
-	var request GetHistoryAfterRequestObject
-
-	request.Params = params
-
-	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
-		return sh.ssi.GetHistoryAfter(ctx, request.(GetHistoryAfterRequestObject))
-	}
-	for _, middleware := range sh.middlewares {
-		handler = middleware(handler, "GetHistoryAfter")
-	}
-
-	response, err := handler(r.Context(), w, r, request)
-
-	if err != nil {
-		sh.options.ResponseErrorHandlerFunc(w, r, err)
-	} else if validResponse, ok := response.(GetHistoryAfterResponseObject); ok {
-		if err := validResponse.VisitGetHistoryAfterResponse(w); err != nil {
-			sh.options.ResponseErrorHandlerFunc(w, r, err)
-		}
-	} else if response != nil {
-		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
-	}
-}
-
-// GetHistoryByIdentifier operation middleware
-func (sh *strictHandler) GetHistoryByIdentifier(w http.ResponseWriter, r *http.Request, params GetHistoryByIdentifierParams) {
-	var request GetHistoryByIdentifierRequestObject
-
-	request.Params = params
-
-	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
-		return sh.ssi.GetHistoryByIdentifier(ctx, request.(GetHistoryByIdentifierRequestObject))
-	}
-	for _, middleware := range sh.middlewares {
-		handler = middleware(handler, "GetHistoryByIdentifier")
-	}
-
-	response, err := handler(r.Context(), w, r, request)
-
-	if err != nil {
-		sh.options.ResponseErrorHandlerFunc(w, r, err)
-	} else if validResponse, ok := response.(GetHistoryByIdentifierResponseObject); ok {
-		if err := validResponse.VisitGetHistoryByIdentifierResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -3245,62 +3076,64 @@ func (sh *strictHandler) DeleteSilence(w http.ResponseWriter, r *http.Request, i
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"7Fzfj9s28v9XCH2/QF6U7KZJDrjdpzZp0wDpXboJcA9FEdDS2GItkSpJ2TGC/d8PHJL6YZGyvOsk256f",
-	"dm2R4nA48+H89OckE1UtOHCtkqvPSU0lrUCDxE9vuNKUZ2D+z0FlktWaCZ5cJW/4BrgWckeYG3NNBD6k",
-	"JdkWIIEIXu6I4NCOIAVVRBdAaio1oWoNOVkK+SRJE2be+WcDcpekCacVJFeJn5akicoKqKihQu9q80xp",
-	"yfgqub1Nk7esYnpM4C9CaQJcSwaKaEEoV1uQ14SWSB8nXGhiVspj65f44sDijGtYgcTV/71cKggs/2O3",
-	"slqzOraGsNMnF7n1T/FIvi9B4nq1FDVIzQC/XjK+AllLxnWATWlS0gWUOJLmObPn9G7whtEU94VY/AGZ",
-	"xncwvg6OtJsJPJCQAds4YWIaqsmVqJR0h9MavhBiPebqhwKIe0iYVkQ2JTxShHIuNDVj8ERVak+Y2QNW",
-	"RgjNAYzWVbAByfQuSJTSVOrYEx3er2qqispdWFAl/NkwCXly9ZvlmH9Tj5DuFengSD05fZb+HjgilI4b",
-	"UE0ZkBFqHg6P4v8lLJOr5P8uOhS4cMJ2YSUtcDx9tk294L0b91I0XA8YNznLDGqnaKFpGdG9PkPd3vyE",
-	"IUtx2RC7XoqyqfiYU6gtx4j6HjV2vhsdWvgVVcVCUJmP14acacg/UjzApZCV+S/JqYbHmqHUjIhyUxZh",
-	"QXZPRaMVy/vEL4QogXIzhuXANVsykMFXMP5xxXRkKv+4knRJOQ0/10yXYW0xUox63dsn4/ofz7s9xo67",
-	"R69foaVyQNJo+5On8Qo0ZeX4TNzmp8T2NdPdod6mSY8nYcTVsoEALZMnEedCaFs/SilkQMD819Mvt8Oi",
-	"770BVQuuYP770wSMzfDxmB3adwVmBun6VIvQ3ZhLUdeQH3cHLVk5Q9FxVNquEKJqIBgj2gpRRVSyptzd",
-	"2LPQ+jXT78yM0F5iKri3Ga9HSFNLQGRPdrHRfjJE1PlkOwQOEL1mPA+bMrCCyCNrXQWPt5CgClHmkzZQ",
-	"B7eiWZQ9rOVNtTAwFOBFHN8azvRhruM+OxCzWwgx/WemjMF9A5kI3hsRnhyyDIPq2OJu2pnhQWuste23",
-	"hVBA0GaoKKcrkGjq471MlmazRPCgFXYK0zRqgd7DxGscW5vKajo+M2enRLkZKPsdDMDBBdbzdIZGnzcT",
-	"Q+ahY1tnGTqaJ0TnfburfXNH6XeiLMdH/B9jR5tzFBuQGwZbYsYSCTTHr/vnrSKnq0HpNwMhG4sRhy3g",
-	"e41sP1KkY09KLq01r9GppBIIN07lY+dlUjOXZIKrpgJJkBkKnYOskcp6l2OhRivRapKaYV0Ohgf2NMHz",
-	"D6IOWOIbkHQFrxpJtbOARozL0AQOqmTWSAlcl7ufrFAGB91FJcJeiqUkHVE9JqT38hBL3oqV8Yt3IfcV",
-	"JqE5YiydyKsN8wmt7RmXJvLIURLZ9S+gJctifpmiVV3C/DvzrVi9xynBuz7mMPmhBzdknqYtUf6NkZ3F",
-	"9uQiL8fsyYpGYEsYiIE8ZCbtm4tu1Qixjmthd++eYhSRljTZ0LKZ6zIadtvx7oWhjaDl9au3dIY7iRpN",
-	"E5bRccahM1fiZspNE2LxkbEH85Jo/CHvwebwKnkPmeC5DTKa//AsCZp9ZAFLYe4Lbm0SxlcYPkLbRKV4",
-	"Yyxj1wWYQ8E1P/pznmEqrqRo6iDPC6ClLiKBOqU/xl0o+7gl57hwXFwIDplJkXjXPERx14hlR+oBxvHg",
-	"kChF4p0002wDLkoyoqsLCN73cjgBMsTZNxMafJSw27OfGmNaDJWNwB+nhEddMXt029WmLpBhhHDsTEqm",
-	"WRa7zhi3OjhUg96ALZU8Yh7tUdou1E0avj9IPCvB+UV7stnoIqK+magqiDhiMQfuQGwuGpWvqM6K+BPH",
-	"mSGAvrQGnYVIi6PKbpPgJFBkW7ASCNOEKcK4wcwMwqhZg6wod9sd2/yOFySj0qZKCiDtFKLp6ppkBWRr",
-	"RQqW44oNL0GpLnNEaFn2lu4FTyRUlO0dfi8t0UQ89uNj/lNunddbXM6fR+rFoxOGzoUDvFvb4+mzcEIC",
-	"X0qgzj4aCuIJY4luqRv4swEVyy0cLfL5lANkBU6qw7TbxSfJjlje9vF8SPQ6fw9UbNecBMYuCRK5+sKQ",
-	"p5q6lqDUwFqO5kzsiwazxsTcOqjFF1pbMVmJhQK5ASOtbRQ/efrk8smloULUwGnNkqvkGX6VJjXVBRJ/",
-	"QWt20RmDK5s7NdtDQXiTJ1fJa9Df+3ROPx/9W/hsuiEXbb76Nh0nrLOyyYHYTTuAs+lg1FPls8L2o0G3",
-	"yexwx7z9zG3POfkcnOokIL/TZMYLtkB36C6zG15LkdmjPjR/72YQVUUfKzDc1pATtIyI19GUULUX/KNr",
-	"i+lVjINLVmqLk/Hs/j4VN7CCT0TYmJRPhcYW8M8PLXFAqGyBwYyBrhbg9ncMEmJ2BIX8u8tLGxrn2gEh",
-	"reuSZSjxF38oi38diQeTsg7OUDXH96oV7dSwiEmCGEMoz91nb+njV1bUMb6jnhjNfX5CUm36KUAkWn20",
-	"bGPHihR0A73KEJ7bGN+WOiVMiZDuyPH+sbbHhpYsd2Q///Jk/0sQ1WRFS7bxGUlJjYEyLmpBirmb4RQe",
-	"SX1xag63ibgAyT9RVkJOtOgitk2ttARaOWKefXm+feitag4uF1v+xAy8Te11kPv02OSV8Kobdfdr4b6q",
-	"OctIGOSBh2bCmDs/bkDuSMsCY1KvmDbSwzh5bZPIKdkyXRjLG4UpBxfSYFZXtoWwYXmb6iZMf3Ndpp70",
-	"gDJ/S401bNVYh8aFJ/Gbq+WQjq+gkf5sppXx4nPnE9zO0syxYuK1bIy/ngHTd5E6c9RG+O9zT59Oy2cp",
-	"t6sViQBep9BL4y4vpahQr91FTCqRQ9kqCapzalV7scO/ZxW2KgxMFyCRd1zIIceQky2nB1dul5c2yEnP",
-	"un6Erl9AW0hzUOVdzc3/gOK7nR7Ud6r2hJTplGwl0xq4udNtbqKqaaaJDTC21zvV+NR+SzKMYpM1QH0G",
-	"g4EsW756VT8DwMkBwDjSvvTxEAL86sb+TSBgloXfS8HOMfFpVhCspnukCIbQUrJmPEddwphFOkYNGzk5",
-	"q/1Z7U+v9oUtTeqpd8gntcVYYCxYo4dELPF2wsO3QabU120tmVT6SZKOYcJVQUXQYS9g5xLF84Hhqyj7",
-	"sO5yhr63QbhHyjFRPYjQjzv2kChc0KW2WaKgQLjSN6dUvFeeR+hCuNjdim2AE8HBoFkGPDdC85hQV4hH",
-	"trRcY9bOF+upKYn5fmmDwzPEZuatUjHOqqZKri5D7QWxLdcgSU1XcE1e2AyBqIwpl6eEalIJpcl3L+Z3",
-	"kLU0PA3Q8HClmcMnX5ypCIoKnnjH+Acv34vd42E2dFLOF7tBBWorztek4WsuttxcObVsOOS9gQqrU+lC",
-	"AdfW47cha9WUk+D4w+5NX4L3JH6fwhqoposSrnsCiAsbPkR7KeepyH57xKh4sBWThyurXky1cafgE1P6",
-	"wQunhMzRNCmVWCUAuXcit4znYnuN/2P4txCNdFlMFzUBng8SmTEJvLEEzELbtty8ZdWcJrVYQtJWPBz5",
-	"rocvfMGjSoko85659MClsuuBiPmAw7aCLxh7GS4U2NrPYksqyr3RarOf3jrtWysu/Np2MTz4U9C2fyAI",
-	"DB8wkGwECvOiXd1WDCG2AOu7IcQHUR+6mvwZXJsLqW8qxS4lfqC5/ow/jvHH+BxovBRiS8RS266ZnW2/",
-	"erCSXorVJMq8Nc9PWAn0Vqx+fUtKsWpjL0RBCZkWFh+YVqRmNZTM/mxASGz8x6NiWHu3+k8vnz179k9j",
-	"SVLiC+HIgmbra+Ni4WVuPs38tYqxWtyLAi62Mxfe16CDy+Ivcxjmqmvy9PJyb5nOr3pxeXl5j9/m+JK5",
-	"gK7xJaKKuL1BdCR1qXpA2EVENnsgWaMfRqzvr1d+Y5P5sQqcc7VNuNrGwO1FhQ1pB1DXdq2dHnrt4h59",
-	"XTMLGKHbnhRv/0p1fftNgpGTdV15vXo+rO87g8cZPL4KeLQNRDHYuHE9PyeDDJdosH4dsT0f1+5nBeYZ",
-	"KL6hdb6F8r5Z2Ic+54GNguZ1UVfGNerfdw3skYst4hvojliltnHLtM3hSMK4LV2fMCQ1/J1KpnsNcbGo",
-	"jRFam9ywoNo1WBLbpoi45gurz+B7Lpx+EGjcb1+KAfL7rt3o5L008KnGH3bxdERdRDvuyI6TOAp7ofbd",
-	"J/frMPkrYdmwny1mJLrjOAPVGai+LVClSS1UAJfeCeWB6b7NHCgtP4h8d3ods62ut8O2SeN33o40/Omp",
-	"V/c9vdMqThToVnOUQUYPiY/aIfBJA8/beq2z9p+1/xuZKaOGkhxKsF31Q3h4hd9HAeKhFJY+D2fkOsVD",
-	"q+d62Be7BqhtTXhFpREmN+ysnmf1/MrqeXv73wAAAP//",
+	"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",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

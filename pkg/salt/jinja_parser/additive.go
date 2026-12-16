@@ -23,6 +23,6 @@ func (p *Parser) additive() *expression.Expression {
 		}
 
 		p.next()
-		result = at(start, kind, result, p.concatenate())
+		result = positionedExpression(start, kind, result, p.concatenate())
 	}
 }

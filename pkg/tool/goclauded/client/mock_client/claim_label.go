@@ -1,6 +1,9 @@
 package mock_client
 
+import "context"
+
 func (c *Client) ClaimLabel(
+	_ context.Context,
 	sessionIdentifier string,
 	key string,
 	value string,

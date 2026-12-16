@@ -23,6 +23,10 @@ type Client interface {
 		unclaimed bool,
 	) ([]client.Sighting, error)
 	ListPresences(x context.Context) ([]client.Presence, error)
+	ListDependencies(
+		x context.Context,
+		place string,
+	) ([]client.Dependency, error)
 	AnnouncePresence(
 		x context.Context,
 		place string,

@@ -63,6 +63,21 @@ over REST, a tool failure naming the peer - and leaves the reporting to the
 guard, which has already done it. `Do` additionally reports each distinct
 refusal once, for a caller that reports nothing itself.
 
+That 503 speaks of something behind the daemon answering it, so the guard one
+hop further back does not take it as that daemon down. `refusal.New`, the
+decoder of a daemon's answers, wraps a 502, 503 or 504 as `relayed`
+(`go:pkg/errors/relayed`) - still `unavailable` for every branch that answers
+it - and `Triage` passes a relayed error through instead of opening an outage,
+so the peer stays up and every other call to it goes on
+(`TestRelayedAnswerLeavesPeerUp`, `TestRefusalRelaysDaemonGatewayAnswers`). An
+outage is the failing edge's, recorded once there: a peer on a sleeping
+workstation is the outage of the daemon that dials it, not of that daemon's
+callers. A 429 is the daemon
+throttling itself and stays unrelayed. An upstream's 503 speaks of the upstream
+- OpenBao sealed - and its own library classifies it through
+`refusal.NewTable`, so it still opens the guard
+(`TestUpstreamTableLeavesGatewayUnrelayed`).
+
 A refusal or an outage is a condition rather than a fault, so its home is a
 series an alert reads. The guard counts what each caller got back - `ok`, or
 the error's class, `unclassified` when it has none - and leaves a call its
@@ -77,7 +92,13 @@ m.Peers(d.Workers())
 
 `go:pkg/metric.Metric.Peers` registers `peer_up{peer}` and
 `peer_calls_total{peer, class}` over every guard and hold among them, read at
-scrape time. goaudit's `unmeasured_peers` holds the line.
+scrape time. goaudit's `unmeasured_peers` holds the line. A guard built with an
+address also reports `peer_host{peer, host}` at 1: the host alone, without
+scheme, credentials, path or port, so a peer's place can be found from it
+without the series carrying anything a caller configured beside the host
+(`TestPeerHostNamesHostAlone`). Whether the peer's absence is expected is not
+the daemon's to know; the series says where it dials, and whatever holds
+intent joins on it.
 
 A tick collecting from several peers returns each failure separately, because
 `errors.Join` classifies as its first match and one outage would hide a real
@@ -87,7 +108,9 @@ A peer's `Reachable` asks `route:/api/reachable`, which `guard.New` serves
 behind the token, so it proves the peer accepts this daemon and not only that
 it runs; no OpenAPI spec declares the route. `Reachable` reads the state the
 calls depend on - a store that answers health while sealed would mark the peer
-up on every probe and down again on the next call. `route:/health` is liveness
+up on every probe and down again on the next call. For a daemon peer an
+answered probe is the peer up, a relayed 503 included: what the daemon cannot
+reach behind it is its own guard's to record. `route:/health` is liveness
 for orchestrators, and passes with a wrong token, so it isn't a peer probe.
 
 A call carries its caller's context, so a hang-up and the trace both reach the

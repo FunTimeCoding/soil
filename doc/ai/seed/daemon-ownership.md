@@ -68,6 +68,9 @@ open work in a seed of its own. An item leaves this seed when it is done.
   dump has to name its own connection failure, which is `pg_dump`'s text and
   not one `go:pkg/errors/connection.Classify` knows - a probe of what it prints
   first. Restore may share the shape
+- `unguarded_peer` reads only clients a package already holds beside a guard,
+  so a peer that was never guarded is invisible to it - a clean run says every
+  guarded peer is called inside its guard, not that every peer has one
 - A pointer answered `nil, nil` by a mock is mechanically detectable; a
   goanalyze check on mock methods would replace the list above
 - Upstream clients: client-go answers GitLab's 404 with a sentinel, so
@@ -83,11 +86,24 @@ open work in a seed of its own. An item leaves this seed when it is done.
   most often on clocks over a peer (goclauded's `Reconcile` against goqueryd,
   `PollMemory` and `DeliverImpressions` against gomemoryd). How many
   captures one 500 makes there is unmeasured
-- `github.com/funtimecoding/soil/pkg/worker`'s `NewEvery` wraps a
-  `func() []error`, so `Close` cannot cancel a tick in flight the way `New`'s
-  can. `NewEvery` retires into `New` daemon by daemon, each operation taking
-  `x` and passing it to the peer it reaches - not wrapped at the wiring. What
-  is left in a repository: `grep -rn 'worker.NewEvery(' --include=*.go pkg`
+- `github.com/funtimecoding/soil/pkg/worker`'s `NewEvery` has no caller left in
+  this repository or its known consumer; it goes once every consumer reads
+  zero (`grep -rn 'worker.NewEvery(' --include=*.go pkg`), since its operation
+  never receives the clock's context and a peer read in flight would hold
+  `Close` until the peer's own timeout. A clock's operation takes the tick's
+  context: a peer read passes it, a peer write takes `context.WithoutCancel`
+  of it
+- Upstream clients whose calls take no context, so a guard handed one cannot
+  pass it on and a cancelled caller still makes the call: GitHub's
+  `Repositories` and `LatestRuns`, Alertmanager's `Alerts`, Prometheus's
+  `Query`, Argo CD's `Applications` and Nextcloud's usage `Fetch` - each guard
+  call already carries its caller's context, waiting for the client to take
+  it
+- Clocks outside `pkg/worker`, each a `time.NewTicker` loop of its own:
+  goatlasd's, gogitlabd's, goproxmoxd's two, goqueryd's and gosproutd's
+  workers, goclauded's watcher and gauge, and gosaltd's key sync. gogitlabd's
+  digest notices pass `context.Background()` to the shared notifier, since its
+  polling has no tick context to give
 - A Mattermost that accepts the socket and stalls the handshake holds a
   hold's `Close` up to gorilla's 45 s `HandshakeTimeout`; gomattermostd's
   watcher looks up an event's author over the client inside the socket's
@@ -133,6 +149,13 @@ open work in a seed of its own. An item leaves this seed when it is done.
   the chromium tests have only a closed port. gochromed's `readyState`, behind
   `tab_state`, calls the page around the guard, so a dead browser seen there
   answers captured and does not open the guard; whether that is meant is open
+- Unguarded peers: goterraformd hands its in-cluster Kubernetes client to the
+  runner without a guard; goclauded's usage browser (`MonitorUsage`) has none,
+  and its calls (`ClickRefresh`, `OpenWeek`, `ReadUsage`) return no error
+- Surfaces holding more than their services: gobserved's REST, web and MCP
+  hold the shared history `reader` over its store - deliberate, so two daemons
+  answer alike, but a store reached around the service; gogated's web holds
+  the OIDC client; goclauded's REST server is handed the logger
 - gosproutd's MCP checks a decision's understanding, looks up a seed by name
   and bounds a position before calling the service, and `Clear`,
   `SetPosition`, `Reorder` and `Seeds` return no error, so a store failure

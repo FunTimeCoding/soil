@@ -9,15 +9,15 @@ import (
 
 type Security struct {
 	option.Web
-	Metric            option.Web
-	PostgresLocator   string
-	LitePath          string
-	CacheDirectory    string
-	StaleAfter        time.Duration
-	TrackerStaleAfter time.Duration
-	Clock             func() time.Time
-	NationalDatabase  func() face.NationalDatabase
-	SecurityTracker   func() face.SecurityTracker
-	ExtendedTracker   func() face.SecurityTracker
-	Ansible           func() provision.Client
+	Metric             option.Web
+	PostgresLocator    string
+	LitePath           string
+	CacheDirectory     string
+	SnapshotMaximumAge time.Duration
+	TrackerMaximumAge  time.Duration
+	Clock              func() time.Time
+	NationalDatabase   func() face.NationalDatabase
+	SecurityTracker    func() face.SecurityTracker
+	ExtendedTracker    func() face.SecurityTracker
+	Ansible            func() provision.Client
 }

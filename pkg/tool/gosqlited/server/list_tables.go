@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/not_selected"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ListTables(
@@ -15,11 +16,11 @@ func (s *Server) ListTables(
 	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
-		return server.ListTables404JSONResponse(*clientError(e)), nil
+		return server.ListTables404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_selected.Is(e) {
-		return server.ListTables400JSONResponse(*clientError(e)), nil
+		return server.ListTables400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {
@@ -29,7 +30,7 @@ func (s *Server) ListTables(
 	rows, e := s.catalog.ListTables(x, instance)
 
 	if conflict.Is(e) {
-		return server.ListTables409JSONResponse(*clientError(e)), nil
+		return server.ListTables409JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

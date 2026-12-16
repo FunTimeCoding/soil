@@ -7,3 +7,8 @@ type Client struct {
 type Other struct {
 	Name string
 }
+
+type Body struct {
+	Error string
+	Class *string
+}

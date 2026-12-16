@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PatchUserAccount(
@@ -23,19 +24,19 @@ func (s *Server) PatchUserAccount(
 	)
 
 	if validation.Is(e) {
-		return server.PatchUserAccount400JSONResponse{Error: e.Error()}, nil
+		return server.PatchUserAccount400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.PatchUserAccount404JSONResponse{Error: e.Error()}, nil
+		return server.PatchUserAccount404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if forbidden.Is(e) {
-		return server.PatchUserAccount403JSONResponse{Error: e.Error()}, nil
+		return server.PatchUserAccount403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.PatchUserAccount503JSONResponse{Error: e.Error()}, nil
+		return server.PatchUserAccount503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

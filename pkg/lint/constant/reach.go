@@ -26,8 +26,8 @@ const (
 	GitCommand             = "git"
 	NullDevice             = "/dev/null"
 	GlobCharacters         = "*?["
-	InPlaceFlag            = "-i"
-	InPlaceLongFlag        = "--in-place"
+	EditFlag               = "-i"
+	EditLongFlag           = "--in-place"
 	FixFlag                = "--fix"
 	WriteFlag              = "-w"
 )

@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PostCertificate(
@@ -15,11 +16,11 @@ func (s *Server) PostCertificate(
 	result, key, e := s.service.IssueCertificate(r.Body)
 
 	if validation.Is(e) {
-		return server.PostCertificate400JSONResponse{Error: e.Error()}, nil
+		return server.PostCertificate400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.PostCertificate404JSONResponse{Error: e.Error()}, nil
+		return server.PostCertificate404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

@@ -34,7 +34,7 @@ func (s *Server) Logs(
 		Namespace:  a.Namespace,
 		Container:  a.Container,
 		Tail:       a.Tail,
-		Since:      a.Since,
+		MaximumAge: a.MaximumAge,
 		Previous:   a.Previous,
 		Timestamps: a.Timestamps,
 	}

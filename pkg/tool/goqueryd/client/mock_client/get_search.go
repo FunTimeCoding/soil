@@ -30,7 +30,7 @@ func (c *Client) GetSearch(
 
 	var found []client.SearchResult
 
-	for _, d := range c.inCollection(collection) {
+	for _, d := range c.collectionDocuments(collection) {
 		if p.Exclude != nil && slices.Contains(*p.Exclude, d.Path) {
 			continue
 		}

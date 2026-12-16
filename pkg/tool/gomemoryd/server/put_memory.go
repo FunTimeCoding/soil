@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/save_option"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PutMemory(
@@ -15,7 +16,7 @@ func (s *Server) PutMemory(
 	existing, e := s.service.GetMemory(r.Identifier)
 
 	if not_found.Is(e) {
-		return server.PutMemory404JSONResponse{Error: e.Error()}, nil
+		return server.PutMemory404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {
@@ -50,11 +51,11 @@ func (s *Server) PutMemory(
 	m, _, f := s.service.UpdateMemory(r.Identifier, o)
 
 	if not_found.Is(f) {
-		return server.PutMemory404JSONResponse{Error: f.Error()}, nil
+		return server.PutMemory404JSONResponse(*error_response.New(f)), nil
 	}
 
 	if conflict.Is(f) {
-		return server.PutMemory409JSONResponse{Error: f.Error()}, nil
+		return server.PutMemory409JSONResponse(*error_response.New(f)), nil
 	}
 
 	if f != nil {

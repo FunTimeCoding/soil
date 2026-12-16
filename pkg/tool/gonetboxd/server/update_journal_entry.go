@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) UpdateJournalEntry(
@@ -26,11 +27,11 @@ func (s *Server) UpdateJournalEntry(
 	result, e := s.service.UpdateJournalEntry(x, r.Identifier, kind, comments)
 
 	if validation.Is(e) {
-		return server.UpdateJournalEntry400JSONResponse(*clientError(e)), nil
+		return server.UpdateJournalEntry400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.UpdateJournalEntry503JSONResponse{Error: e.Error()}, nil
+		return server.UpdateJournalEntry503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

@@ -6,12 +6,13 @@ import (
 )
 
 func (c *Client) sendPulse(
+	x context.Context,
 	sessionIdentifier string,
 	body string,
 	d client.Delivery,
 ) (bool, error) {
 	r, e := c.PostSessionPulse(
-		context.Background(),
+		x,
 		sessionIdentifier,
 		client.PostSessionPulseJSONRequestBody{Body: body, Delivery: &d},
 	)

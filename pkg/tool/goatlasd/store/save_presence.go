@@ -16,7 +16,7 @@ func (s *Store) SavePresence(v *presence.Presence) error {
 			DoUpdates: clause.AssignmentColumns(
 				[]string{
 					constant.StateColumn,
-					constant.SinceColumn,
+					constant.StateStartColumn,
 					constant.PlaceNameColumn,
 					constant.SeenColumn,
 				},

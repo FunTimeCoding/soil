@@ -17,6 +17,7 @@ func (r *Runner) renderInventory() (string, error) {
 		context.Background(),
 		gonetboxdConstant.AnsibleField,
 		r.site,
+		r.tenant,
 	)
 
 	if e != nil {

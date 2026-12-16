@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetStatus(
@@ -13,7 +14,7 @@ func (s *Server) GetStatus(
 	result, e := s.service.Status(x)
 
 	if unavailable.Is(e) {
-		return server.GetStatus503JSONResponse{Error: e.Error()}, nil
+		return server.GetStatus503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

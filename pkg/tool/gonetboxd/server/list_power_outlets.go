@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ListPowerOutlets(
@@ -16,15 +17,15 @@ func (s *Server) ListPowerOutlets(
 	outlets, e := s.service.DevicePowerOutlets(x, r.Name)
 
 	if ambiguous.Is(e) {
-		return server.ListPowerOutlets400JSONResponse(*clientError(e)), nil
+		return server.ListPowerOutlets400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.ListPowerOutlets404JSONResponse(*clientError(e)), nil
+		return server.ListPowerOutlets404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.ListPowerOutlets503JSONResponse{Error: e.Error()}, nil
+		return server.ListPowerOutlets503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) AddPageComment(
@@ -15,15 +16,15 @@ func (s *Server) AddPageComment(
 	e := s.service.AddPageComment(x, r.Identifier, r.Body.Body)
 
 	if forbidden.Is(e) {
-		return server.AddPageComment403JSONResponse{Error: e.Error()}, nil
+		return server.AddPageComment403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.AddPageComment404JSONResponse{Error: e.Error()}, nil
+		return server.AddPageComment404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.AddPageComment503JSONResponse{Error: e.Error()}, nil
+		return server.AddPageComment503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

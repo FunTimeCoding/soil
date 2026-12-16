@@ -8,7 +8,7 @@ import (
 func AutoMigrate(d *gorm.DB) {
 	migrateCruiseSetting(d)
 	errors.PanicOnError(d.AutoMigrate(Models()...))
-	migrateCompletedAt(d)
+	migrateCompletionTime(d)
 	migrateModelContextBinding(d)
 
 	if foreignKeysPrecondition(d) {

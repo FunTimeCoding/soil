@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) RollbackContainerSnapshot(
@@ -18,11 +19,15 @@ func (s *Server) RollbackContainerSnapshot(
 	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
-		return server.RollbackContainerSnapshot404JSONResponse(*clientError(e)), nil
+		return server.RollbackContainerSnapshot404JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if not_selected.Is(e) {
-		return server.RollbackContainerSnapshot400JSONResponse(*clientError(e)), nil
+		return server.RollbackContainerSnapshot400JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if e != nil {
@@ -47,15 +52,25 @@ func (s *Server) RollbackContainerSnapshot(
 
 	switch {
 	case validation.Is(e):
-		return server.RollbackContainerSnapshot400JSONResponse(*clientError(e)), nil
+		return server.RollbackContainerSnapshot400JSONResponse(
+			*error_response.New(e),
+		), nil
 	case not_found.Is(e):
-		return server.RollbackContainerSnapshot404JSONResponse(*clientError(e)), nil
+		return server.RollbackContainerSnapshot404JSONResponse(
+			*error_response.New(e),
+		), nil
 	case forbidden.Is(e):
-		return server.RollbackContainerSnapshot403JSONResponse(*clientError(e)), nil
+		return server.RollbackContainerSnapshot403JSONResponse(
+			*error_response.New(e),
+		), nil
 	case conflict.Is(e):
-		return server.RollbackContainerSnapshot409JSONResponse(*clientError(e)), nil
+		return server.RollbackContainerSnapshot409JSONResponse(
+			*error_response.New(e),
+		), nil
 	case unavailable.Is(e):
-		return server.RollbackContainerSnapshot503JSONResponse(*clientError(e)), nil
+		return server.RollbackContainerSnapshot503JSONResponse(
+			*error_response.New(e),
+		), nil
 	case e != nil:
 		return server.RollbackContainerSnapshot500JSONResponse(
 			*s.answer(x, e),

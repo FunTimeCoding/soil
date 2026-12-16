@@ -18,7 +18,7 @@ func TestFindLiteralsGroupsOutsideSitesByShape(t *testing.T) {
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(t, "Shape", literals.Type)
 	assert.Integer(t, 10, literals.Total)
-	assert.Integer(t, 1, literals.Inside)
+	assert.Integer(t, 1, literals.OwnPackage)
 	assert.Integer(t, 1, literals.Expected)
 	assert.Integer(t, 7, len(literals.Groups))
 	assert.String(t, "&{Draw, Inhale}", literals.Groups[0].Shape)

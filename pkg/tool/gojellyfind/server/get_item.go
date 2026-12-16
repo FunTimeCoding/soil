@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gojellyfind/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetItem(
@@ -14,11 +15,11 @@ func (s *Server) GetItem(
 	v, e := s.service.Item(x, r.Identifier)
 
 	if not_found.Is(e) {
-		return server.GetItem404JSONResponse{Error: e.Error()}, nil
+		return server.GetItem404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.GetItem503JSONResponse{Error: e.Error()}, nil
+		return server.GetItem503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

@@ -32,27 +32,27 @@ func (s *Server) history(
 		a.Kinds = strings.Split(kind, ",")
 	}
 
-	sinceRaw := q.GetString(constant.Since, "")
-	beforeRaw := q.GetString(constant.Before, "")
+	maximumAgeText := q.GetString(constant.MaximumAge, "")
+	minimumAgeText := q.GetString(constant.MinimumAge, "")
 
-	if sinceRaw != "" {
-		sinceDuration, e := time.ParseDuration(sinceRaw)
+	if maximumAgeText != "" {
+		maximumAge, e := time.ParseDuration(maximumAgeText)
 
 		if e != nil {
 			return response.Fail("invalid since duration: %v", e)
 		}
 
-		a.Since = time.Now().Add(-sinceDuration).UTC().Format(time.RFC3339)
+		a.Start = time.Now().Add(-maximumAge).UTC().Format(time.RFC3339)
 	}
 
-	if beforeRaw != "" {
-		beforeDuration, e := time.ParseDuration(beforeRaw)
+	if minimumAgeText != "" {
+		minimumAge, e := time.ParseDuration(minimumAgeText)
 
 		if e != nil {
 			return response.Fail("invalid before duration: %v", e)
 		}
 
-		a.Before = time.Now().Add(-beforeDuration).UTC().Format(time.RFC3339)
+		a.End = time.Now().Add(-minimumAge).UTC().Format(time.RFC3339)
 	}
 
 	merged, f := s.event.Timeline(x, a)

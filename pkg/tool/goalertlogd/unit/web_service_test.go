@@ -22,7 +22,7 @@ func TestWebService(t *testing.T) {
 	assert.NotNil(t, status.JSON200.LastPoll)
 	alerts, e := c.GetAlertsWithResponse(
 		x,
-		&client.GetAlertsParams{Name: "HighMemory"},
+		&client.GetAlertsParams{Name: new("HighMemory")},
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, http.StatusOK, alerts.StatusCode())
@@ -53,7 +53,7 @@ func TestWebServiceResolve(t *testing.T) {
 	s.Clock().Poll()
 	alerts, e := c.GetAlertsWithResponse(
 		x,
-		&client.GetAlertsParams{Name: "HighMemory"},
+		&client.GetAlertsParams{Name: new("HighMemory")},
 	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, *alerts.JSON200)

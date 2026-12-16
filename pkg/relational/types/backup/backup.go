@@ -9,4 +9,5 @@ type Backup struct {
 	Size     int64
 	Checksum string
 	Tables   int
+	Pruned   []string
 }

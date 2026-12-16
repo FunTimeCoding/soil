@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetDevice(
@@ -16,15 +17,15 @@ func (s *Server) GetDevice(
 	d, labels, e := s.service.Device(x, r.Name)
 
 	if ambiguous.Is(e) {
-		return server.GetDevice400JSONResponse(*clientError(e)), nil
+		return server.GetDevice400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.GetDevice404JSONResponse(*clientError(e)), nil
+		return server.GetDevice404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.GetDevice503JSONResponse{Error: e.Error()}, nil
+		return server.GetDevice503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

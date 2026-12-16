@@ -11,7 +11,12 @@ func (p *Parser) power() *expression.Expression {
 
 	for p.isOperator(constant.DoubleStar) {
 		p.next()
-		result = at(start, constant.ExpressionKindPow, result, p.unary(true))
+		result = positionedExpression(
+			start,
+			constant.ExpressionKindPow,
+			result,
+			p.unary(true),
+		)
 	}
 
 	return result

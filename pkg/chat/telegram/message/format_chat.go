@@ -9,7 +9,7 @@ func (m *Message) FormatChat() string {
 	return fmt.Sprintf(
 		"%s %s: %s",
 		m.Create.Format(timeConstant.DateMinute),
-		m.From,
+		m.Sender,
 		m.Text,
 	)
 }

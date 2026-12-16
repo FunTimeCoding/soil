@@ -17,6 +17,7 @@ const (
 	HistoryUnreachable = "Prometheus did not answer, so the history is left out."
 	HistoryOwnLabel    = "this alert"
 	HistoryTitle       = "History"
+	HistorySelector    = "select the history by exactly one of name, after or identifier"
 )
 
 const (

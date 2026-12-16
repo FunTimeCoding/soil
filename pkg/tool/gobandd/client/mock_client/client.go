@@ -6,9 +6,10 @@ import (
 )
 
 type Client struct {
-	statuses  map[string]*client.Status
-	failures  *failure.Failure
-	Requested []client.PowerRequest
-	Failure   error
-	Closed    int
+	statuses    map[string]*client.Status
+	failures    *failure.Failure
+	afterStatus func()
+	Requested   []client.PowerRequest
+	Failure     error
+	Closed      int
 }

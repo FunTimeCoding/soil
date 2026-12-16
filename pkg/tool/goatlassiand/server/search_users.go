@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/convert"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) SearchUsers(
@@ -15,11 +16,11 @@ func (s *Server) SearchUsers(
 	users, e := s.service.SearchUsers(x, r.Params.Query)
 
 	if forbidden.Is(e) {
-		return server.SearchUsers403JSONResponse{Error: e.Error()}, nil
+		return server.SearchUsers403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.SearchUsers503JSONResponse{Error: e.Error()}, nil
+		return server.SearchUsers503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/notify_call"
 )
 
 func (c *Client) Notify(
+	_ context.Context,
 	callsign string,
 	source string,
 	body string,

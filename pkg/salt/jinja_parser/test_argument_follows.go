@@ -11,9 +11,9 @@ func (p *Parser) testArgumentFollows() bool {
 
 	switch t.Kind {
 	case constant.TokenKindName:
-		return !p.isName(constant.KeywordElse) &&
-			!p.isName(constant.KeywordOr) &&
-			!p.isName(constant.KeywordAnd)
+		return !p.isName(constant.KeywordAlternative) &&
+			!p.isName(constant.KeywordDisjunction) &&
+			!p.isName(constant.KeywordConjunction)
 	case constant.TokenKindString,
 		constant.TokenKindInteger,
 		constant.TokenKindFloat:

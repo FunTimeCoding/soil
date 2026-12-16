@@ -10,8 +10,8 @@ var Identity = identity.New(
 
 const (
 	ConcernConcurrentWrite = "concurrent_write"
-	ConcernOutsideScopes   = "outside_scopes"
-	OutsideScopesText      = "renaming %s → %s would also change %s - fix it with --reach or on the whole tree"
+	ConcernScopeEscape     = "scope_escape"
+	ScopeEscapeText        = "renaming %s → %s would also change %s - fix it with --reach or on the whole tree"
 )
 const (
 	MaxSingleParameterLength = 80

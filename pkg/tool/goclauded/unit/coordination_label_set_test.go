@@ -15,11 +15,18 @@ func TestClientAddsAndRemovesOneValue(t *testing.T) {
 	c := s.Client()
 	assert.FatalOnError(
 		t,
-		c.SetLabel(a.UUID, constant.FixtureLabelKey, "on_call", "reconciler"),
+		c.SetLabel(
+			t.Context(),
+			a.UUID,
+			constant.FixtureLabelKey,
+			"on_call",
+			"reconciler",
+		),
 	)
 	assert.FatalOnError(
 		t,
 		c.AddLabel(
+			t.Context(),
 			a.UUID,
 			constant.FixtureLabelKey,
 			constant.FixtureCompatible,
@@ -30,6 +37,7 @@ func TestClientAddsAndRemovesOneValue(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		c.RemoveLabel(
+			t.Context(),
 			a.UUID,
 			constant.FixtureLabelKey,
 			"on_call",

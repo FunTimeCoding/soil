@@ -36,6 +36,6 @@ func TestServerSideEventOpensWithoutWrites(t *testing.T) {
 	assert.String(
 		t,
 		"text/event-stream",
-		response.Header.Get(constant.ContentType),
+		response.Header.Get(constant.ContentTypeHeader),
 	)
 }

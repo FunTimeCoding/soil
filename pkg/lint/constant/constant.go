@@ -124,6 +124,12 @@ const (
 )
 
 const (
+	StructKeyword        = "struct"
+	FunctionScopeComment = "function"
+	ExampleConcernKey    = "test"
+)
+
+const (
 	MaxLineLength = 80
 	TabWidth      = 4
 )
@@ -143,6 +149,8 @@ var (
 )
 
 const (
-	HTTPPackage        = "net/http"
-	OwnedClientMessage = "build an owned client with web/stall_client and close it (see doc/ai/spec/http-client.md)"
+	HTTPPackage          = "net/http"
+	OwnedClientMessage   = "build an owned client with web/stall_client and close it (see doc/ai/spec/http-client.md)"
+	ErrorResponseMessage = "build a REST error body with error_response.New, which carries its class and remedy (see doc/ai/spec/error-handling/rest.md)"
+	ErrorResponsePackage = "github.com/funtimecoding/soil/pkg/web/error_response"
 )

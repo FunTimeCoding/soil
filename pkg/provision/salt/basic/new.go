@@ -19,6 +19,6 @@ func New(
 		session: s,
 		requester: newRequester(base).
 			WithAuthorizer(s).
-			WithHeader(webConstant.Accept, webConstant.Object),
+			WithHeader(webConstant.AcceptHeader, webConstant.Object),
 	}
 }

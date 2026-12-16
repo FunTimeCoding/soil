@@ -7,14 +7,13 @@ import (
 	"time"
 )
 
-func (s *Service) PollUsage() []error {
+func (s *Service) PollUsage(x context.Context) []error {
 	if !chromium.ListeningEnvironment() {
 		s.logger.Structured("usage poll skipped", "reason", "browser")
 
 		return nil
 	}
 
-	x := context.Background()
 	browser := site.Attach(x, s.browser)
 	browser.ClickRefresh(x)
 	time.Sleep(2 * time.Second)

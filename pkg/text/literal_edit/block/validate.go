@@ -14,13 +14,13 @@ func (b *Block) Validate() error {
 	switch b.Opening {
 	case constant.SpanMarker:
 		if b.Closing == constant.ToEndMarker && b.End != "" {
-			return fmt.Errorf(constant.TextAfterToEnd, b.Number)
+			return fmt.Errorf(constant.ToEndTrailingText, b.Number)
 		}
 
 		if b.Closing != constant.ToEndMarker && b.End == "" {
 			return fmt.Errorf(constant.EmptyEnd, b.Number, b.Closing)
 		}
-	case constant.AfterMarker, constant.BeforeMarker:
+	case constant.AppendMarker, constant.PrependMarker:
 		if strings.Contains(b.Search, "\n") {
 			return fmt.Errorf(constant.MultilineAnchor, b.Number)
 		}

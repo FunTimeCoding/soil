@@ -23,7 +23,7 @@ func (r *Reader) tag(t *outline_tag.Tag) {
 	switch n.Kind {
 	case constant.NodeKindInclude,
 		constant.NodeKindImport,
-		constant.NodeKindFromImport,
+		constant.NodeKindSelectiveImport,
 		constant.NodeKindSaltImport:
 		r.add(
 			constant.EdgeKindTemplate,

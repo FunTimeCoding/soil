@@ -44,7 +44,7 @@ func TestModifiedFilesInLinkedWorktree(t *testing.T) {
 	r.Commit("seed")
 	linked := filepath.Join(filepath.Dir(r.Clone), "linked")
 	repository_tester.Command(r.Clone, "worktree", "add", linked)
-	l := repository_tester.NewAt(linked)
+	l := repository_tester.Open(linked)
 	l.Write("seed.md", "# Changed\n")
 	assert.Strings(t, []string{"seed.md"}, git.MustModifiedFiles(linked))
 	assert.Strings(t, nil, git.MustModifiedFiles(r.Clone))

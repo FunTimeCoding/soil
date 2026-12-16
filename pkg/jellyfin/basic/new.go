@@ -17,7 +17,7 @@ func New(
 		requester: requester.New(base).
 			WithAuthorizer(
 				header.New(
-					webConstant.Authorization,
+					webConstant.AuthorizationHeader,
 					fmt.Sprintf(constant.TokenFormat, token),
 				),
 			).

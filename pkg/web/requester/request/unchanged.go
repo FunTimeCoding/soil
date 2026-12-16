@@ -3,5 +3,5 @@ package request
 import "net/http"
 
 func (q *Request) Unchanged(status int) bool {
-	return !q.Since.IsZero() && status == http.StatusNotModified
+	return !q.ConditionalTime.IsZero() && status == http.StatusNotModified
 }

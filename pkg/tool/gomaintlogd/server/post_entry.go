@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/store/entry"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"github.com/funtimecoding/soil/pkg/web/guard"
 )
 
@@ -35,7 +36,7 @@ func (s *Server) PostEntry(
 	f := s.service.Add(e)
 
 	if validation.Is(f) {
-		return server.PostEntry400JSONResponse{Error: f.Error()}, nil
+		return server.PostEntry400JSONResponse(*error_response.New(f)), nil
 	}
 
 	if f != nil {

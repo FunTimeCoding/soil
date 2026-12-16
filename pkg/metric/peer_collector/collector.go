@@ -6,7 +6,8 @@ import (
 )
 
 type Collector struct {
-	peers []face.Peer
-	up    *prometheus.Desc
-	calls *prometheus.Desc
+	peers  []face.Peer
+	up     *prometheus.Desc
+	calls  *prometheus.Desc
+	dialed *prometheus.Desc
 }

@@ -54,7 +54,7 @@ func TestMomentWhileMemoryIsDownIsDeliveredLaterWithItsTime(t *testing.T) {
 	assert.Count(t, 1, pending)
 	s.MemoryPeer.Failure = nil
 	assert.FatalOnError(t, s.MemoryGuard().Wait(t.Context()))
-	assert.Count(t, 0, s.Memory.DeliverImpressions())
+	assert.Count(t, 0, s.Memory.DeliverImpressions(t.Context()))
 	assert.Count(t, 1, s.MemoryPeer.Impressions)
 	assert.String(
 		t,
@@ -80,7 +80,7 @@ func TestRefusedImpressionGoesToSentryAndLeavesOutbox(t *testing.T) {
 	s.MemoryPeer.Failure = nil
 	assert.FatalOnError(t, s.MemoryGuard().Wait(t.Context()))
 	s.MemoryPeer.Failure = errors.New("save impression status: 400: too long")
-	assert.Count(t, 0, s.Memory.DeliverImpressions())
+	assert.Count(t, 0, s.Memory.DeliverImpressions(t.Context()))
 	left, e := s.Store.Store.PendingImpressions()
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, left)

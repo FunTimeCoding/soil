@@ -16,7 +16,7 @@ func newRequester(
 ) *requester.Requester {
 	return requester.New(base).
 		WithAuthorizer(basic.New(user, token)).
-		WithHeader(webConstant.Accept, webConstant.Object).
+		WithHeader(webConstant.AcceptHeader, webConstant.Object).
 		WithStatus(http.StatusForbidden, errorsConstant.ForbiddenClass).
 		WithStatus(
 			http.StatusUnprocessableEntity,

@@ -20,7 +20,7 @@ func latest(
 		&client.GetLogsParams{
 			Instance: &o.Instance,
 			Query:    selector(container, namespace),
-			Start:    new(o.Since.String()),
+			Start:    new(o.MaximumAge.String()),
 			Limit:    new(1),
 		},
 	)

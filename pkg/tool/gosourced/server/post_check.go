@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/option"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PostCheck(
@@ -29,11 +30,11 @@ func (s *Server) PostCheck(
 	c, e := s.check.Check(x, o)
 
 	if not_found.Is(e) {
-		return server.PostCheck404JSONResponse{Error: e.Error()}, nil
+		return server.PostCheck404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if conflict.Is(e) {
-		return server.PostCheck409JSONResponse{Error: e.Error()}, nil
+		return server.PostCheck409JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

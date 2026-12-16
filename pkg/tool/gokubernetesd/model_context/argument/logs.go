@@ -5,7 +5,7 @@ type Logs struct {
 	Namespace  string `json:"namespace"`
 	Container  string `json:"container"`
 	Tail       int    `json:"tail"`
-	Since      string `json:"since"`
+	MaximumAge string `json:"since"`
 	Previous   bool   `json:"previous"`
 	Timestamps bool   `json:"timestamps"`
 	All        bool   `json:"all"`

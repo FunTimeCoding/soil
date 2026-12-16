@@ -37,9 +37,9 @@ func TestPostSendsNotationWithToken(t *testing.T) {
 	assert.String(
 		t,
 		"Bearer alfa-token",
-		r.Header.Get(webConstant.Authorization),
+		r.Header.Get(webConstant.AuthorizationHeader),
 	)
-	assert.String(t, "application/json", r.Header.Get(webConstant.Accept))
+	assert.String(t, "application/json", r.Header.Get(webConstant.AcceptHeader))
 	b, f := io.ReadAll(r.Body)
 	assert.FatalOnError(t, f)
 	assert.String(t, `{"url":"https://bravo.example"}`, string(b))

@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosublimed/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) SaveView(
@@ -21,15 +22,15 @@ func (s *Server) SaveView(
 	e := s.service.SaveView(x, r.Id, path)
 
 	if validation.Is(e) {
-		return server.SaveView400JSONResponse{Error: e.Error()}, nil
+		return server.SaveView400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.SaveView404JSONResponse{Error: e.Error()}, nil
+		return server.SaveView404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.SaveView503JSONResponse{Error: e.Error()}, nil
+		return server.SaveView503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

@@ -6,7 +6,7 @@ func (a *Changer) Severity(
 ) string {
 	for _, s := range a.severity {
 		if s.Match(alert, name) {
-			return s.To
+			return s.New
 		}
 	}
 

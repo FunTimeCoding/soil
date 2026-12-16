@@ -20,8 +20,8 @@ func TestCheckContextCutsLongMessage(t *testing.T) {
 	a.Client.MustCallTool(
 		constant.Send,
 		map[string]any{
-			constant.To:   []string{b.Name()},
-			constant.Body: strings.Repeat("a", 5000),
+			constant.Recipients: []string{b.Name()},
+			constant.Body:       strings.Repeat("a", 5000),
 		},
 	)
 	r := b.CheckLive()
@@ -40,8 +40,8 @@ func TestCheckPreviewRendersWithoutConsuming(t *testing.T) {
 	a.Client.MustCallTool(
 		constant.Send,
 		map[string]any{
-			constant.To:   []string{b.Name()},
-			constant.Body: "look at this",
+			constant.Recipients: []string{b.Name()},
+			constant.Body:       "look at this",
 		},
 	)
 	preview, e := b.GeneratedClient.GetCheckWithResponse(

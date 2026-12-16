@@ -31,7 +31,7 @@ func New(
 		r.StatusCode,
 		fmt.Sprintf("%s: %s", operation, reason),
 	); e != nil {
-		return e
+		return relay(r.StatusCode, e)
 	}
 
 	return unexpected.Format(

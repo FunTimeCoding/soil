@@ -24,7 +24,7 @@ func printOverview(
 		x,
 		&client.GetLogMetricParams{
 			Instance: &o.Instance,
-			Query:    countQuery(o.Containers, o.Since),
+			Query:    countQuery(o.Containers, o.MaximumAge),
 		},
 	)
 

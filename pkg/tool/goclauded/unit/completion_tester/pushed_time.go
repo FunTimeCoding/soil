@@ -13,7 +13,7 @@ func PushedTime(
 	pushed client.PostDocumentJSONRequestBody,
 ) time.Time {
 	t.Helper()
-	value := (*pushed.Metadata)[constant.CompletedAtMetadata]
+	value := (*pushed.Metadata)[constant.CompletionTimeMetadata]
 	assert.Count(t, 1, value)
 	at, e := time.Parse(time.RFC3339, value[0])
 	assert.FatalOnError(t, e)

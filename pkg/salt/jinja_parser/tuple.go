@@ -42,5 +42,5 @@ func (p *Parser) tuple(
 		}
 	}
 
-	return at(start, constant.ExpressionKindTuple, items...)
+	return positionedExpression(start, constant.ExpressionKindTuple, items...)
 }

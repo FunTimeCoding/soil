@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ListDeviceJournalEntries(
@@ -27,15 +28,21 @@ func (s *Server) ListDeviceJournalEntries(
 	result, e := s.service.DeviceJournalEntries(x, r.Name, limit, offset)
 
 	if ambiguous.Is(e) {
-		return server.ListDeviceJournalEntries400JSONResponse(*clientError(e)), nil
+		return server.ListDeviceJournalEntries400JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if not_found.Is(e) {
-		return server.ListDeviceJournalEntries404JSONResponse(*clientError(e)), nil
+		return server.ListDeviceJournalEntries404JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.ListDeviceJournalEntries503JSONResponse{Error: e.Error()}, nil
+		return server.ListDeviceJournalEntries503JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if e != nil {

@@ -20,7 +20,7 @@ func TestGuardChallengedRefusalCarriesChallenge(t *testing.T) {
 	w := httptest.NewRecorder()
 	m.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/target", nil))
 	assert.Integer(t, http.StatusUnauthorized, w.Code)
-	assert.String(t, "Bearer bravo", w.Header().Get(constant.Authenticate))
+	assert.String(t, "Bearer bravo", w.Header().Get(constant.ChallengeHeader))
 }
 
 func TestGuardChallengedMountOpensWithToken(t *testing.T) {
@@ -39,5 +39,5 @@ func TestGuardTokenRefusalUnchallenged(t *testing.T) {
 	w := httptest.NewRecorder()
 	m.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/target", nil))
 	assert.Integer(t, http.StatusUnauthorized, w.Code)
-	assert.String(t, "", w.Header().Get(constant.Authenticate))
+	assert.String(t, "", w.Header().Get(constant.ChallengeHeader))
 }

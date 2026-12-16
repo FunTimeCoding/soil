@@ -33,7 +33,7 @@ func visitCall(
 	case name == constant.CopyCommand && len(arguments) > 0:
 		addWords(result, directory, arguments[len(arguments)-1:])
 	case slices.Contains(constant.SedCommands, name) &&
-		hasFlag(flags, constant.InPlaceFlag, constant.InPlaceLongFlag) &&
+		hasFlag(flags, constant.EditFlag, constant.EditLongFlag) &&
 		len(arguments) > 1:
 		addWords(result, directory, arguments[1:])
 	case isFixer(name, flags):

@@ -23,6 +23,7 @@ func New(
 		events:           v,
 		playbook:         o.Playbook,
 		site:             o.Site,
+		tenant:           o.Tenant,
 		cloneDirectory:   o.CloneDirectory,
 		ansibleDirectory: o.AnsibleDirectory,
 		logger:           l,

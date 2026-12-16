@@ -6,7 +6,7 @@ type Log struct {
 	Instance   string
 	Container  string
 	Namespace  string
-	Since      time.Duration
+	MaximumAge time.Duration
 	Route      string
 	Message    string
 	BodyOnly   bool

@@ -79,10 +79,14 @@ func TestRecoveryFragment(t *testing.T) {
 	wrapped := v.Recovery(memory.New())(http.HandlerFunc(web_tester.PanicServe))
 	recorder := httptest.NewRecorder()
 	request := httptest.NewRequest(http.MethodGet, constant.RootPath, nil)
-	request.Header.Set(constant.ExtendedRequest, "true")
+	request.Header.Set(constant.ExtendedRequestHeader, "true")
 	wrapped.ServeHTTP(recorder, request)
 	assert.Integer(t, http.StatusInternalServerError, recorder.Code)
-	assert.String(t, "true", recorder.Header().Get(constant.NotificationItem))
+	assert.String(
+		t,
+		"true",
+		recorder.Header().Get(constant.NotificationItemHeader),
+	)
 	body := recorder.Body.String()
 	assert.True(t, strings.Contains(body, "notification-error"))
 	assert.True(t, !strings.Contains(body, "<nav"))

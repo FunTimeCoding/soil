@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goagentd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PostRun(
@@ -19,15 +20,15 @@ func (s *Server) PostRun(
 	}
 
 	if validation.Is(e) {
-		return server.PostRun400JSONResponse{Error: e.Error()}, nil
+		return server.PostRun400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if conflict.Is(e) {
-		return server.PostRun409JSONResponse{Error: e.Error()}, nil
+		return server.PostRun409JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.PostRun503JSONResponse{Error: e.Error()}, nil
+		return server.PostRun503JSONResponse(*error_response.New(e)), nil
 	}
 
 	return server.PostRun500JSONResponse(*s.answer(x, e)), nil

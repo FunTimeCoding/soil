@@ -9,7 +9,7 @@ func (c *Client) DeviceServices(
 	x context.Context,
 	device string,
 ) ([]*service.Service, error) {
-	return servicesFrom(
+	return executeServices(
 		c.client.IpamAPI.IpamServicesList(x).Device([]string{device}),
 	)
 }

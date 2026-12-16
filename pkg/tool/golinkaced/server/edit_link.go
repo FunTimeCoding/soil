@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/golinkaced/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/golinkaced/types/edit_link_option"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) EditLink(
@@ -39,19 +40,19 @@ func (s *Server) EditLink(
 	result, e := s.service.EditLink(x, int(r.Identifier), o)
 
 	if not_found.Is(e) {
-		return server.EditLink404JSONResponse{Error: e.Error()}, nil
+		return server.EditLink404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if validation.Is(e) {
-		return server.EditLink400JSONResponse{Error: e.Error()}, nil
+		return server.EditLink400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if forbidden.Is(e) {
-		return server.EditLink403JSONResponse{Error: e.Error()}, nil
+		return server.EditLink403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.EditLink503JSONResponse{Error: e.Error()}, nil
+		return server.EditLink503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

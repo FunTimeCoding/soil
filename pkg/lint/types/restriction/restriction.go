@@ -5,4 +5,5 @@ type Restriction struct {
 	Symbol          string
 	AllowedPackages []string
 	Message         string
+	Underlying      bool
 }

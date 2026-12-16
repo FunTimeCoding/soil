@@ -15,6 +15,6 @@ func (s *Service) Logs(
 		s,
 		x,
 		clusterName,
-		func(c *cluster.Cluster) (string, error) { return logsOn(x, c, q) },
+		func(c *cluster.Cluster) (string, error) { return c.Logs(x, q) },
 	)
 }

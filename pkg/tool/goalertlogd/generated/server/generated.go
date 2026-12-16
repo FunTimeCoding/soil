@@ -19,6 +19,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/oapi-codegen/runtime"
 )
@@ -57,6 +58,9 @@ type AlertsResponse struct {
 // AlertsResponseStatus defines model for AlertsResponse.Status.
 type AlertsResponseStatus string
 
+// Error defines model for Error.
+type Error = error_response.Error
+
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {
 	Error           string `json:"error"`
@@ -83,21 +87,17 @@ type TopAlertsResponse struct {
 
 // GetAlertsParams defines parameters for GetAlerts.
 type GetAlertsParams struct {
-	Name string `form:"name" json:"name"`
-}
+	// Name Every record of the named alert, newest first.
+	Name *string `form:"name,omitempty" json:"name,omitempty"`
 
-// GetAlertsAfterParams defines parameters for GetAlertsAfter.
-type GetAlertsAfterParams struct {
-	Identifier int `form:"identifier" json:"identifier"`
+	// After Records with an identifier above this one, ascending - a cursor walk for consumers.
+	After *int `form:"after,omitempty" json:"after,omitempty"`
 
-	// Limit Records per page; 5 when omitted, at most 25.
+	// Limit Records per page with after; 5 when omitted, at most 25.
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
-}
 
-// GetAlertsByIdentifierParams defines parameters for GetAlertsByIdentifier.
-type GetAlertsByIdentifierParams struct {
-	// Identifier Repeatable; at most 25 are read.
-	Identifier []int `form:"identifier" json:"identifier"`
+	// Identifier Repeatable, at most 25 read; the records that exist, ascending - unknown or pruned identifiers are absent.
+	Identifier *[]int `form:"identifier,omitempty" json:"identifier,omitempty"`
 }
 
 // GetRecentAlertsParams defines parameters for GetRecentAlerts.
@@ -118,12 +118,6 @@ type ServerInterface interface {
 
 	// (GET /api/alerts)
 	GetAlerts(w http.ResponseWriter, r *http.Request, params GetAlertsParams)
-
-	// (GET /api/alerts/after)
-	GetAlertsAfter(w http.ResponseWriter, r *http.Request, params GetAlertsAfterParams)
-
-	// (GET /api/alerts/by-identifier)
-	GetAlertsByIdentifier(w http.ResponseWriter, r *http.Request, params GetAlertsByIdentifierParams)
 
 	// (GET /api/alerts/recent)
 	GetRecentAlerts(w http.ResponseWriter, r *http.Request, params GetRecentAlertsParams)
@@ -153,9 +147,9 @@ func (siw *ServerInterfaceWrapper) GetAlerts(w http.ResponseWriter, r *http.Requ
 	// Parameter object where we will unmarshal all parameters from the context
 	var params GetAlertsParams
 
-	// ------------- Required query parameter "name" -------------
+	// ------------- Optional query parameter "name" -------------
 
-	err = runtime.BindQueryParameterWithOptions("form", true, true, "name", r.URL.Query(), &params.Name, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "name", r.URL.Query(), &params.Name, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
@@ -166,35 +160,15 @@ func (siw *ServerInterfaceWrapper) GetAlerts(w http.ResponseWriter, r *http.Requ
 		return
 	}
 
-	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.GetAlerts(w, r, params)
-	}))
+	// ------------- Optional query parameter "after" -------------
 
-	for _, middleware := range siw.HandlerMiddlewares {
-		handler = middleware(handler)
-	}
-
-	handler.ServeHTTP(w, r)
-}
-
-// GetAlertsAfter operation middleware
-func (siw *ServerInterfaceWrapper) GetAlertsAfter(w http.ResponseWriter, r *http.Request) {
-
-	var err error
-	_ = err
-
-	// Parameter object where we will unmarshal all parameters from the context
-	var params GetAlertsAfterParams
-
-	// ------------- Required query parameter "identifier" -------------
-
-	err = runtime.BindQueryParameterWithOptions("form", true, true, "identifier", r.URL.Query(), &params.Identifier, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "after", r.URL.Query(), &params.After, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
-			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "identifier"})
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "after"})
 		} else {
-			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "identifier", Err: err})
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "after", Err: err})
 		}
 		return
 	}
@@ -212,29 +186,9 @@ func (siw *ServerInterfaceWrapper) GetAlertsAfter(w http.ResponseWriter, r *http
 		return
 	}
 
-	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.GetAlertsAfter(w, r, params)
-	}))
+	// ------------- Optional query parameter "identifier" -------------
 
-	for _, middleware := range siw.HandlerMiddlewares {
-		handler = middleware(handler)
-	}
-
-	handler.ServeHTTP(w, r)
-}
-
-// GetAlertsByIdentifier operation middleware
-func (siw *ServerInterfaceWrapper) GetAlertsByIdentifier(w http.ResponseWriter, r *http.Request) {
-
-	var err error
-	_ = err
-
-	// Parameter object where we will unmarshal all parameters from the context
-	var params GetAlertsByIdentifierParams
-
-	// ------------- Required query parameter "identifier" -------------
-
-	err = runtime.BindQueryParameterWithOptions("form", true, true, "identifier", r.URL.Query(), &params.Identifier, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "identifier", r.URL.Query(), &params.Identifier, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
@@ -246,7 +200,7 @@ func (siw *ServerInterfaceWrapper) GetAlertsByIdentifier(w http.ResponseWriter, 
 	}
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.GetAlertsByIdentifier(w, r, params)
+		siw.Handler.GetAlerts(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -496,8 +450,6 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	}
 
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/alerts", wrapper.GetAlerts)
-	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/alerts/after", wrapper.GetAlertsAfter)
-	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/alerts/by-identifier", wrapper.GetAlertsByIdentifier)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/alerts/recent", wrapper.GetRecentAlerts)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/alerts/top", wrapper.GetTopAlerts)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/status", wrapper.GetStatus)
@@ -527,81 +479,23 @@ func (response GetAlerts200JSONResponse) VisitGetAlertsResponse(w http.ResponseW
 	return err
 }
 
+type GetAlerts400JSONResponse Error
+
+func (response GetAlerts400JSONResponse) VisitGetAlertsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetAlerts500JSONResponse ErrorResponse
 
 func (response GetAlerts500JSONResponse) VisitGetAlertsResponse(w http.ResponseWriter) error {
-
-	var buf bytes.Buffer
-	if err := json.NewEncoder(&buf).Encode(response); err != nil {
-		return err
-	}
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(500)
-	_, err := buf.WriteTo(w)
-	return err
-}
-
-type GetAlertsAfterRequestObject struct {
-	Params GetAlertsAfterParams
-}
-
-type GetAlertsAfterResponseObject interface {
-	VisitGetAlertsAfterResponse(w http.ResponseWriter) error
-}
-
-type GetAlertsAfter200JSONResponse []AlertsResponse
-
-func (response GetAlertsAfter200JSONResponse) VisitGetAlertsAfterResponse(w http.ResponseWriter) error {
-
-	var buf bytes.Buffer
-	if err := json.NewEncoder(&buf).Encode(response); err != nil {
-		return err
-	}
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(200)
-	_, err := buf.WriteTo(w)
-	return err
-}
-
-type GetAlertsAfter500JSONResponse ErrorResponse
-
-func (response GetAlertsAfter500JSONResponse) VisitGetAlertsAfterResponse(w http.ResponseWriter) error {
-
-	var buf bytes.Buffer
-	if err := json.NewEncoder(&buf).Encode(response); err != nil {
-		return err
-	}
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(500)
-	_, err := buf.WriteTo(w)
-	return err
-}
-
-type GetAlertsByIdentifierRequestObject struct {
-	Params GetAlertsByIdentifierParams
-}
-
-type GetAlertsByIdentifierResponseObject interface {
-	VisitGetAlertsByIdentifierResponse(w http.ResponseWriter) error
-}
-
-type GetAlertsByIdentifier200JSONResponse []AlertsResponse
-
-func (response GetAlertsByIdentifier200JSONResponse) VisitGetAlertsByIdentifierResponse(w http.ResponseWriter) error {
-
-	var buf bytes.Buffer
-	if err := json.NewEncoder(&buf).Encode(response); err != nil {
-		return err
-	}
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(200)
-	_, err := buf.WriteTo(w)
-	return err
-}
-
-type GetAlertsByIdentifier500JSONResponse ErrorResponse
-
-func (response GetAlertsByIdentifier500JSONResponse) VisitGetAlertsByIdentifierResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -726,12 +620,6 @@ type StrictServerInterface interface {
 	// (GET /api/alerts)
 	GetAlerts(ctx context.Context, request GetAlertsRequestObject) (GetAlertsResponseObject, error)
 
-	// (GET /api/alerts/after)
-	GetAlertsAfter(ctx context.Context, request GetAlertsAfterRequestObject) (GetAlertsAfterResponseObject, error)
-
-	// (GET /api/alerts/by-identifier)
-	GetAlertsByIdentifier(ctx context.Context, request GetAlertsByIdentifierRequestObject) (GetAlertsByIdentifierResponseObject, error)
-
 	// (GET /api/alerts/recent)
 	GetRecentAlerts(ctx context.Context, request GetRecentAlertsRequestObject) (GetRecentAlertsResponseObject, error)
 
@@ -800,58 +688,6 @@ func (sh *strictHandler) GetAlerts(w http.ResponseWriter, r *http.Request, param
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(GetAlertsResponseObject); ok {
 		if err := validResponse.VisitGetAlertsResponse(w); err != nil {
-			sh.options.ResponseErrorHandlerFunc(w, r, err)
-		}
-	} else if response != nil {
-		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
-	}
-}
-
-// GetAlertsAfter operation middleware
-func (sh *strictHandler) GetAlertsAfter(w http.ResponseWriter, r *http.Request, params GetAlertsAfterParams) {
-	var request GetAlertsAfterRequestObject
-
-	request.Params = params
-
-	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
-		return sh.ssi.GetAlertsAfter(ctx, request.(GetAlertsAfterRequestObject))
-	}
-	for _, middleware := range sh.middlewares {
-		handler = middleware(handler, "GetAlertsAfter")
-	}
-
-	response, err := handler(r.Context(), w, r, request)
-
-	if err != nil {
-		sh.options.ResponseErrorHandlerFunc(w, r, err)
-	} else if validResponse, ok := response.(GetAlertsAfterResponseObject); ok {
-		if err := validResponse.VisitGetAlertsAfterResponse(w); err != nil {
-			sh.options.ResponseErrorHandlerFunc(w, r, err)
-		}
-	} else if response != nil {
-		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
-	}
-}
-
-// GetAlertsByIdentifier operation middleware
-func (sh *strictHandler) GetAlertsByIdentifier(w http.ResponseWriter, r *http.Request, params GetAlertsByIdentifierParams) {
-	var request GetAlertsByIdentifierRequestObject
-
-	request.Params = params
-
-	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
-		return sh.ssi.GetAlertsByIdentifier(ctx, request.(GetAlertsByIdentifierRequestObject))
-	}
-	for _, middleware := range sh.middlewares {
-		handler = middleware(handler, "GetAlertsByIdentifier")
-	}
-
-	response, err := handler(r.Context(), w, r, request)
-
-	if err != nil {
-		sh.options.ResponseErrorHandlerFunc(w, r, err)
-	} else if validResponse, ok := response.(GetAlertsByIdentifierResponseObject); ok {
-		if err := validResponse.VisitGetAlertsByIdentifierResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -940,23 +776,25 @@ func (sh *strictHandler) GetStatus(w http.ResponseWriter, r *http.Request) {
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"5FdRb9s2EP4rB27AXpTY7ZAX56nD1iFvRdq3IhjO0llmS5Hs8WTXCPLfB1KKLdmUl2wPM9C8KOaRx+++",
-	"+3hHPqrSNd5ZshLU4lGFck0Npn/fGWIJ9xS8s4HiiGfniUVTspOt4kd2ntRCBWFta/VUqJW2NbFnbSVr",
-	"1xVZ0StNPDBrK1QTR7vBJZm0A1aVFu0smg+jnU9c9gNu+YVKiQMWG8rODLQh1rLLGwVZpizS9lG3jVp8",
-	"ViudbIViCs5sqFIPRWZd2zTIud2e4spvrWaqorsBKWMG+1gGyA9e91w9Q98Dfchw8gez4zPpjOZs8LQh",
-	"K39l0zYRTecrszKH62OCPA3MYJAPzpgsNoNCQe5G2CoKJWsflaMW6tOawNKWggBT6bj6JcABUQFz2K7J",
-	"gqyJCZAJrLMEV3E0DsS1UDob2oYYEs0BtAQoWw6Or1WRkbA4QXOfdgs5kR/RNZqeiSnH2ifn/+mA4oYY",
-	"a/q9Zey4yPBXunZ0TAdBlC0zWTG7953Us5P+zUE7ir7Xd4ekOEF9CmTg/JSZ6F3blUv7ajHRVjuMVBlX",
-	"V6pQG+LQSePN9fx6HsE6Txa9Vgv1axoqlEdZJxJn6PUsLU8/a0psRZoTvLtKLdSfJF0u0kLGhoQ4qMXn",
-	"R6XjPt9aSqe1I+s54AMHwi0VfenN8fWQqkzKcgLxdj6Pn9JZoS576L3RZUI0+xK6XB/8aaEmLfyZaaUW",
-	"6qfZoejP+oo/O1LToaoiM+46Yscnq1sBDUq51raORwhqvSELMcLr6OLmlUjPARzXrwye96gNVSAOEuHQ",
-	"Ze06Tn0qhomc4Uq6UtGnc+ynP4mw1bIGtINqAbh0GxoE6iwVgKEkW0UGrgD7ugBbNF9h5XhfO0IsFRO6",
-	"eZfwvEg8o0YxLaFGW93ETjUvMtVnKmJPDB5ruoWbriq6RotQVQAKNC4IvL2JYeSAGd3o1IFOMbzJYLhQ",
-	"TXfd4vtzrwiQpJIyfmD+kqW93F2NO/VZiS93o164V/IttPardVsLjsFza6kaTAypT+IykBVYsWsSP0yh",
-	"NXJG5b/t7obiPRL7MUBPKLg0dDvQXtqXCaspEb7wdOzFk2ndY4FcsEyfFSprFKDvOsgl65Kp7OFMtdD7",
-	"NOM1jXR/6d0Hs3LcoKiFqlDoSnRqtCfXj7y3+J55ta/Lbs2xg2k76FcxCmC09UW3Z3H+nFD2V98XXrdU",
-	"5m41aoY/srZO3xEvKT/O9+mLHcSV3Q29JEiX+IuU1uEFPyWr7h2q/iPp5+I4eulmAvlIvNElQYf2/ydy",
-	"jyP9/R0AAP//",
+	"5Fddr9NGEP0ro20lXpw40PISnioVKl4qBEh9QAhN1mNnuetdMztOiFD+e7Vr38SJN7fQVipSeSF3v+bM",
+	"mbNnx1+U9m3nHTkJav1FBb2lFtPPXyyxhNcUOu8CxZGOfUcshtI8uSr+J4eO1FoFYeMadSxUbVxD3LFx",
+	"kp03FTkxtSGeTBsn1BDHeYsbsikCVpUR4x3aVxeRZ0eOA37zkbTEAYctZVcG2hEbOeQnBVluzUg/Zt23",
+	"av1O1SbNFYopeLujSr0vMvv6tkXORTvGnZ96w1TF4yakXDI45jJBfj71xNU99BPQ9xlOnjN7npdRWwzp",
+	"R0VBs+ki4Wqt3m4JKO54FCAtKWC/NXoLsiXQaC0xCN5RgA3VnimND9FB+4qeAW4COYH9ltx0MuAhgJGl",
+	"ytBF9xBnM0wtVYc5zD+2KKAtIYcUJJ1QnIOOSDU6QC3gXT70VTUGHDMSC/V50fjFOJgWfeDxfiwHeidL",
+	"Fqbt/KCnDmWr1qoxsu03S+3bsu6dmJa0r4xryuCNLbu7ptzTprw8N2FLZz9wE2/SRjty8iF74x5MPbMz",
+	"J6k3qaS3gVkM8spbm8VmUSjIywtscw062lMQYNKeq0cBzogKWJ3qzATIBM47gkUcjQNxL2jvQt8SQ7oh",
+	"UXkBdM/B80QGE/cRL2hfp2gh509XdF0sz+SUY+2t7/7KW3FHjA392jMOXGT4076/cNhJErpnJif28GJw",
+	"qeyiv+ORV9mP1jQgKWao50Amh8+ZiacbV/sU14iNc43HSJX1TaUKtSMOgzQeL1fLVQTrO3LYGbVWP6Wh",
+	"Il22RGKJnSnT9vRnQzKX2FA6qmBYV0AgS1qogs0B6DNqsQeIqvI1xGwLwFqIwfNEiVFJsXop65eVWqvf",
+	"SIYSJzyMLQlxUOt31/Gf74gPo7pjjOhZMc4IqLjXf204JOMycdennpL9DyU8vRDp7c5WLZ92gL2RLaCb",
+	"5AK48bvo5ibEvAvAoMlFl4IF4Hh1YI/2DmrPp+sVbmFLdF2Aa40zbXxEV0Xmdt1C2hFDhw2NkOOpz+Dp",
+	"YAC+NSJUFYACrQ8CT57egmNNayQP5/HXwekIBTeWptGACatnqXg84pX4MNFnE+SSwt7dOb93UUAd946q",
+	"Cfchmdjwbt5K4KJROGdhhNqQv+fjCDLjQR2P71PLknwnbXiyWqU2wDuhwU+w66zRSczlxzC4TybSj0y1",
+	"WqsfynMHWY7tY3nlb3MUxyLj9ae7N5K4jBt//kZ8D8Ea3uhM9N/9GDw2D56hHToadPEOJBhP/20YZ3Lm",
+	"cF6gsVSBeEjVH81pGZcei6mvlUx6hDPa28yHXqcVt9woJ7FTL3lKpvbcoqi1qlBoERuXXAuVPy1+Jnzz",
+	"Wd+pSIcdyYLM0F82Zhc7ENMSMLrmu9aK+O4hoZzakq9Ticu9OBfO+X/W1rzH+xoP9N1Yvth9eD10T5og",
+	"NVjfpbTOH8a3ZDV8I6h/SPpDeVx9hWQSeUO8M/r+E/S/J/KEI/37MwAA//8=",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

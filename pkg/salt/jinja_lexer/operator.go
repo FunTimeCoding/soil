@@ -4,7 +4,7 @@ import "github.com/funtimecoding/soil/pkg/salt/constant"
 
 func (l *Lexer) operator() bool {
 	for _, o := range constant.Operators {
-		if !l.markerAt(l.offset, o) {
+		if !l.hasMarker(l.offset, o) {
 			continue
 		}
 

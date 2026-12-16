@@ -34,7 +34,7 @@ func TestRequestCarriesItsCookies(t *testing.T) {
 	assert.String(
 		t,
 		"bravo=charlie; delta=echo",
-		s.Last().Header.Get(constant.Cookie),
+		s.Last().Header.Get(constant.CookieHeader),
 	)
 }
 

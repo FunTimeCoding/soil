@@ -15,9 +15,9 @@ func TestRecordStartRunsOnServiceClock(t *testing.T) {
 	s := base.New(t, service_tester.WithClock(clock_tester.Window))
 	s.SeedAlerts()
 	limit := 5
-	all, e := s.AlertClient().GetAlertsAfter(
+	all, e := s.AlertClient().GetAlerts(
 		t.Context(),
-		&client.GetAlertsAfterParams{Identifier: 0, Limit: &limit},
+		&client.GetAlertsParams{After: new(0), Limit: &limit},
 	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 2, all)
@@ -32,9 +32,9 @@ func TestResolveEndRunsOnServiceClock(t *testing.T) {
 	s.Alertmanager.Remove("fp1")
 	s.Clock().Poll()
 	limit := 5
-	all, e := s.AlertClient().GetAlertsAfter(
+	all, e := s.AlertClient().GetAlerts(
 		t.Context(),
-		&client.GetAlertsAfterParams{Identifier: 0, Limit: &limit},
+		&client.GetAlertsParams{After: new(0), Limit: &limit},
 	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "fp1", all[0].Fingerprint)

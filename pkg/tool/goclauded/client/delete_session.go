@@ -2,23 +2,24 @@ package client
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
 	"github.com/funtimecoding/soil/pkg/web/refusal"
-	"net/http"
 )
 
 func (c *Client) DeleteSession(
 	x context.Context,
-	callsign string,
-) error {
-	r, e := c.generated.DeleteSessionWithResponse(x, callsign)
+	identifier string,
+	params *client.DeleteSessionParams,
+) (*client.DeletionResult, error) {
+	r, e := c.generated.DeleteSessionWithResponse(x, identifier, params)
 
 	if e != nil {
-		return e
+		return nil, e
 	}
 
-	if r.StatusCode() < http.StatusOK || r.StatusCode() >= http.StatusMultipleChoices {
-		return refusal.New("delete session", r.HTTPResponse, r.Body)
+	if r.JSON200 == nil {
+		return nil, refusal.New("delete session", r.HTTPResponse, r.Body)
 	}
 
-	return nil
+	return r.JSON200, nil
 }

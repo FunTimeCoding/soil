@@ -70,6 +70,7 @@ func New(
 	result.AddCommand(uncheckedCommand(t, v))
 	result.AddCommand(renameCommand(t, v))
 	result.AddCommand(reportCommand(t, v))
+	result.AddCommand(prepositionCommand(t, v))
 	result.AddCommand(auditCommand(t, v))
 
 	return result

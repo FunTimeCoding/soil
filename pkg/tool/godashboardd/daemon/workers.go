@@ -19,7 +19,7 @@ func (d *Daemon) Workers() []face.Worker {
 
 	return append(
 		result,
-		worker.NewEvery(
+		worker.New(
 			d.service.Refresh,
 			d.logger,
 			d.reporter,

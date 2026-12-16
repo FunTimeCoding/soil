@@ -8,16 +8,16 @@ import (
 
 func entryLine(e client.Entry) string {
 	switch {
-	case e.From != nil && e.To != nil:
+	case e.Source != nil && e.Target != nil:
 		return join.Space(
 			e.Class,
-			locationText(e.To),
+			locationText(e.Target),
 			constant.SourceArrow,
-			locationText(e.From),
+			locationText(e.Source),
 		)
-	case e.To != nil:
-		return join.Space(e.Class, locationText(e.To))
+	case e.Target != nil:
+		return join.Space(e.Class, locationText(e.Target))
 	default:
-		return join.Space(e.Class, locationText(e.From))
+		return join.Space(e.Class, locationText(e.Source))
 	}
 }

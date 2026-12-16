@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gopnsensed/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gopnsensed/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ListForwards(
@@ -20,7 +21,7 @@ func (s *Server) ListForwards(
 	result, e := s.service.Forwards(x, phrase)
 
 	if unavailable.Is(e) {
-		return server.ListForwards503JSONResponse{Error: e.Error()}, nil
+		return server.ListForwards503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

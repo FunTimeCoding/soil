@@ -31,11 +31,11 @@ func (s *Server) register() {
 				mcp.Description("Filter by kind: baseline or domain."),
 			),
 			mcp.WithString(
-				constant.Since,
+				constant.Start,
 				mcp.Description("RFC3339 timestamp lower bound."),
 			),
 			mcp.WithString(
-				constant.Until,
+				constant.End,
 				mcp.Description("RFC3339 timestamp upper bound."),
 			),
 			mcp.WithNumber(
@@ -60,11 +60,11 @@ func (s *Server) register() {
 				mcp.Description("Filter by actor name."),
 			),
 			mcp.WithString(
-				constant.Since,
+				constant.Start,
 				mcp.Description("RFC3339 timestamp lower bound."),
 			),
 			mcp.WithString(
-				constant.Until,
+				constant.End,
 				mcp.Description("RFC3339 timestamp upper bound."),
 			),
 			mcp.WithString(

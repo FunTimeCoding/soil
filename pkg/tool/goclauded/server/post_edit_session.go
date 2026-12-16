@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/argument/edit_session"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PostEditSession(
@@ -20,7 +21,7 @@ func (s *Server) PostEditSession(
 	if e := s.roster.EditSession(r.Body.Session, a); e != nil {
 		if conflict.Is(e) {
 			return server.PostEditSession409JSONResponse(
-				server.Error{Error: e.Error()},
+				*error_response.New(e),
 			), nil
 		}
 

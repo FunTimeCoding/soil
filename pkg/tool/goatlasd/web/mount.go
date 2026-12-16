@@ -12,6 +12,7 @@ func (s *Server) Mount(g *guard.Mux) {
 	g.Session(route.Get(webConstant.RootPattern), s.dashboard)
 	g.Session(route.Get(constant.PlacementsPath), s.placements)
 	g.Session(route.Get(constant.SightingsPath), s.sightings)
+	g.Session(route.Get(constant.DependenciesPath), s.dependencies)
 	g.Session(
 		route.Get(
 			constant.PlacesPath,

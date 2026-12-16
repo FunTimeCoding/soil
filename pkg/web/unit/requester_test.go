@@ -27,7 +27,7 @@ func TestNotationSendsAgentHeaderAndAuthorization(t *testing.T) {
 	var out requester_tester.Named
 	e := requester_tester.New(t, s.URL).
 		WithUserAgent("bravo/1.0").
-		WithHeader(constant.Accept, "text/css").
+		WithHeader(constant.AcceptHeader, "text/css").
 		WithAuthorizer(basic.New("charlie", "delta")).
 		Notation(request.Get("/items").WithParameter("page", "2"), &out)
 	assert.FatalOnError(t, e)
@@ -35,8 +35,8 @@ func TestNotationSendsAgentHeaderAndAuthorization(t *testing.T) {
 	r := s.Last()
 	assert.String(t, "/items", r.URL.Path)
 	assert.String(t, "2", r.URL.Query().Get("page"))
-	assert.String(t, "bravo/1.0", r.Header.Get(constant.UserAgent))
-	assert.String(t, "text/css", r.Header.Get(constant.Accept))
+	assert.String(t, "bravo/1.0", r.Header.Get(constant.UserAgentHeader))
+	assert.String(t, "text/css", r.Header.Get(constant.AcceptHeader))
 	user, password, _ := r.BasicAuth()
 	assert.String(t, "charlie", user)
 	assert.String(t, "delta", password)

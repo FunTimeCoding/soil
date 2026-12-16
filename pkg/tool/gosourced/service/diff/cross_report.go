@@ -16,13 +16,13 @@ func (s *Service) crossReport(
 
 	for _, r := range ranges {
 		m, _ := s.module.Module(r.Name)
-		was, e := revisionFiles(m.Directory, r.From)
+		was, e := revisionFiles(m.Directory, r.Source)
 
 		if e != nil {
 			return nil, e
 		}
 
-		now, f := revisionFiles(m.Directory, r.To)
+		now, f := revisionFiles(m.Directory, r.Target)
 
 		if f != nil {
 			return nil, f

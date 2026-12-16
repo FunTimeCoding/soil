@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) DeleteEntry(
@@ -13,7 +14,7 @@ func (s *Server) DeleteEntry(
 	e := s.service.Delete(uint(r.Id))
 
 	if not_found.Is(e) {
-		return server.DeleteEntry404JSONResponse{Error: e.Error()}, nil
+		return server.DeleteEntry404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

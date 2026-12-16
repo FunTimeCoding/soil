@@ -18,6 +18,7 @@ func New(
 	result.AddCommand(listPlacements(c, t))
 	result.AddCommand(listPlaces(c, t))
 	result.AddCommand(listSightings(c, t))
+	result.AddCommand(listDependencies(c, t))
 
 	return result
 }

@@ -20,9 +20,9 @@ func Mirror(
 	cursor := 0
 
 	for {
-		page, e := c.GetHistoryAfter(
+		page, e := c.GetHistory(
 			t.Context(),
-			&client.GetHistoryAfterParams{Identifier: cursor, Limit: &limit},
+			&client.GetHistoryParams{After: &cursor, Limit: &limit},
 		)
 		assert.FatalOnError(t, e)
 

@@ -15,7 +15,7 @@ func TestCleanupQueueRemovesConsumedEntries(t *testing.T) {
 	s.Announce("session-1", r.Callsign, "working", "")
 	s.Check("session-1")
 	s.Store.Advance(25 * time.Hour)
-	assert.Count(t, 0, s.Roster.RunTimeoutSweep())
+	assert.Count(t, 0, s.Roster.RunTimeoutSweep(t.Context()))
 	r = s.Check("session-1")
 	announces := delivery_tester.KindEntries(
 		r.Entries,
@@ -29,7 +29,7 @@ func TestCleanupQueuePreservesUnconsumedEntries(t *testing.T) {
 	r := s.Check("session-1")
 	s.Announce("session-1", r.Callsign, "working", "")
 	s.Store.Advance(25 * time.Hour)
-	assert.Count(t, 0, s.Roster.RunTimeoutSweep())
+	assert.Count(t, 0, s.Roster.RunTimeoutSweep(t.Context()))
 	r = s.Check("session-1")
 	announces := delivery_tester.KindEntries(
 		r.Entries,

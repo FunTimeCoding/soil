@@ -17,7 +17,7 @@ func (s *Service) GetResource(
 		x,
 		clusterName,
 		func(c *cluster.Cluster) (*filter_result.FilterResult, error) {
-			return getResourceOn(x, c, q)
+			return c.Resource(x, q)
 		},
 	)
 }

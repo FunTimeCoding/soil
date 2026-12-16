@@ -9,11 +9,11 @@ import (
 func TestDeliveryWithDatabaseGoneAnswersFailure(t *testing.T) {
 	s := service_tester.New(t)
 	s.Close()
-	assert.Count(t, 1, s.Memory.DeliverImpressions())
+	assert.Count(t, 1, s.Memory.DeliverImpressions(t.Context()))
 }
 
 func TestCruiseReleaseWithDatabaseGoneAnswersFailure(t *testing.T) {
 	s := service_tester.New(t)
 	s.Close()
-	assert.Count(t, 1, s.Cruise.Release())
+	assert.Count(t, 1, s.Cruise.Release(t.Context()))
 }

@@ -7,13 +7,14 @@ import (
 )
 
 type Client struct {
-	PlacementList []client.Placement
-	PlaceList     []client.Place
-	SightingList  []client.Sighting
-	PresenceList  []client.Presence
-	Failure       error
-	Closed        int
-	announced     []client.Presence
-	delay         time.Duration
-	mutex         sync.Mutex
+	PlacementList  []client.Placement
+	PlaceList      []client.Place
+	SightingList   []client.Sighting
+	PresenceList   []client.Presence
+	DependencyList []client.Dependency
+	Failure        error
+	Closed         int
+	announced      []client.Presence
+	delay          time.Duration
+	mutex          sync.Mutex
 }

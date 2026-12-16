@@ -53,7 +53,7 @@ func TestPermissionsHoldReportUntilRefresh(t *testing.T) {
 	r, e = x.Transcript.Permissions(8)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 2, r.Prompts)
-	assert.Count(t, 0, x.Transcript.RefreshReports())
+	assert.Count(t, 0, x.Transcript.RefreshReports(t.Context()))
 	r, e = x.Transcript.Permissions(7)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 2, r.Prompts)
@@ -73,6 +73,6 @@ func TestCoverageHoldsReportUntilRefresh(t *testing.T) {
 		coverage_tester.Call("mcp__alfa__status", now),
 	)
 	assert.Integer(t, 1, x.Transcript.Coverage()[0].CallsTotal)
-	assert.Count(t, 0, x.Transcript.RefreshReports())
+	assert.Count(t, 0, x.Transcript.RefreshReports(t.Context()))
 	assert.Integer(t, 2, x.Transcript.Coverage()[0].CallsTotal)
 }

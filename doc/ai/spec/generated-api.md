@@ -112,11 +112,19 @@ the `run.go` callback would escape both the guard and the guard battery
 ## OpenAPI spec patterns
 
 Every spec defines two error schemas, inline on each operation: `Error`
-(`error`) and `ErrorResponse` (`error`, `event_identifier`). They are inline
-rather than under `components/responses/`, which generates embedded structs
-instead of type aliases. Which status takes which schema is the error's class
-(`error-handling/README.md`, Answering an error), and a spec with a
-`remediable` answer adds an optional `remedy` to `Error`.
+(`error`, `class`, `remedy`) and `ErrorResponse` (`error`, `event_identifier`).
+They are inline rather than under `components/responses/`, which generates
+embedded structs instead of type aliases. Which status takes which schema is the
+error's class (`error-handling/README.md`, Answering an error).
+
+`Error` is one contract across every daemon, so it is one Go type: the schema
+maps onto `go:pkg/web/error_response.Error` through `x-go-type` and
+`x-go-type-import`, and the generator answers with an alias,
+`type Error = error_response.Error`, which every `…JSONResponse` over it
+converts from. Each spec still declares the three fields, since the document
+describes the wire; gonetboxd's schema is the one to copy, and goaudit's
+`unshared_error_schema` flags a spec whose `Error` does not map
+(`TestUnsharedErrorSchemaFlagged`).
 
 Every non-2xx response has a body. The 400s the framework produces while
 binding a request aren't documented, since the framework owns them.

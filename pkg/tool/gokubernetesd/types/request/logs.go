@@ -5,7 +5,7 @@ type Logs struct {
 	Namespace  string
 	Container  string
 	Tail       int
-	Since      string
+	MaximumAge string
 	Previous   bool
 	Timestamps bool
 }

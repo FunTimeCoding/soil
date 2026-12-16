@@ -20,13 +20,14 @@ func New(
 ) *Daemon {
 	c := o.Source()
 	g := peer.New(constant.BackrestPeer, backrestConstant.Executable, c, l, r)
-	s := service.New(c, g)
+	s := service.New(c, g, o.Unit, o.Show)
 
 	return &Daemon{
 		guard:   g,
 		service: s,
 		clock: worker.New(
 			s.Latest,
+			s.Runs,
 			constant.PollInterval,
 			l,
 			m.Registry(),

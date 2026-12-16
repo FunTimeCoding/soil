@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PostNotify(
@@ -20,15 +21,11 @@ func (s *Server) PostNotify(
 
 	if e != nil {
 		if refusal.Is(e) {
-			return server.PostNotify400JSONResponse(
-				server.Error{Error: e.Error()},
-			), nil
+			return server.PostNotify400JSONResponse(*error_response.New(e)), nil
 		}
 
 		if not_found.Is(e) {
-			return server.PostNotify404JSONResponse(
-				server.Error{Error: e.Error()},
-			), nil
+			return server.PostNotify404JSONResponse(*error_response.New(e)), nil
 		}
 
 		return server.PostNotify500JSONResponse(*s.answer(x, e)), nil

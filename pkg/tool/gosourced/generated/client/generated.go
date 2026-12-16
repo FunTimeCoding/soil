@@ -13,6 +13,7 @@ import (
 	"net/url"
 	"strings"
 
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"github.com/oapi-codegen/runtime"
 )
 
@@ -93,27 +94,25 @@ type ClassCount struct {
 
 // DiffResponse defines model for DiffResponse.
 type DiffResponse struct {
-	Counts       []ClassCount `json:"counts"`
-	Entries      []Entry      `json:"entries"`
-	FromUnparsed []string     `json:"from_unparsed"`
+	Counts  []ClassCount `json:"counts"`
+	Entries []Entry      `json:"entries"`
 
 	// Modules Required modules from the inventory that changed version between the two revisions and were compared with it.
-	Modules    []ModuleRange `json:"modules"`
-	ToUnparsed []string      `json:"to_unparsed"`
+	Modules        []ModuleRange `json:"modules"`
+	SourceUnparsed []string      `json:"source_unparsed"`
+	TargetUnparsed []string      `json:"target_unparsed"`
 }
 
 // Entry defines model for Entry.
 type Entry struct {
-	Class string    `json:"class"`
-	From  *Location `json:"from,omitempty"`
-	Text  *[]string `json:"text,omitempty"`
-	To    *Location `json:"to,omitempty"`
+	Class  string    `json:"class"`
+	Source *Location `json:"source,omitempty"`
+	Target *Location `json:"target,omitempty"`
+	Text   *[]string `json:"text,omitempty"`
 }
 
 // Error defines model for Error.
-type Error struct {
-	Error string `json:"error"`
-}
+type Error = error_response.Error
 
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {
@@ -130,11 +129,11 @@ type Location struct {
 
 // ModuleRange defines model for ModuleRange.
 type ModuleRange struct {
-	From string `json:"from"`
-	Name string `json:"name"`
+	Name   string `json:"name"`
+	Source string `json:"source"`
 
-	// To The staged index when empty.
-	To string `json:"to"`
+	// Target The staged index when empty.
+	Target string `json:"target"`
 }
 
 // PruneResponse defines model for PruneResponse.
@@ -215,11 +214,11 @@ type UsedType struct {
 type GetDiffParams struct {
 	Module string `form:"module" json:"module"`
 
-	// From Revision to compare from, HEAD when empty.
-	From *string `form:"from,omitempty" json:"from,omitempty"`
+	// Source Source revision, HEAD when empty.
+	Source *string `form:"source,omitempty" json:"source,omitempty"`
 
-	// To Revision to compare to, the staged index when empty.
-	To *string `form:"to,omitempty" json:"to,omitempty"`
+	// Target Target revision, the staged index when empty.
+	Target *string `form:"target,omitempty" json:"target,omitempty"`
 
 	// Text Include each changed symbol's text - a line diff of the declaration, the whole declaration when added, its first line when removed.
 	Text *bool `form:"text,omitempty" json:"text,omitempty"`
@@ -486,9 +485,9 @@ func NewGetDiffRequest(server string, params *GetDiffParams) (*http.Request, err
 			}
 		}
 
-		if params.From != nil {
+		if params.Source != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "source", *params.Source, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -498,9 +497,9 @@ func NewGetDiffRequest(server string, params *GetDiffParams) (*http.Request, err
 
 		}
 
-		if params.To != nil {
+		if params.Target != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "target", *params.Target, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {

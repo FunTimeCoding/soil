@@ -1,12 +1,11 @@
 package preposition_name
 
 import (
-	soil "github.com/funtimecoding/soil/pkg/constant"
+	"fmt"
+	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/face"
 	"github.com/funtimecoding/soil/pkg/lint/output"
-	"go/ast"
 	"golang.org/x/tools/go/packages"
-	"strings"
 )
 
 func Check(
@@ -14,27 +13,17 @@ func Check(
 	results *output.Results,
 	faces *face.Set,
 ) {
-	for _, file := range p.Syntax {
-		if ast.IsGenerated(file) {
-			continue
-		}
-
-		tests := testNames(
-			file,
-			strings.HasSuffix(
-				p.Fset.Position(file.Pos()).Filename,
-				soil.TestSuffix,
+	for _, f := range Findings(p, faces) {
+		results.AddConcern(
+			concern.NewPosition(
+				"preposition_name",
+				fmt.Sprintf(
+					"%s carries %q - a preposition stands where the owner went missing (see doc/ai/spec/naming.md, Prepositions)",
+					f.Name,
+					f.Word,
+				),
+				f.Position(),
 			),
-		)
-		ast.Inspect(
-			file,
-			func(n ast.Node) bool {
-				if i, okay := n.(*ast.Ident); okay && !tests[i] {
-					checkName(p, results, faces, i)
-				}
-
-				return true
-			},
 		)
 	}
 }

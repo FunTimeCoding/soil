@@ -35,20 +35,15 @@ func New(
 		service:  v,
 		clocks: []*worker.Worker{
 			worker.New(v.CaptureStream, l, r, constant.StreamPause),
-			worker.NewEvery(
-				v.SampleBluetooth,
-				l,
-				r,
-				constant.BluetoothInterval,
-			),
-			worker.NewEvery(v.Prune, l, r, constant.PruneInterval),
+			worker.New(v.SampleBluetooth, l, r, constant.BluetoothInterval),
+			worker.New(v.Prune, l, r, constant.PruneInterval),
 		},
 	}
 
 	if v.WirelessAvailable() {
 		result.clocks = append(
 			result.clocks,
-			worker.NewEvery(v.SampleWireless, l, r, constant.WirelessInterval),
+			worker.New(v.SampleWireless, l, r, constant.WirelessInterval),
 		)
 	} else {
 		l.Structured(

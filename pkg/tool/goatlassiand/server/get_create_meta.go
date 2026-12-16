@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/convert"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"strings"
 )
 
@@ -25,15 +26,15 @@ func (s *Server) GetCreateMeta(
 	t, e := s.service.CreateMeta(x, r.Params.Project, r.Params.IssueType)
 
 	if forbidden.Is(e) {
-		return server.GetCreateMeta403JSONResponse{Error: e.Error()}, nil
+		return server.GetCreateMeta403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.GetCreateMeta404JSONResponse{Error: e.Error()}, nil
+		return server.GetCreateMeta404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.GetCreateMeta503JSONResponse{Error: e.Error()}, nil
+		return server.GetCreateMeta503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

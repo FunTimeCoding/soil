@@ -22,7 +22,7 @@ func (o *Tester) status(
 		join.Empty(fillPath(path, parameters), query(operation, parameters)),
 	).
 		WithMethod(method).
-		WithHeader(constant.ContentType, constant.Object).
+		WithHeader(constant.ContentTypeHeader, constant.Object).
 		WithContext(o.t.Context())
 
 	if method != http.MethodGet && method != http.MethodDelete {

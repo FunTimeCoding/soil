@@ -73,7 +73,7 @@ func TestDaemonWithCredentialLeavesNothingRunning(t *testing.T) {
 func TestDaemonCleansProfileAtStart(t *testing.T) {
 	profile := t.TempDir()
 	w := whitelist_tester.New(t)
-	w.PlaceIn(profile)
+	w.SetProfile(profile)
 	w.Cookies(constant.FixtureCookieTable, "tracker.test")
 	base.New(t, base.WithProfile(profile)).Daemon()
 	assert.Strings(t, []string{}, w.Remaining())

@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/forbidden"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PostSessionLabel(
@@ -58,13 +59,13 @@ func (s *Server) PostSessionLabel(
 	if e != nil {
 		if forbidden.Is(e) {
 			return server.PostSessionLabel403JSONResponse(
-				server.Error{Error: e.Error()},
+				*error_response.New(e),
 			), nil
 		}
 
 		if conflict.Is(e) {
 			return server.PostSessionLabel409JSONResponse(
-				server.Error{Error: e.Error()},
+				*error_response.New(e),
 			), nil
 		}
 

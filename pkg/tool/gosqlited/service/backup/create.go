@@ -31,6 +31,13 @@ func (s *Service) Create(
 
 	result.Name = name
 	result.Time = at
+	pruned, h := s.store.Prune(instance, at)
+
+	if h != nil {
+		s.logger.Plain("prune %s backups: %v", instance, h)
+	}
+
+	result.Pruned = pruned
 
 	return result, nil
 }

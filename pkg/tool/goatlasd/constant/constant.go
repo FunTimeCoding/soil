@@ -52,16 +52,23 @@ const (
 	HostnameColumn        = "hostname"
 	ReservedColumn        = "reserved"
 
-	StateColumn = "state"
-	SinceColumn = "since"
+	StateColumn      = "state"
+	StateStartColumn = "since"
 
-	PlacementIndex = "create unique index if not exists placement_attribution on placement (source, kind, scope, name, place_kind, place_identifier)"
-	SightingIndex  = "create unique index if not exists sighting_host on sighting (source, hardware_address)"
-	PresenceIndex  = "create unique index if not exists presence_place on presence (place_kind, place_identifier)"
+	JobColumn     = "job"
+	PeerColumn    = "peer"
+	HostColumn    = "host"
+	RestingColumn = "resting"
 
-	PlacementOrder = "place_name, scope, name"
-	SightingOrder  = "place_name, hostname, address"
-	PresenceOrder  = "place_name"
+	PlacementIndex  = "create unique index if not exists placement_attribution on placement (source, kind, scope, name, place_kind, place_identifier)"
+	SightingIndex   = "create unique index if not exists sighting_host on sighting (source, hardware_address)"
+	PresenceIndex   = "create unique index if not exists presence_place on presence (place_kind, place_identifier)"
+	DependencyIndex = "create unique index if not exists dependency_edge on dependency (job, peer)"
+
+	PlacementOrder  = "place_name, scope, name"
+	SightingOrder   = "place_name, hostname, address"
+	PresenceOrder   = "place_name"
+	DependencyOrder = "job, peer"
 
 	PresenceAsleep   = "asleep"
 	PresenceAwake    = "awake"
@@ -87,7 +94,9 @@ const (
 	RetentionArgument = "retention"
 	RetentionUsage    = "Age at which an unseen placement is swept"
 
-	SweepCondition = "source = ? and seen_at < ?"
+	SweepCondition           = "source = ? and seen_at < ?"
+	DependencySweepCondition = "seen_at < ?"
+	PlaceDependencyCondition = "place_kind = ? and place_name = ?"
 
 	PlaceCondition     = "place_name = ?"
 	PlaceKindCondition = "place_kind = ?"
@@ -118,7 +127,7 @@ const (
 
 var (
 	FixtureOutpostNames  = []string{"alfa", "bravo", "charlie"}
-	FixturePresenceSince = time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
+	FixturePresenceStart = time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
 	PresenceStates       = []string{
 		PresenceAsleep,
 		PresenceAwake,

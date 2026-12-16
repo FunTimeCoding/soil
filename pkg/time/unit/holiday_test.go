@@ -62,7 +62,7 @@ func TestPublicHolidayCalendarFrom2024To2027(t *testing.T) {
 			day.New(2027, time.December, 25),
 			day.New(2027, time.December, 26),
 		},
-		holiday_tester.Between(
+		holiday_tester.Holidays(
 			day.New(2024, time.November, 1),
 			day.New(2027, time.December, 31),
 		),

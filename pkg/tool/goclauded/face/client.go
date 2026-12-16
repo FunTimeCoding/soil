@@ -12,6 +12,7 @@ import (
 
 type Client interface {
 	AddLabel(
+		x context.Context,
 		sessionIdentifier string,
 		key string,
 		value string,
@@ -19,6 +20,7 @@ type Client interface {
 	) error
 	Address() string
 	ClaimLabel(
+		x context.Context,
 		sessionIdentifier string,
 		key string,
 		value string,
@@ -27,12 +29,8 @@ type Client interface {
 	Close()
 	DeleteSession(
 		x context.Context,
-		callsign string,
-	) error
-	DeleteSessionByIdentifier(
-		x context.Context,
 		identifier string,
-		params *client.DeleteSessionByIdentifierParams,
+		params *client.DeleteSessionParams,
 	) (*client.DeletionResult, error)
 	GetChannel(
 		x context.Context,
@@ -125,6 +123,7 @@ type Client interface {
 	) ([]client.TimelineEntry, error)
 	GetUsage(x context.Context) (*client.UsageResponse, bool, error)
 	Notify(
+		x context.Context,
 		callsign string,
 		source string,
 		body string,
@@ -201,28 +200,33 @@ type Client interface {
 		body client.PostTurnEndJSONRequestBody,
 	) error
 	Pulse(
+		x context.Context,
 		sessionIdentifier string,
 		body string,
 	) (bool, error)
 	PulseImmediate(
+		x context.Context,
 		sessionIdentifier string,
 		body string,
 	) (bool, error)
 	Reachable(x context.Context) error
-	RecentSessions(limit int) ([]*target.Target, error)
+	RecentSessions(x context.Context, limit int) ([]*target.Target, error)
 	ReleaseLabel(
+		x context.Context,
 		sessionIdentifier string,
 		key string,
 		value string,
 		from string,
 	) (bool, error)
 	RemoveLabel(
+		x context.Context,
 		sessionIdentifier string,
 		key string,
 		value string,
 		from string,
 	) error
 	SetLabel(
+		x context.Context,
 		sessionIdentifier string,
 		key string,
 		value string,

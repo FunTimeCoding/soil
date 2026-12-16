@@ -11,7 +11,7 @@ func completionMetadata(
 	c *completion.Completion,
 ) map[string][]string {
 	metadata["created_at"] = []string{c.CreatedAt.UTC().Format(time.RFC3339)}
-	metadata[constant.CompletedAtMetadata] = []string{
+	metadata[constant.CompletionTimeMetadata] = []string{
 		c.CompletedAt.UTC().Format(time.RFC3339),
 	}
 

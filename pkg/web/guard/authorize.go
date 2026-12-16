@@ -17,7 +17,7 @@ func (g *Mux) authorize(q *http.Request) (*http.Request, bool) {
 	}
 
 	token, found := strings.CutPrefix(
-		q.Header.Get(constant.Authorization),
+		q.Header.Get(constant.AuthorizationHeader),
 		key_value.Space(constant.Bearer, ""),
 	)
 

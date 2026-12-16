@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) RestoreBackup(
@@ -17,11 +18,11 @@ func (s *Server) RestoreBackup(
 	instance, e := s.inventory.ResolveParameter(r.Body.Instance)
 
 	if not_selected.Is(e) {
-		return server.RestoreBackup400JSONResponse(*clientError(e)), nil
+		return server.RestoreBackup400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.RestoreBackup404JSONResponse(*clientError(e)), nil
+		return server.RestoreBackup404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {
@@ -37,19 +38,19 @@ func (s *Server) RestoreBackup(
 	database, e := s.backup.Restore(x, instance, r.Name, target)
 
 	if validation.Is(e) {
-		return server.RestoreBackup400JSONResponse(*clientError(e)), nil
+		return server.RestoreBackup400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.RestoreBackup404JSONResponse(*clientError(e)), nil
+		return server.RestoreBackup404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if conflict.Is(e) {
-		return server.RestoreBackup409JSONResponse(*clientError(e)), nil
+		return server.RestoreBackup409JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.RestoreBackup503JSONResponse(*clientError(e)), nil
+		return server.RestoreBackup503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

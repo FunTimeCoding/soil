@@ -14,14 +14,18 @@ func (p *Parser) subscript(node *expression.Expression) *expression.Expression {
 		switch {
 		case p.is(constant.TokenKindName, ""):
 			p.next()
-			result := at(t, constant.ExpressionKindGetattr, node)
+			result := positionedExpression(
+				t,
+				constant.ExpressionKindGetattr,
+				node,
+			)
 			result.Name = attribute.Text
 
 			return result
 		case p.is(constant.TokenKindInteger, ""):
 			p.next()
 
-			return at(
+			return positionedExpression(
 				t,
 				constant.ExpressionKindGetitem,
 				node,
@@ -49,13 +53,18 @@ func (p *Parser) subscript(node *expression.Expression) *expression.Expression {
 	p.expect(constant.TokenKindOperator, constant.BracketClose)
 
 	if len(arguments) == 1 {
-		return at(t, constant.ExpressionKindGetitem, node, arguments[0])
+		return positionedExpression(
+			t,
+			constant.ExpressionKindGetitem,
+			node,
+			arguments[0],
+		)
 	}
 
-	return at(
+	return positionedExpression(
 		t,
 		constant.ExpressionKindGetitem,
 		node,
-		at(t, constant.ExpressionKindTuple, arguments...),
+		positionedExpression(t, constant.ExpressionKindTuple, arguments...),
 	)
 }

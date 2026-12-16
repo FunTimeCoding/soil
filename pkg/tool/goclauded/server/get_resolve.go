@@ -2,8 +2,9 @@ package server
 
 import (
 	"context"
-	"fmt"
+	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetResolve(
@@ -40,9 +41,11 @@ func (s *Server) GetResolve(
 	}
 
 	if !result.Found() {
-		return server.GetResolve404JSONResponse{
-			Error: fmt.Sprintf("session not found: %s", r.Params.Query),
-		}, nil
+		return server.GetResolve404JSONResponse(
+			*error_response.New(
+				not_found.Format("session not found: %s", r.Params.Query),
+			),
+		), nil
 	}
 
 	return server.GetResolve200JSONResponse{Identifier: result.Identifier()}, nil

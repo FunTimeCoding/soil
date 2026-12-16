@@ -33,7 +33,7 @@ func TestGetSendsTokenAndParameters(t *testing.T) {
 	assert.String(
 		t,
 		`MediaBrowser Token="alfa-token"`,
-		r.Header.Get(webConstant.Authorization),
+		r.Header.Get(webConstant.AuthorizationHeader),
 	)
 }
 

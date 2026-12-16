@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/netbox/address_change"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) UpdateAddress(
@@ -22,15 +23,15 @@ func (s *Server) UpdateAddress(
 	result, e := s.service.UpdateAddress(x, r.Identifier, d)
 
 	if not_found.Is(e) {
-		return server.UpdateAddress404JSONResponse(*clientError(e)), nil
+		return server.UpdateAddress404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if validation.Is(e) || ambiguous.Is(e) {
-		return server.UpdateAddress400JSONResponse(*clientError(e)), nil
+		return server.UpdateAddress400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.UpdateAddress503JSONResponse{Error: e.Error()}, nil
+		return server.UpdateAddress503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

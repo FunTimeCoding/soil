@@ -95,7 +95,7 @@ func (s *Service) Reconcile(
 	}
 
 	for _, change := range result.Changes {
-		if f := s.writeGuest(x, change.Name, change.To); f != nil {
+		if f := s.writeGuest(x, change.Name, change.New); f != nil {
 			return result, f
 		}
 	}

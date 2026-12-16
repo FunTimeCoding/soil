@@ -27,7 +27,7 @@ func SystemSummary(v *system_result.Summary) *server.SystemSummary {
 		KernelState:    v.KernelState,
 		KernelReason:   optional(v.KernelReason),
 		KernelFindings: v.KernelFindings,
-		KernelWithFix:  v.KernelWithFix,
+		KernelWithFix:  v.KernelFixableFindings,
 		Critical:       v.Critical,
 		TopScore:       v.TopScore,
 		ListsUpdated:   v.ListsUpdated,

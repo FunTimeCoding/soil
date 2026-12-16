@@ -8,7 +8,7 @@ import (
 
 func (s *Server) valid(q *http.Request) bool {
 	header, okay := strings.CutPrefix(
-		q.Header.Get(constant.Authorization),
+		q.Header.Get(constant.AuthorizationHeader),
 		constant.Digest,
 	)
 

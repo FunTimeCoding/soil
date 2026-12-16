@@ -30,7 +30,7 @@ func (c *Client) MergeRequests(
 			a *merge_request.Request,
 			b *merge_request.Request,
 		) int {
-			if f.OrderBy == constant.CreatedOrder {
+			if f.Order == constant.CreatedOrder {
 				return moment(b.Create).Compare(moment(a.Create))
 			}
 

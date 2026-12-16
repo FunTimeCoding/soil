@@ -34,9 +34,13 @@ func New(
 	b := backup.New(
 		o.Inventory,
 		p,
-		backupStore.New(o.BackupDirectory, constant.BackupExtension),
+		backupStore.New(
+			o.BackupDirectory,
+			constant.BackupExtension,
+		).WithKeep(o.BackupKeep),
 		o.Dump,
 		o.Clock,
+		l,
 	)
 	n := selection.New()
 	c := catalog.New(p)

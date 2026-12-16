@@ -2,6 +2,7 @@ package backup
 
 import (
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
+	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/relational/backup"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/face"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/inventory/instance"
@@ -14,6 +15,7 @@ func New(
 	s *backup.Store,
 	h face.Holders,
 	clock func() time.Time,
+	l *logger.Logger,
 ) *Service {
 	return &Service{
 		inventory: i,
@@ -21,5 +23,6 @@ func New(
 		store:     s,
 		holders:   h,
 		clock:     clock,
+		logger:    l,
 	}
 }

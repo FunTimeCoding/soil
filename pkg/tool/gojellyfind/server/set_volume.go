@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gojellyfind/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) SetVolume(
@@ -15,15 +16,15 @@ func (s *Server) SetVolume(
 	e := s.service.SetVolume(x, r.Identifier, r.Body.Level)
 
 	if validation.Is(e) {
-		return server.SetVolume400JSONResponse{Error: e.Error()}, nil
+		return server.SetVolume400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.SetVolume404JSONResponse{Error: e.Error()}, nil
+		return server.SetVolume404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.SetVolume503JSONResponse{Error: e.Error()}, nil
+		return server.SetVolume503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

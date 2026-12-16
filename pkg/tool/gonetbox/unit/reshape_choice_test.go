@@ -9,24 +9,24 @@ import (
 
 func TestNullLeavesEnumChoices(t *testing.T) {
 	schema := reshape_tester.New(t)
-	v := schema.At(
+	v := schema.Value(
 		schema.Reshape("choice.json"),
 		"components",
 		"schemas",
 		"Alfa",
 		"properties",
 	)
-	assert.Any(t, []any{"active"}, schema.At(v, "status", "enum"))
+	assert.Any(t, []any{"active"}, schema.Value(v, "status", "enum"))
 	assert.Any(
 		t,
 		[]any{"bravo"},
-		schema.At(v, "kind", "properties", constant.ValueKey, "enum"),
+		schema.Value(v, "kind", "properties", constant.ValueKey, "enum"),
 	)
 }
 
 func TestTextOnlyChoiceBecomesText(t *testing.T) {
 	schema := reshape_tester.New(t)
-	v := schema.At(
+	v := schema.Value(
 		schema.Reshape("choice.json"),
 		"components",
 		"schemas",
@@ -34,13 +34,13 @@ func TestTextOnlyChoiceBecomesText(t *testing.T) {
 		"properties",
 	)
 	assert.False(t, schema.Has(v, "name", "oneOf"))
-	assert.Any(t, "string", schema.At(v, "name", "type"))
+	assert.Any(t, "string", schema.Value(v, "name", "type"))
 	assert.True(t, schema.Has(v, "mixed", "oneOf"))
 }
 
 func TestIdentifierOrReferenceBecomesIdentifier(t *testing.T) {
 	schema := reshape_tester.New(t)
-	v := schema.At(
+	v := schema.Value(
 		schema.Reshape("choice.json"),
 		"components",
 		"schemas",
@@ -48,8 +48,8 @@ func TestIdentifierOrReferenceBecomesIdentifier(t *testing.T) {
 		"properties",
 	)
 	assert.False(t, schema.Has(v, "site", "oneOf"))
-	assert.Any(t, "integer", schema.At(v, "site", "type"))
-	assert.Any(t, "int64", schema.At(v, "site", "format"))
-	assert.Any(t, "integer", schema.At(v, "tags", "items", "type"))
+	assert.Any(t, "integer", schema.Value(v, "site", "type"))
+	assert.Any(t, "int64", schema.Value(v, "site", "format"))
+	assert.Any(t, "integer", schema.Value(v, "tags", "items", "type"))
 	assert.True(t, schema.Has(v, "port", "oneOf"))
 }

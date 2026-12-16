@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) UpdateChoiceSet(
@@ -17,15 +18,15 @@ func (s *Server) UpdateChoiceSet(
 	result, e := s.service.SetChoiceSetChoices(x, r.Name, r.Body.Choices)
 
 	if not_found.Is(e) {
-		return server.UpdateChoiceSet404JSONResponse(*clientError(e)), nil
+		return server.UpdateChoiceSet404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if validation.Is(e) || ambiguous.Is(e) {
-		return server.UpdateChoiceSet400JSONResponse(*clientError(e)), nil
+		return server.UpdateChoiceSet400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.UpdateChoiceSet503JSONResponse{Error: e.Error()}, nil
+		return server.UpdateChoiceSet503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

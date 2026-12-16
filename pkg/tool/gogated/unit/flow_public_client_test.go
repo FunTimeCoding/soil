@@ -21,7 +21,7 @@ func TestPublicClientSignsInOnAnyLoopbackPortAndNamesDaemon(t *testing.T) {
 		"",
 		o.Authorize(c.ClientIdentifier, "http://127.0.0.1:43123/callback"),
 	)
-	status, bravo := o.RefreshFor(
+	status, bravo := o.Refresh(
 		c.ClientIdentifier,
 		"",
 		signed.RefreshToken,
@@ -40,12 +40,7 @@ func TestPublicClientRefreshOpensDaemonAsUser(t *testing.T) {
 		"",
 		o.Authorize(c.ClientIdentifier, "http://127.0.0.1:43123/callback"),
 	)
-	_, bravo := o.RefreshFor(
-		c.ClientIdentifier,
-		"",
-		signed.RefreshToken,
-		"bravo",
-	)
+	_, bravo := o.Refresh(c.ClientIdentifier, "", signed.RefreshToken, "bravo")
 	status, shown := o.DaemonActor("bravo", bearer.New(bravo.AccessToken))
 	assert.Integer(t, http.StatusOK, status)
 	assert.String(t, join.Space("user", o.AdministratorIdentifier()), shown)

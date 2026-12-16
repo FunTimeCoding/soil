@@ -9,7 +9,7 @@ func (p *Parser) filter(node *expression.Expression) *expression.Expression {
 	for p.isOperator(constant.FilterPipe) {
 		p.next()
 		t := p.current()
-		result := at(t, constant.ExpressionKindFilter, node)
+		result := positionedExpression(t, constant.ExpressionKindFilter, node)
 		result.Name = p.dottedName()
 
 		if p.isOperator(constant.ParenOpen) {

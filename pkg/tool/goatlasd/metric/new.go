@@ -66,6 +66,17 @@ func New(r *prometheus.Registry) *Metric {
 			},
 			held,
 		),
+		resting: prometheus.NewGaugeVec(
+			prometheus.GaugeOpts{
+				Name: constant.RestingMetric,
+				Help: constant.RestingHelp,
+			},
+			[]string{
+				constant.JobLabel,
+				constant.PeerLabel,
+				constant.MetricPlaceLabel,
+			},
+		),
 	}
 	r.MustRegister(
 		m.placements,
@@ -76,6 +87,7 @@ func New(r *prometheus.Registry) *Metric {
 		m.seconds,
 		m.presence,
 		m.announcements,
+		m.resting,
 	)
 
 	return m

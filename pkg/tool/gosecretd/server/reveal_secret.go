@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) RevealSecret(
@@ -15,15 +16,15 @@ func (s *Server) RevealSecret(
 	result, e := s.service.Reveal(x, r.Params.Path, r.Params.Key)
 
 	if validation.Is(e) {
-		return server.RevealSecret400JSONResponse{Error: e.Error()}, nil
+		return server.RevealSecret400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.RevealSecret404JSONResponse{Error: e.Error()}, nil
+		return server.RevealSecret404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.RevealSecret503JSONResponse{Error: e.Error()}, nil
+		return server.RevealSecret503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

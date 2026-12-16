@@ -5,8 +5,8 @@ import "time"
 const (
 	Retries           = 2
 	Backoff           = time.Second
-	MaximumRetryAfter = 30 * time.Second
-	RetryAfter        = "Retry-After"
+	MaximumRetryDelay = 30 * time.Second
+	RetryDelayHeader  = "Retry-After"
 	MaximumRefusal    = 64 << 10
 	EventField        = "event_identifier"
 	RemedyField       = "remedy"

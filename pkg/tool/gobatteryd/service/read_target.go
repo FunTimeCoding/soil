@@ -9,12 +9,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobatteryd/types/target"
 )
 
-func readTarget(t *target.Target) ([]*reading.Reading, error) {
+func readTarget(
+	x context.Context,
+	t *target.Target,
+) ([]*reading.Reading, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		t.Guard,
-		func(x context.Context) ([]*reading.Reading, error) {
-			batteries, e := t.Client.Batteries(x)
+		func(y context.Context) ([]*reading.Reading, error) {
+			batteries, e := t.Client.Batteries(y)
 
 			if e != nil {
 				return nil, e
@@ -23,7 +26,7 @@ func readTarget(t *target.Target) ([]*reading.Reading, error) {
 			var result []*reading.Reading
 
 			for _, b := range batteries {
-				v, f := t.Client.Variables(x, b)
+				v, f := t.Client.Variables(y, b)
 
 				if detached.Is(f) {
 					result = append(

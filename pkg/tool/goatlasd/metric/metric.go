@@ -11,4 +11,5 @@ type Metric struct {
 	seconds         *prometheus.HistogramVec
 	presence        *prometheus.GaugeVec
 	announcements   *prometheus.CounterVec
+	resting         *prometheus.GaugeVec
 }

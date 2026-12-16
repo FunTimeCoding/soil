@@ -25,7 +25,7 @@ func TestPagesNeedSignInWhereThereIsSignOn(t *testing.T) {
 		"/edit?id=1",
 	} {
 		r, e := s.ContextServer.UnsignedRequester(t).Exchange(
-			s.ContextServer.Target(page).StopAtRedirect(),
+			s.ContextServer.Target(page).HaltRedirects(),
 		)
 		assert.FatalOnError(t, e)
 		errors.PanicClose(r.Body)
@@ -41,7 +41,7 @@ func TestPagesNeedSignInWhereThereIsSignOn(t *testing.T) {
 			s.ContextServer.Target(post).
 				WithMethod(http.MethodPost).
 				WithBody(webConstant.FormEncoded, form).
-				StopAtRedirect(),
+				HaltRedirects(),
 		)
 		assert.FatalOnError(t, e)
 		errors.PanicClose(r.Body)

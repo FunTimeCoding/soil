@@ -3,6 +3,7 @@ package server
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetLog(
@@ -13,7 +14,7 @@ func (s *Server) GetLog(
 	lines, older, e := s.service.Log(r.Name, all)
 
 	if e != nil {
-		return server.GetLog404JSONResponse{Error: e.Error()}, nil
+		return server.GetLog404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if lines == nil {

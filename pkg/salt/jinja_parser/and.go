@@ -9,9 +9,14 @@ func (p *Parser) and() *expression.Expression {
 	start := p.current()
 	result := p.not()
 
-	for p.isName(constant.KeywordAnd) {
+	for p.isName(constant.KeywordConjunction) {
 		p.next()
-		result = at(start, constant.ExpressionKindAnd, result, p.not())
+		result = positionedExpression(
+			start,
+			constant.ExpressionKindAnd,
+			result,
+			p.not(),
+		)
 	}
 
 	return result

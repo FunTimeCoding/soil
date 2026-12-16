@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) DeleteCable(
@@ -17,19 +18,19 @@ func (s *Server) DeleteCable(
 	e := s.service.DeleteCable(x, r.Identifier)
 
 	if not_found.Is(e) {
-		return server.DeleteCable404JSONResponse(*clientError(e)), nil
+		return server.DeleteCable404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if validation.Is(e) || ambiguous.Is(e) {
-		return server.DeleteCable400JSONResponse(*clientError(e)), nil
+		return server.DeleteCable400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if conflict.Is(e) {
-		return server.DeleteCable409JSONResponse(*clientError(e)), nil
+		return server.DeleteCable409JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.DeleteCable503JSONResponse{Error: e.Error()}, nil
+		return server.DeleteCable503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

@@ -32,7 +32,7 @@ func (r *Runner) hostPattern(
 	}
 
 	if !listed(list.OutputString, host) {
-		return "", validation.New(constant.HostCommandOutside, host, d.Group)
+		return "", validation.New(constant.HostCommandForeign, host, d.Group)
 	}
 
 	return pattern, nil

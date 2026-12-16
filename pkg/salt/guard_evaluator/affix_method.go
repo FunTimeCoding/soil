@@ -33,8 +33,8 @@ func affixMethod(
 	}
 
 	for _, a := range affixes {
-		if kind == constant.BuiltinStartsWith && strings.HasPrefix(text, a) ||
-			kind == constant.BuiltinEndsWith && strings.HasSuffix(text, a) {
+		if kind == constant.BuiltinHasPrefix && strings.HasPrefix(text, a) ||
+			kind == constant.BuiltinHasSuffix && strings.HasSuffix(text, a) {
 			return value.NewBoolean(true)
 		}
 	}

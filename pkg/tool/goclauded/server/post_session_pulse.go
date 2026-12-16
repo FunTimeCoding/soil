@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PostSessionPulse(
@@ -21,13 +22,13 @@ func (s *Server) PostSessionPulse(
 	if e != nil {
 		if refusal.Is(e) {
 			return server.PostSessionPulse400JSONResponse(
-				server.Error{Error: e.Error()},
+				*error_response.New(e),
 			), nil
 		}
 
 		if not_found.Is(e) {
 			return server.PostSessionPulse404JSONResponse(
-				server.Error{Error: e.Error()},
+				*error_response.New(e),
 			), nil
 		}
 

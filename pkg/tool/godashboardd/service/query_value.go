@@ -9,9 +9,12 @@ import (
 	"time"
 )
 
-func (s *Service) queryValue(q string) (string, error) {
+func (s *Service) queryValue(
+	x context.Context,
+	q string,
+) (string, error) {
 	r, e := peer.Guarded(
-		context.Background(),
+		x,
 		s.prometheusGuard,
 		func(context.Context) (*query_result.Result, error) {
 			return s.prometheus.Query(q, time.Now())

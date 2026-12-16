@@ -18,7 +18,7 @@ func region(
 	switch b.Opening {
 	case constant.SpanMarker:
 		return span(content, b, offset)
-	case constant.AfterMarker, constant.BeforeMarker:
+	case constant.AppendMarker, constant.PrependMarker:
 		return insert(content, b, offset), ""
 	}
 

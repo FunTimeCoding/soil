@@ -85,7 +85,7 @@ func TestHttpErrorFlagged(t *testing.T) {
 	}
 	s := scan.Services(v, "test", audit_configuration.New())
 	assert.Integer(t, 1, len(s))
-	scan_tester.New(t).Concern(constant.HttpErrorInStrictKey, s[0])
+	scan_tester.New(t).Concern(constant.HttpErrorStrictKey, s[0])
 }
 
 func TestHttpErrorClean(t *testing.T) {
@@ -111,7 +111,7 @@ func TestHttpErrorClean(t *testing.T) {
 	}
 	s := scan.Services(v, "test", audit_configuration.New())
 	assert.Integer(t, 1, len(s))
-	scan_tester.New(t).NoConcern(constant.HttpErrorInStrictKey, s[0])
+	scan_tester.New(t).NoConcern(constant.HttpErrorStrictKey, s[0])
 }
 
 func TestMissingServerAnswerMessageFlagged(t *testing.T) {

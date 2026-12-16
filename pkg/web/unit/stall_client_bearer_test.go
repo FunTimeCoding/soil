@@ -19,13 +19,21 @@ func TestStallClientBearerAuthReachesBothViews(t *testing.T) {
 		WithClient(p.Client()).
 		Bytes(request.Get(constant.RootPath))
 	assert.FatalOnError(t, e)
-	assert.String(t, "Bearer alfa", s.Last().Header.Get(constant.Authorization))
+	assert.String(
+		t,
+		"Bearer alfa",
+		s.Last().Header.Get(constant.AuthorizationHeader),
+	)
 	_, f := requester_tester.New(t, s.URL).
 		WithClient(p.Halting()).
 		Bytes(request.Get(constant.RootPath))
 	assert.FatalOnError(t, f)
 	assert.Integer(t, 2, s.Count())
-	assert.String(t, "Bearer alfa", s.Last().Header.Get(constant.Authorization))
+	assert.String(
+		t,
+		"Bearer alfa",
+		s.Last().Header.Get(constant.AuthorizationHeader),
+	)
 }
 
 func TestStallClientVerboseNeverLogsBearer(t *testing.T) {
@@ -37,7 +45,11 @@ func TestStallClientVerboseNeverLogsBearer(t *testing.T) {
 		WithClient(p.Client()).
 		Bytes(request.Get(constant.RootPath))
 	assert.FatalOnError(t, e)
-	assert.String(t, "Bearer alfa", s.Last().Header.Get(constant.Authorization))
+	assert.String(
+		t,
+		"Bearer alfa",
+		s.Last().Header.Get(constant.AuthorizationHeader),
+	)
 	assert.StringContains(t, "REQUEST:", b.String())
 	assert.StringNotContains(t, "alfa", b.String())
 }

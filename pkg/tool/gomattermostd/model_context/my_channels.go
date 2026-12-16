@@ -34,18 +34,18 @@ func (s *Server) MyChannels(
 		},
 	)
 
-	if a.Since != "" {
-		since, f := parseMoment(a.Since)
+	if a.MaximumAge != "" {
+		since, f := parseMoment(a.MaximumAge)
 
 		if f != nil {
 			return response.Fail("invalid since format: %v", f)
 		}
 
-		sinceMilli := since.UnixMilli()
+		startMilli := since.UnixMilli()
 		var filtered []*model.Channel
 
 		for _, c := range channels {
-			if c.LastPostAt >= sinceMilli {
+			if c.LastPostAt >= startMilli {
 				filtered = append(filtered, c)
 			}
 		}

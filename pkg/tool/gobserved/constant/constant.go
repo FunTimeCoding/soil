@@ -124,8 +124,6 @@ var (
 	LogOperations     = []string{"GetLogs", "GetLogMetric"}
 	HistoryOperations = []string{
 		"GetHistory",
-		"GetHistoryAfter",
-		"GetHistoryByIdentifier",
 		"GetHistoryRecent",
 		"GetHistoryTop",
 		"GetHistoryStatus",

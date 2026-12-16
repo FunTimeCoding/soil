@@ -7,6 +7,7 @@ type Machine struct {
 	Name           string
 	Cluster        string
 	Site           string
+	Tenant         string
 	Status         string
 	Role           string
 	PrimaryAddress string

@@ -46,18 +46,18 @@ const (
 )
 
 const (
-	BlockerArray                   = "(array assignment)"
-	BlockerAssignment              = "(assignment before a command)"
-	BlockerBackground              = "(background job)"
-	BlockerConstruct               = "(unsupported construct)"
-	BlockerEmpty                   = "(no command)"
-	BlockerExpansion               = "(command from an expansion)"
-	BlockerFunction                = "(function named %s)"
-	BlockerGitAfterChangeDirectory = "(git after cd)"
-	BlockerRecursion               = "(recursive function)"
-	BlockerRedirect                = "(redirect outside scratch)"
-	BlockerUnparsed                = "(unparsed)"
-	BlockerVariable                = "(assignment to %s)"
+	BlockerArray           = "(array assignment)"
+	BlockerAssignment      = "(assignment before a command)"
+	BlockerBackground      = "(background job)"
+	BlockerConstruct       = "(unsupported construct)"
+	BlockerEmpty           = "(no command)"
+	BlockerExpansion       = "(command from an expansion)"
+	BlockerFunction        = "(function named %s)"
+	BlockerDirectoryChange = "(git after cd)"
+	BlockerRecursion       = "(recursive function)"
+	BlockerRedirect        = "(redirect outside scratch)"
+	BlockerUnparsed        = "(unparsed)"
+	BlockerVariable        = "(assignment to %s)"
 )
 
 const (

@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ListTunnelTerminations(
@@ -14,7 +15,9 @@ func (s *Server) ListTunnelTerminations(
 	terminations, e := s.service.TunnelTerminations(x)
 
 	if unavailable.Is(e) {
-		return server.ListTunnelTerminations503JSONResponse{Error: e.Error()}, nil
+		return server.ListTunnelTerminations503JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if e != nil {

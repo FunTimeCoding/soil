@@ -21,7 +21,7 @@ func TestPreCommitThroughGitRefusesFixer(t *testing.T) {
     run: printf 'package a // fixed\n' > a.go
 `,
 	)
-	repository_tester.NewAt(clone).Write("a.go", "package a\n")
+	repository_tester.Open(clone).Write("a.go", "package a\n")
 	repository_tester.Command(clone, "add", "a.go")
 	r := gohook_tester.Attempt(
 		clone,
@@ -63,7 +63,7 @@ func TestCommitMessageThroughGitReceivesArgument(t *testing.T) {
 		t,
 		"commit-msg:\n  - run: grep -q '^[a-z]' {1}\n",
 	)
-	repository_tester.NewAt(clone).Write("b.go", "package b\n")
+	repository_tester.Open(clone).Write("b.go", "package b\n")
 	repository_tester.Command(clone, "add", "b.go")
 	r := gohook_tester.Attempt(
 		clone,
@@ -91,7 +91,7 @@ func TestCommitMessageThroughGitReceivesArgument(t *testing.T) {
 
 func TestSkipVariableThroughGit(t *testing.T) {
 	clone := gohook_tester.Installed(t, "pre-commit:\n  - run: exit 1\n")
-	repository_tester.NewAt(clone).Write("c.go", "package c\n")
+	repository_tester.Open(clone).Write("c.go", "package c\n")
 	repository_tester.Command(clone, "add", "c.go")
 	assert.Integer(
 		t,
@@ -129,8 +129,8 @@ func TestPrePushThroughGitFiltersByPath(t *testing.T) {
     run: touch ran-pkg
 `,
 	)
-	repository_tester.NewAt(clone).Write("doc/x.md", "x\n")
-	repository_tester.NewAt(clone).Commit("doc only")
+	repository_tester.Open(clone).Write("doc/x.md", "x\n")
+	repository_tester.Open(clone).Commit("doc only")
 	assert.Integer(t, 0, gohook_tester.Attempt(clone, nil, "push", "-q").Exit)
 	assert.True(t, system.FileExists(filepath.Join(clone, "ran-doc")))
 	assert.False(t, system.FileExists(filepath.Join(clone, "ran-pkg")))

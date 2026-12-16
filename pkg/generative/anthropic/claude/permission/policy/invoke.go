@@ -41,7 +41,7 @@ func (w *Walk) invoke(arguments []*syntax.Word) bool {
 		}
 
 		if !w.gitTrustedHere(literal, words) {
-			return w.block(constant.BlockerGitAfterChangeDirectory)
+			return w.block(constant.BlockerDirectoryChange)
 		}
 
 		return w.source(true, constant.AllowlistSource)

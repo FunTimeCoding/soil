@@ -21,7 +21,7 @@ func toMessages(v []response.Message) []*message.Message {
 			text = toText(text)
 		}
 
-		v := message.New(m.Identifier, author(m.From), text)
+		v := message.New(m.Identifier, author(m.Sender), text)
 		v.Created = m.Created
 		v.Subject = m.Subject
 		v.Replies = len(toMessages(m.Replies))

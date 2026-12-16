@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetGroup(
@@ -15,11 +16,11 @@ func (s *Server) GetGroup(
 	result, e := s.service.Groups(x)
 
 	if forbidden.Is(e) {
-		return server.GetGroup403JSONResponse{Error: e.Error()}, nil
+		return server.GetGroup403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.GetGroup503JSONResponse{Error: e.Error()}, nil
+		return server.GetGroup503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

@@ -15,11 +15,11 @@ func (s *Server) VerifySession(
 	bare := s.exchange(
 		t,
 		s.UnsignedRequester(t),
-		s.Target(path).StopAtRedirect(),
+		s.Target(path).HaltRedirects(),
 	)
 	errors.PanicClose(bare.Body)
 	assert.Integer(t, http.StatusFound, bare.StatusCode)
-	r := s.exchange(t, s.Requester(t), s.Target(path).StopAtRedirect())
+	r := s.exchange(t, s.Requester(t), s.Target(path).HaltRedirects())
 	defer errors.PanicClose(r.Body)
 	assert.Integer(t, http.StatusOK, r.StatusCode)
 }

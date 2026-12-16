@@ -18,6 +18,7 @@ import (
 	"path"
 	"strings"
 
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/oapi-codegen/runtime"
 )
@@ -99,27 +100,25 @@ type ClassCount struct {
 
 // DiffResponse defines model for DiffResponse.
 type DiffResponse struct {
-	Counts       []ClassCount `json:"counts"`
-	Entries      []Entry      `json:"entries"`
-	FromUnparsed []string     `json:"from_unparsed"`
+	Counts  []ClassCount `json:"counts"`
+	Entries []Entry      `json:"entries"`
 
 	// Modules Required modules from the inventory that changed version between the two revisions and were compared with it.
-	Modules    []ModuleRange `json:"modules"`
-	ToUnparsed []string      `json:"to_unparsed"`
+	Modules        []ModuleRange `json:"modules"`
+	SourceUnparsed []string      `json:"source_unparsed"`
+	TargetUnparsed []string      `json:"target_unparsed"`
 }
 
 // Entry defines model for Entry.
 type Entry struct {
-	Class string    `json:"class"`
-	From  *Location `json:"from,omitempty"`
-	Text  *[]string `json:"text,omitempty"`
-	To    *Location `json:"to,omitempty"`
+	Class  string    `json:"class"`
+	Source *Location `json:"source,omitempty"`
+	Target *Location `json:"target,omitempty"`
+	Text   *[]string `json:"text,omitempty"`
 }
 
 // Error defines model for Error.
-type Error struct {
-	Error string `json:"error"`
-}
+type Error = error_response.Error
 
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {
@@ -136,11 +135,11 @@ type Location struct {
 
 // ModuleRange defines model for ModuleRange.
 type ModuleRange struct {
-	From string `json:"from"`
-	Name string `json:"name"`
+	Name   string `json:"name"`
+	Source string `json:"source"`
 
-	// To The staged index when empty.
-	To string `json:"to"`
+	// Target The staged index when empty.
+	Target string `json:"target"`
 }
 
 // PruneResponse defines model for PruneResponse.
@@ -221,11 +220,11 @@ type UsedType struct {
 type GetDiffParams struct {
 	Module string `form:"module" json:"module"`
 
-	// From Revision to compare from, HEAD when empty.
-	From *string `form:"from,omitempty" json:"from,omitempty"`
+	// Source Source revision, HEAD when empty.
+	Source *string `form:"source,omitempty" json:"source,omitempty"`
 
-	// To Revision to compare to, the staged index when empty.
-	To *string `form:"to,omitempty" json:"to,omitempty"`
+	// Target Target revision, the staged index when empty.
+	Target *string `form:"target,omitempty" json:"target,omitempty"`
 
 	// Text Include each changed symbol's text - a line diff of the declaration, the whole declaration when added, its first line when removed.
 	Text *bool `form:"text,omitempty" json:"text,omitempty"`
@@ -306,28 +305,28 @@ func (siw *ServerInterfaceWrapper) GetDiff(w http.ResponseWriter, r *http.Reques
 		return
 	}
 
-	// ------------- Optional query parameter "from" -------------
+	// ------------- Optional query parameter "source" -------------
 
-	err = runtime.BindQueryParameterWithOptions("form", true, false, "from", r.URL.Query(), &params.From, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "source", r.URL.Query(), &params.Source, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
-			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "from"})
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "source"})
 		} else {
-			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "from", Err: err})
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "source", Err: err})
 		}
 		return
 	}
 
-	// ------------- Optional query parameter "to" -------------
+	// ------------- Optional query parameter "target" -------------
 
-	err = runtime.BindQueryParameterWithOptions("form", true, false, "to", r.URL.Query(), &params.To, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "target", r.URL.Query(), &params.Target, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
-			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "to"})
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "target"})
 		} else {
-			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "to", Err: err})
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "target", Err: err})
 		}
 		return
 	}
@@ -937,44 +936,47 @@ func (sh *strictHandler) GetUsage(w http.ResponseWriter, r *http.Request, params
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
+	"xFrdb+O4Ef9XBmqBvChx2l4fmn3a7u61C/R6h90EfTgsAloaWbxQpJYcxXEP+d8PQ1IftqjE3s832xJn",
+	"fvP9Qf+eFaZpjUZNLrv6PXNFjY3wH1/VWNy9qoXeIH9trWnRkkT/sOisRU38sTK2EZRdZesdYZZntGsx",
+	"u8ocWak32WOelehIakHSaH5/9txYuZFaqKOItYLqBJXHPLP4sZMWy+zq1/DWPucJn3yA/2HgYNa/YUHM",
+	"IchtdIFWzwWv5AOzGACsjVEoNB+8w11SPiU1Th5ITbhB2z+5JXyg5LkFUfOsVULrJRSL5MIPz2mOhYhE",
+	"8l6N/kSUYwo6j9oYES3q8x1+7NBRwpFM00RHKtEVVrbBT7K3ulBdiUA1giMrdrfxVVBSUw5rdDI+ttga",
+	"J8nY3ZkDh0RSby5G55kop5IPc04v21btYFsLgo1h4iB0CRtTyQcohIZKPixQs+jqOT0vMOA92h20orgT",
+	"GwSxEVLnIDfasNo97ILpQCGKGtP0Wf1uTv9HqdB5jKW0WJCxEh1YVILkPQKZoBRj6EXg4/Gwkiw5qKQu",
+	"pd44kJqfNmC02l3Afw3BVlINAsgKHfgxLEnYuCccKhPWih1/Z44J7a6dUR3hAHYHpjowG2P2KC9SIT/i",
+	"SVAHh85Jo8/cBHcO29o4lpyzlwNXmBZHXQS1bGuj9kBsa9SATUu7BIyDMPGyPuHtrjXaJfKm0Np0usDe",
+	"52fCRsj8bND8ny1W2VX2p9WYq1cxUa+mWTphEy9vSBWnG3L2osOC9X4iuvfhVIqTI6EwZVUfhs50tuit",
+	"WIKTughWLAU2RoMjYQnLfM/3JTloTNkpfBGMGeyqjUaohUt6WKcjj1RKTVk+3zfklMJES6M1R0P0Mi/6",
+	"Tq+tmeugJitP9oxYxxK6r1GUaJN2ZmnmfvMss5vh2IzdgRIj73wQaspzUTU3U1j7ylmusYtV1KJwCx2J",
+	"a4U+usmIZdGfGagmZVDCuVem06kyyM/SCaE/cCjaAZpAoX8/xf+1rKrlzOTPneBdozAJ3zrVV99osrsU",
+	"oRDJiSL4LooeY91BZU3jk4PU96hDVeGS3mePe7RcJ2CNtEX0tQ9oa8DiveQHoaJu0SIwQMG0fUGU+2Xw",
+	"KTF+8ljeLSXjkM9uO90K605NyiTsBumTDh96SrD0NPgOkc3ZjaZIuVaw3wleHRj6iqjUz1V29evTmv2P",
+	"KUIb//ghz3SnlFhz4SDb4aCbL0YtdtCfql4vdFJL1hr7hJb2Pfy6RkA+cebAv8JdjSzq0McIpdACiTt0",
+	"sMbK2L5TFtQ5KEyJL0CsHffLvv5NHjqxc9GrZ5JhDzGRLhssd3OY//NBplBY55l4CvnINCLlRloUBEan",
+	"WR8oMeCYKTHPHs435jz+6F+6tTGlXQT1Tl45lw33vF7jvgpkG0l1t74oTLOqOk2ywcJwN7xyRqpVe7dZ",
+	"bXG92qfrsXnay8lzWW3IyehWlqhJVjJZb5OiJ06mXGrw5MSgqjCJ6NQxNTkgeurxTArXNBPOoGnR4DNZ",
+	"YR5yQ4jPo8SR4AwvdYkPJ3XxHsjAdmCSEugX22lcdgCLjbn/rKzcU0gxv3EipcdKoirdaWWkQapNeXxl",
+	"9qx/8odS5OJ8e8rCgVs9ZUR5QnfpQdz0p57TZI9pWFxEPY3CTyAsqvuVz1sLfVK61aw6XSxuue6kLufu",
+	"21pTdv5QDq5rOV3lQOgIjAUmbbVQF+lF2JLmDwOWGecTrQwwn2oWp3afT7FkGsmJPVEP3hKYFrmdCgO5",
+	"8LyAamu6TR3rkLF45uDlQCa9/wil40RfjXZLzcJCqUSdDUK6fivBp0CSr1suH3BXFhF6zTkgY05bjoyx",
+	"etjHFijv0UJ4gTlbFKU7lfpCsh8QJ9ZI+xJF8fuFVcBR1HgiksXcHgkvNDqhuTxzYKhG26OI6qjQoi5O",
+	"ReLhH98Teue55kbQ+bZwjpH8wzAUhO1eyCdTb2GPlyTvkX3al611HF+O5h0XXiFubh1hmwyy0Pp5j52E",
+	"mQ8tEBx9rbCiQUKbDq7O4RPB0IsEJnRxB/Zhci6H9c5/Ono+unFYXjOS51J4LMyxy+jzQB/CU7eeZHcv",
+	"0cTR8mmeSmh1sE7vK4t58Hqw4mHVFydOcVsriVB/Vp8gOJ33hBYx30yK7EEFE51Lx6gyjp4K3mN2In2V",
+	"CVwizTTK6AwzgKke5fn5+KjrjdgR9BzmuPiA1JXxpCRxWs02JnSIrPe4Rsiusr9cXF5c+vurFrVoZXaV",
+	"/c3/NFncr0QrV35p5aWM6j2oAJ2O6SQsPbmZBcMlQUy30+fxciKHjRFdKf2HSj7Eywqhhdr9H+EcjO5X",
+	"/oK4CMsGQRTWODfZnXLIssr98PC2zK6yX4wjv2XLgsbQ0T9NGPgKoynuq0XbKhlGjtVvcX0WovuoDWF/",
+	"DfS4b5c4ePcTl1fdXy8vvzTvYZ57PEzvb0RRB82fjTckuddXJR/QgTYEnj+Wudf4pFY6iGtJn/F/uPzh",
+	"i+EOE20C73W84AHJ0GJ27kv4sACLeP7x9fH87KuCV4ODGlU5XdO3wlG4cRE8+j/m2d+/oG33J/MFXYV4",
+	"KEynSm9K2+kLfvcxDyFayqpiRnHE3I+MfyG95ucc17GkOt9OSCb/sUPL5SU0PnFLlh16dz6RZpahDjPC",
+	"+3Dv0W8mc/j3m5evDwbbFO9hjj2B17UfeSe86OmBOsU3js0n8e2vd7nwjjc8u2Zt1JkDwgeCcxCcEhHY",
+	"Or1zl1goEYyTT67xJj8HwKIsOVSlv/G0jgIl/yhO2ovShKvtmSzjhdCHr5iq9pb0CW9+71UUVLK4yv52",
+	"iehG32mz1UMGsgOI7xPo4zZ/DPY1+pFqL+C9a69a24WdV7oyv0aFhLE4h2DYoI6pAdYdTbIct8ZbHWpD",
+	"OLDupOIY8n9TkASdJtMVNZZQGa7tpdilq/Bb5uT3TdlXdLT9hVZCnX6xuxWujxff7nOM5LP/GnjdfB+D",
+	"B7PsGdtbdd/cXb9AW0rwYcP2zTL8j51SELbTwM3i4fQd0ln/R5FhxkqgGRvuz4ATlqi2KyisP8K/J2KT",
+	"DMJfiXWansiZoa0+HsLXTKHBlqkubzq0T9c9575OxDGT3fxO6jIPfwkah3u/l/EBzpNmqD5xJ8DHw+gd",
+	"pmZ+NdwnWkk4doxONBgWCHu0Y76+/Hb5OrpNzhl73HrFPjf6wveqIt8nkYzN/DSXhBk65JLHxz8CAAD/",
+	"/w==",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

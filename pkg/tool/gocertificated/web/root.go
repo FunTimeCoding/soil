@@ -19,7 +19,7 @@ func (s *Server) root(
 		return
 	}
 
-	w.Header().Set(webConstant.ContentType, webConstant.Text)
+	w.Header().Set(webConstant.ContentTypeHeader, webConstant.Text)
 	_, f := w.Write([]byte(result.Certificate))
 	errors.PanicOnError(f)
 }

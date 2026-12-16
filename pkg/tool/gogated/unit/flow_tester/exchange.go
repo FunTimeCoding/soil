@@ -8,7 +8,7 @@ import (
 
 func (o *Tester) Exchange(q *request.Request) *http.Response {
 	o.t.Helper()
-	result, e := o.requester.Exchange(q.StopAtRedirect())
+	result, e := o.requester.Exchange(q.HaltRedirects())
 	assert.FatalOnError(o.t, e)
 
 	return result

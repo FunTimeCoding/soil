@@ -7,6 +7,6 @@ func New(project int64) *Filter {
 		Project: project,
 		Limit:   constant.RequestLimit,
 		State:   constant.OpenedState,
-		OrderBy: constant.UpdatedOrder,
+		Order:   constant.UpdatedOrder,
 	}
 }

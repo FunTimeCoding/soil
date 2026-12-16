@@ -23,7 +23,7 @@ func (s *Tester) Edges(name string) []string {
 		}
 
 		if e.Incoming {
-			parts = append(parts, constant.KeywordIn)
+			parts = append(parts, constant.KeywordMembership)
 		}
 
 		if e.Module != "" {

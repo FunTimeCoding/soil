@@ -19,10 +19,10 @@ const (
 	Description = "description"
 	Identifier  = "id"
 	Service     = "service"
-	Since       = "since"
+	Start       = "since"
 	System      = "system"
 	Timestamp   = "timestamp"
-	Until       = "until"
+	End         = "until"
 	Actor       = "actor"
 
 	UserColumn      = "user"

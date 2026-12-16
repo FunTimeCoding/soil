@@ -8,7 +8,7 @@ type Listing struct {
 	InGit         bool
 	InGrafana     bool
 	Version       int64
-	EditedBy      string
+	Editor        string
 	EditedAt      time.Time
 	EditedOutside bool
 }

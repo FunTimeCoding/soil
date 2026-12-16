@@ -20,7 +20,7 @@ func TestInactivitySweepSkipsActiveLog(t *testing.T) {
 		"session-1",
 		map[string]any{"last_active_at": s.Store.Clock()()},
 	)
-	assert.Count(t, 0, s.Roster.RunTimeoutSweep())
+	assert.Count(t, 0, s.Roster.RunTimeoutSweep(t.Context()))
 	e := s.Store.GetSession("session-1")
 	assert.String(t, "", e.TimedOut)
 }
@@ -35,7 +35,7 @@ func TestInactivitySweepFiresOnStaleLog(t *testing.T) {
 		map[string]any{"last_active_at": s.Store.Clock()()},
 	)
 	s.Store.Advance(2 * time.Hour)
-	assert.Count(t, 0, s.Roster.RunTimeoutSweep())
+	assert.Count(t, 0, s.Roster.RunTimeoutSweep(t.Context()))
 	e := s.Store.GetSession("session-1")
 	assert.True(t, e.TimedOut != "")
 }
@@ -46,7 +46,7 @@ func TestHalfHourQuietIsNoTimeout(t *testing.T) {
 	s.Announce("session-1", r.Callsign, "still working", "")
 	s.Check("session-1")
 	s.Store.Advance(30 * time.Minute)
-	assert.Count(t, 0, s.Roster.RunTimeoutSweep())
+	assert.Count(t, 0, s.Roster.RunTimeoutSweep(t.Context()))
 	r = s.Check("session-1")
 	assert.Count(
 		t,
@@ -61,7 +61,7 @@ func TestTimeoutIsDeliveredOnce(t *testing.T) {
 	s.Announce("session-1", r.Callsign, "working", "")
 	s.Check("session-1")
 	s.Store.Advance(2 * time.Hour)
-	assert.Count(t, 0, s.Roster.RunTimeoutSweep())
+	assert.Count(t, 0, s.Roster.RunTimeoutSweep(t.Context()))
 	first := s.Check("session-1")
 	assert.Count(
 		t,
@@ -81,7 +81,7 @@ func TestTimeoutIsLoggedForOthers(t *testing.T) {
 	r := s.Check("session-1")
 	s.Announce("session-1", r.Callsign, "going quiet", "")
 	s.Store.Advance(2 * time.Hour)
-	assert.Count(t, 0, s.Roster.RunTimeoutSweep())
+	assert.Count(t, 0, s.Roster.RunTimeoutSweep(t.Context()))
 	events := s.Store.Events(
 		event_query.New().Kind(constant.InactivityTimeout).SetLimit(10),
 	)

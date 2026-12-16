@@ -7,7 +7,7 @@ type Filter struct {
 	Limit        int
 	Offset       int
 	State        string
-	OrderBy      string
+	Order        string
 	UpdatedAfter *time.Time
 	Author       string
 	Reviewer     string

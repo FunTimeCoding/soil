@@ -83,7 +83,11 @@ func TestPushPostsStreams(t *testing.T) {
 	r := s.Last()
 	assert.String(t, http.MethodPost, r.Method)
 	assert.String(t, "/loki/api/v1/push", r.URL.Path)
-	assert.String(t, "application/json", r.Header.Get(webConstant.ContentType))
+	assert.String(
+		t,
+		"application/json",
+		r.Header.Get(webConstant.ContentTypeHeader),
+	)
 	b, e := io.ReadAll(r.Body)
 	assert.FatalOnError(t, e)
 	assert.StringContains(t, `"application":"delta"`, string(b))

@@ -9,7 +9,7 @@ import (
 	"strconv"
 )
 
-func (s *Service) argocdValues() ([]string, error) {
+func (s *Service) argocdValues(x context.Context) ([]string, error) {
 	pending := []string{
 		constant.PendingValue,
 		constant.PendingValue,
@@ -22,7 +22,7 @@ func (s *Service) argocdValues() ([]string, error) {
 	}
 
 	applications, e := peer.Guarded(
-		context.Background(),
+		x,
 		s.argocdGuard,
 		func(context.Context) ([]*application.Application, error) {
 			return s.argocd.Applications()

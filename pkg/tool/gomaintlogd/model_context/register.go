@@ -29,11 +29,11 @@ func (s *Server) register() {
 				),
 			),
 			mcp.WithString(
-				constant.Since,
+				constant.Start,
 				mcp.Description("Show entries since this time (RFC3339 format)"),
 			),
 			mcp.WithString(
-				constant.Until,
+				constant.End,
 				mcp.Description("Show entries until this time (RFC3339 format)"),
 			),
 			mcp.WithNumber(

@@ -40,7 +40,7 @@ func (s *Service) ApplyResource(
 		x,
 		clusterName,
 		func(c *cluster.Cluster) (*apply_result.Result, error) {
-			return applyResourceOn(x, c, q, resource)
+			return c.ApplyResource(x, q, resource)
 		},
 	)
 }

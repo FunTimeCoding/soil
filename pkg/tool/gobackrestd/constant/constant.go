@@ -14,9 +14,12 @@ var Identity = identity.New(
 )
 
 const BackrestPeer = "pgbackrest command"
+const UnitEnvironment = "BACKREST_UNIT"
+const UnitNotFound = "systemd holds no unit %s"
 const (
 	StanzaLabel = "stanza"
 	TypeLabel   = "type"
+	UnitLabel   = "unit"
 )
 
 const (
@@ -30,4 +33,8 @@ const (
 	RepositorySizeHelp   = "Repository size of the latest backup of a type, with the backups it references"
 	ErrorMetric          = "pgbackrest_backup_error"
 	ErrorHelp            = "1 when the latest backup of a type found page checksum errors"
+	RunFailedMetric      = "pgbackrest_run_failed"
+	RunFailedHelp        = "1 when the last run of a backup unit failed"
+	RunEndMetric         = "pgbackrest_run_timestamp_seconds"
+	RunEndHelp           = "Unix time the last run of a backup unit ended"
 )

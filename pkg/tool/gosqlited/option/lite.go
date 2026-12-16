@@ -12,6 +12,7 @@ type Lite struct {
 	Inventory       *instance.Inventory
 	Connect         func(*instance.Instance) (face.Connection, error)
 	BackupDirectory string
+	BackupKeep      time.Duration
 	Holders         face.Holders
 	Clock           func() time.Time
 }

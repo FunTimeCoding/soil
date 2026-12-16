@@ -7,7 +7,7 @@ import (
 
 func (o *Tester) Target(identifier string) *target.Target {
 	o.t.Helper()
-	targets, e := o.Coordinator.RecentSessions(50)
+	targets, e := o.Coordinator.RecentSessions(o.t.Context(), 50)
 	assert.FatalOnError(o.t, e)
 
 	for _, v := range targets {

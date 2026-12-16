@@ -6,6 +6,6 @@ type HeadDependencies struct {
 	TestDependencies        []string     `json:"test_dependencies"`
 	RecommendedDependencies []any        `json:"recommended_dependencies"`
 	OptionalDependencies    []any        `json:"optional_dependencies"`
-	UsesFromMacos           []any        `json:"uses_from_macos"`
-	UsesFromMacosBounds     []MacosBound `json:"uses_from_macos_bounds"`
+	MacosDependencies       []any        `json:"uses_from_macos"`
+	MacosDependencyBounds   []MacosBound `json:"uses_from_macos_bounds"`
 }

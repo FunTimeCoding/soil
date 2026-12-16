@@ -67,7 +67,7 @@ func TestCheckCertificateDatabaseUpgradeRead(t *testing.T) {
 	assert.True(t, r.InternalVerified)
 }
 
-func TestCheckCertificateMailWithoutOfferFailure(t *testing.T) {
+func TestCheckCertificateMailOfferMissingFailure(t *testing.T) {
 	v, c := service_tester.New(t).Served()
 	s := endpoint_server.New(
 		t,

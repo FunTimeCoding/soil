@@ -10,8 +10,8 @@ var Identity = identity.New(
 
 const (
 	ModuleFlag = "module"
-	FromFlag   = "from"
-	ToFlag     = "to"
+	SourceFlag = "source"
+	TargetFlag = "target"
 	TextFlag   = "text"
 	MethodFlag = "method"
 )
@@ -19,8 +19,8 @@ const (
 const (
 	CountsLabel   = "counts"
 	UnparsedLabel = "unparsed"
-	FromSide      = "from"
-	ToSide        = "to"
+	SourceSide    = "source"
+	TargetSide    = "target"
 	SourceArrow   = "<-"
 	ModuleLabel   = "module"
 	StagedLabel   = "staged"

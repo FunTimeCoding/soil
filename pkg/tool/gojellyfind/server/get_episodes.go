@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gojellyfind/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetEpisodes(
@@ -15,15 +16,15 @@ func (s *Server) GetEpisodes(
 	items, e := s.service.Episodes(x, r.Identifier)
 
 	if validation.Is(e) {
-		return server.GetEpisodes400JSONResponse{Error: e.Error()}, nil
+		return server.GetEpisodes400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.GetEpisodes404JSONResponse{Error: e.Error()}, nil
+		return server.GetEpisodes404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.GetEpisodes503JSONResponse{Error: e.Error()}, nil
+		return server.GetEpisodes503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

@@ -742,6 +742,15 @@ components:
       properties:
         error:
           type: string
+        class:
+          type: string
+          description: The error's class, which the caller takes before the status code; absent when the status says it.
+        remedy:
+          type: string
+          description: What clears the error, when the caller can act on it.
+      x-go-type: error_response.Error
+      x-go-type-import:
+        path: github.com/funtimecoding/soil/pkg/web/error_response
     ErrorResponse:
       type: object
       required: [error, event_identifier]

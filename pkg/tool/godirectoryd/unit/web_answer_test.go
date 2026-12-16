@@ -23,7 +23,7 @@ func TestFormFaultShowsErrorPageAndIsCaptured(t *testing.T) {
 				webConstant.FormEncoded,
 				[]byte(url.Values{constant.NameField: {"alfa"}}.Encode()),
 			).
-			StopAtRedirect(),
+			HaltRedirects(),
 	)
 	assert.FatalOnError(t, e)
 	errors.PanicClose(r.Body)
@@ -43,7 +43,7 @@ func TestFormRefusalGoesBackToFormQuietly(t *testing.T) {
 					webConstant.FormEncoded,
 					[]byte(url.Values{constant.NameField: {"alfa"}}.Encode()),
 				).
-				StopAtRedirect(),
+				HaltRedirects(),
 		)
 		assert.FatalOnError(t, e)
 		errors.PanicClose(r.Body)

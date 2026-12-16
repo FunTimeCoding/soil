@@ -15,6 +15,6 @@ func (s *Service) PatchResource(
 		s,
 		x,
 		clusterName,
-		func(c *cluster.Cluster) error { return patchResourceOn(x, c, q) },
+		func(c *cluster.Cluster) error { return c.PatchResource(x, q) },
 	)
 }

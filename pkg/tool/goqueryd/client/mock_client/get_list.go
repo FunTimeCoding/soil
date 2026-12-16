@@ -18,7 +18,7 @@ func (c *Client) GetList(
 
 	var found []client.SearchResult
 
-	for _, d := range c.inCollection(p.Collection) {
+	for _, d := range c.collectionDocuments(p.Collection) {
 		if !matches(d, p.Metadata) {
 			continue
 		}

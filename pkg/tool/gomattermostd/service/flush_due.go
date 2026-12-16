@@ -1,8 +1,11 @@
 package service
 
-import "time"
+import (
+	"context"
+	"time"
+)
 
-func (s *Service) FlushDue() []error {
+func (s *Service) FlushDue(x context.Context) []error {
 	if s.watcher == nil {
 		return nil
 	}
@@ -12,7 +15,7 @@ func (s *Service) FlushDue() []error {
 	due := s.watcher.Due(now, s.debounce)
 
 	for root, events := range due {
-		result = append(result, s.flush(root, events, now)...)
+		result = append(result, s.flush(x, root, events, now)...)
 	}
 
 	for _, root := range s.pending.Roots(now) {
@@ -20,7 +23,7 @@ func (s *Service) FlushDue() []error {
 			continue
 		}
 
-		result = append(result, s.flush(root, nil, now)...)
+		result = append(result, s.flush(x, root, nil, now)...)
 	}
 
 	return result

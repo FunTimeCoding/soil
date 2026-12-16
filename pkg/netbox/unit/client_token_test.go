@@ -19,7 +19,7 @@ func TestClientCarriesTokenToItsServer(t *testing.T) {
 	assert.String(
 		t,
 		"Token token",
-		s.Last().Header.Get(webConstant.Authorization),
+		s.Last().Header.Get(webConstant.AuthorizationHeader),
 	)
 }
 

@@ -6,11 +6,11 @@ import (
 )
 
 func New(
-	from *revision.Revision,
-	to *revision.Revision,
+	source *revision.Revision,
+	target *revision.Revision,
 ) *Report {
-	before := keySymbols(from.Symbols)
-	after := keySymbols(to.Symbols)
+	before := keySymbols(source.Symbols)
+	after := keySymbols(target.Symbols)
 	pairs := samePairs(before, after)
 	pairs = append(pairs, namePairs(before, after)...)
 	pairs = append(pairs, receiverPairs(before, after, pairs)...)
@@ -28,8 +28,8 @@ func New(
 	sortEntries(result)
 
 	return &Report{
-		Entries:      result,
-		FromUnparsed: from.Unparsed,
-		ToUnparsed:   to.Unparsed,
+		Entries:        result,
+		SourceUnparsed: source.Unparsed,
+		TargetUnparsed: target.Unparsed,
 	}
 }

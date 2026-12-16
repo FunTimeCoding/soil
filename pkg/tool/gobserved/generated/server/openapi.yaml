@@ -520,83 +520,51 @@ paths:
   /api/history:
     get:
       operationId: getHistory
-      description: Every recorded firing of the named alert, newest first.
+      description: Recorded firings, selected by exactly one of name, after or identifier.
       parameters:
       - name: name
         in: query
-        required: true
+        required: false
+        description: Every firing of the named alert, newest first.
         schema:
           type: string
-      responses:
-        "200":
-          description: The alert's records.
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/HistoryRecord"
-        "500":
-          description: Failed to read the history.
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-  /api/history/after:
-    get:
-      operationId: getHistoryAfter
-      description: Records with an identifier above the given one, ascending - a cursor walk for consumers.
-      parameters:
-      - name: identifier
+      - name: after
         in: query
-        required: true
+        required: false
+        description: Records with an identifier above this one, ascending - a cursor walk for consumers.
         schema:
           type: integer
           minimum: 0
       - name: limit
         in: query
         required: false
-        description: Records per page; 5 when omitted, at most 25.
+        description: Records per page with after; 5 when omitted, at most 25.
         schema:
           type: integer
           minimum: 1
-      responses:
-        "200":
-          description: The next records after the identifier.
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/HistoryRecord"
-        "500":
-          description: Failed to read the history.
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-  /api/history/by-identifier:
-    get:
-      operationId: getHistoryByIdentifier
-      description: Records by identifier, ascending; unknown or pruned identifiers are absent from the result.
-      parameters:
       - name: identifier
         in: query
-        required: true
-        description: Repeatable; at most 25 are read.
+        required: false
+        description: Repeatable, at most 25 read; the records that exist, ascending - unknown or pruned identifiers are absent.
         schema:
           type: array
           items:
             type: integer
       responses:
         "200":
-          description: The records that exist.
+          description: The selected records.
           content:
             application/json:
               schema:
                 type: array
                 items:
                   $ref: "#/components/schemas/HistoryRecord"
+        "400":
+          description: No selector, or more than one.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "500":
           description: Failed to read the history.
           content:
@@ -1053,6 +1021,15 @@ components:
       properties:
         error:
           type: string
+        class:
+          type: string
+          description: The error's class, which the caller takes before the status code; absent when the status says it.
+        remedy:
+          type: string
+          description: What clears the error, when the caller can act on it.
+      x-go-type: error_response.Error
+      x-go-type-import:
+        path: github.com/funtimecoding/soil/pkg/web/error_response
     HistoryRecord:
       type: object
       required:

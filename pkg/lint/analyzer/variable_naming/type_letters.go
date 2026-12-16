@@ -51,7 +51,7 @@ func typeLetters(t types.Type) []string {
 		letters := typeNameLetters(t)
 
 		if letters == nil {
-			return wordLetters("struct")
+			return wordLetters(constant.StructKeyword)
 		}
 
 		return letters

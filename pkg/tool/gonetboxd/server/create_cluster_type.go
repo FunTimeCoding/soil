@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) CreateClusterType(
@@ -14,12 +15,12 @@ func (s *Server) CreateClusterType(
 	t, e := s.service.CreateClusterType(x, r.Body.Name)
 
 	if validation.Is(e) {
-		return server.CreateClusterType400JSONResponse(*clientError(e)),
+		return server.CreateClusterType400JSONResponse(*error_response.New(e)),
 			nil
 	}
 
 	if unavailable.Is(e) {
-		return server.CreateClusterType503JSONResponse{Error: e.Error()}, nil
+		return server.CreateClusterType503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

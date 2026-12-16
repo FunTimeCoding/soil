@@ -12,9 +12,9 @@ import (
 
 func New() *Security {
 	return &Security{
-		StaleAfter:        constant.StaleAfter,
-		TrackerStaleAfter: constant.TrackerStaleAfter,
-		Clock:             time.Now,
+		SnapshotMaximumAge: constant.SnapshotMaximumAge,
+		TrackerMaximumAge:  constant.TrackerMaximumAge,
+		Clock:              time.Now,
 		NationalDatabase: func() face.NationalDatabase {
 			return national_database.NewEnvironment()
 		},

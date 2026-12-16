@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PostAuthority(
@@ -16,15 +17,15 @@ func (s *Server) PostAuthority(
 	result, e := s.service.CreateAuthority(r.Body)
 
 	if validation.Is(e) {
-		return server.PostAuthority400JSONResponse{Error: e.Error()}, nil
+		return server.PostAuthority400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.PostAuthority404JSONResponse{Error: e.Error()}, nil
+		return server.PostAuthority404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if conflict.Is(e) {
-		return server.PostAuthority409JSONResponse{Error: e.Error()}, nil
+		return server.PostAuthority409JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

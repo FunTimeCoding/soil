@@ -8,7 +8,7 @@ import (
 
 func refused(o *option.Check) error {
 	if len(o.Paths) > 0 && o.Transcript != "" {
-		return validation.New(constant.PathsWithReach)
+		return validation.New(constant.ReachPathConflict)
 	}
 
 	return nil

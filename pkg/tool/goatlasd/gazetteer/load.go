@@ -2,6 +2,7 @@ package gazetteer
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 )
 
@@ -27,5 +28,11 @@ func Load(
 		return nil, g
 	}
 
-	return New(devices, machines, physical), nil
+	addresses, h := c.ListPrefixAddresses(q, constant.EveryAddress)
+
+	if h != nil {
+		return nil, h
+	}
+
+	return New(devices, machines, physical, addresses), nil
 }

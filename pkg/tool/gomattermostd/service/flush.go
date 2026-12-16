@@ -1,12 +1,14 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/watch/digest"
 	"github.com/funtimecoding/soil/pkg/watch/digest/event"
 	"time"
 )
 
 func (s *Service) flush(
+	x context.Context,
 	root string,
 	events []*event.Event,
 	now time.Time,
@@ -34,6 +36,7 @@ func (s *Service) flush(
 		}
 
 		f := s.notifier.Notify(
+			x,
 			v.Callsign,
 			digest.Build(v.Label(), combined),
 			v.DeliveryMode(),

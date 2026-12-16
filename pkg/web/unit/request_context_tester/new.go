@@ -14,7 +14,7 @@ func New() *request_context.Context {
 		"/hook",
 		strings.NewReader("payload"),
 	)
-	q.Header.Set(constant.Authorization, "Bearer secret")
+	q.Header.Set(constant.AuthorizationHeader, "Bearer secret")
 
 	return request_context.New(httptest.NewRecorder(), q)
 }

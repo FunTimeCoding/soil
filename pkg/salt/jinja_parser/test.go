@@ -7,20 +7,20 @@ import (
 
 func (p *Parser) test(node *expression.Expression) *expression.Expression {
 	start := p.next()
-	negated := p.isName(constant.KeywordNot)
+	negated := p.isName(constant.KeywordNegation)
 
 	if negated {
 		p.next()
 	}
 
-	result := at(start, constant.ExpressionKindTest, node)
+	result := positionedExpression(start, constant.ExpressionKindTest, node)
 	result.Name = p.dottedName()
 
 	switch {
 	case p.isOperator(constant.ParenOpen):
 		p.callArguments(result)
 	case p.testArgumentFollows():
-		if p.isName(constant.KeywordIs) {
+		if p.isName(constant.KeywordTest) {
 			p.fail("tests cannot be chained with is")
 		}
 
@@ -28,7 +28,7 @@ func (p *Parser) test(node *expression.Expression) *expression.Expression {
 	}
 
 	if negated {
-		return at(start, constant.ExpressionKindNot, result)
+		return positionedExpression(start, constant.ExpressionKindNot, result)
 	}
 
 	return result

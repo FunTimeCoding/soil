@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gomonitord/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gomonitord/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PutClaim(
@@ -14,7 +15,7 @@ func (s *Server) PutClaim(
 	c, e := s.service.ClaimItem(r.Body.Item, r.Body.Owner)
 
 	if validation.Is(e) {
-		return server.PutClaim400JSONResponse{Error: e.Error()}, nil
+		return server.PutClaim400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

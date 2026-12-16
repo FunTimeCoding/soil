@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) CreatePowerOutlet(
@@ -17,15 +18,15 @@ func (s *Server) CreatePowerOutlet(
 	o, e := s.service.CreatePowerOutlet(x, r.Name, r.Body.Name)
 
 	if not_found.Is(e) {
-		return server.CreatePowerOutlet404JSONResponse(*clientError(e)), nil
+		return server.CreatePowerOutlet404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if validation.Is(e) || ambiguous.Is(e) {
-		return server.CreatePowerOutlet400JSONResponse(*clientError(e)), nil
+		return server.CreatePowerOutlet400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.CreatePowerOutlet503JSONResponse{Error: e.Error()}, nil
+		return server.CreatePowerOutlet503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

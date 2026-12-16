@@ -13,8 +13,8 @@ func TestExtendedRequestExcludesHistoryRestore(t *testing.T) {
 	v := view_tester.New()
 	q := httptest.NewRequest(http.MethodGet, "/alfa", nil)
 	assert.False(t, v.IsExtendedRequest(q))
-	q.Header.Set(constant.ExtendedRequest, "true")
+	q.Header.Set(constant.ExtendedRequestHeader, "true")
 	assert.True(t, v.IsExtendedRequest(q))
-	q.Header.Set(constant.ExtendedRestore, "true")
+	q.Header.Set(constant.ExtendedRestoreHeader, "true")
 	assert.False(t, v.IsExtendedRequest(q))
 }

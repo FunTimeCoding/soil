@@ -35,8 +35,8 @@ func (s *Server) GetChannelHistory(
 	var g error
 	truncated := 0
 
-	if a.Since != "" {
-		since, f := parseMoment(a.Since)
+	if a.MaximumAge != "" {
+		since, f := parseMoment(a.MaximumAge)
 
 		if f != nil {
 			return response.Fail("invalid since format: %v", f)
@@ -91,7 +91,7 @@ func (s *Server) GetChannelHistory(
 			"showing the newest %d of %d posts since %s - narrow since or raise limit for more",
 			limit,
 			limit+truncated,
-			a.Since,
+			a.MaximumAge,
 		)
 	}
 

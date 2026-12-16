@@ -19,7 +19,10 @@ func StatusUpstream(m *http.ServeMux) {
 				w http.ResponseWriter,
 				_ *http.Request,
 			) {
-				w.Header().Set(webConstant.ContentType, webConstant.Object)
+				w.Header().Set(
+					webConstant.ContentTypeHeader,
+					webConstant.Object,
+				)
 				w.WriteHeader(status)
 				web.Encode(
 					w,
@@ -42,7 +45,10 @@ func StatusUpstream(m *http.ServeMux) {
 			w http.ResponseWriter,
 			_ *http.Request,
 		) {
-			w.Header().Set(webConstant.ContentType, webConstant.MarkupUnicode)
+			w.Header().Set(
+				webConstant.ContentTypeHeader,
+				webConstant.MarkupUnicode,
+			)
 			w.WriteHeader(http.StatusServiceUnavailable)
 			_, e := w.Write([]byte("<html>maintenance</html>"))
 			errors.PanicOnError(e)
@@ -63,7 +69,7 @@ func StatusUpstream(m *http.ServeMux) {
 			w http.ResponseWriter,
 			_ *http.Request,
 		) {
-			w.Header().Set(webConstant.ContentType, webConstant.Object)
+			w.Header().Set(webConstant.ContentTypeHeader, webConstant.Object)
 			w.Header().Set("Content-Length", "64")
 			w.WriteHeader(http.StatusOK)
 			_, e := w.Write([]byte("{"))

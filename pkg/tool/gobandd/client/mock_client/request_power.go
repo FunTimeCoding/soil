@@ -8,9 +8,13 @@ import (
 )
 
 func (c *Client) RequestPower(
-	_ context.Context,
+	x context.Context,
 	p client.PowerRequest,
 ) (*client.PowerResult, error) {
+	if e := x.Err(); e != nil {
+		return nil, e
+	}
+
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

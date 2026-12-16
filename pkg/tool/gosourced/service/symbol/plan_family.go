@@ -55,7 +55,7 @@ func planFamily(
 		)
 	}
 
-	outside, dropped := familyOutside(
+	foreign, dropped := foreignFamily(
 		face.FromSnapshot(snapshot, all),
 		snapshot,
 		all,
@@ -63,7 +63,7 @@ func planFamily(
 	)
 	refusals = slices.Concat(
 		refusals,
-		outside,
+		foreign,
 		familyCollisions(all, members, n.NewName),
 		familyGenerated(all, set, members),
 	)

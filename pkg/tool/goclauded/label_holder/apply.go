@@ -1,11 +1,13 @@
 package label_holder
 
 import (
+	"context"
 	"errors"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/face"
 )
 
 func Apply(
+	x context.Context,
 	l face.Labeller,
 	p *Plan,
 	r *Rule,
@@ -15,6 +17,7 @@ func Apply(
 
 	for _, u := range p.Unset {
 		if _, e := l.ReleaseLabel(
+			x,
 			u.Identifier,
 			r.Key,
 			u.Value,
@@ -28,7 +31,7 @@ func Apply(
 		return p.Holder, errors.Join(failures...)
 	}
 
-	claimed, e := adopt(l, p.Adopt, r, from)
+	claimed, e := adopt(x, l, p.Adopt, r, from)
 
 	if e != nil {
 		failures = append(failures, e)

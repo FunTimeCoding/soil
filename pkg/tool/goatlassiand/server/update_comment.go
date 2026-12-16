@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) UpdateComment(
@@ -16,19 +17,19 @@ func (s *Server) UpdateComment(
 	e := s.service.UpdateComment(x, r.Key, r.Identifier, r.Body.Body)
 
 	if validation.Is(e) {
-		return server.UpdateComment400JSONResponse{Error: e.Error()}, nil
+		return server.UpdateComment400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if forbidden.Is(e) {
-		return server.UpdateComment403JSONResponse{Error: e.Error()}, nil
+		return server.UpdateComment403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.UpdateComment404JSONResponse{Error: e.Error()}, nil
+		return server.UpdateComment404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.UpdateComment503JSONResponse{Error: e.Error()}, nil
+		return server.UpdateComment503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

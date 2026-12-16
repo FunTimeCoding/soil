@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ListStorageContent(
@@ -17,11 +18,11 @@ func (s *Server) ListStorageContent(
 	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
-		return server.ListStorageContent404JSONResponse(*clientError(e)), nil
+		return server.ListStorageContent404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_selected.Is(e) {
-		return server.ListStorageContent400JSONResponse(*clientError(e)), nil
+		return server.ListStorageContent400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {
@@ -32,13 +33,13 @@ func (s *Server) ListStorageContent(
 
 	switch {
 	case validation.Is(e):
-		return server.ListStorageContent400JSONResponse(*clientError(e)), nil
+		return server.ListStorageContent400JSONResponse(*error_response.New(e)), nil
 	case not_found.Is(e):
-		return server.ListStorageContent404JSONResponse(*clientError(e)), nil
+		return server.ListStorageContent404JSONResponse(*error_response.New(e)), nil
 	case forbidden.Is(e):
-		return server.ListStorageContent403JSONResponse(*clientError(e)), nil
+		return server.ListStorageContent403JSONResponse(*error_response.New(e)), nil
 	case unavailable.Is(e):
-		return server.ListStorageContent503JSONResponse(*clientError(e)), nil
+		return server.ListStorageContent503JSONResponse(*error_response.New(e)), nil
 	case e != nil:
 		return server.ListStorageContent500JSONResponse(*s.answer(x, e)), nil
 	}

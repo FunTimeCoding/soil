@@ -37,7 +37,7 @@ func collect(
 		&client.GetLogsParams{
 			Instance: &o.Instance,
 			Query:    query,
-			Start:    new(o.Since.String()),
+			Start:    new(o.MaximumAge.String()),
 			Limit:    new(o.Limit),
 		},
 	)

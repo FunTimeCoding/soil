@@ -13,12 +13,12 @@ func TestDigestWhoseNotifyFailedArrivesOnNextFlush(t *testing.T) {
 	o.Subscribe(t, "alfa", "kilo", "")
 	o.Roster.Fail(not_found.New(constant.ParameterCallsign, "kilo"))
 	o.Reply("bravo", "alfa", "first message")
-	assert.Count(t, 1, o.Service.FlushDue())
+	assert.Count(t, 1, o.Service.FlushDue(t.Context()))
 	o.Roster.Fail(nil)
-	assert.Count(t, 0, o.Service.FlushDue())
+	assert.Count(t, 0, o.Service.FlushDue(t.Context()))
 	assert.Count(t, 1, o.Roster.Notes())
 	assert.StringContains(t, "first message", o.Roster.Notes()[0].Body)
-	assert.Count(t, 0, o.Service.FlushDue())
+	assert.Count(t, 0, o.Service.FlushDue(t.Context()))
 	assert.Count(t, 1, o.Roster.Notes())
 }
 
@@ -27,10 +27,10 @@ func TestPendingDigestCombinesWithNewerReplies(t *testing.T) {
 	o.Subscribe(t, "alfa", "kilo", "")
 	o.Roster.Fail(not_found.New(constant.ParameterCallsign, "kilo"))
 	o.Reply("bravo", "alfa", "first message")
-	o.Service.FlushDue()
+	o.Service.FlushDue(t.Context())
 	o.Roster.Fail(nil)
 	o.Reply("charlie", "alfa", "second message")
-	assert.Count(t, 0, o.Service.FlushDue())
+	assert.Count(t, 0, o.Service.FlushDue(t.Context()))
 	assert.Count(t, 1, o.Roster.Notes())
 	assert.StringContains(t, "2 new", o.Roster.Notes()[0].Body)
 	assert.StringContains(t, "first message", o.Roster.Notes()[0].Body)
@@ -42,20 +42,23 @@ func TestFailingSubscriberIsReportedOncePerEpisode(t *testing.T) {
 	o.Subscribe(t, "alfa", "kilo", "")
 	o.Roster.Fail(not_found.New(constant.ParameterCallsign, "kilo"))
 	o.Reply("bravo", "alfa", "first message")
-	assert.Count(t, 1, o.Service.FlushDue())
-	assert.Count(t, 0, o.Service.FlushDue())
-	assert.Count(t, 0, o.Service.FlushDue())
+	assert.Count(t, 1, o.Service.FlushDue(t.Context()))
+	assert.Count(t, 0, o.Service.FlushDue(t.Context()))
+	assert.Count(t, 0, o.Service.FlushDue(t.Context()))
 }
 
 func TestOnlyFailedSubscriberIsRetried(t *testing.T) {
 	o := subscribed.New(t)
 	o.Subscribe(t, "alfa", "kilo", "")
 	o.Subscribe(t, "alfa", "lima", "")
-	o.Roster.FailFor("kilo", not_found.New(constant.ParameterCallsign, "kilo"))
+	o.Roster.SetFailure(
+		"kilo",
+		not_found.New(constant.ParameterCallsign, "kilo"),
+	)
 	o.Reply("bravo", "alfa", "first message")
-	o.Service.FlushDue()
-	o.Roster.FailFor("kilo", nil)
-	o.Service.FlushDue()
+	o.Service.FlushDue(t.Context())
+	o.Roster.SetFailure("kilo", nil)
+	o.Service.FlushDue(t.Context())
 	var kilo, lima int
 
 	for _, v := range o.Roster.Notes() {
@@ -76,10 +79,10 @@ func TestPendingDigestOfUnsubscribedThreadIsDropped(t *testing.T) {
 	o.Subscribe(t, "alfa", "kilo", "")
 	o.Roster.Fail(not_found.New(constant.ParameterCallsign, "kilo"))
 	o.Reply("bravo", "alfa", "first message")
-	o.Service.FlushDue()
+	o.Service.FlushDue(t.Context())
 	_, e := o.Service.Unsubscribe("kilo", "alfa")
 	assert.FatalOnError(t, e)
 	o.Roster.Fail(nil)
-	assert.Count(t, 0, o.Service.FlushDue())
+	assert.Count(t, 0, o.Service.FlushDue(t.Context()))
 	assert.Count(t, 0, o.Roster.Notes())
 }

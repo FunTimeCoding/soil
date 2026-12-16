@@ -9,7 +9,7 @@ type Message struct {
 	Deleted     *time.Time `json:"deletedDateTime"`
 	Subject     string     `json:"subject"`
 	WebLocator  string     `json:"webUrl"`
-	From        *Sender    `json:"from"`
+	Sender      *Sender    `json:"from"`
 	Body        Body       `json:"body"`
 	Replies     []Message  `json:"replies"`
 }

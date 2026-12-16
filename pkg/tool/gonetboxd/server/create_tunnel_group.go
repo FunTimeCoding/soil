@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) CreateTunnelGroup(
@@ -15,11 +16,11 @@ func (s *Server) CreateTunnelGroup(
 	g, e := s.service.CreateTunnelGroup(x, r.Body.Name)
 
 	if validation.Is(e) {
-		return server.CreateTunnelGroup400JSONResponse(*clientError(e)), nil
+		return server.CreateTunnelGroup400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.CreateTunnelGroup503JSONResponse{Error: e.Error()}, nil
+		return server.CreateTunnelGroup503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

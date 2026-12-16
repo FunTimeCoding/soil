@@ -12,7 +12,7 @@ func (s *Service) saveImpression(
 	capturedAt time.Time,
 ) error {
 	return s.memoryGuard.Attempt(
-		x,
+		context.WithoutCancel(x),
 		func(y context.Context) error {
 			return s.memory.PostImpressions(y, content, source, capturedAt)
 		},

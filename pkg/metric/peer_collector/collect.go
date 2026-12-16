@@ -19,6 +19,19 @@ func (c *Collector) Collect(m chan<- prometheus.Metric) {
 			up,
 			p.Name(),
 		)
+
+		if a, okay := p.(face.PeerAddress); okay {
+			if h := host(a.Address()); h != "" {
+				m <- prometheus.MustNewConstMetric(
+					c.dialed,
+					prometheus.GaugeValue,
+					1,
+					p.Name(),
+					h,
+				)
+			}
+		}
+
 		o, okay := p.(face.PeerOutcomes)
 
 		if !okay {

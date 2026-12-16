@@ -27,7 +27,7 @@ func TestTagsReadsPage(t *testing.T) {
 	r := s.Last()
 	assert.String(t, "/v2/repositories/library/alfa/tags", r.URL.Path)
 	assert.String(t, "100", r.URL.Query().Get(constant.PageSizeParameter))
-	assert.String(t, "application/json", r.Header.Get(webConstant.Accept))
+	assert.String(t, "application/json", r.Header.Get(webConstant.AcceptHeader))
 }
 
 func TestMissingImageIsNotFound(t *testing.T) {

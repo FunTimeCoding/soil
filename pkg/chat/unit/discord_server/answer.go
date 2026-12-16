@@ -12,7 +12,7 @@ func answer(
 	status int,
 	v any,
 ) {
-	w.Header().Set(webConstant.ContentType, webConstant.Object)
+	w.Header().Set(webConstant.ContentTypeHeader, webConstant.Object)
 	w.WriteHeader(status)
 	_, e := w.Write(notation.Marshal(v))
 	errors.PanicOnError(e)

@@ -6,5 +6,5 @@ func New(
 	from string,
 	to string,
 ) *Range {
-	return &Range{Name: name, Path: path, From: from, To: to}
+	return &Range{Name: name, Path: path, Source: from, Target: to}
 }

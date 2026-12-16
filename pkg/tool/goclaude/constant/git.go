@@ -69,10 +69,10 @@ var (
 		"show",
 		"store",
 	}
-	GitStashReadVerbs   = []string{"list", "show"}
-	GitDryRunOptions    = []string{"-n", "--dry-run"}
-	GitQuietOptions     = []string{"-q", "--quiet"}
-	GitOptionsWithValue = []string{
+	GitStashReadVerbs = []string{"list", "show"}
+	GitDryRunOptions  = []string{"-n", "--dry-run"}
+	GitQuietOptions   = []string{"-q", "--quiet"}
+	GitValueOptions   = []string{
 		"-C",
 		"-c",
 		"--git-dir",

@@ -12,14 +12,14 @@ func (p *Parser) subparse(ends []string) []*node.Node {
 	for t := p.current(); t != nil; t = p.current() {
 		switch t.Kind {
 		case constant.TokenKindText:
-			output = p.outputFor(output, &body, t)
-			text := nodeAt(p.next(), constant.NodeKindText)
+			output = p.openOutput(output, &body, t)
+			text := positionedNode(p.next(), constant.NodeKindText)
 			text.Text = t.Text
 			output.Body = append(output.Body, text)
 		case constant.TokenKindVariableBegin:
-			output = p.outputFor(output, &body, t)
+			output = p.openOutput(output, &body, t)
 			p.next()
-			printed := nodeAt(t, constant.NodeKindPrint)
+			printed := positionedNode(t, constant.NodeKindPrint)
 			printed.Expression = p.tuple(false, p.conditional)
 			p.expect(constant.TokenKindVariableEnd, "")
 			output.Body = append(output.Body, printed)

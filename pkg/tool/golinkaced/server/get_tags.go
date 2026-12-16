@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/forbidden"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/golinkaced/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetTags(
@@ -20,11 +21,11 @@ func (s *Server) GetTags(
 	v, e := s.service.TagsPage(x, page)
 
 	if forbidden.Is(e) {
-		return server.GetTags403JSONResponse{Error: e.Error()}, nil
+		return server.GetTags403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.GetTags503JSONResponse{Error: e.Error()}, nil
+		return server.GetTags503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

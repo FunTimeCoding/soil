@@ -1,6 +1,7 @@
 package worker
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/github/run"
 	"github.com/funtimecoding/soil/pkg/log/logger"
@@ -11,7 +12,7 @@ import (
 )
 
 func New(
-	latest func() (map[run_key.Key]*run.Run, error),
+	latest func(context.Context) (map[run_key.Key]*run.Run, error),
 	owner string,
 	interval time.Duration,
 	l *logger.Logger,
@@ -27,7 +28,7 @@ func New(
 	)
 	y.MustRegister(g)
 	result := &Worker{latest: latest, owner: owner, gauge: g}
-	result.clock = worker.NewEvery(result.tick, l, r, interval)
+	result.clock = worker.New(result.tick, l, r, interval)
 
 	return result
 }

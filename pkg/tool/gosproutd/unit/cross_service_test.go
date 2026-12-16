@@ -79,17 +79,17 @@ func TestSessionWithoutHookReportsUnknown(t *testing.T) {
 func TestSproutReachesCoordinator(t *testing.T) {
 	s := cross_service_tester.New(t)
 	s.Goclauded.NewSession()
-	targets, e := s.Coordinator.RecentSessions(10)
+	targets, e := s.Coordinator.RecentSessions(t.Context(), 10)
 	assert.FatalOnError(t, e)
 	assert.True(t, len(targets) > 0)
 }
 
 func TestCoordinatorSeesOnlyItsOwnSessions(t *testing.T) {
 	s := cross_service_tester.New(t)
-	before, e := s.Coordinator.RecentSessions(10)
+	before, e := s.Coordinator.RecentSessions(t.Context(), 10)
 	assert.FatalOnError(t, e)
 	s.Goclauded.NewSession()
-	after, f := s.Coordinator.RecentSessions(10)
+	after, f := s.Coordinator.RecentSessions(t.Context(), 10)
 	assert.FatalOnError(t, f)
 	assert.Integer(t, len(before)+1, len(after))
 }

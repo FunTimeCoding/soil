@@ -20,7 +20,7 @@ func (p *Page) compose() gomponents.Node {
 			Placeholder(join.Empty("Message #", p.view.Channel.Name())).
 			Required().
 			Swap(constant.MessageListTarget, webConstant.SwapOuter).
-			ResetAfter().
+			Reset().
 			Inline().
 			Node(),
 	)

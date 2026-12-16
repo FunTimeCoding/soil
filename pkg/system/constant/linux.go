@@ -31,6 +31,15 @@ const (
 	SystemdFailedSubState         = "failed"
 	SystemdActiveEnterTimestamp   = "ActiveEnterTimestamp"
 	SystemdExecMainStartTimestamp = "ExecMainStartTimestamp"
+	SystemdExecMainExitTimestamp  = "ExecMainExitTimestamp"
+
+	SystemdActiveStateProperty = "ActiveState"
+	SystemdSubStateProperty    = "SubState"
+	SystemdLoadStateProperty   = "LoadState"
+	SystemdResultProperty      = "Result"
+
+	SystemdUnixTimestamp = "--timestamp=unix"
+	SystemdUnixPrefix    = "@"
 )
 
 var (

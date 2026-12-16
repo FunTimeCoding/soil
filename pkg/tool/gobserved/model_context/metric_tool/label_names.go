@@ -29,8 +29,8 @@ func (s *Server) labelNames(
 
 	span := time.Hour
 
-	if a.Since != "" {
-		d, f := time.ParseDuration(a.Since)
+	if a.MaximumAge != "" {
+		d, f := time.ParseDuration(a.MaximumAge)
 
 		if f != nil {
 			return response.Fail("invalid since: %s", f)

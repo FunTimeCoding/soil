@@ -2,6 +2,7 @@ package backup
 
 import (
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
+	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/relational/backup"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/face"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/inventory/instance"
@@ -14,4 +15,5 @@ type Service struct {
 	store     *backup.Store
 	holders   face.Holders
 	clock     func() time.Time
+	logger    *logger.Logger
 }

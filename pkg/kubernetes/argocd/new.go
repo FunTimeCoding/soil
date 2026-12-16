@@ -22,6 +22,6 @@ func New(
 	return &Client{
 		requester: requester.New(l).
 			WithAuthorizer(bearer.New(token)).
-			WithHeader(webConstant.Accept, webConstant.Object),
+			WithHeader(webConstant.AcceptHeader, webConstant.Object),
 	}
 }

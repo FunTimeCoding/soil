@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) DeleteCustomField(
@@ -17,19 +18,19 @@ func (s *Server) DeleteCustomField(
 	e := s.service.DeleteCustomField(x, r.Name)
 
 	if not_found.Is(e) {
-		return server.DeleteCustomField404JSONResponse(*clientError(e)), nil
+		return server.DeleteCustomField404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if validation.Is(e) || ambiguous.Is(e) {
-		return server.DeleteCustomField400JSONResponse(*clientError(e)), nil
+		return server.DeleteCustomField400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if conflict.Is(e) {
-		return server.DeleteCustomField409JSONResponse(*clientError(e)), nil
+		return server.DeleteCustomField409JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.DeleteCustomField503JSONResponse{Error: e.Error()}, nil
+		return server.DeleteCustomField503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

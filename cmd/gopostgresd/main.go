@@ -5,6 +5,7 @@ import (
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
 	"github.com/funtimecoding/soil/pkg/instrument"
 	"github.com/funtimecoding/soil/pkg/inventory"
+	relationalConstant "github.com/funtimecoding/soil/pkg/relational/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd"
 	gopostgresdConstant "github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/inventory/instance"
@@ -25,5 +26,6 @@ func main() {
 		a.GetString(argumentConstant.Inventory),
 	)
 	o.BackupDirectory = a.GetString(gopostgresdConstant.BackupDirectoryArgument)
+	o.BackupKeep = a.GetDuration(relationalConstant.BackupKeepArgument)
 	gopostgresd.Run(o, s)
 }

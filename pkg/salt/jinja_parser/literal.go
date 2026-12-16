@@ -11,7 +11,7 @@ func literal(
 	kind constant.LiteralKind,
 	value string,
 ) *expression.Expression {
-	result := at(t, constant.ExpressionKindConstant)
+	result := positionedExpression(t, constant.ExpressionKindConstant)
 	result.Literal = kind
 	result.Value = value
 

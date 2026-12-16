@@ -19,8 +19,8 @@ const (
 	Actor   = "actor"
 	Kind    = "kind"
 	Outcome = "outcome"
-	Since   = "since"
-	Until   = "until"
+	Start   = "since"
+	End     = "until"
 	Limit   = "limit"
 	GroupBy = "group_by"
 

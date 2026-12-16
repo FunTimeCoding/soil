@@ -17,5 +17,5 @@ func (s *Set) Resolve(explicit string) (*dashboard.Service, error) {
 		return nil, e
 	}
 
-	return s.For(name)
+	return s.Service(name)
 }

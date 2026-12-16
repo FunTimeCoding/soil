@@ -67,8 +67,8 @@ func TestModelContextSendWithoutDeliveryWakesNamedSession(t *testing.T) {
 	a.Client.MustCallTool(
 		constant.Send,
 		map[string]any{
-			constant.To:   []string{b.Name()},
-			constant.Body: "november",
+			constant.Recipients: []string{b.Name()},
+			constant.Body:       "november",
 		},
 	)
 	r, e := b.GeneratedClient.GetChannelWithResponse(
@@ -101,7 +101,7 @@ func TestModelContextSendRefusesCruise(t *testing.T) {
 	answer := a.Client.MustCallToolError(
 		constant.Send,
 		map[string]any{
-			constant.To:                []string{b.Name()},
+			constant.Recipients:        []string{b.Name()},
 			constant.Body:              "papa",
 			constant.DeliveryParameter: "cruise",
 		},

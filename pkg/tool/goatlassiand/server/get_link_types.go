@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/forbidden"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetLinkTypes(
@@ -14,11 +15,11 @@ func (s *Server) GetLinkTypes(
 	types, e := s.service.LinkTypes(x)
 
 	if forbidden.Is(e) {
-		return server.GetLinkTypes403JSONResponse{Error: e.Error()}, nil
+		return server.GetLinkTypes403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.GetLinkTypes503JSONResponse{Error: e.Error()}, nil
+		return server.GetLinkTypes503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetTransitions(
@@ -15,15 +16,15 @@ func (s *Server) GetTransitions(
 	transitions, e := s.service.Transitions(x, r.Key)
 
 	if forbidden.Is(e) {
-		return server.GetTransitions403JSONResponse{Error: e.Error()}, nil
+		return server.GetTransitions403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.GetTransitions404JSONResponse{Error: e.Error()}, nil
+		return server.GetTransitions404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.GetTransitions503JSONResponse{Error: e.Error()}, nil
+		return server.GetTransitions503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

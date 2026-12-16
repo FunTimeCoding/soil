@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/golinkaced/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) AppendTag(
@@ -15,15 +16,15 @@ func (s *Server) AppendTag(
 	result, f := s.service.AppendTag(x, int(r.Identifier), r.Body.Name)
 
 	if not_found.Is(f) {
-		return server.AppendTag404JSONResponse{Error: f.Error()}, nil
+		return server.AppendTag404JSONResponse(*error_response.New(f)), nil
 	}
 
 	if forbidden.Is(f) {
-		return server.AppendTag403JSONResponse{Error: f.Error()}, nil
+		return server.AppendTag403JSONResponse(*error_response.New(f)), nil
 	}
 
 	if unavailable.Is(f) {
-		return server.AppendTag503JSONResponse{Error: f.Error()}, nil
+		return server.AppendTag503JSONResponse(*error_response.New(f)), nil
 	}
 
 	if f != nil {

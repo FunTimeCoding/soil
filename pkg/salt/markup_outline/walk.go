@@ -16,10 +16,10 @@ func (b *Builder) walk(nodes []*node.Node) {
 		case constant.NodeKindPrint:
 			b.tag(n)
 			b.append(constant.PrintPlaceholder, n.Line)
-		case constant.NodeKindIf:
+		case constant.NodeKindConditional:
 			b.tag(n)
 			b.branches(n)
-		case constant.NodeKindFor:
+		case constant.NodeKindLoop:
 			b.tag(n)
 			b.within(constant.GuardKindLoop, n.Expression, nil, n.Line, n.Body)
 			b.within(

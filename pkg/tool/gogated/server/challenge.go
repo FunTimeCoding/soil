@@ -18,6 +18,6 @@ func challenge(
 		v = fmt.Sprintf("%s error=%q", constant.BearerScheme, code)
 	}
 
-	w.Header().Set(webConstant.Authenticate, v)
+	w.Header().Set(webConstant.ChallengeHeader, v)
 	w.WriteHeader(status)
 }

@@ -21,7 +21,7 @@ func TestLatestKeepsNewestCompletedRun(t *testing.T) {
 		"bravo",
 		service_tester.WorkflowRun(2, "main", "completed", "failure"),
 	)
-	v, e := o.Service().Latest()
+	v, e := o.Service().Latest(t.Context())
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 1, len(v))
 	assert.String(
@@ -45,7 +45,7 @@ func TestLatestSkipsRunInProgress(t *testing.T) {
 		"bravo",
 		service_tester.WorkflowRun(2, "main", "in_progress", ""),
 	)
-	v, e := o.Service().Latest()
+	v, e := o.Service().Latest(t.Context())
 	assert.FatalOnError(t, e)
 	assert.Integer(
 		t,
@@ -72,7 +72,7 @@ func TestLatestKeepsBranchesApart(t *testing.T) {
 		"charlie",
 		service_tester.WorkflowRun(3, "main", "completed", "success"),
 	)
-	v, e := o.Service().Latest()
+	v, e := o.Service().Latest(t.Context())
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 3, len(v))
 }

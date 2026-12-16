@@ -32,5 +32,5 @@ func (p *Parser) subscribed() *expression.Expression {
 		bounds = append(bounds, nil)
 	}
 
-	return at(start, constant.ExpressionKindSlice, bounds...)
+	return positionedExpression(start, constant.ExpressionKindSlice, bounds...)
 }

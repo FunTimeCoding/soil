@@ -17,9 +17,9 @@ import (
 
 func TestPushRange(t *testing.T) {
 	clone := repository_tester.New(t).Clone
-	repository_tester.NewAt(clone).Write("pkg/a.go", "package a\n")
-	repository_tester.NewAt(clone).Write("doc/x.md", "x\n")
-	repository_tester.NewAt(clone).Commit("work")
+	repository_tester.Open(clone).Write("pkg/a.go", "package a\n")
+	repository_tester.Open(clone).Write("doc/x.md", "x\n")
+	repository_tester.Open(clone).Commit("work")
 	r := changed.NewPush(clone)
 	assert.False(t, r.All)
 	assert.String(t, "origin/main..HEAD", r.String())
@@ -33,8 +33,8 @@ func TestPushRangeNothingToPush(t *testing.T) {
 
 func TestStagedRange(t *testing.T) {
 	clone := repository_tester.New(t).Clone
-	repository_tester.NewAt(clone).Write("staged.go", "package s\n")
-	repository_tester.NewAt(clone).Write("unstaged.go", "package u\n")
+	repository_tester.Open(clone).Write("staged.go", "package s\n")
+	repository_tester.Open(clone).Write("unstaged.go", "package u\n")
 	repository_tester.Command(clone, "add", "staged.go")
 	r := changed.NewStaged()
 	assert.String(t, "staged files", r.String())
@@ -51,10 +51,10 @@ func TestHookRanges(t *testing.T) {
 
 func TestExplicitRange(t *testing.T) {
 	clone := repository_tester.New(t).Clone
-	repository_tester.NewAt(clone).Write("one.go", "package one\n")
-	repository_tester.NewAt(clone).Commit("one")
-	repository_tester.NewAt(clone).Write("two.go", "package two\n")
-	repository_tester.NewAt(clone).Commit("two")
+	repository_tester.Open(clone).Write("one.go", "package one\n")
+	repository_tester.Open(clone).Commit("one")
+	repository_tester.Open(clone).Write("two.go", "package two\n")
+	repository_tester.Open(clone).Commit("two")
 	assert.Strings(
 		t,
 		[]string{"two.go"},
@@ -76,7 +76,7 @@ func TestUpstreamWithoutTracking(t *testing.T) {
 
 func TestInstallRefusesRedirectedHooksPath(t *testing.T) {
 	clone := repository_tester.New(t).Clone
-	repository_tester.NewAt(clone).Write(
+	repository_tester.Open(clone).Write(
 		constant.RootFile,
 		"pre-push:\n  - run: a\n",
 	)
@@ -87,13 +87,13 @@ func TestInstallRefusesRedirectedHooksPath(t *testing.T) {
 
 func TestInstallAndUninstall(t *testing.T) {
 	clone := repository_tester.New(t).Clone
-	repository_tester.NewAt(clone).Write(
+	repository_tester.Open(clone).Write(
 		constant.ToolFile,
 		"pre-push:\n  - run: a\npre-commit:\n  - run: b\n",
 	)
 	c := configuration.Load(clone)
 	foreign := filepath.Join(c.HooksDirectory(), "post-merge")
-	repository_tester.NewAt(c.HooksDirectory()).Write(
+	repository_tester.Open(c.HooksDirectory()).Write(
 		"post-merge",
 		"#!/bin/sh\necho theirs\n",
 	)
@@ -117,7 +117,7 @@ func TestInstallAndUninstall(t *testing.T) {
 
 func TestRunPreCommitUsesStagedFiles(t *testing.T) {
 	clone := repository_tester.New(t).Clone
-	repository_tester.NewAt(clone).Write(
+	repository_tester.Open(clone).Write(
 		constant.RootFile,
 		`pre-commit:
   - paths: ['**/*.go']
@@ -126,8 +126,8 @@ func TestRunPreCommitUsesStagedFiles(t *testing.T) {
     run: touch ran-doc
 `,
 	)
-	repository_tester.NewAt(clone).Write("a.go", "package a\n")
-	repository_tester.NewAt(clone).Write("doc/x.md", "x\n")
+	repository_tester.Open(clone).Write("a.go", "package a\n")
+	repository_tester.Open(clone).Write("doc/x.md", "x\n")
 	repository_tester.Command(clone, "add", "a.go")
 	o := option.New()
 	o.Hook = "pre-commit"
@@ -138,11 +138,11 @@ func TestRunPreCommitUsesStagedFiles(t *testing.T) {
 
 func TestRunCommitMessagePassesArgument(t *testing.T) {
 	clone := repository_tester.New(t).Clone
-	repository_tester.NewAt(clone).Write(
+	repository_tester.Open(clone).Write(
 		constant.RootFile,
 		"commit-msg:\n  - run: cp {1} seen-message\n",
 	)
-	repository_tester.NewAt(clone).Write("message.txt", "subject\n")
+	repository_tester.Open(clone).Write("message.txt", "subject\n")
 	o := option.New()
 	o.Hook = "commit-msg"
 	o.Arguments = []string{"message.txt"}
@@ -156,16 +156,16 @@ func TestRunCommitMessagePassesArgument(t *testing.T) {
 
 func TestUnstagedDetectsFixerOutput(t *testing.T) {
 	clone := repository_tester.New(t).Clone
-	repository_tester.NewAt(clone).Write("a.go", "package a\n")
-	repository_tester.NewAt(clone).Commit("add")
+	repository_tester.Open(clone).Write("a.go", "package a\n")
+	repository_tester.Open(clone).Commit("add")
 	assert.Count(t, 0, changed.Unstaged(clone))
-	repository_tester.NewAt(clone).Write("a.go", "package a // fixed\n")
+	repository_tester.Open(clone).Write("a.go", "package a // fixed\n")
 	assert.Strings(t, []string{"a.go"}, changed.Unstaged(clone))
 }
 
 func TestRunPrePushFiltersJobs(t *testing.T) {
 	clone := repository_tester.New(t).Clone
-	repository_tester.NewAt(clone).Write(
+	repository_tester.Open(clone).Write(
 		constant.ToolFile,
 		`pre-push:
   - paths: ['**/*.go']
@@ -175,8 +175,8 @@ func TestRunPrePushFiltersJobs(t *testing.T) {
   - run: touch ran-always
 `,
 	)
-	repository_tester.NewAt(clone).Write("pkg/a.go", "package a\n")
-	repository_tester.NewAt(clone).Commit("go change")
+	repository_tester.Open(clone).Write("pkg/a.go", "package a\n")
+	repository_tester.Open(clone).Commit("go change")
 	o := option.New()
 	o.Hook = "pre-push"
 	gohook.Run(configuration.Load(clone), o)
@@ -187,12 +187,12 @@ func TestRunPrePushFiltersJobs(t *testing.T) {
 
 func TestRunExplicitRange(t *testing.T) {
 	clone := repository_tester.New(t).Clone
-	repository_tester.NewAt(clone).Write(
+	repository_tester.Open(clone).Write(
 		constant.RootFile,
 		"pre-push:\n  - paths: [doc/]\n    run: touch ran-doc\n",
 	)
-	repository_tester.NewAt(clone).Write("doc/x.md", "x\n")
-	repository_tester.NewAt(clone).Commit("doc")
+	repository_tester.Open(clone).Write("doc/x.md", "x\n")
+	repository_tester.Open(clone).Commit("doc")
 	o := option.New()
 	o.Hook = "pre-push"
 	o.Base = "HEAD~1"
@@ -203,7 +203,7 @@ func TestRunExplicitRange(t *testing.T) {
 
 func TestRunHookWithoutJobs(t *testing.T) {
 	clone := repository_tester.New(t).Clone
-	repository_tester.NewAt(clone).Write(
+	repository_tester.Open(clone).Write(
 		constant.RootFile,
 		"pre-push:\n  - run: touch never\n",
 	)

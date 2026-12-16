@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetStatus(
@@ -17,11 +18,11 @@ func (s *Server) GetStatus(
 	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
-		return server.GetStatus404JSONResponse(*clientError(e)), nil
+		return server.GetStatus404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_selected.Is(e) {
-		return server.GetStatus400JSONResponse(*clientError(e)), nil
+		return server.GetStatus400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {
@@ -31,15 +32,15 @@ func (s *Server) GetStatus(
 	v, f := s.service.Status(x, instance)
 
 	if validation.Is(f) {
-		return server.GetStatus400JSONResponse(*clientError(f)), nil
+		return server.GetStatus400JSONResponse(*error_response.New(f)), nil
 	}
 
 	if forbidden.Is(f) {
-		return server.GetStatus403JSONResponse(*clientError(f)), nil
+		return server.GetStatus403JSONResponse(*error_response.New(f)), nil
 	}
 
 	if unavailable.Is(f) {
-		return server.GetStatus503JSONResponse(*clientError(f)), nil
+		return server.GetStatus503JSONResponse(*error_response.New(f)), nil
 	}
 
 	if f != nil {

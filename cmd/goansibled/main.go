@@ -30,6 +30,7 @@ func main() {
 	)
 	o.Playbook = a.Slice(argumentConstant.Playbook)
 	o.Site = environment.Optional(goansibledConstant.AnsibleSiteEnvironment)
+	o.Tenant = environment.Optional(goansibledConstant.AnsibleTenantEnvironment)
 	o.PostgresLocator = a.GetString(argumentConstant.Postgres)
 	o.LitePath = a.GetString(argumentConstant.Lite)
 

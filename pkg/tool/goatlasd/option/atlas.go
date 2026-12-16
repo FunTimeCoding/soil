@@ -2,6 +2,7 @@ package option
 
 import (
 	kubernetes "github.com/funtimecoding/soil/pkg/kubernetes/face"
+	atlas "github.com/funtimecoding/soil/pkg/tool/goatlasd/face"
 	netbox "github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	outpost "github.com/funtimecoding/soil/pkg/tool/gooutpostd/face"
 	opnsense "github.com/funtimecoding/soil/pkg/tool/gopnsensed/face"
@@ -24,4 +25,5 @@ type Atlas struct {
 	Lease           func() opnsense.Client
 	Process         func() process.Client
 	Outpost         func(host string) outpost.Client
+	Dependency      func() atlas.DependencySource
 }

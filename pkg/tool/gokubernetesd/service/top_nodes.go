@@ -15,7 +15,7 @@ func (s *Service) TopNodes(
 		x,
 		clusterName,
 		func(c *cluster.Cluster) ([]response.NodeMetrics, error) {
-			return topNodesOn(x, c)
+			return c.TopNodes(x)
 		},
 	)
 }

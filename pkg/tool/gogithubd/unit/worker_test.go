@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/github/run"
@@ -19,7 +20,7 @@ func TestPollDropsRunNoLongerLatest(t *testing.T) {
 	branches := []string{"main", "feature"}
 	y := prometheus.NewRegistry()
 	w := worker.New(
-		func() (map[run_key.Key]*run.Run, error) {
+		func(context.Context) (map[run_key.Key]*run.Run, error) {
 			b := branches[0]
 			branches = branches[1:]
 

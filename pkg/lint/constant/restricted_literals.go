@@ -21,4 +21,11 @@ var RestrictedLiterals = []restriction.Restriction{
 		},
 		Message: OwnedClientMessage,
 	},
+	{
+		Package:         ErrorResponsePackage,
+		Symbol:          "Error",
+		AllowedPackages: []string{ErrorResponsePackage},
+		Message:         ErrorResponseMessage,
+		Underlying:      true,
+	},
 }

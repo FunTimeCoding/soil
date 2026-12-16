@@ -1,6 +1,7 @@
 package worker
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/gobatteryd/constant"
@@ -11,7 +12,7 @@ import (
 )
 
 func New(
-	read func() *poll.Poll,
+	read func(context.Context) *poll.Poll,
 	interval time.Duration,
 	l *logger.Logger,
 	y *prometheus.Registry,
@@ -78,7 +79,7 @@ func New(
 		result.driver,
 		result.reachable,
 	)
-	result.clock = worker.NewEvery(result.tick, l, r, interval)
+	result.clock = worker.New(result.tick, l, r, interval)
 
 	return result
 }

@@ -12,7 +12,7 @@ func TestAddConcernRelativizesPath(t *testing.T) {
 	r := output.NewResultsWithDirectory("/Users/example/src/soil/")
 	r.AddConcern(
 		concern.NewFile(
-			"test",
+			constant.ExampleConcernKey,
 			"finding",
 			"/Users/example/src/soil/pkg/foo/bar.go",
 			false,

@@ -20,18 +20,18 @@ func (e *Evaluator) walk(
 		case constant.NodeKindExpressionStatement:
 			e.valueFailure(e.expressions.Value(n.Expression), reach)
 			e.mutation(n.Expression)
-		case constant.NodeKindAssign:
+		case constant.NodeKindAssignment:
 			e.assignment(n, reach)
-		case constant.NodeKindIf:
+		case constant.NodeKindConditional:
 			e.branchChain(n, reach)
-		case constant.NodeKindFor:
+		case constant.NodeKindLoop:
 			e.loopBody(n, reach)
 		case constant.NodeKindMacro, constant.NodeKindImport, constant.NodeKindSaltImport:
 			e.expressions.Assign(
 				n.Name,
 				value.NewKind(constant.ValueKindUnknown),
 			)
-		case constant.NodeKindFromImport:
+		case constant.NodeKindSelectiveImport:
 			e.importedNames(n)
 		}
 	}

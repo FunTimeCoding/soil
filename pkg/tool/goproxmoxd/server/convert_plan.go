@@ -20,8 +20,8 @@ func convertPlan(p *intent.Plan) server.ReconcilePlan {
 			server.ReconcileChange{
 				Name: c.Name,
 				Node: c.Node,
-				From: c.From,
-				To:   c.To,
+				From: c.Old,
+				To:   c.New,
 			},
 		)
 	}

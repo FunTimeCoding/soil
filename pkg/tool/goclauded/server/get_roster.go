@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"github.com/prometheus/common/model"
 	"time"
 )
@@ -19,12 +20,12 @@ func (s *Server) GetRoster(
 
 		if e != nil {
 			return server.GetRoster400JSONResponse(
-				server.Error{
-					Error: validation.New(
+				*error_response.New(
+					validation.New(
 						"seen_within is not a duration (24h, 7d): %s",
 						*r.Params.SeenWithin,
-					).Error(),
-				},
+					),
+				),
 			), nil
 		}
 
@@ -35,9 +36,7 @@ func (s *Server) GetRoster(
 
 	if e != nil {
 		if validation.Is(e) {
-			return server.GetRoster400JSONResponse(
-				server.Error{Error: e.Error()},
-			), nil
+			return server.GetRoster400JSONResponse(*error_response.New(e)), nil
 		}
 
 		return server.GetRoster500JSONResponse(*s.answer(x, e)), nil

@@ -18,7 +18,7 @@ func (c *Client) Read(
 		request.Get(constant.AnthropicUtilizationPath).
 			WithContext(x).
 			WithHeader(
-				webConstant.Authorization,
+				webConstant.AuthorizationHeader,
 				join.Space(webConstant.Bearer, token),
 			),
 	)

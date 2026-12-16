@@ -24,8 +24,8 @@ func (s *Server) listCertificates(
 		f.Revoked = &a.Revoked
 	}
 
-	if a.ExpiresBefore != "" {
-		before, e := time.Parse(time.RFC3339, a.ExpiresBefore)
+	if a.ExpiryCutoff != "" {
+		before, e := time.Parse(time.RFC3339, a.ExpiryCutoff)
 
 		if e != nil {
 			return response.Fail("expires_before is not a timestamp: %v", e)

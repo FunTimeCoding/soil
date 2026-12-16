@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/convert"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ListOpenIssues(
@@ -22,15 +23,15 @@ func (s *Server) ListOpenIssues(
 	result, e := s.service.OpenIssues(x, project)
 
 	if validation.Is(e) {
-		return server.ListOpenIssues400JSONResponse{Error: e.Error()}, nil
+		return server.ListOpenIssues400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if forbidden.Is(e) {
-		return server.ListOpenIssues403JSONResponse{Error: e.Error()}, nil
+		return server.ListOpenIssues403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.ListOpenIssues503JSONResponse{Error: e.Error()}, nil
+		return server.ListOpenIssues503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

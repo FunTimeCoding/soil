@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) CreateVirtualInterface(
@@ -17,15 +18,21 @@ func (s *Server) CreateVirtualInterface(
 	i, e := s.service.CreateVirtualInterface(x, r.Name, r.Body.Name)
 
 	if not_found.Is(e) {
-		return server.CreateVirtualInterface404JSONResponse(*clientError(e)), nil
+		return server.CreateVirtualInterface404JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if validation.Is(e) || ambiguous.Is(e) {
-		return server.CreateVirtualInterface400JSONResponse(*clientError(e)), nil
+		return server.CreateVirtualInterface400JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.CreateVirtualInterface503JSONResponse{Error: e.Error()}, nil
+		return server.CreateVirtualInterface503JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if e != nil {

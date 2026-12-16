@@ -23,5 +23,5 @@ func (c *Client) GetPage(
 		return "", e
 	}
 
-	return page_cursor.Next(h.Get(webConstant.Link))
+	return page_cursor.Next(h.Get(webConstant.LinkHeader))
 }

@@ -1,12 +1,13 @@
 package service
 
 import (
+	"context"
 	goclaudedConstant "github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/watch/digest"
 	"time"
 )
 
-func (s *Service) Purge() []error {
+func (s *Service) Purge(x context.Context) []error {
 	if s.watcher == nil {
 		return nil
 	}
@@ -30,6 +31,7 @@ func (s *Service) Purge() []error {
 
 	for callsign, labels := range dropped {
 		if f := s.notifier.Notify(
+			x,
 			callsign,
 			digest.Dropped(labels, s.purge),
 			goclaudedConstant.DeliveryQueued,

@@ -36,5 +36,6 @@ func main() {
 	o.Interval = a.GetDuration(argumentConstant.Interval)
 	o.Retention = a.GetDuration(goatlasdConstant.RetentionArgument)
 	peers(o)
+	dependencies(o)
 	goatlasd.Run(o, s)
 }

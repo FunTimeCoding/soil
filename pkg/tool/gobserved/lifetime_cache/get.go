@@ -4,7 +4,7 @@ func (c *Cache[V]) Get(
 	key string,
 	build func() (V, error),
 ) (V, error) {
-	e := c.entryFor(key)
+	e := c.loadOrStore(key)
 	e.mutex.Lock()
 	defer e.mutex.Unlock()
 

@@ -21,7 +21,7 @@ func (s *Server) retargetReferences(
 	var moves []*path_move.Move
 
 	for _, m := range a.Paths {
-		moves = append(moves, path_move.New(m.From, m.To))
+		moves = append(moves, path_move.New(m.Source, m.Target))
 	}
 
 	r, e := s.reference.RetargetReferences(

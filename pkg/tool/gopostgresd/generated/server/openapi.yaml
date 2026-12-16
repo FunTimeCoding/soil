@@ -624,6 +624,11 @@ components:
         tables:
           type: integer
           description: Table data entries in the dump, on the backup just written.
+        pruned:
+          type: array
+          items:
+            type: string
+          description: Backups of the instance removed after this one was written, older than the keep window and not the newest.
     BackupList:
       type: object
       required:
@@ -703,6 +708,15 @@ components:
       properties:
         error:
           type: string
+        class:
+          type: string
+          description: The error's class, which the caller takes before the status code; absent when the status says it.
+        remedy:
+          type: string
+          description: What clears the error, when the caller can act on it.
+      x-go-type: error_response.Error
+      x-go-type-import:
+        path: github.com/funtimecoding/soil/pkg/web/error_response
     ErrorResponse:
       type: object
       required: [error, event_identifier]

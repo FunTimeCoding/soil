@@ -1,8 +1,8 @@
 package argument
 
 type Timeline struct {
-	Since  string
-	Before string
+	Start  string
+	End    string
 	Kinds  []string
 	Limit  int
 	Offset int

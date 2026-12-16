@@ -32,8 +32,8 @@ func TestCredentialsStayOnTheirHost(t *testing.T) {
 	assert.FatalOnError(t, e)
 	_, e = r.Bytes(request.Absolute(join.Empty(other.URL, "/files/a.png")))
 	assert.FatalOnError(t, e)
-	assert.True(t, own.Last().Header.Get(constant.Authorization) != "")
-	assert.String(t, "", other.Last().Header.Get(constant.Authorization))
+	assert.True(t, own.Last().Header.Get(constant.AuthorizationHeader) != "")
+	assert.String(t, "", other.Last().Header.Get(constant.AuthorizationHeader))
 }
 
 func TestUnknownHostIsNotRetried(t *testing.T) {
@@ -72,7 +72,11 @@ func TestPatchSendsNotation(t *testing.T) {
 	assert.FatalOnError(t, e)
 	r := s.Last()
 	assert.String(t, http.MethodPatch, r.Method)
-	assert.String(t, "application/json", r.Header.Get(constant.ContentType))
+	assert.String(
+		t,
+		"application/json",
+		r.Header.Get(constant.ContentTypeHeader),
+	)
 	b, f := io.ReadAll(r.Body)
 	assert.FatalOnError(t, f)
 	assert.String(t, `{"name":"alfa"}`, string(b))

@@ -12,6 +12,7 @@ import (
 	atlas "github.com/funtimecoding/soil/pkg/tool/goatlasd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/metric"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/migrate"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/option"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/server"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/service"
@@ -68,9 +69,16 @@ func New(
 		m,
 	)
 	errors.PanicOnError(result.service.RestorePresences())
+	errors.PanicOnError(result.service.RestoreDependencies())
+
+	if o.Dependency != nil {
+		result.addDependency(o)
+	}
+
 	result.web = web.New(result.service)
 	result.clock = worker.New(result.service.Collect, o.Interval, l, m, r)
 	result.server = server.New(result.service, r, t)
+	result.modelContext = model_context.New(result.service, r, t, l)
 
 	return result
 }

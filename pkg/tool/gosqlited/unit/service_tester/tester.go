@@ -14,6 +14,7 @@ import (
 )
 
 type Tester struct {
+	Keep            time.Duration
 	Reporter        *memory.Memory
 	Directory       string
 	BackupDirectory string

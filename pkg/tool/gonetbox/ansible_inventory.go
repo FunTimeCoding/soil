@@ -14,6 +14,7 @@ func ansibleInventory(
 ) *cobra.Command {
 	var field string
 	var site string
+	var tenant string
 	result := &cobra.Command{
 		Use:   "ansible-inventory",
 		Short: "Print the Ansible inventory NetBox describes, one group per field value",
@@ -26,6 +27,7 @@ func ansibleInventory(
 				context.Background(),
 				field,
 				site,
+				tenant,
 			)
 
 			if e != nil {
@@ -48,6 +50,12 @@ func ansibleInventory(
 		gonetboxdConstant.Site,
 		"",
 		"site the caller dials from; a host at another site is dialled at its tunnel address",
+	)
+	result.Flags().StringVar(
+		&tenant,
+		gonetboxdConstant.Tenant,
+		"",
+		"tenants the inventory keeps to, comma-separated; a host of another tenant or none is left out",
 	)
 
 	return result

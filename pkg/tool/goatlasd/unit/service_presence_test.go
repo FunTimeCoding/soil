@@ -26,14 +26,14 @@ func TestPresenceResolvesItsPlace(t *testing.T) {
 		t.Context(),
 		"DELTA",
 		constant.PresenceAsleep,
-		constant.FixturePresenceSince,
+		constant.FixturePresenceStart,
 	)
 	assert.FatalOnError(t, f)
 	g := v.Service.Announce(
 		t.Context(),
 		"delta",
 		constant.PresenceAwake,
-		constant.FixturePresenceSince.Add(time.Hour),
+		constant.FixturePresenceStart.Add(time.Hour),
 	)
 	assert.FatalOnError(t, g)
 	held, h := v.Service.Presences()
@@ -44,7 +44,7 @@ func TestPresenceResolvesItsPlace(t *testing.T) {
 	assert.String(t, "awake", held[0].State)
 	assert.True(
 		t,
-		held[0].Since.Equal(constant.FixturePresenceSince.Add(time.Hour)),
+		held[0].Since.Equal(constant.FixturePresenceStart.Add(time.Hour)),
 	)
 }
 
@@ -55,7 +55,7 @@ func TestPresenceLoadsInventoryBeforeAnyCollection(t *testing.T) {
 		t.Context(),
 		constant.FixtureVirtualMachineNode,
 		constant.PresenceDarkWake,
-		constant.FixturePresenceSince,
+		constant.FixturePresenceStart,
 	)
 	assert.FatalOnError(t, e)
 	held, f := v.Service.Presences()
@@ -74,7 +74,7 @@ func TestPresenceResolvesThroughLastCollectionWhileInventoryAway(t *testing.T) {
 		t.Context(),
 		"delta",
 		constant.PresenceAsleep,
-		constant.FixturePresenceSince,
+		constant.FixturePresenceStart,
 	)
 	assert.FatalOnError(t, f)
 }
@@ -86,7 +86,7 @@ func TestPresenceRefusesPlaceOutsideInventory(t *testing.T) {
 		t.Context(),
 		"zulu",
 		constant.PresenceAsleep,
-		constant.FixturePresenceSince,
+		constant.FixturePresenceStart,
 	)
 	assert.True(t, not_found.Is(e))
 }
@@ -98,7 +98,7 @@ func TestPresenceRefusesUnknownState(t *testing.T) {
 		t.Context(),
 		"delta",
 		"napping",
-		constant.FixturePresenceSince,
+		constant.FixturePresenceStart,
 	)
 	assert.True(t, validation.Is(e))
 }
@@ -110,7 +110,7 @@ func TestPresenceUnavailableWhileInventoryAway(t *testing.T) {
 		t.Context(),
 		"delta",
 		constant.PresenceAsleep,
-		constant.FixturePresenceSince,
+		constant.FixturePresenceStart,
 	)
 	assert.True(t, unavailable.Is(e))
 }
@@ -130,7 +130,7 @@ func TestPresenceSeriesHoldOneStateAndCountEachAnnouncement(t *testing.T) {
 				t.Context(),
 				"delta",
 				s,
-				constant.FixturePresenceSince,
+				constant.FixturePresenceStart,
 			),
 		)
 	}
@@ -166,7 +166,7 @@ func TestPresenceSeriesSurviveRestart(t *testing.T) {
 			t.Context(),
 			"delta",
 			constant.PresenceAsleep,
-			constant.FixturePresenceSince,
+			constant.FixturePresenceStart,
 		),
 	)
 	y := prometheus.NewRegistry()

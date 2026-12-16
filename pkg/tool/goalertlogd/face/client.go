@@ -10,14 +10,6 @@ type Client interface {
 		x context.Context,
 		p *client.GetAlertsParams,
 	) ([]client.AlertsResponse, error)
-	GetAlertsAfter(
-		x context.Context,
-		p *client.GetAlertsAfterParams,
-	) ([]client.AlertsResponse, error)
-	GetAlertsByIdentifier(
-		x context.Context,
-		p *client.GetAlertsByIdentifierParams,
-	) ([]client.AlertsResponse, error)
 	GetRecentAlerts(
 		x context.Context,
 		p *client.GetRecentAlertsParams,

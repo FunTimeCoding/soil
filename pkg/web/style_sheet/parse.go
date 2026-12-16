@@ -1,5 +1,5 @@
 package style_sheet
 
 func Parse(css string) []*Rule {
-	return parseFrom(blankComments(css), 0)
+	return parseRules(blankComments(css), 0)
 }

@@ -25,11 +25,13 @@ func (s *Server) placeDetail(
 	errors.PanicOnError(e)
 	sightings, f := s.service.PlaceSightings(kind, name)
 	errors.PanicOnError(f)
+	dialed, g := s.service.PlaceDependencies(kind, name)
+	errors.PanicOnError(g)
 	s.view.RenderSummaryPage(
 		w,
 		name,
 		component.PlaceLocator(kind, name),
 		place_page.Summary(kind, len(placements), len(sightings)),
-		place_page.Detail(name, placements, sightings),
+		place_page.Detail(name, placements, sightings, dialed),
 	)
 }

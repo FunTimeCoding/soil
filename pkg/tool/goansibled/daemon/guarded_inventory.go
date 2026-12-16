@@ -15,13 +15,14 @@ func guardedInventory(
 		x context.Context,
 		field string,
 		site string,
+		tenant string,
 	) (string, error) {
 		var result string
 		e := g.Attempt(
 			x,
 			func(y context.Context) error {
 				var f error
-				result, f = c.AnsibleInventoryMarkup(y, field, site)
+				result, f = c.AnsibleInventoryMarkup(y, field, site, tenant)
 
 				return f
 			},

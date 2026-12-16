@@ -22,11 +22,7 @@ func checkLiteral(
 		return
 	}
 
-	o := named.Obj()
-
-	if o.Pkg() == nil ||
-		o.Pkg().Path() != rule.Package ||
-		o.Name() != rule.Symbol {
+	if !matches(p, named, rule) {
 		return
 	}
 

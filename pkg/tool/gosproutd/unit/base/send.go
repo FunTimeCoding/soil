@@ -15,7 +15,7 @@ func (s *Server) Send(
 ) (int, string) {
 	s.t.Helper()
 	v := s.Served()
-	q := v.Target(target).WithHeader(webConstant.ExtendedRequest, "true")
+	q := v.Target(target).WithHeader(webConstant.ExtendedRequestHeader, "true")
 
 	if values != nil {
 		q.WithMethod(http.MethodPost).

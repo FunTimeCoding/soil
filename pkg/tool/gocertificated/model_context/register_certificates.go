@@ -24,7 +24,7 @@ func (s *Server) registerCertificates() {
 				),
 			),
 			mcp.WithString(
-				constant.ExpiresBeforeParameter,
+				constant.ExpiryCutoffParameter,
 				mcp.Description(
 					"Only certificates expiring before this RFC3339 timestamp.",
 				),

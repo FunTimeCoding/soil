@@ -2,8 +2,9 @@ package server
 
 import (
 	"context"
-	"fmt"
+	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetSessionWindow(
@@ -24,13 +25,13 @@ func (s *Server) GetSessionWindow(
 
 	if len(blocks) == 0 {
 		return server.GetSessionWindow404JSONResponse(
-			server.Error{
-				Error: fmt.Sprintf(
+			*error_response.New(
+				not_found.Format(
 					"no block %s in conversation %s",
 					r.Params.Around,
 					r.Identifier,
 				),
-			},
+			),
 		), nil
 	}
 

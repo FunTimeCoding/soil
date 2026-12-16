@@ -14,8 +14,8 @@ func (s *Server) summary(
 	r mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	o := summary_option.New()
-	o.Since = r.GetString(constant.Since, "")
-	o.Until = r.GetString(constant.Until, "")
+	o.Start = r.GetString(constant.Start, "")
+	o.End = r.GetString(constant.End, "")
 	o.GroupBy = r.GetString(constant.GroupBy, constant.Tool)
 	o.Tool = r.GetString(constant.Tool, "")
 	o.Actor = r.GetString(constant.Actor, "")

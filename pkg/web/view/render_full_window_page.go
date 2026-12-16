@@ -19,6 +19,6 @@ func (v *View) RenderFullWindowPage(
 		WithFullWindow().
 		WithContent(content...).
 		Render()
-	w.Header().Set(constant.ContentType, constant.MarkupUnicode)
+	w.Header().Set(constant.ContentTypeHeader, constant.MarkupUnicode)
 	web.PanicOnWriteError(page.Render(w))
 }

@@ -12,14 +12,14 @@ func (c *Client) UpdateIssue(
 	organization string,
 	identifier string,
 	status string,
-	assignedTo string,
+	assignee string,
 ) (*response.Issue, error) {
 	var result response.Issue
 
 	if e := c.basic.Put(
 		x,
 		fmt.Sprintf("organizations/%s/issues/%s", organization, identifier),
-		update_request.New(status, assignedTo),
+		update_request.New(status, assignee),
 		&result,
 	); e != nil {
 		return nil, e

@@ -54,18 +54,18 @@ func (r *Requester) build(q *request.Request) (*http.Request, error) {
 	}
 
 	if q.ContentType != "" {
-		result.Header.Set(constant.ContentType, q.ContentType)
+		result.Header.Set(constant.ContentTypeHeader, q.ContentType)
 	}
 
-	if !q.Since.IsZero() {
+	if !q.ConditionalTime.IsZero() {
 		result.Header.Set(
-			constant.IfModifiedSince,
-			q.Since.UTC().Format(http.TimeFormat),
+			constant.ConditionalModifiedHeader,
+			q.ConditionalTime.UTC().Format(http.TimeFormat),
 		)
 	}
 
 	if r.userAgent != "" {
-		result.Header.Set(constant.UserAgent, r.userAgent)
+		result.Header.Set(constant.UserAgentHeader, r.userAgent)
 	}
 
 	for k, v := range r.header {

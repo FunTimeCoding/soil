@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetAffectedSystems(
@@ -14,7 +15,7 @@ func (s *Server) GetAffectedSystems(
 	result, e := s.system.Affected(r.Identifier)
 
 	if validation.Is(e) {
-		return server.GetAffectedSystems400JSONResponse{Error: e.Error()}, nil
+		return server.GetAffectedSystems400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

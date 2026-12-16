@@ -6,6 +6,7 @@ import (
 )
 
 func (n *Notifier) Notify(
+	x context.Context,
 	callsign string,
 	body string,
 	d goclaudedConstant.Delivery,
@@ -15,9 +16,9 @@ func (n *Notifier) Notify(
 	}
 
 	return n.guard.Attempt(
-		context.Background(),
-		func(context.Context) error {
-			return n.connector.Notify(callsign, n.source, body, d)
+		context.WithoutCancel(x),
+		func(y context.Context) error {
+			return n.connector.Notify(y, callsign, n.source, body, d)
 		},
 	)
 }

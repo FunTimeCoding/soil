@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/types/context_change"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) UpdateConfigurationContext(
@@ -29,18 +30,22 @@ func (s *Server) UpdateConfigurationContext(
 	result, e := s.service.UpdateConfigurationContext(x, r.Name, c)
 
 	if not_found.Is(e) {
-		return server.UpdateConfigurationContext404JSONResponse(*clientError(e)),
+		return server.UpdateConfigurationContext404JSONResponse(
+				*error_response.New(e),
+			),
 			nil
 	}
 
 	if validation.Is(e) || ambiguous.Is(e) {
-		return server.UpdateConfigurationContext400JSONResponse(*clientError(e)), nil
+		return server.UpdateConfigurationContext400JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.UpdateConfigurationContext503JSONResponse{
-				Error: e.Error(),
-			},
+		return server.UpdateConfigurationContext503JSONResponse(
+				*error_response.New(e),
+			),
 			nil
 	}
 

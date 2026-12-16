@@ -1658,6 +1658,12 @@ paths:
         schema:
           type: string
         description: Site the caller dials from. A host at another site is dialled at the address on its interface terminating a tunnel, where it has one. Absent means every host keeps its primary address.
+      - name: tenant
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Tenants the inventory keeps to, comma-separated, e.g. homelab. A device or virtual machine of another tenant, or of none, is left out whatever its playbook choices. Absent keeps every tenant.
       responses:
         "200":
           description: Ansible YAML inventory, one group per field value. Host variables are ansible_host - the tunnel address for a host off the caller's site, the primary address otherwise - and the keys of the ansible object in the host's configuration context, which override it.
@@ -5179,7 +5185,13 @@ components:
           type: string
         class:
           type: string
-          description: The error's class when the status code alone does not say it - validation, ambiguous and not_selected share the 400.
+          description: The error's class, which the caller takes before the status code; absent when the status says it.
+        remedy:
+          type: string
+          description: What clears the error, when the caller can act on it.
+      x-go-type: error_response.Error
+      x-go-type-import:
+        path: github.com/funtimecoding/soil/pkg/web/error_response
     ErrorResponse:
       type: object
       required: [error, event_identifier]

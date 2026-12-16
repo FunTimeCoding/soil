@@ -5,6 +5,7 @@ import (
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
 	"github.com/funtimecoding/soil/pkg/instrument"
 	"github.com/funtimecoding/soil/pkg/inventory"
+	relationalConstant "github.com/funtimecoding/soil/pkg/relational/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited"
 	gosqlitedConstant "github.com/funtimecoding/soil/pkg/tool/gosqlited/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/inventory/instance"
@@ -23,5 +24,6 @@ func main() {
 		a.GetString(argumentConstant.Inventory),
 	)
 	o.BackupDirectory = a.GetString(gosqlitedConstant.BackupDirectoryArgument)
+	o.BackupKeep = a.GetDuration(relationalConstant.BackupKeepArgument)
 	gosqlited.Run(o, s)
 }

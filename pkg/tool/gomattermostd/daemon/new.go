@@ -50,8 +50,8 @@ func New(
 		)
 		result.clocks = append(
 			result.clocks,
-			worker.NewEvery(v.FlushDue, l, r, o.FlushInterval),
-			worker.NewEvery(v.Purge, l, r, o.PurgeInterval),
+			worker.New(v.FlushDue, l, r, o.FlushInterval),
+			worker.New(v.Purge, l, r, o.PurgeInterval),
 		)
 	}
 
@@ -59,7 +59,7 @@ func New(
 		v.WithMonitor(monitor.New(m, g, o.Monitor, l))
 		result.clocks = append(
 			result.clocks,
-			worker.NewEvery(v.PollMonitor, l, r, o.Monitor.Interval),
+			worker.New(v.PollMonitor, l, r, o.Monitor.Interval),
 		)
 	}
 

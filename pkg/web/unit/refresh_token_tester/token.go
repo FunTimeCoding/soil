@@ -19,7 +19,7 @@ func (o *Tester) Token(a *refresh_token.Authorizer) (string, error) {
 	}
 
 	result, _ := strings.CutPrefix(
-		r.Header.Get(constant.Authorization),
+		r.Header.Get(constant.AuthorizationHeader),
 		key_value.Space(constant.Bearer, ""),
 	)
 

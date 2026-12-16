@@ -1,7 +1,9 @@
 package worker
 
-func (w *Worker) tick() []error {
-	p := w.read()
+import "context"
+
+func (w *Worker) tick(x context.Context) []error {
+	p := w.read(x)
 	w.reset()
 
 	for server, reachable := range p.Reachable {

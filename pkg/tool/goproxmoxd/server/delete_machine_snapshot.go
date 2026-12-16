@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) DeleteMachineSnapshot(
@@ -18,11 +19,15 @@ func (s *Server) DeleteMachineSnapshot(
 	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
-		return server.DeleteMachineSnapshot404JSONResponse(*clientError(e)), nil
+		return server.DeleteMachineSnapshot404JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if not_selected.Is(e) {
-		return server.DeleteMachineSnapshot400JSONResponse(*clientError(e)), nil
+		return server.DeleteMachineSnapshot400JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if e != nil {
@@ -45,15 +50,25 @@ func (s *Server) DeleteMachineSnapshot(
 
 	switch {
 	case validation.Is(e):
-		return server.DeleteMachineSnapshot400JSONResponse(*clientError(e)), nil
+		return server.DeleteMachineSnapshot400JSONResponse(
+			*error_response.New(e),
+		), nil
 	case not_found.Is(e):
-		return server.DeleteMachineSnapshot404JSONResponse(*clientError(e)), nil
+		return server.DeleteMachineSnapshot404JSONResponse(
+			*error_response.New(e),
+		), nil
 	case forbidden.Is(e):
-		return server.DeleteMachineSnapshot403JSONResponse(*clientError(e)), nil
+		return server.DeleteMachineSnapshot403JSONResponse(
+			*error_response.New(e),
+		), nil
 	case conflict.Is(e):
-		return server.DeleteMachineSnapshot409JSONResponse(*clientError(e)), nil
+		return server.DeleteMachineSnapshot409JSONResponse(
+			*error_response.New(e),
+		), nil
 	case unavailable.Is(e):
-		return server.DeleteMachineSnapshot503JSONResponse(*clientError(e)), nil
+		return server.DeleteMachineSnapshot503JSONResponse(
+			*error_response.New(e),
+		), nil
 	case e != nil:
 		return server.DeleteMachineSnapshot500JSONResponse(*s.answer(x, e)), nil
 	}

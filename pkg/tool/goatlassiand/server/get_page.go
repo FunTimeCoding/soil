@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/convert"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetPage(
@@ -16,15 +17,15 @@ func (s *Server) GetPage(
 	result, e := s.service.Page(x, r.Identifier, false)
 
 	if forbidden.Is(e) {
-		return server.GetPage403JSONResponse{Error: e.Error()}, nil
+		return server.GetPage403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.GetPage404JSONResponse{Error: e.Error()}, nil
+		return server.GetPage404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.GetPage503JSONResponse{Error: e.Error()}, nil
+		return server.GetPage503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

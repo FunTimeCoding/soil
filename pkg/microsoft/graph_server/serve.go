@@ -24,7 +24,7 @@ func (s *Server) serve(
 			Query:         r.URL.Query(),
 			Form:          r.PostForm,
 			Body:          string(body),
-			Authorization: r.Header.Get(webConstant.Authorization),
+			Authorization: r.Header.Get(webConstant.AuthorizationHeader),
 		},
 	)
 	queue := s.answers[r.URL.Path]
@@ -41,7 +41,7 @@ func (s *Server) serve(
 		s.answers[r.URL.Path] = queue[1:]
 	}
 
-	w.Header().Set(webConstant.ContentType, webConstant.Object)
+	w.Header().Set(webConstant.ContentTypeHeader, webConstant.Object)
 	w.WriteHeader(a.Status)
 	_, f := w.Write([]byte(a.Body))
 	errors.PanicOnError(f)

@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gopnsensed/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gopnsensed/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ListBlocklists(
@@ -20,7 +21,7 @@ func (s *Server) ListBlocklists(
 	result, e := s.service.Blocklists(x, phrase)
 
 	if unavailable.Is(e) {
-		return server.ListBlocklists503JSONResponse{Error: e.Error()}, nil
+		return server.ListBlocklists503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

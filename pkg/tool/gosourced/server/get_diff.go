@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetDiff(
@@ -12,12 +13,12 @@ func (s *Server) GetDiff(
 ) (server.GetDiffResponseObject, error) {
 	result, e := s.diff.DiffSymbols(
 		r.Params.Module,
-		text(r.Params.From),
-		text(r.Params.To),
+		text(r.Params.Source),
+		text(r.Params.Target),
 	)
 
 	if not_found.Is(e) {
-		return server.GetDiff404JSONResponse{Error: e.Error()}, nil
+		return server.GetDiff404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

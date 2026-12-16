@@ -18,6 +18,6 @@ func (v *View) Favicon(
 		return
 	}
 
-	w.Header().Set(constant.ContentType, constant.Graphic)
+	w.Header().Set(constant.ContentTypeHeader, constant.Graphic)
 	web.WriteBytes(w, http.StatusOK, favicon)
 }

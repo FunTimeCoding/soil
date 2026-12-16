@@ -13,7 +13,7 @@ func (o *Tester) System() *system.Service {
 		o.Debian(),
 		o.Score(),
 		o.now,
-		constant.StaleAfter,
-		constant.TrackerStaleAfter,
+		constant.SnapshotMaximumAge,
+		constant.TrackerMaximumAge,
 	)
 }

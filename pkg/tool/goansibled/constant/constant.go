@@ -26,6 +26,7 @@ const (
 	AnsibleDirectoryEnvironment = "ANSIBLE_DIRECTORY"
 	AnsiblePlaybookEnvironment  = "ANSIBLE_PLAYBOOK"
 	AnsibleSiteEnvironment      = "ANSIBLE_SITE"
+	AnsibleTenantEnvironment    = "ANSIBLE_TENANT"
 	PlaybookUsage               = "Comma-separated playbook paths relative to the ansible directory"
 
 	Command          = "ansible-playbook"
@@ -46,7 +47,7 @@ const (
 	HostCommandFile      = "host-command.yaml"
 	HostCommandProgram   = "ansible"
 	HostCommandPattern   = "%s:&%s"
-	HostCommandOutside   = "host %s is not in group %s"
+	HostCommandForeign   = "host %s is not in group %s"
 	ListHostsFailed      = "list hosts: %w: %s"
 	ListHostsFlag        = "--list-hosts"
 

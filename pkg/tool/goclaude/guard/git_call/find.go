@@ -23,7 +23,7 @@ func Find(c *shell_script.Call) *Call {
 
 		words = words[1:]
 
-		if slices.Contains(constant.GitOptionsWithValue, option) &&
+		if slices.Contains(constant.GitValueOptions, option) &&
 			len(words) > 0 {
 			words = words[1:]
 		}

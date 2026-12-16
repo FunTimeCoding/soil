@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) CreateAddressRange(
@@ -33,11 +34,11 @@ func (s *Server) CreateAddressRange(
 	)
 
 	if validation.Is(e) {
-		return server.CreateAddressRange400JSONResponse(*clientError(e)), nil
+		return server.CreateAddressRange400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.CreateAddressRange503JSONResponse{Error: e.Error()}, nil
+		return server.CreateAddressRange503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

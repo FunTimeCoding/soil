@@ -6,11 +6,11 @@ import (
 )
 
 func ClientAddress(r *http.Request) string {
-	if s := r.Header.Get(constant.ForwardedFor); s != "" {
+	if s := r.Header.Get(constant.ForwardedAddressHeader); s != "" {
 		return s
 	}
 
-	if s := r.Header.Get(constant.RealAddress); s != "" {
+	if s := r.Header.Get(constant.RealAddressHeader); s != "" {
 		return s
 	}
 

@@ -16,7 +16,7 @@ func TestStoreFaultCarriesItsOwnText(t *testing.T) {
 	s.Daemon().Close()
 	r, e := c.GetAlertsWithResponse(
 		context.Background(),
-		&client.GetAlertsParams{Name: "HighMemory"},
+		&client.GetAlertsParams{Name: new("HighMemory")},
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, http.StatusInternalServerError, r.StatusCode())

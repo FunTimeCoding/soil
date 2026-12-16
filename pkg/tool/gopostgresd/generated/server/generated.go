@@ -19,6 +19,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/oapi-codegen/runtime"
 )
@@ -29,7 +30,10 @@ type Backup struct {
 	Checksum *string `json:"checksum,omitempty"`
 	Instance string  `json:"instance"`
 	Name     string  `json:"name"`
-	Size     int64   `json:"size"`
+
+	// Pruned Backups of the instance removed after this one was written, older than the keep window and not the newest.
+	Pruned *[]string `json:"pruned,omitempty"`
+	Size   int64     `json:"size"`
 
 	// Tables Table data entries in the dump, on the backup just written.
 	Tables *int      `json:"tables,omitempty"`
@@ -48,9 +52,7 @@ type BackupRequest struct {
 }
 
 // Error defines model for Error.
-type Error struct {
-	Error string `json:"error"`
-}
+type Error = error_response.Error
 
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {
@@ -2219,33 +2221,36 @@ func (sh *strictHandler) DescribeTable(w http.ResponseWriter, r *http.Request, t
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
-	"AAAA//8=",
+	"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",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

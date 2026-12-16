@@ -53,7 +53,7 @@ func logCommand(
 		constant.CopyableUsage,
 	)
 	f.DurationVar(
-		&o.Since,
+		&o.MaximumAge,
 		argumentConstant.Since,
 		time.Hour,
 		"Time range to query",

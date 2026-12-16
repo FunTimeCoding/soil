@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetUsage(
@@ -15,15 +16,17 @@ func (s *Server) GetUsage(
 	m, okay := s.module.Module(r.Params.Module)
 
 	if !okay {
-		return server.GetUsage404JSONResponse{
-			Error: not_found.New(constant.ModuleKind, r.Params.Module).Error(),
-		}, nil
+		return server.GetUsage404JSONResponse(
+			*error_response.New(
+				not_found.New(constant.ModuleKind, r.Params.Module),
+			),
+		), nil
 	}
 
 	u, e := s.usage.Usage(m.Directory, r.Params.Package, r.Params.Type)
 
 	if validation.Is(e) {
-		return server.GetUsage400JSONResponse{Error: e.Error()}, nil
+		return server.GetUsage400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

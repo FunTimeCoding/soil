@@ -25,6 +25,16 @@ var FixtureRestrictions = []restriction.Restriction{
 	},
 }
 
+var FixtureUnderlyingRestrictions = []restriction.Restriction{
+	{
+		Package:         "example/fakehttp",
+		Symbol:          "Body",
+		AllowedPackages: []string{"example/blessed"},
+		Message:         "build bodies in the blessed package",
+		Underlying:      true,
+	},
+}
+
 var FixtureLiteralRestrictions = []restriction.Restriction{
 	{
 		Package:         "example/fakehttp",

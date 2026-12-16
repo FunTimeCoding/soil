@@ -23,5 +23,5 @@ func (p *Parser) list() *expression.Expression {
 
 	p.expect(constant.TokenKindOperator, constant.BracketClose)
 
-	return at(start, constant.ExpressionKindList, items...)
+	return positionedExpression(start, constant.ExpressionKindList, items...)
 }

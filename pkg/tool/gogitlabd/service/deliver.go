@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/store/subscription"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/request_event"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/watched_request"
@@ -39,6 +40,7 @@ func (s *Service) deliver(
 		}
 
 		e := s.digests.Notify(
+			context.Background(),
 			v.Callsign,
 			digest.Build(v.Label(), combined),
 			v.DeliveryMode(),

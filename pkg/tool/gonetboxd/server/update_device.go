@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/types/device_change"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) UpdateDevice(
@@ -36,15 +37,15 @@ func (s *Server) UpdateDevice(
 	d, e := s.service.UpdateDevice(x, r.Name, c)
 
 	if not_found.Is(e) {
-		return server.UpdateDevice404JSONResponse(*clientError(e)), nil
+		return server.UpdateDevice404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if validation.Is(e) || ambiguous.Is(e) {
-		return server.UpdateDevice400JSONResponse(*clientError(e)), nil
+		return server.UpdateDevice400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.UpdateDevice503JSONResponse{Error: e.Error()}, nil
+		return server.UpdateDevice503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

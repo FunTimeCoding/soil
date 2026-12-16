@@ -1,6 +1,8 @@
 package cruise
 
-func (s *Service) Release() []error {
+import "context"
+
+func (s *Service) Release(context.Context) []error {
 	held, e := s.store.HeldCruiseSessions()
 
 	if e != nil {

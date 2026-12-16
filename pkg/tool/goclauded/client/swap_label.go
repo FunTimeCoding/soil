@@ -7,6 +7,7 @@ import (
 )
 
 func (c *Client) swapLabel(
+	x context.Context,
 	sessionIdentifier string,
 	key string,
 	expect string,
@@ -14,7 +15,7 @@ func (c *Client) swapLabel(
 	from string,
 ) (bool, error) {
 	_, e := c.PostSessionLabel(
-		context.Background(),
+		x,
 		sessionIdentifier,
 		client.PostSessionLabelJSONRequestBody{
 			Key:    key,

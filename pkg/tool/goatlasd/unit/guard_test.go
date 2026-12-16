@@ -12,6 +12,7 @@ func TestGuard(t *testing.T) {
 	v.VerifyGuarded(t, "/api/placements")
 	v.VerifyGuarded(t, "/api/places")
 	v.VerifyGuarded(t, "/api/sightings")
+	v.VerifyGuarded(t, "/api/dependencies")
 	v.VerifyFavicon(t)
 	v.VerifySignIn(t)
 }

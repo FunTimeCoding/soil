@@ -14,6 +14,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"github.com/oapi-codegen/runtime"
 )
 
@@ -23,7 +24,10 @@ type Backup struct {
 	Checksum *string `json:"checksum,omitempty"`
 	Instance string  `json:"instance"`
 	Name     string  `json:"name"`
-	Size     int64   `json:"size"`
+
+	// Pruned Backups of the instance removed after this one was written, older than the keep window and not the newest.
+	Pruned *[]string `json:"pruned,omitempty"`
+	Size   int64     `json:"size"`
 
 	// Tables Table data entries in the dump, on the backup just written.
 	Tables *int      `json:"tables,omitempty"`
@@ -42,9 +46,7 @@ type BackupRequest struct {
 }
 
 // Error defines model for Error.
-type Error struct {
-	Error string `json:"error"`
-}
+type Error = error_response.Error
 
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {

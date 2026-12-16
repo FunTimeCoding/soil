@@ -12,7 +12,7 @@ func answer(
 	status int,
 	body any,
 ) {
-	w.Header().Set(webConstant.ContentType, webConstant.Object)
+	w.Header().Set(webConstant.ContentTypeHeader, webConstant.Object)
 	w.WriteHeader(status)
 	errors.PanicOnError(json.NewEncoder(w).Encode(body))
 }

@@ -59,14 +59,6 @@ type Client interface {
 		x context.Context,
 		p *client.GetHistoryParams,
 	) ([]client.HistoryRecord, error)
-	GetHistoryAfter(
-		x context.Context,
-		p *client.GetHistoryAfterParams,
-	) ([]client.HistoryRecord, error)
-	GetHistoryByIdentifier(
-		x context.Context,
-		p *client.GetHistoryByIdentifierParams,
-	) ([]client.HistoryRecord, error)
 	GetHistoryRecent(
 		x context.Context,
 		p *client.GetHistoryRecentParams,

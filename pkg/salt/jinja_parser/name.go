@@ -17,7 +17,7 @@ func (p *Parser) name() *expression.Expression {
 		return literal(t, constant.LiteralKindNone, "")
 	}
 
-	result := at(t, constant.ExpressionKindName)
+	result := positionedExpression(t, constant.ExpressionKindName)
 	result.Name = t.Text
 
 	return result

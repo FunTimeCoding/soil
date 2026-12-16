@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PostGroup(
@@ -17,19 +18,19 @@ func (s *Server) PostGroup(
 	result, e := s.service.CreateGroup(x, r.Body.Name)
 
 	if validation.Is(e) {
-		return server.PostGroup400JSONResponse{Error: e.Error()}, nil
+		return server.PostGroup400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if forbidden.Is(e) {
-		return server.PostGroup403JSONResponse{Error: e.Error()}, nil
+		return server.PostGroup403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if conflict.Is(e) {
-		return server.PostGroup409JSONResponse{Error: e.Error()}, nil
+		return server.PostGroup409JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.PostGroup503JSONResponse{Error: e.Error()}, nil
+		return server.PostGroup503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

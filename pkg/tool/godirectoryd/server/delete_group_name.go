@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) DeleteGroupName(
@@ -16,15 +17,15 @@ func (s *Server) DeleteGroupName(
 	e := s.service.DeleteGroup(x, r.Name)
 
 	if not_found.Is(e) {
-		return server.DeleteGroupName404JSONResponse{Error: e.Error()}, nil
+		return server.DeleteGroupName404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if forbidden.Is(e) {
-		return server.DeleteGroupName403JSONResponse{Error: e.Error()}, nil
+		return server.DeleteGroupName403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.DeleteGroupName503JSONResponse{Error: e.Error()}, nil
+		return server.DeleteGroupName503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

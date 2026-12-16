@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/forbidden"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/golinkaced/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) Search(
@@ -20,11 +21,11 @@ func (s *Server) Search(
 	v, e := s.service.Search(x, r.Params.Query, entityType)
 
 	if forbidden.Is(e) {
-		return server.Search403JSONResponse{Error: e.Error()}, nil
+		return server.Search403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.Search503JSONResponse{Error: e.Error()}, nil
+		return server.Search503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

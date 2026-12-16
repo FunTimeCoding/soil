@@ -212,6 +212,40 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /api/probe:
+    post:
+      operationId: probeSystems
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProbeRequest"
+      responses:
+        "200":
+          description: Each host the probe reached, with its fresh row when stored.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProbeResult"
+        "404":
+          description: goansibled's inventory does not name the host.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: goansibled is not configured, or the probe failed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: goansibled is unavailable.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /api/systems:
     get:
       operationId: listSystems
@@ -693,6 +727,35 @@ components:
           description: Where apt finds this version, e.g. "http://deb.debian.org/debian bookworm-backports/main", or /var/lib/dpkg/status for the installed one.
           items:
             type: string
+    ProbeRequest:
+      type: object
+      properties:
+        host:
+          type: string
+          description: One host as goansibled's inventory names it; empty probes every host.
+    ProbeResult:
+      type: object
+      required: [hosts]
+      properties:
+        hosts:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProbeOutcome"
+    ProbeOutcome:
+      type: object
+      required: [host, result]
+      properties:
+        host:
+          type: string
+        result:
+          type: string
+          enum: [stored, skipped, failed]
+          description: stored - the snapshot replaced the system's previous one; skipped - the host did not answer; failed - its output was not stored.
+        detail:
+          type: string
+          description: goansibled's status and stderr for a skipped host, the error for a failed one.
+        system:
+          $ref: "#/components/schemas/SystemSummary"
     SystemSummary:
       type: object
       required:
@@ -1140,11 +1203,19 @@ components:
             type: string
     Error:
       type: object
-      required:
-      - error
+      required: [error]
       properties:
         error:
           type: string
+        class:
+          type: string
+          description: The error's class, which the caller takes before the status code; absent when the status says it.
+        remedy:
+          type: string
+          description: What clears the error, when the caller can act on it.
+      x-go-type: error_response.Error
+      x-go-type-import:
+        path: github.com/funtimecoding/soil/pkg/web/error_response
     ErrorResponse:
       type: object
       required:

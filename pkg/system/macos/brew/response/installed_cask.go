@@ -22,8 +22,8 @@ type InstalledCask struct {
 	Sha256                        string                   `json:"sha256"`
 	Artifacts                     []Artifact               `json:"artifacts"`
 	Caveats                       *string                  `json:"caveats"`
-	DependsOn                     CaskDependency           `json:"depends_on"`
-	ConflictsWith                 *CaskConflicts           `json:"conflicts_with"`
+	Dependencies                  CaskDependency           `json:"depends_on"`
+	Conflicts                     *CaskConflicts           `json:"conflicts_with"`
 	Container                     any                      `json:"container"`
 	Rename                        []any                    `json:"rename"`
 	AutoUpdates                   *bool                    `json:"auto_updates"`

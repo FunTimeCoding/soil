@@ -8,9 +8,9 @@ import (
 )
 
 func (s *Service) Summary(o *summary_option.Option) ([]summary_row.Row, error) {
-	if o.Since == "" && o.Span > 0 {
+	if o.Start == "" && o.Span > 0 {
 		start, _ := window.Whole().Bound(s.clock(), o.Span).Start()
-		o.Since = start.UTC().Format(time.RFC3339)
+		o.Start = start.UTC().Format(time.RFC3339)
 	}
 
 	return s.store.Summary(o)

@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ListDeviceTypes(
@@ -14,7 +15,7 @@ func (s *Server) ListDeviceTypes(
 	types, e := s.service.DeviceTypes(x)
 
 	if unavailable.Is(e) {
-		return server.ListDeviceTypes503JSONResponse{Error: e.Error()}, nil
+		return server.ListDeviceTypes503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

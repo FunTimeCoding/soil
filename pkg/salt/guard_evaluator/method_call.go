@@ -20,7 +20,7 @@ func methodCall(
 	}
 
 	switch kind {
-	case constant.BuiltinStartsWith, constant.BuiltinEndsWith:
+	case constant.BuiltinHasPrefix, constant.BuiltinHasSuffix:
 		if len(arguments) != 1 {
 			return value.NewKind(constant.ValueKindUnknown)
 		}

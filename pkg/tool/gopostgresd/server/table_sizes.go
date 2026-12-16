@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) TableSizes(
@@ -18,11 +19,11 @@ func (s *Server) TableSizes(
 	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
-		return server.TableSizes404JSONResponse(*clientError(e)), nil
+		return server.TableSizes404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_selected.Is(e) {
-		return server.TableSizes400JSONResponse(*clientError(e)), nil
+		return server.TableSizes400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {
@@ -38,19 +39,19 @@ func (s *Server) TableSizes(
 	rows, e := s.catalog.TableSizes(x, instance, schema)
 
 	if validation.Is(e) {
-		return server.TableSizes400JSONResponse(*clientError(e)), nil
+		return server.TableSizes400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if forbidden.Is(e) {
-		return server.TableSizes403JSONResponse(*clientError(e)), nil
+		return server.TableSizes403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if conflict.Is(e) {
-		return server.TableSizes409JSONResponse(*clientError(e)), nil
+		return server.TableSizes409JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.TableSizes503JSONResponse(*clientError(e)), nil
+		return server.TableSizes503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

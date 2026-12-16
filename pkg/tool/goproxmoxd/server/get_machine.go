@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetMachine(
@@ -18,11 +19,11 @@ func (s *Server) GetMachine(
 	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
-		return server.GetMachine404JSONResponse(*clientError(e)), nil
+		return server.GetMachine404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_selected.Is(e) {
-		return server.GetMachine400JSONResponse(*clientError(e)), nil
+		return server.GetMachine400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {
@@ -39,13 +40,13 @@ func (s *Server) GetMachine(
 
 	switch {
 	case validation.Is(e):
-		return server.GetMachine400JSONResponse(*clientError(e)), nil
+		return server.GetMachine400JSONResponse(*error_response.New(e)), nil
 	case not_found.Is(e):
-		return server.GetMachine404JSONResponse(*clientError(e)), nil
+		return server.GetMachine404JSONResponse(*error_response.New(e)), nil
 	case forbidden.Is(e):
-		return server.GetMachine403JSONResponse(*clientError(e)), nil
+		return server.GetMachine403JSONResponse(*error_response.New(e)), nil
 	case unavailable.Is(e):
-		return server.GetMachine503JSONResponse(*clientError(e)), nil
+		return server.GetMachine503JSONResponse(*error_response.New(e)), nil
 	case e != nil:
 		return server.GetMachine500JSONResponse(*s.answer(x, e)), nil
 	}

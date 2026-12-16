@@ -17,29 +17,29 @@ func DiffLines(r client.DiffResponse) []string {
 	result := []string{join.Space(counts...)}
 
 	for _, m := range r.Modules {
-		to := m.To
+		target := m.Target
 
-		if to == "" {
-			to = constant.StagedLabel
+		if target == "" {
+			target = constant.StagedLabel
 		}
 
 		result = append(
 			result,
-			join.Space(constant.ModuleLabel, m.Name, m.From, to),
+			join.Space(constant.ModuleLabel, m.Name, m.Source, target),
 		)
 	}
 
-	for _, file := range r.FromUnparsed {
+	for _, file := range r.SourceUnparsed {
 		result = append(
 			result,
-			join.Space(constant.UnparsedLabel, constant.FromSide, file),
+			join.Space(constant.UnparsedLabel, constant.SourceSide, file),
 		)
 	}
 
-	for _, file := range r.ToUnparsed {
+	for _, file := range r.TargetUnparsed {
 		result = append(
 			result,
-			join.Space(constant.UnparsedLabel, constant.ToSide, file),
+			join.Space(constant.UnparsedLabel, constant.TargetSide, file),
 		)
 	}
 

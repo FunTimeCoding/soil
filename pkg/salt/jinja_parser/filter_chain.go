@@ -12,7 +12,7 @@ func (p *Parser) filterChain(
 		switch {
 		case p.isOperator(constant.FilterPipe):
 			node = p.filter(node)
-		case p.isName(constant.KeywordIs):
+		case p.isName(constant.KeywordTest):
 			node = p.test(node)
 		case p.isOperator(constant.ParenOpen):
 			node = p.call(node)

@@ -14,7 +14,7 @@ const (
 	FirefoxTabsRequired       = "tab_ids is required"
 	FirefoxTabKind            = "tab"
 	FirefoxMatchedNothing     = "selector matched nothing: "
-	FirefoxNotFoundInTime     = "selector not found within timeout: "
+	FirefoxSelectorTimeout    = "selector not found within timeout: "
 	FirefoxPageNotLoaded      = "page not loaded: "
 	FirefoxHostPermission     = "Missing host permission for the tab"
 	FirefoxNotConnected       = "extension not connected"

@@ -2,6 +2,7 @@ package string_constant
 
 import (
 	"github.com/funtimecoding/soil/pkg/lint/constant"
+	sourceConstant "github.com/funtimecoding/soil/pkg/source/constant"
 	"path/filepath"
 	"slices"
 )
@@ -17,11 +18,17 @@ func ListedConstantFiles(
 		result = append(result, own)
 	}
 
-	result = append(result, list(filepath.Join(directory, "constant"))...)
+	result = append(
+		result,
+		list(filepath.Join(directory, sourceConstant.ConstantPackage))...,
+	)
 	current := filepath.Dir(directory)
 
 	for {
-		result = append(result, list(filepath.Join(current, "constant"))...)
+		result = append(
+			result,
+			list(filepath.Join(current, sourceConstant.ConstantPackage))...,
+		)
 
 		if filepath.Base(current) == constant.PackageDirectory {
 			break

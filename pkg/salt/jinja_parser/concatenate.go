@@ -18,5 +18,8 @@ func (p *Parser) concatenate() *expression.Expression {
 		return items[0]
 	}
 
-	return at(start, constant.ExpressionKindConcatenate, items...)
+	return positionedExpression(
+		start,
+		constant.ExpressionKindConcatenate,
+		items...)
 }

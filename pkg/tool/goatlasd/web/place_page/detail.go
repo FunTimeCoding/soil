@@ -2,6 +2,7 @@ package place_page
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/dependency"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/placement"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/sighting"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/web/component"
@@ -13,6 +14,7 @@ func Detail(
 	name string,
 	placements []*placement.Placement,
 	sightings []*sighting.Sighting,
+	dialed []*dependency.Dependency,
 ) gomponents.Node {
 	return gomponents.Group(
 		[]gomponents.Node{
@@ -25,6 +27,8 @@ func Detail(
 			),
 			html.H2(gomponents.Text(constant.NetworkHeading)),
 			component.SightingTable(sightings, constant.NothingSeen),
+			html.H2(gomponents.Text(constant.DialedHeading)),
+			component.DependencyTable(dialed, false, constant.NothingDialed),
 		},
 	)
 }

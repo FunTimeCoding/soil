@@ -23,7 +23,7 @@ func New(
 	}
 
 	if result.token != "" {
-		c.DefaultHeader[webConstant.Authorization] = key_value.Space(
+		c.DefaultHeader[webConstant.AuthorizationHeader] = key_value.Space(
 			webConstant.Bearer,
 			result.token,
 		)

@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gopnsensed/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gopnsensed/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ListAliases(
@@ -20,7 +21,7 @@ func (s *Server) ListAliases(
 	result, e := s.service.Aliases(x, phrase)
 
 	if unavailable.Is(e) {
-		return server.ListAliases503JSONResponse{Error: e.Error()}, nil
+		return server.ListAliases503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

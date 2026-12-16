@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetChoiceSet(
@@ -15,11 +16,11 @@ func (s *Server) GetChoiceSet(
 	result, e := s.service.ChoiceSet(x, r.Name)
 
 	if not_found.Is(e) {
-		return server.GetChoiceSet404JSONResponse(*clientError(e)), nil
+		return server.GetChoiceSet404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.GetChoiceSet503JSONResponse{Error: e.Error()}, nil
+		return server.GetChoiceSet503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

@@ -15,7 +15,7 @@ func insert(
 	at := strings.LastIndex(content[:anchor], "\n") + 1
 	text := join.Empty(b.Replace, "\n")
 
-	if b.Opening == constant.AfterMarker {
+	if b.Opening == constant.AppendMarker {
 		i := strings.Index(content[anchor:], "\n")
 
 		if i < 0 {

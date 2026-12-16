@@ -1,5 +1,13 @@
 package constant
 
+import "time"
+
+const (
+	BackupKeepArgument = "backup-keep"
+	BackupKeepUsage    = "Age past which a backup other than an instance's newest is pruned after each new one; 0 keeps every backup"
+	BackupKeepDefault  = 7 * 24 * time.Hour
+)
+
 const (
 	BackupKind           = "backup"
 	BackupNameLayout     = "2006-01-02T15-04-05"

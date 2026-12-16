@@ -37,16 +37,16 @@ func (s *Store) Summary(o *summary_option.Option) ([]summary_row.Row, error) {
 		query = query.Where("actor = ?", o.Actor)
 	}
 
-	if o.Since != "" {
-		t, e := time.Parse(time.RFC3339, o.Since)
+	if o.Start != "" {
+		t, e := time.Parse(time.RFC3339, o.Start)
 
 		if e == nil {
 			query = query.Where("created_at >= ?", t)
 		}
 	}
 
-	if o.Until != "" {
-		t, e := time.Parse(time.RFC3339, o.Until)
+	if o.End != "" {
+		t, e := time.Parse(time.RFC3339, o.End)
 
 		if e == nil {
 			query = query.Where("created_at <= ?", t)

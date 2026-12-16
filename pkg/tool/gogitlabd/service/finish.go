@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"fmt"
 	goclaudedConstant "github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/store/subscription"
@@ -16,6 +17,7 @@ func (s *Service) finish(
 
 	for _, v := range subscriptions {
 		e := s.digests.Notify(
+			context.Background(),
 			v.Callsign,
 			fmt.Sprintf("[%s] %s, stopped watching", v.Label(), line),
 			goclaudedConstant.DeliveryQueued,

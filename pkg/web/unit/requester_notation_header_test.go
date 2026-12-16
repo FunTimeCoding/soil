@@ -16,7 +16,9 @@ func TestNotationHeaderDecodesAndKeepsHeader(t *testing.T) {
 		t,
 		upstream_server.WithAnswer(`{"name":"alfa"}`),
 		upstream_server.WithHeader(
-			http.Header{constant.Link: {`<https://bravo.example/>; rel="next"`}},
+			http.Header{
+				constant.LinkHeader: {`<https://bravo.example/>; rel="next"`},
+			},
 		),
 	)
 	var out requester_tester.Named
@@ -29,7 +31,7 @@ func TestNotationHeaderDecodesAndKeepsHeader(t *testing.T) {
 	assert.String(
 		t,
 		`<https://bravo.example/>; rel="next"`,
-		h.Get(constant.Link),
+		h.Get(constant.LinkHeader),
 	)
 }
 

@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) getDashboardsRefused(
@@ -14,15 +15,15 @@ func (s *Server) getDashboardsRefused(
 	e error,
 ) server.GetDashboardsResponseObject {
 	if not_selected.Is(e) || validation.Is(e) {
-		return server.GetDashboards400JSONResponse{Error: e.Error()}
+		return server.GetDashboards400JSONResponse(*error_response.New(e))
 	}
 
 	if not_found.Is(e) {
-		return server.GetDashboards404JSONResponse{Error: e.Error()}
+		return server.GetDashboards404JSONResponse(*error_response.New(e))
 	}
 
 	if unavailable.Is(e) {
-		return server.GetDashboards503JSONResponse{Error: e.Error()}
+		return server.GetDashboards503JSONResponse(*error_response.New(e))
 	}
 
 	return server.GetDashboards500JSONResponse(*s.answer(x, e))

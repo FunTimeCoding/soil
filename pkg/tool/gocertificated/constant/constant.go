@@ -110,7 +110,7 @@ const (
 const (
 	UpgradeUnknown   = "starttls %q is neither smtp nor postgres"
 	MailRefused      = "mail server answered %q where %s was expected"
-	MailWithoutOffer = "mail server offers no STARTTLS"
+	MailOfferMissing = "mail server offers no STARTTLS"
 	DatabaseRefused  = "database server refused TLS, answering %q"
 	ChainEmpty       = "the server presented no certificate"
 	AuthorityMissing = "no authority is held to verify against"
@@ -159,7 +159,7 @@ const (
 	ValidYearParameter     = "valid_year"
 	ValidDayParameter      = "valid_day"
 	RevokedParameter       = "revoked"
-	ExpiresBeforeParameter = "expires_before"
+	ExpiryCutoffParameter  = "expires_before"
 	ReplacesParameter      = "replaces"
 )
 

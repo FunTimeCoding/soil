@@ -5,7 +5,13 @@ import "github.com/funtimecoding/soil/pkg/relational"
 func (d *Daemon) Close() {
 	d.closeOnce.Do(
 		func() {
+			d.modelContext.Close()
 			d.clock.Close()
+
+			if d.restClock != nil {
+				d.restClock.Close()
+			}
+
 			d.netboxGuard.Close()
 
 			for _, g := range d.guards {

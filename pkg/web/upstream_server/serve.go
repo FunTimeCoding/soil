@@ -23,7 +23,7 @@ func (s *Server) serve(
 	s.mutex.Unlock()
 
 	if s.authorization != "" &&
-		q.Header.Get(constant.Authorization) != s.authorization {
+		q.Header.Get(constant.AuthorizationHeader) != s.authorization {
 		w.WriteHeader(http.StatusUnauthorized)
 
 		return

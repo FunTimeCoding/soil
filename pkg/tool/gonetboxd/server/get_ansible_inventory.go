@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetAnsibleInventory(
@@ -23,10 +24,16 @@ func (s *Server) GetAnsibleInventory(
 		site = *r.Params.Site
 	}
 
-	result, e := s.service.AnsibleInventory(x, field, site)
+	var tenant string
+
+	if r.Params.Tenant != nil {
+		tenant = *r.Params.Tenant
+	}
+
+	result, e := s.service.AnsibleInventory(x, field, site, tenant)
 
 	if unavailable.Is(e) {
-		return server.GetAnsibleInventory503JSONResponse{Error: e.Error()}, nil
+		return server.GetAnsibleInventory503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

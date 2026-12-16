@@ -24,7 +24,10 @@ func TestClientCloseDropsIdleConnections(t *testing.T) {
 				w http.ResponseWriter,
 				_ *http.Request,
 			) {
-				w.Header().Set(webConstant.ContentType, webConstant.Object)
+				w.Header().Set(
+					webConstant.ContentTypeHeader,
+					webConstant.Object,
+				)
 				_, e := w.Write([]byte("[]"))
 				errors.PanicOnError(e)
 			},
@@ -47,7 +50,7 @@ func TestClientCloseDropsIdleConnections(t *testing.T) {
 		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
-	p := &generated.GetAlertsParams{Name: "HighMemory"}
+	p := &generated.GetAlertsParams{Name: new("HighMemory")}
 	_, f := c.GetAlerts(t.Context(), p)
 	assert.FatalOnError(t, f)
 	c.Close()

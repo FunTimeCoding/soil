@@ -2,8 +2,8 @@ package worker
 
 import "context"
 
-func (w *Worker) tick() []error {
-	v, e := w.intents(context.Background())
+func (w *Worker) tick(x context.Context) []error {
+	v, e := w.intents(x)
 
 	if e != nil {
 		return []error{e}

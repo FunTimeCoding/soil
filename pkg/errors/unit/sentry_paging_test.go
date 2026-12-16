@@ -91,7 +91,7 @@ func TestCursorThatDoesNotAdvanceIsUnexpected(t *testing.T) {
 		upstream_server.WithAnswer(`[{"slug":"alfa"}]`),
 		upstream_server.WithHeader(
 			http.Header{
-				webConstant.Link: {
+				webConstant.LinkHeader: {
 					`<https://sentry.example/api/0/organizations/?&cursor=0:1:0>; rel="next"; results="true"`,
 				},
 			},

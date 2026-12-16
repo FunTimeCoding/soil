@@ -20,9 +20,9 @@ func (s *Service) liveListing(
 	result.InGit = s.find(identifier) != nil
 	result.InGrafana = true
 	result.Version = d.Version
-	result.EditedBy = d.EditedBy
+	result.Editor = d.Editor
 	result.EditedAt = d.EditedAt
-	result.EditedOutside = d.EditedBy != account
+	result.EditedOutside = d.Editor != account
 
 	return result, nil
 }

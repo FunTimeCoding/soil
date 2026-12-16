@@ -28,8 +28,8 @@ func (s *Service) MergeRequests(
 		!slices.Contains(gitlabConstant.RequestStates, f.State):
 
 		return nil, validation.New("unknown state: %s", f.State)
-	case f.OrderBy != gitlabConstant.UpdatedOrder && f.OrderBy != gitlabConstant.CreatedOrder:
-		return nil, validation.New("unknown order: %s", f.OrderBy)
+	case f.Order != gitlabConstant.UpdatedOrder && f.Order != gitlabConstant.CreatedOrder:
+		return nil, validation.New("unknown order: %s", f.Order)
 	}
 
 	return guarded(

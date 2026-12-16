@@ -11,6 +11,6 @@ func WithObject() Option {
 			s.header = http.Header{}
 		}
 
-		s.header.Set(constant.ContentType, constant.Object)
+		s.header.Set(constant.ContentTypeHeader, constant.Object)
 	}
 }

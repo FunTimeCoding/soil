@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) DeleteUserAccount(
@@ -16,15 +17,15 @@ func (s *Server) DeleteUserAccount(
 	e := s.service.DeleteUser(x, r.Account)
 
 	if not_found.Is(e) {
-		return server.DeleteUserAccount404JSONResponse{Error: e.Error()}, nil
+		return server.DeleteUserAccount404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if forbidden.Is(e) {
-		return server.DeleteUserAccount403JSONResponse{Error: e.Error()}, nil
+		return server.DeleteUserAccount403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.DeleteUserAccount503JSONResponse{Error: e.Error()}, nil
+		return server.DeleteUserAccount503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

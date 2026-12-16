@@ -2,6 +2,7 @@ package backup
 
 import (
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
+	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/relational/backup"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/face"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/inventory/instance"
@@ -15,6 +16,14 @@ func New(
 	s *backup.Store,
 	d face.Dump,
 	clock func() time.Time,
+	l *logger.Logger,
 ) *Service {
-	return &Service{inventory: i, pool: p, store: s, dump: d, clock: clock}
+	return &Service{
+		inventory: i,
+		pool:      p,
+		store:     s,
+		dump:      d,
+		clock:     clock,
+		logger:    l,
+	}
 }

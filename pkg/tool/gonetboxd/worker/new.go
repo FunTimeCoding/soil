@@ -19,7 +19,7 @@ func New(
 	r face.Reporter,
 ) *Worker {
 	result := &Worker{intents: intents, metric: metric.New(y)}
-	result.clock = worker.NewEvery(result.tick, l, r, interval)
+	result.clock = worker.New(result.tick, l, r, interval)
 
 	return result
 }

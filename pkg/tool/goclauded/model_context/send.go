@@ -29,7 +29,7 @@ func (s *Server) send(
 		return response.Fail("body is required: %v", e)
 	}
 
-	to := q.GetStringSlice(constant.To, nil)
+	to := q.GetStringSlice(constant.Recipients, nil)
 	result, f := s.message.Send(
 		c.Callsign,
 		to,

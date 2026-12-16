@@ -12,7 +12,10 @@ func NewProvided(request string) *Provided {
 		StatusCode:   http.StatusOK,
 		ReasonPhrase: http.StatusText(http.StatusOK),
 		Headers: []*Header{
-			NewHeader(webConstant.ContentType, constant.LadybirdBlankPageType),
+			NewHeader(
+				webConstant.ContentTypeHeader,
+				constant.LadybirdBlankPageType,
+			),
 		},
 		Body: NewText(constant.LadybirdBlankPage),
 	}

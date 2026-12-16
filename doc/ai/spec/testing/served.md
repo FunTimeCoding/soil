@@ -73,7 +73,7 @@ lives in the consumer.
 A test's request matches the side the code under test sits on. Code that sends
 is reached through the requester: `Bytes` or `Notation` for an answer expected
 to succeed, `Exchange` to read whatever status comes back, and
-`StopAtRedirect()` on the request to see a redirect itself rather than where it
+`HaltRedirects()` on the request to see a redirect itself rather than where it
 leads. Code that receives - a handler, a request decorator - gets
 `httptest.NewRequest`. A test whose subject is the client itself, such as the
 stall pool's transports, uses it raw. On `model_context_server`,

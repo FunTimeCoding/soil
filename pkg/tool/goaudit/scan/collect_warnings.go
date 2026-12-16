@@ -28,6 +28,7 @@ func (s *Service) collectWarnings(
 	s.checkWebArgument(v, path)
 	s.checkOpenAPI(v, path)
 	s.checkVersionedPaths(v, path)
+	s.checkSharedError(v, path)
 	s.checkStrictServer(v, path)
 	s.checkErrorHandling(v, path, configuration)
 	s.checkServerPatterns(v, path)

@@ -1,7 +1,9 @@
 package worker
 
-func (w *Worker) tick() []error {
-	latest, e := w.latest()
+import "context"
+
+func (w *Worker) tick(x context.Context) []error {
+	latest, e := w.latest(x)
 
 	if e != nil {
 		return []error{e}

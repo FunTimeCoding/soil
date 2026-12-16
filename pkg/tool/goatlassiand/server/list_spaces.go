@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/convert"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ListSpaces(
@@ -15,11 +16,11 @@ func (s *Server) ListSpaces(
 	result, e := s.service.Spaces(x)
 
 	if forbidden.Is(e) {
-		return server.ListSpaces403JSONResponse{Error: e.Error()}, nil
+		return server.ListSpaces403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.ListSpaces503JSONResponse{Error: e.Error()}, nil
+		return server.ListSpaces503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

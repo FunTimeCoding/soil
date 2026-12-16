@@ -23,6 +23,10 @@ type Client interface {
 		x context.Context,
 		b client.FlagRequest,
 	) (*client.Flag, error)
+	ProbeSystems(
+		x context.Context,
+		host string,
+	) (*client.ProbeResult, error)
 	MitigateFlag(
 		x context.Context,
 		identifier string,

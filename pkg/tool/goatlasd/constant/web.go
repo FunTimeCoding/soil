@@ -1,13 +1,15 @@
 package constant
 
 const (
-	PlacesPath     = "/places"
-	PlacementsPath = "/placements"
-	SightingsPath  = "/sightings"
+	PlacesPath       = "/places"
+	PlacementsPath   = "/placements"
+	SightingsPath    = "/sightings"
+	DependenciesPath = "/dependencies"
 
-	DashboardTitle  = "Atlas"
-	PlacementsTitle = "Placements"
-	SightingsTitle  = "Sightings"
+	DashboardTitle    = "Atlas"
+	PlacementsTitle   = "Placements"
+	SightingsTitle    = "Sightings"
+	DependenciesTitle = "Dependencies"
 
 	SearchParameter    = "name"
 	UnclaimedParameter = "unclaimed"
@@ -22,12 +24,15 @@ const (
 	DeviceLabel  = "device"
 	MachineLabel = "virtual machine"
 
-	PlaceWord      = "place"
-	PlacesWord     = "places"
-	PlacementWord  = "placement"
-	PlacementsWord = "placements"
-	SightingWord   = "sighting"
-	SightingsWord  = "sightings"
+	PlaceWord        = "place"
+	PlacesWord       = "places"
+	PlacementWord    = "placement"
+	PlacementsWord   = "placements"
+	SightingWord     = "sighting"
+	SightingsWord    = "sightings"
+	DependencyWord   = "dependency"
+	DependenciesWord = "dependencies"
+	RestingSummary   = "%d resting"
 
 	UnclaimedSummary = "%d unclaimed"
 	CardKindFormat   = "%s · %s"
@@ -40,6 +45,11 @@ const (
 	PlaceUnknown     = "No such place in the atlas."
 	NothingUnclaimed = "Every host on the network is in the inventory."
 	NothingMatched   = "No placement carries that name."
+	DialedHeading    = "Dialed here"
+	NothingDialed    = "No daemon dials this place."
+	NothingDepends   = "No daemon has reported a peer yet."
+	NotCollected     = "Dependencies are not collected: the atlas has no Prometheus to read them from."
+	RestingValue     = "resting"
 
 	AllSightingsLink = "all sightings"
 	UnclaimedOnly    = "unclaimed only"
@@ -55,6 +65,10 @@ const (
 	HardwareHeader = "Hardware address"
 	HostnameHeader = "Hostname"
 	PlaceHeader    = "Place"
+	CallerHeader   = "Caller"
+	PeerHeader     = "Peer"
+	HostHeader     = "Host"
+	StateHeader    = "State"
 
 	PlaceCountClass = "place-count"
 

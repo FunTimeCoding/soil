@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PostRelease(
@@ -19,12 +20,9 @@ func (s *Server) PostRelease(
 
 	if identifier == "" {
 		return server.PostRelease404JSONResponse(
-			server.Error{
-				Error: not_found.New(
-					constant.SessionKind,
-					r.Body.Callsign,
-				).Error(),
-			},
+			*error_response.New(
+				not_found.New(constant.SessionKind, r.Body.Callsign),
+			),
 		), nil
 	}
 

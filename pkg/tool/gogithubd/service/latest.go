@@ -12,9 +12,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gogithubd/types/run_key"
 )
 
-func (s *Service) Latest() (map[run_key.Key]*run.Run, error) {
+func (s *Service) Latest(x context.Context) (map[run_key.Key]*run.Run, error) {
 	return peer.Guarded(
-		context.Background(),
+		x,
 		s.guard,
 		func(context.Context) (map[run_key.Key]*run.Run, error) {
 			repositories, e := s.client.Repositories(s.owner)

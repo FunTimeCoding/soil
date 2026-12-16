@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/habitica/request"
 	"github.com/funtimecoding/soil/pkg/tool/gohabiticad/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gohabiticad/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) CreateTask(
@@ -24,11 +25,11 @@ func (s *Server) CreateTask(
 	result, e := s.service.CreateTask(x, c)
 
 	if forbidden.Is(e) {
-		return server.CreateTask403JSONResponse{Error: e.Error()}, nil
+		return server.CreateTask403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.CreateTask503JSONResponse{Error: e.Error()}, nil
+		return server.CreateTask503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gohabiticad/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gohabiticad/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetGear(
@@ -15,11 +16,11 @@ func (s *Server) GetGear(
 	result, e := s.service.UserGear(x)
 
 	if forbidden.Is(e) {
-		return server.GetGear403JSONResponse{Error: e.Error()}, nil
+		return server.GetGear403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.GetGear503JSONResponse{Error: e.Error()}, nil
+		return server.GetGear503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

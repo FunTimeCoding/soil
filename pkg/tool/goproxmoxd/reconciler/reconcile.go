@@ -15,8 +15,8 @@ func (r *Reconciler) Reconcile() {
 				"reconcile %s: %s %s -> %s",
 				hypervisor,
 				c.Name,
-				c.From,
-				c.To,
+				c.Old,
+				c.New,
 			)
 		}
 	}

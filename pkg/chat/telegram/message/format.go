@@ -6,5 +6,5 @@ import (
 )
 
 func (m *Message) Format(f *option.Format) string {
-	return status.New(f).String(m.From, m.Text).RawList(m.Raw).Format()
+	return status.New(f).String(m.Sender, m.Text).RawList(m.Raw).Format()
 }

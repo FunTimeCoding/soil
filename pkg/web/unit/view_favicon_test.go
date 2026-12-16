@@ -34,7 +34,7 @@ func TestViewServesFaviconItHolds(t *testing.T) {
 		httptest.NewRequest(http.MethodGet, constant.FaviconPath, nil),
 	)
 	assert.Integer(t, http.StatusOK, r.Code)
-	assert.String(t, "image/png", r.Header().Get(constant.ContentType))
+	assert.String(t, "image/png", r.Header().Get(constant.ContentTypeHeader))
 	assert.String(t, "png", r.Body.String())
 	none := httptest.NewRecorder()
 	view.New(layout.New(i, "", nil)).Favicon(

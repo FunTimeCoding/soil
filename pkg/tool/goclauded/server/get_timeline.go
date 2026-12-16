@@ -22,7 +22,7 @@ func (s *Server) GetTimeline(
 	}
 
 	if r.Params.Since != nil {
-		a.Since = *r.Params.Since
+		a.Start = *r.Params.Since
 	}
 
 	merged, timelineError := s.event.Timeline(x, a)

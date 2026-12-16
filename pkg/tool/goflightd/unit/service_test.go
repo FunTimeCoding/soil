@@ -19,7 +19,7 @@ import (
 
 func TestWorkerClosesTwice(t *testing.T) {
 	s := service_tester.New(t)
-	w := worker.NewEvery(
+	w := worker.New(
 		s.Service().Prune,
 		logger.New(t.Context()),
 		s.Reporter,
@@ -33,8 +33,8 @@ func TestWorkerClosesTwice(t *testing.T) {
 func TestBluetoothSampleRecordsOnlyChanges(t *testing.T) {
 	s := service_tester.New(t)
 	s.System.Answer(constant.SystemProfiler, constant.BluetoothSample)
-	assert.Count(t, 0, s.Service().SampleBluetooth())
-	assert.Count(t, 0, s.Service().SampleBluetooth())
+	assert.Count(t, 0, s.Service().SampleBluetooth(t.Context()))
+	assert.Count(t, 0, s.Service().SampleBluetooth(t.Context()))
 	v, e := s.Service().Status()
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 2, v.Snapshots)
@@ -44,8 +44,8 @@ func TestWirelessSampleRecordsOnlyChanges(t *testing.T) {
 	s := service_tester.New(t)
 	s.System.Answer(constant.Sudo, constant.WirelessSample)
 	assert.True(t, s.Service().WirelessAvailable())
-	assert.Count(t, 0, s.Service().SampleWireless())
-	assert.Count(t, 0, s.Service().SampleWireless())
+	assert.Count(t, 0, s.Service().SampleWireless(t.Context()))
+	assert.Count(t, 0, s.Service().SampleWireless(t.Context()))
 	v, e := s.Service().Status()
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 6, v.Snapshots)
@@ -56,7 +56,7 @@ func TestFailedCommandIsLoggedNotReported(t *testing.T) {
 	s.System.Fail(constant.SystemProfiler, errors.Format("exit", 1))
 	s.System.Fail(constant.Sudo, errors.Format("exit", 1))
 	assert.False(t, s.Service().WirelessAvailable())
-	owned := worker.NewEvery(
+	owned := worker.New(
 		s.Service().SampleBluetooth,
 		logger.New(t.Context()),
 		s.Reporter,
@@ -64,7 +64,7 @@ func TestFailedCommandIsLoggedNotReported(t *testing.T) {
 	)
 	defer owned.Close()
 	owned.Poll()
-	assert.Count(t, 0, s.Service().SampleWireless())
+	assert.Count(t, 0, s.Service().SampleWireless(t.Context()))
 	assert.Count(t, 0, s.Reporter.Events())
 }
 
@@ -72,7 +72,7 @@ func TestFailingStoreIsReportedByWorker(t *testing.T) {
 	s := service_tester.New(t)
 	s.System.Answer(constant.SystemProfiler, constant.BluetoothSample)
 	s.CloseStore()
-	owned := worker.NewEvery(
+	owned := worker.New(
 		s.Service().SampleBluetooth,
 		logger.New(t.Context()),
 		s.Reporter,
@@ -98,7 +98,7 @@ func TestPruneDropsWhatIsPastRetention(t *testing.T) {
 		t,
 		s.Store.CreateSnapshot(snapshot.Snapshot{Time: old, Kind: "wireless"}),
 	)
-	assert.Count(t, 0, s.Service().Prune())
+	assert.Count(t, 0, s.Service().Prune(t.Context()))
 	v, e := s.Service().Status()
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 1, v.Events)

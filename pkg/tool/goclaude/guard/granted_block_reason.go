@@ -44,7 +44,7 @@ func GrantedBlockReason(
 	}
 
 	if unparsed && constant.SedInvocation.MatchString(command) ||
-		s.Any(sedInPlaceCall) {
+		s.Any(sedEditCall) {
 		return constant.SedReason
 	}
 

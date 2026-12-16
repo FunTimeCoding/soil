@@ -1,6 +1,8 @@
 package service
 
-func (s *Service) Clean() []error {
+import "context"
+
+func (s *Service) Clean(context.Context) []error {
 	var result []error
 
 	if e := s.store.CleanExpiredLoginSessions(); e != nil {

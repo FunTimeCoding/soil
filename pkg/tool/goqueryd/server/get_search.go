@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/search_option"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetSearch(
@@ -49,7 +50,7 @@ func (s *Server) GetSearch(
 	outcome, e := s.service.Search(x, o)
 
 	if unavailable.Is(e) {
-		return server.GetSearch503JSONResponse{Error: e.Error()}, nil
+		return server.GetSearch503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

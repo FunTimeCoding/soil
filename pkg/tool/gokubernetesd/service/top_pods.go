@@ -17,7 +17,7 @@ func (s *Service) TopPods(
 		x,
 		clusterName,
 		func(c *cluster.Cluster) ([]response.PodMetrics, error) {
-			return topPodsOn(x, c, q)
+			return c.TopPods(x, q)
 		},
 	)
 }

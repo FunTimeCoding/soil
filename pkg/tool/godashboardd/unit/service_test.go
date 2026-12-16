@@ -31,7 +31,7 @@ func TestRefreshFillsEachPanel(t *testing.T) {
 	)
 	s.Usage.Set(12, 3)
 	v := s.Service()
-	assert.Count(t, 0, v.Refresh())
+	assert.Count(t, 0, v.Refresh(t.Context()))
 	values := v.Values()
 	assert.String(t, "7", values["Prometheus"][0])
 	assert.String(t, "12", values["Nextcloud"][0])
@@ -44,7 +44,7 @@ func TestEveryRowLabelGetsValue(t *testing.T) {
 		service_tester.WithArgocd(),
 		service_tester.WithUsage(),
 	).Service()
-	assert.Count(t, 0, v.Refresh())
+	assert.Count(t, 0, v.Refresh(t.Context()))
 	values := v.Values()
 
 	for _, e := range service_tester.FixtureBoard().Entries() {
@@ -58,7 +58,7 @@ func TestFailingPanelIsReportedAndShownPending(t *testing.T) {
 	s := service_tester.New(t, service_tester.WithUsage())
 	s.Usage.Failure = errors.New("token expired")
 	v := s.Service()
-	owned := worker.NewEvery(
+	owned := worker.New(
 		v.Refresh,
 		logger.New(t.Context()),
 		s.Reporter,

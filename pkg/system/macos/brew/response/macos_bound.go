@@ -1,5 +1,5 @@
 package response
 
 type MacosBound struct {
-	Since string `json:"since,omitempty"`
+	MinimumRelease string `json:"since,omitempty"`
 }

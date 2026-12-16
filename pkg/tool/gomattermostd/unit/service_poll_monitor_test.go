@@ -13,7 +13,7 @@ func TestFailingFirstPollAnswersItsFault(t *testing.T) {
 	o := service_tester.New(t, service_tester.WithMonitor())
 	s := o.Service()
 	o.Mattermost.Failure = service_tester.Fault()
-	failures := s.PollMonitor()
+	failures := s.PollMonitor(t.Context())
 	assert.Count(t, 1, failures)
 	assert.True(t, classify.Reportable(failures[0]))
 }
@@ -22,7 +22,7 @@ func TestMattermostOutageAtPollIsLeftToGuard(t *testing.T) {
 	o := service_tester.New(t, service_tester.WithMonitor())
 	s := o.Service()
 	o.Mattermost.Failure = unavailable.Format("mattermost maintenance")
-	failures := s.PollMonitor()
+	failures := s.PollMonitor(t.Context())
 	assert.Count(t, 1, failures)
 	assert.False(t, classify.Reportable(failures[0]))
 }
@@ -37,10 +37,10 @@ func TestPollInitializesOnceMattermostAnswers(t *testing.T) {
 		),
 	).Service()
 	m.Failure = service_tester.Fault()
-	assert.Count(t, 1, s.PollMonitor())
+	assert.Count(t, 1, s.PollMonitor(t.Context()))
 	m.Failure = nil
-	assert.Count(t, 0, s.PollMonitor())
-	assert.Count(t, 0, s.PollMonitor())
+	assert.Count(t, 0, s.PollMonitor(t.Context()))
+	assert.Count(t, 0, s.PollMonitor(t.Context()))
 	assert.Strings(
 		t,
 		[]string{"Me", "Me", "TeamChannel town-square"},

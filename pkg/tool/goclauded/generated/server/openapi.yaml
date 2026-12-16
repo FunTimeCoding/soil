@@ -385,24 +385,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
-  /api/session/{callsign}:
-    delete:
-      operationId: deleteSession
-      parameters:
-      - name: callsign
-        in: path
-        required: true
-        schema:
-          type: string
-      responses:
-        "200":
-          description: Session deleted.
-        "500":
-          description: Internal error.
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
   /api/sessions/edit:
     post:
       operationId: postEditSession
@@ -615,7 +597,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
   /api/sessions/{identifier}:
     delete:
-      operationId: deleteSessionByIdentifier
+      operationId: deleteSession
       parameters:
       - name: identifier
         in: path
@@ -1155,6 +1137,15 @@ components:
       properties:
         error:
           type: string
+        class:
+          type: string
+          description: The error's class, which the caller takes before the status code; absent when the status says it.
+        remedy:
+          type: string
+          description: What clears the error, when the caller can act on it.
+      x-go-type: error_response.Error
+      x-go-type-import:
+        path: github.com/funtimecoding/soil/pkg/web/error_response
     ErrorResponse:
       type: object
       required: [error, event_identifier]

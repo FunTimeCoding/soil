@@ -19,7 +19,7 @@ func Listings(v []*listing.Listing) []server.Dashboard {
 
 		if l.InGrafana {
 			d.Version = new(l.Version)
-			d.EditedBy = new(l.EditedBy)
+			d.EditedBy = new(l.Editor)
 			d.EditedAt = new(l.EditedAt)
 		}
 

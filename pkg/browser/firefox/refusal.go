@@ -11,7 +11,7 @@ import (
 func refusal(message string) error {
 	switch {
 	case strings.HasPrefix(message, constant.FirefoxMatchedNothing),
-		strings.HasPrefix(message, constant.FirefoxNotFoundInTime),
+		strings.HasPrefix(message, constant.FirefoxSelectorTimeout),
 		strings.HasPrefix(message, constant.FirefoxPageNotLoaded):
 
 		return not_found.Format("%s", message)

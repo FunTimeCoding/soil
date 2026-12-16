@@ -1,6 +1,7 @@
 package worker
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/outcome"
@@ -11,14 +12,14 @@ import (
 )
 
 func New(
-	record func() (*outcome.Outcome, error),
+	record func(context.Context) (*outcome.Outcome, error),
 	interval time.Duration,
 	l *logger.Logger,
 	y *prometheus.Registry,
 	r face.Reporter,
 ) *Worker {
 	result := &Worker{record: record, metrics: metric.New(y), logger: l}
-	result.clock = worker.NewEvery(result.tick, l, r, interval)
+	result.clock = worker.New(result.tick, l, r, interval)
 
 	return result
 }

@@ -40,19 +40,19 @@ func TestMockAnswersWhatServerAnswers(t *testing.T) {
 	assert.Integer(t, served.LatestIdentifier, mocked.LatestIdentifier)
 	assert.Integer(t, served.TotalRecords, mocked.TotalRecords)
 
-	for _, p := range []*client.GetAlertsAfterParams{
-		{Identifier: 0},
-		{Identifier: 0, Limit: new(1)},
-		{Identifier: 0, Limit: new(100)},
-		{Identifier: 0, Limit: new(0)},
-		{Identifier: 0, Limit: new(-3)},
-		{Identifier: 10, Limit: new(25)},
-		{Identifier: -5},
-		{Identifier: 30},
+	for _, p := range []*client.GetAlertsParams{
+		{After: new(0)},
+		{After: new(0), Limit: new(1)},
+		{After: new(0), Limit: new(100)},
+		{After: new(0), Limit: new(0)},
+		{After: new(0), Limit: new(-3)},
+		{After: new(10), Limit: new(25)},
+		{After: new(-5)},
+		{After: new(30)},
 	} {
-		want, g := c.GetAlertsAfter(t.Context(), p)
+		want, g := c.GetAlerts(t.Context(), p)
 		assert.FatalOnError(t, g)
-		got, h := m.GetAlertsAfter(t.Context(), p)
+		got, h := m.GetAlerts(t.Context(), p)
 		assert.FatalOnError(t, h)
 		assert.String(
 			t,
@@ -67,15 +67,15 @@ func TestMockAnswersWhatServerAnswers(t *testing.T) {
 		all = append(all, i)
 	}
 
-	for _, p := range []*client.GetAlertsByIdentifierParams{
-		{Identifier: []int{1, 2}},
-		{Identifier: []int{0, -1, 2}},
-		{Identifier: all},
-		{Identifier: []int{999}},
+	for _, p := range []*client.GetAlertsParams{
+		{Identifier: new([]int{1, 2})},
+		{Identifier: new([]int{0, -1, 2})},
+		{Identifier: &all},
+		{Identifier: new([]int{999})},
 	} {
-		want, g := c.GetAlertsByIdentifier(t.Context(), p)
+		want, g := c.GetAlerts(t.Context(), p)
 		assert.FatalOnError(t, g)
-		got, h := m.GetAlertsByIdentifier(t.Context(), p)
+		got, h := m.GetAlerts(t.Context(), p)
 		assert.FatalOnError(t, h)
 		assert.String(
 			t,

@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PostCompaction(
@@ -24,7 +25,7 @@ func (s *Server) PostCompaction(
 	); e != nil {
 		if validation.Is(e) {
 			return server.PostCompaction400JSONResponse(
-				server.Error{Error: e.Error()},
+				*error_response.New(e),
 			), nil
 		}
 

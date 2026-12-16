@@ -27,11 +27,11 @@ type InstalledFormula struct {
 	TestDependencies              []string              `json:"test_dependencies"`
 	RecommendedDependencies       []any                 `json:"recommended_dependencies"`
 	OptionalDependencies          []any                 `json:"optional_dependencies"`
-	UsesFromMacos                 []any                 `json:"uses_from_macos"`
-	UsesFromMacosBounds           []MacosBound          `json:"uses_from_macos_bounds"`
+	MacosDependencies             []any                 `json:"uses_from_macos"`
+	MacosDependencyBounds         []MacosBound          `json:"uses_from_macos_bounds"`
 	Requirements                  []Requirement         `json:"requirements"`
-	ConflictsWith                 []string              `json:"conflicts_with"`
-	ConflictsWithReasons          []string              `json:"conflicts_with_reasons"`
+	Conflicts                     []string              `json:"conflicts_with"`
+	ConflictReasons               []string              `json:"conflicts_with_reasons"`
 	LinkOverwrite                 []string              `json:"link_overwrite"`
 	Caveats                       *string               `json:"caveats"`
 	Installed                     []FormulaInstallation `json:"installed"`

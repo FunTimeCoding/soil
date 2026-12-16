@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetConfigurationContext(
@@ -15,11 +16,15 @@ func (s *Server) GetConfigurationContext(
 	result, e := s.service.ConfigurationContext(x, r.Name)
 
 	if not_found.Is(e) {
-		return server.GetConfigurationContext404JSONResponse(*clientError(e)), nil
+		return server.GetConfigurationContext404JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.GetConfigurationContext503JSONResponse{Error: e.Error()}, nil
+		return server.GetConfigurationContext503JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if e != nil {

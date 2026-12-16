@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/golinkaced/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) AddLink(
@@ -21,15 +22,15 @@ func (s *Server) AddLink(
 	listIdentifier, e := s.service.ResolveList(x, value)
 
 	if validation.Is(e) {
-		return server.AddLink400JSONResponse{Error: e.Error()}, nil
+		return server.AddLink400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if forbidden.Is(e) {
-		return server.AddLink403JSONResponse{Error: e.Error()}, nil
+		return server.AddLink403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.AddLink503JSONResponse{Error: e.Error()}, nil
+		return server.AddLink503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {
@@ -49,15 +50,15 @@ func (s *Server) AddLink(
 	result, f := s.service.CreateLink(x, r.Body.Link, name, listIdentifier, nil)
 
 	if validation.Is(f) {
-		return server.AddLink400JSONResponse{Error: f.Error()}, nil
+		return server.AddLink400JSONResponse(*error_response.New(f)), nil
 	}
 
 	if forbidden.Is(f) {
-		return server.AddLink403JSONResponse{Error: f.Error()}, nil
+		return server.AddLink403JSONResponse(*error_response.New(f)), nil
 	}
 
 	if unavailable.Is(f) {
-		return server.AddLink503JSONResponse{Error: f.Error()}, nil
+		return server.AddLink503JSONResponse(*error_response.New(f)), nil
 	}
 
 	if f != nil {

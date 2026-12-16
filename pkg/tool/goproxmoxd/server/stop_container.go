@@ -10,6 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) StopContainer(
@@ -19,11 +20,11 @@ func (s *Server) StopContainer(
 	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
-		return server.StopContainer404JSONResponse(*clientError(e)), nil
+		return server.StopContainer404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_selected.Is(e) {
-		return server.StopContainer400JSONResponse(*clientError(e)), nil
+		return server.StopContainer400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {
@@ -40,15 +41,15 @@ func (s *Server) StopContainer(
 
 	switch {
 	case validation.Is(e):
-		return server.StopContainer400JSONResponse(*clientError(e)), nil
+		return server.StopContainer400JSONResponse(*error_response.New(e)), nil
 	case not_found.Is(e):
-		return server.StopContainer404JSONResponse(*clientError(e)), nil
+		return server.StopContainer404JSONResponse(*error_response.New(e)), nil
 	case forbidden.Is(e):
-		return server.StopContainer403JSONResponse(*clientError(e)), nil
+		return server.StopContainer403JSONResponse(*error_response.New(e)), nil
 	case conflict.Is(e):
-		return server.StopContainer409JSONResponse(*clientError(e)), nil
+		return server.StopContainer409JSONResponse(*error_response.New(e)), nil
 	case unavailable.Is(e):
-		return server.StopContainer503JSONResponse(*clientError(e)), nil
+		return server.StopContainer503JSONResponse(*error_response.New(e)), nil
 	case e != nil:
 		return server.StopContainer500JSONResponse(*s.answer(x, e)), nil
 	}

@@ -13,10 +13,10 @@ func (v *View) renderFailure(
 	status int,
 	item gomponents.Node,
 ) {
-	w.Header().Set(constant.ContentType, constant.MarkupUnicode)
+	w.Header().Set(constant.ContentTypeHeader, constant.MarkupUnicode)
 
 	if v.IsExtendedRequest(q) {
-		w.Header().Set(constant.NotificationItem, "true")
+		w.Header().Set(constant.NotificationItemHeader, "true")
 		w.WriteHeader(status)
 		errors.LogOnError(item.Render(w))
 

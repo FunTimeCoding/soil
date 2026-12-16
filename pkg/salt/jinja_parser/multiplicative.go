@@ -23,6 +23,6 @@ func (p *Parser) multiplicative() *expression.Expression {
 		}
 
 		p.next()
-		result = at(start, kind, result, p.power())
+		result = positionedExpression(start, kind, result, p.power())
 	}
 }

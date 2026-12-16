@@ -22,7 +22,7 @@ func TestRefreshNamesOneListedDaemon(t *testing.T) {
 	)
 	_, e := o.VerifyAccessToken(signed.AccessToken, "bravo")
 	assert.Error(t, e)
-	status, bravo := o.RefreshFor(
+	status, bravo := o.Refresh(
 		c.ClientIdentifier,
 		c.ClientSecret,
 		signed.RefreshToken,
@@ -33,7 +33,7 @@ func TestRefreshNamesOneListedDaemon(t *testing.T) {
 	assert.FatalOnError(t, f)
 	_, g := o.VerifyAccessToken(bravo.AccessToken, "charlie")
 	assert.Error(t, g)
-	status, charlie := o.RefreshFor(
+	status, charlie := o.Refresh(
 		c.ClientIdentifier,
 		c.ClientSecret,
 		bravo.RefreshToken,
@@ -52,7 +52,7 @@ func TestRefreshRefusesUnlistedDaemon(t *testing.T) {
 		c.ClientSecret,
 		o.Authorize(c.ClientIdentifier, "https://localhost/callback"),
 	)
-	status, _ := o.RefreshFor(
+	status, _ := o.Refresh(
 		c.ClientIdentifier,
 		c.ClientSecret,
 		signed.RefreshToken,
@@ -70,7 +70,7 @@ func TestRefreshRefusesDaemonListedAfterSignIn(t *testing.T) {
 		o.Authorize(c.ClientIdentifier, "https://localhost/callback"),
 	)
 	o.UpdateAudiences(c.ClientIdentifier, "bravo", "charlie")
-	status, _ := o.RefreshFor(
+	status, _ := o.Refresh(
 		c.ClientIdentifier,
 		c.ClientSecret,
 		signed.RefreshToken,
@@ -88,7 +88,7 @@ func TestSignInGrantsCurrentListing(t *testing.T) {
 		c.ClientSecret,
 		o.Authorize(c.ClientIdentifier, "https://localhost/callback"),
 	)
-	status, charlie := o.RefreshFor(
+	status, charlie := o.Refresh(
 		c.ClientIdentifier,
 		c.ClientSecret,
 		signed.RefreshToken,
@@ -145,7 +145,7 @@ func TestStoredAccessTokenRecordsNamedAudienceOnly(t *testing.T) {
 		c.ClientSecret,
 		o.Authorize(c.ClientIdentifier, "https://localhost/callback"),
 	)
-	status, _ := o.RefreshFor(
+	status, _ := o.Refresh(
 		c.ClientIdentifier,
 		c.ClientSecret,
 		signed.RefreshToken,

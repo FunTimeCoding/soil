@@ -8,7 +8,7 @@ type Record struct {
 	Payload      map[string]any `json:"rData"`
 	DnssecStatus string         `json:"dnssecStatus"`
 	Comments     string         `json:"comments"`
-	LastUsedOn   string         `json:"lastUsedOn"`
+	LastUsed     string         `json:"lastUsedOn"`
 	LastModified string         `json:"lastModified"`
 	ExpiryTTL    int            `json:"expiryTtl"`
 }

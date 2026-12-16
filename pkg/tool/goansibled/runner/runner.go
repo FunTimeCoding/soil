@@ -15,6 +15,7 @@ type Runner struct {
 	events           *event_store.Store
 	playbook         []string
 	site             string
+	tenant           string
 	cloneDirectory   string
 	ansibleDirectory string
 	logger           *logger.Logger

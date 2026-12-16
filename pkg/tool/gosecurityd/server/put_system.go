@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PutSystem(
@@ -14,7 +15,7 @@ func (s *Server) PutSystem(
 	e := s.system.Put(convert.Snapshot(r.Name, r.Body))
 
 	if validation.Is(e) {
-		return server.PutSystem400JSONResponse{Error: e.Error()}, nil
+		return server.PutSystem400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

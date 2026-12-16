@@ -31,21 +31,16 @@ func clocks(
 		worker.NewOnce(t.Warm, l, r),
 		worker.NewOnce(x.CatchUpSearch, l, r),
 		worker.New(d.Reconcile, l, r, constant.ReconcileInterval),
-		worker.NewEvery(
+		worker.New(
 			v.RunTimeoutSweep,
 			l,
 			r,
 			constant.TimeoutSweepInterval,
 		).WithDelayedStart(),
-		worker.NewEvery(y.PollMemory, l, r, constant.MemoryPollInterval),
-		worker.NewEvery(
-			y.DeliverImpressions,
-			l,
-			r,
-			constant.ImpressionInterval,
-		),
-		worker.NewEvery(c.Release, l, r, constant.CruiseInterval),
-		worker.NewEvery(
+		worker.New(y.PollMemory, l, r, constant.MemoryPollInterval),
+		worker.New(y.DeliverImpressions, l, r, constant.ImpressionInterval),
+		worker.New(c.Release, l, r, constant.CruiseInterval),
+		worker.New(
 			t.RefreshReports,
 			l,
 			r,
@@ -56,7 +51,7 @@ func clocks(
 	if o.MonitorUsage {
 		result = append(
 			result,
-			worker.NewEvery(u.PollUsage, l, r, constant.UsagePollInterval),
+			worker.New(u.PollUsage, l, r, constant.UsagePollInterval),
 		)
 	}
 

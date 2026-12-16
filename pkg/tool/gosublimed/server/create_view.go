@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gosublimed/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) CreateView(
@@ -19,7 +20,7 @@ func (s *Server) CreateView(
 	v, e := s.service.CreateView(x, r.Body.Title, r.Body.Content, syntax)
 
 	if unavailable.Is(e) {
-		return server.CreateView503JSONResponse{Error: e.Error()}, nil
+		return server.CreateView503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

@@ -7,7 +7,15 @@ import (
 
 func (c *Client) GetAlerts(
 	_ context.Context,
-	_ *client.GetAlertsParams,
+	p *client.GetAlertsParams,
 ) ([]client.AlertsResponse, error) {
-	return nil, c.Failure
+	if c.Failure != nil {
+		return nil, c.Failure
+	}
+
+	if e := c.failures.Caller(); e != nil {
+		return nil, e
+	}
+
+	return c.alertRecords(p)
 }

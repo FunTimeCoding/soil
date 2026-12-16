@@ -21,6 +21,7 @@ func New(
 	result.AddCommand(findings(c, t))
 	result.AddCommand(systems(c, t))
 	result.AddCommand(system(c, t))
+	result.AddCommand(probe(c, t))
 	result.AddCommand(upgrades(c, t))
 	result.AddCommand(upgrade(c, t))
 	result.AddCommand(remediation(c, t))

@@ -140,7 +140,7 @@ type SentryClient interface {
 		organization string,
 		identifier string,
 		status string,
-		assignedTo string,
+		assignee string,
 	) (*response.Issue, error)
 	Whoami(x context.Context) (*response.User, error)
 }

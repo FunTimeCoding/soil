@@ -40,6 +40,6 @@ func (s *Server) paletteMemoriesSearch(
 	}
 
 	fragment := palette.SearchResultList(items)
-	w.Header().Set(webConstant.ContentType, webConstant.MarkupUnicode)
+	w.Header().Set(webConstant.ContentTypeHeader, webConstant.MarkupUnicode)
 	errors.PanicOnError(fragment.Render(w))
 }

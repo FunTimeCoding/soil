@@ -19,7 +19,7 @@ func TestApplicationsSendToken(t *testing.T) {
 	assert.String(
 		t,
 		"Bearer alfa-token",
-		r.Header.Get(webConstant.Authorization),
+		r.Header.Get(webConstant.AuthorizationHeader),
 	)
 }
 

@@ -53,7 +53,7 @@ func TestCleanDropsOnlyExpiredLoginSessions(t *testing.T) {
 				time.Now().Add(-2*constant.LoginSessionTimeToLive),
 			).Error,
 	)
-	assert.Count(t, 0, b.Service().Clean())
+	assert.Count(t, 0, b.Service().Clean(t.Context()))
 	var rows []login_session.LoginSession
 	assert.FatalOnError(t, b.Database().Find(&rows).Error)
 	assert.Count(t, 1, rows)
@@ -65,7 +65,7 @@ func TestCleanTickReportsEachFailure(t *testing.T) {
 	v := b.Service()
 	relational.CloseMapper(b.Database())
 	r := memory.New()
-	owned := worker.NewEvery(v.Clean, logger.New(t.Context()), r, time.Hour)
+	owned := worker.New(v.Clean, logger.New(t.Context()), r, time.Hour)
 	defer owned.Close()
 	owned.Poll()
 	assert.Count(t, 5, r.Events())

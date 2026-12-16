@@ -4,13 +4,19 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/testutil"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
+	"github.com/funtimecoding/soil/pkg/lint/constant"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"testing"
 )
 
 func TestPrintResultsBlockedReturnsTrue(t *testing.T) {
 	entries := []*concern.Concern{
-		concern.NewFile("test", "finding", "pkg/foo.go", false),
+		concern.NewFile(
+			constant.ExampleConcernKey,
+			"finding",
+			"pkg/foo.go",
+			false,
+		),
 	}
 	testutil.CaptureStdout(
 		func() {
@@ -21,7 +27,7 @@ func TestPrintResultsBlockedReturnsTrue(t *testing.T) {
 
 func TestPrintResultsAppliedReturnsFalse(t *testing.T) {
 	entries := []*concern.Concern{
-		concern.NewFile("test", "fixed", "pkg/foo.go", true),
+		concern.NewFile(constant.ExampleConcernKey, "fixed", "pkg/foo.go", true),
 	}
 	testutil.CaptureStdout(
 		func() {
@@ -97,7 +103,14 @@ func TestPrintResultsSortsByPathThenLine(t *testing.T) {
 
 func TestPrintResultsLineLevel(t *testing.T) {
 	entries := []*concern.Concern{
-		concern.NewLine("test", "finding", "pkg/foo.go", 42, "", false),
+		concern.NewLine(
+			constant.ExampleConcernKey,
+			"finding",
+			"pkg/foo.go",
+			42,
+			"",
+			false,
+		),
 	}
 	result := testutil.CaptureStdout(
 		func() {

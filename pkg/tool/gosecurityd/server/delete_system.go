@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) DeleteSystem(
@@ -13,7 +14,7 @@ func (s *Server) DeleteSystem(
 	e := s.system.Delete(r.Name)
 
 	if not_found.Is(e) {
-		return server.DeleteSystem404JSONResponse{Error: e.Error()}, nil
+		return server.DeleteSystem404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

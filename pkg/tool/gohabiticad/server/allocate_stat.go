@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gohabiticad/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gohabiticad/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) AllocateStat(
@@ -16,15 +17,15 @@ func (s *Server) AllocateStat(
 	result, e := s.service.Allocate(x, string(r.Stat))
 
 	if validation.Is(e) {
-		return server.AllocateStat400JSONResponse{Error: e.Error()}, nil
+		return server.AllocateStat400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if forbidden.Is(e) {
-		return server.AllocateStat403JSONResponse{Error: e.Error()}, nil
+		return server.AllocateStat403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.AllocateStat503JSONResponse{Error: e.Error()}, nil
+		return server.AllocateStat503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

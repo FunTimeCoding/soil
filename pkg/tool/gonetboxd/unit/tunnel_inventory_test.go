@@ -18,6 +18,7 @@ func TestInventoryDialsHostsOffSiteAtTunnelAddress(t *testing.T) {
 		t.Context(),
 		constant.AnsibleField,
 		"kilo",
+		"",
 	)
 	assert.FatalOnError(t, e)
 	assert.String(
@@ -41,7 +42,12 @@ func TestInventoryWithoutSiteKeepsPrimaryAddresses(t *testing.T) {
 	o := service_tester.New(t)
 	c := o.Source
 	service_tester.SeedTunnelHosts(c)
-	i, e := o.Service().AnsibleInventory(t.Context(), constant.AnsibleField, "")
+	i, e := o.Service().AnsibleInventory(
+		t.Context(),
+		constant.AnsibleField,
+		"",
+		"",
+	)
 	assert.FatalOnError(t, e)
 	assert.String(
 		t,
@@ -71,6 +77,7 @@ func TestInventoryOffSiteWithoutTunnelKeepsPrimaryAddress(t *testing.T) {
 		t.Context(),
 		constant.AnsibleField,
 		"kilo",
+		"",
 	)
 	assert.FatalOnError(t, e)
 	assert.String(

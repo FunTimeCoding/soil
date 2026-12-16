@@ -32,7 +32,7 @@ func TestGetV2PathSendsBasicAuth(t *testing.T) {
 	assert.True(t, okay)
 	assert.String(t, "alfa", user)
 	assert.String(t, "bravo-token", password)
-	assert.String(t, "application/json", r.Header.Get(webConstant.Accept))
+	assert.String(t, "application/json", r.Header.Get(webConstant.AcceptHeader))
 }
 
 func TestGetPathUsesOldBase(t *testing.T) {
@@ -80,7 +80,11 @@ func TestPostV2PathSendsBody(t *testing.T) {
 	assert.String(t, "7", out["id"])
 	r := s.Last()
 	assert.String(t, http.MethodPost, r.Method)
-	assert.String(t, "application/json", r.Header.Get(webConstant.ContentType))
+	assert.String(
+		t,
+		"application/json",
+		r.Header.Get(webConstant.ContentTypeHeader),
+	)
 	b, e := io.ReadAll(r.Body)
 	assert.FatalOnError(t, e)
 	assert.String(t, `{"title":"delta"}`, string(b))

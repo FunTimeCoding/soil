@@ -50,7 +50,7 @@ func (d *Digest) Authorize(r *http.Request) error {
 		header = fmt.Sprintf(constant.DigestOpaqueFormat, header, d.opaque)
 	}
 
-	r.Header.Set(constant.Authorization, header)
+	r.Header.Set(constant.AuthorizationHeader, header)
 
 	return nil
 }

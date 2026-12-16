@@ -49,16 +49,16 @@ func TestServedHistoryCursorWalksForward(t *testing.T) {
 	assert.Integer(t, 2, status.LatestIdentifier)
 	assert.Integer(t, 2, status.TotalRecords)
 	assert.NotNil(t, status.LastPoll)
-	first, f := c.GetHistoryAfter(
+	first, f := c.GetHistory(
 		t.Context(),
-		&client.GetHistoryAfterParams{Identifier: 0, Limit: new(1)},
+		&client.GetHistoryParams{After: new(0), Limit: new(1)},
 	)
 	assert.FatalOnError(t, f)
 	assert.Count(t, 1, first)
 	assert.Integer(t, 1, first[0].Identifier)
-	rest, g := c.GetHistoryAfter(
+	rest, g := c.GetHistory(
 		t.Context(),
-		&client.GetHistoryAfterParams{Identifier: first[0].Identifier},
+		&client.GetHistoryParams{After: &first[0].Identifier},
 	)
 	assert.FatalOnError(t, g)
 	assert.Count(t, 1, rest)
@@ -79,7 +79,7 @@ func TestServedHistoryResolvesGoneAlert(t *testing.T) {
 	s.ReadAlertmanagers()
 	v, e := s.DaemonClient().GetHistory(
 		t.Context(),
-		&client.GetHistoryParams{Name: "Charlie"},
+		&client.GetHistoryParams{Name: new("Charlie")},
 	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, v)
@@ -97,13 +97,26 @@ func TestServedHistoryByIdentifierSkipsUnknown(t *testing.T) {
 		alert_tester.FiringAlert("bravo", "Charlie", nil),
 	)
 	s.ReadAlertmanagers()
-	v, e := s.DaemonClient().GetHistoryByIdentifier(
+	v, e := s.DaemonClient().GetHistory(
 		t.Context(),
-		&client.GetHistoryByIdentifierParams{Identifier: []int{1, 99}},
+		&client.GetHistoryParams{Identifier: new([]int{1, 99})},
 	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, v)
 	assert.Integer(t, 1, v[0].Identifier)
+}
+
+func TestServedHistoryRefusesTwoSelectors(t *testing.T) {
+	s := base.New(t, base.WithoutGrafana())
+	_, e := s.DaemonClient().GetHistory(
+		t.Context(),
+		&client.GetHistoryParams{Name: new("Charlie"), After: new(0)},
+	)
+	assert.StringContains(
+		t,
+		"exactly one of name, after or identifier",
+		e.Error(),
+	)
 }
 
 func TestServedHistoryTopCountsByName(t *testing.T) {

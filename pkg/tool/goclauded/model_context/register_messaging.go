@@ -19,7 +19,7 @@ func (s *Server) registerMessaging() {
 				"Send a message to sessions by name, or broadcast to every session seen in the last hour except your own and those labelled broadcast=off. Use for coordination: build warnings, scope handoffs, questions.",
 			),
 			mcp.WithArray(
-				constant.To,
+				constant.Recipients,
 				mcp.WithStringItems(),
 				mcp.Description(
 					"Recipient names - a named session is reached even when labelled broadcast=off (omit to broadcast)",

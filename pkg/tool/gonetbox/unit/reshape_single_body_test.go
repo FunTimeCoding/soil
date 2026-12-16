@@ -12,7 +12,7 @@ func TestSingleOrListBodyBecomesObject(t *testing.T) {
 	assert.Any(
 		t,
 		map[string]any{"$ref": "#/components/schemas/Alfa"},
-		schema.At(
+		schema.Value(
 			v,
 			"paths",
 			"/api/dcim/devices/",

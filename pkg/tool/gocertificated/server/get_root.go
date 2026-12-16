@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetRoot(
@@ -14,7 +15,7 @@ func (s *Server) GetRoot(
 	result, e := s.service.Authority(constant.RootAuthority)
 
 	if not_found.Is(e) {
-		return server.GetRoot404JSONResponse{Error: e.Error()}, nil
+		return server.GetRoot404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

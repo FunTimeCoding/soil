@@ -30,6 +30,6 @@ func TestDeleteWhoseRefreshFailsStillAnswersAndReports(t *testing.T) {
 	assert.FatalOnError(t, e)
 	soilErrors.PanicClose(o.Body)
 	assert.Integer(t, http.StatusOK, o.StatusCode)
-	assert.String(t, "/", o.Header.Get(webConstant.ExtendedRedirect))
+	assert.String(t, "/", o.Header.Get(webConstant.ExtendedRedirectHeader))
 	assert.Count(t, 1, s.Reporter.Events())
 }

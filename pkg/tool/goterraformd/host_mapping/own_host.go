@@ -9,10 +9,10 @@ func (x *Index) ownHost(
 	c *plan.ResourceChange,
 	a string,
 ) string {
-	values := c.Change.After
+	values := c.Change.New
 
 	if a == provisionConstant.HostDelete {
-		values = c.Change.Before
+		values = c.Change.Old
 	}
 
 	s, _ := values[x.attribute[c.Type]].(string)

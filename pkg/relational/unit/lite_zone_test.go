@@ -35,7 +35,7 @@ func TestZoneComparesUniversalArgument(t *testing.T) {
 		[]string{"charlie"},
 		relational_tester.TextColumn(
 			d,
-			constant.FixtureEventAfter,
+			constant.FixtureEventCutoff,
 			time.Date(2026, 10, 25, 2, 0, 0, 0, time.FixedZone("", 60*60)),
 		),
 	)

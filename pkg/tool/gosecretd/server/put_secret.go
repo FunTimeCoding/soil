@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PutSecret(
@@ -20,11 +21,11 @@ func (s *Server) PutSecret(
 	result, e := s.service.Merge(x, r.Params.Path, values)
 
 	if validation.Is(e) {
-		return server.PutSecret400JSONResponse{Error: e.Error()}, nil
+		return server.PutSecret400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.PutSecret503JSONResponse{Error: e.Error()}, nil
+		return server.PutSecret503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

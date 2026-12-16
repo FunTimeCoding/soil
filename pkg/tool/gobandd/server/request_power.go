@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) RequestPower(
@@ -18,11 +19,11 @@ func (s *Server) RequestPower(
 	instance, e := s.inventory.ResolveParameter(r.Body.Instance)
 
 	if not_found.Is(e) {
-		return server.RequestPower404JSONResponse(*clientError(e)), nil
+		return server.RequestPower404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_selected.Is(e) {
-		return server.RequestPower400JSONResponse(*clientError(e)), nil
+		return server.RequestPower400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {
@@ -37,19 +38,19 @@ func (s *Server) RequestPower(
 	)
 
 	if validation.Is(f) {
-		return server.RequestPower400JSONResponse(*clientError(f)), nil
+		return server.RequestPower400JSONResponse(*error_response.New(f)), nil
 	}
 
 	if forbidden.Is(f) {
-		return server.RequestPower403JSONResponse(*clientError(f)), nil
+		return server.RequestPower403JSONResponse(*error_response.New(f)), nil
 	}
 
 	if conflict.Is(f) {
-		return server.RequestPower409JSONResponse(*clientError(f)), nil
+		return server.RequestPower409JSONResponse(*error_response.New(f)), nil
 	}
 
 	if unavailable.Is(f) {
-		return server.RequestPower503JSONResponse(*clientError(f)), nil
+		return server.RequestPower503JSONResponse(*error_response.New(f)), nil
 	}
 
 	if f != nil {

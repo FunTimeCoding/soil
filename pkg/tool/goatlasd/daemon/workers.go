@@ -9,5 +9,9 @@ func (d *Daemon) Workers() []face.Worker {
 		result = append(result, g)
 	}
 
+	if d.restClock != nil {
+		result = append(result, d.restClock)
+	}
+
 	return append(result, d.clock)
 }

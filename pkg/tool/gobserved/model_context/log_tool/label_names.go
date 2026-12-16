@@ -19,7 +19,7 @@ func (s *Server) labelNames(
 		return s.answer(x, e)
 	}
 
-	v, e := s.service.LabelNames(x, instance, a.Since)
+	v, e := s.service.LabelNames(x, instance, a.MaximumAge)
 
 	if e != nil {
 		return s.answer(x, e)

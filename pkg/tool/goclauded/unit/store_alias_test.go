@@ -93,7 +93,7 @@ func TestEditTopic(t *testing.T) {
 func TestNoOpEdit(t *testing.T) {
 	s := store_tester.New(t)
 	s.EnsureSession("session-1")
-	s.EditAlias("session-1", constant.FixtureBefore)
+	s.EditAlias("session-1", constant.FixtureAlias)
 	s.Edit("session-1", edit_session.New())
 	assert.String(t, "before", s.GetSession("session-1").AliasValue())
 }

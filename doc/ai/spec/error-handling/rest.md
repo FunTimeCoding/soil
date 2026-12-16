@@ -14,16 +14,19 @@ lean on the net (`service-tool/client.md`).
 
 The OpenAPI spec defines two error schemas (`generated-api.md`):
 
-- `Error`: an `error` string, for an answer Sentry doesn't hear of, an
-  optional `remedy`, which a `remediable` answer fills with
-  `remediable.Remedy(e)` so the caller's `refusal.New` rebuilds it, and an
-  optional `class`, which a client answer fills with `classify.Carried(e)`.
-  `validation`, `ambiguous` and `not_selected` share the 400, so the status
-  alone loses which; `refusal.New` takes a carried class
-  (`go:pkg/errors/constant.CarriedClasses`) before the status code
-  (`TestRefusalTakesCarriedClassOverStatus`). A daemon fills it through one
-  `clientError` helper - gonetboxd's is the example - rather than inline
-  `Error{Error: ...}` literals
+- `Error`: for an answer Sentry doesn't hear of, the shared
+  `go:pkg/web/error_response.Error` (`generated-api.md`, OpenAPI spec
+  patterns). `error_response.New(e)` builds every one - a 400 and a 404, a 409
+  and a 503 alike - with the message, the class `classify.Carried(e)` names
+  and the remedy a `remediable` error carries, so the caller's `refusal.New`
+  rebuilds both: it takes a carried class
+  (`go:pkg/errors/constant.CarriedClasses`) before the status code, which is
+  what keeps `validation`, `ambiguous` and `not_selected` apart on their shared
+  400 (`TestRefusalTakesCarriedClassOverStatus`,
+  `TestErrorResponseCarriesClassAcrossRefusal`). A handler answers
+  `server.Get…400JSONResponse(*error_response.New(e))`, never a literal:
+  `restricted_literal` refuses a literal of the type, or of a type built over
+  it, anywhere but its own package
 - `ErrorResponse`: `error` and `event_identifier`, for a reported answer
 
 ## The 4xx answers
@@ -37,11 +40,11 @@ before anything else. From `pkg/tool/goraidparsed/server/post_generate.go`:
 v, e := s.service.Generate(r.Body.Files, date)
 
 if validation.Is(e) {
-	return server.PostGenerate400JSONResponse{Error: e.Error()}, nil
+	return server.PostGenerate400JSONResponse(*error_response.New(e)), nil
 }
 
 if not_found.Is(e) {
-	return server.PostGenerate404JSONResponse{Error: e.Error()}, nil
+	return server.PostGenerate404JSONResponse(*error_response.New(e)), nil
 }
 
 if e != nil {

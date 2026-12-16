@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/types/service_change"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) UpdateService(
@@ -25,15 +26,15 @@ func (s *Server) UpdateService(
 	result, e := s.service.UpdateService(x, r.Identifier, c)
 
 	if not_found.Is(e) {
-		return server.UpdateService404JSONResponse(*clientError(e)), nil
+		return server.UpdateService404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if validation.Is(e) || ambiguous.Is(e) {
-		return server.UpdateService400JSONResponse(*clientError(e)), nil
+		return server.UpdateService400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.UpdateService503JSONResponse{Error: e.Error()}, nil
+		return server.UpdateService503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

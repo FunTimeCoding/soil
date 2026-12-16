@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) EditChecklistItem(
@@ -18,19 +19,19 @@ func (s *Server) EditChecklistItem(
 	items, e := s.service.EditChecklistItem(x, r.Key, r.Index, r.Body.Text)
 
 	if validation.Is(e) || ambiguous.Is(e) || not_selected.Is(e) {
-		return server.EditChecklistItem400JSONResponse{Error: e.Error()}, nil
+		return server.EditChecklistItem400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if forbidden.Is(e) {
-		return server.EditChecklistItem403JSONResponse{Error: e.Error()}, nil
+		return server.EditChecklistItem403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.EditChecklistItem404JSONResponse{Error: e.Error()}, nil
+		return server.EditChecklistItem404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.EditChecklistItem503JSONResponse{Error: e.Error()}, nil
+		return server.EditChecklistItem503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

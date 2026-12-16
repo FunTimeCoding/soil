@@ -6,7 +6,11 @@ import (
 )
 
 func (p *Parser) call(node *expression.Expression) *expression.Expression {
-	result := at(p.current(), constant.ExpressionKindCall, node)
+	result := positionedExpression(
+		p.current(),
+		constant.ExpressionKindCall,
+		node,
+	)
 	p.callArguments(result)
 
 	return result

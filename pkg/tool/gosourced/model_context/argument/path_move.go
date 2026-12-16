@@ -1,6 +1,6 @@
 package argument
 
 type PathMove struct {
-	From string `json:"from"`
-	To   string `json:"to"`
+	Source string `json:"from"`
+	Target string `json:"to"`
 }

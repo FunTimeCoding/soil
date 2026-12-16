@@ -1,11 +1,12 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/parse"
 )
 
-func (s *Service) SampleBluetooth() []error {
+func (s *Service) SampleBluetooth(context.Context) []error {
 	output, e := s.command(
 		constant.SystemProfiler,
 		constant.BluetoothSection,

@@ -17,7 +17,7 @@ func (s *Service) DescribeResource(
 		x,
 		clusterName,
 		func(c *cluster.Cluster) (*describe_result.Result, error) {
-			return describeResourceOn(x, c, q)
+			return c.ResourceDescription(x, q)
 		},
 	)
 }

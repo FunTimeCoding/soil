@@ -12,7 +12,7 @@ import (
 
 func TestClickWaitsForNavigationLoad(t *testing.T) {
 	o := service_tester.New(t).Clickable()
-	o.Client.NavigateOn(
+	o.Client.SetNavigation(
 		constant.ClickScript,
 		o.Event(
 			browserConstant.LadybirdNavigationStartedEvent,
@@ -45,7 +45,7 @@ func TestClickWithoutNavigationLandsNowhere(t *testing.T) {
 
 func TestClickNavigationStillOpenLoading(t *testing.T) {
 	o := service_tester.New(t).Clickable()
-	o.Client.NavigateOn(
+	o.Client.SetNavigation(
 		constant.ClickScript,
 		o.Event(
 			browserConstant.LadybirdNavigationStartedEvent,
@@ -60,7 +60,7 @@ func TestClickNavigationStillOpenLoading(t *testing.T) {
 
 func TestClickHistoryUpdateLanded(t *testing.T) {
 	o := service_tester.New(t).Clickable()
-	o.Client.NavigateOn(
+	o.Client.SetNavigation(
 		constant.ClickScript,
 		o.Event(
 			browserConstant.LadybirdHistoryUpdatedEvent,
@@ -76,7 +76,7 @@ func TestClickHistoryUpdateLanded(t *testing.T) {
 
 func TestClickFailedNavigationSettled(t *testing.T) {
 	o := service_tester.New(t).Clickable()
-	o.Client.NavigateOn(
+	o.Client.SetNavigation(
 		constant.ClickScript,
 		o.Event(
 			browserConstant.LadybirdNavigationStartedEvent,

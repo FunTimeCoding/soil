@@ -85,6 +85,30 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /api/dependencies:
+    get:
+      operationId: listDependencies
+      parameters:
+      - name: place
+        in: query
+        description: Restrict to dependencies dialed at this device or virtual machine.
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Each caller's peers with the host it dials, the place that host resolves to, and whether that place rests, ordered by caller then peer.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Dependency"
+        "500":
+          description: The dependency store could not be read.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
   /api/presences:
     get:
       operationId: listPresences
@@ -263,13 +287,54 @@ components:
         seen:
           type: string
           format: date-time
-    Error:
+    Dependency:
       type: object
       required:
-      - error
+      - job
+      - peer
+      - host
+      - resting
+      - seen
+      properties:
+        job:
+          type: string
+          description: The calling daemon, as Prometheus scrapes it.
+        peer:
+          type: string
+          description: The guarded peer the caller dials.
+        host:
+          type: string
+          description: The host of the peer's address.
+        placeKind:
+          type: string
+          description: The place the host resolves to; absent when no place holds it.
+        placeIdentifier:
+          type: integer
+          format: int64
+        placeName:
+          type: string
+        resting:
+          type: boolean
+          description: Whether the place sleeps or is not active in NetBox, so the peer's absence is expected.
+        seen:
+          type: string
+          format: date-time
+          description: When the caller last reported the peer.
+    Error:
+      type: object
+      required: [error]
       properties:
         error:
           type: string
+        class:
+          type: string
+          description: The error's class, which the caller takes before the status code; absent when the status says it.
+        remedy:
+          type: string
+          description: What clears the error, when the caller can act on it.
+      x-go-type: error_response.Error
+      x-go-type-import:
+        path: github.com/funtimecoding/soil/pkg/web/error_response
     ErrorResponse:
       type: object
       required:

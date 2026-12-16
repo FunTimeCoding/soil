@@ -16,22 +16,22 @@ func (p *Parser) statement() []*node.Node {
 	}
 
 	switch t.Text {
-	case constant.TagIf:
-		return []*node.Node{p.ifStatement()}
-	case constant.TagFor:
-		return []*node.Node{p.forStatement()}
-	case constant.TagSet:
-		return []*node.Node{p.setStatement()}
+	case constant.TagConditional:
+		return []*node.Node{p.conditionalStatement()}
+	case constant.TagLoop:
+		return []*node.Node{p.loopStatement()}
+	case constant.TagAssignment:
+		return []*node.Node{p.assignmentStatement()}
 	case constant.TagMacro:
 		return []*node.Node{p.macroStatement()}
 	case constant.TagInclude:
 		return []*node.Node{p.includeStatement()}
 	case constant.TagImport:
 		return []*node.Node{p.importStatement()}
-	case constant.TagFrom:
-		return []*node.Node{p.fromStatement()}
-	case constant.TagDo:
-		return []*node.Node{p.doStatement()}
+	case constant.TagSelectiveImport:
+		return []*node.Node{p.selectiveImportStatement()}
+	case constant.TagExpressionStatement:
+		return []*node.Node{p.expressionStatement()}
 	}
 
 	if converter, salt := strings.CutPrefix(t.Text, constant.SaltImportPrefix); salt &&

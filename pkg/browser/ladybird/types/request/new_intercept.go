@@ -4,7 +4,7 @@ import "github.com/funtimecoding/soil/pkg/browser/constant"
 
 func NewIntercept(context string) *Intercept {
 	return &Intercept{
-		Phases:   []string{constant.LadybirdBeforeRequestPhase},
+		Phases:   []string{constant.LadybirdRequestPhase},
 		Contexts: []string{context},
 	}
 }

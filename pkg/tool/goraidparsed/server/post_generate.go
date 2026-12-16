@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"time"
 )
 
@@ -21,11 +22,11 @@ func (s *Server) PostGenerate(
 	v, e := s.service.Generate(r.Body.Files, date)
 
 	if validation.Is(e) {
-		return server.PostGenerate400JSONResponse{Error: e.Error()}, nil
+		return server.PostGenerate400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.PostGenerate404JSONResponse{Error: e.Error()}, nil
+		return server.PostGenerate404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

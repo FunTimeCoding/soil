@@ -29,7 +29,11 @@ func (p *Parser) callArguments(target *expression.Expression) {
 			p.isAhead(1, constant.TokenKindOperator, constant.AssignSign):
 			key := p.next()
 			p.next()
-			k := at(key, constant.ExpressionKindKeyword, p.conditional())
+			k := positionedExpression(
+				key,
+				constant.ExpressionKindKeyword,
+				p.conditional(),
+			)
 			k.Name = key.Text
 			target.Keywords = append(target.Keywords, k)
 		default:

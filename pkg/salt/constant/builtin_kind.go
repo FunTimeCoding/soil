@@ -20,8 +20,8 @@ const (
 	BuiltinNone
 	BuiltinMatch
 	BuiltinGet
-	BuiltinStartsWith
-	BuiltinEndsWith
+	BuiltinHasPrefix
+	BuiltinHasSuffix
 	BuiltinStrip
 )
 
@@ -54,8 +54,8 @@ var (
 	}
 	Methods = map[string]BuiltinKind{
 		"get":        BuiltinGet,
-		"startswith": BuiltinStartsWith,
-		"endswith":   BuiltinEndsWith,
+		"startswith": BuiltinHasPrefix,
+		"endswith":   BuiltinHasSuffix,
 		"lower":      BuiltinLower,
 		"upper":      BuiltinUpper,
 		"strip":      BuiltinStrip,

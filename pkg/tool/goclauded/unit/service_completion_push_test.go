@@ -54,8 +54,8 @@ func TestEditEventKeepsCompletionTime(t *testing.T) {
 	assert.String(t, "corrected completion", pushed[1].Body)
 	assert.Strings(
 		t,
-		(*pushed[0].Metadata)[constant.CompletedAtMetadata],
-		(*pushed[1].Metadata)[constant.CompletedAtMetadata],
+		(*pushed[0].Metadata)[constant.CompletionTimeMetadata],
+		(*pushed[1].Metadata)[constant.CompletionTimeMetadata],
 	)
 }
 

@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ShowSecret(
@@ -15,15 +16,15 @@ func (s *Server) ShowSecret(
 	result, e := s.service.Keys(x, r.Params.Path)
 
 	if validation.Is(e) {
-		return server.ShowSecret400JSONResponse{Error: e.Error()}, nil
+		return server.ShowSecret400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.ShowSecret404JSONResponse{Error: e.Error()}, nil
+		return server.ShowSecret404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.ShowSecret503JSONResponse{Error: e.Error()}, nil
+		return server.ShowSecret503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

@@ -40,7 +40,7 @@ func (o *Tester) Authorize(
 				base64.RawURLEncoding.EncodeToString(h[:]),
 			).
 			WithParameter("code_challenge_method", "S256").
-			StopAtRedirect(),
+			HaltRedirects(),
 	)
 	assert.FatalOnError(o.t, e)
 	defer errors.PanicClose(r.Body)

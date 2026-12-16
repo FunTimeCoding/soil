@@ -7,7 +7,7 @@ func Directory(
 	name string,
 ) *Node {
 	var result *Node
-	WalkUntil(
+	ContainsFunction(
 		n,
 		func(o *Node) bool {
 			if o.Type == constant.DirectoryType && o.Name == name {

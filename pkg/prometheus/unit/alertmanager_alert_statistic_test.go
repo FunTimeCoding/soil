@@ -14,7 +14,7 @@ func TestCountStatistics(t *testing.T) {
 	assert.Any(
 		t,
 		&statistic.Statistic{Total: 1},
-		s.CountBeforeProcessing(
+		s.CountTotal(
 			[]*alert.Alert{
 				{
 					State:    constant.ActiveState,
@@ -32,7 +32,7 @@ func TestCountStatistics(t *testing.T) {
 			State:    count.State{Active: 1},
 			Group:    count.Group{All: 1, Other: 1},
 		},
-		s.CountAfterProcessing(
+		s.CountRelevant(
 			[]*alert.Alert{
 				{
 					State:    constant.ActiveState,

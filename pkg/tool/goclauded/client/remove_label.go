@@ -6,13 +6,14 @@ import (
 )
 
 func (c *Client) RemoveLabel(
+	x context.Context,
 	sessionIdentifier string,
 	key string,
 	value string,
 	from string,
 ) error {
 	_, e := c.PostSessionLabel(
-		context.Background(),
+		x,
 		sessionIdentifier,
 		client.PostSessionLabelJSONRequestBody{
 			Key:    key,

@@ -1,8 +1,11 @@
 package transcript
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
+)
 
-func (s *Service) RefreshReports() []error {
+func (s *Service) RefreshReports(context.Context) []error {
 	servers := s.computeCoverage()
 	report, e := s.computePermissions(constant.PermissionWindowDays)
 	s.reports.Lock()

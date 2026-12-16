@@ -13,16 +13,16 @@ func New(
 	d *debian.Service,
 	c *score.Service,
 	clock func() time.Time,
-	staleAfter time.Duration,
-	trackerStaleAfter time.Duration,
+	snapshotMaximumAge time.Duration,
+	trackerMaximumAge time.Duration,
 ) *Service {
 	return &Service{
-		store:             s,
-		debian:            d,
-		score:             c,
-		clock:             clock,
-		staleAfter:        staleAfter,
-		trackerStaleAfter: trackerStaleAfter,
-		cache:             map[string]*matched.Matched{},
+		store:              s,
+		debian:             d,
+		score:              c,
+		clock:              clock,
+		snapshotMaximumAge: snapshotMaximumAge,
+		trackerMaximumAge:  trackerMaximumAge,
+		cache:              map[string]*matched.Matched{},
 	}
 }

@@ -9,7 +9,7 @@ import (
 )
 
 func ActivityDot(lastSeen time.Time) gomponents.Node {
-	if time.Since(lastSeen) > constant.RosterStaleAfter {
+	if time.Since(lastSeen) > constant.RosterMaximumAge {
 		return status_dot.New(webConstant.QuietColor).
 			Title(constant.IdleLabel).
 			Node()

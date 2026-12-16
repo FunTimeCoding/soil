@@ -1,6 +1,7 @@
 package virtual_machine
 
 import (
+	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/tag"
 )
@@ -16,6 +17,12 @@ func New(v *netbox.VirtualMachine) *Machine {
 
 	if v.Site.IsSet() {
 		site = v.Site.Get().GetName()
+	}
+
+	tenant := constant.NoTenant
+
+	if v.Tenant.IsSet() && v.Tenant.Get() != nil {
+		tenant = v.Tenant.Get().GetName()
 	}
 
 	var address string
@@ -42,6 +49,7 @@ func New(v *netbox.VirtualMachine) *Machine {
 		Name:           v.GetName(),
 		Cluster:        cluster,
 		Site:           site,
+		Tenant:         tenant,
 		Status:         string(status.GetValue()),
 		Role:           role,
 		PrimaryAddress: address,

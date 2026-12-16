@@ -20,8 +20,8 @@ func (s *Server) query(
 	o.Surface = r.GetString(constant.Surface, "")
 	o.Actor = r.GetString(constant.Actor, "")
 	o.Kind = r.GetString(constant.Kind, "")
-	o.Since = r.GetString(constant.Since, "")
-	o.Until = r.GetString(constant.Until, "")
+	o.Start = r.GetString(constant.Start, "")
+	o.End = r.GetString(constant.End, "")
 	o.Limit = r.GetInt(constant.Limit, 50)
 	events, e := s.service.Query(o)
 

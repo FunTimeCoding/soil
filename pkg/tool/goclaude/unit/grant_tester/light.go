@@ -9,6 +9,12 @@ func (r *Tester) Light(toggle string) {
 	r.t.Helper()
 	assert.FatalOnError(
 		r.t,
-		r.Mock.AddLabel(r.Session, goclaudedConstant.AllowLabel, toggle, ""),
+		r.Mock.AddLabel(
+			r.t.Context(),
+			r.Session,
+			goclaudedConstant.AllowLabel,
+			toggle,
+			"",
+		),
 	)
 }

@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gohabiticad/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gohabiticad/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ScoreTask(
@@ -16,15 +17,15 @@ func (s *Server) ScoreTask(
 	result, e := s.service.Score(x, r.Identifier, string(r.Direction))
 
 	if not_found.Is(e) {
-		return server.ScoreTask404JSONResponse{Error: e.Error()}, nil
+		return server.ScoreTask404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if forbidden.Is(e) {
-		return server.ScoreTask403JSONResponse{Error: e.Error()}, nil
+		return server.ScoreTask403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.ScoreTask503JSONResponse{Error: e.Error()}, nil
+		return server.ScoreTask503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

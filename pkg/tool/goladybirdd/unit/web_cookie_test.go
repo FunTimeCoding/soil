@@ -13,7 +13,7 @@ import (
 func TestCookiePageKeepsParentDomain(t *testing.T) {
 	profile := t.TempDir()
 	w := whitelist_tester.New(t)
-	w.PlaceIn(profile)
+	w.SetProfile(profile)
 	v := base.New(t, base.WithProfile(profile)).Served()
 	w.Cookies(constant.FixtureCookieTable, "dash.gate.example")
 	page := v.Body(t, constant.CookiesPath)
@@ -36,7 +36,7 @@ func TestCookiePageKeepsParentDomain(t *testing.T) {
 func TestCookiePageUnreadableProfileContent(t *testing.T) {
 	profile := t.TempDir()
 	w := whitelist_tester.New(t)
-	w.PlaceIn(profile)
+	w.SetProfile(profile)
 	s := base.New(t, base.WithProfile(profile))
 	v := s.Served()
 	w.Cookies(constant.FixtureCookieTableWithoutDomain)

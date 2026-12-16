@@ -7,11 +7,15 @@ import (
 )
 
 func (c *Client) PostImpressions(
-	_ context.Context,
+	x context.Context,
 	content string,
 	source string,
 	capturedAt time.Time,
 ) error {
+	if e := x.Err(); e != nil {
+		return e
+	}
+
 	if c.Failure != nil {
 		return c.Failure
 	}

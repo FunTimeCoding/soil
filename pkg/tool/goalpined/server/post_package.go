@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goalpined/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PostPackage(
@@ -19,7 +20,7 @@ func (s *Server) PostPackage(
 	)
 
 	if validation.Is(e) {
-		return server.PostPackage400JSONResponse{Error: e.Error()}, nil
+		return server.PostPackage400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

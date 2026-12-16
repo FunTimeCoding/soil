@@ -193,7 +193,7 @@ func TestSpanUntilDeletesSectionAndKeepsEnd(t *testing.T) {
 			path,
 			goreplace_tester.Span(
 				"## Alfa",
-				textConstant.UntilMarker,
+				textConstant.ExclusiveEndMarker,
 				"## Bravo",
 				"",
 			),
@@ -217,7 +217,7 @@ func TestSpanUntilKeepsEndOnItsOwnLine(t *testing.T) {
 			path,
 			goreplace_tester.Span(
 				"## Alfa",
-				textConstant.UntilMarker,
+				textConstant.ExclusiveEndMarker,
 				"## Bravo",
 				"## Alfa\nnew",
 			),
@@ -240,7 +240,7 @@ func TestSpanThroughRemovesEnd(t *testing.T) {
 			path,
 			goreplace_tester.Span(
 				"charlie",
-				textConstant.ThroughMarker,
+				textConstant.InclusiveEndMarker,
 				"delta.",
 				"X",
 			),
@@ -281,7 +281,7 @@ func TestSpanTakesFirstEndAfterStart(t *testing.T) {
 			path,
 			goreplace_tester.Span(
 				"## Start",
-				textConstant.UntilMarker,
+				textConstant.ExclusiveEndMarker,
 				"## End",
 				"",
 			),
@@ -302,7 +302,7 @@ func TestSpanRefusesMissingEnd(t *testing.T) {
 		path,
 		goreplace_tester.Span(
 			"## Alfa",
-			textConstant.UntilMarker,
+			textConstant.ExclusiveEndMarker,
 			"## Bravo",
 			"",
 		),
@@ -355,7 +355,7 @@ func TestAfterInsertsBelowAnchorLine(t *testing.T) {
 		goreplace.Run(
 			path,
 			goreplace_tester.Insert(
-				textConstant.AfterMarker,
+				textConstant.AppendMarker,
 				"| a |",
 				"| c | 3 |",
 			),
@@ -377,7 +377,7 @@ func TestAfterLastLineWithoutNewline(t *testing.T) {
 		t,
 		goreplace.Run(
 			path,
-			goreplace_tester.Insert(textConstant.AfterMarker, "beta", "gamma"),
+			goreplace_tester.Insert(textConstant.AppendMarker, "beta", "gamma"),
 			false,
 			&bytes.Buffer{},
 		),
@@ -392,7 +392,7 @@ func TestBeforeInsertsAboveAnchorLine(t *testing.T) {
 		goreplace.Run(
 			path,
 			goreplace_tester.Insert(
-				textConstant.BeforeMarker,
+				textConstant.PrependMarker,
 				"**Foxtrot**",
 				"beta",
 			),
@@ -416,11 +416,11 @@ func TestInsertAtSpanStartIsNoOverlap(t *testing.T) {
 			join.Empty(
 				goreplace_tester.Span(
 					"## S",
-					textConstant.UntilMarker,
+					textConstant.ExclusiveEndMarker,
 					"## E",
 					"## T",
 				),
-				goreplace_tester.Insert(textConstant.AfterMarker, "a", "b"),
+				goreplace_tester.Insert(textConstant.AppendMarker, "a", "b"),
 			),
 			false,
 			&bytes.Buffer{},
@@ -434,8 +434,13 @@ func TestInsertRefusesAnchorSpanRemoves(t *testing.T) {
 	e := goreplace.Run(
 		path,
 		join.Empty(
-			goreplace_tester.Span("## S", textConstant.UntilMarker, "## E", ""),
-			goreplace_tester.Insert(textConstant.AfterMarker, "x", "y"),
+			goreplace_tester.Span(
+				"## S",
+				textConstant.ExclusiveEndMarker,
+				"## E",
+				"",
+			),
+			goreplace_tester.Insert(textConstant.AppendMarker, "x", "y"),
 		),
 		false,
 		&bytes.Buffer{},
@@ -452,7 +457,7 @@ func TestAfterRefusesMultilineAnchor(t *testing.T) {
 	path := goreplace_tester.Target(t, "alpha\nbeta\n")
 	e := goreplace.Run(
 		path,
-		goreplace_tester.Insert(textConstant.AfterMarker, "alpha\nbeta", "x"),
+		goreplace_tester.Insert(textConstant.AppendMarker, "alpha\nbeta", "x"),
 		false,
 		&bytes.Buffer{},
 	)
@@ -467,7 +472,7 @@ func TestAfterRefusesAmbiguousAnchor(t *testing.T) {
 	path := goreplace_tester.Target(t, "| a |\n| a |\n")
 	e := goreplace.Run(
 		path,
-		goreplace_tester.Insert(textConstant.AfterMarker, "| a |", "x"),
+		goreplace_tester.Insert(textConstant.AppendMarker, "| a |", "x"),
 		false,
 		&bytes.Buffer{},
 	)

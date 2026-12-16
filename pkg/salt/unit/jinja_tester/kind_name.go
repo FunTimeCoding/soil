@@ -6,11 +6,11 @@ func kindName(k constant.NodeKind) string {
 	switch k {
 	case constant.NodeKindOutput:
 		return "output"
-	case constant.NodeKindIf:
+	case constant.NodeKindConditional:
 		return "if"
-	case constant.NodeKindFor:
+	case constant.NodeKindLoop:
 		return "for"
-	case constant.NodeKindAssign:
+	case constant.NodeKindAssignment:
 		return "set"
 	case constant.NodeKindMacro:
 		return "macro"
@@ -18,7 +18,7 @@ func kindName(k constant.NodeKind) string {
 		return "include"
 	case constant.NodeKindImport:
 		return "import"
-	case constant.NodeKindFromImport:
+	case constant.NodeKindSelectiveImport:
 		return "from"
 	case constant.NodeKindExpressionStatement:
 		return "do"

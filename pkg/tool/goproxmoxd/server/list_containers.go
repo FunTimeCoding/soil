@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ListContainers(
@@ -18,11 +19,11 @@ func (s *Server) ListContainers(
 	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
-		return server.ListContainers404JSONResponse(*clientError(e)), nil
+		return server.ListContainers404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_selected.Is(e) {
-		return server.ListContainers400JSONResponse(*clientError(e)), nil
+		return server.ListContainers400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {
@@ -39,13 +40,13 @@ func (s *Server) ListContainers(
 
 	switch {
 	case validation.Is(e):
-		return server.ListContainers400JSONResponse(*clientError(e)), nil
+		return server.ListContainers400JSONResponse(*error_response.New(e)), nil
 	case not_found.Is(e):
-		return server.ListContainers404JSONResponse(*clientError(e)), nil
+		return server.ListContainers404JSONResponse(*error_response.New(e)), nil
 	case forbidden.Is(e):
-		return server.ListContainers403JSONResponse(*clientError(e)), nil
+		return server.ListContainers403JSONResponse(*error_response.New(e)), nil
 	case unavailable.Is(e):
-		return server.ListContainers503JSONResponse(*clientError(e)), nil
+		return server.ListContainers503JSONResponse(*error_response.New(e)), nil
 	case e != nil:
 		return server.ListContainers500JSONResponse(*s.answer(x, e)), nil
 	}

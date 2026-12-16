@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetDebianStatus(
@@ -22,15 +23,15 @@ func (s *Server) GetDebianStatus(
 	result, e := s.debian.Status(r.Identifier, release)
 
 	if validation.Is(e) {
-		return server.GetDebianStatus400JSONResponse{Error: e.Error()}, nil
+		return server.GetDebianStatus400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.GetDebianStatus404JSONResponse{Error: e.Error()}, nil
+		return server.GetDebianStatus404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.GetDebianStatus503JSONResponse{Error: e.Error()}, nil
+		return server.GetDebianStatus503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

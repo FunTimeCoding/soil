@@ -11,9 +11,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/service/catalog"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/service/query"
 	"testing"
+	"time"
 )
 
 type Tester struct {
+	Keep      time.Duration
 	instances map[string]*mock_client.Client
 	Reporter  *memory.Memory
 	Dump      *mock_dump.Program

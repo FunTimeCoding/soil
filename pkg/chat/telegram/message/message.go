@@ -6,7 +6,7 @@ import (
 )
 
 type Message struct {
-	From   string
+	Sender string
 	Text   string
 	Create *time.Time
 	Update *tgbotapi.Update

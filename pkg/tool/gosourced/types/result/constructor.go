@@ -6,7 +6,7 @@ type Constructor struct {
 	File       string   `json:"file"`
 	Parameters []string `json:"parameters"`
 	Total      int      `json:"total"`
-	Inside     int      `json:"inside"`
+	OwnPackage int      `json:"own_package"`
 	Expected   int      `json:"expected"`
 	Rewritten  int      `json:"rewritten"`
 	Remaining  []*Group `json:"remaining"`

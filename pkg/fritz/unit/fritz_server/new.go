@@ -21,9 +21,9 @@ func New(
 				w http.ResponseWriter,
 				q *http.Request,
 			) {
-				if q.Header.Get(webConstant.Authorization) == "" {
+				if q.Header.Get(webConstant.AuthorizationHeader) == "" {
 					w.Header().Set(
-						webConstant.Authenticate,
+						webConstant.ChallengeHeader,
 						constant.FixtureChallenge,
 					)
 					w.WriteHeader(http.StatusUnauthorized)
@@ -31,7 +31,10 @@ func New(
 					return
 				}
 
-				w.Header().Set(webConstant.ContentType, constant.ContentType)
+				w.Header().Set(
+					webConstant.ContentTypeHeader,
+					constant.ContentType,
+				)
 				w.WriteHeader(status)
 				writer.Print(w, "%s", body)
 			},

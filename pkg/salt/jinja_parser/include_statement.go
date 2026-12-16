@@ -6,7 +6,7 @@ import (
 )
 
 func (p *Parser) includeStatement() *node.Node {
-	result := nodeAt(
+	result := positionedNode(
 		p.expect(constant.TokenKindName, constant.TagInclude),
 		constant.NodeKindInclude,
 	)

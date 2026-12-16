@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/forbidden"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/golinkaced/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetLists(
@@ -20,11 +21,11 @@ func (s *Server) GetLists(
 	v, e := s.service.ListsPage(x, page)
 
 	if forbidden.Is(e) {
-		return server.GetLists403JSONResponse{Error: e.Error()}, nil
+		return server.GetLists403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.GetLists503JSONResponse{Error: e.Error()}, nil
+		return server.GetLists503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

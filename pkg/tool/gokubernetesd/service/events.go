@@ -17,7 +17,7 @@ func (s *Service) Events(
 		x,
 		clusterName,
 		func(c *cluster.Cluster) ([]response.EventEntry, error) {
-			return s.eventsOn(x, c, clusterName, q)
+			return s.clusterEvents(x, c, clusterName, q)
 		},
 	)
 }

@@ -14,8 +14,30 @@ import (
 	"strings"
 	"time"
 
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"github.com/oapi-codegen/runtime"
 )
+
+// Defines values for ProbeOutcomeResult.
+const (
+	Failed  ProbeOutcomeResult = "failed"
+	Skipped ProbeOutcomeResult = "skipped"
+	Stored  ProbeOutcomeResult = "stored"
+)
+
+// Valid indicates whether the value is a known member of the ProbeOutcomeResult enum.
+func (e ProbeOutcomeResult) Valid() bool {
+	switch e {
+	case Failed:
+		return true
+	case Skipped:
+		return true
+	case Stored:
+		return true
+	default:
+		return false
+	}
+}
 
 // AffectedCount defines model for AffectedCount.
 type AffectedCount struct {
@@ -70,9 +92,7 @@ type DebianStatus struct {
 }
 
 // Error defines model for Error.
-type Error struct {
-	Error string `json:"error"`
-}
+type Error = error_response.Error
 
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {
@@ -134,6 +154,31 @@ type KernelOffer struct {
 // MitigationRequest defines model for MitigationRequest.
 type MitigationRequest struct {
 	Mitigation *string `json:"mitigation,omitempty"`
+}
+
+// ProbeOutcome defines model for ProbeOutcome.
+type ProbeOutcome struct {
+	// Detail goansibled's status and stderr for a skipped host, the error for a failed one.
+	Detail *string `json:"detail,omitempty"`
+	Host   string  `json:"host"`
+
+	// Result stored - the snapshot replaced the system's previous one; skipped - the host did not answer; failed - its output was not stored.
+	Result ProbeOutcomeResult `json:"result"`
+	System *SystemSummary     `json:"system,omitempty"`
+}
+
+// ProbeOutcomeResult stored - the snapshot replaced the system's previous one; skipped - the host did not answer; failed - its output was not stored.
+type ProbeOutcomeResult string
+
+// ProbeRequest defines model for ProbeRequest.
+type ProbeRequest struct {
+	// Host One host as goansibled's inventory names it; empty probes every host.
+	Host *string `json:"host,omitempty"`
+}
+
+// ProbeResult defines model for ProbeResult.
+type ProbeResult struct {
+	Hosts []ProbeOutcome `json:"hosts"`
 }
 
 // RemediationItem defines model for RemediationItem.
@@ -473,6 +518,9 @@ type FlagVulnerabilityJSONRequestBody = FlagRequest
 // MitigateFlagJSONRequestBody defines body for MitigateFlag for application/json ContentType.
 type MitigateFlagJSONRequestBody = MitigationRequest
 
+// ProbeSystemsJSONRequestBody defines body for ProbeSystems for application/json ContentType.
+type ProbeSystemsJSONRequestBody = ProbeRequest
+
 // PutSystemJSONRequestBody defines body for PutSystem for application/json ContentType.
 type PutSystemJSONRequestBody = SystemSnapshot
 
@@ -571,6 +619,14 @@ type ClientInterface interface {
 	// MitigateFlag performs a POST /api/flags/{identifier}/mitigation (the `MitigateFlag` operationId) request.
 	// Takes a body of the `application/json` content type.
 	MitigateFlag(ctx context.Context, identifier Identifier, body MitigateFlagJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProbeSystemsWithBody performs a POST /api/probe (the `ProbeSystems` operationId) request,
+	// with any type of body and a specified content type.
+	ProbeSystemsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProbeSystems performs a POST /api/probe (the `ProbeSystems` operationId) request.
+	// Takes a body of the `application/json` content type.
+	ProbeSystems(ctx context.Context, body ProbeSystemsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListRemediation performs a GET /api/remediation (the `ListRemediation` operationId) request.
 	ListRemediation(ctx context.Context, params *ListRemediationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -683,6 +739,34 @@ func (c *Client) MitigateFlagWithBody(ctx context.Context, identifier Identifier
 // Takes a body of the `application/json` content type.
 func (c *Client) MitigateFlag(ctx context.Context, identifier Identifier, body MitigateFlagJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMitigateFlagRequest(c.Server, identifier, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProbeSystemsWithBody performs a POST /api/probe (the `ProbeSystems` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) ProbeSystemsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProbeSystemsRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProbeSystems performs a POST /api/probe (the `ProbeSystems` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) ProbeSystems(ctx context.Context, body ProbeSystemsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProbeSystemsRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1027,6 +1111,46 @@ func NewMitigateFlagRequestWithBody(server string, identifier Identifier, conten
 	}
 
 	operationPath := fmt.Sprintf("/api/flags/%s/mitigation", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewProbeSystemsRequest calls the generic ProbeSystems builder with application/json body
+func NewProbeSystemsRequest(server string, body ProbeSystemsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProbeSystemsRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewProbeSystemsRequestWithBody constructs an http.Request for the ProbeSystems method, with any body, and a specified content type
+func NewProbeSystemsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/probe")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -1726,6 +1850,16 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	MitigateFlagWithResponse(ctx context.Context, identifier Identifier, body MitigateFlagJSONRequestBody, reqEditors ...RequestEditorFn) (*MitigateFlagResponse, error)
 
+	// ProbeSystemsWithBodyWithResponse performs a POST /api/probe (the `ProbeSystems` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProbeSystemsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProbeSystemsResponse, error)
+
+	// ProbeSystemsWithResponse performs a POST /api/probe (the `ProbeSystems` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	ProbeSystemsWithResponse(ctx context.Context, body ProbeSystemsJSONRequestBody, reqEditors ...RequestEditorFn) (*ProbeSystemsResponse, error)
+
 	// ListRemediationWithResponse performs a GET /api/remediation (the `ListRemediation` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -2022,6 +2156,68 @@ func (r MitigateFlagResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r MitigateFlagResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProbeSystemsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ProbeResult
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProbeSystemsResponse) GetJSON200() *ProbeResult {
+	return r.JSON200
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ProbeSystemsResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ProbeSystemsResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r ProbeSystemsResponse) GetJSON503() *Error {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r ProbeSystemsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProbeSystemsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProbeSystemsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProbeSystemsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -2699,6 +2895,28 @@ func (c *ClientWithResponses) MitigateFlagWithResponse(ctx context.Context, iden
 	return ParseMitigateFlagResponse(rsp)
 }
 
+// ProbeSystemsWithBodyWithResponse performs a POST /api/probe (the `ProbeSystems` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProbeSystemsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProbeSystemsResponse, error) {
+	rsp, err := c.ProbeSystemsWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProbeSystemsResponse(rsp)
+}
+
+// ProbeSystemsWithResponse performs a POST /api/probe (the `ProbeSystems` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProbeSystemsWithResponse(ctx context.Context, body ProbeSystemsJSONRequestBody, reqEditors ...RequestEditorFn) (*ProbeSystemsResponse, error) {
+	rsp, err := c.ProbeSystems(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProbeSystemsResponse(rsp)
+}
+
 // ListRemediationWithResponse performs a GET /api/remediation (the `ListRemediation` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -3006,6 +3224,53 @@ func ParseMitigateFlagResponse(rsp *http.Response) (*MitigateFlagResponse, error
 			return nil, err
 		}
 		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProbeSystemsResponse parses an HTTP response from a ProbeSystemsWithResponse call
+func ParseProbeSystemsResponse(rsp *http.Response) (*ProbeSystemsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProbeSystemsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ProbeResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 

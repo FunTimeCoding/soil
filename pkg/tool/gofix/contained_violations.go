@@ -78,9 +78,9 @@ func containedViolations(
 
 		r.AddConcern(
 			concern.NewLine(
-				constant.ConcernOutsideScopes,
+				constant.ConcernScopeEscape,
 				fmt.Sprintf(
-					constant.OutsideScopesText,
+					constant.ScopeEscapeText,
 					v.ident.Name,
 					segment.ReplaceSegment(v.ident.Name, v.segment, v.fix),
 					join.CommaSpace(outside),

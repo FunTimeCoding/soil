@@ -7,6 +7,7 @@ import (
 )
 
 func (c *Client) Notify(
+	x context.Context,
 	callsign string,
 	source string,
 	body string,
@@ -14,7 +15,7 @@ func (c *Client) Notify(
 ) error {
 	delivery := client.Delivery(d)
 	_, e := c.PostNotify(
-		context.Background(),
+		x,
 		client.PostNotifyJSONRequestBody{
 			Callsign: callsign,
 			Source:   source,

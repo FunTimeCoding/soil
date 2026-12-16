@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gocredentiald/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ListHostEntries(
@@ -13,7 +14,7 @@ func (s *Server) ListHostEntries(
 	entries, e := s.service.HostEntries(r.Params.Host)
 
 	if validation.Is(e) {
-		return server.ListHostEntries400JSONResponse{Error: e.Error()}, nil
+		return server.ListHostEntries400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

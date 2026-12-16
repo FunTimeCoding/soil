@@ -24,6 +24,12 @@ func (s *Server) registerInventory() {
 					"Site the caller dials from. Absent: every host keeps its primary address.",
 				),
 			),
+			mcp.WithString(
+				constant.Tenant,
+				mcp.Description(
+					"Tenants the inventory keeps to, comma-separated, e.g. homelab; a host of another tenant or none is left out. Absent: every tenant.",
+				),
+			),
 		),
 		mcp.NewTypedToolHandler(s.AnsibleInventory),
 	)

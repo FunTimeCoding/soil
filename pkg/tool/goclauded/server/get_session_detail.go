@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude/pricing"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"sort"
 )
 
@@ -15,7 +16,7 @@ func (s *Server) GetSessionDetail(
 	d, e := s.session.SessionDetail(r.Identifier)
 
 	if not_found.Is(e) {
-		return server.GetSessionDetail404JSONResponse{Error: e.Error()}, nil
+		return server.GetSessionDetail404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

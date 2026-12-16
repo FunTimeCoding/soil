@@ -59,6 +59,6 @@ func TestEventStreamRejectsMissingToken(t *testing.T) {
 	assert.Integer(
 		t,
 		http.StatusUnauthorized,
-		event_tester.New(t).StatusWithoutToken(s),
+		event_tester.New(t).UnsignedStatus(s),
 	)
 }

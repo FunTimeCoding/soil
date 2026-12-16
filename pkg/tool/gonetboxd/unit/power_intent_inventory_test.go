@@ -15,7 +15,7 @@ func TestPowerIntentServiceKeepsActiveHosts(t *testing.T) {
 	service_tester.SeedIntentHosts(o.Source)
 	i, e := o.Service().
 		WithPowerIntent().
-		AnsibleInventory(t.Context(), constant.AnsibleField, "")
+		AnsibleInventory(t.Context(), constant.AnsibleField, "", "")
 	assert.FatalOnError(t, e)
 	assert.String(
 		t,
@@ -62,7 +62,12 @@ func TestPowerIntentDaemonKeepsActiveHosts(t *testing.T) {
 func TestInventoryKeepsEveryHost(t *testing.T) {
 	o := service_tester.New(t)
 	service_tester.SeedIntentHosts(o.Source)
-	i, e := o.Service().AnsibleInventory(t.Context(), constant.AnsibleField, "")
+	i, e := o.Service().AnsibleInventory(
+		t.Context(),
+		constant.AnsibleField,
+		"",
+		"",
+	)
 	assert.FatalOnError(t, e)
 	assert.String(
 		t,

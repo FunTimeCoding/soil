@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 )
 
-func (s *Service) DeliverImpressions() []error {
+func (s *Service) DeliverImpressions(x context.Context) []error {
 	pending, e := s.store.PendingImpressions()
 
 	if e != nil {
@@ -13,12 +13,7 @@ func (s *Service) DeliverImpressions() []error {
 	}
 
 	for _, p := range pending {
-		f := s.saveImpression(
-			context.Background(),
-			p.Content,
-			p.Source,
-			p.CapturedAt,
-		)
+		f := s.saveImpression(x, p.Content, p.Source, p.CapturedAt)
 
 		if unavailable.Is(f) {
 			return nil

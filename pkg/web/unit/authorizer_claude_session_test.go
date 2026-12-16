@@ -20,7 +20,7 @@ func TestClaudeSessionNamesSessionBesideCredential(t *testing.T) {
 		t,
 		claude_session.New("Kilo", bearer.New("alfa")).Authorize(q),
 	)
-	assert.String(t, "Bearer alfa", q.Header.Get(constant.Authorization))
+	assert.String(t, "Bearer alfa", q.Header.Get(constant.AuthorizationHeader))
 	assert.String(t, "Kilo", q.Header.Get(constant.ClaudeSessionHeader))
 }
 

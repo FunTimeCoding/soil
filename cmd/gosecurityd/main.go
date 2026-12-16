@@ -23,14 +23,14 @@ func main() {
 	a.Web()
 	a.Database()
 	a.Duration(
-		gosecuritydConstant.StaleArgument,
-		gosecuritydConstant.StaleAfter,
-		gosecuritydConstant.StaleUsage,
+		gosecuritydConstant.SnapshotMaximumAgeArgument,
+		gosecuritydConstant.SnapshotMaximumAge,
+		gosecuritydConstant.SnapshotMaximumAgeUsage,
 	)
 	a.Duration(
-		gosecuritydConstant.TrackerStaleArgument,
-		gosecuritydConstant.TrackerStaleAfter,
-		gosecuritydConstant.TrackerStaleUsage,
+		gosecuritydConstant.TrackerMaximumAgeArgument,
+		gosecuritydConstant.TrackerMaximumAge,
+		gosecuritydConstant.TrackerMaximumAgeUsage,
 	)
 	a.Metric()
 	a.Parse()
@@ -43,9 +43,11 @@ func main() {
 	)
 	o.PostgresLocator = a.GetString(argumentConstant.Postgres)
 	o.LitePath = a.GetString(argumentConstant.Lite)
-	o.StaleAfter = a.GetDuration(gosecuritydConstant.StaleArgument)
-	o.TrackerStaleAfter = a.GetDuration(
-		gosecuritydConstant.TrackerStaleArgument,
+	o.SnapshotMaximumAge = a.GetDuration(
+		gosecuritydConstant.SnapshotMaximumAgeArgument,
+	)
+	o.TrackerMaximumAge = a.GetDuration(
+		gosecuritydConstant.TrackerMaximumAgeArgument,
 	)
 
 	if environment.Exists(goansibledConstant.HostEnvironment) {

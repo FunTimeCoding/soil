@@ -20,7 +20,7 @@ func (l *Lexer) text() string {
 	switch {
 	case opener == "":
 		content = strings.TrimSuffix(content, string(constant.LineBreak))
-	case l.markerAt(end+len(opener), constant.TrimMarker):
+	case l.hasMarker(end+len(opener), constant.TrimMarker):
 		content = strings.TrimRightFunc(content, unicode.IsSpace)
 	}
 

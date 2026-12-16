@@ -1,8 +1,12 @@
 package mock_client
 
-import "slices"
+import (
+	"context"
+	"slices"
+)
 
 func (c *Client) AddLabel(
+	_ context.Context,
 	sessionIdentifier string,
 	key string,
 	value string,

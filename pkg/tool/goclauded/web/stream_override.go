@@ -8,10 +8,10 @@ import (
 )
 
 func streamOverride(r *http.Request) *uint {
-	raw := r.Header.Get(webConstant.LastEvent)
+	raw := r.Header.Get(webConstant.LastEventHeader)
 
 	if raw == "" {
-		raw = r.URL.Query().Get(constant.After)
+		raw = r.URL.Query().Get(constant.Cursor)
 	}
 
 	if raw == "" {

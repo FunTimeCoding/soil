@@ -14,14 +14,14 @@ func TestDrainStampsWhenEntryWasDelivered(t *testing.T) {
 		t,
 		s.Store.PushQueue("holder", "Jade", constant.QueueMessage, "delivered"),
 	)
-	assert.String(t, "", s.ConsumedAt("delivered"))
+	assert.String(t, "", s.ConsumptionTime("delivered"))
 	drained, e := s.Store.DrainQueue("holder", "Jade")
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, drained)
 	assert.String(
 		t,
 		s.Clock()().Format("2006-01-02 15:04:05.999999999-07:00"),
-		s.ConsumedAt("delivered"),
+		s.ConsumptionTime("delivered"),
 	)
 }
 
@@ -34,7 +34,7 @@ func TestPeekLeavesDeliveryStampUnset(t *testing.T) {
 	peeked, e := s.Store.PeekQueue("holder", "Jade")
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, peeked)
-	assert.String(t, "", s.ConsumedAt("pending"))
+	assert.String(t, "", s.ConsumptionTime("pending"))
 }
 
 func TestDeliveryStampIsUniversal(t *testing.T) {
@@ -45,5 +45,5 @@ func TestDeliveryStampIsUniversal(t *testing.T) {
 	)
 	_, e := s.Store.DrainQueue("holder", "Jade")
 	assert.FatalOnError(t, e)
-	assert.StringContains(t, "+00:00", s.ConsumedAt("delivered"))
+	assert.StringContains(t, "+00:00", s.ConsumptionTime("delivered"))
 }

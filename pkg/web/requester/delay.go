@@ -12,12 +12,14 @@ func (r *Requester) delay(
 	response *http.Response,
 ) time.Duration {
 	if response != nil {
-		seconds, e := strconv.Atoi(response.Header.Get(constant.RetryAfter))
+		seconds, e := strconv.Atoi(
+			response.Header.Get(constant.RetryDelayHeader),
+		)
 
 		if e == nil && seconds >= 0 {
 			return min(
 				time.Duration(seconds)*time.Second,
-				constant.MaximumRetryAfter,
+				constant.MaximumRetryDelay,
 			)
 		}
 	}

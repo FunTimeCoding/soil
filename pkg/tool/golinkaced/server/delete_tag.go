@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/golinkaced/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) DeleteTag(
@@ -15,15 +16,15 @@ func (s *Server) DeleteTag(
 	e := s.service.DeleteTag(x, int(r.Identifier))
 
 	if not_found.Is(e) {
-		return server.DeleteTag404JSONResponse{Error: e.Error()}, nil
+		return server.DeleteTag404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if forbidden.Is(e) {
-		return server.DeleteTag403JSONResponse{Error: e.Error()}, nil
+		return server.DeleteTag403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.DeleteTag503JSONResponse{Error: e.Error()}, nil
+		return server.DeleteTag503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

@@ -30,7 +30,7 @@ func (s *Service) Execute(
 		x,
 		clusterName,
 		func(c *cluster.Cluster) (*exec_result.Result, error) {
-			return execInPodOn(x, c, q)
+			return c.Execute(x, q)
 		},
 	)
 }

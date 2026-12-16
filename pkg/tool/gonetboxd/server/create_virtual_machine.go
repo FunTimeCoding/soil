@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) CreateVirtualMachine(
@@ -15,11 +16,15 @@ func (s *Server) CreateVirtualMachine(
 	m, e := s.service.CreateVirtualMachine(x, r.Body.Name, r.Body.Cluster)
 
 	if validation.Is(e) {
-		return server.CreateVirtualMachine400JSONResponse(*clientError(e)), nil
+		return server.CreateVirtualMachine400JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.CreateVirtualMachine503JSONResponse{Error: e.Error()}, nil
+		return server.CreateVirtualMachine503JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if e != nil {

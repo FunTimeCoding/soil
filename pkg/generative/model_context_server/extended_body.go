@@ -16,7 +16,7 @@ func (s *Server) ExtendedBody(
 	r := s.exchange(
 		t,
 		s.UnsignedRequester(t),
-		s.Target(target).WithHeader(webConstant.ExtendedRequest, "true"),
+		s.Target(target).WithHeader(webConstant.ExtendedRequestHeader, "true"),
 	)
 	defer errors.PanicClose(r.Body)
 	b, f := io.ReadAll(r.Body)

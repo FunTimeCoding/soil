@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/testutil"
 	"github.com/funtimecoding/soil/pkg/lint/constant"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	sourceConstant "github.com/funtimecoding/soil/pkg/source/constant"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/source/resolve/option"
 	"github.com/funtimecoding/soil/pkg/source/types/load_source"
@@ -40,7 +41,7 @@ func TestFlaggedFromConstantOnlyOverlayHolds(t *testing.T) {
 	)
 	o := option.New(directory, nil)
 	o.Overlay = map[string][]byte{
-		filepath.Join(directory, "constant", "constant.go"): []byte(
+		filepath.Join(directory, sourceConstant.ConstantPackage, "constant.go"): []byte(
 			"package constant\n\nconst Bravo = \"charlie delta\"\n",
 		),
 	}

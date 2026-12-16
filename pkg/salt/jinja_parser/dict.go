@@ -34,5 +34,5 @@ func (p *Parser) dict() *expression.Expression {
 
 	p.expect(constant.TokenKindOperator, constant.BraceClose)
 
-	return at(start, constant.ExpressionKindDict, pairs...)
+	return positionedExpression(start, constant.ExpressionKindDict, pairs...)
 }

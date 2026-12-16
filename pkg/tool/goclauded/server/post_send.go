@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PostSend(
@@ -25,9 +26,7 @@ func (s *Server) PostSend(
 
 	if e != nil {
 		if refusal.Is(e) {
-			return server.PostSend400JSONResponse(
-				server.Error{Error: e.Error()},
-			), nil
+			return server.PostSend400JSONResponse(*error_response.New(e)), nil
 		}
 
 		return server.PostSend500JSONResponse(*s.answer(x, e)), nil

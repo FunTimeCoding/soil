@@ -43,7 +43,7 @@ func kernelReason(
 		}
 	}
 
-	if v.ListsUpdated != nil && now.Sub(*v.ListsUpdated) > constant.ListsOldAfter {
+	if v.ListsUpdated != nil && now.Sub(*v.ListsUpdated) > constant.ListsMaximumAge {
 		return fmt.Sprintf(
 			constant.ReasonListsOld,
 			int(now.Sub(*v.ListsUpdated).Hours()/24),

@@ -30,11 +30,11 @@ func (s *Server) GetEvents(
 	}
 
 	if r.Params.Since != nil {
-		o.Since = *r.Params.Since
+		o.Start = *r.Params.Since
 	}
 
 	if r.Params.Until != nil {
-		o.Until = *r.Params.Until
+		o.End = *r.Params.Until
 	}
 
 	if r.Params.Limit != nil {

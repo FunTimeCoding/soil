@@ -66,7 +66,7 @@ func (s *Service) FindLiterals(
 	return r, result.NewLiterals(
 		name,
 		found.Total,
-		found.Inside,
+		found.OwnPackage,
 		found.Expected,
 		literals.GroupEntries(entries),
 	), nil

@@ -8,7 +8,7 @@ import (
 
 func (s *Server) Exchange(q *request.Request) *http.Response {
 	s.t.Helper()
-	result, e := s.served.UnsignedRequester(s.t).Exchange(q.StopAtRedirect())
+	result, e := s.served.UnsignedRequester(s.t).Exchange(q.HaltRedirects())
 	assert.FatalOnError(s.t, e)
 
 	return result

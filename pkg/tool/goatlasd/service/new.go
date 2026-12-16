@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/metric"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/store"
 	netbox "github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
+	"net"
 	"time"
 )
 
@@ -27,5 +28,6 @@ func New(
 		lease:       l,
 		retention:   retention,
 		metric:      m,
+		lookup:      net.DefaultResolver.LookupHost,
 	}
 }

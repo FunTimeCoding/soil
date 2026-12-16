@@ -22,7 +22,7 @@ const (
 	FixtureInsertEvent      = "INSERT INTO event (name, happened_at) VALUES (?, ?)"
 	FixtureInsertNotedEvent = "INSERT INTO event (name, happened_at, note) VALUES (?, ?, ?)"
 	FixtureEventNewestFirst = "SELECT name FROM event ORDER BY happened_at DESC"
-	FixtureEventAfter       = "SELECT name FROM event WHERE happened_at > ? ORDER BY name"
+	FixtureEventCutoff      = "SELECT name FROM event WHERE happened_at > ? ORDER BY name"
 	FixtureEventStoredTime  = "SELECT CAST(happened_at AS TEXT) FROM event ORDER BY name"
 	FixtureEventNote        = "SELECT note FROM event WHERE note IS NOT NULL"
 	FixtureEventTime        = "SELECT happened_at FROM event WHERE name = ?"

@@ -19,8 +19,8 @@ func TestSendDirectMessage(t *testing.T) {
 	a.Client.MustCallTool(
 		constant.Send,
 		map[string]any{
-			constant.To:   []string{b.Name()},
-			constant.Body: "heads up: running lint",
+			constant.Recipients: []string{b.Name()},
+			constant.Body:       "heads up: running lint",
 		},
 	)
 	r := b.CheckLive()

@@ -11,6 +11,6 @@ func (v *View) RenderFragment(
 	w http.ResponseWriter,
 	fragment gomponents.Node,
 ) {
-	w.Header().Set(constant.ContentType, constant.MarkupUnicode)
+	w.Header().Set(constant.ContentTypeHeader, constant.MarkupUnicode)
 	web.PanicOnWriteError(fragment.Render(w))
 }

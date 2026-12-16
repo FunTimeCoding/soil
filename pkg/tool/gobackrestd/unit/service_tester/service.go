@@ -19,7 +19,7 @@ func (o *Tester) Service() *service.Service {
 			o.Reporter,
 		)
 		o.t.Cleanup(g.Close)
-		o.service = service.New(o.Source, g)
+		o.service = service.New(o.Source, g, o.Unit, o.Show)
 	}
 
 	return o.service

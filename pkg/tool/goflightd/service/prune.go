@@ -1,6 +1,8 @@
 package service
 
-func (s *Service) Prune() []error {
+import "context"
+
+func (s *Service) Prune(context.Context) []error {
 	cutoff := s.clock().Add(-s.retention)
 	events, e := s.store.PruneEvents(cutoff)
 

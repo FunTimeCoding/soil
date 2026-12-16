@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ListMachineSnapshots(
@@ -18,11 +19,15 @@ func (s *Server) ListMachineSnapshots(
 	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
-		return server.ListMachineSnapshots404JSONResponse(*clientError(e)), nil
+		return server.ListMachineSnapshots404JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if not_selected.Is(e) {
-		return server.ListMachineSnapshots400JSONResponse(*clientError(e)), nil
+		return server.ListMachineSnapshots400JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if e != nil {
@@ -44,13 +49,21 @@ func (s *Server) ListMachineSnapshots(
 
 	switch {
 	case validation.Is(e):
-		return server.ListMachineSnapshots400JSONResponse(*clientError(e)), nil
+		return server.ListMachineSnapshots400JSONResponse(
+			*error_response.New(e),
+		), nil
 	case not_found.Is(e):
-		return server.ListMachineSnapshots404JSONResponse(*clientError(e)), nil
+		return server.ListMachineSnapshots404JSONResponse(
+			*error_response.New(e),
+		), nil
 	case forbidden.Is(e):
-		return server.ListMachineSnapshots403JSONResponse(*clientError(e)), nil
+		return server.ListMachineSnapshots403JSONResponse(
+			*error_response.New(e),
+		), nil
 	case unavailable.Is(e):
-		return server.ListMachineSnapshots503JSONResponse(*clientError(e)), nil
+		return server.ListMachineSnapshots503JSONResponse(
+			*error_response.New(e),
+		), nil
 	case e != nil:
 		return server.ListMachineSnapshots500JSONResponse(*s.answer(x, e)), nil
 	}

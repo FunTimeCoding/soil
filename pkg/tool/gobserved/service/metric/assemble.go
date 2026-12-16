@@ -32,7 +32,7 @@ func assemble(
 
 		m := metric.New(string(sample.Metric[prometheusConstant.Name]))
 		describe(m, job, namespace, scraped, named)
-		m.Users = usersOn(
+		m.Users = admittedUsers(
 			readers[m.Name],
 			map[string]string{
 				prometheusConstant.JobLabel:       job,

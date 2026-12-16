@@ -11,7 +11,7 @@ func bearerAuthorized(
 	q *http.Request,
 	tokens []string,
 ) bool {
-	h := []byte(q.Header.Get(constant.Authorization))
+	h := []byte(q.Header.Get(constant.AuthorizationHeader))
 
 	for _, token := range tokens {
 		expected := []byte(key_value.Space(constant.Bearer, token))

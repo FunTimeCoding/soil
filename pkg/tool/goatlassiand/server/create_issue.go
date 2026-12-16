@@ -10,6 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/convert"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) CreateIssue(
@@ -49,19 +50,19 @@ func (s *Server) CreateIssue(
 	)
 
 	if validation.Is(e) || ambiguous.Is(e) || not_selected.Is(e) {
-		return server.CreateIssue400JSONResponse{Error: e.Error()}, nil
+		return server.CreateIssue400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if forbidden.Is(e) {
-		return server.CreateIssue403JSONResponse{Error: e.Error()}, nil
+		return server.CreateIssue403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.CreateIssue404JSONResponse{Error: e.Error()}, nil
+		return server.CreateIssue404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.CreateIssue503JSONResponse{Error: e.Error()}, nil
+		return server.CreateIssue503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

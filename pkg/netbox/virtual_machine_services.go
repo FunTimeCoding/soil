@@ -9,7 +9,7 @@ func (c *Client) VirtualMachineServices(
 	x context.Context,
 	machine string,
 ) ([]*service.Service, error) {
-	return servicesFrom(
+	return executeServices(
 		c.client.IpamAPI.IpamServicesList(x).VirtualMachine([]string{machine}),
 	)
 }

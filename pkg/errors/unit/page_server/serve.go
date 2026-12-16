@@ -35,7 +35,7 @@ func (s *Server) serve(
 
 	page := fmt.Sprintf("%s%s?&cursor=", s.URL, r.URL.Path)
 	w.Header().Set(
-		webConstant.Link,
+		webConstant.LinkHeader,
 		fmt.Sprintf(
 			`<%s0:0:1>; rel="previous"; results="%t", <%s0:%d:0>; rel="next"; results="%t"`,
 			page,
@@ -45,7 +45,7 @@ func (s *Server) serve(
 			index+1 < len(s.pages),
 		),
 	)
-	w.Header().Set(webConstant.ContentType, webConstant.Object)
+	w.Header().Set(webConstant.ContentTypeHeader, webConstant.Object)
 	_, e := w.Write([]byte(s.pages[index]))
 	errors.LogOnError(e)
 }

@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) getAlertsRefused(
@@ -14,15 +15,15 @@ func (s *Server) getAlertsRefused(
 	e error,
 ) server.GetAlertsResponseObject {
 	if not_selected.Is(e) || validation.Is(e) {
-		return server.GetAlerts400JSONResponse{Error: e.Error()}
+		return server.GetAlerts400JSONResponse(*error_response.New(e))
 	}
 
 	if not_found.Is(e) {
-		return server.GetAlerts404JSONResponse{Error: e.Error()}
+		return server.GetAlerts404JSONResponse(*error_response.New(e))
 	}
 
 	if unavailable.Is(e) {
-		return server.GetAlerts503JSONResponse{Error: e.Error()}
+		return server.GetAlerts503JSONResponse(*error_response.New(e))
 	}
 
 	return server.GetAlerts500JSONResponse(*s.answer(x, e))

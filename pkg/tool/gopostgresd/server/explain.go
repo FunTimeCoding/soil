@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) Explain(
@@ -18,11 +19,11 @@ func (s *Server) Explain(
 	instance, e := s.inventory.ResolveParameter(r.Body.Instance)
 
 	if not_found.Is(e) {
-		return server.Explain404JSONResponse(*clientError(e)), nil
+		return server.Explain404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_selected.Is(e) {
-		return server.Explain400JSONResponse(*clientError(e)), nil
+		return server.Explain400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {
@@ -37,19 +38,19 @@ func (s *Server) Explain(
 	)
 
 	if validation.Is(e) {
-		return server.Explain400JSONResponse(*clientError(e)), nil
+		return server.Explain400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if forbidden.Is(e) {
-		return server.Explain403JSONResponse(*clientError(e)), nil
+		return server.Explain403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if conflict.Is(e) {
-		return server.Explain409JSONResponse(*clientError(e)), nil
+		return server.Explain409JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.Explain503JSONResponse(*clientError(e)), nil
+		return server.Explain503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

@@ -16,7 +16,7 @@ func New(
 ) *Client {
 	result := requester.New(base).
 		WithAuthorizer(basic.New(key, secret)).
-		WithHeader(webConstant.Accept, webConstant.Object)
+		WithHeader(webConstant.AcceptHeader, webConstant.Object)
 
 	if untrusted {
 		result.WithPool(stall_client.New().Insecure().Build())

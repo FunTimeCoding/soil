@@ -42,7 +42,7 @@ func TestLadybirdCleanerTabDeletesUnseen(t *testing.T) {
 	cleaner := o.CleanerTab()
 	assert.FatalOnError(t, o.Client.CloseTab(t.Context(), first))
 	mark := len(site.Seen())
-	o.DeleteAt(cleaner, site.Locator("/"))
+	o.DeleteSiteCookies(cleaner, site.Locator("/"))
 	o.Release()
 	assert.Strings(t, []string{}, site.Seen()[mark:])
 	assert.FatalOnError(
@@ -69,7 +69,7 @@ func TestLadybirdCleanerTabDeletesPathCookieAtItsPath(t *testing.T) {
 	assert.String(t, "/deep/check cookie=[deep=3]", seen[len(seen)-1])
 	cleaner := o.CleanerTab()
 	assert.FatalOnError(t, o.Client.CloseTab(t.Context(), first))
-	o.DeleteAt(cleaner, site.Locator("/deep"))
+	o.DeleteSiteCookies(cleaner, site.Locator("/deep"))
 	o.Release()
 	assert.FatalOnError(
 		t,

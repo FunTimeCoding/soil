@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/convert"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetIssue(
@@ -16,15 +17,15 @@ func (s *Server) GetIssue(
 	result, e := s.service.Issue(x, r.Key)
 
 	if forbidden.Is(e) {
-		return server.GetIssue403JSONResponse{Error: e.Error()}, nil
+		return server.GetIssue403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.GetIssue404JSONResponse{Error: e.Error()}, nil
+		return server.GetIssue404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.GetIssue503JSONResponse{Error: e.Error()}, nil
+		return server.GetIssue503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

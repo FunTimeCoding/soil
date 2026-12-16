@@ -27,21 +27,21 @@ func TestCountRune(t *testing.T) {
 	assert.Integer(t, 2, strings.CountRune("aa", 'a'))
 }
 
-func TestElementAfterSkip(t *testing.T) {
+func TestOccurrenceSuccessor(t *testing.T) {
 	assert.String(
 		t,
 		"b",
-		strings.ElementAfterSkip([]string{"a", "b", "a", "c"}, "a", 0),
+		strings.OccurrenceSuccessor([]string{"a", "b", "a", "c"}, "a", 0),
 	)
 	assert.String(
 		t,
 		"c",
-		strings.ElementAfterSkip([]string{"a", "b", "a", "c"}, "a", 1),
+		strings.OccurrenceSuccessor([]string{"a", "b", "a", "c"}, "a", 1),
 	)
 }
 
-func TestElementAfter(t *testing.T) {
-	assert.String(t, "b", strings.NextElement([]string{"a", "b"}, "a"))
+func TestSuccessor(t *testing.T) {
+	assert.String(t, "b", strings.Successor([]string{"a", "b"}, "a"))
 }
 
 func TestHas(t *testing.T) {
@@ -58,11 +58,11 @@ func TestHasWord(t *testing.T) {
 	assert.False(t, strings.HasWord("alfa bravo", constant.LowerCharlie))
 }
 
-func TestIndexOfSkip(t *testing.T) {
+func TestOccurrenceIndex(t *testing.T) {
 	assert.Integer(
 		t,
 		1,
-		strings.OccurrencePosition(
+		strings.OccurrenceIndex(
 			constant.UpperBravo,
 			[]string{
 				constant.UpperAlfa,
@@ -76,7 +76,7 @@ func TestIndexOfSkip(t *testing.T) {
 	assert.Integer(
 		t,
 		3,
-		strings.OccurrencePosition(
+		strings.OccurrenceIndex(
 			constant.UpperBravo,
 			[]string{
 				constant.UpperAlfa,
@@ -85,21 +85,6 @@ func TestIndexOfSkip(t *testing.T) {
 				constant.UpperBravo,
 			},
 			1,
-		),
-	)
-}
-
-func TestIndexOf(t *testing.T) {
-	assert.Integer(
-		t,
-		1,
-		strings.Position(
-			constant.UpperBravo,
-			[]string{
-				constant.UpperAlfa,
-				constant.UpperBravo,
-				constant.UpperCharlie,
-			},
 		),
 	)
 }

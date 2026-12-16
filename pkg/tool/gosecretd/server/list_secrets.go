@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ListSecrets(
@@ -20,11 +21,11 @@ func (s *Server) ListSecrets(
 	result, e := s.service.List(x, path)
 
 	if validation.Is(e) {
-		return server.ListSecrets400JSONResponse{Error: e.Error()}, nil
+		return server.ListSecrets400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.ListSecrets503JSONResponse{Error: e.Error()}, nil
+		return server.ListSecrets503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

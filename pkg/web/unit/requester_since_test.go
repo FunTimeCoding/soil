@@ -20,7 +20,7 @@ func TestSinceSendsModifiedHeaderAndAcceptsNotModified(t *testing.T) {
 	)
 	since := time.Date(2026, time.November, 19, 8, 52, 16, 0, time.UTC)
 	r, e := requester_tester.New(t, s.URL).Send(
-		request.Get("/document").WithSince(since),
+		request.Get("/document").WithConditionalTime(since),
 	)
 	assert.FatalOnError(t, e)
 	defer errors.LogClose(r.Body)
@@ -28,7 +28,7 @@ func TestSinceSendsModifiedHeaderAndAcceptsNotModified(t *testing.T) {
 	assert.String(
 		t,
 		"Thu, 19 Nov 2026 08:52:16 GMT",
-		s.Last().Header.Get(constant.IfModifiedSince),
+		s.Last().Header.Get(constant.ConditionalModifiedHeader),
 	)
 }
 
@@ -39,5 +39,9 @@ func TestNotModifiedWithoutSinceStaysRefusal(t *testing.T) {
 	)
 	_, e := requester_tester.New(t, s.URL).Send(request.Get("/document"))
 	assert.True(t, unexpected.Is(e))
-	assert.String(t, "", s.Last().Header.Get(constant.IfModifiedSince))
+	assert.String(
+		t,
+		"",
+		s.Last().Header.Get(constant.ConditionalModifiedHeader),
+	)
 }

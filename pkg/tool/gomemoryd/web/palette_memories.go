@@ -15,6 +15,6 @@ func (s *Server) paletteMemories(
 		"/palette/memories/search",
 		"Search memories...",
 	)
-	w.Header().Set(webConstant.ContentType, webConstant.MarkupUnicode)
+	w.Header().Set(webConstant.ContentTypeHeader, webConstant.MarkupUnicode)
 	errors.PanicOnError(fragment.Render(w))
 }

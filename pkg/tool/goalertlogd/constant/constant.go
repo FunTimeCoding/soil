@@ -41,6 +41,8 @@ const (
 	PageDefault = prometheusConstant.HistoryPageDefault
 	PageMaximum = prometheusConstant.HistoryPageMaximum
 
+	AlertSelector = "select the alerts by exactly one of name, after or identifier"
+
 	DateFormat = "2006-01-02T15:04:05Z07:00"
 	Firing     = "firing"
 	Resolved   = "resolved"

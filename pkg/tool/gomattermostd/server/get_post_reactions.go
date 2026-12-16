@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetPostReactions(
@@ -15,15 +16,15 @@ func (s *Server) GetPostReactions(
 	result, e := s.service.PostReactions(x, r.Identifier)
 
 	if forbidden.Is(e) {
-		return server.GetPostReactions403JSONResponse{Error: e.Error()}, nil
+		return server.GetPostReactions403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.GetPostReactions404JSONResponse{Error: e.Error()}, nil
+		return server.GetPostReactions404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.GetPostReactions503JSONResponse{Error: e.Error()}, nil
+		return server.GetPostReactions503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

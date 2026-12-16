@@ -18,7 +18,7 @@ func (s *Server) serve(
 	if !s.valid(q) {
 		s.challenges++
 		w.Header().Set(
-			constant.Authenticate,
+			constant.ChallengeHeader,
 			fmt.Sprintf(
 				constant.DigestChallengeFormat,
 				constant.DigestFixtureRealm,

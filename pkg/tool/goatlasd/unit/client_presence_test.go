@@ -21,7 +21,7 @@ func TestClientAnnouncesAndReadsPresence(t *testing.T) {
 		t.Context(),
 		"delta",
 		constant.PresenceAsleep,
-		constant.FixturePresenceSince,
+		constant.FixturePresenceStart,
 	)
 	assert.FatalOnError(t, e)
 	held, f := c.ListPresences(t.Context())
@@ -29,7 +29,7 @@ func TestClientAnnouncesAndReadsPresence(t *testing.T) {
 	assert.Count(t, 1, held)
 	assert.String(t, "delta", held[0].PlaceName)
 	assert.String(t, "asleep", held[0].State)
-	assert.True(t, held[0].Since.Equal(constant.FixturePresenceSince))
+	assert.True(t, held[0].Since.Equal(constant.FixturePresenceStart))
 }
 
 func TestClientReadsPresenceRefusalsByClass(t *testing.T) {
@@ -40,14 +40,14 @@ func TestClientReadsPresenceRefusalsByClass(t *testing.T) {
 		t.Context(),
 		"zulu",
 		constant.PresenceAsleep,
-		constant.FixturePresenceSince,
+		constant.FixturePresenceStart,
 	)
 	assert.True(t, not_found.Is(unknown))
 	napping := c.AnnouncePresence(
 		t.Context(),
 		"delta",
 		"napping",
-		constant.FixturePresenceSince,
+		constant.FixturePresenceStart,
 	)
 	assert.True(t, validation.Is(napping))
 }
@@ -60,7 +60,7 @@ func TestClientReadsPresenceUnavailableWhileInventoryAway(t *testing.T) {
 		t.Context(),
 		"delta",
 		constant.PresenceAsleep,
-		constant.FixturePresenceSince,
+		constant.FixturePresenceStart,
 	)
 	assert.True(t, unavailable.Is(e))
 }

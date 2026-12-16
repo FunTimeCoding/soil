@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) CreateVirtualDisk(
@@ -22,15 +23,15 @@ func (s *Server) CreateVirtualDisk(
 	)
 
 	if not_found.Is(e) {
-		return server.CreateVirtualDisk404JSONResponse(*clientError(e)), nil
+		return server.CreateVirtualDisk404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if validation.Is(e) || ambiguous.Is(e) {
-		return server.CreateVirtualDisk400JSONResponse(*clientError(e)), nil
+		return server.CreateVirtualDisk400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.CreateVirtualDisk503JSONResponse{Error: e.Error()}, nil
+		return server.CreateVirtualDisk503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

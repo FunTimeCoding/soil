@@ -37,14 +37,14 @@ func TestExchangeFollowsRedirect(t *testing.T) {
 	assert.Integer(t, 2, s.Count())
 }
 
-func TestStopAtRedirectAnswersRedirectItself(t *testing.T) {
+func TestHaltRedirectsAnswersRedirectItself(t *testing.T) {
 	s := upstream_server.New(
 		t,
 		upstream_server.WithStatus(http.StatusFound, http.StatusOK),
 		upstream_server.WithHeader(http.Header{"Location": {"/bravo"}}),
 	)
 	r, e := requester_tester.New(t, s.URL).Exchange(
-		request.Get("/alfa").StopAtRedirect(),
+		request.Get("/alfa").HaltRedirects(),
 	)
 	assert.FatalOnError(t, e)
 	errors.LogClose(r.Body)
@@ -71,7 +71,7 @@ func TestExchangeSendsOnceWithoutRetry(t *testing.T) {
 func TestExchangeBuildsLikeSend(t *testing.T) {
 	s := upstream_server.New(t)
 	r, e := requester_tester.New(t, s.URL).
-		WithHeader(constant.Accept, "text/css").
+		WithHeader(constant.AcceptHeader, "text/css").
 		WithAuthorizer(basic.New("charlie", "delta")).
 		Exchange(request.Get("/alfa").WithParameter("page", "2"))
 	assert.FatalOnError(t, e)
@@ -79,7 +79,7 @@ func TestExchangeBuildsLikeSend(t *testing.T) {
 	q := s.Last()
 	assert.String(t, "/alfa", q.URL.Path)
 	assert.String(t, "2", q.URL.Query().Get("page"))
-	assert.String(t, "text/css", q.Header.Get(constant.Accept))
+	assert.String(t, "text/css", q.Header.Get(constant.AcceptHeader))
 	user, _, _ := q.BasicAuth()
 	assert.String(t, "charlie", user)
 }

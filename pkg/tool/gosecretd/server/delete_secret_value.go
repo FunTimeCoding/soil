@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) DeleteSecretValue(
@@ -15,15 +16,15 @@ func (s *Server) DeleteSecretValue(
 	result, e := s.service.Remove(x, r.Params.Path, r.Params.Key)
 
 	if validation.Is(e) {
-		return server.DeleteSecretValue400JSONResponse{Error: e.Error()}, nil
+		return server.DeleteSecretValue400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.DeleteSecretValue404JSONResponse{Error: e.Error()}, nil
+		return server.DeleteSecretValue404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.DeleteSecretValue503JSONResponse{Error: e.Error()}, nil
+		return server.DeleteSecretValue503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

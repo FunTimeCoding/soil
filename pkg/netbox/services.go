@@ -6,5 +6,5 @@ import (
 )
 
 func (c *Client) Services(x context.Context) ([]*service.Service, error) {
-	return servicesFrom(c.client.IpamAPI.IpamServicesList(x))
+	return executeServices(c.client.IpamAPI.IpamServicesList(x))
 }

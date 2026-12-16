@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetUserAccount(
@@ -16,15 +17,15 @@ func (s *Server) GetUserAccount(
 	result, e := s.service.User(x, r.Account)
 
 	if not_found.Is(e) {
-		return server.GetUserAccount404JSONResponse{Error: e.Error()}, nil
+		return server.GetUserAccount404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if forbidden.Is(e) {
-		return server.GetUserAccount403JSONResponse{Error: e.Error()}, nil
+		return server.GetUserAccount403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.GetUserAccount503JSONResponse{Error: e.Error()}, nil
+		return server.GetUserAccount503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

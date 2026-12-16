@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gohabiticad/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gohabiticad/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetTasks(
@@ -21,11 +22,11 @@ func (s *Server) GetTasks(
 	result, e := s.service.Tasks(x, taskType)
 
 	if forbidden.Is(e) {
-		return server.GetTasks403JSONResponse{Error: e.Error()}, nil
+		return server.GetTasks403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.GetTasks503JSONResponse{Error: e.Error()}, nil
+		return server.GetTasks503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

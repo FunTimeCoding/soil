@@ -15,7 +15,7 @@ func (s *Stream) Open(x context.Context) error {
 	q := request.Absolute(s.locator).WithContext(x)
 
 	if s.last != "" {
-		q.WithHeader(webConstant.LastEvent, s.last)
+		q.WithHeader(webConstant.LastEventHeader, s.last)
 	}
 
 	r, e := s.requester.Exchange(q)

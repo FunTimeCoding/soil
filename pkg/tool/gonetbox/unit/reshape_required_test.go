@@ -11,7 +11,7 @@ func TestOptionalFieldsLeaveRequired(t *testing.T) {
 	assert.Any(
 		t,
 		[]any{"id", "name"},
-		schema.At(
+		schema.Value(
 			schema.Reshape("required.json"),
 			"components",
 			"schemas",
@@ -23,7 +23,7 @@ func TestOptionalFieldsLeaveRequired(t *testing.T) {
 
 func TestBinaryImageLosesNullable(t *testing.T) {
 	schema := reshape_tester.New(t)
-	v := schema.At(
+	v := schema.Value(
 		schema.Reshape("required.json"),
 		"components",
 		"schemas",
@@ -36,15 +36,15 @@ func TestBinaryImageLosesNullable(t *testing.T) {
 
 func TestHandSetRequiredLists(t *testing.T) {
 	schema := reshape_tester.New(t)
-	v := schema.At(schema.Reshape("required.json"), "components", "schemas")
+	v := schema.Value(schema.Reshape("required.json"), "components", "schemas")
 	assert.Any(
 		t,
 		[]any{"id", "url", "display", "name"},
-		schema.At(v, "Device", "required"),
+		schema.Value(v, "Device", "required"),
 	)
 	assert.Any(
 		t,
 		[]any{"id", "url", "display"},
-		schema.At(v, "BriefModule", "required"),
+		schema.Value(v, "BriefModule", "required"),
 	)
 }

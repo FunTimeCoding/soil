@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) SetInterfaceEthernetPower(
@@ -36,20 +37,20 @@ func (s *Server) SetInterfaceEthernetPower(
 
 	if not_found.Is(e) {
 		return server.SetInterfaceEthernetPower404JSONResponse(
-			*clientError(e),
+			*error_response.New(e),
 		), nil
 	}
 
 	if validation.Is(e) || ambiguous.Is(e) {
 		return server.SetInterfaceEthernetPower400JSONResponse(
-			*clientError(e),
+			*error_response.New(e),
 		), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.SetInterfaceEthernetPower503JSONResponse{
-			Error: e.Error(),
-		}, nil
+		return server.SetInterfaceEthernetPower503JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if e != nil {

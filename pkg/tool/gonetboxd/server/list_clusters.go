@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ListClusters(
@@ -13,7 +14,7 @@ func (s *Server) ListClusters(
 	clusters, e := s.service.Clusters(x)
 
 	if unavailable.Is(e) {
-		return server.ListClusters503JSONResponse{Error: e.Error()}, nil
+		return server.ListClusters503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

@@ -18,5 +18,9 @@ func Backup(b *backup.Backup) server.Backup {
 		result.Tables = &b.Tables
 	}
 
+	if len(b.Pruned) > 0 {
+		result.Pruned = &b.Pruned
+	}
+
 	return result
 }

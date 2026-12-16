@@ -2,8 +2,8 @@ package service
 
 import "context"
 
-func (s *Service) PollMonitor() []error {
-	if e := s.RunMonitor(context.Background()); e != nil {
+func (s *Service) PollMonitor(x context.Context) []error {
+	if e := s.RunMonitor(x); e != nil {
 		return []error{e}
 	}
 

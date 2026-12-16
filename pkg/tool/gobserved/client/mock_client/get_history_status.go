@@ -6,8 +6,12 @@ import (
 )
 
 func (c *Client) GetHistoryStatus(
-	_ context.Context,
+	x context.Context,
 ) (*client.HistoryStatus, error) {
+	if e := x.Err(); e != nil {
+		return nil, e
+	}
+
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

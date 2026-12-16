@@ -12,20 +12,23 @@ func crossOriginMiddleware(next http.Handler) http.Handler {
 			w http.ResponseWriter,
 			r *http.Request,
 		) {
-			w.Header().Set(webConstant.AccessOrigin, webConstant.OriginAll)
 			w.Header().Set(
-				webConstant.AccessHeader,
+				webConstant.AllowedOriginHeader,
+				webConstant.OriginAll,
+			)
+			w.Header().Set(
+				webConstant.AllowedHeadersHeader,
 				join.CommaSpace(
 					[]string{
-						webConstant.ContentType,
-						webConstant.Authorization,
-						webConstant.SessionIdentifier,
-						webConstant.ProtocolVersion,
+						webConstant.ContentTypeHeader,
+						webConstant.AuthorizationHeader,
+						webConstant.SessionIdentifierHeader,
+						webConstant.ProtocolVersionHeader,
 					},
 				),
 			)
 			w.Header().Set(
-				webConstant.AccessMethod,
+				webConstant.AllowedMethodsHeader,
 				join.CommaSpace(
 					[]string{
 						http.MethodGet,
@@ -36,11 +39,11 @@ func crossOriginMiddleware(next http.Handler) http.Handler {
 				),
 			)
 			w.Header().Set(
-				webConstant.AccessExpose,
+				webConstant.ExposedHeadersHeader,
 				join.CommaSpace(
 					[]string{
-						webConstant.SessionIdentifier,
-						webConstant.ProtocolVersion,
+						webConstant.SessionIdentifierHeader,
+						webConstant.ProtocolVersionHeader,
 					},
 				),
 			)

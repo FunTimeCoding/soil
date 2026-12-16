@@ -19,7 +19,7 @@ func (v *View) RenderStatusPage(
 		WithPath(path).
 		WithContent(content...).
 		Render()
-	w.Header().Set(constant.ContentType, constant.MarkupUnicode)
+	w.Header().Set(constant.ContentTypeHeader, constant.MarkupUnicode)
 	w.WriteHeader(status)
 	web.PanicOnWriteError(page.Render(w))
 }

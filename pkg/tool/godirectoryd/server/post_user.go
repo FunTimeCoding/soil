@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PostUser(
@@ -24,19 +25,19 @@ func (s *Server) PostUser(
 	)
 
 	if validation.Is(e) {
-		return server.PostUser400JSONResponse{Error: e.Error()}, nil
+		return server.PostUser400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if forbidden.Is(e) {
-		return server.PostUser403JSONResponse{Error: e.Error()}, nil
+		return server.PostUser403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if conflict.Is(e) {
-		return server.PostUser409JSONResponse{Error: e.Error()}, nil
+		return server.PostUser409JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.PostUser503JSONResponse{Error: e.Error()}, nil
+		return server.PostUser503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

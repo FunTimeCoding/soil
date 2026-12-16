@@ -7,14 +7,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/version_entry"
 )
 
-func (s *Service) PollMemory() []error {
+func (s *Service) PollMemory(x context.Context) []error {
 	var versions []version_entry.Entry
 
 	if s.memoryGuard.Do(
-		context.Background(),
-		func(x context.Context) error {
+		x,
+		func(y context.Context) error {
 			var e error
-			versions, e = s.memory.GetVersions(x, s.lastMemoryPoll, 50)
+			versions, e = s.memory.GetVersions(y, s.lastMemoryPoll, 50)
 
 			return e
 		},

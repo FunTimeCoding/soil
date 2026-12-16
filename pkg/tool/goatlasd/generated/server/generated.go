@@ -19,6 +19,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/oapi-codegen/runtime"
 )
@@ -44,10 +45,31 @@ func (e PresenceAnnouncementState) Valid() bool {
 	}
 }
 
-// Error defines model for Error.
-type Error struct {
-	Error string `json:"error"`
+// Dependency defines model for Dependency.
+type Dependency struct {
+	// Host The host of the peer's address.
+	Host string `json:"host"`
+
+	// Job The calling daemon, as Prometheus scrapes it.
+	Job string `json:"job"`
+
+	// Peer The guarded peer the caller dials.
+	Peer            string `json:"peer"`
+	PlaceIdentifier *int64 `json:"placeIdentifier,omitempty"`
+
+	// PlaceKind The place the host resolves to; absent when no place holds it.
+	PlaceKind *string `json:"placeKind,omitempty"`
+	PlaceName *string `json:"placeName,omitempty"`
+
+	// Resting Whether the place sleeps or is not active in NetBox, so the peer's absence is expected.
+	Resting bool `json:"resting"`
+
+	// Seen When the caller last reported the peer.
+	Seen time.Time `json:"seen"`
 }
+
+// Error defines model for Error.
+type Error = error_response.Error
 
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {
@@ -109,6 +131,12 @@ type Sighting struct {
 	Source          string    `json:"source"`
 }
 
+// ListDependenciesParams defines parameters for ListDependencies.
+type ListDependenciesParams struct {
+	// Place Restrict to dependencies dialed at this device or virtual machine.
+	Place *string `form:"place,omitempty" json:"place,omitempty"`
+}
+
 // ListPlacementsParams defines parameters for ListPlacements.
 type ListPlacementsParams struct {
 	// Place Restrict to placements on this device or virtual machine.
@@ -136,6 +164,9 @@ type AnnouncePresenceJSONRequestBody = PresenceAnnouncement
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
 
+	// (GET /api/dependencies)
+	ListDependencies(w http.ResponseWriter, r *http.Request, params ListDependenciesParams)
+
 	// (GET /api/placements)
 	ListPlacements(w http.ResponseWriter, r *http.Request, params ListPlacementsParams)
 
@@ -160,6 +191,39 @@ type ServerInterfaceWrapper struct {
 }
 
 type MiddlewareFunc func(http.Handler) http.Handler
+
+// ListDependencies operation middleware
+func (siw *ServerInterfaceWrapper) ListDependencies(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListDependenciesParams
+
+	// ------------- Optional query parameter "place" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "place", r.URL.Query(), &params.Place, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "place"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "place", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListDependencies(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
 
 // ListPlacements operation middleware
 func (siw *ServerInterfaceWrapper) ListPlacements(w http.ResponseWriter, r *http.Request) {
@@ -443,10 +507,47 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/placements", wrapper.ListPlacements)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/sightings", wrapper.ListSightings)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/places", wrapper.ListPlaces)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/dependencies", wrapper.ListDependencies)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/presences", wrapper.ListPresences)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/presences/{place}", wrapper.AnnouncePresence)
 
 	return m
+}
+
+type ListDependenciesRequestObject struct {
+	Params ListDependenciesParams
+}
+
+type ListDependenciesResponseObject interface {
+	VisitListDependenciesResponse(w http.ResponseWriter) error
+}
+
+type ListDependencies200JSONResponse []Dependency
+
+func (response ListDependencies200JSONResponse) VisitListDependenciesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListDependencies500JSONResponse ErrorResponse
+
+func (response ListDependencies500JSONResponse) VisitListDependenciesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
 }
 
 type ListPlacementsRequestObject struct {
@@ -667,6 +768,9 @@ func (response ListSightings500JSONResponse) VisitListSightingsResponse(w http.R
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
 
+	// (GET /api/dependencies)
+	ListDependencies(ctx context.Context, request ListDependenciesRequestObject) (ListDependenciesResponseObject, error)
+
 	// (GET /api/placements)
 	ListPlacements(ctx context.Context, request ListPlacementsRequestObject) (ListPlacementsResponseObject, error)
 
@@ -720,6 +824,32 @@ type strictHandler struct {
 	ssi         StrictServerInterface
 	middlewares []StrictMiddlewareFunc
 	options     StrictHTTPServerOptions
+}
+
+// ListDependencies operation middleware
+func (sh *strictHandler) ListDependencies(w http.ResponseWriter, r *http.Request, params ListDependenciesParams) {
+	var request ListDependenciesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListDependencies(ctx, request.(ListDependenciesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListDependencies")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListDependenciesResponseObject); ok {
+		if err := validResponse.VisitListDependenciesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
 }
 
 // ListPlacements operation middleware
@@ -860,23 +990,31 @@ func (sh *strictHandler) ListSightings(w http.ResponseWriter, r *http.Request, p
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
+	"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",
+	"2ieHx6mlNgXvPrd2u38DAAD//w==",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

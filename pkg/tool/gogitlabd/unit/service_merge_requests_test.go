@@ -46,7 +46,7 @@ func TestMergeRequestsUnknownStateInvalid(t *testing.T) {
 
 func TestMergeRequestsUnknownOrderInvalid(t *testing.T) {
 	f := merge_request_filter.New(7)
-	f.OrderBy = "title"
+	f.Order = "title"
 	_, e := service_tester.New(t).Service().MergeRequests(
 		t.Context(),
 		constant.FixtureInstance,

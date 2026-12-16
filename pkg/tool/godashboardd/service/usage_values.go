@@ -8,7 +8,7 @@ import (
 	"strconv"
 )
 
-func (s *Service) usageValues() ([]string, error) {
+func (s *Service) usageValues(x context.Context) ([]string, error) {
 	pending := []string{constant.PendingValue, constant.PendingValue}
 
 	if s.usage == nil {
@@ -16,7 +16,7 @@ func (s *Service) usageValues() ([]string, error) {
 	}
 
 	result, e := peer.Guarded(
-		context.Background(),
+		x,
 		s.usageGuard,
 		func(context.Context) (*usage.Usage, error) { return s.usage.Fetch() },
 	)

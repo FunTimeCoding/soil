@@ -34,5 +34,5 @@ func (s *Server) delete(
 		}
 	}
 
-	w.Header().Set(webConstant.ExtendedRedirect, constant.BoardPath)
+	w.Header().Set(webConstant.ExtendedRedirectHeader, constant.BoardPath)
 }

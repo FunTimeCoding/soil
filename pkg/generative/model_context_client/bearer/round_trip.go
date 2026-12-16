@@ -9,7 +9,7 @@ import (
 
 func (t Transport) RoundTrip(q *http.Request) (*http.Response, error) {
 	q.Header.Set(
-		webConstant.Authorization,
+		webConstant.AuthorizationHeader,
 		key_value.Space(webConstant.Bearer, constant.ModelContextTestToken),
 	)
 

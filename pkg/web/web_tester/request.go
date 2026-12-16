@@ -16,7 +16,7 @@ func (o *Tester) Request(
 
 	if bearer != "" {
 		q.Header.Set(
-			constant.Authorization,
+			constant.AuthorizationHeader,
 			key_value.Space(constant.Bearer, bearer),
 		)
 	}

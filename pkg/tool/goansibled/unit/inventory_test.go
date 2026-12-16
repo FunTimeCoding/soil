@@ -23,7 +23,7 @@ func TestApplyRunsAgainstStaticAndNetboxInventory(t *testing.T) {
 			) {
 				if r.URL.Path != "/api/inventory/ansible" ||
 					r.URL.Query().Get("field") != "ansible_playbook" ||
-					r.Header.Get(webConstant.Authorization) !=
+					r.Header.Get(webConstant.AuthorizationHeader) !=
 						join.Empty("Bearer ", constant.FixtureToken) {
 					w.WriteHeader(http.StatusUnauthorized)
 

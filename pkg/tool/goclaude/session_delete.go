@@ -17,14 +17,14 @@ func sessionDelete(c *command_context.Context) *cobra.Command {
 			_ *cobra.Command,
 			arguments []string,
 		) {
-			parameters := &client.DeleteSessionByIdentifierParams{}
+			parameters := &client.DeleteSessionParams{}
 
 			if confirm != "" {
 				parameters.Confirm = &confirm
 			}
 
 			c.Terminal().EmitValue(
-				c.Client().DeleteSessionByIdentifier(
+				c.Client().DeleteSession(
 					context.Background(),
 					arguments[0],
 					parameters,

@@ -17,7 +17,7 @@ func (s *Service) ListResources(
 		x,
 		clusterName,
 		func(c *cluster.Cluster) ([]response.ResourceSummary, error) {
-			return listResourcesOn(x, c, q)
+			return c.Resources(x, q)
 		},
 	)
 }

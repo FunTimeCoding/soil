@@ -13,6 +13,7 @@ import (
 	"net/url"
 	"strings"
 
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"github.com/oapi-codegen/runtime"
 )
 
@@ -411,11 +412,7 @@ type DeviceType struct {
 }
 
 // Error defines model for Error.
-type Error struct {
-	// Class The error's class when the status code alone does not say it - validation, ambiguous and not_selected share the 400.
-	Class *string `json:"class,omitempty"`
-	Error string  `json:"error"`
-}
+type Error = error_response.Error
 
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {
@@ -801,6 +798,9 @@ type GetAnsibleInventoryParams struct {
 
 	// Site Site the caller dials from. A host at another site is dialled at the address on its interface terminating a tunnel, where it has one. Absent means every host keeps its primary address.
 	Site *string `form:"site,omitempty" json:"site,omitempty"`
+
+	// Tenant Tenants the inventory keeps to, comma-separated, e.g. homelab. A device or virtual machine of another tenant, or of none, is left out whatever its playbook choices. Absent keeps every tenant.
+	Tenant *string `form:"tenant,omitempty" json:"tenant,omitempty"`
 }
 
 // ListServicesParams defines parameters for ListServices.
@@ -5814,6 +5814,18 @@ func NewGetAnsibleInventoryRequest(server string, params *GetAnsibleInventoryPar
 		if params.Site != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "site", *params.Site, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Tenant != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tenant", *params.Tenant, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {

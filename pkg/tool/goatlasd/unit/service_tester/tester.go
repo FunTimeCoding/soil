@@ -10,6 +10,7 @@ import (
 	opnsense "github.com/funtimecoding/soil/pkg/tool/gopnsensed/client/mock_client"
 	process "github.com/funtimecoding/soil/pkg/tool/goprocessd/client/mock_client"
 	"github.com/prometheus/client_golang/prometheus"
+	"testing"
 )
 
 type Tester struct {
@@ -22,4 +23,5 @@ type Tester struct {
 	Lease      *opnsense.Client
 	Process    *process.Client
 	Reporter   *memory.Memory
+	test       *testing.T
 }

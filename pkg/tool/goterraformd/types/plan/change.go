@@ -2,6 +2,6 @@ package plan
 
 type Change struct {
 	Actions []string       `json:"actions"`
-	Before  map[string]any `json:"before"`
-	After   map[string]any `json:"after"`
+	Old     map[string]any `json:"before"`
+	New     map[string]any `json:"after"`
 }

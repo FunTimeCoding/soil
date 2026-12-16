@@ -9,7 +9,7 @@ func (l *Lexer) nextOpener() (int, string) {
 			constant.VariableBegin,
 			constant.CommentBegin,
 		} {
-			if l.markerAt(i, o) {
+			if l.hasMarker(i, o) {
 				return i, o
 			}
 		}

@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/types/machine_change"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) UpdateVirtualMachine(
@@ -39,15 +40,21 @@ func (s *Server) UpdateVirtualMachine(
 	m, e := s.service.UpdateVirtualMachine(x, r.Name, c)
 
 	if not_found.Is(e) {
-		return server.UpdateVirtualMachine404JSONResponse(*clientError(e)), nil
+		return server.UpdateVirtualMachine404JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if validation.Is(e) || ambiguous.Is(e) {
-		return server.UpdateVirtualMachine400JSONResponse(*clientError(e)), nil
+		return server.UpdateVirtualMachine400JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.UpdateVirtualMachine503JSONResponse{Error: e.Error()}, nil
+		return server.UpdateVirtualMachine503JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if e != nil {

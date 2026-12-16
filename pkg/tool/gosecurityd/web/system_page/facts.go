@@ -60,7 +60,7 @@ func Facts(v *system_result.Summary) gomponents.Node {
 		Row("Newest installed kernel", v.NewestKernel).
 		Row(
 			"Kernel findings with a fix",
-			fmt.Sprintf("%d of %d", v.KernelWithFix, v.KernelFindings),
+			fmt.Sprintf("%d of %d", v.KernelFixableFindings, v.KernelFindings),
 		).
 		Row("Kernel offered by", join.SemicolonSpace(offers)).
 		Row("Package lists dated", lists).

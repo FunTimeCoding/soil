@@ -1,8 +1,11 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/godashboardd/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/godashboardd/constant"
+)
 
-func (s *Service) Refresh() []error {
+func (s *Service) Refresh(x context.Context) []error {
 	result := map[string][]string{}
 	var failed []error
 
@@ -12,13 +15,13 @@ func (s *Service) Refresh() []error {
 
 		switch {
 		case v.Widget == constant.NextcloudWidget:
-			values, e = one(s.usageValues())
+			values, e = one(s.usageValues(x))
 		case v.Widget == constant.ArgocdWidget:
-			values, e = one(s.argocdValues())
+			values, e = one(s.argocdValues(x))
 		case len(v.Rows) == 0:
 			continue
 		default:
-			values, e = s.rowValues(v.Rows)
+			values, e = s.rowValues(x, v.Rows)
 		}
 
 		result[v.Label] = values

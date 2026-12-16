@@ -10,10 +10,10 @@ import (
 
 func TestDeletingSessionWithTranscriptNeedsConfirmation(t *testing.T) {
 	s := base.New(t, base.WithSessionFile("doomed", "some-slug"))
-	r, e := s.RESTClient().DeleteSessionByIdentifierWithResponse(
+	r, e := s.RESTClient().DeleteSessionWithResponse(
 		t.Context(),
 		"doomed",
-		&client.DeleteSessionByIdentifierParams{},
+		&client.DeleteSessionParams{},
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, http.StatusConflict, r.StatusCode())

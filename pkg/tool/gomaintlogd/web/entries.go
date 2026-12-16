@@ -23,14 +23,14 @@ func (s *Server) entries(
 
 	if t, e := time.Parse(
 		constant.FilterFormat,
-		q.Get(constant.Since),
+		q.Get(constant.Start),
 	); e == nil {
 		f.Window.WithStart(t)
 	}
 
 	if t, e := time.Parse(
 		constant.FilterFormat,
-		q.Get(constant.Until),
+		q.Get(constant.End),
 	); e == nil {
 		f.Window.WithEnd(t)
 	}

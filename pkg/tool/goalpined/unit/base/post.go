@@ -18,7 +18,7 @@ func (s *Server) Post(
 			WithMethod(http.MethodPost).
 			WithBody(webConstant.Octets, body).
 			WithContext(s.t.Context()).
-			StopAtRedirect(),
+			HaltRedirects(),
 	)
 	assert.FatalOnError(s.t, e)
 	defer errors.LogClose(r.Body)

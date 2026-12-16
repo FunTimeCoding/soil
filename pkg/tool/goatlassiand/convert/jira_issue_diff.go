@@ -62,31 +62,27 @@ func JiraIssueDiff(
 		)
 	}
 
-	beforeAssignee := assigneeName(before)
-	afterAssignee := assigneeName(after)
+	oldAssignee := assigneeName(before)
+	newAssignee := assigneeName(after)
 
-	if beforeAssignee != afterAssignee {
+	if oldAssignee != newAssignee {
 		result.Changes = append(
 			result.Changes,
 			FieldChange{
 				Field: "Assignee",
-				Old:   beforeAssignee,
-				New:   afterAssignee,
+				Old:   oldAssignee,
+				New:   newAssignee,
 			},
 		)
 	}
 
-	beforeLabels := join.CommaSpace(before.Labels)
-	afterLabels := join.CommaSpace(after.Labels)
+	oldLabels := join.CommaSpace(before.Labels)
+	newLabels := join.CommaSpace(after.Labels)
 
-	if beforeLabels != afterLabels {
+	if oldLabels != newLabels {
 		result.Changes = append(
 			result.Changes,
-			FieldChange{
-				Field: "Labels",
-				Old:   beforeLabels,
-				New:   afterLabels,
-			},
+			FieldChange{Field: "Labels", Old: oldLabels, New: newLabels},
 		)
 	}
 

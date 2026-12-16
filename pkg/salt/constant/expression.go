@@ -1,37 +1,37 @@
 package constant
 
 const (
-	KeywordAnd       = "and"
-	KeywordOr        = "or"
-	KeywordNot       = "not"
-	KeywordIn        = "in"
-	KeywordIs        = "is"
-	KeywordIf        = "if"
-	KeywordElse      = "else"
-	OperandIn        = "in"
-	OperandNotIn     = "notin"
-	AttributeDot     = "."
-	FilterPipe       = "|"
-	ConcatenateTilde = "~"
-	CommaSign        = ","
-	ColonSign        = ":"
-	AssignSign       = "="
-	StarSign         = "*"
-	DoubleStar       = "**"
-	ParenOpen        = "("
-	ParenClose       = ")"
-	BracketOpen      = "["
-	BracketClose     = "]"
-	BraceOpen        = "{"
-	BraceClose       = "}"
-	PlusSign         = "+"
-	MinusSign        = "-"
-	TrueLower        = "true"
-	TrueTitle        = "True"
-	FalseLower       = "false"
-	FalseTitle       = "False"
-	NoneLower        = "none"
-	NoneTitle        = "None"
+	KeywordConjunction   = "and"
+	KeywordDisjunction   = "or"
+	KeywordNegation      = "not"
+	KeywordMembership    = "in"
+	KeywordTest          = "is"
+	KeywordConditional   = "if"
+	KeywordAlternative   = "else"
+	OperandMembership    = "in"
+	OperandNonMembership = "notin"
+	AttributeDot         = "."
+	FilterPipe           = "|"
+	ConcatenateTilde     = "~"
+	CommaSign            = ","
+	ColonSign            = ":"
+	AssignSign           = "="
+	StarSign             = "*"
+	DoubleStar           = "**"
+	ParenOpen            = "("
+	ParenClose           = ")"
+	BracketOpen          = "["
+	BracketClose         = "]"
+	BraceOpen            = "{"
+	BraceClose           = "}"
+	PlusSign             = "+"
+	MinusSign            = "-"
+	TrueLower            = "true"
+	TrueTitle            = "True"
+	FalseLower           = "false"
+	FalseTitle           = "False"
+	NoneLower            = "none"
+	NoneTitle            = "None"
 )
 
 var (
@@ -44,8 +44,8 @@ var (
 		"<=": "lteq",
 	}
 	InfixOperators = map[ExpressionKind]string{
-		ExpressionKindAnd:         KeywordAnd,
-		ExpressionKindOr:          KeywordOr,
+		ExpressionKindAnd:         KeywordConjunction,
+		ExpressionKindOr:          KeywordDisjunction,
 		ExpressionKindConcatenate: ConcatenateTilde,
 		ExpressionKindAdd:         PlusSign,
 		ExpressionKindSub:         MinusSign,

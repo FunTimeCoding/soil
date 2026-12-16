@@ -21,11 +21,11 @@ func (s *Server) registerHistory() {
 				mcp.Description("Number of events to skip (default 0)"),
 			),
 			mcp.WithString(
-				constant.Since,
+				constant.MaximumAge,
 				mcp.Description("Duration lookback window (e.g. 72h, 168h)"),
 			),
 			mcp.WithString(
-				constant.Before,
+				constant.MinimumAge,
 				mcp.Description(
 					"Duration upper bound (e.g. 72h). Use with since for a time window.",
 				),

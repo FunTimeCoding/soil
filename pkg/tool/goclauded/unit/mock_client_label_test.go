@@ -12,6 +12,7 @@ func TestMockLeavesHeldLabelAloneAsClientDoes(t *testing.T) {
 	c := mock_client.New()
 	c.Join("alfa", 3, time.Now())
 	claimed, e := c.ClaimLabel(
+		t.Context(),
 		"alfa",
 		constant.FixtureLabelKey,
 		"bravo",
@@ -20,6 +21,7 @@ func TestMockLeavesHeldLabelAloneAsClientDoes(t *testing.T) {
 	assert.FatalOnError(t, e)
 	assert.True(t, claimed)
 	again, f := c.ClaimLabel(
+		t.Context(),
 		"alfa",
 		constant.FixtureLabelKey,
 		"watch",

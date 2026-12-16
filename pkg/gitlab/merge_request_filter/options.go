@@ -8,7 +8,7 @@ import (
 func (f *Filter) Options(page int64) *gitlab.ListProjectMergeRequestsOptions {
 	result := &gitlab.ListProjectMergeRequestsOptions{
 		State:        new(f.State),
-		OrderBy:      new(f.OrderBy),
+		OrderBy:      new(f.Order),
 		Sort:         new(constant.Descending),
 		UpdatedAfter: f.UpdatedAfter,
 		Draft:        f.Draft,

@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) CreateTag(
@@ -14,11 +15,11 @@ func (s *Server) CreateTag(
 	t, e := s.service.CreateTag(x, r.Body.Name)
 
 	if validation.Is(e) {
-		return server.CreateTag400JSONResponse(*clientError(e)), nil
+		return server.CreateTag400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.CreateTag503JSONResponse{Error: e.Error()}, nil
+		return server.CreateTag503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

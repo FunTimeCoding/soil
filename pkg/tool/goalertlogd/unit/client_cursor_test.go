@@ -15,20 +15,17 @@ func TestClientWalksCursorFromHead(t *testing.T) {
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 2, status.LatestIdentifier)
 	limit := 5
-	all, f := c.GetAlertsAfter(
+	all, f := c.GetAlerts(
 		t.Context(),
-		&client.GetAlertsAfterParams{Identifier: 0, Limit: &limit},
+		&client.GetAlertsParams{After: new(0), Limit: &limit},
 	)
 	assert.FatalOnError(t, f)
 	assert.Count(t, 2, all)
 	assert.String(t, "HighMemory", all[0].Name)
 	assert.True(t, all[0].Status == client.Firing)
-	after, g := c.GetAlertsAfter(
+	after, g := c.GetAlerts(
 		t.Context(),
-		&client.GetAlertsAfterParams{
-			Identifier: status.LatestIdentifier,
-			Limit:      &limit,
-		},
+		&client.GetAlertsParams{After: &status.LatestIdentifier, Limit: &limit},
 	)
 	assert.FatalOnError(t, g)
 	assert.Count(t, 0, after)
@@ -40,9 +37,9 @@ func TestClientSeesResolutionByIdentifier(t *testing.T) {
 	c := s.AlertClient()
 	s.Alertmanager.Remove("fp1")
 	s.Clock().Poll()
-	result, e := c.GetAlertsByIdentifier(
+	result, e := c.GetAlerts(
 		t.Context(),
-		&client.GetAlertsByIdentifierParams{Identifier: []int{1, 2}},
+		&client.GetAlertsParams{Identifier: new([]int{1, 2})},
 	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 2, result)

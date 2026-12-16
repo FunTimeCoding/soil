@@ -15,7 +15,7 @@ func TestAlertmanagerOutageIsLeftToGuard(t *testing.T) {
 	o.Worker.Poll()
 	o.Worker.Poll()
 	assert.Count(t, 0, o.Reporter.Events())
-	_, e := o.Service.Record()
+	_, e := o.Service.Record(t.Context())
 	assert.True(t, unavailable.Is(e))
 }
 

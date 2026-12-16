@@ -19,7 +19,7 @@ func TestDashboardsListBothSides(t *testing.T) {
 	assert.True(t, l[0].InGit)
 	assert.True(t, l[0].InGrafana)
 	assert.False(t, l[0].EditedOutside)
-	assert.String(t, "bravo", l[0].EditedBy)
+	assert.String(t, "bravo", l[0].Editor)
 	assert.String(t, "delta", l[3].Identifier)
 	assert.False(t, l[3].InGit)
 	assert.True(t, l[3].InGrafana)
@@ -42,7 +42,7 @@ func TestDashboardEditedInBrowserOutside(t *testing.T) {
 	l, e := s.Service().Dashboards(t.Context())
 	assert.FatalOnError(t, e)
 	assert.True(t, l[0].EditedOutside)
-	assert.String(t, "charlie", l[0].EditedBy)
+	assert.String(t, "charlie", l[0].Editor)
 }
 
 func TestDashboardPairBothSides(t *testing.T) {

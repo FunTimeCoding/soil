@@ -306,11 +306,11 @@ func TestWatchRefusedDigestCarriedOver(t *testing.T) {
 	o := service_tester.New(t, service_tester.WithWatches())
 	v := o.SeedWatched()
 	o.Subscribe("kilo")
-	o.Connector().FailFor("kilo", not_found.Format("no session holds kilo"))
+	o.Connector().SetFailure("kilo", not_found.Format("no session holds kilo"))
 	v.HeadPipeline.Status = "failed"
 	assert.Count(t, 1, o.Service().PollWatches(t.Context()))
 	assert.Count(t, 0, o.Bodies("kilo"))
-	o.Connector().FailFor("kilo", nil)
+	o.Connector().SetFailure("kilo", nil)
 	o.Alfa().SetApprovals(7, 3, "echo")
 	o.Poll()
 	bodies := o.Bodies("kilo")

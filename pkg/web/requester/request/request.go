@@ -20,9 +20,9 @@ type Request struct {
 		int,
 		[]byte,
 	) error
-	Statuses map[int]string
-	Since    time.Time
-	Close    bool
-	Halting  bool
-	Cookies  []*http.Cookie
+	Statuses        map[int]string
+	ConditionalTime time.Time
+	Close           bool
+	Halting         bool
+	Cookies         []*http.Cookie
 }

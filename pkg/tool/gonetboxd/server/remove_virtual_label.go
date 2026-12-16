@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) RemoveVirtualLabel(
@@ -17,19 +18,19 @@ func (s *Server) RemoveVirtualLabel(
 	e := s.service.RemoveVirtualLabel(x, r.Name, r.Key)
 
 	if not_found.Is(e) {
-		return server.RemoveVirtualLabel404JSONResponse(*clientError(e)), nil
+		return server.RemoveVirtualLabel404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if validation.Is(e) || ambiguous.Is(e) {
-		return server.RemoveVirtualLabel400JSONResponse(*clientError(e)), nil
+		return server.RemoveVirtualLabel400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if conflict.Is(e) {
-		return server.RemoveVirtualLabel409JSONResponse(*clientError(e)), nil
+		return server.RemoveVirtualLabel409JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.RemoveVirtualLabel503JSONResponse{Error: e.Error()}, nil
+		return server.RemoveVirtualLabel503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

@@ -7,7 +7,7 @@ import (
 )
 
 func (p *Processor) Process(v []*alert.Alert) ([]*alert.Alert, *statistic.Statistic) {
-	p.statistic.CountBeforeProcessing(v)
+	p.statistic.CountTotal(v)
 
 	if p.enricher != nil {
 		v = p.enricher.Run(v)
@@ -31,7 +31,7 @@ func (p *Processor) Process(v []*alert.Alert) ([]*alert.Alert, *statistic.Statis
 		a.Runbook = p.rule.Runbook(a.Name)
 	}
 
-	p.statistic.CountAfterProcessing(v)
+	p.statistic.CountRelevant(v)
 
 	return alert.SortByAge(v, false), p.statistic
 }

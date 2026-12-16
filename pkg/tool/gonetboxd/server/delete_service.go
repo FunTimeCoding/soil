@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) DeleteService(
@@ -16,15 +17,15 @@ func (s *Server) DeleteService(
 	e := s.service.DeleteService(x, r.Identifier)
 
 	if not_found.Is(e) {
-		return server.DeleteService404JSONResponse(*clientError(e)), nil
+		return server.DeleteService404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if validation.Is(e) || ambiguous.Is(e) {
-		return server.DeleteService400JSONResponse(*clientError(e)), nil
+		return server.DeleteService400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.DeleteService503JSONResponse{Error: e.Error()}, nil
+		return server.DeleteService503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

@@ -14,6 +14,7 @@ type Ansible struct {
 	AnsibleDirectory string
 	Playbook         []string
 	Site             string
+	Tenant           string
 	PostgresLocator  string
 	LitePath         string
 	Inventory        func() face.Client

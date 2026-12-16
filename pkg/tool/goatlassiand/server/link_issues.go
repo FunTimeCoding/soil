@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) LinkIssues(
@@ -22,19 +23,19 @@ func (s *Server) LinkIssues(
 	e := s.service.LinkIssues(x, r.Key, r.Body.TargetKey, linkType)
 
 	if validation.Is(e) {
-		return server.LinkIssues400JSONResponse{Error: e.Error()}, nil
+		return server.LinkIssues400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if forbidden.Is(e) {
-		return server.LinkIssues403JSONResponse{Error: e.Error()}, nil
+		return server.LinkIssues403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.LinkIssues404JSONResponse{Error: e.Error()}, nil
+		return server.LinkIssues404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.LinkIssues503JSONResponse{Error: e.Error()}, nil
+		return server.LinkIssues503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

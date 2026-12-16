@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetDocument(
@@ -14,11 +15,11 @@ func (s *Server) GetDocument(
 	document, _, e := s.service.GetDocument(r.Params.Path)
 
 	if validation.Is(e) {
-		return server.GetDocument400JSONResponse{Error: e.Error()}, nil
+		return server.GetDocument400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.GetDocument404JSONResponse{Error: e.Error()}, nil
+		return server.GetDocument404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

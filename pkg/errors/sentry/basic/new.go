@@ -16,7 +16,7 @@ func New(
 	return &Client{
 		requester: requester.New(base).
 			WithAuthorizer(bearer.New(token)).
-			WithHeader(webConstant.Accept, webConstant.Object).
+			WithHeader(webConstant.AcceptHeader, webConstant.Object).
 			WithSubject("sentry").
 			WithStatus(http.StatusBadRequest, constant.ValidationClass),
 	}

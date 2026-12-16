@@ -17,13 +17,13 @@ func (s *Server) SignIn(t *testing.T) *http.Cookie {
 	}
 
 	r := s.UnsignedRequester(t)
-	start := s.exchange(t, r, s.Target(webConstant.SignInPath).StopAtRedirect())
+	start := s.exchange(t, r, s.Target(webConstant.SignInPath).HaltRedirects())
 	errors.PanicClose(start.Body)
 	assert.Integer(t, http.StatusFound, start.StatusCode)
 	provider := s.exchange(
 		t,
 		r,
-		request.Absolute(start.Header.Get("Location")).StopAtRedirect(),
+		request.Absolute(start.Header.Get("Location")).HaltRedirects(),
 	)
 	errors.PanicClose(provider.Body)
 	assert.Integer(t, http.StatusFound, provider.StatusCode)
@@ -34,7 +34,7 @@ func (s *Server) SignIn(t *testing.T) *http.Cookie {
 			WithCookie(
 				responseCookie(t, start, webConstant.AuthorizationFlowCookie),
 			).
-			StopAtRedirect(),
+			HaltRedirects(),
 	)
 	errors.PanicClose(callback.Body)
 	assert.Integer(t, http.StatusFound, callback.StatusCode)

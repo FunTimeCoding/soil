@@ -29,7 +29,7 @@ func (s *Server) list(
 		filter.Actor = u
 	}
 
-	if since := r.GetString(constant.Since, ""); since != "" {
+	if since := r.GetString(constant.Start, ""); since != "" {
 		i, parseFail := time.Parse(time.RFC3339, since)
 
 		if parseFail != nil {
@@ -39,7 +39,7 @@ func (s *Server) list(
 		filter.Window.WithStart(i)
 	}
 
-	if until := r.GetString(constant.Until, ""); until != "" {
+	if until := r.GetString(constant.End, ""); until != "" {
 		u, parseFail := time.Parse(time.RFC3339, until)
 
 		if parseFail != nil {

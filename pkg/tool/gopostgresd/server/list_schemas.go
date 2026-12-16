@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ListSchemas(
@@ -18,11 +19,11 @@ func (s *Server) ListSchemas(
 	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
-		return server.ListSchemas404JSONResponse(*clientError(e)), nil
+		return server.ListSchemas404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_selected.Is(e) {
-		return server.ListSchemas400JSONResponse(*clientError(e)), nil
+		return server.ListSchemas400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {
@@ -32,19 +33,19 @@ func (s *Server) ListSchemas(
 	rows, e := s.catalog.ListSchemas(x, instance)
 
 	if validation.Is(e) {
-		return server.ListSchemas400JSONResponse(*clientError(e)), nil
+		return server.ListSchemas400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if forbidden.Is(e) {
-		return server.ListSchemas403JSONResponse(*clientError(e)), nil
+		return server.ListSchemas403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if conflict.Is(e) {
-		return server.ListSchemas409JSONResponse(*clientError(e)), nil
+		return server.ListSchemas409JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.ListSchemas503JSONResponse(*clientError(e)), nil
+		return server.ListSchemas503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

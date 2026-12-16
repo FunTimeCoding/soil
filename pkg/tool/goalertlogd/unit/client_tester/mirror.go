@@ -20,9 +20,9 @@ func Mirror(
 	cursor := 0
 
 	for {
-		page, e := c.GetAlertsAfter(
+		page, e := c.GetAlerts(
 			t.Context(),
-			&client.GetAlertsAfterParams{Identifier: cursor, Limit: &limit},
+			&client.GetAlertsParams{After: &cursor, Limit: &limit},
 		)
 		assert.FatalOnError(t, e)
 

@@ -14,5 +14,5 @@ func allowRefusal(
 		return nil
 	}
 
-	return forbidden.Format(constant.LabelForUser, key)
+	return forbidden.Format(constant.LabelUserOwned, key)
 }

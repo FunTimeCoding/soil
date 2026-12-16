@@ -17,7 +17,7 @@ func (s *Service) checkHttpError(
 		s.Concerns = append(
 			s.Concerns,
 			concern.NewPackage(
-				constant.HttpErrorInStrictKey,
+				constant.HttpErrorStrictKey,
 				fmt.Sprintf(
 					"%s: http.Error bypasses strict server types",
 					filepath.Base(filePath),

@@ -42,7 +42,7 @@ const (
 	UtilizationPollInterval = 5 * time.Minute
 	ReportInterval          = 10 * time.Minute
 )
-const RosterStaleAfter = 45 * time.Minute
+const RosterMaximumAge = 45 * time.Minute
 const DaemonStarted = "started"
 const (
 	PageSize        = 20
@@ -119,7 +119,7 @@ const (
 	Callsign    = "callsign"
 	Topic       = "topic"
 	Files       = "files"
-	To          = "to"
+	Recipients  = "to"
 	Body        = "body"
 	Immediate   = "immediate"
 )
@@ -162,7 +162,7 @@ const (
 	SummarySourceType    = "session-summary"
 	CompletionSourceType = "session-completion"
 
-	CompletedAtMetadata = "completed_at"
+	CompletionTimeMetadata = "completed_at"
 
 	Collection    = "collection"
 	Outcome       = "outcome"
@@ -208,7 +208,7 @@ const (
 	LabelHeld      = "label %s already holds a value, nothing written"
 	LabelNotHeld   = "label %s does not hold %q, nothing written"
 	AllowLabel     = "allow"
-	LabelForUser   = "label %s is the user's to set, on the session's card in the web UI"
+	LabelUserOwned = "label %s is the user's to set, on the session's card in the web UI"
 	ChangeArrow    = "→"
 	LegacyChange   = "change"
 )
@@ -220,7 +220,7 @@ const (
 
 	Subscriber      = "subscriber"
 	Kinds           = "kinds"
-	After           = "after"
+	Cursor          = "after"
 	EventStreamName = "entry"
 	EventStreamPath = "/event-stream"
 	StreamBatch     = 200
@@ -237,8 +237,8 @@ const (
 	Limit                  = "limit"
 	Offset                 = "offset"
 	ListPage               = 500
-	Since                  = "since"
-	Before                 = "before"
+	MaximumAge             = "since"
+	MinimumAge             = "before"
 	Kind                   = "kind"
 	Full                   = "full"
 	Line                   = "line"
@@ -309,7 +309,7 @@ const (
 
 	FixtureTopic  = "topic"
 	FixtureTarget = "target"
-	FixtureBefore = "before"
+	FixtureAlias  = "before"
 
 	FixtureLabelKey   = "role"
 	FixtureCompatible = "lead"

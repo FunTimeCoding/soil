@@ -11,7 +11,7 @@ import (
 func NewWithBase(base *locator.Locator) *Client {
 	return &Client{
 		requester: requester.New(base).
-			WithHeader(webConstant.Accept, webConstant.Object).
+			WithHeader(webConstant.AcceptHeader, webConstant.Object).
 			WithSubject("docker hub").
 			WithStatus(http.StatusForbidden, errorsConstant.ForbiddenClass),
 	}

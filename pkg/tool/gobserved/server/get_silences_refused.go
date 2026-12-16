@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) getSilencesRefused(
@@ -14,15 +15,15 @@ func (s *Server) getSilencesRefused(
 	e error,
 ) server.GetSilencesResponseObject {
 	if not_selected.Is(e) || validation.Is(e) {
-		return server.GetSilences400JSONResponse{Error: e.Error()}
+		return server.GetSilences400JSONResponse(*error_response.New(e))
 	}
 
 	if not_found.Is(e) {
-		return server.GetSilences404JSONResponse{Error: e.Error()}
+		return server.GetSilences404JSONResponse(*error_response.New(e))
 	}
 
 	if unavailable.Is(e) {
-		return server.GetSilences503JSONResponse{Error: e.Error()}
+		return server.GetSilences503JSONResponse(*error_response.New(e))
 	}
 
 	return server.GetSilences500JSONResponse(*s.answer(x, e))

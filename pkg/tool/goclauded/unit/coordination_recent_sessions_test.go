@@ -21,7 +21,7 @@ func TestRecentSessionsCarriesLabels(t *testing.T) {
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 200, set.StatusCode())
-	targets, f := s.Client().RecentSessions(25)
+	targets, f := s.Client().RecentSessions(t.Context(), 25)
 	assert.FatalOnError(t, f)
 	assert.True(t, len(targets) > 0)
 	found := target_tester.Find(targets, a.UUID)
@@ -38,13 +38,14 @@ func TestRecentSessionsCarriesEveryValueOfKey(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		c.SetLabel(
+			t.Context(),
 			a.UUID,
 			constant.FixtureLabelKey,
 			"on_call,lead",
 			"reconciler",
 		),
 	)
-	targets, e := c.RecentSessions(25)
+	targets, e := c.RecentSessions(t.Context(), 25)
 	assert.FatalOnError(t, e)
 	found := target_tester.Find(targets, a.UUID)
 	assert.FatalNotNil(t, found)
@@ -61,7 +62,7 @@ func TestRecentSessionsCarriesActivityTime(t *testing.T) {
 	a := s.NewSession()
 	a.Announce("working")
 	a.CheckLive()
-	targets, e := s.Client().RecentSessions(25)
+	targets, e := s.Client().RecentSessions(t.Context(), 25)
 	assert.FatalOnError(t, e)
 	found := target_tester.Find(targets, a.UUID)
 	assert.FatalNotNil(t, found)
@@ -73,7 +74,7 @@ func TestRecentSessionsKeepsUnlabelledSessions(t *testing.T) {
 	a := s.NewSession()
 	a.Announce("working")
 	a.CheckLive()
-	targets, e := s.Client().RecentSessions(25)
+	targets, e := s.Client().RecentSessions(t.Context(), 25)
 	assert.FatalOnError(t, e)
 	found := target_tester.Find(targets, a.UUID)
 	assert.FatalNotNil(t, found)

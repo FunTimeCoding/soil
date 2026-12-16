@@ -2,12 +2,16 @@ package connection
 
 import (
 	"context"
+	"fmt"
 	"github.com/funtimecoding/soil/pkg/assistant/constant"
 	"github.com/funtimecoding/soil/pkg/errors"
+	errorsConstant "github.com/funtimecoding/soil/pkg/errors/constant"
+	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/refusal"
 	"github.com/gorilla/websocket"
 	"net"
+	"net/http"
 	"net/url"
 )
 
@@ -29,7 +33,16 @@ func (c *Connection) connect(x context.Context) error {
 
 	if e != nil {
 		if r != nil {
-			return refusal.New(constant.ConnectOperation, r, nil)
+			text := fmt.Sprintf("%s: %s", constant.ConnectOperation, r.Status)
+
+			if f := refusal.NewTable().With(
+				http.StatusForbidden,
+				errorsConstant.ForbiddenClass,
+			).Classify(r.StatusCode, text); f != nil {
+				return f
+			}
+
+			return unexpected.Format("%s", text)
 		}
 
 		return e

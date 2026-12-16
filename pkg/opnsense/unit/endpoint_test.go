@@ -39,7 +39,7 @@ func TestGetSendsKeyAndQuery(t *testing.T) {
 	assert.True(t, okay)
 	assert.String(t, "alfa-key", key)
 	assert.String(t, "bravo-secret", secret)
-	assert.String(t, "application/json", r.Header.Get(webConstant.Accept))
+	assert.String(t, "application/json", r.Header.Get(webConstant.AcceptHeader))
 }
 
 func TestPostSendsNotation(t *testing.T) {
@@ -60,7 +60,11 @@ func TestPostSendsNotation(t *testing.T) {
 	assert.String(t, "saved", out["result"])
 	r := s.Last()
 	assert.String(t, http.MethodPost, r.Method)
-	assert.String(t, "application/json", r.Header.Get(webConstant.ContentType))
+	assert.String(
+		t,
+		"application/json",
+		r.Header.Get(webConstant.ContentTypeHeader),
+	)
 	b, e := io.ReadAll(r.Body)
 	assert.FatalOnError(t, e)
 	assert.String(t, `{"host":"charlie"}`, string(b))

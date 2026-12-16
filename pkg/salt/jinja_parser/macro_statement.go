@@ -6,7 +6,7 @@ import (
 )
 
 func (p *Parser) macroStatement() *node.Node {
-	result := nodeAt(
+	result := positionedNode(
 		p.expect(constant.TokenKindName, constant.TagMacro),
 		constant.NodeKindMacro,
 	)
@@ -35,7 +35,7 @@ func (p *Parser) macroStatement() *node.Node {
 	}
 
 	p.expect(constant.TokenKindOperator, constant.ParenClose)
-	result.Body = p.statements(true, constant.TagEndMacro)
+	result.Body = p.statements(true, constant.TagMacroEnd)
 
 	return result
 }

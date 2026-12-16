@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/golinkaced/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) CreateList(
@@ -22,19 +23,19 @@ func (s *Server) CreateList(
 	result, f := s.service.CreateList(x, r.Body.Name, description)
 
 	if validation.Is(f) {
-		return server.CreateList400JSONResponse{Error: f.Error()}, nil
+		return server.CreateList400JSONResponse(*error_response.New(f)), nil
 	}
 
 	if forbidden.Is(f) {
-		return server.CreateList403JSONResponse{Error: f.Error()}, nil
+		return server.CreateList403JSONResponse(*error_response.New(f)), nil
 	}
 
 	if conflict.Is(f) {
-		return server.CreateList409JSONResponse{Error: f.Error()}, nil
+		return server.CreateList409JSONResponse(*error_response.New(f)), nil
 	}
 
 	if unavailable.Is(f) {
-		return server.CreateList503JSONResponse{Error: f.Error()}, nil
+		return server.CreateList503JSONResponse(*error_response.New(f)), nil
 	}
 
 	if f != nil {

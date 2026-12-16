@@ -6,19 +6,19 @@ import (
 )
 
 func Parse(m map[string]string) *Result {
-	activeState := m["ActiveState"]
-	subState := m["SubState"]
-	activeEnter := helper.ParseTimestamp(
-		m[constant.SystemdActiveEnterTimestamp],
-	)
-	execMainStart := helper.ParseTimestamp(
-		m[constant.SystemdExecMainStartTimestamp],
-	)
-
 	return &Result{
-		ActiveState:   activeState,
-		SubState:      subState,
-		ActiveEnter:   activeEnter,
-		ExecMainStart: execMainStart,
+		LoadState:   m[constant.SystemdLoadStateProperty],
+		ActiveState: m[constant.SystemdActiveStateProperty],
+		SubState:    m[constant.SystemdSubStateProperty],
+		Result:      m[constant.SystemdResultProperty],
+		ActiveEnter: helper.ParseTimestamp(
+			m[constant.SystemdActiveEnterTimestamp],
+		),
+		ExecMainStart: helper.ParseTimestamp(
+			m[constant.SystemdExecMainStartTimestamp],
+		),
+		ExecMainExit: helper.ParseTimestamp(
+			m[constant.SystemdExecMainExitTimestamp],
+		),
 	}
 }

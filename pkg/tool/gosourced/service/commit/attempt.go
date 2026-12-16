@@ -69,7 +69,7 @@ func (s *Service) attempt(
 	}
 
 	if dropped := out.Dropped(); len(dropped) > 0 {
-		return RefuseOutside(directory, dropped), nil
+		return RefuseForeign(directory, dropped), nil
 	}
 
 	for _, c := range reached {

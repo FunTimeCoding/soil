@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gohabiticad/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gohabiticad/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) RunCron(
@@ -16,15 +17,15 @@ func (s *Server) RunCron(
 	result, e := s.service.Cron(x)
 
 	if forbidden.Is(e) {
-		return server.RunCron403JSONResponse{Error: e.Error()}, nil
+		return server.RunCron403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if conflict.Is(e) {
-		return server.RunCron409JSONResponse{Error: e.Error()}, nil
+		return server.RunCron409JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.RunCron503JSONResponse{Error: e.Error()}, nil
+		return server.RunCron503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

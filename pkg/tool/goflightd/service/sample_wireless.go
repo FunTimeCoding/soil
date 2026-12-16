@@ -1,11 +1,12 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/parse"
 )
 
-func (s *Service) SampleWireless() []error {
+func (s *Service) SampleWireless(context.Context) []error {
 	output, e := s.wireless()
 
 	if e != nil {

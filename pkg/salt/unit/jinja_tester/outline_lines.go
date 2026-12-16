@@ -25,7 +25,7 @@ func outlineLines(
 				result,
 				fmt.Sprintf("%sprint %s", indent, shape(n.Expression)),
 			)
-		case constant.NodeKindIf:
+		case constant.NodeKindConditional:
 			result = append(
 				result,
 				fmt.Sprintf("%sif %s", indent, shape(n.Condition)),
@@ -41,7 +41,7 @@ func outlineLines(
 			}
 
 			result = append(result, otherwise(n, indent, inner)...)
-		case constant.NodeKindFor:
+		case constant.NodeKindLoop:
 			line := fmt.Sprintf(
 				"%sfor %s in %s",
 				indent,
@@ -56,7 +56,7 @@ func outlineLines(
 			result = append(result, line)
 			result = append(result, outlineLines(n.Body, inner)...)
 			result = append(result, otherwise(n, indent, inner)...)
-		case constant.NodeKindAssign:
+		case constant.NodeKindAssignment:
 			result = append(
 				result,
 				fmt.Sprintf(
@@ -111,7 +111,7 @@ func outlineLines(
 					n.Name,
 				),
 			)
-		case constant.NodeKindFromImport:
+		case constant.NodeKindSelectiveImport:
 			result = append(
 				result,
 				fmt.Sprintf(

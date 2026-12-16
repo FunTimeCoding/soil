@@ -9,17 +9,17 @@ func (p *Parser) conditional() *expression.Expression {
 	start := p.current()
 	result := p.or()
 
-	for p.isName(constant.KeywordIf) {
+	for p.isName(constant.KeywordConditional) {
 		p.next()
 		test := p.or()
 		var otherwise *expression.Expression
 
-		if p.isName(constant.KeywordElse) {
+		if p.isName(constant.KeywordAlternative) {
 			p.next()
 			otherwise = p.conditional()
 		}
 
-		result = at(
+		result = positionedExpression(
 			start,
 			constant.ExpressionKindCondExpr,
 			test,

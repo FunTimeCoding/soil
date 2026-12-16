@@ -1,10 +1,14 @@
 package mock_client
 
-import "context"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
+)
 
 func (c *Client) DeleteSession(
 	_ context.Context,
 	_ string,
-) error {
-	return c.Failure
+	_ *client.DeleteSessionParams,
+) (*client.DeletionResult, error) {
+	return &client.DeletionResult{}, c.Failure
 }

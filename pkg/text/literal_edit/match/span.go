@@ -26,7 +26,7 @@ func span(
 
 		end = from + i
 
-		if b.Closing == constant.ThroughMarker {
+		if b.Closing == constant.InclusiveEndMarker {
 			end += len(b.End)
 		}
 	}

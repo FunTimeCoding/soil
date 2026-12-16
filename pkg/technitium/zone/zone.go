@@ -10,7 +10,7 @@ type Zone struct {
 	LastModified     string   `json:"lastModified"`
 	Catalog          string   `json:"catalog"`
 	NotifyFailed     bool     `json:"notifyFailed"`
-	NotifyFailedFor  []string `json:"notifyFailedFor"`
+	NotifyFailures   []string `json:"notifyFailedFor"`
 	Expiry           string   `json:"expiry"`
 	IsExpired        bool     `json:"isExpired"`
 	SyncFailed       bool     `json:"syncFailed"`

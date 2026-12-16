@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"github.com/oapi-codegen/runtime"
 )
 
@@ -50,6 +51,9 @@ type AlertsResponse struct {
 // AlertsResponseStatus defines model for AlertsResponse.Status.
 type AlertsResponseStatus string
 
+// Error defines model for Error.
+type Error = error_response.Error
+
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {
 	Error           string `json:"error"`
@@ -76,21 +80,17 @@ type TopAlertsResponse struct {
 
 // GetAlertsParams defines parameters for GetAlerts.
 type GetAlertsParams struct {
-	Name string `form:"name" json:"name"`
-}
+	// Name Every record of the named alert, newest first.
+	Name *string `form:"name,omitempty" json:"name,omitempty"`
 
-// GetAlertsAfterParams defines parameters for GetAlertsAfter.
-type GetAlertsAfterParams struct {
-	Identifier int `form:"identifier" json:"identifier"`
+	// After Records with an identifier above this one, ascending - a cursor walk for consumers.
+	After *int `form:"after,omitempty" json:"after,omitempty"`
 
-	// Limit Records per page; 5 when omitted, at most 25.
+	// Limit Records per page with after; 5 when omitted, at most 25.
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
-}
 
-// GetAlertsByIdentifierParams defines parameters for GetAlertsByIdentifier.
-type GetAlertsByIdentifierParams struct {
-	// Identifier Repeatable; at most 25 are read.
-	Identifier []int `form:"identifier" json:"identifier"`
+	// Identifier Repeatable, at most 25 read; the records that exist, ascending - unknown or pruned identifiers are absent.
+	Identifier *[]int `form:"identifier,omitempty" json:"identifier,omitempty"`
 }
 
 // GetRecentAlertsParams defines parameters for GetRecentAlerts.
@@ -181,17 +181,9 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 type ClientInterface interface {
 
 	// GetAlerts performs a GET /api/alerts (the `GetAlerts` operationId) request.
+	//
+	// Recorded alerts, selected by exactly one of name, after or identifier.
 	GetAlerts(ctx context.Context, params *GetAlertsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetAlertsAfter performs a GET /api/alerts/after (the `GetAlertsAfter` operationId) request.
-	//
-	// Records with an identifier above the given one, ascending - a cursor walk for consumers.
-	GetAlertsAfter(ctx context.Context, params *GetAlertsAfterParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetAlertsByIdentifier performs a GET /api/alerts/by-identifier (the `GetAlertsByIdentifier` operationId) request.
-	//
-	// Records by identifier, ascending; unknown or pruned identifiers are absent from the result.
-	GetAlertsByIdentifier(ctx context.Context, params *GetAlertsByIdentifierParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRecentAlerts performs a GET /api/alerts/recent (the `GetRecentAlerts` operationId) request.
 	GetRecentAlerts(ctx context.Context, params *GetRecentAlertsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -204,38 +196,10 @@ type ClientInterface interface {
 }
 
 // GetAlerts performs a GET /api/alerts (the `GetAlerts` operationId) request.
+//
+// Recorded alerts, selected by exactly one of name, after or identifier.
 func (c *Client) GetAlerts(ctx context.Context, params *GetAlertsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAlertsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetAlertsAfter performs a GET /api/alerts/after (the `GetAlertsAfter` operationId) request.
-//
-// Records with an identifier above the given one, ascending - a cursor walk for consumers.
-func (c *Client) GetAlertsAfter(ctx context.Context, params *GetAlertsAfterParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetAlertsAfterRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetAlertsByIdentifier performs a GET /api/alerts/by-identifier (the `GetAlertsByIdentifier` operationId) request.
-//
-// Records by identifier, ascending; unknown or pruned identifiers are absent from the result.
-func (c *Client) GetAlertsByIdentifier(ctx context.Context, params *GetAlertsByIdentifierParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetAlertsByIdentifierRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -313,62 +277,28 @@ func NewGetAlertsRequest(server string, params *GetAlertsParams) (*http.Request,
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
 			}
+
 		}
 
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
+		if params.After != nil {
 
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetAlertsAfterRequest constructs an http.Request for the GetAlertsAfter method
-func NewGetAlertsAfterRequest(server string, params *GetAlertsAfterParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/alerts/after")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "identifier", params.Identifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "after", *params.After, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
 			}
+
 		}
 
 		if params.Limit != nil {
@@ -383,51 +313,9 @@ func NewGetAlertsAfterRequest(server string, params *GetAlertsAfterParams) (*htt
 
 		}
 
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetAlertsByIdentifierRequest constructs an http.Request for the GetAlertsByIdentifier method
-func NewGetAlertsByIdentifierRequest(server string, params *GetAlertsByIdentifierParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/alerts/by-identifier")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
 		if params.Identifier != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "identifier", params.Identifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "identifier", *params.Identifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -668,22 +556,10 @@ type ClientWithResponsesInterface interface {
 
 	// GetAlertsWithResponse performs a GET /api/alerts (the `GetAlerts` operationId) request.
 	//
+	// Recorded alerts, selected by exactly one of name, after or identifier.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	GetAlertsWithResponse(ctx context.Context, params *GetAlertsParams, reqEditors ...RequestEditorFn) (*GetAlertsResponse, error)
-
-	// GetAlertsAfterWithResponse performs a GET /api/alerts/after (the `GetAlertsAfter` operationId) request.
-	//
-	// Records with an identifier above the given one, ascending - a cursor walk for consumers.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	GetAlertsAfterWithResponse(ctx context.Context, params *GetAlertsAfterParams, reqEditors ...RequestEditorFn) (*GetAlertsAfterResponse, error)
-
-	// GetAlertsByIdentifierWithResponse performs a GET /api/alerts/by-identifier (the `GetAlertsByIdentifier` operationId) request.
-	//
-	// Records by identifier, ascending; unknown or pruned identifiers are absent from the result.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	GetAlertsByIdentifierWithResponse(ctx context.Context, params *GetAlertsByIdentifierParams, reqEditors ...RequestEditorFn) (*GetAlertsByIdentifierResponse, error)
 
 	// GetRecentAlertsWithResponse performs a GET /api/alerts/recent (the `GetRecentAlerts` operationId) request.
 	//
@@ -706,6 +582,8 @@ type GetAlertsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]AlertsResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ErrorResponse
 }
@@ -713,6 +591,11 @@ type GetAlertsResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetAlertsResponse) GetJSON200() *[]AlertsResponse {
 	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetAlertsResponse) GetJSON400() *Error {
+	return r.JSON400
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -743,102 +626,6 @@ func (r GetAlertsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetAlertsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetAlertsAfterResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]AlertsResponse
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *ErrorResponse
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetAlertsAfterResponse) GetJSON200() *[]AlertsResponse {
-	return r.JSON200
-}
-
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r GetAlertsAfterResponse) GetJSON500() *ErrorResponse {
-	return r.JSON500
-}
-
-// GetBody returns the raw response body bytes
-func (r GetAlertsAfterResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetAlertsAfterResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetAlertsAfterResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetAlertsAfterResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetAlertsByIdentifierResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]AlertsResponse
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *ErrorResponse
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetAlertsByIdentifierResponse) GetJSON200() *[]AlertsResponse {
-	return r.JSON200
-}
-
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r GetAlertsByIdentifierResponse) GetJSON500() *ErrorResponse {
-	return r.JSON500
-}
-
-// GetBody returns the raw response body bytes
-func (r GetAlertsByIdentifierResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetAlertsByIdentifierResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetAlertsByIdentifierResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetAlertsByIdentifierResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -991,6 +778,8 @@ func (r GetStatusResponse) ContentType() string {
 
 // GetAlertsWithResponse performs a GET /api/alerts (the `GetAlerts` operationId) request.
 //
+// Recorded alerts, selected by exactly one of name, after or identifier.
+//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) GetAlertsWithResponse(ctx context.Context, params *GetAlertsParams, reqEditors ...RequestEditorFn) (*GetAlertsResponse, error) {
 	rsp, err := c.GetAlerts(ctx, params, reqEditors...)
@@ -998,32 +787,6 @@ func (c *ClientWithResponses) GetAlertsWithResponse(ctx context.Context, params 
 		return nil, err
 	}
 	return ParseGetAlertsResponse(rsp)
-}
-
-// GetAlertsAfterWithResponse performs a GET /api/alerts/after (the `GetAlertsAfter` operationId) request.
-//
-// Records with an identifier above the given one, ascending - a cursor walk for consumers.
-//
-// Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetAlertsAfterWithResponse(ctx context.Context, params *GetAlertsAfterParams, reqEditors ...RequestEditorFn) (*GetAlertsAfterResponse, error) {
-	rsp, err := c.GetAlertsAfter(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetAlertsAfterResponse(rsp)
-}
-
-// GetAlertsByIdentifierWithResponse performs a GET /api/alerts/by-identifier (the `GetAlertsByIdentifier` operationId) request.
-//
-// Records by identifier, ascending; unknown or pruned identifiers are absent from the result.
-//
-// Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetAlertsByIdentifierWithResponse(ctx context.Context, params *GetAlertsByIdentifierParams, reqEditors ...RequestEditorFn) (*GetAlertsByIdentifierResponse, error) {
-	rsp, err := c.GetAlertsByIdentifier(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetAlertsByIdentifierResponse(rsp)
 }
 
 // GetRecentAlertsWithResponse performs a GET /api/alerts/recent (the `GetRecentAlerts` operationId) request.
@@ -1080,71 +843,12 @@ func ParseGetAlertsResponse(rsp *http.Response) (*GetAlertsResponse, error) {
 		}
 		response.JSON200 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest ErrorResponse
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetAlertsAfterResponse parses an HTTP response from a GetAlertsAfterWithResponse call
-func ParseGetAlertsAfterResponse(rsp *http.Response) (*GetAlertsAfterResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetAlertsAfterResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []AlertsResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest ErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetAlertsByIdentifierResponse parses an HTTP response from a GetAlertsByIdentifierWithResponse call
-func ParseGetAlertsByIdentifierResponse(rsp *http.Response) (*GetAlertsByIdentifierResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetAlertsByIdentifierResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []AlertsResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
+		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ErrorResponse

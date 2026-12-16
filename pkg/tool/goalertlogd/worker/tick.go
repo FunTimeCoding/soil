@@ -1,14 +1,17 @@
 package worker
 
-import "time"
+import (
+	"context"
+	"time"
+)
 
-func (w *Worker) tick() []error {
+func (w *Worker) tick(x context.Context) []error {
 	start := time.Now()
 	w.metrics.LastPollTime.SetToCurrentTime()
 	defer func() {
 		w.metrics.PollDuration.Observe(time.Since(start).Seconds())
 	}()
-	o, e := w.record()
+	o, e := w.record(x)
 
 	if e != nil {
 		return []error{e}

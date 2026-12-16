@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) SetDeviceLabel(
@@ -17,15 +18,15 @@ func (s *Server) SetDeviceLabel(
 	result, e := s.service.SetDeviceLabel(x, r.Name, r.Key, r.Body.Value)
 
 	if not_found.Is(e) {
-		return server.SetDeviceLabel404JSONResponse(*clientError(e)), nil
+		return server.SetDeviceLabel404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if validation.Is(e) || ambiguous.Is(e) {
-		return server.SetDeviceLabel400JSONResponse(*clientError(e)), nil
+		return server.SetDeviceLabel400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.SetDeviceLabel503JSONResponse{Error: e.Error()}, nil
+		return server.SetDeviceLabel503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

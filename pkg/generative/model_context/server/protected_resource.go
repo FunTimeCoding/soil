@@ -11,9 +11,12 @@ func (s *Server) protectedResource(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	w.Header().Set(webConstant.ContentType, webConstant.Object)
-	w.Header().Set(webConstant.AccessOrigin, webConstant.OriginAll)
-	w.Header().Set(webConstant.AccessMethod, webConstant.ProtectedMethods)
+	w.Header().Set(webConstant.ContentTypeHeader, webConstant.Object)
+	w.Header().Set(webConstant.AllowedOriginHeader, webConstant.OriginAll)
+	w.Header().Set(
+		webConstant.AllowedMethodsHeader,
+		webConstant.ProtectedMethods,
+	)
 
 	if r.Method == http.MethodOptions {
 		return

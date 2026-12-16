@@ -60,7 +60,7 @@ func TestRecordStampsLastPollAndNotifies(t *testing.T) {
 		service_tester.WithNotifier(n),
 	).Service()
 	assert.True(t, v.LastPoll().IsZero())
-	_, e := v.Record()
+	_, e := v.Record(t.Context())
 	assert.FatalOnError(t, e)
 	assert.True(t, v.LastPoll().Equal(now))
 	assert.Integer(t, 1, len(changes))
@@ -73,7 +73,7 @@ func TestFailedRecordStillStampsAndNotifies(t *testing.T) {
 	s := service_tester.New(t, service_tester.WithNotifier(n))
 	s.Alertmanager.Fail(errors.Format("alertmanager refused", "test"))
 	v := s.Service()
-	_, e := v.Record()
+	_, e := v.Record(t.Context())
 	assert.Error(t, e)
 	assert.False(t, v.LastPoll().IsZero())
 	assert.Integer(t, 1, len(changes))
@@ -98,13 +98,13 @@ func TestRecordReportsWhatItChanged(t *testing.T) {
 		),
 	)
 	v := s.Service()
-	o, e := v.Record()
+	o, e := v.Record(t.Context())
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 2, o.Created)
 	assert.Integer(t, 2, o.Firing)
 	assert.Integer(t, 2, o.Total)
 	s.Alertmanager.Remove("abc123")
-	p, f := v.Record()
+	p, f := v.Record(t.Context())
 	assert.FatalOnError(t, f)
 	assert.Integer(t, 0, p.Created)
 	assert.Integer(t, 1, p.Firing)
@@ -114,6 +114,6 @@ func TestRecordReportsWhatItChanged(t *testing.T) {
 func TestFailedAlertmanagerReadIsReturned(t *testing.T) {
 	s := service_tester.New(t)
 	s.Alertmanager.Fail(errors.Format("alertmanager refused", "test"))
-	_, e := s.Service().Record()
+	_, e := s.Service().Record(t.Context())
 	assert.StringContains(t, "alertmanager refused", e.Error())
 }

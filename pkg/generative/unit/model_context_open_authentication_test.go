@@ -27,7 +27,7 @@ func TestModelContextOpenAuthenticationChallenge(t *testing.T) {
 		assert.String(
 			t,
 			`Bearer resource_metadata="https://charlie.example/.well-known/oauth-protected-resource/mcp"`,
-			r.Header().Get(webConstant.Authenticate),
+			r.Header().Get(webConstant.ChallengeHeader),
 		)
 	}
 }

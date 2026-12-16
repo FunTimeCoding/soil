@@ -1,8 +1,14 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/types/target"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/target"
+)
 
-func (c *Client) RecentSessions(limit int) ([]*target.Target, error) {
+func (c *Client) RecentSessions(
+	_ context.Context,
+	limit int,
+) ([]*target.Target, error) {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

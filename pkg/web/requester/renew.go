@@ -15,7 +15,7 @@ func (r *Requester) renew(
 	}
 
 	if c, okay := r.authorizer.(face.Challenged); okay {
-		challenge := response.Header.Get(constant.Authenticate)
+		challenge := response.Header.Get(constant.ChallengeHeader)
 
 		if challenge == "" {
 			return false, nil

@@ -354,7 +354,7 @@ func TestAppendingEntryResetsAfterItsRequest(t *testing.T) {
 	page := web_tester.New(t).Render(
 		entry.New("/alfa", "Add").
 			Swap("#lima", constant.SwapAppend).
-			ResetAfter().
+			Reset().
 			Link("mike", "Mike", "").
 			Date("november", "November", "2026-10-26").
 			TextArea("oscar", "Oscar", "papa").

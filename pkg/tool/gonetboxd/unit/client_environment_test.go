@@ -35,7 +35,7 @@ func TestEnvironmentTokenWinsOverGateClient(t *testing.T) {
 	assert.String(
 		t,
 		"Bearer alfa",
-		s.Last().Header.Get(webConstant.Authorization),
+		s.Last().Header.Get(webConstant.AuthorizationHeader),
 	)
 }
 
@@ -66,7 +66,7 @@ func TestEnvironmentWithoutTokenCallsThroughGate(t *testing.T) {
 	t.Cleanup(c.Close)
 	assert.FatalOnError(t, c.Reachable(t.Context()))
 	token, found := strings.CutPrefix(
-		s.Last().Header.Get(webConstant.Authorization),
+		s.Last().Header.Get(webConstant.AuthorizationHeader),
 		key_value.Space(webConstant.Bearer, ""),
 	)
 	assert.True(t, found)
@@ -77,7 +77,7 @@ func TestEnvironmentWithoutTokenCallsThroughGate(t *testing.T) {
 	_, f := c.ListSites(t.Context())
 	assert.FatalOnError(t, f)
 	listed, _ := strings.CutPrefix(
-		s.Last().Header.Get(webConstant.Authorization),
+		s.Last().Header.Get(webConstant.AuthorizationHeader),
 		key_value.Space(webConstant.Bearer, ""),
 	)
 	assert.String(t, token, listed)

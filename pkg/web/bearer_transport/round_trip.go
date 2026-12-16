@@ -9,7 +9,7 @@ import (
 func (t *Transport) RoundTrip(e *http.Request) (*http.Response, error) {
 	q := e.Clone(e.Context())
 	q.Header.Set(
-		constant.Authorization,
+		constant.AuthorizationHeader,
 		key_value.Space(constant.Bearer, t.token),
 	)
 

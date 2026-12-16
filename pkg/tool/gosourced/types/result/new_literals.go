@@ -8,10 +8,10 @@ func NewLiterals(
 	groups []*Group,
 ) *Literals {
 	return &Literals{
-		Type:     name,
-		Total:    total,
-		Inside:   inside,
-		Expected: expected,
-		Groups:   groups,
+		Type:       name,
+		Total:      total,
+		OwnPackage: inside,
+		Expected:   expected,
+		Groups:     groups,
 	}
 }

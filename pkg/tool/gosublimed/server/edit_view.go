@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosublimed/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gosublimed/types/edit"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) EditView(
@@ -25,19 +26,19 @@ func (s *Server) EditView(
 	)
 
 	if validation.Is(e) {
-		return server.EditView400JSONResponse{Error: e.Error()}, nil
+		return server.EditView400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.EditView404JSONResponse{Error: e.Error()}, nil
+		return server.EditView404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if conflict.Is(e) {
-		return server.EditView409JSONResponse{Error: e.Error()}, nil
+		return server.EditView409JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.EditView503JSONResponse{Error: e.Error()}, nil
+		return server.EditView503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

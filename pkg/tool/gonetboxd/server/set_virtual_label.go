@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) SetVirtualLabel(
@@ -17,15 +18,15 @@ func (s *Server) SetVirtualLabel(
 	result, e := s.service.SetVirtualLabel(x, r.Name, r.Key, r.Body.Value)
 
 	if not_found.Is(e) {
-		return server.SetVirtualLabel404JSONResponse(*clientError(e)), nil
+		return server.SetVirtualLabel404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if validation.Is(e) || ambiguous.Is(e) {
-		return server.SetVirtualLabel400JSONResponse(*clientError(e)), nil
+		return server.SetVirtualLabel400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.SetVirtualLabel503JSONResponse{Error: e.Error()}, nil
+		return server.SetVirtualLabel503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

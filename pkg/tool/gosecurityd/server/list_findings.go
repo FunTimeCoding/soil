@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ListFindings(
@@ -14,7 +15,7 @@ func (s *Server) ListFindings(
 	result, e := s.system.Groups(convert.Minimum(r.Params.Score))
 
 	if validation.Is(e) {
-		return server.ListFindings400JSONResponse{Error: e.Error()}, nil
+		return server.ListFindings400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

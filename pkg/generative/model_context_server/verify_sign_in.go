@@ -13,7 +13,7 @@ func (s *Server) VerifySignIn(t *testing.T) {
 	r := s.exchange(
 		t,
 		s.UnsignedRequester(t),
-		s.Target(webConstant.SignInPath).StopAtRedirect(),
+		s.Target(webConstant.SignInPath).HaltRedirects(),
 	)
 	defer errors.PanicClose(r.Body)
 	assert.Integer(t, http.StatusFound, r.StatusCode)

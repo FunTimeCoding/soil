@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PostMark(
@@ -24,7 +25,7 @@ func (s *Server) PostMark(
 	v, e := s.service.CreateMark(label, note)
 
 	if validation.Is(e) {
-		return server.PostMark400JSONResponse{Error: e.Error()}, nil
+		return server.PostMark400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

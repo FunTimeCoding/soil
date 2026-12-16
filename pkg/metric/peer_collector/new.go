@@ -20,6 +20,12 @@ func New(workers []face.Worker) *Collector {
 			[]string{constant.PeerLabel, constant.ClassLabel},
 			nil,
 		),
+		dialed: prometheus.NewDesc(
+			constant.PeerHostMetric,
+			constant.PeerHostHelp,
+			[]string{constant.PeerLabel, constant.HostLabel},
+			nil,
+		),
 	}
 
 	for _, w := range workers {

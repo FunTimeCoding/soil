@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) DescribeTable(
@@ -18,11 +19,11 @@ func (s *Server) DescribeTable(
 	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
-		return server.DescribeTable404JSONResponse(*clientError(e)), nil
+		return server.DescribeTable404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_selected.Is(e) {
-		return server.DescribeTable400JSONResponse(*clientError(e)), nil
+		return server.DescribeTable400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {
@@ -38,19 +39,19 @@ func (s *Server) DescribeTable(
 	rows, e := s.catalog.DescribeTable(x, instance, schema, r.Table)
 
 	if validation.Is(e) {
-		return server.DescribeTable400JSONResponse(*clientError(e)), nil
+		return server.DescribeTable400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if forbidden.Is(e) {
-		return server.DescribeTable403JSONResponse(*clientError(e)), nil
+		return server.DescribeTable403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if conflict.Is(e) {
-		return server.DescribeTable409JSONResponse(*clientError(e)), nil
+		return server.DescribeTable409JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.DescribeTable503JSONResponse(*clientError(e)), nil
+		return server.DescribeTable503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

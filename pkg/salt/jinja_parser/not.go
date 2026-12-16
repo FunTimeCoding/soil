@@ -6,9 +6,9 @@ import (
 )
 
 func (p *Parser) not() *expression.Expression {
-	if !p.isName(constant.KeywordNot) {
+	if !p.isName(constant.KeywordNegation) {
 		return p.compare()
 	}
 
-	return at(p.next(), constant.ExpressionKindNot, p.not())
+	return positionedExpression(p.next(), constant.ExpressionKindNot, p.not())
 }

@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) PostSessionCruise(
@@ -13,7 +14,7 @@ func (s *Server) PostSessionCruise(
 	if e := s.cruise.Set(r.Identifier, r.Body.Grace); e != nil {
 		if refusal.Is(e) {
 			return server.PostSessionCruise400JSONResponse(
-				server.Error{Error: e.Error()},
+				*error_response.New(e),
 			), nil
 		}
 

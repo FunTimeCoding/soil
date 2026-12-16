@@ -17,7 +17,7 @@ func (s *Service) DeleteResource(
 		x,
 		clusterName,
 		func(c *cluster.Cluster) error {
-			return deleteResourceOn(x, c, resourceType, name, namespace)
+			return c.DeleteResource(x, resourceType, name, namespace)
 		},
 	)
 }

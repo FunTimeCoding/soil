@@ -37,7 +37,7 @@ func TestGetSendsBasicAuthToLocator(t *testing.T) {
 	assert.True(t, okay)
 	assert.String(t, "alfa", user)
 	assert.String(t, "bravo-token", password)
-	assert.String(t, "application/json", r.Header.Get(webConstant.Accept))
+	assert.String(t, "application/json", r.Header.Get(webConstant.AcceptHeader))
 }
 
 func TestGetPathJoinsHost(t *testing.T) {

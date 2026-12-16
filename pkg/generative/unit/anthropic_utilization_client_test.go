@@ -30,7 +30,11 @@ func TestUtilizationClientReadsWithBearer(t *testing.T) {
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 22, r.WeeklyPercent)
 	h := s.Last().Header
-	assert.String(t, "Bearer alfa-token", h.Get(webConstant.Authorization))
+	assert.String(
+		t,
+		"Bearer alfa-token",
+		h.Get(webConstant.AuthorizationHeader),
+	)
 	assert.String(t, "oauth-2025-04-20", h.Get(constant.AnthropicBetaHeader))
 }
 

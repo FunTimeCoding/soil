@@ -20,7 +20,7 @@ func (s *Server) Submit(
 		WithBody(webConstant.FormEncoded, []byte(values.Encode()))
 
 	if extended {
-		q.WithHeader(webConstant.ExtendedRequest, "true")
+		q.WithHeader(webConstant.ExtendedRequestHeader, "true")
 	}
 
 	r, e := s.ContextServer.Requester(s.t).Exchange(q)

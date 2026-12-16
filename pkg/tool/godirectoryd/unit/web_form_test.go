@@ -24,7 +24,7 @@ func TestFailedFormKeepsItsAlertAndValuesAtForm(t *testing.T) {
 					webConstant.FormEncoded,
 					[]byte(url.Values{constant.NameField: {"alfa"}}.Encode()),
 				).
-				StopAtRedirect(),
+				HaltRedirects(),
 		)
 		assert.FatalOnError(t, f)
 		errors.PanicClose(r.Body)
@@ -32,7 +32,7 @@ func TestFailedFormKeepsItsAlertAndValuesAtForm(t *testing.T) {
 		location = r.Header.Get("Location")
 	}
 
-	g, h := s.Requester(t).Exchange(s.Target(location).StopAtRedirect())
+	g, h := s.Requester(t).Exchange(s.Target(location).HaltRedirects())
 	assert.FatalOnError(t, h)
 	defer errors.PanicClose(g.Body)
 	b, i := io.ReadAll(g.Body)

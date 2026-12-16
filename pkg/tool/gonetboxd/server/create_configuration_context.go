@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) CreateConfigurationContext(
@@ -30,18 +31,22 @@ func (s *Server) CreateConfigurationContext(
 	)
 
 	if not_found.Is(e) {
-		return server.CreateConfigurationContext404JSONResponse(*clientError(e)),
+		return server.CreateConfigurationContext404JSONResponse(
+				*error_response.New(e),
+			),
 			nil
 	}
 
 	if validation.Is(e) || ambiguous.Is(e) {
-		return server.CreateConfigurationContext400JSONResponse(*clientError(e)), nil
+		return server.CreateConfigurationContext400JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.CreateConfigurationContext503JSONResponse{
-				Error: e.Error(),
-			},
+		return server.CreateConfigurationContext503JSONResponse(
+				*error_response.New(e),
+			),
 			nil
 	}
 

@@ -9,6 +9,21 @@ import (
 func (s *Server) registerSystems() {
 	s.server.AddTool(
 		mcp.NewTool(
+			constant.ProbeSystems,
+			mcp.WithDescription(
+				"Probe systems now through goansibled, the daily probe on request: one host or every host in its inventory. Each stored host comes back with its fresh list_systems row, so a host just updated shows at once whether its findings cleared. Synchronous, a few seconds per run.",
+			),
+			mcp.WithString(
+				"host",
+				mcp.Description(
+					"One host as goansibled's inventory names it, e.g. kube1; empty probes every host",
+				),
+			),
+		),
+		mcp.NewTypedToolHandler(s.ProbeSystems),
+	)
+	s.server.AddTool(
+		mcp.NewTool(
 			constant.ListSystems,
 			append(
 				selectionOptions(),

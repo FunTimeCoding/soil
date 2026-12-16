@@ -19,6 +19,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/oapi-codegen/runtime"
 )
@@ -34,9 +35,7 @@ type Entry struct {
 }
 
 // Error defines model for Error.
-type Error struct {
-	Error string `json:"error"`
-}
+type Error = error_response.Error
 
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {
@@ -451,17 +450,19 @@ func (sh *strictHandler) GetEntryPassword(w http.ResponseWriter, r *http.Request
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"vJRBb9s8DIb/isDvA3bx4mzrLj4v2woUw1C0p6IoVJuJVdiSSjLNjMD/fZCsOMnqBh2w7RRHEsmHL19p",
-	"C6VrvbNohaHYApc1tjp+LqxQFz48OY8kBuOyqdCKWRqk8E86j1AACxm7gj6DxpVa3PRe66oQWN1pCftL",
-	"R234gkoLvhXTImTPg7yWejKbGGlwcmfNk3B9BoSPa0NYQXFz2EiqssuZMuybOUa/HSnd/QOWEkouiIam",
-	"j8XC3fJplOHYi3kvkb2zjK/PnwE+oZW7k8OahJiInOL6rpk3jqrnSP5g53TB8eTzAuGosUsXkwxzhpUr",
-	"CSOVbirI4AmJjbNQwLvZfDYPVM6j1d5AAR/i0jDXiJVrb3K0QglzhdGDgVyLcfa8ggIuDMtXx7JI50I8",
-	"6RYFiaG42UKFXJLxMtS9qlHda0JVOxZldYtKWxWKdG9YXV9eqHa928AfupSmm0FoDAp4XCN1kEHYhAJC",
-	"BjiUR2iNWbqOU1LehsODLWI/7+fz8FM6K2hja9r7xpSxufyBA/D2IJ8RbGPg/4RLKOC/fP8Q5OkVyIcn",
-	"oB/Ho4l0N0znWInFE1I3dK42tWOM3YfeWEk9CJSpjZHarUUZYcVYEgrPQvaz32Q/iRxdPIF4lTCUYWWd",
-	"KP3L6CLJxz9NMl7dCaLP2jRYKXGqMSxRp2RQtXQ06jYLsX125OB8u7+ffX545SZ9/QWjpbvx1r7C2KON",
-	"r88/ZUrzyNdFXGNXSlveILEyMto6vaPJ1UdP7L/z9qmpjBK8YJFd2ztNk0HP/r5Bv7kkb6kpmiAIvldw",
-	"sEHf/wwAAP//",
+	"vFVNj9s2EP0rA7ZALlpr26YX9dptGyAoikWCHoJgMabGEhOJVGZG6wiG/3tBSpbtSDFaoO2N4ny9eXwz",
+	"Ohgb2i548iqmOBixNbWYjg9eeYiHjkNHrI7StSvJq9s54vilQ0emMKLsfGWOmWmCRQ3rtjaUMbB8Qo32",
+	"XeA2nkyJSnfqWjLZMqhDrVezqdOGVi29rII7ZobpU++YSlO8u2xkqnLKOWU4N3MN/f2MMmw/kNVY8oF5",
+	"bPqaLNugpENJYtl16oI3hXlTE1CMeCGQXDLY187WoDWBxaYhBsWPJLClXWBK96KovYANJf0EuBXyCvua",
+	"/KVRcBBwulkjkk4QFxamlsphCfPPGhVsQ8iSiqQM2bnohNSiB7QKwa+X/oL3EceCxMx8vqvC3XSZnJ6Y",
+	"pAteaDPSe+Fy59oucJLRKBBTOa377caGNt/1PqrJhtL5Kpfgmrz7WOV72ubXeRO2lPvxdLN4wq/TRs/k",
+	"9enmPKy2vhK5Jqk/UGQfuFxC6i4stwvOnssC0dX5XUhJxlEyVbBMCRU2pcnMM7GMUvhuc7+5j6hCRx47",
+	"ZwrzQ7oaRyfByrFzOXnlCWZF6X0icoyKelWawrx2or8F0YfJL8YztqTEYop3a5OyRSaogyh4bAnQQywy",
+	"vBB4+/ga2v5koM9otRmiAl2M/dQTDyYz0WgKEzOYS3qUe8qmjbdG5fvoPMoi9fP9/X2a6eCVfGoNu65x",
+	"NjWXf5AI+HCRzym1KfBbpp0pzDf5edfm06LNxy17nJ8HmXEYX+eaiYdn4mHsHPZ1EErdx97G4YztZbB3",
+	"WodewamAkGVS2cTsL/8h9puQk4pXIL6ZYIAT8EEBv3i6hOTHfxvJ43mYF4h+QddQCRqgcaLjEhuFB7vA",
+	"M2+bGHvMrhScH87zecwvR25V179SkvQwT+3fEPYs47evfs4AZcY3JLjOV4Be9sSnnZ5kPf2qJlVf/cX+",
+	"P23fepWZgq9I5NT2idNJoC//e4H+HiZ6LXISQST8zOAog+PxrwAAAP//",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

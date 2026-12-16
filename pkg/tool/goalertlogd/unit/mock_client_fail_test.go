@@ -12,16 +12,10 @@ import (
 func TestMockFailsOneMethodByItsValue(t *testing.T) {
 	m := mock_client.New()
 	m.SeedAlert("DiskFull", nil, time.Now())
-	m.Fail(m.GetAlertsAfter, unexpected.Format("page refused"))
-	_, e := m.GetAlertsAfter(t.Context(), &client.GetAlertsAfterParams{})
+	m.Fail(m.GetAlerts, unexpected.Format("page refused"))
+	_, e := m.GetAlerts(t.Context(), &client.GetAlertsParams{After: new(0)})
 	assert.StringContains(t, "page refused", e.Error())
 	status, f := m.GetStatus(t.Context())
 	assert.FatalOnError(t, f)
 	assert.Integer(t, 1, status.LatestIdentifier)
-	alerts, g := m.GetAlertsByIdentifier(
-		t.Context(),
-		&client.GetAlertsByIdentifierParams{Identifier: []int{1}},
-	)
-	assert.FatalOnError(t, g)
-	assert.Count(t, 1, alerts)
 }

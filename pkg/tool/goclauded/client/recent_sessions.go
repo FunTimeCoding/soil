@@ -7,11 +7,11 @@ import (
 	"time"
 )
 
-func (c *Client) RecentSessions(limit int) ([]*target.Target, error) {
-	sessions, e := c.GetSessions(
-		context.Background(),
-		&client.GetSessionsParams{Limit: &limit},
-	)
+func (c *Client) RecentSessions(
+	x context.Context,
+	limit int,
+) ([]*target.Target, error) {
+	sessions, e := c.GetSessions(x, &client.GetSessionsParams{Limit: &limit})
 
 	if e != nil {
 		return nil, e

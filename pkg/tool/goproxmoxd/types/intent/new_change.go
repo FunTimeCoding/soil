@@ -6,5 +6,5 @@ func NewChange(
 	from string,
 	to string,
 ) *Change {
-	return &Change{Name: name, Node: node, From: from, To: to}
+	return &Change{Name: name, Node: node, Old: from, New: to}
 }

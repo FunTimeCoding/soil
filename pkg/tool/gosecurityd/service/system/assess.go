@@ -17,7 +17,7 @@ func (s *Service) assess(v *system.System) (*system_result.Detail, error) {
 	findings := m.Findings
 	now := s.clock()
 	summary := system_result.NewSummary(v)
-	summary.Stale = now.Sub(v.UpdatedAt) > s.staleAfter
+	summary.Stale = now.Sub(v.UpdatedAt) > s.snapshotMaximumAge
 	summary.RunningKernel = m.RunningKernel
 	summary.NewestKernel = m.NewestKernel
 	summary.KernelState = kernelState(m)
@@ -41,7 +41,7 @@ func (s *Service) assess(v *system.System) (*system_result.Detail, error) {
 			summary.TrackerVerified = source.Verified()
 			summary.TrackerStale = now.Sub(
 				summary.TrackerVerified,
-			) > s.trackerStaleAfter
+			) > s.trackerMaximumAge
 		}
 	}
 
@@ -58,7 +58,7 @@ func (s *Service) assess(v *system.System) (*system_result.Detail, error) {
 			summary.KernelFindings++
 
 			if f.Fix != constant.FindingNone {
-				summary.KernelWithFix++
+				summary.KernelFixableFindings++
 			}
 
 			if f.Reboot {

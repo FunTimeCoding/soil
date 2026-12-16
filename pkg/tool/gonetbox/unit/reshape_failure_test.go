@@ -8,7 +8,7 @@ import (
 
 func TestFailureResponsesDropped(t *testing.T) {
 	schema := reshape_tester.New(t)
-	v := schema.At(
+	v := schema.Value(
 		schema.Reshape("failure.json"),
 		"paths",
 		"/api/dcim/devices/",

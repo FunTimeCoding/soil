@@ -27,6 +27,7 @@ func TestPollDropsStanzaNoLongerListed(t *testing.T) {
 
 			return []*summary.Summary{s}, nil
 		},
+		service_tester.New(t).Service().Runs,
 		time.Minute,
 		logger.New(t.Context()),
 		y,

@@ -1,0 +1,12 @@
+package dependency
+
+import "github.com/funtimecoding/soil/pkg/tool/goatlasd/model/attribution"
+
+type Dependency struct {
+	Identifier              uint   `gorm:"primaryKey;column:identifier"`
+	Job                     string `gorm:"column:job"`
+	Peer                    string `gorm:"column:peer"`
+	Host                    string `gorm:"column:host"`
+	Resting                 bool   `gorm:"column:resting"`
+	attribution.Attribution `gorm:"embedded"`
+}

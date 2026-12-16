@@ -41,7 +41,7 @@ func Report(
 					result.Total++
 
 					if p.PkgPath == packagePath {
-						result.Inside++
+						result.OwnPackage++
 
 						return true
 					}

@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) AddVirtualJournalEntry(
@@ -28,15 +29,21 @@ func (s *Server) AddVirtualJournalEntry(
 	)
 
 	if not_found.Is(e) {
-		return server.AddVirtualJournalEntry404JSONResponse(*clientError(e)), nil
+		return server.AddVirtualJournalEntry404JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if validation.Is(e) || ambiguous.Is(e) {
-		return server.AddVirtualJournalEntry400JSONResponse(*clientError(e)), nil
+		return server.AddVirtualJournalEntry400JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.AddVirtualJournalEntry503JSONResponse{Error: e.Error()}, nil
+		return server.AddVirtualJournalEntry503JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if e != nil {

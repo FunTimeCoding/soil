@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/golinkaced/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetLinkNotes(
@@ -21,15 +22,15 @@ func (s *Server) GetLinkNotes(
 	v, e := s.service.LinkNotesPage(x, int(r.Identifier), page)
 
 	if not_found.Is(e) {
-		return server.GetLinkNotes404JSONResponse{Error: e.Error()}, nil
+		return server.GetLinkNotes404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if forbidden.Is(e) {
-		return server.GetLinkNotes403JSONResponse{Error: e.Error()}, nil
+		return server.GetLinkNotes403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.GetLinkNotes503JSONResponse{Error: e.Error()}, nil
+		return server.GetLinkNotes503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

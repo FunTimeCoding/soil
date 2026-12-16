@@ -17,5 +17,5 @@ func (s *Server) VerifyFavicon(t *testing.T) {
 	)
 	defer errors.PanicClose(r.Body)
 	assert.Integer(t, http.StatusOK, r.StatusCode)
-	assert.String(t, "image/png", r.Header.Get(webConstant.ContentType))
+	assert.String(t, "image/png", r.Header.Get(webConstant.ContentTypeHeader))
 }

@@ -17,7 +17,7 @@ func (s *Service) LogsAll(
 		x,
 		clusterName,
 		func(c *cluster.Cluster) ([]response.PodLog, error) {
-			return logsAllOn(x, c, q)
+			return c.AllLogs(x, q)
 		},
 	)
 }

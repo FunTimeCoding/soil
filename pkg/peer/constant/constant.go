@@ -8,7 +8,7 @@ const (
 	StateKey    = "state"
 	ReasonKey   = "reason"
 	DurationKey = "duration"
-	SinceKey    = "since"
+	StartKey    = "since"
 	DownState   = "down"
 	UpState     = "up"
 

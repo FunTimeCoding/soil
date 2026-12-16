@@ -24,6 +24,10 @@ func New(v *service.Service) *Server {
 						constant.SightingsPath,
 						constant.SightingsTitle,
 					),
+					navigation_item.New(
+						constant.DependenciesPath,
+						constant.DependenciesTitle,
+					),
 				),
 		),
 	}

@@ -37,8 +37,14 @@ const (
 	ProbeInterval    = 24 * time.Hour
 	ProbeHostCommand = "security_probe"
 	ProbeSource      = "gosecurityd"
-	ProbeSkipped     = "probe %s skipped: %s: %s"
+	ProbeSkipped     = "probe %s skipped: %s"
 	ProbeFailed      = "probe %s: %w"
+	ProbeSystems     = "probe_systems"
+	ProbeStored      = "stored"
+	ProbeUnanswered  = "skipped"
+	ProbeUnstored    = "failed"
+	ProbeAnswered    = "%s: %s"
+	FeedUnset        = "goansibled is not configured"
 )
 
 const (
@@ -57,15 +63,15 @@ const (
 	ScoreOverlap  = time.Hour
 )
 const (
-	StaleAfter        = 72 * time.Hour
-	TrackerStaleAfter = 24 * time.Hour
+	SnapshotMaximumAge = 72 * time.Hour
+	TrackerMaximumAge  = 24 * time.Hour
 )
 
 const (
-	StaleArgument        = "stale-after"
-	StaleUsage           = "Snapshot age after which a system no longer reads clean"
-	TrackerStaleArgument = "tracker-stale-after"
-	TrackerStaleUsage    = "Tracker age after which no system on it reads clean"
+	SnapshotMaximumAgeArgument = "snapshot-maximum-age"
+	SnapshotMaximumAgeUsage    = "Snapshot age after which a system no longer reads clean"
+	TrackerMaximumAgeArgument  = "tracker-maximum-age"
+	TrackerMaximumAgeUsage     = "Tracker age after which no system on it reads clean"
 )
 const FlagKind = "flag"
 const FlagSubjectColumn = "subject"
@@ -182,7 +188,7 @@ var KernelStateOrder = []string{
 }
 
 const (
-	ListsOldAfter            = 30 * 24 * time.Hour
+	ListsMaximumAge          = 30 * 24 * time.Hour
 	ReasonNoBackports        = "no backports source"
 	ReasonListsOld           = "package lists %d days old"
 	ReasonOffer              = "sources offer up to %s"

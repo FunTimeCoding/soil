@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/classify"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
@@ -16,13 +17,34 @@ import (
 	"testing"
 )
 
+func TestNotifierNotifyOfCancelledCallerStillDelivers(t *testing.T) {
+	sink, c := worker_tester.New(t).Sink()
+	n := notifier.New(
+		c,
+		"mattermost",
+		worker_tester.New(t).RosterGuard(c, memory.New()),
+	)
+	x, cancel := context.WithCancel(t.Context())
+	cancel()
+	assert.FatalOnError(
+		t,
+		n.Notify(x, "kilo", "first message", goclaudedConstant.DeliveryQueued),
+	)
+	assert.Integer(t, 1, len(sink.All()))
+}
+
 func TestNotifierNotify(t *testing.T) {
 	sink, c := worker_tester.New(t).Sink()
 	r := memory.New()
 	n := notifier.New(c, "mattermost", worker_tester.New(t).RosterGuard(c, r))
 	assert.FatalOnError(
 		t,
-		n.Notify("kilo", "first message", goclaudedConstant.DeliveryImmediate),
+		n.Notify(
+			t.Context(),
+			"kilo",
+			"first message",
+			goclaudedConstant.DeliveryImmediate,
+		),
 	)
 	received := sink.All()
 	assert.Integer(t, 1, len(received))
@@ -41,7 +63,12 @@ func TestNotifierNotifySkipsEmptyCallsign(t *testing.T) {
 	n := notifier.New(c, "mattermost", worker_tester.New(t).RosterGuard(c, r))
 	assert.FatalOnError(
 		t,
-		n.Notify("", "first message", goclaudedConstant.DeliveryImmediate),
+		n.Notify(
+			t.Context(),
+			"",
+			"first message",
+			goclaudedConstant.DeliveryImmediate,
+		),
 	)
 	assert.Integer(t, 0, s.Count())
 }
@@ -55,16 +82,19 @@ func TestNotifierAnswersFailureForItsCallerToReport(t *testing.T) {
 	t.Cleanup(c.Close)
 	r := memory.New()
 	n := notifier.New(c, "mattermost", worker_tester.New(t).RosterGuard(c, r))
-	e := n.Notify("kilo", "first message", goclaudedConstant.DeliveryImmediate)
+	e := n.Notify(
+		t.Context(),
+		"kilo",
+		"first message",
+		goclaudedConstant.DeliveryImmediate,
+	)
 	assert.True(t, classify.Reportable(e))
 	assert.Integer(t, 0, len(r.Events()))
 }
 
-func TestGoclaudedOutageHoldsNextDigestOff(t *testing.T) {
-	s := upstream_server.New(
-		t,
-		upstream_server.WithStatus(http.StatusServiceUnavailable),
-	)
+func TestNotifierDuringGoclaudedOutageUnavailableUnreported(t *testing.T) {
+	s := upstream_server.New(t)
+	s.Close()
 	c := client.New(locator.NewOrigin(s.URL), bearer.New(""))
 	t.Cleanup(c.Close)
 	r := memory.New()
@@ -72,15 +102,21 @@ func TestGoclaudedOutageHoldsNextDigestOff(t *testing.T) {
 	assert.True(
 		t,
 		unavailable.Is(
-			n.Notify("kilo", "first", goclaudedConstant.DeliveryImmediate),
+			n.Notify(
+				t.Context(),
+				"kilo",
+				"first",
+				goclaudedConstant.DeliveryImmediate,
+			),
 		),
 	)
-	assert.True(
-		t,
-		unavailable.Is(
-			n.Notify("kilo", "second", goclaudedConstant.DeliveryImmediate),
-		),
+	second := n.Notify(
+		t.Context(),
+		"kilo",
+		"second",
+		goclaudedConstant.DeliveryImmediate,
 	)
-	assert.Integer(t, 1, s.Count())
+	assert.True(t, unavailable.Is(second))
+	assert.StringContains(t, "unreachable since", second.Error())
 	assert.Integer(t, 0, len(r.Events()))
 }

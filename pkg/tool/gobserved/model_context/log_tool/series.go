@@ -23,7 +23,7 @@ func (s *Server) series(
 		return s.answer(x, e)
 	}
 
-	v, e := s.service.Series(x, instance, a.Match, a.Since)
+	v, e := s.service.Series(x, instance, a.Match, a.MaximumAge)
 
 	if e != nil {
 		return s.answer(x, e)

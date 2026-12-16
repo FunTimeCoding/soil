@@ -23,7 +23,10 @@ func TestClientCloseDropsIdleConnections(t *testing.T) {
 				w http.ResponseWriter,
 				_ *http.Request,
 			) {
-				w.Header().Set(webConstant.ContentType, webConstant.Object)
+				w.Header().Set(
+					webConstant.ContentTypeHeader,
+					webConstant.Object,
+				)
 				_, e := w.Write(
 					[]byte(`{"name":"gomattermostd","version":"v"}`),
 				)

@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/convert"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) ListProjects(
@@ -15,11 +16,11 @@ func (s *Server) ListProjects(
 	result, e := s.service.Projects(x)
 
 	if forbidden.Is(e) {
-		return server.ListProjects403JSONResponse{Error: e.Error()}, nil
+		return server.ListProjects403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.ListProjects503JSONResponse{Error: e.Error()}, nil
+		return server.ListProjects503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

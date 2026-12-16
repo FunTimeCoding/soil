@@ -117,6 +117,6 @@ func TestFindingsStaleCallsignClearedBySweep(t *testing.T) {
 	s.RegisterActive("lingering")
 	s.Store.Advance(8 * 24 * time.Hour)
 	assert.Count(t, 1, s.KindFindings(constant.StaleCallsign))
-	assert.Count(t, 0, s.Roster.RunTimeoutSweep())
+	assert.Count(t, 0, s.Roster.RunTimeoutSweep(t.Context()))
 	assert.Count(t, 0, s.KindFindings(constant.StaleCallsign))
 }

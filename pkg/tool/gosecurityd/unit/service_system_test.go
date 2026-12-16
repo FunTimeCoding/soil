@@ -34,7 +34,7 @@ func TestStaleSnapshotIsNotClean(t *testing.T) {
 	o.SecurityTracker.SeedKnown()
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
 	o.PutFixturePackage("oscar", "trixie", "8.6.1-1", "")
-	o.Later = constant.StaleAfter + time.Hour
+	o.Later = constant.SnapshotMaximumAge + time.Hour
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
 	d, e := o.System().Detail("oscar")
 	assert.FatalOnError(t, e)
@@ -50,7 +50,7 @@ func TestStaleTrackerIsNotClean(t *testing.T) {
 	o.SecurityTracker.SeedKnown()
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
 	o.PutFixturePackage("papa", "trixie", "8.6.1-1", "")
-	o.Later = constant.TrackerStaleAfter + time.Hour
+	o.Later = constant.TrackerMaximumAge + time.Hour
 	d, e := o.System().Detail("papa")
 	assert.FatalOnError(t, e)
 	assert.True(t, d.Summary.Checked)
@@ -63,7 +63,7 @@ func TestStaleTrackerIsNotClean(t *testing.T) {
 func TestStaleSnapshotOnUntrackedReleaseIsMarked(t *testing.T) {
 	o := security_tester.New(t)
 	o.PutFixturePackage("quebec", "lima", "8.1.1alpha+20120614-2", "")
-	o.Later = constant.StaleAfter + time.Hour
+	o.Later = constant.SnapshotMaximumAge + time.Hour
 	d, e := o.System().Detail("quebec")
 	assert.FatalOnError(t, e)
 	assert.True(t, d.Summary.Stale)
@@ -368,7 +368,7 @@ func TestCachedDetailKeepsAgeCurrent(t *testing.T) {
 	before, e := s.Detail("yankee")
 	assert.FatalOnError(t, e)
 	assert.True(t, before.Summary.Clean)
-	o.Later = constant.TrackerStaleAfter + time.Hour
+	o.Later = constant.TrackerMaximumAge + time.Hour
 	after, f := s.Detail("yankee")
 	assert.FatalOnError(t, f)
 	assert.True(t, after.Summary.TrackerStale)

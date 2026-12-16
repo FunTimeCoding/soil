@@ -12,5 +12,5 @@ func (s *Server) dashboardService(x context.Context) (*dashboard.Service, error)
 		return nil, e
 	}
 
-	return s.dashboards.For(name)
+	return s.dashboards.Service(name)
 }

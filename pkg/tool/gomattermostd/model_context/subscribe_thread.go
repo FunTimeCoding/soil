@@ -56,7 +56,7 @@ func (s *Server) SubscribeThread(
 		"channel": v.ChannelIdentifier,
 		"alias":   v.Alias,
 	}
-	replies, g := s.service.ThreadOf(x, v.RootIdentifier)
+	replies, g := s.service.PostThread(x, v.RootIdentifier)
 
 	if g != nil {
 		result[constant.LatestReplyError] = g.Error()

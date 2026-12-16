@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) CreateAddress(
@@ -24,15 +25,15 @@ func (s *Server) CreateAddress(
 	)
 
 	if not_found.Is(e) {
-		return server.CreateAddress404JSONResponse(*clientError(e)), nil
+		return server.CreateAddress404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if validation.Is(e) || ambiguous.Is(e) {
-		return server.CreateAddress400JSONResponse(*clientError(e)), nil
+		return server.CreateAddress400JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.CreateAddress503JSONResponse{Error: e.Error()}, nil
+		return server.CreateAddress503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

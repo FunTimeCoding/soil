@@ -21,6 +21,6 @@ func TestDiffSymbolsFollowsMoveIntoRequiredModule(t *testing.T) {
 	)
 	assert.Integer(t, 1, len(r.Modules))
 	assert.String(t, "lib", r.Modules[0].Name)
-	assert.String(t, "v0.1.0", r.Modules[0].From)
-	assert.String(t, "v0.2.0", r.Modules[0].To)
+	assert.String(t, "v0.1.0", r.Modules[0].Source)
+	assert.String(t, "v0.2.0", r.Modules[0].Target)
 }

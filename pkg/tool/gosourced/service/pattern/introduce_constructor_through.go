@@ -110,7 +110,7 @@ func (s *Service) introduceConstructorThrough(
 		names,
 	)
 	report.Total = found.Total
-	report.Inside = found.Inside
+	report.OwnPackage = found.OwnPackage
 	report.Expected = found.Expected
 	decorations := decoration.NewSet()
 	contents := map[string][]byte{}

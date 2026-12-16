@@ -32,7 +32,7 @@ func TestGetUnwrapsEnvelope(t *testing.T) {
 	assert.String(
 		t,
 		"Bearer alfa-token",
-		r.Header.Get(webConstant.Authorization),
+		r.Header.Get(webConstant.AuthorizationHeader),
 	)
 }
 
@@ -53,12 +53,12 @@ func TestPostSendsFormInBody(t *testing.T) {
 	assert.String(
 		t,
 		"application/x-www-form-urlencoded",
-		r.Header.Get(webConstant.ContentType),
+		r.Header.Get(webConstant.ContentTypeHeader),
 	)
 	assert.String(
 		t,
 		"Bearer alfa-token",
-		r.Header.Get(webConstant.Authorization),
+		r.Header.Get(webConstant.AuthorizationHeader),
 	)
 	assert.FatalOnError(t, r.ParseForm())
 	assert.String(

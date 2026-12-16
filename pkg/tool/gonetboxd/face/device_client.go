@@ -10,6 +10,7 @@ type DeviceClient interface {
 		x context.Context,
 		field string,
 		site string,
+		tenant string,
 	) (string, error)
 	CreateCable(
 		x context.Context,

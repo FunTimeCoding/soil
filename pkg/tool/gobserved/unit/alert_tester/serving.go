@@ -29,7 +29,10 @@ func (o *Tester) Serving(
 				w http.ResponseWriter,
 				q *http.Request,
 			) {
-				w.Header().Set(webConstant.ContentType, webConstant.Object)
+				w.Header().Set(
+					webConstant.ContentTypeHeader,
+					webConstant.Object,
+				)
 				payload := silences
 
 				if strings.HasSuffix(q.URL.Path, "/alerts") {

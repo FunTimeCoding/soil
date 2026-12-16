@@ -11,11 +11,16 @@ func (c *Client) AnsibleInventoryMarkup(
 	x context.Context,
 	field string,
 	site string,
+	tenant string,
 ) (string, error) {
 	p := &client.GetAnsibleInventoryParams{Field: &field}
 
 	if site != "" {
 		p.Site = &site
+	}
+
+	if tenant != "" {
+		p.Tenant = &tenant
 	}
 
 	r, e := c.client.GetAnsibleInventoryWithResponse(x, p)

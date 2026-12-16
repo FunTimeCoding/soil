@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gojellyfind/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"strings"
 )
 
@@ -33,7 +34,7 @@ func (s *Server) SearchItems(
 	result, e := s.service.SearchItems(x, r.Params.Q, types, page, perPage)
 
 	if unavailable.Is(e) {
-		return server.SearchItems503JSONResponse{Error: e.Error()}, nil
+		return server.SearchItems503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

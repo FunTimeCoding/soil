@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) DeletePage(
@@ -16,15 +17,15 @@ func (s *Server) DeletePage(
 	e := s.service.DeletePage(x, r.Identifier, draft)
 
 	if forbidden.Is(e) {
-		return server.DeletePage403JSONResponse{Error: e.Error()}, nil
+		return server.DeletePage403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.DeletePage404JSONResponse{Error: e.Error()}, nil
+		return server.DeletePage404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.DeletePage503JSONResponse{Error: e.Error()}, nil
+		return server.DeletePage503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

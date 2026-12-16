@@ -6,8 +6,8 @@ import (
 )
 
 type Report struct {
-	Entries      []*entry.Entry
-	FromUnparsed []string
-	ToUnparsed   []string
-	Modules      []*module_range.Range
+	Entries        []*entry.Entry
+	SourceUnparsed []string
+	TargetUnparsed []string
+	Modules        []*module_range.Range
 }

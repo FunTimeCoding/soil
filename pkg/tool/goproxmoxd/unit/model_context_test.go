@@ -185,8 +185,8 @@ func TestSnippetCRUD(t *testing.T) {
 	)
 	assert.StringContains(t, "cloud-config", get)
 	c.MustCallTool(constant.DeleteSnippet, map[string]any{"name": "test.yml"})
-	listAfter := c.MustCallTool(constant.ListSnippets, nil)
-	assert.StringNotContains(t, "test.yml", listAfter)
+	remaining := c.MustCallTool(constant.ListSnippets, nil)
+	assert.StringNotContains(t, "test.yml", remaining)
 }
 
 func TestListStorages(t *testing.T) {

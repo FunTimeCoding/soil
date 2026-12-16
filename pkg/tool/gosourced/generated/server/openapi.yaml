@@ -13,16 +13,16 @@ paths:
         required: true
         schema:
           type: string
-      - name: from
+      - name: source
         in: query
         required: false
-        description: Revision to compare from, HEAD when empty.
+        description: Source revision, HEAD when empty.
         schema:
           type: string
-      - name: to
+      - name: target
         in: query
         required: false
-        description: Revision to compare to, the staged index when empty.
+        description: Target revision, the staged index when empty.
         schema:
           type: string
       - name: text
@@ -459,8 +459,8 @@ components:
       required:
       - counts
       - entries
-      - from_unparsed
-      - to_unparsed
+      - source_unparsed
+      - target_unparsed
       - modules
       properties:
         modules:
@@ -478,11 +478,11 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Entry"
-        from_unparsed:
+        source_unparsed:
           type: array
           items:
             type: string
-        to_unparsed:
+        target_unparsed:
           type: array
           items:
             type: string
@@ -490,14 +490,14 @@ components:
       type: object
       required:
       - name
-      - from
-      - to
+      - source
+      - target
       properties:
         name:
           type: string
-        from:
+        source:
           type: string
-        to:
+        target:
           type: string
           description: The staged index when empty.
     ClassCount:
@@ -517,11 +517,11 @@ components:
       properties:
         class:
           type: string
-        from:
+        source:
           nullable: true
           allOf:
           - $ref: "#/components/schemas/Location"
-        to:
+        target:
           nullable: true
           allOf:
           - $ref: "#/components/schemas/Location"
@@ -544,11 +544,19 @@ components:
           type: integer
     Error:
       type: object
-      required:
-      - error
+      required: [error]
       properties:
         error:
           type: string
+        class:
+          type: string
+          description: The error's class, which the caller takes before the status code; absent when the status says it.
+        remedy:
+          type: string
+          description: What clears the error, when the caller can act on it.
+      x-go-type: error_response.Error
+      x-go-type-import:
+        path: github.com/funtimecoding/soil/pkg/web/error_response
     ErrorResponse:
       type: object
       required:

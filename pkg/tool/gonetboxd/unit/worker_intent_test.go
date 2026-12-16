@@ -50,6 +50,24 @@ netbox_status{kind="virtual_machine",name="charlie",status="offline"} 1
 	)
 }
 
+func TestClosedWorkerTickNeverReadsNetbox(t *testing.T) {
+	o := service_tester.New(t)
+	o.Source.SeedDevice("alfa").Status = "active"
+	y := prometheus.NewRegistry()
+	w := worker.New(
+		o.Service().Intents,
+		constant.IntentInterval,
+		logger.New(t.Context()),
+		y,
+		memory.New(),
+	)
+	w.Close()
+	w.Poll()
+	count, e := testutil.GatherAndCount(y, constant.StatusMetric)
+	assert.FatalOnError(t, e)
+	assert.Integer(t, 0, count)
+}
+
 func TestChangedStatusLeavesNoStaleSeries(t *testing.T) {
 	o := service_tester.New(t)
 	c := o.Source

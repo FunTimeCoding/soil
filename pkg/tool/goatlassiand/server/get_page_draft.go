@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/convert"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetPageDraft(
@@ -16,15 +17,15 @@ func (s *Server) GetPageDraft(
 	result, e := s.service.PageDraft(x, r.Identifier)
 
 	if forbidden.Is(e) {
-		return server.GetPageDraft403JSONResponse{Error: e.Error()}, nil
+		return server.GetPageDraft403JSONResponse(*error_response.New(e)), nil
 	}
 
 	if not_found.Is(e) {
-		return server.GetPageDraft404JSONResponse{Error: e.Error()}, nil
+		return server.GetPageDraft404JSONResponse(*error_response.New(e)), nil
 	}
 
 	if unavailable.Is(e) {
-		return server.GetPageDraft503JSONResponse{Error: e.Error()}, nil
+		return server.GetPageDraft503JSONResponse(*error_response.New(e)), nil
 	}
 
 	if e != nil {

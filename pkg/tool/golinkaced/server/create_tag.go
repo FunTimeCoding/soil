@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/golinkaced/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) CreateTag(
@@ -16,19 +17,19 @@ func (s *Server) CreateTag(
 	result, f := s.service.CreateTag(x, r.Body.Name)
 
 	if validation.Is(f) {
-		return server.CreateTag400JSONResponse{Error: f.Error()}, nil
+		return server.CreateTag400JSONResponse(*error_response.New(f)), nil
 	}
 
 	if forbidden.Is(f) {
-		return server.CreateTag403JSONResponse{Error: f.Error()}, nil
+		return server.CreateTag403JSONResponse(*error_response.New(f)), nil
 	}
 
 	if conflict.Is(f) {
-		return server.CreateTag409JSONResponse{Error: f.Error()}, nil
+		return server.CreateTag409JSONResponse(*error_response.New(f)), nil
 	}
 
 	if unavailable.Is(f) {
-		return server.CreateTag503JSONResponse{Error: f.Error()}, nil
+		return server.CreateTag503JSONResponse(*error_response.New(f)), nil
 	}
 
 	if f != nil {

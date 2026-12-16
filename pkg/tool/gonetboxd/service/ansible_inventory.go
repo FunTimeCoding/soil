@@ -10,7 +10,10 @@ func (s *Service) AnsibleInventory(
 	x context.Context,
 	field string,
 	site string,
+	tenant string,
 ) (*ansible_inventory.Inventory, error) {
+	tenants := tenantList(tenant)
+
 	return peer.Guarded(
 		x,
 		s.guard,
@@ -30,6 +33,11 @@ func (s *Service) AnsibleInventory(
 			if s.powerIntent {
 				machines = activeMachines(machines)
 				devices = activeDevices(devices)
+			}
+
+			if len(tenants) > 0 {
+				machines = tenantMachines(machines, tenants)
+				devices = tenantDevices(devices, tenants)
 			}
 
 			tunnel, g := s.tunnelAddresses(y, site, machines, devices)

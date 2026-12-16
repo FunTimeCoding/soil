@@ -7,13 +7,13 @@ const (
 	NodeKindOutput
 	NodeKindText
 	NodeKindPrint
-	NodeKindIf
-	NodeKindFor
-	NodeKindAssign
+	NodeKindConditional
+	NodeKindLoop
+	NodeKindAssignment
 	NodeKindMacro
 	NodeKindInclude
 	NodeKindImport
-	NodeKindFromImport
+	NodeKindSelectiveImport
 	NodeKindExpressionStatement
 	NodeKindSaltImport
 )

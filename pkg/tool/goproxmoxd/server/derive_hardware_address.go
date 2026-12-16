@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/generated/server"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) DeriveHardwareAddress(
@@ -17,11 +18,15 @@ func (s *Server) DeriveHardwareAddress(
 	instance, e := s.inventory.ResolveParameter(r.Params.Instance)
 
 	if not_found.Is(e) {
-		return server.DeriveHardwareAddress404JSONResponse(*clientError(e)), nil
+		return server.DeriveHardwareAddress404JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if not_selected.Is(e) {
-		return server.DeriveHardwareAddress400JSONResponse(*clientError(e)), nil
+		return server.DeriveHardwareAddress400JSONResponse(
+			*error_response.New(e),
+		), nil
 	}
 
 	if e != nil {
@@ -36,13 +41,21 @@ func (s *Server) DeriveHardwareAddress(
 
 	switch {
 	case validation.Is(g):
-		return server.DeriveHardwareAddress400JSONResponse(*clientError(g)), nil
+		return server.DeriveHardwareAddress400JSONResponse(
+			*error_response.New(g),
+		), nil
 	case not_found.Is(g):
-		return server.DeriveHardwareAddress404JSONResponse(*clientError(g)), nil
+		return server.DeriveHardwareAddress404JSONResponse(
+			*error_response.New(g),
+		), nil
 	case forbidden.Is(g):
-		return server.DeriveHardwareAddress403JSONResponse(*clientError(g)), nil
+		return server.DeriveHardwareAddress403JSONResponse(
+			*error_response.New(g),
+		), nil
 	case unavailable.Is(g):
-		return server.DeriveHardwareAddress503JSONResponse(*clientError(g)), nil
+		return server.DeriveHardwareAddress503JSONResponse(
+			*error_response.New(g),
+		), nil
 	case g != nil:
 		return server.DeriveHardwareAddress500JSONResponse(*s.answer(x, g)), nil
 	}

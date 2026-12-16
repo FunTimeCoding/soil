@@ -79,7 +79,14 @@ func New(
 	st := store.New(m)
 	f := flag.New(st, v)
 	c := score.New(st, n, ng, o.Clock)
-	y := system.New(st, d, c, o.Clock, o.StaleAfter, o.TrackerStaleAfter)
+	y := system.New(
+		st,
+		d,
+		c,
+		o.Clock,
+		o.SnapshotMaximumAge,
+		o.TrackerMaximumAge,
+	)
 	w := remediation.New(y, f)
 	result := &Daemon{
 		database:         m,
@@ -103,6 +110,7 @@ func New(
 
 	if o.Ansible != nil {
 		result.withFeed(o.Ansible(), l, r)
+		result.modelContext.WithFeed(result.feed)
 	}
 
 	result.server = server.New(
@@ -114,7 +122,7 @@ func New(
 		result.remediation,
 		r,
 		t,
-	)
+	).WithFeed(result.feed)
 
 	return result
 }
