@@ -12,8 +12,8 @@ func (s *Service) CreateVirtualDisk(
 	name string,
 	size int32,
 ) (*virtual_disk.Disk, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*virtual_disk.Disk, error) {
 			return s.client.CreateVirtualDisk(y, machine, name, size)

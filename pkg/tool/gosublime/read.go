@@ -1,7 +1,6 @@
 package gosublime
 
 import (
-	"context"
 	"fmt"
 	"github.com/spf13/cobra"
 	"strconv"
@@ -13,7 +12,7 @@ func read(x *Context) *cobra.Command {
 		Short: "Read a view's full text",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			arguments []string,
 		) {
 			identifier, e := strconv.Atoi(arguments[0])
@@ -22,7 +21,7 @@ func read(x *Context) *cobra.Command {
 				x.Terminal.Exitf("invalid id: %s\n", arguments[0])
 			}
 
-			v, f := x.Client.GetView(context.Background(), identifier)
+			v, f := x.Client.GetView(command.Context(), identifier)
 
 			if f != nil {
 				x.Terminal.Exitln(f)

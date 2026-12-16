@@ -17,8 +17,8 @@ func (s *Service) CreateTab(
 		return nil, validation.New("url is required")
 	}
 
-	identifier, e := peer.Guarded(
-		context.WithoutCancel(x),
+	identifier, e := peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (string, error) {
 			return s.chromium.CreateTab(y, l)

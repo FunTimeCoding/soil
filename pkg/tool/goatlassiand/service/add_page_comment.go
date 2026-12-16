@@ -7,8 +7,8 @@ func (s *Service) AddPageComment(
 	identifier string,
 	body string,
 ) error {
-	return s.confluenceGuard.Attempt(
-		context.WithoutCancel(x),
+	return s.confluenceGuard.Write(
+		x,
 		func(y context.Context) error {
 			return s.confluence.AddComment(y, identifier, body)
 		},

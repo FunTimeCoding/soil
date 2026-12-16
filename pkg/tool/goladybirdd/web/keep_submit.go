@@ -2,9 +2,7 @@ package web
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/errors/classify"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
-	"github.com/funtimecoding/soil/pkg/web/form"
 	"net/http"
 	"net/url"
 )
@@ -17,19 +15,14 @@ func (s *Server) keepSubmit(
 	domain := r.FormValue(constant.DomainField)
 	e := s.whitelist.Keep(domain)
 
-	if e != nil && classify.Reportable(e) {
-		s.view.Answer(w, r, s.reporter, e)
-
-		return
-	}
-
 	if e != nil {
-		form.IdentifierRedirect(
+		s.view.AnswerIdentifiedForm(
 			w,
 			r,
+			s.reporter,
+			e,
 			constant.WhitelistPath,
 			constant.KeepForm,
-			e.Error(),
 			url.Values{constant.DomainField: {domain}},
 		)
 

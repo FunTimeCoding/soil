@@ -17,10 +17,10 @@ func (s *Summaries) freshRoot(
 		}
 
 		if f.Signature().Recv() == nil {
-			return !s.lendsFor(f)
+			return !s.isLending(f)
 		}
 
-		if !s.selfFor(f) && s.lendsFor(f) {
+		if !s.isSelfReturning(f) && s.isLending(f) {
 			return false
 		}
 

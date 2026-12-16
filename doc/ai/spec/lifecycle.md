@@ -12,7 +12,7 @@ worker registered before the server that needs it is ready before traffic
 arrives and outlives the server on the way down. The lifecycle owns what is
 registered: `Close()` releases every component, and the caller doesn't close a
 registered server or worker a second time. When registration depends on a
-condition, keep the lifecycle in a variable and add to it; `RunUntilSignal`
+condition, keep the lifecycle in a variable and add to it; `Serve`
 closes it either way.
 
 The builder closes what it built, and a type owns what its `Close` reaches.

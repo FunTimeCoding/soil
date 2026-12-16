@@ -1,9 +1,6 @@
 package gojellyfin
 
-import (
-	"context"
-	"github.com/spf13/cobra"
-)
+import "github.com/spf13/cobra"
 
 func libraries(x *Context) *cobra.Command {
 	return &cobra.Command{
@@ -11,10 +8,10 @@ func libraries(x *Context) *cobra.Command {
 		Short: "List media libraries",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
-			x.Terminal.EmitValue(x.Client.ListLibraries(context.Background()))
+			x.Terminal.EmitValue(x.Client.ListLibraries(command.Context()))
 		},
 	}
 }

@@ -26,7 +26,7 @@ func (s *Service) NameParameters(
 			d string,
 			out *sink.Sink,
 		) (*output.Results, error) {
-			return s.nameParametersThrough(v, d, request, paths, out)
+			return s.nameParametersBody(v, d, request, paths, out)
 		},
 	)
 }

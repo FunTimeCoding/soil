@@ -11,8 +11,8 @@ func (s *Service) CreateTask(
 	x context.Context,
 	b *request.CreateTaskBody,
 ) (*task.Task, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*task.Task, error) {
 			return s.client.CreateTask(y, b)

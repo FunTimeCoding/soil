@@ -88,7 +88,7 @@ func TestToggleLightsAllowInPlace(t *testing.T) {
 		session_page.ActionPath("session-1", constant.ToggleAction),
 		url.Values{
 			constant.ToggleField: {"curl"},
-			constant.ToggleState: {constant.ToggleOn},
+			constant.ToggleState: {constant.ToggleChecked},
 		},
 		true,
 	)
@@ -118,7 +118,7 @@ func TestToggleRefusesUnknownWithAlert(t *testing.T) {
 		session_page.ActionPath("session-1", constant.ToggleAction),
 		url.Values{
 			constant.ToggleField: {"python3"},
-			constant.ToggleState: {constant.ToggleOn},
+			constant.ToggleState: {constant.ToggleChecked},
 		},
 		true,
 	)
@@ -128,14 +128,14 @@ func TestToggleRefusesUnknownWithAlert(t *testing.T) {
 	assert.Count(t, 0, values)
 }
 
-func TestDetailPageTurnsCruiseOn(t *testing.T) {
+func TestDetailPageEnablesCruise(t *testing.T) {
 	s := base.New(t)
 	s.Store.EnsureSession("session-1")
 	s.Submit(
 		session_page.ActionPath("session-1", constant.ToggleAction),
 		url.Values{
 			constant.ToggleField: {constant.CruiseToggle},
-			constant.ToggleState: {constant.ToggleOn},
+			constant.ToggleState: {constant.ToggleChecked},
 		},
 		false,
 	)
@@ -151,7 +151,7 @@ func TestDetailPageTurnsCruiseOff(t *testing.T) {
 		session_page.ActionPath("session-1", constant.ToggleAction),
 		url.Values{
 			constant.ToggleField: {constant.CruiseToggle},
-			constant.ToggleState: {constant.ToggleOff},
+			constant.ToggleState: {constant.ToggleUnchecked},
 		},
 		false,
 	)

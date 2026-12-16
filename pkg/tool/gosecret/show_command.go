@@ -1,7 +1,6 @@
 package gosecret
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gosecret/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/face"
@@ -18,12 +17,12 @@ func showCommand(
 		Short: "Show a secret's key names; values stay masked",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			arguments []string,
 		) {
 			t.EmitValue(
 				c.ShowSecret(
-					context.Background(),
+					command.Context(),
 					&client.ShowSecretParams{Path: arguments[0]},
 				),
 			)

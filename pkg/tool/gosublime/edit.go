@@ -1,7 +1,6 @@
 package gosublime
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gosublimed/generated/client"
 	"github.com/spf13/cobra"
@@ -17,7 +16,7 @@ func edit(x *Context) *cobra.Command {
 		Short: "Replace text in a view",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			arguments []string,
 		) {
 			identifier, e := strconv.Atoi(arguments[0])
@@ -36,7 +35,7 @@ func edit(x *Context) *cobra.Command {
 			}
 
 			x.Terminal.EmitValue(
-				x.Client.EditView(context.Background(), identifier, body),
+				x.Client.EditView(command.Context(), identifier, body),
 			)
 		},
 	}

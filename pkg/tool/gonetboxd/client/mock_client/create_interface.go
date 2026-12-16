@@ -11,6 +11,7 @@ func (c *Client) CreateInterface(
 	_ string,
 	_ string,
 	_ string,
+	_ bool,
 ) (client.Interface, error) {
 	return client.Interface{}, c.Failure
 }

@@ -11,6 +11,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/service/catalog"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/service/query"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/web"
+	"github.com/funtimecoding/soil/pkg/worker"
 )
 
 type Daemon struct {
@@ -20,6 +21,7 @@ type Daemon struct {
 	catalog      *catalog.Service
 	query        *query.Service
 	backup       *backup.Service
+	pruner       *worker.Worker
 	modelContext *model_context.Server
 	web          *web.Server
 	server       *server.Server

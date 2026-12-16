@@ -11,8 +11,8 @@ func (s *Service) SetHost(
 	h *request.Host,
 	apply bool,
 ) error {
-	return s.guard.Attempt(
-		context.WithoutCancel(x),
+	return s.guard.Write(
+		x,
 		func(y context.Context) error {
 			if e := s.client.SetHost(y, identifier, h); e != nil {
 				return e

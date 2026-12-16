@@ -22,7 +22,7 @@ func New(
 		f(s)
 	}
 
-	c := clock_tester.NewAt(time.Now().In(s.zone))
+	c := clock_tester.New(time.Now().In(s.zone))
 	d := lite.NewMemory()
 
 	if s.path != "" {

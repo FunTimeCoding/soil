@@ -11,7 +11,7 @@ func RunSingleParameterFix(
 	diff bool,
 	r *output.Results,
 ) {
-	w := workspace.New(diff, directory)
-	parameterThrough(patterns, directory, w, r)
-	finish(w, r)
+	n := newRun(workspace.New(diff, directory), r)
+	n.parameterPass(patterns, directory)
+	n.finish()
 }

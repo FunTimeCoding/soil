@@ -23,5 +23,5 @@ func Download(
 
 	l := Link(release, architecture)
 	fmt.Printf("Locator: %s\n", l)
-	file_download.New(l).MustTo(workDirectory, name)
+	file_download.New(l).MustWrite(workDirectory, name)
 }

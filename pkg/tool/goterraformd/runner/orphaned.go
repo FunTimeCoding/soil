@@ -31,7 +31,7 @@ func (r *Runner) orphaned(d *lock_detail.Detail) bool {
 	p, e := r.kubernetes.Pod(r.namespace, host)
 
 	if e != nil {
-		r.reporter.CaptureWithContext(
+		r.reporter.CaptureDetail(
 			e,
 			constant.LockContext,
 			map[string]any{"lock": d.Identifier, "who": d.Who},

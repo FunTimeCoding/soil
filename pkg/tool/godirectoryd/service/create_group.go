@@ -18,8 +18,8 @@ func (s *Service) CreateGroup(
 		return nil, e
 	}
 
-	f := s.guard.Attempt(
-		context.WithoutCancel(x),
+	f := s.guard.Write(
+		x,
 		func(y context.Context) error {
 			return s.directory.Add(
 				y,

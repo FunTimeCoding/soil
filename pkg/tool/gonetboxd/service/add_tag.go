@@ -11,8 +11,8 @@ func (s *Service) AddTag(
 	deviceName string,
 	tag string,
 ) (*device.Device, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*device.Device, error) {
 			return s.client.AddTag(y, deviceName, tag)

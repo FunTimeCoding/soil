@@ -22,7 +22,7 @@ func (s *Server) notification(
 			extended.Post(constant.OutOfBandPath),
 			extended.Target(selector(constant.ReplyMark)),
 			extended.Swap(constant.SwapInner),
-			extended.AfterRequest(constant.EntryResetScript),
+			extended.Completion(constant.EntryResetScript),
 			html.Input(
 				html.ID("note-input"),
 				html.Type(constant.TextInputType),

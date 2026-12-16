@@ -7,7 +7,7 @@ func (w *Watcher) Drain() map[string][]*event.Event {
 	defer w.mutex.Unlock()
 	result := w.buffer
 	w.buffer = map[string][]*event.Event{}
-	clear(w.since)
+	clear(w.opened)
 
 	return result
 }

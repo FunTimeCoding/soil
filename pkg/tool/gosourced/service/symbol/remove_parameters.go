@@ -30,7 +30,7 @@ func (s *Service) RemoveParameters(
 			d string,
 			out *sink.Sink,
 		) (*output.Results, error) {
-			return s.removeParametersThrough(v, d, removals, out)
+			return s.removeParametersBody(v, d, removals, out)
 		},
 	)
 }

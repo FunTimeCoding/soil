@@ -12,7 +12,7 @@ func main() {
 	if false {
 		example.Post()
 		example.Latest()
-		mattermost.Since()
+		mattermost.Posts()
 		mattermost.DeleteTwice()
 		mattermost.Paging()
 		mattermost.Latest()

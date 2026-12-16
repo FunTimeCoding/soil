@@ -12,7 +12,7 @@ owns one `*http.Transport` and hands out clients over it. From
 `pkg/band/new.go`:
 
 ```go
-p := stall_client.New().Insecure().Build()
+p := stall_client.New().Untrusted().Build()
 
 return &Client{
 	requester: requester.New(locator.NewOrigin(address)).
@@ -24,7 +24,7 @@ return &Client{
 
 | Builder | Does |
 |---------|------|
-| `Insecure()` | skips TLS verification |
+| `Untrusted()` | accepts a certificate it cannot verify; still https |
 | `Trust(roots)` | verifies TLS against these roots instead of the system's |
 | `Long()` | waits 30 minutes for response headers instead of 30 seconds |
 | `Timeout(d)` | bounds each whole request |
@@ -35,6 +35,13 @@ return &Client{
 | `Socket(path)` | dials a Unix socket instead of the network |
 | `Browser()` | sends a Chrome TLS hello, over HTTP/1.1 |
 | `Ping(send, wait)` | changes the HTTP/2 ping durations |
+
+Three switches are also options, for a caller handing them to a client that
+builds its own pool: `stall_client.WithTimeout(d)`, `WithLong()` and
+`WithUntrusted()`, applied with `Apply(o...)`. Every daemon client's `New` and
+`NewEnvironment` take them, so a caller bounds a slow peer or trusts a
+self-signed one without a client of its own (`generated-api.md`, The daemon
+client). Plain http is the locator's, not the pool's (`locator.md`).
 
 Observe only a client with a fixed set of hosts, since the host is a label: a
 client that follows arbitrary links would grow a series per site.

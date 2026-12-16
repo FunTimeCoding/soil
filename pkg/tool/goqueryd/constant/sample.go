@@ -42,7 +42,7 @@ Intro line two.
 |---|---|
 | 1 | 2 |
 `
-	FixtureCompareBefore       = "# A\n\nalfa bravo charlie.\n\ndelta echo.\n"
+	FixtureCompareOriginal     = "# A\n\nalfa bravo charlie.\n\ndelta echo.\n"
 	FixtureCompareRestructured = "# A\n\nalfa bravo charlie.\n\n## B\n\ndelta echo.\n"
 	FixtureCompareShaved       = "# A\n\nalfa charlie.\n\ndelta echo.\n"
 	FixtureWindowLine          = "alfa bravo charlie delta echo\n"

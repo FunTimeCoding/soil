@@ -12,11 +12,16 @@ func (c *Client) CreateInterface(
 	name string,
 	interfaceType string,
 	physicalAddress string,
+	managementOnly bool,
 ) (client.Interface, error) {
 	body := client.CreateInterfaceRequest{Name: name, Type: interfaceType}
 
 	if physicalAddress != "" {
 		body.PhysicalAddress = &physicalAddress
+	}
+
+	if managementOnly {
+		body.ManagementOnly = &managementOnly
 	}
 
 	r, e := c.client.CreateInterfaceWithResponse(x, device, body)

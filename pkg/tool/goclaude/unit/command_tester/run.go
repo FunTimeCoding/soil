@@ -16,8 +16,7 @@ func (o *Tester) Run(
 ) (string, string, int) {
 	o.t.Helper()
 
-	return terminal_tester.Run(
-		o.t,
+	return terminal_tester.NewRunner(o.t).Run(
 		func(m *terminal.Terminal) *cobra.Command {
 			x := command_context.New(m, c, c)
 			o.t.Cleanup(x.Close)

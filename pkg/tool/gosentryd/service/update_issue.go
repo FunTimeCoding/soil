@@ -12,8 +12,8 @@ func (s *Service) UpdateIssue(
 	status string,
 	assignee string,
 ) (*response.Issue, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*response.Issue, error) {
 			return s.client.UpdateIssue(

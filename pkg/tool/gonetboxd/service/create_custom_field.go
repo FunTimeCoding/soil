@@ -36,8 +36,8 @@ func (s *Service) CreateCustomField(
 		return nil, validation.New(constant.FieldKindUnknown, kind)
 	}
 
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*custom_field.Field, error) {
 			if kind == netboxConstant.TextField {

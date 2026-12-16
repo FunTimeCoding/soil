@@ -553,6 +553,11 @@ paths:
       responses:
         "200":
           description: The selected records.
+          headers:
+            Link:
+              description: With after, the next page's location as rel="next" while more records follow; absent on the last page and for the other selectors.
+              schema:
+                type: string
           content:
             application/json:
               schema:

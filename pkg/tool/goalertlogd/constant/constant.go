@@ -58,6 +58,7 @@ const (
 	RecentMark   = "recent-table"
 
 	AlertsPath    = "/alerts"
+	AlertFeedPath = "/api/alerts"
 	NameParameter = "name"
 	FilterFormat  = "2006-01-02T15:04"
 )

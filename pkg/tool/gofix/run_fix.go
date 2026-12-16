@@ -3,17 +3,11 @@ package gofix
 import (
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
 	"github.com/funtimecoding/soil/pkg/lint/face"
-	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/tool/gofix/option"
-	"github.com/funtimecoding/soil/pkg/tool/gofix/workspace"
 )
 
-func runFix(
-	o *option.Fix,
-	w *workspace.Workspace,
-	r *output.Results,
-) error {
+func (r *run) runFix(o *option.Fix) error {
 	patterns := o.Patterns
 
 	if len(patterns) == 0 {
@@ -23,7 +17,7 @@ func runFix(
 	reported := o.Reported
 
 	if reported == nil {
-		listed, e := listReported(o.Root, w.Tags(o.Root), patterns)
+		listed, e := listReported(o.Root, r.workspace.Tags(o.Root), patterns)
 
 		if e != nil {
 			return e
@@ -33,18 +27,18 @@ func runFix(
 	}
 
 	if o.Full || resolve.CoversMainModule(patterns) {
-		fixModule(o, patterns, reported, nil, w, r)
+		r.fixModule(o, patterns, reported, nil)
 
 		return nil
 	}
 
-	loaded, fileSet := loadThrough(o.Root, patterns, w)
-	snapshot := indexSnapshot(o, w)
+	loaded, fileSet := r.remembered(o.Root, patterns)
+	snapshot := r.indexSnapshot(o)
 	faces := face.FromSnapshot(snapshot, loaded)
 	violations := FindViolations(loaded, reported, faces)
 
 	if len(o.Scopes) > 0 {
-		violations = containedViolations(
+		violations = r.containedViolations(
 			o,
 			patterns,
 			reported,
@@ -53,8 +47,6 @@ func runFix(
 			loaded,
 			violations,
 			snapshot,
-			w,
-			r,
 		)
 	}
 
@@ -63,12 +55,12 @@ func runFix(
 	}
 
 	if anyExported(violations) {
-		targetedFix(o, patterns, reported, faces, violations, snapshot, w, r)
+		r.targetedFix(o, patterns, reported, faces, violations, snapshot)
 
 		return nil
 	}
 
-	applyNaming(fileSet, loaded, violations, o, w, r, nil)
+	r.applyNaming(fileSet, loaded, violations, o, nil)
 
 	return nil
 }

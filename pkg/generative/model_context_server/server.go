@@ -1,6 +1,7 @@
 package model_context_server
 
 import (
+	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/web/authorization/client"
 	"github.com/funtimecoding/soil/pkg/web/authorization/signed_user"
@@ -24,5 +25,6 @@ type Server struct {
 	signer      *client.Client
 	listener    net.Listener
 	certificate *certificate_tester.Certificate
+	mounted     face.Mountable
 	closed      sync.Once
 }

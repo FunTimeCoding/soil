@@ -31,7 +31,7 @@ func (s *Service) Click(
 
 	result := view.New("")
 
-	if s.navigation.StartedSince(t, mark) {
+	if s.navigation.HasNavigated(t, mark) {
 		result.Loading = !s.navigation.Settle(t)
 		result.Landed = s.navigation.Locator(t)
 	}

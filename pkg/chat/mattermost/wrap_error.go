@@ -38,7 +38,7 @@ func wrapError(
 	}
 
 	if g := refusal.NewTable().
-		With(http.StatusForbidden, errorsConstant.ForbiddenClass).
+		Override(http.StatusForbidden, errorsConstant.ForbiddenClass).
 		Classify(r.StatusCode, reason); g != nil {
 		return g
 	}

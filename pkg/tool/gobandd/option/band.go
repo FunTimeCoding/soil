@@ -9,6 +9,7 @@ import (
 
 type Band struct {
 	option.Web
+	Metric    option.Web
 	Inventory *instance.Inventory
 	Engine    func(*instance.Instance) (band.BandClient, error)
 	Netbox    func() face.Client

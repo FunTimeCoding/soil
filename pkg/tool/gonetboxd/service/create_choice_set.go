@@ -11,8 +11,8 @@ func (s *Service) CreateChoiceSet(
 	name string,
 	choices []string,
 ) (*choice_set.Set, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*choice_set.Set, error) {
 			return s.client.CreateChoiceSet(y, name, choices)

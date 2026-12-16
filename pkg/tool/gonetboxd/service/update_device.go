@@ -12,8 +12,8 @@ func (s *Service) UpdateDevice(
 	name string,
 	c *device_change.Change,
 ) (*device.Device, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*device.Device, error) {
 			if c.PrimaryAddress != nil {
@@ -21,6 +21,16 @@ func (s *Service) UpdateDevice(
 					y,
 					name,
 					*c.PrimaryAddress,
+				); e != nil {
+					return nil, e
+				}
+			}
+
+			if c.OutOfBandAddress != nil {
+				if _, e := s.client.SetDeviceOutOfBandAddress(
+					y,
+					name,
+					*c.OutOfBandAddress,
 				); e != nil {
 					return nil, e
 				}

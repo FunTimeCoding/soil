@@ -18,7 +18,7 @@ func TestFixRefusalWithholdsEveryStagesWrites(t *testing.T) {
 	o.Root = root
 	o.Fix = true
 	o.Index = t.TempDir()
-	o.BeforeCommit = func() {
+	o.CommitHook = func() {
 		system_tester.New(t).Write(
 			root,
 			"pkg/spacing/alfa.go",
@@ -54,7 +54,7 @@ func TestFixCommitsEveryStageTogetherThroughEachOther(t *testing.T) {
 	o.Root = root
 	o.Fix = true
 	o.Index = t.TempDir()
-	o.BeforeCommit = func() {
+	o.CommitHook = func() {
 		assert.String(
 			t,
 			"package spacing\n\nfunc Alfa() int {\n\tbravo := 1\n\treturn bravo\n}\n",

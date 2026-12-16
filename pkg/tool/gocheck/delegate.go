@@ -8,14 +8,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/generated/client"
 )
 
-func Delegate(o *option.Check) (*check_result.Result, bool, error) {
+func Delegate(x context.Context, o *option.Check) (*check_result.Result, bool, error) {
 	if o.SourceDaemon == nil {
 		return nil, false, nil
 	}
 
 	c := o.SourceDaemon()
 	defer c.Close()
-	x := context.Background()
 
 	if c.Reachable(x) != nil {
 		return nil, false, nil

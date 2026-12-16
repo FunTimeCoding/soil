@@ -13,7 +13,7 @@ func (s *Store) SearchVector(
 	full bool,
 	metadata map[string]string,
 ) []result.Search {
-	candidates := s.allEmbeddings(collection, withoutSourceType(metadata))
+	candidates := s.allEmbeddings(collection, dropSourceType(metadata))
 
 	for i := range candidates {
 		candidates[i].Distance = cosineDistance(

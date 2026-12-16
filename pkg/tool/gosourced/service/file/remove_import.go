@@ -24,7 +24,7 @@ func (s *Service) RemoveImport(
 			d string,
 			out *sink.Sink,
 		) (*output.Results, error) {
-			return removeImportThrough(d, filePath, importPath, out)
+			return removeImportBody(d, filePath, importPath, out)
 		},
 	)
 }

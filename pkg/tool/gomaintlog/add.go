@@ -1,7 +1,6 @@
 package gomaintlog
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlog/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/face"
@@ -20,7 +19,7 @@ func add(
 			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.PostEntry(context.Background(), request(o)))
+			t.EmitValue(c.PostEntry(o.Context(), request(o)))
 		},
 	}
 	entryFlags(result)

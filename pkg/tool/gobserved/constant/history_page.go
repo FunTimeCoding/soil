@@ -4,6 +4,7 @@ import "time"
 
 const (
 	HistoryPath        = "/history"
+	HistoryFeedPath    = "/api/history"
 	HistoryRegionPath  = "/history/region"
 	WindowParameter    = "window"
 	DayWindow          = "day"

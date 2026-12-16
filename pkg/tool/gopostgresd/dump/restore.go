@@ -24,7 +24,7 @@ func (p *Program) Restore(
 		x,
 		i,
 		constant.RestoreApplicationName,
-		slices.Concat(a, connection(i, database), []string{path})...,
+		slices.Concat(a, connectArguments(i, database), []string{path})...,
 	)
 
 	return e

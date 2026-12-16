@@ -38,7 +38,7 @@ func (s *Service) Restore(
 	defer cancel()
 
 	if target == i.Database {
-		return target, s.inPlace(y, i, p, path)
+		return target, s.replace(y, i, p, path)
 	}
 
 	return target, s.beside(y, i, p, target, path)

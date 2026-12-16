@@ -114,7 +114,7 @@ func (c *Client) ToolContext(
 					continue
 				}
 
-				r.Before = append(r.Before, messages[j])
+				r.Preceding = append(r.Preceding, messages[j])
 			}
 
 			end := min(i+surroundCount+1, len(messages))
@@ -124,7 +124,7 @@ func (c *Client) ToolContext(
 					continue
 				}
 
-				r.After = append(r.After, messages[j])
+				r.Following = append(r.Following, messages[j])
 			}
 
 			results = append(results, r)

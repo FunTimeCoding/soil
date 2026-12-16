@@ -22,7 +22,13 @@ func New(
 	s := model_context_server.New(t, &o.Web)
 	r := memory.New()
 	d := daemon.New(o, logger.New(context.Background()), r, mock_recorder.New())
-	t.Cleanup(d.Close)
+	t.Cleanup(
+		func() {
+			if !s.Mounted() {
+				d.Close()
+			}
+		},
+	)
 
 	return &Server{Path: path, Reporter: r, daemon: d, served: s, t: t}
 }

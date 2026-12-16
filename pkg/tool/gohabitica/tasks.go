@@ -1,7 +1,6 @@
 package gohabitica
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gohabiticad/face"
 	"github.com/spf13/cobra"
@@ -16,10 +15,10 @@ func tasks(
 		Use:   "tasks",
 		Short: "List tasks",
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.GetTasks(context.Background(), taskType))
+			t.EmitValue(c.GetTasks(command.Context(), taskType))
 		},
 	}
 	result.Flags().StringVar(

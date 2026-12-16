@@ -50,14 +50,14 @@ func (s *Server) get(
 	if q.GetBool(constant.Detail, false) {
 		return response.Success(
 			notation.MarshalIndent(
-				memoryResponse.NewMemoryWithHistory(*m, related, history),
+				memoryResponse.NewMemoryDetail(*m, related, history),
 			),
 		)
 	}
 
 	return response.Success(
 		notation.MarshalIndent(
-			memoryResponse.NewSlimMemoryWithHistory(
+			memoryResponse.NewSlimMemoryDetail(
 				*convert.Memory(m),
 				related,
 				history,

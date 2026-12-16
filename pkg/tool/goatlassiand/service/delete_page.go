@@ -7,8 +7,8 @@ func (s *Service) DeletePage(
 	identifier string,
 	draft bool,
 ) error {
-	return s.confluenceGuard.Attempt(
-		context.WithoutCancel(x),
+	return s.confluenceGuard.Write(
+		x,
 		func(y context.Context) error {
 			if draft {
 				return s.confluence.DeleteDraft(y, identifier)

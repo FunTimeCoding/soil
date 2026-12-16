@@ -1,7 +1,6 @@
 package gopnsense
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gopnsensed/face"
 	"github.com/spf13/cobra"
@@ -16,10 +15,10 @@ func log(
 		Use:   "log",
 		Short: "Read recent firewall log records",
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.FirewallLog(context.Background(), limit))
+			t.EmitValue(c.FirewallLog(command.Context(), limit))
 		},
 	}
 	result.Flags().IntVar(&limit, "limit", 0, "maximum number of records")

@@ -31,7 +31,7 @@ func TestRoleRestoreBesideLeavesLiveDatabase(t *testing.T) {
 	assert.False(t, s.Dump.Restored[0].Clean)
 }
 
-func TestRoleRestoreInPlaceReplacesLiveDatabase(t *testing.T) {
+func TestRoleRestoreReplaceReplacesLiveDatabase(t *testing.T) {
 	s := service_tester.New(t)
 	b, e := s.Backup().Create(t.Context(), "alfa")
 	assert.FatalOnError(t, e)
@@ -39,7 +39,7 @@ func TestRoleRestoreInPlaceReplacesLiveDatabase(t *testing.T) {
 		t.Context(),
 		"alfa",
 		b.Name,
-		relationalConstant.RestoreInPlace,
+		relationalConstant.RestoreReplace,
 	)
 	assert.FatalOnError(t, f)
 	assert.String(t, "alfa", into)
@@ -48,13 +48,13 @@ func TestRoleRestoreInPlaceReplacesLiveDatabase(t *testing.T) {
 	assert.True(t, s.Dump.Restored[0].Clean)
 }
 
-func TestRoleRestoreInPlaceUnknownInstance(t *testing.T) {
+func TestRoleRestoreReplaceUnknownInstance(t *testing.T) {
 	s := service_tester.New(t)
 	_, e := backup_role.New(s.Backup(), s.Inventory()).Restore(
 		t.Context(),
 		"zulu",
 		"2030-01-02T03-04-05",
-		relationalConstant.RestoreInPlace,
+		relationalConstant.RestoreReplace,
 	)
 	assert.True(t, not_found.Is(e))
 }

@@ -31,7 +31,7 @@ func (s *Service) AddParameters(
 			d string,
 			out *sink.Sink,
 		) (*output.Results, error) {
-			return s.addParametersThrough(v, d, additions, imports, out)
+			return s.addParametersBody(v, d, additions, imports, out)
 		},
 	)
 }

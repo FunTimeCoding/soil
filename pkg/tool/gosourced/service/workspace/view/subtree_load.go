@@ -60,5 +60,5 @@ func (v *View) SubtreeLoad(
 		)
 	}
 
-	return load.Packages(directory, v.Tags(directory), patterns...)
+	return load.Packages(directory, v.Tags(directory), nil, patterns...)
 }

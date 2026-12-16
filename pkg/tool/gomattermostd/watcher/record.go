@@ -13,7 +13,7 @@ func (w *Watcher) Record(
 	defer w.mutex.Unlock()
 	w.buffer[root] = append(w.buffer[root], e)
 
-	if _, okay := w.since[root]; !okay {
-		w.since[root] = time.Now()
+	if _, okay := w.opened[root]; !okay {
+		w.opened[root] = time.Now()
 	}
 }

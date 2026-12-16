@@ -24,5 +24,5 @@ func Download(
 
 	l := Link(v, architecture, i)
 	fmt.Printf("Image link: %s\n", l)
-	file_download.New(l).MustTo(workDirectory, i)
+	file_download.New(l).MustWrite(workDirectory, i)
 }

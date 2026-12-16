@@ -16,7 +16,11 @@ a daemon reading its configuration in `New` sees what the mux serves
 (`go:pkg/tool/gomaintlogd/unit/base.New`). `Mount(d)` then serves the daemon
 on that option, and `Serve(setup)` serves a bare setup; anything that runs,
 the listener's server and the sign-on fake, starts there. A test without a
-daemon hands `New` a fresh `option.New("")`.
+daemon hands `New` a fresh `option.New("")`. The harness closes a mounted
+daemon after its own server, as `Run` defers the daemon's `Close` past the
+lifecycle's, so no handler still serving reaches a closed store
+(`TestModelContextServerClosesMountedDaemonAfterItself`); a base registers no
+`Close` of its own for a daemon it mounts.
 
 A base that builds its daemon on first use holds the option it builds once,
 right after its `With…` options, and creates the harness on it in its own

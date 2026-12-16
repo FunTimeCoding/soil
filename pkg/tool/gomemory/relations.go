@@ -1,7 +1,6 @@
 package gomemory
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gomemory/result"
 	gomemorydConstant "github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/generated/client"
@@ -16,7 +15,7 @@ func relations(x *Context) *cobra.Command {
 		Use:   "relations",
 		Short: "List the relation graph with names, scopes, and types",
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
 			params := &client.GetRelationsParams{}
@@ -33,7 +32,7 @@ func relations(x *Context) *cobra.Command {
 				params.Scope = &scope
 			}
 
-			rows, e := x.Client.GetRelations(context.Background(), params)
+			rows, e := x.Client.GetRelations(command.Context(), params)
 
 			if e != nil {
 				x.Terminal.EmitDone(e)

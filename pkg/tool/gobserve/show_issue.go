@@ -8,11 +8,11 @@ import (
 )
 
 func showIssue(
+	x context.Context,
 	c face.SentryClient,
 	organization string,
 	shortIdentifier string,
 ) {
-	x := context.Background()
 	i := c.MustIssueByShortIdentifier(x, organization, shortIdentifier)
 
 	if i == nil {

@@ -62,3 +62,46 @@ func TestBackupWithoutKeepWindowPrunesNothing(t *testing.T) {
 	assert.FatalOnError(t, f)
 	assert.Count(t, 2, listed)
 }
+
+func TestPrunePassRemovesEveryBackupPastKeepWindow(t *testing.T) {
+	s := service_tester.New(t)
+	s.Keep = 7 * 24 * time.Hour
+	directory := filepath.Join(s.Directory, "alfa")
+	assert.FatalOnError(t, os.MkdirAll(directory, 0o750))
+
+	for _, name := range []string{
+		"2029-12-20T00-00-00.dump",
+		"2029-12-24T00-00-00.dump",
+		"2029-12-30T00-00-00.dump",
+	} {
+		assert.FatalOnError(
+			t,
+			os.WriteFile(filepath.Join(directory, name), []byte("older"), 0o640),
+		)
+	}
+
+	assert.Count(t, 0, s.Backup().Prune())
+	listed, e := s.Backup().List("alfa")
+	assert.FatalOnError(t, e)
+	assert.Count(t, 1, listed)
+	assert.String(t, "2029-12-30T00-00-00", listed[0].Name)
+}
+
+func TestPrunePassRemovesNewestPastKeepWindow(t *testing.T) {
+	s := service_tester.New(t)
+	s.Keep = 7 * 24 * time.Hour
+	directory := filepath.Join(s.Directory, "alfa")
+	assert.FatalOnError(t, os.MkdirAll(directory, 0o750))
+	assert.FatalOnError(
+		t,
+		os.WriteFile(
+			filepath.Join(directory, "2029-12-20T00-00-00.dump"),
+			[]byte("older"),
+			0o640,
+		),
+	)
+	assert.Count(t, 0, s.Backup().Prune())
+	listed, e := s.Backup().List("alfa")
+	assert.FatalOnError(t, e)
+	assert.Count(t, 0, listed)
+}

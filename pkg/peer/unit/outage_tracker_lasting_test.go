@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer/outage"
 	"github.com/funtimecoding/soil/pkg/peer/outage_tracker"
 	"github.com/funtimecoding/soil/pkg/time/clock_tester"
+	timeConstant "github.com/funtimecoding/soil/pkg/time/constant"
 	"github.com/funtimecoding/soil/pkg/web/outage_tester"
 	"os"
 	"testing"
@@ -15,7 +16,7 @@ import (
 )
 
 func TestShortOutageStaysOutOfSentry(t *testing.T) {
-	c := clock_tester.New()
+	c := clock_tester.New(timeConstant.ClockTesterStart)
 	m := memory.New()
 	r := outage_tracker.New(m).WithClock(c.Now)
 	r.Observe("sentry", outage_tester.RefusedDial())
@@ -26,7 +27,7 @@ func TestShortOutageStaysOutOfSentry(t *testing.T) {
 }
 
 func TestLastingOutageIsReportedOncePerEpisode(t *testing.T) {
-	c := clock_tester.New()
+	c := clock_tester.New(timeConstant.ClockTesterStart)
 	m := memory.New()
 	r := outage_tracker.New(m).WithClock(c.Now)
 	r.Observe("sentry", outage_tester.RefusedDial())
@@ -43,7 +44,7 @@ func TestLastingOutageIsReportedOncePerEpisode(t *testing.T) {
 }
 
 func TestOutageCallerNamesLastsLikeAnyOther(t *testing.T) {
-	c := clock_tester.New()
+	c := clock_tester.New(timeConstant.ClockTesterStart)
 	m := memory.New()
 	r := outage_tracker.New(m).WithClock(c.Now)
 	assert.NotNil(
@@ -68,7 +69,7 @@ func TestOutageCallerNamesLastsLikeAnyOther(t *testing.T) {
 }
 
 func TestLastingOutageReportsTransportFailureWithItsEpisode(t *testing.T) {
-	c := clock_tester.New()
+	c := clock_tester.New(timeConstant.ClockTesterStart)
 	m := memory.New()
 	r := outage_tracker.New(m).WithClock(c.Now)
 	r.Observe("sentry", outage_tester.RefusedDial())

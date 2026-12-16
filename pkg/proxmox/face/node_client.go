@@ -24,7 +24,7 @@ type NodeClient interface {
 		x context.Context,
 		filters ...string,
 	) (proxmox.ClusterResources, error)
-	GuestsNotInBackup(x context.Context) ([]*proxmox.BackupGuestEntry, error)
+	UnbackedGuests(x context.Context) ([]*proxmox.BackupGuestEntry, error)
 	UpdatesPending(
 		x context.Context,
 		n *proxmox.Node,

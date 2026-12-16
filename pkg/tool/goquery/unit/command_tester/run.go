@@ -15,8 +15,7 @@ func (o *Tester) Run(
 ) (string, string, int) {
 	o.t.Helper()
 
-	return terminal_tester.Run(
-		o.t,
+	return terminal_tester.NewRunner(o.t).Run(
 		func(m *terminal.Terminal) *cobra.Command {
 			return goquery.New(system.WorkDirectory(), o.home, c, m)
 		},

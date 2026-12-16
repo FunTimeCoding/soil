@@ -76,7 +76,7 @@ func TestCleanProfileWithoutDatabaseNothing(t *testing.T) {
 
 func TestCleanProfileUnknownSchemaReported(t *testing.T) {
 	o := whitelist_tester.New(t)
-	o.Cookies(constant.FixtureCookieTableWithoutDomain)
+	o.Cookies(constant.FixtureCookieHostTable)
 	_, e := o.Service().CleanProfile()
 	assert.Error(t, e)
 	assert.True(t, classify.Reportable(e))
@@ -147,12 +147,12 @@ func TestWhitelistWatchNotifiesOnProfileChange(t *testing.T) {
 
 func TestWhitelistWatchFailureReportedOnce(t *testing.T) {
 	o := whitelist_tester.New(t)
-	o.Cookies(constant.FixtureCookieTableWithoutDomain)
+	o.Cookies(constant.FixtureCookieHostTable)
 	assert.Count(t, 1, o.Service().Watch(t.Context()))
 	assert.Count(t, 0, o.Service().Watch(t.Context()))
 	o.Cookies(constant.FixtureCookieTable, "tracker.test")
 	assert.Count(t, 0, o.Service().Watch(t.Context()))
-	o.Cookies(constant.FixtureCookieTableWithoutDomain)
+	o.Cookies(constant.FixtureCookieHostTable)
 	assert.Count(t, 1, o.Service().Watch(t.Context()))
 }
 

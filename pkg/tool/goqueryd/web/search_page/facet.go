@@ -18,9 +18,9 @@ func (p *Page) facet(f result.Facet) gomponents.Node {
 		c := chip.New(fmt.Sprintf("%s (%d)", value, f.Values[value]))
 
 		if p.metadata[f.Key] == value {
-			c.Link(p.path(p.mode, copyWithout(p.metadata, f.Key))).Current()
+			c.Link(p.path(p.mode, drop(p.metadata, f.Key))).Current()
 		} else {
-			c.Link(p.path(p.mode, copyWith(p.metadata, f.Key, value)))
+			c.Link(p.path(p.mode, override(p.metadata, f.Key, value)))
 		}
 
 		chips = append(chips, c.Node())

@@ -12,8 +12,8 @@ func (s *Service) SetPageStatus(
 	identifier string,
 	status string,
 ) (*page.Page, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.confluenceGuard,
 		func(y context.Context) (*page.Page, error) {
 			var current *page.Page

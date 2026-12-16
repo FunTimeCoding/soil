@@ -1,7 +1,6 @@
 package goraid
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/generated/client"
@@ -21,7 +20,7 @@ func logs(
 		Use:   "logs",
 		Short: "List available combat logs",
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
 			var o *int
@@ -55,7 +54,7 @@ func logs(
 
 			t.EmitValue(
 				c.GetLogs(
-					context.Background(),
+					command.Context(),
 					&client.GetLogsParams{
 						Offset: o,
 						Limit:  l,

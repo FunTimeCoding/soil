@@ -1,7 +1,6 @@
 package godirectory
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/face"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/generated/client"
@@ -18,7 +17,7 @@ func userCreate(
 		Short: "Create a directory user",
 		Args:  cobra.ExactArgs(3),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			a []string,
 		) {
 			body := client.PostUserJSONRequestBody{
@@ -35,7 +34,7 @@ func userCreate(
 				body.Password = &password
 			}
 
-			t.EmitValue(c.PostUser(context.Background(), body))
+			t.EmitValue(c.PostUser(command.Context(), body))
 		},
 	}
 	result.Flags().StringVar(&mail, "mail", "", "Mail address")

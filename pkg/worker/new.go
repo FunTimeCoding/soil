@@ -25,5 +25,6 @@ func New(
 		context:  x,
 		cancel:   cancel,
 		finished: make(chan struct{}),
+		wake:     make(chan struct{}, 1),
 	}
 }

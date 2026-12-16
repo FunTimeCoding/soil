@@ -69,7 +69,7 @@ func TestDependencyNamesPlaceItResolvedTo(t *testing.T) {
 	_, e := v.Service.Collect(t.Context())
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, v.Service.Rest(t.Context()))
-	d, f := v.Service.Dependencies()
+	d, f := v.Service.Dependencies("")
 	assert.FatalOnError(t, f)
 	assert.Count(t, 3, d)
 	assert.String(t, "lost", d[0].Peer)
@@ -101,7 +101,7 @@ func TestDependencyOutlivesItsReport(t *testing.T) {
 		),
 	)
 	assert.Count(t, 0, v.Service.Rest(t.Context()))
-	d, f := v.Service.Dependencies()
+	d, f := v.Service.Dependencies("")
 	assert.FatalOnError(t, f)
 	assert.Count(t, 1, d)
 	assert.True(t, d[0].Resting)
@@ -121,7 +121,7 @@ func TestDependencySweptPastRetention(t *testing.T) {
 	assert.FatalOnError(t, v.Store.SaveDependency(stale))
 	s.List = nil
 	assert.Count(t, 0, v.Service.Rest(t.Context()))
-	d, f := v.Service.Dependencies()
+	d, f := v.Service.Dependencies("")
 	assert.FatalOnError(t, f)
 	assert.Count(t, 0, d)
 }

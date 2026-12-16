@@ -37,7 +37,7 @@ type FirefoxClient interface {
 		color string,
 		collapsed *bool,
 	) error
-	WaitFor(
+	AwaitLoad(
 		identifier int,
 		selector string,
 		timeout int,

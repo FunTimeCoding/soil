@@ -4,11 +4,9 @@ import (
 	"fmt"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
-	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/lint/segment"
 	"github.com/funtimecoding/soil/pkg/strings/camel"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/tool/gofix/workspace"
 	"go/token"
 	"go/types"
 	"golang.org/x/tools/go/packages"
@@ -16,12 +14,10 @@ import (
 	"strings"
 )
 
-func identityMoves(
+func (r *run) identityMoves(
 	fileSet *token.FileSet,
 	all []*packages.Package,
 	violations []Violation,
-	w *workspace.Workspace,
-	r *output.Results,
 ) {
 	files := syntaxFiles(fileSet, all)
 
@@ -60,8 +56,8 @@ func identityMoves(
 			continue
 		}
 
-		if w.Taken(target) {
-			r.AddConcern(
+		if r.workspace.Taken(target) {
+			r.results.AddConcern(
 				concern.NewFile(
 					"file_identity",
 					fmt.Sprintf(
@@ -77,8 +73,8 @@ func identityMoves(
 			continue
 		}
 
-		w.Move(path, target)
-		r.AddConcern(
+		r.workspace.Move(path, target)
+		r.results.AddConcern(
 			concern.NewFile(
 				"moved",
 				fmt.Sprintf("moved %s → %s", filepath.Base(path), name),

@@ -1,7 +1,6 @@
 package godirectory
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/face"
 	"github.com/spf13/cobra"
@@ -16,10 +15,10 @@ func userList(
 		Short: "List directory users",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.GetUser(context.Background()))
+			t.EmitValue(c.GetUser(command.Context()))
 		},
 	}
 }

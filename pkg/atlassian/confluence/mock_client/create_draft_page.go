@@ -21,7 +21,7 @@ func (c *Client) CreateDraftPage(
 		return nil, e
 	}
 
-	return c.createWithStatus(
+	return c.storePage(
 		spaceIdentifier,
 		parentIdentifier,
 		title,

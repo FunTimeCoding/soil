@@ -14,7 +14,7 @@ func commitFixes(
 	o *option.Lint,
 	r *output.Results,
 ) {
-	fixes.BeforeCommit(o.BeforeCommit)
+	fixes.CommitHook(o.CommitHook)
 	refused, e := fixes.Commit()
 	errors.PanicOnError(e)
 

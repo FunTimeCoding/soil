@@ -16,7 +16,7 @@ func Await(
 	address string,
 	probe func(context.Context) error,
 ) error {
-	if _, e := retry.Until(x, constant.Wait, constant.Poll, probe); e != nil {
+	if _, e := retry.Poll(x, constant.Wait, constant.Poll, probe); e != nil {
 		return fmt.Errorf("%s not reachable at %s: %w", name, address, e)
 	}
 

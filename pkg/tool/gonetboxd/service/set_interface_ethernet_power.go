@@ -13,8 +13,8 @@ func (s *Service) SetInterfaceEthernetPower(
 	mode string,
 	kind string,
 ) (*network.Interface, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*network.Interface, error) {
 			d, e := s.client.Device(y, device)

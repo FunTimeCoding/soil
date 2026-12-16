@@ -1,7 +1,6 @@
 package gobserve
 
 import (
-	"context"
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gobserve/alert_check"
@@ -20,12 +19,12 @@ func alertCommand(
 		Short: "Prometheus alerts through gobserved, with their rules",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
 			v := c.Observe()
 			defer v.Close()
-			alert_check.Check(context.Background(), o, v, t)
+			alert_check.Check(command.Context(), o, v, t)
 		},
 	}
 	f := result.Flags()

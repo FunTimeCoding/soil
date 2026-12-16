@@ -3,6 +3,7 @@ package store
 import (
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/result"
+	"slices"
 )
 
 func fuse(
@@ -51,7 +52,7 @@ func fuse(
 		s = append(s, result.Ranked{Search: r, Score: score})
 	}
 
-	sortByScore(s)
+	slices.SortFunc(s, compareRank)
 
 	return s, bodies
 }

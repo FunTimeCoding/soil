@@ -7,6 +7,6 @@ func (o *Tester) Populate() {
 	c.AddMachine("alfa", 100, "first")
 	c.SetMachineStatus("alfa", 100, proxmoxConstant.RunningStatus)
 	c.AddMachine("alfa", 101, "second")
-	c.AddGuestNotInBackup(proxmoxConstant.MachineType, 101, "second")
+	c.AddUnbackedGuest(proxmoxConstant.MachineType, 101, "second")
 	c.AddUpdatePending("alfa", "pve-docs", "9.2.3", "9.2.4")
 }

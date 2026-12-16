@@ -1,7 +1,6 @@
 package gojellyfin
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gojellyfind/generated/client"
 	"github.com/spf13/cobra"
 )
@@ -15,7 +14,7 @@ func search(x *Context) *cobra.Command {
 		Short: "Search items",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			arguments []string,
 		) {
 			p := &client.SearchItemsParams{Q: arguments[0]}
@@ -32,7 +31,7 @@ func search(x *Context) *cobra.Command {
 				p.PerPage = &perPage
 			}
 
-			x.Terminal.EmitValue(x.Client.SearchItems(context.Background(), p))
+			x.Terminal.EmitValue(x.Client.SearchItems(command.Context(), p))
 		},
 	}
 	result.Flags().StringVar(&types, "types", "", "comma-separated item types")

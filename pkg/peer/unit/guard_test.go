@@ -4,6 +4,8 @@ import (
 	"context"
 	"errors"
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/errors/caller_left"
+	"github.com/funtimecoding/soil/pkg/errors/classify"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/log/logger"
@@ -158,5 +160,24 @@ func TestCallerThatStopsLeavesPeerUp(t *testing.T) {
 	cancel()
 	e := g.Do(x, func(y context.Context) error { return y.Err() })
 	assert.True(t, errors.Is(e, context.Canceled))
+	assert.FatalOnError(t, g.Unavailable())
+}
+
+func TestCallerThatStopsHearsCallerLeftUnreported(t *testing.T) {
+	r := memory.New()
+	g := peer.New(
+		"hotel",
+		"http://server.test:8080",
+		switchable_peer.New(),
+		logger.New(context.Background()),
+		r,
+	)
+	defer g.Close()
+	x, cancel := context.WithCancel(t.Context())
+	cancel()
+	e := g.Attempt(x, func(y context.Context) error { return y.Err() })
+	assert.True(t, caller_left.Is(e))
+	assert.False(t, classify.Reportable(e))
+	assert.Count(t, 0, r.Events())
 	assert.FatalOnError(t, g.Unavailable())
 }

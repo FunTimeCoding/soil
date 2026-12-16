@@ -37,7 +37,7 @@ func (s *Server) registerNavigation() {
 	)
 	s.server.AddTool(
 		mcp.NewTool(
-			constant.WaitFor,
+			constant.AwaitLoad,
 			mcp.WithDescription(
 				"Wait for a Firefox tab to finish loading, and optionally until a CSS selector appears. Essential over Tor, where a page takes seconds to settle and a read issued too early returns the previous page. Fails if the selector never appears.",
 			),
@@ -57,6 +57,6 @@ func (s *Server) registerNavigation() {
 				mcp.Description("Timeout in milliseconds (default 30000)"),
 			),
 		),
-		mcp.NewTypedToolHandler(s.WaitFor),
+		mcp.NewTypedToolHandler(s.AwaitLoad),
 	)
 }

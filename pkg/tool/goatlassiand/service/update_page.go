@@ -13,8 +13,8 @@ func (s *Service) UpdatePage(
 	markdown string,
 	message string,
 ) (*page.Page, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.confluenceGuard,
 		func(y context.Context) (*page.Page, error) {
 			return s.confluence.UpdatePage(

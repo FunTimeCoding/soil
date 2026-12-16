@@ -42,10 +42,7 @@ func (e *Entry) extendedAttributes() []gomponents.Node {
 	}
 
 	if e.reset {
-		result = append(
-			result,
-			extended.AfterRequest(constant.EntryResetScript),
-		)
+		result = append(result, extended.Completion(constant.EntryResetScript))
 	}
 
 	return result

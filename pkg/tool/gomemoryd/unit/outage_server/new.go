@@ -30,7 +30,6 @@ func New(
 	o.Home = system.Home()
 	result := model_context_server.New(t, &o.Web)
 	d := daemon.New(o, logger.New(t.Context()), r, mock_recorder.New())
-	t.Cleanup(d.Close)
 	result.Mount(d)
 
 	return result, outage_tester.New(t).Guard(

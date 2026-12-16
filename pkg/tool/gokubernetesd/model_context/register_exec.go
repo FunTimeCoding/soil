@@ -8,7 +8,7 @@ import (
 func (s *Server) registerExec() {
 	s.server.AddTool(
 		mcp.NewTool(
-			constant.ExecInPod,
+			constant.Execute,
 			mcp.WithDescription(
 				"Execute a command in a pod. Command must be an array of strings - no shell interpretation",
 			),
@@ -31,6 +31,6 @@ func (s *Server) registerExec() {
 				mcp.Description("Timeout in milliseconds (default: 60000)"),
 			),
 		),
-		mcp.NewTypedToolHandler(s.ExecInPod),
+		mcp.NewTypedToolHandler(s.Execute),
 	)
 }

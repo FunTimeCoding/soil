@@ -11,5 +11,5 @@ func (w *Watcher) Forget(root string) {
 	}
 
 	delete(w.buffer, root)
-	delete(w.since, root)
+	delete(w.opened, root)
 }

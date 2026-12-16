@@ -13,7 +13,7 @@ func TestWithoutDropsRowAndLeavesTableItCameFrom(t *testing.T) {
 	table := refusal.NewTable()
 	assert.FatalOnError(
 		t,
-		table.Without(http.StatusServiceUnavailable).Classify(
+		table.Drop(http.StatusServiceUnavailable).Classify(
 			http.StatusServiceUnavailable,
 			"alfa",
 		),

@@ -12,7 +12,7 @@ import (
 
 func New(t *testing.T) *Tester {
 	t.Helper()
-	c := clock_tester.NewAt(time.Now().UTC())
+	c := clock_tester.New(time.Now().UTC())
 	d := lite.NewMemory()
 	t.Cleanup(func() { relational.CloseMapper(d) })
 	migrate.AutoMigrate(d)

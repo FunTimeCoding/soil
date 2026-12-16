@@ -18,8 +18,8 @@ func (s *Service) hand(
 	first any,
 	second any,
 ) error {
-	result, e := peer.Guarded(
-		context.WithoutCancel(x),
+	result, e := peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) ([]byte, error) {
 			return s.client.CallFunction(

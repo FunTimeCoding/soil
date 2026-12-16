@@ -47,7 +47,6 @@ func (o *Tester) Serve(
 		memory.New(),
 		mock_recorder.New(),
 	)
-	o.t.Cleanup(d.Close)
 	r := memory.New()
 	s.Mount(d)
 	result, e := client.NewClientWithResponses(

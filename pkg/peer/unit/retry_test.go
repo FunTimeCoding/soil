@@ -44,7 +44,7 @@ func TestSucceedsAfterRetries(t *testing.T) {
 
 func TestUntilReturnsOnceProbeSucceeds(t *testing.T) {
 	calls := 0
-	r, e := retry.Until(
+	r, e := retry.Poll(
 		t.Context(),
 		time.Second,
 		time.Millisecond,
@@ -65,7 +65,7 @@ func TestUntilReturnsOnceProbeSucceeds(t *testing.T) {
 
 func TestUntilGivesUpAtDeadline(t *testing.T) {
 	fail := errors.New("unanswered")
-	r, e := retry.Until(
+	r, e := retry.Poll(
 		t.Context(),
 		10*time.Millisecond,
 		time.Millisecond,
@@ -84,7 +84,7 @@ func TestUntilStopsWhenItsContextIsCancelled(t *testing.T) {
 	x, cancel := context.WithCancel(t.Context())
 	time.AfterFunc(10*time.Millisecond, cancel)
 	start := time.Now()
-	_, e := retry.Until(
+	_, e := retry.Poll(
 		x,
 		time.Minute,
 		time.Second,
@@ -99,7 +99,7 @@ func TestUntilStopsWhenItsContextIsCancelled(t *testing.T) {
 
 func TestUntilEndsProbeThatHangsAtDeadline(t *testing.T) {
 	start := time.Now()
-	_, e := retry.Until(
+	_, e := retry.Poll(
 		t.Context(),
 		10*time.Millisecond,
 		time.Millisecond,

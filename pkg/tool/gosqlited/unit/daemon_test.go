@@ -19,3 +19,22 @@ func TestDaemonClosesItsConnections(t *testing.T) {
 	s.Daemon().Close()
 	goleak.VerifyNone(t, before)
 }
+
+func TestDaemonPrunerLeavesNothingRunning(t *testing.T) {
+	s := base.New(t, service_tester.WithInstances("alfa", "bravo"))
+	before := goleak.IgnoreCurrent()
+	d := s.Daemon()
+	workers := d.Workers()
+	assert.Count(t, 1, workers)
+
+	for _, w := range workers {
+		w.Start()
+	}
+
+	for _, w := range workers {
+		w.Close()
+	}
+
+	d.Close()
+	goleak.VerifyNone(t, before)
+}

@@ -28,7 +28,9 @@ Rendering a page and pushing an event write the response last, through
 `web.PanicOnWriteError`, which turns a connection the caller dropped into
 `caller_left` - an expected class that stays out of Sentry, since nobody is
 left to read the failure. Render
-and push functions return nothing.
+and push functions return nothing. A guarded call whose own context ended
+comes back as `caller_left` the same way (`go:pkg/peer/Guard.Attempt`): the
+caller stopped waiting, so the failure is nobody's to answer or report.
 
 ## Peers
 
@@ -115,7 +117,11 @@ for orchestrators, and passes with a wrong token, so it isn't a peer probe.
 
 A call carries its caller's context, so a hang-up and the trace both reach the
 peer. A write that must finish once begun - a message posted, a change of
-several steps - takes `context.WithoutCancel` of it. Work no caller started
+several steps - takes `context.WithoutCancel` of it, and a guarded call that is
+one write says so with the guard's write form, `go:pkg/peer.Guard.Write` or
+`go:pkg/peer.GuardedWrite`, rather than wrapping its context by hand; `Attempt`
+and `Guarded` stay for reads. A guarded call that reads and then writes keeps
+`Attempt` and wraps only its write. Work no caller started
 runs under its worker's context, or `context.Background()` where the worker has
 none. Work a caller and a tick both start takes the caller's context under
 `WithoutCancel` when a caller starts it and the tick's own otherwise.

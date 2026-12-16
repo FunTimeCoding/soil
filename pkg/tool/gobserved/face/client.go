@@ -2,6 +2,7 @@ package face
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/feed"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/client"
 )
 
@@ -59,6 +60,11 @@ type Client interface {
 		x context.Context,
 		p *client.GetHistoryParams,
 	) ([]client.HistoryRecord, error)
+	HistoryFeed(
+		x context.Context,
+		after uint,
+		limit int,
+	) (*feed.Page[client.HistoryRecord], error)
 	GetHistoryRecent(
 		x context.Context,
 		p *client.GetHistoryRecentParams,

@@ -13,8 +13,8 @@ func (s *Service) Reply(
 	original snowflake.ID,
 	text string,
 ) (*message.Message, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(context.Context) (*message.Message, error) {
 			m, e := s.discord.Message(channel, original)

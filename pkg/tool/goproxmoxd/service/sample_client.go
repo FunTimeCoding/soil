@@ -29,7 +29,7 @@ func (s *Service) sampleClient(
 		}
 	}
 
-	result.Unbacked, e = c.GuestsNotInBackup(x)
+	result.Unbacked, e = c.UnbackedGuests(x)
 
 	return e
 }

@@ -17,7 +17,7 @@ func (s *Service) CheckCertificate(
 	upgrade string,
 ) (*certificate_check.Check, error) {
 	if port < 1 || port > 65535 {
-		return nil, validation.New(constant.PortOutsideRange, port)
+		return nil, validation.New(constant.PortInvalid, port)
 	}
 
 	if upgrade != "" &&

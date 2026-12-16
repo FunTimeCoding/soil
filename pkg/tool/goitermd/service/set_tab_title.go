@@ -14,8 +14,8 @@ func (s *Service) SetTabTitle(
 		return validation.New("title is required")
 	}
 
-	return s.guard.Attempt(
-		context.WithoutCancel(x),
+	return s.guard.Write(
+		x,
 		func(y context.Context) error {
 			return s.client.SetTabTitle(y, tabIdentifier, title)
 		},

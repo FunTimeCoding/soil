@@ -41,7 +41,9 @@ func kind(e error) (string, string) {
 		errors.Is(e, syscall.ECONNRESET),
 		errors.Is(e, syscall.EPIPE),
 		strings.Contains(e.Error(), constant.StreamClosed),
-		strings.Contains(e.Error(), constant.ConnectionLost):
+		strings.Contains(e.Error(), constant.ConnectionLost),
+		strings.Contains(e.Error(), constant.IdleClosed),
+		strings.Contains(e.Error(), constant.GoneAway):
 
 		return constant.Dropped, constant.Broken
 	default:

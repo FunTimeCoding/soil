@@ -1,7 +1,6 @@
 package gosublime
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gosublimed/generated/client"
 	"github.com/spf13/cobra"
 )
@@ -13,7 +12,7 @@ func create(x *Context) *cobra.Command {
 		Short: "Create a scratch view",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			arguments []string,
 		) {
 			body := client.CreateViewJSONRequestBody{
@@ -25,9 +24,7 @@ func create(x *Context) *cobra.Command {
 				body.Syntax = &syntax
 			}
 
-			x.Terminal.EmitValue(
-				x.Client.CreateView(context.Background(), body),
-			)
+			x.Terminal.EmitValue(x.Client.CreateView(command.Context(), body))
 		},
 	}
 	result.Flags().StringVar(&syntax, "syntax", "", "syntax name")

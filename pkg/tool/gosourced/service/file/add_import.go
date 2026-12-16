@@ -25,7 +25,7 @@ func (s *Service) AddImport(
 			d string,
 			out *sink.Sink,
 		) (*output.Results, error) {
-			return addImportThrough(d, filePath, importPath, alias, out)
+			return addImportBody(d, filePath, importPath, alias, out)
 		},
 	)
 }

@@ -135,8 +135,8 @@ func TestOfDay(t *testing.T) {
 	y, m, d := now.Date()
 	midnight := time.Date(y, m, d, 0, 0, 0, 0, now.Location())
 	one := time.Date(y, m, d, 1, 0, 0, 0, now.Location())
-	assert.Integer(t, 0, second.OfDay(midnight))
-	assert.Integer(t, 3600, second.OfDay(one))
+	assert.Integer(t, 0, second.DayOffset(midnight))
+	assert.Integer(t, 3600, second.DayOffset(one))
 }
 
 func TestToClock(t *testing.T) {

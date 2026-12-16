@@ -6,9 +6,13 @@ import (
 )
 
 func (c *Client) GetLogs(
-	_ context.Context,
+	x context.Context,
 	p *client.GetLogsParams,
 ) (*client.LogResult, error) {
+	if e := x.Err(); e != nil {
+		return nil, e
+	}
+
 	c.LogsAsked = append(c.LogsAsked, *p)
 
 	if c.Failure != nil {

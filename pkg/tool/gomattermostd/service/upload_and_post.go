@@ -14,8 +14,8 @@ func (s *Service) UploadAndPost(
 	message string,
 ) (*model.Post, *model.FileInfo, error) {
 	var file *model.FileInfo
-	p, e := peer.Guarded(
-		context.WithoutCancel(x),
+	p, e := peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*model.Post, error) {
 			var f error

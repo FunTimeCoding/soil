@@ -24,7 +24,7 @@ func (s *Service) ExtractToFile(
 			d string,
 			out *sink.Sink,
 		) (*output.Results, error) {
-			return extractToFileThrough(v, d, filePath, symbolName, out)
+			return extractToFileBody(v, d, filePath, symbolName, out)
 		},
 	)
 }

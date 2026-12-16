@@ -27,7 +27,7 @@ func New(
 		reporter: r,
 		index:    map[string]string{},
 		buffer:   map[string][]*event.Event{},
-		since:    map[string]time.Time{},
+		opened:   map[string]time.Time{},
 	}
 	result.hold = hold.New(c.Host(), socket.New(c, result.Dispatch), l, r)
 

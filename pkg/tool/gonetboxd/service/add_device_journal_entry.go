@@ -12,8 +12,8 @@ func (s *Service) AddDeviceJournalEntry(
 	kind string,
 	comments string,
 ) (*journal_entry.Entry, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*journal_entry.Entry, error) {
 			return s.client.AddDeviceJournalEntry(y, device, kind, comments)

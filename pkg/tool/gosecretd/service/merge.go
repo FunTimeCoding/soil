@@ -22,8 +22,8 @@ func (s *Service) Merge(
 		return nil, validation.New("values are required")
 	}
 
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) ([]string, error) {
 			result, e := s.client.Read(y, path)

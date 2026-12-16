@@ -24,8 +24,8 @@ func (s *Service) Evaluate(
 
 	s.navigation.Settle(t)
 
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (json.RawMessage, error) {
 			return s.client.Evaluate(y, t, expression)

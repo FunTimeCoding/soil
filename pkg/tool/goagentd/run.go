@@ -31,5 +31,5 @@ func Run(
 				d.Mount(g)
 			},
 		).WithMiddleware(web.RecoveryMiddleware(r)).WithProtected(),
-	).RunUntilSignal()
+	).Serve()
 }

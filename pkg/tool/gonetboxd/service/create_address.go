@@ -14,8 +14,8 @@ func (s *Service) CreateAddress(
 	status string,
 	domainName string,
 ) (*internet_address.Address, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*internet_address.Address, error) {
 			d, e := s.client.Device(y, device)

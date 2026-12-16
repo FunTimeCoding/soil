@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/event/stream_event"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/web/constant"
+	"github.com/funtimecoding/soil/pkg/web/stopping"
 	"net/http"
 	"time"
 )
@@ -44,6 +45,8 @@ func HandleRequestServerSideEvent(
 		for {
 			select {
 			case <-r.Context().Done():
+				return
+			case <-stopping.Done(r.Context()):
 				return
 			case e := <-subscription:
 				if e != nil {

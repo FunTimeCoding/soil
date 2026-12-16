@@ -20,7 +20,7 @@ func (c *Client) Messages(
 		after = max(after, snowflake.New(since)-1)
 	}
 
-	for range constant.DiscordSinceChunkLimit {
+	for range constant.DiscordFeedPageLimit {
 		page, e := c.client.GetMessages(
 			channel,
 			0,

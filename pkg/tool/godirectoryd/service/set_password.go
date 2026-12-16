@@ -10,8 +10,8 @@ func (s *Service) SetPassword(
 	account string,
 	password string,
 ) error {
-	return s.guard.Attempt(
-		context.WithoutCancel(x),
+	return s.guard.Write(
+		x,
 		func(y context.Context) error {
 			return s.directory.SetPassword(
 				y,

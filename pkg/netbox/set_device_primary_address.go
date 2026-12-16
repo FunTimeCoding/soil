@@ -2,7 +2,7 @@ package netbox
 
 import (
 	"context"
-	"fmt"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
@@ -28,7 +28,7 @@ func (c *Client) SetDevicePrimaryAddress(
 	match := internet_address.Find(addresses, address)
 
 	if match == nil {
-		return nil, fmt.Errorf(
+		return nil, validation.New(
 			"address %s not assigned to device %s",
 			address,
 			name,

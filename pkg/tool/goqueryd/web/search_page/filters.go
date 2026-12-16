@@ -21,7 +21,7 @@ func (p *Page) filters() gomponents.Node {
 		chips = append(
 			chips,
 			chip.New(fmt.Sprintf("%s: %s", k, p.metadata[k])).
-				Link(p.path(p.mode, copyWithout(p.metadata, k))).
+				Link(p.path(p.mode, drop(p.metadata, k))).
 				Content(gomponents.Text(" ×")).
 				Node(),
 		)

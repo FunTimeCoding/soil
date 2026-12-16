@@ -5,12 +5,12 @@ import (
 	"time"
 )
 
-func Expiry(notAfter string) string {
-	if notAfter == "" {
+func Expiry(expiryTime string) string {
+	if expiryTime == "" {
 		return ""
 	}
 
-	t, e := time.Parse(time.RFC3339, notAfter)
+	t, e := time.Parse(time.RFC3339, expiryTime)
 
 	if e != nil {
 		return ""

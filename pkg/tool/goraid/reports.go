@@ -1,7 +1,6 @@
 package goraid
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/face"
 	"github.com/spf13/cobra"
@@ -15,10 +14,10 @@ func reports(
 		Use:   "reports",
 		Short: "List generated reports",
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.GetReports(context.Background()))
+			t.EmitValue(c.GetReports(command.Context()))
 		},
 	}
 }

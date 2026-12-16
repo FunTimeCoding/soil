@@ -10,5 +10,5 @@ func (c *Client) DraftPage(
 	x context.Context,
 	identifier string,
 ) (*page.Page, error) {
-	return c.pageWithStatus(x, identifier, constant.ConfluenceDraftStatus)
+	return c.fetchPage(x, identifier, constant.ConfluenceDraftStatus)
 }

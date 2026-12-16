@@ -3,7 +3,10 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
+	"github.com/funtimecoding/soil/pkg/errors/connection"
+	errorsConstant "github.com/funtimecoding/soil/pkg/errors/constant"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/relational/types/result"
@@ -134,7 +137,7 @@ func TestRestoreRefusesExistingOtherDatabase(t *testing.T) {
 	assert.Count(t, 0, s.Dump.Restored)
 }
 
-func TestRestoreInPlaceIsRefusedWhileOthersAreConnected(t *testing.T) {
+func TestRestoreReplaceIsRefusedWhileOthersAreConnected(t *testing.T) {
 	s := service_tester.New(t)
 	_, e := s.Backup().Create(t.Context(), "alfa")
 	assert.FatalOnError(t, e)
@@ -160,7 +163,7 @@ func TestRestoreInPlaceIsRefusedWhileOthersAreConnected(t *testing.T) {
 	assert.Count(t, 0, s.Dump.Restored)
 }
 
-func TestRestoreInPlaceLeavesItsOwnSessionsOut(t *testing.T) {
+func TestRestoreReplaceLeavesItsOwnSessionsOut(t *testing.T) {
 	s := service_tester.New(t)
 	_, e := s.Backup().Create(t.Context(), "alfa")
 	assert.FatalOnError(t, e)
@@ -176,7 +179,7 @@ func TestRestoreInPlaceLeavesItsOwnSessionsOut(t *testing.T) {
 	assert.Any(t, []any{"gopostgresd%"}, statements[0].Arguments)
 }
 
-func TestRestoreInPlaceCleansAndRebuildsPool(t *testing.T) {
+func TestRestoreReplaceCleansAndRebuildsPool(t *testing.T) {
 	s := service_tester.New(t)
 	_, e := s.Backup().Create(t.Context(), "alfa")
 	assert.FatalOnError(t, e)
@@ -190,4 +193,19 @@ func TestRestoreInPlaceCleansAndRebuildsPool(t *testing.T) {
 	assert.Count(t, 1, s.Dump.Restored)
 	assert.True(t, s.Dump.Restored[0].Clean)
 	assert.Integer(t, 1, s.Alfa().Closed)
+}
+
+func TestDumpThatFindsDatabaseGoneOpensGuard(t *testing.T) {
+	s := service_tester.New(t)
+	s.Dump.Failure = connection.New(
+		errorsConstant.Unreachable,
+		"server.test:5432",
+		"",
+		errorsConstant.Refused,
+	)
+	_, e := s.Backup().Create(t.Context(), "alfa")
+	assert.True(t, unavailable.Is(e))
+	s.Dump.Failure = nil
+	_, f := s.Backup().Create(t.Context(), "alfa")
+	assert.True(t, unavailable.Is(f))
 }

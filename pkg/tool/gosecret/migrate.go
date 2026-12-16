@@ -15,6 +15,7 @@ import (
 )
 
 func Migrate(
+	x context.Context,
 	s face.Client,
 	manifest string,
 	namespace string,
@@ -60,7 +61,6 @@ func Migrate(
 	result := &MigrateResult{
 		Path: join.Empty(namespace, constant.PathSeparator, m.Metadata.Name),
 	}
-	x := context.Background()
 	put, e := s.PutSecret(
 		x,
 		&client.PutSecretParams{Path: result.Path},

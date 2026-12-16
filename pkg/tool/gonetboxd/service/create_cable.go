@@ -13,8 +13,8 @@ func (s *Service) CreateCable(
 	deviceB string,
 	interfaceB string,
 ) (*cable.Cable, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*cable.Cable, error) {
 			a, e := s.client.Device(y, deviceA)

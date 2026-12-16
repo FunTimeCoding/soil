@@ -17,8 +17,8 @@ const (
 )
 const (
 	PillarFailurePrefix = "pillar:"
-	TreeBefore          = "before"
-	TreeAfter           = "after"
+	TreeBase            = "base"
+	TreeHead            = "head"
 )
 
 const (

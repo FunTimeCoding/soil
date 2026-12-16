@@ -1,7 +1,15 @@
 package worker
 
-func (w *Worker) Poll() {
-	for _, v := range w.refresh() {
+import "context"
+
+func (w *Worker) Poll(x context.Context) {
+	samples := w.refresh(x)
+
+	if x.Err() != nil {
+		return
+	}
+
+	for _, v := range samples {
 		w.collector.Clear(v.Hypervisor)
 
 		if v.Failure != nil {

@@ -13,8 +13,7 @@ func (o *Tester) Run(arguments ...string) (string, string, int) {
 	c := gobserve.NewClients()
 	c.Observe = func() face.Client { return o.Observe }
 
-	return terminal_tester.Run(
-		o.t,
+	return terminal_tester.NewRunner(o.t).Run(
 		func(t *terminal.Terminal) *cobra.Command {
 			return gobserve.New(c, o.Log, "", t)
 		},

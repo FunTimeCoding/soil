@@ -3,6 +3,7 @@ package constant
 import (
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
 	prometheusConstant "github.com/funtimecoding/soil/pkg/prometheus/constant"
+	"time"
 )
 
 const (
@@ -12,6 +13,7 @@ const (
 	OpsgenieTeamEnvironment    = "OPSGENIE_TEAM"
 
 	OpsgeniePageLimit int = 100
+	OpsgenieTimeout       = 10 * time.Second
 
 	OpsgenieNoKey = "no key"
 )

@@ -1,7 +1,6 @@
 package goagent
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goagentd/face"
 	"github.com/spf13/cobra"
@@ -16,10 +15,10 @@ func status(
 		Short: "Check runner state",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.GetStatus(context.Background()))
+			t.EmitValue(c.GetStatus(command.Context()))
 		},
 	}
 }

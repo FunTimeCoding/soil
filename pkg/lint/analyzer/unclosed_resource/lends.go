@@ -30,7 +30,7 @@ func lends(
 			case *ast.ReturnStmt:
 				if len(v.Results) == 1 && results.Len() > 1 {
 					found = true
-					lending = lentFrom(
+					lending = isLent(
 						p,
 						f.Body,
 						v.Results[0],
@@ -60,7 +60,7 @@ func lends(
 						continue
 					}
 
-					if !lentFrom(
+					if !isLent(
 						p,
 						f.Body,
 						e,

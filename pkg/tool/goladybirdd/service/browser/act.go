@@ -21,8 +21,8 @@ func (s *Service) act(
 		return e
 	}
 
-	_, f := peer.Guarded(
-		context.WithoutCancel(x),
+	_, f := peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (json.RawMessage, error) {
 			return s.client.CallFunction(

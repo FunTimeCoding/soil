@@ -11,7 +11,7 @@ func (s *Service) reportRefusedImpression(
 	source string,
 	capturedAt time.Time,
 ) {
-	s.reporter.CaptureWithContext(
+	s.reporter.CaptureDetail(
 		e,
 		constant.ImpressionContext,
 		map[string]any{

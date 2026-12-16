@@ -3,8 +3,8 @@ package constant
 import "time"
 
 const (
-	CruiseOn  = "on"
-	CruiseOff = "off"
+	CruiseEnabled  = "on"
+	CruiseDisabled = "off"
 )
 
 const (

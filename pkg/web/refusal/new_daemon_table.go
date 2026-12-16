@@ -7,7 +7,7 @@ import (
 
 func NewDaemonTable() *Table {
 	return NewTable().
-		With(http.StatusBadRequest, errorsConstant.ValidationClass).
-		With(http.StatusUnprocessableEntity, errorsConstant.ValidationClass).
-		With(http.StatusForbidden, errorsConstant.ForbiddenClass)
+		Override(http.StatusBadRequest, errorsConstant.ValidationClass).
+		Override(http.StatusUnprocessableEntity, errorsConstant.ValidationClass).
+		Override(http.StatusForbidden, errorsConstant.ForbiddenClass)
 }

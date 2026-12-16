@@ -6,7 +6,7 @@ import (
 )
 
 func migrateForeignKeys(d *gorm.DB) {
-	recreateWithFK(
+	addForeignKeys(
 		d,
 		"event",
 		`CREATE TABLE event_new (
@@ -19,7 +19,7 @@ func migrateForeignKeys(d *gorm.DB) {
 		)`,
 		"identifier, session_identifier, kind, actor, created_at",
 	)
-	recreateWithFK(
+	addForeignKeys(
 		d,
 		constant.CompletionTable,
 		`CREATE TABLE completion_new (
@@ -36,7 +36,7 @@ func migrateForeignKeys(d *gorm.DB) {
 		)`,
 		"identifier, session_identifier, name, kind, topic, summary, created_at, sequence, completed_at",
 	)
-	recreateWithFK(
+	addForeignKeys(
 		d,
 		constant.SummaryTable,
 		`CREATE TABLE summary_new (
@@ -49,7 +49,7 @@ func migrateForeignKeys(d *gorm.DB) {
 		)`,
 		"identifier, session_identifier, name, body, created_at",
 	)
-	recreateWithFK(
+	addForeignKeys(
 		d,
 		constant.Label,
 		`CREATE TABLE label_new (
@@ -64,7 +64,7 @@ func migrateForeignKeys(d *gorm.DB) {
 	d.Exec(
 		"CREATE UNIQUE INDEX IF NOT EXISTS session_key_value ON label (session_identifier, key, value)",
 	)
-	recreateWithFK(
+	addForeignKeys(
 		d,
 		constant.Pulse,
 		`CREATE TABLE pulse_new (
@@ -78,7 +78,7 @@ func migrateForeignKeys(d *gorm.DB) {
 		)`,
 		"identifier, session_identifier, from_name, body, consumed, created_at",
 	)
-	recreateWithFK(
+	addForeignKeys(
 		d,
 		constant.ContextLoadTable,
 		`CREATE TABLE context_load_new (

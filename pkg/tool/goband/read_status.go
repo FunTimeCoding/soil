@@ -5,9 +5,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/generated/client"
 )
 
-func readStatus(x *Context) *client.Status {
+func readStatus(y context.Context, x *Context) *client.Status {
 	result, e := x.Client.GetStatus(
-		context.Background(),
+		y,
 		&client.GetStatusParams{Instance: &x.Instance},
 	)
 

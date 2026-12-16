@@ -34,7 +34,7 @@ func (s *Service) RenamePackageClause(
 				)
 			}
 
-			return s.renamePackageClauseThrough(v, d, packagePath, newName, out)
+			return s.renamePackageClauseBody(v, d, packagePath, newName, out)
 		},
 	)
 }

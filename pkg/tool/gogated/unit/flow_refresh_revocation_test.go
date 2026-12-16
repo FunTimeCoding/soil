@@ -193,7 +193,7 @@ func TestRevokingOtherSessionsKeepsCurrentRefreshing(t *testing.T) {
 }
 
 func TestRefreshEndsThirtyDaysAfterSignIn(t *testing.T) {
-	c := clock_tester.NewAt(time.Now())
+	c := clock_tester.New(time.Now())
 	o := flow_tester.New(t, base.WithClock(c.Now))
 	r := o.RegisterFleet("https://localhost/callback")
 	_, token := o.SignedIn(

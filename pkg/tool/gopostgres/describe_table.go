@@ -1,7 +1,6 @@
 package gopostgres
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgres/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/generated/client"
 	"github.com/spf13/cobra"
@@ -14,7 +13,7 @@ func describeTable(x *command_context.Context) *cobra.Command {
 		Short: "Show columns, types, and constraints for a table",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			arguments []string,
 		) {
 			p := &client.DescribeTableParams{Instance: x.Instance()}
@@ -23,11 +22,7 @@ func describeTable(x *command_context.Context) *cobra.Command {
 				p.Schema = &schema
 			}
 
-			r, e := x.Client().DescribeTable(
-				context.Background(),
-				arguments[0],
-				p,
-			)
+			r, e := x.Client().DescribeTable(command.Context(), arguments[0], p)
 			x.Terminal().EmitValue(r, e)
 		},
 	}

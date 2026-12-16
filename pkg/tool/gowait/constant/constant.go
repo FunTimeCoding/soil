@@ -11,4 +11,7 @@ var Identity = identity.New(
 	"gowait [flags]",
 )
 
-const Interval = 10 * time.Second
+const (
+	Interval       = 10 * time.Second
+	RequestTimeout = 10 * time.Second
+)

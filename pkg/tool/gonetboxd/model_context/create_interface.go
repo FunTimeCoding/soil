@@ -23,6 +23,7 @@ func (s *Server) CreateInterface(
 		a.Name,
 		a.Type,
 		a.PhysicalAddress,
+		a.ManagementOnly,
 	)
 
 	if e != nil {

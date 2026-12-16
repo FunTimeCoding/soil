@@ -10,8 +10,8 @@ func (s *Service) CreateWirelessNetwork(
 	x context.Context,
 	ssid string,
 ) (*wireless_network.Network, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*wireless_network.Network, error) {
 			return s.client.CreateWirelessNetwork(y, ssid)

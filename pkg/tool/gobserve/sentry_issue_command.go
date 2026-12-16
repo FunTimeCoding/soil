@@ -21,7 +21,7 @@ func sentryIssueCommand(
 		Short: "Sentry issues, or one issue's details by its short identifier",
 		Args:  cobra.MaximumNArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			arguments []string,
 		) {
 			o.Organization = t.Required(errorsConstant.OrganizationEnvironment)
@@ -29,7 +29,7 @@ func sentryIssueCommand(
 			defer s.Close()
 
 			if len(arguments) > 0 {
-				showIssue(s, o.Organization, arguments[0])
+				showIssue(command.Context(), s, o.Organization, arguments[0])
 
 				return
 			}

@@ -16,8 +16,8 @@ func (s *Service) Wake(
 		return nil, e
 	}
 
-	if f := s.guard.Attempt(
-		context.WithoutCancel(x),
+	if f := s.guard.Write(
+		x,
 		func(y context.Context) error {
 			return s.chromium.Wake(y, t.Identifier)
 		},

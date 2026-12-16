@@ -21,17 +21,9 @@ func TestNextFreeNumber(t *testing.T) {
 	assert.Integer(t, 1, integers.NextFree(0, []int{0, 2}))
 }
 
-func TestRemoveFromList(t *testing.T) {
-	assert.Any(
-		t,
-		[]int{2, 3},
-		integers.RemoveFromList([]int{1, 1, 2, 3}, []int{1}),
-	)
-	assert.Any(
-		t,
-		[]int{3},
-		integers.RemoveFromList([]int{1, 1, 2, 3}, []int{1, 2}),
-	)
+func TestDifference(t *testing.T) {
+	assert.Any(t, []int{2, 3}, integers.Difference([]int{1, 1, 2, 3}, []int{1}))
+	assert.Any(t, []int{3}, integers.Difference([]int{1, 1, 2, 3}, []int{1, 2}))
 }
 
 func TestTo32(t *testing.T) {

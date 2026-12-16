@@ -8,7 +8,7 @@ import (
 )
 
 func (c *Client) waitDriver() {
-	_, e := retry.Until(
+	_, e := retry.Poll(
 		context.Background(),
 		constant.LadybirdDriverWait,
 		constant.LadybirdDriverPoll,

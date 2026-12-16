@@ -14,7 +14,7 @@ func (s *Server) dependencies(
 	w http.ResponseWriter,
 	_ *http.Request,
 ) {
-	v, e := s.service.Dependencies()
+	v, e := s.service.Dependencies("")
 	errors.PanicOnError(e)
 	empty := constant.NothingDepends
 

@@ -7,8 +7,8 @@ func (s *Service) Comment(
 	key string,
 	body string,
 ) error {
-	return s.jiraGuard.Attempt(
-		context.WithoutCancel(x),
+	return s.jiraGuard.Write(
+		x,
 		func(y context.Context) error { return s.jira.Comment(y, key, body) },
 	)
 }

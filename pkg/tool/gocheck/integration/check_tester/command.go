@@ -18,8 +18,7 @@ func (o *Tester) Command(
 	var code int
 	printed := testutil.CaptureStdout(
 		func() {
-			_, failure, code = terminal_tester.Run(
-				o.t,
+			_, failure, code = terminal_tester.NewRunner(o.t).Run(
 				func(x *terminal.Terminal) *cobra.Command {
 					return gocheck.New(
 						x,

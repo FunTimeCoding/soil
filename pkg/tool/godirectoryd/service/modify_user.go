@@ -32,8 +32,8 @@ func (s *Service) ModifyUser(
 		return s.User(x, account)
 	}
 
-	if e := s.guard.Attempt(
-		context.WithoutCancel(x),
+	if e := s.guard.Write(
+		x,
 		func(y context.Context) error {
 			return s.directory.Modify(
 				y,

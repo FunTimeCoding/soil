@@ -17,7 +17,7 @@ const (
 	Describe        = "describe"
 	Logs            = "logs"
 	Events          = "events"
-	ExecInPod       = "exec_in_pod"
+	Execute         = "execute"
 	Delete          = "delete"
 	RolloutRestart  = "rollout_restart"
 	PortForward     = "port_forward"

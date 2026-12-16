@@ -18,7 +18,7 @@ func (p *Program) Dump(
 		constant.Identity.Name(),
 		slices.Concat(
 			[]string{constant.DumpProgram, "--format=custom", "--file", path},
-			connection(i, i.Database),
+			connectArguments(i, i.Database),
 		)...,
 	)
 

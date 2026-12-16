@@ -10,8 +10,8 @@ func (s *Service) Allocate(
 	x context.Context,
 	stat string,
 ) (*statistic.Statistic, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*statistic.Statistic, error) {
 			return s.client.Allocate(y, stat)

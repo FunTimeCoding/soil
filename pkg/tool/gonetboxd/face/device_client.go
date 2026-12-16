@@ -48,6 +48,7 @@ type DeviceClient interface {
 		name string,
 		interfaceType string,
 		physicalAddress string,
+		managementOnly bool,
 	) (client.Interface, error)
 	DeleteCable(
 		x context.Context,

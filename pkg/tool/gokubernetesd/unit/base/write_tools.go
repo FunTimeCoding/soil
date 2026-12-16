@@ -4,7 +4,7 @@ import "github.com/funtimecoding/soil/pkg/tool/gokubernetesd/constant"
 
 func WriteTools() []string {
 	return []string{
-		constant.ExecInPod,
+		constant.Execute,
 		constant.Apply,
 		constant.Patch,
 		constant.Delete,

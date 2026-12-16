@@ -12,8 +12,8 @@ func (s *Service) CreateService(
 	x context.Context,
 	c *service_creation.Creation,
 ) (*service.Service, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*service.Service, error) {
 			parentType, parent, identifier, e := s.serviceParent(

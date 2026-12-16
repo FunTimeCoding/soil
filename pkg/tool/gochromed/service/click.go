@@ -31,8 +31,8 @@ func (s *Service) Click(
 
 	p := s.chromium.Page(t.Identifier)
 
-	if g := s.guard.Attempt(
-		context.WithoutCancel(x),
+	if g := s.guard.Write(
+		x,
 		func(y context.Context) error {
 			return p.ClickNode(y, node)
 		},

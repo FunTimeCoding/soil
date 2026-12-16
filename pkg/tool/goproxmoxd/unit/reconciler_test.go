@@ -24,7 +24,7 @@ func TestReconcilerOnlyPromotes(t *testing.T) {
 		memory.New(),
 	)
 	defer r.Close()
-	r.Reconcile()
+	r.Reconcile(t.Context())
 	assert.String(t, "active", *o.Netbox.UpdatedMachines["alfa"].Status)
 	assert.Count(t, 1, o.Netbox.UpdatedMachines)
 }
@@ -52,7 +52,7 @@ func TestUnreachableHypervisorIsOnlyLogged(t *testing.T) {
 		m,
 	)
 	defer r.Close()
-	r.Reconcile()
+	r.Reconcile(t.Context())
 	assert.Count(t, 0, m.Events())
 	assert.Count(t, 0, o.Netbox.UpdatedMachines)
 }

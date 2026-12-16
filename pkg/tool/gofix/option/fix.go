@@ -9,19 +9,19 @@ import (
 )
 
 type Fix struct {
-	Root         string
-	Patterns     []string
-	Scopes       []string
-	Diff         bool
-	Full         bool
-	Ours         []string
-	Index        string
-	Replacing    []string
-	Reported     map[string]bool
-	Snapshot     *index.Snapshot
-	Loaded       []*packages.Package
-	FileSet      *token.FileSet
-	Source       *load_source.Source
-	Layer        *layer.Layer
-	BeforeCommit func()
+	Root       string
+	Patterns   []string
+	Scopes     []string
+	Diff       bool
+	Full       bool
+	Ours       []string
+	Index      string
+	Replacing  []string
+	Reported   map[string]bool
+	Snapshot   *index.Snapshot
+	Loaded     []*packages.Package
+	FileSet    *token.FileSet
+	Source     *load_source.Source
+	Layer      *layer.Layer
+	CommitHook func()
 }

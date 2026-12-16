@@ -12,8 +12,8 @@ func (s *Service) UpdateConfigurationContext(
 	name string,
 	c *context_change.Change,
 ) (*configuration_context.Context, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*configuration_context.Context, error) {
 			if _, e := s.client.ConfigurationContext(y, name); e != nil {

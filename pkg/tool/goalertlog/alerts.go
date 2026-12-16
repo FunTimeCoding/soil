@@ -1,7 +1,6 @@
 package goalertlog
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/generated/client"
@@ -41,7 +40,7 @@ func alerts(
 				p.Identifier = &identifiers
 			}
 
-			t.EmitValue(c.GetAlerts(context.Background(), p))
+			t.EmitValue(c.GetAlerts(command.Context(), p))
 		},
 	}
 	result.Flags().IntVar(

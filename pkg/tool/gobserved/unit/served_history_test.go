@@ -65,6 +65,32 @@ func TestServedHistoryCursorWalksForward(t *testing.T) {
 	assert.Integer(t, 2, rest[0].Identifier)
 }
 
+func TestServedHistoryFeedFollowsNextLink(t *testing.T) {
+	s := base.New(
+		t,
+		base.WithoutGrafana(),
+		base.WithAlert(alert_tester.WithInstances("alfa")),
+	)
+	s.Alert.Alfa().Alertmanager.Add(
+		alert_tester.FiringAlert("bravo", "Charlie", nil),
+	)
+	s.Alert.Alfa().Alertmanager.Add(
+		alert_tester.FiringAlert("delta", "Echo", nil),
+	)
+	s.ReadAlertmanagers()
+	c := s.DaemonClient()
+	first, e := c.HistoryFeed(t.Context(), 0, 1)
+	assert.FatalOnError(t, e)
+	assert.Count(t, 1, first.Records)
+	assert.Integer(t, 1, int(first.Next))
+	assert.True(t, first.More)
+	last, f := c.HistoryFeed(t.Context(), first.Next, 1)
+	assert.FatalOnError(t, f)
+	assert.Count(t, 1, last.Records)
+	assert.Integer(t, 2, int(last.Next))
+	assert.False(t, last.More)
+}
+
 func TestServedHistoryResolvesGoneAlert(t *testing.T) {
 	s := base.New(
 		t,

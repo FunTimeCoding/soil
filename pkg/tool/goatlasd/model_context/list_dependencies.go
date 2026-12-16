@@ -13,7 +13,7 @@ func (s *Server) ListDependencies(
 	_ mcp.CallToolRequest,
 	a argument.Place,
 ) (*mcp.CallToolResult, error) {
-	v, e := s.service.DependenciesAt(a.Place)
+	v, e := s.service.Dependencies(a.Place)
 
 	if e != nil {
 		return s.answerMessage(x, e, "dependencies not listed")

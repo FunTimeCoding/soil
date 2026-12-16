@@ -14,10 +14,7 @@ func TestWaitForShownMatch(t *testing.T) {
 	assert.FatalOnError(t, e)
 	assert.FatalOnError(
 		t,
-		s.WaitFor(
-			func(l []string) bool { return l[0] == "login:" },
-			time.Second,
-		),
+		s.Await(func(l []string) bool { return l[0] == "login:" }, time.Second),
 	)
 }
 
@@ -25,7 +22,7 @@ func TestWaitForLaterOutput(t *testing.T) {
 	s := screen.New(1, 10)
 	waited := make(chan error, 1)
 	go func() {
-		waited <- s.WaitFor(
+		waited <- s.Await(
 			func(l []string) bool { return l[0] == "login:" },
 			time.Minute,
 		)
@@ -46,7 +43,7 @@ func TestWaitForTimeout(t *testing.T) {
 	s := screen.New(1, 10)
 	waited := make(chan error, 1)
 	go func() {
-		waited <- s.WaitFor(
+		waited <- s.Await(
 			func(l []string) bool { return l[0] == "login:" },
 			20*time.Millisecond,
 		)

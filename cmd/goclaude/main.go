@@ -11,6 +11,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/client"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
+	"github.com/funtimecoding/soil/pkg/web/stall_client"
 )
 
 func main() {
@@ -23,12 +24,12 @@ func main() {
 		goclaudeConstant.PortEnvironment,
 		goclaudeConstant.InsecureEnvironment,
 	)
-	short := []client.Option{}
-	long := []client.Option{client.WithLong()}
+	short := []stall_client.Option{}
+	long := []stall_client.Option{stall_client.WithLong()}
 
 	if environment.Exists(goclaudeConstant.UntrustedEnvironment) {
-		short = append(short, client.WithUntrusted())
-		long = append(long, client.WithUntrusted())
+		short = append(short, stall_client.WithUntrusted())
+		long = append(long, stall_client.WithUntrusted())
 	}
 
 	c := command_context.New(

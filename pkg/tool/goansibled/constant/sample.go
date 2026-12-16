@@ -19,7 +19,7 @@ const (
   arguments: name=echo state=restarted
 `
 	FixtureAdHoc       = "ad-hoc"
-	FixtureOutside     = "outside"
+	FixtureNoHosts     = "outside"
 	FixtureFail        = "fail"
 	FixtureCallback    = "callback"
 	FixtureAdHocScript = `#!/bin/sh

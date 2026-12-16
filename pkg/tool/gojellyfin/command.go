@@ -1,7 +1,6 @@
 package gojellyfin
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gojellyfind/generated/client"
 	"github.com/spf13/cobra"
 )
@@ -13,7 +12,7 @@ func command(x *Context) *cobra.Command {
 		Short: "Send a playback command (Pause, Unpause, Stop, Seek, ...)",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			arguments []string,
 		) {
 			body := client.PlaybackCommandJSONRequestBody{Command: arguments[1]}
@@ -23,11 +22,7 @@ func command(x *Context) *cobra.Command {
 			}
 
 			x.Terminal.EmitDone(
-				x.Client.PlaybackCommand(
-					context.Background(),
-					arguments[0],
-					body,
-				),
+				x.Client.PlaybackCommand(command.Context(), arguments[0], body),
 			)
 		},
 	}

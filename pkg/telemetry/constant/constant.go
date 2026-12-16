@@ -2,7 +2,10 @@ package constant
 
 import "time"
 
-const CommandLineTimeout = 500 * time.Millisecond
+const (
+	CommandLineTimeout = 500 * time.Millisecond
+	RecordTimeout      = 5 * time.Second
+)
 const (
 	ModelContext = "model_context"
 	CommandLine  = "command_line"

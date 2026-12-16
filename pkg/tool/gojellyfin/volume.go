@@ -1,7 +1,6 @@
 package gojellyfin
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gojellyfind/generated/client"
 	"github.com/spf13/cobra"
 	"strconv"
@@ -13,7 +12,7 @@ func volume(x *Context) *cobra.Command {
 		Short: "Set a session's volume (0-100)",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			arguments []string,
 		) {
 			level, e := strconv.Atoi(arguments[1])
@@ -24,7 +23,7 @@ func volume(x *Context) *cobra.Command {
 
 			x.Terminal.EmitDone(
 				x.Client.SetVolume(
-					context.Background(),
+					command.Context(),
 					arguments[0],
 					client.SetVolumeJSONRequestBody{Level: level},
 				),

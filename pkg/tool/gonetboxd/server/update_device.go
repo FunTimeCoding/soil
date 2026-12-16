@@ -19,6 +19,7 @@ func (s *Server) UpdateDevice(
 	c := device_change.New()
 	c.Name = r.Body.Name
 	c.PrimaryAddress = r.Body.PrimaryAddress
+	c.OutOfBandAddress = r.Body.OutOfBandAddress
 	c.Location = r.Body.Location
 	c.Platform = r.Body.Platform
 	c.Type = r.Body.Type

@@ -1,7 +1,6 @@
 package goalpine
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/terminal"
@@ -35,7 +34,7 @@ func upload(
 			defer errors.LogClose(body)
 			t.EmitDone(
 				c.PostPackage(
-					context.Background(),
+					o.Context(),
 					version,
 					repository,
 					architecture,

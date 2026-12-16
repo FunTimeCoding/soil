@@ -7,8 +7,8 @@ func (s *Service) SaveView(
 	identifier int,
 	path string,
 ) error {
-	return s.guard.Attempt(
-		context.WithoutCancel(x),
+	return s.guard.Write(
+		x,
 		func(y context.Context) error {
 			return s.client.SaveView(y, identifier, path)
 		},

@@ -7,7 +7,7 @@ import (
 )
 
 func download(home string) ([]byte, error) {
-	if e := file_download.New(constant.AnthropicVocabularyLink).To(
+	if e := file_download.New(constant.AnthropicVocabularyLink).Write(
 		cacheDirectory(home),
 		constant.AnthropicVocabularyFile,
 	); e != nil {

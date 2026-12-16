@@ -45,7 +45,7 @@ func (s *Service) commit(
 		}
 	}
 
-	l.BeforeCommit(s.beforeCommit)
+	l.CommitHook(s.commitHook)
 	changed, e := l.Commit(concurrent_write.Guard(l.Roots(), graphs))
 
 	if e != nil {

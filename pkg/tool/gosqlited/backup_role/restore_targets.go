@@ -9,7 +9,7 @@ import (
 func (r *Role) RestoreTargets() []*restore_target.Target {
 	return []*restore_target.Target{
 		restore_target.New(
-			relationalConstant.RestoreInPlace,
+			relationalConstant.RestoreReplace,
 			constant.RestoreLabel,
 			constant.RestoreConfirm,
 		),

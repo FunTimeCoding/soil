@@ -21,7 +21,7 @@ func TestDecideOwnConstantStaysPlain(t *testing.T) {
 					"foxtrot",
 				),
 			},
-			import_tester.Among(),
+			import_tester.Membership(),
 		),
 	)
 	assert.Count(t, 1, d)
@@ -40,7 +40,7 @@ func TestDecideForeignConstantCarriesItsDomain(t *testing.T) {
 					constant.ConstantPackage,
 				),
 			},
-			import_tester.Among(),
+			import_tester.Membership(),
 		),
 	)
 	assert.String(t, "webConstant", d[0].Want)
@@ -65,7 +65,7 @@ func TestDecideRefusesNameLaterConstantKeeps(t *testing.T) {
 					false,
 				),
 			},
-			import_tester.Among(),
+			import_tester.Membership(),
 		),
 	)
 	assert.Count(t, 2, d)
@@ -93,7 +93,7 @@ func TestDecideIgnoresImportThatIsLeaving(t *testing.T) {
 				),
 				arriving,
 			},
-			import_tester.Among(),
+			import_tester.Membership(),
 		),
 	)
 	assert.Count(t, 1, d)
@@ -118,7 +118,7 @@ func TestDecideLeavesLosersWhenKeeperIsRefused(t *testing.T) {
 					"repository",
 				),
 			},
-			import_tester.Among("object"),
+			import_tester.Membership("object"),
 		),
 	)
 	assert.Count(t, 2, d)
@@ -139,7 +139,7 @@ func TestDecideRefusesNameLocalHolds(t *testing.T) {
 					"foxtrot",
 				),
 			},
-			import_tester.Among(constant.ConstantPackage),
+			import_tester.Membership(constant.ConstantPackage),
 		),
 	)
 	assert.True(t, d[0].Kind == constant.DecisionRefused)

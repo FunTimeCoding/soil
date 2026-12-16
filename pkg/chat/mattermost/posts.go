@@ -17,8 +17,8 @@ func (c *Client) Posts(
 	seen := make(map[string]bool)
 	cursor := since
 
-	for range constant.MattermostSinceChunkLimit {
-		chunk, e := c.postsSinceChunk(x, h, cursor)
+	for range constant.MattermostFeedPageLimit {
+		chunk, e := c.postFeedPage(x, h, cursor)
 
 		if e != nil {
 			return nil, e
@@ -43,7 +43,7 @@ func (c *Client) Posts(
 			}
 		}
 
-		if len(chunk) < constant.MattermostSinceChunkThreshold ||
+		if len(chunk) < constant.MattermostFeedPageSize ||
 			newest.IsZero() {
 			break
 		}

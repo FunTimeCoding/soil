@@ -11,8 +11,8 @@ func (s *Service) LinkIssues(
 	target string,
 	linkType string,
 ) error {
-	return s.jiraGuard.Attempt(
-		context.WithoutCancel(x),
+	return s.jiraGuard.Write(
+		x,
 		func(y context.Context) error {
 			return s.jira.AddLink(
 				y,

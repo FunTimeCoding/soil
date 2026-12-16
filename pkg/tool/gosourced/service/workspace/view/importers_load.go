@@ -61,5 +61,5 @@ func (v *View) ImportersLoad(
 		)
 	}
 
-	return load.Packages(directory, v.Tags(directory), patterns...)
+	return load.Packages(directory, v.Tags(directory), nil, patterns...)
 }

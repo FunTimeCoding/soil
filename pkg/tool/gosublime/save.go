@@ -1,7 +1,6 @@
 package gosublime
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gosublimed/generated/client"
 	"github.com/spf13/cobra"
 	"strconv"
@@ -13,7 +12,7 @@ func save(x *Context) *cobra.Command {
 		Short: "Save a view, optionally to a new path",
 		Args:  cobra.RangeArgs(1, 2),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			arguments []string,
 		) {
 			identifier, e := strconv.Atoi(arguments[0])
@@ -29,7 +28,7 @@ func save(x *Context) *cobra.Command {
 			}
 
 			x.Terminal.EmitDone(
-				x.Client.SaveView(context.Background(), identifier, body),
+				x.Client.SaveView(command.Context(), identifier, body),
 			)
 		},
 	}

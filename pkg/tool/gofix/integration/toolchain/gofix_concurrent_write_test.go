@@ -15,7 +15,7 @@ func TestFixRefusedWhenReachedPackageChangesBeforeCommit(t *testing.T) {
 	m := module_tester.New(t)
 	directory := m.NamesakeExported()
 	o := m.Options(directory, false, false, "./alfa/...")
-	o.BeforeCommit = func() {
+	o.CommitHook = func() {
 		system_tester.New(t).Write(
 			directory,
 			"bravo/extra.go",
@@ -43,7 +43,7 @@ func TestFixCommitsPastChangeOutsideReach(t *testing.T) {
 	m := module_tester.New(t)
 	directory := m.NamesakeExported()
 	o := m.Options(directory, false, false, "./alfa/...")
-	o.BeforeCommit = func() {
+	o.CommitHook = func() {
 		system_tester.New(t).Write(
 			directory,
 			"delta/other.go",
@@ -67,7 +67,7 @@ func TestFixRefusedWhenReplacingModuleChangesBeforeCommit(t *testing.T) {
 	)
 	o := m.Options(library, false, false, "./alfa/...")
 	o.Replacing = []string{user}
-	o.BeforeCommit = func() {
+	o.CommitHook = func() {
 		system_tester.New(t).Write(user, "user/extra.go", "package user\n")
 	}
 	m.RunDefault(o, output.NewResultsWithDirectory(library))

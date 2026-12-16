@@ -34,7 +34,7 @@ func TestStallClientBrowserSendsBrowserHello(t *testing.T) {
 	}
 	s.StartTLS()
 	defer s.Close()
-	p := stall_client.New().Browser().Insecure().Build()
+	p := stall_client.New().Browser().Untrusted().Build()
 	defer p.Close()
 	r, e := p.Client().Get(s.URL)
 	assert.FatalOnError(t, e)

@@ -39,9 +39,9 @@ func WrapError(
 
 	if r != nil && r.Response != nil {
 		if g := refusal.NewTable().
-			With(http.StatusBadRequest, errorsConstant.ValidationClass).
-			With(http.StatusForbidden, errorsConstant.ForbiddenClass).
-			With(
+			Override(http.StatusBadRequest, errorsConstant.ValidationClass).
+			Override(http.StatusForbidden, errorsConstant.ForbiddenClass).
+			Override(
 				http.StatusUnprocessableEntity,
 				errorsConstant.ValidationClass,
 			).

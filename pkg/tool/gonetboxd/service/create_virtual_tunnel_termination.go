@@ -14,8 +14,8 @@ func (s *Service) CreateVirtualTunnelTermination(
 	interfaceName string,
 	role string,
 ) (*tunnel_termination.Termination, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*tunnel_termination.Termination, error) {
 			t, e := s.client.Tunnel(y, tunnel)

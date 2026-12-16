@@ -1,7 +1,6 @@
 package gosource
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gosource/constant"
@@ -22,11 +21,11 @@ func diff(
 		Short: "Compare two revisions symbol by symbol, one line per change",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
 			r, e := c.GetDiff(
-				context.Background(),
+				command.Context(),
 				diffParameters(module, source, target, text),
 			)
 

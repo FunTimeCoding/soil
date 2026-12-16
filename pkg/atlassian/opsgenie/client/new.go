@@ -1,12 +1,12 @@
 package client
 
 import (
+	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
-	"time"
 )
 
 func New(key string) *Client {
-	p := stall_client.New().Timeout(10 * time.Second).Build()
+	p := stall_client.New().Timeout(constant.OpsgenieTimeout).Build()
 	l := Configuration(key, p.Client())
 
 	return &Client{

@@ -20,8 +20,8 @@ func (s *Service) Navigate(
 		return e
 	}
 
-	return s.guard.Attempt(
-		context.WithoutCancel(x),
+	return s.guard.Write(
+		x,
 		func(y context.Context) error {
 			return s.client.Navigate(y, t, locator)
 		},

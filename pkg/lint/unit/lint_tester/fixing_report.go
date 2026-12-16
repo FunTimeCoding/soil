@@ -12,7 +12,7 @@ func (o *Tester) FixingReport(
 ) *output.Results {
 	o.t.Helper()
 	p := Fixing()
-	p.BeforeCommit = before
+	p.CommitHook = before
 	var r *output.Results
 	testutil.CaptureStdout(func() { r = lint.Report("golint", root, p) })
 

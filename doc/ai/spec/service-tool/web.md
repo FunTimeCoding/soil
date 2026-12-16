@@ -49,7 +49,13 @@ A validation error is not a panic. A full-page form answers its submit through
 `view.AnswerForm` (or `AnswerIdentifiedForm` for a page holding several
 forms): a quiet class bounces back through `form.Redirect` with the message
 and the submitted values, and a fault renders the error page and is reported,
-so a broken peer never reads as a refusal. The page renders `form.ErrorText`
+so a broken peer never reads as a refusal. A handler that decides a refusal
+itself, such as a field it cannot parse, hands `AnswerForm` a `validation` or
+`conflict` error with the message rather than a string, and a page whose
+HTMX swap renders its own fragment keeps that branch but answers the full-page
+submit through `AnswerForm`.
+goanalyze's `restricted_call` keeps `form.Redirect` and
+`form.IdentifierRedirect` to the view. The page renders `form.ErrorText`
 as a `layout.Alert` above the repopulated form. An
 HTMX-swapped form re-renders with the alert inside the swap target. The
 mapping from sentinel to message stays in the service, next to the sentinel.
@@ -78,5 +84,12 @@ the palette behind sign-on when the guard has a session.
 `WithSummary` adds a dot-separated status strip, and `WithLiveEndpoint`
 connects `main` to a server-sent events route through which the strip
 updates (`layout.SummaryStripContent`, event `constant.LayoutSummaryStrip`).
+A stream never goes idle, so the lifecycle server tells it the server is
+stopping (`go:pkg/web/stopping`, fired by `RegisterOnShutdown`) and
+`layout.HandleRequestServerSideEvent` ends on it: shutdown waits for the
+stream to return rather than forcing it closed after its timeout, and the
+daemon closes its store only once nothing renders from it
+(`TestShutdownEndsOpenStreamBeforeReturning`). A long-lived handler of its own
+watches `stopping.Done(r.Context())` the same way.
 Themes are the `Theme*` constants in `pkg/web/constant`, Pico custom property
 overrides, and a downstream repository can add its own.

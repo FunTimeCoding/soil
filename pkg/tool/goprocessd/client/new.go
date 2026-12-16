@@ -9,6 +9,7 @@ import (
 func New(
 	l *locator.Locator,
 	a face.Authorizer,
+	o ...stall_client.Option,
 ) *Client {
-	return build(l, a, stall_client.New().Traced().Build())
+	return build(l, a, stall_client.New().Traced().Apply(o...).Build())
 }

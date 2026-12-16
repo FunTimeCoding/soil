@@ -30,7 +30,7 @@ func (s *Service) RenamePackage(
 				return s.renamePackageFollow(v, d, packagePath, newName, out)
 			}
 
-			return s.renamePackageThrough(v, d, packagePath, newName, out)
+			return s.renamePackageBody(v, d, packagePath, newName, out)
 		},
 	)
 }

@@ -7,36 +7,36 @@ import (
 )
 
 func New(
-	before *analysis.Analysis,
-	after *analysis.Analysis,
+	base *analysis.Analysis,
+	head *analysis.Analysis,
 	facts []*snapshot_origin.Origin,
 ) *Report {
 	result := &Report{
 		Facts:             append([]*snapshot_origin.Origin{}, facts...),
-		Before:            orphan_report.NewSummary(before),
-		After:             orphan_report.NewSummary(after),
-		DeletedStates:     added(allStates(after), allStates(before)),
-		LostReached:       added(after.Reached, before.Reached),
-		LostPossible:      added(after.Possible, before.Possible),
-		RenderLost:        renderChanges(before.Renders, after.Renders),
-		RenderGained:      renderChanges(after.Renders, before.Renders),
-		NewFails:          newFailures(before.Fails, after.Fails),
-		NewMissing:        added(before.Missing, after.Missing),
-		NewUnreached:      added(before.Unreached, after.Unreached),
-		NewUnreachedFiles: added(before.UnreachedFiles, after.UnreachedFiles),
+		Base:              orphan_report.NewSummary(base),
+		Head:              orphan_report.NewSummary(head),
+		DeletedStates:     added(allStates(head), allStates(base)),
+		LostReached:       added(head.Reached, base.Reached),
+		LostPossible:      added(head.Possible, base.Possible),
+		RenderLost:        renderChanges(base.Renders, head.Renders),
+		RenderGained:      renderChanges(head.Renders, base.Renders),
+		NewFails:          newFailures(base.Fails, head.Fails),
+		NewMissing:        added(base.Missing, head.Missing),
+		NewUnreached:      added(base.Unreached, head.Unreached),
+		NewUnreachedFiles: added(base.UnreachedFiles, head.UnreachedFiles),
 		NewDanglingStates: addedRecords(
-			before.DanglingStates,
-			after.DanglingStates,
+			base.DanglingStates,
+			head.DanglingStates,
 		),
 		NewDanglingFiles: addedRecords(
-			before.DanglingFiles,
-			after.DanglingFiles,
+			base.DanglingFiles,
+			head.DanglingFiles,
 		),
 		NewDanglingRequisites: addedRecords(
-			before.DanglingRequisites,
-			after.DanglingRequisites,
+			base.DanglingRequisites,
+			head.DanglingRequisites,
 		),
-		NewUnparsed: addedRecords(before.Unparsed, after.Unparsed),
+		NewUnparsed: addedRecords(base.Unparsed, head.Unparsed),
 	}
 	result.Clean = result.clean()
 

@@ -19,8 +19,8 @@ func (s *Service) PlaybackCommand(
 		return validation.New("command is required")
 	}
 
-	return s.guard.Attempt(
-		context.WithoutCancel(x),
+	return s.guard.Write(
+		x,
 		func(y context.Context) error {
 			return s.client.PlaybackCommand(
 				y,

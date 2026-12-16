@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	backupStore "github.com/funtimecoding/soil/pkg/relational/backup"
+	relationalConstant "github.com/funtimecoding/soil/pkg/relational/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/backup_role"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/model_context"
@@ -16,6 +17,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/catalog"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/query"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/web"
+	"github.com/funtimecoding/soil/pkg/worker"
 )
 
 func New(
@@ -46,12 +48,18 @@ func New(
 	c := catalog.New(p)
 	q := query.New(p)
 	result := &Daemon{
-		inventory:    o.Inventory,
-		pool:         p,
-		selection:    n,
-		catalog:      c,
-		query:        q,
-		backup:       b,
+		inventory: o.Inventory,
+		pool:      p,
+		selection: n,
+		catalog:   c,
+		query:     q,
+		backup:    b,
+		pruner: worker.NewEvery(
+			b.Prune,
+			l,
+			r,
+			relationalConstant.PruneInterval,
+		),
 		modelContext: model_context.New(c, q, b, o.Inventory, n, r, t, l),
 		web:          web.New(backup_role.New(b, o.Inventory), r),
 	}

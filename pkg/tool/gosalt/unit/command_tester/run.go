@@ -11,8 +11,7 @@ import (
 func (s *Tester) Run(arguments ...string) (string, string, int) {
 	s.t.Helper()
 
-	return terminal_tester.Run(
-		s.t,
+	return terminal_tester.NewRunner(s.t).Run(
 		func(m *terminal.Terminal) *cobra.Command {
 			return gosalt.New(system.WorkDirectory(), m)
 		},

@@ -164,7 +164,7 @@ func TestSingleParameterFixSettles(t *testing.T) {
 }
 
 func TestSingleParameterFixWithTestFiles(t *testing.T) {
-	directory := module_tester.New(t).SingleParameterWithTests()
+	directory := module_tester.New(t).TestedSingleParameter()
 	r := output.NewResultsWithDirectory(directory)
 	gofix.RunSingleParameterFix([]string{"./..."}, directory, false, r)
 	t.Run(

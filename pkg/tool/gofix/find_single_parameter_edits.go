@@ -3,19 +3,13 @@ package gofix
 import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
-	"github.com/funtimecoding/soil/pkg/lint/output"
-	"github.com/funtimecoding/soil/pkg/tool/gofix/workspace"
 	"go/ast"
 	"go/token"
 	"golang.org/x/tools/go/packages"
 	"path/filepath"
 )
 
-func findSingleParameterEdits(
-	all []*packages.Package,
-	r *output.Results,
-	w *workspace.Workspace,
-) []Edit {
+func (r *run) findSingleParameterEdits(all []*packages.Package) []Edit {
 	var result []Edit
 	sourceCache := make(map[string][]byte)
 	seen := make(map[token.Pos]bool)
@@ -50,7 +44,7 @@ func findSingleParameterEdits(
 
 			if !okay {
 				var e error
-				source, e = w.Read(name)
+				source, e = r.workspace.Read(name)
 
 				if e != nil {
 					continue
@@ -77,7 +71,7 @@ func findSingleParameterEdits(
 				}
 
 				seen[f.Type.Params.Opening] = true
-				r.AddConcern(
+				r.results.AddConcern(
 					concern.NewLine(
 						"single_parameter",
 						"collapsed single parameter",

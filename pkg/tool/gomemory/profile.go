@@ -1,7 +1,6 @@
 package gomemory
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/generated/client"
 	"github.com/spf13/cobra"
 	"strings"
@@ -14,7 +13,7 @@ func profile(x *Context) *cobra.Command {
 		Use:   "profile",
 		Short: "Load memory profile",
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
 			params := &client.GetProfileParams{}
@@ -27,7 +26,7 @@ func profile(x *Context) *cobra.Command {
 				params.Detail = &detail
 			}
 
-			r, e := x.Client.GetProfile(context.Background(), params)
+			r, e := x.Client.GetProfile(command.Context(), params)
 
 			if e != nil || detail {
 				x.Terminal.EmitValue(r, e)

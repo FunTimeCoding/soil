@@ -153,4 +153,8 @@ const (
 	OwnedClientMessage   = "build an owned client with web/stall_client and close it (see doc/ai/spec/http-client.md)"
 	ErrorResponseMessage = "build a REST error body with error_response.New, which carries its class and remedy (see doc/ai/spec/error-handling/rest.md)"
 	ErrorResponsePackage = "github.com/funtimecoding/soil/pkg/web/error_response"
+	FormPackage          = "github.com/funtimecoding/soil/pkg/web/form"
+	ViewPackage          = "github.com/funtimecoding/soil/pkg/web/view"
+	WebUnitPackage       = "github.com/funtimecoding/soil/pkg/web/unit"
+	FormAnswerMessage    = "answer a submit through view.AnswerForm or AnswerIdentifiedForm, which shows a fault as the error page and reports it (see doc/ai/spec/service-tool/web.md, Form Errors)"
 )

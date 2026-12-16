@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
+	"github.com/funtimecoding/soil/pkg/metric"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/option"
@@ -18,8 +19,10 @@ func Run(
 	r := i.Reporter()
 	t := i.Recorder()
 	l := i.Logger()
+	m := metric.New()
 	d := daemon.New(o, l, r, t)
 	defer d.Close()
+	m.Peers(d.Workers())
 	c := lifecycle.New(l)
 	c.WithWorkers(d.Workers()...)
 	c.WithServer(
@@ -31,5 +34,7 @@ func Run(
 				d.Mount(g)
 			},
 		).WithMiddleware(web.RecoveryMiddleware(r)),
-	).RunUntilSignal()
+	).WithServer(
+		server.New(constant.Identity, &o.Metric, r, m.Mount),
+	).Serve()
 }

@@ -31,8 +31,8 @@ func (s *Service) WriteChecklist(
 	raw.Fields.Unknowns = make(tcontainer.MarshalMap)
 	raw.Fields.Unknowns.Set(field.Key, checklist_item.Format(items))
 
-	return s.jiraGuard.Attempt(
-		context.WithoutCancel(x),
+	return s.jiraGuard.Write(
+		x,
 		func(y context.Context) error { return s.jira.UpdateNative(y, raw) },
 	)
 }

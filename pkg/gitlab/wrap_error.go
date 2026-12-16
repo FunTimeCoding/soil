@@ -38,8 +38,8 @@ func wrapError(e error) error {
 	}
 
 	if g := refusal.NewTable().
-		With(http.StatusForbidden, errorsConstant.ForbiddenClass).
-		With(http.StatusUnprocessableEntity, errorsConstant.ValidationClass).
+		Override(http.StatusForbidden, errorsConstant.ForbiddenClass).
+		Override(http.StatusUnprocessableEntity, errorsConstant.ValidationClass).
 		Classify(f.StatusCode, detail); g != nil {
 		return g
 	}

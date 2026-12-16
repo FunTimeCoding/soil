@@ -49,7 +49,7 @@ func TestToolsOnClusterOutage(t *testing.T) {
 				"localPort":    local,
 				"targetPort":   80,
 			},
-			constant.ExecInPod: {"timeout": 5000},
+			constant.Execute: {"timeout": 5000},
 			constant.Apply: {
 				"manifest": "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: alfa\n",
 			},

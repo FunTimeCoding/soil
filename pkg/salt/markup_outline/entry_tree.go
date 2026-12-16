@@ -13,7 +13,7 @@ func entryTree(lines []*line.Line) []*outline_entry.Entry {
 	scalar := -1
 
 	for _, l := range lines {
-		content := strings.TrimSpace(withoutComment(l.Text))
+		content := strings.TrimSpace(stripComment(l.Text))
 		indent := indentation(l.Text)
 
 		if content == "" {

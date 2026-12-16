@@ -37,7 +37,7 @@ func TestRestBackupNameOutsidePatternIsRefused(t *testing.T) {
 	assert.Count(t, 0, b.Reporter.Events())
 }
 
-func TestRestRestoreInPlaceWhileOthersAreConnectedIsConflict(t *testing.T) {
+func TestRestRestoreReplaceWhileOthersAreConnectedIsConflict(t *testing.T) {
 	b := base.New(t)
 	c := b.GeneratedClient()
 	created, e := c.CreateBackupWithResponse(

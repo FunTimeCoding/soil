@@ -9,8 +9,8 @@ func (s *Service) DeleteUser(
 	x context.Context,
 	account string,
 ) error {
-	return s.guard.Attempt(
-		context.WithoutCancel(x),
+	return s.guard.Write(
+		x,
 		func(y context.Context) error {
 			return s.directory.Delete(
 				y,

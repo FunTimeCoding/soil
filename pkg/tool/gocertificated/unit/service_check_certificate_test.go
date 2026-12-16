@@ -157,7 +157,7 @@ func TestCheckCertificateUnknownUpgradeRefused(t *testing.T) {
 	assert.True(t, validation.Is(e))
 }
 
-func TestCheckCertificatePortOutsideRangeRefused(t *testing.T) {
+func TestCheckCertificatePortInvalidRefused(t *testing.T) {
 	v, _ := service_tester.New(t).Served()
 	_, e := v.CheckCertificate(context.Background(), "127.0.0.1", 0, "", "")
 	assert.True(t, validation.Is(e))

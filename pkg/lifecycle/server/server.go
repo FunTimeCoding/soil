@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/identity"
 	"net"
 	"net/http"
+	"sync"
 	"time"
 )
 
@@ -22,4 +23,6 @@ type Server struct {
 	key          string
 	profiling    bool
 	verbose      bool
+	stopping     chan struct{}
+	stopped      sync.Once
 }

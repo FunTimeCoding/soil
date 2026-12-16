@@ -3,7 +3,7 @@ package migrate
 import "gorm.io/gorm"
 
 func migrateEventMetadataConstraint(d *gorm.DB) {
-	recreateWithFK(
+	addForeignKeys(
 		d,
 		"event_metadata",
 		`CREATE TABLE event_metadata_new (

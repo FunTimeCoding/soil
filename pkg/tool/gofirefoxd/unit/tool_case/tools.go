@@ -58,9 +58,9 @@ func Tools() []Tool {
 			Method:    func(c *mock_client.Client) any { return c.UpdateGroup },
 		},
 		{
-			Name:      constant.WaitFor,
+			Name:      constant.AwaitLoad,
 			Arguments: tab,
-			Method:    func(c *mock_client.Client) any { return c.WaitFor },
+			Method:    func(c *mock_client.Client) any { return c.AwaitLoad },
 		},
 		{
 			Name:      constant.Evaluate,

@@ -14,5 +14,5 @@ func withEventContext(
 		return v
 	}
 
-	return event.New(m.Event.Type, string(m.Event.Raw), errors.From(v))
+	return event.New(m.Event.Type, string(m.Event.Raw), errors.Coerce(v))
 }

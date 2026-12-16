@@ -15,13 +15,13 @@ func compare(
 	t *terminal.Terminal,
 ) *cobra.Command {
 	var directories []string
-	var before []string
+	var baseRoots []string
 	var environments []string
 	var pillar []string
 	var snapshots []string
 	result := &cobra.Command{
 		Use:   "compare",
-		Short: "Compare a state tree before and after a change",
+		Short: "Compare a state tree's base with its head",
 		Long:  constant.CompareDescription,
 		Args:  cobra.NoArgs,
 		Run: func(
@@ -29,19 +29,19 @@ func compare(
 			_ []string,
 		) {
 			facts := loadedFacts(work, snapshots)
-			first := citedTree(work, before, pillar, environments)
-			first.Target(facts)
-			earlier := first.Analyze()
+			baseTree := citedTree(work, baseRoots, pillar, environments)
+			baseTree.Target(facts)
+			base := baseTree.Analyze()
 
-			if analysisRefusal(t, saltConstant.TreeBefore, earlier.Blocking) {
+			if analysisRefusal(t, saltConstant.TreeBase, base.Blocking) {
 				return
 			}
 
-			second := citedTree(work, directories, pillar, environments)
-			second.Target(facts)
-			later := second.Analyze()
+			headTree := citedTree(work, directories, pillar, environments)
+			headTree.Target(facts)
+			head := headTree.Analyze()
 
-			if analysisRefusal(t, saltConstant.TreeAfter, later.Blocking) {
+			if analysisRefusal(t, saltConstant.TreeHead, head.Blocking) {
 				return
 			}
 
@@ -51,20 +51,15 @@ func compare(
 				origins = append(origins, snapshot_origin.New(f))
 			}
 
-			t.EmitValue(compare_report.New(earlier, later, origins), nil)
+			t.EmitValue(compare_report.New(base, head, origins), nil)
 		},
 	}
 	treeFlags(result, &directories, &environments)
 	pillarFlag(result, &pillar)
 	factsFlag(result, &snapshots)
 	f := result.Flags()
-	f.StringSliceVar(
-		&before,
-		constant.BeforeArgument,
-		nil,
-		constant.BeforeUsage,
-	)
-	errors.PanicOnError(result.MarkFlagRequired(constant.BeforeArgument))
+	f.StringSliceVar(&baseRoots, constant.BaseArgument, nil, constant.BaseUsage)
+	errors.PanicOnError(result.MarkFlagRequired(constant.BaseArgument))
 
 	return result
 }

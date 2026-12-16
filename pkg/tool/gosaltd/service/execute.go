@@ -11,8 +11,8 @@ func (s *Service) Execute(
 	function string,
 	arguments []string,
 ) (string, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (string, error) {
 			return s.salt.LocalAsync(y, target, function, arguments)

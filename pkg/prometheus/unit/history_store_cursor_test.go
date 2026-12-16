@@ -6,22 +6,27 @@ import (
 	"testing"
 )
 
-func TestNewerWalksForwardInIdentifierOrder(t *testing.T) {
+func TestFeedWalksForwardInIdentifierOrder(t *testing.T) {
 	h := history_tester.New(t)
 	s := h.Store
 	h.Create(3)
-	first, e := s.Newer(0, 2)
+	first, e := s.Feed(0, 2)
 	assert.FatalOnError(t, e)
-	assert.Count(t, 2, first)
-	assert.Integer(t, 1, int(first[0].Identifier))
-	assert.Integer(t, 2, int(first[1].Identifier))
-	rest, f := s.Newer(first[1].Identifier, 2)
+	assert.Count(t, 2, first.Records)
+	assert.Integer(t, 1, int(first.Records[0].Identifier))
+	assert.Integer(t, 2, int(first.Records[1].Identifier))
+	assert.Integer(t, 2, int(first.Next))
+	assert.True(t, first.More)
+	rest, f := s.Feed(first.Next, 2)
 	assert.FatalOnError(t, f)
-	assert.Count(t, 1, rest)
-	assert.Integer(t, 3, int(rest[0].Identifier))
-	done, g := s.Newer(rest[0].Identifier, 2)
+	assert.Count(t, 1, rest.Records)
+	assert.Integer(t, 3, int(rest.Next))
+	assert.False(t, rest.More)
+	done, g := s.Feed(rest.Next, 2)
 	assert.FatalOnError(t, g)
-	assert.Count(t, 0, done)
+	assert.Count(t, 0, done.Records)
+	assert.Integer(t, 3, int(done.Next))
+	assert.False(t, done.More)
 }
 
 func TestByIdentifiersSkipsUnknownOnes(t *testing.T) {

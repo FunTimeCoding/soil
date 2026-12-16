@@ -10,8 +10,8 @@ func (s *Service) CreatePlatform(
 	x context.Context,
 	name string,
 ) (*platform.Platform, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*platform.Platform, error) {
 			return s.client.CreatePlatform(y, name)

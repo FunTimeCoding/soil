@@ -1,7 +1,6 @@
 package gomaintlog
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlog/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/face"
@@ -33,7 +32,7 @@ func entries(
 				p.Limit = &limit
 			}
 
-			t.EmitValue(c.GetEntries(context.Background(), p))
+			t.EmitValue(c.GetEntries(o.Context(), p))
 		},
 	}
 	result.Flags().String(

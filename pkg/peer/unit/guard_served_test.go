@@ -10,6 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer/unit/guard_tester"
 	"github.com/funtimecoding/soil/pkg/peer/unit/switchable_peer"
 	"github.com/funtimecoding/soil/pkg/time/clock_tester"
+	timeConstant "github.com/funtimecoding/soil/pkg/time/constant"
 	"github.com/funtimecoding/soil/pkg/web/outage_tester"
 	"sync/atomic"
 	"testing"
@@ -68,7 +69,7 @@ func TestProbeDoesNotBringUnavailablePeerBack(t *testing.T) {
 }
 
 func TestNextSuccessfulCallBringsUnavailablePeerBack(t *testing.T) {
-	c := clock_tester.New()
+	c := clock_tester.New(timeConstant.ClockTesterStart)
 	p := switchable_peer.New()
 	g := peer.New(
 		"lima",
@@ -109,7 +110,7 @@ func TestNextSuccessfulCallBringsUnavailablePeerBack(t *testing.T) {
 }
 
 func TestPanickingTrialLeavesNextTrialAdmitted(t *testing.T) {
-	c := clock_tester.New()
+	c := clock_tester.New(timeConstant.ClockTesterStart)
 	g := peer.New(
 		"papa",
 		"http://server.test:8080",
@@ -148,7 +149,7 @@ func TestPanickingTrialLeavesNextTrialAdmitted(t *testing.T) {
 }
 
 func TestLastingUnavailablePeerIsCapturedOnce(t *testing.T) {
-	c := clock_tester.New()
+	c := clock_tester.New(timeConstant.ClockTesterStart)
 	r := memory.New()
 	g := peer.New(
 		"mike",
@@ -170,7 +171,7 @@ func TestLastingUnavailablePeerIsCapturedOnce(t *testing.T) {
 }
 
 func TestOnlyOneTrialReachesUnavailablePeer(t *testing.T) {
-	c := clock_tester.New()
+	c := clock_tester.New(timeConstant.ClockTesterStart)
 	g := peer.New(
 		"november",
 		"http://server.test:8080",

@@ -16,6 +16,7 @@ import (
 func TestMigrateStoresManifestValues(t *testing.T) {
 	s := secret_tester.New(t).Client()
 	r, e := gosecret.Migrate(
+		t.Context(),
 		s,
 		secret_tester.New(t).Manifest(),
 		"alfa",
@@ -33,6 +34,7 @@ func TestMigrateStoresManifestValues(t *testing.T) {
 func TestMigrateTurnsManifestIntoExternalSecret(t *testing.T) {
 	path := secret_tester.New(t).Manifest()
 	_, e := gosecret.Migrate(
+		t.Context(),
 		secret_tester.New(t).Client(),
 		path,
 		"alfa",
@@ -62,6 +64,7 @@ func TestMigrateTakesNamespaceFromDirectory(t *testing.T) {
 	path := filepath.Join(directory, "example-secret.yaml")
 	errors.PanicOnError(os.Rename(secret_tester.New(t).Manifest(), path))
 	r, e := gosecret.Migrate(
+		t.Context(),
 		secret_tester.New(t).Client(),
 		path,
 		"",
@@ -76,6 +79,7 @@ func TestMigrateRemovesDecodedFile(t *testing.T) {
 	decoded := gosecret.GetDecodedPath(path)
 	system.SaveFile(decoded, "=== ALFA ===\none\n=== CHARLIE ===\nthree\n")
 	r, e := gosecret.Migrate(
+		t.Context(),
 		secret_tester.New(t).Client(),
 		path,
 		"alfa",
@@ -93,7 +97,13 @@ func TestMigrateRefusesDecodedFileThatDiffers(t *testing.T) {
 		"=== ALFA ===\nedited\n=== CHARLIE ===\nthree\n",
 	)
 	s := secret_tester.New(t).Client()
-	_, e := gosecret.Migrate(s, path, "alfa", constant.DefaultStore)
+	_, e := gosecret.Migrate(
+		t.Context(),
+		s,
+		path,
+		"alfa",
+		constant.DefaultStore,
+	)
 	assert.True(t, validation.Is(e))
 	assert.Count(t, 0, s.Secrets["alfa/example-secret"])
 }
@@ -102,7 +112,13 @@ func TestMigrateLeavesManifestWhenStoreDisagrees(t *testing.T) {
 	path := secret_tester.New(t).Manifest()
 	s := secret_tester.New(t).Client()
 	s.Tamper = "ALFA"
-	_, e := gosecret.Migrate(s, path, "alfa", constant.DefaultStore)
+	_, e := gosecret.Migrate(
+		t.Context(),
+		s,
+		path,
+		"alfa",
+		constant.DefaultStore,
+	)
 	assert.StringContains(t, "stored value differs", e.Error())
 	assert.StringContains(
 		t,
@@ -115,6 +131,7 @@ func TestMigrateReportsKeysAlreadyInStore(t *testing.T) {
 	s := secret_tester.New(t).Client()
 	s.Secrets["alfa/example-secret"] = map[string]string{"DELTA": "four"}
 	r, e := gosecret.Migrate(
+		t.Context(),
 		s,
 		secret_tester.New(t).Manifest(),
 		"alfa",

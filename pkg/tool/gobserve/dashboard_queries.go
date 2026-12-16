@@ -1,7 +1,6 @@
 package gobserve
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/spf13/cobra"
 )
@@ -16,14 +15,14 @@ func dashboardQueries(
 		Short: "List each panel's title, kind and query as Grafana holds them",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			arguments []string,
 		) {
 			o := c.Observe()
 			defer o.Close()
 			t.EmitValue(
 				o.GetDashboardQueries(
-					context.Background(),
+					command.Context(),
 					*instance,
 					arguments[0],
 				),

@@ -23,6 +23,12 @@ type InterfaceClient interface {
 		description string,
 		i *network.Interface,
 	) (*physical_address.Address, error)
+	SetInterfaceManagementOnly(
+		x context.Context,
+		d *device.Device,
+		name string,
+		only bool,
+	) (*network.Interface, error)
 	SetInterfaceEthernetPower(
 		x context.Context,
 		d *device.Device,

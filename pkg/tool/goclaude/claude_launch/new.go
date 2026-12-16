@@ -19,11 +19,11 @@ func New(
 		return nil, validation.New(constant.ClaudeNotFound)
 	}
 
-	e := without(environment, constant.NameEnvironment)
+	e := drop(environment, constant.NameEnvironment)
 
 	if shell := Program(path, constant.BashProgram); shell != "" {
 		e = append(
-			without(e, constant.ShellEnvironment),
+			drop(e, constant.ShellEnvironment),
 			key_value.Equals(constant.ShellEnvironment, shell),
 		)
 	}

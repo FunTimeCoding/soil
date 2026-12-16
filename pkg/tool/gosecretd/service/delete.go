@@ -17,8 +17,8 @@ func (s *Service) Delete(
 		return e
 	}
 
-	return s.guard.Attempt(
-		context.WithoutCancel(x),
+	return s.guard.Write(
+		x,
 		func(y context.Context) error {
 			values, f := s.client.Read(y, path)
 

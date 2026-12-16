@@ -14,6 +14,7 @@ func createInterface(
 ) *cobra.Command {
 	var interfaceType string
 	var physicalAddress string
+	var managementOnly bool
 	result := &cobra.Command{
 		Use:   "create-interface [device] [name]",
 		Short: "Create a network interface on a device",
@@ -29,6 +30,7 @@ func createInterface(
 					arguments[1],
 					interfaceType,
 					physicalAddress,
+					managementOnly,
 				),
 			)
 		},
@@ -38,6 +40,12 @@ func createInterface(
 		"type",
 		"",
 		"interface type (e.g. 1000base-t)",
+	)
+	result.Flags().BoolVar(
+		&managementOnly,
+		"management-only",
+		false,
+		"mark the interface as serving only management, such as an out-of-band controller",
 	)
 	result.Flags().StringVar(
 		&physicalAddress,

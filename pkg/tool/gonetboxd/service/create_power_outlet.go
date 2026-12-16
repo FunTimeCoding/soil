@@ -11,8 +11,8 @@ func (s *Service) CreatePowerOutlet(
 	device string,
 	name string,
 ) (*power_outlet.Outlet, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*power_outlet.Outlet, error) {
 			d, e := s.client.Device(y, device)

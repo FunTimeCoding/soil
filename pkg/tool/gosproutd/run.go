@@ -30,5 +30,5 @@ func Run(
 				d.Mount(g)
 			},
 		).WithMiddleware(d.Recovery(r)).WithDefaultCertificate(),
-	).RunUntilSignal()
+	).Serve()
 }

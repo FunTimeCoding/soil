@@ -7,6 +7,7 @@ func (w *Worker) Start() {
 				defer close(w.finished)
 
 				if w.at == nil && !w.delayed {
+					w.drain()
 					w.recovery.Run(w.Poll)
 				}
 

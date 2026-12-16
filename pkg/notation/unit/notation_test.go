@@ -142,7 +142,7 @@ func TestWithoutRemovesKey(t *testing.T) {
 		t,
 		"{\n\t\"Inner\": null,\n\t\"Name\": \"a\"\n}",
 		notation.MarshalIndent(
-			notation.Without(
+			notation.Drop(
 				fixture.NewWrapped(
 					"a",
 					nil,
@@ -159,7 +159,7 @@ func TestWithoutRemovesNestedKey(t *testing.T) {
 		t,
 		"{\n\t\"Inner\": {\n\t\t\"Inner\": null,\n\t\t\"Name\": \"b\"\n\t},\n\t\"Name\": \"a\"\n}",
 		notation.MarshalIndent(
-			notation.Without(
+			notation.Drop(
 				fixture.NewWrapped(
 					"a",
 					fixture.NewWrapped(
@@ -180,7 +180,7 @@ func TestWithoutRemovesKeyInSlice(t *testing.T) {
 		t,
 		"[\n\t{\n\t\t\"Inner\": null,\n\t\t\"Name\": \"a\"\n\t},\n\t{\n\t\t\"Inner\": null,\n\t\t\"Name\": \"b\"\n\t}\n]",
 		notation.MarshalIndent(
-			notation.Without(
+			notation.Drop(
 				[]*fixture.Wrapped{
 					fixture.NewWrapped(
 						"a",
@@ -204,13 +204,13 @@ func TestWithoutKeepsUnmatchedKey(t *testing.T) {
 		t,
 		"{\n\t\"Boolean\": false,\n\t\"Float\": 0,\n\t\"Integer\": 0,\n\t\"String\": \"a\"\n}",
 		notation.MarshalIndent(
-			notation.Without(fixture.NewPrimitives("a", 0, 0, false), "Raw"),
+			notation.Drop(fixture.NewPrimitives("a", 0, 0, false), "Raw"),
 		),
 	)
 }
 
 func TestWithoutScalar(t *testing.T) {
-	assert.Any(t, "a", notation.Without("a", "Raw"))
+	assert.Any(t, "a", notation.Drop("a", "Raw"))
 }
 
 func TestMustDecodeStream(t *testing.T) {

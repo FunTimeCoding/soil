@@ -26,5 +26,5 @@ func Mechanic(
 			r,
 			u.Mount,
 		).WithMiddleware(u.Recovery(r)),
-	).RunUntilSignal()
+	).Serve()
 }

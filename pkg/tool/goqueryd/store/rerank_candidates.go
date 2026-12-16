@@ -3,6 +3,7 @@ package store
 import (
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/result"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/search_option"
+	"slices"
 )
 
 func rerankCandidates(
@@ -41,7 +42,7 @@ func rerankCandidates(
 		s[i].Search.Source = "rerank"
 	}
 
-	sortByScore(s)
+	slices.SortFunc(s, compareRank)
 
 	return s
 }

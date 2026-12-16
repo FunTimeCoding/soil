@@ -19,10 +19,10 @@ func classify(
 	reason := refusal.Reason(body, http.StatusText(status))
 
 	if e := refusal.NewTable().
-		Without(http.StatusNotFound).
-		Without(http.StatusServiceUnavailable).
-		With(http.StatusBadRequest, errorsConstant.ValidationClass).
-		With(http.StatusUnprocessableEntity, errorsConstant.ValidationClass).
+		Drop(http.StatusNotFound).
+		Drop(http.StatusServiceUnavailable).
+		Override(http.StatusBadRequest, errorsConstant.ValidationClass).
+		Override(http.StatusUnprocessableEntity, errorsConstant.ValidationClass).
 		Classify(status, fmt.Sprintf("prometheus: %s", reason)); e != nil {
 		return e
 	}

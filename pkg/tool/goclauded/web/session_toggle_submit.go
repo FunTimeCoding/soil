@@ -3,7 +3,6 @@ package web
 import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/web/session_page"
-	"github.com/funtimecoding/soil/pkg/web/form"
 	"net/http"
 )
 
@@ -15,7 +14,7 @@ func (s *Server) sessionToggleSubmit(
 	refused := s.toggle(
 		identifier,
 		q.FormValue(constant.ToggleField),
-		q.FormValue(constant.ToggleState) == constant.ToggleOn,
+		q.FormValue(constant.ToggleState) == constant.ToggleChecked,
 	)
 
 	if s.view.IsExtendedRequest(q) {
@@ -25,12 +24,13 @@ func (s *Server) sessionToggleSubmit(
 	}
 
 	if refused != nil {
-		form.IdentifierRedirect(
+		s.view.AnswerIdentifiedForm(
 			w,
 			q,
+			s.reporter,
+			refused,
 			session_page.Path(identifier),
 			constant.ToggleAction,
-			refused.Error(),
 			nil,
 		)
 

@@ -7,5 +7,5 @@ import (
 )
 
 func (s *Service) CreateTab(x context.Context) (*session.Session, error) {
-	return peer.Guarded(context.WithoutCancel(x), s.guard, s.client.CreateTab)
+	return peer.GuardedWrite(x, s.guard, s.client.CreateTab)
 }

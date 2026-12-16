@@ -12,8 +12,8 @@ func (s *Service) Post(
 	channel snowflake.ID,
 	text string,
 ) (*message.Message, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(context.Context) (*message.Message, error) {
 			return s.discord.PostSimple(channel, text)

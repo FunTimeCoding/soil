@@ -1,7 +1,6 @@
 package gopnsense
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gopnsensed/face"
 	"github.com/spf13/cobra"
@@ -17,11 +16,11 @@ func setHost(
 		Short: "Update a Dnsmasq host entry",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			a []string,
 		) {
 			t.EmitDone(
-				c.SetHost(context.Background(), a[0], *hostRequest(f), f.apply),
+				c.SetHost(command.Context(), a[0], *hostRequest(f), f.apply),
 			)
 		},
 	}

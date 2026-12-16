@@ -13,7 +13,7 @@ func (s *Server) RelatedTypes() []string {
 		constant.GetMemory,
 		map[string]any{constant.MemoryIdentifier: 1},
 	)
-	var parsed response.SlimMemoryWithHistory
+	var parsed response.SlimMemoryDetail
 	assert.FatalOnError(s.t, json.Unmarshal([]byte(raw), &parsed))
 	result := make([]string, 0, len(parsed.Related))
 

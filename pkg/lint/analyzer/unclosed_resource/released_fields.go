@@ -11,5 +11,5 @@ func releasedFields(
 	p *packages.Package,
 	methods map[string]*ast.FuncDecl,
 ) []fact.Release {
-	return releasedFrom(p, methods, constant.CloseMethod)
+	return reachedReleases(p, methods, constant.CloseMethod)
 }

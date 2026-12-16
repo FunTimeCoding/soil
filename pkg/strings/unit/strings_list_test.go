@@ -69,19 +69,19 @@ func TestFirstHalf(t *testing.T) {
 	)
 }
 
-func TestLinesAfter(t *testing.T) {
+func TestSuccessors(t *testing.T) {
 	assert.Strings(
 		t,
 		[]string{"c"},
-		strings.LinesAfter([]string{"a", "b", "c"}, "b"),
+		strings.Successors([]string{"a", "b", "c"}, "b"),
 	)
 }
 
-func TestRemoveFromList(t *testing.T) {
+func TestDifference(t *testing.T) {
 	assert.Any(
 		t,
 		[]string{"Bravo", "Charlie"},
-		strings.RemoveFromList(
+		strings.Difference(
 			[]string{
 				constant.UpperAlfa,
 				constant.UpperAlfa,
@@ -94,7 +94,7 @@ func TestRemoveFromList(t *testing.T) {
 	assert.Any(
 		t,
 		[]string{"Charlie"},
-		strings.RemoveFromList(
+		strings.Difference(
 			[]string{
 				constant.UpperAlfa,
 				constant.UpperAlfa,

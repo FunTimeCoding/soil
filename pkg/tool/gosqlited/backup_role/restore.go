@@ -12,7 +12,7 @@ func (r *Role) Restore(
 	name string,
 	target string,
 ) (string, error) {
-	if target != relationalConstant.RestoreInPlace {
+	if target != relationalConstant.RestoreReplace {
 		return "", validation.New(relationalConstant.TargetRefused, target)
 	}
 

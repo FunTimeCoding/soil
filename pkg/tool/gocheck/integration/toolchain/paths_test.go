@@ -99,7 +99,7 @@ func TestPathsWithReachRefusedBeforeDaemon(t *testing.T) {
 	o.Paths = []string{"doc"}
 	o.Transcript = "session.jsonl"
 	o.SourceDaemon = c.SourceDaemon()
-	_, e := gocheck.Check(o)
+	_, e := gocheck.Check(t.Context(), o)
 	assert.True(t, validation.Is(e))
 }
 
@@ -183,7 +183,7 @@ func TestDelegatedPathsMatchLocalRun(t *testing.T) {
 	remote.Root = root
 	remote.Paths = []string{"pkg/response/note.go"}
 	remote.SourceDaemon = c.SourceDaemon()
-	actual, delegated, f := gocheck.Delegate(remote)
+	actual, delegated, f := gocheck.Delegate(t.Context(), remote)
 	assert.FatalOnError(t, f)
 	assert.True(t, delegated)
 	assert.Exported(t, expected, actual)
@@ -205,7 +205,7 @@ func TestDelegatedCommentMatchesLocalRun(t *testing.T) {
 	remote.Paths = []string{"pkg/echo"}
 	remote.Comment = true
 	remote.SourceDaemon = c.SourceDaemon()
-	actual, delegated, f := gocheck.Delegate(remote)
+	actual, delegated, f := gocheck.Delegate(t.Context(), remote)
 	assert.FatalOnError(t, f)
 	assert.True(t, delegated)
 	assert.Exported(t, expected, actual)

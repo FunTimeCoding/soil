@@ -13,21 +13,10 @@ import (
 func New(
 	l *locator.Locator,
 	a face.Authorizer,
-	o ...Option,
+	o ...stall_client.Option,
 ) *Client {
 	result := &Client{base: l, authorizer: a}
-
-	for _, f := range o {
-		f(result)
-	}
-
-	b := stall_client.New().Traced()
-
-	if result.long {
-		b.Long()
-	}
-
-	result.pool = b.Build()
+	result.pool = stall_client.New().Traced().Apply(o...).Build()
 	c, e := client.NewClientWithResponses(
 		l.String(),
 		client.WithHTTPClient(result.pool.Client()),

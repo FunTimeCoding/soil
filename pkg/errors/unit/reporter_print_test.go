@@ -56,7 +56,7 @@ func TestPrintingReporterPrintsCapturedException(t *testing.T) {
 func TestPrintingReporterPrintsCaptureContext(t *testing.T) {
 	var b bytes.Buffer
 	r := reporter_tester.New(t).Printing(&b)
-	r.CaptureWithContext(
+	r.CaptureDetail(
 		fmt.Errorf("embed refused"),
 		"request",
 		map[string]any{"model": "bravo"},

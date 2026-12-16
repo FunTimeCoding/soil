@@ -11,8 +11,8 @@ func (s *Service) CreateNote(
 	linkIdentifier int,
 	text string,
 ) (*note.Note, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*note.Note, error) {
 			return s.client.CreateNote(y, linkIdentifier, text)

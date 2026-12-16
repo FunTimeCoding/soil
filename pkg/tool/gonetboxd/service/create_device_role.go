@@ -11,8 +11,8 @@ func (s *Service) CreateDeviceRole(
 	name string,
 	virtualMachine bool,
 ) (*device_role.Role, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*device_role.Role, error) {
 			return s.client.CreateDeviceRole(y, name, virtualMachine)

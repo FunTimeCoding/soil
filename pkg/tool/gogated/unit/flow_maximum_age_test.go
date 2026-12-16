@@ -14,7 +14,7 @@ import (
 )
 
 func TestMaximumAgeExceededAsksAgain(t *testing.T) {
-	c := clock_tester.NewAt(time.Now())
+	c := clock_tester.New(time.Now())
 	o := flow_tester.New(t, base.WithClock(c.Now))
 	r := o.Register([]string{"https://localhost/callback"})
 	first := o.Authorize(r.ClientIdentifier, "https://localhost/callback")
@@ -31,7 +31,7 @@ func TestMaximumAgeExceededAsksAgain(t *testing.T) {
 }
 
 func TestMaximumAgeWithinResumes(t *testing.T) {
-	c := clock_tester.NewAt(time.Now())
+	c := clock_tester.New(time.Now())
 	o := flow_tester.New(t, base.WithClock(c.Now))
 	r := o.Register([]string{"https://localhost/callback"})
 	first := o.Authorize(r.ClientIdentifier, "https://localhost/callback")

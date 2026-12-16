@@ -21,7 +21,6 @@ func New(t *testing.T) *Server {
 	s := model_context_server.New(t, &o.Web)
 	r := memory.New()
 	d := daemon.New(o, logger.New(t.Context()), r, mock_recorder.New())
-	t.Cleanup(d.Close)
 	s.Mount(d)
 
 	return &Server{

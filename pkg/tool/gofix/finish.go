@@ -3,38 +3,33 @@ package gofix
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
-	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/tool/gofix/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gofix/workspace"
 )
 
-func finish(
-	w *workspace.Workspace,
-	r *output.Results,
-) {
-	if w.Stacked() {
+func (r *run) finish() {
+	if r.workspace.Stacked() {
 		return
 	}
 
-	if w.Diff() {
-		PrintChanges(w.Changes())
+	if r.workspace.Diff() {
+		PrintChanges(r.workspace.Changes())
 
 		return
 	}
 
-	changed, e := w.Commit()
+	changed, e := r.workspace.Commit()
 	errors.PanicOnError(e)
 
 	if len(changed) == 0 {
 		return
 	}
 
-	for _, c := range r.Entries {
+	for _, c := range r.results.Entries {
 		c.Fixed = false
 	}
 
 	for _, path := range changed {
-		r.AddConcern(
+		r.results.AddConcern(
 			concern.NewFile(
 				constant.ConcernConcurrentWrite,
 				"changed since it was read - nothing written, run again",

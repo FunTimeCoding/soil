@@ -1,7 +1,6 @@
 package gosource
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gosource/constant"
@@ -21,11 +20,11 @@ func usage(
 		Short: "Report a struct type's usages - each method's callers, calls, reads, uses and tables, as JSON",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			arguments []string,
 		) {
 			r, e := c.GetUsage(
-				context.Background(),
+				command.Context(),
 				&client.GetUsageParams{
 					Module:  module,
 					Package: arguments[0],

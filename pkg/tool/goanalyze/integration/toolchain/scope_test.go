@@ -69,7 +69,7 @@ func TestCachedFactsFollowHelperBody(t *testing.T) {
 	o := s.Options(directory, false, "./caller/...")
 	testutil.AssertNotBlockedContains(t, s.Analyze(o), "never closed")
 	testutil.AssertNotBlockedContains(t, s.Analyze(o), "never closed")
-	s.HelperWithoutCleanup(directory)
+	s.LeakingHelper(directory)
 	testutil.AssertBlockedContains(t, s.Analyze(o), "s is never closed")
 	s.HelperModule(directory, "example")
 	testutil.AssertNotBlockedContains(t, s.Analyze(o), "never closed")

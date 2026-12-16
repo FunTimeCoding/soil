@@ -16,8 +16,8 @@ func (s *Service) EditView(
 		return nil, validation.New("old_string is required")
 	}
 
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*view.View, error) {
 			return s.client.EditView(

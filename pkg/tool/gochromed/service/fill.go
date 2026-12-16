@@ -33,8 +33,8 @@ func (s *Service) Fill(
 
 	p := s.chromium.Page(t.Identifier)
 
-	if g := s.guard.Attempt(
-		context.WithoutCancel(x),
+	if g := s.guard.Write(
+		x,
 		func(y context.Context) error {
 			return p.FillNode(y, node, r.Value, r.Direct)
 		},

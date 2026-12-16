@@ -15,7 +15,7 @@ func resolvedCache(r face.Reporter) *pointer_cache.Cache {
 		cached string,
 		fresh string,
 	) {
-		r.CaptureWithContext(
+		r.CaptureDetail(
 			unexpected.Format(
 				"pointer cache missed a dependency: %s",
 				document,

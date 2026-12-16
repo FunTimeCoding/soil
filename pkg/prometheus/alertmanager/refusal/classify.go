@@ -26,7 +26,7 @@ func Classify(e error) error {
 
 	text := reason(e, code)
 
-	if classified := refusal.NewTable().With(
+	if classified := refusal.NewTable().Override(
 		http.StatusBadRequest,
 		errorsConstant.ValidationClass,
 	).Classify(

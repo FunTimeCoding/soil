@@ -39,5 +39,5 @@ func Run(
 		).WithMiddleware(web.RecoveryMiddleware(r)),
 	).WithServer(
 		server.New(constant.Identity, &o.Metric, r, m.Mount),
-	).RunUntilSignal()
+	).Serve()
 }

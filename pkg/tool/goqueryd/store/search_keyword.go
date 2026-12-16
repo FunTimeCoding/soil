@@ -41,7 +41,7 @@ func (s *Store) SearchKeyword(
 		JOIN document d ON d.identifier = fm.rowid
 		JOIN content ON content.hash = d.hash`
 	arguments := []any{fullTextSearch, limit * 10}
-	joins, joinArguments := metadataJoins(withoutSourceType(metadata))
+	joins, joinArguments := metadataJoins(dropSourceType(metadata))
 
 	if joins != "" {
 		sql = join.Space(sql, joins)

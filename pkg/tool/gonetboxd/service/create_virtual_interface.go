@@ -11,8 +11,8 @@ func (s *Service) CreateVirtualInterface(
 	machine string,
 	name string,
 ) (*netbox.VMInterface, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*netbox.VMInterface, error) {
 			m, e := s.client.VirtualMachine(y, machine)

@@ -1,7 +1,6 @@
 package godirectory
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/face"
 	"github.com/funtimecoding/soil/pkg/tool/godirectoryd/generated/client"
@@ -17,12 +16,12 @@ func groupAdd(
 		Short: "Add a user to a group",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			a []string,
 		) {
 			t.EmitValue(
 				c.PostGroupNameMember(
-					context.Background(),
+					command.Context(),
 					a[0],
 					client.PostGroupNameMemberJSONRequestBody{Account: a[1]},
 				),

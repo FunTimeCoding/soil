@@ -2,6 +2,7 @@ package server
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
+	"github.com/funtimecoding/soil/pkg/feed"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/reader"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/store/record"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/constant"
@@ -10,7 +11,7 @@ import (
 
 func (s *Server) alertRecords(
 	p server.GetAlertsParams,
-) ([]record.Record, error) {
+) (*feed.Page[record.Record], error) {
 	selectors := 0
 
 	for _, given := range []bool{
@@ -29,13 +30,14 @@ func (s *Server) alertRecords(
 
 	switch {
 	case p.Name != nil:
-		return s.service.Alerts(*p.Name)
+		v, e := s.service.Alerts(*p.Name)
+
+		return feed.Whole(v), e
 	case p.After != nil:
-		return s.service.NewerAlerts(
-			uint(max(*p.After, 0)),
-			reader.Page(p.Limit),
-		)
+		return s.service.AlertFeed(uint(max(*p.After, 0)), reader.Page(p.Limit))
 	}
 
-	return s.service.AlertsByIdentifier(reader.Identifiers(*p.Identifier))
+	v, e := s.service.AlertsByIdentifier(reader.Identifiers(*p.Identifier))
+
+	return feed.Whole(v), e
 }

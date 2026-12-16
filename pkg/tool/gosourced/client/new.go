@@ -13,8 +13,9 @@ import (
 func New(
 	l *locator.Locator,
 	a face.Authorizer,
+	o ...stall_client.Option,
 ) *Client {
-	p := stall_client.New().Traced().Long().Build()
+	p := stall_client.New().Traced().Long().Apply(o...).Build()
 	c, e := client.NewClientWithResponses(
 		l.String(),
 		client.WithHTTPClient(p.Client()),

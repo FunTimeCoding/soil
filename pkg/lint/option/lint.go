@@ -9,20 +9,20 @@ import (
 )
 
 type Lint struct {
-	Layer        *layer.Layer
-	Trees        *warm_forest.Forest
-	Documents    *document_cache.Cache
-	Resolved     *pointer_cache.Cache
-	Trace        io.Writer
-	Skips        []string
-	Skipped      func(string) bool
-	ReflowSkips  []string
-	Scopes       []string
-	Registries   []string
-	Verbose      bool
-	Unchecked    bool
-	Fix          bool
-	Summary      bool
-	Metadata     bool
-	BeforeCommit func()
+	Layer       *layer.Layer
+	Trees       *warm_forest.Forest
+	Documents   *document_cache.Cache
+	Resolved    *pointer_cache.Cache
+	Trace       io.Writer
+	Skips       []string
+	Skipped     func(string) bool
+	ReflowSkips []string
+	Scopes      []string
+	Registries  []string
+	Verbose     bool
+	Unchecked   bool
+	Fix         bool
+	Summary     bool
+	Metadata    bool
+	CommitHook  func()
 }

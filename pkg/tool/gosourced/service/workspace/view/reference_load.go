@@ -44,7 +44,11 @@ func (v *View) ReferenceLoad(
 		patterns = append(patterns, targetPackagePath)
 	}
 
-	first, set, e := load.Packages(directory, v.Tags(directory), patterns...)
+	first, set, e := load.Packages(
+		directory,
+		v.Tags(directory),
+		nil,
+		patterns...)
 
 	if e != nil {
 		return nil, nil, e
@@ -85,5 +89,5 @@ func (v *View) ReferenceLoad(
 		return wholeLoad(directory, snapshot, packagePath, targetPackagePath)
 	}
 
-	return load.Packages(directory, v.Tags(directory), patterns...)
+	return load.Packages(directory, v.Tags(directory), nil, patterns...)
 }

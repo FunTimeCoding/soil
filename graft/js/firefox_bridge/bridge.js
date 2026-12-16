@@ -342,7 +342,7 @@ async function updateGroup(params) {
   return { group_id: groupId, ...update };
 }
 
-async function waitFor(params) {
+async function awaitLoad(params) {
   const tabId = params.tab_id;
   const timeout = params.timeout || WAIT_TIMEOUT;
   await waitForSettle(tabId, timeout);
@@ -484,7 +484,7 @@ const methods = {
   group_tabs: groupTabs,
   ungroup_tab: ungroupTab,
   update_group: updateGroup,
-  wait_for: waitFor,
+  await_load: awaitLoad,
   evaluate: evaluate,
   click: click,
   fill: fill,

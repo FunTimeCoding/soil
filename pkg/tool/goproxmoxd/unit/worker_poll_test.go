@@ -13,7 +13,7 @@ func TestPollCollectsResources(t *testing.T) {
 	o := worker_tester.New(t)
 	o.Populate()
 	w := o.Worker()
-	w.Poll()
+	w.Poll(t.Context())
 	assert.Integer(
 		t,
 		2,
@@ -48,9 +48,9 @@ func TestPollFailureClearsResources(t *testing.T) {
 	o := worker_tester.New(t)
 	o.Populate()
 	w := o.Worker()
-	w.Poll()
+	w.Poll(t.Context())
 	o.Alfa().Hypervisor.SetFailure(errors.New("hypervisor unreachable"))
-	w.Poll()
+	w.Poll(t.Context())
 	assert.Integer(
 		t,
 		0,

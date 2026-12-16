@@ -34,8 +34,8 @@ func (c *Client) GetStatus(
 		return nil, not_found.Format("instance %s", name)
 	}
 
-	if c.afterStatus != nil {
-		c.afterStatus()
+	if c.statusHook != nil {
+		c.statusHook()
 	}
 
 	return result, nil

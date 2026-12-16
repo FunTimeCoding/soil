@@ -90,7 +90,7 @@ func TestUntrustedCertificateIsUnreachable(t *testing.T) {
 	_, e := trusting.Bytes(request.Absolute(s.URL))
 	assert.True(t, unreachable.Is(e))
 	assert.StringContains(t, "untrusted certificate", e.Error())
-	p := stall_client.New().Insecure().Build()
+	p := stall_client.New().Untrusted().Build()
 	defer p.Close()
 	insecure := requester.New(locator.New("unused.example"))
 	defer insecure.Close()

@@ -1,8 +1,10 @@
 package reconciler
 
-func (r *Reconciler) Reconcile() {
+import "context"
+
+func (r *Reconciler) Reconcile(x context.Context) {
 	for _, hypervisor := range r.inventory.Names() {
-		p, e := r.service.Reconcile(r.context, hypervisor, false, true)
+		p, e := r.service.Reconcile(x, hypervisor, false, true)
 
 		if e != nil {
 			r.fail(hypervisor, e)

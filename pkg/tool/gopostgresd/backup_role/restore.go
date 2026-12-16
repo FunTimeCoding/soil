@@ -17,7 +17,7 @@ func (r *Role) Restore(
 	switch target {
 	case relationalConstant.RestoreBeside:
 		return r.backup.Restore(x, instance, name, "")
-	case relationalConstant.RestoreInPlace:
+	case relationalConstant.RestoreReplace:
 		i, found := r.inventory.Find(instance)
 
 		if !found {

@@ -13,10 +13,10 @@ const (
 	StatusUsage = "status"
 	LogoutUsage = "logout"
 
-	OpeningFormat  = "Opening gate in your browser - if it does not open: %s"
-	SignedInFormat = "Signed in as %s"
-	StatusFormat   = "%s - signed in since %s"
-	SignedOut      = "Signed out"
-	NotSignedIn    = "Not signed in"
-	SinceLayout    = "2 Jan 15:04"
+	OpeningFormat      = "Opening gate in your browser - if it does not open: %s"
+	SignedInFormat     = "Signed in as %s"
+	StatusFormat       = "%s - signed in since %s"
+	SignedOut          = "Signed out"
+	NotSignedIn        = "Not signed in"
+	SessionStartLayout = "2 Jan 15:04"
 )

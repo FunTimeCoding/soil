@@ -11,6 +11,6 @@ func (s *Server) ListFavoritePages(
 	_ server.ListFavoritePagesRequestObject,
 ) (server.ListFavoritePagesResponseObject, error) {
 	return server.ListFavoritePages200JSONResponse(
-		convert.ConfluencePagesFromPages(s.service.FavoritePages()),
+		convert.ConfluencePages(s.service.FavoritePages()),
 	), nil
 }

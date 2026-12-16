@@ -9,5 +9,5 @@ func (c *Client) Page(
 	x context.Context,
 	identifier string,
 ) (*page.Page, error) {
-	return c.pageWithStatus(x, identifier, "")
+	return c.fetchPage(x, identifier, "")
 }

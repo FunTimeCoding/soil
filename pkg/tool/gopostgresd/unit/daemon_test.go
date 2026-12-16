@@ -33,7 +33,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 	goleak.VerifyNone(t, before)
 }
 
-func TestDaemonHandsOneGuardPerInstanceToLifecycle(t *testing.T) {
+func TestDaemonHandsGuardsAndPrunerToLifecycle(t *testing.T) {
 	s := base.New(t, service_tester.WithInstances("alfa", "bravo"))
-	assert.Count(t, 2, s.Daemon().Workers())
+	assert.Count(t, 3, s.Daemon().Workers())
 }

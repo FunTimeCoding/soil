@@ -26,6 +26,7 @@ func (s *Server) CreateInterface(
 		r.Body.Name,
 		r.Body.Type,
 		address,
+		r.Body.ManagementOnly != nil && *r.Body.ManagementOnly,
 	)
 
 	if not_found.Is(e) {

@@ -14,6 +14,7 @@ func (s *Service) CreateInterface(
 	name string,
 	interfaceType string,
 	address string,
+	managementOnly bool,
 ) (*network.Interface, error) {
 	var h net.HardwareAddr
 
@@ -26,8 +27,8 @@ func (s *Service) CreateInterface(
 		}
 	}
 
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*network.Interface, error) {
 			d, e := s.client.Device(y, device)
@@ -45,6 +46,19 @@ func (s *Service) CreateInterface(
 
 			if e != nil {
 				return nil, e
+			}
+
+			if managementOnly {
+				result, e = s.client.SetInterfaceManagementOnly(
+					y,
+					d,
+					name,
+					true,
+				)
+
+				if e != nil {
+					return nil, e
+				}
 			}
 
 			if h == nil {

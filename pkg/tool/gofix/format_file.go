@@ -17,7 +17,7 @@ func formatFile(
 		converged := false
 
 		for range constant.MaxFormatPasses {
-			changes, next, e := formatPass(name, result.Source, collapse)
+			changes, next, e := formatRound(name, result.Source, collapse)
 
 			if e != nil {
 				return nil, e

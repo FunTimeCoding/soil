@@ -13,25 +13,10 @@ import (
 func New(
 	l *locator.Locator,
 	a face.Authorizer,
-	o ...Option,
+	o ...stall_client.Option,
 ) *Client {
 	result := &Client{base: l.String(), authorizer: a}
-
-	for _, f := range o {
-		f(result)
-	}
-
-	b := stall_client.New().Traced().Timeout(result.timeout)
-
-	if result.long {
-		b.Long()
-	}
-
-	if result.untrusted {
-		b.Insecure()
-	}
-
-	result.pool = b.Build()
+	result.pool = stall_client.New().Traced().Apply(o...).Build()
 	generated, e := client.NewClientWithResponses(
 		result.base,
 		client.WithHTTPClient(result.pool.Client()),

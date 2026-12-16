@@ -4,8 +4,9 @@ import "time"
 
 const (
 	BackupKeepArgument = "backup-keep"
-	BackupKeepUsage    = "Age past which a backup other than an instance's newest is pruned after each new one; 0 keeps every backup"
+	BackupKeepUsage    = "Age past which a backup is pruned, after each new one and once a day; 0 keeps every backup"
 	BackupKeepDefault  = 7 * 24 * time.Hour
+	PruneInterval      = 24 * time.Hour
 )
 
 const (

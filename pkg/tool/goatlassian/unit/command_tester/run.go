@@ -16,8 +16,7 @@ func Run(
 ) (string, string, int) {
 	t.Helper()
 
-	return terminal_tester.Run(
-		t,
+	return terminal_tester.NewRunner(t).Run(
 		func(m *terminal.Terminal) *cobra.Command {
 			return goatlassian.New(c, m)
 		},

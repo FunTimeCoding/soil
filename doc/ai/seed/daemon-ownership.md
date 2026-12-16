@@ -10,7 +10,34 @@ open work in a seed of its own. An item leaves this seed when it is done.
 
 ## Order
 
-1. A token missing a privilege, met by work no caller started, reaches no one:
+1. Every call carries its caller's context to the transport
+   (`error-handling/infrastructure.md`, Peers), with `context.Background()`
+   only at the roots: `main`, `Run`'s `Wait`, a constructor that dials, a
+   worker's own lifetime, a final drain from `Close`, a process's
+   `go:pkg/interrupt.Context`. A peer read passes the context it was given; a
+   peer write that must finish once begun - a notice, a pulse, a power change,
+   a saved record - goes through the guard's write form. It lands in four steps,
+   each a wave per daemon, proven by cancelled-caller tests against a double
+   that refuses a done context, as a transport does (`../runbook/refactor.md`,
+   Prove); a consuming repository keeps its own waves in its own seed:
+   1. Clients: every peer client method takes the context - goclauded's daemon
+      client does; the upstream clients still taking none are under Off the
+      full shape
+   2. Clocks: no clock here uses `NewEvery`, and goproxmoxd's worker and
+      reconciler and gosaltd's key sync tick on `pkg/worker`; the hand-rolled
+      loops left are under Off the full shape
+   3. Services, outside in: a placeholder threaded through every call site
+      gets its second pass in the tests too, as `t.Context()`. The
+      command-line tools follow in grouped waves, each surveyed first: the
+      root is in place (`entrypoint.md`), and a command still making its own
+      `context.Background()` - about 380 files here - passes `cmd.Context()`,
+      or a flat-flag tool's `Run` takes the root from `main`; a test calling a
+      command directly runs it through `ExecuteContext(t.Context())`, since
+      cobra sets the context only there
+   4. A goanalyze check refusing `context.Background()` and `context.TODO()`
+      outside the roots, installed once this repository and its consumers read
+      zero
+2. A token missing a privilege, met by work no caller started, reaches no one:
    `go:pkg/worker`'s `Poll` and the per-daemon copies beside it capture only
    what `go:pkg/errors/classify.Reportable` says, which keeps `forbidden` quiet,
    and log a line instead. That is a condition, not a fault, so it closes
@@ -20,7 +47,7 @@ open work in a seed of its own. An item leaves this seed when it is done.
    helper. The sites:
    `grep -rln 'classify.Reportable' --include=*.go pkg | grep -vE '/(server|model_context|web)/|_test.go'`
    (`go:pkg/generative/mark/response` is MCP's own answer and stays)
-2. Selection rides on the MCP session of the legacy protocol versions.
+3. Selection rides on the MCP session of the legacy protocol versions.
    Protocol version 2026-07-28 drops protocol-level sessions, so moving to
    it needs another home for the choice
 
@@ -56,18 +83,7 @@ open work in a seed of its own. An item leaves this seed when it is done.
   gains it when a test needs it
 - gosecretd's `Merge` and `Remove` read the whole secret and put it back, so
   two writers at once can lose a key; KV v2's `Patch` merges on the server
-- goproxmoxd keeps its own inventory of hypervisors (`--inventory`, through
-  `go:pkg/inventory`) beside NetBox's devices, which it already reaches through
-  gonetboxd - two lists of one thing, which is why a node NetBox holds offline
-  stays a guarded instance. Deriving the instances from NetBox would leave one;
-  band and gopostgresd keep inventories of the same shape
-- gopostgresd's backup create runs `pg_dump` through the `Dump` seam outside
-  the instance's guard, so a dump during an outage fails on its own error path
-  rather than answering `unavailable`, and does not open the guard. Running it
-  through the guard only makes a known outage fail fast; to open the guard the
-  dump has to name its own connection failure, which is `pg_dump`'s text and
-  not one `go:pkg/errors/connection.Classify` knows - a probe of what it prints
-  first. Restore may share the shape
+
 - `unguarded_peer` reads only clients a package already holds beside a guard,
   so a peer that was never guarded is invisible to it - a clean run says every
   guarded peer is called inside its guard, not that every peer has one
@@ -100,25 +116,18 @@ open work in a seed of its own. An item leaves this seed when it is done.
   call already carries its caller's context, waiting for the client to take
   it
 - Clocks outside `pkg/worker`, each a `time.NewTicker` loop of its own:
-  goatlasd's, gogitlabd's, goproxmoxd's two, goqueryd's and gosproutd's
-  workers, goclauded's watcher and gauge, and gosaltd's key sync. gogitlabd's
-  digest notices pass `context.Background()` to the shared notifier, since its
-  polling has no tick context to give
+  goatlasd's and goqueryd's workers and goclauded's gauge already hand their
+  operation their own lifetime context, so moving them is one way to build a
+  clock, not a fix. gogitlabd's worker polls faster while a pipeline is
+  active, an interval `pkg/worker` does not offer yet; its digest notices pass
+  `context.Background()` to the shared notifier. goclauded's and gosproutd's
+  watchers are file-event streams with a sweep, not clocks, and stay as they
+  are
 - A Mattermost that accepts the socket and stalls the handshake holds a
   hold's `Close` up to gorilla's 45 s `HandshakeTimeout`; gomattermostd's
   watcher looks up an event's author over the client inside the socket's
   callback
-- Web form submits still calling `go:pkg/web/form.Redirect` themselves move onto
-  `view.AnswerForm` (`service-tool/web.md`, Form Errors), as godirectoryd's and
-  gocertificated's did: those without a class check show a fault as a form
-  refusal that reaches no one, and the rest write the check by hand. What is
-  left in a repository:
-  `grep -rln 'form\.\(Redirect\|IdentifierRedirect\)' --include=*.go pkg/tool | grep -v _test`.
-  A daemon's own form-answer helper folds into it rather than beside it. Once
-  soil and its consumers read zero, a goanalyze restricted call keeps
-  `form.Redirect` and `form.IdentifierRedirect` to `go:pkg/web/view`, so no
-  submit decides by hand again - whether the restricted-call mechanism exists as
-  the `First`/`Take` line above assumes is checked first
+
 - Upstream statuses are classified in three shapes -
   `go:pkg/web/refusal.Table`'s `With`, the requester's `WithStatus`, and
   hand-written switches in `go:pkg/proxmox/refusal_transport` (403 and the

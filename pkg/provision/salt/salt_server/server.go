@@ -13,6 +13,8 @@ type Server struct {
 	valid    string
 	seen     []string
 	answers  map[string]string
+	pending  []string
+	accepted []string
 	held     string
 	hold     chan struct{}
 	holding  chan struct{}

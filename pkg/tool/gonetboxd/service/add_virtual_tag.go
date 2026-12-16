@@ -11,8 +11,8 @@ func (s *Service) AddVirtualTag(
 	name string,
 	tag string,
 ) (*virtual_machine.Machine, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*virtual_machine.Machine, error) {
 			return s.client.AddVirtualTag(y, name, tag)

@@ -1,5 +1,5 @@
 package reconciler
 
 func (r *Reconciler) Close() {
-	r.cancel()
+	r.clock.Close()
 }

@@ -32,5 +32,5 @@ func Run(
 			},
 		).WithMiddleware(web.RecoveryMiddleware(r)).
 			WithProfiling(),
-	).RunUntilSignal()
+	).Serve()
 }

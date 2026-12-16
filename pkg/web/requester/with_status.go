@@ -4,7 +4,7 @@ func (r *Requester) WithStatus(
 	status int,
 	class string,
 ) *Requester {
-	r.table = r.table.With(status, class)
+	r.table = r.table.Override(status, class)
 
 	return r
 }

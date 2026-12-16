@@ -39,7 +39,7 @@ func TestCookiePageUnreadableProfileContent(t *testing.T) {
 	w.SetProfile(profile)
 	s := base.New(t, base.WithProfile(profile))
 	v := s.Served()
-	w.Cookies(constant.FixtureCookieTableWithoutDomain)
+	w.Cookies(constant.FixtureCookieHostTable)
 	assert.StringContains(
 		t,
 		"could not be read",

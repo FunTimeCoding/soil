@@ -1,7 +1,6 @@
 package gobserve
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/spf13/cobra"
 	"strings"
@@ -17,13 +16,13 @@ func dashboardExport(
 		Short: "Print a dashboard as Grafana holds it in the compact format; what the format cannot keep goes to stderr",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			arguments []string,
 		) {
 			o := c.Observe()
 			defer o.Close()
 			v, e := o.GetDashboardExport(
-				context.Background(),
+				command.Context(),
 				*instance,
 				arguments[0],
 			)

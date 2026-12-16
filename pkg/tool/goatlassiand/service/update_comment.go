@@ -11,8 +11,8 @@ func (s *Service) UpdateComment(
 	identifier string,
 	body string,
 ) error {
-	return s.jiraGuard.Attempt(
-		context.WithoutCancel(x),
+	return s.jiraGuard.Write(
+		x,
 		func(y context.Context) error {
 			return s.jira.UpdateComment(
 				y,

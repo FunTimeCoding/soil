@@ -20,7 +20,7 @@ import (
 func TestPostsFollowsPastCappedPageAndMerges(t *testing.T) {
 	capped := &model.PostList{Posts: map[string]*model.Post{}}
 
-	for i := range constant.MattermostSinceChunkThreshold {
+	for i := range constant.MattermostFeedPageSize {
 		identifier := fmt.Sprintf("bravo%d", i)
 		capped.Order = append(capped.Order, identifier)
 		capped.Posts[identifier] = &model.Post{

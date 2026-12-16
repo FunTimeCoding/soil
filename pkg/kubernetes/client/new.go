@@ -19,7 +19,7 @@ func New(
 	if len(clusters) == 0 {
 		names, f := client_configuration.Contexts(configurationPath)
 		errors.PanicOnError(f)
-		clusters = client_configuration.WithoutExtended(names)
+		clusters = client_configuration.DropExtended(names)
 	}
 
 	for _, l := range clusters {

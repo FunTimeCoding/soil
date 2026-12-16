@@ -14,7 +14,7 @@ func shutdown(x *Context) *cobra.Command {
 		Short: "Ask the operating system to shut down, or cut power with --force",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
 			description := constant.ShutdownDescription
@@ -24,6 +24,7 @@ func shutdown(x *Context) *cobra.Command {
 			}
 
 			requestPower(
+				command.Context(),
 				x,
 				client.PowerRequestOperationShutdown,
 				forced,

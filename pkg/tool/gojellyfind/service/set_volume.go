@@ -18,8 +18,8 @@ func (s *Service) SetVolume(
 		return validation.New("level must be between 0 and 100")
 	}
 
-	return s.guard.Attempt(
-		context.WithoutCancel(x),
+	return s.guard.Write(
+		x,
 		func(y context.Context) error {
 			return s.client.SetVolume(y, sessionIdentifier, level)
 		},

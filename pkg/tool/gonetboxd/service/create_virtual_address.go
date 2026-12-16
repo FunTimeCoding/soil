@@ -14,8 +14,8 @@ func (s *Service) CreateVirtualAddress(
 	status string,
 	domainName string,
 ) (*internet_address.Address, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*internet_address.Address, error) {
 			m, e := s.client.VirtualMachine(y, machine)

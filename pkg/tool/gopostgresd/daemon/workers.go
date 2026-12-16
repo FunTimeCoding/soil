@@ -14,5 +14,5 @@ func (d *Daemon) Workers() []face.Worker {
 		result = append(result, p.Guard())
 	}
 
-	return result
+	return append(result, d.pruner)
 }

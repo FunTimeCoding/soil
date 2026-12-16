@@ -13,8 +13,8 @@ func (s *Service) CreateLink(
 	listIdentifier int,
 	tags []string,
 ) (*link.Link, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*link.Link, error) {
 			return s.client.CreateLink(y, l, title, listIdentifier, tags)

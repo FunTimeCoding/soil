@@ -17,8 +17,8 @@ func (s *Service) Services(
 		return nil, validation.New(constant.ParentNotOne)
 	}
 
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) ([]*service.Service, error) {
 			if device != "" {

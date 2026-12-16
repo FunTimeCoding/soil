@@ -2,6 +2,7 @@ package backup
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational/types/backup"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/inventory/instance"
 	"time"
@@ -10,9 +11,13 @@ import (
 func (s *Service) written(
 	x context.Context,
 	i *instance.Instance,
+	guard *peer.Guard,
 	path string,
 ) (*backup.Backup, error) {
-	if e := s.dump.Dump(x, i, path); e != nil {
+	if e := guard.Attempt(
+		x,
+		func(y context.Context) error { return s.dump.Dump(y, i, path) },
+	); e != nil {
 		return nil, e
 	}
 

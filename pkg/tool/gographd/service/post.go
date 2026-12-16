@@ -33,8 +33,8 @@ func (s *Service) post(
 		).ReplaceAllLiteralString(text, join.Empty("@", m.Name))
 	}
 
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*message.Message, error) {
 			return s.client.Post(y, d, text, mentioned)

@@ -39,7 +39,7 @@ func (s *Service) ExtractType(
 				)
 			}
 
-			return s.extractTypeThrough(
+			return s.extractTypeBody(
 				v,
 				d,
 				packagePath,

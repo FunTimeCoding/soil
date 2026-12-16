@@ -19,8 +19,8 @@ func (s *Service) SendKeys(
 
 	interval = max(interval, s.keyInterval)
 
-	return s.guard.Attempt(
-		context.WithoutCancel(x),
+	return s.guard.Write(
+		x,
 		func(y context.Context) error {
 			for i, key := range keys {
 				if i > 0 {

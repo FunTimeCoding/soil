@@ -12,8 +12,8 @@ func (s *Service) UpdateAddress(
 	identifier int64,
 	d *address_change.Change,
 ) (*internet_address.Address, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*internet_address.Address, error) {
 			return s.client.UpdateAddress(y, identifier, d)

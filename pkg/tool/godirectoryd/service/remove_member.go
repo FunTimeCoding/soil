@@ -28,8 +28,8 @@ func (s *Service) RemoveMember(
 		slices.Clone(current.Member),
 		func(m string) bool { return m == account },
 	)
-	f := s.guard.Attempt(
-		context.WithoutCancel(x),
+	f := s.guard.Write(
+		x,
 		func(y context.Context) error {
 			return s.directory.Modify(
 				y,

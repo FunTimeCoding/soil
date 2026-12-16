@@ -6,13 +6,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/peer/outage_tracker"
 	"github.com/funtimecoding/soil/pkg/time/clock_tester"
+	timeConstant "github.com/funtimecoding/soil/pkg/time/constant"
 	"github.com/funtimecoding/soil/pkg/web/outage_tester"
 	"testing"
 	"time"
 )
 
 func TestNotedOutageLogsItsEdgesButNeverReports(t *testing.T) {
-	c := clock_tester.New()
+	c := clock_tester.New(timeConstant.ClockTesterStart)
 	m := memory.New()
 	r := outage_tracker.New(m).WithClock(c.Now)
 	down, e := r.Note("ilo", outage_tester.RefusedDial())

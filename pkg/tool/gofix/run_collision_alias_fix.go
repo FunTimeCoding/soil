@@ -12,13 +12,7 @@ func RunCollisionAliasFix(
 	diff bool,
 	r *output.Results,
 ) {
-	w := workspace.New(diff, directory)
-	aliasThrough(
-		patterns,
-		directory,
-		newAliasMode(false, appliesWhole, ours),
-		w,
-		r,
-	)
-	finish(w, r)
+	n := newRun(workspace.New(diff, directory), r)
+	n.aliasPass(patterns, directory, newAliasMode(false, appliesWhole, ours))
+	n.finish()
 }

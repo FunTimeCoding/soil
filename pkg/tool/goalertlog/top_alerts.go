@@ -1,7 +1,6 @@
 package goalertlog
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	soilTime "github.com/funtimecoding/soil/pkg/time"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/face"
@@ -22,7 +21,7 @@ func topAlerts(
 		Short: "List the most frequent alerts in a window",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
 			to := time.Now()
@@ -39,7 +38,7 @@ func topAlerts(
 
 			t.EmitValue(
 				c.GetTopAlerts(
-					context.Background(),
+					command.Context(),
 					&client.GetTopAlertsParams{
 						N:     &count,
 						Start: &from,

@@ -11,8 +11,8 @@ func (s *Service) UpdateList(
 	identifier int,
 	patch map[string]any,
 ) (*list.List, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*list.List, error) {
 			return s.client.UpdateList(y, identifier, patch)

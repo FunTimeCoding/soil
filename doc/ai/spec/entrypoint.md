@@ -80,7 +80,7 @@ func main() {
 	s := instrument.NewCommandLine(gopostgresConstant.Identity)
 	defer func() { s.Flush(recover()) }()
 	t := terminal.New(s)
-	c := client.NewEnvironment(client.WithLong())
+	c := client.NewEnvironment(stall_client.WithLong())
 	defer c.Close()
 	o := gopostgres.New(c, t)
 	argument.CobraInstrument(o, s)
@@ -93,6 +93,14 @@ Each subcommand has its own file and receives the command context, which
 carries the client's face, the terminal and the persistent flags such as
 `--instance` (`multi-instance.md`); a subcommand binds its own flags to local
 variables (`pkg/tool/gopostgres/`).
+
+A process has one root context, made by `go:pkg/interrupt.Context`: the first
+Ctrl-C or SIGTERM cancels it, and a process still running two seconds later -
+or after a second signal - exits 130. `argument.CobraExecute` runs the commands
+under it, so a subcommand passes `cmd.Context()` to its client rather than
+making its own; a flat-flag tool's `main` takes the root itself and hands it to
+`Run`. A started write therefore finishes on Ctrl-C (`error-handling/
+infrastructure.md`) and a read stops.
 
 A tool fronting several systems has one level per system, named like its MCP
 tool prefixes: `goatlassian jira search-issues` beside the `jira_search` tool.
@@ -141,6 +149,7 @@ A binary whose environment we don't control records no telemetry and starts
 | 0 | success |
 | 1 | any failure |
 | 2 | usage error from flag parsing |
+| 130 | interrupted - a cancellation the root caused, never reported |
 
 The kind of failure travels in the response body, not the exit code
 (`error-handling/README.md`, Answering an error).

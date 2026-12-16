@@ -11,7 +11,7 @@ func RunFormatFix(
 	diff bool,
 	r *output.Results,
 ) {
-	w := workspace.New(diff, directory)
-	formatThrough(patterns, directory, w, r)
-	finish(w, r)
+	n := newRun(workspace.New(diff, directory), r)
+	n.formatPass(patterns, directory)
+	n.finish()
 }

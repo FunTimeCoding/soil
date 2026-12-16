@@ -39,8 +39,8 @@ func (s *Service) EditPage(
 		status = atlassianConstant.ConfluenceDraftStatus
 	}
 
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.confluenceGuard,
 		func(y context.Context) (*page.Page, error) {
 			return s.confluence.PutPage(

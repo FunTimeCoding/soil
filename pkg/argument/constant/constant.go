@@ -50,20 +50,20 @@ const (
 )
 
 const (
-	Baseline  = "baseline"
-	Depth     = "depth"
-	Duration  = "duration"
-	End       = "end"
-	Interval  = "interval"
-	Limit     = "limit"
-	Minimum   = "minimum"
-	Months    = "months"
-	Schedule  = "schedule"
-	Since     = "since"
-	Threshold = "threshold"
-	Timeout   = "timeout"
-	Tolerance = "tolerance"
-	Top       = "top"
+	Baseline   = "baseline"
+	Depth      = "depth"
+	Duration   = "duration"
+	End        = "end"
+	Interval   = "interval"
+	Limit      = "limit"
+	Minimum    = "minimum"
+	Months     = "months"
+	Schedule   = "schedule"
+	MaximumAge = "since"
+	Threshold  = "threshold"
+	Timeout    = "timeout"
+	Tolerance  = "tolerance"
+	Top        = "top"
 )
 
 const (

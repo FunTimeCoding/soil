@@ -18,8 +18,8 @@ func (s *Service) SetVirtualInterfacePhysicalAddress(
 		return nil, e
 	}
 
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*netbox.VMInterface, error) {
 			m, f := s.client.VirtualMachine(y, machine)

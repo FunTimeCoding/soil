@@ -22,7 +22,7 @@ func (r *Runner) reportDownstream(
 		return
 	}
 
-	r.reporter.CaptureWithContext(
+	r.reporter.CaptureDetail(
 		e,
 		constant.DownstreamContext,
 		map[string]any{

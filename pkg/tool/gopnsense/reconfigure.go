@@ -1,7 +1,6 @@
 package gopnsense
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gopnsensed/face"
 	"github.com/spf13/cobra"
@@ -15,10 +14,10 @@ func reconfigure(
 		Use:   "reconfigure",
 		Short: "Apply pending Dnsmasq configuration",
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
-			t.EmitDone(c.ReconfigureDnsmasq(context.Background()))
+			t.EmitDone(c.ReconfigureDnsmasq(command.Context()))
 		},
 	}
 }

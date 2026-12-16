@@ -14,11 +14,11 @@ func toggle(
 	name string,
 	lit bool,
 ) gomponents.Node {
-	state := constant.ToggleOn
+	state := constant.ToggleChecked
 	class := webConstant.OutlineClass
 
 	if lit {
-		state = constant.ToggleOff
+		state = constant.ToggleUnchecked
 		class = ""
 	}
 

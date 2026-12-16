@@ -11,12 +11,12 @@ import (
 )
 
 type Service struct {
-	inventory    *inventory.Inventory
-	workspace    *workspace.Service
-	commits      sync.Mutex
-	beforeCommit func()
-	memory       face.Client
-	guard        *peer.Guard
-	reporter     soilFace.Reporter
-	turns        *turn.Scheduler
+	inventory  *inventory.Inventory
+	workspace  *workspace.Service
+	commits    sync.Mutex
+	commitHook func()
+	memory     face.Client
+	guard      *peer.Guard
+	reporter   soilFace.Reporter
+	turns      *turn.Scheduler
 }

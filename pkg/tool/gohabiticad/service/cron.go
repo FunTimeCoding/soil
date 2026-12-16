@@ -7,5 +7,5 @@ import (
 )
 
 func (s *Service) Cron(x context.Context) (*cron.Cron, error) {
-	return peer.Guarded(context.WithoutCancel(x), s.guard, s.client.Cron)
+	return peer.GuardedWrite(x, s.guard, s.client.Cron)
 }

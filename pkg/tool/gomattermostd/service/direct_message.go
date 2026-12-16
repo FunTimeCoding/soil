@@ -11,8 +11,8 @@ func (s *Service) DirectMessage(
 	u *model.User,
 	text string,
 ) (*model.Post, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*model.Post, error) {
 			return s.mattermost.DirectMessage(y, u, text)

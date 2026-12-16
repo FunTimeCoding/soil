@@ -21,6 +21,6 @@ const FixtureCookieTable = `CREATE TABLE Cookies (
   partition_key TEXT NOT NULL DEFAULT ''
 )`
 
-const FixtureCookieTableWithoutDomain = `CREATE TABLE Cookies (name TEXT, value TEXT, host TEXT)`
+const FixtureCookieHostTable = `CREATE TABLE Cookies (name TEXT, value TEXT, host TEXT)`
 const FixtureCookiePathInsert = `INSERT INTO Cookies (name, value, domain, path, persistent) VALUES ('bravo', '2', ?, ?, 1)`
 const FixtureCookieInsert = `INSERT INTO Cookies (name, value, domain, path, persistent) VALUES ('alfa', '1', ?, '/', 1)`

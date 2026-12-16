@@ -9,9 +9,9 @@ import (
 
 func ParseGrace(text string) (*time.Duration, error) {
 	switch text {
-	case constant.CruiseOn:
+	case constant.CruiseEnabled:
 		return new(constant.CruiseGrace), nil
-	case constant.CruiseOff:
+	case constant.CruiseDisabled:
 		return new(time.Duration(0)), nil
 	}
 

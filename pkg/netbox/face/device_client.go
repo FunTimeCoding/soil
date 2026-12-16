@@ -68,6 +68,11 @@ type DeviceClient interface {
 		name string,
 		address string,
 	) (*device.Device, error)
+	SetDeviceOutOfBandAddress(
+		x context.Context,
+		name string,
+		address string,
+	) (*device.Device, error)
 	SetDeviceSerial(
 		x context.Context,
 		name string,

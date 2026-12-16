@@ -19,7 +19,7 @@ func Run(
 	l := i.Logger()
 	d := daemon.New(o, l, r, t)
 	defer d.Close()
-	lifecycle.New(l).WithServer(
+	lifecycle.New(l).WithWorkers(d.Workers()...).WithServer(
 		server.New(
 			constant.Identity,
 			&o.Web,
@@ -28,5 +28,5 @@ func Run(
 				d.Mount(g)
 			},
 		).WithMiddleware(d.Recovery(r)),
-	).RunUntilSignal()
+	).Serve()
 }

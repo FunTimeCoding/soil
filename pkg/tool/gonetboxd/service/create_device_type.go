@@ -11,8 +11,8 @@ func (s *Service) CreateDeviceType(
 	model string,
 	manufacturer string,
 ) (*device_type.Type, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*device_type.Type, error) {
 			m, e := s.client.Manufacturer(y, manufacturer)

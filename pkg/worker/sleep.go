@@ -8,5 +8,9 @@ func (w *Worker) sleep() bool {
 		return false
 	case <-time.After(w.Delay(time.Now())):
 		return true
+	case <-w.wake:
+		return true
+	case <-w.wakeOn:
+		return true
 	}
 }

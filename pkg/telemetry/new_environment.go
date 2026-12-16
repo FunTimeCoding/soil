@@ -4,9 +4,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/system/environment"
 	gotelemetrydConstant "github.com/funtimecoding/soil/pkg/tool/gotelemetryd/constant"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
+	"github.com/funtimecoding/soil/pkg/web/stall_client"
 )
 
-func NewEnvironment() *Client {
+func NewEnvironment(o ...stall_client.Option) *Client {
 	return New(
 		environment.Fallback(
 			gotelemetrydConstant.HostEnvironment,
@@ -14,5 +15,6 @@ func NewEnvironment() *Client {
 		),
 		environment.FallbackInteger(gotelemetrydConstant.PortEnvironment, 0),
 		environment.Exists(gotelemetrydConstant.InsecureEnvironment),
+		o...,
 	)
 }

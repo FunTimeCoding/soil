@@ -14,8 +14,8 @@ func (s *Service) CreateConfigurationContext(
 	payload map[string]any,
 	a *configuration_assignment.Assignment,
 ) (*configuration_context.Context, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*configuration_context.Context, error) {
 			return s.client.CreateConfigurationContext(

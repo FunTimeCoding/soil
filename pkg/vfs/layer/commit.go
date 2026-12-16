@@ -15,8 +15,8 @@ func (l *Layer) Commit(guards ...Guard) ([]string, error) {
 		return nil, nil
 	}
 
-	if l.beforeCommit != nil {
-		l.beforeCommit()
+	if l.commitHook != nil {
+		l.commitHook()
 	}
 
 	changed := l.changed(touched)

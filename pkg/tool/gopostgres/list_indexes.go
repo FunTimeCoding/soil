@@ -1,7 +1,6 @@
 package gopostgres
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgres/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/generated/client"
@@ -15,7 +14,7 @@ func listIndexes(x *command_context.Context) *cobra.Command {
 		Use:   "list-indexes",
 		Short: "List indexes on a table",
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
 			p := &client.ListIndexesParams{
@@ -27,7 +26,7 @@ func listIndexes(x *command_context.Context) *cobra.Command {
 				p.Schema = &schema
 			}
 
-			r, e := x.Client().ListIndexes(context.Background(), p)
+			r, e := x.Client().ListIndexes(command.Context(), p)
 			x.Terminal().EmitValue(r, e)
 		},
 	}

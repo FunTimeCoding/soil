@@ -11,8 +11,8 @@ func (s *Service) PostSimple(
 	h *model.Channel,
 	text string,
 ) (*model.Post, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*model.Post, error) {
 			return s.mattermost.PostSimple(y, h, text)

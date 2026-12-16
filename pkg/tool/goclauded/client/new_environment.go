@@ -6,13 +6,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/requester/authorizer"
+	"github.com/funtimecoding/soil/pkg/web/stall_client"
 )
 
-func NewEnvironment(o ...Option) *Client {
-	var options []Option
+func NewEnvironment(o ...stall_client.Option) *Client {
+	var options []stall_client.Option
 
 	if environment.Exists(goclaudeConstant.UntrustedEnvironment) {
-		options = append(options, WithUntrusted())
+		options = append(options, stall_client.WithUntrusted())
 	}
 
 	return New(

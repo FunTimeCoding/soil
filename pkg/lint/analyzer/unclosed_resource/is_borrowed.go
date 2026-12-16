@@ -20,11 +20,11 @@ func isBorrowed(
 
 	if f := callee(p, c.Call); f != nil && f.Signature().Recv() != nil &&
 		!isInterfaceMethod(f) {
-		if s.selfFor(f) {
+		if s.isSelfReturning(f) {
 			return s.chainBorrowed(p, body, selector.X)
 		}
 
-		return s.lendsFor(f)
+		return s.isLending(f)
 	}
 
 	receiver := rootIdentifier(p, selector.X)
@@ -33,7 +33,7 @@ func isBorrowed(
 		return false
 	}
 
-	return !definedIn(p, body, receiver) ||
-		escapes(p, body, receiver, rootsAt) ||
-		passed(p, body, receiver, rootsAt, s)
+	return !defines(p, body, receiver) ||
+		escapes(p, body, receiver, isRooted) ||
+		passed(p, body, receiver, isRooted, s)
 }

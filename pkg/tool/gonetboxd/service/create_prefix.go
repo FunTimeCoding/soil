@@ -13,8 +13,8 @@ func (s *Service) CreatePrefix(
 	siteName string,
 	description string,
 ) (*prefix.Prefix, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*prefix.Prefix, error) {
 			var i *site.Site

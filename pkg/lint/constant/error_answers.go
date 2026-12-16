@@ -8,7 +8,7 @@ var CaptureCalls = []string{
 	"captureFail",
 	"captureDetail",
 	"CaptureException",
-	"CaptureWithContext",
+	"CaptureDetail",
 }
 
 var ResponseStatus = regexp.MustCompile(`(\d{3})JSONResponse$`)

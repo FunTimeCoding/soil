@@ -32,7 +32,7 @@ func (s *Service) RenameReceivers(
 			d string,
 			out *sink.Sink,
 		) (*output.Results, error) {
-			return renameReceiversThrough(v, d, packagePath, renames, out)
+			return renameReceiversBody(v, d, packagePath, renames, out)
 		},
 	)
 }

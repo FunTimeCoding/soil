@@ -61,7 +61,27 @@ func (s *Server) serve(
 	}
 
 	if path == constant.SaltKeysPath {
-		write(w, `{"return":{"minions":["alfa"],"minions_pre":[]}}`)
+		write(
+			w,
+			fmt.Sprintf(
+				`{"return":{"minions":["alfa"],"minions_pre":%s}}`,
+				notation.Marshal(s.pending),
+			),
+		)
+
+		return
+	}
+
+	if path == "" && len(s.pending) > 0 && accepts(r) {
+		write(
+			w,
+			fmt.Sprintf(
+				`{"return":[{"data":{"success":true,"return":{"minions":%s}}}]}`,
+				notation.Marshal(s.pending),
+			),
+		)
+		s.accepted = append(s.accepted, s.pending...)
+		s.pending = []string{}
 
 		return
 	}

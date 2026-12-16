@@ -23,8 +23,8 @@ func (s *Service) Evaluate(
 
 	var result any
 
-	if f := s.guard.Attempt(
-		context.WithoutCancel(x),
+	if f := s.guard.Write(
+		x,
 		func(y context.Context) error {
 			return s.chromium.Page(t.Identifier).EvaluatePromise(
 				y,

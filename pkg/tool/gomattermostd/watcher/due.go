@@ -13,14 +13,14 @@ func (w *Watcher) Due(
 	defer w.mutex.Unlock()
 	result := map[string][]*event.Event{}
 
-	for root, at := range w.since {
+	for root, at := range w.opened {
 		if now.Sub(at) < window {
 			continue
 		}
 
 		result[root] = w.buffer[root]
 		delete(w.buffer, root)
-		delete(w.since, root)
+		delete(w.opened, root)
 	}
 
 	return result

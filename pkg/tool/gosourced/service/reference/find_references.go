@@ -24,7 +24,7 @@ func (s *Service) FindReferences(
 		pattern = goModConstant.AllPackages
 	}
 
-	all, set, e := load.Packages(directory, v.Tags(directory), pattern)
+	all, set, e := load.Packages(directory, v.Tags(directory), nil, pattern)
 
 	if e != nil {
 		return nil, nil, e

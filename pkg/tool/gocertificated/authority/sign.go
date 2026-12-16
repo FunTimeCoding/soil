@@ -13,7 +13,7 @@ func (a *Authority) Sign(
 	public crypto.PublicKey,
 ) (*x509.Certificate, error) {
 	p := policy.New(r.Kind)
-	p.Inherit(r.Name, distinguished_name.From(a.material.Certificate.Subject))
+	p.Inherit(r.Name, distinguished_name.Import(a.material.Certificate.Subject))
 
 	if e := p.Validate(r.Name); e != nil {
 		return nil, e

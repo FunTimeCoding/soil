@@ -11,8 +11,8 @@ func (s *Service) UpdateDeviceRole(
 	name string,
 	newName *string,
 ) (*device_role.Role, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*device_role.Role, error) {
 			if newName == nil {

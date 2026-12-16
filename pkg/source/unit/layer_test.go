@@ -101,7 +101,7 @@ func TestLayerCommitRefusesConcurrentWriteWithoutGraph(t *testing.T) {
 	l := layer.New(warm_forest.New(), root)
 	l.Write(filepath.Join(root, "alfa/alfa.go"), []byte("package alfa\n\n"))
 	charlie := filepath.Join(root, "charlie/charlie.go")
-	l.BeforeCommit(
+	l.CommitHook(
 		func() {
 			assert.FatalOnError(
 				t,
@@ -123,7 +123,7 @@ func TestLayerCommitPassesWriteOutsideReach(t *testing.T) {
 	root := layer_tester.New(t).Module()
 	l := layer.New(warm_forest.New(), root)
 	l.Write(filepath.Join(root, "alfa/alfa.go"), []byte("package alfa\n\n"))
-	l.BeforeCommit(
+	l.CommitHook(
 		func() {
 			assert.FatalOnError(
 				t,
@@ -157,7 +157,7 @@ func TestLayerCommitRefusesWriteInImporter(t *testing.T) {
 	l := layer.New(warm_forest.New(), root)
 	l.Write(filepath.Join(root, "alfa/alfa.go"), []byte("package alfa\n\n"))
 	delta := filepath.Join(root, "delta/delta.go")
-	l.BeforeCommit(
+	l.CommitHook(
 		func() {
 			assert.FatalOnError(
 				t,
@@ -188,7 +188,7 @@ func TestLayerCommitRefusesStaleDocument(t *testing.T) {
 	l := layer.New(warm_forest.New(), root)
 	echo := filepath.Join(root, "doc/echo.md")
 	l.Rewrite(echo, []byte("echo\n"), []byte("echo golf\n"))
-	l.BeforeCommit(
+	l.CommitHook(
 		func() {
 			assert.FatalOnError(
 				t,
@@ -246,7 +246,7 @@ func TestLayerCommitRefusesPackageStartingToImport(t *testing.T) {
 	l := layer.New(warm_forest.New(), root)
 	l.Write(filepath.Join(root, "alfa/alfa.go"), []byte("package alfa\n\n"))
 	charlie := filepath.Join(root, "charlie/charlie.go")
-	l.BeforeCommit(
+	l.CommitHook(
 		func() {
 			assert.FatalOnError(
 				t,
@@ -337,7 +337,7 @@ func TestLayerCommitGuardsTreeWithoutGo(t *testing.T) {
 	l := layer.New(warm_forest.New(), root)
 	alfa := filepath.Join(root, "alfa.jpg")
 	l.Move(alfa, filepath.Join(root, "charlie", "alfa.jpg"))
-	l.BeforeCommit(
+	l.CommitHook(
 		func() {
 			assert.FatalOnError(t, os.WriteFile(alfa, []byte("delta!"), 0644))
 		},
@@ -367,7 +367,7 @@ func TestLayerCommitTrustsContentGuardOverStat(t *testing.T) {
 	l := layer.New(warm_forest.New(), root)
 	echo := filepath.Join(root, "doc/echo.md")
 	l.Rewrite(echo, []byte("echo\n"), []byte("echo golf\n"))
-	l.BeforeCommit(
+	l.CommitHook(
 		func() {
 			later := time.Now().Add(time.Hour)
 			assert.FatalOnError(t, os.Chtimes(echo, later, later))

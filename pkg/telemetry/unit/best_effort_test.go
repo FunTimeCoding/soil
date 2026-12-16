@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/telemetry/constant"
 	"github.com/funtimecoding/soil/pkg/telemetry/record"
 	"github.com/funtimecoding/soil/pkg/web/outage_tester"
+	"github.com/funtimecoding/soil/pkg/web/stall_client"
 	"github.com/funtimecoding/soil/pkg/web/upstream_server"
 	"net/http"
 	"net/http/httptest"
@@ -18,8 +19,11 @@ func TestRefusedTelemetryDaemonCostsCommandNothing(t *testing.T) {
 		t,
 		outage_tester.New(t).RefusedAddress(),
 	)
-	c := telemetry.New(host, port, true).WithTimeout(
-		constant.CommandLineTimeout,
+	c := telemetry.New(
+		host,
+		port,
+		true,
+		stall_client.WithTimeout(constant.CommandLineTimeout),
 	)
 	defer c.Close()
 	started := time.Now()
@@ -50,8 +54,11 @@ func TestStalledTelemetryDaemonHoldsCommandOnlyToItsTimeout(t *testing.T) {
 	defer s.Close()
 	defer close(release)
 	host, port := upstream_server.HostPort(t, s.URL)
-	c := telemetry.New(host, port, true).WithTimeout(
-		constant.FixtureStallTimeout,
+	c := telemetry.New(
+		host,
+		port,
+		true,
+		stall_client.WithTimeout(constant.FixtureStallTimeout),
 	)
 	defer c.Close()
 	c.Record(

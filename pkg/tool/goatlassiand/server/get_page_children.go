@@ -33,6 +33,6 @@ func (s *Server) GetPageChildren(
 	}
 
 	return server.GetPageChildren200JSONResponse(
-		convert.ConfluencePagesFromPages(result),
+		convert.ConfluencePages(result),
 	), nil
 }

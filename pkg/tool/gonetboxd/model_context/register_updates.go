@@ -29,6 +29,12 @@ func (s *Server) registerUpdates() {
 				),
 			),
 			mcp.WithString(
+				constant.OutOfBandAddress,
+				mcp.Description(
+					"Address its out-of-band controller (AMT, IPMI) answers on, to set as out-of-band (must be assigned to the device)",
+				),
+			),
+			mcp.WithString(
 				constant.Location,
 				mcp.Description("Location name (must already exist)"),
 			),

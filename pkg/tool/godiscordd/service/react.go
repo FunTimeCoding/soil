@@ -11,8 +11,8 @@ func (s *Service) React(
 	identifier snowflake.ID,
 	emoji string,
 ) error {
-	return s.guard.Attempt(
-		context.WithoutCancel(x),
+	return s.guard.Write(
+		x,
 		func(context.Context) error {
 			m, e := s.discord.Message(channel, identifier)
 

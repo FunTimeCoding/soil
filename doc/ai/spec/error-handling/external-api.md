@@ -38,7 +38,7 @@ Before inventing a sentinel, use a class from `pkg/errors`. Each package has
 | `reported` | a peer daemon's failure it already reported |
 | `remediable` | the call fails until a named fix is made |
 | `timeout` | waiting ran out; also matches `context.DeadlineExceeded` |
-| `dropped` | the answer broke off mid-way |
+| `dropped` | the answer broke off mid-way, or a peer shutting down closed the connection under it |
 | `unexpected` | an upstream surprise, `"<subject> status: %d"` |
 | `unreadable_body` | a response body that failed to read |
 
@@ -96,7 +96,7 @@ A client classifies from the response status at its lowest layer rather than
 from a library's decoded error, because a proxy's HTML 503 decodes to nothing.
 `refusal.Table` holds the default rows; the requester takes extra rows through
 `WithStatus`, and a library client applies `refusal.Status`, or
-`refusal.NewTable().With(...).Classify` with its own rows, at each call.
+`refusal.NewTable().Override(...).Classify` with its own rows, at each call.
 
 A 401 or 403 means our own credential was refused, which is a reported fault
 rather than `forbidden` - unless the client knows its upstream's 403 is about

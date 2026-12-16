@@ -25,7 +25,7 @@ func TestScriptedShell(t *testing.T) {
 	defer h.Close()
 	assert.FatalOnError(
 		t,
-		s.WaitFor(
+		s.Await(
 			func(l []string) bool { return l[0] == "bravo" },
 			5*time.Second,
 		),

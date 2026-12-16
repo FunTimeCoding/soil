@@ -149,8 +149,8 @@ func TestWatcherKeepsTabsApart(t *testing.T) {
 			"https://bravo.example/",
 		),
 	)
-	assert.False(t, w.StartedSince("alfa", mark))
-	assert.True(t, w.StartedSince("bravo", 0))
+	assert.False(t, w.HasNavigated("alfa", mark))
+	assert.True(t, w.HasNavigated("bravo", 0))
 }
 
 func TestWatcherWakesOnLateStart(t *testing.T) {
@@ -167,5 +167,5 @@ func TestWatcherWakesOnLateStart(t *testing.T) {
 			),
 		)
 	}()
-	assert.True(t, w.StartedSince("alfa", mark))
+	assert.True(t, w.HasNavigated("alfa", mark))
 }

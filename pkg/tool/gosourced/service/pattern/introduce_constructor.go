@@ -29,7 +29,7 @@ func (s *Service) IntroduceConstructor(
 			d string,
 			out *sink.Sink,
 		) (*output.Results, error) {
-			introduced, c, f := s.introduceConstructorThrough(
+			introduced, c, f := s.introduceConstructorBody(
 				v,
 				d,
 				packagePath,

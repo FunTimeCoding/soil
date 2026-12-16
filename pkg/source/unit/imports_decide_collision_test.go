@@ -26,7 +26,7 @@ func TestDecideGivesEveryCollidingMockItsOwner(t *testing.T) {
 					"alfaMock",
 				),
 			},
-			import_tester.Among(),
+			import_tester.Membership(),
 		),
 	)
 	assert.Count(t, 2, d)
@@ -49,7 +49,7 @@ func TestDecideKeepsThirdPartyLosersAlias(t *testing.T) {
 				false,
 			),
 		},
-		import_tester.Among(),
+		import_tester.Membership(),
 	)
 	v.Ours = func(modulePath string) bool {
 		return modulePath == "example.org/alfa"
@@ -86,7 +86,7 @@ func TestDecideNeverGivesTwoGroupsOneName(t *testing.T) {
 					"bravo",
 				),
 			},
-			import_tester.Among(),
+			import_tester.Membership(),
 		),
 	)
 	assert.Count(t, 4, d)
@@ -120,7 +120,7 @@ func TestDecideKeepsAnotherGroupsPlainNameFree(t *testing.T) {
 					"charlie",
 				),
 			},
-			import_tester.Among(),
+			import_tester.Membership(),
 		),
 	)
 	assert.Count(t, 4, d)
@@ -143,7 +143,7 @@ func TestDecideRenamesFirstPartyLoser(t *testing.T) {
 					"raw",
 				),
 			},
-			import_tester.Among(),
+			import_tester.Membership(),
 		),
 	)
 	assert.Count(t, 2, d)

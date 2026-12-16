@@ -31,6 +31,6 @@ const (
 
 const (
 	RestoreBeside  = "beside"
-	RestoreInPlace = "in_place"
+	RestoreReplace = "in_place"
 	TargetRefused  = "restore target %q is not offered"
 )

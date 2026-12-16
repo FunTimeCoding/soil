@@ -11,8 +11,8 @@ func (s *Service) CreateLocation(
 	name string,
 	siteName string,
 ) (*location.Location, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*location.Location, error) {
 			return s.client.CreateLocation(y, name, siteName)

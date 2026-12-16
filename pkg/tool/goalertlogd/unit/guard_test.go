@@ -12,7 +12,7 @@ func TestGuard(t *testing.T) {
 	c := s.Served()
 	c.VerifyBase(t)
 	c.VerifyFavicon(t)
-	c.VerifyGuarded(t, "/api/alerts")
+	c.VerifyGuarded(t, constant.AlertFeedPath)
 	c.VerifyGuarded(t, "/api/status")
 	c.VerifyOpen(t, constant.DashboardPath)
 	c.VerifyOpen(t, constant.AlertsPath)

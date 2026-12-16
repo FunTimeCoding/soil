@@ -14,5 +14,4 @@ type Client struct {
 	requester  *requester.Requester
 	base       *locator.Locator
 	pool       *pool.Pool
-	long       bool
 }

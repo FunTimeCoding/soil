@@ -2,6 +2,7 @@ package cache_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/time/clock_tester"
+	timeConstant "github.com/funtimecoding/soil/pkg/time/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/lifetime_cache"
 	"testing"
 	"time"
@@ -9,7 +10,7 @@ import (
 
 func New(t *testing.T) *Tester {
 	t.Helper()
-	c := clock_tester.New()
+	c := clock_tester.New(timeConstant.ClockTesterStart)
 
 	return &Tester{
 		t:     t,

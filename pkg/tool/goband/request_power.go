@@ -6,13 +6,14 @@ import (
 )
 
 func requestPower(
+	y context.Context,
 	x *Context,
 	operation client.PowerRequestOperation,
 	force bool,
 	confirmed bool,
 	description string,
 ) {
-	v := readStatus(x)
+	v := readStatus(y, x)
 
 	if !confirmed {
 		x.Terminal.EmitValue(
@@ -25,7 +26,7 @@ func requestPower(
 
 	x.Terminal.EmitValue(
 		x.Client.RequestPower(
-			context.Background(),
+			y,
 			client.PowerRequest{
 				Instance:  &v.Instance,
 				Operation: operation,

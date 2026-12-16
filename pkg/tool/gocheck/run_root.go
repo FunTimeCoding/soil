@@ -1,6 +1,7 @@
 package gocheck
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/source/index"
 	"github.com/funtimecoding/soil/pkg/source/inventory"
 	"github.com/funtimecoding/soil/pkg/terminal"
@@ -8,6 +9,7 @@ import (
 )
 
 func runRoot(
+	x context.Context,
 	t *terminal.Terminal,
 	v *option.Invocation,
 	o *option.Check,
@@ -31,7 +33,7 @@ func runRoot(
 		o.SourceDaemon = v.SourceDaemon
 	}
 
-	result, e := Check(o)
+	result, e := Check(x, o)
 
 	if e != nil {
 		t.Exitf("%s\n", e)

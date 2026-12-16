@@ -2,7 +2,7 @@ package environment
 
 func SplitNull(
 	content []byte,
-	atEOF bool,
+	final bool,
 ) (int, []byte, error) {
 	for i, b := range content {
 		if b == 0 {
@@ -10,7 +10,7 @@ func SplitNull(
 		}
 	}
 
-	if atEOF && len(content) > 0 {
+	if final && len(content) > 0 {
 		return len(content), content, nil
 	}
 

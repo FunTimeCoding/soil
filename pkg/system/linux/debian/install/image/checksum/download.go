@@ -23,5 +23,5 @@ func Download(
 
 	l := Link(v, architecture)
 	fmt.Printf("Check sum link: %s\n", l)
-	file_download.New(l).MustTo(workDirectory, constant.ChecksumFile)
+	file_download.New(l).MustWrite(workDirectory, constant.ChecksumFile)
 }

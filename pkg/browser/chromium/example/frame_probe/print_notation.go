@@ -20,7 +20,7 @@ func printNotation() {
 				environment.Required(constant.ChromiumPortEnvironment),
 			),
 		).Insecure(),
-	).WithPool(stall_client.New().Insecure().Build())
+	).WithPool(stall_client.New().Untrusted().Build())
 	defer r.Close()
 	b, e := r.Bytes(request.Get(constant.ChromiumNotationPath))
 	errors.PanicOnError(e)

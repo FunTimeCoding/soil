@@ -45,8 +45,10 @@ would be a second client, so neither is written. The client toward an
 upstream API is a different thing (`service-tool/client.md`).
 
 `client.Client` wraps the generated client and a requester on a pool it owns and
-closes, along with the authorizer it was handed. `New(locator, authorizer)`
-builds it - a token is `bearer.New(token)` - and `NewEnvironment()` reads
+closes, along with the authorizer it was handed. `New(locator, authorizer,
+o ...stall_client.Option)` builds it - a token is `bearer.New(token)`, and the
+options bound or trust the transport (`http-client.md`, Building), which
+goaudit's `closed_client_options` holds - and `NewEnvironment(o...)` reads
 `GO<TOOL>_HOST`, `_PORT` and `_INSECURE` through `locator.Environment` and hands
 it `authorizer.Environment(<_TOKEN variable>, <tool identity name>)`: the token
 when set, else the caller's own gate client, else a sign-in kept by

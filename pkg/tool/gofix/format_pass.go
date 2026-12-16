@@ -2,41 +2,61 @@ package gofix
 
 import (
 	"bytes"
-	"github.com/dave/dst/decorator"
-	"go/parser"
-	"go/token"
+	"github.com/funtimecoding/soil/pkg/errors"
+	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
+	"github.com/funtimecoding/soil/pkg/lint/concern"
 )
 
-func formatPass(
-	name string,
-	source []byte,
-	collapse bool,
-) ([]*FormatChange, []byte, error) {
-	fileSet := token.NewFileSet()
-	file, e := parser.ParseFile(fileSet, name, source, parser.ParseComments)
-
-	if e != nil {
-		return nil, nil, e
+func (r *run) formatPass(
+	patterns []string,
+	directory string,
+) {
+	if len(patterns) == 0 {
+		patterns = []string{goModConstant.AllPackages}
 	}
 
-	d := decorator.NewDecorator(fileSet)
-	destination, e := d.DecorateFile(file)
+	all, _ := r.remembered(directory, patterns)
 
-	if e != nil {
-		return nil, nil, e
+	for _, name := range formatFiles(all) {
+		source, e := r.workspace.Read(name)
+
+		if e != nil {
+			errors.Printf("read %s: %s\n", name, e)
+
+			continue
+		}
+
+		f, e := formatFile(name, source)
+
+		if e != nil {
+			errors.Printf("format %s: %s\n", name, e)
+
+			continue
+		}
+
+		if bytes.Equal(f.Source, source) {
+			continue
+		}
+
+		for _, c := range f.Changes {
+			r.results.AddConcern(
+				concern.NewLine(
+					c.Kind,
+					c.Message,
+					name,
+					c.Line,
+					"",
+					!r.workspace.Diff(),
+				),
+			)
+		}
+
+		if !f.Converged {
+			errors.Printf("format fix did not converge for %s\n", name)
+		}
+
+		if e = r.workspace.Write(name, f.Source); e != nil {
+			errors.Printf("write %s: %s\n", name, e)
+		}
 	}
-
-	changes := walkFormatEdits(destination, d, fileSet, source, collapse)
-
-	if len(changes) == 0 {
-		return nil, source, nil
-	}
-
-	var buffer bytes.Buffer
-
-	if e = decorator.Fprint(&buffer, destination); e != nil {
-		return nil, nil, e
-	}
-
-	return changes, buffer.Bytes(), nil
 }

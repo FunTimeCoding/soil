@@ -6,12 +6,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/peer/outage_tracker"
 	"github.com/funtimecoding/soil/pkg/time/clock_tester"
+	timeConstant "github.com/funtimecoding/soil/pkg/time/constant"
 	"testing"
 	"time"
 )
 
 func TestOutageTrackerEdgesOnlyOnTransition(t *testing.T) {
-	c := clock_tester.New()
+	c := clock_tester.New(timeConstant.ClockTesterStart)
 	r := outage_tracker.New(memory.New()).WithClock(c.Now)
 	down := r.Fail("sentry", errorsConstant.Refused)
 	assert.FatalNotNil(t, down)

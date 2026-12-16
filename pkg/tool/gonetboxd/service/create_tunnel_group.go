@@ -10,8 +10,8 @@ func (s *Service) CreateTunnelGroup(
 	x context.Context,
 	name string,
 ) (*tunnel_group.Group, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*tunnel_group.Group, error) {
 			return s.client.CreateTunnelGroup(y, name)

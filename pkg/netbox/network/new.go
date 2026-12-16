@@ -37,6 +37,7 @@ func New(i *netbox.Interface) *Interface {
 		Name:              name,
 		Description:       i.GetDescription(),
 		Type:              t,
+		ManagementOnly:    i.GetMgmtOnly(),
 		EthernetPowerMode: string(i.PoeMode.GetValue()),
 		EthernetPowerType: string(i.PoeType.GetValue()),
 		PhysicalAddress:   h,

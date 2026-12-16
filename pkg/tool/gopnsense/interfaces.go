@@ -1,7 +1,6 @@
 package gopnsense
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gopnsensed/face"
 	"github.com/spf13/cobra"
@@ -15,10 +14,10 @@ func interfaces(
 		Use:   "interfaces",
 		Short: "List network interfaces",
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.ListInterfaces(context.Background()))
+			t.EmitValue(c.ListInterfaces(command.Context()))
 		},
 	}
 }

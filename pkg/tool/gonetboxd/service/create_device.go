@@ -16,8 +16,8 @@ func (s *Service) CreateDevice(
 	tenantName string,
 	tags []string,
 ) (*device.Device, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*device.Device, error) {
 			r, e := s.client.DeviceRole(y, role)

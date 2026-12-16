@@ -44,7 +44,7 @@ Commands:
 			errors.PanicOnError(e)
 			c := open(system.ResolvePath(work, procfilePath))
 			defer c.Close()
-			Dispatch(c, t, arguments[0], arguments[1:])
+			Dispatch(m.Context(), c, t, arguments[0], arguments[1:])
 		},
 	}
 }

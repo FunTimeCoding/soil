@@ -6,5 +6,5 @@ import (
 )
 
 func SuccessAny(v any) (*mcp.CallToolResult, error) {
-	return Success(notation.MarshalIndent(notation.Without(v, "Raw")))
+	return Success(notation.MarshalIndent(notation.Drop(v, "Raw")))
 }

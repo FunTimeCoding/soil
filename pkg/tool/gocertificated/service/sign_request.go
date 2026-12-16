@@ -25,7 +25,7 @@ func (s *Service) SignRequest(
 		return nil, g
 	}
 
-	n := distinguished_name.From(q.Subject)
+	n := distinguished_name.Import(q.Subject)
 	r := issue_request.New()
 	r.Kind = constant.CertificateKind(b.Kind)
 	r.Name = n

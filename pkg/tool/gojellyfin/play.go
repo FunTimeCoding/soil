@@ -1,7 +1,6 @@
 package gojellyfin
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gojellyfind/generated/client"
 	"github.com/spf13/cobra"
 )
@@ -14,7 +13,7 @@ func play(x *Context) *cobra.Command {
 		Short: "Play items on a session",
 		Args:  cobra.MinimumNArgs(2),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			arguments []string,
 		) {
 			body := client.PlayJSONRequestBody{ItemIds: arguments[1:]}
@@ -28,7 +27,7 @@ func play(x *Context) *cobra.Command {
 			}
 
 			x.Terminal.EmitDone(
-				x.Client.Play(context.Background(), arguments[0], body),
+				x.Client.Play(command.Context(), arguments[0], body),
 			)
 		},
 	}

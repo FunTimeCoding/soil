@@ -11,12 +11,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gofix/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gofix/option"
-	"github.com/funtimecoding/soil/pkg/tool/gofix/workspace"
 	"go/token"
 	"golang.org/x/tools/go/packages"
 )
 
-func containedViolations(
+func (r *run) containedViolations(
 	o *option.Fix,
 	patterns []string,
 	reported map[string]bool,
@@ -25,8 +24,6 @@ func containedViolations(
 	loaded []*packages.Package,
 	violations []Violation,
 	snapshot *index.Snapshot,
-	w *workspace.Workspace,
-	r *output.Results,
 ) []Violation {
 	var result []Violation
 
@@ -38,25 +35,23 @@ func containedViolations(
 		}
 
 		one := []Violation{v}
-		scratch := output.NewResultsWithDirectory(o.Root)
-		touched := w.Probe(
+		probe := newRun(r.workspace, output.NewResultsWithDirectory(o.Root))
+		touched := r.workspace.Probe(
 			func() {
 				if anyExported(one) {
-					targetedFix(
+					probe.targetedFix(
 						o,
 						patterns,
 						reported,
 						faces,
 						one,
 						snapshot,
-						w,
-						scratch,
 					)
 
 					return
 				}
 
-				applyNaming(fileSet, loaded, one, o, w, scratch, nil)
+				probe.applyNaming(fileSet, loaded, one, o, nil)
 			},
 		)
 		var outside []string
@@ -76,7 +71,7 @@ func containedViolations(
 			continue
 		}
 
-		r.AddConcern(
+		r.results.AddConcern(
 			concern.NewLine(
 				constant.ConcernScopeEscape,
 				fmt.Sprintf(

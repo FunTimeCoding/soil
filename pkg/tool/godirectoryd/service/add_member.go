@@ -28,8 +28,8 @@ func (s *Service) AddMember(
 		return nil, conflict.Exists(directoryConstant.MemberAttribute, account)
 	}
 
-	g := s.guard.Attempt(
-		context.WithoutCancel(x),
+	g := s.guard.Write(
+		x,
 		func(y context.Context) error {
 			return s.directory.Modify(
 				y,

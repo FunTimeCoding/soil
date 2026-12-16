@@ -14,8 +14,8 @@ func (s *Service) CreatePage(
 	body string,
 	draft bool,
 ) (*page.Page, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.confluenceGuard,
 		func(y context.Context) (*page.Page, error) {
 			if draft {

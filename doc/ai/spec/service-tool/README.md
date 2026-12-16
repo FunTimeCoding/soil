@@ -93,7 +93,7 @@ func Run(
 			r,
 			d.Mount,
 		).WithMiddleware(d.Recovery(r)),
-	).RunUntilSignal()
+	).Serve()
 }
 ```
 

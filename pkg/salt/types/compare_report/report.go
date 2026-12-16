@@ -13,8 +13,8 @@ import (
 type Report struct {
 	Clean                 bool                            `json:"clean"`
 	Facts                 []*snapshot_origin.Origin       `json:"facts"`
-	Before                *orphan_report.Summary          `json:"before"`
-	After                 *orphan_report.Summary          `json:"after"`
+	Base                  *orphan_report.Summary          `json:"before"`
+	Head                  *orphan_report.Summary          `json:"after"`
 	DeletedStates         []string                        `json:"deleted_states"`
 	LostReached           []string                        `json:"lost_reached"`
 	LostPossible          []string                        `json:"lost_possible"`

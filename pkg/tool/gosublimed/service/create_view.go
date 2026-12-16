@@ -12,8 +12,8 @@ func (s *Service) CreateView(
 	content string,
 	syntax string,
 ) (*view.View, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*view.View, error) {
 			return s.client.CreateView(y, title, content, syntax)

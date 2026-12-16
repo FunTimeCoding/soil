@@ -17,7 +17,6 @@ func (s *Server) Served() *model_context_server.Server {
 			s.Reporter,
 			mock_recorder.New(),
 		)
-		s.t.Cleanup(d.Close)
 		s.served.Mount(d)
 	}
 

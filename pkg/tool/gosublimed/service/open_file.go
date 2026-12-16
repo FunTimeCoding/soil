@@ -15,8 +15,8 @@ func (s *Service) OpenFile(
 		return nil, validation.New("file_path is required")
 	}
 
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*view.View, error) {
 			return s.client.OpenFile(y, path)

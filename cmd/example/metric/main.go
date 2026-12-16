@@ -33,5 +33,5 @@ func main() {
 				g.OpenMount(webConstant.MetricsPath, m.Exporter())
 			},
 		),
-	).RunUntilSignal()
+	).Serve()
 }

@@ -1,7 +1,6 @@
 package gosecret
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gosecret/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/face"
@@ -18,12 +17,12 @@ func deleteCommand(
 		Short: "Delete an emptied secret with its whole history; one still holding keys is refused",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			arguments []string,
 		) {
 			t.EmitValue(
 				c.DeleteSecret(
-					context.Background(),
+					command.Context(),
 					&client.DeleteSecretParams{Path: arguments[0]},
 				),
 			)

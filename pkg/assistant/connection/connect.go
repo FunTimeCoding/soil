@@ -35,7 +35,7 @@ func (c *Connection) connect(x context.Context) error {
 		if r != nil {
 			text := fmt.Sprintf("%s: %s", constant.ConnectOperation, r.Status)
 
-			if f := refusal.NewTable().With(
+			if f := refusal.NewTable().Override(
 				http.StatusForbidden,
 				errorsConstant.ForbiddenClass,
 			).Classify(r.StatusCode, text); f != nil {

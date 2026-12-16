@@ -12,8 +12,8 @@ func (s *Service) CreateTunnel(
 	encapsulation string,
 	group string,
 ) (*tunnel.Tunnel, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*tunnel.Tunnel, error) {
 			g, e := s.client.TunnelGroup(y, group)

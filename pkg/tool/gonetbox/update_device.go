@@ -14,6 +14,7 @@ func updateDevice(
 ) *cobra.Command {
 	var name string
 	var primaryAddress string
+	var outOfBandAddress string
 	var location string
 	var platform string
 	var deviceType string
@@ -41,6 +42,10 @@ func updateDevice(
 
 			if primaryAddress != "" {
 				body.PrimaryAddress = &primaryAddress
+			}
+
+			if outOfBandAddress != "" {
+				body.OutOfBandAddress = &outOfBandAddress
 			}
 
 			if location != "" {
@@ -89,6 +94,12 @@ func updateDevice(
 	customFields = customFieldFlag(result)
 	localContext = localContextFlag(result)
 	result.Flags().StringVar(&name, "name", "", "new device name")
+	result.Flags().StringVar(
+		&outOfBandAddress,
+		"out-of-band-address",
+		"",
+		"address its out-of-band controller (AMT, IPMI) answers on, to set as out-of-band (must be assigned to the device)",
+	)
 	result.Flags().StringVar(
 		&primaryAddress,
 		"primary-address",

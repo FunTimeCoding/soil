@@ -14,8 +14,8 @@ func (s *Summaries) isUnowned(
 	f := callee(p, c.Call)
 
 	return isBorrowed(p, body, c, s) ||
-		s.arrangesFor(f) ||
+		s.isArranging(f) ||
 		s.sharedCall(p, c.Call) ||
-		(s.lendsFor(f) && !s.selfFor(f)) ||
-		s.spentFor(f)
+		(s.isLending(f) && !s.isSelfReturning(f)) ||
+		s.isSpending(f)
 }

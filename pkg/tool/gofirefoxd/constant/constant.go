@@ -21,7 +21,7 @@ const (
 	UngroupTab   = "ungroup_tab"
 	UpdateGroup  = "update_group"
 
-	WaitFor        = "wait_for"
+	AwaitLoad      = "await_load"
 	Evaluate       = "evaluate"
 	Click          = "click"
 	Fill           = "fill"

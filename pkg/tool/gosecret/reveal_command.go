@@ -1,7 +1,6 @@
 package gosecret
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gosecret/constant"
@@ -19,11 +18,11 @@ func revealCommand(
 		Short: "Print one key's value and nothing else",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			arguments []string,
 		) {
 			v, e := c.RevealSecret(
-				context.Background(),
+				command.Context(),
 				&client.RevealSecretParams{
 					Path: arguments[0],
 					Key:  arguments[1],

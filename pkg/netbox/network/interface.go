@@ -11,6 +11,7 @@ type Interface struct {
 	Description       string
 	PhysicalAddress   net.HardwareAddr
 	Type              netbox.BulkInterfaceRequestType
+	ManagementOnly    bool
 	EthernetPowerMode string
 	EthernetPowerType string
 	Contexts          []netbox.BriefVirtualDeviceContext

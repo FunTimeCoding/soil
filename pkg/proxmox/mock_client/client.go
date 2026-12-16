@@ -17,7 +17,7 @@ type Client struct {
 	storages           map[string]proxmox.Storages
 	storageContent     map[string][]*proxmox.StorageContent
 	updatesPending     map[string][]*proxmox.APTUpdate
-	notInBackup        []*proxmox.BackupGuestEntry
+	unbacked           []*proxmox.BackupGuestEntry
 	version            *proxmox.Version
 	failure            error
 	Closed             int

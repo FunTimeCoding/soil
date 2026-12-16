@@ -1,7 +1,6 @@
 package gosecret
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gosecret/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/face"
@@ -18,7 +17,7 @@ func listCommand(
 		Short: "List secrets and folders below a path; folders end in a slash",
 		Args:  cobra.MaximumNArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			arguments []string,
 		) {
 			p := &client.ListSecretsParams{}
@@ -27,7 +26,7 @@ func listCommand(
 				p.Path = &arguments[0]
 			}
 
-			t.EmitValue(c.ListSecrets(context.Background(), p))
+			t.EmitValue(c.ListSecrets(command.Context(), p))
 		},
 	}
 }

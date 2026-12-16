@@ -2,9 +2,9 @@ package runner
 
 import "context"
 
-func (r *Runner) keySync() error {
+func (r *Runner) keySync(x context.Context) error {
 	return r.guard.Attempt(
-		context.Background(),
+		x,
 		func(y context.Context) error {
 			keys, e := r.salt.Keys(y)
 
@@ -22,7 +22,7 @@ func (r *Runner) keySync() error {
 				if accepted[m] {
 					r.logger.Structured("key_delete", "minion", m)
 
-					if _, f := r.salt.DeleteKey(y, m); f != nil {
+					if _, f := r.salt.DeleteKey(context.WithoutCancel(y), m); f != nil {
 						return f
 					}
 				}
@@ -31,7 +31,7 @@ func (r *Runner) keySync() error {
 			for _, m := range keys.MinionsPre {
 				r.logger.Structured("key_accept", "minion", m)
 
-				if _, f := r.salt.AcceptKey(y, m); f != nil {
+				if _, f := r.salt.AcceptKey(context.WithoutCancel(y), m); f != nil {
 					return f
 				}
 			}

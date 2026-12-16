@@ -11,8 +11,8 @@ func (s *Service) RemoveChoiceSetChoice(
 	name string,
 	choice string,
 ) (*choice_set.Set, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*choice_set.Set, error) {
 			return s.client.RemoveChoiceSetChoice(y, name, choice)

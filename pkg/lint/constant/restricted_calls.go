@@ -45,4 +45,16 @@ var RestrictedCalls = []restriction.Restriction{
 		Symbol:  "DefaultTransport",
 		Message: OwnedClientMessage,
 	},
+	{
+		Package:         FormPackage,
+		Symbol:          "Redirect",
+		AllowedPackages: []string{ViewPackage, WebUnitPackage},
+		Message:         FormAnswerMessage,
+	},
+	{
+		Package:         FormPackage,
+		Symbol:          "IdentifierRedirect",
+		AllowedPackages: []string{ViewPackage, WebUnitPackage},
+		Message:         FormAnswerMessage,
+	},
 }

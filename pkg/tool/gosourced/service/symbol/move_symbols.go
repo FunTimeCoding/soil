@@ -47,7 +47,7 @@ func (s *Service) MoveSymbols(
 				)
 			}
 
-			return s.moveSymbolsThrough(
+			return s.moveSymbolsBody(
 				v,
 				d,
 				packagePath,

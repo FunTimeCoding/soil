@@ -8,10 +8,10 @@ type Reporter interface {
 		e error,
 	) string
 	CaptureException(e error) string
-	CaptureWithContext(
+	CaptureDetail(
 		e error,
 		key string,
-		context map[string]any,
+		detail map[string]any,
 	) string
 	Recover(v any) string
 }

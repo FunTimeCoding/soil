@@ -8,13 +8,12 @@ import (
 )
 
 func Dispatch(
+	x context.Context,
 	c face.Client,
 	t *terminal.Terminal,
 	command string,
 	arguments []string,
 ) {
-	x := context.Background()
-
 	switch command {
 	case "start":
 		t.EmitDone(

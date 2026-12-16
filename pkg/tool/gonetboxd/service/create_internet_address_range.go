@@ -13,8 +13,8 @@ func (s *Service) CreateInternetAddressRange(
 	status string,
 	description string,
 ) (*internet_address_range.Range, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*internet_address_range.Range, error) {
 			return s.client.CreateInternetAddressRange(

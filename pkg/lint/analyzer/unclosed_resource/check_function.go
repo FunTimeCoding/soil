@@ -16,7 +16,7 @@ func checkFunction(
 ) {
 	for _, c := range candidates(p, body, s) {
 		if closes(p, body, c.Object, s) ||
-			escapes(p, body, c.Object, s.carriesFrom) ||
+			escapes(p, body, c.Object, s.carries) ||
 			s.isUnowned(p, body, c) {
 			continue
 		}
@@ -42,7 +42,7 @@ func checkFunction(
 
 	for _, t := range transfers(p, body) {
 		if ownsValue(p, body, s, owned, t.Value) &&
-			!fieldReleasedIn(p, body, t, s) {
+			!releasesTransferField(p, body, t, s) {
 			checkTransfer(p, results, s, t)
 		}
 	}

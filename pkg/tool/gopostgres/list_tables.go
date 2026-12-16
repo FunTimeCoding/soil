@@ -1,7 +1,6 @@
 package gopostgres
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgres/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/generated/client"
 	"github.com/spf13/cobra"
@@ -13,7 +12,7 @@ func listTables(x *command_context.Context) *cobra.Command {
 		Use:   "list-tables",
 		Short: "List tables in a schema",
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
 			p := &client.ListTablesParams{Instance: x.Instance()}
@@ -22,7 +21,7 @@ func listTables(x *command_context.Context) *cobra.Command {
 				p.Schema = &schema
 			}
 
-			r, e := x.Client().ListTables(context.Background(), p)
+			r, e := x.Client().ListTables(command.Context(), p)
 			x.Terminal().EmitValue(r, e)
 		},
 	}

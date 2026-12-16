@@ -51,8 +51,8 @@ func (s *Service) CreateChat(
 		kind = chatConstant.TeamsDirectChat
 	}
 
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*chat.Chat, error) {
 			return s.client.CreateChat(y, kind, users, topic)

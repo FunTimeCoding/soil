@@ -7,10 +7,14 @@ import (
 )
 
 func (c *Client) UpdateVirtualMachine(
-	_ context.Context,
+	x context.Context,
 	name string,
 	body client.UpdateVirtualMachineRequest,
 ) (client.VirtualMachine, error) {
+	if e := x.Err(); e != nil {
+		return client.VirtualMachine{}, e
+	}
+
 	if c.Failure != nil {
 		return client.VirtualMachine{}, c.Failure
 	}

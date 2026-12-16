@@ -42,7 +42,7 @@ func checkFactory(
 				return false
 			case *ast.ReturnStmt:
 				if len(v.Results) == 0 ||
-					builtIn(p, body, l, s, v.Results[0], map[*types.Var]bool{}) {
+					builds(p, body, l, s, v.Results[0], map[*types.Var]bool{}) {
 					return true
 				}
 

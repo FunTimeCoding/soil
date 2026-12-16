@@ -31,7 +31,7 @@ func (s *Service) ApplyPattern(
 			d string,
 			out *sink.Sink,
 		) (*output.Results, error) {
-			applied, a, f := s.applyPatternThrough(
+			applied, a, f := s.applyPatternBody(
 				v,
 				d,
 				packagePath,

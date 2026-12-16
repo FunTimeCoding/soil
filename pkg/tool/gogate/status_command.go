@@ -26,7 +26,7 @@ func statusCommand(
 				fmt.Sprintf(
 					constant.StatusFormat,
 					name,
-					since.Local().Format(constant.SinceLayout),
+					since.Local().Format(constant.SessionStartLayout),
 				),
 			)
 		},

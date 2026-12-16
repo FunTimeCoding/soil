@@ -22,8 +22,8 @@ func TestStallClientPlain(t *testing.T) {
 	assert.Duration(t, 0, p.Client().Timeout)
 }
 
-func TestStallClientInsecure(t *testing.T) {
-	p := stall_client.New().Insecure().Build()
+func TestStallClientUntrusted(t *testing.T) {
+	p := stall_client.New().Untrusted().Build()
 	defer p.Close()
 	assert.True(t, p.Transport().TLSClientConfig.InsecureSkipVerify)
 	assert.Duration(t, 30*time.Second, p.Transport().ResponseHeaderTimeout)
@@ -73,4 +73,23 @@ func TestStallClientCloseDropsIdleConnections(t *testing.T) {
 	_, f := r.Bytes(request.Get(constant.RootPath))
 	assert.FatalOnError(t, f)
 	assert.Integer(t, 2, s.Opened())
+}
+
+func TestStallClientAppliesOptions(t *testing.T) {
+	p := stall_client.New().Apply(
+		stall_client.WithTimeout(5*time.Second),
+		stall_client.WithLong(),
+		stall_client.WithUntrusted(),
+	).Build()
+	defer p.Close()
+	assert.Duration(t, 5*time.Second, p.Client().Timeout)
+	assert.Duration(t, 30*time.Minute, p.Transport().ResponseHeaderTimeout)
+	assert.True(t, p.Transport().TLSClientConfig.InsecureSkipVerify)
+}
+
+func TestStallClientWithoutOptionsKeepsDefaults(t *testing.T) {
+	p := stall_client.New().Apply().Build()
+	defer p.Close()
+	assert.Duration(t, 0, p.Client().Timeout)
+	assert.Duration(t, 30*time.Second, p.Transport().ResponseHeaderTimeout)
 }

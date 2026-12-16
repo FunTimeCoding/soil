@@ -38,7 +38,5 @@ func (s *Server) ListPages(
 		return server.ListPages500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	return server.ListPages200JSONResponse(
-		convert.ConfluencePagesFromPages(result),
-	), nil
+	return server.ListPages200JSONResponse(convert.ConfluencePages(result)), nil
 }

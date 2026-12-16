@@ -223,6 +223,9 @@ type CreateDeviceTypeRequest struct {
 
 // CreateInterfaceRequest defines model for CreateInterfaceRequest.
 type CreateInterfaceRequest struct {
+	// ManagementOnly Mark the interface as serving only management, such as an out-of-band controller.
+	ManagementOnly *bool `json:"managementOnly,omitempty"`
+
 	// Name Interface name (e.g. eno1, eth0).
 	Name string `json:"name"`
 
@@ -381,16 +384,19 @@ type Device struct {
 	Link         *string                 `json:"link,omitempty"`
 
 	// LocalContext The device's own context data, merged over every configuration context.
-	LocalContext   *map[string]interface{} `json:"localContext,omitempty"`
-	Name           string                  `json:"name"`
-	PrimaryAddress *string                 `json:"primaryAddress,omitempty"`
-	Role           *string                 `json:"role,omitempty"`
-	Serial         *string                 `json:"serial,omitempty"`
-	Site           *string                 `json:"site,omitempty"`
-	Status         *string                 `json:"status,omitempty"`
-	Tags           *[]string               `json:"tags,omitempty"`
-	Tenant         *string                 `json:"tenant,omitempty"`
-	Type           *string                 `json:"type,omitempty"`
+	LocalContext *map[string]interface{} `json:"localContext,omitempty"`
+	Name         string                  `json:"name"`
+
+	// OutOfBandAddress The address its out-of-band controller (AMT, IPMI) answers on, on a management-only interface.
+	OutOfBandAddress *string   `json:"outOfBandAddress,omitempty"`
+	PrimaryAddress   *string   `json:"primaryAddress,omitempty"`
+	Role             *string   `json:"role,omitempty"`
+	Serial           *string   `json:"serial,omitempty"`
+	Site             *string   `json:"site,omitempty"`
+	Status           *string   `json:"status,omitempty"`
+	Tags             *[]string `json:"tags,omitempty"`
+	Tenant           *string   `json:"tenant,omitempty"`
+	Type             *string   `json:"type,omitempty"`
 }
 
 // DeviceRole defines model for DeviceRole.
@@ -439,9 +445,12 @@ type Interface struct {
 	// EthernetPowerType The standard, such as type1-ieee802.3af or passive-24v-2pair.
 	EthernetPowerType *string `json:"ethernetPowerType,omitempty"`
 	Identifier        int64   `json:"identifier"`
-	Name              string  `json:"name"`
-	PhysicalAddress   *string `json:"physicalAddress,omitempty"`
-	Type              *string `json:"type,omitempty"`
+
+	// ManagementOnly The interface serves only management, such as an out-of-band controller.
+	ManagementOnly  *bool   `json:"managementOnly,omitempty"`
+	Name            string  `json:"name"`
+	PhysicalAddress *string `json:"physicalAddress,omitempty"`
+	Type            *string `json:"type,omitempty"`
 }
 
 // JournalEntry defines model for JournalEntry.
@@ -643,6 +652,9 @@ type UpdateDeviceRequest struct {
 
 	// Name New device name.
 	Name *string `json:"name,omitempty"`
+
+	// OutOfBandAddress Address to set as out-of-band (must be assigned to the device).
+	OutOfBandAddress *string `json:"outOfBandAddress,omitempty"`
 
 	// Platform Platform name to assign (must already exist).
 	Platform *string `json:"platform,omitempty"`

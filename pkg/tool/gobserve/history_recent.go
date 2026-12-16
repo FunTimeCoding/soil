@@ -1,7 +1,6 @@
 package gobserve
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	soilTime "github.com/funtimecoding/soil/pkg/time"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/client"
@@ -20,7 +19,7 @@ func historyRecent(
 		Short: "List alerts that started in a window, the last hour by default",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
 			p := &client.GetHistoryRecentParams{}
@@ -35,7 +34,7 @@ func historyRecent(
 
 			o := c.Observe()
 			defer o.Close()
-			t.EmitValue(o.GetHistoryRecent(context.Background(), p))
+			t.EmitValue(o.GetHistoryRecent(command.Context(), p))
 		},
 	}
 	result.Flags().StringVar(&start, "start", "", "window start, RFC3339")

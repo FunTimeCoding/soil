@@ -1,7 +1,6 @@
 package gobserve
 
 import (
-	"context"
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gobserve/constant"
@@ -20,12 +19,12 @@ func silenceCommand(
 		Short: "Alertmanager silences through gobserved, and setting one for an alert rule",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
 			v := c.Observe()
 			defer v.Close()
-			silence_check.Check(context.Background(), o, v, t)
+			silence_check.Check(command.Context(), o, v, t)
 		},
 	}
 	f := result.Flags()

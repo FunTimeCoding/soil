@@ -5,4 +5,5 @@ type CreateInterface struct {
 	Name            string `json:"name"`
 	Type            string `json:"type"`
 	PhysicalAddress string `json:"physical_address"`
+	ManagementOnly  bool   `json:"management_only"`
 }

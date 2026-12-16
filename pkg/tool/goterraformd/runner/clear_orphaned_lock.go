@@ -36,13 +36,13 @@ func (r *Runner) clearOrphanedLock() {
 	}
 
 	if c.Error != nil {
-		r.reporter.CaptureWithContext(c.Error, constant.LockContext, context)
+		r.reporter.CaptureDetail(c.Error, constant.LockContext, context)
 
 		return
 	}
 
 	r.metrics.LockCleared.Inc()
-	r.reporter.CaptureWithContext(
+	r.reporter.CaptureDetail(
 		fmt.Errorf("terraform state lock orphaned, force-unlocked"),
 		constant.LockContext,
 		context,

@@ -11,8 +11,8 @@ func (s *Service) SetDeviceCustomFields(
 	name string,
 	fields map[string]any,
 ) (*device.Device, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*device.Device, error) {
 			return s.client.SetDeviceCustomFields(y, name, fields)

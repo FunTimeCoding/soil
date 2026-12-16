@@ -1,9 +1,6 @@
 package goband
 
-import (
-	"context"
-	"github.com/spf13/cobra"
-)
+import "github.com/spf13/cobra"
 
 func listInstances(x *Context) *cobra.Command {
 	return &cobra.Command{
@@ -11,10 +8,10 @@ func listInstances(x *Context) *cobra.Command {
 		Short: "List the configured management engines",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
-			x.Terminal.EmitValue(x.Client.ListInstances(context.Background()))
+			x.Terminal.EmitValue(x.Client.ListInstances(command.Context()))
 		},
 	}
 }

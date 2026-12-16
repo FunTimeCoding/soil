@@ -36,13 +36,7 @@ func (s *Service) MovePackage(
 				)
 			}
 
-			return s.movePackageThrough(
-				v,
-				d,
-				packagePath,
-				targetPackagePath,
-				out,
-			)
+			return s.movePackageBody(v, d, packagePath, targetPackagePath, out)
 		},
 	)
 }

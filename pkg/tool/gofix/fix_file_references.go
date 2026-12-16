@@ -4,20 +4,16 @@ import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
-	"github.com/funtimecoding/soil/pkg/lint/output"
-	"github.com/funtimecoding/soil/pkg/tool/gofix/workspace"
 	"go/ast"
 	"go/parser"
 	"go/token"
 )
 
-func fixFileReferences(
+func (r *run) fixFileReferences(
 	path string,
 	renames []ExportedRename,
-	r *output.Results,
-	w *workspace.Workspace,
 ) {
-	content, e := w.Read(path)
+	content, e := r.workspace.Read(path)
 
 	if e != nil {
 		return
@@ -66,7 +62,7 @@ func fixFileReferences(
 				append([]byte(newName), modified[end:]...)...,
 			)
 			offset += len(newName) - len(i.Name)
-			r.AddConcern(
+			r.results.AddConcern(
 				concern.NewFile(
 					"renamed",
 					fmt.Sprintf("renamed %s → %s (unloaded)", i.Name, newName),
@@ -80,6 +76,6 @@ func fixFileReferences(
 	)
 
 	if offset != 0 {
-		errors.PanicOnError(w.Write(path, modified))
+		errors.PanicOnError(r.workspace.Write(path, modified))
 	}
 }

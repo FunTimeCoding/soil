@@ -18,8 +18,8 @@ func (s *Service) SetInterfacePhysicalAddress(
 		return nil, e
 	}
 
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*network.Interface, error) {
 			d, f := s.client.Device(y, device)

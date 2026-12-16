@@ -20,4 +20,5 @@ type Client struct {
 	UpdatedAddresses    map[int64]client.UpdateAddressRequest
 	CreatedFields       []client.CreateCustomFieldRequest
 	ListedServices      []string
+	MachineListHook     func()
 }

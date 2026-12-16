@@ -11,7 +11,7 @@ func FixUnloadedReferences(
 	directory string,
 	r *output.Results,
 ) {
-	w := workspace.New(false, directory)
-	referencesThrough(violations, loadedFiles, directory, r, w)
-	finish(w, r)
+	n := newRun(workspace.New(false, directory), r)
+	n.referencesPass(violations, loadedFiles, directory)
+	n.finish()
 }

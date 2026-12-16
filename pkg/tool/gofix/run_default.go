@@ -16,7 +16,7 @@ func RunDefault(
 			e = recoveredLoadFailure(v)
 		}
 	}()
-	w.BeforeCommit(o.BeforeCommit)
+	w.CommitHook(o.CommitHook)
 
 	if len(o.Scopes) > 0 {
 		w.Limit(
@@ -28,20 +28,16 @@ func RunDefault(
 		w.Remember(loadKey(o.Root, o.Patterns), o.Loaded, o.FileSet, o.Source)
 	}
 
-	if f := runFix(o, w, r); f != nil {
+	n := newRun(w, r)
+
+	if f := n.runFix(o); f != nil {
 		return w, f
 	}
 
-	parameterThrough(o.Patterns, o.Root, w, r)
-	aliasThrough(
-		o.Patterns,
-		o.Root,
-		newAliasMode(false, defaultApplies, o.Ours),
-		w,
-		r,
-	)
-	formatThrough(o.Patterns, o.Root, w, r)
-	finish(w, r)
+	n.parameterPass(o.Patterns, o.Root)
+	n.aliasPass(o.Patterns, o.Root, newAliasMode(false, defaultApplies, o.Ours))
+	n.formatPass(o.Patterns, o.Root)
+	n.finish()
 
 	return w, nil
 }

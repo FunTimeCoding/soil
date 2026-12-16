@@ -122,7 +122,7 @@ func TestAddImportRefusesFileOutsideModule(t *testing.T) {
 func TestAddImportRefusedWhenAnyFileKeepsChanging(t *testing.T) {
 	o := service_tester.New(t, service_tester.WithFixture("import-grouped/src"))
 	attempt := 0
-	o.Commit.BeforeCommit(
+	o.Commit.CommitHook(
 		func() {
 			attempt++
 			system_tester.New(t).Write(

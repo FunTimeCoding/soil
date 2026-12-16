@@ -58,7 +58,7 @@ func TestModelContextNavigation(t *testing.T) {
 		t,
 		"tab_id",
 		c.MustCallTool(
-			constant.WaitFor,
+			constant.AwaitLoad,
 			map[string]any{"tab_id": 100, "selector": "#results"},
 		),
 	)

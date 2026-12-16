@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/web"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/route"
+	"github.com/funtimecoding/soil/pkg/web/stopping"
 	"net/http"
 	"net/http/pprof"
 )
@@ -46,7 +47,12 @@ func (s *Server) Start() {
 		m = s.Middleware(m)
 	}
 
-	s.http = web.Server(web.TraceMiddleware(m), s.Address)
+	s.stopping = make(chan struct{})
+	s.http = web.Server(
+		web.TraceMiddleware(stopping.Middleware(s.stopping)(m)),
+		s.Address,
+	)
+	s.http.RegisterOnShutdown(s.stop)
 
 	if s.protected {
 		s.http.ReadTimeout = constant.ReadWriteTimeout

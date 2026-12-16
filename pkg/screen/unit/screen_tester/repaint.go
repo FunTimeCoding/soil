@@ -11,7 +11,7 @@ func (t *Tester) Repaint(
 ) error {
 	t.t.Helper()
 	waited := make(chan error, 1)
-	go func() { waited <- s.WaitForRepaint(limit) }()
+	go func() { waited <- s.AwaitRepaint(limit) }()
 
 	select {
 	case e := <-waited:

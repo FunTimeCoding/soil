@@ -16,7 +16,7 @@ func New(t *testing.T) *Tester {
 		t:         t,
 		Directory: t.TempDir(),
 		Root:      t.TempDir(),
-		Clock: clock_tester.NewAt(
+		Clock: clock_tester.New(
 			time.Date(2026, 12, 14, 12, 0, 0, 0, time.UTC),
 		),
 	}

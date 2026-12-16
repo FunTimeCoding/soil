@@ -1,7 +1,6 @@
 package gobserve
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	soilTime "github.com/funtimecoding/soil/pkg/time"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/client"
@@ -21,7 +20,7 @@ func historyTop(
 		Short: "List the most frequent alerts in a window, the last day by default",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
 			to := time.Now()
@@ -40,7 +39,7 @@ func historyTop(
 			defer o.Close()
 			t.EmitValue(
 				o.GetHistoryTop(
-					context.Background(),
+					command.Context(),
 					&client.GetHistoryTopParams{
 						N:     &count,
 						Start: &from,

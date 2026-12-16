@@ -72,7 +72,7 @@ func Run(o *option.Download) error {
 			).WithHeader(
 				gitlabConstant.PrivateTokenHeader,
 				o.Token,
-			).To(o.Directory, f.FileName); h != nil {
+			).Write(o.Directory, f.FileName); h != nil {
 				return h
 			}
 		}

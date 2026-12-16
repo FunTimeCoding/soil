@@ -42,6 +42,12 @@ func (s *Server) registerInterfaces() {
 				constant.PhysicalAddress,
 				mcp.Description("MAC address to attach (optional)"),
 			),
+			mcp.WithBoolean(
+				constant.ManagementOnly,
+				mcp.Description(
+					"Mark the interface as serving only management, such as an out-of-band controller",
+				),
+			),
 		),
 		mcp.NewTypedToolHandler(s.CreateInterface),
 	)

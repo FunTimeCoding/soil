@@ -14,7 +14,7 @@ func (e *IncompleteAnalysisError) Error() string {
 
 	if e.Tree != "" {
 		return fmt.Sprintf(
-			"analysis incomplete, reached files do not parse in the tree %s the change: %s",
+			"analysis incomplete, reached files do not parse in the %s tree: %s",
 			e.Tree,
 			strings.Join(parts, "; "),
 		)

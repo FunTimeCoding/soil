@@ -15,7 +15,7 @@ func TestCruiseRoundTripsThroughRest(t *testing.T) {
 	r, e := a.GeneratedClient.PostSessionCruiseWithResponse(
 		a.Context,
 		a.UUID,
-		client.CruiseRequest{Grace: constant.CruiseOn},
+		client.CruiseRequest{Grace: constant.CruiseEnabled},
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 200, r.StatusCode())
@@ -55,7 +55,7 @@ func TestCruiseToolSetsAndReadsOwnSession(t *testing.T) {
 	a.Announce("working")
 	a.Client.MustCallTool(
 		constant.CruiseTool,
-		map[string]any{constant.Grace: constant.CruiseOn},
+		map[string]any{constant.Grace: constant.CruiseEnabled},
 	)
 	assert.String(
 		t,

@@ -1,7 +1,6 @@
 package goalpine
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goalpined/face"
 	"github.com/funtimecoding/soil/pkg/tool/goalpined/generated/client"
@@ -17,7 +16,7 @@ func packages(
 		Short: "List packages in the repository index",
 		Args:  cobra.MaximumNArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			arguments []string,
 		) {
 			p := &client.GetPackagesParams{}
@@ -26,7 +25,7 @@ func packages(
 				p.Name = &arguments[0]
 			}
 
-			t.EmitValue(c.GetPackages(context.Background(), p))
+			t.EmitValue(c.GetPackages(command.Context(), p))
 		},
 	}
 }

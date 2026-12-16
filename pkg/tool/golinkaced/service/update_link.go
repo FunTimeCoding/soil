@@ -11,8 +11,8 @@ func (s *Service) updateLink(
 	identifier int,
 	patch map[string]any,
 ) (*link.Link, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*link.Link, error) {
 			return s.client.UpdateLink(y, identifier, patch)

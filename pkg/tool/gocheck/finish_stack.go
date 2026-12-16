@@ -33,7 +33,7 @@ func finishStack(
 
 	o.CommitLock.Lock()
 	defer o.CommitLock.Unlock()
-	top.BeforeCommit(o.BeforeCommit)
+	top.CommitHook(o.CommitHook)
 	refused, e := top.Commit(
 		concurrent_write.Guard(
 			top.Roots(),

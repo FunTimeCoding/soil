@@ -33,7 +33,7 @@ func TestGroupByInstance(t *testing.T) {
 				},
 			},
 		},
-		alert.GroupByInstance(
+		alert.InstanceGroups(
 			[]*alert.Alert{
 				{
 					Name:        stringsConstant.UpperAlfa,

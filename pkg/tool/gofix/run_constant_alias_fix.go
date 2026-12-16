@@ -11,13 +11,7 @@ func RunConstantAliasFix(
 	diff bool,
 	r *output.Results,
 ) {
-	w := workspace.New(diff, directory)
-	aliasThrough(
-		patterns,
-		directory,
-		newAliasMode(false, defaultApplies, nil),
-		w,
-		r,
-	)
-	finish(w, r)
+	n := newRun(workspace.New(diff, directory), r)
+	n.aliasPass(patterns, directory, newAliasMode(false, defaultApplies, nil))
+	n.finish()
 }

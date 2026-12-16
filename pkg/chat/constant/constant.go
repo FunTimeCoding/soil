@@ -18,7 +18,7 @@ const (
 	DiscordMessageMaxPerPage int = 100
 	DiscordGuildMaxPerPage   int = 200
 	DiscordClearBatchLimit   int = 20
-	DiscordSinceChunkLimit   int = 20
+	DiscordFeedPageLimit     int = 20
 	DiscordSearchMaxPerPage  int = 25
 	DiscordMemberMaxPerPage  int = 1000
 
@@ -35,11 +35,11 @@ const (
 	MattermostPerPage    int = 1000
 	MattermostMaxPerPage int = 200
 
-	MattermostSinceChunkThreshold int = 1000
-	MattermostSinceChunkLimit     int = 20
-	MattermostClearBatchSize      int = 1000
-	MattermostClearBatchLimit     int = 20
-	MattermostCollapsedThreads        = false
+	MattermostFeedPageSize     int = 1000
+	MattermostFeedPageLimit    int = 20
+	MattermostClearBatchSize   int = 1000
+	MattermostClearBatchLimit  int = 20
+	MattermostCollapsedThreads     = false
 
 	MattermostEmptyEntityTag = ""
 

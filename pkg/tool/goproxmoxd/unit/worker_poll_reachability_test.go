@@ -15,7 +15,7 @@ func TestRefusedHypervisorIsLeftToGuard(t *testing.T) {
 	o := worker_tester.New(t)
 	o.Populate()
 	w := o.Worker()
-	w.Poll()
+	w.Poll(t.Context())
 	o.Alfa().Hypervisor.SetFailure(
 		connection.New(
 			errorsConstant.Unreachable,
@@ -24,9 +24,9 @@ func TestRefusedHypervisorIsLeftToGuard(t *testing.T) {
 			errorsConstant.Refused,
 		),
 	)
-	w.Poll()
+	w.Poll(t.Context())
 	o.Alfa().Hypervisor.SetFailure(nil)
-	w.Poll()
+	w.Poll(t.Context())
 	assert.Count(t, 0, o.Reporter.Events())
 
 	if e := testutil.GatherAndCompare(
@@ -42,8 +42,8 @@ func TestPollFailingOtherwiseIsCaptured(t *testing.T) {
 	o := worker_tester.New(t)
 	o.Populate()
 	w := o.Worker()
-	w.Poll()
+	w.Poll(t.Context())
 	o.Alfa().Hypervisor.SetFailure(errors.New("token rejected"))
-	w.Poll()
+	w.Poll(t.Context())
 	assert.Count(t, 1, o.Reporter.Events())
 }

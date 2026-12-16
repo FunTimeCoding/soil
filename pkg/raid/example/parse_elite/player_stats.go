@@ -51,7 +51,7 @@ func PlayerStats() {
 		skipped,
 		len(players),
 	)
-	sorted := sortByDamage(players)
+	sorted := damageRanking(players)
 	printOffensiveTable(sorted)
 	console.Line()
 	printDefensiveTable(sorted)

@@ -105,6 +105,32 @@ func TestLostHttp2ConnectionIsDropped(t *testing.T) {
 	assert.Strings(t, []string{"dropped", "echo.example:8583"}, f.Fingerprint())
 }
 
+func TestIdleConnectionClosedByServerIsDropped(t *testing.T) {
+	f := connection.Classify(
+		&url.Error{
+			Op:  "Put",
+			URL: "http://foxtrot.example:8080/api/items/alfa",
+			Err: errors.New(constant.IdleClosed),
+		},
+	)
+	assert.True(t, dropped.Is(f))
+	assert.String(t, "foxtrot.example:8080: connection dropped", f.Error())
+}
+
+func TestServerGoingAwayIsDropped(t *testing.T) {
+	f := connection.Classify(
+		&url.Error{
+			Op:  "Post",
+			URL: "https://golf.example:8443/api/items",
+			Err: errors.New(
+				`http2: server sent GOAWAY and closed the connection; LastStreamID=1, ErrCode=NO_ERROR, debug=""`,
+			),
+		},
+	)
+	assert.True(t, dropped.Is(f))
+	assert.String(t, "golf.example:8443: connection dropped", f.Error())
+}
+
 func TestConnectionLeavesOtherErrorsAlone(t *testing.T) {
 	assert.Nil(t, connection.Classify(errors.New("bad request")))
 	assert.Nil(t, connection.Classify(nil))

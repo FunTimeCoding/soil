@@ -38,5 +38,5 @@ func (s *Service) beside(
 		return f
 	}
 
-	return s.dump.Restore(x, i, target, path, false)
+	return s.restored(x, i, p, target, path, false)
 }

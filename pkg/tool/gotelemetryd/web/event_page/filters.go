@@ -28,7 +28,7 @@ func Filters(o *query_option.Option) gomponents.Node {
 		chips = append(
 			chips,
 			chip.New(fmt.Sprintf("%s: %s", name, value)).
-				Link(Path(without(o, name), 1)).
+				Link(Path(drop(o, name), 1)).
 				Content(gomponents.Text(" ×")).
 				Node(),
 		)

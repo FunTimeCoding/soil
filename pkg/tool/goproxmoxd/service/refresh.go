@@ -7,14 +7,14 @@ import (
 	"time"
 )
 
-func (s *Service) Refresh() []*sample.Sample {
+func (s *Service) Refresh(x context.Context) []*sample.Sample {
 	var result []*sample.Sample
 
 	for _, i := range s.inventory.Instances {
 		start := time.Now()
 		v := sample.New(i.Name)
 		v.Failure = s.attempt(
-			context.Background(),
+			x,
 			i.Name,
 			func(y context.Context, c face.ProxmoxClient) error {
 				return s.sampleClient(y, c, v)

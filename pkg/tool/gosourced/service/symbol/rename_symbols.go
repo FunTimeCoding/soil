@@ -36,7 +36,7 @@ func (s *Service) RenameSymbols(
 			d string,
 			out *sink.Sink,
 		) (*output.Results, error) {
-			return s.renameThrough(v, d, packagePath, renames, out)
+			return s.renameBody(v, d, packagePath, renames, out)
 		},
 	)
 }

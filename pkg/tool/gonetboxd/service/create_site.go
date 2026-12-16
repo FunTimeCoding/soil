@@ -10,8 +10,8 @@ func (s *Service) CreateSite(
 	x context.Context,
 	name string,
 ) (*site.Site, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*site.Site, error) {
 			return s.client.CreateSite(y, name)

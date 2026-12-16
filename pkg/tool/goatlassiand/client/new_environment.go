@@ -4,9 +4,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/requester/authorizer"
+	"github.com/funtimecoding/soil/pkg/web/stall_client"
 )
 
-func NewEnvironment() *Client {
+func NewEnvironment(o ...stall_client.Option) *Client {
 	return New(
 		locator.Environment(
 			constant.HostEnvironment,
@@ -17,5 +18,6 @@ func NewEnvironment() *Client {
 			constant.TokenEnvironment,
 			constant.Identity.Name(),
 		),
+		o...,
 	)
 }

@@ -6,10 +6,10 @@ import (
 )
 
 func dropNullChoice(property map[string]any) {
-	withoutNull(property)
+	dropNullEnum(property)
 	inner, _ := property[openapiConstant.PropertiesKey].(map[string]any)
 
 	if value, okay := inner[constant.ValueKey].(map[string]any); okay {
-		withoutNull(value)
+		dropNullEnum(value)
 	}
 }

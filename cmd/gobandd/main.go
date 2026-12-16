@@ -21,8 +21,10 @@ func main() {
 	a := argument.NewInstance(gobanddConstant.Identity)
 	a.Web()
 	a.Inventory()
+	a.Metric()
 	a.Parse()
 	o := option.New()
+	o.Metric.Address = a.MetricAddress()
 	o.Read(a)
 	o.Inventory = inventory.Load[instance.Instance](
 		a.GetString(argumentConstant.Inventory),

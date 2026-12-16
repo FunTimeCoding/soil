@@ -15,8 +15,8 @@ func (n *Notifier) Notify(
 		return nil
 	}
 
-	return n.guard.Attempt(
-		context.WithoutCancel(x),
+	return n.guard.Write(
+		x,
 		func(y context.Context) error {
 			return n.connector.Notify(y, callsign, n.source, body, d)
 		},

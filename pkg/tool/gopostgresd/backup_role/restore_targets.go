@@ -14,9 +14,9 @@ func (r *Role) RestoreTargets() []*restore_target.Target {
 			constant.RestoreBesideConfirm,
 		),
 		restore_target.New(
-			relationalConstant.RestoreInPlace,
-			constant.RestoreInPlaceLabel,
-			constant.RestoreInPlaceConfirm,
+			relationalConstant.RestoreReplace,
+			constant.RestoreReplaceLabel,
+			constant.RestoreReplaceConfirm,
 		),
 	}
 }

@@ -1,6 +1,9 @@
 package log
 
-import "github.com/funtimecoding/soil/pkg/gw2/log_manager/response"
+import (
+	"github.com/funtimecoding/soil/pkg/gw2/log_manager/response"
+	"slices"
+)
 
 func NewSlice(l []*response.Log) []*Log {
 	var result []*Log
@@ -9,7 +12,7 @@ func NewSlice(l []*response.Log) []*Log {
 		result = append(result, New(o))
 	}
 
-	SortByTime(result)
+	slices.SortStableFunc(result, CompareTime)
 
 	return result
 }

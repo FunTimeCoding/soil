@@ -24,6 +24,6 @@ type Check struct {
 	Resolved     *pointer_cache.Cache
 	Snapshot     func(string) *index.Snapshot
 	CommitLock   sync.Locker
-	BeforeCommit func()
+	CommitHook   func()
 	SourceDaemon func() face.Client
 }

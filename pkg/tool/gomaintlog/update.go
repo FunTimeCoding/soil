@@ -1,7 +1,6 @@
 package gomaintlog
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/face"
 	"github.com/spf13/cobra"
@@ -23,11 +22,7 @@ func update(
 			identifier, e := strconv.Atoi(a[0])
 			cobra.CheckErr(e)
 			t.EmitValue(
-				c.UpdateEntry(
-					context.Background(),
-					identifier,
-					updateRequest(o),
-				),
+				c.UpdateEntry(o.Context(), identifier, updateRequest(o)),
 			)
 		},
 	}

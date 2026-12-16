@@ -52,7 +52,7 @@ func New(
 	b := stall_client.New().Timeout(result.timeout)
 
 	if result.untrusted {
-		b.Insecure()
+		b.Untrusted()
 	}
 
 	if result.verbose {

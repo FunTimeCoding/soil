@@ -9,7 +9,7 @@ import (
 
 func TestCompareRestructureKeepsEveryWord(t *testing.T) {
 	c := comparison.Compare(
-		constant.FixtureCompareBefore,
+		constant.FixtureCompareOriginal,
 		constant.FixtureCompareRestructured,
 	)
 	assert.Integer(t, 0, c.Removed)
@@ -23,7 +23,7 @@ func TestCompareRestructureKeepsEveryWord(t *testing.T) {
 
 func TestCompareCatchesOneShavedWord(t *testing.T) {
 	c := comparison.Compare(
-		constant.FixtureCompareBefore,
+		constant.FixtureCompareOriginal,
 		constant.FixtureCompareShaved,
 	)
 	assert.Integer(t, 1, c.Removed)

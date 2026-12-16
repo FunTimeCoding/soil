@@ -33,8 +33,8 @@ func TestCompareAcceptsWholeRemoval(t *testing.T) {
 	)
 	assert.True(t, r.Clean)
 	assert.Strings(t, []string{"leftover", "stale"}, r.DeletedStates)
-	assert.Integer(t, 0, r.After.DanglingStates)
-	assert.Integer(t, 0, r.After.DanglingFiles)
+	assert.Integer(t, 0, r.Head.DanglingStates)
+	assert.Integer(t, 0, r.Head.DanglingFiles)
 }
 
 func TestCompareFlagsDeletedUsedFile(t *testing.T) {
@@ -141,7 +141,7 @@ func TestCompareFlagsNewlyUnparsedState(t *testing.T) {
 func TestCompareRefusesUnparsedReachedState(t *testing.T) {
 	assert.String(
 		t,
-		"analysis incomplete, reached files do not parse in the tree after the change: lima (line 3 column 1: {{ not closed)\n",
+		"analysis incomplete, reached files do not parse in the head tree: lima (line 3 column 1: {{ not closed)\n",
 		command_tester.New(t).RewriteRefusal(
 			"requisite",
 			"lima.sls",
@@ -150,10 +150,10 @@ func TestCompareRefusesUnparsedReachedState(t *testing.T) {
 	)
 }
 
-func TestCompareRefusesUnparsedTreeBefore(t *testing.T) {
+func TestCompareRefusesUnparsedBaseTree(t *testing.T) {
 	assert.String(
 		t,
-		"analysis incomplete, reached files do not parse in the tree before the change: bravo (line 4 column 4: tag with not supported, got \"with\")\n",
+		"analysis incomplete, reached files do not parse in the base tree: bravo (line 4 column 4: tag with not supported, got \"with\")\n",
 		command_tester.New(t).RewriteRefusal(
 			"unparsed",
 			"bravo.sls",

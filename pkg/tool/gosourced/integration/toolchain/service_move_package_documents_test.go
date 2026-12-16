@@ -54,7 +54,7 @@ func TestMovePackageDryRunLeavesDocuments(t *testing.T) {
 
 func TestMovePackageKeepsDocumentEditedMeanwhile(t *testing.T) {
 	o := module_tester.New(t).PackageMoveDocument()
-	o.Commit.BeforeCommit(
+	o.Commit.CommitHook(
 		func() {
 			system_tester.New(t).Write(
 				o.Directory,

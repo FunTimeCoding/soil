@@ -22,7 +22,7 @@ type Watcher struct {
 	self     string
 	index    map[string]string
 	buffer   map[string][]*event.Event
-	since    map[string]time.Time
+	opened   map[string]time.Time
 	running  bool
 	once     sync.Once
 	mutex    sync.Mutex

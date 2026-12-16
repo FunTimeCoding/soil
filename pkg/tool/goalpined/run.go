@@ -31,5 +31,5 @@ func Run(
 		).WithMiddleware(web.RecoveryMiddleware(r)),
 	).WithServer(
 		server.New(constant.Identity, &o.Files, r, d.MountFiles),
-	).RunUntilSignal()
+	).Serve()
 }

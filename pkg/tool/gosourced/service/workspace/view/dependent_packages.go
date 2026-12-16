@@ -26,5 +26,5 @@ func (v *View) DependentPackages(
 		return nil, token.NewFileSet(), nil
 	}
 
-	return load.Packages(directory, v.Tags(directory), patterns...)
+	return load.Packages(directory, v.Tags(directory), nil, patterns...)
 }

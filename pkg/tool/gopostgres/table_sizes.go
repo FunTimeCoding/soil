@@ -1,7 +1,6 @@
 package gopostgres
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgres/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/generated/client"
 	"github.com/spf13/cobra"
@@ -13,7 +12,7 @@ func tableSizes(x *command_context.Context) *cobra.Command {
 		Use:   "table-sizes",
 		Short: "Show row counts and disk usage for tables",
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
 			p := &client.TableSizesParams{Instance: x.Instance()}
@@ -22,7 +21,7 @@ func tableSizes(x *command_context.Context) *cobra.Command {
 				p.Schema = &schema
 			}
 
-			r, e := x.Client().TableSizes(context.Background(), p)
+			r, e := x.Client().TableSizes(command.Context(), p)
 			x.Terminal().EmitValue(r, e)
 		},
 	}

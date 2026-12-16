@@ -20,22 +20,19 @@ func (s *Service) NextEvents(
 		from = *override
 	}
 
-	events, e := s.store.NewerEvents(from, subscription.KindList(), limit)
+	page, e := s.store.EventFeed(from, subscription.KindList(), limit)
 
 	if e != nil {
 		return nil, e
 	}
 
-	if len(events) == 0 {
-		return events, nil
+	if len(page.Records) == 0 {
+		return page.Records, nil
 	}
 
-	if e := s.store.SetSubscriptionPosition(
-		name,
-		events[len(events)-1].Identifier,
-	); e != nil {
+	if e := s.store.SetSubscriptionPosition(name, page.Next); e != nil {
 		return nil, e
 	}
 
-	return events, nil
+	return page.Records, nil
 }

@@ -11,8 +11,8 @@ func (s *Service) UpdateTag(
 	identifier int,
 	patch map[string]any,
 ) (*tag.Tag, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*tag.Tag, error) {
 			return s.client.UpdateTag(y, identifier, patch)

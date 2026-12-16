@@ -16,7 +16,7 @@ func (s *Server) ListDependencies(
 		place = *r.Params.Place
 	}
 
-	v, e := s.service.DependenciesAt(place)
+	v, e := s.service.Dependencies(place)
 
 	if e != nil {
 		return server.ListDependencies500JSONResponse(*s.answer(x, e)), nil

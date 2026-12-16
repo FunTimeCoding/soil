@@ -10,8 +10,8 @@ func (s *Service) CreateManufacturer(
 	x context.Context,
 	name string,
 ) (*manufacturer.Manufacturer, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*manufacturer.Manufacturer, error) {
 			return s.client.CreateManufacturer(y, name)

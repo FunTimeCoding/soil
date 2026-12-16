@@ -32,7 +32,7 @@ func (s *Service) MoveMethods(
 				return s.moveMethodsFollow(v, d, packagePath, typeName, methods)
 			}
 
-			return s.moveMethodsThrough(
+			return s.moveMethodsBody(
 				v,
 				d,
 				packagePath,

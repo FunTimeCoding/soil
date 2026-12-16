@@ -9,8 +9,8 @@ func (s *Service) SetTabColor(
 	green int,
 	blue int,
 ) error {
-	return s.guard.Attempt(
-		context.WithoutCancel(x),
+	return s.guard.Write(
+		x,
 		func(y context.Context) error {
 			return s.client.SetTabColor(y, sessionIdentifier, red, green, blue)
 		},

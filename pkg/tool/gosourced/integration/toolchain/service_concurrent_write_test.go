@@ -18,7 +18,7 @@ func TestRenameRefusedWhenFileKeepsChangingBeforeCommit(t *testing.T) {
 	)
 	declaration := o.Read("pkg/target/is_generated_header.go")
 	caller := o.Read("pkg/caller/run.go")
-	o.Commit.BeforeCommit(
+	o.Commit.CommitHook(
 		func() {
 			system_tester.New(t).Write(o.Directory, "pkg/caller/run.go", caller)
 		},
@@ -49,7 +49,7 @@ func TestRenameRunsAgainAfterFileChangedOnce(t *testing.T) {
 	)
 	caller := o.Read("pkg/caller/run.go")
 	edited := false
-	o.Commit.BeforeCommit(
+	o.Commit.CommitHook(
 		func() {
 			if edited {
 				return
@@ -87,7 +87,7 @@ func TestRenameCommitsPastChangeOutsideReach(t *testing.T) {
 		t,
 		service_tester.WithFixture("rename-function/src"),
 	)
-	o.Commit.BeforeCommit(
+	o.Commit.CommitHook(
 		func() {
 			system_tester.New(t).Write(
 				o.Directory,
@@ -124,7 +124,7 @@ func TestRenameRefusedWhenPackageStartsImportingTarget(t *testing.T) {
 		t,
 		service_tester.WithFixture("rename-function/src"),
 	)
-	o.Commit.BeforeCommit(
+	o.Commit.CommitHook(
 		func() {
 			system_tester.New(t).Write(
 				o.Directory,
@@ -155,7 +155,7 @@ func TestRenameRefusedWhenReplacingModuleChangesBeforeCommit(t *testing.T) {
 	library, o := module_tester.New(t).ReplacedLibrary("rename-replacer")
 	source := system_tester.New(t).Read(library, "lib.go")
 	consumer := o.Read("pkg/user/user.go")
-	o.Commit.BeforeCommit(
+	o.Commit.CommitHook(
 		func() {
 			system_tester.New(t).Write(
 				o.Directory,
@@ -189,7 +189,7 @@ func TestRenameRefusedWhenReplacingModuleChangesBeforeCommit(t *testing.T) {
 
 func TestRenameCommitsPastReplacingModuleChangeOutsideReach(t *testing.T) {
 	library, o := module_tester.New(t).ReplacedLibrary("rename-replacer")
-	o.Commit.BeforeCommit(
+	o.Commit.CommitHook(
 		func() {
 			system_tester.New(t).Write(
 				o.Directory,
@@ -218,7 +218,7 @@ func TestRenameCommitsWhenNothingChanged(t *testing.T) {
 		service_tester.WithFixture("rename-function/src"),
 	)
 	called := false
-	o.Commit.BeforeCommit(
+	o.Commit.CommitHook(
 		func() {
 			called = true
 		},

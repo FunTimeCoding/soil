@@ -12,8 +12,8 @@ func (s *Service) CreateCluster(
 	clusterType string,
 	site string,
 ) (*cluster.Cluster, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*cluster.Cluster, error) {
 			t, e := s.client.ClusterType(y, clusterType)

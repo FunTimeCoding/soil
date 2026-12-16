@@ -25,7 +25,7 @@ func (s *Service) RenameModule(
 			d string,
 			out *sink.Sink,
 		) (*output.Results, error) {
-			return renameModuleThrough(
+			return renameModuleBody(
 				v,
 				d,
 				modulePath,

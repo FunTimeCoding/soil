@@ -23,5 +23,9 @@ func (p *Program) run(
 	r.Environment(constant.ApplicationNameEnvironment, application)
 	result := r.Start(slices.Concat(p.program, a)...)
 
+	if r.Error != nil && i != nil {
+		return result, failure(i, r.Error)
+	}
+
 	return result, r.Error
 }

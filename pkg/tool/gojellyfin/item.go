@@ -1,9 +1,6 @@
 package gojellyfin
 
-import (
-	"context"
-	"github.com/spf13/cobra"
-)
+import "github.com/spf13/cobra"
 
 func item(x *Context) *cobra.Command {
 	return &cobra.Command{
@@ -11,11 +8,11 @@ func item(x *Context) *cobra.Command {
 		Short: "Get an item's detail",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			arguments []string,
 		) {
 			x.Terminal.EmitValue(
-				x.Client.GetItem(context.Background(), arguments[0]),
+				x.Client.GetItem(command.Context(), arguments[0]),
 			)
 		},
 	}

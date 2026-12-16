@@ -15,8 +15,8 @@ func (s *Service) SendText(
 		return validation.New("text is required")
 	}
 
-	return s.guard.Attempt(
-		context.WithoutCancel(x),
+	return s.guard.Write(
+		x,
 		func(y context.Context) error {
 			if e := s.client.SendText(y, identifier, text); e != nil {
 				return e

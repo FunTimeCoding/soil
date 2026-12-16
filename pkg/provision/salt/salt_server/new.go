@@ -11,7 +11,11 @@ func New(
 	password string,
 ) *Server {
 	t.Helper()
-	result := &Server{password: password, answers: map[string]string{}}
+	result := &Server{
+		password: password,
+		answers:  map[string]string{},
+		pending:  []string{},
+	}
 	result.Server = httptest.NewServer(http.HandlerFunc(result.serve))
 	t.Cleanup(result.Close)
 

@@ -18,8 +18,8 @@ func (s *Store) Prune(
 
 	var result []string
 
-	for i, b := range listed {
-		if i == 0 || now.Sub(b.Time) < s.keep {
+	for _, b := range listed {
+		if now.Sub(b.Time) < s.keep {
 			continue
 		}
 

@@ -26,5 +26,5 @@ func Run(
 		server.New(constant.Identity, &o.Metric, r, m.Mount).WithVerbose(
 			o.Verbose,
 		),
-	).RunUntilSignal()
+	).Serve()
 }

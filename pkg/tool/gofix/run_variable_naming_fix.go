@@ -11,7 +11,7 @@ func RunVariableNamingFix(
 	diff bool,
 	r *output.Results,
 ) {
-	w := workspace.New(diff, directory)
-	namingThrough(patterns, directory, w, r)
-	finish(w, r)
+	n := newRun(workspace.New(diff, directory), r)
+	n.namingPass(patterns, directory)
+	n.finish()
 }

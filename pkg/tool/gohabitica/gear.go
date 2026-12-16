@@ -1,7 +1,6 @@
 package gohabitica
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gohabiticad/face"
 	"github.com/spf13/cobra"
@@ -15,10 +14,10 @@ func gear(
 		Use:   "gear",
 		Short: "List owned gear",
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.GetGear(context.Background()))
+			t.EmitValue(c.GetGear(command.Context()))
 		},
 	}
 }

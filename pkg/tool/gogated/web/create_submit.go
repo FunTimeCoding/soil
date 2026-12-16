@@ -2,12 +2,9 @@ package web
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/errors/conflict"
-	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/types/register_client"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/web/client_page"
-	"github.com/funtimecoding/soil/pkg/web/form"
 	"net/http"
 	"net/url"
 	"strings"
@@ -41,18 +38,17 @@ func (s *Server) createSubmit(
 		),
 	)
 
-	if validation.Is(e) || conflict.Is(e) {
+	if e != nil {
 		preserve := url.Values{}
 		preserve.Set(constant.DaemonField, name)
 		preserve.Set(constant.LocatorsField, rawLocators)
 		preserve.Set(constant.AudiencesField, audiences)
 		preserve.Set(constant.ScopesField, scopes)
-		form.Redirect(w, r, constant.CreatePath, e.Error(), preserve)
+		s.view.AnswerForm(w, r, s.reporter, e, constant.CreatePath, preserve)
 
 		return
 	}
 
-	errors.PanicOnError(e)
 	s.view.RenderPage(
 		w,
 		"Client Created",

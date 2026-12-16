@@ -11,8 +11,8 @@ func (s *Service) AddHost(
 	h *request.Host,
 	apply bool,
 ) (string, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (string, error) {
 			result, e := s.client.AddHost(y, h)

@@ -1,7 +1,6 @@
 package goatlas
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goatlas/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/face"
@@ -20,16 +19,11 @@ func listPlacements(
 		Short: "List placements, each line as last seen",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
 			t.EmitValue(
-				c.ListPlacements(
-					context.Background(),
-					place,
-					source,
-					packageName,
-				),
+				c.ListPlacements(command.Context(), place, source, packageName),
 			)
 		},
 	}

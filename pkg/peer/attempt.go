@@ -1,6 +1,9 @@
 package peer
 
-import "context"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/caller_left"
+)
 
 func (g *Guard) Attempt(
 	x context.Context,
@@ -26,7 +29,11 @@ func (g *Guard) Attempt(
 	if x.Err() != nil {
 		g.abandon(trial)
 
-		return f
+		if f == nil {
+			return nil
+		}
+
+		return caller_left.New(f)
 	}
 
 	crossed, refused := g.settle(trial, f)

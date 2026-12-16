@@ -25,7 +25,7 @@ func (s *Server) GetSessionToolContext(
 		entry := server.ToolContextResult{ToolName: c.ToolName}
 		var before []server.SessionMessage
 
-		for _, m := range c.Before {
+		for _, m := range c.Preceding {
 			before = append(
 				before,
 				server.SessionMessage{
@@ -43,7 +43,7 @@ func (s *Server) GetSessionToolContext(
 
 		var after []server.SessionMessage
 
-		for _, m := range c.After {
+		for _, m := range c.Following {
 			after = append(
 				after,
 				server.SessionMessage{

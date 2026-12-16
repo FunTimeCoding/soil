@@ -11,8 +11,8 @@ func (s *Service) Score(
 	taskIdentifier string,
 	direction string,
 ) (*score.Score, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*score.Score, error) {
 			return s.client.Score(y, taskIdentifier, direction)

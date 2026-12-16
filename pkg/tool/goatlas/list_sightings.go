@@ -1,7 +1,6 @@
 package goatlas
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goatlas/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/face"
@@ -19,10 +18,10 @@ func listSightings(
 		Short: "List hosts seen on the network and what they resolve to",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.ListSightings(context.Background(), place, unclaimed))
+			t.EmitValue(c.ListSightings(command.Context(), place, unclaimed))
 		},
 	}
 	result.Flags().BoolVar(

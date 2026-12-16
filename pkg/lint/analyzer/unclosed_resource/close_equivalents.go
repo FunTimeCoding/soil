@@ -16,7 +16,7 @@ func closeEquivalents(
 ) {
 	required := closableReleases(
 		t,
-		releasedFrom(p, methods, constant.CloseMethod),
+		reachedReleases(p, methods, constant.CloseMethod),
 	)
 
 	if len(required) == 0 {
@@ -36,7 +36,7 @@ func closeEquivalents(
 
 		if conditions, covers := coverage(
 			required,
-			releasedFrom(p, methods, name),
+			reachedReleases(p, methods, name),
 		); covers {
 			k := functionKey(o)
 			summary.Forwards[k] = append(

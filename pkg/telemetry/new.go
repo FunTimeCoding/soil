@@ -1,16 +1,18 @@
 package telemetry
 
 import (
+	"github.com/funtimecoding/soil/pkg/telemetry/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/client"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
-	"time"
+	"github.com/funtimecoding/soil/pkg/web/stall_client"
 )
 
 func New(
 	host string,
 	port int,
 	insecure bool,
+	o ...stall_client.Option,
 ) *Client {
 	l := locator.New(host).Port(port)
 
@@ -19,6 +21,15 @@ func New(
 	}
 
 	return &Client{
-		client: client.New(l, bearer.New("")).WithTimeout(5 * time.Second),
+		client: client.New(
+			l,
+			bearer.New(""),
+			append(
+				[]stall_client.Option{
+					stall_client.WithTimeout(constant.RecordTimeout),
+				},
+				o...,
+			)...,
+		),
 	}
 }

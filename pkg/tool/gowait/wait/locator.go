@@ -24,7 +24,7 @@ func Locator(o *option.Wait) error {
 
 	x, cancel := context.WithTimeout(context.Background(), o.Timeout)
 	defer cancel()
-	p := stall_client.New().Timeout(10 * time.Second).Build()
+	p := stall_client.New().Timeout(constant.RequestTimeout).Build()
 	defer p.Close()
 	c := requester.New(locator.NewOrigin(o.Locator)).WithClient(p.Client())
 	defer c.Close()

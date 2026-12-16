@@ -23,4 +23,6 @@ type Worker struct {
 	cancel   context.CancelFunc
 	started  sync.Once
 	finished chan struct{}
+	wake     chan struct{}
+	wakeOn   <-chan struct{}
 }

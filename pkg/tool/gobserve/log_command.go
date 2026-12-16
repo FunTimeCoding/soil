@@ -1,7 +1,6 @@
 package gobserve
 
 import (
-	"context"
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gobserve/constant"
@@ -21,7 +20,7 @@ func logCommand(
 		Short: "Loki logs through gobserved, a container overview or one container's entries",
 		Args:  cobra.MaximumNArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			arguments []string,
 		) {
 			if len(arguments) > 0 {
@@ -30,7 +29,7 @@ func logCommand(
 
 			v := c.Observe()
 			defer v.Close()
-			log_check.Check(context.Background(), o, v, t)
+			log_check.Check(command.Context(), o, v, t)
 		},
 	}
 	f := result.Flags()
@@ -54,7 +53,7 @@ func logCommand(
 	)
 	f.DurationVar(
 		&o.MaximumAge,
-		argumentConstant.Since,
+		argumentConstant.MaximumAge,
 		time.Hour,
 		"Time range to query",
 	)

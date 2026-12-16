@@ -7,8 +7,8 @@ func (s *Service) DeleteComment(
 	key string,
 	identifier string,
 ) error {
-	return s.jiraGuard.Attempt(
-		context.WithoutCancel(x),
+	return s.jiraGuard.Write(
+		x,
 		func(y context.Context) error {
 			return s.jira.DeleteComment(y, key, identifier)
 		},

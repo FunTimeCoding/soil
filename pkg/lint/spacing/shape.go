@@ -10,10 +10,10 @@ func (s *Spacing) shape(
 	line string,
 	number int,
 ) *spacing_shape.Shape {
-	trimmed := strings.TrimSpace(withoutRawStrings(line))
+	trimmed := strings.TrimSpace(stripRawStrings(line))
 	blank := strings.TrimSpace(line) == ""
 	topLevel := len(s.blockStack) == 0
-	pastTrimmed := strings.TrimSpace(withoutRawStrings(s.pastLine))
+	pastTrimmed := strings.TrimSpace(stripRawStrings(s.pastLine))
 	h := spacing_shape.New()
 	h.Line = line
 	h.Number = number

@@ -16,6 +16,10 @@ func Interface(i *network.Interface) *server.Interface {
 		result.Type = new(string(i.Type))
 	}
 
+	if i.ManagementOnly {
+		result.ManagementOnly = &i.ManagementOnly
+	}
+
 	if len(i.PhysicalAddress) > 0 {
 		result.PhysicalAddress = new(i.PhysicalAddress.String())
 	}

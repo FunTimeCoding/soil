@@ -27,5 +27,5 @@ func Run(
 				d.Mount(g)
 			},
 		).WithMiddleware(d.Recovery(r)),
-	).RunUntilSignal()
+	).Serve()
 }

@@ -11,8 +11,8 @@ func (s *Service) CreateList(
 	name string,
 	description string,
 ) (*list.List, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*list.List, error) {
 			return s.client.CreateList(y, name, description)

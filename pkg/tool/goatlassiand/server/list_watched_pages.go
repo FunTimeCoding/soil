@@ -11,6 +11,6 @@ func (s *Server) ListWatchedPages(
 	_ server.ListWatchedPagesRequestObject,
 ) (server.ListWatchedPagesResponseObject, error) {
 	return server.ListWatchedPages200JSONResponse(
-		convert.ConfluencePagesFromPages(s.service.WatchedPages()),
+		convert.ConfluencePages(s.service.WatchedPages()),
 	), nil
 }

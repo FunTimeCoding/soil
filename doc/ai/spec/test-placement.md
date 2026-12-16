@@ -83,7 +83,7 @@ role. Helpers are named for their role:
 | `command_tester` | runs a command-line tool's commands |
 
 A `<peer>_server` has accessors for what it received, and `command_tester` runs
-over `go:pkg/terminal/terminal_tester.Run`. A `fake_` prefix says nothing the
+over `go:pkg/terminal/terminal_tester.Runner`. A `fake_` prefix says nothing the
 role doesn't, so it isn't used.
 
 Where a helper lives follows who uses it. One domain's helpers live in its

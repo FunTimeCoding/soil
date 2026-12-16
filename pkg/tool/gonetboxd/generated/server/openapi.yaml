@@ -4030,6 +4030,9 @@ components:
           type: string
         primaryAddress:
           type: string
+        outOfBandAddress:
+          type: string
+          description: The address its out-of-band controller (AMT, IPMI) answers on, on a management-only interface.
         tags:
           type: array
           items:
@@ -4112,6 +4115,9 @@ components:
           type: string
         physicalAddress:
           type: string
+        managementOnly:
+          type: boolean
+          description: The interface serves only management, such as an out-of-band controller.
         ethernetPowerMode:
           type: string
           description: pse when the port supplies power over its cable, pd when it is powered through it.
@@ -4267,6 +4273,9 @@ components:
         physicalAddress:
           type: string
           description: MAC address to create and assign to the interface.
+        managementOnly:
+          type: boolean
+          description: Mark the interface as serving only management, such as an out-of-band controller.
     CreateAddressRequest:
       type: object
       required:
@@ -4524,6 +4533,9 @@ components:
         primaryAddress:
           type: string
           description: Address to set as primary (must be assigned to the device).
+        outOfBandAddress:
+          type: string
+          description: Address to set as out-of-band (must be assigned to the device).
         location:
           type: string
           description: Location name to assign (must already exist).

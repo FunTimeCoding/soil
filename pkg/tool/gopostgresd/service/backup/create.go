@@ -18,6 +18,12 @@ func (s *Service) Create(
 		return nil, e
 	}
 
+	p, c := s.pool.Client(instance)
+
+	if c != nil {
+		return nil, c
+	}
+
 	at := s.clock().UTC()
 	name := at.Format(relationalConstant.BackupNameLayout)
 	path, f := s.store.Prepare(instance, name)
@@ -28,7 +34,7 @@ func (s *Service) Create(
 
 	y, cancel := context.WithTimeout(x, constant.DumpTimeout)
 	defer cancel()
-	result, g := s.written(y, i, path)
+	result, g := s.written(y, i, p.Guard(), path)
 
 	if g != nil {
 		return nil, errors.Join(g, s.store.Discard(path))

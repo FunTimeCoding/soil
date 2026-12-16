@@ -13,7 +13,7 @@ func ApplyEdits(
 	diff bool,
 	r *output.Results,
 ) {
-	w := workspace.New(diff, directory)
-	editThrough(fileSet, edits, directory, w)
-	finish(w, r)
+	n := newRun(workspace.New(diff, directory), r)
+	n.spliceEdits(fileSet, edits, directory)
+	n.finish()
 }

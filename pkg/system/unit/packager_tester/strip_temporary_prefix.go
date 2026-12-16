@@ -7,7 +7,7 @@ import (
 
 func StripTemporaryPrefix(p *packager.Packager) {
 	d := "gopackageapk-goexample"
-	p.WorkDirectory = system.StripUntilDirectory(p.WorkDirectory, d)
-	p.ControlDirectory = system.StripUntilDirectory(p.ControlDirectory, d)
-	p.ArchiveDirectory = system.StripUntilDirectory(p.ArchiveDirectory, d)
+	p.WorkDirectory = system.DirectoryTail(p.WorkDirectory, d)
+	p.ControlDirectory = system.DirectoryTail(p.ControlDirectory, d)
+	p.ArchiveDirectory = system.DirectoryTail(p.ArchiveDirectory, d)
 }

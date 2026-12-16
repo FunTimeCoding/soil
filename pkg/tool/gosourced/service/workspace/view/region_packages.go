@@ -15,6 +15,7 @@ func (v *View) RegionPackages(
 		all, _, e := load.Packages(
 			directory,
 			v.Tags(directory),
+			nil,
 			goModConstant.AllPackages,
 		)
 
@@ -33,7 +34,7 @@ func (v *View) RegionPackages(
 		return nil, nil
 	}
 
-	all, _, e := load.Packages(directory, v.Tags(directory), patterns...)
+	all, _, e := load.Packages(directory, v.Tags(directory), nil, patterns...)
 
 	return all, e
 }

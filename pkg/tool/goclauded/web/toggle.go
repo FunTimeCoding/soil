@@ -14,8 +14,8 @@ func (s *Server) toggle(
 	}
 
 	if lit {
-		return s.cruise.Set(identifier, constant.CruiseOn)
+		return s.cruise.Set(identifier, constant.CruiseEnabled)
 	}
 
-	return s.cruise.Set(identifier, constant.CruiseOff)
+	return s.cruise.Set(identifier, constant.CruiseDisabled)
 }

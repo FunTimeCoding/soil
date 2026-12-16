@@ -41,7 +41,7 @@ func (s *Server) getMany(
 		if detail {
 			result = append(
 				result,
-				memoryResponse.NewMemoryWithHistory(*m, related, nil),
+				memoryResponse.NewMemoryDetail(*m, related, nil),
 			)
 
 			continue
@@ -49,7 +49,7 @@ func (s *Server) getMany(
 
 		result = append(
 			result,
-			memoryResponse.NewSlimMemoryWithHistory(
+			memoryResponse.NewSlimMemoryDetail(
 				*convert.Memory(m),
 				related,
 				nil,

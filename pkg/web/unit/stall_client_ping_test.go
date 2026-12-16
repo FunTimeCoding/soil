@@ -36,7 +36,7 @@ func TestStallClientDropsSilentConnection(t *testing.T) {
 	defer s.Close()
 	r := relay_tester.New(t, s.Listener.Addr().String())
 	p := stall_client.New().
-		Insecure().
+		Untrusted().
 		Ping(100*time.Millisecond, 100*time.Millisecond).
 		Timeout(2 * time.Second).
 		Build()

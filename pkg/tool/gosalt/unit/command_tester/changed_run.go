@@ -13,11 +13,11 @@ func (s *Tester) changedRun(
 	extra ...string,
 ) (string, string, int) {
 	s.t.Helper()
-	before := fixture.Path(systemConstant.SaltPath, root)
-	after := filepath.Join(s.t.TempDir(), "after")
-	system.CopyDirectory(before, after)
-	change(after)
-	arguments := []string{"compare", "--before", before, "--directory", after}
+	base := fixture.Path(systemConstant.SaltPath, root)
+	head := filepath.Join(s.t.TempDir(), "head")
+	system.CopyDirectory(base, head)
+	change(head)
+	arguments := []string{"compare", "--base", base, "--directory", head}
 
 	return s.Run(append(arguments, extra...)...)
 }

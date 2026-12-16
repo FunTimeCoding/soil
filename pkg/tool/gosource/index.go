@@ -1,7 +1,6 @@
 package gosource
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/face"
 	"github.com/spf13/cobra"
@@ -21,10 +20,10 @@ func index(
 			Short: "Delete every index generation but the daemon's own, and its builds untouched for a day",
 			Args:  cobra.NoArgs,
 			Run: func(
-				_ *cobra.Command,
+				command *cobra.Command,
 				_ []string,
 			) {
-				removed, e := c.PostIndexPrune(context.Background())
+				removed, e := c.PostIndexPrune(command.Context())
 
 				if e != nil {
 					t.EmitDone(e)

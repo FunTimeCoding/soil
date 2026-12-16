@@ -35,7 +35,7 @@ func BookmarkNode() {
 		}
 	}
 
-	for _, g := range directory_group.GroupByDirectory(d) {
+	for _, g := range directory_group.Collect(d) {
 		console.Format("Group %s (%d)\n", g.Directory.Name, len(g.Links))
 	}
 }

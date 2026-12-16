@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert/alert_filter"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert/statistic"
+	"slices"
 )
 
 func (p *Processor) Process(v []*alert.Alert) ([]*alert.Alert, *statistic.Statistic) {
@@ -32,6 +33,8 @@ func (p *Processor) Process(v []*alert.Alert) ([]*alert.Alert, *statistic.Statis
 	}
 
 	p.statistic.CountRelevant(v)
+	result := slices.Clone(v)
+	slices.SortStableFunc(result, alert.CompareRecency)
 
-	return alert.SortByAge(v, false), p.statistic
+	return result, p.statistic
 }

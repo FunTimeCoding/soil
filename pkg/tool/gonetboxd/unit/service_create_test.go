@@ -75,6 +75,7 @@ func TestCreateInterfaceAttachesPhysicalAddress(t *testing.T) {
 		"eno1",
 		"1000base-t",
 		"02:00:00:00:00:01",
+		false,
 	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "eno1", i.Name)
@@ -95,9 +96,31 @@ func TestCreateInterfaceWithoutPhysicalAddress(t *testing.T) {
 		"eno1",
 		"1000base-t",
 		"",
+		false,
 	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, c.Calls())
+}
+
+func TestCreateInterfaceMarksManagementOnly(t *testing.T) {
+	o := service_tester.New(t)
+	c := o.Source
+	c.SeedDevice("core")
+	i, e := o.Service().CreateInterface(
+		t.Context(),
+		"core",
+		"amt",
+		"1000base-t",
+		"",
+		true,
+	)
+	assert.FatalOnError(t, e)
+	assert.True(t, i.ManagementOnly)
+	assert.Strings(
+		t,
+		[]string{"SetInterfaceManagementOnly core amt"},
+		c.Calls(),
+	)
 }
 
 func TestCreateInterfaceRefusesBadPhysicalAddressBeforeCreating(t *testing.T) {
@@ -111,6 +134,7 @@ func TestCreateInterfaceRefusesBadPhysicalAddressBeforeCreating(t *testing.T) {
 		"eno1",
 		"1000base-t",
 		"nonsense",
+		false,
 	)
 	assert.True(t, validation.Is(e))
 	interfaces, f := s.DeviceInterfaces(t.Context(), "core")

@@ -16,7 +16,7 @@ func New(
 	errors.FatalOnEmpty(address, "address")
 	errors.FatalOnEmpty(user, "user")
 	errors.FatalOnEmpty(password, "password")
-	p := stall_client.New().Insecure().Build()
+	p := stall_client.New().Untrusted().Build()
 
 	return &Client{
 		base: address,

@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/prometheus/types/matcher"
 	"github.com/funtimecoding/soil/pkg/prometheus/types/selector"
 	"github.com/funtimecoding/soil/pkg/time/clock_tester"
+	timeConstant "github.com/funtimecoding/soil/pkg/time/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/unresolved"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/usage"
@@ -72,7 +73,7 @@ func TestDirectoryRulesMarkTheirMetrics(t *testing.T) {
 }
 
 func TestCachedDirectoryKeptForItsLifetime(t *testing.T) {
-	c := clock_tester.New()
+	c := clock_tester.New(timeConstant.ClockTesterStart)
 	o := metric_tester.New(t, metric_tester.WithClock(c.Now))
 	first := o.Directory()
 	cached, e := o.Service().CachedDirectory(t.Context(), "alfa")

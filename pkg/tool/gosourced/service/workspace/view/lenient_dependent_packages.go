@@ -30,14 +30,14 @@ func (v *View) LenientDependentPackages(
 	}
 
 	reached := load.ReachedPaths(g, paths)
-	var inReach []*packages.Package
+	var reachable []*packages.Package
 
 	for _, p := range broken {
 		if reached[p.PkgPath] ||
 			reached[strings.TrimSuffix(p.PkgPath, constant.TestClauseSuffix)] {
-			inReach = append(inReach, p)
+			reachable = append(reachable, p)
 		}
 	}
 
-	return loaded, inReach, set, nil
+	return loaded, reachable, set, nil
 }

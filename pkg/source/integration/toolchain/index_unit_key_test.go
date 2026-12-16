@@ -23,12 +23,12 @@ func TestUnitKeysHoldWhenUnrelatedPackageChanges(t *testing.T) {
 		"delta/delta.go",
 		"package delta\n\nfunc Delta() int {\n\treturn 5\n}\n\nfunc Hotel() {}\n",
 	)
-	after, afterClosure := index_tester.New(t).Keys(
+	newUnit, newClosure := index_tester.New(t).Keys(
 		index.New(store, warm_forest.New(), directory, declared),
 		declared,
 	)
-	assert.String(t, unit, after)
-	assert.String(t, closure, afterClosure)
+	assert.String(t, unit, newUnit)
+	assert.String(t, closure, newClosure)
 }
 
 func TestUnitKeyMovesWithTestFile(t *testing.T) {
@@ -44,11 +44,11 @@ func TestUnitKeyMovesWithTestFile(t *testing.T) {
 		"alfa/alfa_test.go",
 		"package alfa\n\nimport \"testing\"\n\nfunc TestAlfa(t *testing.T) {\n\tAlfa()\n}\n",
 	)
-	after, _ := index_tester.New(t).Keys(
+	newUnit, _ := index_tester.New(t).Keys(
 		index.New(store, warm_forest.New(), directory, declared),
 		declared,
 	)
-	assert.True(t, unit != after)
+	assert.True(t, unit != newUnit)
 }
 
 func TestUnitKeyMovesWithImportedAPI(t *testing.T) {
@@ -64,11 +64,11 @@ func TestUnitKeyMovesWithImportedAPI(t *testing.T) {
 		"bravo/bravo.go",
 		"package bravo\n\nimport \"example/charlie\"\n\nfunc Bravo() int {\n\treturn charlie.Charlie()\n}\n\nfunc Echo() {}\n",
 	)
-	after, _ := index_tester.New(t).Keys(
+	newUnit, _ := index_tester.New(t).Keys(
 		index.New(store, warm_forest.New(), directory, declared),
 		declared,
 	)
-	assert.True(t, unit != after)
+	assert.True(t, unit != newUnit)
 }
 
 func TestKeysHoldWhenBodyDeepInClosureChanges(t *testing.T) {
@@ -84,12 +84,12 @@ func TestKeysHoldWhenBodyDeepInClosureChanges(t *testing.T) {
 		"charlie/charlie.go",
 		"package charlie\n\nfunc Charlie() int {\n\treturn 2\n}\n",
 	)
-	after, afterClosure := index_tester.New(t).Keys(
+	newUnit, newClosure := index_tester.New(t).Keys(
 		index.New(store, warm_forest.New(), directory, declared),
 		declared,
 	)
-	assert.String(t, unit, after)
-	assert.String(t, closure, afterClosure)
+	assert.String(t, unit, newUnit)
+	assert.String(t, closure, newClosure)
 }
 
 func TestOnlyClosureKeyMovesWithFactDeepInClosure(t *testing.T) {
@@ -105,12 +105,12 @@ func TestOnlyClosureKeyMovesWithFactDeepInClosure(t *testing.T) {
 		"charlie/charlie.go",
 		"package charlie\n\nfunc Charlie() int {\n\treturn 1\n}\n\nfunc Echo() {}\n",
 	)
-	after, afterClosure := index_tester.New(t).Keys(
+	newUnit, newClosure := index_tester.New(t).Keys(
 		index.New(store, warm_forest.New(), directory, declared),
 		declared,
 	)
-	assert.String(t, unit, after)
-	assert.True(t, closure != afterClosure)
+	assert.String(t, unit, newUnit)
+	assert.True(t, closure != newClosure)
 }
 
 func TestClosureKeySameWhetherFactsFreshOrStored(t *testing.T) {

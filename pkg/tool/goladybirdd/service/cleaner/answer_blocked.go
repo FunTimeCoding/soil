@@ -17,8 +17,8 @@ func (s *Service) AnswerBlocked(
 		return e
 	}
 
-	return s.guard.Attempt(
-		context.WithoutCancel(x),
+	return s.guard.Write(
+		x,
 		func(y context.Context) error {
 			return s.client.ProvideBlank(y, v.Request.Request)
 		},

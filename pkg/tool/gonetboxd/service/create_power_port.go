@@ -11,8 +11,8 @@ func (s *Service) CreatePowerPort(
 	device string,
 	name string,
 ) (*power_port.Port, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*power_port.Port, error) {
 			d, e := s.client.Device(y, device)

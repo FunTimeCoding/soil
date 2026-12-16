@@ -30,8 +30,8 @@ func (s *Service) CreateUser(
 		attributes[directoryConstant.PasswordAttribute] = []string{password}
 	}
 
-	if e := s.guard.Attempt(
-		context.WithoutCancel(x),
+	if e := s.guard.Write(
+		x,
 		func(y context.Context) error {
 			return s.directory.Add(
 				y,

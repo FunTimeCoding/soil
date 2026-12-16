@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
+	"github.com/funtimecoding/soil/pkg/generative/unit/closing_daemon"
 	"github.com/funtimecoding/soil/pkg/web/certificate_tester"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/guard"
@@ -47,4 +48,13 @@ func TestModelContextServerPlainByDefault(t *testing.T) {
 	s := model_context_server.New(t, option.New(""))
 	s.Serve(func(*guard.Mux) {})
 	assert.Prefix(t, "http://", s.Address(webConstant.VersionPath))
+}
+
+func TestModelContextServerClosesMountedDaemonAfterItself(t *testing.T) {
+	s := model_context_server.New(t, option.New(""))
+	d := closing_daemon.New(func() int { return s.Port })
+	s.Mount(d)
+	s.Close()
+	assert.True(t, d.Closed)
+	assert.False(t, d.Answering)
 }

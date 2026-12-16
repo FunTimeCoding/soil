@@ -1,7 +1,6 @@
 package runner
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors/sentry/recovery"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
@@ -10,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/provision/store"
 	"github.com/funtimecoding/soil/pkg/provision/types/runner_option"
 	"github.com/funtimecoding/soil/pkg/tool/gosaltd/option"
+	"github.com/funtimecoding/soil/pkg/worker"
 )
 
 func New(
@@ -22,14 +22,18 @@ func New(
 	g *peer.Guard,
 ) *Runner {
 	result := &Runner{
-		store:           s,
-		salt:            c,
-		guard:           g,
-		keySyncInterval: o.KeySyncInterval,
-		logger:          l,
-		reporter:        r,
-		recovery:        recovery.New(l, r),
+		store:    s,
+		salt:     c,
+		guard:    g,
+		logger:   l,
+		reporter: r,
 	}
+	result.keyClock = worker.New(
+		result.syncKeys,
+		l,
+		r,
+		o.KeySyncInterval,
+	).WithDelayedStart()
 	result.provision = runner.New(
 		runner_option.Option{
 			Repository:      o.Repository,

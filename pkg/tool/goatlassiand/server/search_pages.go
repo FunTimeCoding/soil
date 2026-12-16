@@ -27,5 +27,7 @@ func (s *Server) SearchPages(
 		return server.SearchPages500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	return server.SearchPages200JSONResponse(convert.ConfluencePages(result)), nil
+	return server.SearchPages200JSONResponse(
+		convert.ConfluenceResultPages(result),
+	), nil
 }

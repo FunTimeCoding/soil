@@ -114,7 +114,7 @@ const (
 	DatabaseRefused  = "database server refused TLS, answering %q"
 	ChainEmpty       = "the server presented no certificate"
 	AuthorityMissing = "no authority is held to verify against"
-	PortOutsideRange = "port %d is outside 1 to 65535"
+	PortInvalid      = "port %d is outside 1 to 65535"
 )
 
 const (

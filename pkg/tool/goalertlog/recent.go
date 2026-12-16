@@ -1,7 +1,6 @@
 package goalertlog
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	soilTime "github.com/funtimecoding/soil/pkg/time"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/face"
@@ -21,7 +20,7 @@ func recent(
 		Short: "List alerts that started in a window, the last hour by default",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			command *cobra.Command,
 			_ []string,
 		) {
 			p := &client.GetRecentAlertsParams{}
@@ -34,7 +33,7 @@ func recent(
 				p.End = new(soilTime.Parse(time.RFC3339, end))
 			}
 
-			t.EmitValue(c.GetRecentAlerts(context.Background(), p))
+			t.EmitValue(c.GetRecentAlerts(command.Context(), p))
 		},
 	}
 	result.Flags().StringVar(&start, "start", "", "window start, RFC3339")

@@ -11,7 +11,7 @@ func New(
 	status int,
 	reason string,
 ) error {
-	if e := refusal.NewTable().With(
+	if e := refusal.NewTable().Override(
 		http.StatusBadRequest,
 		errorsConstant.ValidationClass,
 	).Classify(status, reason); e != nil {

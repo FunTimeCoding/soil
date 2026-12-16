@@ -13,8 +13,8 @@ func (s *Service) UpdateService(
 	identifier int64,
 	c *service_change.Change,
 ) (*service.Service, error) {
-	return peer.Guarded(
-		context.WithoutCancel(x),
+	return peer.GuardedWrite(
+		x,
 		s.guard,
 		func(y context.Context) (*service.Service, error) {
 			d := netboxChange.New()

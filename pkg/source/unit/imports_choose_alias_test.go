@@ -16,7 +16,7 @@ func TestChooseAliasPrefersBareSubsystem(t *testing.T) {
 			"example.org/alfa/pkg/web/constant",
 			"example.org/alfa",
 			constant.ConstantPackage,
-			import_tester.Among(),
+			import_tester.Membership(),
 		),
 	)
 }
@@ -29,7 +29,7 @@ func TestChooseAliasFallsBackToSubsystemAndName(t *testing.T) {
 			"example.org/alfa/pkg/strings/constant",
 			"example.org/alfa",
 			constant.ConstantPackage,
-			import_tester.Among("strings"),
+			import_tester.Membership("strings"),
 		),
 	)
 }
@@ -42,7 +42,7 @@ func TestChooseAliasFallbackCamelsSnakeName(t *testing.T) {
 			"example.org/alfa/pkg/tool/goalfa/client/mock_client",
 			"example.org/alfa",
 			constant.MockPackage,
-			import_tester.Among("client"),
+			import_tester.Membership("client"),
 		),
 	)
 }
@@ -55,7 +55,7 @@ func TestChooseAliasKeepsBareSnakeSubsystem(t *testing.T) {
 			"example.org/alfa/pkg/bravo_charlie/constant",
 			"example.org/alfa",
 			constant.ConstantPackage,
-			import_tester.Among(),
+			import_tester.Membership(),
 		),
 	)
 }
@@ -68,7 +68,7 @@ func TestChooseAliasFallbackCamelsSnakeSubsystem(t *testing.T) {
 			"example.org/alfa/pkg/bravo_charlie/constant",
 			"example.org/alfa",
 			constant.ConstantPackage,
-			import_tester.Among("bravo_charlie"),
+			import_tester.Membership("bravo_charlie"),
 		),
 	)
 }
@@ -81,7 +81,7 @@ func TestChooseAliasAtLayoutRootIsModulePlusName(t *testing.T) {
 			"example.org/alfa/pkg/errors",
 			"example.org/alfa",
 			"errors",
-			import_tester.Among("errors"),
+			import_tester.Membership("errors"),
 		),
 	)
 }
@@ -94,7 +94,7 @@ func TestChooseAliasAtLayoutRootLeavesBareModuleToConstant(t *testing.T) {
 			"example.org/alfa/pkg/constant",
 			"example.org/alfa",
 			constant.ConstantPackage,
-			import_tester.Among(constant.ConstantPackage),
+			import_tester.Membership(constant.ConstantPackage),
 		),
 	)
 }
@@ -107,7 +107,7 @@ func TestChooseAliasGivesUpWhenBothAreTaken(t *testing.T) {
 			"example.org/alfa/pkg/strings/constant",
 			"example.org/alfa",
 			constant.ConstantPackage,
-			import_tester.Among("strings", "stringsConstant"),
+			import_tester.Membership("strings", "stringsConstant"),
 		),
 	)
 }

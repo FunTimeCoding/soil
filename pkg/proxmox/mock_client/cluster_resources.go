@@ -9,9 +9,13 @@ import (
 )
 
 func (c *Client) ClusterResources(
-	_ context.Context,
+	x context.Context,
 	filters ...string,
 ) (proxmox.ClusterResources, error) {
+	if e := x.Err(); e != nil {
+		return nil, e
+	}
+
 	if c.failure != nil {
 		return nil, c.failure
 	}
