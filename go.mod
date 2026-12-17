@@ -47,7 +47,7 @@ require (
 	github.com/go-telegram-bot-api/telegram-bot-api/v5 v5.5.1
 	github.com/go-test/deep v1.1.2
 	github.com/go-webauthn/webauthn v0.18.2
-	github.com/gogpu/systray v0.3.0
+	github.com/gogpu/systray v0.4.0
 	github.com/google/go-cmp v0.7.0
 	github.com/google/go-github/v93 v93.0.0
 	github.com/google/licensecheck v0.3.1
