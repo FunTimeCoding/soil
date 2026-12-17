@@ -45,7 +45,7 @@ require (
 	github.com/go-openapi/runtime v0.34.0
 	github.com/go-openapi/strfmt v0.28.0
 	github.com/go-telegram-bot-api/telegram-bot-api/v5 v5.5.1
-	github.com/go-test/deep v1.1.2
+	github.com/go-test/deep v1.1.3
 	github.com/go-webauthn/webauthn v0.18.2
 	github.com/gogpu/systray v0.3.0
 	github.com/google/go-cmp v0.7.0
