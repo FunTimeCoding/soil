@@ -88,7 +88,7 @@ require (
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.1.0
 	github.com/studio-b12/gowebdav v0.13.0
-	github.com/tmc/langchaingo v0.1.17
+	github.com/tmc/langchaingo v0.1.18
 	github.com/tobischo/gokeepasslib/v3 v3.7.1
 	github.com/trivago/tgo v1.0.7
 	github.com/ulikunitz/xz v0.5.18
