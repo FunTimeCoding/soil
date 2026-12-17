@@ -54,7 +54,7 @@ require (
 	github.com/google/uuid v1.6.0
 	github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674
 	github.com/gpustack/gguf-parser-go v0.31.0
-	github.com/grafana/grafana-openapi-client-go v0.0.0-20261204140603-79c6cf8e22bd
+	github.com/grafana/grafana-openapi-client-go v0.0.0-20261214112838-780461d5d123
 	github.com/hetznercloud/hcloud-go/v2 v2.54.0
 	github.com/hupe1980/go-tiktoken v0.0.10
 	github.com/jackc/pgx/v5 v5.13.0
