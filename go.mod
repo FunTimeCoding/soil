@@ -94,7 +94,7 @@ require (
 	github.com/ulikunitz/xz v0.5.18
 	github.com/whilp/git-urls v1.0.0
 	github.com/yuin/goldmark/v2 v2.1.17
-	gitlab.com/gitlab-org/api/client-go/v3 v3.64.1
+	gitlab.com/gitlab-org/api/client-go/v3 v3.67.0
 	go.uber.org/goleak v1.3.0
 	go.yaml.in/yaml/v4 v4.0.0
 	golang.org/x/crypto v0.61.0
