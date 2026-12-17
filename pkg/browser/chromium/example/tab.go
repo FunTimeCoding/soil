@@ -8,10 +8,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/system/environment"
 )
 
-func Tab() {
+func Tab(x context.Context) {
 	c := chromium.NewEnvironment()
 	defer c.Close()
-	x := context.Background()
 	console.Format(
 		"Body: %+v",
 		protocol.New(

@@ -1,5 +1,8 @@
 package downstream_function
 
-import "github.com/funtimecoding/soil/pkg/provision/types/change"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/provision/types/change"
+)
 
-type DownstreamFunction func(c *change.Change) error
+type DownstreamFunction func(x context.Context, c *change.Change) error

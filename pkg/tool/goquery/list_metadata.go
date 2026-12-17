@@ -1,7 +1,6 @@
 package goquery
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/generated/client"
@@ -18,7 +17,7 @@ func listMetadata(
 		Short: "List metadata keys and values for a collection",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			params := &client.GetMetadataParams{Collection: arguments[0]}
@@ -27,7 +26,7 @@ func listMetadata(
 				params.Key = &key
 			}
 
-			t.EmitValue(c.GetMetadata(context.Background(), params))
+			t.EmitValue(c.GetMetadata(o.Context(), params))
 		},
 	}
 	result.Flags().StringVar(

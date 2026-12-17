@@ -20,10 +20,10 @@ func index(
 			Short: "Delete every index generation but the daemon's own, and its builds untouched for a day",
 			Args:  cobra.NoArgs,
 			Run: func(
-				command *cobra.Command,
+				o *cobra.Command,
 				_ []string,
 			) {
-				removed, e := c.PostIndexPrune(command.Context())
+				removed, e := c.PostIndexPrune(o.Context())
 
 				if e != nil {
 					t.EmitDone(e)

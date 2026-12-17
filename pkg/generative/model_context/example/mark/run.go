@@ -8,7 +8,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/generative/model_context/example/mark/option"
 	"github.com/funtimecoding/soil/pkg/generative/model_context/server"
-	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/web"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/guard"
@@ -18,7 +17,7 @@ import (
 	"os"
 )
 
-func Run(o *option.Mark) {
+func Run(x context.Context, o *option.Mark) {
 	s := mark.NewMCPServer(
 		"Demo",
 		soil.DefaultVersion,
@@ -103,14 +102,14 @@ func Run(o *option.Mark) {
 
 	if o.Local {
 		server.New(s).ServeLocal()
-		system.KillSignalBlock()
+		<-x.Done()
 	} else {
 		v := server.New(s)
 		m := http.NewServeMux()
 		v.Setup(guard.New(m, web.ServiceTokens()))
 		h := web.Server(m, constant.ModelContextAddress)
 		web.ServeAsynchronous(h)
-		system.KillSignalBlock()
-		web.GracefulShutdown(context.Background(), h, true)
+		<-x.Done()
+		web.GracefulShutdown(context.WithoutCancel(x), h, true)
 	}
 }

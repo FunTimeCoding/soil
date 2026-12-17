@@ -15,10 +15,10 @@ func groupList(
 		Short: "List directory groups",
 		Args:  cobra.NoArgs,
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.GetGroup(command.Context()))
+			t.EmitValue(c.GetGroup(o.Context()))
 		},
 	}
 }

@@ -10,11 +10,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/system/join"
 )
 
-func CloneAll() {
+func CloneAll(x context.Context) {
 	g := gitlab.NewEnvironment()
 	defer g.Close()
 	base := join.Absolute(system.Home(), "gitlab-backup")
-	projects := g.MustProjects(context.Background())
+	projects := g.MustProjects(x)
 	count := len(projects)
 	var i int
 

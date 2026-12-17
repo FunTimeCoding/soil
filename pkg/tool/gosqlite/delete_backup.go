@@ -12,11 +12,11 @@ func deleteBackup(x *command_context.Context) *cobra.Command {
 		Short: "Delete a backup of a store",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
 			e := x.Client().DeleteBackup(
-				command.Context(),
+				c.Context(),
 				arguments[0],
 				&client.DeleteBackupParams{Instance: x.Instance()},
 			)

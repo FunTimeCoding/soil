@@ -13,7 +13,7 @@ func describeTable(x *command_context.Context) *cobra.Command {
 		Short: "Show columns, types, and constraints for a table",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
 			p := &client.DescribeTableParams{Instance: x.Instance()}
@@ -22,7 +22,7 @@ func describeTable(x *command_context.Context) *cobra.Command {
 				p.Schema = &schema
 			}
 
-			r, e := x.Client().DescribeTable(command.Context(), arguments[0], p)
+			r, e := x.Client().DescribeTable(c.Context(), arguments[0], p)
 			x.Terminal().EmitValue(r, e)
 		},
 	}

@@ -53,7 +53,7 @@ func (s *Server) create(
 		o.Tags, stripped = splitTags(raw)
 	}
 
-	m, h := s.service.CreateMemory(o)
+	m, h := s.service.CreateMemory(x, o)
 
 	if h != nil {
 		return s.answer(x, h)

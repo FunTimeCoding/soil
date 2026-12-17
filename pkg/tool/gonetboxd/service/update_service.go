@@ -25,7 +25,7 @@ func (s *Service) UpdateService(
 			d.DomainNameOverride = c.DomainNameOverride
 
 			if c.Addresses != nil {
-				existing, e := s.client.ServiceByIdentifier(y, identifier)
+				existing, e := s.client.Service(y, identifier)
 
 				if e != nil {
 					return nil, e

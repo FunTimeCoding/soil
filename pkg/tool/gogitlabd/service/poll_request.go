@@ -26,7 +26,7 @@ func (s *Service) pollRequest(
 	after, d, f := s.observe(x, k)
 
 	if not_found.Is(f) {
-		return s.finish(k, subscriptions, "no longer found")
+		return s.finish(x, k, subscriptions, "no longer found")
 	}
 
 	if f != nil {
@@ -40,7 +40,7 @@ func (s *Service) pollRequest(
 			return []error{g}
 		}
 
-		return s.finishIf(k, subscriptions, after, actor)
+		return s.finishIf(x, k, subscriptions, after, actor)
 	}
 
 	after.Settle(before)
@@ -76,7 +76,7 @@ func (s *Service) pollRequest(
 		return []error{g}
 	}
 
-	result := s.deliver(k, subscriptions, events, due, now)
+	result := s.deliver(x, k, subscriptions, events, due, now)
 
-	return append(result, s.finishIf(k, subscriptions, after, actor)...)
+	return append(result, s.finishIf(x, k, subscriptions, after, actor)...)
 }

@@ -18,7 +18,7 @@ func (s *Service) syncIndex(
 	metadata := pushMetadata(m)
 	sourceType := constant.MemorySourceType
 
-	return s.guard.Attempt(
+	return s.guard.Write(
 		x,
 		func(y context.Context) error {
 			_, e := s.query.PostDocument(

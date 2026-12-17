@@ -12,7 +12,7 @@ func (c *Client) Projects(x context.Context) ([]*project.Project, error) {
 		var selected []*project.Project
 
 		for _, i := range c.projects {
-			p, e := c.Project(x, i)
+			p, e := c.cachedProject(x, i)
 
 			if e != nil {
 				return nil, e

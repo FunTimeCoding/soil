@@ -11,19 +11,19 @@ func fuse(
 	lists ...[]result.Search,
 ) ([]result.Ranked, map[string]string) {
 	scores := map[string]float64{}
-	byPath := map[string]result.Search{}
+	searches := map[string]result.Search{}
 	bodies := map[string]string{}
 
 	for _, results := range lists {
 		for rank, r := range results {
 			scores[r.FilePath] += 1.0 / float64(constant.RrfK+rank+1)
-			existing, found := byPath[r.FilePath]
+			existing, found := searches[r.FilePath]
 
 			if !found {
-				byPath[r.FilePath] = r
+				searches[r.FilePath] = r
 			} else if r.ChunkPosition >= 0 && existing.ChunkPosition < 0 {
 				r.Score = existing.Score
-				byPath[r.FilePath] = r
+				searches[r.FilePath] = r
 			}
 
 			if _, okay := bodies[r.FilePath]; !okay && r.Body != "" {
@@ -41,7 +41,7 @@ func fuse(
 	s := make([]result.Ranked, 0, len(scores))
 
 	for path, score := range scores {
-		r := byPath[path]
+		r := searches[path]
 
 		if excluded[r.Path] {
 			continue

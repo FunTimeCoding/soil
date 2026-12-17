@@ -15,7 +15,7 @@ func (s *Service) Series(
 		x,
 		instance,
 		func(c face.PrometheusClient) (v1.TSDBResult, error) {
-			return c.Series()
+			return c.Series(x)
 		},
 	)
 }

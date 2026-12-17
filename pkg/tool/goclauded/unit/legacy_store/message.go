@@ -1,7 +1,6 @@
 package legacy_store
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/relational/lite"
@@ -12,7 +11,7 @@ import (
 func Message(t *testing.T) string {
 	t.Helper()
 	path := filepath.Join(t.TempDir(), "goclauded.sqlite")
-	d := lite.New(logger.New(context.Background()), path)
+	d := lite.New(logger.New(t.Context()), path)
 
 	for _, statement := range []string{
 		"CREATE TABLE `message` (\"identifier\" integer PRIMARY KEY AUTOINCREMENT,`from_name` text,`to_name` text,`body` text,`read` numeric,`created_at` datetime)",

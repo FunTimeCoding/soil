@@ -8,13 +8,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/console"
 )
 
-func Export() {
+func Export(x context.Context) {
 	c := confluence.NewEnvironment()
 	defer c.Close()
 	f := constant.ConfluenceDense
 
 	for _, p := range c.MustChildPages(
-		context.Background(),
+		x,
 		c.DefaultSpace(),
 		c.DefaultPage(),
 	) {

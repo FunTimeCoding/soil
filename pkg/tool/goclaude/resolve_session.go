@@ -12,11 +12,12 @@ import (
 )
 
 func resolveSession(
+	x context.Context,
 	c *command_context.Context,
 	query string,
 ) string {
 	r, matches, e := c.Client().GetResolve(
-		context.Background(),
+		x,
 		&client.GetResolveParams{Query: query},
 	)
 

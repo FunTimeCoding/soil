@@ -1,7 +1,6 @@
 package goclaude
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/command_context"
 	"github.com/spf13/cobra"
@@ -13,10 +12,10 @@ func usage(c *command_context.Context) *cobra.Command {
 		Short: "Show current Claude usage",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			j, found, e := c.Client().GetUsage(context.Background())
+			j, found, e := c.Client().GetUsage(o.Context())
 
 			if e != nil {
 				c.Terminal().EmitDone(e)

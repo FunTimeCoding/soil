@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/directory/mock_client"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/types/user_query"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/unit/passkey_tester"
 	"testing"
@@ -12,7 +13,9 @@ import (
 func TestPasskeySignInFinishSignsInOwner(t *testing.T) {
 	b := base.New(t)
 	key := passkey_tester.New(t)
-	administrator, e := b.Store().UserByMail(constant.FixtureMail)
+	administrator, e := b.Store().User(
+		user_query.New().Mail(constant.FixtureMail),
+	)
 	assert.FatalOnError(t, e)
 	handle := key.Enrol(b, administrator.Identifier, "laptop")
 	session, challenge := key.Begin(b)
@@ -32,7 +35,9 @@ func TestPasskeySignInFinishSignsInOwner(t *testing.T) {
 func TestPasskeySignInResponseUsedOnce(t *testing.T) {
 	b := base.New(t)
 	key := passkey_tester.New(t)
-	administrator, e := b.Store().UserByMail(constant.FixtureMail)
+	administrator, e := b.Store().User(
+		user_query.New().Mail(constant.FixtureMail),
+	)
 	assert.FatalOnError(t, e)
 	handle := key.Enrol(b, administrator.Identifier, "laptop")
 	session, challenge := key.Begin(b)
@@ -46,7 +51,9 @@ func TestPasskeySignInResponseUsedOnce(t *testing.T) {
 
 func TestPasskeySignInOtherKeyRejected(t *testing.T) {
 	b := base.New(t)
-	administrator, e := b.Store().UserByMail(constant.FixtureMail)
+	administrator, e := b.Store().User(
+		user_query.New().Mail(constant.FixtureMail),
+	)
 	assert.FatalOnError(t, e)
 	handle := passkey_tester.New(t).Enrol(b, administrator.Identifier, "laptop")
 	other := passkey_tester.New(t)
@@ -63,7 +70,9 @@ func TestPasskeySignInOtherKeyRejected(t *testing.T) {
 func TestPasskeySignInSignCountReplayRejected(t *testing.T) {
 	b := base.New(t)
 	key := passkey_tester.New(t)
-	administrator, e := b.Store().UserByMail(constant.FixtureMail)
+	administrator, e := b.Store().User(
+		user_query.New().Mail(constant.FixtureMail),
+	)
 	assert.FatalOnError(t, e)
 	handle := key.Enrol(b, administrator.Identifier, "laptop")
 	session, challenge := key.Begin(b)
@@ -82,7 +91,9 @@ func TestPasskeySignInSignCountReplayRejected(t *testing.T) {
 func TestPasskeySignInCopiedKeyStaysRefused(t *testing.T) {
 	b := base.New(t)
 	key := passkey_tester.New(t)
-	administrator, e := b.Store().UserByMail(constant.FixtureMail)
+	administrator, e := b.Store().User(
+		user_query.New().Mail(constant.FixtureMail),
+	)
 	assert.FatalOnError(t, e)
 	handle := key.Enrol(b, administrator.Identifier, "laptop")
 	session, challenge := key.Begin(b)
@@ -105,7 +116,9 @@ func TestPasskeySignInCopiedKeyStaysRefused(t *testing.T) {
 func TestPasskeySignInCountStayingZeroAccepted(t *testing.T) {
 	b := base.New(t)
 	key := passkey_tester.New(t)
-	administrator, e := b.Store().UserByMail(constant.FixtureMail)
+	administrator, e := b.Store().User(
+		user_query.New().Mail(constant.FixtureMail),
+	)
 	assert.FatalOnError(t, e)
 	creation, enrolment, f := b.Service().BeginPasskeyEnrolment(
 		administrator.Identifier,
@@ -143,7 +156,9 @@ func TestPasskeySignInCountStayingZeroAccepted(t *testing.T) {
 func TestPasskeySignInUnknownHandleRejected(t *testing.T) {
 	b := base.New(t)
 	key := passkey_tester.New(t)
-	administrator, e := b.Store().UserByMail(constant.FixtureMail)
+	administrator, e := b.Store().User(
+		user_query.New().Mail(constant.FixtureMail),
+	)
 	assert.FatalOnError(t, e)
 	key.Enrol(b, administrator.Identifier, "laptop")
 	session, challenge := key.Begin(b)

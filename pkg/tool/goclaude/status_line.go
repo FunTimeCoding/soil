@@ -16,7 +16,7 @@ func statusLine(c *command_context.Context) *cobra.Command {
 		Short: "Render the status line and report context usage to goclauded",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			body, e := io.ReadAll(os.Stdin)
@@ -24,7 +24,7 @@ func statusLine(c *command_context.Context) *cobra.Command {
 			errors.LogOnError(
 				os.WriteFile(constant.StatusLineDumpFile, body, 0o644),
 			)
-			console.Line(RunStatusLine(c.Client(), body))
+			console.Line(RunStatusLine(o.Context(), c.Client(), body))
 		},
 	}
 

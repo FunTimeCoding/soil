@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/types/user_query"
 )
 
 func (s *Service) DirectoryAllows(
@@ -13,7 +14,7 @@ func (s *Service) DirectoryAllows(
 		return true, nil
 	}
 
-	row, e := s.store.UserByIdentifier(identifier)
+	row, e := s.store.User(user_query.New().Identifier(identifier))
 
 	if e != nil {
 		return false, e

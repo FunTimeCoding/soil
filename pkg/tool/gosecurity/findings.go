@@ -1,7 +1,6 @@
 package gosecurity
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/face"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/generated/client"
@@ -22,7 +21,7 @@ func findings(
 		) {
 			t.EmitValue(
 				c.ListFindings(
-					context.Background(),
+					o.Context(),
 					&client.ListFindingsParams{Score: score(o)},
 				),
 			)

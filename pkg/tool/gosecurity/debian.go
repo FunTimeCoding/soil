@@ -1,7 +1,6 @@
 package gosecurity
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/face"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/generated/client"
@@ -28,7 +27,7 @@ func debian(
 				p.Release = &release
 			}
 
-			t.EmitValue(c.GetDebianStatus(context.Background(), a[0], p))
+			t.EmitValue(c.GetDebianStatus(o.Context(), a[0], p))
 		},
 	}
 	result.Flags().String("release", "", "only this release, e.g. trixie")

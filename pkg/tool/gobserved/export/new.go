@@ -22,7 +22,7 @@ func New(
 	}
 
 	panels := reading.Panels(&m)
-	slices.SortStableFunc(panels, byPosition)
+	slices.SortStableFunc(panels, comparePosition)
 	result := dashboard.New(identifier)
 	result.Title = m.Title
 	result.Home = home

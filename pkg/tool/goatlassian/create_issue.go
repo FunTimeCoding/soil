@@ -1,7 +1,6 @@
 package goatlassian
 
 import (
-	"context"
 	"encoding/json"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/terminal"
@@ -25,7 +24,7 @@ func createIssue(
 		Short: "Create a Jira issue",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			var labelList []string
@@ -44,7 +43,7 @@ func createIssue(
 
 			t.EmitValue(
 				c.CreateIssue(
-					context.Background(),
+					o.Context(),
 					project,
 					issueType,
 					arguments[0],

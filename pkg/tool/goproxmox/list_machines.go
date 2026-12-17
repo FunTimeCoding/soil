@@ -1,7 +1,6 @@
 package goproxmox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmox/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/generated/client"
 	"github.com/spf13/cobra"
@@ -13,7 +12,7 @@ func listMachines(c *command_context.Context) *cobra.Command {
 		Use:   "list-machines",
 		Short: "List virtual machines",
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			var n *string
@@ -24,7 +23,7 @@ func listMachines(c *command_context.Context) *cobra.Command {
 
 			c.Terminal().EmitValue(
 				c.Client().ListMachines(
-					context.Background(),
+					o.Context(),
 					&client.ListMachinesParams{Instance: c.Instance(), Node: n},
 				),
 			)

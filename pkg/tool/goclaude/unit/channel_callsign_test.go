@@ -27,6 +27,7 @@ func TestAwaitCallsignAsksAgainAfterReleasedHold(t *testing.T) {
 		t,
 		"Ash",
 		goclaude.AwaitCallsign(
+			t.Context(),
 			client_tester.New(t, s.URL),
 			"session-1",
 			time.Now(),
@@ -44,6 +45,7 @@ func TestAwaitCallsignGivesUpAfterRepeatedFailures(t *testing.T) {
 		t,
 		"",
 		goclaude.AwaitCallsign(
+			t.Context(),
 			client_tester.New(t, s.URL),
 			"session-1",
 			time.Now(),

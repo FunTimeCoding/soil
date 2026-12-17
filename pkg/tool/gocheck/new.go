@@ -18,10 +18,10 @@ func New(
 		Short: constant.Identity.Description(),
 		Args:  cobra.ArbitraryArgs,
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
-			runRoot(command.Context(), t, v, o, arguments)
+			runRoot(c.Context(), t, v, o, arguments)
 		},
 	}
 	result.PersistentFlags().StringVar(

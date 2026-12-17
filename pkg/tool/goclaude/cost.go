@@ -1,7 +1,6 @@
 package goclaude
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
 	"github.com/spf13/cobra"
@@ -14,12 +13,12 @@ func cost(c *command_context.Context) *cobra.Command {
 		Short: "Show token cost across all sessions for the trailing window",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			c.Terminal().EmitValue(
 				c.Client().GetCost(
-					context.Background(),
+					o.Context(),
 					&client.GetCostParams{Days: &days},
 				),
 			)

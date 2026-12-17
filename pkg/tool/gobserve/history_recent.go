@@ -19,7 +19,7 @@ func historyRecent(
 		Short: "List alerts that started in a window, the last hour by default",
 		Args:  cobra.NoArgs,
 		Run: func(
-			command *cobra.Command,
+			m *cobra.Command,
 			_ []string,
 		) {
 			p := &client.GetHistoryRecentParams{}
@@ -34,7 +34,7 @@ func historyRecent(
 
 			o := c.Observe()
 			defer o.Close()
-			t.EmitValue(o.GetHistoryRecent(command.Context(), p))
+			t.EmitValue(o.GetHistoryRecent(m.Context(), p))
 		},
 	}
 	result.Flags().StringVar(&start, "start", "", "window start, RFC3339")

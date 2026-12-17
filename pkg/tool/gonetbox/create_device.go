@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
@@ -21,7 +20,7 @@ func createDevice(
 		Short: "Create a NetBox device",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			var assigned *string
@@ -32,7 +31,7 @@ func createDevice(
 
 			t.EmitValue(
 				c.CreateDevice(
-					context.Background(),
+					o.Context(),
 					arguments[0],
 					role,
 					deviceType,

@@ -14,10 +14,10 @@ func tags(
 		Use:   "tags",
 		Short: "List tags",
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.GetTags(command.Context()))
+			t.EmitValue(c.GetTags(o.Context()))
 		},
 	}
 }

@@ -3,6 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/gitlab"
+	"github.com/funtimecoding/soil/pkg/gitlab/types/project_query"
 	"github.com/funtimecoding/soil/pkg/gitlab/unit/client_tester"
 	"github.com/funtimecoding/soil/pkg/web"
 	"net/http"
@@ -53,7 +54,7 @@ func TestReadMeetingBadGatewayIsRetried(t *testing.T) {
 		},
 		gitlab.WithRetryMax(1),
 	)
-	_, e := r.Client.Project(t.Context(), 7)
+	_, e := r.Client.Project(t.Context(), project_query.New().Identifier(7))
 	assert.Error(t, e)
 	assert.Integer(t, 2, int(sent.Load()))
 }

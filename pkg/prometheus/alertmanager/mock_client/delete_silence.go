@@ -1,11 +1,12 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/silence"
 	"slices"
 )
 
-func (c *Client) DeleteSilence(identifier string) error {
+func (c *Client) DeleteSilence(x context.Context, identifier string) error {
 	if c.failure != nil {
 		return c.failure
 	}

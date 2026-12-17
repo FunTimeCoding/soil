@@ -8,7 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/common"
 )
 
-func TokenCheck() {
+func TokenCheck(x context.Context) {
 	host := environment.Required(constant.HostEnvironment)
 	user := environment.Required(constant.UserEnvironment)
 	token := environment.Required(constant.TokenEnvironment)
@@ -22,12 +22,7 @@ func TokenCheck() {
 	console.Line("TokenCheck: SearchLimit(1)")
 	c := common.Jira()
 	defer c.Close()
-	issues := c.MustSearchLimit(
-		context.Background(),
-		1,
-		"project = %s ORDER BY updated DESC",
-		k,
-	)
+	issues := c.MustSearchLimit(x, 1, "project = %s ORDER BY updated DESC", k)
 	console.Format("  Count: %d\n", len(issues))
 
 	for _, i := range issues {

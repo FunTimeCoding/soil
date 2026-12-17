@@ -1,7 +1,13 @@
 package downstream_function
 
-import "github.com/funtimecoding/soil/pkg/provision/types/change"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/provision/types/change"
+)
 
-func (f DownstreamFunction) PostTrigger(c *change.Change) error {
-	return f(c)
+func (f DownstreamFunction) PostTrigger(
+	x context.Context,
+	c *change.Change,
+) error {
+	return f(x, c)
 }

@@ -6,11 +6,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/git"
 	"github.com/funtimecoding/soil/pkg/git/remote"
+	"github.com/funtimecoding/soil/pkg/gitlab/types/project_query"
+	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goclean/clean/lab"
 	"github.com/funtimecoding/soil/pkg/tool/goclean/clean/option"
 )
 
 func Lab(
+	x context.Context,
 	o *option.Clean,
 	origin *remote.Remote,
 ) error {
@@ -23,8 +26,10 @@ func Lab(
 	namespace, repository := git.ParseProject(remoteLocator.Path)
 	c := o.GitLab(o.GitLabHost)
 	defer c.Close()
-	x := context.Background()
-	p := c.MustProjectByName(x, namespace, repository)
+	p := c.MustProject(
+		x,
+		project_query.New().Path(join.Slash([]string{namespace, repository})),
+	)
 
 	if o.Verbose {
 		console.Format("Project: %d %s %s\n", p.Identifier, p.Namespace, p.Name)

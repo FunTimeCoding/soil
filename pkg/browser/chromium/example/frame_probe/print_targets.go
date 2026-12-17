@@ -8,9 +8,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/notation"
 )
 
-func printTargets(c *chromium.Client) {
+func printTargets(x context.Context, c *chromium.Client) {
 	console.Line("=== Target.getTargets ===")
-	targets, e := c.Targets(context.Background())
+	targets, e := c.Targets(x)
 	errors.PanicOnError(e)
 
 	for _, t := range targets {

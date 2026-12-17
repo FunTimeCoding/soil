@@ -10,7 +10,7 @@ func (s *Service) unindex(
 	scope string,
 	identifier int64,
 ) error {
-	return s.guard.Attempt(
+	return s.guard.Write(
 		x,
 		func(y context.Context) error {
 			_, e := s.query.DeleteDocument(

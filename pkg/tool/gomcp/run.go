@@ -11,6 +11,7 @@ import (
 )
 
 func Run(
+	x context.Context,
 	locator string,
 	token string,
 ) {
@@ -30,7 +31,6 @@ func Run(
 	c, e := client.NewStreamableHttpClient(locator, opts...)
 	errors.PanicOnError(e)
 	defer errors.PanicClose(c)
-	x := context.Background()
 	errors.PanicOnError(c.Start(x))
 	_, e = c.Initialize(x, mcp.InitializeRequest{})
 	errors.PanicOnError(e)

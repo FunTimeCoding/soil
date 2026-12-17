@@ -8,11 +8,11 @@ func episodes(x *Context) *cobra.Command {
 		Short: "List episodes of a series",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
 			x.Terminal.EmitValue(
-				x.Client.GetEpisodes(command.Context(), arguments[0]),
+				x.Client.GetEpisodes(c.Context(), arguments[0]),
 			)
 		},
 	}

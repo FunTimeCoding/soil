@@ -1,6 +1,7 @@
 package rename_test_homes
 
 import (
+	"context"
 	"fmt"
 	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/example/offline_service"
@@ -8,7 +9,7 @@ import (
 	"os"
 )
 
-func RenameTestHomes() {
+func RenameTestHomes(x context.Context) {
 	if len(os.Args) < 3 {
 		fmt.Println("Usage: go run main.go DIRECTORY MODULE")
 
@@ -17,12 +18,19 @@ func RenameTestHomes() {
 
 	directory := os.Args[1]
 	module := os.Args[2]
-	w, c, closeService := offline_service.New()
+	w, c, closeService := offline_service.New(x)
 	defer closeService()
 	s := packages.New(w, c)
 
 	for _, relative := range testHomeDirectories(directory, "unit_test") {
-		renameTestHome(s, directory, module, relative, systemConstant.UnitPath)
+		renameTestHome(
+			x,
+			s,
+			directory,
+			module,
+			relative,
+			systemConstant.UnitPath,
+		)
 	}
 
 	for _, relative := range testHomeDirectories(
@@ -31,6 +39,7 @@ func RenameTestHomes() {
 	) {
 		if hasGoFiles(directory, relative) {
 			renameTestHome(
+				x,
 				s,
 				directory,
 				module,
@@ -41,6 +50,6 @@ func RenameTestHomes() {
 			continue
 		}
 
-		moveFacets(s, directory, module, relative)
+		moveFacets(x, s, directory, module, relative)
 	}
 }

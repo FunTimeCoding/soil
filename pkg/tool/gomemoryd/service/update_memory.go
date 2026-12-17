@@ -1,11 +1,13 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/save_option"
 )
 
 func (s *Service) UpdateMemory(
+	x context.Context,
 	identifier int64,
 	o *save_option.Option,
 ) (*record.Memory, []*record.Memory, error) {
@@ -32,8 +34,8 @@ func (s *Service) UpdateMemory(
 		return nil, nil, e
 	}
 
-	s.index(m)
-	citing, e := s.reindexRewritten(rewritten)
+	s.index(x, m)
+	citing, e := s.reindexRewritten(x, rewritten)
 
 	if e != nil {
 		return nil, nil, e

@@ -7,9 +7,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/opnsense"
 )
 
-func Read() {
+func Read(x context.Context) {
 	c := opnsense.NewEnvironment()
-	x := context.Background()
 	defer c.Close()
 	leases, e := c.Leases(x, "")
 	errors.PanicOnError(e)

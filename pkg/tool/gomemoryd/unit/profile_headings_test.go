@@ -13,7 +13,10 @@ import (
 func TestProfileHeadingsReadBackServedTiers(t *testing.T) {
 	o := service_tester.New(t)
 	standing := o.CreateTagged("standing rule", constant.AlwaysTag)
-	retry, e := o.Service().CreateMemory(save_tester.Scoped("retry policy", ""))
+	retry, e := o.Service().CreateMemory(
+		t.Context(),
+		save_tester.Scoped("retry policy", ""),
+	)
 	assert.FatalOnError(t, e)
 	result, _, f := o.Service().Profile(
 		t.Context(),
@@ -35,7 +38,10 @@ func TestProfileHeadingsReadBackServedTiers(t *testing.T) {
 func TestProfileHeadingsSkipIndexTier(t *testing.T) {
 	o := service_tester.New(t)
 	o.CreateTagged("standing rule", constant.AlwaysTag)
-	_, e := o.Service().CreateMemory(save_tester.Scoped("retry policy", ""))
+	_, e := o.Service().CreateMemory(
+		t.Context(),
+		save_tester.Scoped("retry policy", ""),
+	)
 	assert.FatalOnError(t, e)
 	result, _, f := o.Service().Profile(t.Context(), "", "", true)
 	assert.FatalOnError(t, f)

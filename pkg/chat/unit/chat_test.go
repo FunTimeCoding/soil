@@ -103,8 +103,8 @@ func TestStoreRoundTrip(t *testing.T) {
 	s.MustSaveUser(7, "admin")
 	assert.Integer(t, 1, len(s.MustChannels()))
 	assert.Integer(t, 1, len(s.MustUsers()))
-	h := s.MustChannelByName("announcements")
+	h := s.MustChannel("announcements")
 	assert.FatalNotNil(t, h)
 	assert.Integer(t, -100, h.Identifier)
-	assert.Nil(t, s.MustChannelByName("missing"))
+	assert.Nil(t, s.MustChannel("missing"))
 }

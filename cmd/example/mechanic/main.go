@@ -1,6 +1,8 @@
 package main
 
 import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/interrupt"
 	"github.com/funtimecoding/soil/pkg/web/example/mechanic"
 	"github.com/spf13/pflag"
 )
@@ -14,5 +16,9 @@ func main() {
 		"server-sent event extension source, empty for default",
 	)
 	pflag.Parse()
-	mechanic.Mechanic(*address, *extended, *serverSide)
+	interrupt.RunDaemon(
+		func(x context.Context) {
+			mechanic.Mechanic(x, *address, *extended, *serverSide)
+		},
+	)
 }

@@ -6,8 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry"
 )
 
-func Project() {
-	x := context.Background()
+func Project(x context.Context) {
 	c := sentry.NewEnvironment()
 	defer c.Close()
 

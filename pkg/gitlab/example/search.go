@@ -8,10 +8,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/gitlab"
 )
 
-func Search() {
+func Search(x context.Context) {
 	g := gitlab.NewEnvironment()
 	defer g.Close()
-	x := context.Background()
 
 	for _, p := range g.MustSearchProject(x, "") {
 		console.Format("Project: %s\n", p.Raw.NameWithNamespace)

@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	gonetboxdConstant "github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
@@ -22,7 +21,7 @@ func createCustomField(
 		Short: "Create a custom field - multiselect from a choice set, or text - on devices, virtual machines or services",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			body := client.CreateCustomFieldRequest{Name: arguments[0]}
@@ -43,7 +42,7 @@ func createCustomField(
 				body.ChoiceSet = &choiceSet
 			}
 
-			t.EmitValue(c.CreateCustomField(context.Background(), body))
+			t.EmitValue(c.CreateCustomField(o.Context(), body))
 		},
 	}
 	result.Flags().StringVar(

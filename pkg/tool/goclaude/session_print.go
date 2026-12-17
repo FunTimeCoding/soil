@@ -1,7 +1,6 @@
 package goclaude
 
 import (
-	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/command_context"
@@ -17,7 +16,7 @@ func sessionPrint(c *command_context.Context) *cobra.Command {
 		Short: "Print a session to stdout",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			from := 0
@@ -36,16 +35,13 @@ func sessionPrint(c *command_context.Context) *cobra.Command {
 				}
 			}
 
-			identifier := resolveSession(c, arguments[0])
+			identifier := resolveSession(o.Context(), c, arguments[0])
 
 			if identifier == "" {
 				return
 			}
 
-			r, e := c.Client().GetSessionMessages(
-				context.Background(),
-				identifier,
-			)
+			r, e := c.Client().GetSessionMessages(o.Context(), identifier)
 
 			if e != nil {
 				c.Terminal().Exitln(e)

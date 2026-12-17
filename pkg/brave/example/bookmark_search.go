@@ -18,7 +18,7 @@ func BookmarkSearch() {
 	b := brave.MustBookmark(settings(), constant.DefaultProfile)
 	f := constant.Format
 	root := node.New(b.Root.Bar)
-	results := node.FindAllByNameAndType(root, search, bookmarkType)
+	results := node.Search(root, search, bookmarkType)
 	node.SetParents(root)
 
 	if len(results) == 0 {

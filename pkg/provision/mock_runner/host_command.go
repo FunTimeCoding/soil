@@ -1,6 +1,7 @@
 package mock_runner
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/provision/constant"
 	"github.com/funtimecoding/soil/pkg/provision/generated/server"
 	"github.com/funtimecoding/soil/pkg/provision/model/run"
@@ -9,6 +10,7 @@ import (
 )
 
 func (r *Runner) HostCommand(
+	x context.Context,
 	command string,
 	host string,
 	source string,

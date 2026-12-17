@@ -11,7 +11,7 @@ func turnEnd(c *command_context.Context) *cobra.Command {
 		Short: "Record the turn boundary in goclauded (Stop hook)",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			input := readHookInput()
@@ -20,7 +20,7 @@ func turnEnd(c *command_context.Context) *cobra.Command {
 				return
 			}
 
-			RunTurnEnd(c.Client(), input.SessionIdentifier)
+			RunTurnEnd(o.Context(), c.Client(), input.SessionIdentifier)
 		},
 	}
 }

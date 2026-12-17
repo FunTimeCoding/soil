@@ -1,12 +1,12 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/funtimecoding/soil/pkg/chat/telegram"
 	"github.com/funtimecoding/soil/pkg/chat/telegram/message"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/generative/ollama"
-	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/system/environment"
 	"github.com/funtimecoding/soil/pkg/text/multi_line"
 	timeConstant "github.com/funtimecoding/soil/pkg/time/constant"
@@ -14,7 +14,7 @@ import (
 	"time"
 )
 
-func OllamaSession() {
+func OllamaSession(x context.Context) {
 	o := ollama.NewEnvironment()
 	defer o.Close()
 	t := telegram.NewEnvironment()
@@ -73,7 +73,7 @@ func OllamaSession() {
 
 			p := ollama.DecideAction()
 			p.History(history.Render())
-			decision := o.GenerateSimple(p.Render())
+			decision := o.GenerateSimple(x, p.Render())
 
 			if verbose {
 				console.Format("Decision: %s\n", decision.Text)
@@ -98,7 +98,7 @@ func OllamaSession() {
 				time.Now().Format(timeConstant.DateMinute),
 			)
 			l.Add(history.Render())
-			response := o.GenerateSimple(l.Render())
+			response := o.GenerateSimple(x, l.Render())
 
 			if verbose {
 				console.Format("Response: %s\n", response.Text)
@@ -108,9 +108,9 @@ func OllamaSession() {
 				}
 			}
 
-			t.SendMessage(t.ChannelByName(c).Identifier, response.Text)
+			t.SendMessage(t.Channel(c).Identifier, response.Text)
 		}
 	}()
-	system.KillSignalBlock()
+	<-x.Done()
 	t.Close()
 }

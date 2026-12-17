@@ -1,6 +1,7 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/generative/ollama/chat_request"
 	"github.com/funtimecoding/soil/pkg/generative/ollama/chat_response"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) Chat(
+	x context.Context,
 	v *chat_request.Request,
 ) (*chat_response.Response, error) {
 	c.Chats = append(c.Chats, v)

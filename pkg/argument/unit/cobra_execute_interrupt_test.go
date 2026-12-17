@@ -1,16 +1,18 @@
 package unit
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/argument"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/interrupt"
 	"github.com/spf13/cobra"
 	"os"
 	"syscall"
 	"testing"
 )
 
-func TestCobraExecuteHandsCommandInterruptibleContext(t *testing.T) {
+func TestRootReachesCobraCommandInterruptible(t *testing.T) {
 	c := &cobra.Command{
 		Use: "probe",
 		RunE: func(c *cobra.Command, _ []string) error {
@@ -22,6 +24,6 @@ func TestCobraExecuteHandsCommandInterruptibleContext(t *testing.T) {
 	}
 	c.SetArgs([]string{})
 	defer func() { assert.True(t, errors.Interrupted(recover())) }()
-	argument.CobraExecute(c)
+	interrupt.Run(func(x context.Context) { argument.CobraExecute(x, c) })
 	t.Fatal("an interrupted command returned without panicking")
 }

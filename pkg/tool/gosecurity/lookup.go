@@ -1,7 +1,6 @@
 package gosecurity
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/face"
 	"github.com/spf13/cobra"
@@ -16,10 +15,10 @@ func lookup(
 		Short: "Show a CVE from the National Vulnerability Database",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			a []string,
 		) {
-			t.EmitValue(c.GetVulnerability(context.Background(), a[0]))
+			t.EmitValue(c.GetVulnerability(o.Context(), a[0]))
 		},
 	}
 }

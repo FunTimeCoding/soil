@@ -17,7 +17,7 @@ func (c *Client) UpdateAddress(
 		return nil, c.Failure
 	}
 
-	result := c.addressByIdentifier(identifier)
+	result := c.heldAddress(identifier)
 
 	if result == nil {
 		return nil, not_found.New(constant.InternetAddressKind, identifier)

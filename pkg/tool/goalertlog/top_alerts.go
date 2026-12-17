@@ -21,7 +21,7 @@ func topAlerts(
 		Short: "List the most frequent alerts in a window",
 		Args:  cobra.NoArgs,
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			to := time.Now()
@@ -38,7 +38,7 @@ func topAlerts(
 
 			t.EmitValue(
 				c.GetTopAlerts(
-					command.Context(),
+					o.Context(),
 					&client.GetTopAlertsParams{
 						N:     &count,
 						Start: &from,

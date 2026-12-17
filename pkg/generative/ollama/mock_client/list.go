@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/ollama/ollama/api"
+import (
+	"context"
+	"github.com/ollama/ollama/api"
+)
 
-func (c *Client) List() ([]api.ListModelResponse, error) {
+func (c *Client) List(x context.Context) ([]api.ListModelResponse, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

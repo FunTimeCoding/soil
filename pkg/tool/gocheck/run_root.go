@@ -20,7 +20,7 @@ func runRoot(
 	o.Inventory = inventory.LoadOptional(inventory.DefaultPath(v.Home))
 
 	if v.Reach != "" {
-		transcript, e := Transcript(v.Reach, v.Session, v.Home)
+		transcript, e := Transcript(x, v.Reach, v.Session, v.Home)
 
 		if e != nil {
 			t.Exitf("%s\n", e)

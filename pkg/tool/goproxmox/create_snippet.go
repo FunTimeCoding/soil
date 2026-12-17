@@ -1,7 +1,6 @@
 package goproxmox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmox/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/generated/client"
@@ -15,12 +14,12 @@ func createSnippet(c *command_context.Context) *cobra.Command {
 		Short: "Create a snippet file",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			a []string,
 		) {
 			c.Terminal().EmitValue(
 				c.Client().CreateSnippet(
-					context.Background(),
+					o.Context(),
 					&client.CreateSnippetParams{Instance: c.Instance()},
 					client.CreateSnippetJSONRequestBody{
 						Name:    a[0],

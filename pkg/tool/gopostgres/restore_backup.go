@@ -13,7 +13,7 @@ func restoreBackup(x *command_context.Context) *cobra.Command {
 		Short: "Restore a backup into a new database, or in place when the target is the instance's own",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
 			b := client.RestoreBackupJSONRequestBody{Instance: x.Instance()}
@@ -22,7 +22,7 @@ func restoreBackup(x *command_context.Context) *cobra.Command {
 				b.Target = &target
 			}
 
-			r, e := x.Client().RestoreBackup(command.Context(), arguments[0], b)
+			r, e := x.Client().RestoreBackup(c.Context(), arguments[0], b)
 			x.Terminal().EmitValue(r, e)
 		},
 	}

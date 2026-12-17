@@ -1,6 +1,7 @@
 package alertmanager
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert/advanced_option"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert/statistic"
@@ -11,11 +12,12 @@ import (
 )
 
 func (c *Client) Alerts(
+	x context.Context,
 	p *advanced_option.Alert,
 	f *alert_filter.Filter,
 	r *rule_list.List,
 ) ([]*alert.Alert, *statistic.Statistic, error) {
-	a := raw.NewGetAlertsParams()
+	a := raw.NewGetAlertsParamsWithContext(x)
 	a.Filter = f.Filter
 	a.Active = f.Active
 	a.Silenced = f.Silenced

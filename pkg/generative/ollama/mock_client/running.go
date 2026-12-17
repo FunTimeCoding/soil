@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/ollama/ollama/api"
+import (
+	"context"
+	"github.com/ollama/ollama/api"
+)
 
-func (c *Client) Running() ([]api.ProcessModelResponse, error) {
+func (c *Client) Running(x context.Context) ([]api.ProcessModelResponse, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

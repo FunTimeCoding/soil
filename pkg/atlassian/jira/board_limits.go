@@ -5,13 +5,14 @@ import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/board_limit"
+	"github.com/funtimecoding/soil/pkg/atlassian/jira/types/board_query"
 )
 
 func (c *Client) BoardLimits(
 	x context.Context,
 	identifier int,
 ) ([]*board_limit.Limit, error) {
-	b, e := c.Board(x, identifier)
+	b, e := c.Board(x, board_query.New().Identifier(identifier))
 
 	if e != nil {
 		return nil, e

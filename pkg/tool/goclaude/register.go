@@ -18,7 +18,7 @@ func register(c *command_context.Context) *cobra.Command {
 		Short: "Register session with goclauded (SessionStart hook)",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			input := readHookInput()
@@ -29,6 +29,7 @@ func register(c *command_context.Context) *cobra.Command {
 			}
 
 			name := RunRegister(
+				o.Context(),
 				c.Client(),
 				session,
 				os.Getenv(constant.NameEnvironment),

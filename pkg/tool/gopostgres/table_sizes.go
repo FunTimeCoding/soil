@@ -12,7 +12,7 @@ func tableSizes(x *command_context.Context) *cobra.Command {
 		Use:   "table-sizes",
 		Short: "Show row counts and disk usage for tables",
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
 			p := &client.TableSizesParams{Instance: x.Instance()}
@@ -21,7 +21,7 @@ func tableSizes(x *command_context.Context) *cobra.Command {
 				p.Schema = &schema
 			}
 
-			r, e := x.Client().TableSizes(command.Context(), p)
+			r, e := x.Client().TableSizes(c.Context(), p)
 			x.Terminal().EmitValue(r, e)
 		},
 	}

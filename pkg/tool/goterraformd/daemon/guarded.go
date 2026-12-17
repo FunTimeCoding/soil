@@ -12,11 +12,14 @@ func guarded(
 	c face.Client,
 	g *peer.Guard,
 ) downstream_function.DownstreamFunction {
-	return func(v *change.Change) error {
-		return g.Attempt(
-			context.Background(),
-			func(context.Context) error {
-				return c.PostTrigger(v)
+	return func(
+		x context.Context,
+		v *change.Change,
+	) error {
+		return g.Write(
+			x,
+			func(y context.Context) error {
+				return c.PostTrigger(y, v)
 			},
 		)
 	}

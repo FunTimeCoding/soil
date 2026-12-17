@@ -1,7 +1,6 @@
 package client
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/provision/generated/client"
 	"github.com/funtimecoding/soil/pkg/web/face"
 	"github.com/funtimecoding/soil/pkg/web/locator"
@@ -10,7 +9,6 @@ import (
 )
 
 type Client struct {
-	context    context.Context
 	client     *client.ClientWithResponses
 	requester  *requester.Requester
 	authorizer face.Authorizer

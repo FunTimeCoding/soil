@@ -19,8 +19,8 @@ func (s *Service) rules(
 	return peer.Guarded(
 		x,
 		p.Guard(),
-		func(context.Context) (*rule_list.List, error) {
-			return p.Client().Rules()
+		func(y context.Context) (*rule_list.List, error) {
+			return p.Client().Rules(y)
 		},
 	)
 }

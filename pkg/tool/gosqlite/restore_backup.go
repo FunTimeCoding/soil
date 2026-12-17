@@ -12,11 +12,11 @@ func restoreBackup(x *command_context.Context) *cobra.Command {
 		Short: "Restore a backup over its store; refused while anything holds the store open",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
 			r, e := x.Client().RestoreBackup(
-				command.Context(),
+				c.Context(),
 				arguments[0],
 				client.RestoreBackupJSONRequestBody{Instance: x.Instance()},
 			)

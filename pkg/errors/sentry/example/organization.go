@@ -6,8 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry"
 )
 
-func Organization() {
-	x := context.Background()
+func Organization(x context.Context) {
 	c := sentry.NewEnvironment()
 	defer c.Close()
 

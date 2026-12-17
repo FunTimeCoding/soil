@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/maps"
 	"github.com/funtimecoding/soil/pkg/prometheus"
@@ -9,16 +10,17 @@ import (
 	"time"
 )
 
-func Query() {
+func Query(x context.Context) {
 	c := prometheus.NewEnvironment()
 	defer c.Close()
 	t := time.Now()
 
-	for _, k := range maps.StringKeys(c.MustQueryIntegers(constant.Up, t)) {
+	for _, k := range maps.StringKeys(c.MustQueryIntegers(x, constant.Up, t)) {
 		console.Format("Up: %s\n", k)
 	}
 
 	countPerScrapeJob := c.MustQueryIntegers(
+		x,
 		`count by (job)({__name__=~".+"})`,
 		t,
 	)
@@ -28,6 +30,7 @@ func Query() {
 	}
 
 	cardinalityPerMetric := c.MustQueryIntegers(
+		x,
 		`count by (__name__)({__name__=~".+"})`,
 		t,
 	)
@@ -38,12 +41,12 @@ func Query() {
 
 	console.Format(
 		"Load: %.1f %.1f %.1f\n",
-		c.MustQueryFloat(constant.Load1, t),
-		c.MustQueryFloat(constant.Load5, t),
-		c.MustQueryFloat(constant.Load15, t),
+		c.MustQueryFloat(x, constant.Load1, t),
+		c.MustQueryFloat(x, constant.Load5, t),
+		c.MustQueryFloat(x, constant.Load15, t),
 	)
 
-	for _, r := range parse.Generic(c.MustQuery(constant.Load1, t).Value) {
+	for _, r := range parse.Generic(c.MustQuery(x, constant.Load1, t).Value) {
 		console.Format("  %s %s %s\n", r.Metric, r.Time, r.Value)
 	}
 }

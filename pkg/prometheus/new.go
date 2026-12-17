@@ -1,7 +1,6 @@
 package prometheus
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/prometheus/client"
 	"github.com/funtimecoding/soil/pkg/web/locator"
@@ -28,11 +27,10 @@ func New(
 	connection := locator.NewEndpoint(host, port, secure)
 	raw := client.New(connection.String(), p.Client().Transport)
 	result := &Client{
-		context: context.Background(),
-		client:  v1.NewAPI(raw),
-		raw:     raw,
-		pool:    p,
-		link:    connection.Copy(),
+		client: v1.NewAPI(raw),
+		raw:    raw,
+		pool:   p,
+		link:   connection.Copy(),
 	}
 
 	for _, f := range o {

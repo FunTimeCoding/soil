@@ -9,11 +9,10 @@ import (
 	"github.com/tmc/langchaingo/llms/ollama"
 )
 
-func Local() {
+func Local(x context.Context) {
 	c, newFail := ollama.New(ollama.WithModel(constant.Llama31))
 	errors.PanicOnError(newFail)
 	query := "very briefly, tell me the difference between a comet and a meteor"
-	x := context.Background()
 
 	if false {
 		_, streamFail := llms.GenerateFromSinglePrompt(

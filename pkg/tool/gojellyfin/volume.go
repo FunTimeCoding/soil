@@ -12,7 +12,7 @@ func volume(x *Context) *cobra.Command {
 		Short: "Set a session's volume (0-100)",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
 			level, e := strconv.Atoi(arguments[1])
@@ -23,7 +23,7 @@ func volume(x *Context) *cobra.Command {
 
 			x.Terminal.EmitDone(
 				x.Client.SetVolume(
-					command.Context(),
+					c.Context(),
 					arguments[0],
 					client.SetVolumeJSONRequestBody{Level: level},
 				),

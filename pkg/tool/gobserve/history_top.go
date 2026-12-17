@@ -20,7 +20,7 @@ func historyTop(
 		Short: "List the most frequent alerts in a window, the last day by default",
 		Args:  cobra.NoArgs,
 		Run: func(
-			command *cobra.Command,
+			m *cobra.Command,
 			_ []string,
 		) {
 			to := time.Now()
@@ -39,7 +39,7 @@ func historyTop(
 			defer o.Close()
 			t.EmitValue(
 				o.GetHistoryTop(
-					command.Context(),
+					m.Context(),
 					&client.GetHistoryTopParams{
 						N:     &count,
 						Start: &from,

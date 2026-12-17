@@ -1,7 +1,6 @@
 package service_tester
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/keepass"
 	"github.com/funtimecoding/soil/pkg/log/logger"
@@ -28,7 +27,7 @@ func New(
 		"secret",
 		result.revealed,
 		result.now,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		result.Reporter,
 	)
 

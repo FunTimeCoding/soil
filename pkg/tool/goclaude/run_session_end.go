@@ -7,6 +7,7 @@ import (
 )
 
 func RunSessionEnd(
+	x context.Context,
 	c face.Client,
 	session string,
 	reason string,
@@ -17,7 +18,7 @@ func RunSessionEnd(
 		body.Reason = &reason
 	}
 
-	if e := c.PostSessionEnd(context.Background(), body); e != nil {
+	if e := c.PostSessionEnd(x, body); e != nil {
 		return
 	}
 }

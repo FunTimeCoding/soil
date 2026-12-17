@@ -6,8 +6,7 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
-func dialogSubmit(m *mattermost.Client) {
-	x := context.Background()
+func dialogSubmit(x context.Context, m *mattermost.Client) {
 	m.MustSubmitDialog(
 		x,
 		model.SubmitDialogRequest{

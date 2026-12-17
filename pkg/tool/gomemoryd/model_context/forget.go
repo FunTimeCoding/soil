@@ -21,7 +21,7 @@ func (s *Server) forget(
 		return guard, g
 	}
 
-	e := s.service.ForgetMemory(identifier, q.GetString(constant.Source, ""))
+	e := s.service.ForgetMemory(x, identifier, q.GetString(constant.Source, ""))
 
 	if e != nil {
 		return s.answer(x, e)

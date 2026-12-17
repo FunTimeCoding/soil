@@ -11,11 +11,11 @@ func listBackups(x *command_context.Context) *cobra.Command {
 		Use:   "list-backups",
 		Short: "List a store's backups, newest first",
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
 			r, e := x.Client().ListBackups(
-				command.Context(),
+				c.Context(),
 				&client.ListBackupsParams{Instance: x.Instance()},
 			)
 			x.Terminal().EmitValue(r, e)

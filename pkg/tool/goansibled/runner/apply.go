@@ -1,6 +1,7 @@
 package runner
 
 import (
+	"context"
 	provisionConstant "github.com/funtimecoding/soil/pkg/provision/constant"
 	"github.com/funtimecoding/soil/pkg/provision/model/run"
 	"github.com/funtimecoding/soil/pkg/system"
@@ -11,6 +12,7 @@ import (
 )
 
 func (r *Runner) apply(
+	x context.Context,
 	parameters map[string]any,
 	triggerSource string,
 ) any {
@@ -30,7 +32,7 @@ func (r *Runner) apply(
 		return []*run.Run{}
 	}
 
-	inventoryDirectory, e := r.renderInventory()
+	inventoryDirectory, e := r.renderInventory(x)
 
 	if e != nil {
 		return r.failInventory(e, triggerSource, head)

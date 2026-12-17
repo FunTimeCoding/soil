@@ -2,6 +2,7 @@ package web
 
 import (
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/types/record_query"
 	prometheusConstant "github.com/funtimecoding/soil/pkg/prometheus/constant"
 	"github.com/funtimecoding/soil/pkg/time/window"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
@@ -19,7 +20,7 @@ func (s *Server) historyRegion(
 	now := time.Now()
 
 	if name := values.Get(generativeConstant.ParameterName); name != "" {
-		v, e := s.history.ByName(name)
+		v, e := s.history.Records(record_query.New().Name(name))
 
 		if e != nil {
 			s.view.Answer(w, q, s.reporter, e)

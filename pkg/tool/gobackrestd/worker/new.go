@@ -4,7 +4,6 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
-	"github.com/funtimecoding/soil/pkg/system/linux/systemd/show"
 	"github.com/funtimecoding/soil/pkg/tool/gobackrestd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobackrestd/types/summary"
 	"github.com/funtimecoding/soil/pkg/worker"
@@ -14,7 +13,6 @@ import (
 
 func New(
 	latest func(context.Context) ([]*summary.Summary, error),
-	runs func(context.Context) (map[string]*show.Result, error),
 	interval time.Duration,
 	l *logger.Logger,
 	y *prometheus.Registry,
@@ -22,7 +20,6 @@ func New(
 ) *Worker {
 	result := &Worker{
 		latest: latest,
-		runs:   runs,
 		status: gauge(
 			y,
 			constant.StatusMetric,
@@ -56,18 +53,6 @@ func New(
 			constant.ErrorHelp,
 			constant.StanzaLabel,
 			constant.TypeLabel,
-		),
-		failed: gauge(
-			y,
-			constant.RunFailedMetric,
-			constant.RunFailedHelp,
-			constant.UnitLabel,
-		),
-		end: gauge(
-			y,
-			constant.RunEndMetric,
-			constant.RunEndHelp,
-			constant.UnitLabel,
 		),
 	}
 	result.clock = worker.New(result.tick, l, r, interval)

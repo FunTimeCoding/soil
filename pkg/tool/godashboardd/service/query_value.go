@@ -16,8 +16,8 @@ func (s *Service) queryValue(
 	r, e := peer.Guarded(
 		x,
 		s.prometheusGuard,
-		func(context.Context) (*query_result.Result, error) {
-			return s.prometheus.Query(q, time.Now())
+		func(y context.Context) (*query_result.Result, error) {
+			return s.prometheus.Query(y, q, time.Now())
 		},
 	)
 

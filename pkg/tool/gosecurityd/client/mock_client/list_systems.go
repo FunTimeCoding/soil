@@ -9,9 +9,13 @@ import (
 )
 
 func (c *Client) ListSystems(
-	_ context.Context,
+	x context.Context,
 	p *client.ListSystemsParams,
 ) ([]*client.SystemSummary, error) {
+	if e := x.Err(); e != nil {
+		return nil, e
+	}
+
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

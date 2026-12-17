@@ -1,7 +1,6 @@
 package kestra
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/strings/join/key_value"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
@@ -16,7 +15,7 @@ func New(
 	c := kestra_api_client.NewConfiguration()
 	c.Scheme = webConstant.Secure
 	c.Host = host
-	result := &Client{context: context.Background()}
+	result := &Client{}
 
 	for _, f := range o {
 		f(result)

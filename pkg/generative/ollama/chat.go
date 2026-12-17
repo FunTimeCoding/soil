@@ -1,13 +1,14 @@
 package ollama
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/generative/ollama/chat_request"
 	"github.com/funtimecoding/soil/pkg/generative/ollama/chat_response"
 	"github.com/ollama/ollama/api"
 )
 
-func (c *Client) Chat(v *chat_request.Request) (*chat_response.Response, error) {
+func (c *Client) Chat(x context.Context, v *chat_request.Request) (*chat_response.Response, error) {
 	r := v.Get()
 
 	if r.Model == "" {
@@ -17,7 +18,7 @@ func (c *Client) Chat(v *chat_request.Request) (*chat_response.Response, error) 
 	r.Stream = new(false)
 	var result *api.ChatResponse
 	e := c.client.Chat(
-		c.context,
+		x,
 		r,
 		func(r api.ChatResponse) error {
 			result = &r

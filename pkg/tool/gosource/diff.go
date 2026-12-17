@@ -21,11 +21,11 @@ func diff(
 		Short: "Compare two revisions symbol by symbol, one line per change",
 		Args:  cobra.NoArgs,
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			r, e := c.GetDiff(
-				command.Context(),
+				o.Context(),
 				diffParameters(module, source, target, text),
 			)
 

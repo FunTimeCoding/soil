@@ -1,7 +1,6 @@
 package goclaude
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/command_context"
 	goclaudedConstant "github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
@@ -15,12 +14,12 @@ func sessionPermissions(c *command_context.Context) *cobra.Command {
 		Short: "Rank the last days' permission prompts by what blocked them",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			c.Terminal().EmitValue(
 				c.Client().GetPermissions(
-					context.Background(),
+					o.Context(),
 					&client.GetPermissionsParams{Days: &days},
 				),
 			)

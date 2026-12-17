@@ -7,6 +7,7 @@ import (
 )
 
 func RunReserve(
+	x context.Context,
 	c face.Client,
 	resumed string,
 ) string {
@@ -16,7 +17,7 @@ func RunReserve(
 		body.Session = &resumed
 	}
 
-	r, e := c.PostReservation(context.Background(), body)
+	r, e := c.PostReservation(x, body)
 
 	if e != nil {
 		return ""

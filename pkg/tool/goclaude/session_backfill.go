@@ -1,7 +1,6 @@
 package goclaude
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
 	"github.com/spf13/cobra"
@@ -14,7 +13,7 @@ func sessionBackfill(c *command_context.Context) *cobra.Command {
 		Short: "Re-enrich all sessions from JSONL files",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			parameters := &client.PostBackfillParams{}
@@ -24,7 +23,7 @@ func sessionBackfill(c *command_context.Context) *cobra.Command {
 			}
 
 			c.Terminal().EmitValue(
-				c.LongClient().PostBackfill(context.Background(), parameters),
+				c.LongClient().PostBackfill(o.Context(), parameters),
 			)
 		},
 	}

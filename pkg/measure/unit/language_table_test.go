@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/measure/classifier"
 	"github.com/funtimecoding/soil/pkg/measure/constant"
 	"github.com/funtimecoding/soil/pkg/measure/registry"
+	"github.com/funtimecoding/soil/pkg/measure/types/language_query"
 	"testing"
 )
 
@@ -37,26 +38,106 @@ func TestTableExtensionsUnique(t *testing.T) {
 
 func TestTableLanguageByPath(t *testing.T) {
 	r := registry.NewDefault()
-	assert.String(t, "PHP", r.ByPath("index.php").Name)
-	assert.String(t, "Terraform", r.ByPath("main.tf").Name)
-	assert.String(t, "Salt", r.ByPath("nginx/init.sls").Name)
-	assert.String(t, "YAML", r.ByPath("values.yaml").Name)
-	assert.String(t, "YAML", r.ByPath(soil.GitLabFile).Name)
-	assert.String(t, "Shell", r.ByPath("deploy.sh").Name)
-	assert.String(t, "Ruby", r.ByPath("recipes/default.rb").Name)
-	assert.String(t, "Ruby", r.ByPath("Berksfile").Name)
-	assert.String(t, "ERB", r.ByPath("nginx.conf.erb").Name)
-	assert.String(t, "INI", r.ByPath("nginx.conf").Name)
-	assert.String(t, "Jinja", r.ByPath("motd.j2").Name)
-	assert.String(t, "Dockerfile", r.ByPath(soil.ContainerFile).Name)
-	assert.String(t, "Systemd", r.ByPath("app.service").Name)
-	assert.String(t, "Git Configuration", r.ByPath(".gitignore").Name)
-	assert.String(t, "Git Configuration", r.ByPath("chefignore").Name)
-	assert.String(t, "Go Template", r.ByPath("deployment.tpl").Name)
-	assert.String(t, "XML", r.ByPath("schema.avsc").Name)
-	assert.String(t, "Plain Text", r.ByPath("LICENSE").Name)
-	assert.String(t, "Groovy", r.ByPath("Jenkinsfile").Name)
-	assert.String(t, "Go Module", r.ByPath(goModConstant.ModFile).Name)
+	assert.String(
+		t,
+		"PHP",
+		r.Language(language_query.New().Path("index.php")).Name,
+	)
+	assert.String(
+		t,
+		"Terraform",
+		r.Language(language_query.New().Path("main.tf")).Name,
+	)
+	assert.String(
+		t,
+		"Salt",
+		r.Language(language_query.New().Path("nginx/init.sls")).Name,
+	)
+	assert.String(
+		t,
+		"YAML",
+		r.Language(language_query.New().Path("values.yaml")).Name,
+	)
+	assert.String(
+		t,
+		"YAML",
+		r.Language(language_query.New().Path(soil.GitLabFile)).Name,
+	)
+	assert.String(
+		t,
+		"Shell",
+		r.Language(language_query.New().Path("deploy.sh")).Name,
+	)
+	assert.String(
+		t,
+		"Ruby",
+		r.Language(language_query.New().Path("recipes/default.rb")).Name,
+	)
+	assert.String(
+		t,
+		"Ruby",
+		r.Language(language_query.New().Path("Berksfile")).Name,
+	)
+	assert.String(
+		t,
+		"ERB",
+		r.Language(language_query.New().Path("nginx.conf.erb")).Name,
+	)
+	assert.String(
+		t,
+		"INI",
+		r.Language(language_query.New().Path("nginx.conf")).Name,
+	)
+	assert.String(
+		t,
+		"Jinja",
+		r.Language(language_query.New().Path("motd.j2")).Name,
+	)
+	assert.String(
+		t,
+		"Dockerfile",
+		r.Language(language_query.New().Path(soil.ContainerFile)).Name,
+	)
+	assert.String(
+		t,
+		"Systemd",
+		r.Language(language_query.New().Path("app.service")).Name,
+	)
+	assert.String(
+		t,
+		"Git Configuration",
+		r.Language(language_query.New().Path(".gitignore")).Name,
+	)
+	assert.String(
+		t,
+		"Git Configuration",
+		r.Language(language_query.New().Path("chefignore")).Name,
+	)
+	assert.String(
+		t,
+		"Go Template",
+		r.Language(language_query.New().Path("deployment.tpl")).Name,
+	)
+	assert.String(
+		t,
+		"XML",
+		r.Language(language_query.New().Path("schema.avsc")).Name,
+	)
+	assert.String(
+		t,
+		"Plain Text",
+		r.Language(language_query.New().Path("LICENSE")).Name,
+	)
+	assert.String(
+		t,
+		"Groovy",
+		r.Language(language_query.New().Path("Jenkinsfile")).Name,
+	)
+	assert.String(
+		t,
+		"Go Module",
+		r.Language(language_query.New().Path(goModConstant.ModFile)).Name,
+	)
 }
 
 func TestClassifyHashFamily(t *testing.T) {

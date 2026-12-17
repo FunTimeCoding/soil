@@ -26,11 +26,12 @@ func TestRetargetReferencesRewritesAfterMove(t *testing.T) {
 	)
 	based := save_tester.Content("based", "See `service/run.go`.")
 	based.Base = new("pkg/alfa")
-	p, e := o.Service().CreateMemory(plain)
+	p, e := o.Service().CreateMemory(t.Context(), plain)
 	assert.FatalOnError(t, e)
-	b, f := o.Service().CreateMemory(based)
+	b, f := o.Service().CreateMemory(t.Context(), based)
 	assert.FatalOnError(t, f)
 	reports, g := o.Service().RetargetReferences(
+		t.Context(),
 		move_set.New(
 			[]*path_move.Move{
 				path_move.New(
@@ -62,10 +63,12 @@ func TestRetargetReferencesDryRunWritesNothing(t *testing.T) {
 	system_tester.New(t).Write(root, "pkg/bravo/run.go", "package bravo\n")
 	o := service_tester.New(t, service_tester.WithReferenceRoot(root))
 	m, e := o.Service().CreateMemory(
+		t.Context(),
 		save_tester.Content("plain", "Read `pkg/alfa/run.go` first."),
 	)
 	assert.FatalOnError(t, e)
 	reports, f := o.Service().RetargetReferences(
+		t.Context(),
 		move_set.New(
 			[]*path_move.Move{path_move.New("pkg/alfa", "pkg/bravo")},
 			nil,

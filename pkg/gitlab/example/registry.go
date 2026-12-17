@@ -6,9 +6,11 @@ import (
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/gitlab"
+	"github.com/funtimecoding/soil/pkg/gitlab/types/project_query"
+	"github.com/funtimecoding/soil/pkg/strings/join"
 )
 
-func Registry() {
+func Registry(x context.Context) {
 	a := argument.NewSimple("gitlab-registry")
 	a.String(argumentConstant.Owner, "", "group or user")
 	a.String(argumentConstant.Repository, "", "repository name")
@@ -17,10 +19,12 @@ func Registry() {
 	repository := a.GetString(argumentConstant.Repository)
 	c := gitlab.NewEnvironment()
 	defer c.Close()
-	x := context.Background()
 	r := c.MustRegistryRepositories(
 		x,
-		c.MustProjectByName(x, owner, repository).Identifier,
+		c.MustProject(
+			x,
+			project_query.New().Path(join.Slash([]string{owner, repository})),
+		).Identifier,
 		false,
 	)
 	console.Format("Repositories: %d\n", len(r))

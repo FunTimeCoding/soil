@@ -19,6 +19,7 @@ type Runner struct {
 	copyModes      bool
 	toolPath       string
 	applyFunction  func(
+		x context.Context,
 		parameters map[string]any,
 		triggerSource string,
 	) any
@@ -27,6 +28,7 @@ type Runner struct {
 	cleanupFunction     func()
 	changeFunction      func(value any) *change.Change
 	hostCommandFunction func(
+		x context.Context,
 		command string,
 		host string,
 		source string,

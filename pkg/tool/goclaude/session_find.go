@@ -1,7 +1,6 @@
 package goclaude
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
 	"github.com/spf13/cobra"
@@ -13,12 +12,12 @@ func sessionFind(c *command_context.Context) *cobra.Command {
 		Short: "Find sessions by tool usage",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			c.Terminal().EmitValue(
 				c.Client().GetSessionsFind(
-					context.Background(),
+					o.Context(),
 					&client.GetSessionsFindParams{Tool: arguments[0]},
 				),
 			)

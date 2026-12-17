@@ -83,7 +83,7 @@ const (
 	JiraNoAge         = "no age"
 	JiraNoScore       = "no score"
 
-	JiraBlockedBy = "is blocked by"
+	JiraBlockerLink = "is blocked by"
 
 	JiraNilValue = "nil value"
 
@@ -107,3 +107,7 @@ const (
 )
 
 const JiraUnknown = "unknown"
+const (
+	JiraBoardQueryUnset = "a board query names no criterion"
+	JiraBoardAmbiguous  = "several boards are named %s"
+)

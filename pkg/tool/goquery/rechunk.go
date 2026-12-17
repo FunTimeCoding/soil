@@ -1,7 +1,6 @@
 package goquery
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goquery/result"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/face"
@@ -16,10 +15,10 @@ func rechunk(
 		Use:   "rechunk",
 		Short: "Re-embed documents whose stored chunks no longer match the chunker",
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			r, e := c.PostRechunk(context.Background())
+			r, e := c.PostRechunk(o.Context())
 
 			if e != nil {
 				t.EmitDone(e)
@@ -27,7 +26,7 @@ func rechunk(
 				return
 			}
 
-			s, f := c.PostEmbed(context.Background())
+			s, f := c.PostEmbed(o.Context())
 
 			if f != nil {
 				t.EmitDone(f)

@@ -1,7 +1,6 @@
 package mechanic_tester
 
 import (
-	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
@@ -26,7 +25,7 @@ func Serve(t *testing.T) string {
 		environment.Optional(constant.ExtendedEnvironment),
 		environment.Optional(constant.ServerSideEnvironment),
 	)
-	b := lifecycle.New(logger.New(context.Background())).WithServer(
+	b := lifecycle.New(logger.New(t.Context())).WithServer(
 		server.New(
 			identity.Example(),
 			option.New("", constant.MechanicToken),

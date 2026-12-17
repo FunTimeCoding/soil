@@ -10,8 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/system/environment"
 )
 
-func Issue() {
-	x := context.Background()
+func Issue(x context.Context) {
 	c := sentry.NewEnvironment()
 	defer c.Close()
 	f := consoleConstant.ColorFormat.Copy()

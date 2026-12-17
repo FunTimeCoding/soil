@@ -142,6 +142,18 @@ func TestGrantRefusesUnreadableCall(t *testing.T) {
 	}
 }
 
+func TestGrantOfInterruptedHookNeverReadsLabel(t *testing.T) {
+	r := grant_tester.New(t)
+	r.Light(goclaudedConstant.GitWriteToggle)
+	reason, asks := r.CheckCancelled("git commit -m change")
+	assert.String(
+		t,
+		"git commit writes history, and the allow label could not be read from goclauded (context canceled) - leave it to the user",
+		reason,
+	)
+	assert.Count(t, 0, asks)
+}
+
 func TestGrantRefusesWhenDaemonUnreachable(t *testing.T) {
 	r := grant_tester.New(t)
 	r.Light(goclaudedConstant.GitWriteToggle)

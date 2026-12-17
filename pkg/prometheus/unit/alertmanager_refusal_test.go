@@ -21,6 +21,7 @@ func TestBadAlertmanagerFilterIsCallersMistake(t *testing.T) {
 		upstream_server.WithAnswer(`"bad matcher format: severity~"`),
 	)
 	_, _, e := alertmanager_tester.New(t, s.URL).Alerts(
+		t.Context(),
 		advanced_option.New(),
 		alert_filter.New(),
 		rule_list.New(),
@@ -36,6 +37,7 @@ func TestUnknownSilenceIsNotFound(t *testing.T) {
 		upstream_server.WithAnswer(`"silence not found"`),
 	)
 	e := alertmanager_tester.New(t, s.URL).DeleteSilence(
+		t.Context(),
 		"8d1f0c4a-0000-4000-8000-000000000000",
 	)
 	assert.True(t, not_found.Is(e))
@@ -50,6 +52,7 @@ func TestAlertmanagerBehindUnavailableProxyIsUnavailable(t *testing.T) {
 		),
 	)
 	_, _, e := alertmanager_tester.New(t, s.URL).Alerts(
+		t.Context(),
 		advanced_option.New(),
 		alert_filter.New(),
 		rule_list.New(),
@@ -64,6 +67,7 @@ func TestAlertmanagerFaultKeepsItsText(t *testing.T) {
 		upstream_server.WithAnswer(`"failed to iterate alerts"`),
 	)
 	_, _, e := alertmanager_tester.New(t, s.URL).Alerts(
+		t.Context(),
 		advanced_option.New(),
 		alert_filter.New(),
 		rule_list.New(),

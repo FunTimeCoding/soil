@@ -3,13 +3,14 @@ package face
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/gitlab/project"
+	"github.com/funtimecoding/soil/pkg/gitlab/types/project_query"
 	"gitlab.com/gitlab-org/api/client-go/v3"
 )
 
 type ProjectForge interface {
 	Project(
 		x context.Context,
-		identifier int64,
+		q *project_query.Query,
 	) (*project.Project, error)
 	Projects(x context.Context) ([]*project.Project, error)
 	MustProjects(x context.Context) []*project.Project
@@ -32,12 +33,7 @@ type ProjectForge interface {
 	Groups(x context.Context) ([]*gitlab.Group, error)
 	MustProject(
 		x context.Context,
-		identifier int64,
-	) *project.Project
-	MustProjectByName(
-		x context.Context,
-		namespace string,
-		name string,
+		q *project_query.Query,
 	) *project.Project
 	MustSearchBlob(
 		x context.Context,
@@ -48,11 +44,6 @@ type ProjectForge interface {
 		query string,
 	) []*project.Project
 	PipelineProjects(x context.Context) ([]*project.Project, error)
-	ProjectByName(
-		x context.Context,
-		namespace string,
-		name string,
-	) (*project.Project, error)
 	FileProjects(
 		x context.Context,
 		path string,

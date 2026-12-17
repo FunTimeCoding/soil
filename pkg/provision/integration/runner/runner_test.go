@@ -26,6 +26,7 @@ func TestSetupReturnsFalseSkipsApply(t *testing.T) {
 		runner_option.Option{
 			SetupFunction: func(context.Context) bool { return false },
 			ApplyFunction: func(
+				_ context.Context,
 				_ map[string]any,
 				_ string,
 			) any {
@@ -62,6 +63,7 @@ func TestDrainChannelsOnStop(t *testing.T) {
 				return false
 			},
 			ApplyFunction: func(
+				_ context.Context,
 				_ map[string]any,
 				_ string,
 			) any {

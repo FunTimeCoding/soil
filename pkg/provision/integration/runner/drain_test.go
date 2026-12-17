@@ -12,6 +12,23 @@ import (
 	"time"
 )
 
+func TestApplyContextEndsWithItsRunner(t *testing.T) {
+	s := runner_tester.New(t, runner_tester.WithHeld())
+	s.AwaitApply(1)
+	done := s.ApplyDone()
+
+	select {
+	case <-done:
+		t.Fatal("apply context ended while the runner runs")
+	default:
+	}
+
+	s.Stop()
+	assert.Signalled(t, done)
+	s.Release()
+	s.AwaitFinish()
+}
+
 func TestStopWaitsForApplyInFlight(t *testing.T) {
 	s := runner_tester.New(t, runner_tester.WithHeld())
 	s.AwaitApply(1)

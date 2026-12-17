@@ -1,10 +1,13 @@
 package wait
 
-import "github.com/funtimecoding/soil/pkg/tool/gowait/wait/option"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gowait/wait/option"
+)
 
-func Run(o *option.Wait) error {
+func Run(x context.Context, o *option.Wait) error {
 	if o.Locator != "" {
-		return Locator(o)
+		return Locator(x, o)
 	} else if o.File != "" {
 		File(o)
 	} else if o.Process != "" {

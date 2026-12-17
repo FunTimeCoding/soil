@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/git/example"
 	github "github.com/funtimecoding/soil/pkg/github/example"
@@ -8,31 +9,36 @@ import (
 	"github.com/funtimecoding/soil/pkg/gitlab/check/clean_job"
 	gitlab "github.com/funtimecoding/soil/pkg/gitlab/example"
 	"github.com/funtimecoding/soil/pkg/gitlab/example/graph_query"
+	"github.com/funtimecoding/soil/pkg/interrupt"
 )
 
 func main() {
-	github.LatestTags()
+	interrupt.Run(
+		func(x context.Context) {
+			github.LatestTags()
 
-	if false {
-		gitlab.Registry()
-		example.BuildInformation()
-		c := gitlabClient.NewEnvironment()
-		defer c.Close()
-		errors.PanicOnError(clean_job.Check(c, ""))
-		gitlab.BranchRequest()
-		gitlab.CloneAll()
-		gitlab.Feature()
-		gitlab.File()
-		graph_query.Query()
-		gitlab.Issue()
-		gitlab.MergeRequest()
-		gitlab.Project()
-		gitlab.Runner()
-		gitlab.Search()
-		github.BranchRequest()
-		github.CleanJob()
-		github.Packages()
-		github.PullRequest()
-		github.Search()
-	}
+			if false {
+				gitlab.Registry(x)
+				example.BuildInformation()
+				c := gitlabClient.NewEnvironment()
+				defer c.Close()
+				errors.PanicOnError(clean_job.Check(c, ""))
+				gitlab.BranchRequest(x)
+				gitlab.CloneAll(x)
+				gitlab.Feature(x)
+				gitlab.File(x)
+				graph_query.Query(x)
+				gitlab.Issue(x)
+				gitlab.MergeRequest(x)
+				gitlab.Project(x)
+				gitlab.Runner(x)
+				gitlab.Search(x)
+				github.BranchRequest()
+				github.CleanJob()
+				github.Packages()
+				github.PullRequest()
+				github.Search()
+			}
+		},
+	)
 }

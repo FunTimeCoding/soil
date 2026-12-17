@@ -10,12 +10,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
 )
 
-func NewCommandLine(i *identity.Tool) *Instrument {
+func NewCommandLine(x context.Context, i *identity.Tool) *Instrument {
 	return &Instrument{
 		reporter: reporter.New(i.Name()).Start(),
 		recorder: telemetry.NewEnvironment(
 			stall_client.WithTimeout(telemetryConstant.CommandLineTimeout),
 		),
-		logger: logger.New(context.Background()),
+		logger: logger.New(x),
 	}
 }

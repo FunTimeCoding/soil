@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/gitlab/face"
 	"github.com/funtimecoding/soil/pkg/gitlab/project"
+	"github.com/funtimecoding/soil/pkg/gitlab/types/project_query"
 )
 
 func (s *Service) Project(
@@ -19,7 +20,7 @@ func (s *Service) Project(
 			y context.Context,
 			c face.GitLabClient,
 		) (*project.Project, error) {
-			return c.Project(y, identifier)
+			return c.Project(y, project_query.New().Identifier(identifier))
 		},
 	)
 }

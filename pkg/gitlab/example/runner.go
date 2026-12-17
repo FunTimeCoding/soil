@@ -7,10 +7,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/gitlab"
 )
 
-func Runner() {
+func Runner(x context.Context) {
 	g := gitlab.NewEnvironment()
 	defer g.Close()
-	x := context.Background()
 	f := consoleConstant.ExtendedColorFormat.Copy().Raw()
 
 	for _, r := range g.MustRunners(x, true) {

@@ -1,11 +1,7 @@
 package constant
 
-import (
-	"syscall"
-	"time"
-)
+import "time"
 
-const RuntimePreemptionSignal = syscall.Signal(23)
 const (
 	Tilde = "~"
 

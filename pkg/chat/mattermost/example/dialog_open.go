@@ -8,8 +8,7 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
-func dialogOpen(m *mattermost.Client) {
-	x := context.Background()
+func dialogOpen(x context.Context, m *mattermost.Client) {
 	m.MustOpenDialog(
 		x,
 		model.OpenDialogRequest{

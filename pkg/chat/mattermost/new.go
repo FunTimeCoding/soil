@@ -3,6 +3,7 @@ package mattermost
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/types/channel_query"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost/user_map"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
@@ -50,10 +51,9 @@ func New(o ...Option) *Client {
 		result.team = result.MustTeam(x, result.teamName)
 
 		if result.channelName != "" {
-			result.channel = result.MustChannelByName(
+			result.channel = result.MustChannel(
 				x,
-				result.team,
-				result.channelName,
+				channel_query.New().Team(result.team).Name(result.channelName),
 			)
 		}
 	}

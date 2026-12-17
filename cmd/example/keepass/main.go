@@ -2,8 +2,10 @@ package main
 
 import (
 	"github.com/funtimecoding/soil/pkg/console"
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/keepass"
 	keepassConstant "github.com/funtimecoding/soil/pkg/keepass/constant"
+	"github.com/funtimecoding/soil/pkg/keepass/types/entry_query"
 )
 
 func main() {
@@ -15,5 +17,9 @@ func main() {
 		console.Line(entry.GetPassword())
 	}
 
-	console.Format("Entry: %+v\n", c.ByTitle(keepassConstant.DirectoryTitle))
+	directory, _, e := c.Entry(
+		entry_query.New().Title(keepassConstant.DirectoryTitle),
+	)
+	errors.PanicOnError(e)
+	console.Format("Entry: %+v\n", directory)
 }

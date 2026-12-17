@@ -15,17 +15,13 @@ func dashboardQueries(
 		Short: "List each panel's title, kind and query as Grafana holds them",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			m *cobra.Command,
 			arguments []string,
 		) {
 			o := c.Observe()
 			defer o.Close()
 			t.EmitValue(
-				o.GetDashboardQueries(
-					command.Context(),
-					*instance,
-					arguments[0],
-				),
+				o.GetDashboardQueries(m.Context(), *instance, arguments[0]),
 			)
 		},
 	}

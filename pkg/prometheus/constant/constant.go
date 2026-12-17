@@ -178,3 +178,5 @@ const (
 	HistoryPageDefault = 5
 	HistoryPageMaximum = 25
 )
+
+const HistoryQueryUnset = "a history query names no criterion"

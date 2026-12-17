@@ -126,6 +126,14 @@ runs under its worker's context, or `context.Background()` where the worker has
 none. Work a caller and a tick both start takes the caller's context under
 `WithoutCancel` when a caller starts it and the tick's own otherwise.
 
+A command writing across systems with no transaction between them - files on
+disk, an index, a daemon's queue - cannot promise to finish once begun: a
+crash or a second Ctrl-C ends it as surely as a hang-up, and a CLI's root
+exits two seconds after the first signal. It converges instead. Each step
+reads whether its work is already done, the command stops at a step boundary
+when its context ends, and running it again finishes what was left; a marker
+written first and removed last tells a resumed run from a collision.
+
 The context reaches the transport, not only the guard: a context stopping at
 the guard only makes `Attempt` abandon a trial whose failure was real, so a
 peer's client takes one in every method. Over an upstream library taking none,

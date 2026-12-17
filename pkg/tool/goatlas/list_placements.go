@@ -19,11 +19,11 @@ func listPlacements(
 		Short: "List placements, each line as last seen",
 		Args:  cobra.NoArgs,
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			t.EmitValue(
-				c.ListPlacements(command.Context(), place, source, packageName),
+				c.ListPlacements(o.Context(), place, source, packageName),
 			)
 		},
 	}

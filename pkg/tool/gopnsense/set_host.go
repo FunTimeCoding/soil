@@ -16,12 +16,10 @@ func setHost(
 		Short: "Update a Dnsmasq host entry",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			a []string,
 		) {
-			t.EmitDone(
-				c.SetHost(command.Context(), a[0], *hostRequest(f), f.apply),
-			)
+			t.EmitDone(c.SetHost(o.Context(), a[0], *hostRequest(f), f.apply))
 		},
 	}
 	registerHostFlags(result, f)

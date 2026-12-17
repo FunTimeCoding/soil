@@ -10,6 +10,7 @@ import (
 )
 
 func PollChannel(
+	x context.Context,
 	c face.Client,
 	s *channel.Server,
 	callsign string,
@@ -18,10 +19,7 @@ func PollChannel(
 	stalled := map[string]string{
 		generativeConstant.ChannelKindMeta: generativeConstant.ChannelStalledKind,
 	}
-	r, e := c.GetChannel(
-		context.Background(),
-		&client.GetChannelParams{Callsign: callsign},
-	)
+	r, e := c.GetChannel(x, &client.GetChannelParams{Callsign: callsign})
 
 	if e != nil {
 		failures++

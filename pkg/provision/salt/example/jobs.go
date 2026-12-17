@@ -6,10 +6,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/provision/salt"
 )
 
-func Jobs() {
+func Jobs(x context.Context) {
 	c := salt.NewEnvironment()
 	defer c.Close()
-	result, e := c.Jobs(context.Background())
+	result, e := c.Jobs(x)
 
 	if e != nil {
 		console.Format("error: %v\n", e)

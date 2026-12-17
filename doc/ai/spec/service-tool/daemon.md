@@ -175,7 +175,7 @@ daemon closes next is still in use, and a cancelled tick's result isn't
 reported. No service holds a clock.
 
 A clock that drains work a command leaves behind - an outbox, a sync pending -
-can be woken rather than waited for. `Wake` runs a tick now, and `WakeOn(c)`
+can be woken rather than waited for. `Wake` runs a tick now, and `WakeSignal(c)`
 runs one whenever the channel `c` signals, so the service owning the work owns
 the signal and the clock built after it listens, with no reference back. Any
 number of wakes during a tick run one tick after it, and a wake before `Start`

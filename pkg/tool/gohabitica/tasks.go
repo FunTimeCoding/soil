@@ -15,10 +15,10 @@ func tasks(
 		Use:   "tasks",
 		Short: "List tasks",
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.GetTasks(command.Context(), taskType))
+			t.EmitValue(c.GetTasks(o.Context(), taskType))
 		},
 	}
 	result.Flags().StringVar(

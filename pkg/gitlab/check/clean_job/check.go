@@ -28,7 +28,7 @@ func Check(
 		)
 	}
 
-	r, found, e := g.FindRunnerByDescription(x, match)
+	r, found, e := g.FindRunner(x, match)
 
 	if e != nil {
 		return e

@@ -27,7 +27,7 @@ func TestAlertmanagerLinkFollowsConnection(t *testing.T) {
 			integers.ToString(port),
 			"/#/silences/Alfa",
 		),
-		silence_tester.Link(t, alertmanager_tester.New(t, s.URL)),
+		silence_tester.Link(t.Context(), t, alertmanager_tester.New(t, s.URL)),
 	)
 }
 
@@ -41,6 +41,7 @@ func TestAlertmanagerLinkUsesLinkEndpoint(t *testing.T) {
 		t,
 		"https://alertmanager.example/#/silences/Alfa",
 		silence_tester.Link(
+			t.Context(),
 			t,
 			alertmanager_tester.New(
 				t,

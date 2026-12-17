@@ -2,6 +2,7 @@ package model_context
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/types/user_query"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/model_context/argument"
 	mattermostResponse "github.com/funtimecoding/soil/pkg/tool/gomattermostd/model_context/response"
@@ -42,7 +43,10 @@ func (s *Server) SearchChannels(
 
 			for p := range parts {
 				if p != me.Id {
-					other, f := s.service.User(x, p)
+					other, f := s.service.User(
+						x,
+						user_query.New().Identifier(p),
+					)
 
 					if f == nil && other != nil {
 						displayName = other.Username

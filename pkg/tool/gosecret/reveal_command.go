@@ -18,11 +18,11 @@ func revealCommand(
 		Short: "Print one key's value and nothing else",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			v, e := c.RevealSecret(
-				command.Context(),
+				o.Context(),
 				&client.RevealSecretParams{
 					Path: arguments[0],
 					Key:  arguments[1],

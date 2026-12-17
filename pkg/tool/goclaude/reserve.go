@@ -13,10 +13,10 @@ func reserve(c *command_context.Context) *cobra.Command {
 		Short: "Reserve the callsign of a session about to start, before Claude Code runs",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			if name := RunReserve(c.Client(), resumed); name != "" {
+			if name := RunReserve(o.Context(), c.Client(), resumed); name != "" {
 				c.Terminal().Line(name)
 			}
 		},

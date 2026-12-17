@@ -18,7 +18,7 @@ func claude(c *command_context.Context) *cobra.Command {
 		Short:              "Start Claude Code with its callsign reserved, the channel and bash",
 		DisableFlagParsing: true,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			terminal := system.IsTerminal()
@@ -27,7 +27,7 @@ func claude(c *command_context.Context) *cobra.Command {
 				os.Environ(),
 				terminal,
 				func(resumed string) string {
-					return RunReserve(c.Client(), resumed)
+					return RunReserve(o.Context(), c.Client(), resumed)
 				},
 			)
 

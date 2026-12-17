@@ -1,7 +1,6 @@
 package goatlassian
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/face"
 	"github.com/spf13/cobra"
@@ -17,7 +16,7 @@ func editChecklistItem(
 		Short: "Edit a checklist item's text by one-based index",
 		Args:  cobra.ExactArgs(3),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			index, e := strconv.Atoi(arguments[1])
@@ -28,7 +27,7 @@ func editChecklistItem(
 
 			t.EmitValue(
 				c.EditChecklistItem(
-					context.Background(),
+					o.Context(),
 					arguments[0],
 					index,
 					arguments[2],

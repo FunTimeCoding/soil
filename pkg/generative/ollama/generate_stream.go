@@ -1,11 +1,13 @@
 package ollama
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/ollama/ollama/api"
 )
 
 func (c *Client) GenerateStream(
+	x context.Context,
 	r *api.GenerateRequest,
 	output chan<- string,
 	response *api.GenerateResponse,
@@ -16,7 +18,7 @@ func (c *Client) GenerateStream(
 
 	r.Stream = new(true)
 	e := c.client.Generate(
-		c.context,
+		x,
 		r,
 		func(r api.GenerateResponse) error {
 			if r.Done {
@@ -27,9 +29,12 @@ func (c *Client) GenerateStream(
 				response.CreatedAt = r.CreatedAt
 			}
 
-			output <- r.Response
-
-			return nil
+			select {
+			case output <- r.Response:
+				return nil
+			case <-x.Done():
+				return x.Err()
+			}
 		},
 	)
 	close(output)

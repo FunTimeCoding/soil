@@ -6,9 +6,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/proxmox"
 )
 
-func Read() {
+func Read(x context.Context) {
 	p := proxmox.NewEnvironment()
-	x := context.Background()
 	defer p.Close()
 	console.Format("Version: %+v\n", p.MustVersion(x))
 	console.Format("Cluster: %+v\n", p.MustCluster(x))

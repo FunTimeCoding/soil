@@ -1,7 +1,6 @@
 package service_tester
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/gosentryd/constant"
@@ -19,7 +18,7 @@ func (o *Tester) Service() *service.Service {
 		constant.SentryPeer,
 		"sentry.test",
 		o.Source,
-		logger.New(context.Background()),
+		logger.New(o.t.Context()),
 		o.Reporter,
 	)
 	o.t.Cleanup(g.Close)

@@ -7,12 +7,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/gitlab/constant"
 )
 
-func MergeRequest() {
+func MergeRequest(x context.Context) {
 	g := gitlab.NewEnvironment()
 	defer g.Close()
 	f := constant.Format
 
-	for _, r := range g.MustProjectsMergeRequests(context.Background()) {
+	for _, r := range g.MustProjectsMergeRequests(x) {
 		console.Line(r.Format(f))
 	}
 }

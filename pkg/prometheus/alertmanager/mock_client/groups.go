@@ -1,7 +1,10 @@
 package mock_client
 
-import "github.com/prometheus/alertmanager/api/v2/models"
+import (
+	"context"
+	"github.com/prometheus/alertmanager/api/v2/models"
+)
 
-func (c *Client) Groups() (models.AlertGroups, error) {
+func (c *Client) Groups(x context.Context) (models.AlertGroups, error) {
 	return nil, c.failure
 }

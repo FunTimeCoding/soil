@@ -20,10 +20,10 @@ func queryCommand[T any](
 		Use:   use,
 		Short: short,
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(call(command.Context(), phrase))
+			t.EmitValue(call(c.Context(), phrase))
 		},
 	}
 	result.Flags().StringVar(&phrase, "query", "", "search phrase")

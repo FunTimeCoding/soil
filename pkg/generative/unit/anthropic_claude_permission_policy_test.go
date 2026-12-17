@@ -281,14 +281,20 @@ func TestPolicyAllowsRemovingDirectoryInScratch(t *testing.T) {
 func TestPolicyAllowsConfigurationBeforeCommand(t *testing.T) {
 	p := policy_tester.New(t)
 	assert.True(t, p.Allows(`GOWORK=off GOOS=linux ls doc`))
-	assert.True(t, p.AllowsWithConfiguration(`TARGET=alfa ls doc`, "TARGET"))
+	assert.True(
+		t,
+		p.Policy().WithConfiguration("TARGET").Allows(`TARGET=alfa ls doc`),
+	)
 	assert.False(t, p.Allows(`TARGET=alfa ls doc`))
 }
 
 func TestPolicyRefusesConfigurationThatRunsCode(t *testing.T) {
 	p := policy_tester.New(t)
 	assert.False(t, p.Allows(`GOWORK=$(rm -rf doc) ls doc`))
-	assert.False(t, p.AllowsWithConfiguration(`PATH=/x ls doc`, "PATH"))
+	assert.False(
+		t,
+		p.Policy().WithConfiguration("PATH").Allows(`PATH=/x ls doc`),
+	)
 	assert.False(t, p.Allows(`GOFLAGS=-toolexec=x ls doc`))
 }
 
@@ -378,23 +384,26 @@ func TestPolicyAllowsGitInNamedRepositoryRoot(t *testing.T) {
 	other := t.TempDir()
 	assert.True(
 		t,
-		p.AllowsWithRepositories(
-			fmt.Sprintf(`cd %s && git diff`, other),
-			other,
-		),
+		p.Policy().
+			WithRepositories(other).
+			Allows(fmt.Sprintf(`cd %s && git diff`, other)),
 	)
 	assert.False(t, p.Allows(fmt.Sprintf(`cd %s && git diff`, other)))
 }
 
 func TestPolicyRefusesGitInRepositoryScratch(t *testing.T) {
 	p := policy_tester.New(t)
-	assert.False(t, p.AllowsWithRepositories(`cd tmp/work && git diff`, p.Root))
+	assert.False(
+		t,
+		p.Policy().WithRepositories(p.Root).Allows(`cd tmp/work && git diff`),
+	)
 }
 
 func TestPolicyAllowsGitBelowRepositoryRoot(t *testing.T) {
 	p := policy_tester.New(t)
-	assert.True(t, p.AllowsWithRepositories(`cd doc && git diff`, p.Root))
-	assert.True(t, p.AllowsWithRepositories(`git -C doc diff`, p.Root))
+	w := p.Policy().WithRepositories(p.Root)
+	assert.True(t, w.Allows(`cd doc && git diff`))
+	assert.True(t, w.Allows(`git -C doc diff`))
 	assert.False(t, p.Allows(`cd doc && git diff`))
 }
 
@@ -411,14 +420,9 @@ func TestPolicyRefusesGitBelowNestedCheckout(t *testing.T) {
 		t,
 		os.MkdirAll(filepath.Join(p.Root, "doc", "vendor", "inner"), 0o755),
 	)
-	assert.False(
-		t,
-		p.AllowsWithRepositories(`cd doc/vendor && git diff`, p.Root),
-	)
-	assert.False(
-		t,
-		p.AllowsWithRepositories(`cd doc/vendor/inner && git diff`, p.Root),
-	)
+	w := p.Policy().WithRepositories(p.Root)
+	assert.False(t, w.Allows(`cd doc/vendor && git diff`))
+	assert.False(t, w.Allows(`cd doc/vendor/inner && git diff`))
 }
 
 func TestPolicyResolvesCommandFromLiteralVariable(t *testing.T) {
@@ -446,36 +450,31 @@ func TestPolicyJudgesGitWhereItRuns(t *testing.T) {
 	p := policy_tester.New(t)
 	other := t.TempDir()
 	elsewhere := t.TempDir()
+	w := p.Policy().WithRepositories(other)
 	assert.True(
 		t,
-		p.AllowsWithRepositories(
-			fmt.Sprintf(`cd tmp/work && cd %s && git diff`, other),
-			other,
-		),
+		w.Allows(fmt.Sprintf(`cd tmp/work && cd %s && git diff`, other)),
 	)
 	assert.False(
 		t,
-		p.AllowsWithRepositories(
-			fmt.Sprintf(`cd %s && cd tmp && git diff`, p.Root),
-			other,
-		),
+		w.Allows(fmt.Sprintf(`cd %s && cd tmp && git diff`, p.Root)),
 	)
 	assert.True(
 		t,
-		p.AllowsWithRepositories(
-			fmt.Sprintf(`cd %s && git -C %s diff`, elsewhere, other),
-			other,
-		),
+		w.Allows(fmt.Sprintf(`cd %s && git -C %s diff`, elsewhere, other)),
 	)
 	assert.True(
 		t,
-		p.AllowsWithRepositories(`(cd tmp/work) && git diff`, p.Root),
+		p.Policy().WithRepositories(p.Root).Allows(`(cd tmp/work) && git diff`),
 	)
 }
 
 func TestPolicyRefusesSecondGitDirectory(t *testing.T) {
 	p := policy_tester.New(t)
-	assert.False(t, p.AllowsWithRepositories(`git -C . -C doc diff`, p.Root))
+	assert.False(
+		t,
+		p.Policy().WithRepositories(p.Root).Allows(`git -C . -C doc diff`),
+	)
 }
 
 func TestPolicyUnwrapsBareXargs(t *testing.T) {
@@ -531,10 +530,15 @@ func TestPolicyStripsGitDirectoryOfTrustedRepository(t *testing.T) {
 	assert.True(t, p.Allows(`git --no-pager diff`))
 	assert.True(
 		t,
-		p.AllowsWithRepositories(fmt.Sprintf(`git -C %s diff`, other), other),
+		p.Policy().
+			WithRepositories(other).
+			Allows(fmt.Sprintf(`git -C %s diff`, other)),
 	)
 	assert.False(t, p.Allows(fmt.Sprintf(`git -C %s diff`, other)))
-	assert.False(t, p.AllowsWithRepositories(`git -C tmp/work diff`, p.Root))
+	assert.False(
+		t,
+		p.Policy().WithRepositories(p.Root).Allows(`git -C tmp/work diff`),
+	)
 }
 
 func TestPolicyRefusesGitConfigurationOption(t *testing.T) {

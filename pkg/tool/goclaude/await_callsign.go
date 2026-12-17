@@ -9,6 +9,7 @@ import (
 )
 
 func AwaitCallsign(
+	x context.Context,
 	c face.Client,
 	session string,
 	since time.Time,
@@ -16,7 +17,7 @@ func AwaitCallsign(
 ) string {
 	for failures := 0; failures < constant.ChannelCallsignAttempts; {
 		r, found, e := c.GetChannelCallsign(
-			context.Background(),
+			x,
 			&client.GetChannelCallsignParams{Session: session, Since: since},
 		)
 

@@ -14,7 +14,7 @@ func (c *Client) Enrich(
 			continue
 		}
 
-		u, e := c.User(x, p.UserIdentifier)
+		u, e := c.cachedUser(x, p.UserIdentifier)
 
 		if e != nil {
 			return e

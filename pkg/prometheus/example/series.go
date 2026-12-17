@@ -1,14 +1,15 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/prometheus"
 )
 
-func Series() {
+func Series(x context.Context) {
 	c := prometheus.NewEnvironment()
 	defer c.Close()
-	r := c.MustSeries()
+	r := c.MustSeries(x)
 	console.Format("Statistics: %+v\n", r.HeadStats)
 	console.Format(
 		"SeriesCountByLabelValuePair: %d\n",

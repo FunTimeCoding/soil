@@ -10,14 +10,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/system/environment"
 )
 
-func Official() {
+func Official(x context.Context) {
 	c := anthropic.NewClient(
 		option.WithAPIKey(
 			environment.Required(constant.AnthropicTokenEnvironment),
 		),
 	)
 	r, e := c.Messages.New(
-		context.Background(),
+		x,
 		anthropic.MessageNewParams{
 			MaxTokens: 1024,
 			Messages: []anthropic.MessageParam{

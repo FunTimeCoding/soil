@@ -6,6 +6,10 @@ import (
 )
 
 func (t *Terminal) Exitln(a ...any) {
+	if t.endInterrupted(a) {
+		return
+	}
+
 	_, e := fmt.Fprintln(t.failure, a...)
 	errors.PanicOnError(e)
 	t.Exit(1)

@@ -8,11 +8,10 @@ import (
 )
 
 func readModules(
+	x context.Context,
 	n *netbox.Client,
 	f *option.Format,
 ) {
-	x := context.Background()
-
 	for _, c := range n.MustVirtualChassis(x) {
 		console.Format("VirtualChassis: %s\n", c.Format(f))
 	}

@@ -14,7 +14,7 @@ func listIndexes(x *command_context.Context) *cobra.Command {
 		Use:   "list-indexes",
 		Short: "List indexes on a table",
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
 			p := &client.ListIndexesParams{
@@ -26,7 +26,7 @@ func listIndexes(x *command_context.Context) *cobra.Command {
 				p.Schema = &schema
 			}
 
-			r, e := x.Client().ListIndexes(command.Context(), p)
+			r, e := x.Client().ListIndexes(c.Context(), p)
 			x.Terminal().EmitValue(r, e)
 		},
 	}

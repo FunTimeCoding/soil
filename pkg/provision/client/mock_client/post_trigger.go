@@ -1,8 +1,18 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/provision/types/change"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/provision/types/change"
+)
 
-func (c *Client) PostTrigger(v *change.Change) error {
+func (c *Client) PostTrigger(
+	x context.Context,
+	v *change.Change,
+) error {
+	if e := x.Err(); e != nil {
+		return e
+	}
+
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 	c.calls++

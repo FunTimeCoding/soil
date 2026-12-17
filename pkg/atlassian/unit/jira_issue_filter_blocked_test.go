@@ -11,9 +11,9 @@ import (
 func TestFilterBlocked(t *testing.T) {
 	o := issue.FixtureOption()
 	r2 := issue.Raw("TEST-2")
-	atlassian_tester.BlockBy(r2, "TEST-99", constant.JiraInProgress)
+	atlassian_tester.AddBlocker(r2, "TEST-99", constant.JiraInProgress)
 	r3 := issue.Raw("TEST-3")
-	atlassian_tester.BlockBy(r3, "TEST-100", constant.JiraClosed)
+	atlassian_tester.AddBlocker(r3, "TEST-100", constant.JiraClosed)
 	actual := issue.FilterBlocked(
 		[]*issue.Issue{
 			issue.New(issue.Raw("TEST-1"), o),

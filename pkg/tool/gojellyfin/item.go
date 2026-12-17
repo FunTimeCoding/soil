@@ -8,12 +8,10 @@ func item(x *Context) *cobra.Command {
 		Short: "Get an item's detail",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
-			x.Terminal.EmitValue(
-				x.Client.GetItem(command.Context(), arguments[0]),
-			)
+			x.Terminal.EmitValue(x.Client.GetItem(c.Context(), arguments[0]))
 		},
 	}
 }

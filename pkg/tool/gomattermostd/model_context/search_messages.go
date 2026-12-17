@@ -2,6 +2,7 @@ package model_context
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/types/channel_query"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/model_context/argument"
 	mattermostResponse "github.com/funtimecoding/soil/pkg/tool/gomattermostd/model_context/response"
@@ -37,7 +38,10 @@ func (s *Server) SearchMessages(
 		}
 
 		if p.Raw.ChannelId != "" {
-			ch, f := s.service.Channel(x, p.Raw.ChannelId)
+			ch, f := s.service.Channel(
+				x,
+				channel_query.New().Identifier(p.Raw.ChannelId),
+			)
 
 			if f == nil {
 				r.Channel = s.service.ChannelDisplayName(x, ch)

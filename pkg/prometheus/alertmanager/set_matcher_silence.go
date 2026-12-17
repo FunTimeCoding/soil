@@ -1,6 +1,7 @@
 package alertmanager
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/prometheus/constant"
 	"github.com/funtimecoding/soil/pkg/prometheus/rule/rule_list"
@@ -9,6 +10,7 @@ import (
 )
 
 func (c *Client) SetMatcherSilence(
+	x context.Context,
 	alert string,
 	narrow labels.Matchers,
 	author string,
@@ -37,7 +39,7 @@ func (c *Client) SetMatcherSilence(
 	}
 
 	matchers := silenceMatchers(alert, narrow)
-	s, e := c.matchingSilence(matchers)
+	s, e := c.matchingSilence(x, matchers)
 
 	if e != nil {
 		return "", e
@@ -46,10 +48,11 @@ func (c *Client) SetMatcherSilence(
 	t := time.Now()
 
 	if s == nil {
-		return c.postMatchers("", matchers, author, comment, t, t.Add(d))
+		return c.postMatchers(x, "", matchers, author, comment, t, t.Add(d))
 	}
 
 	return c.postMatchers(
+		x,
 		s.Identifier,
 		matchers,
 		author,

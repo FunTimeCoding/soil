@@ -3,10 +3,12 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/measure"
+	"github.com/funtimecoding/soil/pkg/measure/file"
 	"github.com/funtimecoding/soil/pkg/measure/option"
 	"github.com/funtimecoding/soil/pkg/measure/registry"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
 	"path/filepath"
+	"slices"
 	"testing"
 )
 
@@ -32,7 +34,8 @@ func TestScanSkipDirectoryEverywhere(t *testing.T) {
 	o.Paths = []string{root}
 	o.Skips = []string{"tmp/"}
 	r := measure.Scan(o, registry.NewDefault())
-	v := r.ByPath()
+	v := slices.Clone(r.Files)
+	slices.SortStableFunc(v, file.ComparePath)
 	assert.Count(t, 1, v)
 	assert.String(t, filepath.Join(root, "tmpfile.go"), v[0].Path)
 }
@@ -46,7 +49,8 @@ func TestScanSkipAnchoredAtRoot(t *testing.T) {
 	o.Paths = []string{root}
 	o.Skips = []string{"/tmp/"}
 	r := measure.Scan(o, registry.NewDefault())
-	v := r.ByPath()
+	v := slices.Clone(r.Files)
+	slices.SortStableFunc(v, file.ComparePath)
 	assert.Count(t, 2, v)
 	assert.String(t, filepath.Join(root, "pkg/tmp/b.go"), v[0].Path)
 	assert.String(t, filepath.Join(root, "tmpfile.go"), v[1].Path)

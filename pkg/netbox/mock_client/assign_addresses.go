@@ -9,7 +9,7 @@ func (c *Client) assignAddresses(
 	var result []netbox.BriefIPAddress
 
 	for _, i := range identifiers {
-		if a := c.addressByIdentifier(i); a != nil {
+		if a := c.heldAddress(i); a != nil {
 			result = append(
 				result,
 				*netbox.NewBriefIPAddress(

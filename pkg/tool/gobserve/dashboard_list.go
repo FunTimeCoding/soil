@@ -15,12 +15,12 @@ func dashboardList(
 		Short: "List every dashboard in git or in Grafana, and who last edited it",
 		Args:  cobra.NoArgs,
 		Run: func(
-			command *cobra.Command,
+			m *cobra.Command,
 			_ []string,
 		) {
 			o := c.Observe()
 			defer o.Close()
-			t.EmitValue(o.GetDashboards(command.Context(), *instance))
+			t.EmitValue(o.GetDashboards(m.Context(), *instance))
 		},
 	}
 }

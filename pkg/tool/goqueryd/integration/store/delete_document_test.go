@@ -13,6 +13,7 @@ func TestDeleteDocument(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		store_tester.Push(
+			t.Context(),
 			s,
 			o,
 			"notes",
@@ -40,6 +41,7 @@ func TestDeleteDocumentCleansOrphanedContent(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		store_tester.Push(
+			t.Context(),
 			s,
 			o,
 			"notes",
@@ -58,11 +60,11 @@ func TestDeleteDocumentPreservesSharedContent(t *testing.T) {
 	body := "# Shared\n\nTwo documents share this body.\n"
 	assert.FatalOnError(
 		t,
-		store_tester.Push(s, o, "first", "shared.md", body, ""),
+		store_tester.Push(t.Context(), s, o, "first", "shared.md", body, ""),
 	)
 	assert.FatalOnError(
 		t,
-		store_tester.Push(s, o, "second", "shared.md", body, ""),
+		store_tester.Push(t.Context(), s, o, "second", "shared.md", body, ""),
 	)
 	_, e := s.DeleteDocument("first", "shared.md")
 	assert.FatalOnError(t, e)
@@ -76,6 +78,7 @@ func TestDeleteDocumentRemovesFromSearch(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		store_tester.Push(
+			t.Context(),
 			s,
 			o,
 			"notes",

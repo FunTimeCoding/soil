@@ -1,7 +1,6 @@
 package goatlassian
 
 import (
-	"context"
 	"encoding/json"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/face"
@@ -25,7 +24,7 @@ func updateIssue(
 		Short: "Update fields on a Jira issue",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			var labelList []string
@@ -44,7 +43,7 @@ func updateIssue(
 
 			t.EmitValue(
 				c.UpdateIssue(
-					context.Background(),
+					o.Context(),
 					arguments[0],
 					summary,
 					description,

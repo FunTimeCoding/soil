@@ -7,12 +7,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/system/environment"
 )
 
-func Wake() {
+func Wake(x context.Context) {
 	c := chromium.NewEnvironment()
 	defer c.Close()
 	identifier := environment.Required("CHROMIUM_TAB_ID")
 	console.Format("waking tab %s...\n", identifier)
-	e := c.Wake(context.Background(), identifier)
+	e := c.Wake(x, identifier)
 
 	if e != nil {
 		console.Format("error: %s\n", e)

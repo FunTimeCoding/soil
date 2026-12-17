@@ -14,10 +14,10 @@ func cron(
 		Use:   "cron",
 		Short: "Check and run daily rollover if needed",
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.RunCron(command.Context()))
+			t.EmitValue(c.RunCron(o.Context()))
 		},
 	}
 }

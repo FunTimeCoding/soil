@@ -1,15 +1,17 @@
 package alertmanager
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/silence"
 	"github.com/prometheus/alertmanager/api/v2/models"
 	"slices"
 )
 
 func (c *Client) matchingSilence(
+	x context.Context,
 	want models.Matchers,
 ) (*silence.Silence, error) {
-	v, e := c.Silences(false)
+	v, e := c.Silences(x, false)
 
 	if e != nil {
 		return nil, e

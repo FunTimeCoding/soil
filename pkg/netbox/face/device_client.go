@@ -24,7 +24,7 @@ type DeviceClient interface {
 		n string,
 	) (*device.Device, error)
 	Devices(x context.Context) ([]*device.Device, error)
-	DevicesByMatch(
+	SearchDevices(
 		x context.Context,
 		s string,
 	) ([]*device.Device, error)
@@ -96,10 +96,6 @@ type DeviceClient interface {
 		x context.Context,
 		name string,
 	) (bool, error)
-	DevicesByName(
-		x context.Context,
-		s string,
-	) ([]*device.Device, error)
 	MustCreateDevice(
 		x context.Context,
 		name string,
@@ -114,11 +110,7 @@ type DeviceClient interface {
 		n string,
 	) *device.Device
 	MustDevices(x context.Context) []*device.Device
-	MustDevicesByMatch(
-		x context.Context,
-		s string,
-	) []*device.Device
-	MustDevicesByName(
+	MustSearchDevices(
 		x context.Context,
 		s string,
 	) []*device.Device

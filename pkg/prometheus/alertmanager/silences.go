@@ -1,13 +1,14 @@
 package alertmanager
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/refusal"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/silence"
 	rawSilence "github.com/prometheus/alertmanager/api/v2/client/silence"
 )
 
-func (c *Client) Silences(expired bool) ([]*silence.Silence, error) {
-	p := rawSilence.NewGetSilencesParams()
+func (c *Client) Silences(x context.Context, expired bool) ([]*silence.Silence, error) {
+	p := rawSilence.NewGetSilencesParamsWithContext(x)
 	response, e := c.client.Silence.GetSilences(p)
 
 	if e != nil {

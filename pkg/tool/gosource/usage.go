@@ -20,11 +20,11 @@ func usage(
 		Short: "Report a struct type's usages - each method's callers, calls, reads, uses and tables, as JSON",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			r, e := c.GetUsage(
-				command.Context(),
+				o.Context(),
 				&client.GetUsageParams{
 					Module:  module,
 					Package: arguments[0],

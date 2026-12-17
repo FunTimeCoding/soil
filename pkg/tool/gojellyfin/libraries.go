@@ -8,10 +8,10 @@ func libraries(x *Context) *cobra.Command {
 		Short: "List media libraries",
 		Args:  cobra.NoArgs,
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
-			x.Terminal.EmitValue(x.Client.ListLibraries(command.Context()))
+			x.Terminal.EmitValue(x.Client.ListLibraries(c.Context()))
 		},
 	}
 }

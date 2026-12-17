@@ -7,9 +7,9 @@ import (
 	"golang.org/x/oauth2"
 )
 
-func Run(c *graph.Client) error {
+func Run(x context.Context, c *graph.Client) error {
 	e := c.Login(
-		context.Background(),
+		x,
 		func(a *oauth2.DeviceAuthResponse) {
 			console.Format(
 				"Open %s and enter %s\n",

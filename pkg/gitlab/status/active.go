@@ -8,7 +8,7 @@ func Active(v string) bool {
 		constant.JobPending,
 		constant.JobCreated,
 		constant.JobPreparing,
-		constant.JobWaitingForResource:
+		constant.JobAwaitingResource:
 
 		return true
 	}

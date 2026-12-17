@@ -1,7 +1,6 @@
 package gosecurity
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/face"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/generated/client"
@@ -24,7 +23,7 @@ func flags(
 			cobra.CheckErr(e)
 			t.EmitValue(
 				c.ListFlags(
-					context.Background(),
+					o.Context(),
 					&client.ListFlagsParams{IncludeMitigated: &all},
 				),
 			)

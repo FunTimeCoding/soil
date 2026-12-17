@@ -6,8 +6,12 @@ import (
 )
 
 func (c *Client) ListDevices(
-	_ context.Context,
+	x context.Context,
 	_ *string,
 ) ([]*client.Device, error) {
+	if e := x.Err(); e != nil {
+		return nil, e
+	}
+
 	return c.DeviceList, c.Failure
 }

@@ -61,11 +61,13 @@ func build(
 		CopyModes:      copyModes,
 		ToolPath:       ".",
 		ApplyFunction: func(
+			x context.Context,
 			parameters map[string]any,
 			triggerSource string,
 		) any {
 			call := apply_call.New(parameters, triggerSource)
 			result.mutex.Lock()
+			result.applyDone = x.Done()
 			result.applied = append(result.applied, call)
 			result.mutex.Unlock()
 			hold()
@@ -87,11 +89,7 @@ func build(
 		}
 	}
 
-	result.Runner = runner.New(
-		o,
-		logger.New(context.Background()),
-		result.Reporter,
-	)
+	result.Runner = runner.New(o, logger.New(t.Context()), result.Reporter)
 	result.Runner.Start()
 	t.Cleanup(func() { result.Runner.Close() })
 

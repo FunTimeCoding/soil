@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/forbidden"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/types/token_session"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/types/user_query"
 )
 
 func (s *Service) UserDetail(
@@ -33,7 +34,7 @@ func (s *Service) UserDetail(
 	}
 
 	subject := q.GetSession().GetSubject()
-	u, f := s.store.UserByIdentifier(subject)
+	u, f := s.store.User(user_query.New().Identifier(subject))
 
 	if f != nil {
 		return nil, f

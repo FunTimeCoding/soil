@@ -1,7 +1,6 @@
 package goclaude
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/recovery"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/generative/model_context/channel"
@@ -22,16 +21,17 @@ func serveChannel(
 		Short: "Serve goclauded queue entries as channel events over stdio",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			s := channel.New(constant.Identity, constant.ChannelInstructions, r)
 			defer s.Close()
 			go runChannel(
+				o.Context(),
 				c,
 				s,
 				time.Duration(interval)*time.Second,
-				recovery.New(logger.New(context.Background()), r),
+				recovery.New(logger.New(o.Context()), r),
 			)
 			s.Serve()
 		},

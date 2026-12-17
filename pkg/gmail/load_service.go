@@ -1,6 +1,7 @@
 package gmail
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/gmail/constant"
 	joinKeyValue "github.com/funtimecoding/soil/pkg/strings/join/key_value"
@@ -11,11 +12,11 @@ import (
 	"strings"
 )
 
-func (c *Client) loadService() *gmail.Service {
-	token := c.tokenFlow(c.credential, false)
+func (c *Client) loadService(x context.Context) *gmail.Service {
+	token := c.tokenFlow(x, c.credential, false)
 	result, e := gmail.NewService(
-		c.context,
-		option.WithTokenSource(c.credential.TokenSource(c.context, token)),
+		x,
+		option.WithTokenSource(c.credential.TokenSource(x, token)),
 	)
 	errors.PanicOnError(e)
 	name, _ := key_value.At(c.profile(result).EmailAddress)

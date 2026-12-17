@@ -1,7 +1,6 @@
 package goproxmox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmox/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/generated/client"
@@ -17,7 +16,7 @@ func createSnapshot(c *command_context.Context) *cobra.Command {
 		Short: "Create a snapshot of a virtual machine",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			a []string,
 		) {
 			identifier, e := strconv.ParseInt(a[0], 10, 64)
@@ -30,7 +29,7 @@ func createSnapshot(c *command_context.Context) *cobra.Command {
 
 			c.Terminal().EmitValue(
 				c.Client().CreateMachineSnapshot(
-					context.Background(),
+					o.Context(),
 					identifier,
 					&client.CreateMachineSnapshotParams{
 						Instance: c.Instance(),

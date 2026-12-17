@@ -8,11 +8,10 @@ import (
 )
 
 func readDevices(
+	x context.Context,
 	n *netbox.Client,
 	f *option.Format,
 ) {
-	x := context.Background()
-
 	for _, l := range n.MustLocations(x) {
 		console.Format("Location: %s\n", l.Format(f))
 	}

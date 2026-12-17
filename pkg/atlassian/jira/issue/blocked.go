@@ -11,7 +11,7 @@ func (i *Issue) Blocked() bool {
 			continue
 		}
 
-		if l.Type.Inward == constant.JiraBlockedBy {
+		if l.Type.Inward == constant.JiraBlockerLink {
 			if slices.Contains(
 				i.option.ClosedStatus,
 				l.InwardIssue.Fields.Status.Name,

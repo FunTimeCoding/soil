@@ -1,14 +1,15 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/tool/common"
 )
 
-func Status() {
+func Status(x context.Context) {
 	c := common.Alertmanager()
 	defer c.Close()
-	s := c.MustStatus()
+	s := c.MustStatus(x)
 	console.Format("Status: %+v\n", s)
 	console.Format("  Cluster: %+v\n", s.Cluster)
 	console.Format("    Status: %s\n", *s.Cluster.Status)

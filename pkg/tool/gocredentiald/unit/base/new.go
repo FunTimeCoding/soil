@@ -1,7 +1,6 @@
 package base
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
 	"github.com/funtimecoding/soil/pkg/log/logger"
@@ -21,7 +20,7 @@ func New(
 	o.Password = "secret"
 	s := model_context_server.New(t, &o.Web)
 	r := memory.New()
-	d := daemon.New(o, logger.New(context.Background()), r, mock_recorder.New())
+	d := daemon.New(o, logger.New(t.Context()), r, mock_recorder.New())
 	t.Cleanup(
 		func() {
 			if !s.Mounted() {

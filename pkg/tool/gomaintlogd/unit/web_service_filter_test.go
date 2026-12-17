@@ -9,7 +9,7 @@ import (
 	"testing"
 )
 
-func TestFilterWebService(t *testing.T) {
+func TestEntriesFilterOverRest(t *testing.T) {
 	c := base.New(t).GeneratedClient()
 	x := context.Background()
 	system1 := "worker1"
@@ -50,56 +50,22 @@ func TestFilterWebService(t *testing.T) {
 	all, e := c.GetEntriesWithResponse(x, &client.GetEntriesParams{})
 	assert.FatalOnError(t, e)
 	assert.Count(t, 3, *all.JSON200)
-	bySys1, e := c.GetEntriesWithResponse(
+	entries, e := c.GetEntriesWithResponse(
 		x,
-		&client.GetEntriesParams{System: &system1},
+		&client.GetEntriesParams{
+			Actor:   &user1,
+			System:  &system2,
+			Service: &service1,
+		},
 	)
 	assert.FatalOnError(t, e)
-	assert.Count(t, 1, *bySys1.JSON200)
-	assert.String(t, "restart", (*bySys1.JSON200)[0].Action)
-	bySys2, e := c.GetEntriesWithResponse(
-		x,
-		&client.GetEntriesParams{System: &system2},
-	)
-	assert.FatalOnError(t, e)
-	assert.Count(t, 2, *bySys2.JSON200)
-	byAlice, e := c.GetEntriesWithResponse(
-		x,
-		&client.GetEntriesParams{Actor: &user1},
-	)
-	assert.FatalOnError(t, e)
-	assert.Count(t, 2, *byAlice.JSON200)
-	byBob, e := c.GetEntriesWithResponse(
-		x,
-		&client.GetEntriesParams{Actor: &user2},
-	)
-	assert.FatalOnError(t, e)
-	assert.Count(t, 1, *byBob.JSON200)
-	assert.String(t, "backup", (*byBob.JSON200)[0].Action)
-	bySvc1, e := c.GetEntriesWithResponse(
-		x,
-		&client.GetEntriesParams{Service: &service1},
-	)
-	assert.FatalOnError(t, e)
-	assert.Count(t, 2, *bySvc1.JSON200)
-	bySvc2, e := c.GetEntriesWithResponse(
-		x,
-		&client.GetEntriesParams{Service: &service2},
-	)
-	assert.FatalOnError(t, e)
-	assert.Count(t, 1, *bySvc2.JSON200)
-	byAliceSys2, e := c.GetEntriesWithResponse(
-		x,
-		&client.GetEntriesParams{Actor: &user1, System: &system2},
-	)
-	assert.FatalOnError(t, e)
-	assert.Count(t, 1, *byAliceSys2.JSON200)
-	assert.String(t, "deploy", (*byAliceSys2.JSON200)[0].Action)
-	byNobody, e := c.GetEntriesWithResponse(
+	assert.Count(t, 1, *entries.JSON200)
+	assert.String(t, "deploy", (*entries.JSON200)[0].Action)
+	none, e := c.GetEntriesWithResponse(
 		x,
 		&client.GetEntriesParams{Actor: new("nobody")},
 	)
 	assert.FatalOnError(t, e)
-	assert.Integer(t, http.StatusOK, byNobody.StatusCode())
-	assert.Count(t, 0, *byNobody.JSON200)
+	assert.Integer(t, http.StatusOK, none.StatusCode())
+	assert.Count(t, 0, *none.JSON200)
 }

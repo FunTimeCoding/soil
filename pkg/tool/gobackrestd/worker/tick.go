@@ -9,9 +9,5 @@ func (w *Worker) tick(x context.Context) []error {
 		result = append(result, e)
 	}
 
-	if e := w.measureRuns(x); e != nil {
-		result = append(result, e)
-	}
-
 	return result
 }

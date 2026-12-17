@@ -1,7 +1,15 @@
 package main
 
-import "github.com/funtimecoding/soil/pkg/hetzner/example"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/hetzner/example"
+	"github.com/funtimecoding/soil/pkg/interrupt"
+)
 
 func main() {
-	example.Read()
+	interrupt.Run(
+		func(x context.Context) {
+			example.Read(x)
+		},
+	)
 }

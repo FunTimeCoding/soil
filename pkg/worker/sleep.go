@@ -10,7 +10,7 @@ func (w *Worker) sleep() bool {
 		return true
 	case <-w.wake:
 		return true
-	case <-w.wakeOn:
+	case <-w.wakeSignal:
 		return true
 	}
 }

@@ -18,7 +18,14 @@ func TestPostSilenceSendsItsAuthor(t *testing.T) {
 		t,
 		s.URL,
 		alertmanager.WithAuthor("bravo"),
-	).PostSilence("", "charlie", "", assert.NewMinute(0), assert.NewMinute(10))
+	).PostSilence(
+		t.Context(),
+		"",
+		"charlie",
+		"",
+		assert.NewMinute(0),
+		assert.NewMinute(10),
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "alfa", identifier)
 	assert.StringContains(t, `"createdBy":"bravo"`, s.LastBody())
@@ -27,6 +34,7 @@ func TestPostSilenceSendsItsAuthor(t *testing.T) {
 func TestPostSilenceRefusesMissingAuthor(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithObject())
 	_, e := alertmanager_tester.New(t, s.URL).PostSilence(
+		t.Context(),
 		"",
 		"charlie",
 		"",

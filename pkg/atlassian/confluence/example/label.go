@@ -7,10 +7,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/console"
 )
 
-func Label() {
+func Label(x context.Context) {
 	c := confluence.NewEnvironment()
 	defer c.Close()
-	x := context.Background()
 	f := constant.ConfluenceDense
 
 	for _, l := range c.MustLabels(x) {

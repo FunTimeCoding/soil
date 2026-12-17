@@ -1,7 +1,6 @@
 package collector_tester
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/outpost"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
@@ -25,5 +24,5 @@ func (o *Tester) Outpost(clients ...*mock_client.Client) *outpost.Collector {
 		)
 	}
 
-	return outpost.New(targets, logger.New(context.Background()))
+	return outpost.New(targets, logger.New(o.t.Context()))
 }

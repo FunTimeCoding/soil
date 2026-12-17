@@ -11,6 +11,7 @@ func (s *Server) PostReferencesRetarget(
 	r server.PostReferencesRetargetRequestObject,
 ) (server.PostReferencesRetargetResponseObject, error) {
 	reports, e := s.service.RetargetReferences(
+		x,
 		convert.MoveSet(r.Body),
 		r.Body.DryRun,
 	)

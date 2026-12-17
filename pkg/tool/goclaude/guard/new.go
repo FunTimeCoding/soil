@@ -17,7 +17,7 @@ func New(c *command_context.Context) *cobra.Command {
 		Short: "Check a tool call for command mistakes (PreToolUse hook)",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			if environment.Exists(constant.NoGuardEnvironment) {
@@ -30,7 +30,7 @@ func New(c *command_context.Context) *cobra.Command {
 				return
 			}
 
-			g := grant.New(c.Client(), i.SessionIdentifier)
+			g := grant.New(o.Context(), c.Client(), i.SessionIdentifier)
 			t := c.Terminal()
 
 			if b := GrantedBlockReason(

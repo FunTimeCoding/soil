@@ -1,7 +1,6 @@
 package goatlassian
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/face"
 	"github.com/spf13/cobra"
@@ -16,15 +15,11 @@ func setPageStatus(
 		Short: "Publish or unpublish a Confluence page",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			t.EmitValue(
-				c.SetPageStatus(
-					context.Background(),
-					arguments[0],
-					arguments[1],
-				),
+				c.SetPageStatus(o.Context(), arguments[0], arguments[1]),
 			)
 		},
 	}

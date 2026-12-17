@@ -17,7 +17,7 @@ func userCreate(
 		Short: "Create a directory user",
 		Args:  cobra.ExactArgs(3),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			a []string,
 		) {
 			body := client.PostUserJSONRequestBody{
@@ -34,7 +34,7 @@ func userCreate(
 				body.Password = &password
 			}
 
-			t.EmitValue(c.PostUser(command.Context(), body))
+			t.EmitValue(c.PostUser(o.Context(), body))
 		},
 	}
 	result.Flags().StringVar(&mail, "mail", "", "Mail address")

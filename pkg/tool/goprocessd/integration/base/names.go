@@ -1,13 +1,12 @@
 package base
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 )
 
 func (t *Tester) Names() string {
-	v, e := t.Client.ListProcesses(context.Background())
+	v, e := t.Client.ListProcesses(t.t.Context())
 	errors.PanicOnError(e)
 	var result []string
 

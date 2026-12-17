@@ -16,7 +16,7 @@ func edit(x *Context) *cobra.Command {
 		Short: "Replace text in a view",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
 			identifier, e := strconv.Atoi(arguments[0])
@@ -35,7 +35,7 @@ func edit(x *Context) *cobra.Command {
 			}
 
 			x.Terminal.EmitValue(
-				x.Client.EditView(command.Context(), identifier, body),
+				x.Client.EditView(c.Context(), identifier, body),
 			)
 		},
 	}

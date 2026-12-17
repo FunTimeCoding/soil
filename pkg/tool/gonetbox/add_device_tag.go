@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/spf13/cobra"
@@ -16,16 +15,10 @@ func addDeviceTag(
 		Short: "Add a tag to a device",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			t.EmitValue(
-				c.AddDeviceTag(
-					context.Background(),
-					arguments[0],
-					arguments[1],
-				),
-			)
+			t.EmitValue(c.AddDeviceTag(o.Context(), arguments[0], arguments[1]))
 		},
 	}
 }

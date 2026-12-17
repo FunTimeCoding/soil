@@ -7,9 +7,13 @@ import (
 )
 
 func (c *Client) PostDocument(
-	_ context.Context,
+	x context.Context,
 	b client.PostDocumentJSONRequestBody,
 ) (*client.PushOutcome, error) {
+	if e := x.Err(); e != nil {
+		return nil, e
+	}
+
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

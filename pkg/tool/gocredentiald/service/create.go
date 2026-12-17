@@ -3,6 +3,7 @@ package service
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"github.com/funtimecoding/soil/pkg/keepass/types/group_query"
 	"github.com/funtimecoding/soil/pkg/tool/gocredentiald/constant"
 	"github.com/tobischo/gokeepasslib/v3"
 )
@@ -19,7 +20,11 @@ func (s *Service) Create(
 		return "", e
 	}
 
-	group := s.client.GroupByPath(groupPath)
+	group, f := s.client.Group(group_query.New().Path(groupPath))
+
+	if f != nil {
+		return "", f
+	}
 
 	if group == nil {
 		return "", not_found.New("group", groupPath)

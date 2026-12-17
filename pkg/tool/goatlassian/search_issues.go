@@ -1,7 +1,6 @@
 package goatlassian
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/face"
 	"github.com/spf13/cobra"
@@ -17,7 +16,7 @@ func searchIssues(
 		Short: "Search Jira issues using JQL",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			var l *int
@@ -26,7 +25,7 @@ func searchIssues(
 				l = &limit
 			}
 
-			t.EmitValue(c.SearchIssues(context.Background(), arguments[0], l))
+			t.EmitValue(c.SearchIssues(o.Context(), arguments[0], l))
 		},
 	}
 	result.Flags().IntVar(&limit, "limit", 0, "maximum number of results")

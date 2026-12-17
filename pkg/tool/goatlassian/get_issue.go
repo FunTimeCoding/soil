@@ -1,7 +1,6 @@
 package goatlassian
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/face"
 	"github.com/spf13/cobra"
@@ -17,12 +16,10 @@ func getIssue(
 		Short: "Get a Jira issue by key",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			t.EmitValue(
-				c.GetIssue(context.Background(), arguments[0], comments),
-			)
+			t.EmitValue(c.GetIssue(o.Context(), arguments[0], comments))
 		},
 	}
 	result.Flags().BoolVar(

@@ -14,7 +14,13 @@ func (o *Tester) Domains() []string {
 	for _, v := range domains {
 		result = append(
 			result,
-			fmt.Sprintf("%s|%s|%d|%s", v.Name, v.Parent, v.Cookies, v.KeptBy),
+			fmt.Sprintf(
+				"%s|%s|%d|%s",
+				v.Name,
+				v.Parent,
+				v.Cookies,
+				v.KeepingEntry,
+			),
 		)
 	}
 

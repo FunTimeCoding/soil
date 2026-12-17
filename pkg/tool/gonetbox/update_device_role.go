@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/client"
@@ -18,7 +17,7 @@ func updateDeviceRole(
 		Short: "Update a device role; a new name brings its slug along",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			body := client.UpdateDeviceRoleRequest{}
@@ -27,9 +26,7 @@ func updateDeviceRole(
 				body.Name = &name
 			}
 
-			t.EmitValue(
-				c.UpdateDeviceRole(context.Background(), arguments[0], body),
-			)
+			t.EmitValue(c.UpdateDeviceRole(o.Context(), arguments[0], body))
 		},
 	}
 	result.Flags().StringVar(&name, "name", "", "new device role name")

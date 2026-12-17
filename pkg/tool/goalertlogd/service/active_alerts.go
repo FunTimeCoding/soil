@@ -12,9 +12,10 @@ func (s *Service) activeAlerts(x context.Context) ([]*alert.Alert, error) {
 	var result []*alert.Alert
 	e := s.guard.Attempt(
 		x,
-		func(context.Context) error {
+		func(y context.Context) error {
 			var f error
 			result, _, f = s.alertmanager.Alerts(
+				y,
 				advanced_option.New(),
 				alert_filter.New(),
 				rule_list.New(),

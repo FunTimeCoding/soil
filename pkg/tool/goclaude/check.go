@@ -14,10 +14,14 @@ func check(c *command_context.Context) *cobra.Command {
 		Short: "Check goclauded for session roster and messages (hook output)",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			m *cobra.Command,
 			_ []string,
 		) {
-			o := RunCheck(c.Client(), environmentSessionIdentifier())
+			o := RunCheck(
+				m.Context(),
+				c.Client(),
+				environmentSessionIdentifier(),
+			)
 
 			if o == "" {
 				return

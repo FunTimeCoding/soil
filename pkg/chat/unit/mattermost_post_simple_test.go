@@ -3,6 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost/mock_client"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/types/channel_query"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/mattermost/mattermost/server/public/model"
 	"testing"
@@ -14,7 +15,7 @@ func TestMockListsAndDeletesChannelsPosts(t *testing.T) {
 	m.AddChannelPost("delta", "echo")
 	posts, e := m.RecentPosts(
 		t.Context(),
-		m.MustTeamChannel(t.Context(), "alfa"),
+		m.MustChannel(t.Context(), channel_query.New().Name("alfa")),
 		0,
 	)
 	assert.FatalOnError(t, e)
@@ -30,14 +31,13 @@ func TestMockPostsToLookedUpChannelByIdentifier(t *testing.T) {
 	m := mock_client.New("charlie")
 
 	for _, h := range []*model.Channel{
-		m.MustChannelByName(t.Context(), nil, "alfa"),
-		m.MustTeamChannel(t.Context(), "alfa"),
-		m.MustChannel(t.Context(), "alfa"),
+		m.MustChannel(t.Context(), channel_query.New().Name("alfa")),
+		m.MustChannel(t.Context(), channel_query.New().Identifier("alfa")),
 	} {
 		m.MustPostSimple(t.Context(), h, "bravo")
 	}
 
-	assert.Count(t, 3, m.Posted)
+	assert.Count(t, 2, m.Posted)
 
 	for _, p := range m.Posted {
 		assert.String(t, "alfa", p.ChannelId)

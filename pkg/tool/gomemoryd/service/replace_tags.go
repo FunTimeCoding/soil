@@ -1,6 +1,9 @@
 package service
 
+import "context"
+
 func (s *Service) ReplaceTags(
+	x context.Context,
 	identifier int64,
 	tags []string,
 ) error {
@@ -8,5 +11,5 @@ func (s *Service) ReplaceTags(
 		return e
 	}
 
-	return s.syncIndexByIdentifier(identifier)
+	return s.reindex(x, identifier)
 }

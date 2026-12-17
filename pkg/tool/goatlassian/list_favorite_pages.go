@@ -1,7 +1,6 @@
 package goatlassian
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/face"
 	"github.com/spf13/cobra"
@@ -16,10 +15,10 @@ func listFavoritePages(
 		Short: "List favourite Confluence pages",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.ListFavoritePages(context.Background()))
+			t.EmitValue(c.ListFavoritePages(o.Context()))
 		},
 	}
 }

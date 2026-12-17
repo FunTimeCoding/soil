@@ -462,3 +462,14 @@ const FixtureVirtualMachineList = `{
     }
   ]
 }`
+
+const FixturePrefixList = `{"count":3,"next":null,"previous":null,"results":[
+{"id":1,"url":"http://example/api/ipam/prefixes/1/","display":"10.0.0.0/24",
+ "family":{"value":4,"label":"IPv4"},"prefix":"10.0.0.0/24","_depth":0,
+ "children":0,"description":"Alfa"},
+{"id":2,"url":"http://example/api/ipam/prefixes/2/","display":"10.0.1.0/24",
+ "family":{"value":4,"label":"IPv4"},"prefix":"10.0.1.0/24","_depth":0,
+ "children":0,"description":"Bravo"},
+{"id":3,"url":"http://example/api/ipam/prefixes/3/","display":"10.0.2.0/24",
+ "family":{"value":4,"label":"IPv4"},"prefix":"10.0.2.0/24","_depth":0,
+ "children":0,"description":"Bravo"}]}`

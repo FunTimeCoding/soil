@@ -6,9 +6,13 @@ import (
 )
 
 func (c *Client) GetSourcedMemories(
-	context.Context,
-	*client.GetSourcedMemoriesParams,
+	x context.Context,
+	_ *client.GetSourcedMemoriesParams,
 ) ([]client.SourcedMemory, error) {
+	if e := x.Err(); e != nil {
+		return nil, e
+	}
+
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

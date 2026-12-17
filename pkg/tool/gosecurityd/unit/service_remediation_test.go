@@ -32,31 +32,31 @@ func TestRemediationSortsEachCriticalFindingIntoOneItem(t *testing.T) {
 		},
 		o.Subjects(r.Items),
 	)
-	byKey := map[string]*remediation_item.Item{}
+	items := map[string]*remediation_item.Item{}
 
 	for _, i := range r.Items {
-		byKey[i.Subject] = i
+		items[i.Subject] = i
 	}
 
-	upgrade := byKey["upgrade:trixie:tango-utils"]
+	upgrade := items["upgrade:trixie:tango-utils"]
 	assert.String(t, "upgrade", upgrade.Kind)
 	assert.String(t, "tango-utils", upgrade.Source)
 	assert.String(t, "trixie", upgrade.Release)
 	assert.Strings(t, []string{"alfa", "bravo"}, upgrade.Hosts)
 	assert.Strings(t, []string{"CVE-2099-20002"}, upgrade.Vulnerabilities)
 	assert.Float(t, 9.8, upgrade.TopScore)
-	pending := byKey["CVE-2099-20002"]
+	pending := items["CVE-2099-20002"]
 	assert.String(t, "vulnerability", pending.Kind)
 	assert.Strings(t, []string{"delta", "echo"}, pending.Hosts)
 	assert.Integer(t, 2, pending.Count.Pending)
 	assert.String(t, "", pending.Release)
-	assert.String(t, "reboot", byKey["reboot:foxtrot"].Kind)
+	assert.String(t, "reboot", items["reboot:foxtrot"].Kind)
 	assert.False(t, upgrade.Kernel)
-	kernel := byKey["upgrade:trixie:linux"]
+	kernel := items["upgrade:trixie:linux"]
 	assert.True(t, kernel.Kernel)
 	assert.String(t, "linux", kernel.Source)
 	assert.Strings(t, []string{"hotel"}, kernel.Hosts)
-	golf := byKey["release:golf"]
+	golf := items["release:golf"]
 	assert.True(t, golf.Unknown)
 	assert.String(t, "kilo", golf.Release)
 	assert.Count(t, 0, golf.Vulnerabilities)
@@ -71,13 +71,13 @@ func TestRemediationKernelItemsCarryReason(t *testing.T) {
 	o := security_tester.New(t).RemediationFleet()
 	r, e := o.Remediation().List(system_selection.New().WithMinimum(9))
 	assert.FatalOnError(t, e)
-	byKey := map[string]*remediation_item.Item{}
+	items := map[string]*remediation_item.Item{}
 
 	for _, i := range r.Items {
-		byKey[i.Subject] = i
+		items[i.Subject] = i
 	}
 
-	echo := byKey["kernel:echo"]
+	echo := items["kernel:echo"]
 	assert.String(t, "kernel", echo.Kind)
 	assert.String(t, "trixie", echo.Release)
 	assert.Strings(t, []string{"echo"}, echo.Hosts)
@@ -87,20 +87,20 @@ func TestRemediationKernelItemsCarryReason(t *testing.T) {
 		echo.Vulnerabilities,
 	)
 	assert.String(t, "sources not reported yet", echo.Reason)
-	hotel := byKey["kernel:hotel"]
+	hotel := items["kernel:hotel"]
 	assert.Strings(t, []string{"CVE-2099-20007"}, hotel.Vulnerabilities)
 	assert.String(t, "sources offer up to 9.12.2-1", hotel.Reason)
 	assert.Strings(
 		t,
 		[]string{"CVE-2099-20007"},
-		byKey["kernel:foxtrot"].Vulnerabilities,
+		items["kernel:foxtrot"].Vulnerabilities,
 	)
 	assert.Strings(
 		t,
 		[]string{"CVE-2099-20001"},
-		byKey["reboot:foxtrot"].Vulnerabilities,
+		items["reboot:foxtrot"].Vulnerabilities,
 	)
-	unfixed := byKey["CVE-2099-20006"]
+	unfixed := items["CVE-2099-20006"]
 	assert.String(t, "vulnerability", unfixed.Kind)
 	assert.Strings(t, []string{"echo", "foxtrot", "hotel"}, unfixed.Hosts)
 	assert.Integer(t, 3, unfixed.Count.Open)

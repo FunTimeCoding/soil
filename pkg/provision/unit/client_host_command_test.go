@@ -140,6 +140,11 @@ func TestClientHostCommandFaultCaptured(t *testing.T) {
 }
 
 func TestRunnerWithoutHostCommandNotConfigured(t *testing.T) {
-	_, e := runner_tester.New(t).Runner.HostCommand("alfa", "bravo", "charlie")
+	_, e := runner_tester.New(t).Runner.HostCommand(
+		t.Context(),
+		"alfa",
+		"bravo",
+		"charlie",
+	)
 	assert.True(t, not_configured.Is(e))
 }

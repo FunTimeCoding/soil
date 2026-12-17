@@ -11,12 +11,12 @@ func open(x *Context) *cobra.Command {
 		Short: "Open a file in Sublime",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
 			x.Terminal.EmitValue(
 				x.Client.OpenFile(
-					command.Context(),
+					c.Context(),
 					client.OpenFileJSONRequestBody{FilePath: arguments[0]},
 				),
 			)

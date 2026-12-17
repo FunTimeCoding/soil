@@ -1,6 +1,7 @@
 package clean
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	gitConstant "github.com/funtimecoding/soil/pkg/git/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclean/clean/option"
@@ -8,7 +9,7 @@ import (
 	"strings"
 )
 
-func Run(o *option.Clean) error {
+func Run(x context.Context, o *option.Clean) error {
 	o.GitLabHost = strings.TrimPrefix(o.GitLabHost, webConstant.SecurePrefix)
 	m := providerMap(o)
 	r, e := originRemote(o, m)
@@ -21,7 +22,7 @@ func Run(o *option.Clean) error {
 	case gitConstant.GitHubProvider:
 		return Hub(o, r)
 	case gitConstant.GitLabProvider:
-		return Lab(o, r)
+		return Lab(x, o, r)
 	case gitConstant.UnknownProvider:
 		console.Line("Unknown provider, nothing to clean")
 	}

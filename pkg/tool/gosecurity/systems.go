@@ -1,7 +1,6 @@
 package gosecurity
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/face"
 	"github.com/spf13/cobra"
@@ -19,7 +18,7 @@ func systems(
 			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.ListSystems(context.Background(), selection(o)))
+			t.EmitValue(c.ListSystems(o.Context(), selection(o)))
 		},
 	}
 	selectionFlags(result)

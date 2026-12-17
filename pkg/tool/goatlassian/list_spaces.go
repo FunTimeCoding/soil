@@ -1,7 +1,6 @@
 package goatlassian
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/face"
 	"github.com/spf13/cobra"
@@ -15,10 +14,10 @@ func listSpaces(
 		Use:   "list-spaces",
 		Short: "List all visible Confluence spaces",
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.ListSpaces(context.Background()))
+			t.EmitValue(c.ListSpaces(o.Context()))
 		},
 	}
 }

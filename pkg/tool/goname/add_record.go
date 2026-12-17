@@ -16,11 +16,17 @@ func addRecord(
 		Short: "Add a record - CNAME targets need the trailing dot",
 		Args:  cobra.ExactArgs(4),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			z := zoneByName(c, arguments[0], t)
-			c.CreateRecord(z, arguments[1], arguments[2], arguments[3])
+			z := findZone(o.Context(), c, arguments[0], t)
+			c.CreateRecord(
+				o.Context(),
+				z,
+				arguments[1],
+				arguments[2],
+				arguments[3],
+			)
 			console.Format(
 				"added %s %s.%s -> %s\n",
 				arguments[2],

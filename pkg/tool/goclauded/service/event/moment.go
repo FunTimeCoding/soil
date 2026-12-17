@@ -6,6 +6,7 @@ import (
 )
 
 func (s *Service) Moment(
+	x context.Context,
 	sessionIdentifier string,
 	name string,
 	line string,
@@ -19,7 +20,7 @@ func (s *Service) Moment(
 		return e
 	}
 
-	s.memory.ForwardImpression(context.Background(), line, name, s.clock())
+	s.memory.ForwardImpression(x, line, name, s.clock())
 	s.notify()
 
 	return nil

@@ -9,10 +9,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/system/environment"
 )
 
-func CloseTab() {
+func CloseTab(x context.Context) {
 	c := chromium.NewEnvironment()
 	defer c.Close()
-	x := context.Background()
 	console.Line("listing tabs via HTTP...")
 
 	for _, t := range c.MustTabs(x) {

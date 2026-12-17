@@ -16,10 +16,10 @@ func (s *Service) sources(x context.Context) (map[string]*request.Datasource, er
 		return nil, e
 	}
 
-	byType := map[string][]*datasource.Datasource{}
+	candidates := map[string][]*datasource.Datasource{}
 
 	for _, d := range all {
-		byType[d.Type] = append(byType[d.Type], d)
+		candidates[d.Type] = append(candidates[d.Type], d)
 	}
 
 	result := map[string]*request.Datasource{}
@@ -31,13 +31,11 @@ func (s *Service) sources(x context.Context) (map[string]*request.Datasource, er
 			continue
 		}
 
-		candidates := byType[kind]
-
-		if len(candidates) == 0 {
+		if len(candidates[kind]) == 0 {
 			continue
 		}
 
-		chosen := pick(candidates)
+		chosen := pick(candidates[kind])
 
 		if chosen == nil {
 			return nil, ambiguous.Format(

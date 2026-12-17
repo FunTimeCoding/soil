@@ -12,11 +12,11 @@ func explain(x *command_context.Context) *cobra.Command {
 		Short: "Show the query plan for a statement, read-only",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
 			r, e := x.Client().Explain(
-				command.Context(),
+				c.Context(),
 				client.ExplainJSONRequestBody{
 					Instance: x.Instance(),
 					Sql:      arguments[0],

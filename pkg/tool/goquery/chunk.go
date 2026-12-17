@@ -21,12 +21,12 @@ func chunk(
 		Short: "Diagnose how a file chunks; exit 1 if a chunk is too big or --restructure changed words",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			path := system.ResolvePath(work, arguments[0])
 			body := system.MustReadFile(filepath.Dir(path), filepath.Base(path))
-			failed := printPreview(c, t, filepath.Base(path), body) > 0
+			failed := printPreview(o.Context(), c, t, filepath.Base(path), body) > 0
 
 			if snapshot {
 				system.SaveFile(snapshotPath(home, path, true), body)

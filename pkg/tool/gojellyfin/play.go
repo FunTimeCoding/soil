@@ -13,7 +13,7 @@ func play(x *Context) *cobra.Command {
 		Short: "Play items on a session",
 		Args:  cobra.MinimumNArgs(2),
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
 			body := client.PlayJSONRequestBody{ItemIds: arguments[1:]}
@@ -26,9 +26,7 @@ func play(x *Context) *cobra.Command {
 				body.StartPositionTicks = &start
 			}
 
-			x.Terminal.EmitDone(
-				x.Client.Play(command.Context(), arguments[0], body),
-			)
+			x.Terminal.EmitDone(x.Client.Play(c.Context(), arguments[0], body))
 		},
 	}
 	result.Flags().StringVar(

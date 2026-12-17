@@ -57,7 +57,7 @@ type LinkAceClient interface {
 		x context.Context,
 		identifier int,
 	) ([]*link.Link, error)
-	LinksByListPage(
+	ListLinksPage(
 		x context.Context,
 		identifier int,
 		p int,
@@ -75,7 +75,7 @@ type LinkAceClient interface {
 		x context.Context,
 		p int,
 	) (*page.Page[*list.List], error)
-	NotesByLinkPage(
+	LinkNotesPage(
 		x context.Context,
 		linkIdentifier int,
 		p int,

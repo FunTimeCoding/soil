@@ -10,6 +10,7 @@ import (
 )
 
 func insertEmbeddings(
+	x context.Context,
 	s *store.Store,
 	o *ollama.Client,
 	hash string,
@@ -26,7 +27,7 @@ func insertEmbeddings(
 		texts[i] = c.Text
 	}
 
-	embeddings, e := o.Embed(context.Background(), texts)
+	embeddings, e := o.Embed(x, texts)
 
 	if e != nil {
 		return e

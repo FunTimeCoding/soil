@@ -15,10 +15,10 @@ func groupDelete(
 		Short: "Remove a directory group",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			a []string,
 		) {
-			t.EmitValue(c.DeleteGroupName(command.Context(), a[0]))
+			t.EmitValue(c.DeleteGroupName(o.Context(), a[0]))
 		},
 	}
 }

@@ -8,9 +8,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/common"
 )
 
-func Customer() {
+func Customer(x context.Context) {
 	j := common.Jira()
-	x := context.Background()
 	defer j.Close()
 	console.Format("Information: %+v\n", j.MustCustomerInformation(x))
 

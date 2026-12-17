@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/argument"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/types/channel_query"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/system/environment"
@@ -12,20 +13,19 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
-func Paging() {
+func Paging(x context.Context) {
 	a := argument.NewSimple("mattermost-paging")
 	a.ParseSimple()
 	channel := a.RequiredPositional(0, "CHANNEL")
 	m := mattermost.NewEnvironment(mattermost.WithVerbose(false))
-	x := context.Background()
 	defer m.Close()
-	c := m.MustTeamChannel(x, channel)
+	c := m.MustChannel(x, channel_query.New().Name(channel))
 	console.Format("Channel: %s\n", c.Name)
 	raw := model.NewAPIv4Client(
 		locator.New(environment.Required(constant.MattermostHostEnvironment)).String(),
 	)
 	raw.SetOAuthToken(environment.Required(constant.MattermostTokenEnvironment))
-	background := context.Background()
+	background := x
 	page, _, e := raw.GetPostsForChannel(
 		background,
 		c.Id,

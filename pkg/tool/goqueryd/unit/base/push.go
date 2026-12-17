@@ -6,13 +6,17 @@ func (s *Server) Push(
 	collection string,
 	path string,
 	body string,
+	metadata map[string]string,
 ) string {
-	return s.Tools().MustCallTool(
-		constant.Push,
-		map[string]any{
-			constant.Collection: collection,
-			constant.Path:       path,
-			constant.Body:       body,
-		},
-	)
+	arguments := map[string]any{
+		constant.Collection: collection,
+		constant.Path:       path,
+		constant.Body:       body,
+	}
+
+	if len(metadata) > 0 {
+		arguments[constant.Metadata] = metadata
+	}
+
+	return s.Tools().MustCallTool(constant.Push, arguments)
 }

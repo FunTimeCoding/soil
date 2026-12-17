@@ -11,11 +11,11 @@ func listSchemas(x *command_context.Context) *cobra.Command {
 		Use:   "list-schemas",
 		Short: "List schemas in the active database",
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
 			r, e := x.Client().ListSchemas(
-				command.Context(),
+				c.Context(),
 				&client.ListSchemasParams{Instance: x.Instance()},
 			)
 			x.Terminal().EmitValue(r, e)

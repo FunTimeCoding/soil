@@ -1,7 +1,6 @@
 package gosecurity
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	gosecuritydConstant "github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/face"
@@ -44,7 +43,7 @@ func upgrades(
 				p.Kernel = &kernel
 			}
 
-			t.EmitValue(c.ListUpgrades(context.Background(), p))
+			t.EmitValue(c.ListUpgrades(o.Context(), p))
 		},
 	}
 	selectionFlags(result)

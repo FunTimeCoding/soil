@@ -4,7 +4,7 @@ import "github.com/funtimecoding/soil/pkg/netbox/generated/client"
 
 type Prefix struct {
 	Identifier  int64
-	Name        string
+	Network     string
 	Description string
 	Raw         *netbox.Prefix
 }

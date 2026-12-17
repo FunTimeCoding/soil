@@ -12,12 +12,12 @@ import (
 	"path/filepath"
 )
 
-func QueryErrors() {
+func QueryErrors(x context.Context) {
 	directory, e := os.MkdirTemp("", "goclauded-query-errors-*")
 	errors.PanicOnError(e)
 	defer func() { errors.PanicOnError(os.RemoveAll(directory)) }()
 	path := filepath.Join(directory, soil.TestDatabase)
-	d := lite.New(logger.New(context.Background()), path)
+	d := lite.New(logger.New(x), path)
 	errors.PanicOnError(d.AutoMigrate(session.Stub()))
 	console.Line("=== Find on empty table (not found) ===")
 	var i session.Session

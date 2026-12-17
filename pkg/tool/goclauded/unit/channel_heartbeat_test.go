@@ -19,7 +19,13 @@ func TestQuietChannelNeverStalls(t *testing.T) {
 	failures := 0
 
 	for range 6 {
-		failures = goclaude.PollChannel(c, server, r.Callsign, failures)
+		failures = goclaude.PollChannel(
+			t.Context(),
+			c,
+			server,
+			r.Callsign,
+			failures,
+		)
 	}
 
 	assert.Integer(t, 0, failures)
@@ -36,11 +42,23 @@ func TestQuietChannelStillDeliversAfterHolds(t *testing.T) {
 	failures := 0
 
 	for range 3 {
-		failures = goclaude.PollChannel(c, server, r1.Callsign, failures)
+		failures = goclaude.PollChannel(
+			t.Context(),
+			c,
+			server,
+			r1.Callsign,
+			failures,
+		)
 	}
 
 	s.SendImmediate(r2.Callsign, r1.Callsign, "after the quiet")
-	failures = goclaude.PollChannel(c, server, r1.Callsign, failures)
+	failures = goclaude.PollChannel(
+		t.Context(),
+		c,
+		server,
+		r1.Callsign,
+		failures,
+	)
 	assert.Integer(t, 0, failures)
 	messages := k.Kind(constant.QueueMessage)
 	assert.Count(t, 1, messages)
@@ -60,6 +78,7 @@ func TestCallsignWaitOutlastsReleasedHolds(t *testing.T) {
 	result := make(chan string, 1)
 	go func() {
 		result <- goclaude.AwaitCallsign(
+			t.Context(),
 			c,
 			"session-1",
 			since,

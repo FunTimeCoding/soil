@@ -1,6 +1,7 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert/advanced_option"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert/statistic"
@@ -9,6 +10,7 @@ import (
 )
 
 func (c *Client) Alerts(
+	x context.Context,
 	_ *advanced_option.Alert,
 	_ *alert_filter.Filter,
 	_ *rule_list.List,

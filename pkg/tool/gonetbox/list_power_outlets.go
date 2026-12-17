@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/spf13/cobra"
@@ -16,10 +15,10 @@ func listPowerOutlets(
 		Short: "List a device's power outlets and what each one powers",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			t.EmitValue(c.ListPowerOutlets(context.Background(), arguments[0]))
+			t.EmitValue(c.ListPowerOutlets(o.Context(), arguments[0]))
 		},
 	}
 }

@@ -1,6 +1,7 @@
 package gosublimed
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
@@ -12,6 +13,7 @@ import (
 )
 
 func Run(
+	x context.Context,
 	o *option.Sublime,
 	s face.Instrument,
 ) {
@@ -31,5 +33,5 @@ func Run(
 				d.Mount(g)
 			},
 		).WithMiddleware(web.RecoveryMiddleware(r)),
-	).Serve()
+	).Serve(x)
 }

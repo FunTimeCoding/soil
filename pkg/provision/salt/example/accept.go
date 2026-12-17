@@ -6,10 +6,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/provision/salt"
 )
 
-func Accept() {
+func Accept(x context.Context) {
 	c := salt.NewEnvironment()
 	defer c.Close()
-	result, e := c.AcceptKey(context.Background(), "test-minion")
+	result, e := c.AcceptKey(x, "test-minion")
 
 	if e != nil {
 		console.Format("accept error: %v\n", e)

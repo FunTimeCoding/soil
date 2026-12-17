@@ -1,6 +1,7 @@
 package client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/connection"
 	"github.com/funtimecoding/soil/pkg/provision/generated/client"
 	"github.com/funtimecoding/soil/pkg/provision/types/change"
@@ -8,7 +9,10 @@ import (
 	"net/http"
 )
 
-func (c *Client) PostTrigger(v *change.Change) error {
+func (c *Client) PostTrigger(
+	x context.Context,
+	v *change.Change,
+) error {
 	hosts := []client.HostEvent{}
 
 	for _, h := range v.Hosts {
@@ -22,7 +26,7 @@ func (c *Client) PostTrigger(v *change.Change) error {
 	}
 
 	response, e := c.client.PostTriggerWithResponse(
-		c.context,
+		x,
 		client.TriggerRequest{
 			Update:  true,
 			Changes: v.Addresses,

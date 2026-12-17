@@ -1,9 +1,18 @@
 package lifecycle
 
-import "github.com/funtimecoding/soil/pkg/system"
+import "context"
 
-func (l *Lifecycle) Serve() {
+func (l *Lifecycle) Serve(x context.Context) {
 	l.Run()
-	system.KillSignalBlock()
+	<-x.Done()
+
+	if l.logger != nil {
+		l.logger.Structured("lifecycle_stop")
+	}
+
 	l.Close()
+
+	if l.logger != nil {
+		l.logger.Structured("lifecycle_stopped")
+	}
 }

@@ -8,12 +8,10 @@ func tracks(x *Context) *cobra.Command {
 		Short: "List tracks of an album",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
-			x.Terminal.EmitValue(
-				x.Client.GetTracks(command.Context(), arguments[0]),
-			)
+			x.Terminal.EmitValue(x.Client.GetTracks(c.Context(), arguments[0]))
 		},
 	}
 }

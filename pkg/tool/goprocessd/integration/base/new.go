@@ -62,6 +62,7 @@ func New(
 	)
 
 	return &Tester{
+		t:            t,
 		Client:       c,
 		Directory:    directory,
 		ProcfilePath: o.ProcfilePath,

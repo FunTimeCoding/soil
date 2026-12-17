@@ -24,7 +24,7 @@ func ParseLogs(
 	notation.MustDecode(string(system.ReadAll(reader)), &f, true)
 	var result []*response.Log
 
-	for k, v := range f.LogsByFilename {
+	for k, v := range f.Logs {
 		if v == nil {
 			errors.Warning("no data: %s", k)
 

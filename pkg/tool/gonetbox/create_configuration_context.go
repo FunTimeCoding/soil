@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/notation"
 	"github.com/funtimecoding/soil/pkg/terminal"
@@ -23,7 +22,7 @@ func createConfigurationContext(
 	}
 	assignment := assignmentFlags(result)
 	result.Run = func(
-		_ *cobra.Command,
+		o *cobra.Command,
 		arguments []string,
 	) {
 		body := client.CreateConfigurationContextRequest{
@@ -36,7 +35,7 @@ func createConfigurationContext(
 			body.Weight = &weight
 		}
 
-		t.EmitValue(c.CreateConfigurationContext(context.Background(), body))
+		t.EmitValue(c.CreateConfigurationContext(o.Context(), body))
 	}
 	result.Flags().StringVar(
 		&payload,

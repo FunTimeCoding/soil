@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/measure/file"
 	"github.com/funtimecoding/soil/pkg/measure/result"
 	"github.com/funtimecoding/soil/pkg/measure/unit/measure_tester"
+	"slices"
 	"testing"
 )
 
@@ -32,7 +33,8 @@ func TestByPathSorts(t *testing.T) {
 	r := result.New()
 	r.Add(file.New("b.go", "Go", count.New()))
 	r.Add(file.New("a.go", "Go", count.New()))
-	v := r.ByPath()
+	v := slices.Clone(r.Files)
+	slices.SortStableFunc(v, file.ComparePath)
 	assert.String(t, "a.go", v[0].Path)
 	assert.String(t, "b.go", v[1].Path)
 	assert.String(t, "b.go", r.Files[0].Path)

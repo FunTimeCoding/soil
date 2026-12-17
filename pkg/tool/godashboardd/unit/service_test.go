@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"errors"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
@@ -73,4 +74,16 @@ func TestFailingPanelIsReportedAndShownPending(t *testing.T) {
 		s.Reporter.Events()[0].Error.Error(),
 	)
 	assert.String(t, "–", v.Values()["Nextcloud"][0])
+}
+
+func TestInterruptedRefreshNeverQueriesPrometheus(t *testing.T) {
+	s := service_tester.New(t, service_tester.WithUsage())
+	s.Prometheus.SeedResult(
+		"count(up == 1)",
+		query_result.New(model.Vector{&model.Sample{Value: 7}}, nil, nil),
+	)
+	x, cancel := context.WithCancel(t.Context())
+	cancel()
+	s.Service().Refresh(x)
+	assert.Count(t, 0, s.Prometheus.Moments())
 }

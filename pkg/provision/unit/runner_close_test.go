@@ -20,7 +20,7 @@ func TestLifecycleClosesNeverStartedRunner(t *testing.T) {
 	var setup atomic.Bool
 	l := lifecycle.New(
 		logger.New(context.Background()),
-	).WithWorker(runner_tester.SetupProbe(&setup))
+	).WithWorker(runner_tester.SetupProbe(t.Context(), &setup))
 	start := time.Now()
 	l.Close()
 	assert.Less(t, time.Second, time.Since(start))
@@ -51,7 +51,7 @@ func TestClosingRunnerEndsItsSetup(t *testing.T) {
 
 func TestTriggerAfterCloseIsRefused(t *testing.T) {
 	var setup atomic.Bool
-	r := runner_tester.SetupProbe(&setup)
+	r := runner_tester.SetupProbe(t.Context(), &setup)
 	r.Start()
 	r.Close()
 	assert.Signalled(t, r.Finished())
@@ -60,7 +60,7 @@ func TestTriggerAfterCloseIsRefused(t *testing.T) {
 
 func TestSyncAfterCloseIsRefused(t *testing.T) {
 	var setup atomic.Bool
-	r := runner_tester.SetupProbe(&setup)
+	r := runner_tester.SetupProbe(t.Context(), &setup)
 	r.Start()
 	r.Close()
 	assert.Signalled(t, r.Finished())
@@ -80,7 +80,7 @@ func TestSyncAfterCloseIsRefused(t *testing.T) {
 
 func TestTriggerQueuedBeforeStartIsAnsweredOnClose(t *testing.T) {
 	var setup atomic.Bool
-	r := runner_tester.SetupProbe(&setup)
+	r := runner_tester.SetupProbe(t.Context(), &setup)
 	response := make(chan *trigger.Result, 1)
 	assert.FatalOnError(t, r.Trigger(trigger.Request{Response: response}))
 	r.Close()
@@ -95,7 +95,7 @@ func TestTriggerQueuedBeforeStartIsAnsweredOnClose(t *testing.T) {
 
 func TestRunnerStartAfterCloseDoesNotRun(t *testing.T) {
 	var setup atomic.Bool
-	r := runner_tester.SetupProbe(&setup)
+	r := runner_tester.SetupProbe(t.Context(), &setup)
 	r.Close()
 	r.Start()
 	time.Sleep(100 * time.Millisecond)

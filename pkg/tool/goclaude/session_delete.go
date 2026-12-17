@@ -1,7 +1,6 @@
 package goclaude
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
 	"github.com/spf13/cobra"
@@ -14,7 +13,7 @@ func sessionDelete(c *command_context.Context) *cobra.Command {
 		Short: "Delete a session and its data",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			parameters := &client.DeleteSessionParams{}
@@ -24,11 +23,7 @@ func sessionDelete(c *command_context.Context) *cobra.Command {
 			}
 
 			c.Terminal().EmitValue(
-				c.Client().DeleteSession(
-					context.Background(),
-					arguments[0],
-					parameters,
-				),
+				c.Client().DeleteSession(o.Context(), arguments[0], parameters),
 			)
 		},
 	}

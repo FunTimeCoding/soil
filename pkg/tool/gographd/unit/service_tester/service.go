@@ -1,7 +1,6 @@
 package service_tester
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	microsoftConstant "github.com/funtimecoding/soil/pkg/microsoft/constant"
 	"github.com/funtimecoding/soil/pkg/peer"
@@ -20,7 +19,7 @@ func (o *Tester) Service() *service.Service {
 		constant.GraphPeer,
 		microsoftConstant.GraphHost,
 		o.Source,
-		logger.New(context.Background()),
+		logger.New(o.t.Context()),
 		o.Reporter,
 	)
 	o.t.Cleanup(g.Close)

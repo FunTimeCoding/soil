@@ -11,6 +11,7 @@ import (
 )
 
 func (t *Tester) WithDependencies(
+	x context.Context,
 	names map[string][]string,
 	list ...*dependency.Dependency,
 ) *dependency_tester.Source {
@@ -21,7 +22,7 @@ func (t *Tester) WithDependencies(
 		constant.PrometheusPeer,
 		s.Address(),
 		s,
-		logger.New(context.Background()),
+		logger.New(x),
 		memory.New(),
 	)
 	t.Service.WithDependency(s, g).WithLookup(

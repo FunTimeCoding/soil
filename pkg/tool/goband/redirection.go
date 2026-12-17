@@ -14,10 +14,10 @@ func redirection(x *Context) *cobra.Command {
 		Short: "Switch on the redirection listener and screen service where they are off",
 		Args:  cobra.NoArgs,
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
-			v := readStatus(command.Context(), x)
+			v := readStatus(c.Context(), x)
 			pending := pendingRedirection(v)
 
 			if len(pending) == 0 || !confirmed {
@@ -31,7 +31,7 @@ func redirection(x *Context) *cobra.Command {
 
 			x.Terminal.EmitValue(
 				x.Client.EnableRedirection(
-					command.Context(),
+					c.Context(),
 					client.RedirectionRequest{Instance: &v.Instance},
 				),
 			)

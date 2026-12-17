@@ -1,9 +1,12 @@
 package ollama
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
-func (c *Client) MustVersion() string {
-	result, e := c.Version()
+func (c *Client) MustVersion(x context.Context) string {
+	result, e := c.Version(x)
 	errors.PanicOnError(e)
 
 	return result

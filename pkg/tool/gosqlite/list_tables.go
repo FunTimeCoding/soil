@@ -11,11 +11,11 @@ func listTables(x *command_context.Context) *cobra.Command {
 		Use:   "list-tables",
 		Short: "List tables and views in a store",
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
 			r, e := x.Client().ListTables(
-				command.Context(),
+				c.Context(),
 				&client.ListTablesParams{Instance: x.Instance()},
 			)
 			x.Terminal().EmitValue(r, e)

@@ -13,11 +13,11 @@ func start(x *Context) *cobra.Command {
 		Short: "Power on a machine that is off",
 		Args:  cobra.NoArgs,
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
 			requestPower(
-				command.Context(),
+				c.Context(),
 				x,
 				client.PowerRequestOperationStart,
 				false,

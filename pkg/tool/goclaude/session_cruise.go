@@ -1,7 +1,6 @@
 package goclaude
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
 	"github.com/spf13/cobra"
@@ -13,10 +12,10 @@ func sessionCruise(c *command_context.Context) *cobra.Command {
 		Short: "Show a session's cruise grace, or set it",
 		Args:  cobra.RangeArgs(1, 2),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			identifier := resolveSession(c, arguments[0])
+			identifier := resolveSession(o.Context(), c, arguments[0])
 
 			if identifier == "" {
 				return
@@ -24,10 +23,7 @@ func sessionCruise(c *command_context.Context) *cobra.Command {
 
 			if len(arguments) == 1 {
 				c.Terminal().EmitValue(
-					c.Client().GetSessionCruise(
-						context.Background(),
-						identifier,
-					),
+					c.Client().GetSessionCruise(o.Context(), identifier),
 				)
 
 				return
@@ -35,7 +31,7 @@ func sessionCruise(c *command_context.Context) *cobra.Command {
 
 			c.Terminal().EmitValue(
 				c.Client().PostSessionCruise(
-					context.Background(),
+					o.Context(),
 					identifier,
 					client.CruiseRequest{Grace: arguments[1]},
 				),

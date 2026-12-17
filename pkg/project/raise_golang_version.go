@@ -6,5 +6,5 @@ func RaiseGolangVersion(
 	content string,
 	v *semver.Version,
 ) string {
-	return RaiseVersionByPrefix(content, v, `golang:`)
+	return RaiseVersion(content, v, `golang:`)
 }

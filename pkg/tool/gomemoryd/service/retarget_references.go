@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/lint"
 	"github.com/funtimecoding/soil/pkg/lint/pointer/retarget"
 	"github.com/funtimecoding/soil/pkg/lint/types/move_set"
@@ -10,6 +11,7 @@ import (
 )
 
 func (s *Service) RetargetReferences(
+	x context.Context,
 	moves *move_set.Set,
 	dryRun bool,
 ) ([]*retarget_report.Report, error) {
@@ -60,7 +62,7 @@ func (s *Service) RetargetReferences(
 			o.Base = &movedBase
 		}
 
-		if _, _, f := s.UpdateMemory(m.Identifier, o); f != nil {
+		if _, _, f := s.UpdateMemory(x, m.Identifier, o); f != nil {
 			return nil, f
 		}
 	}

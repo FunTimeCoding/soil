@@ -90,17 +90,17 @@ func TestCoverageEndToEnd(t *testing.T) {
 	assert.FatalOnError(t, e)
 	r := crap.Build(i, coverage.Functions(root, profile), constant.Pessimistic)
 	assert.Count(t, 3, r.Entries)
-	byName := map[string]float64{}
+	percentages := map[string]float64{}
 	missing := map[string]bool{}
 
 	for _, e := range r.Entries {
-		byName[e.Function.Name] = e.Coverage
+		percentages[e.Function.Name] = e.Coverage
 		missing[e.Function.Name] = e.Missing
 	}
 
-	assert.Float(t, 100, byName["Covered"])
-	assert.True(t, byName["Half"] > 0 && byName["Half"] < 100)
-	assert.Float(t, 0, byName["Untested"])
+	assert.Float(t, 100, percentages["Covered"])
+	assert.True(t, percentages["Half"] > 0 && percentages["Half"] < 100)
+	assert.Float(t, 0, percentages["Untested"])
 	assert.False(t, missing["Untested"])
 	assert.Float(t, 12, r.Sorted()[0].Score)
 }

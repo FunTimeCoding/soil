@@ -1,13 +1,14 @@
 package kestra
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/kestra/constant"
 )
 
-func (c *Client) Namespaces() []string {
+func (c *Client) Namespaces(x context.Context) []string {
 	result, r, e := c.client.FlowsAPI.ListDistinctNamespaces(
-		c.context,
+		x,
 		constant.MainTenant,
 	).Execute()
 	errors.PanicOnWebError(r, e)

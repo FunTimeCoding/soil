@@ -1,18 +1,13 @@
 package goprocessd
 
-import (
-	"golang.org/x/sys/unix"
-	"os"
-	"os/signal"
-)
+import "context"
 
-func AwaitStop(done <-chan struct{}) {
-	signals := make(chan os.Signal, 1)
-	signal.Notify(signals, unix.SIGTERM, unix.SIGINT, unix.SIGHUP)
-	defer signal.Stop(signals)
-
+func AwaitStop(
+	x context.Context,
+	done <-chan struct{},
+) {
 	select {
 	case <-done:
-	case <-signals:
+	case <-x.Done():
 	}
 }

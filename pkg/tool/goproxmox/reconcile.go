@@ -1,7 +1,6 @@
 package goproxmox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmox/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmox/constant"
 	goproxmoxdConstant "github.com/funtimecoding/soil/pkg/tool/goproxmoxd/constant"
@@ -18,12 +17,12 @@ func reconcile(c *command_context.Context) *cobra.Command {
 		Long:  "Lists the guests whose netbox status should change: running guests recorded offline become active, and with --full, stopped guests recorded active become offline. Guests netbox does not know are listed, never created. Writes only with --yes.",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			c.Terminal().EmitValue(
 				c.Client().Reconcile(
-					context.Background(),
+					o.Context(),
 					&client.ReconcileParams{
 						Instance: c.Instance(),
 						Full:     &full,

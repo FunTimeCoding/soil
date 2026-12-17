@@ -4,20 +4,17 @@ import (
 	"context"
 	"github.com/andygrunwald/go-jira"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/board_limit"
+	"github.com/funtimecoding/soil/pkg/atlassian/jira/types/board_query"
 )
 
 type JiraBoardClient interface {
 	Board(
 		x context.Context,
-		identifier int,
+		q *board_query.Query,
 	) (*jira.Board, error)
-	BoardByName(
+	MustBoard(
 		x context.Context,
-		name string,
-	) (*jira.Board, error)
-	MustBoardByName(
-		x context.Context,
-		name string,
+		q *board_query.Query,
 	) *jira.Board
 	BoardConfiguration(
 		x context.Context,

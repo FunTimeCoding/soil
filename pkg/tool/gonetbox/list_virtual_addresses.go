@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/spf13/cobra"
@@ -16,12 +15,10 @@ func listVirtualAddresses(
 		Short: "List IP addresses for a virtual machine",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			t.EmitValue(
-				c.ListVirtualAddresses(context.Background(), arguments[0]),
-			)
+			t.EmitValue(c.ListVirtualAddresses(o.Context(), arguments[0]))
 		},
 	}
 }

@@ -57,3 +57,8 @@ var (
 var (
 	Format = consoleConstant.ColorFormat.Copy()
 )
+
+const (
+	IssueQueryUnset          = "an issue query names no criterion"
+	IssueOrganizationMissing = "an issue query names no organization"
+)

@@ -1,7 +1,6 @@
 package goquery
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/generated/client"
@@ -17,11 +16,11 @@ func removeContext(
 		Short: "Remove context for a path prefix",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			deleted, e := c.DeleteContext(
-				context.Background(),
+				o.Context(),
 				&client.DeleteContextParams{
 					Collection: arguments[0],
 					PathPrefix: arguments[1],

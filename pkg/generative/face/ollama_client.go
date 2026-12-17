@@ -10,20 +10,22 @@ import (
 )
 
 type OllamaClient interface {
-	Chat(v *chat_request.Request) (*chat_response.Response, error)
-	ChatSimple(p string) *chat_response.Response
-	MustChat(v *chat_request.Request) *chat_response.Response
-	Generate(v *generate_request.Request) (*generate_response.Response, error)
-	GenerateSimple(p string) *generate_response.Response
-	GenerateFast(p string) *generate_response.Response
-	GenerateNotation(p string) *generate_response.Response
-	MustGenerate(v *generate_request.Request) *generate_response.Response
+	Chat(x context.Context, v *chat_request.Request) (*chat_response.Response, error)
+	ChatSimple(x context.Context, p string) *chat_response.Response
+	MustChat(x context.Context, v *chat_request.Request) *chat_response.Response
+	Generate(x context.Context, v *generate_request.Request) (*generate_response.Response, error)
+	GenerateSimple(x context.Context, p string) *generate_response.Response
+	GenerateFast(x context.Context, p string) *generate_response.Response
+	GenerateNotation(x context.Context, p string) *generate_response.Response
+	MustGenerate(x context.Context, v *generate_request.Request) *generate_response.Response
 	GenerateStream(
+		x context.Context,
 		r *api.GenerateRequest,
 		output chan<- string,
 		response *api.GenerateResponse,
 	) error
 	MustGenerateStream(
+		x context.Context,
 		r *api.GenerateRequest,
 		output chan<- string,
 		response *api.GenerateResponse,
@@ -45,21 +47,23 @@ type OllamaClient interface {
 		v string,
 	) []float32
 	Embedding(
+		x context.Context,
 		model string,
 		p string,
 	) ([]float64, error)
 	MustEmbedding(
+		x context.Context,
 		model string,
 		p string,
 	) []float64
-	List() ([]api.ListModelResponse, error)
-	MustList() []api.ListModelResponse
-	Show(model string) (*api.ShowResponse, error)
-	MustShow(model string) *api.ShowResponse
-	Running() ([]api.ProcessModelResponse, error)
-	MustRunning() []api.ProcessModelResponse
-	Version() (string, error)
-	MustVersion() string
+	List(x context.Context) ([]api.ListModelResponse, error)
+	MustList(x context.Context) []api.ListModelResponse
+	Show(x context.Context, model string) (*api.ShowResponse, error)
+	MustShow(x context.Context, model string) *api.ShowResponse
+	Running(x context.Context) ([]api.ProcessModelResponse, error)
+	MustRunning(x context.Context) []api.ProcessModelResponse
+	Version(x context.Context) (string, error)
+	MustVersion(x context.Context) string
 	Reachable(x context.Context) error
 	Locator() string
 	Close()

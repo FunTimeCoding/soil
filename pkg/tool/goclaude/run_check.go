@@ -7,13 +7,11 @@ import (
 )
 
 func RunCheck(
+	x context.Context,
 	c face.Client,
 	session string,
 ) string {
-	r, e := c.GetCheck(
-		context.Background(),
-		&client.GetCheckParams{Session: session},
-	)
+	r, e := c.GetCheck(x, &client.GetCheckParams{Session: session})
 
 	if e != nil {
 		return ""

@@ -12,7 +12,7 @@ import (
 func TestHybridSearchReturnsResults(t *testing.T) {
 	w := store_tester.New(t)
 	s, o := w.Indexed()
-	e := store_tester.EmbedPending(s, o)
+	e := store_tester.EmbedPending(t.Context(), s, o)
 	assert.FatalOnError(t, e)
 	option := search_option.New("search pipeline", 10)
 	results, e := s.SearchHybrid(option, w.QueryVector(o, option.Query))
@@ -23,7 +23,7 @@ func TestHybridSearchReturnsResults(t *testing.T) {
 func TestHybridSearchDiffersFromKeyword(t *testing.T) {
 	w := store_tester.New(t)
 	s, o := w.Indexed()
-	e := store_tester.EmbedPending(s, o)
+	e := store_tester.EmbedPending(t.Context(), s, o)
 	assert.FatalOnError(t, e)
 	keyword := s.MustSearchKeyword("context resolution", 5, "", false, nil)
 	option := search_option.New("context resolution", 5)
@@ -45,7 +45,7 @@ func TestHybridSearchDiffersFromKeyword(t *testing.T) {
 func TestHybridSearchMetadataFilter(t *testing.T) {
 	w := store_tester.New(t)
 	s, o := w.Indexed()
-	e := store_tester.EmbedPending(s, o)
+	e := store_tester.EmbedPending(t.Context(), s, o)
 	assert.FatalOnError(t, e)
 	assert.FatalOnError(
 		t,

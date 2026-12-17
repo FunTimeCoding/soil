@@ -1,11 +1,19 @@
 package main
 
-import "github.com/funtimecoding/soil/pkg/web/example"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/interrupt"
+	"github.com/funtimecoding/soil/pkg/web/example"
+)
 
 func main() {
-	example.Log()
+	interrupt.RunDaemon(
+		func(x context.Context) {
+			example.Log(x)
 
-	if false {
-		example.Serve()
-	}
+			if false {
+				example.Serve()
+			}
+		},
+	)
 }

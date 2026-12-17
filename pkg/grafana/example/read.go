@@ -7,8 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/grafana"
 )
 
-func Read() {
-	x := context.Background()
+func Read(x context.Context) {
 	c := grafana.NewEnvironment()
 	console.Line("Folders")
 	folders, e := c.Folders(x)

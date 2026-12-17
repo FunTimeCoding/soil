@@ -9,10 +9,10 @@ import (
 	"github.com/sashabaranov/go-openai"
 )
 
-func Alternate() {
+func Alternate(x context.Context) {
 	c := openai.NewClient(environment.Required(constant.OpenAITokenEnvironment))
 	r, e := c.CreateChatCompletion(
-		context.Background(),
+		x,
 		openai.ChatCompletionRequest{
 			Model: openai.GPT4o,
 			Messages: []openai.ChatCompletionMessage{

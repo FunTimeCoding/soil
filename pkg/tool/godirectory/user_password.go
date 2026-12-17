@@ -16,12 +16,12 @@ func userPassword(
 		Short: "Set a directory user's password",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			a []string,
 		) {
 			t.EmitValue(
 				c.PostUserAccountPassword(
-					command.Context(),
+					o.Context(),
 					a[0],
 					client.PostUserAccountPasswordJSONRequestBody{
 						Password: a[1],

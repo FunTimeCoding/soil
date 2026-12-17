@@ -19,12 +19,12 @@ func silenceCommand(
 		Short: "Alertmanager silences through gobserved, and setting one for an alert rule",
 		Args:  cobra.NoArgs,
 		Run: func(
-			command *cobra.Command,
+			m *cobra.Command,
 			_ []string,
 		) {
 			v := c.Observe()
 			defer v.Close()
-			silence_check.Check(command.Context(), o, v, t)
+			silence_check.Check(m.Context(), o, v, t)
 		},
 	}
 	f := result.Flags()

@@ -21,7 +21,7 @@ func (s *Service) Devices(
 		s.guard,
 		func(y context.Context) ([]*device.Device, error) {
 			if query != "" {
-				return s.client.DevicesByMatch(y, query)
+				return s.client.SearchDevices(y, query)
 			}
 
 			return s.client.Devices(y)

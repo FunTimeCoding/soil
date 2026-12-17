@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/login_session"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/types/user_query"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/unit/base"
 	"github.com/funtimecoding/soil/pkg/worker"
 	"testing"
@@ -15,7 +16,7 @@ import (
 
 func TestOnlySuperUserIsAdministrator(t *testing.T) {
 	b := base.New(t)
-	row, e := b.Store().UserByMail(constant.FixtureMail)
+	row, e := b.Store().User(user_query.New().Mail(constant.FixtureMail))
 	assert.FatalOnError(t, e)
 	assert.True(t, b.Administrator(row.Identifier))
 	other, f := b.Store().CreateDirectoryUser(

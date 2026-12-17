@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
@@ -18,15 +17,11 @@ func createVirtualMachine(
 		Short: "Create a NetBox virtual machine",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			t.EmitValue(
-				c.CreateVirtualMachine(
-					context.Background(),
-					arguments[0],
-					cluster,
-				),
+				c.CreateVirtualMachine(o.Context(), arguments[0], cluster),
 			)
 		},
 	}

@@ -93,7 +93,7 @@ func Compute(
 
 	var result []*Server
 
-	for name, byTool := range tools {
+	for name, toolset := range tools {
 		s := &Server{
 			Name:       name,
 			Path:       paths[name],
@@ -101,7 +101,7 @@ func Compute(
 			Registered: len(registered[name]),
 		}
 
-		for _, t := range byTool {
+		for _, t := range toolset {
 			s.Tools = append(s.Tools, t)
 			s.CallsTotal += t.CallsTotal
 			s.CallsRecent += t.CallsRecent

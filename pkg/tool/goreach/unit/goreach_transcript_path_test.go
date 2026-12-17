@@ -9,17 +9,23 @@ import (
 )
 
 func TestTranscriptPathWithoutSessionIsNotSelected(t *testing.T) {
-	_, e := goreach.TranscriptPath("", nil, "", t.TempDir())
+	_, e := goreach.TranscriptPath(t.Context(), "", nil, "", t.TempDir())
 	assert.True(t, not_selected.Is(e))
 }
 
 func TestTranscriptPathWithoutTranscriptIsNotFound(t *testing.T) {
-	_, e := goreach.TranscriptPath("", nil, "alfa-bravo", t.TempDir())
+	_, e := goreach.TranscriptPath(
+		t.Context(),
+		"",
+		nil,
+		"alfa-bravo",
+		t.TempDir(),
+	)
 	assert.True(t, not_found.Is(e))
 }
 
 func TestTranscriptPathTakesFlagAsGiven(t *testing.T) {
-	path, e := goreach.TranscriptPath("charlie.jsonl", nil, "", "")
+	path, e := goreach.TranscriptPath(t.Context(), "charlie.jsonl", nil, "", "")
 	assert.FatalOnError(t, e)
 	assert.String(t, "charlie.jsonl", path)
 }

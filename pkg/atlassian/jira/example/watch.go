@@ -7,11 +7,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/common"
 )
 
-func Watch() {
+func Watch(x context.Context) {
 	c := common.Jira()
 	defer c.Close()
 
-	for _, i := range c.MustWatchedIssues(context.Background()) {
+	for _, i := range c.MustWatchedIssues(x) {
 		console.Line(i.Format(consoleConstant.ColorFormat))
 	}
 }

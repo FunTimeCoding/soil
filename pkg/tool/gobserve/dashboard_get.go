@@ -15,14 +15,12 @@ func dashboardGet(
 		Short: "Show a dashboard's file from git beside the model Grafana holds",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			m *cobra.Command,
 			arguments []string,
 		) {
 			o := c.Observe()
 			defer o.Close()
-			t.EmitValue(
-				o.GetDashboard(command.Context(), *instance, arguments[0]),
-			)
+			t.EmitValue(o.GetDashboard(m.Context(), *instance, arguments[0]))
 		},
 	}
 }

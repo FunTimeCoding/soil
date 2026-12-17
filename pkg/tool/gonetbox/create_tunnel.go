@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
@@ -19,16 +18,11 @@ func createTunnel(
 		Short: "Create a NetBox tunnel",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			t.EmitValue(
-				c.CreateTunnel(
-					context.Background(),
-					arguments[0],
-					encapsulation,
-					group,
-				),
+				c.CreateTunnel(o.Context(), arguments[0], encapsulation, group),
 			)
 		},
 	}

@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
@@ -42,9 +41,7 @@ func updateAddress(
 				body.Description = &description
 			}
 
-			t.EmitValue(
-				c.UpdateAddress(context.Background(), int64(identifier), body),
-			)
+			t.EmitValue(c.UpdateAddress(o.Context(), int64(identifier), body))
 		},
 	}
 	result.Flags().StringVar(

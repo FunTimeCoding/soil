@@ -1,7 +1,6 @@
 package golinkace
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/golinkace/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/golinkaced/generated/client"
 	"github.com/spf13/cobra"
@@ -14,12 +13,12 @@ func createList(c *command_context.Context) *cobra.Command {
 		Short: "Create a new list",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			c.Terminal().EmitValue(
 				c.Client().CreateList(
-					context.Background(),
+					o.Context(),
 					client.CreateListJSONRequestBody{
 						Name:        arguments[0],
 						Description: &description,

@@ -9,14 +9,16 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gocommit/commit/option"
 )
 
-func Run(o *option.Commit) error {
+func Run(
+	x context.Context,
+	o *option.Commit,
+) error {
 	if e := validate(o); e != nil {
 		return e
 	}
 
 	c := gitlab.New(o.Host, o.Token)
 	defer c.Close()
-	x := context.Background()
 	p, e := common.FindProject(x, c, o.Owner, o.Repository)
 
 	if e != nil {

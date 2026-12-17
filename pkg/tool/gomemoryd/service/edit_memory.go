@@ -1,12 +1,14 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/forbidden"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/save_option"
 )
 
 func (s *Service) EditMemory(
+	x context.Context,
 	identifier int64,
 	o *save_option.Option,
 ) (*record.Memory, []*record.Memory, error) {
@@ -24,5 +26,5 @@ func (s *Service) EditMemory(
 		)
 	}
 
-	return s.UpdateMemory(identifier, o)
+	return s.UpdateMemory(x, identifier, o)
 }

@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/directory/mock_client"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/types/user_query"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/unit/directory_tester"
 	"testing"
@@ -17,7 +18,7 @@ func TestAllowsWithoutDirectory(t *testing.T) {
 func TestAllowsLocalUser(t *testing.T) {
 	d := mock_client.New("")
 	b := base.New(t, base.WithDirectory(d))
-	row, e := b.Store().UserByMail(constant.FixtureMail)
+	row, e := b.Store().User(user_query.New().Mail(constant.FixtureMail))
 	assert.FatalOnError(t, e)
 	assert.True(t, b.Allows(row.Identifier))
 }

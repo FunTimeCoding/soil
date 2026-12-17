@@ -1,7 +1,6 @@
 package gosecurity
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/face"
 	"github.com/spf13/cobra"
@@ -16,10 +15,10 @@ func upgrade(
 		Short: "Show one upgrade with its hosts and the binary packages to upgrade on each",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			a []string,
 		) {
-			t.EmitValue(c.GetUpgrade(context.Background(), a[0], a[1]))
+			t.EmitValue(c.GetUpgrade(o.Context(), a[0], a[1]))
 		},
 	}
 }

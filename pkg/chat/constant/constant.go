@@ -42,6 +42,10 @@ const (
 	MattermostCollapsedThreads     = false
 
 	MattermostEmptyEntityTag = ""
+	MattermostUserQueryUnset = "a user query names no criterion"
+
+	MattermostChannelQueryUnset = "a channel query names no criterion"
+	MattermostChannelTeamless   = "a channel name needs a team and the client has none"
 
 	MattermostSocketWait = 5 * time.Second
 

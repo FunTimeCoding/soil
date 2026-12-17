@@ -18,6 +18,7 @@ func TestEmptyFilterSendsNoQuery(t *testing.T) {
 		upstream_server.WithObject(),
 	)
 	_, _, e := alertmanager_tester.New(t, s.URL).Alerts(
+		t.Context(),
 		advanced_option.New(),
 		alert_filter.New(),
 		rule_list.New(),
@@ -36,6 +37,7 @@ func TestOptionForAllKeepsEveryAlert(t *testing.T) {
 	o := advanced_option.New()
 	o.All = true
 	v, _, e := alertmanager_tester.New(t, s.URL).Alerts(
+		t.Context(),
 		o,
 		alert_filter.New(),
 		rule_list.New(),
@@ -51,6 +53,7 @@ func TestEmptyOptionDropsSuppressedAndUnratedAlerts(t *testing.T) {
 		upstream_server.WithObject(),
 	)
 	v, _, e := alertmanager_tester.New(t, s.URL).Alerts(
+		t.Context(),
 		advanced_option.New(),
 		alert_filter.New(),
 		rule_list.New(),

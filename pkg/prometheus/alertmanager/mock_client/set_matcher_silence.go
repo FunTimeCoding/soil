@@ -1,6 +1,7 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/silence"
 	"github.com/funtimecoding/soil/pkg/prometheus/constant"
 	"github.com/funtimecoding/soil/pkg/prometheus/rule/rule_list"
@@ -10,6 +11,7 @@ import (
 )
 
 func (c *Client) SetMatcherSilence(
+	x context.Context,
 	alert string,
 	narrow labels.Matchers,
 	author string,

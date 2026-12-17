@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/prometheus"
 	"github.com/funtimecoding/soil/pkg/prometheus/constant"
@@ -8,14 +9,14 @@ import (
 	"slices"
 )
 
-func Meta() {
+func Meta(x context.Context) {
 	c := prometheus.NewEnvironment()
 	defer c.Close()
 	console.Line("Metadata")
 	m := make(map[string][]string)
 
-	for _, n := range c.MustAllMetrics() {
-		for k, elements := range c.MustMetadata(n) {
+	for _, n := range c.MustAllMetrics(x) {
+		for k, elements := range c.MustMetadata(x, n) {
 			console.Format("  %s\n", k)
 			prefix, _ := key_value.Underscore(k)
 

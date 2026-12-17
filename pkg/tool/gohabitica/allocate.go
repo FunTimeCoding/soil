@@ -15,10 +15,10 @@ func allocate(
 		Short: "Allocate a stat point: str, con, int, per",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			t.EmitValue(c.AllocateStat(command.Context(), arguments[0]))
+			t.EmitValue(c.AllocateStat(o.Context(), arguments[0]))
 		},
 	}
 }

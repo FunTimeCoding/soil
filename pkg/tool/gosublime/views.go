@@ -8,10 +8,10 @@ func views(x *Context) *cobra.Command {
 		Short: "List open views",
 		Args:  cobra.NoArgs,
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
-			x.Terminal.EmitValue(x.Client.GetViews(command.Context()))
+			x.Terminal.EmitValue(x.Client.GetViews(c.Context()))
 		},
 	}
 }

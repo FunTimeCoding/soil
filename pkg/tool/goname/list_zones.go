@@ -11,10 +11,10 @@ func listZones(c *hetzner.Client) *cobra.Command {
 		Use:   "list-zones",
 		Short: "List all zones",
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			for _, z := range c.Zones() {
+			for _, z := range c.Zones(o.Context()) {
 				console.Format(
 					"%s (ttl=%d, records=%d, status=%s)\n",
 					z.Name,

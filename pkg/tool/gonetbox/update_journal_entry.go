@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
@@ -20,14 +19,14 @@ func updateJournalEntry(
 		Short: "Update a journal entry's comments or kind",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			identifier, e := strconv.Atoi(arguments[0])
 			errors.PanicOnError(e)
 			t.EmitValue(
 				c.UpdateJournalEntry(
-					context.Background(),
+					o.Context(),
 					int64(identifier),
 					kind,
 					comments,

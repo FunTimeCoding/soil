@@ -7,12 +7,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/console"
 )
 
-func Space() {
+func Space(x context.Context) {
 	f := constant.ConfluenceFormat
 	c := confluence.NewEnvironment()
 	defer c.Close()
 
-	for _, s := range c.MustSpaces(context.Background()) {
+	for _, s := range c.MustSpaces(x) {
 		console.Line(s.Format(f))
 	}
 }

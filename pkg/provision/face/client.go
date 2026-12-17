@@ -9,7 +9,7 @@ import (
 type Client interface {
 	Address() string
 	Close()
-	PostTrigger(c *change.Change) error
+	PostTrigger(x context.Context, c *change.Change) error
 	PostHostCommand(
 		x context.Context,
 		command string,

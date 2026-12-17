@@ -9,12 +9,12 @@ import (
 	"github.com/openai/openai-go/v4/option"
 )
 
-func Official() {
+func Official(x context.Context) {
 	c := openai.NewClient(
 		option.WithAPIKey(environment.Required(constant.OpenAITokenEnvironment)),
 	)
 	r, e := c.Chat.Completions.New(
-		context.Background(),
+		x,
 		openai.ChatCompletionNewParams{
 			Messages: []openai.ChatCompletionMessageParamUnion{
 				openai.UserMessage("Say this is a test"),

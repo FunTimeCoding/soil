@@ -12,11 +12,11 @@ func listIndexes(x *command_context.Context) *cobra.Command {
 		Short: "List indexes on a table",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
 			r, e := x.Client().ListIndexes(
-				command.Context(),
+				c.Context(),
 				&client.ListIndexesParams{
 					Instance: x.Instance(),
 					Table:    arguments[0],

@@ -20,7 +20,7 @@ func recent(
 		Short: "List alerts that started in a window, the last hour by default",
 		Args:  cobra.NoArgs,
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			p := &client.GetRecentAlertsParams{}
@@ -33,7 +33,7 @@ func recent(
 				p.End = new(soilTime.Parse(time.RFC3339, end))
 			}
 
-			t.EmitValue(c.GetRecentAlerts(command.Context(), p))
+			t.EmitValue(c.GetRecentAlerts(o.Context(), p))
 		},
 	}
 	result.Flags().StringVar(&start, "start", "", "window start, RFC3339")

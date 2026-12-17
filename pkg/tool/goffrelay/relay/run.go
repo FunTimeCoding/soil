@@ -12,6 +12,7 @@ import (
 )
 
 func Run(
+	x context.Context,
 	o *option.Relay,
 	caller string,
 ) error {
@@ -19,7 +20,7 @@ func Run(
 		return fmt.Errorf("firefox relay: refused caller %s", caller)
 	}
 
-	x, cancel := context.WithCancel(context.Background())
+	x, cancel := context.WithCancel(x)
 	defer cancel()
 	c, _, e := websocket.Dial(x, join.Empty(constant.Scheme, o.Host), nil)
 

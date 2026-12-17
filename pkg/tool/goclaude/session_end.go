@@ -11,7 +11,7 @@ func sessionEnd(c *command_context.Context) *cobra.Command {
 		Short: "Mark session closed in goclauded (SessionEnd hook)",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			input := readHookInput()
@@ -20,7 +20,12 @@ func sessionEnd(c *command_context.Context) *cobra.Command {
 				return
 			}
 
-			RunSessionEnd(c.Client(), input.SessionIdentifier, input.Reason)
+			RunSessionEnd(
+				o.Context(),
+				c.Client(),
+				input.SessionIdentifier,
+				input.Reason,
+			)
 		},
 	}
 }

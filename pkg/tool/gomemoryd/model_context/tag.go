@@ -42,7 +42,7 @@ func (s *Server) tag(
 			cleaned = append(cleaned, tags...)
 		}
 
-		e := s.service.ReplaceTags(identifier, tags)
+		e := s.service.ReplaceTags(x, identifier, tags)
 
 		if e != nil {
 			return s.answerMessage(x, e, "replace tags")
@@ -56,7 +56,7 @@ func (s *Server) tag(
 			cleaned = append(cleaned, tags...)
 		}
 
-		e := s.service.AddTags(identifier, tags)
+		e := s.service.AddTags(x, identifier, tags)
 
 		if e != nil {
 			return s.answerMessage(x, e, "add tags")
@@ -70,7 +70,7 @@ func (s *Server) tag(
 			cleaned = append(cleaned, tags...)
 		}
 
-		e := s.service.RemoveTags(identifier, tags)
+		e := s.service.RemoveTags(x, identifier, tags)
 
 		if e != nil {
 			return s.answerMessage(x, e, "remove tags")

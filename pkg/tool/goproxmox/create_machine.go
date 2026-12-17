@@ -12,10 +12,10 @@ func createMachine(c *command_context.Context) *cobra.Command {
 		Use:   "create-machine",
 		Short: "Create a virtual machine",
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			runCreateMachine(c, f)
+			runCreateMachine(o.Context(), c, f)
 		},
 	}
 	result.Flags().StringVar(&f.node, "node", "", "target node")

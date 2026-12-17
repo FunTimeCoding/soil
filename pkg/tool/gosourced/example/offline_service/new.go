@@ -14,8 +14,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace"
 )
 
-func New() (*workspace.Service, *commit.Service, func()) {
-	l := logger.New(context.Background())
+func New(x context.Context) (*workspace.Service, *commit.Service, func()) {
+	l := logger.New(x)
 	r := memory.New()
 	m := offline_memory.New()
 	g := peer.New(gomemorydConstant.Identity.Name(), m.Address(), m, l, r)

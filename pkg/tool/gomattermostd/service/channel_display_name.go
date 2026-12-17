@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/types/user_query"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/mattermost/mattermost/server/public/model"
 	"strings"
@@ -27,7 +28,7 @@ func (s *Service) ChannelDisplayName(
 
 	for p := range strings.SplitSeq(c.Name, "__") {
 		if p != me.Id {
-			other, f := s.User(x, p)
+			other, f := s.User(x, user_query.New().Identifier(p))
 
 			if f != nil || other == nil {
 				return c.Name

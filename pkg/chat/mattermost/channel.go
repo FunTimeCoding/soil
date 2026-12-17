@@ -2,14 +2,43 @@ package mattermost
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/chat/constant"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/types/channel_query"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
 func (c *Client) Channel(
 	x context.Context,
-	identifier string,
+	q *channel_query.Query,
 ) (*model.Channel, error) {
-	result, r, e := c.client.GetChannel(x, identifier)
+	s := q.Criteria()
 
-	return result, wrapError(r, e)
+	switch s.Criterion {
+	case constant.MattermostChannelIdentifierCriterion:
+		result, r, e := c.client.GetChannel(x, s.Identifier)
+
+		return result, wrapError(r, e)
+	case constant.MattermostChannelNameCriterion:
+		t := s.Team
+
+		if t == nil {
+			t = c.team
+		}
+
+		if t == nil {
+			return nil, validation.New(constant.MattermostChannelTeamless)
+		}
+
+		result, r, e := c.client.GetChannelByName(
+			x,
+			s.Name,
+			t.Id,
+			constant.MattermostEmptyEntityTag,
+		)
+
+		return result, wrapError(r, e)
+	default:
+		return nil, validation.New(constant.MattermostChannelQueryUnset)
+	}
 }

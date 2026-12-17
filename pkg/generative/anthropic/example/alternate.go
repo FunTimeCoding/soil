@@ -9,12 +9,12 @@ import (
 	"github.com/liushuangls/go-anthropic/v2"
 )
 
-func Alternate() {
+func Alternate(x context.Context) {
 	c := anthropic.NewClient(
 		environment.Required(constant.AnthropicTokenEnvironment),
 	)
 	r, e := c.CreateMessages(
-		context.Background(),
+		x,
 		anthropic.MessagesRequest{
 			Model: anthropic.ModelClaudeHaiku4Dot5,
 			Messages: []anthropic.Message{

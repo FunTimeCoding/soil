@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
@@ -18,12 +17,12 @@ func deleteService(
 		Short: "Delete a service",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			identifier, e := strconv.Atoi(arguments[0])
 			errors.PanicOnError(e)
-			t.EmitDone(c.DeleteService(context.Background(), int64(identifier)))
+			t.EmitDone(c.DeleteService(o.Context(), int64(identifier)))
 		},
 	}
 }

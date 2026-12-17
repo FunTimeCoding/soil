@@ -8,10 +8,10 @@ func status(x *Context) *cobra.Command {
 		Short: "Show provisioning, redirection, consent and power state",
 		Args:  cobra.NoArgs,
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
-			x.Terminal.EmitValue(readStatus(command.Context(), x), nil)
+			x.Terminal.EmitValue(readStatus(c.Context(), x), nil)
 		},
 	}
 }

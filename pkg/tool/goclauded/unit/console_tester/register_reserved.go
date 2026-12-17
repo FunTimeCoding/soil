@@ -8,5 +8,5 @@ func (o *Tester) RegisterReserved(
 ) string {
 	o.t.Helper()
 
-	return goclaude.RunRegister(o.client, session, callsign)
+	return goclaude.RunRegister(o.t.Context(), o.client, session, callsign)
 }

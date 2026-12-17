@@ -6,9 +6,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/console"
 )
 
-func Team() {
+func Team(x context.Context) {
 	m := mattermost.NewEnvironment()
-	x := context.Background()
 	defer m.Close()
 
 	for _, t := range m.MustTeams(x, m.MustMe(x).Id) {

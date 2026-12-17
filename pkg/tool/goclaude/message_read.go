@@ -12,7 +12,7 @@ func messageRead(c *command_context.Context) *cobra.Command {
 		Short: "Read coordination messages whole by number",
 		Args:  cobra.MinimumNArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			var identifiers []int
@@ -24,7 +24,7 @@ func messageRead(c *command_context.Context) *cobra.Command {
 				)
 			}
 
-			text, e := ReadMessages(c.Client(), identifiers)
+			text, e := ReadMessages(o.Context(), c.Client(), identifiers)
 
 			if e != nil {
 				c.Terminal().Exitln(e)

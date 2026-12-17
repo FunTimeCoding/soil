@@ -15,6 +15,7 @@ import (
 )
 
 func (r *Runner) apply(
+	x context.Context,
 	parameters map[string]any,
 	triggerSource string,
 ) any {
@@ -33,8 +34,8 @@ func (r *Runner) apply(
 	r.store.Create(record)
 	r.logger.Structured("highstate_start", constant.Target, target)
 	start := time.Now()
-	result, e := peer.Guarded(
-		context.Background(),
+	result, e := peer.GuardedWrite(
+		x,
 		r.guard,
 		func(y context.Context) (map[string]local_return.LocalReturn, error) {
 			return r.salt.Highstate(y, target)

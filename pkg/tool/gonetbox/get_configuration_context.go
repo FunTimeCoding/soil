@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/spf13/cobra"
@@ -16,12 +15,10 @@ func getConfigurationContext(
 		Short: "Get a configuration context by name",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			t.EmitValue(
-				c.GetConfigurationContext(context.Background(), arguments[0]),
-			)
+			t.EmitValue(c.GetConfigurationContext(o.Context(), arguments[0]))
 		},
 	}
 }

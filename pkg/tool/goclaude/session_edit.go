@@ -1,7 +1,6 @@
 package goclaude
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
@@ -16,7 +15,7 @@ func sessionEdit(c *command_context.Context) *cobra.Command {
 		Short: "Edit session metadata (name, description)",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			if name == "" && description == "" {
@@ -27,7 +26,7 @@ func sessionEdit(c *command_context.Context) *cobra.Command {
 				return
 			}
 
-			identifier := resolveSession(c, arguments[0])
+			identifier := resolveSession(o.Context(), c, arguments[0])
 
 			if identifier == "" {
 				return
@@ -43,9 +42,7 @@ func sessionEdit(c *command_context.Context) *cobra.Command {
 				body.Description = &description
 			}
 
-			c.Terminal().EmitDone(
-				c.Client().PostEditSession(context.Background(), body),
-			)
+			c.Terminal().EmitDone(c.Client().PostEditSession(o.Context(), body))
 		},
 	}
 	result.Flags().StringVar(&name, "name", "", "Set display name")

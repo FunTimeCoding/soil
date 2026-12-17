@@ -1,5 +1,7 @@
 package mock_client
 
-func (c *Client) SilenceExists(_ string) (bool, error) {
+import "context"
+
+func (c *Client) SilenceExists(x context.Context, _ string) (bool, error) {
 	return false, c.failure
 }

@@ -1,7 +1,6 @@
 package monitor_tester
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/bubbletea/model/monitor/claim"
 	"github.com/funtimecoding/soil/pkg/bubbletea/model/monitor/claim/message"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
@@ -30,7 +29,7 @@ func (o *Tester) ClaimMessage(
 	h := hold.New(
 		"gomonitord",
 		c,
-		logger.New(context.Background()),
+		logger.New(o.t.Context()),
 		r,
 	).WithReport(c.Crossed, c.Refused)
 	h.Start()

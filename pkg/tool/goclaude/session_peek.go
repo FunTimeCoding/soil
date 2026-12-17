@@ -1,7 +1,6 @@
 package goclaude
 
 import (
-	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/constant"
@@ -14,16 +13,16 @@ func sessionPeek(c *command_context.Context) *cobra.Command {
 		Short: "Scan a session for naming",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			identifier := resolveSession(c, arguments[0])
+			identifier := resolveSession(o.Context(), c, arguments[0])
 
 			if identifier == "" {
 				return
 			}
 
-			p, e := c.Client().GetSessionPeek(context.Background(), identifier)
+			p, e := c.Client().GetSessionPeek(o.Context(), identifier)
 
 			if e != nil {
 				c.Terminal().Exitln(e)

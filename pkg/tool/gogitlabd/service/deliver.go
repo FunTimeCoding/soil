@@ -10,6 +10,7 @@ import (
 )
 
 func (s *Service) deliver(
+	x context.Context,
 	k *watched_request.Key,
 	subscriptions []subscription.Subscription,
 	events []*request_event.Event,
@@ -40,7 +41,7 @@ func (s *Service) deliver(
 		}
 
 		e := s.digests.Notify(
-			context.Background(),
+			x,
 			v.Callsign,
 			digest.Build(v.Label(), combined),
 			v.DeliveryMode(),

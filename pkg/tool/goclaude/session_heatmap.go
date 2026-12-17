@@ -1,7 +1,6 @@
 package goclaude
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
@@ -15,12 +14,12 @@ func sessionHeatmap(c *command_context.Context) *cobra.Command {
 		Short: "Aggregate tool usage across sessions",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			c.Terminal().EmitValue(
 				c.Client().GetSessionsHeatmap(
-					context.Background(),
+					o.Context(),
 					&client.GetSessionsHeatmapParams{Bash: &bash},
 				),
 			)

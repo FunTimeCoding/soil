@@ -14,10 +14,10 @@ func gear(
 		Use:   "gear",
 		Short: "List owned gear",
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.GetGear(command.Context()))
+			t.EmitValue(c.GetGear(o.Context()))
 		},
 	}
 }

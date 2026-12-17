@@ -7,6 +7,7 @@ import (
 )
 
 func reportContext(
+	x context.Context,
 	c face.Client,
 	input *StatusLineInput,
 ) {
@@ -45,11 +46,7 @@ func reportContext(
 		body.FableReset = fableResetEpoch(f.ResetsAt)
 	}
 
-	if e := c.PostSessionContext(
-		context.Background(),
-		input.SessionIdentifier,
-		body,
-	); e != nil {
+	if e := c.PostSessionContext(x, input.SessionIdentifier, body); e != nil {
 		return
 	}
 }

@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/user"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/types/user_query"
 )
 
 func (s *Service) authenticateDirectory(
@@ -42,7 +43,7 @@ func (s *Service) authenticateDirectory(
 		return nil, nil
 	}
 
-	row, e := s.store.UserByDirectory(found.Unique)
+	row, e := s.store.User(user_query.New().Directory(found.Unique))
 
 	if e != nil {
 		return nil, e
@@ -57,7 +58,7 @@ func (s *Service) authenticateDirectory(
 		)
 	}
 
-	existing, e := s.store.UserByMail(found.Mail)
+	existing, e := s.store.User(user_query.New().Mail(found.Mail))
 
 	if e != nil {
 		return nil, e

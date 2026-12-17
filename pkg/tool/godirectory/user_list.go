@@ -15,10 +15,10 @@ func userList(
 		Short: "List directory users",
 		Args:  cobra.NoArgs,
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.GetUser(command.Context()))
+			t.EmitValue(c.GetUser(o.Context()))
 		},
 	}
 }

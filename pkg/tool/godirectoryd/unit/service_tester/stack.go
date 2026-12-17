@@ -1,7 +1,6 @@
 package service_tester
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/directory"
 	directoryConstant "github.com/funtimecoding/soil/pkg/directory/constant"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
@@ -20,7 +19,7 @@ func Stack(t *testing.T) *service.Service {
 		constant.DirectoryPeer,
 		environment.Required(directoryConstant.HostEnvironment),
 		d,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	t.Cleanup(g.Close)

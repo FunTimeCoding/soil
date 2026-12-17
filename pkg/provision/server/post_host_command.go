@@ -18,7 +18,7 @@ func (s *Server) PostHostCommand(
 		host = *r.Body.Host
 	}
 
-	result, e := s.runner.HostCommand(r.Body.Command, host, r.Body.Source)
+	result, e := s.runner.HostCommand(x, r.Body.Command, host, r.Body.Source)
 
 	if validation.Is(e) {
 		return server.PostHostCommand400JSONResponse{Error: e.Error()}, nil

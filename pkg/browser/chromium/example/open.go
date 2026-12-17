@@ -9,12 +9,12 @@ import (
 	"time"
 )
 
-func Open() {
+func Open(x context.Context) {
 	c := chromium.NewEnvironment()
 	defer c.Close()
 	errors.PanicOnError(
 		c.Run(
-			context.Background(),
+			x,
 			chromedp.Navigate(locator.New("pkg.go.dev").Path("/time").String()),
 			chromedp.Sleep(1*time.Second),
 		),

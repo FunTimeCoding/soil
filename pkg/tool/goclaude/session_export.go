@@ -1,7 +1,6 @@
 package goclaude
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/command_context"
 	"github.com/spf13/cobra"
@@ -14,12 +13,12 @@ func sessionExport(c *command_context.Context) *cobra.Command {
 		Short: "Export a session to markdown",
 		Args:  cobra.MaximumNArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			if all {
 				c.Terminal().EmitValue(
-					c.Client().PostSessionsExport(context.Background()),
+					c.Client().PostSessionsExport(o.Context()),
 				)
 
 				return
@@ -33,14 +32,14 @@ func sessionExport(c *command_context.Context) *cobra.Command {
 				return
 			}
 
-			identifier := resolveSession(c, arguments[0])
+			identifier := resolveSession(o.Context(), c, arguments[0])
 
 			if identifier == "" {
 				return
 			}
 
 			c.Terminal().EmitValue(
-				c.Client().PostSessionExport(context.Background(), identifier),
+				c.Client().PostSessionExport(o.Context(), identifier),
 			)
 		},
 	}

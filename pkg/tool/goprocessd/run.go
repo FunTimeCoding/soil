@@ -1,6 +1,7 @@
 package goprocessd
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
@@ -13,6 +14,7 @@ import (
 )
 
 func Run(
+	x context.Context,
 	o *option.Option,
 	i face.Instrument,
 ) {
@@ -42,6 +44,6 @@ func Run(
 			WithMiddleware(web.RecoveryMiddleware(r)),
 	)
 	c.Run()
-	AwaitStop(d.Done())
+	AwaitStop(x, d.Done())
 	c.Close()
 }

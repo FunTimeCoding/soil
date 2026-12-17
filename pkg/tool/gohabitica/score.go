@@ -16,10 +16,10 @@ func score(
 		Short: "Score a task",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			t.EmitValue(c.ScoreTask(command.Context(), arguments[0], direction))
+			t.EmitValue(c.ScoreTask(o.Context(), arguments[0], direction))
 		},
 	}
 	result.Flags().StringVar(

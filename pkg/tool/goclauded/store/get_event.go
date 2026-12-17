@@ -14,7 +14,7 @@ func (s *Store) GetEvent(identifier uint) *event.Event {
 		return nil
 	}
 
-	e.Metadata = s.EventMetadataByEvent(identifier)
+	e.Metadata = s.EventMetadata([]uint{identifier})[identifier]
 
 	return &e
 }

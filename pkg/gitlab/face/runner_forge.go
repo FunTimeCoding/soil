@@ -8,7 +8,7 @@ import (
 )
 
 type RunnerForge interface {
-	FindRunnerByDescription(
+	FindRunner(
 		x context.Context,
 		match string,
 	) (*runner.Runner, bool, error)

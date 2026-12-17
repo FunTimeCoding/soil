@@ -7,6 +7,7 @@ import (
 )
 
 func RunRegister(
+	x context.Context,
 	c face.Client,
 	session string,
 	reserved string,
@@ -17,7 +18,7 @@ func RunRegister(
 		body.Callsign = &reserved
 	}
 
-	r, e := c.PostRegister(context.Background(), body)
+	r, e := c.PostRegister(x, body)
 
 	if e != nil {
 		return ""

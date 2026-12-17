@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/spf13/cobra"
@@ -16,15 +15,11 @@ func removeDeviceLabel(
 		Short: "Remove a label from a device",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			t.EmitDone(
-				c.RemoveDeviceLabel(
-					context.Background(),
-					arguments[0],
-					arguments[1],
-				),
+				c.RemoveDeviceLabel(o.Context(), arguments[0], arguments[1]),
 			)
 		},
 	}

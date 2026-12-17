@@ -13,7 +13,7 @@ func (p *Prefix) Format(f *option.Format) string {
 		s.Integer64(p.Identifier)
 	}
 
-	s.String(p.formatName(f), p.Description).RawList(p.Raw)
+	s.String(p.formatNetwork(f), p.Description).RawList(p.Raw)
 
 	return s.Format()
 }

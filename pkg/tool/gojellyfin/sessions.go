@@ -8,10 +8,10 @@ func sessions(x *Context) *cobra.Command {
 		Short: "List active playback sessions",
 		Args:  cobra.NoArgs,
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
-			x.Terminal.EmitValue(x.Client.ListSessions(command.Context()))
+			x.Terminal.EmitValue(x.Client.ListSessions(c.Context()))
 		},
 	}
 }

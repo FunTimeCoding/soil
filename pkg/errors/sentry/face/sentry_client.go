@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/basic/response"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/issue"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/page"
+	"github.com/funtimecoding/soil/pkg/errors/sentry/types/issue_query"
 )
 
 type SentryClient interface {
@@ -20,15 +21,9 @@ type SentryClient interface {
 		project string,
 		identifier string,
 	) (*response.Event, error)
-	IssueByIdentifier(
+	Issue(
 		x context.Context,
-		organization string,
-		identifier string,
-	) (*response.Issue, error)
-	IssueByShortIdentifier(
-		x context.Context,
-		organization string,
-		identifier string,
+		q *issue_query.Query,
 	) (*issue.Issue, error)
 	IssueEvents(
 		x context.Context,
@@ -62,10 +57,9 @@ type SentryClient interface {
 		organization string,
 		issueIdentifier string,
 	) (*response.Event, error)
-	MustIssueByShortIdentifier(
+	MustIssue(
 		x context.Context,
-		organization string,
-		identifier string,
+		q *issue_query.Query,
 	) *issue.Issue
 	MustIssues(
 		x context.Context,

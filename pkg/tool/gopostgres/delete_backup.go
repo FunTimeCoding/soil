@@ -12,12 +12,12 @@ func deleteBackup(x *command_context.Context) *cobra.Command {
 		Short: "Delete a backup and its checksum",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
 			x.Terminal().EmitDone(
 				x.Client().DeleteBackup(
-					command.Context(),
+					c.Context(),
 					arguments[0],
 					&client.DeleteBackupParams{Instance: x.Instance()},
 				),

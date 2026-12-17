@@ -15,10 +15,10 @@ func listPlaces(
 		Short: "List devices and virtual machines by how much they carry",
 		Args:  cobra.NoArgs,
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.ListPlaces(command.Context()))
+			t.EmitValue(c.ListPlaces(o.Context()))
 		},
 	}
 }

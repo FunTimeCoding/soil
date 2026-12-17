@@ -9,7 +9,7 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
-func Run() {
+func Run(x context.Context) {
 	type (
 		Input struct {
 			Name string `json:"name" jsonschema:"name of person to greet"`
@@ -40,5 +40,5 @@ func Run() {
 			return nil, Output{Greeting: fmt.Sprintf("Hi %s", i.Name)}, nil
 		},
 	)
-	errors.PanicOnError(s.Run(context.Background(), &mcp.StdioTransport{}))
+	errors.PanicOnError(s.Run(x, &mcp.StdioTransport{}))
 }

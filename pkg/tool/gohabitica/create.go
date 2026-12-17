@@ -17,10 +17,10 @@ func create(
 		Use:   "create",
 		Short: "Create a task",
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.CreateTask(command.Context(), taskType, text, notes))
+			t.EmitValue(c.CreateTask(o.Context(), taskType, text, notes))
 		},
 	}
 	result.Flags().StringVar(

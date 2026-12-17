@@ -16,7 +16,7 @@ func (c *Client) enrichJob(
 		return nil, unexpected.Format("job %d has no project", j.Identifier)
 	}
 
-	p, e := c.Project(x, identifier)
+	p, e := c.cachedProject(x, identifier)
 
 	if e != nil {
 		return nil, e

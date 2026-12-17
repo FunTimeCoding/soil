@@ -16,7 +16,7 @@ func packages(
 		Short: "List packages in the repository index",
 		Args:  cobra.MaximumNArgs(1),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			p := &client.GetPackagesParams{}
@@ -25,7 +25,7 @@ func packages(
 				p.Name = &arguments[0]
 			}
 
-			t.EmitValue(c.GetPackages(command.Context(), p))
+			t.EmitValue(c.GetPackages(o.Context(), p))
 		},
 	}
 }

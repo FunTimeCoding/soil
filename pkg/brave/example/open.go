@@ -6,10 +6,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/openai/site"
 )
 
-func Open() {
+func Open(x context.Context) {
 	a := argument.NewSimple("brave-open")
 	a.ParseSimple()
-	x := context.Background()
 	s := site.New(x)
 	defer s.Close()
 	s.OpenChat(x, a.RequiredPositional(0, "CHAT"))

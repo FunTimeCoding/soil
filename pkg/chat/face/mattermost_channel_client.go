@@ -2,6 +2,7 @@ package face
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/types/channel_query"
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
@@ -13,12 +14,7 @@ type MattermostChannelClient interface {
 	) ([]*model.ChannelWithTeamData, error)
 	Channel(
 		x context.Context,
-		identifier string,
-	) (*model.Channel, error)
-	ChannelByName(
-		x context.Context,
-		t *model.Team,
-		name string,
+		q *channel_query.Query,
 	) (*model.Channel, error)
 	ChannelUsers(
 		x context.Context,
@@ -43,12 +39,7 @@ type MattermostChannelClient interface {
 	) []*model.ChannelWithTeamData
 	MustChannel(
 		x context.Context,
-		identifier string,
-	) *model.Channel
-	MustChannelByName(
-		x context.Context,
-		t *model.Team,
-		name string,
+		q *channel_query.Query,
 	) *model.Channel
 	MustChannelUsers(
 		x context.Context,
@@ -68,10 +59,6 @@ type MattermostChannelClient interface {
 		x context.Context,
 		name string,
 	) *model.Team
-	MustTeamChannel(
-		x context.Context,
-		name string,
-	) *model.Channel
 	MustTeams(
 		x context.Context,
 		userIdentifier string,
@@ -92,10 +79,6 @@ type MattermostChannelClient interface {
 		x context.Context,
 		name string,
 	) (*model.Team, error)
-	TeamChannel(
-		x context.Context,
-		name string,
-	) (*model.Channel, error)
 	Teams(
 		x context.Context,
 		userIdentifier string,

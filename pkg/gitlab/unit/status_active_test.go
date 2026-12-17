@@ -12,7 +12,7 @@ func TestStatusActiveCoversEveryUnfinishedState(t *testing.T) {
 	assert.True(t, status.Active(constant.JobPending))
 	assert.True(t, status.Active(constant.JobCreated))
 	assert.True(t, status.Active(constant.JobPreparing))
-	assert.True(t, status.Active(constant.JobWaitingForResource))
+	assert.True(t, status.Active(constant.JobAwaitingResource))
 }
 
 func TestStatusActiveRejectsFinishedStates(t *testing.T) {

@@ -7,11 +7,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/gitlab/constant"
 )
 
-func Project() {
+func Project(x context.Context) {
 	c := gitlab.NewEnvironment()
 	defer c.Close()
 
-	for _, p := range c.MustProjects(context.Background()) {
+	for _, p := range c.MustProjects(x) {
 		console.Format("Project: %s\n", p.Format(constant.Format))
 	}
 }

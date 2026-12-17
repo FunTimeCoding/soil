@@ -1,7 +1,6 @@
 package trace_tester
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/identity"
@@ -16,7 +15,7 @@ import (
 func (o *Tester) Serve(setup func(*guard.Mux)) int {
 	o.t.Helper()
 	p, n := system.ClaimPort()
-	l := lifecycle.New(logger.New(context.Background())).WithServer(
+	l := lifecycle.New(logger.New(o.t.Context())).WithServer(
 		server.New(identity.Example(), option.New(""), memory.New(), setup).
 			WithListener(n),
 	)

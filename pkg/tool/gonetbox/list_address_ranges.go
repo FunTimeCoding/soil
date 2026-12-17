@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/spf13/cobra"
@@ -16,10 +15,10 @@ func listAddressRanges(
 		Short: "List all IP address ranges",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.ListAddressRanges(context.Background()))
+			t.EmitValue(c.ListAddressRanges(o.Context()))
 		},
 	}
 }

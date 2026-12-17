@@ -6,8 +6,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/ollama"
 )
 
-func Reachable() {
+func Reachable(x context.Context) {
 	o := ollama.NewEnvironment()
 	defer o.Close()
-	errors.PanicOnError(o.Reachable(context.Background()))
+	errors.PanicOnError(o.Reachable(x))
 }

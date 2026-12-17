@@ -1,7 +1,6 @@
 package base
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/relational/lite"
@@ -16,7 +15,7 @@ func (s *Server) Database() *gorm.DB {
 	}
 
 	s.Daemon()
-	s.database = lite.New(logger.New(context.Background()), s.litePath)
+	s.database = lite.New(logger.New(s.t.Context()), s.litePath)
 	s.t.Cleanup(func() { relational.CloseMapper(s.database) })
 
 	return s.database

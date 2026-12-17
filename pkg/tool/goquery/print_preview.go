@@ -9,13 +9,14 @@ import (
 )
 
 func printPreview(
+	x context.Context,
 	c face.Client,
 	t *terminal.Terminal,
 	name string,
 	body string,
 ) int {
 	p, e := c.PostChunk(
-		context.Background(),
+		x,
 		client.PostChunkJSONRequestBody{Path: name, Body: body},
 	)
 	t.EmitDone(e)

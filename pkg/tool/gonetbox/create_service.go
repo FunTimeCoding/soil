@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
@@ -25,7 +24,7 @@ func createService(
 		Short: "Record a service on a device or virtual machine",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			body := client.CreateServiceRequest{
@@ -54,7 +53,7 @@ func createService(
 				body.DomainNameOverride = &override
 			}
 
-			t.EmitValue(c.CreateService(context.Background(), body))
+			t.EmitValue(c.CreateService(o.Context(), body))
 		},
 	}
 	result.Flags().StringVar(&device, "device", "", "device it runs on")

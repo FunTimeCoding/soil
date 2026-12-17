@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/generative/ollama"
@@ -8,7 +9,7 @@ import (
 	"time"
 )
 
-func Benchmark() {
+func Benchmark(x context.Context) {
 	o := ollama.NewEnvironment()
 	defer o.Close()
 	base := "Please summarize the following text:\n"
@@ -17,7 +18,7 @@ func Benchmark() {
 	for i := 1; i <= 5; i++ {
 		prompt := fmt.Sprintf("%s%s", base, strings.Repeat(chunk, i*100))
 		start := time.Now()
-		response := o.GenerateSimple(prompt)
+		response := o.GenerateSimple(x, prompt)
 		duration := time.Since(start)
 		console.Format(
 			"Attempt %d: Response: %s, Duration: %s, Tokens: %.0f\n",

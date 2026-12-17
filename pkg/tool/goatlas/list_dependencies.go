@@ -15,7 +15,7 @@ func listDependencies(
 		Short: "List each daemon's peers, the place each is dialed at and whether it rests",
 		Args:  cobra.MaximumNArgs(1),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			var place string
@@ -24,7 +24,7 @@ func listDependencies(
 				place = arguments[0]
 			}
 
-			t.EmitValue(c.ListDependencies(command.Context(), place))
+			t.EmitValue(c.ListDependencies(o.Context(), place))
 		},
 	}
 }

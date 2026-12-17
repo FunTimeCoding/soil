@@ -22,7 +22,7 @@ func TestBadQueryIsCallersMistake(t *testing.T) {
 			`{"status":"error","errorType":"bad_data","error":"parse error at char 4"}`,
 		).URL,
 	)
-	_, e := c.Query("up{", time.Now())
+	_, e := c.Query(t.Context(), "up{", time.Now())
 	assert.True(t, validation.Is(e))
 	assert.StringContains(t, "parse error at char 4", e.Error())
 }
@@ -36,7 +36,7 @@ func TestQueryThatCannotExecuteIsCallersMistake(t *testing.T) {
 			`{"status":"error","errorType":"execution","error":"many-to-many matching not allowed"}`,
 		).URL,
 	)
-	_, e := c.Query("up * on() up", time.Now())
+	_, e := c.Query(t.Context(), "up * on() up", time.Now())
 	assert.True(t, validation.Is(e))
 	assert.StringContains(t, "many-to-many matching not allowed", e.Error())
 }
@@ -50,7 +50,7 @@ func TestQueryTimeoutNeitherInvalidNorUnavailable(t *testing.T) {
 			`{"status":"error","errorType":"timeout","error":"query timed out in expression evaluation"}`,
 		).URL,
 	)
-	_, e := c.Query(constant.Up, time.Now())
+	_, e := c.Query(t.Context(), constant.Up, time.Now())
 	assert.Error(t, e)
 	assert.False(t, validation.Is(e))
 	assert.False(t, unavailable.Is(e))
@@ -66,7 +66,7 @@ func TestBadGatewayInFrontOfPrometheusIsUnavailable(t *testing.T) {
 			"<html><body><h1>502 Bad Gateway</h1></body></html>",
 		).URL,
 	)
-	_, e := c.Query(constant.Up, time.Now())
+	_, e := c.Query(t.Context(), constant.Up, time.Now())
 	assert.True(t, unavailable.Is(e))
 }
 
@@ -75,7 +75,7 @@ func TestPathPrometheusLacksIsUnexpected(t *testing.T) {
 		t,
 		prometheus_server.New(t, http.StatusNotFound, "404 page not found").URL,
 	)
-	_, e := c.Query(constant.Up, time.Now())
+	_, e := c.Query(t.Context(), constant.Up, time.Now())
 	assert.True(t, unexpected.Is(e))
 }
 
@@ -84,7 +84,7 @@ func TestRefusedPostFallsBackToGet(t *testing.T) {
 		t,
 		prometheus_server.New(t, http.StatusForbidden, "").URL,
 	)
-	result, e := c.Query(constant.Up, time.Now())
+	result, e := c.Query(t.Context(), constant.Up, time.Now())
 	assert.FatalOnError(t, e)
 	assert.NotNil(t, result)
 }

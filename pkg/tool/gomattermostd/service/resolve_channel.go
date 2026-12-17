@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/types/channel_query"
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
@@ -11,8 +12,8 @@ func (s *Service) ResolveChannel(
 	name string,
 ) (*model.Channel, error) {
 	if name != "" {
-		return s.TeamChannel(x, name)
+		return s.Channel(x, channel_query.New().Name(name))
 	}
 
-	return s.Channel(x, identifier)
+	return s.Channel(x, channel_query.New().Identifier(identifier))
 }

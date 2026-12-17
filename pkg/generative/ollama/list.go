@@ -1,9 +1,12 @@
 package ollama
 
-import "github.com/ollama/ollama/api"
+import (
+	"context"
+	"github.com/ollama/ollama/api"
+)
 
-func (c *Client) List() ([]api.ListModelResponse, error) {
-	r, e := c.client.List(c.context)
+func (c *Client) List(x context.Context) ([]api.ListModelResponse, error) {
+	r, e := c.client.List(x)
 
 	if e != nil {
 		return nil, e

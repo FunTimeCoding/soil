@@ -22,7 +22,7 @@ func (s *Service) LabelValues(
 		x,
 		instance,
 		func(c face.PrometheusClient) (*label_result.Result, error) {
-			return c.LabelValues(label, matches, start, now)
+			return c.LabelValues(x, label, matches, start, now)
 		},
 	)
 }

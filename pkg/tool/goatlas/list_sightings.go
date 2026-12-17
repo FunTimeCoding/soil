@@ -18,10 +18,10 @@ func listSightings(
 		Short: "List hosts seen on the network and what they resolve to",
 		Args:  cobra.NoArgs,
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.ListSightings(command.Context(), place, unclaimed))
+			t.EmitValue(c.ListSightings(o.Context(), place, unclaimed))
 		},
 	}
 	result.Flags().BoolVar(

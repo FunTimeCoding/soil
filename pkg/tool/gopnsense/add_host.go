@@ -15,10 +15,10 @@ func addHost(
 		Use:   "add-host",
 		Short: "Add a Dnsmasq host entry",
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.AddHost(command.Context(), *hostRequest(f), f.apply))
+			t.EmitValue(c.AddHost(o.Context(), *hostRequest(f), f.apply))
 		},
 	}
 	registerHostFlags(result, f)

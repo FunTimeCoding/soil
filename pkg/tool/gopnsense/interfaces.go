@@ -14,10 +14,10 @@ func interfaces(
 		Use:   "interfaces",
 		Short: "List network interfaces",
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.ListInterfaces(command.Context()))
+			t.EmitValue(c.ListInterfaces(o.Context()))
 		},
 	}
 }

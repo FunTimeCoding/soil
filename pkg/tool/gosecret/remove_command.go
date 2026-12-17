@@ -17,12 +17,12 @@ func removeCommand(
 		Short: "Remove one key from the secret; the other keys stay",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			t.EmitValue(
 				c.DeleteSecretValue(
-					command.Context(),
+					o.Context(),
 					&client.DeleteSecretValueParams{
 						Path: arguments[0],
 						Key:  arguments[1],

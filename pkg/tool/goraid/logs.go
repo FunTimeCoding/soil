@@ -20,7 +20,7 @@ func logs(
 		Use:   "logs",
 		Short: "List available combat logs",
 		Run: func(
-			command *cobra.Command,
+			m *cobra.Command,
 			_ []string,
 		) {
 			var o *int
@@ -54,7 +54,7 @@ func logs(
 
 			t.EmitValue(
 				c.GetLogs(
-					command.Context(),
+					m.Context(),
 					&client.GetLogsParams{
 						Offset: o,
 						Limit:  l,

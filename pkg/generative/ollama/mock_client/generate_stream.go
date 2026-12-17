@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/ollama/ollama/api"
+import (
+	"context"
+	"github.com/ollama/ollama/api"
+)
 
 func (c *Client) GenerateStream(
+	x context.Context,
 	r *api.GenerateRequest,
 	output chan<- string,
 	response *api.GenerateResponse,

@@ -3,6 +3,7 @@ package service
 import "context"
 
 func (s *Service) ForgetMemory(
+	x context.Context,
 	identifier int64,
 	source string,
 ) error {
@@ -16,7 +17,7 @@ func (s *Service) ForgetMemory(
 		return e
 	}
 
-	s.report(s.unindex(context.Background(), m.Scope, identifier))
+	s.report(s.unindex(x, m.Scope, identifier))
 
 	return nil
 }

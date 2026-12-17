@@ -6,7 +6,7 @@ func (r *Runner) apply(
 	parameters map[string]any,
 	triggerSource string,
 ) any {
-	value := r.applyFunction(parameters, triggerSource)
+	value := r.applyFunction(r.context, parameters, triggerSource)
 
 	if r.changeFunction == nil || len(r.downstream) == 0 {
 		return value
@@ -19,7 +19,7 @@ func (r *Runner) apply(
 	}
 
 	for _, d := range r.downstream {
-		if e := d.PostTrigger(c); e != nil {
+		if e := d.PostTrigger(r.context, c); e != nil {
 			r.reportDownstream(e, c)
 
 			continue

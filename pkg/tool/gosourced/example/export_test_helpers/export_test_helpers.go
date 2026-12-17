@@ -1,6 +1,7 @@
 package export_test_helpers
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/example/offline_service"
@@ -11,7 +12,7 @@ import (
 	"strings"
 )
 
-func ExportTestHelpers() {
+func ExportTestHelpers(x context.Context) {
 	if len(os.Args) < 6 {
 		fmt.Println(
 			"Usage: go run main.go DIRECTORY MODULE RELATIVE TARGET NAMES [apply]",
@@ -31,7 +32,7 @@ func ExportTestHelpers() {
 	targetPath := path.Join(packagePath, target)
 	moved := 0
 	asked := 0
-	w, c, closeService := offline_service.New()
+	w, c, closeService := offline_service.New(x)
 	defer closeService()
 	s := symbol.New(w, c)
 
@@ -45,6 +46,7 @@ func ExportTestHelpers() {
 		asked++
 
 		if exportHelper(
+			x,
 			s,
 			directory,
 			packagePath,

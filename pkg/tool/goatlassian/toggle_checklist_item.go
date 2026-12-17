@@ -1,7 +1,6 @@
 package goatlassian
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/face"
 	"github.com/spf13/cobra"
@@ -17,7 +16,7 @@ func toggleChecklistItem(
 		Short: "Toggle a checklist item by one-based index",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			index, e := strconv.Atoi(arguments[1])
@@ -26,13 +25,7 @@ func toggleChecklistItem(
 				t.Exitf("invalid index: %s\n", arguments[1])
 			}
 
-			t.EmitValue(
-				c.ToggleChecklistItem(
-					context.Background(),
-					arguments[0],
-					index,
-				),
-			)
+			t.EmitValue(c.ToggleChecklistItem(o.Context(), arguments[0], index))
 		},
 	}
 }

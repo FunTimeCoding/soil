@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
@@ -18,14 +17,14 @@ func createVirtualDisk(
 		Short: "Create a disk on a virtual machine",
 		Args:  cobra.ExactArgs(3),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			size, e := strconv.Atoi(arguments[2])
 			errors.PanicOnError(e)
 			t.EmitValue(
 				c.CreateVirtualDisk(
-					context.Background(),
+					o.Context(),
 					arguments[0],
 					arguments[1],
 					int32(size),

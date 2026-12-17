@@ -1,15 +1,23 @@
 package main
 
-import "github.com/funtimecoding/soil/pkg/errors/sentry/example"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/sentry/example"
+	"github.com/funtimecoding/soil/pkg/interrupt"
+)
 
 func main() {
-	example.Whoami()
+	interrupt.Run(
+		func(x context.Context) {
+			example.Whoami(x)
 
-	if false {
-		example.Capture()
-		example.Issue()
-		example.TrackedIssue()
-		example.Organization()
-		example.Project()
-	}
+			if false {
+				example.Capture()
+				example.Issue(x)
+				example.TrackedIssue(x)
+				example.Organization(x)
+				example.Project(x)
+			}
+		},
+	)
 }

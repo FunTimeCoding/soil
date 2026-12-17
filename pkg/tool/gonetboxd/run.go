@@ -14,6 +14,7 @@ import (
 )
 
 func Run(
+	x context.Context,
 	o *option.Netbox,
 	i face.Instrument,
 ) {
@@ -24,7 +25,7 @@ func Run(
 	d := daemon.New(o, l, r, t, m)
 	defer d.Close()
 	m.Peers(d.Workers())
-	errors.PanicOnError(d.Wait(context.Background()))
+	errors.PanicOnError(d.Wait(x))
 	c := lifecycle.New(l)
 	c.WithWorkers(d.Workers()...)
 	c.WithServer(
@@ -38,5 +39,5 @@ func Run(
 				d.Mount(g)
 			},
 		).WithMiddleware(d.Recovery(r)),
-	).Serve()
+	).Serve(x)
 }

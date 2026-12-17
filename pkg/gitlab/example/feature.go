@@ -6,10 +6,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/gitlab"
 )
 
-func Feature() {
+func Feature(x context.Context) {
 	g := gitlab.NewEnvironment()
 	defer g.Close()
-	x := context.Background()
 
 	for _, f := range g.MustFeatures(x) {
 		console.Format("Feature: %+v\n", f)

@@ -14,10 +14,10 @@ func reconfigure(
 		Use:   "reconfigure",
 		Short: "Apply pending Dnsmasq configuration",
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitDone(c.ReconfigureDnsmasq(command.Context()))
+			t.EmitDone(c.ReconfigureDnsmasq(o.Context()))
 		},
 	}
 }

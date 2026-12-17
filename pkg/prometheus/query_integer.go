@@ -1,15 +1,17 @@
 package prometheus
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"time"
 )
 
 func (c *Client) QueryInteger(
+	x context.Context,
 	q string,
 	t time.Time,
 ) (int, error) {
-	result, e := c.QueryIntegers(q, t)
+	result, e := c.QueryIntegers(x, q, t)
 
 	if e != nil {
 		return 0, e

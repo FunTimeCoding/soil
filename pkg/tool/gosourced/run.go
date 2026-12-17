@@ -1,6 +1,7 @@
 package gosourced
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
@@ -12,6 +13,7 @@ import (
 )
 
 func Run(
+	x context.Context,
 	o *option.Source,
 	i face.Instrument,
 ) {
@@ -32,5 +34,5 @@ func Run(
 			},
 		).WithMiddleware(web.RecoveryMiddleware(r)).
 			WithProfiling(),
-	).Serve()
+	).Serve(x)
 }

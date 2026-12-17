@@ -16,7 +16,7 @@ func (s *Service) LinkNotesPage(
 		x,
 		s.guard,
 		func(y context.Context) (*page.Page[*note.Note], error) {
-			return s.client.NotesByLinkPage(y, linkIdentifier, p)
+			return s.client.LinkNotesPage(y, linkIdentifier, p)
 		},
 	)
 }

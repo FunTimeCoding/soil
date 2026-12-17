@@ -15,10 +15,10 @@ func userDelete(
 		Short: "Remove a directory user",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			a []string,
 		) {
-			t.EmitValue(c.DeleteUserAccount(command.Context(), a[0]))
+			t.EmitValue(c.DeleteUserAccount(o.Context(), a[0]))
 		},
 	}
 }

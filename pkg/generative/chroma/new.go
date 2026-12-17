@@ -1,7 +1,6 @@
 package chroma
 
 import (
-	"context"
 	"github.com/amikos-tech/chroma-go/pkg/api/v2"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/web/locator"
@@ -29,5 +28,5 @@ func New(
 	client, e := v2.NewHTTPClient(o...)
 	errors.PanicOnError(e)
 
-	return &Client{context: context.Background(), client: client}
+	return &Client{client: client}
 }

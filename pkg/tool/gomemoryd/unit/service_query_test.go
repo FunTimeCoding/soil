@@ -13,7 +13,10 @@ import (
 
 func TestSearchHitResolvesToItsMemory(t *testing.T) {
 	o := service_tester.New(t)
-	m, e := o.Service().CreateMemory(save_tester.Scoped("retry policy", ""))
+	m, e := o.Service().CreateMemory(
+		t.Context(),
+		save_tester.Scoped("retry policy", ""),
+	)
 	assert.FatalOnError(t, e)
 	found, f := o.Service().SearchRelevant(
 		t.Context(),

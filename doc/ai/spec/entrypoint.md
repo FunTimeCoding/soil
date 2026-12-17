@@ -97,10 +97,14 @@ variables (`pkg/tool/gopostgres/`).
 A process has one root context, made by `go:pkg/interrupt.Context`: the first
 Ctrl-C or SIGTERM cancels it, and a process still running two seconds later -
 or after a second signal - exits 130. `argument.CobraExecute` runs the commands
-under it, so a subcommand passes `cmd.Context()` to its client rather than
+under it, so a subcommand passes `o.Context()` to its client rather than
 making its own; a flat-flag tool's `main` takes the root itself and hands it to
 `Run`. A started write therefore finishes on Ctrl-C (`error-handling/
-infrastructure.md`) and a read stops.
+infrastructure.md`) and a read stops. The cancellation that comes back ends
+the process quietly: the terminal's and `system.Exitf`'s exits print nothing
+for an error `errors.Interrupted` matches and exit 130, and telemetry records
+the command as `interrupted`
+(`TestInterruptedExitlnEndsQuietlyAsInterrupted`).
 
 A tool fronting several systems has one level per system, named like its MCP
 tool prefixes: `goatlassian jira search-issues` beside the `jira_search` tool.

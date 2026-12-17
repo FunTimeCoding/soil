@@ -15,7 +15,7 @@ func (s *Service) Rules(
 		x,
 		instance,
 		func(c face.PrometheusClient) ([]*rule.Rule, error) {
-			v, e := c.Rules()
+			v, e := c.Rules(x)
 
 			if e != nil {
 				return nil, e

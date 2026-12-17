@@ -1,8 +1,12 @@
 package alertmanager
 
-import "time"
+import (
+	"context"
+	"time"
+)
 
 func (c *Client) PostSilence(
+	x context.Context,
 	identifier string,
 	alert string,
 	comment string,
@@ -10,6 +14,7 @@ func (c *Client) PostSilence(
 	end time.Time,
 ) (string, error) {
 	return c.postMatchers(
+		x,
 		identifier,
 		silenceMatchers(alert, nil),
 		c.author,

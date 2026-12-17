@@ -1,6 +1,9 @@
 package monitor
 
-import "context"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/types/channel_query"
+)
 
 func (m *Monitor) initialize(x context.Context) error {
 	m.mutex.Lock()
@@ -28,7 +31,7 @@ func (m *Monitor) initialize(x context.Context) error {
 		name = "town-square"
 	}
 
-	channel, e := m.client.TeamChannel(x, name)
+	channel, e := m.client.Channel(x, channel_query.New().Name(name))
 
 	if e != nil {
 		return e

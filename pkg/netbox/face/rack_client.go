@@ -43,8 +43,4 @@ type RackClient interface {
 	RackRoles(x context.Context) ([]*rack_role.Role, error)
 	RackTypes(x context.Context) ([]*rack_type.Type, error)
 	Racks(x context.Context) ([]*rack.Rack, error)
-	RacksByName(
-		x context.Context,
-		n string,
-	) ([]*rack.Rack, error)
 }

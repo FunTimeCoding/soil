@@ -1,10 +1,14 @@
 package float_source_function
 
-import "time"
+import (
+	"context"
+	"time"
+)
 
 func (f FloatSourceFunction) QueryFloat(
+	x context.Context,
 	q string,
 	t time.Time,
 ) (float64, error) {
-	return f(q, t)
+	return f(x, q, t)
 }

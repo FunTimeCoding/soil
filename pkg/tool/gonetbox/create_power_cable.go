@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/spf13/cobra"
@@ -16,12 +15,12 @@ func createPowerCable(
 		Short: "Create a power cable from a power outlet to a power port",
 		Args:  cobra.ExactArgs(4),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			t.EmitValue(
 				c.CreatePowerCable(
-					context.Background(),
+					o.Context(),
 					arguments[0],
 					arguments[1],
 					arguments[2],

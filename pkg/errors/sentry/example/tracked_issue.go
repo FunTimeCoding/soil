@@ -7,8 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry"
 )
 
-func TrackedIssue() {
-	x := context.Background()
+func TrackedIssue(x context.Context) {
 	c := sentry.NewEnvironment()
 	defer c.Close()
 	f := consoleConstant.ColorFormat.Copy()

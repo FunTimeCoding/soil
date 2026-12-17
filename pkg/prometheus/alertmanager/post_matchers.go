@@ -1,6 +1,7 @@
 package alertmanager
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/refusal"
 	"github.com/funtimecoding/soil/pkg/prometheus/constant"
@@ -11,6 +12,7 @@ import (
 )
 
 func (c *Client) postMatchers(
+	x context.Context,
 	identifier string,
 	matchers models.Matchers,
 	author string,
@@ -26,7 +28,7 @@ func (c *Client) postMatchers(
 		comment = constant.NoComment
 	}
 
-	p := silence.NewPostSilencesParams()
+	p := silence.NewPostSilencesParamsWithContext(x)
 	p.Silence = &models.PostableSilence{
 		ID:        identifier,
 		Comment:   &comment,

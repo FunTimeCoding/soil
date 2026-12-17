@@ -1,7 +1,6 @@
 package ollama
 
 import (
-	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/generative/constant"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
@@ -12,7 +11,7 @@ import (
 
 // Reference: https://github.com/ollama/ollama/blob/main/docs/api.md
 func New(o ...Option) *Client {
-	result := &Client{context: context.Background()}
+	result := &Client{}
 
 	for _, p := range o {
 		p(result)

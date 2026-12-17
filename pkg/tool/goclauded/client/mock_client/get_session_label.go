@@ -8,9 +8,13 @@ import (
 )
 
 func (c *Client) GetSessionLabel(
-	_ context.Context,
+	x context.Context,
 	identifier string,
 ) (*client.SessionLabelResponse, error) {
+	if e := x.Err(); e != nil {
+		return nil, e
+	}
+
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

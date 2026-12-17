@@ -1,6 +1,7 @@
 package face
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/provision/types/command_run"
 	"github.com/funtimecoding/soil/pkg/provision/types/trigger"
 )
@@ -8,6 +9,7 @@ import (
 type Runner interface {
 	Trigger(request trigger.Request) error
 	HostCommand(
+		x context.Context,
 		command string,
 		host string,
 		source string,

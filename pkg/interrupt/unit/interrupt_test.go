@@ -82,3 +82,34 @@ func TestUnsignalledContextStaysLiveUntilStopped(t *testing.T) {
 	stop()
 	assert.Error(t, x.Err())
 }
+
+func TestWithoutGraceFirstSignalNeverExits(t *testing.T) {
+	signals := make(chan os.Signal, 2)
+	var exited atomic.Int64
+	x, stop := interrupt.Watch(
+		t.Context(),
+		signals,
+		0,
+		func(code int) { exited.Store(int64(code)) },
+	)
+	defer stop()
+	signals <- syscall.SIGHUP
+	assert.Eventually(t, func() bool { return x.Err() != nil })
+	time.Sleep(60 * time.Millisecond)
+	assert.Integer(t, int64(0), exited.Load())
+}
+
+func TestWithoutGraceSecondSignalExitsAtOnce(t *testing.T) {
+	signals := make(chan os.Signal, 2)
+	var exited atomic.Int64
+	_, stop := interrupt.Watch(
+		t.Context(),
+		signals,
+		0,
+		func(code int) { exited.Store(int64(code)) },
+	)
+	defer stop()
+	signals <- syscall.SIGTERM
+	signals <- syscall.SIGTERM
+	assert.Eventually(t, func() bool { return exited.Load() == 130 })
+}

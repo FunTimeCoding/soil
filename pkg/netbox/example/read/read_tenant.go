@@ -8,11 +8,10 @@ import (
 )
 
 func readTenant(
+	x context.Context,
 	n *netbox.Client,
 	f *option.Format,
 ) {
-	x := context.Background()
-
 	for _, g := range n.MustTenantGroups(x) {
 		console.Format("TenantGroup: %s\n", g.Format(f))
 	}

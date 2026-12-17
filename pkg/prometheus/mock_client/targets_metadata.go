@@ -6,7 +6,7 @@ import (
 	"slices"
 )
 
-func (c *Client) TargetsMetadata(context.Context) ([]v1.MetricMetadata, error) {
+func (c *Client) TargetsMetadata(x context.Context) ([]v1.MetricMetadata, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

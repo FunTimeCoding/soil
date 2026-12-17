@@ -10,7 +10,7 @@ func (o *Overview) AlertSilences(a *alert.Alert) []*silence.Silence {
 	var result []*silence.Silence
 
 	for _, s := range o.Silences {
-		if slices.Contains(a.SilencedBy(), s.Identifier) {
+		if slices.Contains(a.Silences(), s.Identifier) {
 			result = append(result, s)
 		}
 	}

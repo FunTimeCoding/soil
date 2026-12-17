@@ -29,7 +29,7 @@ func (s *Store) EditEvent(
 		return nil, e
 	}
 
-	existing.Metadata = s.EventMetadataByEvent(identifier)
+	existing.Metadata = s.EventMetadata([]uint{identifier})[identifier]
 
 	return &existing, nil
 }

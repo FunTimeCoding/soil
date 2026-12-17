@@ -1,7 +1,6 @@
 package goclaude
 
 import (
-	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
@@ -16,17 +15,17 @@ func sessionContext(c *command_context.Context) *cobra.Command {
 		Short: "Show conversation context around tool uses",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			identifier := resolveSession(c, arguments[0])
+			identifier := resolveSession(o.Context(), c, arguments[0])
 
 			if identifier == "" {
 				return
 			}
 
 			response, e := c.Client().GetSessionToolContext(
-				context.Background(),
+				o.Context(),
 				identifier,
 				&client.GetSessionToolContextParams{
 					Filter:   arguments[1],

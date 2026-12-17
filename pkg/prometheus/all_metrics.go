@@ -1,13 +1,15 @@
 package prometheus
 
 import (
+	"context"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/prometheus/constant"
 	"time"
 )
 
-func (c *Client) AllMetrics() ([]string, error) {
+func (c *Client) AllMetrics(x context.Context) ([]string, error) {
 	result, e := c.LabelValues(
+		x,
 		constant.Name,
 		[]string{},
 		soil.Epoch,

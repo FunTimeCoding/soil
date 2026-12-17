@@ -1,6 +1,7 @@
 package alertmanager
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/refusal"
 	"github.com/funtimecoding/soil/pkg/prometheus/constant"
@@ -11,6 +12,7 @@ import (
 )
 
 func (c *Client) Create(
+	x context.Context,
 	name string,
 	instance string,
 	summary string,
@@ -19,7 +21,7 @@ func (c *Client) Create(
 ) error {
 	start := time.Now()
 	end := start.Add(3 * time.Minute)
-	p := alert.NewPostAlertsParams()
+	p := alert.NewPostAlertsParamsWithContext(x)
 	p.Alerts = append(
 		p.Alerts,
 		&models.PostableAlert{

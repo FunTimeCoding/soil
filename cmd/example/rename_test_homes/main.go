@@ -1,7 +1,15 @@
 package main
 
-import "github.com/funtimecoding/soil/pkg/tool/gosourced/example/rename_test_homes"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/interrupt"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/example/rename_test_homes"
+)
 
 func main() {
-	rename_test_homes.RenameTestHomes()
+	interrupt.Run(
+		func(x context.Context) {
+			rename_test_homes.RenameTestHomes(x)
+		},
+	)
 }

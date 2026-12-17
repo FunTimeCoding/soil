@@ -8,9 +8,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/opnsense/request"
 )
 
-func UnknownHost() {
+func UnknownHost(x context.Context) {
 	c := opnsense.NewEnvironment()
-	x := context.Background()
 	defer c.Close()
 	identifier := "00000000-0000-0000-0000-000000000000"
 	h := request.New()

@@ -10,9 +10,9 @@ import (
 )
 
 func (s *Source) Dependencies(
-	_ context.Context,
+	x context.Context,
 ) ([]*dependency.Dependency, error) {
-	r, e := s.client.Query(constant.DependencyQuery, time.Now())
+	r, e := s.client.Query(x, constant.DependencyQuery, time.Now())
 
 	if e != nil {
 		return nil, e

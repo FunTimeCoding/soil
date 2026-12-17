@@ -19,12 +19,12 @@ func alertCommand(
 		Short: "Prometheus alerts through gobserved, with their rules",
 		Args:  cobra.NoArgs,
 		Run: func(
-			command *cobra.Command,
+			m *cobra.Command,
 			_ []string,
 		) {
 			v := c.Observe()
 			defer v.Close()
-			alert_check.Check(command.Context(), o, v, t)
+			alert_check.Check(m.Context(), o, v, t)
 		},
 	}
 	f := result.Flags()

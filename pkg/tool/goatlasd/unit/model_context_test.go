@@ -33,6 +33,7 @@ func TestModelContextListsDependenciesAtPlace(t *testing.T) {
 	s := base.New(t)
 	s.SeedDependencyInventory()
 	s.WithDependencies(
+		t.Context(),
 		map[string][]string{},
 		dependency.New("alfa", "romeo", "203.0.113.7"),
 		dependency.New("alfa", "papa", "198.51.100.8"),

@@ -1,7 +1,6 @@
 package goatlassian
 
 import (
-	"context"
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/face"
@@ -19,7 +18,7 @@ func listOpenIssues(
 		Short: "List open Jira issues, newest first, in a project or the daemon's projects",
 		Args:  cobra.MaximumNArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			project := ""
@@ -28,7 +27,7 @@ func listOpenIssues(
 				project = arguments[0]
 			}
 
-			v, e := c.ListOpenIssues(context.Background(), project)
+			v, e := c.ListOpenIssues(o.Context(), project)
 
 			if !asNotation {
 				t.EmitValue(v, e)

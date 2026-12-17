@@ -22,7 +22,7 @@ func (c *Client) PipelineJobs(
 		return nil, wrapError(e)
 	}
 
-	p, f := c.Project(x, project)
+	p, f := c.cachedProject(x, project)
 
 	if f != nil {
 		return nil, f

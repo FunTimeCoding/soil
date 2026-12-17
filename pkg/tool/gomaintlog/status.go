@@ -15,10 +15,10 @@ func status(
 		Short: "Show the entry count",
 		Args:  cobra.NoArgs,
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.GetStatus(command.Context()))
+			t.EmitValue(c.GetStatus(o.Context()))
 		},
 	}
 }

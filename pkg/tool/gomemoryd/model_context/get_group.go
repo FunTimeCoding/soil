@@ -34,7 +34,7 @@ func (s *Server) getGroup(
 		identifiers = append(identifiers, children[i].Identifier)
 	}
 
-	edges, f := s.service.ListRelationsAmong(identifiers)
+	edges, f := s.service.ListIncidentRelations(identifiers)
 
 	if f != nil {
 		return s.answerMessage(x, f, "load group relations")

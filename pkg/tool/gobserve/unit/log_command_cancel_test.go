@@ -9,7 +9,8 @@ import (
 
 func TestInterruptedLogCommandNeverReachesGobserved(t *testing.T) {
 	o := command_tester.New(t)
-	_, _, code := o.RunCancelled(constant.LogCommand, "alfa")
-	assert.Integer(t, 1, code)
+	_, failure, code := o.RunCancelled(constant.LogCommand, "alfa")
+	assert.Integer(t, 130, code)
+	assert.String(t, "", failure)
 	assert.Count(t, 0, o.Observe.LogsAsked)
 }

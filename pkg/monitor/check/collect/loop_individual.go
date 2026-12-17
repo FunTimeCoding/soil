@@ -1,13 +1,13 @@
 package collect
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/system"
 	"time"
 )
 
-func LoopIndividual(collectors []string) {
+func LoopIndividual(x context.Context, collectors []string) {
 	console.Format("Commands: %s\n", join.Comma(collectors))
 	lastRuns := make(map[string]*LastRun)
 	tick(lastRuns, time.Now())
@@ -23,6 +23,6 @@ func LoopIndividual(collectors []string) {
 			}
 		}
 	}()
-	system.KillSignalBlock()
+	<-x.Done()
 	done <- true
 }

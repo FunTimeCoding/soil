@@ -77,18 +77,18 @@ func TestCompareMarksDeltas(t *testing.T) {
 	)
 	current.Add(crap_tester.Entry("m", "/r/c.go", "C", 3, 0))
 	crap.Compare(current, previous)
-	byName := map[string]float64{}
+	deltas := map[string]float64{}
 	isNew := map[string]bool{}
 
 	for _, e := range current.Entries {
-		byName[e.Function.Name] = e.Delta()
+		deltas[e.Function.Name] = e.Delta()
 		isNew[e.Function.Name] = e.IsNew()
 	}
 
-	assert.Float(t, 0.5, byName["A"])
-	assert.Float(t, -36, byName["B"])
+	assert.Float(t, 0.5, deltas["A"])
+	assert.Float(t, -36, deltas["B"])
 	assert.True(t, isNew["C"])
-	assert.Float(t, 12, byName["C"])
+	assert.Float(t, 12, deltas["C"])
 	regressed := current.Regressions(0.01, false)
 	assert.Count(t, 1, regressed)
 	assert.String(t, "A", regressed[0].Function.Name)
@@ -121,15 +121,15 @@ func TestBuildPolicies(t *testing.T) {
 	i := index.New("/r")
 	i.Add(function.New("m", "/r/a.go", 1, "A", 4))
 	i.Add(function.New("m", "/r/b.go", 1, "B", 4))
-	coverageByKey := map[string]float64{"m/a.go:1": 50}
-	pessimistic := crap.Build(i, coverageByKey, constant.Pessimistic)
+	percentages := map[string]float64{"m/a.go:1": 50}
+	pessimistic := crap.Build(i, percentages, constant.Pessimistic)
 	assert.Count(t, 2, pessimistic.Entries)
 	assert.Float(t, 6, pessimistic.Entries[0].Score)
 	assert.Float(t, 20, pessimistic.Entries[1].Score)
 	assert.True(t, pessimistic.Entries[1].Missing)
-	optimistic := crap.Build(i, coverageByKey, constant.Optimistic)
+	optimistic := crap.Build(i, percentages, constant.Optimistic)
 	assert.Float(t, 4, optimistic.Entries[1].Score)
-	skip := crap.Build(i, coverageByKey, constant.Skip)
+	skip := crap.Build(i, percentages, constant.Skip)
 	assert.Count(t, 1, skip.Entries)
 	assert.Integer(t, 1, skip.Skipped)
 }
@@ -225,13 +225,13 @@ func TestParseEmpty(t *testing.T) {
 func TestMutationLoadAndByFile(t *testing.T) {
 	m := crap_tester.New(t).Gremlins()
 	assert.String(t, "example.test/m", m.Module)
-	byFile := m.FileMutants()
-	assert.Count(t, 2, byFile)
-	assert.Count(t, 2, byFile["example.test/m/pkg/a/half.go"])
+	mutants := m.FileMutants()
+	assert.Count(t, 2, mutants)
+	assert.Count(t, 2, mutants["example.test/m/pkg/a/half.go"])
 	assert.Count(
 		t,
 		1,
-		mutation.Within(byFile["example.test/m/pkg/a/half.go"], 5, 9),
+		mutation.Within(mutants["example.test/m/pkg/a/half.go"], 5, 9),
 	)
 }
 
@@ -274,19 +274,19 @@ func TestAnnotateRescoresSurvivors(t *testing.T) {
 		constant.Pessimistic,
 	)
 	crap.Annotate(r, crap_tester.New(t).Gremlins())
-	byName := map[string]float64{}
+	scores := map[string]float64{}
 	untrusted := map[string]bool{}
 
 	for _, e := range r.Entries {
-		byName[e.Function.Name] = e.Score
+		scores[e.Function.Name] = e.Score
 		untrusted[e.Function.Name] = e.Untrusted
 	}
 
-	assert.Float(t, 6, byName["Half"])
+	assert.Float(t, 6, scores["Half"])
 	assert.True(t, untrusted["Half"])
-	assert.Float(t, 2, byName["Covered"])
+	assert.Float(t, 2, scores["Covered"])
 	assert.False(t, untrusted["Covered"])
-	assert.Float(t, 12, byName["Untested"])
+	assert.Float(t, 12, scores["Untested"])
 	assert.False(t, untrusted["Untested"])
 }
 

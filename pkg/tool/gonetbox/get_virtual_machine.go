@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/spf13/cobra"
@@ -16,10 +15,10 @@ func getVirtualMachine(
 		Short: "Get a NetBox virtual machine by name",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			t.EmitValue(c.GetVirtualMachine(context.Background(), arguments[0]))
+			t.EmitValue(c.GetVirtualMachine(o.Context(), arguments[0]))
 		},
 	}
 }

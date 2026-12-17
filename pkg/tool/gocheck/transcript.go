@@ -1,11 +1,13 @@
 package gocheck
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goreach"
 )
 
 func Transcript(
+	x context.Context,
 	reach string,
 	identifier string,
 	home string,
@@ -16,5 +18,5 @@ func Transcript(
 		session = []string{reach}
 	}
 
-	return goreach.TranscriptPath("", session, identifier, home)
+	return goreach.TranscriptPath(x, "", session, identifier, home)
 }

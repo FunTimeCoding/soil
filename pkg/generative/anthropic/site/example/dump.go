@@ -6,8 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/site"
 )
 
-func Dump() {
-	x := context.Background()
+func Dump(x context.Context) {
 	s := site.New(x)
 	defer s.Close()
 	r := s.ReadUsage(x)

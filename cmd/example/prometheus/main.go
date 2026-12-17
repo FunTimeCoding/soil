@@ -1,7 +1,9 @@
 package main
 
 import (
+	"context"
 	grafana "github.com/funtimecoding/soil/pkg/grafana/example"
+	"github.com/funtimecoding/soil/pkg/interrupt"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/example"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/example/notify"
 	prometheus "github.com/funtimecoding/soil/pkg/prometheus/example"
@@ -9,30 +11,34 @@ import (
 )
 
 func main() {
-	loki.QueryRange()
+	interrupt.RunDaemon(
+		func(x context.Context) {
+			loki.QueryRange()
 
-	if false {
-		example.Alert()
-		example.Create()
-		example.DeleteSilence()
-		notify.Notify()
-		example.SetSilence()
-		example.Silence()
-		example.Status()
-		grafana.Read()
-		loki.Label()
-		loki.Query()
-		loki.Series()
-		loki.Statistic()
-		loki.Write()
-		prometheus.Label()
-		prometheus.LabelName()
-		prometheus.Meta()
-		prometheus.Metric()
-		prometheus.Query()
-		prometheus.Rule()
-		prometheus.Series()
-		prometheus.Status()
-		prometheus.Target()
-	}
+			if false {
+				example.Alert(x)
+				example.Create(x)
+				example.DeleteSilence(x)
+				notify.Notify(x)
+				example.SetSilence(x)
+				example.Silence(x)
+				example.Status(x)
+				grafana.Read(x)
+				loki.Label()
+				loki.Query()
+				loki.Series()
+				loki.Statistic()
+				loki.Write()
+				prometheus.Label(x)
+				prometheus.LabelName(x)
+				prometheus.Meta(x)
+				prometheus.Metric(x)
+				prometheus.Query(x)
+				prometheus.Rule(x)
+				prometheus.Series(x)
+				prometheus.Status(x)
+				prometheus.Target(x)
+			}
+		},
+	)
 }

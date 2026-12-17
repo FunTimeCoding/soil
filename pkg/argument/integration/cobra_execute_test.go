@@ -13,7 +13,10 @@ import (
 
 func TestUnknownCobraFlagPrintsCommandUsageAndExitsTwo(t *testing.T) {
 	if arguments := os.Getenv(constant.FixtureArgumentsEnvironment); arguments != "" {
-		argument.CobraExecute(argument_tester.Root(split.Space(arguments), nil))
+		argument.CobraExecute(
+			t.Context(),
+			argument_tester.Root(split.Space(arguments), nil),
+		)
 
 		return
 	}
@@ -29,6 +32,7 @@ func TestUnknownCobraFlagPrintsCommandUsageAndExitsTwo(t *testing.T) {
 func TestCobraCommandFailureStillPanics(t *testing.T) {
 	if arguments := os.Getenv(constant.FixtureArgumentsEnvironment); arguments != "" {
 		argument.CobraExecute(
+			t.Context(),
 			argument_tester.Root(
 				split.Space(arguments),
 				errors.New("echo failed"),

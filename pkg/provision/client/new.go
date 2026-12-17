@@ -1,7 +1,6 @@
 package client
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/provision/generated/client"
 	"github.com/funtimecoding/soil/pkg/web"
@@ -24,7 +23,6 @@ func New(
 	errors.PanicOnError(e)
 
 	return &Client{
-		context:    context.Background(),
 		client:     c,
 		requester:  requester.New(l).WithClient(p.Client()).WithAuthorizer(a),
 		authorizer: a,

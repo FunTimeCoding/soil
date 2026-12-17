@@ -1,7 +1,6 @@
 package gosecurity
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/face"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/generated/client"
@@ -23,7 +22,7 @@ func remediation(
 			s := selection(o)
 			t.EmitValue(
 				c.ListRemediation(
-					context.Background(),
+					o.Context(),
 					&client.ListRemediationParams{
 						Show:   s.Show,
 						Label:  s.Label,

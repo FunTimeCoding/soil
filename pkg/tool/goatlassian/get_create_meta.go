@@ -1,7 +1,6 @@
 package goatlassian
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/face"
@@ -20,16 +19,11 @@ func getCreateMeta(
 		Short: "Get create metadata fields for a project and issue type",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			t.EmitValue(
-				c.GetCreateMeta(
-					context.Background(),
-					project,
-					issueType,
-					expand,
-				),
+				c.GetCreateMeta(o.Context(), project, issueType, expand),
 			)
 		},
 	}

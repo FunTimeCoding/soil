@@ -7,11 +7,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/embed"
 )
 
-func Target() {
+func Target(x context.Context) {
 	e := embed.NewEnvironment()
 	defer e.Close()
 	result, f := e.Embed(
-		context.Background(),
+		x,
 		[]string{"What are embeddings?", "A second document."},
 	)
 	errors.PanicOnError(f)

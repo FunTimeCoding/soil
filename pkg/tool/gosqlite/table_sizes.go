@@ -11,11 +11,11 @@ func tableSizes(x *command_context.Context) *cobra.Command {
 		Use:   "table-sizes",
 		Short: "Show row counts and bytes per table, largest first",
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
 			r, e := x.Client().TableSizes(
-				command.Context(),
+				c.Context(),
 				&client.TableSizesParams{Instance: x.Instance()},
 			)
 			x.Terminal().EmitValue(r, e)

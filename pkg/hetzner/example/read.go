@@ -1,16 +1,17 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/hetzner"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 )
 
-func Read() {
+func Read(x context.Context) {
 	h := hetzner.NewEnvironment()
 	defer h.Close()
 
-	for _, z := range h.Zones() {
+	for _, z := range h.Zones(x) {
 		console.Format(
 			"Zone: %s (ttl=%d, records=%d, status=%s)\n",
 			z.Name,
@@ -19,7 +20,7 @@ func Read() {
 			z.Status,
 		)
 
-		for _, r := range h.Records(z) {
+		for _, r := range h.Records(x, z) {
 			values := join.CommaSpace(r.Values)
 
 			if r.TTL != nil {

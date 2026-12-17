@@ -12,11 +12,11 @@ func query(x *command_context.Context) *cobra.Command {
 		Short: "Execute SQL against a PostgreSQL instance",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
 			r, e := x.Client().Query(
-				command.Context(),
+				c.Context(),
 				client.QueryJSONRequestBody{
 					Instance: x.Instance(),
 					Sql:      arguments[0],

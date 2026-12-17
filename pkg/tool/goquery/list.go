@@ -1,7 +1,6 @@
 package goquery
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/generated/client"
@@ -22,7 +21,7 @@ func list(
 		Short: "List documents in a collection",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			full := detail
@@ -49,7 +48,7 @@ func list(
 				params.Metadata = &metadata
 			}
 
-			t.EmitValue(c.GetList(context.Background(), params))
+			t.EmitValue(c.GetList(o.Context(), params))
 		},
 	}
 	result.Flags().IntVar(&limit, "limit", 10, "Maximum number of results")

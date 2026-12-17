@@ -13,13 +13,14 @@ import (
 )
 
 func Summarize(
+	x context.Context,
 	c face.Client,
 	o generativeFace.OllamaClient,
 	channel string,
 	since time.Time,
 ) ([]*thread_summary.Summary, error) {
 	relevant, e := c.GetUnresolvedThreads(
-		context.Background(),
+		x,
 		channel,
 		&client.GetUnresolvedThreadsParams{Since: since},
 	)
@@ -67,6 +68,7 @@ Next step: unclear
 
 	for _, h := range relevant {
 		r, g := o.Generate(
+			x,
 			generate_request.New().Prompt(
 				template.Execute(tem, formatThread(f, h)),
 			),

@@ -55,6 +55,10 @@ still is no variable at all: `errors.PanicOnError(call())`.
 
 On `*Server` methods the receiver is `s` and the `*http.Request` is `q`.
 
+A function literal's parameter of a struct type takes its letter the same way,
+since no caller reads a closure's signature: a cobra `Run` names its
+`*cobra.Command` `c`, or `o` when an outer `c` is captured, then `m`.
+
 ## Choosing words
 
 Prefer the short word and the concrete noun: `path` over `outputPath`, `name`

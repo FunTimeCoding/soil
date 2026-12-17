@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/identity"
 	"github.com/funtimecoding/soil/pkg/integers"
+	"github.com/funtimecoding/soil/pkg/interrupt"
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
 	"github.com/funtimecoding/soil/pkg/log/logger"
@@ -19,19 +20,23 @@ import (
 
 func main() {
 	m := metric.New()
-	lifecycle.New(logger.New(context.Background())).WithServer(
-		server.New(
-			identity.Example(),
-			option.New(
-				join.Empty(
-					stringsConstant.Colon,
-					integers.ToString(metricConstant.Port),
+	interrupt.RunDaemon(
+		func(x context.Context) {
+			lifecycle.New(logger.New(x)).WithServer(
+				server.New(
+					identity.Example(),
+					option.New(
+						join.Empty(
+							stringsConstant.Colon,
+							integers.ToString(metricConstant.Port),
+						),
+					),
+					memory.New(),
+					func(g *guard.Mux) {
+						g.OpenMount(webConstant.MetricsPath, m.Exporter())
+					},
 				),
-			),
-			memory.New(),
-			func(g *guard.Mux) {
-				g.OpenMount(webConstant.MetricsPath, m.Exporter())
-			},
-		),
-	).Serve()
+			).Serve(x)
+		},
+	)
 }

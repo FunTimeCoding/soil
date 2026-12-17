@@ -12,7 +12,7 @@ func (s *Status) Format() string {
 		strings.Join(s.bubbles, " | "),
 	)
 
-	for _, t := range s.linesByTag {
+	for _, t := range s.tagLines {
 		if slices.Contains(s.format.Tags, t.Tag) {
 			result = extendLines(result, t.Line, s.format.Indentation)
 		}

@@ -8,7 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/system/environment"
 )
 
-func WatchedState() {
+func WatchedState(x context.Context) {
 	console.Format(
 		"%s set: %v\n",
 		constant.JiraWatchedIssuesEnvironment,
@@ -16,7 +16,7 @@ func WatchedState() {
 	)
 	c := jira.NewEnvironment()
 	defer c.Close()
-	o := c.MustIssueOption(context.Background())
+	o := c.MustIssueOption(x)
 	console.Format(
 		"Environment client: loaded %v, keys %d\n",
 		o.WatchedLoaded,
@@ -24,7 +24,7 @@ func WatchedState() {
 	)
 	w := jira.NewEnvironment(jira.WithWatchedIssues())
 	defer w.Close()
-	p := w.MustIssueOption(context.Background())
+	p := w.MustIssueOption(x)
 	console.Format(
 		"Explicit option: loaded %v, keys %d\n",
 		p.WatchedLoaded,

@@ -1,7 +1,6 @@
 package goproxmox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmox/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/generated/client"
 	"github.com/spf13/cobra"
@@ -13,7 +12,7 @@ func listContainers(c *command_context.Context) *cobra.Command {
 		Use:   "list-containers",
 		Short: "List LXC containers",
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			var n *string
@@ -24,7 +23,7 @@ func listContainers(c *command_context.Context) *cobra.Command {
 
 			c.Terminal().EmitValue(
 				c.Client().ListContainers(
-					context.Background(),
+					o.Context(),
 					&client.ListContainersParams{
 						Instance: c.Instance(),
 						Node:     n,

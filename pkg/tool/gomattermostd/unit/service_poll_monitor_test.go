@@ -41,9 +41,5 @@ func TestPollInitializesOnceMattermostAnswers(t *testing.T) {
 	m.Failure = nil
 	assert.Count(t, 0, s.PollMonitor(t.Context()))
 	assert.Count(t, 0, s.PollMonitor(t.Context()))
-	assert.Strings(
-		t,
-		[]string{"Me", "Me", "TeamChannel town-square"},
-		m.Calls(),
-	)
+	assert.Strings(t, []string{"Me", "Me", "Channel town-square"}, m.Calls())
 }

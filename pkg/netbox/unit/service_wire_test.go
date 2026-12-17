@@ -19,7 +19,7 @@ func TestServiceReadsBriefAddressesParentAndOverride(t *testing.T) {
 		upstream_server.WithObject(),
 		upstream_server.WithAnswer(constant.FixtureServiceRecord),
 	)
-	v, e := netbox_tester.New(t, s.URL).ServiceByIdentifier(t.Context(), 4)
+	v, e := netbox_tester.New(t, s.URL).Service(t.Context(), 4)
 	assert.FatalOnError(t, e)
 	assert.String(t, "/api/ipam/services/4/", s.Last().URL.Path)
 	assert.String(t, "delta", v.Name)

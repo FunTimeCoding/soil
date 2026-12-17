@@ -159,3 +159,8 @@ var (
 		"virtualization.cluster": "Cluster",
 	}
 )
+
+const (
+	PrefixQueryUnset = "a prefix query names no criterion"
+	PrefixAmbiguous  = "expected 1 prefix matching %s, got %d"
+)

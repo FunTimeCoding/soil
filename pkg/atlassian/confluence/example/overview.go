@@ -7,10 +7,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/console"
 )
 
-func Overview() {
+func Overview(x context.Context) {
 	c := confluence.NewEnvironment(confluence.WithVerbose(true))
 	defer c.Close()
-	x := context.Background()
 	f := constant.ConfluenceFormat
 	console.Line("Space")
 

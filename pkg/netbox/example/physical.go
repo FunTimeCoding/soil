@@ -8,9 +8,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/network"
 )
 
-func Physical() {
+func Physical(x context.Context) {
 	n := netbox.NewEnvironment()
-	x := context.Background()
 	defer n.Close()
 
 	for _, p := range n.MustHardwarePhysicalAddresses(

@@ -1,12 +1,16 @@
 package prometheus
 
-import "time"
+import (
+	"context"
+	"time"
+)
 
 func (c *Client) IntegerExists(
+	x context.Context,
 	q string,
 	t time.Time,
 ) (bool, error) {
-	result, e := c.QueryIntegers(q, t)
+	result, e := c.QueryIntegers(x, q, t)
 
 	if e != nil {
 		return false, e

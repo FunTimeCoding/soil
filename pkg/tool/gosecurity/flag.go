@@ -1,7 +1,6 @@
 package gosecurity
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	gosecuritydConstant "github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/face"
@@ -29,7 +28,7 @@ func flag(
 				b.Note = &note
 			}
 
-			t.EmitValue(c.FlagVulnerability(context.Background(), b))
+			t.EmitValue(c.FlagVulnerability(o.Context(), b))
 		},
 	}
 	result.Flags().String(

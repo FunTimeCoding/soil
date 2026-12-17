@@ -1,7 +1,6 @@
 package goquery
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/generated/client"
@@ -17,12 +16,12 @@ func addContext(
 		Short: "Add context for a path prefix within a collection",
 		Args:  cobra.ExactArgs(3),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			t.EmitDone(
 				c.PostContext(
-					context.Background(),
+					o.Context(),
 					client.PostContextJSONRequestBody{
 						Collection:  arguments[0],
 						PathPrefix:  arguments[1],

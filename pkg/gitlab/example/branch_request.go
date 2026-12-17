@@ -9,7 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/gitlab/constant"
 )
 
-func BranchRequest() {
+func BranchRequest(x context.Context) {
 	a := argument.NewSimple("gitlab-branch-request")
 	a.Integer64(argumentConstant.Project, 0, "Project ID")
 	a.String(argumentConstant.Branch, "", "Branch name")
@@ -19,7 +19,7 @@ func BranchRequest() {
 	f := constant.Format
 	console.Line(
 		g.MustBranchRequest(
-			context.Background(),
+			x,
 			a.GetInteger64(argumentConstant.Project),
 			a.GetString(argumentConstant.Branch),
 		).Format(f),

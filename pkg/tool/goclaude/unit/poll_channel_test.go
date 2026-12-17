@@ -21,7 +21,7 @@ func TestPollChannelStallsOnceAtThreshold(t *testing.T) {
 	failures := 0
 
 	for range 5 {
-		failures = goclaude.PollChannel(c, s, "Ash", failures)
+		failures = goclaude.PollChannel(t.Context(), c, s, "Ash", failures)
 	}
 
 	assert.Integer(t, 5, failures)
@@ -51,7 +51,7 @@ func TestPollChannelResumesAndDeliversAfterStall(t *testing.T) {
 	failures := 0
 
 	for range 4 {
-		failures = goclaude.PollChannel(c, s, "Ash", failures)
+		failures = goclaude.PollChannel(t.Context(), c, s, "Ash", failures)
 	}
 
 	assert.Integer(t, 0, failures)
@@ -81,7 +81,7 @@ func TestPollChannelSuccessResetsCount(t *testing.T) {
 	failures := 0
 
 	for range 5 {
-		failures = goclaude.PollChannel(c, s, "Ash", failures)
+		failures = goclaude.PollChannel(t.Context(), c, s, "Ash", failures)
 	}
 
 	assert.Integer(t, 2, failures)

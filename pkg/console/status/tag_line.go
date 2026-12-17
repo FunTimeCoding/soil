@@ -10,7 +10,7 @@ func (s *Status) TagLine(
 	format string,
 	a ...any,
 ) *Status {
-	for _, t := range s.linesByTag {
+	for _, t := range s.tagLines {
 		if t.Tag == tag {
 			t.Line = append(t.Line, fmt.Sprintf(format, a...))
 
@@ -20,7 +20,7 @@ func (s *Status) TagLine(
 
 	t := tag_line.New(tag)
 	t.Line = append(t.Line, fmt.Sprintf(format, a...))
-	s.linesByTag = append(s.linesByTag, t)
+	s.tagLines = append(s.tagLines, t)
 
 	return s
 }

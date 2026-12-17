@@ -13,18 +13,19 @@ import (
 )
 
 func Mechanic(
+	x context.Context,
 	address string,
 	extended string,
 	serverSide string,
 ) {
 	r := memory.New()
 	u := New(notifier.New(), extended, serverSide)
-	lifecycle.New(logger.New(context.Background())).WithServer(
+	lifecycle.New(logger.New(x)).WithServer(
 		server.New(
 			identity.Example(),
 			option.New(address, constant.MechanicToken),
 			r,
 			u.Mount,
 		).WithMiddleware(u.Recovery(r)),
-	).Serve()
+	).Serve(x)
 }

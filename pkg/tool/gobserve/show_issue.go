@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/face"
+	"github.com/funtimecoding/soil/pkg/errors/sentry/types/issue_query"
 	timeConstant "github.com/funtimecoding/soil/pkg/time/constant"
 )
 
@@ -13,15 +14,10 @@ func showIssue(
 	organization string,
 	shortIdentifier string,
 ) {
-	i := c.MustIssueByShortIdentifier(x, organization, shortIdentifier)
-
-	if i == nil {
-		console.Format("Issue not found: %s\n", shortIdentifier)
-
-		return
-	}
-
-	r := i.Raw
+	r := c.MustIssue(
+		x,
+		issue_query.New().Organization(organization).Short(shortIdentifier),
+	).Raw
 	console.Format("Issue:    %s\n", r.ShortIdentifier)
 	console.Format("Title:    %s\n", r.Title)
 	console.Format("Project:  %s\n", r.Project.Name)

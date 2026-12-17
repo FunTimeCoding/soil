@@ -22,6 +22,7 @@ func (s *Service) QueryWindow(
 		instance,
 		func(c face.PrometheusClient) (*query_result.Result, error) {
 			return c.QueryRange(
+				x,
 				query,
 				v1.Range{Start: start, End: end, Step: step},
 			)

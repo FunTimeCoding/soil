@@ -1,8 +1,12 @@
 package mock_client
 
-import "time"
+import (
+	"context"
+	"time"
+)
 
 func (c *Client) IntegerExists(
+	x context.Context,
 	_ string,
 	_ time.Time,
 ) (bool, error) {

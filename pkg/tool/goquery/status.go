@@ -1,7 +1,6 @@
 package goquery
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/face"
 	"github.com/spf13/cobra"
@@ -15,10 +14,10 @@ func status(
 		Use:   "status",
 		Short: "Show index status",
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.GetStatus(context.Background()))
+			t.EmitValue(c.GetStatus(o.Context()))
 		},
 	}
 }

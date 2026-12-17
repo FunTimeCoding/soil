@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/spf13/cobra"
@@ -16,10 +15,10 @@ func listVirtualLabels(
 		Short: "List labels on a virtual machine",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			t.EmitValue(c.ListVirtualLabels(context.Background(), arguments[0]))
+			t.EmitValue(c.ListVirtualLabels(o.Context(), arguments[0]))
 		},
 	}
 }

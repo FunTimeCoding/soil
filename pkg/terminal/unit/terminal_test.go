@@ -1,6 +1,8 @@
 package unit
 
 import (
+	"context"
+	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/console/response"
 	"github.com/funtimecoding/soil/pkg/terminal/terminal_tester"
@@ -40,6 +42,29 @@ func TestExitfWritesToFailureAndExitsOne(t *testing.T) {
 	f := terminal_tester.New()
 	f.Terminal.Exitf("invalid level: %s\n", "alfa")
 	assert.String(t, "invalid level: alfa\n", f.Failure.String())
+	assert.Integers(t, []int{1}, f.Exits)
+	assert.Strings(t, []string{"error"}, f.Ends.Outcomes)
+}
+
+func TestInterruptedExitlnEndsQuietlyAsInterrupted(t *testing.T) {
+	f := terminal_tester.New()
+	f.Terminal.Exitln(fmt.Errorf("list systems: %w", context.Canceled))
+	assert.String(t, "", f.Failure.String())
+	assert.Integers(t, []int{130}, f.Exits)
+	assert.Strings(t, []string{"interrupted"}, f.Ends.Outcomes)
+}
+
+func TestInterruptedExitfEndsQuietlyAsInterrupted(t *testing.T) {
+	f := terminal_tester.New()
+	f.Terminal.Exitf("%s\n", fmt.Errorf("download: %w", context.Canceled))
+	assert.String(t, "", f.Failure.String())
+	assert.Integers(t, []int{130}, f.Exits)
+	assert.Strings(t, []string{"interrupted"}, f.Ends.Outcomes)
+}
+
+func TestTimedOutExitlnStillExitsOne(t *testing.T) {
+	f := terminal_tester.New()
+	f.Terminal.Exitln(fmt.Errorf("list systems: %w", context.DeadlineExceeded))
 	assert.Integers(t, []int{1}, f.Exits)
 	assert.Strings(t, []string{"error"}, f.Ends.Outcomes)
 }

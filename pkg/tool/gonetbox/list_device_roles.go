@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/spf13/cobra"
@@ -15,10 +14,10 @@ func listDeviceRoles(
 		Use:   "list-device-roles",
 		Short: "List all NetBox device roles",
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.ListDeviceRoles(context.Background()))
+			t.EmitValue(c.ListDeviceRoles(o.Context()))
 		},
 	}
 }

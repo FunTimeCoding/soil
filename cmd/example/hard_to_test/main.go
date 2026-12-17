@@ -31,7 +31,6 @@ func main() {
 	unexpected.Float(0)
 	markup.ToNotation("")
 	system.TransmissionSocket("")
-	system.SignalCancelContext(nil)
 	system.OpenHome("", "")
 	system.ReadLink("")
 	system.MustLookup("")

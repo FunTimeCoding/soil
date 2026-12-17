@@ -72,17 +72,17 @@ func TestKernelUpgradesListBackportsApart(t *testing.T) {
 	r, f := s.Upgrades(system_selection.New(), "", true)
 	assert.FatalOnError(t, f)
 	assert.Count(t, 2, r.Groups)
-	bySource := map[string]int{}
+	positions := map[string]int{}
 
 	for i, g := range r.Groups {
 		assert.True(t, g.Kernel)
-		bySource[g.Source] = i
+		positions[g.Source] = i
 	}
 
-	release := r.Groups[bySource[constant.KernelSource]]
+	release := r.Groups[positions[constant.KernelSource]]
 	assert.String(t, "kilo", release.Hosts[0].Name)
 	assert.Strings(t, []string{"CVE-2099-60003"}, release.Vulnerabilities)
-	backported := r.Groups[bySource["linux (backports)"]]
+	backported := r.Groups[positions["linux (backports)"]]
 	assert.String(t, "lima", backported.Hosts[0].Name)
 	g, h := s.Upgrade("bookworm", "linux (backports)")
 	assert.FatalOnError(t, h)

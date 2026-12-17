@@ -7,7 +7,7 @@ func (w *Worker) drain() {
 	}
 
 	select {
-	case <-w.wakeOn:
+	case <-w.wakeSignal:
 	default:
 	}
 }

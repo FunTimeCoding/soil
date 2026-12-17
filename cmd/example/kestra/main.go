@@ -1,7 +1,15 @@
 package main
 
-import "github.com/funtimecoding/soil/pkg/kestra/example"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/interrupt"
+	"github.com/funtimecoding/soil/pkg/kestra/example"
+)
 
 func main() {
-	example.Read()
+	interrupt.Run(
+		func(x context.Context) {
+			example.Read(x)
+		},
+	)
 }

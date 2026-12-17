@@ -1,7 +1,10 @@
 package prometheus
 
-import "time"
+import (
+	"context"
+	"time"
+)
 
-func (c *Client) QueryVector(q string) (float64, error) {
-	return c.QueryFloat(q, time.Now().Add(-time.Hour))
+func (c *Client) QueryVector(x context.Context, q string) (float64, error) {
+	return c.QueryFloat(x, q, time.Now().Add(-time.Hour))
 }

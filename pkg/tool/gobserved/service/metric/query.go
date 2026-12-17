@@ -16,7 +16,7 @@ func (s *Service) Query(
 		x,
 		instance,
 		func(c face.PrometheusClient) (*query_result.Result, error) {
-			return c.Query(query, s.clock())
+			return c.Query(x, query, s.clock())
 		},
 	)
 }

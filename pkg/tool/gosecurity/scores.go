@@ -1,7 +1,6 @@
 package gosecurity
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/face"
 	"github.com/spf13/cobra"
@@ -16,10 +15,10 @@ func scores(
 		Short: "Show how far the score mirror has come and when it last caught up",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.GetScoreStatus(context.Background()))
+			t.EmitValue(c.GetScoreStatus(o.Context()))
 		},
 	}
 }

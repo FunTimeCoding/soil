@@ -31,7 +31,7 @@ func (s *Server) update(
 	o.Description = textOr(q, constant.Description, existing.Description)
 	o.Source = q.GetString(constant.Source, "")
 	o.Base = baseChange(q)
-	m, rewritten, h := s.service.EditMemory(int64(identifier), o)
+	m, rewritten, h := s.service.EditMemory(x, int64(identifier), o)
 
 	if h != nil {
 		return s.answer(x, h)

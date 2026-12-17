@@ -10,6 +10,7 @@ import (
 )
 
 func exportHelper(
+	x context.Context,
 	s *symbol.Service,
 	directory string,
 	packagePath string,
@@ -26,14 +27,7 @@ func exportHelper(
 		return true
 	}
 
-	r, e := s.ChangeVisibility(
-		context.Background(),
-		directory,
-		name,
-		packagePath,
-		"",
-		false,
-	)
+	r, e := s.ChangeVisibility(x, directory, name, packagePath, "", false)
 	errors.PanicOnError(e)
 
 	if reason := refused(r); reason != "" {
@@ -43,7 +37,7 @@ func exportHelper(
 	}
 
 	t, f := s.MoveSymbol(
-		context.Background(),
+		x,
 		directory,
 		packagePath,
 		exported,

@@ -1,7 +1,6 @@
 package goatlassian
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/face"
@@ -22,12 +21,12 @@ func editPage(
 		Short: "Replace text in a Confluence page",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			t.EmitValue(
 				c.EditPage(
-					context.Background(),
+					o.Context(),
 					arguments[0],
 					old,
 					replacement,

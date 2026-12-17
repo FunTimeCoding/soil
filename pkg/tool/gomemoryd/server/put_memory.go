@@ -48,7 +48,7 @@ func (s *Server) PutMemory(
 		o.Ordinal = *r.Body.Ordinal
 	}
 
-	m, _, f := s.service.UpdateMemory(r.Identifier, o)
+	m, _, f := s.service.UpdateMemory(x, r.Identifier, o)
 
 	if not_found.Is(f) {
 		return server.PutMemory404JSONResponse(*error_response.New(f)), nil

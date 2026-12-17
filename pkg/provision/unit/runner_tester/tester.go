@@ -15,6 +15,7 @@ type Tester struct {
 	CloneDirectory string
 	remote         string
 	applied        []*apply_call.Call
+	applyDone      <-chan struct{}
 	mutex          sync.Mutex
 	gate           chan struct{}
 	release        sync.Once

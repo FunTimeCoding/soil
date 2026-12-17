@@ -12,7 +12,7 @@ func save(x *Context) *cobra.Command {
 		Short: "Save a view, optionally to a new path",
 		Args:  cobra.RangeArgs(1, 2),
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
 			identifier, e := strconv.Atoi(arguments[0])
@@ -28,7 +28,7 @@ func save(x *Context) *cobra.Command {
 			}
 
 			x.Terminal.EmitDone(
-				x.Client.SaveView(command.Context(), identifier, body),
+				x.Client.SaveView(c.Context(), identifier, body),
 			)
 		},
 	}

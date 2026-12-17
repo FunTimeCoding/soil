@@ -11,7 +11,7 @@ func statistic(x *Context) *cobra.Command {
 		Use:   "statistic",
 		Short: "Token statistic per memory, heaviest first",
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			params := &client.GetTokensParams{}
@@ -20,7 +20,7 @@ func statistic(x *Context) *cobra.Command {
 				params.Scope = &scope
 			}
 
-			x.Terminal.EmitValue(x.Client.GetTokens(command.Context(), params))
+			x.Terminal.EmitValue(x.Client.GetTokens(o.Context(), params))
 		},
 	}
 	c.Flags().StringVar(&scope, "scope", "", "memory scope")

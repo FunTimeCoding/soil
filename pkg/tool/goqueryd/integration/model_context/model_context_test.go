@@ -31,7 +31,7 @@ func TestRemoveContext(t *testing.T) {
 func TestDeleteDocument(t *testing.T) {
 	s := base.New(t)
 	s.SkipUnreachable(t)
-	s.Push("notes", "doomed.md", "# Doomed\n\nWill be deleted.\n")
+	s.Push("notes", "doomed.md", "# Doomed\n\nWill be deleted.\n", nil)
 	s.Delete("notes", "doomed.md")
 	result := s.Tools().MustCallToolError(
 		constant.Get,
@@ -110,13 +110,13 @@ func TestListDocuments(t *testing.T) {
 func TestListBySourceType(t *testing.T) {
 	s := base.New(t)
 	s.SkipUnreachable(t)
-	s.PushWithMetadata(
+	s.Push(
 		"notes",
 		"summary.md",
 		"# Summary\n\nA session summary.\n",
 		map[string]string{"source_type": "session-summary"},
 	)
-	s.PushWithMetadata(
+	s.Push(
 		"notes",
 		"completion.md",
 		"# Completion\n\nA session completion.\n",
@@ -133,9 +133,9 @@ func TestListBySourceType(t *testing.T) {
 func TestListWithLimit(t *testing.T) {
 	s := base.New(t)
 	s.SkipUnreachable(t)
-	s.Push("notes", "a.md", "# A\n\nFirst.\n")
-	s.Push("notes", "b.md", "# B\n\nSecond.\n")
-	s.Push("notes", "c.md", "# C\n\nThird.\n")
+	s.Push("notes", "a.md", "# A\n\nFirst.\n", nil)
+	s.Push("notes", "b.md", "# B\n\nSecond.\n", nil)
+	s.Push("notes", "c.md", "# C\n\nThird.\n", nil)
 	result := s.ListWithFilter("notes", "", 2, false)
 	assert.Integer(t, 2, strings.Count(result, "qmd://notes/"))
 }
@@ -143,13 +143,13 @@ func TestListWithLimit(t *testing.T) {
 func TestPushMetadataAppearsInKeywordSearch(t *testing.T) {
 	s := base.New(t)
 	s.SkipUnreachable(t)
-	s.PushWithMetadata(
+	s.Push(
 		"notes",
 		"flavored.md",
 		"# Flavored\n\nA document with vanilla metadata.\n",
 		map[string]string{"flavor": "vanilla"},
 	)
-	result := s.SearchKeyword("vanilla metadata")
+	result := s.SearchKeyword("vanilla metadata", nil)
 	assert.StringContains(t, "Flavored", result)
 	assert.StringContains(t, "vanilla", result)
 }
@@ -157,22 +157,19 @@ func TestPushMetadataAppearsInKeywordSearch(t *testing.T) {
 func TestMetadataFilterIncludes(t *testing.T) {
 	s := base.New(t)
 	s.SkipUnreachable(t)
-	s.PushWithMetadata(
+	s.Push(
 		"notes",
 		"apple.md",
 		"# Apple\n\nA fruit entry.\n",
 		map[string]string{"kind": "fruit"},
 	)
-	s.PushWithMetadata(
+	s.Push(
 		"notes",
 		"carrot.md",
 		"# Carrot\n\nA vegetable entry.\n",
 		map[string]string{"kind": "vegetable"},
 	)
-	result := s.SearchKeywordWithMetadata(
-		"entry",
-		map[string]string{"kind": "fruit"},
-	)
+	result := s.SearchKeyword("entry", map[string]string{"kind": "fruit"})
 	assert.StringContains(t, "Apple", result)
 	assert.StringNotContains(t, "Carrot", result)
 }
@@ -180,13 +177,13 @@ func TestMetadataFilterIncludes(t *testing.T) {
 func TestMetadataFilterExcludes(t *testing.T) {
 	s := base.New(t)
 	s.SkipUnreachable(t)
-	s.PushWithMetadata(
+	s.Push(
 		"notes",
 		"only.md",
 		"# Only\n\nThe only document here.\n",
 		map[string]string{"color": "red"},
 	)
-	result := s.SearchKeywordWithMetadata(
+	result := s.SearchKeyword(
 		"only document",
 		map[string]string{"color": "blue"},
 	)
@@ -196,7 +193,7 @@ func TestMetadataFilterExcludes(t *testing.T) {
 func TestSourceTypeViaMetadata(t *testing.T) {
 	s := base.New(t)
 	s.SkipUnreachable(t)
-	s.PushWithMetadata(
+	s.Push(
 		"notes",
 		"typed.md",
 		"# Typed\n\nSource type set via metadata.\n",
@@ -216,19 +213,19 @@ func TestSourceTypeViaMetadata(t *testing.T) {
 func TestDeleteCascadesMetadata(t *testing.T) {
 	s := base.New(t)
 	s.SkipUnreachable(t)
-	s.PushWithMetadata(
+	s.Push(
 		"notes",
 		"doomed.md",
 		"# Doomed\n\nWill be deleted with metadata.\n",
 		map[string]string{"ephemeral": "true"},
 	)
-	result := s.SearchKeywordWithMetadata(
+	result := s.SearchKeyword(
 		"deleted metadata",
 		map[string]string{"ephemeral": "true"},
 	)
 	assert.StringContains(t, "Doomed", result)
 	s.Delete("notes", "doomed.md")
-	after := s.SearchKeywordWithMetadata(
+	after := s.SearchKeyword(
 		"deleted metadata",
 		map[string]string{"ephemeral": "true"},
 	)
@@ -238,13 +235,13 @@ func TestDeleteCascadesMetadata(t *testing.T) {
 func TestDeleteCollectionCascadesMetadata(t *testing.T) {
 	s := base.New(t)
 	s.SkipUnreachable(t)
-	s.PushWithMetadata(
+	s.Push(
 		"ephemeral",
 		"temp.md",
 		"# Temporary\n\nCollection will be deleted.\n",
 		map[string]string{"lifespan": "short"},
 	)
-	result := s.SearchKeywordWithMetadata(
+	result := s.SearchKeyword(
 		"collection deleted",
 		map[string]string{"lifespan": "short"},
 	)
@@ -253,7 +250,7 @@ func TestDeleteCollectionCascadesMetadata(t *testing.T) {
 		constant.DeleteCollection,
 		map[string]any{"name": "ephemeral"},
 	)
-	after := s.SearchKeywordWithMetadata(
+	after := s.SearchKeyword(
 		"collection deleted",
 		map[string]string{"lifespan": "short"},
 	)
@@ -263,8 +260,13 @@ func TestDeleteCollectionCascadesMetadata(t *testing.T) {
 func TestPushAndSearch(t *testing.T) {
 	s := base.New(t)
 	s.SkipUnreachable(t)
-	s.Push("notes", "first.md", "# First Note\n\nPushed directly via MCP.\n")
-	result := s.SearchKeyword("pushed directly")
+	s.Push(
+		"notes",
+		"first.md",
+		"# First Note\n\nPushed directly via MCP.\n",
+		nil,
+	)
+	result := s.SearchKeyword("pushed directly", nil)
 	assert.StringContains(t, "First Note", result)
 }
 
@@ -275,6 +277,7 @@ func TestPushAndGet(t *testing.T) {
 		"notes",
 		"retrievable.md",
 		"# Retrievable\n\nContent that can be fetched back.\n",
+		nil,
 	)
 	result := s.Get("notes/retrievable.md")
 	assert.StringContains(t, "Retrievable", result)
@@ -308,7 +311,7 @@ func TestSearchKeyword(t *testing.T) {
 	s := base.New(t)
 	s.SkipUnreachable(t)
 	s.IndexFixtures()
-	result := s.SearchKeyword("hybrid search pipeline")
+	result := s.SearchKeyword("hybrid search pipeline", nil)
 	assert.StringContains(t, "Search Pipeline", result)
 }
 

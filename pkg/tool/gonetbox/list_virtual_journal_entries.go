@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/spf13/cobra"
@@ -18,12 +17,12 @@ func listVirtualJournalEntries(
 		Short: "List journal entries for a virtual machine, newest first",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			t.EmitValue(
 				c.ListVirtualJournalEntries(
-					context.Background(),
+					o.Context(),
 					arguments[0],
 					limit,
 					offset,

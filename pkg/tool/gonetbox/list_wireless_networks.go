@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/spf13/cobra"
@@ -16,10 +15,10 @@ func listWirelessNetworks(
 		Short: "List all wireless networks",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.ListWirelessNetworks(context.Background()))
+			t.EmitValue(c.ListWirelessNetworks(o.Context()))
 		},
 	}
 }

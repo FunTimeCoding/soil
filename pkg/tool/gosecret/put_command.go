@@ -22,14 +22,14 @@ func putCommand(
 		Long:  "The value is read from standard input so it never appears in shell history or the process list. A trailing newline is dropped.",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			b, e := io.ReadAll(os.Stdin)
 			errors.PanicOnError(e)
 			t.EmitValue(
 				c.PutSecret(
-					command.Context(),
+					o.Context(),
 					&client.PutSecretParams{Path: arguments[0]},
 					client.PutSecretJSONRequestBody{
 						Values: map[string]string{

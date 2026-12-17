@@ -7,10 +7,9 @@ import (
 )
 
 // Reference: https://docs.gitlab.com/api/graphql/
-func Query() {
+func Query(x context.Context) {
 	c := gitlab.NewEnvironment()
 	defer c.Close()
-	x := context.Background()
 	runner := &RunnerResult{}
 	c.MustQuery(
 		x,

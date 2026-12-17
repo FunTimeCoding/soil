@@ -5,12 +5,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/passkey"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/types/passkey_user"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/types/user_query"
 )
 
 func (s *Service) enrollingUser(
 	userIdentifier string,
 ) (*passkey_user.User, error) {
-	u, e := s.store.UserByIdentifier(userIdentifier)
+	u, e := s.store.User(user_query.New().Identifier(userIdentifier))
 
 	if e != nil {
 		return nil, e

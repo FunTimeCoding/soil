@@ -1,6 +1,7 @@
 package notify
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/prometheus"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager"
@@ -14,6 +15,7 @@ import (
 )
 
 func worker(
+	x context.Context,
 	stop <-chan struct{},
 	c *alertmanager.Client,
 	p *prometheus.Client,
@@ -27,9 +29,10 @@ func worker(
 			return
 		default:
 			alerts, _ := c.MustAlerts(
+				x,
 				advanced_option.New(),
 				alert_filter.New(),
-				p.MustRules(),
+				p.MustRules(x),
 			)
 			now := alerts
 			add, stay, remove := difference(s.Alerts, now)

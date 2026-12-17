@@ -14,10 +14,10 @@ func reports(
 		Use:   "reports",
 		Short: "List generated reports",
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.GetReports(command.Context()))
+			t.EmitValue(c.GetReports(o.Context()))
 		},
 	}
 }

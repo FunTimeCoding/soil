@@ -7,10 +7,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/console"
 )
 
-func Watch() {
+func Watch(x context.Context) {
 	c := confluence.NewEnvironment()
 	defer c.Close()
-	x := context.Background()
 	f := constant.ConfluenceDense
 	console.Line("Watch")
 

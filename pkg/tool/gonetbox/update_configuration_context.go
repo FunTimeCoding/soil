@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/notation"
 	"github.com/funtimecoding/soil/pkg/terminal"
@@ -41,11 +40,7 @@ func updateConfigurationContext(
 		}
 
 		t.EmitValue(
-			c.UpdateConfigurationContext(
-				context.Background(),
-				arguments[0],
-				body,
-			),
+			c.UpdateConfigurationContext(o.Context(), arguments[0], body),
 		)
 	}
 	result.Flags().StringVar(

@@ -17,12 +17,15 @@ import (
 	"time"
 )
 
-func Locator(o *option.Wait) error {
+func Locator(
+	x context.Context,
+	o *option.Wait,
+) error {
 	if o.Contains == "" {
 		return fmt.Errorf("flag empty: contains")
 	}
 
-	x, cancel := context.WithTimeout(context.Background(), o.Timeout)
+	x, cancel := context.WithTimeout(x, o.Timeout)
 	defer cancel()
 	p := stall_client.New().Timeout(constant.RequestTimeout).Build()
 	defer p.Close()
@@ -70,6 +73,10 @@ func Locator(o *option.Wait) error {
 
 		select {
 		case <-x.Done():
+			if errors.Canceled(x.Err()) {
+				return x.Err()
+			}
+
 			panic("timeout")
 		case <-time.After(constant.Interval):
 			// pass

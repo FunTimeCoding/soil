@@ -1,6 +1,7 @@
 package prometheus
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/prometheus/parse"
 	"github.com/funtimecoding/soil/pkg/prometheus/result/generic/integer"
 	"github.com/funtimecoding/soil/pkg/strings"
@@ -8,11 +9,12 @@ import (
 )
 
 func (c *Client) QueryStructInteger(
+	x context.Context,
 	q string,
 	fallback int,
 	t time.Time,
 ) (*integer.Result, error) {
-	v, e := c.Query(q, t)
+	v, e := c.Query(x, q, t)
 
 	if e != nil {
 		return nil, e

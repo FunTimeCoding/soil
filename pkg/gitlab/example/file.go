@@ -6,9 +6,11 @@ import (
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/gitlab"
+	"github.com/funtimecoding/soil/pkg/gitlab/types/project_query"
+	"github.com/funtimecoding/soil/pkg/strings/join"
 )
 
-func File() {
+func File(x context.Context) {
 	a := argument.NewSimple("gitlab-file")
 	a.String(argumentConstant.Owner, "", "group or user")
 	a.String(argumentConstant.Repository, "", "repository name")
@@ -21,8 +23,10 @@ func File() {
 	file := a.GetString(argumentConstant.File)
 	g := gitlab.NewEnvironment()
 	defer g.Close()
-	x := context.Background()
-	p := g.MustProjectByName(x, owner, repository)
+	p := g.MustProject(
+		x,
+		project_query.New().Path(join.Slash([]string{owner, repository})),
+	)
 	f := g.MustFile(x, p.Identifier, branch, file)
 	console.Format("File: %+v\n", f)
 }

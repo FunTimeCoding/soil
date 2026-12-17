@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
 	"github.com/funtimecoding/soil/pkg/prometheus"
@@ -8,14 +9,14 @@ import (
 	"slices"
 )
 
-func Rule() {
+func Rule(x context.Context) {
 	f := consoleConstant.ExtendedColorFormat.Copy()
 	var severities []string
 	console.Line("Rules")
 	c := prometheus.NewEnvironment()
 	defer c.Close()
 
-	for _, r := range c.MustRules().Alert() {
+	for _, r := range c.MustRules(x).Alert() {
 		if r.RawAlert != nil {
 			console.Format("Alert: %s\n", r.Format(f))
 

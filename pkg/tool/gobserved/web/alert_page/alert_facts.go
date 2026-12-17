@@ -52,11 +52,11 @@ func alertFacts(
 		result.Row("Receivers", join.CommaSpace(a.Receivers))
 	}
 
-	if v := a.SilencedBy(); len(v) > 0 {
+	if v := a.Silences(); len(v) > 0 {
 		result.Row("Silenced by", join.CommaSpace(v))
 	}
 
-	if v := a.InhibitedBy(); len(v) > 0 {
+	if v := a.Inhibitors(); len(v) > 0 {
 		result.Row("Inhibited by", join.CommaSpace(v))
 	}
 

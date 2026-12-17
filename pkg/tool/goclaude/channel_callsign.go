@@ -1,6 +1,7 @@
 package goclaude
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/system/environment"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/constant"
@@ -8,6 +9,7 @@ import (
 )
 
 func channelCallsign(
+	x context.Context,
 	c *command_context.Context,
 	since time.Time,
 	interval time.Duration,
@@ -20,5 +22,5 @@ func channelCallsign(
 		return ""
 	}
 
-	return AwaitCallsign(c.LongClient(), session, since, interval)
+	return AwaitCallsign(x, c.LongClient(), session, since, interval)
 }

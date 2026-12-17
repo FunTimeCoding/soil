@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/spf13/cobra"
@@ -15,10 +14,10 @@ func listTunnelTerminations(
 		Use:   "list-tunnel-terminations",
 		Short: "List all NetBox tunnel terminations",
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.ListTunnelTerminations(context.Background()))
+			t.EmitValue(c.ListTunnelTerminations(o.Context()))
 		},
 	}
 }

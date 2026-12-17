@@ -24,6 +24,7 @@ func New(t *testing.T) *Tester {
 		Service:  service.New(store.New(d), n),
 		Notifier: n,
 		database: d,
+		t:        t,
 	}
 	t.Cleanup(result.Close)
 

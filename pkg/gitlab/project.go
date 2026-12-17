@@ -2,36 +2,35 @@ package gitlab
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
+	"github.com/funtimecoding/soil/pkg/gitlab/constant"
 	"github.com/funtimecoding/soil/pkg/gitlab/project"
+	"github.com/funtimecoding/soil/pkg/gitlab/types/project_query"
 	"gitlab.com/gitlab-org/api/client-go/v3"
 )
 
 func (c *Client) Project(
 	x context.Context,
-	identifier int64,
+	q *project_query.Query,
 ) (*project.Project, error) {
-	c.mutex.Lock()
-	p, okay := c.projectCache[identifier]
-	c.mutex.Unlock()
+	s := q.Criteria()
 
-	if okay {
-		return p, nil
+	switch s.Criterion {
+	case constant.ProjectIdentifierCriterion:
+		return c.cachedProject(x, s.Identifier)
+	case constant.ProjectPathCriterion:
+		result, _, e := c.client.Projects.GetProject(
+			s.Path,
+			nil,
+			gitlab.WithContext(x),
+		)
+
+		if e != nil {
+			return nil, wrapError(e)
+		}
+
+		return project.New(result), nil
+	default:
+		return nil, validation.New(constant.ProjectQueryUnset)
 	}
-
-	result, _, e := c.client.Projects.GetProject(
-		identifier,
-		nil,
-		gitlab.WithContext(x),
-	)
-
-	if e != nil {
-		return nil, wrapError(e)
-	}
-
-	p = project.New(result)
-	c.mutex.Lock()
-	c.projectCache[identifier] = p
-	c.mutex.Unlock()
-
-	return p, nil
 }

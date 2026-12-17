@@ -1,7 +1,6 @@
 package legacy_store
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/relational"
@@ -16,7 +15,7 @@ import (
 func DuplicateSummaries(t *testing.T) string {
 	t.Helper()
 	path := filepath.Join(t.TempDir(), "goclauded.sqlite")
-	d := lite.New(logger.New(context.Background()), path)
+	d := lite.New(logger.New(t.Context()), path)
 	defer relational.CloseMapper(d)
 	migrate.AutoMigrate(d)
 	s := store.New(d, func() time.Time { return time.Now().UTC() })

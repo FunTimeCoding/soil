@@ -2,9 +2,11 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/measure/file"
 	"github.com/funtimecoding/soil/pkg/measure/unit/measure_tester"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
 	"path/filepath"
+	"slices"
 	"testing"
 )
 
@@ -20,7 +22,8 @@ func TestScanHonorsIgnore(t *testing.T) {
 	r := measure_tester.Scan(root)
 	assert.Count(t, 4, r.Files)
 	assert.Count(t, 0, r.Unplaced)
-	v := r.ByPath()
+	v := slices.Clone(r.Files)
+	slices.SortStableFunc(v, file.ComparePath)
 	assert.String(t, filepath.Join(root, ".gitignore"), v[0].Path)
 	assert.String(t, filepath.Join(root, "keep.go"), v[1].Path)
 	assert.String(t, filepath.Join(root, "nested/.gitignore"), v[2].Path)

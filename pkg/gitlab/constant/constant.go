@@ -43,16 +43,16 @@ const (
 )
 
 const (
-	JobSuccess            = "success"
-	JobFail               = "failed"
-	JobRunning            = "running"
-	JobPending            = "pending"
-	JobCreated            = "created"
-	JobPreparing          = "preparing"
-	JobWaitingForResource = "waiting_for_resource"
-	JobCanceled           = "canceled"
-	JobSkipped            = "skipped"
-	JobManual             = "manual"
+	JobSuccess          = "success"
+	JobFail             = "failed"
+	JobRunning          = "running"
+	JobPending          = "pending"
+	JobCreated          = "created"
+	JobPreparing        = "preparing"
+	JobAwaitingResource = "waiting_for_resource"
+	JobCanceled         = "canceled"
+	JobSkipped          = "skipped"
+	JobManual           = "manual"
 )
 
 var DefaultListOptions = gitlab.ListOptions{Page: 0, PerPage: 100}
@@ -93,3 +93,4 @@ var (
 
 const TraceTimeoutMatch = "ERROR: Job failed (system failure): prepare environment: waiting for pod running: timed out waiting for pod to start."
 const RequestOpenAlias = "open"
+const ProjectQueryUnset = "a project query names no criterion"

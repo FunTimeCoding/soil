@@ -10,14 +10,14 @@ import (
 	"time"
 )
 
-func Changelog() {
+func Changelog(x context.Context) {
 	k := environment.Required(constant.JiraDefaultProjectKeyEnvironment)
 	j := common.Jira()
 	defer j.Close()
 	console.Line("Search (with changelog)...")
 	start := time.Now()
 	issues := j.MustSearch(
-		context.Background(),
+		x,
 		"project = %s AND status NOT IN (Backlog, Closed) ORDER BY updated ASC",
 		k,
 	)

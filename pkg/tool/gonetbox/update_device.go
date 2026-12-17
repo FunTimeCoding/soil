@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/client"
@@ -31,7 +30,7 @@ func updateDevice(
 		Short: "Update device fields",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			body := client.UpdateDeviceRequest{}
@@ -86,9 +85,7 @@ func updateDevice(
 
 			body.CustomFields = customFields()
 			body.LocalContext = localContext()
-			t.EmitValue(
-				c.UpdateDevice(context.Background(), arguments[0], body),
-			)
+			t.EmitValue(c.UpdateDevice(o.Context(), arguments[0], body))
 		},
 	}
 	customFields = customFieldFlag(result)

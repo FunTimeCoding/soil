@@ -20,7 +20,12 @@ func TestHostCommandRunsModuleOnGroupMember(t *testing.T) {
 	o.Service()
 	o.AwaitRun()
 	o.DefineHostCommand()
-	result, e := o.Service().HostCommand("alfa", "charlie", "delta")
+	result, e := o.Service().HostCommand(
+		t.Context(),
+		"alfa",
+		"charlie",
+		"delta",
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "success", result.Record.Status)
 	assert.String(t, "alfa", result.Record.Scope)
@@ -53,7 +58,7 @@ func TestHostCommandWithoutHostRunsWholeGroup(t *testing.T) {
 	o.AwaitRun()
 	o.DefineHostCommand()
 	o.MatchNoHosts()
-	result, e := o.Service().HostCommand("alfa", "", "delta")
+	result, e := o.Service().HostCommand(t.Context(), "alfa", "", "delta")
 	assert.FatalOnError(t, e)
 	assert.String(t, "error", result.Record.Status)
 	assert.Any(
@@ -89,7 +94,12 @@ func TestHostCommandRunsAgainstNetboxInventory(t *testing.T) {
 	o.Service()
 	o.AwaitRun()
 	o.DefineHostCommand()
-	result, e := o.Service().HostCommand("alfa", "charlie", "delta")
+	result, e := o.Service().HostCommand(
+		t.Context(),
+		"alfa",
+		"charlie",
+		"delta",
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "success", result.Record.Status)
 	arguments, okay := o.Captured(constant.FixtureAdHoc)
@@ -118,7 +128,7 @@ func TestHostCommandFailsWhenNetboxInventoryFails(t *testing.T) {
 	o.Service()
 	o.AwaitRun()
 	o.DefineHostCommand()
-	_, e := o.Service().HostCommand("alfa", "charlie", "delta")
+	_, e := o.Service().HostCommand(t.Context(), "alfa", "charlie", "delta")
 	assert.Error(t, e)
 	_, ran := o.Captured(constant.FixtureAdHoc)
 	assert.False(t, ran)
@@ -130,7 +140,7 @@ func TestHostCommandOutsideGroupInvalid(t *testing.T) {
 	o.AwaitRun()
 	o.DefineHostCommand()
 	o.MatchNoHosts()
-	_, e := o.Service().HostCommand("alfa", "charlie", "delta")
+	_, e := o.Service().HostCommand(t.Context(), "alfa", "charlie", "delta")
 	assert.True(t, validation.Is(e))
 	_, okay := o.Captured(constant.FixtureAdHoc)
 	assert.False(t, okay)
@@ -144,7 +154,7 @@ func TestUnknownHostCommandNotFound(t *testing.T) {
 	o.Service()
 	o.AwaitRun()
 	o.DefineHostCommand()
-	_, e := o.Service().HostCommand("echo", "charlie", "delta")
+	_, e := o.Service().HostCommand(t.Context(), "echo", "charlie", "delta")
 	assert.True(t, not_found.Is(e))
 }
 
@@ -152,7 +162,7 @@ func TestHostCommandWithoutDefinitionsNotFound(t *testing.T) {
 	o := service_tester.New(t, nil)
 	o.Service()
 	o.AwaitRun()
-	_, e := o.Service().HostCommand("alfa", "charlie", "delta")
+	_, e := o.Service().HostCommand(t.Context(), "alfa", "charlie", "delta")
 	assert.True(t, not_found.Is(e))
 }
 
@@ -162,7 +172,12 @@ func TestFailedHostCommandRecordedAsError(t *testing.T) {
 	o.AwaitRun()
 	o.DefineHostCommand()
 	o.FailHostCommand()
-	result, e := o.Service().HostCommand("alfa", "charlie", "delta")
+	result, e := o.Service().HostCommand(
+		t.Context(),
+		"alfa",
+		"charlie",
+		"delta",
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "error", result.Record.Status)
 	assert.Any(
@@ -180,6 +195,6 @@ func TestHostCommandAfterStopUnavailable(t *testing.T) {
 	o.AwaitRun()
 	o.DefineHostCommand()
 	o.Stop()
-	_, e := o.Service().HostCommand("alfa", "charlie", "delta")
+	_, e := o.Service().HostCommand(t.Context(), "alfa", "charlie", "delta")
 	assert.True(t, unavailable.Is(e))
 }

@@ -1,7 +1,6 @@
 package worker_tester
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/unit/service_tester"
@@ -21,7 +20,7 @@ func New(
 	w := worker.New(
 		v.Record,
 		constant.PollInterval,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		y,
 		s.Reporter,
 	)

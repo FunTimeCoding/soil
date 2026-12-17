@@ -1,15 +1,17 @@
 package prometheus
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"time"
 )
 
 func (c *Client) QueryFloat(
+	x context.Context,
 	q string,
 	t time.Time,
 ) (float64, error) {
-	result, e := c.QueryFloats(q, t)
+	result, e := c.QueryFloats(x, q, t)
 
 	if e != nil {
 		return 0, e

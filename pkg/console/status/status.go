@@ -6,8 +6,8 @@ import (
 )
 
 type Status struct {
-	bubbles    []string
-	lines      []string
-	linesByTag []*tag_line.Line
-	format     *option.Format
+	bubbles  []string
+	lines    []string
+	tagLines []*tag_line.Line
+	format   *option.Format
 }

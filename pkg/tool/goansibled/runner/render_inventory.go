@@ -8,13 +8,13 @@ import (
 	"path/filepath"
 )
 
-func (r *Runner) renderInventory() (string, error) {
+func (r *Runner) renderInventory(x context.Context) (string, error) {
 	if r.inventory == nil {
 		return "", nil
 	}
 
 	markup, e := r.inventory.AnsibleInventoryMarkup(
-		context.Background(),
+		x,
 		gonetboxdConstant.AnsibleField,
 		r.site,
 		r.tenant,

@@ -1,27 +1,33 @@
 package main
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/argument"
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
 	"github.com/funtimecoding/soil/pkg/instrument"
+	"github.com/funtimecoding/soil/pkg/interrupt"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd"
 	goraiddConstant "github.com/funtimecoding/soil/pkg/tool/goraidd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/option"
 )
 
 func main() {
-	s := instrument.New(goraiddConstant.Identity)
-	defer func() { s.Flush(recover()) }()
-	a := argument.NewInstance(goraiddConstant.Identity)
-	a.Web()
-	a.Database()
-	a.Parse()
-	o := option.New()
-	o.PostgresLocator = a.GetString(argumentConstant.Postgres)
-	o.LitePath = a.GetString(argumentConstant.Lite)
-	o.LogCachePath = "/srv/arcdps-config"
-	o.ElitePath = "/srv/elite-insights"
-	o.OutputPath = "/srv/gw2-report"
-	o.Read(a)
-	goraidd.Run(o, s)
+	interrupt.RunDaemon(
+		func(x context.Context) {
+			s := instrument.New(x, goraiddConstant.Identity)
+			defer func() { s.Flush(recover()) }()
+			a := argument.NewInstance(goraiddConstant.Identity)
+			a.Web()
+			a.Database()
+			a.Parse()
+			o := option.New()
+			o.PostgresLocator = a.GetString(argumentConstant.Postgres)
+			o.LitePath = a.GetString(argumentConstant.Lite)
+			o.LogCachePath = "/srv/arcdps-config"
+			o.ElitePath = "/srv/elite-insights"
+			o.OutputPath = "/srv/gw2-report"
+			o.Read(a)
+			goraidd.Run(x, o, s)
+		},
+	)
 }

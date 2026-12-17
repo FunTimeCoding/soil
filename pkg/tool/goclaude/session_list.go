@@ -1,7 +1,6 @@
 package goclaude
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
 	"github.com/spf13/cobra"
@@ -17,7 +16,7 @@ func sessionList(c *command_context.Context) *cobra.Command {
 		Short: "List all sessions",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			params := &client.GetSessionsParams{Peek: &peek}
@@ -34,9 +33,7 @@ func sessionList(c *command_context.Context) *cobra.Command {
 				params.Offset = &offset
 			}
 
-			c.Terminal().EmitValue(
-				c.Client().GetSessions(context.Background(), params),
-			)
+			c.Terminal().EmitValue(c.Client().GetSessions(o.Context(), params))
 		},
 	}
 	result.Flags().BoolVar(

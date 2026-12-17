@@ -15,7 +15,7 @@ func (s *Service) Status(
 		x,
 		instance,
 		func(c face.PrometheusClient) (v1.RuntimeinfoResult, error) {
-			return c.Status()
+			return c.Status(x)
 		},
 	)
 }

@@ -15,7 +15,7 @@ func (s *Service) DeleteSilence(
 		x,
 		instance,
 		func(c face.AlertmanagerClient) (struct{}, error) {
-			return struct{}{}, c.DeleteSilence(identifier)
+			return struct{}{}, c.DeleteSilence(x, identifier)
 		},
 	)
 

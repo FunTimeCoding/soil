@@ -14,10 +14,9 @@ import (
 	"strings"
 )
 
-func Tabs() {
+func Tabs(x context.Context) {
 	c := chromium.NewEnvironment()
 	defer c.Close()
-	x := context.Background()
 
 	for _, t := range c.MustTabs(x) {
 		if t.Type != constant.ChromiumPageTabType {

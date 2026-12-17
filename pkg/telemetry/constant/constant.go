@@ -14,9 +14,10 @@ const (
 
 	User = "user"
 
-	Success = "success"
-	Error   = "error"
-	Blocked = "blocked"
+	Success     = "success"
+	Error       = "error"
+	Blocked     = "blocked"
+	Interrupted = "interrupted"
 
 	Baseline = "baseline"
 	Domain   = "domain"

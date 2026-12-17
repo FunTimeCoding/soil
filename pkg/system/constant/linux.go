@@ -38,8 +38,7 @@ const (
 	SystemdLoadStateProperty   = "LoadState"
 	SystemdResultProperty      = "Result"
 
-	SystemdUnixTimestamp = "--timestamp=unix"
-	SystemdUnixPrefix    = "@"
+	SystemdUnixPrefix = "@"
 )
 
 var (

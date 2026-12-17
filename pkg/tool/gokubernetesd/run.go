@@ -1,6 +1,7 @@
 package gokubernetesd
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/lifecycle"
@@ -14,6 +15,7 @@ import (
 )
 
 func Run(
+	x context.Context,
 	o *option.Server,
 	i face.Instrument,
 ) error {
@@ -44,7 +46,7 @@ func Run(
 		).WithMiddleware(web.RecoveryMiddleware(r)),
 	).WithServer(
 		server.New(constant.Identity, &o.Metric, r, m.Mount),
-	).Serve()
+	).Serve(x)
 
 	return nil
 }

@@ -7,10 +7,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/console"
 )
 
-func printIframeRoots(c *chromium.Client) {
+func printIframeRoots(x context.Context, c *chromium.Client) {
 	console.Line("=== iframe target root frames ===")
 
-	for _, t := range c.MustTabs(context.Background()) {
+	for _, t := range c.MustTabs(x) {
 		if t.Type != constant.ChromiumIframeTabType {
 			continue
 		}

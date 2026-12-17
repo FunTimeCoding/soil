@@ -8,11 +8,10 @@ import (
 )
 
 func readUser(
+	x context.Context,
 	n *netbox.Client,
 	f *option.Format,
 ) {
-	x := context.Background()
-
 	for _, g := range n.MustUserGroups(x) {
 		console.Format("UserGroup: %s\n", g.Format(f))
 	}

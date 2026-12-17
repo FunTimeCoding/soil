@@ -72,6 +72,7 @@ clock itself. From `pkg/tool/gonetboxd/run.go`:
 
 ```go
 func Run(
+	x context.Context,
 	o *option.Netbox,
 	i face.Instrument,
 ) {
@@ -81,7 +82,7 @@ func Run(
 	m := metric.New()
 	d := daemon.New(o, l, r, t, m)
 	defer d.Close()
-	errors.PanicOnError(d.Wait(context.Background()))
+	errors.PanicOnError(d.Wait(x))
 	c := lifecycle.New(l)
 	c.WithWorkers(d.Workers()...)
 	c.WithServer(
@@ -93,14 +94,17 @@ func Run(
 			r,
 			d.Mount,
 		).WithMiddleware(d.Recovery(r)),
-	).Serve()
+	).Serve(x)
 }
 ```
 
 The order matters. `d.Close()` is deferred before the lifecycle starts, so the
 daemon closes after every worker and server it handed over. `d.Wait` holds the
 start until every required peer answers, and `Workers()` comes back guards
-first.
+first. `x` is the process root its `main` makes with
+`go:pkg/interrupt.DaemonContext` (`lifecycle.md`): a signal during `Wait` ends
+it as surely as one during `Serve`, and either way the deferred `Close` runs
+(`TestAwaitingPeerStopsWhenCallerStops`).
 
 Every server is `server.New(identity, &o.Web, r, setup)`, and the option
 decides the guarding: its tokens guard `Token` and `Session` routes, and with

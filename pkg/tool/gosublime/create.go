@@ -12,7 +12,7 @@ func create(x *Context) *cobra.Command {
 		Short: "Create a scratch view",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
 			body := client.CreateViewJSONRequestBody{
@@ -24,7 +24,7 @@ func create(x *Context) *cobra.Command {
 				body.Syntax = &syntax
 			}
 
-			x.Terminal.EmitValue(x.Client.CreateView(command.Context(), body))
+			x.Terminal.EmitValue(x.Client.CreateView(c.Context(), body))
 		},
 	}
 	result.Flags().StringVar(&syntax, "syntax", "", "syntax name")

@@ -1,7 +1,15 @@
 package main
 
-import "github.com/funtimecoding/soil/pkg/system/macos/check/wdutil"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/interrupt"
+	"github.com/funtimecoding/soil/pkg/system/macos/check/wdutil"
+)
 
 func main() {
-	wdutil.Check()
+	interrupt.RunDaemon(
+		func(x context.Context) {
+			wdutil.Check(x)
+		},
+	)
 }

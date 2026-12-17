@@ -11,6 +11,7 @@ import (
 )
 
 func Listener(
+	x context.Context,
 	f *assistant_server.Server,
 	r *memory.Memory,
 	received chan *message.Message,
@@ -18,7 +19,7 @@ func Listener(
 	return assistant.New(
 		f.Host(),
 		"alfa",
-		logger.New(context.Background()),
+		logger.New(x),
 		r,
 		assistant.WithSubscriber(
 			func(m *message.Message) {

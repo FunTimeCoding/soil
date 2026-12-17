@@ -8,11 +8,10 @@ import (
 )
 
 func readIPAM(
+	x context.Context,
 	n *netbox.Client,
 	f *option.Format,
 ) {
-	x := context.Background()
-
 	for _, t := range n.MustServiceTemplates(x) {
 		console.Format("ServiceTemplate: %s\n", t.Format(f))
 	}

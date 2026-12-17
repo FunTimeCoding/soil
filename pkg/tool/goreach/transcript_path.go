@@ -1,6 +1,7 @@
 package goreach
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/not_selected"
 	lintConstant "github.com/funtimecoding/soil/pkg/lint/constant"
@@ -9,6 +10,7 @@ import (
 )
 
 func TranscriptPath(
+	x context.Context,
 	flag string,
 	positionals []string,
 	identifier string,
@@ -19,7 +21,7 @@ func TranscriptPath(
 	}
 
 	if len(positionals) > 0 {
-		resolved, e := resolveSession(positionals[0])
+		resolved, e := resolveSession(x, positionals[0])
 
 		if e != nil {
 			return "", e

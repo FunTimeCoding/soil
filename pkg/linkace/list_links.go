@@ -13,7 +13,7 @@ func (c *Client) ListLinks(
 	p := 1
 
 	for {
-		r, e := c.LinksByListPage(x, identifier, p)
+		r, e := c.ListLinksPage(x, identifier, p)
 
 		if e != nil {
 			return nil, e

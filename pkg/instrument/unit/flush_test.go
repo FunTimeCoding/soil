@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/identity"
@@ -15,6 +16,7 @@ import (
 func TestFlushDeliversReportedEvent(t *testing.T) {
 	received := sentry_receiver.New(t)
 	i := instrument.New(
+		context.Background(),
 		identity.New(
 			stringsConstant.LowerAlfa,
 			stringsConstant.LowerAlfa,
@@ -33,6 +35,7 @@ func TestFlushDeliversReportedEvent(t *testing.T) {
 func TestCloseDeliversEventsQueuedBehindSlowSend(t *testing.T) {
 	received := sentry_receiver.NewDelayed(t, 20*time.Millisecond)
 	i := instrument.New(
+		context.Background(),
 		identity.New(
 			stringsConstant.LowerAlfa,
 			stringsConstant.LowerAlfa,

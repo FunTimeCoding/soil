@@ -7,10 +7,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/console"
 )
 
-func User() {
+func User(x context.Context) {
 	c := confluence.NewEnvironment()
 	defer c.Close()
-	console.Line(
-		c.MustUser(context.Background()).Format(constant.ConfluenceFormat),
-	)
+	console.Line(c.MustUser(x).Format(constant.ConfluenceFormat))
 }

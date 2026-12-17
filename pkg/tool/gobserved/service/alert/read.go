@@ -27,9 +27,9 @@ func (s *Service) read(
 	var t *statistic.Statistic
 	g := p.AlertmanagerGuard().Attempt(
 		x,
-		func(context.Context) error {
+		func(y context.Context) error {
 			var h error
-			v, t, h = p.Alertmanager().Alerts(o, f, r)
+			v, t, h = p.Alertmanager().Alerts(y, o, f, r)
 
 			return h
 		},

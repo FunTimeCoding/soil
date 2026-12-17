@@ -7,7 +7,7 @@ import (
 )
 
 func (c *Client) Selectors(
-	_ context.Context,
+	x context.Context,
 	query string,
 ) ([]*selector.Selector, error) {
 	if c.Failure != nil {

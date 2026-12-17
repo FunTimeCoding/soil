@@ -15,6 +15,14 @@ registered server or worker a second time. When registration depends on a
 condition, keep the lifecycle in a variable and add to it; `Serve`
 closes it either way.
 
+`Serve(x)` runs every component, waits until the process root `x` ends, and
+closes; the lifecycle catches no signal itself. The root is
+`go:pkg/interrupt.DaemonContext`, made in the daemon's `main`: SIGINT, SIGTERM
+or SIGHUP cancels it, nothing ends the process on a timer, and a second signal
+exits 130 at once, so a `Close` that hangs can still be stopped. A daemon that
+stops on a signal therefore runs its `Close` and exits 0
+(`TestServeServesWhileRootIsLive`, `TestWithoutGraceSecondSignalExitsAtOnce`).
+
 The builder closes what it built, and a type owns what its `Close` reaches.
 Embedding a closable promotes its `Close`, which claims that ownership, so a
 type embeds one only when it built it or declares a `Close` of its own that

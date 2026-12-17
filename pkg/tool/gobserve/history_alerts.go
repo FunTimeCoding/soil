@@ -15,14 +15,14 @@ func historyAlerts(
 		Short: "List every recorded alert with the name across the 30-day retention",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			m *cobra.Command,
 			arguments []string,
 		) {
 			o := c.Observe()
 			defer o.Close()
 			t.EmitValue(
 				o.GetHistory(
-					command.Context(),
+					m.Context(),
 					&client.GetHistoryParams{Name: &arguments[0]},
 				),
 			)

@@ -1,8 +1,11 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+)
 
-func (s *Service) reindexRewritten(identifiers []int64) ([]*record.Memory, error) {
+func (s *Service) reindexRewritten(x context.Context, identifiers []int64) ([]*record.Memory, error) {
 	var result []*record.Memory
 
 	for _, identifier := range identifiers {
@@ -12,7 +15,7 @@ func (s *Service) reindexRewritten(identifiers []int64) ([]*record.Memory, error
 			return nil, e
 		}
 
-		s.index(m)
+		s.index(x, m)
 		result = append(result, m)
 	}
 

@@ -7,7 +7,7 @@ import (
 
 func (r *Tester) Check(command string) (string, []string) {
 	r.t.Helper()
-	g := grant.New(r.Mock, r.Session)
+	g := grant.New(r.t.Context(), r.Mock, r.Session)
 
 	return guard.GrantedBlockReason("darwin", command, g), g.Asks()
 }

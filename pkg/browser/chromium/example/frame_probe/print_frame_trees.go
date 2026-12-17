@@ -7,10 +7,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/console"
 )
 
-func printFrameTrees(c *chromium.Client) {
+func printFrameTrees(x context.Context, c *chromium.Client) {
 	console.Line("=== Page.getFrameTree per page tab ===")
 
-	for _, t := range c.MustTabs(context.Background()) {
+	for _, t := range c.MustTabs(x) {
 		if t.Type != constant.ChromiumPageTabType {
 			continue
 		}

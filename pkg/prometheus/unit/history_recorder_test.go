@@ -3,6 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/store/record"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/types/record_query"
 	"github.com/funtimecoding/soil/pkg/prometheus/unit/history_tester"
 	"testing"
 	"time"
@@ -39,7 +40,7 @@ func TestObserveResolvesGoneAlert(t *testing.T) {
 	later := history_tester.Moment().Add(5 * time.Minute)
 	o := r.Observe("alfa", later)
 	assert.Integer(t, 0, o.Firing)
-	v, e := r.Store.ByIdentifiers([]uint{1})
+	v, e := r.Store.Records(record_query.New().Identifiers([]uint{1}))
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, v)
 	assert.True(t, v[0].End != nil && v[0].End.Equal(later))

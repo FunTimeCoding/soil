@@ -1,7 +1,6 @@
 package goclaude
 
 import (
-	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
@@ -15,10 +14,10 @@ func sessionRead(c *command_context.Context) *cobra.Command {
 		Short: "Read the blocks around one search hit",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			identifier := resolveSession(c, arguments[0])
+			identifier := resolveSession(o.Context(), c, arguments[0])
 
 			if identifier == "" {
 				return
@@ -31,7 +30,7 @@ func sessionRead(c *command_context.Context) *cobra.Command {
 			}
 
 			r, e := c.Client().GetSessionWindow(
-				context.Background(),
+				o.Context(),
 				identifier,
 				parameters,
 			)

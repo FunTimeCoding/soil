@@ -8,11 +8,10 @@ import (
 )
 
 func readTunnel(
+	x context.Context,
 	n *netbox.Client,
 	f *option.Format,
 ) {
-	x := context.Background()
-
 	for _, g := range n.MustTunnelGroups(x) {
 		console.Format("TunnelGroup: %s\n", g.Format(f))
 	}

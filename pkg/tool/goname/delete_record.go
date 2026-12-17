@@ -16,11 +16,11 @@ func deleteRecord(
 		Short: "Delete a record",
 		Args:  cobra.ExactArgs(3),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			z := zoneByName(c, arguments[0], t)
-			c.DeleteRecord(z, arguments[1], arguments[2])
+			z := findZone(o.Context(), c, arguments[0], t)
+			c.DeleteRecord(o.Context(), z, arguments[1], arguments[2])
 			console.Format(
 				"deleted %s %s.%s\n",
 				arguments[2],

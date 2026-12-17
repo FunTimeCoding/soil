@@ -17,12 +17,12 @@ func listRecords(
 		Short: "List records in a zone",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			z := zoneByName(c, arguments[0], t)
+			z := findZone(o.Context(), c, arguments[0], t)
 
-			for _, r := range c.Records(z) {
+			for _, r := range c.Records(o.Context(), z) {
 				console.Format(
 					"%s %s %s\n",
 					r.Type,

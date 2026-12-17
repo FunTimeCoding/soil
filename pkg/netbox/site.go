@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/ambiguous"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
+	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/site"
 )
 
@@ -12,11 +13,13 @@ func (c *Client) Site(
 	x context.Context,
 	n string,
 ) (*site.Site, error) {
-	result, e := c.SitesByName(x, n)
+	listed, _, e := c.client.DcimAPI.DcimSitesList(x).Name([]string{n}).Execute()
 
 	if e != nil {
-		return nil, e
+		return nil, refusal.Classify(e)
 	}
+
+	result := site.NewSlice(listed.Results)
 
 	if len(result) == 0 {
 		return nil, not_found.New(constant.SiteKind, n)

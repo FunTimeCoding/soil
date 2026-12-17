@@ -9,6 +9,7 @@ import (
 )
 
 func (s *Service) finish(
+	x context.Context,
 	k *watched_request.Key,
 	subscriptions []subscription.Subscription,
 	line string,
@@ -17,7 +18,7 @@ func (s *Service) finish(
 
 	for _, v := range subscriptions {
 		e := s.digests.Notify(
-			context.Background(),
+			x,
 			v.Callsign,
 			fmt.Sprintf("[%s] %s, stopped watching", v.Label(), line),
 			goclaudedConstant.DeliveryQueued,

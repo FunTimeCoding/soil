@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	gonetboxdConstant "github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
@@ -20,11 +19,11 @@ func ansibleInventory(
 		Short: "Print the Ansible inventory NetBox describes, one group per field value",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			markup, e := c.AnsibleInventoryMarkup(
-				context.Background(),
+				o.Context(),
 				field,
 				site,
 				tenant,

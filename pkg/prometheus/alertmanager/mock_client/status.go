@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/prometheus/alertmanager/api/v2/models"
+import (
+	"context"
+	"github.com/prometheus/alertmanager/api/v2/models"
+)
 
-func (c *Client) Status() (*models.AlertmanagerStatus, error) {
+func (c *Client) Status(x context.Context) (*models.AlertmanagerStatus, error) {
 	if c.failure != nil {
 		return nil, c.failure
 	}

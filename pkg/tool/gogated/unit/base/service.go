@@ -1,7 +1,6 @@
 package base
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
@@ -43,7 +42,7 @@ func (s *Server) Service() *service.Service {
 			constant.DirectoryPeer,
 			constant.DirectoryPeer,
 			s.directory,
-			logger.New(context.Background()),
+			logger.New(s.t.Context()),
 			s.Reporter,
 		)
 		s.t.Cleanup(g.Close)

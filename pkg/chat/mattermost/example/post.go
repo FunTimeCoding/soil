@@ -5,9 +5,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/common"
 )
 
-func Post() {
+func Post(x context.Context) {
 	m := common.Mattermost()
-	x := context.Background()
 	defer m.Close()
 	m.MustPostDefault(x, "Hello friend")
 }

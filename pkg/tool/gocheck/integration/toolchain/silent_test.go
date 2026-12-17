@@ -28,7 +28,12 @@ func TestRunPrintsNothing(t *testing.T) {
 }
 
 func TestReachWithoutSessionIsErrorNotExit(t *testing.T) {
-	_, e := gocheck.Transcript(constant.OwnSession, "", t.TempDir())
+	_, e := gocheck.Transcript(
+		t.Context(),
+		constant.OwnSession,
+		"",
+		t.TempDir(),
+	)
 	assert.True(t, not_selected.Is(e))
 }
 

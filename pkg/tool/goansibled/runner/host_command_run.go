@@ -1,6 +1,7 @@
 package runner
 
 import (
+	"context"
 	provisionConstant "github.com/funtimecoding/soil/pkg/provision/constant"
 	"github.com/funtimecoding/soil/pkg/provision/types/command_run"
 	"github.com/funtimecoding/soil/pkg/system"
@@ -12,6 +13,7 @@ import (
 )
 
 func (r *Runner) hostCommandRun(
+	x context.Context,
 	command string,
 	host string,
 	source string,
@@ -22,7 +24,7 @@ func (r *Runner) hostCommandRun(
 		return nil, e
 	}
 
-	inventoryDirectory, f := r.renderInventory()
+	inventoryDirectory, f := r.renderInventory(x)
 
 	if f != nil {
 		return nil, f

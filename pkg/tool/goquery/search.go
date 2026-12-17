@@ -1,7 +1,6 @@
 package goquery
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/generated/client"
@@ -23,7 +22,7 @@ func search(
 		Short: "Search indexed documents",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			mode := client.Hybrid
@@ -54,7 +53,7 @@ func search(
 				params.Metadata = &metadata
 			}
 
-			t.EmitValue(c.GetSearch(context.Background(), params))
+			t.EmitValue(c.GetSearch(o.Context(), params))
 		},
 	}
 	result.Flags().IntVar(&limit, "limit", 10, "Maximum number of results")

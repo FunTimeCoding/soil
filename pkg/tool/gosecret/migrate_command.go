@@ -22,16 +22,10 @@ func migrateCommand(
 		Long:  "The values come from the manifest itself and are read back from the store before anything is written; a .decoded.txt that differs from the manifest stops the migration. The manifest keeps its file name and becomes an ExternalSecret of the same name, and the .decoded.txt beside it is removed.",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			r, e := Migrate(
-				command.Context(),
-				c,
-				arguments[0],
-				namespace,
-				store,
-			)
+			r, e := Migrate(o.Context(), c, arguments[0], namespace, store)
 
 			if e != nil {
 				t.Exitf("%v\n", e)

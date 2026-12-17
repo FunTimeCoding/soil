@@ -14,20 +14,20 @@ func TestCodenameOutputReadsPackagesAndCandidates(t *testing.T) {
 	assert.String(t, "trixie", s.Release)
 	assert.String(t, "9.12.48+deb13-amd64", *s.Kernel)
 	assert.Count(t, 4, s.Packages)
-	byName := map[string]string{}
+	candidates := map[string]string{}
 
 	for _, p := range s.Packages {
 		assert.True(t, p.Source != "" && p.SourceVersion != "")
 
 		if p.Candidate != nil {
-			byName[p.Name] = *p.Candidate
+			candidates[p.Name] = *p.Candidate
 		}
 	}
 
-	assert.String(t, "8.6.1-1", byName["libtango5"])
-	assert.String(t, "2.91-13", byName["libuniform6"])
-	assert.String(t, "2.91-14", byName["libuniform6:i386"])
-	_, upgradable := byName["tango-utils"]
+	assert.String(t, "8.6.1-1", candidates["libtango5"])
+	assert.String(t, "2.91-13", candidates["libuniform6"])
+	assert.String(t, "2.91-14", candidates["libuniform6:i386"])
+	_, upgradable := candidates["tango-utils"]
 	assert.False(t, upgradable)
 }
 

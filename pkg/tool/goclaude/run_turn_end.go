@@ -7,11 +7,12 @@ import (
 )
 
 func RunTurnEnd(
+	x context.Context,
 	c face.Client,
 	session string,
 ) {
 	if e := c.PostTurnEnd(
-		context.Background(),
+		x,
 		client.PostTurnEndJSONRequestBody{Session: session},
 	); e != nil {
 		return

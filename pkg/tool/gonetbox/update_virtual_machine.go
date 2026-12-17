@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/client"
@@ -27,7 +26,7 @@ func updateVirtualMachine(
 		Short: "Update virtual machine fields",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			body := client.UpdateVirtualMachineRequest{}
@@ -66,13 +65,7 @@ func updateVirtualMachine(
 
 			body.CustomFields = customFields()
 			body.LocalContext = localContext()
-			t.EmitValue(
-				c.UpdateVirtualMachine(
-					context.Background(),
-					arguments[0],
-					body,
-				),
-			)
+			t.EmitValue(c.UpdateVirtualMachine(o.Context(), arguments[0], body))
 		},
 	}
 	customFields = customFieldFlag(result)

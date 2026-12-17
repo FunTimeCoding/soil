@@ -1,7 +1,6 @@
 package goatlassian
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/face"
 	"github.com/spf13/cobra"
@@ -16,12 +15,12 @@ func updateComment(
 		Short: "Update a Jira issue comment",
 		Args:  cobra.ExactArgs(3),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			t.EmitDone(
 				c.UpdateComment(
-					context.Background(),
+					o.Context(),
 					arguments[0],
 					arguments[1],
 					arguments[2],

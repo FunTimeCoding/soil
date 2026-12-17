@@ -1,7 +1,6 @@
 package goatlassian
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/face"
 	"github.com/spf13/cobra"
@@ -17,10 +16,10 @@ func deletePage(
 		Short: "Delete a Confluence page (or its draft)",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			t.EmitDone(c.DeletePage(context.Background(), arguments[0], draft))
+			t.EmitDone(c.DeletePage(o.Context(), arguments[0], draft))
 		},
 	}
 	result.Flags().BoolVar(

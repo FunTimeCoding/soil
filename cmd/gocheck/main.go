@@ -1,8 +1,10 @@
 package main
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/argument"
 	"github.com/funtimecoding/soil/pkg/instrument"
+	"github.com/funtimecoding/soil/pkg/interrupt"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/system/environment"
 	"github.com/funtimecoding/soil/pkg/terminal"
@@ -16,26 +18,32 @@ import (
 )
 
 func main() {
-	s := instrument.NewCommandLine(gocheckConstant.Identity)
-	defer func() { s.Flush(recover()) }()
-	t := terminal.New(s)
-	var daemon func() face.Client
+	interrupt.Run(
+		func(x context.Context) {
+			s := instrument.NewCommandLine(x, gocheckConstant.Identity)
+			defer func() { s.Flush(recover()) }()
+			t := terminal.New(s)
+			var daemon func() face.Client
 
-	if environment.Exists(gosourcedConstant.HostEnvironment) ||
-		environment.Exists(gosourcedConstant.PortEnvironment) {
-		daemon = func() face.Client { return client.NewEnvironment() }
-	}
+			if environment.Exists(gosourcedConstant.HostEnvironment) ||
+				environment.Exists(gosourcedConstant.PortEnvironment) {
+				daemon = func() face.Client { return client.NewEnvironment() }
+			}
 
-	o := gocheck.New(
-		t,
-		option.NewInvocation(
-			system.WorkDirectory(),
-			system.Home(),
-			environment.Optional(goclaudeConstant.SessionIdentifierEnvironment),
-			daemon,
-		),
+			o := gocheck.New(
+				t,
+				option.NewInvocation(
+					system.WorkDirectory(),
+					system.Home(),
+					environment.Optional(
+						goclaudeConstant.SessionIdentifierEnvironment,
+					),
+					daemon,
+				),
+			)
+			argument.CobraInstrument(o, s)
+			argument.CobraStamp(o, gocheckConstant.Identity)
+			argument.CobraExecute(x, o)
+		},
 	)
-	argument.CobraInstrument(o, s)
-	argument.CobraStamp(o, gocheckConstant.Identity)
-	argument.CobraExecute(o)
 }

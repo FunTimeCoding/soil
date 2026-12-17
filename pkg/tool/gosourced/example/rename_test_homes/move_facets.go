@@ -14,6 +14,7 @@ import (
 )
 
 func moveFacets(
+	x context.Context,
 	s *packages.Service,
 	directory string,
 	module string,
@@ -44,13 +45,7 @@ func moveFacets(
 			"/integration/",
 			1,
 		)
-		_, f := s.MovePackage(
-			context.Background(),
-			directory,
-			packagePath,
-			targetPath,
-			false,
-		)
+		_, f := s.MovePackage(x, directory, packagePath, targetPath, false)
 		errors.PanicOnError(f)
 
 		if _, g := os.Stat(filepath.Join(source, entry.Name())); g == nil {

@@ -11,6 +11,6 @@ func sameAlert(
 ) bool {
 	return a.Fingerprint == b.Fingerprint &&
 		a.State == b.State &&
-		slices.Equal(a.SilencedBy(), b.SilencedBy()) &&
-		slices.Equal(a.InhibitedBy(), b.InhibitedBy())
+		slices.Equal(a.Silences(), b.Silences()) &&
+		slices.Equal(a.Inhibitors(), b.Inhibitors())
 }

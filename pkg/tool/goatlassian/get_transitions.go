@@ -1,7 +1,6 @@
 package goatlassian
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/face"
 	"github.com/spf13/cobra"
@@ -16,10 +15,10 @@ func getTransitions(
 		Short: "List available transitions for a Jira issue",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			t.EmitValue(c.GetTransitions(context.Background(), arguments[0]))
+			t.EmitValue(c.GetTransitions(o.Context(), arguments[0]))
 		},
 	}
 }

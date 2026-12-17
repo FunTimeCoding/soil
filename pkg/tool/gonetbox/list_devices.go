@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/spf13/cobra"
@@ -16,7 +15,7 @@ func listDevices(
 		Use:   "list-devices",
 		Short: "List NetBox devices",
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			var q *string
@@ -25,7 +24,7 @@ func listDevices(
 				q = &query
 			}
 
-			t.EmitValue(c.ListDevices(context.Background(), q))
+			t.EmitValue(c.ListDevices(o.Context(), q))
 		},
 	}
 	result.Flags().StringVar(&query, "query", "", "filter by name")

@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/gitlab/types/project_query"
 	"github.com/funtimecoding/soil/pkg/gitlab/unit/client_tester"
 	"net/http"
 	"testing"
@@ -36,7 +37,7 @@ func TestCancelledCallStopsWaitingOnGitLab(t *testing.T) {
 	x, cancel := context.WithCancel(t.Context())
 	done := make(chan error, 1)
 	go func() {
-		_, e := r.Client.Project(x, 7)
+		_, e := r.Client.Project(x, project_query.New().Identifier(7))
 		done <- e
 	}()
 	<-arrived

@@ -1,7 +1,6 @@
 package goatlassian
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/face"
 	"github.com/spf13/cobra"
@@ -16,10 +15,10 @@ func getPageChildren(
 		Short: "List child pages of a Confluence page",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			t.EmitValue(c.GetPageChildren(context.Background(), arguments[0]))
+			t.EmitValue(c.GetPageChildren(o.Context(), arguments[0]))
 		},
 	}
 }

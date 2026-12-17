@@ -1,11 +1,13 @@
 package store_tester
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/generative/ollama"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store"
 )
 
 func Push(
+	x context.Context,
 	s *store.Store,
 	o *ollama.Client,
 	collection string,
@@ -29,7 +31,7 @@ func Push(
 		return e
 	}
 
-	if e := insertEmbeddings(s, o, hash, path, body, now); e != nil {
+	if e := insertEmbeddings(x, s, o, hash, path, body, now); e != nil {
 		return e
 	}
 

@@ -25,6 +25,7 @@ func (s *Server) hostCommand(
 	}
 
 	result, g := s.service.HostCommand(
+		x,
 		command,
 		host,
 		provisionConstant.RunnerTriggerManual,

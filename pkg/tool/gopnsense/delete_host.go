@@ -16,10 +16,10 @@ func deleteHost(
 		Short: "Delete a Dnsmasq host entry",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			a []string,
 		) {
-			t.EmitDone(c.DeleteHost(command.Context(), a[0], apply))
+			t.EmitDone(c.DeleteHost(o.Context(), a[0], apply))
 		},
 	}
 	result.Flags().BoolVar(

@@ -11,7 +11,7 @@ func compaction(c *command_context.Context) *cobra.Command {
 		Short: "Record a compaction starting or finishing in goclauded (PreCompact and PostCompact hooks)",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			input := readHookInput()
@@ -22,6 +22,7 @@ func compaction(c *command_context.Context) *cobra.Command {
 			}
 
 			RunCompaction(
+				o.Context(),
 				c.Client(),
 				input.SessionIdentifier,
 				phase,

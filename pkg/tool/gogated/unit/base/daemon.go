@@ -1,7 +1,6 @@
 package base
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/daemon"
@@ -16,7 +15,7 @@ func (s *Server) Daemon() *daemon.Daemon {
 
 	s.daemon = daemon.New(
 		s.option,
-		logger.New(context.Background()),
+		logger.New(s.t.Context()),
 		s.Reporter,
 		mock_recorder.New(),
 	)

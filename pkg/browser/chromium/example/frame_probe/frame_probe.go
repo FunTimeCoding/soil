@@ -1,12 +1,15 @@
 package frame_probe
 
-import "github.com/funtimecoding/soil/pkg/browser/chromium"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/browser/chromium"
+)
 
-func FrameProbe() {
+func FrameProbe(x context.Context) {
 	c := chromium.NewEnvironment()
 	defer c.Close()
 	printNotation()
-	printTargets(c)
-	printFrameTrees(c)
-	printIframeRoots(c)
+	printTargets(x, c)
+	printFrameTrees(x, c)
+	printIframeRoots(x, c)
 }

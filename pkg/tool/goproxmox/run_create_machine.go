@@ -7,6 +7,7 @@ import (
 )
 
 func runCreateMachine(
+	x context.Context,
 	c *command_context.Context,
 	f *machineFlags,
 ) {
@@ -82,7 +83,7 @@ func runCreateMachine(
 
 	c.Terminal().EmitValue(
 		c.Client().CreateMachine(
-			context.Background(),
+			x,
 			&client.CreateMachineParams{Instance: c.Instance()},
 			body,
 		),

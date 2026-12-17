@@ -1,5 +1,7 @@
 package ollama
 
-func (c *Client) Version() (string, error) {
-	return c.client.Version(c.context)
+import "context"
+
+func (c *Client) Version(x context.Context) (string, error) {
+	return c.client.Version(x)
 }

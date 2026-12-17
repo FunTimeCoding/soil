@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/spf13/cobra"
@@ -18,10 +17,10 @@ func listServices(
 		Short: "List services, every one or one device's or virtual machine's",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.ListServices(context.Background(), device, machine))
+			t.EmitValue(c.ListServices(o.Context(), device, machine))
 		},
 	}
 	result.Flags().StringVar(&device, "device", "", "only this device's")

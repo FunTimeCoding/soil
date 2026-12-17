@@ -1,7 +1,6 @@
 package goclaude
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/command_context"
 	"github.com/spf13/cobra"
 )
@@ -12,10 +11,10 @@ func sessionBashDump(c *command_context.Context) *cobra.Command {
 		Short: "Dump all raw Bash commands across sessions",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			r, e := c.Client().GetSessionsBashDump(context.Background())
+			r, e := c.Client().GetSessionsBashDump(o.Context())
 
 			if e != nil {
 				c.Terminal().Exitln(e)

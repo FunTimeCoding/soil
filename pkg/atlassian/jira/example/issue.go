@@ -9,7 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/common"
 )
 
-func Issue() {
+func Issue(x context.Context) {
 	j := common.Jira()
 	defer j.Close()
 	p := j.DefaultProjectKey()
@@ -17,7 +17,6 @@ func Issue() {
 	summary := "Stub summary"
 	description := "Stub description"
 	f := constant.JiraFormat.Copy()
-	x := context.Background()
 	var i *jira.Issue
 
 	if true {

@@ -3,14 +3,13 @@ package example
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/console"
-	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/common"
 	"github.com/funtimecoding/soil/pkg/web"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"net/http"
 )
 
-func Dialog() {
+func Dialog(x context.Context) {
 	w := http.NewServeMux()
 	w.HandleFunc(webConstant.DialogPath, handleDialog)
 	s := web.ListenAsynchronous(w)
@@ -18,7 +17,7 @@ func Dialog() {
 	defer m.Close()
 
 	if true {
-		dialogPostButtons(m)
+		dialogPostButtons(x, m)
 	}
 
 	if false {
@@ -26,15 +25,15 @@ func Dialog() {
 	}
 
 	if false {
-		dialogOpen(m)
+		dialogOpen(x, m)
 	}
 
 	if false {
-		dialogSubmit(m)
+		dialogSubmit(x, m)
 	}
 
 	console.Line("Cancel server with Ctrl-C")
-	system.KillSignalBlock()
+	<-x.Done()
 	console.Line("Shutdown server")
-	web.GracefulShutdown(context.Background(), s, false)
+	web.GracefulShutdown(context.WithoutCancel(x), s, false)
 }

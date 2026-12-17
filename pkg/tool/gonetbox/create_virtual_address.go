@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
@@ -20,12 +19,12 @@ func createVirtualAddress(
 		Short: "Assign an IP address to a virtual machine interface",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			t.EmitValue(
 				c.CreateVirtualAddress(
-					context.Background(),
+					o.Context(),
 					arguments[0],
 					interfaceName,
 					arguments[1],

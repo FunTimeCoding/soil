@@ -12,6 +12,7 @@ import (
 )
 
 func renameTestHome(
+	x context.Context,
 	s *packages.Service,
 	directory string,
 	module string,
@@ -19,13 +20,7 @@ func renameTestHome(
 	newName string,
 ) {
 	packagePath := path.Join(module, filepath.ToSlash(relative))
-	_, e := s.RenamePackage(
-		context.Background(),
-		directory,
-		packagePath,
-		newName,
-		false,
-	)
+	_, e := s.RenamePackage(x, directory, packagePath, newName, false)
 	errors.PanicOnError(e)
 
 	if _, f := os.Stat(filepath.Join(directory, relative)); f == nil {

@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/prometheus/label_result"
 	"time"
 )
 
 func (c *Client) LabelValues(
+	x context.Context,
 	_ string,
 	_ []string,
 	start time.Time,

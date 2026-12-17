@@ -1,7 +1,6 @@
 package goquery
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/face"
@@ -20,7 +19,7 @@ func addCollection(
 		Short: "Add or update a collection",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			body := client.PostCollectionJSONRequestBody{
@@ -32,7 +31,7 @@ func addCollection(
 				body.Pattern = &pattern
 			}
 
-			t.EmitDone(c.PostCollection(context.Background(), body))
+			t.EmitDone(c.PostCollection(o.Context(), body))
 		},
 	}
 	result.Flags().StringVar(

@@ -44,11 +44,11 @@ func alertCard(
 		badge.New(a.Severity).Color(Accent(a.Severity)).Node(),
 	}
 
-	if len(a.SilencedBy()) > 0 {
+	if len(a.Silences()) > 0 {
 		badges = append(badges, badge.New(constant.Silenced).Quiet().Node())
 	}
 
-	if len(a.InhibitedBy()) > 0 {
+	if len(a.Inhibitors()) > 0 {
 		badges = append(badges, badge.New(constant.Inhibited).Quiet().Node())
 	}
 

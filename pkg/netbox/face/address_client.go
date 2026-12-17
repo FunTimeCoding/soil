@@ -12,6 +12,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/netbox/service_request"
 	"github.com/funtimecoding/soil/pkg/netbox/service_template"
 	"github.com/funtimecoding/soil/pkg/netbox/site"
+	"github.com/funtimecoding/soil/pkg/netbox/types/prefix_query"
 	"net"
 )
 
@@ -35,7 +36,7 @@ type AddressClient interface {
 		x context.Context,
 		device string,
 	) ([]*service.Service, error)
-	ServiceByIdentifier(
+	Service(
 		x context.Context,
 		identifier int64,
 	) (*service.Service, error)
@@ -105,13 +106,9 @@ type AddressClient interface {
 	) net.IP
 	MustInternetAddressRanges(x context.Context) []*internet_address_range.Range
 	MustInternetAddresses(x context.Context) []*internet_address.Address
-	MustPrefixByDescription(
+	MustPrefix(
 		x context.Context,
-		d string,
-	) *prefix.Prefix
-	MustPrefixByName(
-		x context.Context,
-		n string,
+		q *prefix_query.Query,
 	) *prefix.Prefix
 	MustPrefixes(x context.Context) []*prefix.Prefix
 	MustServiceTemplates(x context.Context) []*service_template.Template
@@ -120,13 +117,9 @@ type AddressClient interface {
 		x context.Context,
 		prefix string,
 	) ([]*internet_address.Address, error)
-	PrefixByDescription(
+	Prefix(
 		x context.Context,
-		d string,
-	) (*prefix.Prefix, error)
-	PrefixByName(
-		x context.Context,
-		n string,
+		q *prefix_query.Query,
 	) (*prefix.Prefix, error)
 	ServiceTemplates(x context.Context) ([]*service_template.Template, error)
 	Services(x context.Context) ([]*service.Service, error)

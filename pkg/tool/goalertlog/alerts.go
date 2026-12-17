@@ -19,7 +19,7 @@ func alerts(
 		Short: "List recorded alerts by name, page past --after, or read --identifier",
 		Args:  cobra.MaximumNArgs(1),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			a []string,
 		) {
 			p := &client.GetAlertsParams{}
@@ -28,7 +28,7 @@ func alerts(
 				p.Name = &a[0]
 			}
 
-			if command.Flags().Changed("after") {
+			if o.Flags().Changed("after") {
 				p.After = &after
 			}
 
@@ -40,7 +40,7 @@ func alerts(
 				p.Identifier = &identifiers
 			}
 
-			t.EmitValue(c.GetAlerts(command.Context(), p))
+			t.EmitValue(c.GetAlerts(o.Context(), p))
 		},
 	}
 	result.Flags().IntVar(

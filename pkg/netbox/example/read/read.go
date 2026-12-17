@@ -7,19 +7,18 @@ import (
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 )
 
-func Read() {
+func Read(x context.Context) {
 	n := netbox.NewEnvironment()
-	x := context.Background()
 	defer n.Close()
 	f := constant.Format
-	readTenant(n, f)
-	readDCIM(n, f)
-	readIPAM(n, f)
-	readVirtual(n, f)
-	readUser(n, f)
-	readExtra(n, f)
-	readWireless(n, f)
-	readTunnel(n, f)
+	readTenant(x, n, f)
+	readDCIM(x, n, f)
+	readIPAM(x, n, f)
+	readVirtual(x, n, f)
+	readUser(x, n, f)
+	readExtra(x, n, f)
+	readWireless(x, n, f)
+	readTunnel(x, n, f)
 
 	for _, s := range n.MustSources(x) {
 		console.Format("DataSource: %s\n", s.Format(f))

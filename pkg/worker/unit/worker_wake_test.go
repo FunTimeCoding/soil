@@ -104,7 +104,7 @@ func TestWakeOnRunsTickWhenItsChannelSignals(t *testing.T) {
 		logger.New(t.Context()),
 		memory.New(),
 		time.Hour,
-	).WakeOn(signal)
+	).WakeSignal(signal)
 	w.Start()
 	defer w.Close()
 	assert.Eventually(t, func() bool { return ticks.Load() == 1 })

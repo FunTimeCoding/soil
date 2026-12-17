@@ -9,13 +9,11 @@ import (
 )
 
 func ReadMessages(
+	x context.Context,
 	c face.Client,
 	identifiers []int,
 ) (string, error) {
-	r, e := c.GetMessages(
-		context.Background(),
-		&client.GetMessagesParams{Identifier: identifiers},
-	)
+	r, e := c.GetMessages(x, &client.GetMessagesParams{Identifier: identifiers})
 
 	if e != nil {
 		return "", e

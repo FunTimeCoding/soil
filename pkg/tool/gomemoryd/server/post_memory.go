@@ -11,7 +11,7 @@ func (s *Server) PostMemory(
 	x context.Context,
 	r server.PostMemoryRequestObject,
 ) (server.PostMemoryResponseObject, error) {
-	m, e := s.service.CreateMemory(saveOption(*r.Body))
+	m, e := s.service.CreateMemory(x, saveOption(*r.Body))
 
 	if e != nil {
 		if validation.Is(e) {

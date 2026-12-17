@@ -155,4 +155,5 @@ const (
 	PasskeyEnrolmentFormIdentifier    = "passkey-enrol"
 	PasskeyEnrolmentFailureIdentifier = "passkey-enrol-failure"
 	PasskeyAddLabel                   = "Add passkey"
+	UserQueryUnset                    = "a user query names no criterion"
 )

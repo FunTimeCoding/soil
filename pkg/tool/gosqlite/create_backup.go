@@ -11,11 +11,11 @@ func createBackup(x *command_context.Context) *cobra.Command {
 		Use:   "create-backup",
 		Short: "Back up a store while its owner keeps running",
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
 			r, e := x.Client().CreateBackup(
-				command.Context(),
+				c.Context(),
 				client.CreateBackupJSONRequestBody{Instance: x.Instance()},
 			)
 			x.Terminal().EmitValue(r, e)

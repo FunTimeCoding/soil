@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost/thread"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/types/channel_query"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"time"
 )
@@ -16,7 +17,7 @@ func (s *Service) UnresolvedThreads(
 		x,
 		s.guard,
 		func(y context.Context) ([]*thread.Thread, error) {
-			h, e := s.mattermost.TeamChannel(y, name)
+			h, e := s.mattermost.Channel(y, channel_query.New().Name(name))
 
 			if e != nil {
 				return nil, e

@@ -2,6 +2,7 @@ package model_context
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/types/channel_query"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/model_context/argument"
 	"github.com/mark3labs/mcp-go/mcp"
@@ -20,7 +21,10 @@ func (s *Server) ReplyToThread(
 		return response.Fail("message is required")
 	}
 
-	ch, e := s.service.Channel(x, a.ChannelIdentifier)
+	ch, e := s.service.Channel(
+		x,
+		channel_query.New().Identifier(a.ChannelIdentifier),
+	)
 
 	if e != nil {
 		return s.answerMessage(x, e, "channel")

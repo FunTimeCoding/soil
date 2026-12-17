@@ -1,13 +1,14 @@
 package ollama
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/generative/ollama/generate_request"
 	"github.com/funtimecoding/soil/pkg/generative/ollama/generate_response"
 	"github.com/ollama/ollama/api"
 )
 
-func (c *Client) Generate(v *generate_request.Request) (*generate_response.Response, error) {
+func (c *Client) Generate(x context.Context, v *generate_request.Request) (*generate_response.Response, error) {
 	r := v.Get()
 
 	if r.Model == "" {
@@ -17,7 +18,7 @@ func (c *Client) Generate(v *generate_request.Request) (*generate_response.Respo
 	r.Stream = new(false)
 	var result *api.GenerateResponse
 	e := c.client.Generate(
-		c.context,
+		x,
 		r,
 		func(r api.GenerateResponse) error {
 			result = &r

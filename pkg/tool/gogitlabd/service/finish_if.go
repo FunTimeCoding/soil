@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/change"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/store/snapshot"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/store/subscription"
@@ -8,6 +9,7 @@ import (
 )
 
 func (s *Service) finishIf(
+	x context.Context,
 	k *watched_request.Key,
 	subscriptions []subscription.Subscription,
 	v *snapshot.Snapshot,
@@ -17,5 +19,5 @@ func (s *Service) finishIf(
 		return nil
 	}
 
-	return s.finish(k, subscriptions, change.StateLine(v.State, actor))
+	return s.finish(x, k, subscriptions, change.StateLine(v.State, actor))
 }

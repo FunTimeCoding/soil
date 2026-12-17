@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
@@ -57,9 +56,7 @@ func updateService(
 				body.DomainNameOverride = &override
 			}
 
-			t.EmitValue(
-				c.UpdateService(context.Background(), int64(identifier), body),
-			)
+			t.EmitValue(c.UpdateService(o.Context(), int64(identifier), body))
 		},
 	}
 	result.Flags().StringVar(&name, "name", "", "new name")

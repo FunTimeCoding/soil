@@ -3,6 +3,7 @@ package service
 import (
 	"fmt"
 	keepassConstant "github.com/funtimecoding/soil/pkg/keepass/constant"
+	"github.com/funtimecoding/soil/pkg/keepass/types/entry_query"
 	"github.com/funtimecoding/soil/pkg/tool/gocredentiald/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocredentiald/service/entry_detail"
 	"time"
@@ -12,9 +13,9 @@ func (s *Service) Get(identifier string) *entry_detail.Detail {
 	s.mutex.Lock()
 	defer s.mutex.Unlock()
 	s.refresh()
-	entry, _ := s.client.Entry(identifier)
+	entry, _, e := s.client.Entry(entry_query.New().Identifier(identifier))
 
-	if entry == nil {
+	if e != nil || entry == nil {
 		return nil
 	}
 

@@ -116,9 +116,5 @@ type OrganizationClient interface {
 		x context.Context,
 		n string,
 	) (*platform.Platform, error)
-	SitesByName(
-		x context.Context,
-		n string,
-	) ([]*site.Site, error)
 	TenantGroups(x context.Context) ([]*tenant_group.Group, error)
 }

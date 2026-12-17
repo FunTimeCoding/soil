@@ -26,17 +26,64 @@ open work in a seed of its own. An item leaves this seed when it is done.
    2. Clocks: no clock here uses `NewEvery`, and goproxmoxd's worker and
       reconciler and gosaltd's key sync tick on `pkg/worker`; the hand-rolled
       loops left are under Off the full shape
-   3. Services, outside in: a placeholder threaded through every call site
-      gets its second pass in the tests too, as `t.Context()`. The
-      command-line tools follow in grouped waves, each surveyed first: the
-      root is in place (`entrypoint.md`), and a command still making its own
-      `context.Background()` - about 380 files here - passes `cmd.Context()`,
-      or a flat-flag tool's `Run` takes the root from `main`; a test calling a
-      command directly runs it through `ExecuteContext(t.Context())`, since
-      cobra sets the context only there
-   4. A goanalyze check refusing `context.Background()` and `context.TODO()`
-      outside the roots, installed once this repository and its consumers read
-      zero
+   3. Services, outside in: a placeholder threaded through every call site gets
+      its second pass in the tests too, as `t.Context()`. The command-line tools
+      follow in grouped waves, each surveyed first, with the root in place
+      (`entrypoint.md`). A Run function's `_ *cobra.Command` takes its letter
+      (`naming.md`), passing `o.Context()`; a helper below it takes the context
+      as a parameter; a flat-flag tool's `Run` takes the root from `main`. No
+      write needs `WithoutCancel` on this side, since the daemon a command calls
+      finishes its own. A wave's proof runs one command through
+      `go:pkg/terminal/terminal_tester.Runner`'s `RunCancelled` against a double
+      that refuses a done context
+      (`TestInterruptedLogCommandNeverReachesGobserved`). All four CLI waves are
+      done; what is left in `pkg/tool` is the daemons' -
+      `grep -rn 'context.Background()' --include=*.go pkg/tool | grep -vE '_test.go|/unit/|/generated/|logger.New'`
+   4. One root per process is in (`lifecycle.md`); left beside it:
+      gomattermostd's flush at close still runs on `Background()`, since its
+      daemon never sees the root. Every stop of a daemon serving MCP waits the
+      web server's five-second shutdown out ("shutdown timed out, forcing
+      close") on streams that never end, and goprocessd's SIGKILL after 10 s
+      comes before the lifecycle's 25 s drain deadline
+   5. One context tree per process: every context descends from the root
+      `main` makes, so nothing outside `go:pkg/interrupt` calls
+      `Background()`. The library pass, each part surveyed first:
+      1. The root comes first in every `main`: `interrupt.Run` or
+         `RunDaemon` wraps the whole body, the instrument and
+         `argument.CobraExecute` take its `x`, and soil's examples take it
+         as a parameter. Left: mint's examples, and the loggers in
+         constructors no caller hands a context yet - telegram's
+         `NewEnvironment`, mint's `session_label.Database`, godarwind's
+         `Install` and `LoadConfiguration`, the bubbletea monitor's `New`
+         and the model-context server's `Serve`, which go with part 4.
+         Lint's own testdata keeps its `Background()` on purpose
+      2. Clients storing a context made in `New`, every method reading it -
+         opsgenie, github, discord, prometheus, ollama, chroma, hetzner,
+         kestra, gmail, ansible, confluence and `pkg/web`'s authorization:
+         each method takes the caller's context and the field goes
+      3. Methods making their own: the SQLite zone's `Begin`, `Query`,
+         `Exec` and `Prepare`, salt's session `Renew`, the gitlab and sentry
+         checks, the bubbletea monitor's claims, `pkg/web`'s token refresh
+         and discovery, Microsoft Graph's token, the vulnerability check's
+         database fix, and the doubles beside them
+      4. Lifetimes take their parent: peer guards, the provision runner,
+         browser connections and the hand-rolled loops each build
+         `WithCancel(parent)`, still cancelled in their own `Close`. A signal
+         reaches them with the root, a little before `lifecycle.Close` does
+      5. `pkg/relational`'s handle stores one context for every query, the
+         same pattern as a client's. Every store method takes its caller's
+         context down to `database/sql`'s `Context` calls - 139 importers,
+         in waves by store family
+      goterraformd's `PostTrigger` rests on `Guard.Write`'s proof alone; its
+      `guarded` is unreachable from a test
+   6. A goanalyze check refusing `context.Background()` and `context.TODO()`
+      outside `go:pkg/interrupt`, installed once this repository and its
+      consumers read zero; tests take `t.Context()`
+- The flat CLIs (godownload, goclean, goffrelay, gosed, gocommit, gowait,
+  gograph, gomcp, goreach, gomattermost) could move onto cobra for one way to
+  build a command line and `terminal_tester.Runner` for all of them - a
+  separate change, after a survey of their callers and of whether
+  `argument.Instance` and cobra read flags and positionals the same way
 2. A token missing a privilege, met by work no caller started, reaches no one:
    `go:pkg/worker`'s `Poll` and the per-daemon copies beside it capture only
    what `go:pkg/errors/classify.Reportable` says, which keeps `forbidden` quiet,

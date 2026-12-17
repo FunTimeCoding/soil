@@ -1,5 +1,7 @@
 package mock_client
 
-func (c *Client) AllMetrics() ([]string, error) {
+import "context"
+
+func (c *Client) AllMetrics(x context.Context) ([]string, error) {
 	return nil, c.Failure
 }

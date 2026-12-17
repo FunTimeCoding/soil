@@ -1,7 +1,10 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/prometheus/alertmanager/silence"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/silence"
+)
 
-func (c *Client) RuleSilence(_ string) (*silence.Silence, error) {
+func (c *Client) RuleSilence(x context.Context, _ string) (*silence.Silence, error) {
 	return nil, c.failure
 }

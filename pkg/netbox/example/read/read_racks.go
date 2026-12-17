@@ -8,11 +8,10 @@ import (
 )
 
 func readRacks(
+	x context.Context,
 	n *netbox.Client,
 	f *option.Format,
 ) {
-	x := context.Background()
-
 	for _, t := range n.MustRackTypes(x) {
 		console.Format("RackType: %s\n", t.Format(f))
 	}

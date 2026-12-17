@@ -12,7 +12,7 @@ func (s *Service) buildDirectory(
 	c face.PrometheusClient,
 	instance string,
 ) (*directory.Directory, error) {
-	series, e := c.Query(constant.DirectoryQuery, s.clock())
+	series, e := c.Query(x, constant.DirectoryQuery, s.clock())
 
 	if e != nil {
 		return nil, e
@@ -24,7 +24,7 @@ func (s *Service) buildDirectory(
 		return nil, f
 	}
 
-	named, g := c.Metadata("")
+	named, g := c.Metadata(x, "")
 
 	if g != nil {
 		return nil, g

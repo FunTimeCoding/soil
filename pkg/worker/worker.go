@@ -11,18 +11,18 @@ import (
 )
 
 type Worker struct {
-	tick     func(context.Context) []error
-	logger   *logger.Logger
-	reporter face.Reporter
-	recovery *recovery.Recovery
-	interval time.Duration
-	at       *time_of_day.Time
-	once     bool
-	delayed  bool
-	context  context.Context
-	cancel   context.CancelFunc
-	started  sync.Once
-	finished chan struct{}
-	wake     chan struct{}
-	wakeOn   <-chan struct{}
+	tick       func(context.Context) []error
+	logger     *logger.Logger
+	reporter   face.Reporter
+	recovery   *recovery.Recovery
+	interval   time.Duration
+	at         *time_of_day.Time
+	once       bool
+	delayed    bool
+	context    context.Context
+	cancel     context.CancelFunc
+	started    sync.Once
+	finished   chan struct{}
+	wake       chan struct{}
+	wakeSignal <-chan struct{}
 }

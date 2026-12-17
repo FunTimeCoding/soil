@@ -19,21 +19,23 @@ import (
 	"path/filepath"
 )
 
-func Run(o *option.Download) error {
+func Run(
+	x context.Context,
+	o *option.Download,
+) error {
 	if e := validate(o); e != nil {
 		return e
 	}
 
 	g := gitlab.New(o.Host, o.Token)
 	defer g.Close()
-	x := context.Background()
 	project, e := common.FindProject(x, g, o.Owner, o.Repository)
 
 	if e != nil {
 		return e
 	}
 
-	filtered := packages.FilterByName(
+	filtered := packages.Versions(
 		g.MustPackages(x, project.Identifier, false),
 		o.Package,
 	)

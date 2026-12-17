@@ -48,15 +48,15 @@ func TestIgnoreStubOverlayHidesMovedFile(t *testing.T) {
 	l.Overlay = overlay
 	loaded, _, f := resolve.Load(l, "./...")
 	assert.FatalOnError(t, f)
-	byPath := map[string]*packages.Package{}
+	index := map[string]*packages.Package{}
 
 	for _, p := range loaded {
 		assert.Count(t, 0, p.Errors)
-		byPath[p.PkgPath] = p
+		index[p.PkgPath] = p
 	}
 
-	assert.Nil(t, byPath["example/alfa"].Types.Scope().Lookup("Charlie"))
-	assert.NotNil(t, byPath["example/delta"].Types.Scope().Lookup("Charlie"))
+	assert.Nil(t, index["example/alfa"].Types.Scope().Lookup("Charlie"))
+	assert.NotNil(t, index["example/delta"].Types.Scope().Lookup("Charlie"))
 }
 
 func TestIgnoreStubOverlayOnWholePackage(t *testing.T) {

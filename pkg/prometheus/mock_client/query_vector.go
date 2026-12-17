@@ -1,5 +1,7 @@
 package mock_client
 
-func (c *Client) QueryVector(_ string) (float64, error) {
+import "context"
+
+func (c *Client) QueryVector(x context.Context, _ string) (float64, error) {
 	return 0, c.Failure
 }

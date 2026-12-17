@@ -8,11 +8,10 @@ import (
 )
 
 func readPorts(
+	x context.Context,
 	n *netbox.Client,
 	f *option.Format,
 ) {
-	x := context.Background()
-
 	for _, e := range n.MustPowerFeeds(x) {
 		console.Format("PowerFeed: %s\n", e.Format(f))
 	}

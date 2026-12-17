@@ -1,7 +1,6 @@
 package goclaude
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
 	"github.com/spf13/cobra"
@@ -16,7 +15,7 @@ func sessionSearch(c *command_context.Context) *cobra.Command {
 		Short: "Find conversations holding every term",
 		Args:  cobra.MinimumNArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			parameters := &client.GetSessionsSearchParams{
@@ -32,7 +31,7 @@ func sessionSearch(c *command_context.Context) *cobra.Command {
 			}
 
 			c.Terminal().EmitValue(
-				c.Client().GetSessionsSearch(context.Background(), parameters),
+				c.Client().GetSessionsSearch(o.Context(), parameters),
 			)
 		},
 	}

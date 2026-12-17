@@ -1,7 +1,6 @@
 package service_tester
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/kubernetes/client/mock_client"
 	kubernetes "github.com/funtimecoding/soil/pkg/kubernetes/face"
@@ -38,7 +37,7 @@ func New(t *testing.T) *Tester {
 	p := c.ProcessClient()
 	d := c.LeaseClient()
 	r := memory.New()
-	l := logger.New(context.Background())
+	l := logger.New(t.Context())
 	o := option.New()
 	o.LitePath = filepath.Join(t.TempDir(), "atlas.db")
 	o.Retention = constant.FixtureRetention

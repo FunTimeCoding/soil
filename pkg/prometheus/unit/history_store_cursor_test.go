@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/types/record_query"
 	"github.com/funtimecoding/soil/pkg/prometheus/unit/history_tester"
 	"testing"
 )
@@ -33,7 +34,7 @@ func TestByIdentifiersSkipsUnknownOnes(t *testing.T) {
 	h := history_tester.New(t)
 	s := h.Store
 	h.Create(3)
-	result, e := s.ByIdentifiers([]uint{3, 1, 99})
+	result, e := s.Records(record_query.New().Identifiers([]uint{3, 1, 99}))
 	assert.FatalOnError(t, e)
 	assert.Count(t, 2, result)
 	assert.Integer(t, 1, int(result[0].Identifier))

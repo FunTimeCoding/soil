@@ -15,6 +15,7 @@ func TestDependencyRestsWhereItsPlaceIsAwayOrNotActive(t *testing.T) {
 	v := service_tester.New(t)
 	v.SeedDependencyInventory()
 	v.WithDependencies(
+		t.Context(),
 		map[string][]string{
 			"host.example": {"198.51.100.8"},
 			"cluster.test": {"10.0.0.1"},
@@ -61,6 +62,7 @@ func TestDependencyNamesPlaceItResolvedTo(t *testing.T) {
 	v := service_tester.New(t)
 	v.SeedDependencyInventory()
 	v.WithDependencies(
+		t.Context(),
 		map[string][]string{"host.example": {"198.51.100.8"}},
 		dependency.New("alfa", "romeo", "203.0.113.7"),
 		dependency.New("alfa", "named", "host.example"),
@@ -84,6 +86,7 @@ func TestDependencyOutlivesItsReport(t *testing.T) {
 	v := service_tester.New(t)
 	v.SeedDependencyInventory()
 	s := v.WithDependencies(
+		t.Context(),
 		map[string][]string{},
 		dependency.New("alfa", "romeo", "203.0.113.7"),
 	)
@@ -111,6 +114,7 @@ func TestDependencySweptPastRetention(t *testing.T) {
 	v := service_tester.New(t)
 	v.SeedDependencyInventory()
 	s := v.WithDependencies(
+		t.Context(),
 		map[string][]string{},
 		dependency.New("alfa", "romeo", "203.0.113.7"),
 	)

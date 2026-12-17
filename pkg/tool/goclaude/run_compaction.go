@@ -7,6 +7,7 @@ import (
 )
 
 func RunCompaction(
+	x context.Context,
 	c face.Client,
 	session string,
 	phase client.CompactionPhase,
@@ -21,7 +22,7 @@ func RunCompaction(
 		body.Trigger = &trigger
 	}
 
-	if e := c.PostCompaction(context.Background(), body); e != nil {
+	if e := c.PostCompaction(x, body); e != nil {
 		return
 	}
 }

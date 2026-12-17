@@ -1,8 +1,12 @@
 package mock_client
 
-import "time"
+import (
+	"context"
+	"time"
+)
 
 func (c *Client) QueryFloat(
+	x context.Context,
 	q string,
 	_ time.Time,
 ) (float64, error) {

@@ -15,10 +15,10 @@ func equip(
 		Short: "Equip a gear item by key",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			t.EmitValue(c.EquipGear(command.Context(), arguments[0]))
+			t.EmitValue(c.EquipGear(o.Context(), arguments[0]))
 		},
 	}
 }

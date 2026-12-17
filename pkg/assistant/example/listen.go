@@ -7,12 +7,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/log/logger"
-	"github.com/funtimecoding/soil/pkg/system"
 )
 
-func Listen() {
+func Listen(x context.Context) {
 	a := assistant.NewEnvironment(
-		logger.New(context.Background()),
+		logger.New(x),
 		memory.New(),
 		assistant.WithSubscriber(
 			func(m *message.Message) {
@@ -31,5 +30,5 @@ func Listen() {
 	)
 	defer a.Close()
 	a.Start()
-	system.KillSignalBlock()
+	<-x.Done()
 }

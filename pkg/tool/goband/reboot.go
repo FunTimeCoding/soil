@@ -14,7 +14,7 @@ func reboot(x *Context) *cobra.Command {
 		Short: "Ask the operating system to restart, or power cycle with --force",
 		Args:  cobra.NoArgs,
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
 			description := constant.RebootDescription
@@ -24,7 +24,7 @@ func reboot(x *Context) *cobra.Command {
 			}
 
 			requestPower(
-				command.Context(),
+				c.Context(),
 				x,
 				client.PowerRequestOperationReboot,
 				forced,

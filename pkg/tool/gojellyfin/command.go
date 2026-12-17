@@ -12,7 +12,7 @@ func command(x *Context) *cobra.Command {
 		Short: "Send a playback command (Pause, Unpause, Stop, Seek, ...)",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
 			body := client.PlaybackCommandJSONRequestBody{Command: arguments[1]}
@@ -22,7 +22,7 @@ func command(x *Context) *cobra.Command {
 			}
 
 			x.Terminal.EmitDone(
-				x.Client.PlaybackCommand(command.Context(), arguments[0], body),
+				x.Client.PlaybackCommand(c.Context(), arguments[0], body),
 			)
 		},
 	}

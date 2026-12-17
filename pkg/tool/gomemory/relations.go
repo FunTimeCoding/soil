@@ -15,7 +15,7 @@ func relations(x *Context) *cobra.Command {
 		Use:   "relations",
 		Short: "List the relation graph with names, scopes, and types",
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			params := &client.GetRelationsParams{}
@@ -32,7 +32,7 @@ func relations(x *Context) *cobra.Command {
 				params.Scope = &scope
 			}
 
-			rows, e := x.Client.GetRelations(command.Context(), params)
+			rows, e := x.Client.GetRelations(o.Context(), params)
 
 			if e != nil {
 				x.Terminal.EmitDone(e)

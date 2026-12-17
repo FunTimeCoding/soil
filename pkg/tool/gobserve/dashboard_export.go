@@ -16,16 +16,12 @@ func dashboardExport(
 		Short: "Print a dashboard as Grafana holds it in the compact format; what the format cannot keep goes to stderr",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			m *cobra.Command,
 			arguments []string,
 		) {
 			o := c.Observe()
 			defer o.Close()
-			v, e := o.GetDashboardExport(
-				command.Context(),
-				*instance,
-				arguments[0],
-			)
+			v, e := o.GetDashboardExport(m.Context(), *instance, arguments[0])
 
 			if e != nil {
 				t.EmitDone(e)

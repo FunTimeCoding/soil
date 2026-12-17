@@ -16,12 +16,12 @@ func groupAdd(
 		Short: "Add a user to a group",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			a []string,
 		) {
 			t.EmitValue(
 				c.PostGroupNameMember(
-					command.Context(),
+					o.Context(),
 					a[0],
 					client.PostGroupNameMemberJSONRequestBody{Account: a[1]},
 				),

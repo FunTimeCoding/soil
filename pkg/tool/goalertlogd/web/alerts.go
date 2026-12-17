@@ -2,6 +2,7 @@ package web
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/types/record_query"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/web/alert_page"
 	"net/http"
@@ -19,7 +20,7 @@ func (s *Server) alerts(
 		return
 	}
 
-	records, e := s.service.Alerts(name)
+	records, e := s.service.Alerts(record_query.New().Name(name))
 	errors.PanicOnError(e)
 	s.view.RenderPage(w, name, "", alert_page.Occurrences(name, records))
 }

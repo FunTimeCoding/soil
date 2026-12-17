@@ -6,18 +6,22 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
+	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
 func (c *Client) Device(
 	x context.Context,
 	n string,
 ) (*device.Device, error) {
-	result, e := c.DevicesByName(x, n)
+	listed, _, e := c.client.DcimAPI.DcimDevicesList(x).Name(
+		[]string{n},
+	).Execute()
 
 	if e != nil {
-		return nil, e
+		return nil, refusal.Classify(e)
 	}
 
+	result := device.NewSlice(listed.Results)
 	var exact []*device.Device
 
 	for _, r := range result {

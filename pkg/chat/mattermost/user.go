@@ -3,28 +3,29 @@ package mattermost
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/types/user_query"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
 func (c *Client) User(
 	x context.Context,
-	identifier string,
+	q *user_query.Query,
 ) (*model.User, error) {
-	if c.user.HasIdentifier(identifier) {
-		return c.user.ByIdentifier(identifier), nil
+	s := q.Criteria()
+
+	switch s.Criterion {
+	case constant.MattermostUserIdentifierCriterion:
+		return c.cachedUser(x, s.Identifier)
+	case constant.MattermostUserNameCriterion:
+		result, r, e := c.client.GetUserByUsername(
+			x,
+			s.Name,
+			constant.MattermostEmptyEntityTag,
+		)
+
+		return result, wrapError(r, e)
+	default:
+		return nil, validation.New(constant.MattermostUserQueryUnset)
 	}
-
-	result, r, e := c.client.GetUser(
-		x,
-		identifier,
-		constant.MattermostEmptyEntityTag,
-	)
-
-	if e != nil {
-		return nil, wrapError(r, e)
-	}
-
-	c.user.Add(result)
-
-	return result, nil
 }

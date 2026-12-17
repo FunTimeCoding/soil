@@ -1,13 +1,21 @@
 package main
 
-import "github.com/funtimecoding/soil/pkg/provision/salt/example"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/interrupt"
+	"github.com/funtimecoding/soil/pkg/provision/salt/example"
+)
 
 func main() {
-	example.Keys()
+	interrupt.Run(
+		func(x context.Context) {
+			example.Keys(x)
 
-	if false {
-		example.Accept()
-		example.Jobs()
-		example.Minions()
-	}
+			if false {
+				example.Accept(x)
+				example.Jobs(x)
+				example.Minions(x)
+			}
+		},
+	)
 }

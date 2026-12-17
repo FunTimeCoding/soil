@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/keepass"
+	"github.com/funtimecoding/soil/pkg/keepass/types/entry_query"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gocredentiald/constant"
@@ -20,7 +21,9 @@ func TestFailedSaveLeavesEntriesReadable(t *testing.T) {
 	c := keepass.MustNew(path, "secret")
 	system_tester.New(t).ReadOnly(filepath.Dir(path))
 	assert.Error(t, c.Save())
-	assert.String(t, "hunter2", c.ByTitle("Forge").GetPassword())
+	entry, _, e := c.Entry(entry_query.New().Title("Forge"))
+	assert.FatalOnError(t, e)
+	assert.String(t, "hunter2", entry.GetPassword())
 }
 
 func TestSaveOverChangeOnDiskIsConflict(t *testing.T) {

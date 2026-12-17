@@ -3,6 +3,8 @@ package service
 import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/keepass"
+	"github.com/funtimecoding/soil/pkg/keepass/types/entry_query"
+	"github.com/funtimecoding/soil/pkg/keepass/types/group_query"
 )
 
 func (s *Service) Move(
@@ -16,13 +18,21 @@ func (s *Service) Move(
 		return e
 	}
 
-	entry, source := s.client.Entry(identifier)
+	entry, source, f := s.client.Entry(entry_query.New().Identifier(identifier))
+
+	if f != nil {
+		return f
+	}
 
 	if entry == nil {
 		return not_found.New("entry", identifier)
 	}
 
-	target := s.client.GroupByPath(groupPath)
+	target, g := s.client.Group(group_query.New().Path(groupPath))
+
+	if g != nil {
+		return g
+	}
 
 	if target == nil {
 		return not_found.New("group", groupPath)

@@ -8,8 +8,7 @@ import (
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
-func dialogPostButtons(m *mattermost.Client) {
-	x := context.Background()
+func dialogPostButtons(x context.Context, m *mattermost.Client) {
 	p := &model.Post{
 		ChannelId: m.DefaultChannel().Id,
 		Message:   "Some message with buttons",

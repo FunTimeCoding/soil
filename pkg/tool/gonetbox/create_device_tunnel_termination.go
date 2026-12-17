@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
@@ -20,12 +19,12 @@ func createDeviceTunnelTermination(
 		Short: "Create a tunnel termination on a device interface",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			t.EmitValue(
 				c.CreateDeviceTunnelTermination(
-					context.Background(),
+					o.Context(),
 					arguments[0],
 					tunnel,
 					interfaceName,

@@ -15,10 +15,10 @@ func log(
 		Use:   "log",
 		Short: "Read recent firewall log records",
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.FirewallLog(command.Context(), limit))
+			t.EmitValue(c.FirewallLog(o.Context(), limit))
 		},
 	}
 	result.Flags().IntVar(&limit, "limit", 0, "maximum number of records")

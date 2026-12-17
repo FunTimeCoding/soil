@@ -29,7 +29,7 @@ func (s *Server) memoryEditSubmit(
 	o.Description = q.FormValue(constant.Description)
 	o.Content = q.FormValue(constant.Content)
 	o.Source = constant.WebSource
-	_, rewritten, e := s.service.EditMemory(v.Memory.Identifier, o)
+	_, rewritten, e := s.service.EditMemory(q.Context(), v.Memory.Identifier, o)
 
 	if validation.Is(e) || conflict.Is(e) || forbidden.Is(e) {
 		v.Memory.Name = o.Name

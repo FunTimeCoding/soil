@@ -15,6 +15,7 @@ func Watch(
 ) (context.Context, func()) {
 	x, cancel := context.WithCancel(parent)
 	done := make(chan struct{})
+	var expiry <-chan time.Time
 	go func() {
 		select {
 		case <-signals:
@@ -24,10 +25,14 @@ func Watch(
 
 		cancel()
 
+		if grace > 0 {
+			expiry = time.After(grace)
+		}
+
 		select {
 		case <-signals:
 			exit(constant.ExitCode)
-		case <-time.After(grace):
+		case <-expiry:
 			exit(constant.ExitCode)
 		case <-done:
 		}

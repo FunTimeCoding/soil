@@ -14,10 +14,10 @@ func statistic(
 		Use:   "statistic",
 		Short: "Get user statistic",
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.GetStats(command.Context()))
+			t.EmitValue(c.GetStats(o.Context()))
 		},
 	}
 }

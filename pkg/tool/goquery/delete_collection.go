@@ -1,7 +1,6 @@
 package goquery
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/generated/client"
@@ -17,11 +16,11 @@ func deleteCollection(
 		Short: "Delete a collection and all its documents",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			deleted, e := c.DeleteCollection(
-				context.Background(),
+				o.Context(),
 				&client.DeleteCollectionParams{Name: arguments[0]},
 			)
 			t.EmitDone(e)

@@ -8,11 +8,10 @@ import (
 )
 
 func readExtra(
+	x context.Context,
 	n *netbox.Client,
 	f *option.Format,
 ) {
-	x := context.Background()
-
 	for _, g := range n.MustNotificationGroups(x) {
 		console.Format("NotificationGroup: %s\n", g.Format(f))
 	}

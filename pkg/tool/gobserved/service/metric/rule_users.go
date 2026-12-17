@@ -12,7 +12,7 @@ func ruleUsers(
 	x context.Context,
 	c face.PrometheusClient,
 ) (map[string][]*reader.Reader, error) {
-	rules, e := c.Rules()
+	rules, e := c.Rules(x)
 
 	if e != nil {
 		return nil, e

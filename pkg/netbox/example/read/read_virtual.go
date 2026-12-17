@@ -8,11 +8,10 @@ import (
 )
 
 func readVirtual(
+	x context.Context,
 	n *netbox.Client,
 	f *option.Format,
 ) {
-	x := context.Background()
-
 	for _, g := range n.MustClusterGroups(x) {
 		console.Format("ClusterGroup: %s\n", g.Format(f))
 	}

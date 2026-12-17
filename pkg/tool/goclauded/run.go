@@ -1,6 +1,7 @@
 package goclauded
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
@@ -12,6 +13,7 @@ import (
 )
 
 func Run(
+	x context.Context,
 	o *option.Option,
 	i face.Instrument,
 ) {
@@ -37,5 +39,5 @@ func Run(
 			WithDefaultCertificate(),
 	).WithServer(
 		server.New(constant.Identity, &o.Metric, r, m.Mount),
-	).WithWorker(d.Stopper()).Serve()
+	).WithWorker(d.Stopper()).Serve(x)
 }

@@ -12,7 +12,7 @@ func listTables(x *command_context.Context) *cobra.Command {
 		Use:   "list-tables",
 		Short: "List tables in a schema",
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
 			p := &client.ListTablesParams{Instance: x.Instance()}
@@ -21,7 +21,7 @@ func listTables(x *command_context.Context) *cobra.Command {
 				p.Schema = &schema
 			}
 
-			r, e := x.Client().ListTables(command.Context(), p)
+			r, e := x.Client().ListTables(c.Context(), p)
 			x.Terminal().EmitValue(r, e)
 		},
 	}

@@ -100,20 +100,34 @@ func TestUnreachableAlertmanagerFailsFastWithoutBeingAskedAgain(t *testing.T) {
 	assert.StringContains(t, "alertmanager:alfa unreachable since", f.Error())
 }
 
-func TestSilencesFilteredByRuleOrMatchers(t *testing.T) {
+func TestSilencesFilterOnRuleName(t *testing.T) {
 	s := alert_tester.New(t).Serving(
 		prometheusConstant.FixtureNarrowedSilences,
 		"[]",
 	)
-	byRule, e := s.Silences(t.Context(), "alfa", false, "Hotel")
+	silences, e := s.Silences(t.Context(), "alfa", false, "Hotel")
 	assert.FatalOnError(t, e)
-	assert.Count(t, 1, byRule)
-	byMatch, f := s.Silences(t.Context(), "alfa", false, "quebec")
-	assert.FatalOnError(t, f)
-	assert.Count(t, 1, byMatch)
-	none, g := s.Silences(t.Context(), "alfa", false, "zulu")
-	assert.FatalOnError(t, g)
-	assert.Count(t, 0, none)
+	assert.Count(t, 1, silences)
+}
+
+func TestSilencesFilterOnMatcher(t *testing.T) {
+	s := alert_tester.New(t).Serving(
+		prometheusConstant.FixtureNarrowedSilences,
+		"[]",
+	)
+	silences, e := s.Silences(t.Context(), "alfa", false, "quebec")
+	assert.FatalOnError(t, e)
+	assert.Count(t, 1, silences)
+}
+
+func TestSilencesFilterWithoutMatch(t *testing.T) {
+	s := alert_tester.New(t).Serving(
+		prometheusConstant.FixtureNarrowedSilences,
+		"[]",
+	)
+	silences, e := s.Silences(t.Context(), "alfa", false, "zulu")
+	assert.FatalOnError(t, e)
+	assert.Count(t, 0, silences)
 }
 
 func TestSetSilenceNeedsAlert(t *testing.T) {

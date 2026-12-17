@@ -17,12 +17,12 @@ func showCommand(
 		Short: "Show a secret's key names; values stay masked",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			t.EmitValue(
 				c.ShowSecret(
-					command.Context(),
+					o.Context(),
 					&client.ShowSecretParams{Path: arguments[0]},
 				),
 			)

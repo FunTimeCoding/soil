@@ -11,7 +11,7 @@ func closeView(x *Context) *cobra.Command {
 		Short: "Close a view",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
 			identifier, e := strconv.Atoi(arguments[0])
@@ -20,9 +20,7 @@ func closeView(x *Context) *cobra.Command {
 				x.Terminal.Exitf("invalid id: %s\n", arguments[0])
 			}
 
-			x.Terminal.EmitDone(
-				x.Client.CloseView(command.Context(), identifier),
-			)
+			x.Terminal.EmitDone(x.Client.CloseView(c.Context(), identifier))
 		},
 	}
 }

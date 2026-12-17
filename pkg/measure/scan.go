@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/measure/option"
 	"github.com/funtimecoding/soil/pkg/measure/registry"
 	"github.com/funtimecoding/soil/pkg/measure/result"
+	"github.com/funtimecoding/soil/pkg/measure/types/language_query"
 	"github.com/funtimecoding/soil/pkg/source"
 	"github.com/funtimecoding/soil/pkg/vfs/warm_tree"
 	"path/filepath"
@@ -43,10 +44,10 @@ func Scan(
 				continue
 			}
 
-			l := r.ByPath(path)
+			l := r.Language(language_query.New().Path(path))
 
 			if l == nil {
-				l = r.ByShebang(firstLine(content))
+				l = r.Language(language_query.New().Shebang(firstLine(content)))
 			}
 
 			if l == nil {

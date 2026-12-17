@@ -1,7 +1,6 @@
 package goquery
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goquery/result"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/face"
@@ -18,7 +17,7 @@ func oversize(
 		Use:   "oversize",
 		Short: "List chunks too big for the reranker window, exit 1 if any",
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			params := &client.GetOversizeParams{}
@@ -27,7 +26,7 @@ func oversize(
 				params.Collection = &collection
 			}
 
-			report, e := c.GetOversize(context.Background(), params)
+			report, e := c.GetOversize(o.Context(), params)
 			t.EmitDone(e)
 			t.EmitValue(result.NewOversize(report), nil)
 

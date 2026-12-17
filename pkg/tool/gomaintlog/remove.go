@@ -16,12 +16,12 @@ func remove(
 		Short: "Delete a maintenance entry",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			a []string,
 		) {
 			identifier, e := strconv.Atoi(a[0])
 			cobra.CheckErr(e)
-			t.EmitDone(c.DeleteEntry(command.Context(), identifier))
+			t.EmitDone(c.DeleteEntry(o.Context(), identifier))
 		},
 	}
 }

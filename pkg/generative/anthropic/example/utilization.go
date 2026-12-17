@@ -10,7 +10,7 @@ import (
 	"time"
 )
 
-func Utilization() {
+func Utilization(x context.Context) {
 	if !utilization.Supported() {
 		console.Line("credential storage is not supported on this platform")
 
@@ -40,7 +40,7 @@ func Utilization() {
 
 	u := utilization.New(locator.New(constant.AnthropicServiceHost))
 	defer u.Close()
-	r, e := u.Read(context.Background(), c.AccessToken)
+	r, e := u.Read(x, c.AccessToken)
 
 	if e != nil {
 		console.Format("no utilization data: %s\n", e)

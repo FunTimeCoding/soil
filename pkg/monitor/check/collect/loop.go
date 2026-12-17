@@ -1,13 +1,13 @@
 package collect
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/system"
 	"time"
 )
 
-func Loop(collectors []string) {
+func Loop(x context.Context, collectors []string) {
 	console.Format("Commands: %s\n", join.Comma(collectors))
 	loopCheck(time.Now(), collectors)
 	ticker := time.NewTicker(5 * time.Minute)
@@ -22,6 +22,6 @@ func Loop(collectors []string) {
 			}
 		}
 	}()
-	system.KillSignalBlock()
+	<-x.Done()
 	done <- true
 }

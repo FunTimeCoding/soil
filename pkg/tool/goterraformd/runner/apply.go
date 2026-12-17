@@ -1,12 +1,14 @@
 package runner
 
 import (
+	"context"
 	provisionConstant "github.com/funtimecoding/soil/pkg/provision/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd/constant"
 	"time"
 )
 
 func (r *Runner) apply(
+	x context.Context,
 	parameters map[string]any,
 	triggerSource string,
 ) any {

@@ -1,14 +1,14 @@
 package wdutil
 
 import (
+	"context"
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/system/constant"
 	timeConstant "github.com/funtimecoding/soil/pkg/time/constant"
 	"time"
 )
 
-func Check() {
+func Check(x context.Context) {
 	ticker := time.NewTicker(1 * time.Second)
 	done := make(chan bool)
 	go func() {
@@ -33,6 +33,6 @@ func Check() {
 			}
 		}
 	}()
-	system.KillSignalBlock()
+	<-x.Done()
 	done <- true
 }

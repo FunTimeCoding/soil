@@ -1,7 +1,6 @@
 package hetzner
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
 	"github.com/hetznercloud/hcloud-go/v2/hcloud"
 )
@@ -10,7 +9,7 @@ func New(
 	token string,
 	o ...Option,
 ) *Client {
-	result := &Client{context: context.Background()}
+	result := &Client{}
 
 	for _, p := range o {
 		p(result)

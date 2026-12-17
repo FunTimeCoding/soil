@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/passkey"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/user"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/types/user_query"
 )
 
 func (s *Service) passkeyAccount(
@@ -17,7 +18,7 @@ func (s *Service) passkeyAccount(
 		return nil, nil, e
 	}
 
-	u, f := s.store.UserByIdentifier(identifier)
+	u, f := s.store.User(user_query.New().Identifier(identifier))
 
 	if f != nil {
 		return nil, nil, f

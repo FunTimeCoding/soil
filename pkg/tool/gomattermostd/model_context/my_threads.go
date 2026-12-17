@@ -2,6 +2,8 @@ package model_context
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/types/channel_query"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/types/user_query"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/model_context/argument"
 	mattermostResponse "github.com/funtimecoding/soil/pkg/tool/gomattermostd/model_context/response"
@@ -57,14 +59,20 @@ func (s *Server) MyThreads(
 			r.Message = thread.Post.Message
 
 			if thread.Post.UserId != "" {
-				author, f := s.service.User(x, thread.Post.UserId)
+				author, f := s.service.User(
+					x,
+					user_query.New().Identifier(thread.Post.UserId),
+				)
 
 				if f == nil {
 					r.Author = author.Username
 				}
 			}
 
-			ch, f := s.service.Channel(x, thread.Post.ChannelId)
+			ch, f := s.service.Channel(
+				x,
+				channel_query.New().Identifier(thread.Post.ChannelId),
+			)
 
 			if f == nil {
 				r.Channel = s.service.ChannelDisplayName(x, ch)

@@ -2,6 +2,7 @@ package model_context
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/types/user_query"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/model_context/argument"
 	"github.com/mark3labs/mcp-go/mcp"
@@ -16,7 +17,7 @@ func (s *Server) GetUserProfile(
 		return response.Fail("user_id is required")
 	}
 
-	u, e := s.service.User(x, a.UserIdentifier)
+	u, e := s.service.User(x, user_query.New().Identifier(a.UserIdentifier))
 
 	if e != nil {
 		return s.answer(x, e)

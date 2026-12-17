@@ -8,11 +8,10 @@ import (
 )
 
 func readWireless(
+	x context.Context,
 	n *netbox.Client,
 	f *option.Format,
 ) {
-	x := context.Background()
-
 	for _, g := range n.MustWirelessNetworkGroups(x) {
 		console.Format("WirelessNetworkGroup: %s\n", g.Format(f))
 	}

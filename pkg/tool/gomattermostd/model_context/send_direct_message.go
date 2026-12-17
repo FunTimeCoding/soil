@@ -2,6 +2,7 @@ package model_context
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/types/user_query"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/model_context/argument"
@@ -21,7 +22,7 @@ func (s *Server) SendDirectMessage(
 		return response.Fail("message is required")
 	}
 
-	user, e := s.service.UserByName(x, a.Username)
+	user, e := s.service.User(x, user_query.New().Name(a.Username))
 
 	if not_found.Is(e) {
 		return response.Fail("user not found: %s", a.Username)

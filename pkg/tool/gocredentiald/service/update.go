@@ -1,6 +1,9 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/errors/not_found"
+import (
+	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"github.com/funtimecoding/soil/pkg/keepass/types/entry_query"
+)
 
 func (s *Service) Update(
 	identifier string,
@@ -13,7 +16,11 @@ func (s *Service) Update(
 		return e
 	}
 
-	entry, _ := s.client.Entry(identifier)
+	entry, _, f := s.client.Entry(entry_query.New().Identifier(identifier))
+
+	if f != nil {
+		return f
+	}
 
 	if entry == nil {
 		return not_found.New("entry", identifier)

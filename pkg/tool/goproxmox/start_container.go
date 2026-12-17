@@ -1,7 +1,6 @@
 package goproxmox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmox/command_context"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/generated/client"
@@ -16,7 +15,7 @@ func startContainer(c *command_context.Context) *cobra.Command {
 		Short: "Start a container",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			a []string,
 		) {
 			identifier, e := strconv.ParseInt(a[0], 10, 64)
@@ -29,7 +28,7 @@ func startContainer(c *command_context.Context) *cobra.Command {
 
 			c.Terminal().EmitValue(
 				c.Client().StartContainer(
-					context.Background(),
+					o.Context(),
 					identifier,
 					&client.StartContainerParams{
 						Instance: c.Instance(),

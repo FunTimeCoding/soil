@@ -1,6 +1,8 @@
 package mock_client
 
-func (c *Client) Version() (string, error) {
+import "context"
+
+func (c *Client) Version(x context.Context) (string, error) {
 	if c.Failure != nil {
 		return "", c.Failure
 	}

@@ -1,6 +1,7 @@
 package prometheus
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/prometheus/rule"
 	"github.com/funtimecoding/soil/pkg/prometheus/rule/rule_list"
@@ -8,8 +9,8 @@ import (
 	"reflect"
 )
 
-func (c *Client) Rules() (*rule_list.List, error) {
-	rules, e := c.client.Rules(c.context, nil)
+func (c *Client) Rules(x context.Context) (*rule_list.List, error) {
+	rules, e := c.client.Rules(x, nil)
 
 	if e != nil {
 		return nil, e

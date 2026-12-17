@@ -15,12 +15,10 @@ func groupRemove(
 		Short: "Remove a user from a group",
 		Args:  cobra.ExactArgs(2),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			a []string,
 		) {
-			t.EmitValue(
-				c.DeleteGroupNameMemberAccount(command.Context(), a[0], a[1]),
-			)
+			t.EmitValue(c.DeleteGroupNameMemberAccount(o.Context(), a[0], a[1]))
 		},
 	}
 }

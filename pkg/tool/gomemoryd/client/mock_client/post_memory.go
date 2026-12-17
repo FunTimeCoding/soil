@@ -6,9 +6,13 @@ import (
 )
 
 func (c *Client) PostMemory(
-	context.Context,
-	client.PostMemoryJSONRequestBody,
+	x context.Context,
+	_ client.PostMemoryJSONRequestBody,
 ) (*client.MemoryResponse, error) {
+	if e := x.Err(); e != nil {
+		return nil, e
+	}
+
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

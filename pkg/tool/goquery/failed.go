@@ -1,7 +1,6 @@
 package goquery
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goquery/result"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/face"
@@ -18,7 +17,7 @@ func failed(
 		Use:   "failed",
 		Short: "List chunks the embedder refused, exit 1 if any",
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
 			params := &client.GetFailedParams{}
@@ -27,7 +26,7 @@ func failed(
 				params.Collection = &collection
 			}
 
-			report, e := c.GetFailed(context.Background(), params)
+			report, e := c.GetFailed(o.Context(), params)
 			t.EmitDone(e)
 			t.EmitValue(result.NewFailed(report), nil)
 

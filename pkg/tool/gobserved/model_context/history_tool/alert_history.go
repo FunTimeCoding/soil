@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/store/record"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/types/record_query"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/history_convert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/model_context/history_tool/argument"
@@ -26,7 +27,7 @@ func (s *Server) alertHistory(
 	if a.Name == "" {
 		v, e = s.reader.Recent(w)
 	} else {
-		v, e = s.reader.ByName(a.Name)
+		v, e = s.reader.Records(record_query.New().Name(a.Name))
 		v = within(v, w)
 	}
 

@@ -1,12 +1,14 @@
 package gmail
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/system"
 	"golang.org/x/oauth2"
 )
 
 func (c *Client) tokenFlow(
+	x context.Context,
 	o *oauth2.Config,
 	skipExisting bool,
 ) *oauth2.Token {
@@ -28,5 +30,5 @@ func (c *Client) tokenFlow(
 	code := c.callback.WaitCallback()
 	console.Format("Callback code: %s\n", code)
 
-	return c.exchange(o, code)
+	return c.exchange(x, o, code)
 }

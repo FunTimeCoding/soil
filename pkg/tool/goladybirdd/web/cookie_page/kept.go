@@ -10,8 +10,8 @@ import (
 )
 
 func kept(d *profile_domain.Domain) gomponents.Node {
-	if d.KeptBy != "" {
-		return badge.New(d.KeptBy).Quiet().Node()
+	if d.KeepingEntry != "" {
+		return badge.New(d.KeepingEntry).Quiet().Node()
 	}
 
 	return action.New(constant.CookieKeepPath, fmt.Sprintf("Keep %s", d.Parent)).

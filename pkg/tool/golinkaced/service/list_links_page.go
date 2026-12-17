@@ -16,7 +16,7 @@ func (s *Service) ListLinksPage(
 		x,
 		s.guard,
 		func(y context.Context) (*page.Page[*link.Link], error) {
-			return s.client.LinksByListPage(y, identifier, p)
+			return s.client.ListLinksPage(y, identifier, p)
 		},
 	)
 }

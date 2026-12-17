@@ -1,7 +1,6 @@
 package base
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/relational/lite"
@@ -16,7 +15,7 @@ func (s *Server) Store() *store.Store {
 	}
 
 	s.Daemon()
-	m := lite.New(logger.New(context.Background()), s.litePath)
+	m := lite.New(logger.New(s.t.Context()), s.litePath)
 	s.t.Cleanup(func() { relational.CloseMapper(m) })
 	s.store = store.New(m)
 

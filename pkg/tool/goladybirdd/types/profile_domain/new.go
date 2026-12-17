@@ -4,7 +4,12 @@ func New(
 	name string,
 	parent string,
 	cookies int,
-	keptBy string,
+	keepingEntry string,
 ) *Domain {
-	return &Domain{Name: name, Parent: parent, Cookies: cookies, KeptBy: keptBy}
+	return &Domain{
+		Name:         name,
+		Parent:       parent,
+		Cookies:      cookies,
+		KeepingEntry: keepingEntry,
+	}
 }

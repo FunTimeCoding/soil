@@ -17,7 +17,7 @@ func (s *Server) DeleteMemory(
 		source = *r.Params.Source
 	}
 
-	e := s.service.ForgetMemory(r.Identifier, source)
+	e := s.service.ForgetMemory(x, r.Identifier, source)
 
 	if not_found.Is(e) {
 		return server.DeleteMemory404JSONResponse(*error_response.New(e)), nil

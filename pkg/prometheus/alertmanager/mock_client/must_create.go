@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
 func (c *Client) MustCreate(
+	x context.Context,
 	name string,
 	instance string,
 	summary string,
@@ -10,6 +14,6 @@ func (c *Client) MustCreate(
 	generator string,
 ) {
 	errors.PanicOnError(
-		c.Create(name, instance, summary, description, generator),
+		c.Create(x, name, instance, summary, description, generator),
 	)
 }

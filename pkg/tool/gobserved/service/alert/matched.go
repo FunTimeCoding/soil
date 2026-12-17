@@ -1,6 +1,7 @@
 package alert
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert/advanced_option"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert_filter"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/silence"
@@ -10,6 +11,7 @@ import (
 )
 
 func (s *Service) matched(
+	x context.Context,
 	c face.AlertmanagerClient,
 	v []*silence.Silence,
 ) ([]*silence.Silence, error) {
@@ -19,7 +21,7 @@ func (s *Service) matched(
 
 	o := advanced_option.New()
 	o.All = true
-	a, _, e := c.Alerts(o, alert_filter.New(), rule_list.New())
+	a, _, e := c.Alerts(x, o, alert_filter.New(), rule_list.New())
 
 	if e != nil {
 		return nil, e

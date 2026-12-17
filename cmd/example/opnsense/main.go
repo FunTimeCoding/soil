@@ -1,11 +1,19 @@
 package main
 
-import "github.com/funtimecoding/soil/pkg/opnsense/example"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/interrupt"
+	"github.com/funtimecoding/soil/pkg/opnsense/example"
+)
 
 func main() {
-	example.UnknownHost()
+	interrupt.Run(
+		func(x context.Context) {
+			example.UnknownHost(x)
 
-	if false {
-		example.Read()
-	}
+			if false {
+				example.Read(x)
+			}
+		},
+	)
 }

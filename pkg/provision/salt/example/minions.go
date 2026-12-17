@@ -6,10 +6,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/provision/salt"
 )
 
-func Minions() {
+func Minions(x context.Context) {
 	c := salt.NewEnvironment()
 	defer c.Close()
-	result, e := c.Minions(context.Background())
+	result, e := c.Minions(x)
 
 	if e != nil {
 		console.Format("error: %v\n", e)

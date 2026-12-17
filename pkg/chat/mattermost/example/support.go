@@ -7,7 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/common"
 )
 
-func Support() {
+func Support(x context.Context) {
 	user1 := common.Mattermost(
 		mattermost.WithToken(environment.Required("MATTERMOST_TOKEN_USER1")),
 	)
@@ -16,7 +16,6 @@ func Support() {
 		mattermost.WithToken(environment.Required("MATTERMOST_TOKEN_USER2")),
 	)
 	defer user2.Close()
-	x := context.Background()
 	h := user1.DefaultChannel()
 	t := user1.MustPostSimple(
 		x,

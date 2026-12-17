@@ -1,7 +1,6 @@
 package goatlassian
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/face"
 	"github.com/spf13/cobra"
@@ -16,10 +15,10 @@ func getPage(
 		Short: "Get a Confluence page by ID with body content",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			t.EmitValue(c.GetPage(context.Background(), arguments[0]))
+			t.EmitValue(c.GetPage(o.Context(), arguments[0]))
 		},
 	}
 }

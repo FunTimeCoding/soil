@@ -9,7 +9,7 @@ import (
 	"sync/atomic"
 )
 
-func SetupProbe(setup *atomic.Bool) *runner.Runner {
+func SetupProbe(x context.Context, setup *atomic.Bool) *runner.Runner {
 	return runner.New(
 		runner_option.Option{
 			SetupFunction: func(context.Context) bool {
@@ -18,7 +18,7 @@ func SetupProbe(setup *atomic.Bool) *runner.Runner {
 				return false
 			},
 		},
-		logger.New(context.Background()),
+		logger.New(x),
 		memory.New(),
 	)
 }

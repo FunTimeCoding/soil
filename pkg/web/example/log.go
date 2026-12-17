@@ -10,8 +10,7 @@ import (
 	"os"
 )
 
-func Log() {
-	x := context.Background()
+func Log(x context.Context) {
 	l := slog.New(
 		slog.NewJSONHandler(
 			os.Stdout,
@@ -30,5 +29,5 @@ func Log() {
 			c.WriteSuccess()
 		},
 	)
-	web.Serve(context.Background(), m, 8080, false)
+	web.Serve(x, m, 8080, false)
 }

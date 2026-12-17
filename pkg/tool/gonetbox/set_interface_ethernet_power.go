@@ -1,7 +1,6 @@
 package gonetbox
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/spf13/cobra"
@@ -16,7 +15,7 @@ func setInterfaceEthernetPower(
 		Short: "Set a device interface's ethernet power: mode pse (supplies) or pd (powered), type such as type2-ieee802.3at; no mode clears both",
 		Args:  cobra.RangeArgs(2, 4),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
 			mode := ""
@@ -33,7 +32,7 @@ func setInterfaceEthernetPower(
 
 			t.EmitValue(
 				c.SetInterfaceEthernetPower(
-					context.Background(),
+					o.Context(),
 					arguments[0],
 					arguments[1],
 					mode,

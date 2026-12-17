@@ -8,13 +8,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
 )
 
-func resolveSession(query string) (string, error) {
+func resolveSession(x context.Context, query string) (string, error) {
 	c := goclauded.NewEnvironment()
 	defer c.Close()
-	r, matches, e := c.GetResolve(
-		context.Background(),
-		&client.GetResolveParams{Query: query},
-	)
+	r, matches, e := c.GetResolve(x, &client.GetResolveParams{Query: query})
 
 	if not_found.Is(e) {
 		return "", not_found.New("session", query)

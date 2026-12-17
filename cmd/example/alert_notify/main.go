@@ -1,7 +1,15 @@
 package main
 
-import "github.com/funtimecoding/soil/pkg/prometheus/alertmanager/example/notify"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/interrupt"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/example/notify"
+)
 
 func main() {
-	notify.Notify()
+	interrupt.RunDaemon(
+		func(x context.Context) {
+			notify.Notify(x)
+		},
+	)
 }

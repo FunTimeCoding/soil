@@ -1,7 +1,6 @@
 package goclaude
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/command_context"
 	"github.com/spf13/cobra"
 )
@@ -12,17 +11,17 @@ func sessionShow(c *command_context.Context) *cobra.Command {
 		Short: "Show session detail with alias, description, completions, and summary",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			identifier := resolveSession(c, arguments[0])
+			identifier := resolveSession(o.Context(), c, arguments[0])
 
 			if identifier == "" {
 				return
 			}
 
 			c.Terminal().EmitValue(
-				c.Client().GetSessionDetail(context.Background(), identifier),
+				c.Client().GetSessionDetail(o.Context(), identifier),
 			)
 		},
 	}

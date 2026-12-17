@@ -1,5 +1,7 @@
 package mock_client
 
-func (c *Client) AllLabels() ([]string, error) {
+import "context"
+
+func (c *Client) AllLabels(x context.Context) ([]string, error) {
 	return nil, c.Failure
 }

@@ -16,12 +16,12 @@ func groupCreate(
 		Short: "Create a directory group",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			command *cobra.Command,
+			o *cobra.Command,
 			a []string,
 		) {
 			t.EmitValue(
 				c.PostGroup(
-					command.Context(),
+					o.Context(),
 					client.PostGroupJSONRequestBody{Name: a[0]},
 				),
 			)

@@ -6,10 +6,9 @@ import (
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
 )
 
-func Page() {
+func Page(x context.Context) {
 	c := confluence.NewEnvironment()
 	defer c.Close()
-	x := context.Background()
 	s := c.DefaultSpace()
 	p := c.DefaultPage()
 

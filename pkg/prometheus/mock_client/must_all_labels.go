@@ -1,9 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
-func (c *Client) MustAllLabels() []string {
-	result, e := c.AllLabels()
+func (c *Client) MustAllLabels(x context.Context) []string {
+	result, e := c.AllLabels(x)
 	errors.PanicOnError(e)
 
 	return result

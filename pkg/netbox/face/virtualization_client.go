@@ -133,10 +133,6 @@ type VirtualizationClient interface {
 		identifier int64,
 	) (*physical_address.Address, error)
 	ClusterGroups(x context.Context) ([]*cluster_group.Group, error)
-	ClustersByName(
-		x context.Context,
-		s string,
-	) ([]*cluster.Cluster, error)
 	MustClusterGroups(x context.Context) []*cluster_group.Group
 	MustClusterTypes(x context.Context) []*cluster_type.Type
 	MustClusters(x context.Context) []*cluster.Cluster

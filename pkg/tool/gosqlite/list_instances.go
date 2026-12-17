@@ -10,10 +10,10 @@ func listInstances(x *command_context.Context) *cobra.Command {
 		Use:   "list-instances",
 		Short: "List configured SQLite stores",
 		Run: func(
-			command *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
-			r, e := x.Client().ListInstances(command.Context())
+			r, e := x.Client().ListInstances(c.Context())
 			x.Terminal().EmitValue(r, e)
 		},
 	}

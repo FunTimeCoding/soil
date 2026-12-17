@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/funtimecoding/soil/pkg/chat/telegram"
 	"github.com/funtimecoding/soil/pkg/console"
@@ -9,7 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/text/multi_line"
 )
 
-func OllamaReply() {
+func OllamaReply(x context.Context) {
 	o := ollama.NewEnvironment()
 	defer o.Close()
 	t := telegram.NewEnvironment()
@@ -35,14 +36,14 @@ func OllamaReply() {
 	}
 
 	if l.Count() > 1 {
-		g := o.GenerateFast(l.Render())
+		g := o.GenerateFast(x, l.Render())
 
 		if false {
 			console.Line(g.Text)
 			g.Print()
 		}
 
-		t.SendMessage(t.ChannelByName(c).Identifier, g.Text)
+		t.SendMessage(t.Channel(c).Identifier, g.Text)
 	} else {
 		console.Line("Chat empty")
 	}

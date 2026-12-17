@@ -14,10 +14,7 @@ func (g *Grant) load() {
 	}
 
 	g.loaded = true
-	x, cancel := context.WithTimeout(
-		context.Background(),
-		constant.GrantLookupTimeout,
-	)
+	x, cancel := context.WithTimeout(g.caller, constant.GrantLookupTimeout)
 	defer cancel()
 	r, e := g.client.GetSessionLabel(x, g.session)
 

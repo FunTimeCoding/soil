@@ -14,6 +14,7 @@ type Option struct {
 	CopyModes      bool
 	ToolPath       string
 	ApplyFunction  func(
+		x context.Context,
 		parameters map[string]any,
 		triggerSource string,
 	) any
@@ -22,6 +23,7 @@ type Option struct {
 	CleanupFunction     func()
 	ChangeFunction      func(value any) *change.Change
 	HostCommandFunction func(
+		x context.Context,
 		command string,
 		host string,
 		source string,

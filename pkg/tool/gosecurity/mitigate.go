@@ -1,7 +1,6 @@
 package gosecurity
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/face"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/generated/client"
@@ -28,7 +27,7 @@ func mitigate(
 				b.Mitigation = &how
 			}
 
-			t.EmitValue(c.MitigateFlag(context.Background(), a[0], b))
+			t.EmitValue(c.MitigateFlag(o.Context(), a[0], b))
 		},
 	}
 	result.Flags().String("how", "", "how it was mitigated")

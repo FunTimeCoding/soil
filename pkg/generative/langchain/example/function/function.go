@@ -11,7 +11,7 @@ import (
 	"log"
 )
 
-func Function() {
+func Function(x context.Context) {
 	a := argument.NewSimple("function")
 	a.BooleanShort(argumentConstant.Verbose, "v", false, "verbose mode")
 	a.ParseSimple()
@@ -33,7 +33,6 @@ func Function() {
 			"What's the weather like in Beijing?",
 		),
 	)
-	x := context.Background()
 
 	for retries := 3; retries > 0; retries -= 1 {
 		resp, generateFail := c.GenerateContent(x, messages)
