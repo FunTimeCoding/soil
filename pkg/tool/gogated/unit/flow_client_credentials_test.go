@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/unit/flow_tester"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
@@ -74,8 +75,34 @@ func TestClientCredentialsRenewFetchesFreshToken(t *testing.T) {
 	).WithTrust(o.Roots())
 	t.Cleanup(a.Close)
 	before := o.Authorization(a)
-	assert.FatalOnError(t, a.Renew())
+	assert.FatalOnError(t, a.Renew(t.Context()))
 	assert.True(t, before != o.Authorization(a))
+}
+
+func TestClientCredentialsOutlivesFirstCaller(t *testing.T) {
+	o := flow_tester.New(t)
+	c := o.MachineClient("alfa", "bravo")
+	a := client_credentials.New(
+		o.Issuer(),
+		c.ClientIdentifier,
+		c.ClientSecret,
+		"bravo",
+	).WithTrust(o.Roots())
+	t.Cleanup(a.Close)
+	x, cancel := context.WithCancel(t.Context())
+	q := httptest.NewRequestWithContext(
+		x,
+		http.MethodGet,
+		webConstant.RootPath,
+		nil,
+	)
+	assert.FatalOnError(t, a.Authorize(q))
+	cancel()
+	assert.FatalOnError(t, a.Renew(t.Context()))
+	assert.True(
+		t,
+		q.Header.Get(webConstant.AuthorizationHeader) != o.Authorization(a),
+	)
 }
 
 func TestClientCredentialsWrongSecretRefused(t *testing.T) {

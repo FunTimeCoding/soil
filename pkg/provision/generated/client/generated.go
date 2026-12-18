@@ -12,6 +12,7 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"time"
 )
 
 // Defines values for HostEventAction.
@@ -91,6 +92,44 @@ type HostEvent struct {
 // HostEventAction defines model for HostEvent.Action.
 type HostEventAction string
 
+// LastRun defines model for LastRun.
+type LastRun struct {
+	CreatedAt     time.Time `json:"created_at"`
+	Identifier    int       `json:"identifier"`
+	Scope         string    `json:"scope"`
+	Status        string    `json:"status"`
+	TriggerSource string    `json:"trigger_source"`
+}
+
+// Pause defines model for Pause.
+type Pause struct {
+	Reason string     `json:"reason"`
+	Since  time.Time  `json:"since"`
+	Until  *time.Time `json:"until,omitempty"`
+}
+
+// PauseRequest defines model for PauseRequest.
+type PauseRequest struct {
+	Reason string `json:"reason"`
+
+	// Until When the pause lifts itself, at most a day away; absent holds until resumed.
+	Until *time.Time `json:"until,omitempty"`
+}
+
+// Status defines model for Status.
+type Status struct {
+	// Head The commit the clone is on.
+	Head  string   `json:"head"`
+	Last  *LastRun `json:"last,omitempty"`
+	Pause *Pause   `json:"pause,omitempty"`
+
+	// Queued A trigger waits in the queue's one slot.
+	Queued bool `json:"queued"`
+
+	// Running A run is in flight.
+	Running bool `json:"running"`
+}
+
 // TriggerRequest defines model for TriggerRequest.
 type TriggerRequest struct {
 	Changes []string `json:"changes"`
@@ -102,6 +141,9 @@ type TriggerRequest struct {
 
 // PostHostCommandJSONRequestBody defines body for PostHostCommand for application/json ContentType.
 type PostHostCommandJSONRequestBody = HostCommandRequest
+
+// PostPauseJSONRequestBody defines body for PostPause for application/json ContentType.
+type PostPauseJSONRequestBody = PauseRequest
 
 // PostTriggerJSONRequestBody defines body for PostTrigger for application/json ContentType.
 type PostTriggerJSONRequestBody = TriggerRequest
@@ -188,6 +230,26 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	PostHostCommand(ctx context.Context, body PostHostCommandJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DeletePause performs a DELETE /api/pause (the `DeletePause` operationId) request.
+	//
+	// Lift the pause and apply at once.
+	DeletePause(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostPauseWithBody performs a POST /api/pause (the `PostPause` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Hold the timed and downstream applies until resumed or until the end; a manual trigger still runs.
+	PostPauseWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostPause performs a POST /api/pause (the `PostPause` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Hold the timed and downstream applies until resumed or until the end; a manual trigger still runs.
+	PostPause(ctx context.Context, body PostPauseJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetStatus performs a GET /api/status (the `GetStatus` operationId) request.
+	GetStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// PostTriggerWithBody performs a POST /api/trigger (the `PostTrigger` operationId) request,
 	// with any type of body and a specified content type.
 	PostTriggerWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -215,6 +277,66 @@ func (c *Client) PostHostCommandWithBody(ctx context.Context, contentType string
 // Takes a body of the `application/json` content type.
 func (c *Client) PostHostCommand(ctx context.Context, body PostHostCommandJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPostHostCommandRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeletePause performs a DELETE /api/pause (the `DeletePause` operationId) request.
+//
+// Lift the pause and apply at once.
+func (c *Client) DeletePause(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeletePauseRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostPauseWithBody performs a POST /api/pause (the `PostPause` operationId) request,
+// with any type of body and a specified content type.
+//
+// Hold the timed and downstream applies until resumed or until the end; a manual trigger still runs.
+func (c *Client) PostPauseWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostPauseRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostPause performs a POST /api/pause (the `PostPause` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Hold the timed and downstream applies until resumed or until the end; a manual trigger still runs.
+func (c *Client) PostPause(ctx context.Context, body PostPauseJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostPauseRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetStatus performs a GET /api/status (the `GetStatus` operationId) request.
+func (c *Client) GetStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetStatusRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -289,6 +411,100 @@ func NewPostHostCommandRequestWithBody(server string, contentType string, body i
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeletePauseRequest constructs an http.Request for the DeletePause method
+func NewDeletePauseRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/pause")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPostPauseRequest calls the generic PostPause builder with application/json body
+func NewPostPauseRequest(server string, body PostPauseJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostPauseRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPostPauseRequestWithBody constructs an http.Request for the PostPause method, with any body, and a specified content type
+func NewPostPauseRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/pause")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetStatusRequest constructs an http.Request for the GetStatus method
+func NewGetStatusRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -387,6 +603,32 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	PostHostCommandWithResponse(ctx context.Context, body PostHostCommandJSONRequestBody, reqEditors ...RequestEditorFn) (*PostHostCommandResponse, error)
 
+	// DeletePauseWithResponse performs a DELETE /api/pause (the `DeletePause` operationId) request.
+	//
+	// Lift the pause and apply at once.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	DeletePauseWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DeletePauseResponse, error)
+
+	// PostPauseWithBodyWithResponse performs a POST /api/pause (the `PostPause` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Hold the timed and downstream applies until resumed or until the end; a manual trigger still runs.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	PostPauseWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostPauseResponse, error)
+
+	// PostPauseWithResponse performs a POST /api/pause (the `PostPause` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Hold the timed and downstream applies until resumed or until the end; a manual trigger still runs.
+	PostPauseWithResponse(ctx context.Context, body PostPauseJSONRequestBody, reqEditors ...RequestEditorFn) (*PostPauseResponse, error)
+
+	// GetStatusWithResponse performs a GET /api/status (the `GetStatus` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetStatusResponse, error)
+
 	// PostTriggerWithBodyWithResponse performs a POST /api/trigger (the `PostTrigger` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -461,6 +703,164 @@ func (r PostHostCommandResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PostHostCommandResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeletePauseResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeletePauseResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r DeletePauseResponse) GetJSON503() *Error {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r DeletePauseResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeletePauseResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeletePauseResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeletePauseResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PostPauseResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Pause
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PostPauseResponse) GetJSON200() *Pause {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PostPauseResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r PostPauseResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r PostPauseResponse) GetJSON503() *Error {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r PostPauseResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostPauseResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostPauseResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostPauseResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetStatusResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Status
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetStatusResponse) GetJSON200() *Status {
+	return r.JSON200
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetStatusResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetStatusResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetStatusResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetStatusResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetStatusResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -544,6 +944,56 @@ func (c *ClientWithResponses) PostHostCommandWithResponse(ctx context.Context, b
 	return ParsePostHostCommandResponse(rsp)
 }
 
+// DeletePauseWithResponse performs a DELETE /api/pause (the `DeletePause` operationId) request.
+//
+// Lift the pause and apply at once.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) DeletePauseWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DeletePauseResponse, error) {
+	rsp, err := c.DeletePause(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeletePauseResponse(rsp)
+}
+
+// PostPauseWithBodyWithResponse performs a POST /api/pause (the `PostPause` operationId) request,
+// with any type of body and a specified content type.
+//
+// Hold the timed and downstream applies until resumed or until the end; a manual trigger still runs.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) PostPauseWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostPauseResponse, error) {
+	rsp, err := c.PostPauseWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostPauseResponse(rsp)
+}
+
+// PostPauseWithResponse performs a POST /api/pause (the `PostPause` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Hold the timed and downstream applies until resumed or until the end; a manual trigger still runs.
+func (c *ClientWithResponses) PostPauseWithResponse(ctx context.Context, body PostPauseJSONRequestBody, reqEditors ...RequestEditorFn) (*PostPauseResponse, error) {
+	rsp, err := c.PostPause(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostPauseResponse(rsp)
+}
+
+// GetStatusWithResponse performs a GET /api/status (the `GetStatus` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetStatusResponse, error) {
+	rsp, err := c.GetStatus(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetStatusResponse(rsp)
+}
+
 // PostTriggerWithBodyWithResponse performs a POST /api/trigger (the `PostTrigger` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -614,6 +1064,122 @@ func ParsePostHostCommandResponse(rsp *http.Response) (*PostHostCommandResponse,
 			return nil, err
 		}
 		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeletePauseResponse parses an HTTP response from a DeletePauseWithResponse call
+func ParseDeletePauseResponse(rsp *http.Response) (*DeletePauseResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeletePauseResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostPauseResponse parses an HTTP response from a PostPauseWithResponse call
+func ParsePostPauseResponse(rsp *http.Response) (*PostPauseResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostPauseResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Pause
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetStatusResponse parses an HTTP response from a GetStatusWithResponse call
+func ParseGetStatusResponse(rsp *http.Response) (*GetStatusResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetStatusResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Status
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
 
 	}
 

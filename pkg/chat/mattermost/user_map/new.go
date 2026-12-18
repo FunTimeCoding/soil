@@ -10,8 +10,9 @@ func New(
 	administrator []string,
 ) *Map {
 	return &Map{
-		byName:        make(map[string]*model.User),
-		byIdentifier:  make(map[string]*model.User),
+		users:         make(map[string]*model.User),
+		identifiers:   make(map[string]string),
+		usernames:     make(map[string]string),
 		administrator: administrator,
 		userAlias:     userAlias,
 	}

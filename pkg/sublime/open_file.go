@@ -15,8 +15,8 @@ func (c *Client) OpenFile(
 	var result *view.View
 
 	if e := c.requester.Notation(
+		x,
 		request.New(http.MethodPost, "/open").
-			WithContext(x).
 			WithNotation(map[string]string{"file_path": path}),
 		&result,
 	); e != nil {

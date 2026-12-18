@@ -1,7 +1,9 @@
 package graph
 
-func (c *Client) Renew() error {
-	_, e := c.current(true)
+import "context"
+
+func (c *Client) Renew(x context.Context) error {
+	_, e := c.current(x, true)
 
 	return e
 }

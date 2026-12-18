@@ -2,6 +2,7 @@ package aptly
 
 import (
 	"bytes"
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/web/requester/request"
@@ -13,6 +14,7 @@ import (
 )
 
 func (c *Client) Upload(
+	x context.Context,
 	directory string,
 	filePath string,
 ) error {
@@ -40,6 +42,7 @@ func (c *Client) Upload(
 	}
 
 	_, j := c.requester.Bytes(
+		x,
 		request.New(
 			http.MethodPost,
 			fmt.Sprintf("/api/files/%s", directory),

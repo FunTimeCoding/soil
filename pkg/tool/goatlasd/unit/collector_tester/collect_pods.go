@@ -5,16 +5,16 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/kubernetes/client/mock_client"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/kubernetes"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/placement"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/gazetteer_tester"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/workload"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/host_index_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/peer_tester"
 )
 
-func (o *Tester) CollectPods(f *mock_client.Client) []*placement.Placement {
+func (o *Tester) CollectPods(f *mock_client.Client) []*workload.Workload {
 	o.t.Helper()
 	result, e := kubernetes.New(f, peer_tester.NewGuard(o.t, f)).Collect(
 		context.Background(),
-		gazetteer_tester.NewGazetteer(),
+		host_index_tester.NewIndex(),
 	)
 	assert.FatalOnError(o.t, e)
 

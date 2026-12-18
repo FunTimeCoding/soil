@@ -1,5 +1,7 @@
 package mock_client
 
-func (c *Client) Packages(string) ([]string, error) {
+import "context"
+
+func (c *Client) Packages(context.Context, string) ([]string, error) {
 	return nil, c.fail
 }

@@ -19,6 +19,7 @@ func TestAptlyAddAcceptsWhatAptlyAdded(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		aptly_tester.New(t, s.URL).AddToRepository(
+			t.Context(),
 			"rolling",
 			"alfa-1.0.0",
 			false,
@@ -39,6 +40,7 @@ func TestAptlyAddRefusesWhatAptlyFailed(t *testing.T) {
 		),
 	)
 	e := aptly_tester.New(t, s.URL).AddToRepository(
+		t.Context(),
 		"rolling",
 		"alfa-1.0.0",
 		false,
@@ -57,6 +59,7 @@ func TestAptlyAddForcesReplacement(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		aptly_tester.New(t, s.URL).AddToRepository(
+			t.Context(),
 			"rolling",
 			"alfa-1.0.0",
 			true,

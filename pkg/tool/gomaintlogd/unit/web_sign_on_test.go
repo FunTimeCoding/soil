@@ -25,6 +25,7 @@ func TestPagesNeedSignInWhereThereIsSignOn(t *testing.T) {
 		"/edit?id=1",
 	} {
 		r, e := s.ContextServer.UnsignedRequester(t).Exchange(
+			t.Context(),
 			s.ContextServer.Target(page).HaltRedirects(),
 		)
 		assert.FatalOnError(t, e)
@@ -38,6 +39,7 @@ func TestPagesNeedSignInWhereThereIsSignOn(t *testing.T) {
 		"/delete?id=1",
 	} {
 		r, e := s.ContextServer.UnsignedRequester(t).Exchange(
+			t.Context(),
 			s.ContextServer.Target(post).
 				WithMethod(http.MethodPost).
 				WithBody(webConstant.FormEncoded, form).
@@ -67,6 +69,7 @@ func TestSignedInEntryRecordsUserShownByName(t *testing.T) {
 	s := base.New(t, model_context_server.WithSignOn())
 	cookie := s.ContextServer.SignIn(t)
 	form, e := s.ContextServer.UnsignedRequester(t).Exchange(
+		t.Context(),
 		s.ContextServer.Target(constant.AddEntryPath).WithCookie(cookie),
 	)
 	assert.FatalOnError(t, e)
@@ -75,6 +78,7 @@ func TestSignedInEntryRecordsUserShownByName(t *testing.T) {
 	assert.FatalOnError(t, f)
 	assert.StringNotContains(t, `name="actor"`, string(page))
 	r, g := s.ContextServer.UnsignedRequester(t).Exchange(
+		t.Context(),
 		s.ContextServer.Target(constant.AddEntryPath).
 			WithCookie(cookie).
 			WithMethod(http.MethodPost).

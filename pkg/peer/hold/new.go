@@ -17,18 +17,23 @@ func New(
 	r face.Reporter,
 ) *Hold {
 	x, cancel := context.WithCancel(context.Background())
+	o := outage_tracker.New(r)
 
 	return &Hold{
 		name:       name,
 		connection: c,
-		outages:    outage_tracker.New(r),
+		outages:    o,
 		recovery:   recovery.New(l, r),
 		edge:       func(e *edge.Edge) { l.Plain("%s", e) },
-		refusal:    func(e error) { r.CaptureException(e) },
-		minimum:    constant.ProbeMinimum,
-		maximum:    constant.ProbeMaximum,
-		context:    x,
-		cancel:     cancel,
-		done:       make(chan struct{}),
+		refusal: func(e error) {
+			if o.Reportable(e) {
+				r.CaptureException(e)
+			}
+		},
+		minimum: constant.ProbeMinimum,
+		maximum: constant.ProbeMaximum,
+		context: x,
+		cancel:  cancel,
+		done:    make(chan struct{}),
 	}
 }

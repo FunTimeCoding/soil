@@ -12,7 +12,8 @@ func (c *Client) CreateTab(x context.Context) (*session.Session, error) {
 	var result *session.Session
 
 	if e := c.requester.Notation(
-		request.New(http.MethodPost, "/tabs").WithContext(x),
+		x,
+		request.New(http.MethodPost, "/tabs"),
 		&result,
 	); e != nil {
 		return session.Stub(), fmt.Errorf("create tab: %w", e)

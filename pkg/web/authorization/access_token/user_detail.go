@@ -13,7 +13,7 @@ func (v *Verifier) UserDetail(
 	x context.Context,
 	token string,
 ) (*signed_user.User, error) {
-	if _, e := v.ensureVerifier(); e != nil {
+	if _, e := v.ensureVerifier(x); e != nil {
 		return nil, e
 	}
 

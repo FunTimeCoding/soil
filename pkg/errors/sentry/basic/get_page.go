@@ -15,7 +15,8 @@ func (c *Client) GetPage(
 	out any,
 ) (string, error) {
 	h, e := c.requester.NotationHeader(
-		request.Get(path).WithParameters(query).WithContext(x),
+		x,
+		request.Get(path).WithParameters(query),
 		out,
 	)
 

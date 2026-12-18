@@ -19,10 +19,10 @@ func TestHubClientsSatisfyFace(t *testing.T) {
 func TestMockAnswersSeededTagsAndMissesLikeClient(t *testing.T) {
 	m := mock_client.New()
 	m.SeedTags("library/foxtrot", "1.0-alpine")
-	tags, e := m.Tags("library/foxtrot")
+	tags, e := m.Tags(t.Context(), "library/foxtrot")
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, tags)
 	assert.String(t, "1.0-alpine", tags[0].Name)
-	_, e = m.Tags("library/golf")
+	_, e = m.Tags(t.Context(), "library/golf")
 	assert.True(t, not_found.Is(e))
 }

@@ -38,7 +38,10 @@ func TestModelContextServerSecureAnswersOverVerifiedConnection(t *testing.T) {
 	)
 	s.Serve(func(*guard.Mux) {})
 	assert.Prefix(t, "https://", s.Address(webConstant.VersionPath))
-	r, e := s.UnsignedRequester(t).Exchange(s.Target(webConstant.VersionPath))
+	r, e := s.UnsignedRequester(t).Exchange(
+		t.Context(),
+		s.Target(webConstant.VersionPath),
+	)
 	assert.FatalOnError(t, e)
 	errors.PanicClose(r.Body)
 	assert.Integer(t, http.StatusOK, r.StatusCode)

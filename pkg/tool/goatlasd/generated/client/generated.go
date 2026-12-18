@@ -18,15 +18,15 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
-// Defines values for PresenceAnnouncementState.
+// Defines values for PowerStateAnnouncementState.
 const (
-	Asleep   PresenceAnnouncementState = "asleep"
-	Awake    PresenceAnnouncementState = "awake"
-	DarkWake PresenceAnnouncementState = "dark_wake"
+	Asleep   PowerStateAnnouncementState = "asleep"
+	Awake    PowerStateAnnouncementState = "awake"
+	DarkWake PowerStateAnnouncementState = "dark_wake"
 )
 
-// Valid indicates whether the value is a known member of the PresenceAnnouncementState enum.
-func (e PresenceAnnouncementState) Valid() bool {
+// Valid indicates whether the value is a known member of the PowerStateAnnouncementState enum.
+func (e PowerStateAnnouncementState) Valid() bool {
 	switch e {
 	case Asleep:
 		return true
@@ -41,25 +41,26 @@ func (e PresenceAnnouncementState) Valid() bool {
 
 // Dependency defines model for Dependency.
 type Dependency struct {
-	// Host The host of the peer's address.
-	Host string `json:"host"`
+	HostIdentifier *int64 `json:"hostIdentifier,omitempty"`
+
+	// HostKind The host the target resolves to; absent when no host holds it.
+	HostKind *string `json:"hostKind,omitempty"`
+	HostName *string `json:"hostName,omitempty"`
 
 	// Job The calling daemon, as Prometheus scrapes it.
 	Job string `json:"job"`
 
 	// Peer The guarded peer the caller dials.
-	Peer            string `json:"peer"`
-	PlaceIdentifier *int64 `json:"placeIdentifier,omitempty"`
+	Peer string `json:"peer"`
 
-	// PlaceKind The place the host resolves to; absent when no place holds it.
-	PlaceKind *string `json:"placeKind,omitempty"`
-	PlaceName *string `json:"placeName,omitempty"`
-
-	// Resting Whether the place sleeps or is not active in NetBox, so the peer's absence is expected.
+	// Resting Whether the host sleeps or is not active in NetBox, so the peer's absence is expected.
 	Resting bool `json:"resting"`
 
 	// Seen When the caller last reported the peer.
 	Seen time.Time `json:"seen"`
+
+	// Target The host part of the peer's address, as dialed.
+	Target string `json:"target"`
 }
 
 // Error defines model for Error.
@@ -71,89 +72,89 @@ type ErrorResponse struct {
 	EventIdentifier string `json:"event_identifier"`
 }
 
-// Place defines model for Place.
-type Place struct {
+// Host defines model for Host.
+type Host struct {
 	Count      int    `json:"count"`
 	Identifier *int64 `json:"identifier,omitempty"`
 	Kind       string `json:"kind"`
 	Name       string `json:"name"`
 }
 
-// Placement defines model for Placement.
-type Placement struct {
-	Kind            string    `json:"kind"`
-	Name            string    `json:"name"`
-	Package         *string   `json:"package,omitempty"`
-	PlaceIdentifier *int64    `json:"placeIdentifier,omitempty"`
-	PlaceKind       *string   `json:"placeKind,omitempty"`
-	PlaceName       *string   `json:"placeName,omitempty"`
-	Scope           *string   `json:"scope,omitempty"`
-	Seen            time.Time `json:"seen"`
-	Source          string    `json:"source"`
-	Version         *string   `json:"version,omitempty"`
-}
-
-// Presence defines model for Presence.
-type Presence struct {
-	PlaceIdentifier int64     `json:"placeIdentifier"`
-	PlaceKind       string    `json:"placeKind"`
-	PlaceName       string    `json:"placeName"`
-	Seen            time.Time `json:"seen"`
-	Since           time.Time `json:"since"`
-	State           string    `json:"state"`
-}
-
-// PresenceAnnouncement defines model for PresenceAnnouncement.
-type PresenceAnnouncement struct {
-	Since time.Time                 `json:"since"`
-	State PresenceAnnouncementState `json:"state"`
-}
-
-// PresenceAnnouncementState defines model for PresenceAnnouncement.State.
-type PresenceAnnouncementState string
-
-// Sighting defines model for Sighting.
-type Sighting struct {
+// Lease defines model for Lease.
+type Lease struct {
 	Address         string    `json:"address"`
 	HardwareAddress string    `json:"hardwareAddress"`
+	HostIdentifier  *int64    `json:"hostIdentifier,omitempty"`
+	HostKind        *string   `json:"hostKind,omitempty"`
+	HostName        *string   `json:"hostName,omitempty"`
 	Hostname        *string   `json:"hostname,omitempty"`
-	PlaceIdentifier *int64    `json:"placeIdentifier,omitempty"`
-	PlaceKind       *string   `json:"placeKind,omitempty"`
-	PlaceName       *string   `json:"placeName,omitempty"`
 	Reserved        bool      `json:"reserved"`
 	Seen            time.Time `json:"seen"`
 	Source          string    `json:"source"`
 }
 
-// ListDependenciesParams defines parameters for ListDependencies.
-type ListDependenciesParams struct {
-	// Place Restrict to dependencies dialed at this device or virtual machine.
-	Place *string `form:"place,omitempty" json:"place,omitempty"`
+// PowerState defines model for PowerState.
+type PowerState struct {
+	HostIdentifier int64     `json:"hostIdentifier"`
+	HostKind       string    `json:"hostKind"`
+	HostName       string    `json:"hostName"`
+	Seen           time.Time `json:"seen"`
+	Since          time.Time `json:"since"`
+	State          string    `json:"state"`
 }
 
-// ListPlacementsParams defines parameters for ListPlacements.
-type ListPlacementsParams struct {
-	// Place Restrict to placements on this device or virtual machine.
-	Place *string `form:"place,omitempty" json:"place,omitempty"`
+// PowerStateAnnouncement defines model for PowerStateAnnouncement.
+type PowerStateAnnouncement struct {
+	Since time.Time                   `json:"since"`
+	State PowerStateAnnouncementState `json:"state"`
+}
 
-	// Source Restrict to placements seen by this source.
+// PowerStateAnnouncementState defines model for PowerStateAnnouncement.State.
+type PowerStateAnnouncementState string
+
+// Workload defines model for Workload.
+type Workload struct {
+	HostIdentifier *int64    `json:"hostIdentifier,omitempty"`
+	HostKind       *string   `json:"hostKind,omitempty"`
+	HostName       *string   `json:"hostName,omitempty"`
+	Kind           string    `json:"kind"`
+	Name           string    `json:"name"`
+	Package        *string   `json:"package,omitempty"`
+	Scope          *string   `json:"scope,omitempty"`
+	Seen           time.Time `json:"seen"`
+	Source         string    `json:"source"`
+	Version        *string   `json:"version,omitempty"`
+}
+
+// ListDependenciesParams defines parameters for ListDependencies.
+type ListDependenciesParams struct {
+	// Host Restrict to dependencies dialed at this device or virtual machine.
+	Host *string `form:"host,omitempty" json:"host,omitempty"`
+}
+
+// ListLeasesParams defines parameters for ListLeases.
+type ListLeasesParams struct {
+	// Unclaimed Restrict to leases that resolve to no inventory object.
+	Unclaimed *bool `form:"unclaimed,omitempty" json:"unclaimed,omitempty"`
+
+	// Host Restrict to leases resolving to this device or machine.
+	Host *string `form:"host,omitempty" json:"host,omitempty"`
+}
+
+// ListWorkloadsParams defines parameters for ListWorkloads.
+type ListWorkloadsParams struct {
+	// Host Restrict to workloads on this device or virtual machine.
+	Host *string `form:"host,omitempty" json:"host,omitempty"`
+
+	// Source Restrict to workloads seen by this source.
 	Source *string `form:"source,omitempty" json:"source,omitempty"`
 
-	// Package Restrict to placements carrying this package.
+	// Package Restrict to workloads carrying this package.
 	Package *string `form:"package,omitempty" json:"package,omitempty"`
 }
 
-// ListSightingsParams defines parameters for ListSightings.
-type ListSightingsParams struct {
-	// Unclaimed Restrict to hosts that resolve to no inventory object.
-	Unclaimed *bool `form:"unclaimed,omitempty" json:"unclaimed,omitempty"`
-
-	// Place Restrict to hosts resolving to this device or machine.
-	Place *string `form:"place,omitempty" json:"place,omitempty"`
-}
-
-// AnnouncePresenceJSONRequestBody defines body for AnnouncePresence for application/json ContentType.
-type AnnouncePresenceJSONRequestBody = PresenceAnnouncement
+// AnnouncePowerStateJSONRequestBody defines body for AnnouncePowerState for application/json ContentType.
+type AnnouncePowerStateJSONRequestBody = PowerStateAnnouncement
 
 // RequestEditorFn is the function signature for the RequestEditor callback function
 type RequestEditorFn func(ctx context.Context, req *http.Request) error
@@ -232,25 +233,25 @@ type ClientInterface interface {
 	// ListDependencies performs a GET /api/dependencies (the `ListDependencies` operationId) request.
 	ListDependencies(ctx context.Context, params *ListDependenciesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListPlacements performs a GET /api/placements (the `ListPlacements` operationId) request.
-	ListPlacements(ctx context.Context, params *ListPlacementsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// ListHosts performs a GET /api/hosts (the `ListHosts` operationId) request.
+	ListHosts(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListPlaces performs a GET /api/places (the `ListPlaces` operationId) request.
-	ListPlaces(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// ListLeases performs a GET /api/leases (the `ListLeases` operationId) request.
+	ListLeases(ctx context.Context, params *ListLeasesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListPresences performs a GET /api/presences (the `ListPresences` operationId) request.
-	ListPresences(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// ListPowerStates performs a GET /api/power-states (the `ListPowerStates` operationId) request.
+	ListPowerStates(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AnnouncePresenceWithBody performs a PUT /api/presences/{place} (the `AnnouncePresence` operationId) request,
+	// AnnouncePowerStateWithBody performs a PUT /api/power-states/{host} (the `AnnouncePowerState` operationId) request,
 	// with any type of body and a specified content type.
-	AnnouncePresenceWithBody(ctx context.Context, place string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	AnnouncePowerStateWithBody(ctx context.Context, host string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AnnouncePresence performs a PUT /api/presences/{place} (the `AnnouncePresence` operationId) request.
+	// AnnouncePowerState performs a PUT /api/power-states/{host} (the `AnnouncePowerState` operationId) request.
 	// Takes a body of the `application/json` content type.
-	AnnouncePresence(ctx context.Context, place string, body AnnouncePresenceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	AnnouncePowerState(ctx context.Context, host string, body AnnouncePowerStateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListSightings performs a GET /api/sightings (the `ListSightings` operationId) request.
-	ListSightings(ctx context.Context, params *ListSightingsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// ListWorkloads performs a GET /api/workloads (the `ListWorkloads` operationId) request.
+	ListWorkloads(ctx context.Context, params *ListWorkloadsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 // ListDependencies performs a GET /api/dependencies (the `ListDependencies` operationId) request.
@@ -266,9 +267,9 @@ func (c *Client) ListDependencies(ctx context.Context, params *ListDependenciesP
 	return c.Client.Do(req)
 }
 
-// ListPlacements performs a GET /api/placements (the `ListPlacements` operationId) request.
-func (c *Client) ListPlacements(ctx context.Context, params *ListPlacementsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListPlacementsRequest(c.Server, params)
+// ListHosts performs a GET /api/hosts (the `ListHosts` operationId) request.
+func (c *Client) ListHosts(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListHostsRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -279,9 +280,9 @@ func (c *Client) ListPlacements(ctx context.Context, params *ListPlacementsParam
 	return c.Client.Do(req)
 }
 
-// ListPlaces performs a GET /api/places (the `ListPlaces` operationId) request.
-func (c *Client) ListPlaces(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListPlacesRequest(c.Server)
+// ListLeases performs a GET /api/leases (the `ListLeases` operationId) request.
+func (c *Client) ListLeases(ctx context.Context, params *ListLeasesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListLeasesRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -292,9 +293,9 @@ func (c *Client) ListPlaces(ctx context.Context, reqEditors ...RequestEditorFn) 
 	return c.Client.Do(req)
 }
 
-// ListPresences performs a GET /api/presences (the `ListPresences` operationId) request.
-func (c *Client) ListPresences(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListPresencesRequest(c.Server)
+// ListPowerStates performs a GET /api/power-states (the `ListPowerStates` operationId) request.
+func (c *Client) ListPowerStates(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListPowerStatesRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -305,10 +306,10 @@ func (c *Client) ListPresences(ctx context.Context, reqEditors ...RequestEditorF
 	return c.Client.Do(req)
 }
 
-// AnnouncePresenceWithBody performs a PUT /api/presences/{place} (the `AnnouncePresence` operationId) request,
+// AnnouncePowerStateWithBody performs a PUT /api/power-states/{host} (the `AnnouncePowerState` operationId) request,
 // with any type of body and a specified content type.
-func (c *Client) AnnouncePresenceWithBody(ctx context.Context, place string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAnnouncePresenceRequestWithBody(c.Server, place, contentType, body)
+func (c *Client) AnnouncePowerStateWithBody(ctx context.Context, host string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAnnouncePowerStateRequestWithBody(c.Server, host, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -319,10 +320,10 @@ func (c *Client) AnnouncePresenceWithBody(ctx context.Context, place string, con
 	return c.Client.Do(req)
 }
 
-// AnnouncePresence performs a PUT /api/presences/{place} (the `AnnouncePresence` operationId) request.
+// AnnouncePowerState performs a PUT /api/power-states/{host} (the `AnnouncePowerState` operationId) request.
 // Takes a body of the `application/json` content type.
-func (c *Client) AnnouncePresence(ctx context.Context, place string, body AnnouncePresenceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAnnouncePresenceRequest(c.Server, place, body)
+func (c *Client) AnnouncePowerState(ctx context.Context, host string, body AnnouncePowerStateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAnnouncePowerStateRequest(c.Server, host, body)
 	if err != nil {
 		return nil, err
 	}
@@ -333,9 +334,9 @@ func (c *Client) AnnouncePresence(ctx context.Context, place string, body Announ
 	return c.Client.Do(req)
 }
 
-// ListSightings performs a GET /api/sightings (the `ListSightings` operationId) request.
-func (c *Client) ListSightings(ctx context.Context, params *ListSightingsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListSightingsRequest(c.Server, params)
+// ListWorkloads performs a GET /api/workloads (the `ListWorkloads` operationId) request.
+func (c *Client) ListWorkloads(ctx context.Context, params *ListWorkloadsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListWorkloadsRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -374,9 +375,9 @@ func NewListDependenciesRequest(server string, params *ListDependenciesParams) (
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
-		if params.Place != nil {
+		if params.Host != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "place", *params.Place, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "host", *params.Host, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -400,8 +401,8 @@ func NewListDependenciesRequest(server string, params *ListDependenciesParams) (
 	return req, nil
 }
 
-// NewListPlacementsRequest constructs an http.Request for the ListPlacements method
-func NewListPlacementsRequest(server string, params *ListPlacementsParams) (*http.Request, error) {
+// NewListHostsRequest constructs an http.Request for the ListHosts method
+func NewListHostsRequest(server string) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -409,85 +410,7 @@ func NewListPlacementsRequest(server string, params *ListPlacementsParams) (*htt
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/api/placements")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Place != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "place", *params.Place, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Source != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "source", *params.Source, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Package != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "package", *params.Package, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListPlacesRequest constructs an http.Request for the ListPlaces method
-func NewListPlacesRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/places")
+	operationPath := fmt.Sprintf("/api/hosts")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -505,8 +428,8 @@ func NewListPlacesRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
-// NewListPresencesRequest constructs an http.Request for the ListPresences method
-func NewListPresencesRequest(server string) (*http.Request, error) {
+// NewListLeasesRequest constructs an http.Request for the ListLeases method
+func NewListLeasesRequest(server string, params *ListLeasesParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -514,81 +437,7 @@ func NewListPresencesRequest(server string) (*http.Request, error) {
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/api/presences")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewAnnouncePresenceRequest calls the generic AnnouncePresence builder with application/json body
-func NewAnnouncePresenceRequest(server string, place string, body AnnouncePresenceJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewAnnouncePresenceRequestWithBody(server, place, "application/json", bodyReader)
-}
-
-// NewAnnouncePresenceRequestWithBody constructs an http.Request for the AnnouncePresence method, with any body, and a specified content type
-func NewAnnouncePresenceRequestWithBody(server string, place string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "place", place, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/presences/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewListSightingsRequest constructs an http.Request for the ListSightings method
-func NewListSightingsRequest(server string, params *ListSightingsParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/sightings")
+	operationPath := fmt.Sprintf("/api/leases")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -619,9 +468,161 @@ func NewListSightingsRequest(server string, params *ListSightingsParams) (*http.
 
 		}
 
-		if params.Place != nil {
+		if params.Host != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "place", *params.Place, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "host", *params.Host, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListPowerStatesRequest constructs an http.Request for the ListPowerStates method
+func NewListPowerStatesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/power-states")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAnnouncePowerStateRequest calls the generic AnnouncePowerState builder with application/json body
+func NewAnnouncePowerStateRequest(server string, host string, body AnnouncePowerStateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAnnouncePowerStateRequestWithBody(server, host, "application/json", bodyReader)
+}
+
+// NewAnnouncePowerStateRequestWithBody constructs an http.Request for the AnnouncePowerState method, with any body, and a specified content type
+func NewAnnouncePowerStateRequestWithBody(server string, host string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "host", host, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/power-states/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListWorkloadsRequest constructs an http.Request for the ListWorkloads method
+func NewListWorkloadsRequest(server string, params *ListWorkloadsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/workloads")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Host != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "host", *params.Host, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Source != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "source", *params.Source, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Package != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "package", *params.Package, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -694,35 +695,35 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	ListDependenciesWithResponse(ctx context.Context, params *ListDependenciesParams, reqEditors ...RequestEditorFn) (*ListDependenciesResponse, error)
 
-	// ListPlacementsWithResponse performs a GET /api/placements (the `ListPlacements` operationId) request.
+	// ListHostsWithResponse performs a GET /api/hosts (the `ListHosts` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	ListPlacementsWithResponse(ctx context.Context, params *ListPlacementsParams, reqEditors ...RequestEditorFn) (*ListPlacementsResponse, error)
+	ListHostsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListHostsResponse, error)
 
-	// ListPlacesWithResponse performs a GET /api/places (the `ListPlaces` operationId) request.
+	// ListLeasesWithResponse performs a GET /api/leases (the `ListLeases` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	ListPlacesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPlacesResponse, error)
+	ListLeasesWithResponse(ctx context.Context, params *ListLeasesParams, reqEditors ...RequestEditorFn) (*ListLeasesResponse, error)
 
-	// ListPresencesWithResponse performs a GET /api/presences (the `ListPresences` operationId) request.
+	// ListPowerStatesWithResponse performs a GET /api/power-states (the `ListPowerStates` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	ListPresencesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPresencesResponse, error)
+	ListPowerStatesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPowerStatesResponse, error)
 
-	// AnnouncePresenceWithBodyWithResponse performs a PUT /api/presences/{place} (the `AnnouncePresence` operationId) request,
+	// AnnouncePowerStateWithBodyWithResponse performs a PUT /api/power-states/{host} (the `AnnouncePowerState` operationId) request,
 	// with any type of body and a specified content type.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	AnnouncePresenceWithBodyWithResponse(ctx context.Context, place string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AnnouncePresenceResponse, error)
+	AnnouncePowerStateWithBodyWithResponse(ctx context.Context, host string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AnnouncePowerStateResponse, error)
 
-	// AnnouncePresenceWithResponse performs a PUT /api/presences/{place} (the `AnnouncePresence` operationId) request.
+	// AnnouncePowerStateWithResponse performs a PUT /api/power-states/{host} (the `AnnouncePowerState` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	AnnouncePresenceWithResponse(ctx context.Context, place string, body AnnouncePresenceJSONRequestBody, reqEditors ...RequestEditorFn) (*AnnouncePresenceResponse, error)
+	AnnouncePowerStateWithResponse(ctx context.Context, host string, body AnnouncePowerStateJSONRequestBody, reqEditors ...RequestEditorFn) (*AnnouncePowerStateResponse, error)
 
-	// ListSightingsWithResponse performs a GET /api/sightings (the `ListSightings` operationId) request.
+	// ListWorkloadsWithResponse performs a GET /api/workloads (the `ListWorkloads` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	ListSightingsWithResponse(ctx context.Context, params *ListSightingsParams, reqEditors ...RequestEditorFn) (*ListSightingsResponse, error)
+	ListWorkloadsWithResponse(ctx context.Context, params *ListWorkloadsParams, reqEditors ...RequestEditorFn) (*ListWorkloadsResponse, error)
 }
 
 type ListDependenciesResponse struct {
@@ -773,32 +774,32 @@ func (r ListDependenciesResponse) ContentType() string {
 	return ""
 }
 
-type ListPlacementsResponse struct {
+type ListHostsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]Placement
+	JSON200 *[]Host
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListPlacementsResponse) GetJSON200() *[]Placement {
+func (r ListHostsResponse) GetJSON200() *[]Host {
 	return r.JSON200
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r ListPlacementsResponse) GetJSON500() *ErrorResponse {
+func (r ListHostsResponse) GetJSON500() *ErrorResponse {
 	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
-func (r ListPlacementsResponse) GetBody() []byte {
+func (r ListHostsResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r ListPlacementsResponse) Status() string {
+func (r ListHostsResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -806,7 +807,7 @@ func (r ListPlacementsResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r ListPlacementsResponse) StatusCode() int {
+func (r ListHostsResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -814,39 +815,39 @@ func (r ListPlacementsResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListPlacementsResponse) ContentType() string {
+func (r ListHostsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
 }
 
-type ListPlacesResponse struct {
+type ListLeasesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]Place
+	JSON200 *[]Lease
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListPlacesResponse) GetJSON200() *[]Place {
+func (r ListLeasesResponse) GetJSON200() *[]Lease {
 	return r.JSON200
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r ListPlacesResponse) GetJSON500() *ErrorResponse {
+func (r ListLeasesResponse) GetJSON500() *ErrorResponse {
 	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
-func (r ListPlacesResponse) GetBody() []byte {
+func (r ListLeasesResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r ListPlacesResponse) Status() string {
+func (r ListLeasesResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -854,7 +855,7 @@ func (r ListPlacesResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r ListPlacesResponse) StatusCode() int {
+func (r ListLeasesResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -862,39 +863,39 @@ func (r ListPlacesResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListPlacesResponse) ContentType() string {
+func (r ListLeasesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
 }
 
-type ListPresencesResponse struct {
+type ListPowerStatesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]Presence
+	JSON200 *[]PowerState
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListPresencesResponse) GetJSON200() *[]Presence {
+func (r ListPowerStatesResponse) GetJSON200() *[]PowerState {
 	return r.JSON200
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r ListPresencesResponse) GetJSON500() *ErrorResponse {
+func (r ListPowerStatesResponse) GetJSON500() *ErrorResponse {
 	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
-func (r ListPresencesResponse) GetBody() []byte {
+func (r ListPowerStatesResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r ListPresencesResponse) Status() string {
+func (r ListPowerStatesResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -902,7 +903,7 @@ func (r ListPresencesResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r ListPresencesResponse) StatusCode() int {
+func (r ListPowerStatesResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -910,14 +911,14 @@ func (r ListPresencesResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListPresencesResponse) ContentType() string {
+func (r ListPowerStatesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
 }
 
-type AnnouncePresenceResponse struct {
+type AnnouncePowerStateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON400 the response for an HTTP 400 `application/json` response
@@ -931,32 +932,32 @@ type AnnouncePresenceResponse struct {
 }
 
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r AnnouncePresenceResponse) GetJSON400() *Error {
+func (r AnnouncePowerStateResponse) GetJSON400() *Error {
 	return r.JSON400
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r AnnouncePresenceResponse) GetJSON404() *Error {
+func (r AnnouncePowerStateResponse) GetJSON404() *Error {
 	return r.JSON404
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r AnnouncePresenceResponse) GetJSON500() *ErrorResponse {
+func (r AnnouncePowerStateResponse) GetJSON500() *ErrorResponse {
 	return r.JSON500
 }
 
 // GetJSON503 returns the response for an HTTP 503 `application/json` response
-func (r AnnouncePresenceResponse) GetJSON503() *Error {
+func (r AnnouncePowerStateResponse) GetJSON503() *Error {
 	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
-func (r AnnouncePresenceResponse) GetBody() []byte {
+func (r AnnouncePowerStateResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r AnnouncePresenceResponse) Status() string {
+func (r AnnouncePowerStateResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -964,7 +965,7 @@ func (r AnnouncePresenceResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r AnnouncePresenceResponse) StatusCode() int {
+func (r AnnouncePowerStateResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -972,39 +973,39 @@ func (r AnnouncePresenceResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r AnnouncePresenceResponse) ContentType() string {
+func (r AnnouncePowerStateResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
 }
 
-type ListSightingsResponse struct {
+type ListWorkloadsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]Sighting
+	JSON200 *[]Workload
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ErrorResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListSightingsResponse) GetJSON200() *[]Sighting {
+func (r ListWorkloadsResponse) GetJSON200() *[]Workload {
 	return r.JSON200
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r ListSightingsResponse) GetJSON500() *ErrorResponse {
+func (r ListWorkloadsResponse) GetJSON500() *ErrorResponse {
 	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
-func (r ListSightingsResponse) GetBody() []byte {
+func (r ListWorkloadsResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r ListSightingsResponse) Status() string {
+func (r ListWorkloadsResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -1012,7 +1013,7 @@ func (r ListSightingsResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r ListSightingsResponse) StatusCode() int {
+func (r ListWorkloadsResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -1020,7 +1021,7 @@ func (r ListSightingsResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListSightingsResponse) ContentType() string {
+func (r ListWorkloadsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -1038,70 +1039,70 @@ func (c *ClientWithResponses) ListDependenciesWithResponse(ctx context.Context, 
 	return ParseListDependenciesResponse(rsp)
 }
 
-// ListPlacementsWithResponse performs a GET /api/placements (the `ListPlacements` operationId) request.
+// ListHostsWithResponse performs a GET /api/hosts (the `ListHosts` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) ListPlacementsWithResponse(ctx context.Context, params *ListPlacementsParams, reqEditors ...RequestEditorFn) (*ListPlacementsResponse, error) {
-	rsp, err := c.ListPlacements(ctx, params, reqEditors...)
+func (c *ClientWithResponses) ListHostsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListHostsResponse, error) {
+	rsp, err := c.ListHosts(ctx, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseListPlacementsResponse(rsp)
+	return ParseListHostsResponse(rsp)
 }
 
-// ListPlacesWithResponse performs a GET /api/places (the `ListPlaces` operationId) request.
+// ListLeasesWithResponse performs a GET /api/leases (the `ListLeases` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) ListPlacesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPlacesResponse, error) {
-	rsp, err := c.ListPlaces(ctx, reqEditors...)
+func (c *ClientWithResponses) ListLeasesWithResponse(ctx context.Context, params *ListLeasesParams, reqEditors ...RequestEditorFn) (*ListLeasesResponse, error) {
+	rsp, err := c.ListLeases(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseListPlacesResponse(rsp)
+	return ParseListLeasesResponse(rsp)
 }
 
-// ListPresencesWithResponse performs a GET /api/presences (the `ListPresences` operationId) request.
+// ListPowerStatesWithResponse performs a GET /api/power-states (the `ListPowerStates` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) ListPresencesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPresencesResponse, error) {
-	rsp, err := c.ListPresences(ctx, reqEditors...)
+func (c *ClientWithResponses) ListPowerStatesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPowerStatesResponse, error) {
+	rsp, err := c.ListPowerStates(ctx, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseListPresencesResponse(rsp)
+	return ParseListPowerStatesResponse(rsp)
 }
 
-// AnnouncePresenceWithBodyWithResponse performs a PUT /api/presences/{place} (the `AnnouncePresence` operationId) request,
+// AnnouncePowerStateWithBodyWithResponse performs a PUT /api/power-states/{host} (the `AnnouncePowerState` operationId) request,
 // with any type of body and a specified content type.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) AnnouncePresenceWithBodyWithResponse(ctx context.Context, place string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AnnouncePresenceResponse, error) {
-	rsp, err := c.AnnouncePresenceWithBody(ctx, place, contentType, body, reqEditors...)
+func (c *ClientWithResponses) AnnouncePowerStateWithBodyWithResponse(ctx context.Context, host string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AnnouncePowerStateResponse, error) {
+	rsp, err := c.AnnouncePowerStateWithBody(ctx, host, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseAnnouncePresenceResponse(rsp)
+	return ParseAnnouncePowerStateResponse(rsp)
 }
 
-// AnnouncePresenceWithResponse performs a PUT /api/presences/{place} (the `AnnouncePresence` operationId) request.
+// AnnouncePowerStateWithResponse performs a PUT /api/power-states/{host} (the `AnnouncePowerState` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) AnnouncePresenceWithResponse(ctx context.Context, place string, body AnnouncePresenceJSONRequestBody, reqEditors ...RequestEditorFn) (*AnnouncePresenceResponse, error) {
-	rsp, err := c.AnnouncePresence(ctx, place, body, reqEditors...)
+func (c *ClientWithResponses) AnnouncePowerStateWithResponse(ctx context.Context, host string, body AnnouncePowerStateJSONRequestBody, reqEditors ...RequestEditorFn) (*AnnouncePowerStateResponse, error) {
+	rsp, err := c.AnnouncePowerState(ctx, host, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseAnnouncePresenceResponse(rsp)
+	return ParseAnnouncePowerStateResponse(rsp)
 }
 
-// ListSightingsWithResponse performs a GET /api/sightings (the `ListSightings` operationId) request.
+// ListWorkloadsWithResponse performs a GET /api/workloads (the `ListWorkloads` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) ListSightingsWithResponse(ctx context.Context, params *ListSightingsParams, reqEditors ...RequestEditorFn) (*ListSightingsResponse, error) {
-	rsp, err := c.ListSightings(ctx, params, reqEditors...)
+func (c *ClientWithResponses) ListWorkloadsWithResponse(ctx context.Context, params *ListWorkloadsParams, reqEditors ...RequestEditorFn) (*ListWorkloadsResponse, error) {
+	rsp, err := c.ListWorkloads(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseListSightingsResponse(rsp)
+	return ParseListWorkloadsResponse(rsp)
 }
 
 // ParseListDependenciesResponse parses an HTTP response from a ListDependenciesWithResponse call
@@ -1137,22 +1138,22 @@ func ParseListDependenciesResponse(rsp *http.Response) (*ListDependenciesRespons
 	return response, nil
 }
 
-// ParseListPlacementsResponse parses an HTTP response from a ListPlacementsWithResponse call
-func ParseListPlacementsResponse(rsp *http.Response) (*ListPlacementsResponse, error) {
+// ParseListHostsResponse parses an HTTP response from a ListHostsWithResponse call
+func ParseListHostsResponse(rsp *http.Response) (*ListHostsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &ListPlacementsResponse{
+	response := &ListHostsResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []Placement
+		var dest []Host
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -1170,22 +1171,22 @@ func ParseListPlacementsResponse(rsp *http.Response) (*ListPlacementsResponse, e
 	return response, nil
 }
 
-// ParseListPlacesResponse parses an HTTP response from a ListPlacesWithResponse call
-func ParseListPlacesResponse(rsp *http.Response) (*ListPlacesResponse, error) {
+// ParseListLeasesResponse parses an HTTP response from a ListLeasesWithResponse call
+func ParseListLeasesResponse(rsp *http.Response) (*ListLeasesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &ListPlacesResponse{
+	response := &ListLeasesResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []Place
+		var dest []Lease
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -1203,22 +1204,22 @@ func ParseListPlacesResponse(rsp *http.Response) (*ListPlacesResponse, error) {
 	return response, nil
 }
 
-// ParseListPresencesResponse parses an HTTP response from a ListPresencesWithResponse call
-func ParseListPresencesResponse(rsp *http.Response) (*ListPresencesResponse, error) {
+// ParseListPowerStatesResponse parses an HTTP response from a ListPowerStatesWithResponse call
+func ParseListPowerStatesResponse(rsp *http.Response) (*ListPowerStatesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &ListPresencesResponse{
+	response := &ListPowerStatesResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []Presence
+		var dest []PowerState
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -1236,15 +1237,15 @@ func ParseListPresencesResponse(rsp *http.Response) (*ListPresencesResponse, err
 	return response, nil
 }
 
-// ParseAnnouncePresenceResponse parses an HTTP response from a AnnouncePresenceWithResponse call
-func ParseAnnouncePresenceResponse(rsp *http.Response) (*AnnouncePresenceResponse, error) {
+// ParseAnnouncePowerStateResponse parses an HTTP response from a AnnouncePowerStateWithResponse call
+func ParseAnnouncePowerStateResponse(rsp *http.Response) (*AnnouncePowerStateResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &AnnouncePresenceResponse{
+	response := &AnnouncePowerStateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -1286,22 +1287,22 @@ func ParseAnnouncePresenceResponse(rsp *http.Response) (*AnnouncePresenceRespons
 	return response, nil
 }
 
-// ParseListSightingsResponse parses an HTTP response from a ListSightingsWithResponse call
-func ParseListSightingsResponse(rsp *http.Response) (*ListSightingsResponse, error) {
+// ParseListWorkloadsResponse parses an HTTP response from a ListWorkloadsWithResponse call
+func ParseListWorkloadsResponse(rsp *http.Response) (*ListWorkloadsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &ListSightingsResponse{
+	response := &ListWorkloadsResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []Sighting
+		var dest []Workload
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

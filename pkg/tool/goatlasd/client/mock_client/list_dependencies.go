@@ -19,7 +19,7 @@ func (c *Client) ListDependencies(
 	result := []client.Dependency{}
 
 	for _, d := range c.DependencyList {
-		if place == "" || d.PlaceName != nil && *d.PlaceName == place {
+		if place == "" || d.HostName != nil && *d.HostName == place {
 			result = append(result, d)
 		}
 	}

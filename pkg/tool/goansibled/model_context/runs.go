@@ -3,8 +3,8 @@ package model_context
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
+	"github.com/funtimecoding/soil/pkg/provision/model/run"
 	"github.com/funtimecoding/soil/pkg/provision/model_context"
-	timeConstant "github.com/funtimecoding/soil/pkg/time/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/constant"
 	"github.com/mark3labs/mcp-go/mcp"
 )
@@ -14,25 +14,33 @@ func (s *Server) runs(
 	r mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	limit := r.GetInt(constant.Limit, 20)
-	result, e := s.service.Recent(limit)
+	var result []run.Run
+	var e error
+
+	if status := r.GetString(constant.Status, ""); status != "" {
+		result, e = s.service.RecentWithStatus(limit, status)
+	} else {
+		result, e = s.service.Recent(limit)
+	}
 
 	if e != nil {
 		return s.answer(x, e)
 	}
 
-	summaries := make([]model_context.RunSummary, len(result))
+	current, f := s.service.Status()
 
-	for i, v := range result {
-		summaries[i] = model_context.RunSummary{
-			Identifier:          v.Identifier,
-			CreatedAt:           v.CreatedAt.Format(timeConstant.DateSecond),
-			Scope:               v.Scope,
-			TriggerSource:       v.TriggerSource,
-			DurationMillisecond: v.DurationMillisecond,
-			Status:              v.Status,
-			GitHead:             v.GitHead,
-		}
+	if f != nil {
+		return s.answer(x, f)
 	}
 
-	return response.SuccessAny(summaries)
+	list := model_context.RunList{
+		Pause: model_context.NewPauseSummary(current.Pause),
+		Runs:  make([]*model_context.RunSummary, len(result)),
+	}
+
+	for i := range result {
+		list.Runs[i] = model_context.NewRunSummary(&result[i])
+	}
+
+	return response.SuccessAny(list)
 }

@@ -13,8 +13,8 @@ func (s *Session) Login(x context.Context) error {
 	var r response.Login
 
 	if e := s.login.Notation(
+		x,
 		request.New(http.MethodPost, constant.SaltLoginPath).
-			WithContext(x).
 			WithNotation(s.request),
 		&r,
 	); e != nil {

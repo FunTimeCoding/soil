@@ -37,7 +37,7 @@ func sentryIssueCommand(
 			o.Projects = split.Comma(
 				t.Required(errorsConstant.ProjectEnvironment),
 			)
-			issue.Check(o, s)
+			issue.Check(m.Context(), o, s)
 		},
 	}
 	f := result.Flags()

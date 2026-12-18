@@ -15,7 +15,7 @@ func (s *Server) GetTokens(
 		scope = *r.Params.Scope
 	}
 
-	summary, e := s.service.MemoryTokenSummary(scope)
+	summary, e := s.service.MemoryTokenSummary(x, scope)
 
 	if e != nil {
 		return server.GetTokens500JSONResponse(*s.answer(x, e)), nil

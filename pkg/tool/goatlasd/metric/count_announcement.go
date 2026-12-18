@@ -1,8 +1,8 @@
 package metric
 
 func (m *Metric) CountAnnouncement(
-	place string,
+	host string,
 	state string,
 ) {
-	m.announcements.WithLabelValues(place, state).Inc()
+	m.announcements.WithLabelValues(host, state).Inc()
 }

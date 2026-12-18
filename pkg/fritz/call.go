@@ -1,6 +1,7 @@
 package fritz
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/fritz/constant"
 	"github.com/funtimecoding/soil/pkg/web/requester/request"
@@ -13,6 +14,7 @@ func (c *Client) call(
 	action string,
 ) ([]byte, error) {
 	return c.requester.Bytes(
+		context.Background(),
 		request.New(http.MethodPost, path).
 			WithBody(
 				constant.ContentType,

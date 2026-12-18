@@ -2,16 +2,16 @@ package service
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/gazetteer"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/place"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host_index"
 	"net"
 )
 
 func (s *Service) resolveDependency(
 	x context.Context,
-	g *gazetteer.Gazetteer,
+	g *host_index.Index,
 	host string,
-) (*place.Place, bool) {
+) (*host.Host, bool) {
 	if net.ParseIP(host) != nil {
 		return g.ResolveAddress(host)
 	}

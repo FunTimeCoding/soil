@@ -29,7 +29,7 @@ func New(
 		s.registry = r
 	}
 
-	result := build(t, s.hold, s.registry, s.downstream, s.copyModes)
+	result := build(t, s)
 
 	if s.gate != nil {
 		result.gate = s.gate

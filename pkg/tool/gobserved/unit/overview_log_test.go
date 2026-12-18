@@ -1,8 +1,10 @@
 package unit
 
 import (
+	"context"
 	"errors"
 	"github.com/funtimecoding/soil/pkg/assert"
+	soilErrors "github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/prometheus/loki/message"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/unit/alert_tester"
@@ -261,4 +263,19 @@ func TestAlertLogsSameReasonOtherMessageApart(t *testing.T) {
 	assert.Count(t, 2, l.Events)
 	assert.Integer(t, 1, l.Events[0].Count)
 	assert.Integer(t, 1, l.Events[1].Count)
+}
+
+func TestInterruptedAlertLogsNeverReadLoki(t *testing.T) {
+	a := alert_tester.New(t)
+	s := a.LabelledOverview(
+		map[string]string{"namespace": "delta", "pod": "echo"},
+	)
+	a.Alfa().Loki.Answer(
+		`{namespace="delta", pod="echo"}`,
+		message.NewDecoded(alert_tester.ChartNow(), nil, "plain foxtrot", nil),
+	)
+	x, cancel := context.WithCancel(t.Context())
+	cancel()
+	_, e := s.AlertLogs(x, "alfa", alert_tester.ChartNow())
+	assert.True(t, soilErrors.Canceled(e))
 }

@@ -14,10 +14,10 @@ func (s *Server) Post(
 	s.t.Helper()
 	v := s.Served()
 	r, e := v.Requester(s.t).Exchange(
+		s.t.Context(),
 		v.RawTarget(path).
 			WithMethod(http.MethodPost).
 			WithBody(webConstant.Octets, body).
-			WithContext(s.t.Context()).
 			HaltRedirects(),
 	)
 	assert.FatalOnError(s.t, e)

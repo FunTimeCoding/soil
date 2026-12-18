@@ -9,5 +9,5 @@ func (c *Client) Bytes(
 	x context.Context,
 	l string,
 ) ([]byte, error) {
-	return c.requester.Bytes(request.Absolute(l).WithContext(x))
+	return c.requester.Bytes(x, request.Absolute(l))
 }

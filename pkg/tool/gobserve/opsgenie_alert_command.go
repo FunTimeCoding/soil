@@ -15,12 +15,12 @@ func opsgenieAlertCommand(c *Clients) *cobra.Command {
 		Short: "Opsgenie alerts",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			m *cobra.Command,
 			_ []string,
 		) {
 			g := c.Opsgenie()
 			defer g.Close()
-			alert.Check(o, g)
+			alert.Check(m.Context(), o, g)
 		},
 	}
 	f := result.Flags()

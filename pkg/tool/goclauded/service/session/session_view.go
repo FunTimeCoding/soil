@@ -18,7 +18,7 @@ func (s *Service) SessionView(
 
 	result := session_view.New(d)
 
-	if result.Labels, e = s.label.LabelsBySession(d.Identifier); e != nil {
+	if result.Labels, e = s.label.Labels(d.Identifier); e != nil {
 		return nil, e
 	}
 

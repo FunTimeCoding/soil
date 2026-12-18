@@ -13,6 +13,7 @@ import (
 func (o *Tester) Subscribe(s *base.Server) (<-chan Event, func()) {
 	o.t.Helper()
 	r, e := s.ContextServer.UnsignedRequester(o.t).Exchange(
+		o.t.Context(),
 		s.ContextServer.Target("/event?subscribe=roster,activity,summary"),
 	)
 	assert.FatalOnError(o.t, e)

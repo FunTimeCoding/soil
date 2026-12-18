@@ -43,6 +43,7 @@ func TestNetBoxOutageAnswersBookmarkPageUnavailable(t *testing.T) {
 	s.Source.Failure = outage_tester.RefusedDial()
 	v := s.Served()
 	answer, e := v.UnsignedRequester(t).Exchange(
+		t.Context(),
 		v.Target(constant.BookmarkPath),
 	)
 	assert.FatalOnError(t, e)

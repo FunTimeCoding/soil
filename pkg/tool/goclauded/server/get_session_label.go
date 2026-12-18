@@ -9,7 +9,7 @@ func (s *Server) GetSessionLabel(
 	x context.Context,
 	r server.GetSessionLabelRequestObject,
 ) (server.GetSessionLabelResponseObject, error) {
-	labels, e := s.label.LabelsBySession(r.Identifier)
+	labels, e := s.label.Labels(r.Identifier)
 
 	if e != nil {
 		return server.GetSessionLabel500JSONResponse(*s.answer(x, e)), nil

@@ -25,7 +25,7 @@ func (r *Requester) renew(
 	}
 
 	if n, okay := r.authorizer.(face.Renewable); okay {
-		return true, n.Renew()
+		return true, n.Renew(q.Context())
 	}
 
 	return false, nil

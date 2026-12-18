@@ -8,10 +8,9 @@ import (
 
 func (c *Client) MustChildPages(
 	x context.Context,
-	space string,
-	name string,
+	parent string,
 ) []*page.Page {
-	result, e := c.ChildPages(x, space, name)
+	result, e := c.ChildPages(x, parent)
 	errors.PanicOnError(e)
 
 	return result

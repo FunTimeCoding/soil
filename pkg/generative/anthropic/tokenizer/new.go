@@ -1,12 +1,16 @@
 package tokenizer
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/tokenizer/trie"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/tokenizer/vocabulary"
 )
 
-func New(home string) (*Encoder, error) {
-	v, e := vocabulary.Load(home)
+func New(
+	x context.Context,
+	home string,
+) (*Encoder, error) {
+	v, e := vocabulary.Load(x, home)
 
 	if e != nil {
 		return nil, e

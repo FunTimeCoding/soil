@@ -1,26 +1,28 @@
 package github
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/github/constant"
 	"github.com/funtimecoding/soil/pkg/github/run"
 )
 
 func (c *Client) Runs(
+	x context.Context,
 	loadJobs bool,
 	verbose bool,
 ) ([]*run.Run, error) {
 	var result []*run.Run
 	cleanup := c.autoCleanup
 	f := constant.Format
-	u, e := c.User()
+	u, e := c.User(x)
 
 	if e != nil {
 		return nil, e
 	}
 
 	owner := u.Name
-	repositories, g := c.ActionRepository()
+	repositories, g := c.ActionRepository(x)
 
 	if g != nil {
 		return nil, g
@@ -31,7 +33,7 @@ func (c *Client) Runs(
 			console.Format("Repository: %s/%s\n", owner, a.Name)
 		}
 
-		runs, h := c.ProjectRuns(owner, a.Name)
+		runs, h := c.ProjectRuns(x, owner, a.Name)
 
 		if h != nil {
 			return nil, h
@@ -41,6 +43,7 @@ func (c *Client) Runs(
 			if i > 0 {
 				if cleanup && r.Status == constant.CompletedStatus {
 					if deleteFail := c.DeleteRun(
+						x,
 						owner,
 						a.Name,
 						r.Identifier,
@@ -57,7 +60,7 @@ func (c *Client) Runs(
 			}
 
 			if loadJobs {
-				jobs, jobFail := c.Jobs(owner, a.Name, r.Identifier)
+				jobs, jobFail := c.Jobs(x, owner, a.Name, r.Identifier)
 
 				if jobFail != nil {
 					return nil, jobFail

@@ -1,6 +1,7 @@
 package basic
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	"github.com/funtimecoding/soil/pkg/prometheus/constant"
 	"github.com/funtimecoding/soil/pkg/prometheus/loki/basic/query"
@@ -10,6 +11,7 @@ import (
 )
 
 func (c *Client) QueryRange(
+	x context.Context,
 	q string,
 	start time.Time,
 	end time.Time,
@@ -18,6 +20,7 @@ func (c *Client) QueryRange(
 	r := query.New()
 
 	if e := c.Get(
+		x,
 		c.base.Copy().Path(constant.LokiQueryRange).SetInteger64(
 			webConstant.ParameterStart,
 			start.UnixNano(),

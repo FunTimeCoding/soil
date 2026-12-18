@@ -10,7 +10,7 @@ func (c *Client) PostDiscard(
 	x context.Context,
 	path string,
 ) error {
-	_, e := c.requester.Bytes(request.New(http.MethodPost, path).WithContext(x))
+	_, e := c.requester.Bytes(x, request.New(http.MethodPost, path))
 
 	return e
 }

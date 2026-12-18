@@ -30,6 +30,7 @@ func TestStreamLabelsKeptWhole(t *testing.T) {
 		),
 	)
 	r, e := loki_tester.New(t, s.URL).QueryRange(
+		t.Context(),
 		`{namespace="alfa"}`,
 		time.Unix(100, 0),
 		time.Unix(200, 0),
@@ -51,6 +52,7 @@ func TestMetricQueryKeepsSample(t *testing.T) {
 		),
 	)
 	r, e := loki_tester.New(t, s.URL).Query(
+		t.Context(),
 		`sum by (namespace) (count_over_time({namespace="alfa"}[5m]))`,
 	)
 	assert.FatalOnError(t, e)
@@ -67,6 +69,7 @@ func TestSeriesLabelsAnswerEachSet(t *testing.T) {
 		),
 	)
 	v, e := loki_tester.New(t, s.URL).SeriesLabels(
+		t.Context(),
 		`{namespace=~".+"}`,
 		time.Unix(100, 0),
 		time.Unix(200, 0),
@@ -103,7 +106,7 @@ func TestLokiWithoutCredentialsSendsNoAuthorization(t *testing.T) {
 		false,
 	)
 	t.Cleanup(c.Close)
-	_, e := c.Labels(time.Unix(100, 0), time.Unix(200, 0))
+	_, e := c.Labels(t.Context(), time.Unix(100, 0), time.Unix(200, 0))
 	assert.FatalOnError(t, e)
 	_, _, okay := s.Last().BasicAuth()
 	assert.False(t, okay)

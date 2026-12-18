@@ -14,10 +14,11 @@ func (c *Client) SendKey(
 	key string,
 ) error {
 	r, e := c.requester.Send(
+		x,
 		request.New(
 			http.MethodPost,
 			fmt.Sprintf("/sessions/%s/key", identifier),
-		).WithContext(x).WithNotation(map[string]string{"key": key}),
+		).WithNotation(map[string]string{"key": key}),
 	)
 
 	if e != nil {

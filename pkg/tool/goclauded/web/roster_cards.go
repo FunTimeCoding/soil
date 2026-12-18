@@ -15,7 +15,7 @@ func (s *Server) rosterCards() ([]*roster_card.Card, error) {
 		identifiers = append(identifiers, v.Identifier)
 	}
 
-	labels, f := s.label.LabelsBySessions(identifiers)
+	labels, f := s.label.SessionLabels(identifiers)
 
 	if f != nil {
 		return nil, f

@@ -8,7 +8,7 @@ import (
 )
 
 func (c *Client) Reachable(x context.Context) error {
-	r, e := c.requester.Send(request.Get("/views").WithContext(x))
+	r, e := c.requester.Send(x, request.Get("/views"))
 
 	if e != nil {
 		return fmt.Errorf("reach plugin: %w", e)

@@ -36,7 +36,7 @@ func (s *Server) listRoster(
 		identifiers = append(identifiers, i.Identifier)
 	}
 
-	labels, f := s.label.LabelsBySessions(identifiers)
+	labels, f := s.label.SessionLabels(identifiers)
 
 	if f != nil {
 		return s.answer(x, f)

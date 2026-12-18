@@ -24,15 +24,15 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
-// Defines values for PresenceAnnouncementState.
+// Defines values for PowerStateAnnouncementState.
 const (
-	Asleep   PresenceAnnouncementState = "asleep"
-	Awake    PresenceAnnouncementState = "awake"
-	DarkWake PresenceAnnouncementState = "dark_wake"
+	Asleep   PowerStateAnnouncementState = "asleep"
+	Awake    PowerStateAnnouncementState = "awake"
+	DarkWake PowerStateAnnouncementState = "dark_wake"
 )
 
-// Valid indicates whether the value is a known member of the PresenceAnnouncementState enum.
-func (e PresenceAnnouncementState) Valid() bool {
+// Valid indicates whether the value is a known member of the PowerStateAnnouncementState enum.
+func (e PowerStateAnnouncementState) Valid() bool {
 	switch e {
 	case Asleep:
 		return true
@@ -47,25 +47,26 @@ func (e PresenceAnnouncementState) Valid() bool {
 
 // Dependency defines model for Dependency.
 type Dependency struct {
-	// Host The host of the peer's address.
-	Host string `json:"host"`
+	HostIdentifier *int64 `json:"hostIdentifier,omitempty"`
+
+	// HostKind The host the target resolves to; absent when no host holds it.
+	HostKind *string `json:"hostKind,omitempty"`
+	HostName *string `json:"hostName,omitempty"`
 
 	// Job The calling daemon, as Prometheus scrapes it.
 	Job string `json:"job"`
 
 	// Peer The guarded peer the caller dials.
-	Peer            string `json:"peer"`
-	PlaceIdentifier *int64 `json:"placeIdentifier,omitempty"`
+	Peer string `json:"peer"`
 
-	// PlaceKind The place the host resolves to; absent when no place holds it.
-	PlaceKind *string `json:"placeKind,omitempty"`
-	PlaceName *string `json:"placeName,omitempty"`
-
-	// Resting Whether the place sleeps or is not active in NetBox, so the peer's absence is expected.
+	// Resting Whether the host sleeps or is not active in NetBox, so the peer's absence is expected.
 	Resting bool `json:"resting"`
 
 	// Seen When the caller last reported the peer.
 	Seen time.Time `json:"seen"`
+
+	// Target The host part of the peer's address, as dialed.
+	Target string `json:"target"`
 }
 
 // Error defines model for Error.
@@ -77,89 +78,89 @@ type ErrorResponse struct {
 	EventIdentifier string `json:"event_identifier"`
 }
 
-// Place defines model for Place.
-type Place struct {
+// Host defines model for Host.
+type Host struct {
 	Count      int    `json:"count"`
 	Identifier *int64 `json:"identifier,omitempty"`
 	Kind       string `json:"kind"`
 	Name       string `json:"name"`
 }
 
-// Placement defines model for Placement.
-type Placement struct {
-	Kind            string    `json:"kind"`
-	Name            string    `json:"name"`
-	Package         *string   `json:"package,omitempty"`
-	PlaceIdentifier *int64    `json:"placeIdentifier,omitempty"`
-	PlaceKind       *string   `json:"placeKind,omitempty"`
-	PlaceName       *string   `json:"placeName,omitempty"`
-	Scope           *string   `json:"scope,omitempty"`
-	Seen            time.Time `json:"seen"`
-	Source          string    `json:"source"`
-	Version         *string   `json:"version,omitempty"`
-}
-
-// Presence defines model for Presence.
-type Presence struct {
-	PlaceIdentifier int64     `json:"placeIdentifier"`
-	PlaceKind       string    `json:"placeKind"`
-	PlaceName       string    `json:"placeName"`
-	Seen            time.Time `json:"seen"`
-	Since           time.Time `json:"since"`
-	State           string    `json:"state"`
-}
-
-// PresenceAnnouncement defines model for PresenceAnnouncement.
-type PresenceAnnouncement struct {
-	Since time.Time                 `json:"since"`
-	State PresenceAnnouncementState `json:"state"`
-}
-
-// PresenceAnnouncementState defines model for PresenceAnnouncement.State.
-type PresenceAnnouncementState string
-
-// Sighting defines model for Sighting.
-type Sighting struct {
+// Lease defines model for Lease.
+type Lease struct {
 	Address         string    `json:"address"`
 	HardwareAddress string    `json:"hardwareAddress"`
+	HostIdentifier  *int64    `json:"hostIdentifier,omitempty"`
+	HostKind        *string   `json:"hostKind,omitempty"`
+	HostName        *string   `json:"hostName,omitempty"`
 	Hostname        *string   `json:"hostname,omitempty"`
-	PlaceIdentifier *int64    `json:"placeIdentifier,omitempty"`
-	PlaceKind       *string   `json:"placeKind,omitempty"`
-	PlaceName       *string   `json:"placeName,omitempty"`
 	Reserved        bool      `json:"reserved"`
 	Seen            time.Time `json:"seen"`
 	Source          string    `json:"source"`
 }
 
-// ListDependenciesParams defines parameters for ListDependencies.
-type ListDependenciesParams struct {
-	// Place Restrict to dependencies dialed at this device or virtual machine.
-	Place *string `form:"place,omitempty" json:"place,omitempty"`
+// PowerState defines model for PowerState.
+type PowerState struct {
+	HostIdentifier int64     `json:"hostIdentifier"`
+	HostKind       string    `json:"hostKind"`
+	HostName       string    `json:"hostName"`
+	Seen           time.Time `json:"seen"`
+	Since          time.Time `json:"since"`
+	State          string    `json:"state"`
 }
 
-// ListPlacementsParams defines parameters for ListPlacements.
-type ListPlacementsParams struct {
-	// Place Restrict to placements on this device or virtual machine.
-	Place *string `form:"place,omitempty" json:"place,omitempty"`
+// PowerStateAnnouncement defines model for PowerStateAnnouncement.
+type PowerStateAnnouncement struct {
+	Since time.Time                   `json:"since"`
+	State PowerStateAnnouncementState `json:"state"`
+}
 
-	// Source Restrict to placements seen by this source.
+// PowerStateAnnouncementState defines model for PowerStateAnnouncement.State.
+type PowerStateAnnouncementState string
+
+// Workload defines model for Workload.
+type Workload struct {
+	HostIdentifier *int64    `json:"hostIdentifier,omitempty"`
+	HostKind       *string   `json:"hostKind,omitempty"`
+	HostName       *string   `json:"hostName,omitempty"`
+	Kind           string    `json:"kind"`
+	Name           string    `json:"name"`
+	Package        *string   `json:"package,omitempty"`
+	Scope          *string   `json:"scope,omitempty"`
+	Seen           time.Time `json:"seen"`
+	Source         string    `json:"source"`
+	Version        *string   `json:"version,omitempty"`
+}
+
+// ListDependenciesParams defines parameters for ListDependencies.
+type ListDependenciesParams struct {
+	// Host Restrict to dependencies dialed at this device or virtual machine.
+	Host *string `form:"host,omitempty" json:"host,omitempty"`
+}
+
+// ListLeasesParams defines parameters for ListLeases.
+type ListLeasesParams struct {
+	// Unclaimed Restrict to leases that resolve to no inventory object.
+	Unclaimed *bool `form:"unclaimed,omitempty" json:"unclaimed,omitempty"`
+
+	// Host Restrict to leases resolving to this device or machine.
+	Host *string `form:"host,omitempty" json:"host,omitempty"`
+}
+
+// ListWorkloadsParams defines parameters for ListWorkloads.
+type ListWorkloadsParams struct {
+	// Host Restrict to workloads on this device or virtual machine.
+	Host *string `form:"host,omitempty" json:"host,omitempty"`
+
+	// Source Restrict to workloads seen by this source.
 	Source *string `form:"source,omitempty" json:"source,omitempty"`
 
-	// Package Restrict to placements carrying this package.
+	// Package Restrict to workloads carrying this package.
 	Package *string `form:"package,omitempty" json:"package,omitempty"`
 }
 
-// ListSightingsParams defines parameters for ListSightings.
-type ListSightingsParams struct {
-	// Unclaimed Restrict to hosts that resolve to no inventory object.
-	Unclaimed *bool `form:"unclaimed,omitempty" json:"unclaimed,omitempty"`
-
-	// Place Restrict to hosts resolving to this device or machine.
-	Place *string `form:"place,omitempty" json:"place,omitempty"`
-}
-
-// AnnouncePresenceJSONRequestBody defines body for AnnouncePresence for application/json ContentType.
-type AnnouncePresenceJSONRequestBody = PresenceAnnouncement
+// AnnouncePowerStateJSONRequestBody defines body for AnnouncePowerState for application/json ContentType.
+type AnnouncePowerStateJSONRequestBody = PowerStateAnnouncement
 
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
@@ -167,20 +168,20 @@ type ServerInterface interface {
 	// (GET /api/dependencies)
 	ListDependencies(w http.ResponseWriter, r *http.Request, params ListDependenciesParams)
 
-	// (GET /api/placements)
-	ListPlacements(w http.ResponseWriter, r *http.Request, params ListPlacementsParams)
+	// (GET /api/hosts)
+	ListHosts(w http.ResponseWriter, r *http.Request)
 
-	// (GET /api/places)
-	ListPlaces(w http.ResponseWriter, r *http.Request)
+	// (GET /api/leases)
+	ListLeases(w http.ResponseWriter, r *http.Request, params ListLeasesParams)
 
-	// (GET /api/presences)
-	ListPresences(w http.ResponseWriter, r *http.Request)
+	// (GET /api/power-states)
+	ListPowerStates(w http.ResponseWriter, r *http.Request)
 
-	// (PUT /api/presences/{place})
-	AnnouncePresence(w http.ResponseWriter, r *http.Request, place string)
+	// (PUT /api/power-states/{host})
+	AnnouncePowerState(w http.ResponseWriter, r *http.Request, host string)
 
-	// (GET /api/sightings)
-	ListSightings(w http.ResponseWriter, r *http.Request, params ListSightingsParams)
+	// (GET /api/workloads)
+	ListWorkloads(w http.ResponseWriter, r *http.Request, params ListWorkloadsParams)
 }
 
 // ServerInterfaceWrapper converts contexts to parameters.
@@ -201,15 +202,15 @@ func (siw *ServerInterfaceWrapper) ListDependencies(w http.ResponseWriter, r *ht
 	// Parameter object where we will unmarshal all parameters from the context
 	var params ListDependenciesParams
 
-	// ------------- Optional query parameter "place" -------------
+	// ------------- Optional query parameter "host" -------------
 
-	err = runtime.BindQueryParameterWithOptions("form", true, false, "place", r.URL.Query(), &params.Place, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "host", r.URL.Query(), &params.Host, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
-			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "place"})
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "host"})
 		} else {
-			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "place", Err: err})
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "host", Err: err})
 		}
 		return
 	}
@@ -225,24 +226,124 @@ func (siw *ServerInterfaceWrapper) ListDependencies(w http.ResponseWriter, r *ht
 	handler.ServeHTTP(w, r)
 }
 
-// ListPlacements operation middleware
-func (siw *ServerInterfaceWrapper) ListPlacements(w http.ResponseWriter, r *http.Request) {
+// ListHosts operation middleware
+func (siw *ServerInterfaceWrapper) ListHosts(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListHosts(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListLeases operation middleware
+func (siw *ServerInterfaceWrapper) ListLeases(w http.ResponseWriter, r *http.Request) {
 
 	var err error
 	_ = err
 
 	// Parameter object where we will unmarshal all parameters from the context
-	var params ListPlacementsParams
+	var params ListLeasesParams
 
-	// ------------- Optional query parameter "place" -------------
+	// ------------- Optional query parameter "unclaimed" -------------
 
-	err = runtime.BindQueryParameterWithOptions("form", true, false, "place", r.URL.Query(), &params.Place, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "unclaimed", r.URL.Query(), &params.Unclaimed, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
-			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "place"})
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "unclaimed"})
 		} else {
-			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "place", Err: err})
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "unclaimed", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "host" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "host", r.URL.Query(), &params.Host, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "host"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "host", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListLeases(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListPowerStates operation middleware
+func (siw *ServerInterfaceWrapper) ListPowerStates(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListPowerStates(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// AnnouncePowerState operation middleware
+func (siw *ServerInterfaceWrapper) AnnouncePowerState(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "host" -------------
+	var host string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "host", r.PathValue("host"), &host, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "host", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.AnnouncePowerState(w, r, host)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListWorkloads operation middleware
+func (siw *ServerInterfaceWrapper) ListWorkloads(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListWorkloadsParams
+
+	// ------------- Optional query parameter "host" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "host", r.URL.Query(), &params.Host, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "host"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "host", Err: err})
 		}
 		return
 	}
@@ -274,107 +375,7 @@ func (siw *ServerInterfaceWrapper) ListPlacements(w http.ResponseWriter, r *http
 	}
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.ListPlacements(w, r, params)
-	}))
-
-	for _, middleware := range siw.HandlerMiddlewares {
-		handler = middleware(handler)
-	}
-
-	handler.ServeHTTP(w, r)
-}
-
-// ListPlaces operation middleware
-func (siw *ServerInterfaceWrapper) ListPlaces(w http.ResponseWriter, r *http.Request) {
-
-	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.ListPlaces(w, r)
-	}))
-
-	for _, middleware := range siw.HandlerMiddlewares {
-		handler = middleware(handler)
-	}
-
-	handler.ServeHTTP(w, r)
-}
-
-// ListPresences operation middleware
-func (siw *ServerInterfaceWrapper) ListPresences(w http.ResponseWriter, r *http.Request) {
-
-	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.ListPresences(w, r)
-	}))
-
-	for _, middleware := range siw.HandlerMiddlewares {
-		handler = middleware(handler)
-	}
-
-	handler.ServeHTTP(w, r)
-}
-
-// AnnouncePresence operation middleware
-func (siw *ServerInterfaceWrapper) AnnouncePresence(w http.ResponseWriter, r *http.Request) {
-
-	var err error
-	_ = err
-
-	// ------------- Path parameter "place" -------------
-	var place string
-
-	err = runtime.BindStyledParameterWithOptions("simple", "place", r.PathValue("place"), &place, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
-	if err != nil {
-		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "place", Err: err})
-		return
-	}
-
-	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.AnnouncePresence(w, r, place)
-	}))
-
-	for _, middleware := range siw.HandlerMiddlewares {
-		handler = middleware(handler)
-	}
-
-	handler.ServeHTTP(w, r)
-}
-
-// ListSightings operation middleware
-func (siw *ServerInterfaceWrapper) ListSightings(w http.ResponseWriter, r *http.Request) {
-
-	var err error
-	_ = err
-
-	// Parameter object where we will unmarshal all parameters from the context
-	var params ListSightingsParams
-
-	// ------------- Optional query parameter "unclaimed" -------------
-
-	err = runtime.BindQueryParameterWithOptions("form", true, false, "unclaimed", r.URL.Query(), &params.Unclaimed, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
-	if err != nil {
-		var requiredError *runtime.RequiredParameterError
-		if errors.As(err, &requiredError) {
-			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "unclaimed"})
-		} else {
-			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "unclaimed", Err: err})
-		}
-		return
-	}
-
-	// ------------- Optional query parameter "place" -------------
-
-	err = runtime.BindQueryParameterWithOptions("form", true, false, "place", r.URL.Query(), &params.Place, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
-	if err != nil {
-		var requiredError *runtime.RequiredParameterError
-		if errors.As(err, &requiredError) {
-			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "place"})
-		} else {
-			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "place", Err: err})
-		}
-		return
-	}
-
-	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.ListSightings(w, r, params)
+		siw.Handler.ListWorkloads(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -504,12 +505,12 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 		ErrorHandlerFunc:   options.ErrorHandlerFunc,
 	}
 
-	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/placements", wrapper.ListPlacements)
-	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/sightings", wrapper.ListSightings)
-	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/places", wrapper.ListPlaces)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/workloads", wrapper.ListWorkloads)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/leases", wrapper.ListLeases)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/hosts", wrapper.ListHosts)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/dependencies", wrapper.ListDependencies)
-	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/presences", wrapper.ListPresences)
-	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/presences/{place}", wrapper.AnnouncePresence)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/power-states", wrapper.ListPowerStates)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/power-states/{host}", wrapper.AnnouncePowerState)
 
 	return m
 }
@@ -550,17 +551,16 @@ func (response ListDependencies500JSONResponse) VisitListDependenciesResponse(w 
 	return err
 }
 
-type ListPlacementsRequestObject struct {
-	Params ListPlacementsParams
+type ListHostsRequestObject struct {
 }
 
-type ListPlacementsResponseObject interface {
-	VisitListPlacementsResponse(w http.ResponseWriter) error
+type ListHostsResponseObject interface {
+	VisitListHostsResponse(w http.ResponseWriter) error
 }
 
-type ListPlacements200JSONResponse []Placement
+type ListHosts200JSONResponse []Host
 
-func (response ListPlacements200JSONResponse) VisitListPlacementsResponse(w http.ResponseWriter) error {
+func (response ListHosts200JSONResponse) VisitListHostsResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -572,9 +572,9 @@ func (response ListPlacements200JSONResponse) VisitListPlacementsResponse(w http
 	return err
 }
 
-type ListPlacements500JSONResponse ErrorResponse
+type ListHosts500JSONResponse ErrorResponse
 
-func (response ListPlacements500JSONResponse) VisitListPlacementsResponse(w http.ResponseWriter) error {
+func (response ListHosts500JSONResponse) VisitListHostsResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -586,16 +586,17 @@ func (response ListPlacements500JSONResponse) VisitListPlacementsResponse(w http
 	return err
 }
 
-type ListPlacesRequestObject struct {
+type ListLeasesRequestObject struct {
+	Params ListLeasesParams
 }
 
-type ListPlacesResponseObject interface {
-	VisitListPlacesResponse(w http.ResponseWriter) error
+type ListLeasesResponseObject interface {
+	VisitListLeasesResponse(w http.ResponseWriter) error
 }
 
-type ListPlaces200JSONResponse []Place
+type ListLeases200JSONResponse []Lease
 
-func (response ListPlaces200JSONResponse) VisitListPlacesResponse(w http.ResponseWriter) error {
+func (response ListLeases200JSONResponse) VisitListLeasesResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -607,9 +608,9 @@ func (response ListPlaces200JSONResponse) VisitListPlacesResponse(w http.Respons
 	return err
 }
 
-type ListPlaces500JSONResponse ErrorResponse
+type ListLeases500JSONResponse ErrorResponse
 
-func (response ListPlaces500JSONResponse) VisitListPlacesResponse(w http.ResponseWriter) error {
+func (response ListLeases500JSONResponse) VisitListLeasesResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -621,16 +622,16 @@ func (response ListPlaces500JSONResponse) VisitListPlacesResponse(w http.Respons
 	return err
 }
 
-type ListPresencesRequestObject struct {
+type ListPowerStatesRequestObject struct {
 }
 
-type ListPresencesResponseObject interface {
-	VisitListPresencesResponse(w http.ResponseWriter) error
+type ListPowerStatesResponseObject interface {
+	VisitListPowerStatesResponse(w http.ResponseWriter) error
 }
 
-type ListPresences200JSONResponse []Presence
+type ListPowerStates200JSONResponse []PowerState
 
-func (response ListPresences200JSONResponse) VisitListPresencesResponse(w http.ResponseWriter) error {
+func (response ListPowerStates200JSONResponse) VisitListPowerStatesResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -642,9 +643,9 @@ func (response ListPresences200JSONResponse) VisitListPresencesResponse(w http.R
 	return err
 }
 
-type ListPresences500JSONResponse ErrorResponse
+type ListPowerStates500JSONResponse ErrorResponse
 
-func (response ListPresences500JSONResponse) VisitListPresencesResponse(w http.ResponseWriter) error {
+func (response ListPowerStates500JSONResponse) VisitListPowerStatesResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -656,26 +657,26 @@ func (response ListPresences500JSONResponse) VisitListPresencesResponse(w http.R
 	return err
 }
 
-type AnnouncePresenceRequestObject struct {
-	Place string `json:"place"`
-	Body  *AnnouncePresenceJSONRequestBody
+type AnnouncePowerStateRequestObject struct {
+	Host string `json:"host"`
+	Body *AnnouncePowerStateJSONRequestBody
 }
 
-type AnnouncePresenceResponseObject interface {
-	VisitAnnouncePresenceResponse(w http.ResponseWriter) error
+type AnnouncePowerStateResponseObject interface {
+	VisitAnnouncePowerStateResponse(w http.ResponseWriter) error
 }
 
-type AnnouncePresence204Response struct {
+type AnnouncePowerState204Response struct {
 }
 
-func (response AnnouncePresence204Response) VisitAnnouncePresenceResponse(w http.ResponseWriter) error {
+func (response AnnouncePowerState204Response) VisitAnnouncePowerStateResponse(w http.ResponseWriter) error {
 	w.WriteHeader(204)
 	return nil
 }
 
-type AnnouncePresence400JSONResponse Error
+type AnnouncePowerState400JSONResponse Error
 
-func (response AnnouncePresence400JSONResponse) VisitAnnouncePresenceResponse(w http.ResponseWriter) error {
+func (response AnnouncePowerState400JSONResponse) VisitAnnouncePowerStateResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -687,9 +688,9 @@ func (response AnnouncePresence400JSONResponse) VisitAnnouncePresenceResponse(w 
 	return err
 }
 
-type AnnouncePresence404JSONResponse Error
+type AnnouncePowerState404JSONResponse Error
 
-func (response AnnouncePresence404JSONResponse) VisitAnnouncePresenceResponse(w http.ResponseWriter) error {
+func (response AnnouncePowerState404JSONResponse) VisitAnnouncePowerStateResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -701,9 +702,9 @@ func (response AnnouncePresence404JSONResponse) VisitAnnouncePresenceResponse(w 
 	return err
 }
 
-type AnnouncePresence500JSONResponse ErrorResponse
+type AnnouncePowerState500JSONResponse ErrorResponse
 
-func (response AnnouncePresence500JSONResponse) VisitAnnouncePresenceResponse(w http.ResponseWriter) error {
+func (response AnnouncePowerState500JSONResponse) VisitAnnouncePowerStateResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -715,9 +716,9 @@ func (response AnnouncePresence500JSONResponse) VisitAnnouncePresenceResponse(w 
 	return err
 }
 
-type AnnouncePresence503JSONResponse Error
+type AnnouncePowerState503JSONResponse Error
 
-func (response AnnouncePresence503JSONResponse) VisitAnnouncePresenceResponse(w http.ResponseWriter) error {
+func (response AnnouncePowerState503JSONResponse) VisitAnnouncePowerStateResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -729,17 +730,17 @@ func (response AnnouncePresence503JSONResponse) VisitAnnouncePresenceResponse(w 
 	return err
 }
 
-type ListSightingsRequestObject struct {
-	Params ListSightingsParams
+type ListWorkloadsRequestObject struct {
+	Params ListWorkloadsParams
 }
 
-type ListSightingsResponseObject interface {
-	VisitListSightingsResponse(w http.ResponseWriter) error
+type ListWorkloadsResponseObject interface {
+	VisitListWorkloadsResponse(w http.ResponseWriter) error
 }
 
-type ListSightings200JSONResponse []Sighting
+type ListWorkloads200JSONResponse []Workload
 
-func (response ListSightings200JSONResponse) VisitListSightingsResponse(w http.ResponseWriter) error {
+func (response ListWorkloads200JSONResponse) VisitListWorkloadsResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -751,9 +752,9 @@ func (response ListSightings200JSONResponse) VisitListSightingsResponse(w http.R
 	return err
 }
 
-type ListSightings500JSONResponse ErrorResponse
+type ListWorkloads500JSONResponse ErrorResponse
 
-func (response ListSightings500JSONResponse) VisitListSightingsResponse(w http.ResponseWriter) error {
+func (response ListWorkloads500JSONResponse) VisitListWorkloadsResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -771,20 +772,20 @@ type StrictServerInterface interface {
 	// (GET /api/dependencies)
 	ListDependencies(ctx context.Context, request ListDependenciesRequestObject) (ListDependenciesResponseObject, error)
 
-	// (GET /api/placements)
-	ListPlacements(ctx context.Context, request ListPlacementsRequestObject) (ListPlacementsResponseObject, error)
+	// (GET /api/hosts)
+	ListHosts(ctx context.Context, request ListHostsRequestObject) (ListHostsResponseObject, error)
 
-	// (GET /api/places)
-	ListPlaces(ctx context.Context, request ListPlacesRequestObject) (ListPlacesResponseObject, error)
+	// (GET /api/leases)
+	ListLeases(ctx context.Context, request ListLeasesRequestObject) (ListLeasesResponseObject, error)
 
-	// (GET /api/presences)
-	ListPresences(ctx context.Context, request ListPresencesRequestObject) (ListPresencesResponseObject, error)
+	// (GET /api/power-states)
+	ListPowerStates(ctx context.Context, request ListPowerStatesRequestObject) (ListPowerStatesResponseObject, error)
 
-	// (PUT /api/presences/{place})
-	AnnouncePresence(ctx context.Context, request AnnouncePresenceRequestObject) (AnnouncePresenceResponseObject, error)
+	// (PUT /api/power-states/{host})
+	AnnouncePowerState(ctx context.Context, request AnnouncePowerStateRequestObject) (AnnouncePowerStateResponseObject, error)
 
-	// (GET /api/sightings)
-	ListSightings(ctx context.Context, request ListSightingsRequestObject) (ListSightingsResponseObject, error)
+	// (GET /api/workloads)
+	ListWorkloads(ctx context.Context, request ListWorkloadsRequestObject) (ListWorkloadsResponseObject, error)
 }
 
 type StrictHandlerFunc func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error)
@@ -852,25 +853,49 @@ func (sh *strictHandler) ListDependencies(w http.ResponseWriter, r *http.Request
 	}
 }
 
-// ListPlacements operation middleware
-func (sh *strictHandler) ListPlacements(w http.ResponseWriter, r *http.Request, params ListPlacementsParams) {
-	var request ListPlacementsRequestObject
+// ListHosts operation middleware
+func (sh *strictHandler) ListHosts(w http.ResponseWriter, r *http.Request) {
+	var request ListHostsRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListHosts(ctx, request.(ListHostsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListHosts")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListHostsResponseObject); ok {
+		if err := validResponse.VisitListHostsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListLeases operation middleware
+func (sh *strictHandler) ListLeases(w http.ResponseWriter, r *http.Request, params ListLeasesParams) {
+	var request ListLeasesRequestObject
 
 	request.Params = params
 
 	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
-		return sh.ssi.ListPlacements(ctx, request.(ListPlacementsRequestObject))
+		return sh.ssi.ListLeases(ctx, request.(ListLeasesRequestObject))
 	}
 	for _, middleware := range sh.middlewares {
-		handler = middleware(handler, "ListPlacements")
+		handler = middleware(handler, "ListLeases")
 	}
 
 	response, err := handler(r.Context(), w, r, request)
 
 	if err != nil {
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
-	} else if validResponse, ok := response.(ListPlacementsResponseObject); ok {
-		if err := validResponse.VisitListPlacementsResponse(w); err != nil {
+	} else if validResponse, ok := response.(ListLeasesResponseObject); ok {
+		if err := validResponse.VisitListLeasesResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -878,23 +903,23 @@ func (sh *strictHandler) ListPlacements(w http.ResponseWriter, r *http.Request, 
 	}
 }
 
-// ListPlaces operation middleware
-func (sh *strictHandler) ListPlaces(w http.ResponseWriter, r *http.Request) {
-	var request ListPlacesRequestObject
+// ListPowerStates operation middleware
+func (sh *strictHandler) ListPowerStates(w http.ResponseWriter, r *http.Request) {
+	var request ListPowerStatesRequestObject
 
 	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
-		return sh.ssi.ListPlaces(ctx, request.(ListPlacesRequestObject))
+		return sh.ssi.ListPowerStates(ctx, request.(ListPowerStatesRequestObject))
 	}
 	for _, middleware := range sh.middlewares {
-		handler = middleware(handler, "ListPlaces")
+		handler = middleware(handler, "ListPowerStates")
 	}
 
 	response, err := handler(r.Context(), w, r, request)
 
 	if err != nil {
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
-	} else if validResponse, ok := response.(ListPlacesResponseObject); ok {
-		if err := validResponse.VisitListPlacesResponse(w); err != nil {
+	} else if validResponse, ok := response.(ListPowerStatesResponseObject); ok {
+		if err := validResponse.VisitListPowerStatesResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -902,37 +927,13 @@ func (sh *strictHandler) ListPlaces(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// ListPresences operation middleware
-func (sh *strictHandler) ListPresences(w http.ResponseWriter, r *http.Request) {
-	var request ListPresencesRequestObject
+// AnnouncePowerState operation middleware
+func (sh *strictHandler) AnnouncePowerState(w http.ResponseWriter, r *http.Request, host string) {
+	var request AnnouncePowerStateRequestObject
 
-	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
-		return sh.ssi.ListPresences(ctx, request.(ListPresencesRequestObject))
-	}
-	for _, middleware := range sh.middlewares {
-		handler = middleware(handler, "ListPresences")
-	}
+	request.Host = host
 
-	response, err := handler(r.Context(), w, r, request)
-
-	if err != nil {
-		sh.options.ResponseErrorHandlerFunc(w, r, err)
-	} else if validResponse, ok := response.(ListPresencesResponseObject); ok {
-		if err := validResponse.VisitListPresencesResponse(w); err != nil {
-			sh.options.ResponseErrorHandlerFunc(w, r, err)
-		}
-	} else if response != nil {
-		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
-	}
-}
-
-// AnnouncePresence operation middleware
-func (sh *strictHandler) AnnouncePresence(w http.ResponseWriter, r *http.Request, place string) {
-	var request AnnouncePresenceRequestObject
-
-	request.Place = place
-
-	var body AnnouncePresenceJSONRequestBody
+	var body AnnouncePowerStateJSONRequestBody
 	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
 		return
@@ -940,18 +941,18 @@ func (sh *strictHandler) AnnouncePresence(w http.ResponseWriter, r *http.Request
 	request.Body = &body
 
 	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
-		return sh.ssi.AnnouncePresence(ctx, request.(AnnouncePresenceRequestObject))
+		return sh.ssi.AnnouncePowerState(ctx, request.(AnnouncePowerStateRequestObject))
 	}
 	for _, middleware := range sh.middlewares {
-		handler = middleware(handler, "AnnouncePresence")
+		handler = middleware(handler, "AnnouncePowerState")
 	}
 
 	response, err := handler(r.Context(), w, r, request)
 
 	if err != nil {
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
-	} else if validResponse, ok := response.(AnnouncePresenceResponseObject); ok {
-		if err := validResponse.VisitAnnouncePresenceResponse(w); err != nil {
+	} else if validResponse, ok := response.(AnnouncePowerStateResponseObject); ok {
+		if err := validResponse.VisitAnnouncePowerStateResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -959,25 +960,25 @@ func (sh *strictHandler) AnnouncePresence(w http.ResponseWriter, r *http.Request
 	}
 }
 
-// ListSightings operation middleware
-func (sh *strictHandler) ListSightings(w http.ResponseWriter, r *http.Request, params ListSightingsParams) {
-	var request ListSightingsRequestObject
+// ListWorkloads operation middleware
+func (sh *strictHandler) ListWorkloads(w http.ResponseWriter, r *http.Request, params ListWorkloadsParams) {
+	var request ListWorkloadsRequestObject
 
 	request.Params = params
 
 	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
-		return sh.ssi.ListSightings(ctx, request.(ListSightingsRequestObject))
+		return sh.ssi.ListWorkloads(ctx, request.(ListWorkloadsRequestObject))
 	}
 	for _, middleware := range sh.middlewares {
-		handler = middleware(handler, "ListSightings")
+		handler = middleware(handler, "ListWorkloads")
 	}
 
 	response, err := handler(r.Context(), w, r, request)
 
 	if err != nil {
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
-	} else if validResponse, ok := response.(ListSightingsResponseObject); ok {
-		if err := validResponse.VisitListSightingsResponse(w); err != nil {
+	} else if validResponse, ok := response.(ListWorkloadsResponseObject); ok {
+		if err := validResponse.VisitListWorkloadsResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -990,31 +991,31 @@ func (sh *strictHandler) ListSightings(w http.ResponseWriter, r *http.Request, p
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
-	"2ieHx6mlNgXvPrd2u38DAAD//w==",
+	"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",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

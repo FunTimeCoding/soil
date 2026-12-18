@@ -11,10 +11,7 @@ import (
 func (c *Client) Views(x context.Context) ([]*view.View, error) {
 	var result *response.Views
 
-	if e := c.requester.Notation(
-		request.Get("/views").WithContext(x),
-		&result,
-	); e != nil {
+	if e := c.requester.Notation(x, request.Get("/views"), &result); e != nil {
 		return nil, fmt.Errorf("list views: %w", e)
 	}
 

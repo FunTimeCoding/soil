@@ -40,7 +40,7 @@ func Locator(
 			console.Format("%s %d\n", o.Locator, attempt)
 		}
 
-		result, doFail := c.Exchange(request.Absolute(o.Locator).WithContext(x))
+		result, doFail := c.Exchange(x, request.Absolute(o.Locator))
 
 		if doFail != nil {
 			if o.Verbose {

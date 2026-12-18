@@ -1,6 +1,7 @@
 package basic
 
 import (
+	"context"
 	"encoding/json"
 	errorsConstant "github.com/funtimecoding/soil/pkg/errors/constant"
 	"github.com/funtimecoding/soil/pkg/habitica/envelope"
@@ -9,6 +10,7 @@ import (
 )
 
 func (c *Client) unwrap(
+	x context.Context,
 	q *request.Request,
 	out any,
 ) error {
@@ -18,7 +20,7 @@ func (c *Client) unwrap(
 
 	var v envelope.Envelope
 
-	if e := c.requester.Notation(q, &v); e != nil {
+	if e := c.requester.Notation(x, q, &v); e != nil {
 		return e
 	}
 

@@ -10,6 +10,7 @@ import (
 func (o *Tester) UnsignedStatus(s *base.Server) int {
 	o.t.Helper()
 	r, e := s.ContextServer.UnsignedRequester(o.t).Exchange(
+		o.t.Context(),
 		s.ContextServer.Target(constant.EventStreamPath).
 			WithParameter(constant.Subscriber, "consumer"),
 	)

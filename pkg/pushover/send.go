@@ -1,6 +1,7 @@
 package pushover
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/pushover/constant"
 	"github.com/funtimecoding/soil/pkg/pushover/notification"
@@ -10,6 +11,7 @@ import (
 
 func (c *Client) Send(s string) error {
 	r, e := c.requester.Send(
+		context.Background(),
 		request.New(http.MethodPost, constant.Message).WithNotation(
 			notification.New(c.user, c.token, s),
 		),

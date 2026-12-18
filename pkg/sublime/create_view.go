@@ -17,7 +17,8 @@ func (c *Client) CreateView(
 	var result *view.View
 
 	if e := c.requester.Notation(
-		request.New(http.MethodPost, "/views").WithContext(x).WithNotation(
+		x,
+		request.New(http.MethodPost, "/views").WithNotation(
 			map[string]string{
 				"title":   title,
 				"content": content,

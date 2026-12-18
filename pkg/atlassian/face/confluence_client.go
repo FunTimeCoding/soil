@@ -30,9 +30,9 @@ type ConfluenceClient interface {
 		a ...any,
 	) ([]*search_result.Result, error)
 	Spaces(x context.Context) ([]*space.Space, error)
-	ChildPagesByIdentifier(
+	ChildPages(
 		x context.Context,
-		identifier string,
+		parent string,
 	) ([]*page.Page, error)
 	CreatePage(
 		x context.Context,

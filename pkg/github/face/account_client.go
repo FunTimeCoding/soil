@@ -1,13 +1,14 @@
 package face
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/github/user"
 	"github.com/google/go-github/v93/github"
 )
 
 type AccountClient interface {
-	MustUser() *user.User
-	Notifications() ([]*github.Notification, error)
-	Organizations(user string) ([]*github.Organization, error)
-	User() (*user.User, error)
+	MustUser(x context.Context) *user.User
+	Notifications(x context.Context) ([]*github.Notification, error)
+	Organizations(x context.Context, user string) ([]*github.Organization, error)
+	User(x context.Context) (*user.User, error)
 }

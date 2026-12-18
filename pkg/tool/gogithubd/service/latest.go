@@ -16,8 +16,8 @@ func (s *Service) Latest(x context.Context) (map[run_key.Key]*run.Run, error) {
 	return peer.Guarded(
 		x,
 		s.guard,
-		func(context.Context) (map[run_key.Key]*run.Run, error) {
-			repositories, e := s.client.Repositories(s.owner)
+		func(y context.Context) (map[run_key.Key]*run.Run, error) {
+			repositories, e := s.client.Repositories(y, s.owner)
 
 			if not_found.Is(e) {
 				return nil, not_configured.Format(
@@ -34,7 +34,7 @@ func (s *Service) Latest(x context.Context) (map[run_key.Key]*run.Run, error) {
 
 			for _, repository := range repositories {
 				name := repository.GetName()
-				runs, f := s.client.LatestRuns(s.owner, name)
+				runs, f := s.client.LatestRuns(y, s.owner, name)
 
 				if f != nil {
 					return nil, fmt.Errorf("list runs: %w", f)

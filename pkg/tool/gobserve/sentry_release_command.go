@@ -20,13 +20,13 @@ func sentryReleaseCommand(
 		Short: "Sentry releases, newest first",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			m *cobra.Command,
 			_ []string,
 		) {
 			o.Organization = t.Required(errorsConstant.OrganizationEnvironment)
 			s := c.Sentry()
 			defer s.Close()
-			release.Check(o, s)
+			release.Check(m.Context(), o, s)
 		},
 	}
 	f := result.Flags()

@@ -11,9 +11,7 @@ import (
 )
 
 func (c *Client) Listen(x context.Context) (io.ReadCloser, error) {
-	r, e := c.requester.Exchange(
-		request.Get(constant.StreamPath).WithContext(x),
-	)
+	r, e := c.requester.Exchange(x, request.Get(constant.StreamPath))
 
 	if e != nil {
 		return nil, e

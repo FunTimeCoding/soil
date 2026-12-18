@@ -89,7 +89,7 @@ to the plugin root:
 
 - `doc/ai/spec/conventions/` - style, constant and import rules beside
   what lint enforces
-- `doc/ai/spec/naming.md` - variable names, error
+- `doc/ai/spec/naming/` - variable names, error
   progression, package names, constants
 - `doc/ai/spec/error-handling/` - PanicOnError
   default, when to return errors, MCP exception

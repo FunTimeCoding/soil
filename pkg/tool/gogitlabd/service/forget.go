@@ -1,9 +1,12 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/watched_request"
+import (
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/subscription_query"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/watched_request"
+)
 
 func (s *Service) forget(k *watched_request.Key) error {
-	remaining, e := s.store.ByRequest(k)
+	remaining, e := s.store.Subscriptions(subscription_query.New().Request(k))
 
 	if e != nil {
 		return e

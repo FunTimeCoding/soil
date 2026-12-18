@@ -1,6 +1,7 @@
 package basic
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/requester/request"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) Post(
+	x context.Context,
 	path string,
 	body []byte,
 ) error {
@@ -16,6 +18,7 @@ func (c *Client) Post(
 	}
 
 	_, e := c.requester.Bytes(
+		x,
 		request.New(http.MethodPost, path).WithBody(webConstant.Object, body),
 	)
 

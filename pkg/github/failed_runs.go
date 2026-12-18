@@ -1,10 +1,13 @@
 package github
 
-import "github.com/funtimecoding/soil/pkg/github/run"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/github/run"
+)
 
-func (c *Client) FailedRuns(verbose bool) ([]*run.Run, error) {
+func (c *Client) FailedRuns(x context.Context, verbose bool) ([]*run.Run, error) {
 	var result []*run.Run
-	runs, e := c.Runs(true, verbose)
+	runs, e := c.Runs(x, true, verbose)
 
 	if e != nil {
 		return nil, e

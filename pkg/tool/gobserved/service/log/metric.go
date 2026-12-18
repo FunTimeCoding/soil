@@ -15,8 +15,8 @@ func (s *Service) Metric(
 		s,
 		x,
 		instance,
-		func(c face.LokiClient) (*query_result.Result, error) {
-			return c.Query(query)
+		func(y context.Context, c face.LokiClient) (*query_result.Result, error) {
+			return c.Query(y, query)
 		},
 	)
 }

@@ -2,6 +2,7 @@ package service_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/provision/pause_store"
 	"github.com/funtimecoding/soil/pkg/provision/store"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/system/reaper"
@@ -30,7 +31,8 @@ func (o *Tester) Service() *service.Service {
 	k.Start()
 	o.t.Cleanup(k.Close)
 	v := event_store.New(m)
-	r := runner.New(p, s, v, l, o.Reporter, k)
+	pauses := pause_store.New(m, constant.PauseTable)
+	r := runner.New(p, s, pauses, v, l, o.Reporter, k)
 
 	if p.Inventory != nil {
 		c := p.Inventory()

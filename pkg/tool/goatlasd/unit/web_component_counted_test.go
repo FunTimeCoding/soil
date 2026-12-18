@@ -10,33 +10,33 @@ import (
 func TestCountedSpellsOneSingular(t *testing.T) {
 	assert.String(
 		t,
-		"1 placement",
-		component.Counted(1, constant.PlacementWord, constant.PlacementsWord),
+		"1 workload",
+		component.Counted(1, constant.WorkloadWord, constant.WorkloadsWord),
 	)
 }
 
 func TestCountedSpellsEverythingElsePlural(t *testing.T) {
 	assert.String(
 		t,
-		"0 sightings",
-		component.Counted(0, constant.SightingWord, constant.SightingsWord),
+		"0 leases",
+		component.Counted(0, constant.LeaseWord, constant.LeasesWord),
 	)
 	assert.String(
 		t,
-		"52 sightings",
-		component.Counted(52, constant.SightingWord, constant.SightingsWord),
+		"52 leases",
+		component.Counted(52, constant.LeaseWord, constant.LeasesWord),
 	)
 }
 
 func TestWordCarriesNoCount(t *testing.T) {
 	assert.String(
 		t,
-		"place",
-		component.Word(1, constant.PlaceWord, constant.PlacesWord),
+		"host",
+		component.Word(1, constant.HostWord, constant.HostsWord),
 	)
 	assert.String(
 		t,
-		"places",
-		component.Word(4, constant.PlaceWord, constant.PlacesWord),
+		"hosts",
+		component.Word(4, constant.HostWord, constant.HostsWord),
 	)
 }

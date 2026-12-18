@@ -20,6 +20,7 @@ func (o *Tester) Redeem(
 ) (int, *Reply) {
 	o.t.Helper()
 	response, e := o.requester.Exchange(
+		o.t.Context(),
 		request.Absolute(
 			strings.Replace(o.Server.Issuer(), "/v2.0", "/oauth2/v2.0/token", 1),
 		).

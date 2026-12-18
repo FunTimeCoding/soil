@@ -10,5 +10,5 @@ func (c *Client) GetPath(
 	path string,
 	out any,
 ) error {
-	return c.old.Notation(request.Get(path).WithContext(x), out)
+	return c.old.Notation(x, request.Get(path), out)
 }

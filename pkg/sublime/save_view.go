@@ -14,8 +14,8 @@ func (c *Client) SaveView(
 	path string,
 ) error {
 	r, e := c.requester.Send(
+		x,
 		request.New(http.MethodPost, fmt.Sprintf("/views/%d/save", identifier)).
-			WithContext(x).
 			WithNotation(map[string]string{"file_path": path}),
 	)
 

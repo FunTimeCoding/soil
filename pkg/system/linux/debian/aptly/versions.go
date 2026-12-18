@@ -1,12 +1,16 @@
 package aptly
 
-import "github.com/funtimecoding/soil/pkg/semver"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/semver"
+)
 
 func (c *Client) Versions(
+	x context.Context,
 	repository string,
 	name string,
 ) ([]string, error) {
-	packages, e := c.Packages(repository)
+	packages, e := c.Packages(x, repository)
 
 	if e != nil {
 		return nil, e

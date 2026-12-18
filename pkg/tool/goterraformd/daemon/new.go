@@ -6,8 +6,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	provisionFace "github.com/funtimecoding/soil/pkg/provision/face"
 	"github.com/funtimecoding/soil/pkg/provision/migrate"
+	"github.com/funtimecoding/soil/pkg/provision/pause_collector"
+	"github.com/funtimecoding/soil/pkg/provision/pause_store"
 	"github.com/funtimecoding/soil/pkg/provision/server"
 	"github.com/funtimecoding/soil/pkg/provision/store"
+	"github.com/funtimecoding/soil/pkg/provision/success_collector"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/system/reaper"
@@ -30,6 +33,8 @@ func New(
 	migrate.AutoMigrate(d, constant.RunsTable)
 	s := store.New(d, constant.RunsTable)
 	s.AbandonRunning()
+	migrate.AutoMigratePause(d, constant.PauseTable)
+	p := pause_store.New(d, constant.PauseTable)
 	result := &Daemon{
 		database:   d,
 		reaper:     reaper.New(r, y),
@@ -52,12 +57,20 @@ func New(
 	result.runner = runner.New(
 		o,
 		s,
+		p,
 		l,
 		r,
 		result.reaper,
 		y,
 		o.Cluster(),
 		targets,
+	)
+	y.MustRegister(
+		pause_collector.New(result.runner),
+		success_collector.New(
+			s,
+			func() []string { return []string{constant.FullApplyScope} },
+		),
 	)
 	result.service = service.New(s, result.runner)
 	result.server = server.New(result.service, r, t)

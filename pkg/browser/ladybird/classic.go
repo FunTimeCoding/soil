@@ -25,11 +25,11 @@ func (c *Client) classic(
 	}
 
 	r, e := c.driverRequester().Send(
+		x,
 		request.New(
 			method,
 			join.Slash([]string{constant.LadybirdSessionRoute, session, route}),
 		).
-			WithContext(x).
 			WithNotation(body).
 			WithRefusal(classicRefusal).
 			WithClose(),

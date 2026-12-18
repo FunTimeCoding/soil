@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/web/constant"
 	"net/http"
 )
 
@@ -14,5 +15,10 @@ func Serve(
 	s := ServerPort(r, port)
 	ServeAsynchronous(s)
 	<-c.Done()
-	GracefulShutdown(context.WithoutCancel(c), s, verbose)
+	GracefulShutdown(
+		context.WithoutCancel(c),
+		s,
+		constant.ShutdownTimeout,
+		verbose,
+	)
 }

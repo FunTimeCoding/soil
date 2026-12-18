@@ -34,6 +34,77 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /api/status:
+    get:
+      operationId: getStatus
+      responses:
+        "200":
+          description: Where the apply loop stands.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Status"
+        "500":
+          description: The status could not be read.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /api/pause:
+    post:
+      operationId: postPause
+      description: >-
+        Hold the timed and downstream applies until resumed or until the end;
+        a manual trigger still runs.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PauseRequest"
+      responses:
+        "200":
+          description: The loop is paused.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pause"
+        "400":
+          description: No reason, or an end in the past or over a day away.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: The pause could not be kept.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: The runner keeps no pause.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      operationId: deletePause
+      description: Lift the pause and apply at once.
+      responses:
+        "204":
+          description: The loop runs again.
+        "500":
+          description: The pause could not be lifted.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: The runner keeps no pause.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /api/host-command:
     post:
       operationId: postHostCommand
@@ -151,6 +222,71 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/HostEvent"
+    PauseRequest:
+      type: object
+      required:
+      - reason
+      properties:
+        reason:
+          type: string
+        until:
+          description: When the pause lifts itself, at most a day away; absent holds until resumed.
+          type: string
+          format: date-time
+    Pause:
+      type: object
+      required:
+      - reason
+      - since
+      properties:
+        reason:
+          type: string
+        since:
+          type: string
+          format: date-time
+        until:
+          type: string
+          format: date-time
+    LastRun:
+      type: object
+      required:
+      - identifier
+      - created_at
+      - scope
+      - trigger_source
+      - status
+      properties:
+        identifier:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        scope:
+          type: string
+        trigger_source:
+          type: string
+        status:
+          type: string
+    Status:
+      type: object
+      required:
+      - head
+      - running
+      - queued
+      properties:
+        pause:
+          $ref: "#/components/schemas/Pause"
+        head:
+          description: The commit the clone is on.
+          type: string
+        last:
+          $ref: "#/components/schemas/LastRun"
+        running:
+          description: A run is in flight.
+          type: boolean
+        queued:
+          description: A trigger waits in the queue's one slot.
+          type: boolean
     HostEvent:
       type: object
       required:

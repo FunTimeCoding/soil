@@ -1,14 +1,18 @@
 package requester
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/errors/unreadable_body"
 	"github.com/funtimecoding/soil/pkg/web/requester/request"
 	"io"
 )
 
-func (r *Requester) Bytes(q *request.Request) ([]byte, error) {
-	response, e := r.Send(q)
+func (r *Requester) Bytes(
+	x context.Context,
+	q *request.Request,
+) ([]byte, error) {
+	response, e := r.Send(x, q)
 
 	if e != nil {
 		return nil, e

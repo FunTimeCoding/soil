@@ -15,12 +15,12 @@ func gitHubJobCommand(c *Clients) *cobra.Command {
 		Short: "GitHub Actions jobs that need attention",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			m *cobra.Command,
 			_ []string,
 		) {
 			h := c.GitHub()
 			defer h.Close()
-			job.Check(o, h)
+			job.Check(m.Context(), o, h)
 		},
 	}
 	f := result.Flags()

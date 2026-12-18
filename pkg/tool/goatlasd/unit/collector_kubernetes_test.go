@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-func TestKubernetesPlacesOneRowPerNode(t *testing.T) {
+func TestKubernetesCollectsOneRowPerNode(t *testing.T) {
 	f := mock_client.New()
 	collector_tester.AddPod(
 		f,
@@ -27,8 +27,8 @@ func TestKubernetesPlacesOneRowPerNode(t *testing.T) {
 	v := collector_tester.New(t).CollectPods(f)
 	assert.Count(t, 2, v)
 	assert.String(t, "alloy", v[0].Name)
-	assert.String(t, "delta", v[0].PlaceName)
-	assert.String(t, "echo", v[1].PlaceName)
+	assert.String(t, "delta", v[0].HostName)
+	assert.String(t, "echo", v[1].HostName)
 }
 
 func TestKubernetesCollapsesReplicasOnOneNode(t *testing.T) {
@@ -73,7 +73,7 @@ func TestKubernetesSeparatesEqualNamesByNamespace(t *testing.T) {
 	assert.Count(t, 2, v)
 }
 
-func TestKubernetesLeavesUnknownNodeUnplaced(t *testing.T) {
+func TestKubernetesSkipsUnknownNode(t *testing.T) {
 	f := mock_client.New()
 	collector_tester.AddPod(
 		f,
@@ -84,8 +84,8 @@ func TestKubernetesLeavesUnknownNodeUnplaced(t *testing.T) {
 	)
 	v := collector_tester.New(t).CollectPods(f)
 	assert.Count(t, 1, v)
-	assert.String(t, "", v[0].PlaceKind)
-	assert.String(t, "", v[0].PlaceName)
+	assert.String(t, "", v[0].HostKind)
+	assert.String(t, "", v[0].HostName)
 }
 
 func TestKubernetesCarriesSourceAndKind(t *testing.T) {

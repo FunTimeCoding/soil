@@ -18,8 +18,9 @@ func Overview(x context.Context) {
 	}
 
 	console.Line("Page")
+	space := c.MustSpace(x, c.DefaultSpace())
 
-	for _, a := range c.MustPagesBySpaceName(x, c.DefaultSpace()) {
+	for _, a := range c.MustSpacePages(x, space.Identifier) {
 		console.Line(a.Format(f))
 	}
 }

@@ -1,9 +1,12 @@
 package client
 
-import "github.com/funtimecoding/soil/pkg/web/authorization/client/response"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/web/authorization/client/response"
+)
 
-func (c *Client) endSessionLocator() string {
-	if c.ensureProvider() != nil {
+func (c *Client) endSessionLocator(x context.Context) string {
+	if c.ensureProvider(x) != nil {
 		return ""
 	}
 

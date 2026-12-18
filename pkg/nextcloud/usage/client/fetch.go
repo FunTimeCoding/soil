@@ -1,6 +1,7 @@
 package client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/nextcloud/constant"
 	"github.com/funtimecoding/soil/pkg/nextcloud/usage"
 	"github.com/funtimecoding/soil/pkg/nextcloud/usage/response"
@@ -11,6 +12,7 @@ func (c *Client) Fetch() (*usage.Usage, error) {
 	p := response.NewPayload()
 
 	if e := c.requester.Notation(
+		context.Background(),
 		request.Get(constant.InformationPath).WithParameter(
 			constant.FormatParameter,
 			constant.NotationFormat,

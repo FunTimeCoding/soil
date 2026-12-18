@@ -1,16 +1,9 @@
 package client_credentials
 
-func (a *Authorizer) Renew() error {
-	a.mutex.Lock()
-	a.source = nil
-	a.mutex.Unlock()
-	s, e := a.ensureSource()
+import "context"
 
-	if e != nil {
-		return e
-	}
+func (a *Authorizer) Renew(x context.Context) error {
+	_, e := a.current(x, true)
 
-	_, f := s.Token()
-
-	return f
+	return e
 }

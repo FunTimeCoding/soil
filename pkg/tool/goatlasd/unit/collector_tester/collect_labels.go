@@ -4,12 +4,12 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/label"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/placement"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/workload"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/peer_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/client/mock_client"
 )
 
-func (o *Tester) CollectLabels(f *mock_client.Client) []*placement.Placement {
+func (o *Tester) CollectLabels(f *mock_client.Client) []*workload.Workload {
 	o.t.Helper()
 	result, e := label.New(f, peer_tester.NewGuard(o.t, f)).Collect(
 		context.Background(),

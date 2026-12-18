@@ -7,11 +7,11 @@ import (
 	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/collector_tester"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/gazetteer_tester"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/host_index_tester"
 	"testing"
 )
 
-func TestOutpostPlacesDeployedService(t *testing.T) {
+func TestOutpostCollectsDeployedService(t *testing.T) {
 	c := collector_tester.New(t)
 	f := c.OutpostClient(constant.FixtureVirtualMachineNode, nil)
 	collector_tester.AddService(
@@ -22,12 +22,12 @@ func TestOutpostPlacesDeployedService(t *testing.T) {
 	)
 	v, e := c.Outpost(f).Collect(
 		context.Background(),
-		gazetteer_tester.NewGazetteer(),
+		host_index_tester.NewIndex(),
 	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, v)
 	assert.String(t, "goagentd.service", v[0].Name)
-	assert.String(t, "echo", v[0].PlaceName)
+	assert.String(t, "echo", v[0].HostName)
 	assert.String(t, "gooutpostd", v[0].Source)
 }
 
@@ -42,7 +42,7 @@ func TestOutpostRefusesBaseSystem(t *testing.T) {
 	)
 	v, e := c.Outpost(f).Collect(
 		context.Background(),
-		gazetteer_tester.NewGazetteer(),
+		host_index_tester.NewIndex(),
 	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, v)
@@ -59,7 +59,7 @@ func TestOutpostRefusesSynthesizedUnit(t *testing.T) {
 	)
 	v, e := c.Outpost(f).Collect(
 		context.Background(),
-		gazetteer_tester.NewGazetteer(),
+		host_index_tester.NewIndex(),
 	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, v)
@@ -76,11 +76,11 @@ func TestOutpostResolvesByHardwareAddress(t *testing.T) {
 	)
 	v, e := c.Outpost(f).Collect(
 		context.Background(),
-		gazetteer_tester.NewGazetteer(),
+		host_index_tester.NewIndex(),
 	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, v)
-	assert.String(t, "echo", v[0].PlaceName)
+	assert.String(t, "echo", v[0].HostName)
 }
 
 func TestOutpostRefusesUnknownHost(t *testing.T) {
@@ -94,7 +94,7 @@ func TestOutpostRefusesUnknownHost(t *testing.T) {
 	)
 	_, e := c.Outpost(f).Collect(
 		context.Background(),
-		gazetteer_tester.NewGazetteer(),
+		host_index_tester.NewIndex(),
 	)
 	assert.Error(t, e)
 }
@@ -112,7 +112,7 @@ func TestOutpostCarriesPackageAndVersion(t *testing.T) {
 	)
 	v, e := c.Outpost(f).Collect(
 		context.Background(),
-		gazetteer_tester.NewGazetteer(),
+		host_index_tester.NewIndex(),
 	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, v)
@@ -131,7 +131,7 @@ func TestOutpostWithoutPackageCarriesNone(t *testing.T) {
 	)
 	v, e := c.Outpost(f).Collect(
 		context.Background(),
-		gazetteer_tester.NewGazetteer(),
+		host_index_tester.NewIndex(),
 	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, v)
@@ -154,7 +154,7 @@ func TestOutpostCollectsPastFailedTarget(t *testing.T) {
 	)
 	v, e := c.Outpost(dead, alive).Collect(
 		context.Background(),
-		gazetteer_tester.NewGazetteer(),
+		host_index_tester.NewIndex(),
 	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, v)
@@ -167,7 +167,7 @@ func TestOutpostFailsWhenEveryTargetFails(t *testing.T) {
 	dead.Failure = unexpected.Format("dial %s: refused", "alfa")
 	_, e := c.Outpost(dead).Collect(
 		context.Background(),
-		gazetteer_tester.NewGazetteer(),
+		host_index_tester.NewIndex(),
 	)
 	assert.Error(t, e)
 }

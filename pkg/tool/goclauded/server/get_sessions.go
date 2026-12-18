@@ -41,7 +41,7 @@ func (s *Server) GetSessions(
 		identifiers = append(identifiers, i.Identifier)
 	}
 
-	labels, f := s.label.LabelsBySessions(identifiers)
+	labels, f := s.label.SessionLabels(identifiers)
 
 	if f != nil {
 		return server.GetSessions500JSONResponse(*s.answer(x, f)), nil

@@ -1,11 +1,13 @@
 package loki
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/prometheus/loki/basic/stream"
 	"time"
 )
 
 func (c *Client) Push(
+	x context.Context,
 	labels map[string]string,
 	lines ...string,
 ) error {
@@ -15,5 +17,5 @@ func (c *Client) Push(
 		s.Add(time.Now(), l)
 	}
 
-	return c.basic.Push(s)
+	return c.basic.Push(x, s)
 }

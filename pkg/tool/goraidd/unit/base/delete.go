@@ -13,9 +13,9 @@ func (s *Server) Delete(name string) int {
 	s.t.Helper()
 	v := s.Served()
 	r, e := v.Requester(s.t).Exchange(
+		s.t.Context(),
 		v.RawTarget(join.Empty(report_page.Path(name), constant.DeleteSuffix)).
 			WithMethod(http.MethodPost).
-			WithContext(s.t.Context()).
 			HaltRedirects(),
 	)
 	assert.FatalOnError(s.t, e)

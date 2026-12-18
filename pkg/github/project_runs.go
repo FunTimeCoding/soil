@@ -1,6 +1,7 @@
 package github
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/github/constant"
 	"github.com/funtimecoding/soil/pkg/github/refusal"
 	"github.com/funtimecoding/soil/pkg/github/run"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) ProjectRuns(
+	x context.Context,
 	owner string,
 	name string,
 ) ([]*run.Run, error) {
@@ -16,7 +18,7 @@ func (c *Client) ProjectRuns(
 
 	for {
 		page, r, e := c.client.Actions.ListRepositoryWorkflowRuns(
-			c.context,
+			x,
 			owner,
 			name,
 			o,

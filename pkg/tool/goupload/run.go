@@ -1,6 +1,7 @@
 package goupload
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/build"
 	"github.com/funtimecoding/soil/pkg/console"
@@ -10,6 +11,7 @@ import (
 )
 
 func Run(
+	x context.Context,
 	directory string,
 	locator string,
 	project string,
@@ -33,6 +35,7 @@ func Run(
 			console.Format("Link: %s\n", l)
 
 			if e := upload(
+				x,
 				l,
 				headers,
 				system.MustReadBytesUnsafe(p),

@@ -17,6 +17,7 @@ func (s *Server) memoryDetailPage(
 	}
 
 	statistic, summary, g := s.service.MemoryTokenStatistic(
+		q.Context(),
 		v.Memory.Identifier,
 		v.Memory.Scope,
 	)

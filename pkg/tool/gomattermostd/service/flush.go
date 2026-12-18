@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/types/subscription_query"
 	"github.com/funtimecoding/soil/pkg/watch/digest"
 	"github.com/funtimecoding/soil/pkg/watch/digest/event"
 	"time"
@@ -13,7 +14,9 @@ func (s *Service) flush(
 	events []*event.Event,
 	now time.Time,
 ) []error {
-	subscriptions, e := s.store.ByRoot(root)
+	subscriptions, e := s.store.Subscriptions(
+		subscription_query.New().Root(root),
+	)
 
 	if e != nil {
 		return []error{e}

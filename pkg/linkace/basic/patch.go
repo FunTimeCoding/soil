@@ -13,7 +13,8 @@ func (c *Client) Patch(
 	out any,
 ) error {
 	return c.requester.Notation(
-		request.New(http.MethodPatch, path).WithNotation(body).WithContext(x),
+		x,
+		request.New(http.MethodPatch, path).WithNotation(body),
 		out,
 	)
 }

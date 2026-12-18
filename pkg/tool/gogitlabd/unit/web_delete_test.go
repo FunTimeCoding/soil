@@ -18,6 +18,7 @@ func TestDeleteWhoseRefreshFailsStillAnswersAndReports(t *testing.T) {
 	s.Alfa().Fail(s.Alfa().Projects, errors.New("unreachable"))
 	v := s.Served()
 	o, e := v.Requester(t).Exchange(
+		t.Context(),
 		v.Target(constant.DeletePath).
 			WithMethod(http.MethodPost).
 			WithParameter(

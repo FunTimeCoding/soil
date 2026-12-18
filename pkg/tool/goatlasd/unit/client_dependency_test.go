@@ -10,7 +10,7 @@ import (
 	"testing"
 )
 
-func TestClientListsDependenciesByPlace(t *testing.T) {
+func TestClientListsDependenciesByHost(t *testing.T) {
 	s := base.New(t)
 	s.SeedDependencyInventory()
 	s.WithDependencies(
@@ -27,8 +27,8 @@ func TestClientListsDependenciesByPlace(t *testing.T) {
 		s.Service.Announce(
 			t.Context(),
 			constant.FixtureDeviceNode,
-			constant.PresenceAsleep,
-			constant.FixturePresenceStart,
+			constant.PowerStateAsleep,
+			constant.FixturePowerStateStart,
 		),
 	)
 	assert.Count(t, 0, s.Service.Rest(t.Context()))
@@ -37,8 +37,8 @@ func TestClientListsDependenciesByPlace(t *testing.T) {
 	assert.FatalOnError(t, f)
 	assert.Count(t, 3, all)
 	assert.String(t, "papa", all[0].Peer)
-	assert.String(t, "delta", *all[0].PlaceName)
-	assert.Nil(t, all[2].PlaceName)
+	assert.String(t, "delta", *all[0].HostName)
+	assert.Nil(t, all[2].HostName)
 	at, g := c.ListDependencies(t.Context(), constant.FixtureDeviceNode)
 	assert.FatalOnError(t, g)
 	assert.Count(t, 1, at)

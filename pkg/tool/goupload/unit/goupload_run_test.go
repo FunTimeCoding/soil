@@ -15,6 +15,7 @@ func TestRunPutsArchiveWithHeaders(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		goupload.Run(
+			t.Context(),
 			archive_tester.Directory(t),
 			s.URL,
 			"charlie",
@@ -40,6 +41,7 @@ func TestRunRefusesUploadNotCreated(t *testing.T) {
 	assert.Error(
 		t,
 		goupload.Run(
+			t.Context(),
 			archive_tester.Directory(t),
 			s.URL,
 			"charlie",

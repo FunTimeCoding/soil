@@ -1,6 +1,7 @@
 package job
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
 	"github.com/funtimecoding/soil/pkg/gitlab/check/job/option"
@@ -11,10 +12,11 @@ import (
 )
 
 func Check(
+	x context.Context,
 	o *option.Job,
 	c face.GitLabClient,
 ) {
-	elements := collect(c, o)
+	elements := collect(x, c, o)
 
 	if o.Notation {
 		printNotation(elements, o)

@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/store/subscription"
+	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/types/subscription_query"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/unit/cross_service_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/unit/mattermost_server"
 	"testing"
@@ -28,7 +29,9 @@ func TestFlushNotifiesEverySubscriberAndTouchesRoot(t *testing.T) {
 	r.PushReply(asked)
 	r.Eventually(
 		func() bool {
-			return r.Store.MustByRoot("alfa")[0].LastEvent.After(
+			return r.Store.MustSubscriptions(
+				subscription_query.New().Root("alfa"),
+			)[0].LastEvent.After(
 				time.Now().Add(-time.Minute),
 			)
 		},

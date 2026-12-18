@@ -15,9 +15,15 @@ func TestAbsoluteRequesterSendsAnywhere(t *testing.T) {
 	bravo := upstream_server.New(t, upstream_server.WithAnswer("bravo"))
 	r := requester.NewAbsolute()
 	t.Cleanup(r.Close)
-	first, e := r.Bytes(request.Absolute(join.Empty(alfa.URL, "/items")))
+	first, e := r.Bytes(
+		t.Context(),
+		request.Absolute(join.Empty(alfa.URL, "/items")),
+	)
 	assert.FatalOnError(t, e)
-	second, e := r.Bytes(request.Absolute(join.Empty(bravo.URL, "/items")))
+	second, e := r.Bytes(
+		t.Context(),
+		request.Absolute(join.Empty(bravo.URL, "/items")),
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "alfa", string(first))
 	assert.String(t, "bravo", string(second))
@@ -34,7 +40,10 @@ func TestAbsoluteQueryGoesOutAsGiven(t *testing.T) {
 		"flag",
 		"alfa=1;bravo=2",
 	} {
-		_, e := r.Bytes(request.Absolute(join.Empty(s.URL, "/items?", raw)))
+		_, e := r.Bytes(
+			t.Context(),
+			request.Absolute(join.Empty(s.URL, "/items?", raw)),
+		)
 		assert.FatalOnError(t, e)
 		assert.String(t, raw, s.Last().URL.RawQuery)
 	}
@@ -45,6 +54,7 @@ func TestAbsoluteParametersFollowQuery(t *testing.T) {
 	r := requester.NewAbsolute()
 	t.Cleanup(r.Close)
 	_, e := r.Bytes(
+		t.Context(),
 		request.Absolute(join.Empty(s.URL, "/items?zulu=1&alfa=2")).
 			WithParameter("sid", "bravo"),
 	)
@@ -55,6 +65,6 @@ func TestAbsoluteParametersFollowQuery(t *testing.T) {
 func TestAbsoluteRequesterRefusesPath(t *testing.T) {
 	r := requester.NewAbsolute()
 	t.Cleanup(r.Close)
-	_, e := r.Bytes(request.Get("/items"))
+	_, e := r.Bytes(t.Context(), request.Get("/items"))
 	assert.True(t, unexpected.Is(e))
 }

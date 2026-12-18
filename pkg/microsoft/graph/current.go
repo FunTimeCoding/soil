@@ -1,6 +1,7 @@
 package graph
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/not_configured"
 	"github.com/funtimecoding/soil/pkg/microsoft/constant"
@@ -8,7 +9,10 @@ import (
 	"time"
 )
 
-func (c *Client) current(renew bool) (*oauth2.Token, error) {
+func (c *Client) current(
+	x context.Context,
+	renew bool,
+) (*oauth2.Token, error) {
 	c.lock.Lock()
 	defer c.lock.Unlock()
 	stored, found, e := c.store.FindToken()
@@ -32,7 +36,10 @@ func (c *Client) current(renew bool) (*oauth2.Token, error) {
 
 	stale := *c.token
 	stale.Expiry = time.Unix(1, 0)
-	t, f := c.configuration.TokenSource(c.tokenContext(), &stale).Token()
+	t, f := c.configuration.TokenSource(
+		c.tokenContext(context.WithoutCancel(x)),
+		&stale,
+	).Token()
 
 	if f != nil {
 		return nil, refreshRefusal(f)

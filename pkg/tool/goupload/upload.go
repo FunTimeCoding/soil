@@ -1,6 +1,7 @@
 package goupload
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
@@ -11,6 +12,7 @@ import (
 )
 
 func upload(
+	x context.Context,
 	link string,
 	headers map[string]string,
 	b []byte,
@@ -25,7 +27,7 @@ func upload(
 
 	s := requester.New(locator.NewOrigin(link))
 	defer s.Close()
-	r, e := s.Send(q)
+	r, e := s.Send(x, q)
 
 	if e != nil {
 		return fmt.Errorf("upload failed: %w", e)

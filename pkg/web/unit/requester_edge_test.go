@@ -28,9 +28,12 @@ func TestCredentialsStayOnTheirHost(t *testing.T) {
 	other := upstream_server.New(t, upstream_server.WithAnswer("bravo"))
 	r := requester_tester.New(t, own.URL)
 	r.WithAuthorizer(basic.New("charlie", "delta"))
-	_, e := r.Bytes(request.Get("/items"))
+	_, e := r.Bytes(t.Context(), request.Get("/items"))
 	assert.FatalOnError(t, e)
-	_, e = r.Bytes(request.Absolute(join.Empty(other.URL, "/files/a.png")))
+	_, e = r.Bytes(
+		t.Context(),
+		request.Absolute(join.Empty(other.URL, "/files/a.png")),
+	)
 	assert.FatalOnError(t, e)
 	assert.True(t, own.Last().Header.Get(constant.AuthorizationHeader) != "")
 	assert.String(t, "", other.Last().Header.Get(constant.AuthorizationHeader))
@@ -45,7 +48,7 @@ func TestUnknownHostIsNotRetried(t *testing.T) {
 		WithBackoff(0)
 	defer owned.Close()
 	_, e := owned.
-		Bytes(request.Get("/items"))
+		Bytes(t.Context(), request.Get("/items"))
 	assert.True(t, unreachable.Is(e))
 	assert.Integer(t, 1, d.Attempts())
 }
@@ -57,7 +60,7 @@ func TestRefusedConnectionIsRetried(t *testing.T) {
 		WithBackoff(0)
 	defer owned.Close()
 	_, e := owned.
-		Bytes(request.Get("/items"))
+		Bytes(t.Context(), request.Get("/items"))
 	assert.True(t, unreachable.Is(e))
 	assert.Integer(t, 3, d.Attempts())
 }
@@ -65,6 +68,7 @@ func TestRefusedConnectionIsRetried(t *testing.T) {
 func TestPatchSendsNotation(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer("{}"))
 	_, e := requester_tester.New(t, s.URL).Bytes(
+		t.Context(),
 		request.New(http.MethodPatch, "/items/1").WithNotation(
 			map[string]string{"name": "alfa"},
 		),
@@ -87,7 +91,7 @@ func TestUntrustedCertificateIsUnreachable(t *testing.T) {
 	t.Cleanup(s.Close)
 	trusting := requester.New(locator.New("unused.example"))
 	defer trusting.Close()
-	_, e := trusting.Bytes(request.Absolute(s.URL))
+	_, e := trusting.Bytes(t.Context(), request.Absolute(s.URL))
 	assert.True(t, unreachable.Is(e))
 	assert.StringContains(t, "untrusted certificate", e.Error())
 	p := stall_client.New().Untrusted().Build()
@@ -95,7 +99,7 @@ func TestUntrustedCertificateIsUnreachable(t *testing.T) {
 	insecure := requester.New(locator.New("unused.example"))
 	defer insecure.Close()
 	insecure.WithClient(p.Client())
-	_, e = insecure.Bytes(request.Absolute(s.URL))
+	_, e = insecure.Bytes(t.Context(), request.Absolute(s.URL))
 	assert.True(t, !unreachable.Is(e))
 }
 
@@ -115,7 +119,10 @@ func TestRefusalReadsCommonShapes(t *testing.T) {
 			upstream_server.WithStatus(http.StatusBadRequest),
 			upstream_server.WithAnswer(body),
 		)
-		_, e := requester_tester.New(t, s.URL).Bytes(request.Get("/items"))
+		_, e := requester_tester.New(t, s.URL).Bytes(
+			t.Context(),
+			request.Get("/items"),
+		)
 		assert.StringContains(t, join.Empty("status: 400: ", expect), e.Error())
 	}
 }
@@ -123,7 +130,11 @@ func TestRefusalReadsCommonShapes(t *testing.T) {
 func TestAnswerThatIsNotNotationIsUnexpected(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer("<html>"))
 	var out requester_tester.Named
-	e := requester_tester.New(t, s.URL).Notation(request.Get("/items"), &out)
+	e := requester_tester.New(t, s.URL).Notation(
+		t.Context(),
+		request.Get("/items"),
+		&out,
+	)
 	assert.True(t, unexpected.Is(e))
 	assert.StringContains(t, "/items: answer is not JSON", e.Error())
 }
@@ -134,6 +145,7 @@ func TestNoContentSucceeds(t *testing.T) {
 		upstream_server.WithStatus(http.StatusNoContent),
 	)
 	b, e := requester_tester.New(t, s.URL).Bytes(
+		t.Context(),
 		request.New(http.MethodDelete, "/items/1"),
 	)
 	assert.FatalOnError(t, e)

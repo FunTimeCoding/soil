@@ -142,3 +142,5 @@ const (
 	FixtureRequest       = 3
 	FixtureReference     = "group/app!3"
 )
+
+const SubscriptionQueryUnset = "a subscription query names no criterion"

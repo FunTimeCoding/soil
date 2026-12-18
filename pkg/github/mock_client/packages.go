@@ -1,7 +1,10 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/github/container"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/github/container"
+)
 
-func (c *Client) Packages(_ string) ([]*container.Container, error) {
+func (c *Client) Packages(_ context.Context, _ string) ([]*container.Container, error) {
 	return nil, c.Failure
 }

@@ -15,6 +15,7 @@ import (
 func TestRequestWithCloseAsksServerToClose(t *testing.T) {
 	s := upstream_server.New(t)
 	r, e := requester_tester.New(t, s.URL).Send(
+		t.Context(),
 		request.Get("/alfa").WithClose(),
 	)
 	assert.FatalOnError(t, e)
@@ -25,6 +26,7 @@ func TestRequestWithCloseAsksServerToClose(t *testing.T) {
 func TestRequestCarriesItsCookies(t *testing.T) {
 	s := upstream_server.New(t)
 	r, e := requester_tester.New(t, s.URL).Exchange(
+		t.Context(),
 		request.Get("/alfa").
 			WithCookie(&http.Cookie{Name: "bravo", Value: "charlie"}).
 			WithCookie(&http.Cookie{Name: "delta", Value: "echo"}),
@@ -40,7 +42,10 @@ func TestRequestCarriesItsCookies(t *testing.T) {
 
 func TestRequestKeepsConnectionByDefault(t *testing.T) {
 	s := upstream_server.New(t)
-	r, e := requester_tester.New(t, s.URL).Send(request.Get("/alfa"))
+	r, e := requester_tester.New(t, s.URL).Send(
+		t.Context(),
+		request.Get("/alfa"),
+	)
 	assert.FatalOnError(t, e)
 	errors.LogClose(r.Body)
 	assert.False(t, s.Last().Close)
@@ -49,6 +54,7 @@ func TestRequestKeepsConnectionByDefault(t *testing.T) {
 func TestRequestRefusesGetWithBody(t *testing.T) {
 	s := upstream_server.New(t)
 	_, e := requester_tester.New(t, s.URL).Bytes(
+		t.Context(),
 		request.Get("/alfa").WithNotation(map[string]string{"name": "bravo"}),
 	)
 	assert.True(t, unexpected.Is(e))

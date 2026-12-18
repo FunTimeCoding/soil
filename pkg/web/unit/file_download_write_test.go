@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/errors"
@@ -18,7 +19,10 @@ import (
 func TestFileDownloadWritesBody(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer("alfa"))
 	base := t.TempDir()
-	assert.FatalOnError(t, file_download.New(s.URL).Write(base, "bravo"))
+	assert.FatalOnError(
+		t,
+		file_download.New(s.URL).Write(t.Context(), base, "bravo"),
+	)
 	assert.String(t, "alfa", system.MustReadFile(base, "bravo"))
 	assert.Count(t, 1, system.ReadDirectory(base))
 }
@@ -27,7 +31,10 @@ func TestFileDownloadCreatesDirectories(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer("alfa"))
 	base := filepath.Join(t.TempDir(), "charlie")
 	name := filepath.Join("delta", "bravo")
-	assert.FatalOnError(t, file_download.New(s.URL).Write(base, name))
+	assert.FatalOnError(
+		t,
+		file_download.New(s.URL).Write(t.Context(), base, name),
+	)
 	assert.String(t, "alfa", system.MustReadFile(base, name))
 }
 
@@ -37,7 +44,7 @@ func TestFileDownloadSendsHeader(t *testing.T) {
 		t,
 		file_download.New(s.URL).
 			WithHeader("X-Alfa", "bravo").
-			Write(t.TempDir(), "charlie"),
+			Write(t.Context(), t.TempDir(), "charlie"),
 	)
 	assert.String(t, "bravo", s.Last().Header.Get("X-Alfa"))
 }
@@ -45,7 +52,10 @@ func TestFileDownloadSendsHeader(t *testing.T) {
 func TestFileDownloadNotFoundLeavesNoFile(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithStatus(http.StatusNotFound))
 	base := t.TempDir()
-	assert.True(t, not_found.Is(file_download.New(s.URL).Write(base, "bravo")))
+	assert.True(
+		t,
+		not_found.Is(file_download.New(s.URL).Write(t.Context(), base, "bravo")),
+	)
 	assert.Count(t, 0, system.ReadDirectory(base))
 }
 
@@ -66,7 +76,9 @@ func TestFileDownloadBrokenBodyLeavesNoFile(t *testing.T) {
 	base := t.TempDir()
 	assert.True(
 		t,
-		unreadable_body.Is(file_download.New(s.URL).Write(base, "bravo")),
+		unreadable_body.Is(
+			file_download.New(s.URL).Write(t.Context(), base, "bravo"),
+		),
 	)
 	assert.Count(t, 0, system.ReadDirectory(base))
 }
@@ -77,9 +89,23 @@ func TestFileDownloadRefusesEscapingName(t *testing.T) {
 	assert.Error(
 		t,
 		file_download.New(s.URL).Write(
+			t.Context(),
 			filepath.Join(parent, "base"),
 			filepath.Join(soil.ParentDirectory, "bravo"),
 		),
 	)
 	assert.False(t, system.FileExists(filepath.Join(parent, "bravo")))
+}
+
+func TestInterruptedFileDownloadLeavesNoFile(t *testing.T) {
+	s := upstream_server.New(t, upstream_server.WithAnswer("alfa"))
+	base := t.TempDir()
+	x, cancel := context.WithCancel(t.Context())
+	cancel()
+	assert.True(
+		t,
+		errors.Canceled(file_download.New(s.URL).Write(x, base, "bravo")),
+	)
+	assert.Count(t, 0, system.ReadDirectory(base))
+	assert.Integer(t, 0, s.Count())
 }

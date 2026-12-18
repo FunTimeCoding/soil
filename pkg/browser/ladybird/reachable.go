@@ -9,7 +9,8 @@ import (
 
 func (c *Client) Reachable(x context.Context) error {
 	r, e := c.driverRequester().Send(
-		request.Get(constant.LadybirdStatusRoute).WithContext(x).WithClose(),
+		x,
+		request.Get(constant.LadybirdStatusRoute).WithClose(),
 	)
 
 	if e != nil {

@@ -1,8 +1,12 @@
 package mock_client
 
-import "time"
+import (
+	"context"
+	"time"
+)
 
 func (c *Client) SeriesLabels(
+	_ context.Context,
 	match string,
 	_ time.Time,
 	_ time.Time,

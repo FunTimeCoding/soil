@@ -27,7 +27,7 @@ func main() {
 			image := a.Required(argumentConstant.Image)
 			c := hub.New()
 			defer c.Close()
-			godockerhub.Run(c, image)
+			godockerhub.Run(x, c, image)
 		},
 	)
 }

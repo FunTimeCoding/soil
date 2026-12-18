@@ -6,9 +6,9 @@ import (
 )
 
 type Server struct {
+	parent     context.Context
 	verbose    bool
 	port       int
-	context    context.Context
 	server     *http.Server
 	callbackCh chan string
 	errorCh    chan error

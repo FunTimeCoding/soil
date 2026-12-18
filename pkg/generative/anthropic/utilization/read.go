@@ -15,8 +15,8 @@ func (c *Client) Read(
 	token string,
 ) (*usage_result.Result, error) {
 	b, e := c.requester.Bytes(
+		x,
 		request.Get(constant.AnthropicUtilizationPath).
-			WithContext(x).
 			WithHeader(
 				webConstant.AuthorizationHeader,
 				join.Space(webConstant.Bearer, token),

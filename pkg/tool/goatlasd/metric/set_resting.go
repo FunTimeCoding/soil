@@ -12,6 +12,6 @@ func (m *Metric) SetResting(dependencies []*dependency.Dependency) {
 			held = 1
 		}
 
-		m.resting.WithLabelValues(d.Job, d.Peer, d.PlaceName).Set(held)
+		m.resting.WithLabelValues(d.Job, d.Peer, d.HostName).Set(held)
 	}
 }

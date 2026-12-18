@@ -11,5 +11,5 @@ const (
 	PeerLabel          = "peer"
 	HostLabel          = "host"
 	RestingMetric      = "atlas_peer_resting"
-	RestingHelp        = "1 while the place a peer is dialed at is asleep or not active in NetBox, so its absence is expected"
+	RestingHelp        = "1 while the host a peer is dialed at is asleep or not active in NetBox, so its absence is expected"
 )

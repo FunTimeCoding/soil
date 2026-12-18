@@ -31,7 +31,6 @@ func (r *Runner) apply(
 		r.logger.Structured("terraform_apply_error", "error", e.Error())
 	} else {
 		record.Status = provisionConstant.StoreStatusSuccess
-		r.metrics.LastSuccess.Set(float64(time.Now().Unix()))
 		r.logger.Structured("terraform_apply_done")
 	}
 

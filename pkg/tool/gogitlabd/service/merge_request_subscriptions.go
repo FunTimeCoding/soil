@@ -1,6 +1,9 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/gogitlabd/store/subscription"
+import (
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/store/subscription"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/subscription_query"
+)
 
 func (s *Service) MergeRequestSubscriptions(
 	callsign string,
@@ -9,5 +12,5 @@ func (s *Service) MergeRequestSubscriptions(
 		return nil, e
 	}
 
-	return s.store.ByCallsign(callsign)
+	return s.store.Subscriptions(subscription_query.New().Callsign(callsign))
 }

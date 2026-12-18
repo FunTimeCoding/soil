@@ -13,6 +13,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/system"
+	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/guard"
 	"github.com/funtimecoding/soil/pkg/web/layout"
 	"github.com/funtimecoding/soil/pkg/web/option"
@@ -57,7 +58,7 @@ func TestShutdownEndsOpenStreamBeforeReturning(t *testing.T) {
 					},
 				)
 			},
-		),
+		).WithShutdownTimeout(webConstant.ShutdownTestTimeout),
 	)
 	l.Run()
 	assert.Listen(t, p)
@@ -78,7 +79,7 @@ func TestShutdownEndsOpenStreamBeforeReturning(t *testing.T) {
 
 	started := time.Now()
 	l.Close()
-	assert.True(t, time.Since(started) < 3*time.Second)
+	assert.True(t, time.Since(started) < webConstant.ShutdownTestTimeout/2)
 	assert.Integer(t, 0, int(serving.Load()))
 
 	if f := <-copied; f != nil {

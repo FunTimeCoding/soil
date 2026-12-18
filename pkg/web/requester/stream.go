@@ -1,6 +1,7 @@
 package requester
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/errors/unreadable_body"
 	"github.com/funtimecoding/soil/pkg/web/requester/body_reader"
@@ -9,10 +10,11 @@ import (
 )
 
 func (r *Requester) Stream(
+	x context.Context,
 	q *request.Request,
 	w io.Writer,
 ) (int64, error) {
-	response, e := r.Send(q)
+	response, e := r.Send(x, q)
 
 	if e != nil {
 		return 0, e

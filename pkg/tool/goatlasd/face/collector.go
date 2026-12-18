@@ -2,14 +2,14 @@ package face
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/gazetteer"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/placement"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host_index"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/workload"
 )
 
 type Collector interface {
 	Source() string
 	Collect(
 		q context.Context,
-		s *gazetteer.Gazetteer,
-	) ([]*placement.Placement, error)
+		s *host_index.Index,
+	) ([]*workload.Workload, error)
 }

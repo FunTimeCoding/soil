@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/types/subscription_query"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/unit/mattermost_server"
 	"testing"
@@ -22,7 +23,9 @@ func TestSubscribeThreadStoresAndIndexes(t *testing.T) {
 	)
 	assert.Any(t, "alfa", result[constant.ParameterRoot])
 	assert.Any(t, "bravo", result["channel"])
-	stored := s.Store.MustByCallsign("kilo")
+	stored := s.Store.MustSubscriptions(
+		subscription_query.New().Callsign("kilo"),
+	)
 	assert.Integer(t, 1, len(stored))
 	assert.String(t, "papa", stored[0].Alias)
 	assert.String(t, "bravo", stored[0].ChannelIdentifier)
@@ -56,7 +59,9 @@ func TestSubscribeThreadResolvesReplyToRoot(t *testing.T) {
 		},
 	)
 	assert.Any(t, "alfa", result[constant.ParameterRoot])
-	stored := s.Store.MustByCallsign("kilo")
+	stored := s.Store.MustSubscriptions(
+		subscription_query.New().Callsign("kilo"),
+	)
 	assert.String(t, "alfa", stored[0].RootIdentifier)
 }
 
@@ -69,7 +74,13 @@ func TestSubscribeThreadIsIdempotent(t *testing.T) {
 	}
 	c.MustCallTool(constant.SubscribeThread, arguments)
 	c.MustCallTool(constant.SubscribeThread, arguments)
-	assert.Integer(t, 1, len(s.Store.MustByCallsign("kilo")))
+	assert.Integer(
+		t,
+		1,
+		len(
+			s.Store.MustSubscriptions(subscription_query.New().Callsign("kilo")),
+		),
+	)
 }
 
 func TestSubscribeThreadStoresQueuedDelivery(t *testing.T) {
@@ -83,7 +94,11 @@ func TestSubscribeThreadStoresQueuedDelivery(t *testing.T) {
 			constant.ParameterDelivery: "queued",
 		},
 	)
-	assert.String(t, "queued", s.Store.MustByCallsign("kilo")[0].Delivery)
+	assert.String(
+		t,
+		"queued",
+		s.Store.MustSubscriptions(subscription_query.New().Callsign("kilo"))[0].Delivery,
+	)
 }
 
 func TestSubscribeThreadRejectsUnknownDelivery(t *testing.T) {
@@ -97,7 +112,11 @@ func TestSubscribeThreadRejectsUnknownDelivery(t *testing.T) {
 			constant.ParameterDelivery: "cruise",
 		},
 	)
-	assert.Count(t, 0, s.Store.MustByCallsign("kilo"))
+	assert.Count(
+		t,
+		0,
+		s.Store.MustSubscriptions(subscription_query.New().Callsign("kilo")),
+	)
 }
 
 func TestSubscribeThreadRejectsMissingCallsign(t *testing.T) {
@@ -153,8 +172,20 @@ func TestUnsubscribeThreadRemovesEachSubscription(t *testing.T) {
 			constant.ParameterCallsign: "kilo",
 		},
 	)
-	assert.Integer(t, 0, len(s.Store.MustByCallsign("kilo")))
-	assert.Integer(t, 1, len(s.Store.MustByCallsign("lima")))
+	assert.Integer(
+		t,
+		0,
+		len(
+			s.Store.MustSubscriptions(subscription_query.New().Callsign("kilo")),
+		),
+	)
+	assert.Integer(
+		t,
+		1,
+		len(
+			s.Store.MustSubscriptions(subscription_query.New().Callsign("lima")),
+		),
+	)
 	c.MustCallTool(
 		constant.UnsubscribeThread,
 		map[string]any{
@@ -162,7 +193,13 @@ func TestUnsubscribeThreadRemovesEachSubscription(t *testing.T) {
 			constant.ParameterCallsign: "lima",
 		},
 	)
-	assert.Integer(t, 0, len(s.Store.MustByCallsign("lima")))
+	assert.Integer(
+		t,
+		0,
+		len(
+			s.Store.MustSubscriptions(subscription_query.New().Callsign("lima")),
+		),
+	)
 }
 
 func TestListSubscriptionsReturnsLabels(t *testing.T) {

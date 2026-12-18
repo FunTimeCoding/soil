@@ -3,7 +3,6 @@ package runner
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/provision/constant"
-	"github.com/funtimecoding/soil/pkg/provision/types/trigger"
 	"github.com/funtimecoding/soil/pkg/provision/types/update"
 	"time"
 )
@@ -17,6 +16,7 @@ func (r *Runner) run() {
 	}
 
 	r.recovery.Run(r.gitClone)
+	r.recovery.Run(r.loadPause)
 
 	if r.initFunction != nil {
 		r.recovery.Run(r.initFunction)
@@ -24,7 +24,7 @@ func (r *Runner) run() {
 
 	r.recovery.Run(
 		func() {
-			r.apply(nil, constant.RunnerTriggerTimer)
+			r.timed()
 		},
 	)
 	syncTicker := time.NewTicker(constant.RunnerSyncInterval)
@@ -39,6 +39,8 @@ func (r *Runner) run() {
 		case <-r.stop:
 			return
 		case <-syncTicker.C:
+			r.recovery.Run(r.expirePause)
+
 			if r.syncTick() {
 				if r.initFunction != nil {
 					r.recovery.Run(r.initFunction)
@@ -46,7 +48,7 @@ func (r *Runner) run() {
 
 				r.recovery.Run(
 					func() {
-						r.apply(nil, constant.RunnerTriggerTimer)
+						r.timed()
 					},
 				)
 				applyTicker.Reset(constant.RunnerApplyInterval)
@@ -56,7 +58,14 @@ func (r *Runner) run() {
 				r.recovery.Run(r.initFunction)
 			}
 
-			r.recovery.Run(func() { r.apply(nil, constant.RunnerTriggerTimer) })
+			r.recovery.Run(func() { r.timed() })
+		case <-r.resumed:
+			if r.initFunction != nil {
+				r.recovery.Run(r.initFunction)
+			}
+
+			r.recovery.Run(func() { r.timed() })
+			applyTicker.Reset(constant.RunnerApplyInterval)
 		case request := <-r.sync:
 			var result *update.Result
 			r.recovery.Run(func() { result = r.pull() })
@@ -72,34 +81,7 @@ func (r *Runner) run() {
 
 			request.Response <- result
 		case request := <-r.trigger:
-			if request.Update {
-				r.recovery.Run(func() { r.gitSync() })
-			}
-
-			if r.initFunction != nil {
-				r.recovery.Run(r.initFunction)
-			}
-
-			var value any
-			r.recovery.Run(
-				func() {
-					value = r.apply(
-						request.Parameters,
-						constant.RunnerTriggerManual,
-					)
-				},
-			)
-
-			if request.Response != nil {
-				result := trigger.NewResult()
-				result.Value = value
-
-				if value == nil {
-					result.Error = fmt.Errorf("apply failed")
-				}
-
-				request.Response <- result
-			}
+			r.triggered(request)
 		case <-cleanupTicker.C:
 			r.recovery.Run(r.pruneQuarantine)
 

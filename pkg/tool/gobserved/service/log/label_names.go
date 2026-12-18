@@ -20,8 +20,8 @@ func (s *Service) LabelNames(
 		s,
 		x,
 		instance,
-		func(c face.LokiClient) ([]string, error) {
-			return c.Labels(from, to)
+		func(y context.Context, c face.LokiClient) ([]string, error) {
+			return c.Labels(y, from, to)
 		},
 	)
 }

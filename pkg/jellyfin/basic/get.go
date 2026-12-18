@@ -13,7 +13,8 @@ func (c *Client) Get(
 	out any,
 ) error {
 	return c.requester.Notation(
-		c.classified(request.Get(path).WithContext(x).WithParameters(v)),
+		x,
+		c.classified(request.Get(path).WithParameters(v)),
 		out,
 	)
 }

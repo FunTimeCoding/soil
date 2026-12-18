@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/argument"
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
 	"github.com/funtimecoding/soil/pkg/console"
@@ -8,7 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/common"
 )
 
-func Alert() {
+func Alert(x context.Context) {
 	a := argument.NewSimple("opsgenie-alert")
 	a.Boolean(argumentConstant.Create, false, "Create alert")
 	a.String(argumentConstant.User, "", "User email for alert")
@@ -20,6 +21,7 @@ func Alert() {
 
 	if a.GetBoolean(argumentConstant.Create) {
 		c.Create(
+			x,
 			a.GetString(argumentConstant.User),
 			a.GetString(argumentConstant.Text),
 		)
@@ -28,13 +30,13 @@ func Alert() {
 	}
 
 	if i := a.GetString(argumentConstant.Close); i != "" {
-		c.CloseAlert(i)
+		c.CloseAlert(x, i)
 
 		return
 	}
 
 	f := consoleConstant.ExtendedColorFormat.Copy()
-	alerts := c.Open()
+	alerts := c.Open(x)
 
 	for _, a := range alerts {
 		console.Line(a.Format(f))

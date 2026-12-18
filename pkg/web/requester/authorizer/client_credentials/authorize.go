@@ -6,16 +6,10 @@ import (
 )
 
 func (a *Authorizer) Authorize(r *http.Request) error {
-	s, e := a.ensureSource()
+	t, e := a.current(r.Context(), false)
 
 	if e != nil {
 		return e
-	}
-
-	t, f := s.Token()
-
-	if f != nil {
-		return f
 	}
 
 	web.Bearer(r, t.AccessToken)

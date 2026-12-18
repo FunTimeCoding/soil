@@ -1,8 +1,12 @@
 package mock_client
 
-import "time"
+import (
+	"context"
+	"time"
+)
 
 func (c *Client) LabelValues(
+	_ context.Context,
 	_ time.Time,
 	_ time.Time,
 	label string,

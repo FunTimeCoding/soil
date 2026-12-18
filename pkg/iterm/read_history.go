@@ -16,8 +16,8 @@ func (c *Client) ReadHistory(
 	var result *history.History
 
 	if e := c.requester.Notation(
+		x,
 		request.Get(fmt.Sprintf("/sessions/%s/history", identifier)).
-			WithContext(x).
 			WithParameter("count", strconv.Itoa(count)),
 		&result,
 	); e != nil {

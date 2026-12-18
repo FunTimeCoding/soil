@@ -30,10 +30,10 @@ open work in a seed of its own. An item leaves this seed when it is done.
       its second pass in the tests too, as `t.Context()`. The command-line tools
       follow in grouped waves, each surveyed first, with the root in place
       (`entrypoint.md`). A Run function's `_ *cobra.Command` takes its letter
-      (`naming.md`), passing `o.Context()`; a helper below it takes the context
-      as a parameter; a flat-flag tool's `Run` takes the root from `main`. No
-      write needs `WithoutCancel` on this side, since the daemon a command calls
-      finishes its own. A wave's proof runs one command through
+      (`naming/local-variables.md`), passing `o.Context()`; a helper below it
+      takes the context as a parameter; a flat-flag tool's `Run` takes the root
+      from `main`. No write needs `WithoutCancel` on this side, since the daemon
+      a command calls finishes its own. A wave's proof runs one command through
       `go:pkg/terminal/terminal_tester.Runner`'s `RunCancelled` against a double
       that refuses a done context
       (`TestInterruptedLogCommandNeverReachesGobserved`). All four CLI waves are
@@ -57,15 +57,77 @@ open work in a seed of its own. An item leaves this seed when it is done.
          `Install` and `LoadConfiguration`, the bubbletea monitor's `New`
          and the model-context server's `Serve`, which go with part 4.
          Lint's own testdata keeps its `Background()` on purpose
-      2. Clients storing a context made in `New`, every method reading it -
-         opsgenie, github, discord, prometheus, ollama, chroma, hetzner,
-         kestra, gmail, ansible, confluence and `pkg/web`'s authorization:
-         each method takes the caller's context and the field goes
-      3. Methods making their own: the SQLite zone's `Begin`, `Query`,
-         `Exec` and `Prepare`, salt's session `Renew`, the gitlab and sentry
-         checks, the bubbletea monitor's claims, `pkg/web`'s token refresh
-         and discovery, Microsoft Graph's token, the vulnerability check's
-         database fix, and the doubles beside them
+      2. Clients storing a context made in `New`: each method takes the caller's
+         context and the field goes. Done: confluence (a dead field), ansible,
+         gmail, kestra, hetzner, chroma, ollama (whose stream also stops sending
+         on cancellation), prometheus with alertmanager, and github, whose token
+         now goes through go-github's own option instead of oauth2
+         (`TestInterruptedSummaryNeverPromptsModel`,
+         `TestInterruptedRefreshNeverQueriesPrometheus`,
+         `TestInterruptedLatestNeverListsRepositories`). A guard closure calling
+         one passes the guard's `y`, never the outer `x`. A test that starts a
+         worker and closes it at once only passed while the tick ignored
+         cancellation; it runs one tick with `Poll`. opsgenie takes the caller's
+         context too, and its team keys wait for the first `TeamMap(x)` instead
+         of fetching teams at construction (`TestTeamKeysWaitForFirstCall`), but
+         its SDK drops every context: `Exec` discards what `req.WithContext`
+         returns, reported upstream as opsgenie-go-sdk-v2 issue 126 with fix PR
+         125, both open and unmerged since 2023. The official Swagger 2.0 spec,
+         opsgenie-oas, last changed in 2021 and has no services, deployments or
+         logs. Opsgenie's support ends on 2027-04-05, so neither a fork nor a
+         generated client is worth it; gobserve's alert check moves to Jira
+         Service Management's operations API before then, or goes.
+         `pkg/generative/model_context_client` is a test client and calls on its
+         test's context; the SDK detaches the session from the context `Connect`
+         is given, so the handshake's context never cuts it short. Left:
+         discord, whose `Close` waits on part 4. `pkg/web`'s authorization is
+         discovery, part 3's
+      3. Methods making their own. Done: `pkg/web`'s OIDC discovery,
+         client-credentials and refresh-token authorizers, and Microsoft
+         Graph's token, with `face.Renewable.Renew(x)` (`http-client.md`,
+         Building, for the cached token source and the rotating refresh). A
+         recount on 2026-12-17 left 99 production sites across both repos.
+         salt's session `Renew(x)` too: the requester finds `Renewable` by a
+         runtime assertion, so the face change had quietly dropped it, and
+         `TestRenewingAuthorizersStayRenewable` now pins every
+         implementation. The requester's doing methods take the call's
+         context first and a request carries none (`http-client.md`,
+         Building); a type-aware rewriter moved every chain's `WithContext`
+         into its call across both repos, and the requests that never had a
+         context now pass an explicit `context.Background()` at the call,
+         visible instead of defaulted. Done since: the gitlab and sentry
+         checks, the vulnerability check's fixer (a function field, so its
+         type takes the context), and aptly with debian install and goupload -
+         aptly's upload then add converges on a rerun, so it needs no marker.
+         Loki, Docker Hub and ArgoCD followed, with gobserved's Loki helper and
+         godashboardd's ArgoCD closure now passing the guard's `y`
+         (`TestInterruptedAlertLogsNeverReadLoki`,
+         `TestInterruptedRefreshNeverReadsArgocd`). Then the authorization
+         pair and file download: the code exchange takes the request's
+         context, not `WithoutCancel` - nothing it returns outlives the
+         request, so finishing it for a gone browser would only spend the
+         code; the callback server lives as long as gmail's token flow, takes
+         that as its parent, and its wait stops on cancellation; file
+         download's `Save` already renames a complete `.part` into place, so
+         a cancelled download leaves nothing
+         (`TestInterruptedFileDownloadLeavesNoFile`). A batch's vet and tests
+         reach every tree its callers and tests live in - `pkg/system/unit`
+         and mint's Loki integration test were missed once, and a whole-repo
+         vet under every tag caught them. The next batches, one area each:
+         nextcloud (2), pushover, fritz, n8n and technitium, ladybird (2,
+         likely part 4), and two examples. The bubbletea monitor's claims go
+         to part 4 as a program lifetime. `system/run` starts its child with
+         `exec.CommandContext` only when given a context, and the
+         vulnerability scan's `govulncheck` gets none; its 62 users want a
+         survey of their own. Three constructors
+         call the network and move it to first use: jira's `New` with its
+         `User` probe, chat mattermost's `New` with its team lookup and its
+         websocket, which goes with part 4, and `mattermost_notifier.New` with
+         its channel lookup. Stored contexts the 5.2 survey missed: the
+         kubernetes client and the authorization callback. The SQLite
+         zone's `Begin`, `Prepare`, `Exec` and `Query` stay: they are the
+         legacy `database/sql/driver` methods delegating to their context
+         twins, which `database/sql` calls instead
       4. Lifetimes take their parent: peer guards, the provision runner,
          browser connections and the hand-rolled loops each build
          `WithCancel(parent)`, still cancelled in their own `Close`. A signal
@@ -78,7 +140,12 @@ open work in a seed of its own. An item leaves this seed when it is done.
       `guarded` is unreachable from a test
    6. A goanalyze check refusing `context.Background()` and `context.TODO()`
       outside `go:pkg/interrupt`, installed once this repository and its
-      consumers read zero; tests take `t.Context()`
+      consumers read zero; tests take `t.Context()`. It must catch the
+      roots a library hides as well: go-openapi's `New…Params()`, a bare
+      `&…Params{}` and `nil` params all reach the transport on
+      `Background()`, the way alertmanager's did. Every wave vets under
+      each build tag the repository uses - `browser`, `ci` and `local` here,
+      `alerting` and `quality` beside them in its consumers
 - The flat CLIs (godownload, goclean, goffrelay, gosed, gocommit, gowait,
   gograph, gomcp, goreach, gomattermost) could move onto cobra for one way to
   build a command line and `terminal_tester.Runner` for all of them - a

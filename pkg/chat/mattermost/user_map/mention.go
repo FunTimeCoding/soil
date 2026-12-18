@@ -1,9 +1,12 @@
 package user_map
 
-import "fmt"
+import (
+	"fmt"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/types/user_query"
+)
 
-func (m *Map) Mention(name string) string {
-	user := m.ByName(name)
+func (m *Map) Mention(username string) string {
+	user := m.User(user_query.New().Name(username))
 
 	if user == nil {
 		return ""

@@ -24,8 +24,8 @@ func (s *Service) argocdValues(x context.Context) ([]string, error) {
 	applications, e := peer.Guarded(
 		x,
 		s.argocdGuard,
-		func(context.Context) ([]*application.Application, error) {
-			return s.argocd.Applications()
+		func(y context.Context) ([]*application.Application, error) {
+			return s.argocd.Applications(y)
 		},
 	)
 

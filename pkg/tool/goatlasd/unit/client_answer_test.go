@@ -10,7 +10,7 @@ import (
 	"testing"
 )
 
-func TestClientReadsCollectedPlacements(t *testing.T) {
+func TestClientReadsCollectedWorkloads(t *testing.T) {
 	s := base.New(t)
 	s.SeedInventory()
 	collector_tester.AddProcess(s.Process, constant.FixtureService, true)
@@ -24,7 +24,7 @@ func TestClientReadsCollectedPlacements(t *testing.T) {
 	_, e := s.Service.Collect(t.Context())
 	assert.FatalOnError(t, e)
 	c := client_tester.New(t, s, generativeConstant.ModelContextTestToken)
-	placements, f := c.ListPlacements(
+	placements, f := c.ListWorkloads(
 		t.Context(),
 		constant.FixtureVirtualMachineNode,
 		"",
@@ -33,12 +33,12 @@ func TestClientReadsCollectedPlacements(t *testing.T) {
 	assert.FatalOnError(t, f)
 	assert.Count(t, 1, placements)
 	assert.String(t, "relay", placements[0].Name)
-	places, g := c.ListPlaces(t.Context())
+	places, g := c.ListHosts(t.Context())
 	assert.FatalOnError(t, g)
 	assert.Count(t, 2, places)
 }
 
-func TestClientFiltersSightings(t *testing.T) {
+func TestClientFiltersLeases(t *testing.T) {
 	s := base.New(t)
 	s.SeedInventory()
 	collector_tester.AddLease(
@@ -58,10 +58,10 @@ func TestClientFiltersSightings(t *testing.T) {
 	_, e := s.Service.Collect(t.Context())
 	assert.FatalOnError(t, e)
 	c := client_tester.New(t, s, generativeConstant.ModelContextTestToken)
-	all, f := c.ListSightings(t.Context(), "", false)
+	all, f := c.ListLeases(t.Context(), "", false)
 	assert.FatalOnError(t, f)
 	assert.Count(t, 2, all)
-	unclaimed, g := c.ListSightings(t.Context(), "", true)
+	unclaimed, g := c.ListLeases(t.Context(), "", true)
 	assert.FatalOnError(t, g)
 	assert.Count(t, 1, unclaimed)
 	assert.String(t, "198.51.100.233", unclaimed[0].Address)
@@ -79,6 +79,6 @@ func TestClientReachesDaemon(t *testing.T) {
 func TestClientRefusesWrongToken(t *testing.T) {
 	c := client_tester.New(t, base.New(t), "wrong")
 	assert.Error(t, c.Reachable(t.Context()))
-	_, e := c.ListPlaces(t.Context())
+	_, e := c.ListHosts(t.Context())
 	assert.Error(t, e)
 }

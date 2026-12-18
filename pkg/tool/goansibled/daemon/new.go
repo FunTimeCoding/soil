@@ -4,8 +4,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/provision/pause_collector"
+	"github.com/funtimecoding/soil/pkg/provision/pause_store"
 	"github.com/funtimecoding/soil/pkg/provision/server"
 	"github.com/funtimecoding/soil/pkg/provision/store"
+	"github.com/funtimecoding/soil/pkg/provision/success_collector"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/system/reaper"
@@ -32,11 +35,16 @@ func New(
 	s.AbandonRunning()
 	p := reaper.New(r, y)
 	v := event_store.New(d)
+	pauses := pause_store.New(d, constant.PauseTable)
 	result := &Daemon{
 		database: d,
 		reaper:   p,
-		runner:   runner.New(o, s, v, l, r, p),
+		runner:   runner.New(o, s, pauses, v, l, r, p),
 	}
+	y.MustRegister(
+		pause_collector.New(result.runner),
+		success_collector.New(s, result.runner.Scopes),
+	)
 
 	if o.Inventory != nil {
 		c := o.Inventory()

@@ -1,7 +1,10 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/github/issue"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/github/issue"
+)
 
-func (c *Client) OpenUserIssues() ([]*issue.Issue, error) {
+func (c *Client) OpenUserIssues(_ context.Context) ([]*issue.Issue, error) {
 	return nil, c.Failure
 }

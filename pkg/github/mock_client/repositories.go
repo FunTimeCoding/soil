@@ -1,12 +1,20 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/google/go-github/v93/github"
 	"maps"
 	"slices"
 )
 
-func (c *Client) Repositories(_ string) ([]*github.Repository, error) {
+func (c *Client) Repositories(
+	x context.Context,
+	_ string,
+) ([]*github.Repository, error) {
+	if e := x.Err(); e != nil {
+		return nil, e
+	}
+
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

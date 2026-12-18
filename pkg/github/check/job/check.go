@@ -1,6 +1,7 @@
 package job
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
 	"github.com/funtimecoding/soil/pkg/github/check/job/option"
@@ -11,10 +12,11 @@ import (
 )
 
 func Check(
+	x context.Context,
 	o *option.Job,
 	c face.GitHubClient,
 ) {
-	elements := collect(c, o)
+	elements := collect(x, c, o)
 
 	if o.Notation {
 		printNotation(elements, o)
@@ -22,7 +24,7 @@ func Check(
 		return
 	}
 
-	owner := c.MustUser().Name
+	owner := c.MustUser(x).Name
 
 	if o.Verbose {
 		console.Format("Owner: %s\n", owner)

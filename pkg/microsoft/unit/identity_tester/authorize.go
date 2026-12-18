@@ -21,6 +21,7 @@ func (o *Tester) Authorize(
 	o.t.Helper()
 	h := sha256.Sum256([]byte(verifier))
 	r, e := o.requester.Exchange(
+		o.t.Context(),
 		request.Absolute(
 			strings.Replace(
 				o.Server.Issuer(),

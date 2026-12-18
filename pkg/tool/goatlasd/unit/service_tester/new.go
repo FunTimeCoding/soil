@@ -6,9 +6,9 @@ import (
 	kubernetes "github.com/funtimecoding/soil/pkg/kubernetes/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/relational"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/dhcp"
 	kubernetesCollector "github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/kubernetes"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/label"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/lease"
 	processCollector "github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/process"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
 	atlas "github.com/funtimecoding/soil/pkg/tool/goatlasd/face"
@@ -42,7 +42,7 @@ func New(t *testing.T) *Tester {
 	o.LitePath = filepath.Join(t.TempDir(), "atlas.db")
 	o.Retention = constant.FixtureRetention
 	o.Interval = constant.FixtureInterval
-	o.ProcessPlace = constant.FixtureVirtualMachineNode
+	o.ProcessHost = constant.FixtureVirtualMachineNode
 	o.Netbox = func() netbox.Client { return n }
 	o.Kubernetes = func() kubernetes.KubernetesClient { return k }
 	o.Process = func() process.Client { return p }
@@ -66,9 +66,9 @@ func New(t *testing.T) *Tester {
 			[]atlas.Collector{
 				kubernetesCollector.New(k, kg),
 				label.New(n, ng),
-				processCollector.New(p, pg, o.ProcessPlace),
+				processCollector.New(p, pg, o.ProcessHost),
 			},
-			lease.New(d, dg),
+			dhcp.New(d, dg),
 			o.Retention,
 			metric.New(y),
 		),

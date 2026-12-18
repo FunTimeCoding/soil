@@ -15,12 +15,12 @@ func (c *Client) Items(
 	limit int,
 ) ([]json.RawMessage, error) {
 	var result []json.RawMessage
-	q := request.Get(path).WithParameters(v).WithContext(x)
+	q := request.Get(path).WithParameters(v)
 
 	for {
 		p := response.NewPage()
 
-		if e := c.requester.Notation(q, p); e != nil {
+		if e := c.requester.Notation(x, q, p); e != nil {
 			return nil, e
 		}
 
@@ -34,6 +34,6 @@ func (c *Client) Items(
 			return result, nil
 		}
 
-		q = request.Absolute(p.NextLink).WithContext(x)
+		q = request.Absolute(p.NextLink)
 	}
 }

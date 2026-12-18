@@ -16,12 +16,12 @@ func gitLabJobCommand(c *Clients) *cobra.Command {
 		Short: "GitLab CI jobs that need attention",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			m *cobra.Command,
 			_ []string,
 		) {
 			l := c.GitLab(gitlab.WithVerbose(o.Verbose))
 			defer l.Close()
-			job.Check(o, l)
+			job.Check(m.Context(), o, l)
 		},
 	}
 	f := result.Flags()

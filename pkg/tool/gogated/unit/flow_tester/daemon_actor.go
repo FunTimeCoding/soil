@@ -52,7 +52,7 @@ func (o *Tester) DaemonActor(
 	target := fmt.Sprintf("http://%s:%d/actor", webConstant.Loopback, port)
 	r := requester.New(locator.NewOrigin(target)).WithAuthorizer(a)
 	defer r.Close()
-	response, e := r.Exchange(request.Absolute(target))
+	response, e := r.Exchange(o.t.Context(), request.Absolute(target))
 	assert.FatalOnError(o.t, e)
 	defer errors.PanicClose(response.Body)
 	body, f := io.ReadAll(response.Body)

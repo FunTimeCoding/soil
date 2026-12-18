@@ -1,15 +1,17 @@
 package github
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/github/refusal"
 	"github.com/google/go-github/v93/github"
 )
 
 func (c *Client) ProjectIssues(
+	x context.Context,
 	owner string,
 	name string,
 ) ([]*github.Issue, error) {
-	result, _, e := c.client.Issues.ListByRepo(c.context, owner, name, nil)
+	result, _, e := c.client.Issues.ListByRepo(x, owner, name, nil)
 
 	return result, refusal.Classify(e)
 }

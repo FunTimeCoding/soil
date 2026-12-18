@@ -4,8 +4,8 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/gazetteer"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/placement"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host_index"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/workload"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/target"
 	"github.com/funtimecoding/soil/pkg/tool/gooutpostd/generated/client"
 	"time"
@@ -13,9 +13,9 @@ import (
 
 func collectOne(
 	q context.Context,
-	s *gazetteer.Gazetteer,
+	s *host_index.Index,
 	t *target.Target,
-) ([]*placement.Placement, error) {
+) ([]*workload.Workload, error) {
 	var host *client.Host
 	var services []client.Service
 	e := t.Guard.Attempt(
@@ -40,13 +40,10 @@ func collectOne(
 	where, okay := resolveHost(s, host)
 
 	if !okay {
-		return nil, unexpected.Format(
-			constant.PlaceUnknownFormat,
-			host.Hostname,
-		)
+		return nil, unexpected.Format(constant.HostUnknownFormat, host.Hostname)
 	}
 
-	var result []*placement.Placement
+	var result []*workload.Workload
 	now := time.Now()
 
 	for _, v := range services {
@@ -56,7 +53,7 @@ func collectOne(
 
 		result = append(
 			result,
-			placement.NewPackage(
+			workload.NewPackage(
 				constant.SourceOutpost,
 				constant.KindService,
 				"",

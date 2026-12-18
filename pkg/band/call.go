@@ -15,8 +15,8 @@ func (c *Client) call(
 	inner string,
 ) ([]byte, error) {
 	return c.requester.Bytes(
+		x,
 		request.New(http.MethodPost, constant.Path).
-			WithContext(x).
 			WithBody(
 				constant.ContentType,
 				[]byte(c.envelope(action, resource, selectors, inner)),

@@ -16,9 +16,7 @@ func Probe(
 	x context.Context,
 	r *requester.Requester,
 ) error {
-	response, e := r.Exchange(
-		request.Get(constant.ReachablePath).WithContext(x),
-	)
+	response, e := r.Exchange(x, request.Get(constant.ReachablePath))
 
 	if e != nil {
 		return e

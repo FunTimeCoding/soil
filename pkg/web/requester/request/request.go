@@ -1,14 +1,12 @@
 package request
 
 import (
-	"context"
 	"net/http"
 	"net/url"
 	"time"
 )
 
 type Request struct {
-	Context     context.Context
 	Method      string
 	Path        string
 	Locator     string

@@ -62,6 +62,7 @@ func main() {
 			tag := a.Required(argumentConstant.Tag)
 			console.Format("Tag: %s\n", tag)
 			e := goupload.Run(
+				x,
 				system.WorkDirectory(),
 				locator,
 				project,

@@ -1,6 +1,7 @@
 package basic
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	"github.com/funtimecoding/soil/pkg/prometheus/constant"
 	"github.com/funtimecoding/soil/pkg/prometheus/loki/basic/query"
@@ -9,10 +10,11 @@ import (
 	"time"
 )
 
-func (c *Client) Query(q string) (*query_result.Result, error) {
+func (c *Client) Query(x context.Context, q string) (*query_result.Result, error) {
 	r := query.New()
 
 	if e := c.Get(
+		x,
 		c.base.Copy().Path(constant.LokiQuery).SetInteger64(
 			webConstant.ParameterTime,
 			time.Now().Unix(),

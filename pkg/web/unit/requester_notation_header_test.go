@@ -23,6 +23,7 @@ func TestNotationHeaderDecodesAndKeepsHeader(t *testing.T) {
 	)
 	var out requester_tester.Named
 	h, e := requester_tester.New(t, s.URL).NotationHeader(
+		t.Context(),
 		request.Get("/items"),
 		&out,
 	)
@@ -39,6 +40,7 @@ func TestNotationHeaderRefusesAnswerThatIsNotNotation(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer("<html>"))
 	var out requester_tester.Named
 	h, e := requester_tester.New(t, s.URL).NotationHeader(
+		t.Context(),
 		request.Get("/items"),
 		&out,
 	)

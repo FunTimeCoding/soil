@@ -6,7 +6,7 @@ import (
 )
 
 func (a *Authorizer) Authorize(r *http.Request) error {
-	t, e := a.current(false)
+	t, e := a.current(r.Context(), false)
 
 	if e != nil {
 		return e

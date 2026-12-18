@@ -11,7 +11,8 @@ func (c *Client) Tabs(x context.Context) ([]*tab.Tab, error) {
 	var result []*tab.Tab
 
 	if e := c.requester.Notation(
-		request.Get(constant.ChromiumNotationPath).WithContext(x),
+		x,
+		request.Get(constant.ChromiumNotationPath),
 		&result,
 	); e != nil {
 		return nil, e

@@ -1,6 +1,7 @@
 package gomodule
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/go_mod"
@@ -15,6 +16,7 @@ import (
 )
 
 func update(
+	x context.Context,
 	t *terminal.Terminal,
 	directory string,
 	exclusives []string,
@@ -60,7 +62,7 @@ func update(
 		soil.Edit,
 		key_value.Equals(soil.VersionArgument, v.String()),
 	)
-	updateContainerFile(directory, v, token)
+	updateContainerFile(x, directory, v, token)
 	updateGitLabFile(directory, v)
 	project.RaiseGolangFiles(directory, images, v)
 }

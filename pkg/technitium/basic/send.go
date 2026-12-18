@@ -1,6 +1,7 @@
 package basic
 
 import (
+	"context"
 	"encoding/json"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	"github.com/funtimecoding/soil/pkg/technitium/constant"
@@ -8,10 +9,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/requester/request"
 )
 
-func (c *Client) send(q *request.Request) (json.RawMessage, error) {
+func (c *Client) send(
+	x context.Context,
+	q *request.Request,
+) (json.RawMessage, error) {
 	var v envelope.Envelope
 
-	if e := c.requester.Notation(q, &v); e != nil {
+	if e := c.requester.Notation(x, q, &v); e != nil {
 		return nil, e
 	}
 

@@ -1,6 +1,7 @@
 package basic
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	"github.com/funtimecoding/soil/pkg/prometheus/constant"
 	"github.com/funtimecoding/soil/pkg/prometheus/loki/basic/response"
@@ -9,6 +10,7 @@ import (
 )
 
 func (c *Client) SeriesLabels(
+	x context.Context,
 	match string,
 	start time.Time,
 	end time.Time,
@@ -16,6 +18,7 @@ func (c *Client) SeriesLabels(
 	var r response.SeriesList
 
 	if e := c.Get(
+		x,
 		c.base.Copy().Path(constant.LokiSeries).SetInteger64(
 			webConstant.ParameterStart,
 			start.UnixNano(),

@@ -12,13 +12,13 @@ import (
 )
 
 func (s *Stream) Open(x context.Context) error {
-	q := request.Absolute(s.locator).WithContext(x)
+	q := request.Absolute(s.locator)
 
 	if s.last != "" {
 		q.WithHeader(webConstant.LastEventHeader, s.last)
 	}
 
-	r, e := s.requester.Exchange(q)
+	r, e := s.requester.Exchange(x, q)
 
 	if e != nil {
 		return e

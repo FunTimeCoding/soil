@@ -17,12 +17,12 @@ func New(v *service.Service) *Server {
 				WithStyle(constant.InlineStyle).
 				WithItems(
 					navigation_item.New(
-						constant.PlacementsPath,
-						constant.PlacementsTitle,
+						constant.WorkloadsPath,
+						constant.WorkloadsTitle,
 					),
 					navigation_item.New(
-						constant.SightingsPath,
-						constant.SightingsTitle,
+						constant.LeasesPath,
+						constant.LeasesTitle,
 					),
 					navigation_item.New(
 						constant.DependenciesPath,

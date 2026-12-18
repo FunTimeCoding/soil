@@ -3,6 +3,7 @@ package runner
 import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/provision/pause_store"
 	"github.com/funtimecoding/soil/pkg/provision/runner"
 	"github.com/funtimecoding/soil/pkg/provision/store"
 	"github.com/funtimecoding/soil/pkg/provision/types/runner_option"
@@ -13,6 +14,7 @@ import (
 func New(
 	o *option.Ansible,
 	s *store.Store,
+	p *pause_store.Store,
 	v *event_store.Store,
 	l *logger.Logger,
 	r face.Reporter,
@@ -40,6 +42,8 @@ func New(
 			HostCommandFunction: result.hostCommandRun,
 			CleanupFunction:     result.cleanup,
 			Registry:            registry,
+			Runs:                s,
+			Pauses:              p,
 		},
 		l,
 		r,

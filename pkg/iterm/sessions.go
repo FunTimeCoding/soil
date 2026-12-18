@@ -12,7 +12,8 @@ func (c *Client) Sessions(x context.Context) ([]*session.Session, error) {
 	var result *response.Sessions
 
 	if e := c.requester.Notation(
-		request.Get("/sessions").WithContext(x),
+		x,
+		request.Get("/sessions"),
 		&result,
 	); e != nil {
 		return nil, fmt.Errorf("list sessions: %w", e)

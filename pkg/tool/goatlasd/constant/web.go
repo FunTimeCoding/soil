@@ -1,14 +1,14 @@
 package constant
 
 const (
-	PlacesPath       = "/places"
-	PlacementsPath   = "/placements"
-	SightingsPath    = "/sightings"
+	HostsPath        = "/hosts"
+	WorkloadsPath    = "/workloads"
+	LeasesPath       = "/leases"
 	DependenciesPath = "/dependencies"
 
 	DashboardTitle    = "Atlas"
-	PlacementsTitle   = "Placements"
-	SightingsTitle    = "Sightings"
+	WorkloadsTitle    = "Workloads"
+	LeasesTitle       = "Leases"
 	DependenciesTitle = "Dependencies"
 
 	SearchParameter    = "name"
@@ -24,12 +24,12 @@ const (
 	DeviceLabel  = "device"
 	MachineLabel = "virtual machine"
 
-	PlaceWord        = "place"
-	PlacesWord       = "places"
-	PlacementWord    = "placement"
-	PlacementsWord   = "placements"
-	SightingWord     = "sighting"
-	SightingsWord    = "sightings"
+	HostWord         = "host"
+	HostsWord        = "hosts"
+	WorkloadWord     = "workload"
+	WorkloadsWord    = "workloads"
+	LeaseWord        = "lease"
+	LeasesWord       = "leases"
 	DependencyWord   = "dependency"
 	DependenciesWord = "dependencies"
 	RestingSummary   = "%d resting"
@@ -42,20 +42,20 @@ const (
 	UnclaimedHeading = "Unclaimed"
 	NothingCarried   = "No source has seen anything running here."
 	NothingSeen      = "No lease carries this machine."
-	PlaceUnknown     = "No such place in the atlas."
+	HostUnknown      = "No such host in the atlas."
 	NothingUnclaimed = "Every host on the network is in the inventory."
-	NothingMatched   = "No placement carries that name."
+	NothingMatched   = "No workload carries that name."
 	DialedHeading    = "Dialed here"
-	NothingDialed    = "No daemon dials this place."
+	NothingDialed    = "No daemon dials this host."
 	NothingDepends   = "No daemon has reported a peer yet."
 	NotCollected     = "Dependencies are not collected: the atlas has no Prometheus to read them from."
 	RestingValue     = "resting"
 
-	AllSightingsLink = "all sightings"
-	UnclaimedOnly    = "unclaimed only"
-	EveryHost        = "every host"
-	SearchLabel      = "Name"
-	SearchAction     = "Search"
+	AllLeasesLink = "all leases"
+	UnclaimedOnly = "unclaimed only"
+	EveryHost     = "every host"
+	SearchLabel   = "Name"
+	SearchAction  = "Search"
 
 	SourceHeader   = "Source"
 	ScopeHeader    = "Scope"
@@ -64,15 +64,15 @@ const (
 	AddressHeader  = "Address"
 	HardwareHeader = "Hardware address"
 	HostnameHeader = "Hostname"
-	PlaceHeader    = "Place"
+	HostHeader     = "Host"
 	CallerHeader   = "Caller"
 	PeerHeader     = "Peer"
-	HostHeader     = "Host"
+	TargetHeader   = "Target"
 	StateHeader    = "State"
 
-	PlaceCountClass = "place-count"
+	HostCountClass = "host-count"
 
 	InlineStyle = `
-.place-count { font-size: 1.6rem; font-weight: 600; margin: 0; }
+.host-count { font-size: 1.6rem; font-weight: 600; margin: 0; }
 `
 )

@@ -8,7 +8,7 @@ import (
 func (c *Client) ReadResource(uri string) *mcp.ReadResourceResult {
 	c.t.Helper()
 	result, e := c.session.ReadResource(
-		c.context,
+		c.t.Context(),
 		&mcp.ReadResourceParams{URI: uri},
 	)
 	assert.FatalOnError(c.t, e)

@@ -12,4 +12,5 @@ type setup struct {
 	copyModes  bool
 	gate       chan struct{}
 	sleeper    bool
+	pause      string
 }

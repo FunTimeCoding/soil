@@ -15,7 +15,7 @@ func (v *Verifier) Verify(
 		return nil, fmt.Errorf("token type %q is not an access token", t)
 	}
 
-	verifier, e := v.ensureVerifier()
+	verifier, e := v.ensureVerifier(x)
 
 	if e != nil {
 		return nil, e

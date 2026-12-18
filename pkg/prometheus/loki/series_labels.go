@@ -1,11 +1,15 @@
 package loki
 
-import "time"
+import (
+	"context"
+	"time"
+)
 
 func (c *Client) SeriesLabels(
+	x context.Context,
 	match string,
 	start time.Time,
 	end time.Time,
 ) ([]map[string]string, error) {
-	return c.basic.SeriesLabels(match, start, end)
+	return c.basic.SeriesLabels(x, match, start, end)
 }

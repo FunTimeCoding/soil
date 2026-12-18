@@ -90,6 +90,13 @@ stopping (`go:pkg/web/stopping`, fired by `RegisterOnShutdown`) and
 stream to return rather than forcing it closed after its timeout, and the
 daemon closes its store only once nothing renders from it
 (`TestShutdownEndsOpenStreamBeforeReturning`). A long-lived handler of its own
-watches `stopping.Done(r.Context())` the same way.
+watches `stopping.Done(r.Context())` the same way, or is wrapped in
+`stopping.Cancel`, which cancels its request context once the server stops.
+The model context server wraps its streams that way: the GET a client holds
+open on the streamable endpoint, and the SSE endpoint
+(`TestModelContextServerStopEndsStreamableStream`); a POST still finishes. A
+test that proves a stream ends injects a short `WithShutdownTimeout` on the
+lifecycle server, so a stream that does not end fails in that time rather
+than in `constant.ShutdownTimeout`.
 Themes are the `Theme*` constants in `pkg/web/constant`, Pico custom property
 overrides, and a downstream repository can add its own.

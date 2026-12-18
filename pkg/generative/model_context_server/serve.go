@@ -30,10 +30,14 @@ func (s *Server) Serve(setup func(*guard.Mux)) {
 		n = tls.NewListener(n, s.certificate.Configuration())
 	}
 
-	b := lifecycle.New(logger.New(context.Background())).WithServer(
-		server.New(identity.Example(), s.web, memory.New(), setup).
-			WithListener(n),
-	)
+	v := server.New(identity.Example(), s.web, memory.New(), setup).
+		WithListener(n)
+
+	if s.shutdown > 0 {
+		v.WithShutdownTimeout(s.shutdown)
+	}
+
+	b := lifecycle.New(logger.New(context.Background())).WithServer(v)
 	b.Run()
 	assert.Listen(s.t, p)
 	s.Port = p

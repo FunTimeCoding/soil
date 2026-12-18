@@ -2,6 +2,6 @@ package session
 
 import "context"
 
-func (s *Session) Renew() error {
-	return s.Login(context.Background())
+func (s *Session) Renew(x context.Context) error {
+	return s.Login(x)
 }

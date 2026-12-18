@@ -11,7 +11,7 @@ func (s *Server) AssertStatus(
 ) {
 	s.t.Helper()
 	v := s.Served()
-	r, e := v.UnsignedRequester(s.t).Exchange(v.Target(path))
+	r, e := v.UnsignedRequester(s.t).Exchange(s.t.Context(), v.Target(path))
 	assert.FatalOnError(s.t, e)
 	defer errors.PanicClose(r.Body)
 	assert.Integer(s.t, expected, r.StatusCode)

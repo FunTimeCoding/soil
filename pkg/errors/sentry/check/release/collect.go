@@ -9,10 +9,10 @@ import (
 )
 
 func collect(
+	x context.Context,
 	c face.SentryClient,
 	o *option.Release,
 ) []response.Release {
-	x := context.Background()
 	result, e := c.Releases(x, o.Organization, o.Query, o.Limit)
 	errors.PanicOnError(e)
 

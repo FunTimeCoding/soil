@@ -4,83 +4,83 @@ info:
   title: goatlasd
   version: 1.0.0
 paths:
-  /api/placements:
+  /api/workloads:
     get:
-      operationId: listPlacements
+      operationId: listWorkloads
       parameters:
-      - name: place
+      - name: host
         in: query
-        description: Restrict to placements on this device or virtual machine.
+        description: Restrict to workloads on this device or virtual machine.
         schema:
           type: string
       - name: source
         in: query
-        description: Restrict to placements seen by this source.
+        description: Restrict to workloads seen by this source.
         schema:
           type: string
       - name: package
         in: query
-        description: Restrict to placements carrying this package.
+        description: Restrict to workloads carrying this package.
         schema:
           type: string
       responses:
         "200":
-          description: Placements, ordered by place then scope then name.
+          description: Workloads, ordered by host then scope then name.
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/Placement"
+                  $ref: "#/components/schemas/Workload"
         "500":
-          description: The placement store could not be read.
+          description: The workload store could not be read.
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
-  /api/sightings:
+  /api/leases:
     get:
-      operationId: listSightings
+      operationId: listLeases
       parameters:
       - name: unclaimed
         in: query
-        description: Restrict to hosts that resolve to no inventory object.
+        description: Restrict to leases that resolve to no inventory object.
         schema:
           type: boolean
-      - name: place
+      - name: host
         in: query
-        description: Restrict to hosts resolving to this device or machine.
+        description: Restrict to leases resolving to this device or machine.
         schema:
           type: string
       responses:
         "200":
-          description: Hosts seen on the network, ordered by place then hostname.
+          description: DHCP leases seen on the network, ordered by host then hostname.
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/Sighting"
+                  $ref: "#/components/schemas/Lease"
         "500":
-          description: The sighting store could not be read.
+          description: The lease store could not be read.
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
-  /api/places:
+  /api/hosts:
     get:
-      operationId: listPlaces
+      operationId: listHosts
       responses:
         "200":
-          description: Places carrying placements, most loaded first.
+          description: Hosts carrying workloads, most loaded first.
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/Place"
+                  $ref: "#/components/schemas/Host"
         "500":
-          description: The placement store could not be read.
+          description: The workload store could not be read.
           content:
             application/json:
               schema:
@@ -89,14 +89,14 @@ paths:
     get:
       operationId: listDependencies
       parameters:
-      - name: place
+      - name: host
         in: query
         description: Restrict to dependencies dialed at this device or virtual machine.
         schema:
           type: string
       responses:
         "200":
-          description: Each caller's peers with the host it dials, the place that host resolves to, and whether that place rests, ordered by caller then peer.
+          description: Each caller's peers with the target it dials, the host that target resolves to, and whether that host rests, ordered by caller then peer.
           content:
             application/json:
               schema:
@@ -109,29 +109,29 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
-  /api/presences:
+  /api/power-states:
     get:
-      operationId: listPresences
+      operationId: listPowerStates
       responses:
         "200":
-          description: The presence each place last announced, ordered by place.
+          description: The power state each host last announced, ordered by host.
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/Presence"
+                  $ref: "#/components/schemas/PowerState"
         "500":
-          description: The presence store could not be read.
+          description: The power state store could not be read.
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
-  /api/presences/{place}:
+  /api/power-states/{host}:
     put:
-      operationId: announcePresence
+      operationId: announcePowerState
       parameters:
-      - name: place
+      - name: host
         in: path
         required: true
         description: The device or virtual machine announcing itself, by its inventory name.
@@ -142,37 +142,37 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PresenceAnnouncement"
+              $ref: "#/components/schemas/PowerStateAnnouncement"
       responses:
         "204":
-          description: The presence was recorded.
+          description: The power state was recorded.
         "400":
-          description: The state is not one a place announces.
+          description: The state is not one a host announces.
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
         "404":
-          description: The inventory holds no place by that name.
+          description: The inventory holds no host by that name.
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
         "503":
-          description: The inventory could not be read to resolve the place.
+          description: The inventory could not be read to resolve the host.
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
         "500":
-          description: The presence could not be recorded.
+          description: The power state could not be recorded.
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
-    Placement:
+    Workload:
       type: object
       required:
       - source
@@ -192,17 +192,17 @@ components:
           type: string
         version:
           type: string
-        placeKind:
+        hostKind:
           type: string
-        placeIdentifier:
+        hostIdentifier:
           type: integer
           format: int64
-        placeName:
+        hostName:
           type: string
         seen:
           type: string
           format: date-time
-    Sighting:
+    Lease:
       type: object
       required:
       - source
@@ -221,17 +221,17 @@ components:
           type: string
         reserved:
           type: boolean
-        placeKind:
+        hostKind:
           type: string
-        placeIdentifier:
+        hostIdentifier:
           type: integer
           format: int64
-        placeName:
+        hostName:
           type: string
         seen:
           type: string
           format: date-time
-    Place:
+    Host:
       type: object
       required:
       - name
@@ -247,7 +247,7 @@ components:
           format: int64
         count:
           type: integer
-    PresenceAnnouncement:
+    PowerStateAnnouncement:
       type: object
       required:
       - state
@@ -262,22 +262,22 @@ components:
         since:
           type: string
           format: date-time
-    Presence:
+    PowerState:
       type: object
       required:
-      - placeKind
-      - placeIdentifier
-      - placeName
+      - hostKind
+      - hostIdentifier
+      - hostName
       - state
       - since
       - seen
       properties:
-        placeKind:
+        hostKind:
           type: string
-        placeIdentifier:
+        hostIdentifier:
           type: integer
           format: int64
-        placeName:
+        hostName:
           type: string
         state:
           type: string
@@ -292,7 +292,7 @@ components:
       required:
       - job
       - peer
-      - host
+      - target
       - resting
       - seen
       properties:
@@ -302,20 +302,20 @@ components:
         peer:
           type: string
           description: The guarded peer the caller dials.
-        host:
+        target:
           type: string
-          description: The host of the peer's address.
-        placeKind:
+          description: The host part of the peer's address, as dialed.
+        hostKind:
           type: string
-          description: The place the host resolves to; absent when no place holds it.
-        placeIdentifier:
+          description: The host the target resolves to; absent when no host holds it.
+        hostIdentifier:
           type: integer
           format: int64
-        placeName:
+        hostName:
           type: string
         resting:
           type: boolean
-          description: Whether the place sleeps or is not active in NetBox, so the peer's absence is expected.
+          description: Whether the host sleeps or is not active in NetBox, so the peer's absence is expected.
         seen:
           type: string
           format: date-time

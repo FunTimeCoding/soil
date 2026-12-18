@@ -21,8 +21,8 @@ func (s *Service) LabelValues(
 		s,
 		x,
 		instance,
-		func(c face.LokiClient) ([]string, error) {
-			return c.LabelValues(from, to, label)
+		func(y context.Context, c face.LokiClient) ([]string, error) {
+			return c.LabelValues(y, from, to, label)
 		},
 	)
 }

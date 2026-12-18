@@ -12,7 +12,6 @@ func main() {
 	interrupt.Run(
 		func(x context.Context) {
 			c := gmail.NewEnvironment().Load(x)
-			defer c.Close()
 			r := c.Unread()
 			console.Format("Unread (%d):\n", len(r.Messages))
 

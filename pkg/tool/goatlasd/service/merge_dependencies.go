@@ -23,7 +23,7 @@ func (s *Service) mergeDependencies(
 
 	for _, d := range fresh {
 		if o, okay := known[d.Key()]; okay {
-			o.Host = d.Host
+			o.Target = d.Target
 			o.SeenAt = now
 
 			continue

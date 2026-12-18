@@ -1,5 +1,7 @@
 package renewable_session
 
-func (a *Authorizer) Renew() error {
-	return a.inner.Renew()
+import "context"
+
+func (a *Authorizer) Renew(x context.Context) error {
+	return a.inner.Renew(x)
 }

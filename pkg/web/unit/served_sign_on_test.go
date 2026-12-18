@@ -33,7 +33,10 @@ func TestServedSignOnHandsTestUserToSessionRoute(t *testing.T) {
 			)
 		},
 	)
-	r, e := s.UnsignedRequester(t).Exchange(s.SignedTarget(t, "/who"))
+	r, e := s.UnsignedRequester(t).Exchange(
+		t.Context(),
+		s.SignedTarget(t, "/who"),
+	)
 	assert.FatalOnError(t, e)
 	defer errors.PanicClose(r.Body)
 	b, f := io.ReadAll(r.Body)
@@ -73,7 +76,10 @@ func TestServedSignInReachesMountedHook(t *testing.T) {
 	c := s.SignIn(t)
 	assert.Count(t, 1, signed)
 	assert.String(t, "Alfa Bravo", signed[0].Name)
-	r, e := s.UnsignedRequester(t).Exchange(s.Target("/who").WithCookie(c))
+	r, e := s.UnsignedRequester(t).Exchange(
+		t.Context(),
+		s.Target("/who").WithCookie(c),
+	)
 	assert.FatalOnError(t, e)
 	defer errors.PanicClose(r.Body)
 	b, f := io.ReadAll(r.Body)

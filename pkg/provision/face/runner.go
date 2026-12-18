@@ -7,6 +7,7 @@ import (
 )
 
 type Runner interface {
+	Control
 	Trigger(request trigger.Request) error
 	HostCommand(
 		x context.Context,

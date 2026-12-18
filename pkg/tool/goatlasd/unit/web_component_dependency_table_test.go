@@ -10,10 +10,10 @@ import (
 	"testing"
 )
 
-func TestDependencyTableLinksCallerAndPlace(t *testing.T) {
+func TestDependencyTableLinksCallerAndHost(t *testing.T) {
 	d := dependency.New("alfa", "romeo", "203.0.113.7")
-	d.PlaceKind = "dcim.device"
-	d.PlaceName = constant.FixtureDeviceNode
+	d.HostKind = "dcim.device"
+	d.HostName = constant.FixtureDeviceNode
 	d.Resting = true
 	var b bytes.Buffer
 	assert.FatalOnError(
@@ -24,14 +24,14 @@ func TestDependencyTableLinksCallerAndPlace(t *testing.T) {
 			constant.NothingDepends,
 		).Render(&b),
 	)
-	assert.True(t, strings.Contains(b.String(), `href="/placements?name=alfa"`))
-	assert.True(t, strings.Contains(b.String(), `href="/places/device/golf"`))
+	assert.True(t, strings.Contains(b.String(), `href="/workloads?name=alfa"`))
+	assert.True(t, strings.Contains(b.String(), `href="/hosts/device/golf"`))
 	assert.True(t, strings.Contains(b.String(), ">resting<"))
 }
 
-func TestDependencyTableLeavesPlaceOutOnPlacePage(t *testing.T) {
+func TestDependencyTableLeavesHostOutOnHostPage(t *testing.T) {
 	d := dependency.New("alfa", "romeo", "203.0.113.7")
-	d.PlaceName = constant.FixtureDeviceNode
+	d.HostName = constant.FixtureDeviceNode
 	var b bytes.Buffer
 	assert.FatalOnError(
 		t,
@@ -41,6 +41,6 @@ func TestDependencyTableLeavesPlaceOutOnPlacePage(t *testing.T) {
 			constant.NothingDialed,
 		).Render(&b),
 	)
-	assert.False(t, strings.Contains(b.String(), constant.PlaceHeader))
+	assert.False(t, strings.Contains(b.String(), constant.HostHeader))
 	assert.False(t, strings.Contains(b.String(), ">resting<"))
 }

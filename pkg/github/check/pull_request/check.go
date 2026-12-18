@@ -1,6 +1,7 @@
 package pull_request
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
 	"github.com/funtimecoding/soil/pkg/github/check/pull_request/option"
@@ -11,11 +12,12 @@ import (
 )
 
 func Check(
+	x context.Context,
 	o *option.Request,
 	c face.GitHubClient,
 ) {
-	owner := c.MustUser().Name
-	elements := collect(c, owner)
+	owner := c.MustUser(x).Name
+	elements := collect(x, c, owner)
 
 	if o.Notation {
 		printNotation(elements, o)

@@ -5,7 +5,7 @@ import (
 	"github.com/coreos/go-oidc/v3/oidc"
 )
 
-func (v *Verifier) ensureVerifier() (*oidc.IDTokenVerifier, error) {
+func (v *Verifier) ensureVerifier(x context.Context) (*oidc.IDTokenVerifier, error) {
 	v.mutex.Lock()
 	defer v.mutex.Unlock()
 
@@ -13,10 +13,7 @@ func (v *Verifier) ensureVerifier() (*oidc.IDTokenVerifier, error) {
 		return v.verifier, nil
 	}
 
-	p, e := oidc.NewProvider(
-		oidc.ClientContext(context.Background(), v.pool.Client()),
-		v.issuer,
-	)
+	p, e := oidc.NewProvider(oidc.ClientContext(x, v.pool.Client()), v.issuer)
 
 	if e != nil {
 		return nil, e

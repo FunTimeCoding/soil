@@ -1,7 +1,9 @@
 package refresh_token
 
-func (a *Authorizer) Renew() error {
-	_, e := a.current(true)
+import "context"
+
+func (a *Authorizer) Renew(x context.Context) error {
+	_, e := a.current(x, true)
 
 	return e
 }

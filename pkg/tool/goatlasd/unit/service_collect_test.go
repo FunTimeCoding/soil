@@ -20,13 +20,13 @@ func TestCollectKeepsSourcesAfterFailingOne(t *testing.T) {
 	assert.Error(t, outcomes[0].Error)
 	assert.FatalOnError(t, outcomes[2].Error)
 	assert.Integer(t, 1, outcomes[2].Count)
-	placed, f := v.Service.MatchingPlacements("", constant.SourceProcess, "")
+	placed, f := v.Service.MatchingWorkloads("", constant.SourceProcess, "")
 	assert.FatalOnError(t, f)
 	assert.Count(t, 1, placed)
-	assert.String(t, "echo", placed[0].PlaceName)
+	assert.String(t, "echo", placed[0].HostName)
 }
 
-func TestCollectKeepsFailingSourcePlacements(t *testing.T) {
+func TestCollectKeepsFailingSourceWorkloads(t *testing.T) {
 	v := service_tester.New(t)
 	v.SeedInventory()
 	collector_tester.AddProcess(v.Process, constant.FixtureService, true)
@@ -36,7 +36,7 @@ func TestCollectKeepsFailingSourcePlacements(t *testing.T) {
 	outcomes, f := v.Service.Collect(t.Context())
 	assert.FatalOnError(t, f)
 	assert.Error(t, outcomes[2].Error)
-	placed, g := v.Service.MatchingPlacements("", constant.SourceProcess, "")
+	placed, g := v.Service.MatchingWorkloads("", constant.SourceProcess, "")
 	assert.FatalOnError(t, g)
 	assert.Count(t, 1, placed)
 }
@@ -62,9 +62,9 @@ func TestCollectSightsLeases(t *testing.T) {
 	assert.FatalOnError(t, e)
 	last := outcomes[len(outcomes)-1]
 	assert.String(t, "gopnsensed", last.Source)
-	assert.True(t, last.Sightings)
+	assert.True(t, last.Leases)
 	assert.Integer(t, 1, last.Count)
-	sighted, f := v.Service.MatchingSightings("delta", false)
+	sighted, f := v.Service.MatchingLeases("delta", false)
 	assert.FatalOnError(t, f)
 	assert.Count(t, 1, sighted)
 }

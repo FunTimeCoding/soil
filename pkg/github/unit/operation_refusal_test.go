@@ -21,76 +21,76 @@ func TestEveryOperationClassifiesMissingResource(t *testing.T) {
 	c := client_tester.New(t, s.URL)
 	operations := map[string]func() error{
 		"ActionRepository": func() error {
-			_, e := c.ActionRepository()
+			_, e := c.ActionRepository(t.Context())
 
 			return e
 		},
 		"DeletePackageVersion": func() error {
-			return c.DeletePackageVersion("alfa", 1)
+			return c.DeletePackageVersion(t.Context(), "alfa", 1)
 		},
 		"DeleteRun": func() error {
-			return c.DeleteRun("alfa", "bravo", 1)
+			return c.DeleteRun(t.Context(), "alfa", "bravo", 1)
 		},
 		"DeleteTag": func() error {
-			return c.DeleteTag("alfa", "bravo", "charlie")
+			return c.DeleteTag(t.Context(), "alfa", "bravo", "charlie")
 		},
 		"FailedRuns": func() error {
-			_, e := c.FailedRuns(false)
+			_, e := c.FailedRuns(t.Context(), false)
 
 			return e
 		},
 		"Issues": func() error {
-			_, e := c.Issues()
+			_, e := c.Issues(t.Context())
 
 			return e
 		},
 		"Jobs": func() error {
-			_, e := c.Jobs("alfa", "bravo", 1)
+			_, e := c.Jobs(t.Context(), "alfa", "bravo", 1)
 
 			return e
 		},
 		"LatestRuns": func() error {
-			_, e := c.LatestRuns("alfa", "bravo")
+			_, e := c.LatestRuns(t.Context(), "alfa", "bravo")
 
 			return e
 		},
 		"Notifications": func() error {
-			_, e := c.Notifications()
+			_, e := c.Notifications(t.Context())
 
 			return e
 		},
 		"OpenUserIssues": func() error {
-			_, e := c.OpenUserIssues()
+			_, e := c.OpenUserIssues(t.Context())
 
 			return e
 		},
 		"Organizations": func() error {
-			_, e := c.Organizations("alfa")
+			_, e := c.Organizations(t.Context(), "alfa")
 
 			return e
 		},
 		"PackageVersions": func() error {
-			_, e := c.PackageVersions("alfa")
+			_, e := c.PackageVersions(t.Context(), "alfa")
 
 			return e
 		},
 		"Packages": func() error {
-			_, e := c.Packages("alfa")
+			_, e := c.Packages(t.Context(), "alfa")
 
 			return e
 		},
 		"ProjectIssues": func() error {
-			_, e := c.ProjectIssues("alfa", "bravo")
+			_, e := c.ProjectIssues(t.Context(), "alfa", "bravo")
 
 			return e
 		},
 		"ProjectRuns": func() error {
-			_, e := c.ProjectRuns("alfa", "bravo")
+			_, e := c.ProjectRuns(t.Context(), "alfa", "bravo")
 
 			return e
 		},
 		"PullRequests": func() error {
-			_, e := c.PullRequests("alfa", "bravo")
+			_, e := c.PullRequests(t.Context(), "alfa", "bravo")
 
 			return e
 		},
@@ -98,47 +98,47 @@ func TestEveryOperationClassifiesMissingResource(t *testing.T) {
 			return c.Reachable(t.Context())
 		},
 		"Releases": func() error {
-			_, e := c.Releases("alfa", "bravo")
+			_, e := c.Releases(t.Context(), "alfa", "bravo")
 
 			return e
 		},
 		"Repositories": func() error {
-			_, e := c.Repositories("alfa")
+			_, e := c.Repositories(t.Context(), "alfa")
 
 			return e
 		},
 		"Runs": func() error {
-			_, e := c.Runs(false, false)
+			_, e := c.Runs(t.Context(), false, false)
 
 			return e
 		},
 		"SearchCode": func() error {
-			_, e := c.SearchCode("alfa")
+			_, e := c.SearchCode(t.Context(), "alfa")
 
 			return e
 		},
 		"SearchIssue": func() error {
-			_, e := c.SearchIssue("alfa")
+			_, e := c.SearchIssue(t.Context(), "alfa")
 
 			return e
 		},
 		"SearchRepository": func() error {
-			_, e := c.SearchRepository("alfa")
+			_, e := c.SearchRepository(t.Context(), "alfa")
 
 			return e
 		},
 		"Tags": func() error {
-			_, e := c.Tags("alfa", "bravo")
+			_, e := c.Tags(t.Context(), "alfa", "bravo")
 
 			return e
 		},
 		"User": func() error {
-			_, e := c.User()
+			_, e := c.User(t.Context())
 
 			return e
 		},
 		"Workflows": func() error {
-			_, e := c.Workflows("alfa", "bravo")
+			_, e := c.Workflows(t.Context(), "alfa", "bravo")
 
 			return e
 		},
@@ -162,8 +162,8 @@ func TestBranchRequestDuringOutageIsUnavailable(t *testing.T) {
 		upstream_server.WithAnswer(`{"message":"Service Unavailable"}`),
 	)
 	c := client_tester.New(t, s.URL)
-	_, e := c.BranchRequest("alfa", "bravo", "charlie")
+	_, e := c.BranchRequest(t.Context(), "alfa", "bravo", "charlie")
 	assert.True(t, unavailable.Is(e))
-	_, _, f := c.FindBranchRequest("alfa", "bravo", "charlie")
+	_, _, f := c.FindBranchRequest(t.Context(), "alfa", "bravo", "charlie")
 	assert.True(t, unavailable.Is(f))
 }

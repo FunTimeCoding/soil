@@ -21,7 +21,11 @@ import (
 func TestStreamWritesBody(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer("alfa"))
 	var b bytes.Buffer
-	n, e := requester_tester.New(t, s.URL).Stream(request.Get("/items"), &b)
+	n, e := requester_tester.New(t, s.URL).Stream(
+		t.Context(),
+		request.Get("/items"),
+		&b,
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "alfa", b.String())
 	assert.Integer(t, 4, int(n))
@@ -42,7 +46,11 @@ func TestStreamBrokenBodyIsUnreadable(t *testing.T) {
 	)
 	t.Cleanup(s.Close)
 	var b bytes.Buffer
-	_, e := requester_tester.New(t, s.URL).Stream(request.Get("/items"), &b)
+	_, e := requester_tester.New(t, s.URL).Stream(
+		t.Context(),
+		request.Get("/items"),
+		&b,
+	)
 	assert.True(t, unreadable_body.Is(e))
 }
 
@@ -50,6 +58,7 @@ func TestStreamWriterFailureIsNotBody(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer("alfa"))
 	failure := failing_writer.BrokenPipe()
 	_, e := requester_tester.New(t, s.URL).Stream(
+		t.Context(),
 		request.Get("/items"),
 		failing_writer.New(failure),
 	)

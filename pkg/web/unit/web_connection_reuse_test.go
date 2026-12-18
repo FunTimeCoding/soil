@@ -42,7 +42,7 @@ func TestConnectionReuse(t *testing.T) {
 	r := requester_tester.New(t, s.URL).WithClient(p.Client())
 
 	for range 4 {
-		b, e := r.Bytes(request.Get(constant.RootPath))
+		b, e := r.Bytes(t.Context(), request.Get(constant.RootPath))
 		assert.FatalOnError(t, e)
 		assert.String(t, "connection-reuse-payload", string(b))
 	}

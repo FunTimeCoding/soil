@@ -58,3 +58,5 @@ const (
 	InsecureEnvironment = "GOMATTERMOST_INSECURE"
 	TokenEnvironment    = "GOMATTERMOST_TOKEN" // #nosec G101
 )
+
+const SubscriptionQueryUnset = "a subscription query names no criterion"

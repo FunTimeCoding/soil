@@ -5,7 +5,7 @@ import (
 	"github.com/coreos/go-oidc/v3/oidc"
 )
 
-func (c *Client) ensureProvider() error {
+func (c *Client) ensureProvider(x context.Context) error {
 	c.providerMutex.Lock()
 	defer c.providerMutex.Unlock()
 
@@ -13,10 +13,7 @@ func (c *Client) ensureProvider() error {
 		return nil
 	}
 
-	p, e := oidc.NewProvider(
-		oidc.ClientContext(context.Background(), c.pool.Client()),
-		c.issuer,
-	)
+	p, e := oidc.NewProvider(oidc.ClientContext(x, c.pool.Client()), c.issuer)
 
 	if e != nil {
 		return e

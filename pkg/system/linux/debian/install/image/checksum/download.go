@@ -1,6 +1,7 @@
 package checksum
 
 import (
+	"context"
 	"fmt"
 	"github.com/coreos/go-semver/semver"
 	"github.com/funtimecoding/soil/pkg/system"
@@ -9,6 +10,7 @@ import (
 )
 
 func Download(
+	x context.Context,
 	v *semver.Version,
 	architecture string,
 	workDirectory string,
@@ -23,5 +25,5 @@ func Download(
 
 	l := Link(v, architecture)
 	fmt.Printf("Check sum link: %s\n", l)
-	file_download.New(l).MustWrite(workDirectory, constant.ChecksumFile)
+	file_download.New(l).MustWrite(x, workDirectory, constant.ChecksumFile)
 }

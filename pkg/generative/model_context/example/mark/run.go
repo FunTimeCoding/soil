@@ -110,6 +110,11 @@ func Run(x context.Context, o *option.Mark) {
 		h := web.Server(m, constant.ModelContextAddress)
 		web.ServeAsynchronous(h)
 		<-x.Done()
-		web.GracefulShutdown(context.WithoutCancel(x), h, true)
+		web.GracefulShutdown(
+			context.WithoutCancel(x),
+			h,
+			webConstant.ShutdownTimeout,
+			true,
+		)
 	}
 }

@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/github/issue"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/github/issue"
+)
 
 func (c *Client) SearchIssue(
+	_ context.Context,
 	_ string,
 	_ ...any,
 ) ([]*issue.Issue, error) {

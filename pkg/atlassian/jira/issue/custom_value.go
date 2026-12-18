@@ -4,13 +4,14 @@ import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/custom_field_value"
+	"github.com/funtimecoding/soil/pkg/atlassian/jira/types/field_query"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/strings"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 )
 
 func (i *Issue) CustomValue(field string) string {
-	f := i.fieldMap.ByName(field)
+	f := i.fieldMap.Field(field_query.New().Name(field))
 
 	if f == nil {
 		return constant.JiraUnknownField

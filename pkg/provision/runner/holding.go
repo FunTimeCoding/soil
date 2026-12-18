@@ -1,0 +1,34 @@
+package runner
+
+import (
+	"fmt"
+	"github.com/funtimecoding/soil/pkg/provision/constant"
+)
+
+func (r *Runner) holding(source string) bool {
+	r.expirePause()
+	p := r.Paused()
+
+	if p == nil {
+		return false
+	}
+
+	if r.runs != nil {
+		record := r.runs.NewRun()
+		record.TriggerSource = source
+		record.Status = constant.StoreStatusPaused
+		record.Output = fmt.Sprintf(constant.RunnerPausedFormat, p.Reason)
+		record.GitHead = r.CurrentHead()
+		r.runs.Create(record)
+	}
+
+	r.logger.Structured(
+		"apply_held",
+		constant.RunnerSourceField,
+		source,
+		constant.RunnerPauseReasonField,
+		p.Reason,
+	)
+
+	return true
+}

@@ -12,6 +12,7 @@ func (o *Tester) Discovery() map[string]any {
 	assert.FatalOnError(
 		o.t,
 		o.requester.Notation(
+			o.t.Context(),
 			request.Absolute(
 				join.Empty(
 					o.Server.Issuer(),

@@ -5,15 +5,12 @@ import (
 	"github.com/coreos/go-oidc/v3/oidc"
 )
 
-func (a *Authorizer) tokenLocator() (string, error) {
+func (a *Authorizer) tokenLocator(x context.Context) (string, error) {
 	if a.locator != "" {
 		return a.locator, nil
 	}
 
-	p, e := oidc.NewProvider(
-		oidc.ClientContext(context.Background(), a.pool.Client()),
-		a.issuer,
-	)
+	p, e := oidc.NewProvider(oidc.ClientContext(x, a.pool.Client()), a.issuer)
 
 	if e != nil {
 		return "", e

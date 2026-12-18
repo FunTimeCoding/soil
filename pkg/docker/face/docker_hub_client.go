@@ -7,7 +7,7 @@ import (
 
 type DockerHubClient interface {
 	Close()
-	MustTags(image string) []*tag.Tag
+	MustTags(x context.Context, image string) []*tag.Tag
 	Reachable(x context.Context) error
-	Tags(image string) ([]*tag.Tag, error)
+	Tags(x context.Context, image string) ([]*tag.Tag, error)
 }

@@ -5,5 +5,5 @@ func New(
 	peer string,
 	host string,
 ) *Dependency {
-	return &Dependency{Job: job, Peer: peer, Host: host}
+	return &Dependency{Job: job, Peer: peer, Target: host}
 }

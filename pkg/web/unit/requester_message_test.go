@@ -26,7 +26,10 @@ func TestLostConnectionIsDropped(t *testing.T) {
 		WithClient(d.Client()).
 		WithBackoff(0)
 	defer owned.Close()
-	_, e := owned.Bytes(request.Get("/wiki/rest/api/content/search"))
+	_, e := owned.Bytes(
+		t.Context(),
+		request.Get("/wiki/rest/api/content/search"),
+	)
 	assert.True(t, dropped.Is(e))
 	assert.String(t, "foxtrot.example: connection dropped", e.Error())
 }
@@ -45,7 +48,10 @@ func TestBrokenBodyIsUnreadable(t *testing.T) {
 		),
 	)
 	defer s.Close()
-	_, e := requester_tester.New(t, s.URL).Bytes(request.Get("/bravo"))
+	_, e := requester_tester.New(t, s.URL).Bytes(
+		t.Context(),
+		request.Get("/bravo"),
+	)
 	assert.True(t, unreadable_body.Is(e))
 	assert.StringContains(t, "/bravo: body broke off", e.Error())
 }
@@ -53,6 +59,7 @@ func TestBrokenBodyIsUnreadable(t *testing.T) {
 func TestRefusalLeavesQueryOut(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithStatus(http.StatusNotFound))
 	_, e := requester_tester.New(t, s.URL).Bytes(
+		t.Context(),
 		request.Absolute(join.Empty(s.URL, "/missing?api_key=secret")),
 	)
 	assert.True(t, not_found.Is(e))

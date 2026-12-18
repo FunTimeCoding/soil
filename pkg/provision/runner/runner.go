@@ -6,6 +6,9 @@ import (
 	soilFace "github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/provision/face"
+	"github.com/funtimecoding/soil/pkg/provision/model/pause"
+	"github.com/funtimecoding/soil/pkg/provision/pause_store"
+	"github.com/funtimecoding/soil/pkg/provision/store"
 	"github.com/funtimecoding/soil/pkg/provision/types/change"
 	"github.com/funtimecoding/soil/pkg/provision/types/command_run"
 	"github.com/funtimecoding/soil/pkg/provision/types/trigger"
@@ -35,6 +38,11 @@ type Runner struct {
 	) (*command_run.Run, error)
 	hostCommand  sync.Mutex
 	downstream   []face.Downstream
+	runs         *store.Store
+	pauses       *pause_store.Store
+	paused       *pause.Pause
+	resumed      chan struct{}
+	pauseMutex   sync.Mutex
 	registry     soilFace.ProcessRegistry
 	logger       *logger.Logger
 	reporter     soilFace.Reporter

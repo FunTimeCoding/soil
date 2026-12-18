@@ -26,7 +26,10 @@ func TestHeatmapWindowRunsOnServiceClock(t *testing.T) {
 		),
 	)
 	s := b.Served()
-	heatmap, e := s.Requester(t).Bytes(s.Target(constant.HeatmapPath))
+	heatmap, e := s.Requester(t).Bytes(
+		t.Context(),
+		s.Target(constant.HeatmapPath),
+	)
 	assert.FatalOnError(t, e)
 	assert.StringContains(t, "clocked_tool", string(heatmap))
 }

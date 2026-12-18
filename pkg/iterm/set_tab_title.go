@@ -14,10 +14,11 @@ func (c *Client) SetTabTitle(
 	title string,
 ) error {
 	r, e := c.requester.Send(
+		x,
 		request.New(
 			http.MethodPost,
 			fmt.Sprintf("/tabs/%s/title", tabIdentifier),
-		).WithContext(x).WithNotation(map[string]string{"title": title}),
+		).WithNotation(map[string]string{"title": title}),
 	)
 
 	if e != nil {

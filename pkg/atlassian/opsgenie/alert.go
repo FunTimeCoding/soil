@@ -1,6 +1,7 @@
 package opsgenie
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/opsgenie/alert"
 	"github.com/funtimecoding/soil/pkg/atlassian/opsgenie/team"
 	"github.com/funtimecoding/soil/pkg/errors"
@@ -8,11 +9,12 @@ import (
 )
 
 func (c *Client) Alert(
+	x context.Context,
 	identifier string,
 	t *team.Team,
 ) *alert.Alert {
 	result, e := c.userClient.Alert.Get(
-		c.context,
+		x,
 		&rawAlert.GetAlertRequest{
 			IdentifierType:  rawAlert.ALERTID,
 			IdentifierValue: identifier,
@@ -20,5 +22,7 @@ func (c *Client) Alert(
 	)
 	errors.PanicOnError(e)
 
-	return c.processor().ProcessOne(alert.NewDetail(result, c.AlertOption(), t))
+	return c.processor().ProcessOne(
+		alert.NewDetail(result, c.AlertOption(x), t),
+	)
 }

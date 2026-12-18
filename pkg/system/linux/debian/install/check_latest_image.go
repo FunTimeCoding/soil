@@ -1,6 +1,7 @@
 package install
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/strings"
@@ -11,11 +12,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/requester/request"
 )
 
-func CheckLatestImage() {
+func CheckLatestImage(x context.Context) {
 	base := locator.New(constant.DebianImage)
 	r := requester.New(base)
 	defer r.Close()
 	listing, e := r.Bytes(
+		x,
 		request.Absolute(
 			base.Copy().Path("/cdimage/release/current/arm64/iso-cd").
 				Trail().

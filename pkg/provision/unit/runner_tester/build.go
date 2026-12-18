@@ -3,7 +3,6 @@ package runner_tester
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
-	soilFace "github.com/funtimecoding/soil/pkg/face"
 	gitConstant "github.com/funtimecoding/soil/pkg/git/constant"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/provision/constant"
@@ -20,10 +19,7 @@ import (
 
 func build(
 	t *testing.T,
-	hold func(),
-	registry soilFace.ProcessRegistry,
-	downstream face.Downstream,
-	copyModes bool,
+	s *setup,
 ) *Tester {
 	t.Helper()
 	base := t.TempDir()
@@ -58,7 +54,7 @@ func build(
 	o := runner_option.Option{
 		Repository:     remote,
 		CloneDirectory: clone,
-		CopyModes:      copyModes,
+		CopyModes:      s.copyModes,
 		ToolPath:       ".",
 		ApplyFunction: func(
 			x context.Context,
@@ -70,15 +66,19 @@ func build(
 			result.applyDone = x.Done()
 			result.applied = append(result.applied, call)
 			result.mutex.Unlock()
-			hold()
+			s.hold()
 
 			return call
 		},
-		Registry: registry,
+		Registry: s.registry,
 	}
 
-	if downstream != nil {
-		o.Downstream = []face.Downstream{downstream}
+	if s.pause != "" {
+		result.attachPause(&o, s.pause)
+	}
+
+	if s.downstream != nil {
+		o.Downstream = []face.Downstream{s.downstream}
 		o.ChangeFunction = func(any) *change.Change {
 			return change.New(
 				[]string{"alfa"},

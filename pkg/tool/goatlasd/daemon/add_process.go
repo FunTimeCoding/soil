@@ -18,5 +18,5 @@ func (d *Daemon) addProcess(o *option.Atlas) {
 	)
 	d.peers = append(d.peers, c)
 	d.guards = append(d.guards, g)
-	d.collectors = append(d.collectors, process.New(c, g, o.ProcessPlace))
+	d.collectors = append(d.collectors, process.New(c, g, o.ProcessHost))
 }

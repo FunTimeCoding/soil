@@ -1,9 +1,12 @@
 package loki
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
-func (c *Client) MustStatistic(query string) string {
-	result, e := c.Statistic(query)
+func (c *Client) MustStatistic(x context.Context, query string) string {
+	result, e := c.Statistic(x, query)
 	errors.PanicOnError(e)
 
 	return result

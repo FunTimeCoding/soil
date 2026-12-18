@@ -20,7 +20,7 @@ func Run(x context.Context, o *option.Clean) error {
 
 	switch r.Provider {
 	case gitConstant.GitHubProvider:
-		return Hub(o, r)
+		return Hub(x, o, r)
 	case gitConstant.GitLabProvider:
 		return Lab(x, o, r)
 	case gitConstant.UnknownProvider:

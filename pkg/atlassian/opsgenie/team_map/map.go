@@ -6,8 +6,8 @@ import (
 )
 
 type Map struct {
-	Teams        []*team.Team
-	TeamMap      map[string]*team.Team
-	KeyByNameMap map[string]string
-	tagToName    face.SliceAlias
+	Teams     []*team.Team
+	TeamMap   map[string]*team.Team
+	Keys      map[string]string
+	tagToName face.SliceAlias
 }

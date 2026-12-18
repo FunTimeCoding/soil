@@ -1,6 +1,9 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/gomattermostd/store/subscription"
+import (
+	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/store/subscription"
+	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/types/subscription_query"
+)
 
 func (s *Service) Subscriptions(
 	callsign string,
@@ -9,5 +12,5 @@ func (s *Service) Subscriptions(
 		return nil, e
 	}
 
-	return s.store.ByCallsign(callsign)
+	return s.store.Subscriptions(subscription_query.New().Callsign(callsign))
 }

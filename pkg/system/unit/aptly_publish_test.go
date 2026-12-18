@@ -18,6 +18,7 @@ func TestAptlyPublishSignsDistribution(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		aptly_tester.New(t, s.URL).UpdatePublish(
+			t.Context(),
 			"rolling",
 			"/srv/alfa/passphrase",
 		),
@@ -43,6 +44,7 @@ func TestAptlyPublishRefusesWhatAptlyRefused(t *testing.T) {
 	assert.Error(
 		t,
 		aptly_tester.New(t, s.URL).UpdatePublish(
+			t.Context(),
 			"rolling",
 			"/srv/alfa/passphrase",
 		),

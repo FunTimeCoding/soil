@@ -8,7 +8,7 @@ func (m *Map) AddKey(
 ) {
 	for _, t := range m.Teams {
 		if t.Name == name {
-			m.KeyByNameMap[name] = key
+			m.Keys[name] = key
 
 			return
 		}

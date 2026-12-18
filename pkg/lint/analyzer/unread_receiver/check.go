@@ -34,7 +34,7 @@ func Check(
 				concern.NewPosition(
 					"unread_receiver",
 					fmt.Sprintf(
-						"%s never reads its receiver - a function, or a method of what it reads (see doc/ai/spec/naming.md, Prepositions)",
+						"%s never reads its receiver - a function, or a method of what it reads (see doc/ai/spec/naming/preposition/owner.md)",
 						f.Name.Name,
 					),
 					p.Fset.Position(f.Name.Pos()),

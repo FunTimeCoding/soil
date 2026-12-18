@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/provision/migrate"
+	"github.com/funtimecoding/soil/pkg/provision/pause_store"
 	"github.com/funtimecoding/soil/pkg/provision/store"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/relational/lite"
@@ -25,6 +26,8 @@ func (o *Tester) Service() (*service.Service, *runner.Runner) {
 	o.t.Cleanup(func() { relational.CloseMapper(m) })
 	migrate.AutoMigrate(m, constant.RunsTable)
 	s := store.New(m, constant.RunsTable)
+	migrate.AutoMigratePause(m, constant.PauseTable)
+	pauses := pause_store.New(m, constant.PauseTable)
 	c := o.master()
 	o.t.Cleanup(c.Close)
 	p := reaper.New(o.Reporter, prometheus.NewRegistry())
@@ -32,7 +35,7 @@ func (o *Tester) Service() (*service.Service, *runner.Runner) {
 	l := logger.New(o.t.Context())
 	g := peer.New(constant.SaltPeer, c.Address(), c, l, o.Reporter)
 	o.t.Cleanup(g.Close)
-	o.runner = runner.New(o.DaemonOption(), s, l, o.Reporter, p, c, g)
+	o.runner = runner.New(o.DaemonOption(), s, pauses, l, o.Reporter, p, c, g)
 	o.t.Cleanup(
 		func() {
 			o.runner.Close()

@@ -16,11 +16,11 @@ func (c *Client) SetTabColor(
 	blue int,
 ) error {
 	r, e := c.requester.Send(
+		x,
 		request.New(
 			http.MethodPost,
 			fmt.Sprintf("/sessions/%s/color", sessionIdentifier),
 		).
-			WithContext(x).
 			WithNotation(
 				map[string]int{"red": red, "green": green, "blue": blue},
 			),

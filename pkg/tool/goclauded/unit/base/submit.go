@@ -23,7 +23,7 @@ func (s *Server) Submit(
 		q.WithHeader(webConstant.ExtendedRequestHeader, "true")
 	}
 
-	r, e := s.ContextServer.Requester(s.t).Exchange(q)
+	r, e := s.ContextServer.Requester(s.t).Exchange(s.t.Context(), q)
 	assert.FatalOnError(s.t, e)
 	defer errors.PanicClose(r.Body)
 	b, f := io.ReadAll(r.Body)

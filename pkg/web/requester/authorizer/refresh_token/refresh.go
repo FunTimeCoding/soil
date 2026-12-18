@@ -2,6 +2,7 @@ package refresh_token
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
@@ -12,10 +13,12 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"strings"
 	"time"
 )
 
 func Refresh(
+	x context.Context,
 	c *http.Client,
 	issuer string,
 	locator string,
@@ -43,7 +46,19 @@ func Refresh(
 		form.Set(constant.AudienceParameter, audience)
 	}
 
-	r, e := c.PostForm(locator, form)
+	q, e := http.NewRequestWithContext(
+		x,
+		http.MethodPost,
+		locator,
+		strings.NewReader(form.Encode()),
+	)
+
+	if e != nil {
+		return nil, e
+	}
+
+	q.Header.Set(constant.ContentTypeHeader, constant.FormEncoded)
+	r, e := c.Do(q)
 
 	if e != nil {
 		return nil, e

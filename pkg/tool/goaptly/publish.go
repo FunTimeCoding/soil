@@ -24,7 +24,7 @@ func publish(
 			cobra.CheckErr(e)
 			passphrase, f := o.Flags().GetString(constant.PassphraseFileFlag)
 			cobra.CheckErr(f)
-			t.EmitDone(c.UpdatePublish(distribution, passphrase))
+			t.EmitDone(c.UpdatePublish(o.Context(), distribution, passphrase))
 		},
 	}
 	result.Flags().String(

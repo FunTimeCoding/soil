@@ -100,7 +100,7 @@ func TestSurfaceSeesOneEntryPerKeyInCommaForm(t *testing.T) {
 	s.Check("session-1")
 	s.SetLabel("session-1", constant.FixtureLabelKey, "on_call,lead")
 	s.SetLabel("session-1", constant.BroadcastLabel, constant.BroadcastOff)
-	labels, e := s.Label.LabelsBySession("session-1")
+	labels, e := s.Label.Labels("session-1")
 	assert.FatalOnError(t, e)
 	assert.Count(t, 2, labels)
 	assert.String(t, "broadcast", labels[0].Key)

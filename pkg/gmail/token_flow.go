@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/system"
+	"github.com/funtimecoding/soil/pkg/web/authorization/callback"
 	"golang.org/x/oauth2"
 )
 
@@ -26,8 +27,10 @@ func (c *Client) tokenFlow(
 		console.Format("Link: %s\n", link)
 	}
 
-	c.callback.Start()
-	code := c.callback.WaitCallback()
+	s := callback.NewEnvironment(x, false)
+	s.Start()
+	defer s.Close()
+	code := s.WaitCallback(x)
 	console.Format("Callback code: %s\n", code)
 
 	return c.exchange(x, o, code)

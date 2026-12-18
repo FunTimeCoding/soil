@@ -11,7 +11,7 @@ func (r *Tracker) Outage(
 		return x
 	}
 
-	if o := r.lasting(name, cause); o != nil {
+	if o := r.lasting(name, cause); o != nil && !r.Claimed() {
 		r.reporter.CaptureException(o)
 	}
 

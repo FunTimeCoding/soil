@@ -12,8 +12,5 @@ func (c *Client) Get(
 	v url.Values,
 	out any,
 ) error {
-	return c.requester.Notation(
-		request.Get(path).WithParameters(v).WithContext(x),
-		out,
-	)
+	return c.requester.Notation(x, request.Get(path).WithParameters(v), out)
 }

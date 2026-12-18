@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/constant"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/guard"
+	"github.com/funtimecoding/soil/pkg/web/stopping"
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
 	"log"
@@ -21,8 +22,8 @@ func (s *Server) Setup(g *guard.Mux) {
 		),
 	)
 	sse := server.NewSSEServer(s.server)
-	s.register(g, webConstant.ModelContextPath, h)
-	s.register(g, webConstant.EventPath, sse.SSEHandler())
+	s.register(g, webConstant.ModelContextPath, streamOnGet(h))
+	s.register(g, webConstant.EventPath, stopping.Cancel(sse.SSEHandler()))
 	s.register(g, webConstant.EventMessagePath, sse.MessageHandler())
 
 	if !s.openAuthentication {

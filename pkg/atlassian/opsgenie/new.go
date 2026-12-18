@@ -1,7 +1,6 @@
 package opsgenie
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/opsgenie/client"
 	"github.com/funtimecoding/soil/pkg/errors"
 )
@@ -14,9 +13,9 @@ func New(
 	errors.FatalOnEmpty(userKey, "userKey")
 	errors.FatalOnEmpty(webHost, "webHost")
 	result := &Client{
-		context:    context.Background(),
 		webHost:    webHost,
 		userClient: client.New(userKey),
+		teamKeys:   make(map[string]string),
 	}
 
 	if teamKey != "" {

@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-func TestLabelPlacesOnObjectCarryingIt(t *testing.T) {
+func TestLabelCollectsOnObjectCarryingIt(t *testing.T) {
 	c := collector_tester.New(t)
 	f := c.NetboxClient()
 	collector_tester.AddDevice(
@@ -19,12 +19,12 @@ func TestLabelPlacesOnObjectCarryingIt(t *testing.T) {
 	v := c.CollectLabels(f)
 	assert.Count(t, 1, v)
 	assert.String(t, "lighting", v[0].Name)
-	assert.String(t, "kilo", v[0].PlaceName)
-	assert.String(t, "dcim.device", v[0].PlaceKind)
+	assert.String(t, "kilo", v[0].HostName)
+	assert.String(t, "dcim.device", v[0].HostKind)
 	assert.String(t, "netbox", v[0].Source)
 }
 
-func TestLabelPlacesVirtualMachinesToo(t *testing.T) {
+func TestLabelCollectsVirtualMachinesToo(t *testing.T) {
 	c := collector_tester.New(t)
 	f := c.NetboxClient()
 	collector_tester.AddMachine(
@@ -36,7 +36,7 @@ func TestLabelPlacesVirtualMachinesToo(t *testing.T) {
 	v := c.CollectLabels(f)
 	assert.Count(t, 1, v)
 	assert.String(t, "ingress", v[0].Name)
-	assert.String(t, "virtualization.virtualmachine", v[0].PlaceKind)
+	assert.String(t, "virtualization.virtualmachine", v[0].HostKind)
 }
 
 func TestLabelTakesOneRowPerResponsibility(t *testing.T) {

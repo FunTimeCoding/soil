@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/provision/pause_store"
 	"github.com/funtimecoding/soil/pkg/provision/runner"
 	saltFace "github.com/funtimecoding/soil/pkg/provision/salt/face"
 	"github.com/funtimecoding/soil/pkg/provision/store"
@@ -15,6 +16,7 @@ import (
 func New(
 	o *option.Salt,
 	s *store.Store,
+	p *pause_store.Store,
 	l *logger.Logger,
 	r face.Reporter,
 	registry face.ProcessRegistry,
@@ -44,6 +46,8 @@ func New(
 			SetupFunction:   result.awaitMaster,
 			CleanupFunction: s.Cleanup,
 			Registry:        registry,
+			Runs:            s,
+			Pauses:          p,
 		},
 		l,
 		r,

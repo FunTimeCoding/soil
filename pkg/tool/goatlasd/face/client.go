@@ -10,24 +10,24 @@ import (
 type Client interface {
 	face.Reachable
 	Address() string
-	ListPlacements(
+	ListWorkloads(
 		x context.Context,
 		place string,
 		source string,
 		packageName string,
-	) ([]client.Placement, error)
-	ListPlaces(x context.Context) ([]client.Place, error)
-	ListSightings(
+	) ([]client.Workload, error)
+	ListHosts(x context.Context) ([]client.Host, error)
+	ListLeases(
 		x context.Context,
 		place string,
 		unclaimed bool,
-	) ([]client.Sighting, error)
-	ListPresences(x context.Context) ([]client.Presence, error)
+	) ([]client.Lease, error)
+	ListPowerStates(x context.Context) ([]client.PowerState, error)
 	ListDependencies(
 		x context.Context,
 		place string,
 	) ([]client.Dependency, error)
-	AnnouncePresence(
+	AnnouncePowerState(
 		x context.Context,
 		place string,
 		state string,

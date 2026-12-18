@@ -16,6 +16,7 @@ import (
 	"net/url"
 	"path"
 	"strings"
+	"time"
 
 	"github.com/getkin/kin-openapi/openapi3"
 )
@@ -97,6 +98,44 @@ type HostEvent struct {
 // HostEventAction defines model for HostEvent.Action.
 type HostEventAction string
 
+// LastRun defines model for LastRun.
+type LastRun struct {
+	CreatedAt     time.Time `json:"created_at"`
+	Identifier    int       `json:"identifier"`
+	Scope         string    `json:"scope"`
+	Status        string    `json:"status"`
+	TriggerSource string    `json:"trigger_source"`
+}
+
+// Pause defines model for Pause.
+type Pause struct {
+	Reason string     `json:"reason"`
+	Since  time.Time  `json:"since"`
+	Until  *time.Time `json:"until,omitempty"`
+}
+
+// PauseRequest defines model for PauseRequest.
+type PauseRequest struct {
+	Reason string `json:"reason"`
+
+	// Until When the pause lifts itself, at most a day away; absent holds until resumed.
+	Until *time.Time `json:"until,omitempty"`
+}
+
+// Status defines model for Status.
+type Status struct {
+	// Head The commit the clone is on.
+	Head  string   `json:"head"`
+	Last  *LastRun `json:"last,omitempty"`
+	Pause *Pause   `json:"pause,omitempty"`
+
+	// Queued A trigger waits in the queue's one slot.
+	Queued bool `json:"queued"`
+
+	// Running A run is in flight.
+	Running bool `json:"running"`
+}
+
 // TriggerRequest defines model for TriggerRequest.
 type TriggerRequest struct {
 	Changes []string `json:"changes"`
@@ -109,6 +148,9 @@ type TriggerRequest struct {
 // PostHostCommandJSONRequestBody defines body for PostHostCommand for application/json ContentType.
 type PostHostCommandJSONRequestBody = HostCommandRequest
 
+// PostPauseJSONRequestBody defines body for PostPause for application/json ContentType.
+type PostPauseJSONRequestBody = PauseRequest
+
 // PostTriggerJSONRequestBody defines body for PostTrigger for application/json ContentType.
 type PostTriggerJSONRequestBody = TriggerRequest
 
@@ -117,6 +159,15 @@ type ServerInterface interface {
 
 	// (POST /api/host-command)
 	PostHostCommand(w http.ResponseWriter, r *http.Request)
+
+	// (DELETE /api/pause)
+	DeletePause(w http.ResponseWriter, r *http.Request)
+
+	// (POST /api/pause)
+	PostPause(w http.ResponseWriter, r *http.Request)
+
+	// (GET /api/status)
+	GetStatus(w http.ResponseWriter, r *http.Request)
 
 	// (POST /api/trigger)
 	PostTrigger(w http.ResponseWriter, r *http.Request)
@@ -136,6 +187,48 @@ func (siw *ServerInterfaceWrapper) PostHostCommand(w http.ResponseWriter, r *htt
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.PostHostCommand(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeletePause operation middleware
+func (siw *ServerInterfaceWrapper) DeletePause(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeletePause(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PostPause operation middleware
+func (siw *ServerInterfaceWrapper) PostPause(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostPause(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetStatus operation middleware
+func (siw *ServerInterfaceWrapper) GetStatus(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetStatus(w, r)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -280,6 +373,9 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	}
 
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/trigger", wrapper.PostTrigger)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/status", wrapper.GetStatus)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/pause", wrapper.DeletePause)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/pause", wrapper.PostPause)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/host-command", wrapper.PostHostCommand)
 
 	return m
@@ -363,6 +459,148 @@ func (response PostHostCommand503JSONResponse) VisitPostHostCommandResponse(w ht
 	return err
 }
 
+type DeletePauseRequestObject struct {
+}
+
+type DeletePauseResponseObject interface {
+	VisitDeletePauseResponse(w http.ResponseWriter) error
+}
+
+type DeletePause204Response struct {
+}
+
+func (response DeletePause204Response) VisitDeletePauseResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeletePause500JSONResponse ErrorResponse
+
+func (response DeletePause500JSONResponse) VisitDeletePauseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeletePause503JSONResponse Error
+
+func (response DeletePause503JSONResponse) VisitDeletePauseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostPauseRequestObject struct {
+	Body *PostPauseJSONRequestBody
+}
+
+type PostPauseResponseObject interface {
+	VisitPostPauseResponse(w http.ResponseWriter) error
+}
+
+type PostPause200JSONResponse Pause
+
+func (response PostPause200JSONResponse) VisitPostPauseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostPause400JSONResponse Error
+
+func (response PostPause400JSONResponse) VisitPostPauseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostPause500JSONResponse ErrorResponse
+
+func (response PostPause500JSONResponse) VisitPostPauseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostPause503JSONResponse Error
+
+func (response PostPause503JSONResponse) VisitPostPauseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetStatusRequestObject struct {
+}
+
+type GetStatusResponseObject interface {
+	VisitGetStatusResponse(w http.ResponseWriter) error
+}
+
+type GetStatus200JSONResponse Status
+
+func (response GetStatus200JSONResponse) VisitGetStatusResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetStatus500JSONResponse ErrorResponse
+
+func (response GetStatus500JSONResponse) VisitGetStatusResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type PostTriggerRequestObject struct {
 	Body *PostTriggerJSONRequestBody
 }
@@ -426,6 +664,15 @@ type StrictServerInterface interface {
 
 	// (POST /api/host-command)
 	PostHostCommand(ctx context.Context, request PostHostCommandRequestObject) (PostHostCommandResponseObject, error)
+
+	// (DELETE /api/pause)
+	DeletePause(ctx context.Context, request DeletePauseRequestObject) (DeletePauseResponseObject, error)
+
+	// (POST /api/pause)
+	PostPause(ctx context.Context, request PostPauseRequestObject) (PostPauseResponseObject, error)
+
+	// (GET /api/status)
+	GetStatus(ctx context.Context, request GetStatusRequestObject) (GetStatusResponseObject, error)
 
 	// (POST /api/trigger)
 	PostTrigger(ctx context.Context, request PostTriggerRequestObject) (PostTriggerResponseObject, error)
@@ -501,6 +748,85 @@ func (sh *strictHandler) PostHostCommand(w http.ResponseWriter, r *http.Request)
 	}
 }
 
+// DeletePause operation middleware
+func (sh *strictHandler) DeletePause(w http.ResponseWriter, r *http.Request) {
+	var request DeletePauseRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeletePause(ctx, request.(DeletePauseRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeletePause")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeletePauseResponseObject); ok {
+		if err := validResponse.VisitDeletePauseResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// PostPause operation middleware
+func (sh *strictHandler) PostPause(w http.ResponseWriter, r *http.Request) {
+	var request PostPauseRequestObject
+
+	var body PostPauseJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PostPause(ctx, request.(PostPauseRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PostPause")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PostPauseResponseObject); ok {
+		if err := validResponse.VisitPostPauseResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetStatus operation middleware
+func (sh *strictHandler) GetStatus(w http.ResponseWriter, r *http.Request) {
+	var request GetStatusRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetStatus(ctx, request.(GetStatusRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetStatus")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetStatusResponseObject); ok {
+		if err := validResponse.VisitGetStatusResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // PostTrigger operation middleware
 func (sh *strictHandler) PostTrigger(w http.ResponseWriter, r *http.Request) {
 	var request PostTriggerRequestObject
@@ -537,21 +863,28 @@ func (sh *strictHandler) PostTrigger(w http.ResponseWriter, r *http.Request) {
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"xFbBbhs3EP0Vgi2Qy1Zyk/RQ+ZQWAdpLWxgBeigKgyLHWgarIT0ztCAY+veC5GoleVe2CsTJjdrlzrx5",
-	"782MHrUN6xgQUFgvHjXbFtamHD8SBcqHSCECiYfyGPaPZRtBLzQLeVzp3a7RBPfJEzi9+Ke/9m+zvxaW",
-	"n8GK3jU17g1wDMhwefxGwwOg3HoHKP7Ow8UgJr6cwvVbYPk1rNcG3Q3cJ2AZg7P1/SS8NtQvHLAlH8UH",
-	"1Av9J4LKb1S4U9KC6iO8YbWikOK1MksGFEUJWXlRAcu1TRs6qFdmuhkn45DIwjjdp5zCdB1QowhsIAdO",
-	"GS4xKeEbVkJ+tQJSNcJE8Ccc7ksecr7IHadugro9PaNSCCQR3trg4Oi9R4EVUKlVjCQe18rJWmBuVJFZ",
-	"BVIJCYxtzbKDadbEAdEZ1gZh+nBJYpImh92020Jg0XFj+JI8IcnL/iycDAWeUjFEGWC/RHzCM910W2s5",
-	"69py0wusy+F7gju90N/ND5Nh3o+F+Vjn3QDKEJlt/j3ZoUd6PoPmIPXzxB2lOKKvD9ycVr2v8Rx9H/Nw",
-	"GDNnbDXHowZM69IJBEayMCm6eiCInbH55KADOe6N8Vy4yAp91imsn2rjnp9NrcEVnGo5AvNUq0H+04b4",
-	"uzWiWhMjIDglQWW7V/+XIVZTqdIFM/WhjrBNC3V4MaADUtYgBlECXXetYB1le7hyEkFhKLFzL11swyrb",
-	"REm9OofqlyF0YHBE+SDjnrkx6/kTj3ehRPPS5XeRwoPnzFOjH4C4Mvbj7Gp2VdwdAU30eqHflUeNjkba",
-	"UtLcRD/Phf5wtEdib48spcn0/+70Qv8VWI6aTVfkwPJLcNu6iVB635oYO2/Lt/PPXD1bmfpf7VxttTtl",
-	"SShBeVDXdSnj7dXVqyBIWLOPZ3MxXs+ZIoPXygvnfabYbFm1YZNX5wZQZlmC918QYP0X9Bwuz3lXsHcw",
-	"teB7QO9fH9Af4ZSntqx9IwrNGgqMn740L8O/uEt0syF1TuWJQAl7PO++jk6UEIEKIywhRnCzfHXX1Jbs",
-	"/xI93439+H2lTnwy3C/qwrfjuX2TUN0nSKXA7LufX5/gD6URPSvTERi3PQbw1R2XoRyMtoRTMN/Ybrvd",
-	"fwEAAP//",
+	"zFhBj9s2E/0rBL8PyEVZb5P0UO8pbYOmQJAGSYAcimIxK44tJhTJkMM1jMD/vSApyZJFe50iu8lNK1PD",
+	"N+8N3wz3C69Na41GTZ4vv3BfN9hCenzhnHHxwTpj0ZHE9Br717S1yJfck5N6zXe7ijv8HKRDwZd/d8v+",
+	"qfpl5uYj1sR3VY77Fr012uP58SuOt6jpWgrUJFcSzwZR+LKE66Xx9JtpW9DiLX4O6GkOrs6/F+E1Jn8h",
+	"0NdOWpJG8yX/SyOLvzCzYtQg6yI88mztTLBXDG48amIuaM8kMaPTsk1jFOYlF7yab+ZNcDXOt3sftwCl",
+	"0FXMYW2cQMHAp5gu6EeekZPrNTqWIxSCH3DYpzzseSd3PqgCdT09s1QcUnD6ujYCR79LTbhGl3IloODn",
+	"ufpQ1+h9xZLMzDgWtEOoG7hRWGaNBDp3hLVBmC5cIBuoimE3zTYRmHTcgD9nHxPo7vpMnAwJTqkYogyw",
+	"7yI+6COn6TrncrRq00pJ2KaH/ztc8SX/32LvDIvOFhZznXcDKHAOtvHv4gkd6XkCzV7q08SNthjR1wWu",
+	"pln3OR6j70U0hzlzUOfi+MJRhzadBIdAUZhgRX5waBXU8UmgQhqfjbkvnFUK3a4lrK/AU1HjjEtcQ9pm",
+	"ZVwbn3jE+Jhki6UKvUsjXxuLXydRxTtrud6b01eoOMqi334Wcdi9xM8bCKV+4hB81nGeitQZ5nmcBU1S",
+	"nbv8INUORb/nUfxHO8+JNAZcU1P70GDuJTYGZkquKHYYj2pVMSDWRjcDJmDLYAPboRM1RolocSQVc+hD",
+	"iyKa3H9PupTsu6GKDroEgjjuz5JyD1VGI5OeGV20XwWZwVNO1p+mXcVtXzin1ufq2lX8c8CABYzPh866",
+	"ARmZzuSn5Y8iVGReGRoBvjFGISQILmgdwReiuqBjqlKzlZLrphjg0EsiifugA+aSEO8z6OMTTwN6jdMO",
+	"MT/4Bx1gaCqHFQnEGrAWNQpGhsUmmrtqkjVvxVJvvWDPczlu+jL2qAU6VoPWhhihUlcMW0vb/ZJJBKZN",
+	"ih0JO7u55WZQSKnz/H32x8gfmkPP3Jz1+InUK5OiSVLxN+vMrfQyecQtOp8Z++ni8uIy9UyLGqzkS/40",
+	"vYpVS01KaQFWLmKij0fTqe2aTpQSIv1/Cr7kb4ynUQvnGTl6+tWIbZ5vNXXdEKxVsk7fLj521pOZ+qoh",
+	"IZfVbsoSuYDpRb4EpDSeXF7eC4J4xuPuc0dJhddxxhzoq+iO6bx52HrWmE0cyDeo6SJK8OwbAsx3q1O4",
+	"orsF8lJg6drQAXp2/4BemylPTbpMADENLSYYP39rXoa74Tm61SYowaIjuKA7PE8fRqfor+gSI56MtbFP",
+	"7tLadCSHttLNhjM7fCVXNGrQMZuIdBubs9H5bjY9v7+nSLkVzY7Ps3LfVMbYfLuENUj9fSTLGe61usnz",
+	"SGLs4RX7hGh9bA8J1kVebYvX95dGiaRRHHhE0kiYjfbkENokl8SDYSlfROOL+B1qccWAtaADqP3lm6RS",
+	"SZW5yNGk9xJ/e3uezJkPbMzdFFVWJ1Wq9FkV8XCe+9qwPKmmyz7oqFk/vlnwFN+aW3SjYfmHOUWf0NKP",
+	"coZ649vfENdYGEL+QHq3/4fHPRVat0Mhhw8NutxTs9mmqvMEWvjvo2qmayqrQ5g2k844To923Sx/T75x",
+	"cFM4yzmezB31bdD5UtSf8F/uv26HWxSoyOx2DODB9Y5QJmJPwHzn2WW3+zcAAP//",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

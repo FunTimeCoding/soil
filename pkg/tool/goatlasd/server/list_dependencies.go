@@ -12,8 +12,8 @@ func (s *Server) ListDependencies(
 ) (server.ListDependenciesResponseObject, error) {
 	var place string
 
-	if r.Params.Place != nil {
-		place = *r.Params.Place
+	if r.Params.Host != nil {
+		place = *r.Params.Host
 	}
 
 	v, e := s.service.Dependencies(place)

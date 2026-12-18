@@ -10,5 +10,5 @@ func (c *Client) Get(
 	l string,
 	out any,
 ) error {
-	return c.requester.Notation(request.Absolute(l).WithContext(x), out)
+	return c.requester.Notation(x, request.Absolute(l), out)
 }

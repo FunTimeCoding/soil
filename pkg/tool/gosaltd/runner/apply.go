@@ -20,7 +20,7 @@ func (r *Runner) apply(
 	triggerSource string,
 ) any {
 	head := r.provision.CurrentHead()
-	target := "*"
+	target := constant.EveryMinion
 
 	if v, okay := parameters[constant.Target]; okay {
 		target = v.(string)

@@ -1,6 +1,7 @@
 package hub
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/github/face"
@@ -8,11 +9,12 @@ import (
 )
 
 func Tag(
+	x context.Context,
 	c face.GitHubClient,
 	namespace string,
 	repository string,
 ) error {
-	tags := c.MustTags(namespace, repository)
+	tags := c.MustTags(x, namespace, repository)
 	latestTag := tag.Latest(tags)
 
 	if latestTag == nil {
@@ -29,7 +31,7 @@ func Tag(
 		}
 
 		console.Format("Delete tag: %s\n", *t.Name)
-		c.MustDeleteTag(namespace, repository, *t.Name)
+		c.MustDeleteTag(x, namespace, repository, *t.Name)
 	}
 
 	return nil

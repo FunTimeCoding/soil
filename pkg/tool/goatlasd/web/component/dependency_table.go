@@ -13,17 +13,17 @@ import (
 
 func DependencyTable(
 	v []*dependency.Dependency,
-	place bool,
+	hostColumn bool,
 	empty string,
 ) gomponents.Node {
 	columns := []string{
 		constant.CallerHeader,
 		constant.PeerHeader,
-		constant.HostHeader,
+		constant.TargetHeader,
 	}
 
-	if place {
-		columns = append(columns, constant.PlaceHeader)
+	if hostColumn {
+		columns = append(columns, constant.HostHeader)
 	}
 
 	columns = append(columns, constant.StateHeader, constant.SeenHeader)
@@ -37,7 +37,7 @@ func DependencyTable(
 					html.A(
 						html.Href(
 							join.Empty(
-								constant.PlacementsPath,
+								constant.WorkloadsPath,
 								"?",
 								url.Values{
 									constant.SearchParameter: {d.Job},
@@ -48,8 +48,8 @@ func DependencyTable(
 					),
 				),
 				html.Td(gomponents.Text(d.Peer)),
-				html.Td(html.Small(gomponents.Text(d.Host))),
-				gomponents.If(place, PlaceCell(d.PlaceKind, d.PlaceName)),
+				html.Td(html.Small(gomponents.Text(d.Target))),
+				gomponents.If(hostColumn, HostCell(d.HostKind, d.HostName)),
 				html.Td(
 					gomponents.If(
 						d.Resting,

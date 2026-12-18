@@ -1,13 +1,16 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/generative/anthropic/tokenizer"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/generative/anthropic/tokenizer"
+)
 
-func (s *Service) ensureTokenizer() error {
+func (s *Service) ensureTokenizer(x context.Context) error {
 	if s.tokenizer != nil {
 		return nil
 	}
 
-	e, f := tokenizer.New(s.home)
+	e, f := tokenizer.New(x, s.home)
 
 	if f != nil {
 		return f

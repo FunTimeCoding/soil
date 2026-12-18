@@ -1,13 +1,13 @@
 package constant
 
 const (
-	ListPlaces       = "list_places"
-	ListPlacements   = "list_placements"
-	ListSightings    = "list_sightings"
-	ListPresences    = "list_presences"
+	ListHosts        = "list_hosts"
+	ListWorkloads    = "list_workloads"
+	ListLeases       = "list_leases"
+	ListPowerStates  = "list_power_states"
 	ListDependencies = "list_dependencies"
 
-	PlaceArgument     = "place"
+	HostArgument      = "host"
 	SourceArgument    = "source"
 	PackageArgument   = "package"
 	UnclaimedArgument = "unclaimed"

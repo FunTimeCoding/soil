@@ -67,10 +67,10 @@ func TestStallClientCloseDropsIdleConnections(t *testing.T) {
 	p := stall_client.New().Build()
 	defer p.Close()
 	r := requester_tester.New(t, s.URL).WithClient(p.Client())
-	_, e := r.Bytes(request.Get(constant.RootPath))
+	_, e := r.Bytes(t.Context(), request.Get(constant.RootPath))
 	assert.FatalOnError(t, e)
 	p.Close()
-	_, f := r.Bytes(request.Get(constant.RootPath))
+	_, f := r.Bytes(t.Context(), request.Get(constant.RootPath))
 	assert.FatalOnError(t, f)
 	assert.Integer(t, 2, s.Opened())
 }

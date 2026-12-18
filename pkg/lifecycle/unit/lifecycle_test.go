@@ -107,7 +107,7 @@ func TestRunServerVersion(t *testing.T) {
 	target := fmt.Sprintf("http://localhost:%d/version", p)
 	r := requester.New(locator.NewOrigin(target)).WithClient(o.Client())
 	defer r.Close()
-	response, f := r.Exchange(request.Absolute(target))
+	response, f := r.Exchange(t.Context(), request.Absolute(target))
 	assert.FatalOnError(t, f)
 	defer errors.PanicClose(response.Body)
 	assert.Integer(t, http.StatusOK, response.StatusCode)

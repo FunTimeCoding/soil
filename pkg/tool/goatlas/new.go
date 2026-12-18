@@ -15,9 +15,9 @@ func New(
 		Use:   constant.Identity.Usage(),
 		Short: constant.Identity.Description(),
 	}
-	result.AddCommand(listPlacements(c, t))
-	result.AddCommand(listPlaces(c, t))
-	result.AddCommand(listSightings(c, t))
+	result.AddCommand(listWorkloads(c, t))
+	result.AddCommand(listHosts(c, t))
+	result.AddCommand(listLeases(c, t))
 	result.AddCommand(listDependencies(c, t))
 
 	return result

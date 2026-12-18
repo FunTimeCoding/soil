@@ -19,7 +19,7 @@ func (c *Client) SignOut(
 			Secure: c.secure,
 		},
 	)
-	end, e := url.Parse(c.endSessionLocator())
+	end, e := url.Parse(c.endSessionLocator(r.Context()))
 
 	if e != nil || end.String() == "" {
 		http.Redirect(w, r, constant.RootPath, http.StatusFound)

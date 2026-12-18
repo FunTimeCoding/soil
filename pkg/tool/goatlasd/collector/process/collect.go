@@ -4,16 +4,16 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/gazetteer"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/placement"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host_index"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/workload"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/generated/client"
 	"time"
 )
 
 func (c *Collector) Collect(
 	q context.Context,
-	s *gazetteer.Gazetteer,
-) ([]*placement.Placement, error) {
+	s *host_index.Index,
+) ([]*workload.Workload, error) {
 	var processes []client.Process
 	e := c.guard.Attempt(
 		q,
@@ -29,13 +29,13 @@ func (c *Collector) Collect(
 		return nil, e
 	}
 
-	where, okay := s.Resolve(c.place)
+	where, okay := s.Resolve(c.host)
 
 	if !okay {
-		return nil, unexpected.Format(constant.PlaceUnknownFormat, c.place)
+		return nil, unexpected.Format(constant.HostUnknownFormat, c.host)
 	}
 
-	var result []*placement.Placement
+	var result []*workload.Workload
 	now := time.Now()
 
 	for _, p := range processes {
@@ -45,7 +45,7 @@ func (c *Collector) Collect(
 
 		result = append(
 			result,
-			placement.New(
+			workload.New(
 				constant.SourceProcess,
 				constant.KindService,
 				"",

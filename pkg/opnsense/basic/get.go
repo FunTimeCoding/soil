@@ -11,11 +11,11 @@ func (c *Client) Get(
 	query map[string]string,
 	out any,
 ) error {
-	q := request.Get(path).WithContext(x)
+	q := request.Get(path)
 
 	for k, v := range query {
 		q.WithParameter(k, v)
 	}
 
-	return c.requester.Notation(q, out)
+	return c.requester.Notation(x, q, out)
 }

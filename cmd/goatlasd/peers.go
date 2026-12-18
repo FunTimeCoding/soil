@@ -25,10 +25,10 @@ func peers(o *option.Atlas) {
 		}
 	}
 
-	place := environment.Optional(goatlasdConstant.PlaceEnvironment)
+	place := environment.Optional(goatlasdConstant.ProcessHostEnvironment)
 
 	if place != "" && environment.Exists(goprocessdConstant.HostEnvironment) {
-		o.ProcessPlace = place
+		o.ProcessHost = place
 		o.Process = func() process.Client {
 			return processClient.NewEnvironment()
 		}

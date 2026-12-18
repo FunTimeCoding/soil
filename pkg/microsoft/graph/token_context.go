@@ -5,10 +5,6 @@ import (
 	"golang.org/x/oauth2"
 )
 
-func (c *Client) tokenContext() context.Context {
-	return context.WithValue(
-		context.Background(),
-		oauth2.HTTPClient,
-		c.pool.Client(),
-	)
+func (c *Client) tokenContext(x context.Context) context.Context {
+	return context.WithValue(x, oauth2.HTTPClient, c.pool.Client())
 }

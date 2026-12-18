@@ -1,6 +1,7 @@
 package install
 
 import (
+	"context"
 	"fmt"
 	provisionConstant "github.com/funtimecoding/soil/pkg/provision/constant"
 	"github.com/funtimecoding/soil/pkg/provision/packer"
@@ -16,6 +17,7 @@ import (
 )
 
 func (c *Client) Packer(
+	x context.Context,
 	r *release.Release,
 	architecture string,
 ) {
@@ -49,10 +51,10 @@ func (c *Client) Packer(
 	}
 
 	n := Codename(v)
-	c.DownloadImage(r, architecture)
+	c.DownloadImage(x, r, architecture)
 	preseedName := preseed.Name(n)
 	preseedPath := join.Absolute(c.workDirectory, preseedName)
-	preseed.Download(n, c.workDirectory)
+	preseed.Download(x, n, c.workDirectory)
 	imageName := image.Name(v, architecture)
 	sum, found := checksum.Map(c.workDirectory)[imageName]
 

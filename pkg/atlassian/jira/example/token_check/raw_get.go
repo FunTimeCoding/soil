@@ -1,6 +1,7 @@
 package token_check
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/web/locator"
@@ -18,7 +19,7 @@ func rawGet(
 	r := requester.New(locator.NewOrigin(target)).
 		WithAuthorizer(basic.New(user, token))
 	defer r.Close()
-	response, e := r.Exchange(request.Absolute(target))
+	response, e := r.Exchange(context.Background(), request.Absolute(target))
 	errors.PanicOnError(e)
 	defer errors.PanicClose(response.Body)
 	body, f := io.ReadAll(response.Body)

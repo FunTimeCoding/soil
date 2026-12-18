@@ -24,6 +24,7 @@ func TestQueryRangeSendsWindow(t *testing.T) {
 	start := time.Unix(100, 0)
 	end := time.Unix(200, 0)
 	_, e := loki_tester.New(t, s.URL).QueryRange(
+		t.Context(),
 		`{namespace="alfa"}`,
 		start,
 		end,
@@ -48,6 +49,7 @@ func TestFailedStatusIsUnexpected(t *testing.T) {
 		upstream_server.WithAnswer(`{"status":"error"}`),
 	)
 	_, e := loki_tester.New(t, s.URL).Labels(
+		t.Context(),
 		time.Unix(100, 0),
 		time.Unix(200, 0),
 	)
@@ -63,7 +65,7 @@ func TestPlainTextRefusalKeepsReason(t *testing.T) {
 			"parse error at line 1, col 1: syntax error: unexpected IDENTIFIER\n",
 		),
 	)
-	_, e := loki_tester.New(t, s.URL).Query("charlie")
+	_, e := loki_tester.New(t, s.URL).Query(t.Context(), "charlie")
 	assert.True(t, unexpected.Is(e))
 	assert.StringContains(
 		t,
@@ -79,7 +81,7 @@ func TestPushPostsStreams(t *testing.T) {
 	)
 	v := stream.New(map[string]string{"application": "delta"})
 	v.Add(time.Unix(300, 0), "echo")
-	assert.FatalOnError(t, loki_tester.New(t, s.URL).Push(v))
+	assert.FatalOnError(t, loki_tester.New(t, s.URL).Push(t.Context(), v))
 	r := s.Last()
 	assert.String(t, http.MethodPost, r.Method)
 	assert.String(t, "/loki/api/v1/push", r.URL.Path)
@@ -102,7 +104,10 @@ func TestMarkupRefusalFallsBackToStatus(t *testing.T) {
 			"<html><body><h1>502 Bad Gateway</h1></body></html>",
 		),
 	)
-	e := loki_tester.New(t, s.URL).Push(stream.New(map[string]string{}))
+	e := loki_tester.New(t, s.URL).Push(
+		t.Context(),
+		stream.New(map[string]string{}),
+	)
 	assert.True(t, unavailable.Is(e))
 	assert.StringNotContains(t, "<html>", e.Error())
 	assert.StringContains(t, "status: 502", e.Error())

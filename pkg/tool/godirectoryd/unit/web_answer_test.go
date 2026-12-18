@@ -17,6 +17,7 @@ func TestFormFaultShowsErrorPageAndIsCaptured(t *testing.T) {
 	b.Source.Failure = unexpected.Format("directory answered nonsense")
 	s := b.Served()
 	r, e := s.Requester(t).Exchange(
+		t.Context(),
 		s.Target(constant.CreateGroupPath).
 			WithMethod(http.MethodPost).
 			WithBody(
@@ -37,6 +38,7 @@ func TestFormRefusalGoesBackToFormQuietly(t *testing.T) {
 
 	for range 2 {
 		r, e := s.Requester(t).Exchange(
+			t.Context(),
 			s.Target(constant.CreateGroupPath).
 				WithMethod(http.MethodPost).
 				WithBody(

@@ -1,6 +1,9 @@
 package mock_client
 
+import "context"
+
 func (c *Client) Upload(
+	_ context.Context,
 	directory string,
 	_ string,
 ) error {

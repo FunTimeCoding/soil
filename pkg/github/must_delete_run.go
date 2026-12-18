@@ -1,11 +1,15 @@
 package github
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
 func (c *Client) MustDeleteRun(
+	x context.Context,
 	owner string,
 	name string,
 	run int64,
 ) {
-	errors.PanicOnError(c.DeleteRun(owner, name, run))
+	errors.PanicOnError(c.DeleteRun(x, owner, name, run))
 }

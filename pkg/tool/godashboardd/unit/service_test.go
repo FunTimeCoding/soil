@@ -87,3 +87,19 @@ func TestInterruptedRefreshNeverQueriesPrometheus(t *testing.T) {
 	s.Service().Refresh(x)
 	assert.Count(t, 0, s.Prometheus.Moments())
 }
+
+func TestInterruptedRefreshNeverReadsArgocd(t *testing.T) {
+	v := service_tester.New(
+		t,
+		service_tester.WithArgocd(),
+		service_tester.WithUsage(),
+	).Service()
+	x, cancel := context.WithCancel(t.Context())
+	cancel()
+	v.Refresh(x)
+	assert.Strings(
+		t,
+		[]string{"–", "–", "–", "–"},
+		v.Values()["Argo CD"],
+	)
+}

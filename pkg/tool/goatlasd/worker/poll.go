@@ -11,9 +11,7 @@ func (w *Worker) Poll() {
 	v, e := w.collect(w.context)
 
 	if e != nil {
-		w.record(
-			outcome.Failed(constant.GazetteerSource, time.Since(started), e),
-		)
+		w.record(outcome.Failed(constant.IndexSource, time.Since(started), e))
 
 		return
 	}

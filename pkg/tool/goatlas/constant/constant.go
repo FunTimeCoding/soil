@@ -9,12 +9,12 @@ var Identity = identity.New(
 )
 
 const (
-	PlaceArgument   = "place"
-	PlaceUsage      = "Restrict to one device or virtual machine"
+	HostArgument    = "host"
+	HostUsage       = "Restrict to one device or virtual machine"
 	SourceArgument  = "source"
-	SourceUsage     = "Restrict to placements seen by this source"
+	SourceUsage     = "Restrict to workloads seen by this source"
 	PackageArgument = "package"
-	PackageUsage    = "Restrict to placements carrying this package"
+	PackageUsage    = "Restrict to workloads carrying this package"
 
 	UnclaimedArgument = "unclaimed"
 	UnclaimedUsage    = "Only hosts that resolve to no inventory object"

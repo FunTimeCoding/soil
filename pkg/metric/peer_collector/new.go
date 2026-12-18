@@ -32,6 +32,10 @@ func New(workers []face.Worker) *Collector {
 		if p, okay := w.(face.Peer); okay {
 			result.peers = append(result.peers, p)
 		}
+
+		if c, okay := w.(face.PeerClaim); okay {
+			c.Claim()
+		}
 	}
 
 	return result

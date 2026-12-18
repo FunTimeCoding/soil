@@ -22,7 +22,7 @@ func (s *Server) Send(
 			WithBody(webConstant.FormEncoded, []byte(values.Encode()))
 	}
 
-	r, e := v.Requester(s.t).Exchange(q)
+	r, e := v.Requester(s.t).Exchange(s.t.Context(), q)
 	assert.FatalOnError(s.t, e)
 	defer errors.PanicClose(r.Body)
 	b, f := io.ReadAll(r.Body)

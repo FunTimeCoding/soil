@@ -3,6 +3,7 @@ package alert
 import (
 	"github.com/docker/go-units"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
+	"github.com/funtimecoding/soil/pkg/atlassian/opsgenie/types/team_query"
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
 	"github.com/funtimecoding/soil/pkg/console/status"
 	"github.com/funtimecoding/soil/pkg/console/status/option"
@@ -64,8 +65,8 @@ func (a *Alert) extended(
 			if r.Type == alert.TeamResponder {
 				var name string
 
-				if t := a.TeamMap.ByIdentifier(r.Id); t != nil {
-					name = a.TeamMap.KeyByName(t.Name)
+				if t := a.TeamMap.Team(team_query.New().Identifier(r.Id)); t != nil {
+					name = a.TeamMap.Key(team_query.New().Name(t.Name))
 
 					if name == constant.OpsgenieNoKey {
 						name = constant.OpsgenieUnknownTeam
@@ -82,7 +83,7 @@ func (a *Alert) extended(
 			} else {
 				var name string
 
-				if u := a.UserMap.ByIdentifier(r.Id); u != nil {
+				if u := a.UserMap.User(r.Id); u != nil {
 					name = a.shortenUser(u.Name)
 
 					if name == constant.OpsgenieNoKey {

@@ -1,6 +1,7 @@
 package clean
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/git"
 	"github.com/funtimecoding/soil/pkg/git/remote"
@@ -9,6 +10,7 @@ import (
 )
 
 func Hub(
+	x context.Context,
 	o *option.Clean,
 	r *remote.Remote,
 ) error {
@@ -22,13 +24,13 @@ func Hub(
 	c := o.GitHub()
 	defer c.Close()
 
-	if e := hub.Tag(c, namespace, repository); e != nil {
+	if e := hub.Tag(x, c, namespace, repository); e != nil {
 		return e
 	}
 
 	git.Fetch(o.Directory)
-	hub.Run(c, namespace, repository)
-	hub.Image(c, namespace, repository)
+	hub.Run(x, c, namespace, repository)
+	hub.Image(x, c, namespace, repository)
 
 	return nil
 }

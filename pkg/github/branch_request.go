@@ -1,6 +1,7 @@
 package github
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/github/constant"
 	"github.com/funtimecoding/soil/pkg/github/pull_request"
@@ -10,12 +11,13 @@ import (
 )
 
 func (c *Client) BranchRequest(
+	x context.Context,
 	owner string,
 	repository string,
 	branch string,
 ) (*pull_request.Request, error) {
 	result, r, e := c.client.PullRequests.List(
-		c.context,
+		x,
 		owner,
 		repository,
 		&github.PullRequestListOptions{

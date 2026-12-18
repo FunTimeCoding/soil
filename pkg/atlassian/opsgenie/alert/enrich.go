@@ -3,6 +3,7 @@ package alert
 import (
 	"github.com/funtimecoding/soil/pkg/atlassian/opsgenie/alert/option"
 	"github.com/funtimecoding/soil/pkg/atlassian/opsgenie/team"
+	"github.com/funtimecoding/soil/pkg/atlassian/opsgenie/types/team_query"
 	monitorConstant "github.com/funtimecoding/soil/pkg/monitor/constant"
 )
 
@@ -13,7 +14,7 @@ func (a *Alert) enrich(
 	a.MonitorIdentifier = monitorConstant.GoGenie.IntegerIdentifier(
 		a.SmallIdentifier,
 	)
-	a.TeamKey = p.Team.KeyByIdentifier(t.Identifier)
+	a.TeamKey = p.Team.Key(team_query.New().Identifier(t.Identifier))
 	a.Team = t
 	a.TeamMap = p.Team
 	a.UserMap = p.User

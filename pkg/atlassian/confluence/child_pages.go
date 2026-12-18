@@ -9,40 +9,27 @@ import (
 
 func (c *Client) ChildPages(
 	x context.Context,
-	space string,
-	name string,
+	parent string,
 ) ([]*page.Page, error) {
-	parent, e := c.SpacePage(x, space, name)
-
-	if e != nil {
-		return nil, e
-	}
-
 	var children *response.Pages
 
-	if f := c.basic.Get(
+	if e := c.basic.Get(
 		x,
 		c.basic.Base().Copy().Path(
 			"%s/%s%s",
 			constant.ConfluencePage,
-			parent.Identifier,
+			parent,
 			constant.ConfluenceChildren,
 		).String(),
 		&children,
-	); f != nil {
-		return nil, f
+	); e != nil {
+		return nil, e
 	}
 
 	var result []*page.Page
 
 	for _, p := range children.Results {
-		v, g := c.Page(x, p.Identifier)
-
-		if g != nil {
-			return nil, g
-		}
-
-		result = append(result, v)
+		result = append(result, page.New(p, c.host))
 	}
 
 	return result, nil

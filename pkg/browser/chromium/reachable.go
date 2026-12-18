@@ -7,9 +7,7 @@ import (
 )
 
 func (c *Client) Reachable(x context.Context) error {
-	_, e := c.requester.Bytes(
-		request.Get(constant.ChromiumVersionPath).WithContext(x),
-	)
+	_, e := c.requester.Bytes(x, request.Get(constant.ChromiumVersionPath))
 
 	return e
 }

@@ -5,7 +5,7 @@ import (
 	"slices"
 )
 
-func (c *Client) Announced() []client.Presence {
+func (c *Client) Announced() []client.PowerState {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

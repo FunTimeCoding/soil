@@ -1,14 +1,15 @@
 package github
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/github/issue"
 	"github.com/funtimecoding/soil/pkg/github/refusal"
 	"github.com/google/go-github/v93/github"
 )
 
-func (c *Client) Issues() ([]*issue.Issue, error) {
+func (c *Client) Issues(x context.Context) ([]*issue.Issue, error) {
 	result, _, e := c.client.Issues.ListAllIssues(
-		c.context,
+		x,
 		&github.ListAllIssuesOptions{Filter: "subscribed"},
 	)
 

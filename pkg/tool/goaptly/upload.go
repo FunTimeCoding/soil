@@ -33,7 +33,7 @@ func upload(
 
 			if skipHeld {
 				p := debian.ReadControl(arguments[0])
-				held, h := c.Versions(repository, p.Package)
+				held, h := c.Versions(o.Context(), repository, p.Package)
 				t.EmitDone(h)
 
 				if slices.Contains(held, p.Version) {
@@ -52,8 +52,10 @@ func upload(
 
 			name := filepath.Base(arguments[0])
 			directory := strings.TrimSuffix(name, filepath.Ext(name))
-			t.EmitDone(c.Upload(directory, arguments[0]))
-			t.EmitDone(c.AddToRepository(repository, directory, force))
+			t.EmitDone(c.Upload(o.Context(), directory, arguments[0]))
+			t.EmitDone(
+				c.AddToRepository(o.Context(), repository, directory, force),
+			)
 		},
 	}
 	result.Flags().String(

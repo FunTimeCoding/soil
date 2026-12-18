@@ -20,7 +20,7 @@ func TestMissingOwnerIsNotFound(t *testing.T) {
 		upstream_server.WithStatus(http.StatusNotFound),
 		upstream_server.WithAnswer(`{"message":"Not Found"}`),
 	)
-	_, e := client_tester.New(t, s.URL).Repositories("alfa")
+	_, e := client_tester.New(t, s.URL).Repositories(t.Context(), "alfa")
 	assert.True(t, not_found.Is(e))
 }
 
@@ -30,7 +30,7 @@ func TestMissingRepositoryIsNotFound(t *testing.T) {
 		upstream_server.WithStatus(http.StatusNotFound),
 		upstream_server.WithAnswer(`{"message":"Not Found"}`),
 	)
-	_, e := client_tester.New(t, s.URL).LatestRuns("alfa", "bravo")
+	_, e := client_tester.New(t, s.URL).LatestRuns(t.Context(), "alfa", "bravo")
 	assert.True(t, not_found.Is(e))
 }
 
@@ -47,7 +47,7 @@ func TestRateLimitIsUnavailable(t *testing.T) {
 		),
 		upstream_server.WithAnswer(`{"message":"API rate limit exceeded"}`),
 	)
-	_, e := client_tester.New(t, s.URL).LatestRuns("alfa", "bravo")
+	_, e := client_tester.New(t, s.URL).LatestRuns(t.Context(), "alfa", "bravo")
 	assert.True(t, unavailable.Is(e))
 }
 
@@ -60,7 +60,7 @@ func TestSecondaryRateLimitIsUnavailable(t *testing.T) {
 			`{"message":"You have exceeded a secondary rate limit","documentation_url":"https://docs.github.com/rest/overview/rate-limits-for-the-rest-api#about-secondary-rate-limits"}`,
 		),
 	)
-	_, e := client_tester.New(t, s.URL).SearchCode("alfa")
+	_, e := client_tester.New(t, s.URL).SearchCode(t.Context(), "alfa")
 	assert.True(t, unavailable.Is(e))
 }
 
@@ -70,7 +70,7 @@ func TestMissingRepositoryHasNoTags(t *testing.T) {
 		upstream_server.WithStatus(http.StatusNotFound),
 		upstream_server.WithAnswer(`{"message":"Not Found"}`),
 	)
-	_, e := client_tester.New(t, s.URL).Tags("alfa", "bravo")
+	_, e := client_tester.New(t, s.URL).Tags(t.Context(), "alfa", "bravo")
 	assert.True(t, not_found.Is(e))
 }
 
@@ -84,7 +84,14 @@ func TestConflictingRunDeleteIsConflict(t *testing.T) {
 	)
 	assert.True(
 		t,
-		conflict.Is(client_tester.New(t, s.URL).DeleteRun("alfa", "bravo", 1)),
+		conflict.Is(
+			client_tester.New(t, s.URL).DeleteRun(
+				t.Context(),
+				"alfa",
+				"bravo",
+				1,
+			),
+		),
 	)
 }
 
@@ -106,7 +113,7 @@ func TestRefusedTokenIsOursToLookAt(t *testing.T) {
 		upstream_server.WithStatus(http.StatusUnauthorized),
 		upstream_server.WithAnswer(`{"message":"Bad credentials"}`),
 	)
-	_, e := client_tester.New(t, s.URL).User()
+	_, e := client_tester.New(t, s.URL).User(t.Context())
 	assert.True(t, classify.Reportable(e))
 	assert.False(t, forbidden.Is(e))
 }
@@ -119,7 +126,12 @@ func TestForbiddenDeleteIsOursToLookAt(t *testing.T) {
 			`{"message":"Resource not accessible by personal access token"}`,
 		),
 	)
-	e := client_tester.New(t, s.URL).DeleteTag("alfa", "bravo", "v1.0.0")
+	e := client_tester.New(t, s.URL).DeleteTag(
+		t.Context(),
+		"alfa",
+		"bravo",
+		"v1.0.0",
+	)
 	assert.True(t, classify.Reportable(e))
 	assert.False(t, forbidden.Is(e))
 }
@@ -130,7 +142,7 @@ func TestInvalidSearchIsOursToLookAt(t *testing.T) {
 		upstream_server.WithStatus(http.StatusUnprocessableEntity),
 		upstream_server.WithAnswer(`{"message":"Validation Failed"}`),
 	)
-	_, e := client_tester.New(t, s.URL).SearchRepository("alfa")
+	_, e := client_tester.New(t, s.URL).SearchRepository(t.Context(), "alfa")
 	assert.True(t, classify.Reportable(e))
 	assert.False(t, validation.Is(e))
 }

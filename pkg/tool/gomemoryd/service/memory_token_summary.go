@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/format"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/token_summary"
@@ -8,9 +9,10 @@ import (
 )
 
 func (s *Service) MemoryTokenSummary(
+	x context.Context,
 	scope string,
 ) (*token_summary.Summary, error) {
-	if f := s.ensureTokenizer(); f != nil {
+	if f := s.ensureTokenizer(x); f != nil {
 		return nil, f
 	}
 

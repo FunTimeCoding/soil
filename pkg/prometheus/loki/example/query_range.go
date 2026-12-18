@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
 	"github.com/funtimecoding/soil/pkg/prometheus/constant"
@@ -11,12 +12,13 @@ import (
 	"time"
 )
 
-func QueryRange() {
+func QueryRange(x context.Context) {
 	c := loki.NewEnvironment(false)
 	defer c.Close()
 	end := time.Now()
 	start := end.Add(-24 * time.Hour)
 	r, m := c.MustQueryRange(
+		x,
 		`{container="bot"} | json | msg="request_start", http_route="/github"`,
 		start,
 		end,

@@ -13,7 +13,7 @@ import (
 func main() {
 	interrupt.RunDaemon(
 		func(x context.Context) {
-			loki.QueryRange()
+			loki.QueryRange(x)
 
 			if false {
 				example.Alert(x)
@@ -24,11 +24,11 @@ func main() {
 				example.Silence(x)
 				example.Status(x)
 				grafana.Read(x)
-				loki.Label()
-				loki.Query()
-				loki.Series()
-				loki.Statistic()
-				loki.Write()
+				loki.Label(x)
+				loki.Query(x)
+				loki.Series(x)
+				loki.Statistic(x)
+				loki.Write(x)
 				prometheus.Label(x)
 				prometheus.LabelName(x)
 				prometheus.Meta(x)

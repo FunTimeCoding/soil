@@ -52,10 +52,31 @@ silent connection stays in the pool and every later request multiplexed onto
 it times out in turn (`TestStallClientDropsSilentConnection`).
 
 `p.Client()` follows redirects and `p.Halting()` stops at the first one and
-returns it; both are views over the one transport, which holds the
-connections. An SDK that takes a base round-tripper gets `p.Client().Transport`,
-so the builder's switches still apply, and oauth2 takes `p.Client()` through
-its context.
+returns it; both are views over the one transport, which holds the connections.
+An SDK that takes a base round-tripper gets `p.Client().Transport`, so the
+builder's switches still apply. A static token goes through the SDK's own option
+where it has one, as go-github's `WithAuthToken` does, which sends the token
+only to the API's own origins (`TestTokenStaysWithGitHubAcrossRedirect`);
+`oauth2.Transport` sends it to every host a redirect reaches. oauth2 is for
+tokens it fetches or refreshes, and takes `p.Client()` through the call's
+context, never at construction.
+
+An `oauth2.TokenSource` keeps the context it was built with and fetches every
+later token with it, so a cached one never holds a caller's: the authorizer
+caches the token and fetches a new one on the context of the call that needs
+it (`TestClientCredentialsOutlivesFirstCaller`). A refresh that rotates the
+refresh token is a write - the server has dropped the old token before the new
+one is saved - so the refresh and its save run under
+`context.WithoutCancel(x)` (`TestRefreshTokenFinishesRefreshItsCallerLeft`).
+go-oidc's provider keeps only the HTTP client, so discovery runs on the
+caller's context and the provider is cached.
+
+A requester's `Bytes`, `Notation`, `NotationHeader`, `Send`, `Exchange` and
+`Stream` take the call's context first, and a `request.Request` is data that
+carries none, so a request built in a helper or kept as a template cannot
+capture one. A write that has to finish passes `context.WithoutCancel(x)` at
+the call. Retries wait out their delay on the same context, so a cancelled call
+stops waiting at once (`TestCancelledCallStopsWaitingOutRetryDelay`).
 
 ## Owning
 
@@ -85,8 +106,10 @@ Closing drops idle connections only, so a client closed twice, or used after
 
 ## Exceptions
 
-- `generative/model_context_client` wraps the transport it is given in a bearer
-  round-tripper.
+- `generative/model_context_client`, a test client, wraps the transport it is
+  given in a bearer round-tripper and a session-header round-tripper, each
+  cloning the request before it sets its header: the MCP SDK's streamable
+  transport takes no static header of its own.
 - gokubernetesd's port-forward and exec use client-go's SPDY transport, built
   from `rest.Config`.
 - A test that needs a transport the builder can't express, such as a failing

@@ -34,10 +34,10 @@ func Opsgenie() *opsgenie.Client {
 				continue
 			}
 
-			result.TeamMap().AddKey(k, v)
+			result.TeamKey(k, v)
 		}
 	} else {
-		result.TeamMap().AddKey("Infinite Loopsies", "INF")
+		result.TeamKey("Infinite Loopsies", "INF")
 	}
 
 	result.ShortUser(

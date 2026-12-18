@@ -32,7 +32,7 @@ func HandleServerSideEvent(
 			return
 		}
 
-		w.Header().Set(constant.ContentTypeHeader, "text/event-stream")
+		w.Header().Set(constant.ContentTypeHeader, constant.EventStream)
 		w.Header().Set(constant.CacheControlHeader, constant.RevalidateCache)
 		w.Header().Set("Connection", "keep-alive")
 		flusher.Flush()

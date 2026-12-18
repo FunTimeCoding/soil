@@ -4,16 +4,16 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/kubernetes/types/native/pod"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/gazetteer"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/placement"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host_index"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/workload"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/kubernetes_key"
 	"time"
 )
 
 func (c *Collector) Collect(
 	q context.Context,
-	s *gazetteer.Gazetteer,
-) ([]*placement.Placement, error) {
+	s *host_index.Index,
+) ([]*workload.Workload, error) {
 	var pods []*pod.Pod
 	e := c.guard.Attempt(
 		q,
@@ -29,7 +29,7 @@ func (c *Collector) Collect(
 		return nil, e
 	}
 
-	var result []*placement.Placement
+	var result []*workload.Workload
 	seen := map[kubernetes_key.Key]bool{}
 	now := time.Now()
 
@@ -49,7 +49,7 @@ func (c *Collector) Collect(
 		where, _ := s.Resolve(node)
 		result = append(
 			result,
-			placement.New(
+			workload.New(
 				constant.SourceKubernetes,
 				constant.KindService,
 				k.Scope,

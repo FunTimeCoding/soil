@@ -20,7 +20,7 @@ func TestAuthorizerEditorAsksAuthorizerEachRequest(t *testing.T) {
 		"Bearer alfa",
 		first.Header.Get(constant.AuthorizationHeader),
 	)
-	assert.FatalOnError(t, a.Renew())
+	assert.FatalOnError(t, a.Renew(t.Context()))
 	second := httptest.NewRequest(http.MethodGet, constant.RootPath, nil)
 	assert.FatalOnError(t, edit(t.Context(), second))
 	assert.String(

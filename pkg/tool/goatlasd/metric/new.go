@@ -7,33 +7,33 @@ import (
 
 func New(r *prometheus.Registry) *Metric {
 	label := []string{constant.MetricSourceLabel}
-	held := []string{constant.MetricPlaceLabel, constant.MetricStateLabel}
+	held := []string{constant.MetricHostLabel, constant.MetricStateLabel}
 	m := &Metric{
-		placements: prometheus.NewGaugeVec(
+		workloads: prometheus.NewGaugeVec(
 			prometheus.GaugeOpts{
-				Name: "atlas_placements",
-				Help: "Placements a source attributed in its last cycle",
+				Name: "atlas_workloads",
+				Help: "Workloads a source attributed in its last cycle",
 			},
 			label,
 		),
-		sightings: prometheus.NewGaugeVec(
+		leases: prometheus.NewGaugeVec(
 			prometheus.GaugeOpts{
-				Name: "atlas_sightings",
-				Help: "Sightings a source reported in its last cycle",
+				Name: "atlas_leases",
+				Help: "Leases a source reported in its last cycle",
 			},
 			label,
 		),
-		sweptPlacements: prometheus.NewCounterVec(
+		sweptWorkloads: prometheus.NewCounterVec(
 			prometheus.CounterOpts{
-				Name: "atlas_swept_placements_total",
-				Help: "Placements swept after passing retention",
+				Name: "atlas_swept_workloads_total",
+				Help: "Workloads swept after passing retention",
 			},
 			label,
 		),
-		sweptSightings: prometheus.NewCounterVec(
+		sweptLeases: prometheus.NewCounterVec(
 			prometheus.CounterOpts{
-				Name: "atlas_swept_sightings_total",
-				Help: "Sightings swept after passing retention",
+				Name: "atlas_swept_leases_total",
+				Help: "Leases swept after passing retention",
 			},
 			label,
 		),
@@ -52,17 +52,17 @@ func New(r *prometheus.Registry) *Metric {
 			},
 			label,
 		),
-		presence: prometheus.NewGaugeVec(
+		powerState: prometheus.NewGaugeVec(
 			prometheus.GaugeOpts{
-				Name: "atlas_presence",
-				Help: "The presence a place last announced, 1 for the state it holds",
+				Name: "atlas_power_state",
+				Help: "The power state a host last announced, 1 for the state it holds",
 			},
 			held,
 		),
 		announcements: prometheus.NewCounterVec(
 			prometheus.CounterOpts{
-				Name: "atlas_presence_announcements_total",
-				Help: "Presence announcements a place made, by the state announced",
+				Name: "atlas_power_state_announcements_total",
+				Help: "Power state announcements a host made, by the state announced",
 			},
 			held,
 		),
@@ -74,18 +74,18 @@ func New(r *prometheus.Registry) *Metric {
 			[]string{
 				constant.JobLabel,
 				constant.PeerLabel,
-				constant.MetricPlaceLabel,
+				constant.MetricHostLabel,
 			},
 		),
 	}
 	r.MustRegister(
-		m.placements,
-		m.sightings,
-		m.sweptPlacements,
-		m.sweptSightings,
+		m.workloads,
+		m.leases,
+		m.sweptWorkloads,
+		m.sweptLeases,
 		m.failures,
 		m.seconds,
-		m.presence,
+		m.powerState,
 		m.announcements,
 		m.resting,
 	)

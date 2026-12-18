@@ -18,8 +18,8 @@ func (c *Client) EditView(
 	var result *view.View
 
 	if e := c.requester.Notation(
+		x,
 		request.New(http.MethodPut, fmt.Sprintf("/views/%d", identifier)).
-			WithContext(x).
 			WithNotation(
 				map[string]any{
 					"old_string":  old,

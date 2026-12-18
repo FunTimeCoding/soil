@@ -1,6 +1,7 @@
 package image
 
 import (
+	"context"
 	"fmt"
 	"github.com/coreos/go-semver/semver"
 	"github.com/funtimecoding/soil/pkg/system"
@@ -9,6 +10,7 @@ import (
 )
 
 func Download(
+	x context.Context,
 	v *semver.Version,
 	architecture string,
 	workDirectory string,
@@ -24,5 +26,5 @@ func Download(
 
 	l := Link(v, architecture, i)
 	fmt.Printf("Image link: %s\n", l)
-	file_download.New(l).MustWrite(workDirectory, i)
+	file_download.New(l).MustWrite(x, workDirectory, i)
 }

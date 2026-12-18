@@ -20,16 +20,16 @@ func TestModelContextServesReadTools(t *testing.T) {
 		t,
 		[]string{
 			"list_dependencies",
-			"list_placements",
-			"list_places",
-			"list_presences",
-			"list_sightings",
+			"list_hosts",
+			"list_leases",
+			"list_power_states",
+			"list_workloads",
 		},
 		names,
 	)
 }
 
-func TestModelContextListsDependenciesAtPlace(t *testing.T) {
+func TestModelContextListsDependenciesAtHost(t *testing.T) {
 	s := base.New(t)
 	s.SeedDependencyInventory()
 	s.WithDependencies(
@@ -48,7 +48,7 @@ func TestModelContextListsDependenciesAtPlace(t *testing.T) {
 			s.Tools().MustCallTool(
 				constant.ListDependencies,
 				map[string]any{
-					constant.PlaceArgument: constant.FixtureDeviceNode,
+					constant.HostArgument: constant.FixtureDeviceNode,
 				},
 			),
 			&v,
@@ -56,5 +56,5 @@ func TestModelContextListsDependenciesAtPlace(t *testing.T) {
 	)
 	assert.Count(t, 1, v)
 	assert.String(t, "romeo", v[0].Peer)
-	assert.String(t, "golf", *v[0].PlaceName)
+	assert.String(t, "golf", *v[0].HostName)
 }

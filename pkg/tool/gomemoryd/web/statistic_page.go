@@ -11,6 +11,7 @@ func (s *Server) statisticPage(
 	q *http.Request,
 ) {
 	summary, e := s.service.MemoryTokenSummary(
+		q.Context(),
 		q.URL.Query().Get(constant.Scope),
 	)
 

@@ -57,6 +57,7 @@ func TestStatusReportsFindingsAcrossSurfaces(t *testing.T) {
 	assert.Count(t, 1, unowned)
 	assert.StringContains(t, "Nobody", unowned[0].Detail)
 	page, f := s.ContextServer.UnsignedRequester(t).Exchange(
+		t.Context(),
 		s.ContextServer.Target(constant.StatusPath),
 	)
 	assert.FatalOnError(t, f)

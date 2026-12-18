@@ -15,5 +15,5 @@ type Authorizer struct {
 	pool          *pool.Pool
 	mutex         sync.Mutex
 	configuration *clientcredentials.Config
-	source        oauth2.TokenSource
+	token         *oauth2.Token
 }

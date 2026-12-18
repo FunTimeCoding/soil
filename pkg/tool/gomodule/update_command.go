@@ -20,10 +20,11 @@ func updateCommand(
 		Short: "Update direct dependencies, tidy, and sync the Go version into build files",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
 			update(
+				c.Context(),
 				t,
 				directory,
 				exclusives,

@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"github.com/andygrunwald/go-jira"
+	"github.com/funtimecoding/soil/pkg/atlassian/jira/types/field_query"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/peer"
 )
@@ -25,7 +26,7 @@ func (s *Service) applyFields(
 	var names []string
 
 	for name, value := range fields {
-		field := fieldMap.ByName(name)
+		field := fieldMap.Field(field_query.New().Name(name))
 
 		if field == nil {
 			return nil, not_found.Format("unknown field: %s", name)

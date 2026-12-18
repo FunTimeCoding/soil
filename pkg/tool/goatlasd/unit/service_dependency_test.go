@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-func TestDependencyRestsWhereItsPlaceIsAwayOrNotActive(t *testing.T) {
+func TestDependencyRestsWhereItsHostIsAwayOrNotActive(t *testing.T) {
 	v := service_tester.New(t)
 	v.SeedDependencyInventory()
 	v.WithDependencies(
@@ -33,8 +33,8 @@ func TestDependencyRestsWhereItsPlaceIsAwayOrNotActive(t *testing.T) {
 		v.Service.Announce(
 			t.Context(),
 			constant.FixtureDeviceNode,
-			constant.PresenceAsleep,
-			constant.FixturePresenceStart,
+			constant.PowerStateAsleep,
+			constant.FixturePowerStateStart,
 		),
 	)
 	assert.Count(t, 0, v.Service.Rest(t.Context()))
@@ -44,13 +44,13 @@ func TestDependencyRestsWhereItsPlaceIsAwayOrNotActive(t *testing.T) {
 			v.Registry,
 			strings.NewReader(
 				`
-# HELP atlas_peer_resting 1 while the place a peer is dialed at is asleep or not active in NetBox, so its absence is expected
+# HELP atlas_peer_resting 1 while the host a peer is dialed at is asleep or not active in NetBox, so its absence is expected
 # TYPE atlas_peer_resting gauge
-atlas_peer_resting{job="alfa",peer="papa",place="delta"} 0
-atlas_peer_resting{job="alfa",peer="quebec",place="foxtrot"} 1
-atlas_peer_resting{job="bravo",peer="romeo",place="golf"} 1
-atlas_peer_resting{job="bravo",peer="named",place="delta"} 0
-atlas_peer_resting{job="charlie",peer="cluster",place=""} 0
+atlas_peer_resting{host="delta",job="alfa",peer="papa"} 0
+atlas_peer_resting{host="foxtrot",job="alfa",peer="quebec"} 1
+atlas_peer_resting{host="golf",job="bravo",peer="romeo"} 1
+atlas_peer_resting{host="delta",job="bravo",peer="named"} 0
+atlas_peer_resting{host="",job="charlie",peer="cluster"} 0
 `,
 			),
 			constant.RestingMetric,
@@ -58,7 +58,7 @@ atlas_peer_resting{job="charlie",peer="cluster",place=""} 0
 	)
 }
 
-func TestDependencyNamesPlaceItResolvedTo(t *testing.T) {
+func TestDependencyNamesHostItResolvedTo(t *testing.T) {
 	v := service_tester.New(t)
 	v.SeedDependencyInventory()
 	v.WithDependencies(
@@ -75,11 +75,11 @@ func TestDependencyNamesPlaceItResolvedTo(t *testing.T) {
 	assert.FatalOnError(t, f)
 	assert.Count(t, 3, d)
 	assert.String(t, "lost", d[0].Peer)
-	assert.String(t, "", d[0].PlaceName)
+	assert.String(t, "", d[0].HostName)
 	assert.False(t, d[0].Resting)
-	assert.String(t, "delta", d[1].PlaceName)
-	assert.String(t, "golf", d[2].PlaceName)
-	assert.String(t, "dcim.device", d[2].PlaceKind)
+	assert.String(t, "delta", d[1].HostName)
+	assert.String(t, "golf", d[2].HostName)
+	assert.String(t, "dcim.device", d[2].HostKind)
 }
 
 func TestDependencyOutlivesItsReport(t *testing.T) {
@@ -99,8 +99,8 @@ func TestDependencyOutlivesItsReport(t *testing.T) {
 		v.Service.Announce(
 			t.Context(),
 			constant.FixtureDeviceNode,
-			constant.PresenceAsleep,
-			constant.FixturePresenceStart,
+			constant.PowerStateAsleep,
+			constant.FixturePowerStateStart,
 		),
 	)
 	assert.Count(t, 0, v.Service.Rest(t.Context()))
@@ -134,7 +134,7 @@ func TestDependencyRestoredAtStart(t *testing.T) {
 	v := service_tester.New(t)
 	stored := dependency.New("alfa", "romeo", "203.0.113.7")
 	stored.Resting = true
-	stored.PlaceName = constant.FixtureDeviceNode
+	stored.HostName = constant.FixtureDeviceNode
 	stored.SeenAt = time.Now()
 	assert.FatalOnError(t, v.Store.SaveDependency(stored))
 	assert.FatalOnError(t, v.Service.RestoreDependencies())
@@ -144,9 +144,9 @@ func TestDependencyRestoredAtStart(t *testing.T) {
 			v.Registry,
 			strings.NewReader(
 				`
-# HELP atlas_peer_resting 1 while the place a peer is dialed at is asleep or not active in NetBox, so its absence is expected
+# HELP atlas_peer_resting 1 while the host a peer is dialed at is asleep or not active in NetBox, so its absence is expected
 # TYPE atlas_peer_resting gauge
-atlas_peer_resting{job="alfa",peer="romeo",place="golf"} 1
+atlas_peer_resting{host="golf",job="alfa",peer="romeo"} 1
 `,
 			),
 			constant.RestingMetric,

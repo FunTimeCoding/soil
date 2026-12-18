@@ -19,8 +19,8 @@ func (s *Service) LogsWindow(
 		s,
 		x,
 		instance,
-		func(c face.LokiClient) ([]*message.Message, error) {
-			v, _, f := c.QueryRange(query, start, end, limit)
+		func(y context.Context, c face.LokiClient) ([]*message.Message, error) {
+			v, _, f := c.QueryRange(y, query, start, end, limit)
 
 			return v, f
 		},

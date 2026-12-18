@@ -8,5 +8,5 @@ import (
 type Collector struct {
 	process face.Client
 	guard   *peer.Guard
-	place   string
+	host    string
 }

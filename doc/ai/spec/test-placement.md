@@ -144,7 +144,7 @@ with `WithInstances` (`go:pkg/tool/goproxmoxd/unit/service_tester`).
 
 A test calls a tester inline: `markup_tester.New(t).AssertCount(…)`. A
 function that uses one twice holds it in a local named for the package's noun,
-as in `markup := markup_tester.New(t)` (`naming.md`, Local variables), and its
+as in `markup := markup_tester.New(t)` (`naming/local-variables.md`), and its
 `t.Run` subtests build their own from their own `t`.
 
 ## Other

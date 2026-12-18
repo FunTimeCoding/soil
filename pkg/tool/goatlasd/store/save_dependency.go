@@ -17,9 +17,9 @@ func (s *Store) SaveDependency(v *dependency.Dependency) error {
 				[]string{
 					constant.HostColumn,
 					constant.RestingColumn,
-					constant.PlaceKindColumn,
-					constant.PlaceIdentifierColumn,
-					constant.PlaceNameColumn,
+					constant.HostKindColumn,
+					constant.HostIdentifierColumn,
+					constant.HostNameColumn,
 					constant.SeenColumn,
 				},
 			),

@@ -6,7 +6,7 @@ import (
 )
 
 func (s *Service) Collect(x context.Context) ([]*outcome.Outcome, error) {
-	g, e := s.loadGazetteer(x)
+	g, e := s.loadIndex(x)
 
 	if e != nil {
 		return nil, e
@@ -16,11 +16,11 @@ func (s *Service) Collect(x context.Context) ([]*outcome.Outcome, error) {
 	var result []*outcome.Outcome
 
 	for _, c := range s.collectors {
-		result = append(result, s.placeSource(x, c, g))
+		result = append(result, s.collectSource(x, c, g))
 	}
 
 	if s.lease != nil {
-		result = append(result, s.sightLeases(x, g))
+		result = append(result, s.collectLeases(x, g))
 	}
 
 	return result, nil

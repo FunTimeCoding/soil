@@ -1,13 +1,14 @@
 package opsgenie
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/opsgenie/opsgenie-go-sdk-v2/policy"
 )
 
-func (c *Client) NotificationPolicies(team string) []policy.PolicyProps {
+func (c *Client) NotificationPolicies(x context.Context, team string) []policy.PolicyProps {
 	r, e := c.userClient.Policy.ListNotificationPolicies(
-		c.context,
+		x,
 		&policy.ListNotificationPoliciesRequest{TeamId: team},
 	)
 	errors.PanicOnError(e)

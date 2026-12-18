@@ -1,6 +1,7 @@
 package ladybird
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/browser/constant"
 	"github.com/funtimecoding/soil/pkg/errors"
@@ -11,6 +12,7 @@ import (
 
 func (c *Client) endSession(session string) error {
 	r, e := c.driverRequester().Send(
+		context.Background(),
 		request.New(
 			http.MethodDelete,
 			join.Slash([]string{constant.LadybirdSessionRoute, session}),

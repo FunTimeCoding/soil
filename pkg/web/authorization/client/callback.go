@@ -47,13 +47,18 @@ func (c *Client) Callback(
 		return
 	}
 
-	if e = c.ensureProvider(); e != nil {
+	if e = c.ensureProvider(r.Context()); e != nil {
 		c.fail(w, e, constant.ProviderDiscoveryFailed)
 
 		return
 	}
 
-	tokens, e := c.exchangeCode(code, flow.Verifier, flow.CallbackLocator)
+	tokens, e := c.exchangeCode(
+		r.Context(),
+		code,
+		flow.Verifier,
+		flow.CallbackLocator,
+	)
 
 	if e != nil {
 		c.fail(w, e, constant.TokenExchangeFailed)

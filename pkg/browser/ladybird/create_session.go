@@ -1,6 +1,7 @@
 package ladybird
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/browser/constant"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/new_session"
 	"github.com/funtimecoding/soil/pkg/errors"
@@ -12,6 +13,7 @@ func (c *Client) createSession() *new_session.Response {
 	result := new_session.NewResponse()
 	errors.PanicOnError(
 		c.driverRequester().Notation(
+			context.Background(),
 			request.New(http.MethodPost, constant.LadybirdSessionRoute).
 				WithNotation(
 					map[string]any{

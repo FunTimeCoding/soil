@@ -12,5 +12,5 @@ func (c *Client) Get(
 	v url.Values,
 	out any,
 ) error {
-	return c.unwrap(request.Get(path).WithContext(x).WithParameters(v), out)
+	return c.unwrap(x, request.Get(path).WithParameters(v), out)
 }

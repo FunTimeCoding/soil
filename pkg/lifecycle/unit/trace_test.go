@@ -69,9 +69,7 @@ func TestOutgoingRequestCarriesIncomingTrace(t *testing.T) {
 					_ http.ResponseWriter,
 					q *http.Request,
 				) {
-					r, e := call.Exchange(
-						request.Absolute(d.URL).WithContext(q.Context()),
-					)
+					r, e := call.Exchange(q.Context(), request.Absolute(d.URL))
 					errors.PanicOnError(e)
 					errors.PanicClose(r.Body)
 				},

@@ -1,6 +1,7 @@
 package alert
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/atlassian/opsgenie"
 	"github.com/funtimecoding/soil/pkg/atlassian/opsgenie/check/alert/option"
@@ -11,10 +12,11 @@ import (
 )
 
 func Check(
+	x context.Context,
 	o *option.Alert,
 	c *opsgenie.Client,
 ) {
-	elements := collect(c)
+	elements := collect(x, c)
 
 	if o.Notation {
 		printNotation(elements, o)

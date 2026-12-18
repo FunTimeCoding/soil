@@ -11,8 +11,8 @@ func listDependencies(
 	t *terminal.Terminal,
 ) *cobra.Command {
 	return &cobra.Command{
-		Use:   "list-dependencies [place]",
-		Short: "List each daemon's peers, the place each is dialed at and whether it rests",
+		Use:   "list-dependencies [host]",
+		Short: "List each daemon's peers, the host each is dialed at and whether it rests",
 		Args:  cobra.MaximumNArgs(1),
 		Run: func(
 			o *cobra.Command,

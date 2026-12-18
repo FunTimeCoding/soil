@@ -4,6 +4,8 @@ import (
 	"context"
 	soilFace "github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/provision/face"
+	"github.com/funtimecoding/soil/pkg/provision/pause_store"
+	"github.com/funtimecoding/soil/pkg/provision/store"
 	"github.com/funtimecoding/soil/pkg/provision/types/change"
 	"github.com/funtimecoding/soil/pkg/provision/types/command_run"
 )
@@ -30,4 +32,6 @@ type Option struct {
 	) (*command_run.Run, error)
 	Downstream []face.Downstream
 	Registry   soilFace.ProcessRegistry
+	Runs       *store.Store
+	Pauses     *pause_store.Store
 }

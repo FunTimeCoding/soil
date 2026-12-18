@@ -10,29 +10,29 @@ func TSDB(v v1.TSDBResult) *SlimTSDB {
 	}
 
 	for _, s := range v.SeriesCountByMetricName {
-		result.SeriesCountByMetricName = append(
-			result.SeriesCountByMetricName,
+		result.MetricSeriesCounts = append(
+			result.MetricSeriesCounts,
 			SlimStat{Name: s.Name, Value: s.Value},
 		)
 	}
 
 	for _, s := range v.LabelValueCountByLabelName {
-		result.LabelValueCountByLabelName = append(
-			result.LabelValueCountByLabelName,
+		result.LabelValueCounts = append(
+			result.LabelValueCounts,
 			SlimStat{Name: s.Name, Value: s.Value},
 		)
 	}
 
 	for _, s := range v.MemoryInBytesByLabelName {
-		result.MemoryInBytesByLabelName = append(
-			result.MemoryInBytesByLabelName,
+		result.LabelMemoryBytes = append(
+			result.LabelMemoryBytes,
 			SlimStat{Name: s.Name, Value: s.Value},
 		)
 	}
 
 	for _, s := range v.SeriesCountByLabelValuePair {
-		result.SeriesCountByLabelValuePair = append(
-			result.SeriesCountByLabelValuePair,
+		result.LabelPairSeriesCounts = append(
+			result.LabelPairSeriesCounts,
 			SlimStat{Name: s.Name, Value: s.Value},
 		)
 	}

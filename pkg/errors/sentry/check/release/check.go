@@ -1,16 +1,18 @@
 package release
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/check/release/option"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/face"
 )
 
 func Check(
+	x context.Context,
 	o *option.Release,
 	c face.SentryClient,
 ) {
-	releases := collect(c, o)
+	releases := collect(x, c, o)
 
 	for _, r := range releases {
 		console.Format(

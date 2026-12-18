@@ -11,13 +11,14 @@ import (
 func GracefulShutdown(
 	c context.Context,
 	s *http.Server,
+	d time.Duration,
 	verbose bool,
 ) {
 	if verbose {
 		log.Println("shutdown with timeout")
 	}
 
-	o, cancel := context.WithTimeout(c, 5*time.Second)
+	o, cancel := context.WithTimeout(c, d)
 	defer cancel()
 	e := s.Shutdown(o)
 

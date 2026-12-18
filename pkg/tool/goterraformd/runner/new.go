@@ -5,6 +5,7 @@ import (
 	kubernetesFace "github.com/funtimecoding/soil/pkg/kubernetes/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	provisionFace "github.com/funtimecoding/soil/pkg/provision/face"
+	"github.com/funtimecoding/soil/pkg/provision/pause_store"
 	"github.com/funtimecoding/soil/pkg/provision/runner"
 	"github.com/funtimecoding/soil/pkg/provision/store"
 	"github.com/funtimecoding/soil/pkg/provision/types/runner_option"
@@ -17,6 +18,7 @@ import (
 func New(
 	o *option.Terraform,
 	s *store.Store,
+	p *pause_store.Store,
 	l *logger.Logger,
 	r face.Reporter,
 	registry face.ProcessRegistry,
@@ -40,7 +42,6 @@ func New(
 		stateLeaseName:     o.StateLease,
 	}
 	result.metrics = metric.New(y, result.stateLease)
-	result.seedLastSuccess()
 	result.provision = runner.New(
 		runner_option.Option{
 			Repository:      o.Repository,
@@ -53,6 +54,8 @@ func New(
 			ChangeFunction:  result.changes,
 			Downstream:      downstream,
 			Registry:        registry,
+			Runs:            s,
+			Pauses:          p,
 		},
 		l,
 		r,

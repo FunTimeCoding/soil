@@ -11,7 +11,7 @@ func (c *Client) CallToolRaw(
 	}
 
 	return c.session.CallTool(
-		c.context,
+		c.t.Context(),
 		&mcp.CallToolParams{Name: name, Arguments: arguments},
 	)
 }

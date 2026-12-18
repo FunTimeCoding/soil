@@ -17,6 +17,7 @@ func (s *Server) PostTrigger(
 	request := trigger.Request{
 		Update:     r.Body.Update,
 		Parameters: map[string]any{},
+		Downstream: len(r.Body.Changes) > 0 || r.Body.Hosts != nil,
 	}
 
 	if len(r.Body.Changes) > 0 {

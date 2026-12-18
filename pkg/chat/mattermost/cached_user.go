@@ -3,6 +3,7 @@ package mattermost
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
+	"github.com/funtimecoding/soil/pkg/chat/mattermost/types/user_query"
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
@@ -10,8 +11,8 @@ func (c *Client) cachedUser(
 	x context.Context,
 	identifier string,
 ) (*model.User, error) {
-	if c.user.HasIdentifier(identifier) {
-		return c.user.ByIdentifier(identifier), nil
+	if u := c.user.User(user_query.New().Identifier(identifier)); u != nil {
+		return u, nil
 	}
 
 	result, r, e := c.client.GetUser(

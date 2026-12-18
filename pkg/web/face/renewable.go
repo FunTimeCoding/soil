@@ -1,6 +1,8 @@
 package face
 
+import "context"
+
 type Renewable interface {
 	Authorizer
-	Renew() error
+	Renew(x context.Context) error
 }

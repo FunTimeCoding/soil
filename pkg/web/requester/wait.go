@@ -1,11 +1,11 @@
 package requester
 
 import (
-	"github.com/funtimecoding/soil/pkg/web/requester/request"
+	"context"
 	"time"
 )
 
-func (r *Requester) wait(q *request.Request) error {
+func (r *Requester) wait(x context.Context) error {
 	if r.pace == nil {
 		return nil
 	}
@@ -15,10 +15,10 @@ func (r *Requester) wait(q *request.Request) error {
 	defer timer.Stop()
 
 	select {
-	case <-q.Context.Done():
+	case <-x.Done():
 		reservation.Cancel()
 
-		return q.Context.Err()
+		return x.Err()
 	case <-timer.C:
 		return nil
 	}

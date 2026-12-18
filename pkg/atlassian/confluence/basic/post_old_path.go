@@ -13,7 +13,8 @@ func (c *Client) PostOldPath(
 	body string,
 ) error {
 	_, e := c.old.Bytes(
-		request.New(http.MethodPost, path).WithContext(x).WithBody(
+		x,
+		request.New(http.MethodPost, path).WithBody(
 			webConstant.Object,
 			[]byte(body),
 		),

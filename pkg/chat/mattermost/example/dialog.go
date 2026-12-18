@@ -35,5 +35,10 @@ func Dialog(x context.Context) {
 	console.Line("Cancel server with Ctrl-C")
 	<-x.Done()
 	console.Line("Shutdown server")
-	web.GracefulShutdown(context.WithoutCancel(x), s, false)
+	web.GracefulShutdown(
+		context.WithoutCancel(x),
+		s,
+		webConstant.ShutdownTimeout,
+		false,
+	)
 }

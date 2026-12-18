@@ -1,12 +1,14 @@
 package github
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/github/issue"
 	"github.com/funtimecoding/soil/pkg/github/refusal"
 )
 
 func (c *Client) SearchIssue(
+	x context.Context,
 	query string,
 	a ...any,
 ) ([]*issue.Issue, error) {
@@ -14,7 +16,7 @@ func (c *Client) SearchIssue(
 		query = fmt.Sprintf(query, a...)
 	}
 
-	result, _, e := c.client.Search.Issues(c.context, query, nil)
+	result, _, e := c.client.Search.Issues(x, query, nil)
 
 	if e != nil {
 		return nil, refusal.Classify(e)

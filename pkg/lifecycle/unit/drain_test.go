@@ -143,7 +143,7 @@ func TestServerShutdownCountsAgainstGrace(t *testing.T) {
 	r := requester.New(locator.NewOrigin(target)).WithClient(o.Client())
 	defer r.Close()
 	go func() {
-		response, e := r.Exchange(request.Absolute(target))
+		response, e := r.Exchange(t.Context(), request.Absolute(target))
 
 		if e != nil {
 			return

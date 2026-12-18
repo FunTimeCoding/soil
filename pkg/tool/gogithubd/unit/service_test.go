@@ -1,7 +1,9 @@
 package unit
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gogithubd/types/run_key"
 	"github.com/funtimecoding/soil/pkg/tool/gogithubd/unit/service_tester"
 	"testing"
@@ -33,6 +35,19 @@ func TestLatestKeepsNewestCompletedRun(t *testing.T) {
 			Branch:     "main",
 		}].Conclusion,
 	)
+}
+
+func TestInterruptedLatestNeverListsRepositories(t *testing.T) {
+	o := service_tester.New(t)
+	o.Source.AddRun(
+		"bravo",
+		service_tester.WorkflowRun(1, "main", "completed", "success"),
+	)
+	x, cancel := context.WithCancel(t.Context())
+	cancel()
+	v, e := o.Service().Latest(x)
+	assert.True(t, errors.Canceled(e))
+	assert.Integer(t, 0, len(v))
 }
 
 func TestLatestSkipsRunInProgress(t *testing.T) {

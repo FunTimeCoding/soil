@@ -12,5 +12,8 @@ const (
 	SendPingTimeout           = 30 * time.Second
 	PingTimeout               = 15 * time.Second
 	KeepAlive                 = 30 * time.Second
+	ShutdownTimeout           = 5 * time.Second
+	ShutdownTestTimeout       = 2 * time.Second
+	CancelTestWait            = 100 * time.Millisecond
 	MaximumIdle               = 100
 )

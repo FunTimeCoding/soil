@@ -19,8 +19,8 @@ func TestLeaseResolvesByAddress(t *testing.T) {
 	)
 	v := c.CollectLeases(f)
 	assert.Count(t, 1, v)
-	assert.String(t, "delta", v[0].PlaceName)
-	assert.String(t, "dcim.device", v[0].PlaceKind)
+	assert.String(t, "delta", v[0].HostName)
+	assert.String(t, "dcim.device", v[0].HostKind)
 }
 
 func TestLeaseResolvesByHardwareAddressWhenAddressIsUnknown(t *testing.T) {
@@ -34,8 +34,8 @@ func TestLeaseResolvesByHardwareAddressWhenAddressIsUnknown(t *testing.T) {
 		true,
 	)
 	v := c.CollectLeases(f)
-	assert.String(t, "echo", v[0].PlaceName)
-	assert.String(t, "virtualization.virtualmachine", v[0].PlaceKind)
+	assert.String(t, "echo", v[0].HostName)
+	assert.String(t, "virtualization.virtualmachine", v[0].HostKind)
 }
 
 func TestLeaseNeverResolvesByHostname(t *testing.T) {
@@ -49,7 +49,7 @@ func TestLeaseNeverResolvesByHostname(t *testing.T) {
 		false,
 	)
 	v := c.CollectLeases(f)
-	assert.String(t, "", v[0].PlaceKind)
+	assert.String(t, "", v[0].HostKind)
 	assert.String(t, "delta", v[0].Hostname)
 }
 
@@ -65,7 +65,7 @@ func TestLeaseKeepsUnclaimedHosts(t *testing.T) {
 	)
 	v := c.CollectLeases(f)
 	assert.Count(t, 1, v)
-	assert.String(t, "", v[0].PlaceKind)
+	assert.String(t, "", v[0].HostKind)
 	assert.String(t, "02:aa:bb:cc:dd:33", v[0].HardwareAddress)
 	assert.False(t, v[0].Reserved)
 }

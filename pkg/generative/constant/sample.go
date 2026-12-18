@@ -28,3 +28,5 @@ var FixtureAllowlist = []string{
 	"Bash(wc:*)",
 	"Read",
 }
+
+const InitializeRequest = `{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"alfa","version":"1.0.0"}}}`

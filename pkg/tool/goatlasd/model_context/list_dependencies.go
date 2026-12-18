@@ -11,9 +11,9 @@ import (
 func (s *Server) ListDependencies(
 	x context.Context,
 	_ mcp.CallToolRequest,
-	a argument.Place,
+	a argument.Host,
 ) (*mcp.CallToolResult, error) {
-	v, e := s.service.Dependencies(a.Place)
+	v, e := s.service.Dependencies(a.Host)
 
 	if e != nil {
 		return s.answerMessage(x, e, "dependencies not listed")

@@ -27,12 +27,6 @@ func New(
 				Buckets: prometheus.DefBuckets,
 			},
 		),
-		LastSuccess: prometheus.NewGauge(
-			prometheus.GaugeOpts{
-				Name: "terraform_last_success_timestamp_seconds",
-				Help: "Unix timestamp of the last successful terraform apply.",
-			},
-		),
 		LockCleared: prometheus.NewCounter(
 			prometheus.CounterOpts{
 				Name: "terraform_lock_cleared_total",
@@ -43,7 +37,6 @@ func New(
 	r.MustRegister(
 		m.RunsTotal,
 		m.ApplyDuration,
-		m.LastSuccess,
 		m.LockCleared,
 		prometheus.NewGaugeFunc(
 			prometheus.GaugeOpts{

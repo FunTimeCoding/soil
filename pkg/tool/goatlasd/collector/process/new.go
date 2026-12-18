@@ -10,5 +10,5 @@ func New(
 	g *peer.Guard,
 	place string,
 ) *Collector {
-	return &Collector{process: c, guard: g, place: place}
+	return &Collector{process: c, guard: g, host: place}
 }

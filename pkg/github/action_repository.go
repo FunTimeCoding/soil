@@ -1,16 +1,20 @@
 package github
 
-import "github.com/funtimecoding/soil/pkg/github/repository"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/github/repository"
+)
 
-func (c *Client) ActionRepository() ([]*repository.Repository, error) {
+func (c *Client) ActionRepository(x context.Context) ([]*repository.Repository, error) {
 	var result []*repository.Repository
-	u, e := c.User()
+	u, e := c.User(x)
 
 	if e != nil {
 		return nil, e
 	}
 
 	codes, f := c.SearchCode(
+		x,
 		"actions/checkout user:%s in:file language:yaml",
 		u.Name,
 	)

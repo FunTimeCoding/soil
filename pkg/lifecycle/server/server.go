@@ -19,6 +19,7 @@ type Server struct {
 	listener     net.Listener
 	protected    bool
 	writeTimeout time.Duration
+	shutdown     time.Duration
 	certificate  string
 	key          string
 	profiling    bool

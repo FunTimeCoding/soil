@@ -13,15 +13,13 @@ func (c *Client) Post(
 	v url.Values,
 	body any,
 ) error {
-	q := c.classified(
-		request.New(http.MethodPost, path).WithContext(x).WithParameters(v),
-	)
+	q := c.classified(request.New(http.MethodPost, path).WithParameters(v))
 
 	if body != nil {
 		q.WithNotation(body)
 	}
 
-	_, e := c.requester.Bytes(q)
+	_, e := c.requester.Bytes(x, q)
 
 	return e
 }

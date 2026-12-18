@@ -17,7 +17,7 @@ func TestPackagesReadsList(t *testing.T) {
 		t,
 		upstream_server.WithAnswer(`["Pamd64 charlie 1.2.3 abc"]`),
 	)
-	result, e := aptly_tester.New(t, s.URL).Packages("delta")
+	result, e := aptly_tester.New(t, s.URL).Packages(t.Context(), "delta")
 	assert.FatalOnError(t, e)
 	assert.Strings(t, []string{"Pamd64 charlie 1.2.3 abc"}, result)
 	r := s.Last()
@@ -34,7 +34,7 @@ func TestRefusedPackagesIsErrorNotPanic(t *testing.T) {
 		upstream_server.WithStatus(http.StatusUnauthorized),
 		upstream_server.WithAnswer(`{"error":"authorization required"}`),
 	)
-	_, e := aptly_tester.New(t, s.URL).Packages("delta")
+	_, e := aptly_tester.New(t, s.URL).Packages(t.Context(), "delta")
 	assert.True(t, unexpected.Is(e))
 	assert.StringContains(t, "authorization required", e.Error())
 }
@@ -43,7 +43,10 @@ func TestUploadSendsMultipart(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer(`["echo.deb"]`))
 	path := filepath.Join(t.TempDir(), "echo.deb")
 	assert.FatalOnError(t, os.WriteFile(path, []byte("foxtrot"), 0o600))
-	assert.FatalOnError(t, aptly_tester.New(t, s.URL).Upload("golf", path))
+	assert.FatalOnError(
+		t,
+		aptly_tester.New(t, s.URL).Upload(t.Context(), "golf", path),
+	)
 	r := s.Last()
 	assert.String(t, "/api/files/golf", r.URL.Path)
 	assert.True(
@@ -54,6 +57,10 @@ func TestUploadSendsMultipart(t *testing.T) {
 
 func TestMissingUploadFileIsError(t *testing.T) {
 	s := upstream_server.New(t)
-	e := aptly_tester.New(t, s.URL).Upload("golf", "/nonexistent/hotel.deb")
+	e := aptly_tester.New(t, s.URL).Upload(
+		t.Context(),
+		"golf",
+		"/nonexistent/hotel.deb",
+	)
 	assert.Error(t, e)
 }

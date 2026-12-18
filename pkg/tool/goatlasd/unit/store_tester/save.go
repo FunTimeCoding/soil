@@ -3,8 +3,8 @@ package store_tester
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/placement"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/place"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/workload"
 	"time"
 )
 
@@ -16,13 +16,13 @@ func (o *Tester) Save(
 	o.t.Helper()
 	assert.FatalOnError(
 		o.t,
-		o.Store.SavePlacement(
-			placement.New(
+		o.Store.SaveWorkload(
+			workload.New(
 				source,
 				constant.KindService,
 				constant.FixtureScope,
 				name,
-				place.New(
+				host.New(
 					constant.FixtureDeviceNode,
 					1,
 					constant.FixtureDeviceNode,

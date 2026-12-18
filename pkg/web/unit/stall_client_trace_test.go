@@ -18,8 +18,8 @@ func TestUntracedClientSendsNoTrace(t *testing.T) {
 	p := stall_client.New().Build()
 	defer p.Close()
 	r, e := requester_tester.New(t, s.URL).WithClient(p.Client()).Exchange(
-		request.Get(constant.RootPath).
-			WithContext(trace_tester.Context(t, nil)),
+		trace_tester.Context(t, nil),
+		request.Get(constant.RootPath),
 	)
 	assert.FatalOnError(t, e)
 	errors.PanicClose(r.Body)
@@ -32,8 +32,8 @@ func TestTracedClientSendsTrace(t *testing.T) {
 	p := stall_client.New().Traced().Build()
 	defer p.Close()
 	r, e := requester_tester.New(t, s.URL).WithClient(p.Client()).Exchange(
-		request.Get(constant.RootPath).
-			WithContext(trace_tester.Context(t, nil)),
+		trace_tester.Context(t, nil),
+		request.Get(constant.RootPath),
 	)
 	assert.FatalOnError(t, e)
 	errors.PanicClose(r.Body)

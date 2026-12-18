@@ -9,8 +9,9 @@ import (
 )
 
 func collect(
+	x context.Context,
 	c face.GitLabClient,
 	o *option.Job,
 ) []*job.Job {
-	return monitor.OnlyConcerns(c.MustJobs(context.Background()), o.All)
+	return monitor.OnlyConcerns(c.MustJobs(x), o.All)
 }

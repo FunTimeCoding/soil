@@ -3,6 +3,7 @@ package jira
 import (
 	"context"
 	"github.com/andygrunwald/go-jira"
+	"github.com/funtimecoding/soil/pkg/atlassian/jira/types/field_query"
 )
 
 func (c *Client) SetField(
@@ -17,7 +18,7 @@ func (c *Client) SetField(
 		return e
 	}
 
-	i.Fields.Unknowns.Set(m.ByName(name).Key, value)
+	i.Fields.Unknowns.Set(m.Field(field_query.New().Name(name)).Key, value)
 
 	return nil
 }

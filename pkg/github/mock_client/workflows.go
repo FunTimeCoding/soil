@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/github/workflow"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/github/workflow"
+)
 
 func (c *Client) Workflows(
+	_ context.Context,
 	_ string,
 	_ string,
 ) ([]*workflow.Workflow, error) {

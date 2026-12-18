@@ -14,10 +14,11 @@ func (c *Client) SendText(
 	text string,
 ) error {
 	r, e := c.requester.Send(
+		x,
 		request.New(
 			http.MethodPost,
 			fmt.Sprintf("/sessions/%s/send", identifier),
-		).WithContext(x).WithNotation(map[string]string{"text": text}),
+		).WithNotation(map[string]string{"text": text}),
 	)
 
 	if e != nil {

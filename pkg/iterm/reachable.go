@@ -8,7 +8,7 @@ import (
 )
 
 func (c *Client) Reachable(x context.Context) error {
-	r, e := c.requester.Send(request.Get("/sessions").WithContext(x))
+	r, e := c.requester.Send(x, request.Get("/sessions"))
 
 	if e != nil {
 		return fmt.Errorf("reach bridge: %w", e)

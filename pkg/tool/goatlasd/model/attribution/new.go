@@ -1,12 +1,12 @@
 package attribution
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/place"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host"
 	"time"
 )
 
 func New(
-	p *place.Place,
+	p *host.Host,
 	seenAt time.Time,
 ) *Attribution {
 	result := &Attribution{SeenAt: seenAt}
@@ -15,9 +15,9 @@ func New(
 		return result
 	}
 
-	result.PlaceKind = p.Kind
-	result.PlaceIdentifier = p.Identifier
-	result.PlaceName = p.Name
+	result.HostKind = p.Kind
+	result.HostIdentifier = p.Identifier
+	result.HostName = p.Name
 
 	return result
 }

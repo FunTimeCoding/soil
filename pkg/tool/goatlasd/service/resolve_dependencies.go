@@ -11,13 +11,13 @@ func (s *Service) resolveDependencies(
 	x context.Context,
 	v []*dependency.Dependency,
 ) error {
-	g, e := s.latestGazetteer(x)
+	g, e := s.latestIndex(x)
 
 	if e != nil {
 		return e
 	}
 
-	presences, f := s.store.Presences()
+	presences, f := s.store.PowerStates()
 
 	if f != nil {
 		return f
@@ -26,11 +26,11 @@ func (s *Service) resolveDependencies(
 	away := map[string]bool{}
 
 	for _, p := range presences {
-		away[p.PlaceName] = p.State != constant.PresenceAwake
+		away[p.HostName] = p.State != constant.PowerStateAwake
 	}
 
 	for _, d := range v {
-		p, okay := s.resolveDependency(x, g, d.Host)
+		p, okay := s.resolveDependency(x, g, d.Target)
 
 		if !okay {
 			d.Attribution = *attribution.New(nil, d.SeenAt)

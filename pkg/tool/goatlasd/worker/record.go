@@ -15,11 +15,11 @@ func (w *Worker) record(o *outcome.Outcome) {
 		w.logger.Plain(constant.SourceAwayFormat, o.Source, o.Error)
 	case o.Error != nil:
 		w.reporter.CaptureException(o.Error)
-	case o.Sightings:
-		w.metric.SetSightings(o.Source, o.Count)
-		w.metric.CountSweptSightings(o.Source, o.Swept)
+	case o.Leases:
+		w.metric.SetLeases(o.Source, o.Count)
+		w.metric.CountSweptLeases(o.Source, o.Swept)
 	default:
-		w.metric.SetPlacements(o.Source, o.Count)
-		w.metric.CountSweptPlacements(o.Source, o.Swept)
+		w.metric.SetWorkloads(o.Source, o.Count)
+		w.metric.CountSweptWorkloads(o.Source, o.Swept)
 	}
 }

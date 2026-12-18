@@ -33,8 +33,8 @@ func main() {
 				jira.WatchedState(x)
 				jira.CustomValue(x)
 				token_check.TokenCheck(x)
-				opsgenie.AddResponder()
-				opsgenie.Alert()
+				opsgenie.AddResponder(x)
+				opsgenie.Alert(x)
 			}
 		},
 	)

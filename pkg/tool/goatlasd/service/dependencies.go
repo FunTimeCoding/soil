@@ -12,7 +12,7 @@ func (s *Service) Dependencies(place string) ([]*dependency.Dependency, error) {
 	result := []*dependency.Dependency{}
 
 	for _, d := range v {
-		if d.PlaceName == place {
+		if d.HostName == place {
 			result = append(result, d)
 		}
 	}

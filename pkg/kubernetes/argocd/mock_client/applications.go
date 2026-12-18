@@ -1,8 +1,17 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/kubernetes/argocd/application"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/kubernetes/argocd/application"
+)
 
-func (c *Client) Applications() ([]*application.Application, error) {
+func (c *Client) Applications(
+	x context.Context,
+) ([]*application.Application, error) {
+	if e := x.Err(); e != nil {
+		return nil, e
+	}
+
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

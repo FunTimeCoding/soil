@@ -1,15 +1,16 @@
 package github
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/github/constant"
 	"github.com/funtimecoding/soil/pkg/github/container"
 	"github.com/funtimecoding/soil/pkg/github/refusal"
 	"github.com/google/go-github/v93/github"
 )
 
-func (c *Client) Packages(user string) ([]*container.Container, error) {
+func (c *Client) Packages(x context.Context, user string) ([]*container.Container, error) {
 	result, _, e := c.client.Users.ListPackages(
-		c.context,
+		x,
 		user,
 		&github.PackageListOptions{
 			PackageType: new(constant.ContainerPackageType),

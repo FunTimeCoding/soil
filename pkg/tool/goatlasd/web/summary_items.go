@@ -8,7 +8,7 @@ import (
 )
 
 func (*Server) summaryItems(
-	places []*result.Place,
+	places []*result.Host,
 	unclaimed int,
 ) []string {
 	placements := 0
@@ -18,11 +18,11 @@ func (*Server) summaryItems(
 	}
 
 	return []string{
-		component.Counted(len(places), constant.PlaceWord, constant.PlacesWord),
+		component.Counted(len(places), constant.HostWord, constant.HostsWord),
 		component.Counted(
 			placements,
-			constant.PlacementWord,
-			constant.PlacementsWord,
+			constant.WorkloadWord,
+			constant.WorkloadsWord,
 		),
 		fmt.Sprintf(constant.UnclaimedSummary, unclaimed),
 	}

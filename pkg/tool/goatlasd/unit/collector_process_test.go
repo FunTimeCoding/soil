@@ -6,19 +6,19 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/process"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/collector_tester"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/gazetteer_tester"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/host_index_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/peer_tester"
 	"testing"
 )
 
-func TestProcessPlacesOnlyRunningEntries(t *testing.T) {
+func TestProcessCollectsOnlyRunningEntries(t *testing.T) {
 	f := collector_tester.New(t).ProcessClient()
 	collector_tester.AddProcess(f, "gosublimed", true)
 	collector_tester.AddProcess(f, "goflightd", false)
 	collector_tester.AddProcess(f, "goqueryd", true)
 	v, e := process.New(f, peer_tester.NewGuard(t, f), "delta").Collect(
 		context.Background(),
-		gazetteer_tester.NewGazetteer(),
+		host_index_tester.NewIndex(),
 	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 2, v)
@@ -26,17 +26,17 @@ func TestProcessPlacesOnlyRunningEntries(t *testing.T) {
 	assert.String(t, "goqueryd", v[1].Name)
 }
 
-func TestProcessPlacesOnConfiguredMachine(t *testing.T) {
+func TestProcessCollectsOnConfiguredMachine(t *testing.T) {
 	f := collector_tester.New(t).ProcessClient()
 	collector_tester.AddProcess(f, "gosublimed", true)
 	v, e := process.New(
 		f,
 		peer_tester.NewGuard(t, f),
 		constant.FixtureVirtualMachineNode,
-	).Collect(context.Background(), gazetteer_tester.NewGazetteer())
+	).Collect(context.Background(), host_index_tester.NewIndex())
 	assert.FatalOnError(t, e)
-	assert.String(t, "echo", v[0].PlaceName)
-	assert.String(t, "virtualization.virtualmachine", v[0].PlaceKind)
+	assert.String(t, "echo", v[0].HostName)
+	assert.String(t, "virtualization.virtualmachine", v[0].HostKind)
 	assert.String(t, "goprocessd", v[0].Source)
 }
 
@@ -45,7 +45,7 @@ func TestProcessRefusesUnknownMachine(t *testing.T) {
 	collector_tester.AddProcess(f, "gosublimed", true)
 	_, e := process.New(f, peer_tester.NewGuard(t, f), "nowhere").Collect(
 		context.Background(),
-		gazetteer_tester.NewGazetteer(),
+		host_index_tester.NewIndex(),
 	)
 	assert.Error(t, e)
 }
@@ -55,7 +55,7 @@ func TestProcessCarriesNoScope(t *testing.T) {
 	collector_tester.AddProcess(f, "gosublimed", true)
 	v, e := process.New(f, peer_tester.NewGuard(t, f), "delta").Collect(
 		context.Background(),
-		gazetteer_tester.NewGazetteer(),
+		host_index_tester.NewIndex(),
 	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "", v[0].Scope)

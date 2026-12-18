@@ -13,7 +13,7 @@ func (c *Client) ListDependencies(
 	p := &client.ListDependenciesParams{}
 
 	if place != "" {
-		p.Place = &place
+		p.Host = &place
 	}
 
 	r, e := c.client.ListDependenciesWithResponse(x, p)

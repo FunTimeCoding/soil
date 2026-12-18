@@ -10,6 +10,7 @@ import (
 )
 
 func New(
+	x context.Context,
 	port int,
 	verbose bool,
 ) *Server {
@@ -19,9 +20,9 @@ func New(
 
 	m := http.NewServeMux()
 	result := &Server{
+		parent:     x,
 		verbose:    verbose,
 		port:       port,
-		context:    context.Background(),
 		server:     web.ServerPort(m, port),
 		callbackCh: make(chan string, 1),
 		errorCh:    make(chan error, 1),

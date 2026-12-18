@@ -4,6 +4,7 @@ import (
 	"context"
 	goclaudedConstant "github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/store/subscription"
+	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/types/subscription_query"
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
@@ -24,7 +25,7 @@ func (s *Service) Subscribe(
 		root = p.RootId
 	}
 
-	existing, e := s.store.ByRoot(root)
+	existing, e := s.store.Subscriptions(subscription_query.New().Root(root))
 
 	if e != nil {
 		return nil, false, e

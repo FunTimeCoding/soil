@@ -2,16 +2,16 @@ package label
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/gazetteer"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/placement"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host_index"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/workload"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/client"
 	"time"
 )
 
 func (c *Collector) Collect(
 	q context.Context,
-	_ *gazetteer.Gazetteer,
-) ([]*placement.Placement, error) {
+	_ *host_index.Index,
+) ([]*workload.Workload, error) {
 	var devices []*client.Device
 	var machines []*client.VirtualMachine
 	e := c.guard.Attempt(
@@ -36,7 +36,7 @@ func (c *Collector) Collect(
 	now := time.Now()
 
 	return append(
-		devicePlacements(devices, now),
-		virtualPlacements(machines, now)...,
+		deviceWorkloads(devices, now),
+		virtualWorkloads(machines, now)...,
 	), nil
 }

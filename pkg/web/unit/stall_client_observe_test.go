@@ -52,11 +52,11 @@ func TestStallClientObservesDefaultPort(t *testing.T) {
 	cancel()
 	_, e := requester_tester.New(t, "https://charlie.example/").
 		WithClient(p.Client()).
-		Exchange(request.Get(constant.RootPath).WithContext(x))
+		Exchange(x, request.Get(constant.RootPath))
 	assert.Error(t, e)
 	_, e = requester_tester.New(t, "http://charlie.example/").
 		WithClient(p.Client()).
-		Exchange(request.Get(constant.RootPath).WithContext(x))
+		Exchange(x, request.Get(constant.RootPath))
 	assert.Error(t, e)
 	assert.Strings(
 		t,
@@ -83,11 +83,11 @@ func TestStallClientObservesTimeoutAndCancel(t *testing.T) {
 	x, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
 	defer cancel()
 	r := requester_tester.New(t, s.URL).WithClient(p.Client())
-	_, e := r.Exchange(request.Get(constant.RootPath).WithContext(x))
+	_, e := r.Exchange(x, request.Get(constant.RootPath))
 	assert.Error(t, e)
 	y, stop := context.WithCancel(context.Background())
 	time.AfterFunc(100*time.Millisecond, stop)
-	_, e = r.Exchange(request.Get(constant.RootPath).WithContext(y))
+	_, e = r.Exchange(y, request.Get(constant.RootPath))
 	assert.Error(t, e)
 	assert.Any(
 		t,

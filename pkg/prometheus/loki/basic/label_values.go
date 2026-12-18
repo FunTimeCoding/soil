@@ -1,6 +1,7 @@
 package basic
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	"github.com/funtimecoding/soil/pkg/prometheus/constant"
 	"github.com/funtimecoding/soil/pkg/prometheus/loki/basic/response"
@@ -9,6 +10,7 @@ import (
 )
 
 func (c *Client) LabelValues(
+	x context.Context,
 	start time.Time,
 	end time.Time,
 	label string,
@@ -16,6 +18,7 @@ func (c *Client) LabelValues(
 	r := response.NewList()
 
 	if e := c.Get(
+		x,
 		c.base.Copy().Path(
 			"%s/%s%s",
 			constant.LokiLabel,

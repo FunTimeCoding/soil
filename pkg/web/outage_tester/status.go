@@ -22,8 +22,7 @@ func (o *Tester) status(
 		join.Empty(fillPath(path, parameters), query(operation, parameters)),
 	).
 		WithMethod(method).
-		WithHeader(constant.ContentTypeHeader, constant.Object).
-		WithContext(o.t.Context())
+		WithHeader(constant.ContentTypeHeader, constant.Object)
 
 	if method != http.MethodGet && method != http.MethodDelete {
 		v, okay := bodies[operation.OperationID]
@@ -35,7 +34,7 @@ func (o *Tester) status(
 		q.WithBody(constant.Object, []byte(v))
 	}
 
-	r, e := s.Requester(o.t).Exchange(q)
+	r, e := s.Requester(o.t).Exchange(o.t.Context(), q)
 
 	if e != nil {
 		return 0, e

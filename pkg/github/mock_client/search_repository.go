@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/github/repository"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/github/repository"
+)
 
 func (c *Client) SearchRepository(
+	_ context.Context,
 	_ string,
 	_ ...any,
 ) ([]*repository.Repository, error) {

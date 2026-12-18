@@ -1,7 +1,6 @@
 package opsgenie
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/opsgenie/alert/alert_enricher"
 	"github.com/funtimecoding/soil/pkg/atlassian/opsgenie/alert/detail"
 	"github.com/funtimecoding/soil/pkg/atlassian/opsgenie/client"
@@ -11,9 +10,9 @@ import (
 )
 
 type Client struct {
-	context           context.Context
 	webHost           string
 	teamMap           *team_map.Map
+	teamKeys          map[string]string
 	userMap           *user_map.Map
 	userClient        *client.Client
 	teamClient        *client.Client

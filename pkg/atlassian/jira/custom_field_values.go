@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/custom_field_value"
+	"github.com/funtimecoding/soil/pkg/atlassian/jira/types/field_query"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/notation"
 )
@@ -20,7 +21,7 @@ func (c *Client) CustomFieldValues(
 		return nil, e
 	}
 
-	f := m.ByName(fieldName)
+	f := m.Field(field_query.New().Name(fieldName))
 
 	if f == nil {
 		return nil, not_found.New("field", fieldName)

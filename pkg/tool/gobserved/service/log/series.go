@@ -21,8 +21,8 @@ func (s *Service) Series(
 		s,
 		x,
 		instance,
-		func(c face.LokiClient) ([]map[string]string, error) {
-			return c.SeriesLabels(match, from, to)
+		func(y context.Context, c face.LokiClient) ([]map[string]string, error) {
+			return c.SeriesLabels(y, match, from, to)
 		},
 	)
 }

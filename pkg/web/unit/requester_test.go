@@ -29,7 +29,11 @@ func TestNotationSendsAgentHeaderAndAuthorization(t *testing.T) {
 		WithUserAgent("bravo/1.0").
 		WithHeader(constant.AcceptHeader, "text/css").
 		WithAuthorizer(basic.New("charlie", "delta")).
-		Notation(request.Get("/items").WithParameter("page", "2"), &out)
+		Notation(
+			t.Context(),
+			request.Get("/items").WithParameter("page", "2"),
+			&out,
+		)
 	assert.FatalOnError(t, e)
 	assert.String(t, "alfa", out.Name)
 	r := s.Last()
@@ -44,7 +48,10 @@ func TestNotationSendsAgentHeaderAndAuthorization(t *testing.T) {
 
 func TestMissingIsNotFound(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithStatus(http.StatusNotFound))
-	_, e := requester_tester.New(t, s.URL).Bytes(request.Get("/missing"))
+	_, e := requester_tester.New(t, s.URL).Bytes(
+		t.Context(),
+		request.Get("/missing"),
+	)
 	assert.True(t, not_found.Is(e))
 }
 
@@ -54,7 +61,10 @@ func TestRefusalCarriesSitesReason(t *testing.T) {
 		upstream_server.WithStatus(http.StatusBadRequest),
 		upstream_server.WithAnswer(`{"message":"quota spent"}`),
 	)
-	_, e := requester_tester.New(t, s.URL).Bytes(request.Get("/items"))
+	_, e := requester_tester.New(t, s.URL).Bytes(
+		t.Context(),
+		request.Get("/items"),
+	)
 	assert.True(t, unexpected.Is(e))
 	assert.StringContains(t, "status: 400: quota spent", e.Error())
 }
@@ -74,7 +84,7 @@ func TestRefusalCanBeReadBySite(t *testing.T) {
 				return validation.New("site says %s", body)
 			},
 		).
-		Bytes(request.Get("/items"))
+		Bytes(t.Context(), request.Get("/items"))
 	assert.True(t, validation.Is(e))
 	assert.String(t, "site says spent", e.Error())
 }
@@ -84,7 +94,7 @@ func TestTransportFailureHidesKey(t *testing.T) {
 	r := requester_tester.New(t, s.URL)
 	r.WithAuthorizer(query.New(url.Values{"api_key": {"secret"}}))
 	s.Close()
-	_, e := r.Bytes(request.Get("/items"))
+	_, e := r.Bytes(t.Context(), request.Get("/items"))
 	assert.True(t, unreachable.Is(e))
 	assert.StringNotContains(t, "secret", e.Error())
 }
@@ -98,7 +108,10 @@ func TestGetRetriesTransientStatus(t *testing.T) {
 		),
 		upstream_server.WithAnswer("alfa"),
 	)
-	b, e := requester_tester.New(t, s.URL).Bytes(request.Get("/items"))
+	b, e := requester_tester.New(t, s.URL).Bytes(
+		t.Context(),
+		request.Get("/items"),
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "alfa", string(b))
 	assert.Integer(t, 2, s.Count())
@@ -110,6 +123,7 @@ func TestPostIsSentOnce(t *testing.T) {
 		upstream_server.WithStatus(http.StatusServiceUnavailable),
 	)
 	_, e := requester_tester.New(t, s.URL).Bytes(
+		t.Context(),
 		request.PostForm("/items", url.Values{"name": {"alfa"}}),
 	)
 	assert.True(t, unavailable.Is(e))
@@ -126,7 +140,7 @@ func TestUnauthorizedRenewsOnce(t *testing.T) {
 	)
 	e := requester_tester.New(t, s.URL).
 		WithAuthorizer(a).
-		Notation(request.Get("/items"), &out)
+		Notation(t.Context(), request.Get("/items"), &out)
 	assert.FatalOnError(t, e)
 	assert.String(t, "alfa", out.Name)
 	assert.Integer(t, 1, a.Renewed)
@@ -141,7 +155,7 @@ func TestSecondUnauthorizedIsReturned(t *testing.T) {
 	)
 	_, e := requester_tester.New(t, s.URL).
 		WithAuthorizer(a).
-		Bytes(request.Get("/items"))
+		Bytes(t.Context(), request.Get("/items"))
 	assert.True(t, unexpected.Is(e))
 	assert.StringContains(t, "status: 401", e.Error())
 	assert.Integer(t, 1, a.Renewed)
@@ -151,7 +165,10 @@ func TestAbsoluteLocatorLeavesBase(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer("alfa"))
 	owned := requester.New(locator.New("unused.example"))
 	defer owned.Close()
-	b, e := owned.Bytes(request.Absolute(join.Empty(s.URL, "/files/a.png")))
+	b, e := owned.Bytes(
+		t.Context(),
+		request.Absolute(join.Empty(s.URL, "/files/a.png")),
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "alfa", string(b))
 	assert.String(t, "/files/a.png", s.Last().URL.Path)
@@ -162,6 +179,7 @@ func TestAbsoluteLocatorKeepsItsParameters(t *testing.T) {
 	owned := requester.New(locator.New("unused.example"))
 	defer owned.Close()
 	_, e := owned.Bytes(
+		t.Context(),
 		request.Absolute(join.Empty(s.URL, "/files/a.png?size=full")).
 			WithParameter("sid", "bravo"),
 	)

@@ -12,7 +12,7 @@ import (
 
 func TestApplicationsSendToken(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer(`{"items":[]}`))
-	_, e := argocd_tester.New(t, s.URL).Applications()
+	_, e := argocd_tester.New(t, s.URL).Applications(t.Context())
 	assert.FatalOnError(t, e)
 	r := s.Last()
 	assert.String(t, "/api/v1/applications", r.URL.Path)
@@ -31,7 +31,7 @@ func TestRefusalCarriesReason(t *testing.T) {
 			`{"error":"permission denied","code":7,"message":"permission denied"}`,
 		),
 	)
-	_, e := argocd_tester.New(t, s.URL).Applications()
+	_, e := argocd_tester.New(t, s.URL).Applications(t.Context())
 	assert.True(t, unexpected.Is(e))
 	assert.StringContains(t, "status: 403: permission denied", e.Error())
 }

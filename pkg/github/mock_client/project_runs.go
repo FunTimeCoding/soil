@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/github/run"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/github/run"
+)
 
 func (c *Client) ProjectRuns(
+	_ context.Context,
 	_ string,
 	_ string,
 ) ([]*run.Run, error) {

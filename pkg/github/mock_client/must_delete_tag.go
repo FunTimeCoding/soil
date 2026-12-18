@@ -1,11 +1,15 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
 func (c *Client) MustDeleteTag(
+	x context.Context,
 	owner string,
 	repository string,
 	name string,
 ) {
-	errors.PanicOnError(c.DeleteTag(owner, repository, name))
+	errors.PanicOnError(c.DeleteTag(x, owner, repository, name))
 }

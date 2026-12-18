@@ -11,6 +11,7 @@ import (
 	"net"
 	"sync"
 	"testing"
+	"time"
 )
 
 type Server struct {
@@ -27,4 +28,5 @@ type Server struct {
 	certificate *certificate_tester.Certificate
 	mounted     face.Mountable
 	closed      sync.Once
+	shutdown    time.Duration
 }

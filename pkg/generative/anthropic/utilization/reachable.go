@@ -11,9 +11,7 @@ import (
 )
 
 func (c *Client) Reachable(x context.Context) error {
-	response, e := c.requester.Send(
-		request.Get(webConstant.RootPath).WithContext(x),
-	)
+	response, e := c.requester.Send(x, request.Get(webConstant.RootPath))
 
 	if e == nil {
 		errors.LogClose(response.Body)

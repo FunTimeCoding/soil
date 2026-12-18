@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/github/pull_request"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/github/pull_request"
+)
 
 func (c *Client) BranchRequest(
+	_ context.Context,
 	_ string,
 	_ string,
 	_ string,

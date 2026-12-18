@@ -13,10 +13,8 @@ func (c *Client) CloseView(
 	identifier int,
 ) error {
 	r, e := c.requester.Send(
-		request.New(
-			http.MethodDelete,
-			fmt.Sprintf("/views/%d", identifier),
-		).WithContext(x),
+		x,
+		request.New(http.MethodDelete, fmt.Sprintf("/views/%d", identifier)),
 	)
 
 	if e != nil {

@@ -1,6 +1,7 @@
 package gomodule
 
 import (
+	"context"
 	"github.com/coreos/go-semver/semver"
 	"github.com/funtimecoding/soil/pkg/github"
 	githubConstant "github.com/funtimecoding/soil/pkg/github/constant"
@@ -12,6 +13,7 @@ import (
 )
 
 func updateContainerFile(
+	x context.Context,
 	directory string,
 	v *semver.Version,
 	token string,
@@ -28,6 +30,7 @@ func updateContainerFile(
 
 	if r := release.LatestCompatible(
 		c.MustReleases(
+			x,
 			githubConstant.DelveNamespace,
 			githubConstant.DelveRepository,
 		),

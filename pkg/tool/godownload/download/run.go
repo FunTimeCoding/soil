@@ -74,7 +74,7 @@ func Run(
 			).WithHeader(
 				gitlabConstant.PrivateTokenHeader,
 				o.Token,
-			).Write(o.Directory, f.FileName); h != nil {
+			).Write(x, o.Directory, f.FileName); h != nil {
 				return h
 			}
 		}

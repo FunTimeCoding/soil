@@ -14,11 +14,11 @@ func (c *Client) Post(
 	body any,
 	out any,
 ) error {
-	q := request.New(http.MethodPost, path).WithContext(x).WithParameters(v)
+	q := request.New(http.MethodPost, path).WithParameters(v)
 
 	if body != nil {
 		q.WithNotation(body)
 	}
 
-	return c.unwrap(q, out)
+	return c.unwrap(x, q, out)
 }

@@ -29,7 +29,7 @@ func TestServerSideEventOpensWithoutWrites(t *testing.T) {
 	defer server.Close()
 	response, e := requester_tester.New(t, server.URL).
 		WithClient(server.Client()).
-		Exchange(request.Get(constant.RootPath))
+		Exchange(t.Context(), request.Get(constant.RootPath))
 	errors.PanicOnError(e)
 	defer errors.PanicClose(response.Body)
 	assert.Integer(t, http.StatusOK, response.StatusCode)

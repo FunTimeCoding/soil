@@ -18,6 +18,7 @@ func TestFailedFormKeepsItsAlertAndValuesAtForm(t *testing.T) {
 
 	for range 2 {
 		r, f := s.Requester(t).Exchange(
+			t.Context(),
 			s.Target(constant.CreateGroupPath).
 				WithMethod(http.MethodPost).
 				WithBody(
@@ -32,7 +33,10 @@ func TestFailedFormKeepsItsAlertAndValuesAtForm(t *testing.T) {
 		location = r.Header.Get("Location")
 	}
 
-	g, h := s.Requester(t).Exchange(s.Target(location).HaltRedirects())
+	g, h := s.Requester(t).Exchange(
+		t.Context(),
+		s.Target(location).HaltRedirects(),
+	)
 	assert.FatalOnError(t, h)
 	defer errors.PanicClose(g.Body)
 	b, i := io.ReadAll(g.Body)

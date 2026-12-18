@@ -2,7 +2,7 @@ package service
 
 import (
 	"github.com/funtimecoding/soil/pkg/peer"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/lease"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/dhcp"
 	atlas "github.com/funtimecoding/soil/pkg/tool/goatlasd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/metric"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/store"
@@ -16,7 +16,7 @@ func New(
 	n netbox.Client,
 	netboxGuard *peer.Guard,
 	collectors []atlas.Collector,
-	l *lease.Collector,
+	l *dhcp.Collector,
 	retention time.Duration,
 	m *metric.Metric,
 ) *Service {

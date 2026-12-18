@@ -10,9 +10,10 @@ func (c *Client) Reachable(x context.Context) error {
 	var v map[string]any
 
 	return c.requester.Notation(
+		x,
 		request.Absolute(
 			c.base.Copy().Path(constant.LokiBuildInformation).String(),
-		).WithContext(x),
+		),
 		&v,
 	)
 }

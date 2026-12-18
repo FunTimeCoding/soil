@@ -14,9 +14,8 @@ func (c *Client) ReadScreen(
 	var result *screen.Screen
 
 	if e := c.requester.Notation(
-		request.Get(
-			fmt.Sprintf("/sessions/%s/screen", identifier),
-		).WithContext(x),
+		x,
+		request.Get(fmt.Sprintf("/sessions/%s/screen", identifier)),
 		&result,
 	); e != nil {
 		return screen.Stub(), fmt.Errorf("read screen: %w", e)

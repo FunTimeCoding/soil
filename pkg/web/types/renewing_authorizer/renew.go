@@ -1,6 +1,8 @@
 package renewing_authorizer
 
-func (a *Authorizer) Renew() error {
+import "context"
+
+func (a *Authorizer) Renew(_ context.Context) error {
 	a.Token = "fresh"
 	a.Renewed++
 

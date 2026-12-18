@@ -1,7 +1,6 @@
 package model_context_client
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"net/http"
 	"testing"
@@ -13,10 +12,9 @@ func New(
 	base http.RoundTripper,
 ) *Client {
 	t.Helper()
-	x := context.Background()
-	s, e := Session(x, endpoint, base)
+	s, e := Session(t.Context(), endpoint, base)
 	assert.FatalOnError(t, e)
-	result := &Client{t: t, context: x, session: s}
+	result := &Client{t: t, session: s}
 	t.Cleanup(result.Close)
 
 	return result

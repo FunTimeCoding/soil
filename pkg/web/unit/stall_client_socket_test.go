@@ -39,7 +39,7 @@ func TestStallClientSocketDialsPath(t *testing.T) {
 	defer p.Close()
 	b, g := requester_tester.New(t, "http://goprocessd/").
 		WithClient(p.Client()).
-		Bytes(request.Get(constant.RootPath))
+		Bytes(t.Context(), request.Get(constant.RootPath))
 	assert.FatalOnError(t, g)
 	assert.String(t, "bravo", string(b))
 }

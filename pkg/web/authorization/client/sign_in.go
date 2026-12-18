@@ -15,7 +15,7 @@ func (c *Client) SignIn(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	if e := c.ensureProvider(); e != nil {
+	if e := c.ensureProvider(r.Context()); e != nil {
 		c.fail(w, e, constant.ProviderDiscoveryFailed)
 
 		return

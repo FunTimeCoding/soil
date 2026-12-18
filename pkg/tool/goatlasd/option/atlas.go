@@ -18,7 +18,7 @@ type Atlas struct {
 	PostgresLocator string
 	Interval        time.Duration
 	Retention       time.Duration
-	ProcessPlace    string
+	ProcessHost     string
 	OutpostHosts    []string
 	Netbox          func() netbox.Client
 	Kubernetes      func() kubernetes.KubernetesClient

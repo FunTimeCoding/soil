@@ -1,6 +1,7 @@
 package frame_probe
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/browser/constant"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/errors"
@@ -22,7 +23,10 @@ func printNotation() {
 		).Insecure(),
 	).WithPool(stall_client.New().Untrusted().Build())
 	defer r.Close()
-	b, e := r.Bytes(request.Get(constant.ChromiumNotationPath))
+	b, e := r.Bytes(
+		context.Background(),
+		request.Get(constant.ChromiumNotationPath),
+	)
 	errors.PanicOnError(e)
 	console.Line(string(b))
 }

@@ -11,6 +11,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gogithubd/option"
 	"github.com/funtimecoding/soil/pkg/tool/gogithubd/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gogithubd/unit/service_tester"
+	"github.com/funtimecoding/soil/pkg/tool/gogithubd/worker"
 	"github.com/prometheus/client_golang/prometheus/testutil"
 	"go.uber.org/goleak"
 	"strings"
@@ -36,9 +37,10 @@ func TestClockGaugesOwnersLatestRuns(t *testing.T) {
 		service_tester.WorkflowRun(2, "main", "completed", "success"),
 	)
 
-	for _, w := range s.Daemon().Workers() {
-		w.Start()
-		w.Close()
+	for _, v := range s.Daemon().Workers() {
+		if w, okay := v.(*worker.Worker); okay {
+			w.Poll()
+		}
 	}
 
 	assert.FatalOnError(

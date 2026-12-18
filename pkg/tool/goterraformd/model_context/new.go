@@ -21,6 +21,7 @@ func New(
 		reporter: r,
 	}
 	result.register()
+	result.registerControl()
 
 	return result
 }

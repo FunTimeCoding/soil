@@ -1,0 +1,26 @@
+package lease
+
+import (
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/attribution"
+	"time"
+)
+
+func New(
+	source string,
+	hardwareAddress string,
+	address string,
+	hostname string,
+	reserved bool,
+	p *host.Host,
+	seenAt time.Time,
+) *Lease {
+	return &Lease{
+		Source:          source,
+		HardwareAddress: hardwareAddress,
+		Address:         address,
+		Hostname:        hostname,
+		Reserved:        reserved,
+		Attribution:     *attribution.New(p, seenAt),
+	}
+}

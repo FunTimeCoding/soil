@@ -1,23 +1,26 @@
 package requester
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/requester/request"
 	"io"
 	"net/http"
-	"time"
 )
 
-func (r *Requester) Send(q *request.Request) (*http.Response, error) {
+func (r *Requester) Send(
+	x context.Context,
+	q *request.Request,
+) (*http.Response, error) {
 	renewed := false
 
 	for attempt := 0; ; attempt++ {
-		if e := r.wait(q); e != nil {
+		if e := r.wait(x); e != nil {
 			return nil, e
 		}
 
-		h, e := r.build(q)
+		h, e := r.build(x, q)
 
 		if e != nil {
 			return nil, e
@@ -25,11 +28,13 @@ func (r *Requester) Send(q *request.Request) (*http.Response, error) {
 
 		response, e := r.client(q).Do(h)
 		retry := q.Idempotent() && attempt < constant.Retries &&
-			q.Context.Err() == nil
+			x.Err() == nil
 
 		if e != nil {
 			if retry && healable(e) {
-				time.Sleep(r.delay(attempt, nil))
+				if f := pause(x, r.delay(attempt, nil)); f != nil {
+					return nil, f
+				}
 
 				continue
 			}
@@ -66,7 +71,9 @@ func (r *Requester) Send(q *request.Request) (*http.Response, error) {
 		}
 
 		if retry && transient(response.StatusCode) {
-			time.Sleep(r.delay(attempt, response))
+			if g := pause(x, r.delay(attempt, response)); g != nil {
+				return nil, g
+			}
 
 			continue
 		}

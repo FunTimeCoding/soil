@@ -1,6 +1,7 @@
 package netboot
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/system/join"
@@ -8,6 +9,7 @@ import (
 )
 
 func Download(
+	x context.Context,
 	release string,
 	architecture string,
 	workDirectory string,
@@ -23,5 +25,5 @@ func Download(
 
 	l := Link(release, architecture)
 	fmt.Printf("Locator: %s\n", l)
-	file_download.New(l).MustWrite(workDirectory, name)
+	file_download.New(l).MustWrite(x, workDirectory, name)
 }

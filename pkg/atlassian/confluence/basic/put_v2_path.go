@@ -14,7 +14,8 @@ func (c *Client) PutV2Path(
 	out any,
 ) error {
 	return c.requester.Notation(
-		request.New(http.MethodPut, path).WithContext(x).WithBody(
+		x,
+		request.New(http.MethodPut, path).WithBody(
 			webConstant.Object,
 			[]byte(body),
 		),

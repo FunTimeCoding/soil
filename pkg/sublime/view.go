@@ -14,7 +14,8 @@ func (c *Client) View(
 	var result *view.View
 
 	if e := c.requester.Notation(
-		request.Get(fmt.Sprintf("/views/%d", identifier)).WithContext(x),
+		x,
+		request.Get(fmt.Sprintf("/views/%d", identifier)),
 		&result,
 	); e != nil {
 		return view.Stub(), fmt.Errorf("read view: %w", e)

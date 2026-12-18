@@ -11,10 +11,10 @@ import (
 )
 
 func Check(
+	x context.Context,
 	g face.GitLabClient,
 	match string,
 ) error {
-	x := context.Background()
 	f := constant.Format.Copy().Tag(consoleConstant.TagDense)
 
 	if match == "" {

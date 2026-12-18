@@ -2,6 +2,7 @@ package requester
 
 import (
 	"bytes"
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
@@ -10,7 +11,10 @@ import (
 	"net/http"
 )
 
-func (r *Requester) build(q *request.Request) (*http.Request, error) {
+func (r *Requester) build(
+	x context.Context,
+	q *request.Request,
+) (*http.Request, error) {
 	if q.Method == http.MethodGet && len(q.Body) > 0 {
 		return nil, unexpected.Format(
 			"GET with a %d-byte body: set the request's method",
@@ -29,7 +33,7 @@ func (r *Requester) build(q *request.Request) (*http.Request, error) {
 	}
 
 	result, e := http.NewRequestWithContext(
-		q.Context,
+		x,
 		q.Method,
 		target,
 		bytes.NewReader(q.Body),

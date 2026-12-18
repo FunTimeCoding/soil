@@ -15,12 +15,12 @@ func gitHubPullRequestCommand(c *Clients) *cobra.Command {
 		Short: "GitHub pull requests that need attention",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			m *cobra.Command,
 			_ []string,
 		) {
 			h := c.GitHub()
 			defer h.Close()
-			pull_request.Check(o, h)
+			pull_request.Check(m.Context(), o, h)
 		},
 	}
 	f := result.Flags()

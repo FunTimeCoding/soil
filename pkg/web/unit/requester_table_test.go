@@ -24,14 +24,20 @@ func TestTableAnswersGatewayStatusesUnavailable(t *testing.T) {
 		http.StatusGatewayTimeout,
 	} {
 		s := upstream_server.New(t, upstream_server.WithStatus(status))
-		_, e := requester_tester.New(t, s.URL).Bytes(request.Get("/items"))
+		_, e := requester_tester.New(t, s.URL).Bytes(
+			t.Context(),
+			request.Get("/items"),
+		)
 		assert.True(t, unavailable.Is(e))
 	}
 }
 
 func TestTableAnswersConflictAsConflict(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithStatus(http.StatusConflict))
-	_, e := requester_tester.New(t, s.URL).Bytes(request.Get("/items"))
+	_, e := requester_tester.New(t, s.URL).Bytes(
+		t.Context(),
+		request.Get("/items"),
+	)
 	assert.True(t, conflict.Is(e))
 }
 
@@ -44,7 +50,10 @@ func TestTableKeepsOurOwnRefusalsUnexpected(t *testing.T) {
 		http.StatusInternalServerError,
 	} {
 		s := upstream_server.New(t, upstream_server.WithStatus(status))
-		_, e := requester_tester.New(t, s.URL).Bytes(request.Get("/items"))
+		_, e := requester_tester.New(t, s.URL).Bytes(
+			t.Context(),
+			request.Get("/items"),
+		)
 		assert.True(t, unexpected.Is(e))
 	}
 }
@@ -55,7 +64,10 @@ func TestNotFoundCarriesSitesReason(t *testing.T) {
 		upstream_server.WithStatus(http.StatusNotFound),
 		upstream_server.WithAnswer(`{"message":"no such item"}`),
 	)
-	_, e := requester_tester.New(t, s.URL).Bytes(request.Get("/items/7"))
+	_, e := requester_tester.New(t, s.URL).Bytes(
+		t.Context(),
+		request.Get("/items/7"),
+	)
 	assert.True(t, not_found.Is(e))
 	assert.StringContains(t, "/items/7 status: 404: no such item", e.Error())
 }
@@ -67,7 +79,7 @@ func TestClientRowOverridesTable(t *testing.T) {
 	)
 	_, e := requester_tester.New(t, s.URL).
 		WithStatus(http.StatusForbidden, errorsConstant.ForbiddenClass).
-		Bytes(request.Get("/items"))
+		Bytes(t.Context(), request.Get("/items"))
 	assert.True(t, forbidden.Is(e))
 }
 
@@ -79,6 +91,7 @@ func TestRequestRowOverridesClientRow(t *testing.T) {
 	_, e := requester_tester.New(t, s.URL).
 		WithStatus(http.StatusBadRequest, errorsConstant.ForbiddenClass).
 		Bytes(
+			t.Context(),
 			request.Get("/items").WithStatus(
 				http.StatusBadRequest,
 				errorsConstant.ValidationClass,
@@ -98,7 +111,7 @@ func TestRefusalHookDecidesBeforeTable(t *testing.T) {
 				return validation.New("alfa")
 			},
 		).
-		Bytes(request.Get("/items"))
+		Bytes(t.Context(), request.Get("/items"))
 	assert.True(t, validation.Is(e))
 }
 
@@ -118,7 +131,7 @@ func TestSubjectAndReaderShapeMessage(t *testing.T) {
 				return "charlie"
 			},
 		).
-		Bytes(request.Get("/items"))
+		Bytes(t.Context(), request.Get("/items"))
 	assert.True(t, unexpected.Is(e))
 	assert.String(t, "alfa status: 500: charlie", e.Error())
 }

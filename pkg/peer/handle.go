@@ -7,7 +7,11 @@ func (g *Guard) handle(e error) {
 		g.name,
 		e,
 		func(x *edge.Edge) { g.logger.Plain("%s", x) },
-		func(f error) { g.reporter.CaptureException(f) },
+		func(f error) {
+			if g.outages.Reportable(f) {
+				g.reporter.CaptureException(f)
+			}
+		},
 	)
 
 	if g.Unavailable() != nil {

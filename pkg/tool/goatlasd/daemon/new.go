@@ -68,7 +68,7 @@ func New(
 		o.Retention,
 		m,
 	)
-	errors.PanicOnError(result.service.RestorePresences())
+	errors.PanicOnError(result.service.RestorePowerStates())
 	errors.PanicOnError(result.service.RestoreDependencies())
 
 	if o.Dependency != nil {

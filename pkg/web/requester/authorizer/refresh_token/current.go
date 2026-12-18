@@ -1,8 +1,14 @@
 package refresh_token
 
-import "golang.org/x/oauth2"
+import (
+	"context"
+	"golang.org/x/oauth2"
+)
 
-func (a *Authorizer) current(renew bool) (*oauth2.Token, error) {
+func (a *Authorizer) current(
+	x context.Context,
+	renew bool,
+) (*oauth2.Token, error) {
 	a.mutex.Lock()
 	defer a.mutex.Unlock()
 	refused := a.token
@@ -31,13 +37,14 @@ func (a *Authorizer) current(renew bool) (*oauth2.Token, error) {
 		return t, nil
 	}
 
-	locator, f := a.tokenLocator()
+	locator, f := a.tokenLocator(x)
 
 	if f != nil {
 		return nil, f
 	}
 
 	t, f := Refresh(
+		context.WithoutCancel(x),
 		a.pool.Client(),
 		a.issuer,
 		locator,

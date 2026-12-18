@@ -8,21 +8,21 @@ import (
 func (s *Server) register() {
 	s.server.AddTool(
 		mcp.NewTool(
-			constant.ListPlaces,
+			constant.ListHosts,
 			mcp.WithDescription(
-				"List the devices and virtual machines the atlas has seen anything on, with how many placements each carries",
+				"List the devices and virtual machines the atlas has seen anything on, with how many workloads each carries",
 			),
 		),
-		mcp.NewTypedToolHandler(s.ListPlaces),
+		mcp.NewTypedToolHandler(s.ListHosts),
 	)
 	s.server.AddTool(
 		mcp.NewTool(
-			constant.ListPlacements,
+			constant.ListWorkloads,
 			mcp.WithDescription(
 				"List what runs where: each service or process, the device or virtual machine it runs on, the source that saw it and when",
 			),
 			mcp.WithString(
-				constant.PlaceArgument,
+				constant.HostArgument,
 				mcp.Description(
 					"Only what runs on this device or virtual machine",
 				),
@@ -35,19 +35,19 @@ func (s *Server) register() {
 			),
 			mcp.WithString(
 				constant.PackageArgument,
-				mcp.Description("Only placements carrying this package"),
+				mcp.Description("Only workloads carrying this package"),
 			),
 		),
-		mcp.NewTypedToolHandler(s.ListPlacements),
+		mcp.NewTypedToolHandler(s.ListWorkloads),
 	)
 	s.server.AddTool(
 		mcp.NewTool(
-			constant.ListSightings,
+			constant.ListLeases,
 			mcp.WithDescription(
-				"List the hosts seen on the network through the firewall's leases, each with the place it resolves to; an unclaimed host is one no inventory object holds",
+				"List the DHCP leases seen on the network through the firewall, each with the host it resolves to; an unclaimed lease is one no inventory object holds",
 			),
 			mcp.WithString(
-				constant.PlaceArgument,
+				constant.HostArgument,
 				mcp.Description(
 					"Only the hosts resolved to this device or virtual machine",
 				),
@@ -57,25 +57,25 @@ func (s *Server) register() {
 				mcp.Description("Only the hosts no inventory object holds"),
 			),
 		),
-		mcp.NewTypedToolHandler(s.ListSightings),
+		mcp.NewTypedToolHandler(s.ListLeases),
 	)
 	s.server.AddTool(
 		mcp.NewTool(
-			constant.ListPresences,
+			constant.ListPowerStates,
 			mcp.WithDescription(
-				"List the presence each place last announced - asleep, awake or in a dark wake - and since when",
+				"List the power state each host last announced - asleep, awake or in a dark wake - and since when",
 			),
 		),
-		mcp.NewTypedToolHandler(s.ListPresences),
+		mcp.NewTypedToolHandler(s.ListPowerStates),
 	)
 	s.server.AddTool(
 		mcp.NewTool(
 			constant.ListDependencies,
 			mcp.WithDescription(
-				"List each daemon's peers: the host it dials, the device or virtual machine that host resolves to, and whether that place rests - asleep or not active in NetBox - so the peer's absence is expected. With a place, what loses a peer while that machine is down",
+				"List each daemon's peers: the target it dials, the device or virtual machine that target resolves to, and whether that host rests - asleep or not active in NetBox - so the peer's absence is expected. With a host, what loses a peer while that machine is down",
 			),
 			mcp.WithString(
-				constant.PlaceArgument,
+				constant.HostArgument,
 				mcp.Description(
 					"Only the peers dialed at this device or virtual machine",
 				),

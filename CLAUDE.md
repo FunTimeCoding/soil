@@ -9,8 +9,9 @@ Any Go code:
 
 - `conventions/` - style, constants, constructors, imports, interfaces; the
   README indexes the leaves
-- `naming.md` - banned identifier segments and their replacements, type and
-  field names
+- `naming/` - banned identifier segments and their replacements, type and
+  field names; `preposition/` for a preposition in a name, the entry the
+  preposition check cites
 - `comments.md` - which comments to delete, move to a design doc, or keep
 - `error-handling/` - the principle in the README, a leaf per boundary: mcp,
   rest, external-api, infrastructure

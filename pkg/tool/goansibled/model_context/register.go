@@ -71,7 +71,7 @@ func (s *Server) register() {
 			mcp.WithString(
 				constant.Status,
 				mcp.Description(
-					"Filter by status: pending, running, success, error.",
+					"Filter by status: running, success, error or paused.",
 				),
 			),
 		),

@@ -113,7 +113,7 @@ func (s *Server) GetSessionDetail(
 		result.Cost = &d.Cost
 	}
 
-	labels, labelError := s.label.LabelsBySession(d.Identifier)
+	labels, labelError := s.label.Labels(d.Identifier)
 
 	if labelError != nil {
 		return server.GetSessionDetail500JSONResponse(

@@ -14,7 +14,7 @@ func (s *Server) exchange(
 	q *request.Request,
 ) *http.Response {
 	t.Helper()
-	result, e := r.Exchange(q)
+	result, e := r.Exchange(t.Context(), q)
 	assert.FatalOnError(t, e)
 
 	return result

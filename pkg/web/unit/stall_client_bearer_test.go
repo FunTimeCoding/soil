@@ -17,7 +17,7 @@ func TestStallClientBearerAuthReachesBothViews(t *testing.T) {
 	defer p.Close()
 	_, e := requester_tester.New(t, s.URL).
 		WithClient(p.Client()).
-		Bytes(request.Get(constant.RootPath))
+		Bytes(t.Context(), request.Get(constant.RootPath))
 	assert.FatalOnError(t, e)
 	assert.String(
 		t,
@@ -26,7 +26,7 @@ func TestStallClientBearerAuthReachesBothViews(t *testing.T) {
 	)
 	_, f := requester_tester.New(t, s.URL).
 		WithClient(p.Halting()).
-		Bytes(request.Get(constant.RootPath))
+		Bytes(t.Context(), request.Get(constant.RootPath))
 	assert.FatalOnError(t, f)
 	assert.Integer(t, 2, s.Count())
 	assert.String(
@@ -43,7 +43,7 @@ func TestStallClientVerboseNeverLogsBearer(t *testing.T) {
 	defer p.Close()
 	_, e := requester_tester.New(t, s.URL).
 		WithClient(p.Client()).
-		Bytes(request.Get(constant.RootPath))
+		Bytes(t.Context(), request.Get(constant.RootPath))
 	assert.FatalOnError(t, e)
 	assert.String(
 		t,

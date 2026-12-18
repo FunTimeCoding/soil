@@ -6,8 +6,9 @@ import (
 )
 
 type Map struct {
-	byName        map[string]*model.User
-	byIdentifier  map[string]*model.User
+	users         map[string]*model.User
+	identifiers   map[string]string
+	usernames     map[string]string
 	administrator []string
 	userAlias     face.StringAlias
 }

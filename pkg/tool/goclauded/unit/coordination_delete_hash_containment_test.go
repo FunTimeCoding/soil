@@ -22,6 +22,7 @@ func TestDeleteHashRendersOnDetailPage(t *testing.T) {
 	)
 	hash := s.Store.GetSession(identifier).DeleteHash()
 	response, e := s.ContextServer.UnsignedRequester(t).Exchange(
+		t.Context(),
 		s.ContextServer.Target(fmt.Sprintf("/sessions/%s", identifier)),
 	)
 	assert.FatalOnError(t, e)

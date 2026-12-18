@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
+	"github.com/funtimecoding/soil/pkg/atlassian/jira/types/field_query"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/constant"
@@ -21,7 +22,7 @@ func (s *Service) WriteChecklist(
 		return e
 	}
 
-	field := m.ByName(constant.ChecklistField)
+	field := m.Field(field_query.New().Name(constant.ChecklistField))
 
 	if field == nil {
 		return not_found.Format("checklist field not found")

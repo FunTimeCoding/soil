@@ -7,7 +7,10 @@ import (
 
 func (c *Client) ListResources() []*mcp.Resource {
 	c.t.Helper()
-	result, e := c.session.ListResources(c.context, &mcp.ListResourcesParams{})
+	result, e := c.session.ListResources(
+		c.t.Context(),
+		&mcp.ListResourcesParams{},
+	)
 	assert.FatalOnError(c.t, e)
 
 	return result.Resources

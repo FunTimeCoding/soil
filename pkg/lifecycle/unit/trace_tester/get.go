@@ -23,7 +23,7 @@ func (o *Tester) Get(
 		q.WithHeader(sentry.SentryTraceHeader, trace)
 	}
 
-	r, e := c.Exchange(q)
+	r, e := c.Exchange(o.t.Context(), q)
 	assert.FatalOnError(o.t, e)
 	defer errors.PanicClose(r.Body)
 	b, f := io.ReadAll(r.Body)

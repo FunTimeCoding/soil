@@ -9,9 +9,5 @@ func New(v []*team.Team) *Map {
 		m[e.Identifier] = e
 	}
 
-	return &Map{
-		Teams:        v,
-		KeyByNameMap: make(map[string]string),
-		TeamMap:      m,
-	}
+	return &Map{Teams: v, Keys: make(map[string]string), TeamMap: m}
 }

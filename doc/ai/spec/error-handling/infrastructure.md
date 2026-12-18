@@ -63,7 +63,8 @@ The `unguarded_peer` analyzer holds that rule. `Attempt` fails at once with
 caller to answer by class. A caller answers `unavailable` as itself - a 503
 over REST, a tool failure naming the peer - and leaves the reporting to the
 guard, which has already done it. `Do` additionally reports each distinct
-refusal once, for a caller that reports nothing itself.
+refusal once, for a caller that reports nothing itself, within what the
+registry below leaves it.
 
 That 503 speaks of something behind the daemon answering it, so the guard one
 hop further back does not take it as that daemon down. `refusal.New`, the
@@ -101,6 +102,17 @@ without the series carrying anything a caller configured beside the host
 (`TestPeerHostNamesHostAlone`). Whether the peer's absence is expected is not
 the daemon's to know; the series says where it dials, and whatever holds
 intent joins on it.
+
+One fact takes one channel. Registering claims each guard and hold
+(`face.PeerClaim`), and the series become the outage's and the expected
+refusal's channel: a claimed guard no longer reports an outage that lasts, and
+`Do` reports a refusal only when `classify.Reportable` calls it a fault - an
+`unclassified` answer still reaches Sentry, a `not_found` or `forbidden` is
+the series' (`TestClaimedGuardReportsOnlyFaultRefusals`,
+`TestPeerCollectorClaimsItsGuards`). So a registry must be scraped: one nothing
+reads would leave its guards' outages nowhere. A guard no registry claims, in a
+daemon that runs only on a workstation, keeps Sentry as its only channel and
+reports both as before (`TestUnclaimedGuardReportsEveryRefusal`).
 
 A tick collecting from several peers returns each failure separately, because
 `errors.Join` classifies as its first match and one outage would hide a real

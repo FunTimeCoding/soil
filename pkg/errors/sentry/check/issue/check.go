@@ -13,10 +13,10 @@ import (
 )
 
 func Check(
+	x context.Context,
 	o *option.Issue,
 	c face.SentryClient,
 ) {
-	x := context.Background()
 	elements := c.MustIssuesSimple(x, o.Organization, o.Projects, o.Verbose)
 
 	if o.Notation {

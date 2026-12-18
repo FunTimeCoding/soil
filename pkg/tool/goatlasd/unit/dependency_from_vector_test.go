@@ -38,7 +38,7 @@ func TestDependenciesFromVectorKeepOneEdgePerJobAndPeer(t *testing.T) {
 	)
 	assert.Count(t, 2, d)
 	assert.String(t, "alfa", d[0].Job)
-	assert.String(t, "server.test", d[0].Host)
+	assert.String(t, "server.test", d[0].Target)
 	assert.String(t, "delta", d[1].Job)
-	assert.String(t, "192.0.2.1", d[1].Host)
+	assert.String(t, "192.0.2.1", d[1].Target)
 }

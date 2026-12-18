@@ -20,6 +20,7 @@ func (s *SignIn) Status(x context.Context) (string, time.Time, error) {
 	}
 
 	t, e := refresh_token.Refresh(
+		context.WithoutCancel(x),
 		s.pool.Client(),
 		s.issuer,
 		p.Endpoint().TokenURL,

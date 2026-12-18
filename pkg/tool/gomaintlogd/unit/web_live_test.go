@@ -19,9 +19,9 @@ func TestLiveDashboardHearsWrite(t *testing.T) {
 	x, cancel := context.WithTimeout(t.Context(), 10*time.Second)
 	defer cancel()
 	r, f := s.ContextServer.UnsignedRequester(t).Exchange(
+		x,
 		s.ContextServer.Target(webConstant.LivePath).
-			WithParameter(webConstant.ParameterSubscribe, constant.EventRecent).
-			WithContext(x),
+			WithParameter(webConstant.ParameterSubscribe, constant.EventRecent),
 	)
 	assert.FatalOnError(t, f)
 	defer errors.PanicClose(r.Body)

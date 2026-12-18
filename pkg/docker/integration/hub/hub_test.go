@@ -11,7 +11,7 @@ import (
 func TestGolangTagsRead(t *testing.T) {
 	owned := hub.New()
 	defer owned.Close()
-	tags, e := owned.Tags("library/golang")
+	tags, e := owned.Tags(t.Context(), "library/golang")
 	assert.FatalOnError(t, e)
 	assert.NotEmpty(t, tags)
 }

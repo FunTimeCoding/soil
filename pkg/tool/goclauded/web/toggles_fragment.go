@@ -19,7 +19,7 @@ func (s *Server) togglesFragment(
 		return
 	}
 
-	labels, f := s.label.LabelsBySession(identifier)
+	labels, f := s.label.Labels(identifier)
 
 	if f != nil {
 		s.view.Answer(w, q, s.reporter, f)

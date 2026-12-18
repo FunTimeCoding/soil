@@ -20,6 +20,7 @@ func TestSinceSendsModifiedHeaderAndAcceptsNotModified(t *testing.T) {
 	)
 	since := time.Date(2026, time.November, 19, 8, 52, 16, 0, time.UTC)
 	r, e := requester_tester.New(t, s.URL).Send(
+		t.Context(),
 		request.Get("/document").WithConditionalTime(since),
 	)
 	assert.FatalOnError(t, e)
@@ -37,7 +38,10 @@ func TestNotModifiedWithoutSinceStaysRefusal(t *testing.T) {
 		t,
 		upstream_server.WithStatus(http.StatusNotModified),
 	)
-	_, e := requester_tester.New(t, s.URL).Send(request.Get("/document"))
+	_, e := requester_tester.New(t, s.URL).Send(
+		t.Context(),
+		request.Get("/document"),
+	)
 	assert.True(t, unexpected.Is(e))
 	assert.String(
 		t,

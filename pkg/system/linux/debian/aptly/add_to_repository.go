@@ -1,6 +1,7 @@
 package aptly
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/system/constant"
@@ -11,6 +12,7 @@ import (
 )
 
 func (c *Client) AddToRepository(
+	x context.Context,
 	repository string,
 	directory string,
 	force bool,
@@ -29,7 +31,7 @@ func (c *Client) AddToRepository(
 
 	var result response.Add
 
-	if e := c.requester.Notation(q, &result); e != nil {
+	if e := c.requester.Notation(x, q, &result); e != nil {
 		return e
 	}
 

@@ -14,6 +14,7 @@ import (
 func TestSignedInPaletteOffersBackupsAndSignOut(t *testing.T) {
 	s := base.New(t, service_tester.WithInstances()).Served()
 	r, e := s.UnsignedRequester(t).Exchange(
+		t.Context(),
 		s.Target(webConstant.PalettePath).WithCookie(s.SignIn(t)),
 	)
 	assert.FatalOnError(t, e)

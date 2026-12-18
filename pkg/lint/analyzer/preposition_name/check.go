@@ -18,7 +18,7 @@ func Check(
 			concern.NewPosition(
 				"preposition_name",
 				fmt.Sprintf(
-					"%s carries %q - a preposition stands where the owner went missing (see doc/ai/spec/naming.md, Prepositions)",
+					"%s carries %q - a preposition stands where the owner went missing (see doc/ai/spec/naming/preposition/README.md)",
 					f.Name,
 					f.Word,
 				),

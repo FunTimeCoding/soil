@@ -14,7 +14,7 @@ func (s *Service) PageChildren(
 		x,
 		s.confluenceGuard,
 		func(y context.Context) ([]*page.Page, error) {
-			return s.confluence.ChildPagesByIdentifier(y, identifier)
+			return s.confluence.ChildPages(y, identifier)
 		},
 	)
 }

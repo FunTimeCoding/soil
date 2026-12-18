@@ -6,7 +6,7 @@ import (
 )
 
 type ArgocdClient interface {
-	Applications() ([]*application.Application, error)
+	Applications(x context.Context) ([]*application.Application, error)
 	Reachable(x context.Context) error
 	Close()
 }

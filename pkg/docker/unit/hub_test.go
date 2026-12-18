@@ -20,7 +20,7 @@ func TestTagsReadsPage(t *testing.T) {
 		t,
 		upstream_server.WithAnswer(`{"results":[{"name":"1.27-alpine"}]}`),
 	)
-	tags, e := hub_tester.New(t, s.URL).Tags("library/alfa")
+	tags, e := hub_tester.New(t, s.URL).Tags(t.Context(), "library/alfa")
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, tags)
 	assert.String(t, "1.27-alpine", tags[0].Name)
@@ -36,7 +36,7 @@ func TestMissingImageIsNotFound(t *testing.T) {
 		upstream_server.WithStatus(http.StatusNotFound),
 		upstream_server.WithAnswer(`{"message":"object not found"}`),
 	)
-	_, e := hub_tester.New(t, s.URL).Tags("library/bravo")
+	_, e := hub_tester.New(t, s.URL).Tags(t.Context(), "library/bravo")
 	assert.True(t, not_found.Is(e))
 }
 
@@ -50,7 +50,7 @@ func TestOutageIsUnavailable(t *testing.T) {
 			upstream_server.WithStatus(status),
 			upstream_server.WithAnswer(`{"message":"slow down"}`),
 		)
-		_, e := hub_tester.New(t, s.URL).Tags("library/charlie")
+		_, e := hub_tester.New(t, s.URL).Tags(t.Context(), "library/charlie")
 		assert.True(t, unavailable.Is(e))
 	}
 }
@@ -61,7 +61,7 @@ func TestRefusedTokenIsForbidden(t *testing.T) {
 		upstream_server.WithStatus(http.StatusForbidden),
 		upstream_server.WithAnswer(`{"message":"denied"}`),
 	)
-	_, e := hub_tester.New(t, s.URL).Tags("library/delta")
+	_, e := hub_tester.New(t, s.URL).Tags(t.Context(), "library/delta")
 	assert.True(t, forbidden.Is(e))
 }
 
@@ -71,7 +71,7 @@ func TestRequestWeWroteBadlyStaysUnexpected(t *testing.T) {
 		upstream_server.WithStatus(http.StatusBadRequest),
 		upstream_server.WithAnswer(`{"message":"bad"}`),
 	)
-	_, e := hub_tester.New(t, s.URL).Tags("library/echo")
+	_, e := hub_tester.New(t, s.URL).Tags(t.Context(), "library/echo")
 	assert.Error(t, e)
 	assert.String(t, "", classify.Class(e))
 }

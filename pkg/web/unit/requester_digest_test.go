@@ -16,6 +16,7 @@ func TestDigestAnswersChallenge(t *testing.T) {
 	body, e := requester_tester.New(t, s.URL).
 		WithAuthorizer(digest.New("alfa", "bravo")).
 		Bytes(
+			t.Context(),
 			request.New(http.MethodPost, "/control?item=1").
 				WithBody("text/xml", []byte("<envelope/>")),
 		)
@@ -29,9 +30,9 @@ func TestDigestReusesChallenge(t *testing.T) {
 	s := digest_server.New(t, "alfa", "bravo")
 	r := requester_tester.New(t, s.URL).
 		WithAuthorizer(digest.New("alfa", "bravo"))
-	_, e := r.Bytes(request.Get("/items"))
+	_, e := r.Bytes(t.Context(), request.Get("/items"))
 	assert.FatalOnError(t, e)
-	_, e = r.Bytes(request.Get("/items"))
+	_, e = r.Bytes(t.Context(), request.Get("/items"))
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 1, s.Challenges())
 	assert.Integer(t, 3, s.Count())
@@ -41,10 +42,10 @@ func TestDigestAnswersStaleNonce(t *testing.T) {
 	s := digest_server.New(t, "alfa", "bravo")
 	r := requester_tester.New(t, s.URL).
 		WithAuthorizer(digest.New("alfa", "bravo"))
-	_, e := r.Bytes(request.Get("/items"))
+	_, e := r.Bytes(t.Context(), request.Get("/items"))
 	assert.FatalOnError(t, e)
 	s.Rotate()
-	_, e = r.Bytes(request.Get("/items"))
+	_, e = r.Bytes(t.Context(), request.Get("/items"))
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 2, s.Challenges())
 	assert.Integer(t, 4, s.Count())
@@ -54,7 +55,7 @@ func TestDigestWrongPasswordIsRefusedOnce(t *testing.T) {
 	s := digest_server.New(t, "alfa", "bravo")
 	_, e := requester_tester.New(t, s.URL).
 		WithAuthorizer(digest.New("alfa", "charlie")).
-		Bytes(request.Get("/items"))
+		Bytes(t.Context(), request.Get("/items"))
 	assert.True(t, unexpected.Is(e))
 	assert.StringContains(t, "status: 401", e.Error())
 	assert.Integer(t, 2, s.Count())

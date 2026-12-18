@@ -14,13 +14,13 @@ func (s *Server) Generate(names ...string) (int, string) {
 	s.t.Helper()
 	v := s.Served()
 	r, e := v.Requester(s.t).Exchange(
+		s.t.Context(),
 		v.Target(constant.GeneratePath).
 			WithMethod(http.MethodPost).
 			WithBody(
 				webConstant.FormEncoded,
 				[]byte(url.Values{constant.FileNameField: names}.Encode()),
 			).
-			WithContext(s.t.Context()).
 			HaltRedirects(),
 	)
 	assert.FatalOnError(s.t, e)

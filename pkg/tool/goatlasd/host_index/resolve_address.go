@@ -1,0 +1,9 @@
+package host_index
+
+import "github.com/funtimecoding/soil/pkg/tool/goatlasd/host"
+
+func (s *Index) ResolveAddress(address string) (*host.Host, bool) {
+	result, okay := s.address[address]
+
+	return result, okay
+}

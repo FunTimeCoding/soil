@@ -10,18 +10,18 @@ import (
 func (s *Server) Mount(g *guard.Mux) {
 	s.view.Mount(g)
 	g.Session(route.Get(webConstant.RootPattern), s.dashboard)
-	g.Session(route.Get(constant.PlacementsPath), s.placements)
-	g.Session(route.Get(constant.SightingsPath), s.sightings)
+	g.Session(route.Get(constant.WorkloadsPath), s.workloads)
+	g.Session(route.Get(constant.LeasesPath), s.leases)
 	g.Session(route.Get(constant.DependenciesPath), s.dependencies)
 	g.Session(
 		route.Get(
-			constant.PlacesPath,
+			constant.HostsPath,
 			"/{",
 			constant.KindParameter,
 			"}/{",
 			constant.NameParameter,
 			"}",
 		),
-		s.placeDetail,
+		s.hostDetail,
 	)
 }

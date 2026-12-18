@@ -15,14 +15,14 @@ import (
 func main() {
 	interrupt.Run(
 		func(x context.Context) {
-			github.LatestTags()
+			github.LatestTags(x)
 
 			if false {
 				gitlab.Registry(x)
 				example.BuildInformation()
 				c := gitlabClient.NewEnvironment()
 				defer c.Close()
-				errors.PanicOnError(clean_job.Check(c, ""))
+				errors.PanicOnError(clean_job.Check(x, c, ""))
 				gitlab.BranchRequest(x)
 				gitlab.CloneAll(x)
 				gitlab.Feature(x)
@@ -33,11 +33,11 @@ func main() {
 				gitlab.Project(x)
 				gitlab.Runner(x)
 				gitlab.Search(x)
-				github.BranchRequest()
-				github.CleanJob()
-				github.Packages()
-				github.PullRequest()
-				github.Search()
+				github.BranchRequest(x)
+				github.CleanJob(x)
+				github.Packages(x)
+				github.PullRequest(x)
+				github.Search(x)
 			}
 		},
 	)

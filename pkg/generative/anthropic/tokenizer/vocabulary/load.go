@@ -1,12 +1,18 @@
 package vocabulary
 
-import "encoding/json"
+import (
+	"context"
+	"encoding/json"
+)
 
-func Load(home string) (*Vocabulary, error) {
+func Load(
+	x context.Context,
+	home string,
+) (*Vocabulary, error) {
 	content, e := readCached(home)
 
 	if e != nil {
-		content, e = download(home)
+		content, e = download(x, home)
 
 		if e != nil {
 			return nil, e

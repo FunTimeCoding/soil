@@ -1,7 +1,10 @@
 package mock_client
 
-import "github.com/google/go-github/v93/github"
+import (
+	"context"
+	"github.com/google/go-github/v93/github"
+)
 
-func (c *Client) Notifications() ([]*github.Notification, error) {
+func (c *Client) Notifications(_ context.Context) ([]*github.Notification, error) {
 	return nil, c.Failure
 }

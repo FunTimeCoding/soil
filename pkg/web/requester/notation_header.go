@@ -1,6 +1,7 @@
 package requester
 
 import (
+	"context"
 	"encoding/json"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
@@ -9,10 +10,11 @@ import (
 )
 
 func (r *Requester) NotationHeader(
+	x context.Context,
 	q *request.Request,
 	out any,
 ) (http.Header, error) {
-	response, e := r.Send(q)
+	response, e := r.Send(x, q)
 
 	if e != nil {
 		return nil, e

@@ -9,10 +9,12 @@ import (
 
 func Configuration(
 	key string,
+	address client.ApiUrl,
 	h *http.Client,
 ) *client.Config {
 	return &client.Config{
 		ApiKey:         key,
+		OpsGenieAPIURL: address,
 		HttpClient:     h,
 		LogLevel:       logrus.ErrorLevel,
 		RetryCount:     2,

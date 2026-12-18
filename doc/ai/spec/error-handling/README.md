@@ -10,8 +10,8 @@ Errors panic by default, and a recovery layer catches them:
 web handlers, workers, route handlers - writes no `if e != nil` and doesn't
 return the error up. This departs from idiomatic Go, where nearly everything
 returns `(T, error)`, and from the habit of threading errors up the stack; when
-in doubt, `PanicOnError`. Variable names for errors are in `../naming.md`,
-Local variables.
+in doubt, `PanicOnError`. Variable names for errors are in
+`../naming/local-variables.md`.
 
 Closing follows the same posture. Use `errors.PanicClose`; `LogClose` in a loop
 or where a failure is uncertain; and `LogReclose` for a value handed to

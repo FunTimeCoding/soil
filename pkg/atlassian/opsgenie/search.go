@@ -1,6 +1,7 @@
 package opsgenie
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
 	"github.com/funtimecoding/soil/pkg/atlassian/opsgenie/alert"
@@ -9,6 +10,7 @@ import (
 )
 
 func (c *Client) Search(
+	x context.Context,
 	query string,
 	a ...any,
 ) []*alert.Alert {
@@ -18,11 +20,11 @@ func (c *Client) Search(
 
 	var result []*alert.Alert
 	var start int
-	p := c.AlertOption()
+	p := c.AlertOption(x)
 
 	for {
 		page, e := c.userClient.Alert.List(
-			c.context,
+			x,
 			&rawAlert.ListAlertRequest{
 				Limit:  constant.OpsgeniePageLimit,
 				Offset: start,
