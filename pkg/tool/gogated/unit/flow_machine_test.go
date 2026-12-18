@@ -87,7 +87,7 @@ func TestClientAssertionRefused(t *testing.T) {
 	o := flow_tester.New(t)
 	c := o.MachineClient("alfa", "bravo")
 	status, refusal := o.AssertionToken(c.ClientIdentifier, true, "bravo")
-	assert.Integer(t, http.StatusUnauthorized, status)
+	assert.Integer(t, http.StatusBadRequest, status)
 	assert.String(t, "invalid_client", refusal)
 }
 
@@ -95,6 +95,6 @@ func TestClientAssertionWithoutIdentifierRefused(t *testing.T) {
 	o := flow_tester.New(t)
 	c := o.MachineClient("alfa", "bravo")
 	status, refusal := o.AssertionToken(c.ClientIdentifier, false, "bravo")
-	assert.Integer(t, http.StatusUnauthorized, status)
+	assert.Integer(t, http.StatusBadRequest, status)
 	assert.String(t, "invalid_client", refusal)
 }

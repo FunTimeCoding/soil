@@ -11,7 +11,8 @@ import (
 )
 
 func Tray() {
-	t := systray.New()
+	t, e := systray.New(nil)
+	errors.PanicOnError(e)
 	menu := systray.NewMenu()
 	menu.Add(system.Hostname(), func() {}).SetDisabled(true)
 	start := time.Now()
