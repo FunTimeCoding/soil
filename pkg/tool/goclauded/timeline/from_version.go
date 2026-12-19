@@ -7,10 +7,10 @@ func FromVersion(
 	description string,
 	changeType string,
 	source string,
-	changedAt string,
+	changeTime string,
 ) *Entry {
 	return &Entry{
-		Timestamp: changedAt,
+		Timestamp: changeTime,
 		Kind:      fmt.Sprintf("memory_%s", changeType),
 		Actor:     source,
 		Metadata: map[string]string{

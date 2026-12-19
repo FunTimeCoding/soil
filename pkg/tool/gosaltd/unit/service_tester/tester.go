@@ -3,8 +3,8 @@ package service_tester
 import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/provision/salt/face"
-	"github.com/funtimecoding/soil/pkg/tool/gosaltd/runner"
 	"github.com/funtimecoding/soil/pkg/tool/gosaltd/service"
+	"github.com/funtimecoding/soil/pkg/tool/gosaltd/worker/apply_runner"
 	"github.com/prometheus/client_golang/prometheus"
 	"testing"
 	"time"
@@ -17,6 +17,6 @@ type Tester struct {
 	keySyncInterval time.Duration
 	litePath        string
 	service         *service.Service
-	runner          *runner.Runner
+	runner          *apply_runner.Runner
 	t               *testing.T
 }

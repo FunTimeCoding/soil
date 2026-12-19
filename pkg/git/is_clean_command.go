@@ -1,7 +1,13 @@
 package git
 
-import "github.com/funtimecoding/soil/pkg/git/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/git/constant"
+)
 
-func IsCleanCommand(directory string) bool {
-	return Run(directory, constant.Status, constant.Porcelain) == ""
+func IsCleanCommand(
+	x context.Context,
+	directory string,
+) bool {
+	return Run(x, directory, constant.Status, constant.Porcelain) == ""
 }

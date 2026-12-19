@@ -68,7 +68,7 @@ func (s *Server) GetSessionDetail(
 				entry.Summary = &c.Summary
 			}
 
-			ts := c.CreatedAt.Format("2006-01-02T15:04:05Z")
+			ts := c.CreateTime.Format("2006-01-02T15:04:05Z")
 			entry.Timestamp = &ts
 			entries = append(entries, entry)
 		}
@@ -145,7 +145,7 @@ func (s *Server) GetSessionDetail(
 		for _, p := range pulses {
 			entry := server.PulseEntry{
 				Body:      p.Body,
-				Timestamp: p.CreatedAt.Format("2006-01-02T15:04:05Z"),
+				Timestamp: p.CreateTime.Format("2006-01-02T15:04:05Z"),
 			}
 
 			if p.FromName != "" {

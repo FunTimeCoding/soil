@@ -3,6 +3,7 @@ package goatlas
 import (
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/face"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/dependency_filter"
 	"github.com/spf13/cobra"
 )
 
@@ -18,13 +19,13 @@ func listDependencies(
 			o *cobra.Command,
 			arguments []string,
 		) {
-			var place string
+			f := dependency_filter.New()
 
 			if len(arguments) > 0 {
-				place = arguments[0]
+				f.Host(arguments[0])
 			}
 
-			t.EmitValue(c.ListDependencies(o.Context(), place))
+			t.EmitValue(c.ListDependencies(o.Context(), f))
 		},
 	}
 }

@@ -13,8 +13,9 @@ func (l *List) Holding(
 	x context.Context,
 	paths ...string,
 ) ([]*holder.Holder, error) {
-	r := run.New().NoPanic().WithContext(x)
+	r := run.New().NoPanic()
 	output := r.Start(
+		x,
 		slices.Concat(
 			l.program,
 			[]string{constant.HolderFields, constant.HolderPathSeparator},

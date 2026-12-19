@@ -1,7 +1,7 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/goagentd/runner"
+import "github.com/funtimecoding/soil/pkg/tool/goagentd/worker/agent_runner"
 
 type Service struct {
-	runner *runner.Runner
+	runner *agent_runner.Runner
 }

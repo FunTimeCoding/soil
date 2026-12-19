@@ -72,14 +72,14 @@ func TestReportWithSharedDocumentsSeesEditedFile(t *testing.T) {
 		"package alfa\n\nfunc Alfa() int {\n\tbravo := 1\n\treturn bravo\n}\n",
 	)
 	first := option.New("", false)
-	before := lint.Report("golint", root, first)
+	before := lint.Report(t.Context(), "golint", root, first)
 	assert.True(t, len(before.Entries) > 0)
 	again := option.New("", false)
 	again.Documents = first.Documents
 	assert.Integer(
 		t,
 		len(before.Entries),
-		len(lint.Report("golint", root, again).Entries),
+		len(lint.Report(t.Context(), "golint", root, again).Entries),
 	)
 	system_tester.New(t).Write(
 		root,
@@ -88,7 +88,7 @@ func TestReportWithSharedDocumentsSeesEditedFile(t *testing.T) {
 	)
 	after := option.New("", false)
 	after.Documents = first.Documents
-	assert.Count(t, 0, lint.Report("golint", root, after).Entries)
+	assert.Count(t, 0, lint.Report(t.Context(), "golint", root, after).Entries)
 }
 
 func TestReportWithSharedDocumentsResolvesPointersAgain(t *testing.T) {
@@ -99,9 +99,9 @@ func TestReportWithSharedDocumentsResolvesPointersAgain(t *testing.T) {
 		"# Alfa\n\nSee `doc/bravo.md`.\n",
 	)
 	first := option.New("", false)
-	assert.Count(t, 1, lint.Report("golint", root, first).Entries)
+	assert.Count(t, 1, lint.Report(t.Context(), "golint", root, first).Entries)
 	system_tester.New(t).Write(root, "doc/bravo.md", "# Bravo\n")
 	after := option.New("", false)
 	after.Documents = first.Documents
-	assert.Count(t, 0, lint.Report("golint", root, after).Entries)
+	assert.Count(t, 0, lint.Report(t.Context(), "golint", root, after).Entries)
 }

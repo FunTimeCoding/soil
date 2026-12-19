@@ -6,5 +6,5 @@ import (
 )
 
 func TestSystemRun(t *testing.T) {
-	system.Run("ls")
+	system.Run(t.Context(), "ls")
 }

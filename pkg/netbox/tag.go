@@ -2,8 +2,9 @@ package netbox
 
 import (
 	"context"
-	soil "github.com/funtimecoding/soil/pkg/constant"
-	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"github.com/funtimecoding/soil/pkg/netbox/constant"
+	"github.com/funtimecoding/soil/pkg/netbox/name_match"
+	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/tag"
 )
 
@@ -11,17 +12,18 @@ func (c *Client) Tag(
 	x context.Context,
 	n string,
 ) (*tag.Tag, error) {
-	result, e := c.Tags(x)
+	listed, _, e := c.client.ExtrasAPI.ExtrasTagsList(x).
+		Name([]string{n}).
+		Execute()
 
 	if e != nil {
-		return nil, e
+		return nil, refusal.Classify(e)
 	}
 
-	for _, t := range result {
-		if t.Name == n {
-			return t, nil
-		}
-	}
-
-	return nil, not_found.New(soil.TagKey, n)
+	return name_match.Exact(
+		tag.NewSlice(listed.Results),
+		n,
+		func(v *tag.Tag) string { return v.Name },
+		constant.TagKind,
+	)
 }

@@ -15,7 +15,7 @@ func Table(statistics []*session_statistic.Statistic) gomponents.Node {
 
 		for _, n := range []int{
 			v.Emitted,
-			v.Answered,
+			v.Decided,
 			v.Bypassed,
 			v.Defaulted,
 			v.Declined,
@@ -34,7 +34,7 @@ func Table(statistics []*session_statistic.Statistic) gomponents.Node {
 	return table.New(
 		"Session",
 		"Emitted",
-		"Answered",
+		"Decided",
 		"In chat",
 		"Defaulted",
 		"Declined",

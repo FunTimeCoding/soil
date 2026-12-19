@@ -10,7 +10,7 @@ import (
 
 func (s *Store) GetMemory(identifier int64) (*record.Memory, error) {
 	row := s.database.QueryRow(
-		`SELECT identifier, name, content, description, type, scope, created_at, updated_at, is_active, parent_identifier,
+		`SELECT identifier, name, content, description, type, scope, create_time, update_time, is_active, parent_identifier,
 			provenance_file, provenance_anchor, provenance_hash, ordinal
 		FROM memory WHERE identifier = ?`,
 		identifier,
@@ -24,8 +24,8 @@ func (s *Store) GetMemory(identifier int64) (*record.Memory, error) {
 		&m.Description,
 		&m.Type,
 		&m.Scope,
-		&m.CreatedAt,
-		&m.UpdatedAt,
+		&m.CreateTime,
+		&m.UpdateTime,
 		&active,
 		&m.ParentIdentifier,
 		&m.ProvenanceFile,

@@ -17,9 +17,9 @@ func (c *Collector) Collect(
 	var pods []*pod.Pod
 	e := c.guard.Attempt(
 		q,
-		func(context.Context) error {
+		func(y context.Context) error {
 			var f error
-			pods, f = c.kubernetes.Pods(nil)
+			pods, f = c.kubernetes.Pods(y, nil)
 
 			return f
 		},
@@ -32,9 +32,26 @@ func (c *Collector) Collect(
 	var result []*workload.Workload
 	seen := map[kubernetes_key.Key]bool{}
 	now := time.Now()
+	unresolved := map[string]bool{}
 
 	for _, p := range pods {
 		node := p.Raw.Spec.NodeName
+
+		if node == "" {
+			continue
+		}
+
+		where, okay := s.Resolve(node)
+
+		if !okay {
+			if !unresolved[node] {
+				unresolved[node] = true
+				c.logger.Plain(constant.KubernetesNodeUnresolvedFormat, node)
+			}
+
+			continue
+		}
+
 		k := kubernetes_key.Key{
 			Scope: p.Raw.Namespace,
 			Name:  ApplicationName(p),
@@ -46,7 +63,6 @@ func (c *Collector) Collect(
 		}
 
 		seen[k] = true
-		where, _ := s.Resolve(node)
 		result = append(
 			result,
 			workload.New(
@@ -54,7 +70,7 @@ func (c *Collector) Collect(
 				constant.KindService,
 				k.Scope,
 				k.Name,
-				where,
+				*where,
 				now,
 			),
 		)

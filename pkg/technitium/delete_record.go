@@ -1,11 +1,13 @@
 package technitium
 
 import (
+	"context"
 	"fmt"
 	"net/url"
 )
 
 func (c *Client) DeleteRecord(
+	x context.Context,
 	domain string,
 	recordType string,
 	value string,
@@ -27,7 +29,7 @@ func (c *Client) DeleteRecord(
 		path = fmt.Sprintf("%s&text=%s", path, url.QueryEscape(value))
 	}
 
-	_, e := c.basic.Get(path)
+	_, e := c.basic.Get(x, path)
 
 	return e
 }

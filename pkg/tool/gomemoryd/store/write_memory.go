@@ -12,7 +12,7 @@ func writeMemory(
 	now string,
 ) error {
 	_, e := t.Exec(
-		`UPDATE memory SET name = ?, content = ?, description = ?, provenance_hash = ?, ordinal = ?, updated_at = ?
+		`UPDATE memory SET name = ?, content = ?, description = ?, provenance_hash = ?, ordinal = ?, update_time = ?
 		WHERE identifier = ?`,
 		o.Name,
 		o.Content,
@@ -28,7 +28,7 @@ func writeMemory(
 	}
 
 	_, e = t.Exec(
-		`INSERT INTO memory_version (memory_identifier, name, content, description, changed_at, change_type, source)
+		`INSERT INTO memory_version (memory_identifier, name, content, description, change_time, change_type, source)
 		VALUES (?, ?, ?, ?, ?, 'updated', ?)`,
 		identifier,
 		o.Name,

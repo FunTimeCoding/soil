@@ -3,6 +3,7 @@ package base
 import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/prometheus/face"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
 )
 
@@ -15,5 +16,5 @@ func (s *Server) prometheus(i *instance.Instance) (face.PrometheusClient, error)
 		return s.Alert.Instance(i.Name).Prometheus, nil
 	}
 
-	return nil, not_found.Format("instance %s has no prometheus", i.Name)
+	return nil, not_found.Format(constant.MissingPrometheusFormat, i.Name)
 }

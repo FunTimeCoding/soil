@@ -1,5 +1,7 @@
 package entry
 
+import "github.com/funtimecoding/soil/pkg/tool/gomaintlogd/constant"
+
 func (e *Entry) TableName() string {
-	return "maintenance_log_entries"
+	return constant.EntryTable
 }

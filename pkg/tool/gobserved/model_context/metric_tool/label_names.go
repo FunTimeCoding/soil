@@ -3,7 +3,7 @@ package metric_tool
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/metric_convert"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/convert/metric_convert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/model_context/metric_tool/argument"
 	"github.com/mark3labs/mcp-go/mcp"
 	"strings"

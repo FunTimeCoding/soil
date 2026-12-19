@@ -12,10 +12,10 @@ func installCommand(root string) *cobra.Command {
 		Short: "Write hook stubs for every hook the configuration names",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
-			Install(configuration.Load(root))
+			Install(c.Context(), configuration.Load(root))
 		},
 	}
 }

@@ -10,6 +10,6 @@ type Flag struct {
 	Score      float64   `gorm:"not null;default:0"`
 	Mitigated  bool      `gorm:"not null;default:false;index"`
 	Mitigation string    `gorm:"type:text"`
-	CreatedAt  time.Time `gorm:"not null"`
-	UpdatedAt  time.Time `gorm:"not null"`
+	CreateTime time.Time `gorm:"not null;autoCreateTime"`
+	UpdateTime time.Time `gorm:"not null;autoUpdateTime"`
 }

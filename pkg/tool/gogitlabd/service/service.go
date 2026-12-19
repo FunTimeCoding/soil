@@ -2,6 +2,8 @@ package service
 
 import (
 	"github.com/funtimecoding/soil/pkg/event/notifier"
+	gitlabFace "github.com/funtimecoding/soil/pkg/gitlab/face"
+	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
@@ -9,7 +11,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/face"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/note_writer"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/peered"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/store"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/board_entry"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/request_entry"
@@ -20,7 +21,7 @@ import (
 
 type Service struct {
 	inventory   *instance.Inventory
-	pool        *pool.Pool[instance.Instance, *instance.Instance, *peered.Peered]
+	pool        *pool.Pool[instance.Instance, *instance.Instance, *instance_client.Client[gitlabFace.GitLabClient]]
 	notifier    *notifier.Notifier
 	mutex       sync.RWMutex
 	entries     map[string][]*board_entry.Entry

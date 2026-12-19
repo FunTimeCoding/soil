@@ -1,6 +1,9 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
+import (
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
+)
 
 func (s *Store) DrainImmediateQueue(
 	sessionIdentifier string,
@@ -13,12 +16,12 @@ func (s *Store) DrainImmediateQueue(
 		condition,
 		arguments...,
 	).Where(
-		"consumed_at IS NULL",
+		"consume_time IS NULL",
 	).Where(
 		"immediate = ?",
 		true,
 	).Order(
-		"created_at",
+		constant.CreateTimeColumn,
 	).Find(
 		&result,
 	).Error; e != nil {
@@ -30,12 +33,12 @@ func (s *Store) DrainImmediateQueue(
 			condition,
 			arguments...,
 		).Where(
-			"consumed_at IS NULL",
+			"consume_time IS NULL",
 		).Where(
 			"immediate = ?",
 			true,
 		).Updates(
-			map[string]any{"consumed": true, "consumed_at": s.clock()},
+			map[string]any{"consumed": true, "consume_time": s.clock()},
 		).Error; e != nil {
 			return nil, e
 		}

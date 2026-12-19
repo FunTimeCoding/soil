@@ -7,5 +7,5 @@ type Summary struct {
 	SessionIdentifier string    `gorm:"column:session_identifier"`
 	Name              string    `gorm:"column:name"`
 	Body              string    `gorm:"column:body"`
-	CreatedAt         time.Time `gorm:"column:created_at"`
+	CreateTime        time.Time `gorm:"column:create_time;autoCreateTime"`
 }

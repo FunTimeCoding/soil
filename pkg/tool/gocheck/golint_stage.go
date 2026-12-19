@@ -1,6 +1,7 @@
 package gocheck
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/lint"
 	lintOption "github.com/funtimecoding/soil/pkg/lint/option"
@@ -11,6 +12,7 @@ import (
 )
 
 func golintStage(
+	x context.Context,
 	o *option.Check,
 	scopes []string,
 	fixes *layer.Layer,
@@ -25,5 +27,5 @@ func golintStage(
 	errors.PanicOnError(e)
 	l.Scopes = resolved
 
-	return lint.Report(golintConstant.Identity.Name(), o.Root, l)
+	return lint.Report(x, golintConstant.Identity.Name(), o.Root, l)
 }

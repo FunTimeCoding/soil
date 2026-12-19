@@ -1,6 +1,7 @@
 package event
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/kubernetes/check/event/option"
 	"github.com/funtimecoding/soil/pkg/kubernetes/constant"
@@ -9,11 +10,12 @@ import (
 )
 
 func Check(
+	x context.Context,
 	o *option.Event,
 	k face.KubernetesClient,
 ) {
-	cleanup(k, o, 7*24*time.Hour)
-	events := k.MustEventsSimple(false, true)
+	cleanup(x, k, o, 7*24*time.Hour)
+	events := k.MustEventsSimple(x, false, true)
 
 	if o.Notation {
 		printNotation(events, o)

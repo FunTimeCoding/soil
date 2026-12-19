@@ -40,11 +40,11 @@ func (s *Server) SendDirectMessage(
 
 	return response.SuccessAny(
 		map[string]any{
-			"id":         p.Id,
-			"channel_id": p.ChannelId,
-			"to":         a.Username,
-			"message":    p.Message,
-			"create_at":  formatMilli(p.CreateAt),
+			"id":          p.Id,
+			"channel_id":  p.ChannelId,
+			"to":          a.Username,
+			"message":     p.Message,
+			"create_time": formatMilli(p.CreateAt),
 		},
 	)
 }

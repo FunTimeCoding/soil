@@ -1,12 +1,13 @@
 package metric_tester
 
 import (
+	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/prometheus/face"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/prometheus_peered"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
 )
@@ -21,10 +22,10 @@ func (o *Tester) Service() *metric.Service {
 	l := logger.New(o.t.Context())
 	p := pool.New(
 		o.Inventory(),
-		func(i *instance.Instance) (*prometheus_peered.Peered, error) {
+		func(i *instance.Instance) (*instance_client.Client[face.PrometheusClient], error) {
 			c := o.instances[i.Name]
 
-			return prometheus_peered.New(
+			return instance_client.New[face.PrometheusClient](
 				c,
 				peer.New(
 					join.Colon(constant.InstancePeer, i.Name),

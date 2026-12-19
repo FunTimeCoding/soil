@@ -14,10 +14,10 @@ func Status(d *decision.Decision) gomponents.Node {
 		html.P(html.Strong(gomponents.Text(standing(d)))),
 	}
 
-	if d.Answer != "" {
+	if d.Input != "" {
 		attribution := "you: "
 
-		if d.AnswerChannel == constant.AnswerChannelConversation {
+		if d.InputChannel == constant.InputChannelConversation {
 			attribution = "you, in chat, as I heard it: "
 		}
 
@@ -25,7 +25,7 @@ func Status(d *decision.Decision) gomponents.Node {
 			lines,
 			html.P(
 				html.Class(webConstant.CardMetaClass),
-				gomponents.Text(join.Empty(attribution, d.Answer)),
+				gomponents.Text(join.Empty(attribution, d.Input)),
 			),
 		)
 	}

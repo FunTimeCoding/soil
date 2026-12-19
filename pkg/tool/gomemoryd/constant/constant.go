@@ -93,6 +93,7 @@ const (
 	MemoryTable       = "memory"
 	VersionTable      = "memory_version"
 	RelationTable     = "memory_relation"
+	ImpressionTable   = "impression"
 	MemorySourceType  = "memory"
 	MemoryKind        = "memory"
 

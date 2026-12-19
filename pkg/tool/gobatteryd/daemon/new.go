@@ -10,7 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobatteryd/option"
 	"github.com/funtimecoding/soil/pkg/tool/gobatteryd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gobatteryd/types/target"
-	"github.com/funtimecoding/soil/pkg/tool/gobatteryd/worker"
+	"github.com/funtimecoding/soil/pkg/tool/gobatteryd/worker/battery_observer"
 	"net"
 	"strconv"
 )
@@ -41,14 +41,13 @@ func New(
 		)
 	}
 
-	return &Daemon{
-		targets: targets,
-		clock: worker.New(
-			service.New(targets).Read,
-			constant.PollInterval,
-			l,
-			m.Registry(),
-			r,
-		),
-	}
+	b := battery_observer.New(
+		service.New(targets).Read,
+		constant.PollInterval,
+		l,
+		r,
+	)
+	m.Registry().MustRegister(b)
+
+	return &Daemon{targets: targets, observer: b}
 }

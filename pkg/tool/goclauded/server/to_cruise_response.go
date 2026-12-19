@@ -14,6 +14,6 @@ func toCruiseResponse(
 		GraceMinutes: int(grace.Minutes()),
 		Default:      c.Grace == nil,
 		Woken:        c.Woken,
-		WokenAt:      c.WokenAt,
+		WakeTime:     c.WakeTime,
 	}
 }

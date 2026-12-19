@@ -21,7 +21,7 @@ type Service struct {
 	lease           *dhcp.Collector
 	retention       time.Duration
 	metric          *metric.Metric
-	gazetteer       atomic.Pointer[host_index.Index]
+	hostIndex       atomic.Pointer[host_index.Index]
 	dependency      atlas.DependencySource
 	dependencyGuard *peer.Guard
 	lookup          func(context.Context, string) ([]string, error)

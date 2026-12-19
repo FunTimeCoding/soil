@@ -8,7 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer/outage_tracker"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/monitor"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/store"
-	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/watcher"
+	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/worker/socket_watcher"
 	"github.com/funtimecoding/soil/pkg/watch/notifier"
 	"github.com/funtimecoding/soil/pkg/watch/pending_digest"
 	"time"
@@ -19,7 +19,7 @@ type Service struct {
 	mattermost chat.MattermostClient
 	guard      *peer.Guard
 	notifier   *notifier.Notifier
-	watcher    *watcher.Watcher
+	watcher    *socket_watcher.Watcher
 	pending    *pending_digest.Pending
 	outages    *outage_tracker.Tracker
 	monitor    *monitor.Monitor

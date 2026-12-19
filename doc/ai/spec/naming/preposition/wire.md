@@ -11,7 +11,7 @@ changelog item is `{Old, OldText, New, NewText}` over `from` and `to`
 (`go:pkg/atlassian/jira/basic/response.ChangeItem`), a message's `from` is its
 `Sender`, OAuth's `expires_in` a token's `LifetimeSeconds`, the slim TSDB's
 `MetricSeriesCounts` over `series_count_by_metric_name`
-(`go:pkg/tool/gobserved/metric_convert.SlimTSDB`).
+(`go:pkg/tool/gobserved/convert/metric_convert.SlimTSDB`).
 
 ## Constants
 

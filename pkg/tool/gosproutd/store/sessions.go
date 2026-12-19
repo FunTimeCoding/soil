@@ -35,8 +35,8 @@ func (s *Store) Sessions() []*session.Session {
 
 		found.Bumped += v.Bumped
 
-		if v.UpdatedAt.After(found.LastAt) {
-			found.LastAt = v.UpdatedAt
+		if v.UpdateTime.After(found.UpdateTime) {
+			found.UpdateTime = v.UpdateTime
 		}
 	}
 

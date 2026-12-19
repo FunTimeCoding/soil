@@ -6,7 +6,7 @@ import (
 )
 
 func (d *Daemon) Close() {
-	d.gauge.Close()
+	d.observer.Close()
 	d.modelContext.Close()
 	d.guard.Close()
 

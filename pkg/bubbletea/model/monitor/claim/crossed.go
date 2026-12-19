@@ -3,10 +3,10 @@ package claim
 import (
 	"github.com/funtimecoding/soil/pkg/bubbletea/model/monitor/claim/message"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
-	"github.com/funtimecoding/soil/pkg/peer/outage_tracker/edge"
+	"github.com/funtimecoding/soil/pkg/peer/outage_tracker/outage_edge"
 )
 
-func (c *Connection) Crossed(x *edge.Edge) {
+func (c *Connection) Crossed(x *outage_edge.Edge) {
 	if !x.Down {
 		return
 	}

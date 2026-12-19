@@ -1,16 +1,17 @@
 package service_tester
 
 import (
+	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/postgres/face"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/inventory/instance"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/peered"
 )
 
-func (o *Tester) peers() *pool.Pool[instance.Instance, *instance.Instance, *peered.Peered] {
+func (o *Tester) peers() *pool.Pool[instance.Instance, *instance.Instance, *instance_client.Client[face.PostgresClient]] {
 	o.t.Helper()
 
 	if o.pool != nil {
@@ -20,10 +21,10 @@ func (o *Tester) peers() *pool.Pool[instance.Instance, *instance.Instance, *peer
 	l := logger.New(o.t.Context())
 	o.pool = pool.New(
 		o.Inventory(),
-		func(i *instance.Instance) (*peered.Peered, error) {
+		func(i *instance.Instance) (*instance_client.Client[face.PostgresClient], error) {
 			c := o.instances[i.Name]
 
-			return peered.New(
+			return instance_client.New[face.PostgresClient](
 				c,
 				peer.New(
 					join.Colon(constant.InstancePeer, i.Name),

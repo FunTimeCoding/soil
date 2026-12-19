@@ -19,7 +19,11 @@ func (o *Tester) Child(
 		constant.FixtureFullEnvironment,
 		strconv.FormatBool(full),
 	)
-	result.Start(os.Args[0], fmt.Sprintf("-test.run=^%s$", o.t.Name()))
+	result.Start(
+		o.t.Context(),
+		os.Args[0],
+		fmt.Sprintf("-test.run=^%s$", o.t.Name()),
+	)
 
 	return result
 }

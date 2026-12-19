@@ -1,12 +1,14 @@
 package event
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/kubernetes/check/event/option"
 	"github.com/funtimecoding/soil/pkg/kubernetes/face"
 	"time"
 )
 
 func cleanup(
+	x context.Context,
 	k face.KubernetesClient,
 	o *option.Event,
 	age time.Duration,
@@ -15,15 +17,15 @@ func cleanup(
 		return
 	}
 
-	for _, v := range k.MustEventsSimple(true, false) {
-		deleteOld(k, v, age)
+	for _, v := range k.MustEventsSimple(x, true, false) {
+		deleteOld(x, k, v, age)
 	}
 
-	for _, v := range k.MustEventsSimple(false, true) {
-		if deleteIrrelevant(k, v) {
+	for _, v := range k.MustEventsSimple(x, false, true) {
+		if deleteIrrelevant(x, k, v) {
 			continue
 		}
 
-		deleteOld(k, v, age)
+		deleteOld(x, k, v, age)
 	}
 }

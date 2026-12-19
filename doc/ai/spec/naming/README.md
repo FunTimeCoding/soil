@@ -47,11 +47,37 @@ A segment naming a real artifact becomes that artifact's most specific name:
 Alpine's `data.tar.gz` is `ArchiveFile` and `.PKGINFO` is `MetadataFile`, an
 application's data directory is `StorageDirectory`, a CDN host is `AssetHost`.
 
+## Package names
+
+One word is for the basic package structure - `constant`, `unit`, `option`,
+`face`, `service`, `store`, `daemon`, `client`, `web` - and for a concrete
+object its parent leaves unambiguous (`habitica/task`, `errors/absent`). A
+package for a role or a concept takes two words, the content and then the role
+the field already names: `outage_tracker`, `peer_collector`, `stall_client`,
+`connection_supervisor`. The package carries the second word so the type inside
+stays short - `outage_tracker.Tracker`, never `tracker.OutageTracker`. Two words
+are a recall requirement, not a style: a tree of single-word concepts overloads
+whoever reads it, and the test is whether the name reads cold in an import list
+without holding the tree in your head. More than two words when the thing is
+more specific; the count is not a quota, and a name never grows by stacking
+roles onto it.
+
+A lone concept word is where near-synonyms creep in - `hold`, `link`, `stream`
+and `connection` beside `guard` and `peer` - and a word that makes code speak
+(`keeper`, `holder`, `reacher`) is a coined agent rather than a role. A word the
+tree already uses is not stepped around with a near-synonym: the shared role
+stays the suffix and a first word classifies, as `connection_supervisor` sits
+beside goprocessd's `process_supervisor`. Before a name is proposed, every other
+use of its words in the tree is read, and one name comes with its reasons; three
+candidates mean the thing is not designed yet.
+
 ## Choosing words
 
-Prefer the short word and the concrete noun: `path` over `outputPath`, `name`
-over `fileName`, "fail" over "error". Locals and receivers take single letters
-where the type says enough; function parameters take words, because a caller
+Prefer the short word and the concrete noun for identifiers: `path` over
+`outputPath`, `name` over `fileName`, "fail" over "error". This is about the
+words inside a name, not a package's own word count. Locals and receivers take
+single letters where the type says enough; function parameters take words,
+because a caller
 reads only the signature. Names use no `-ing` forms and no plurals,
 environment variables included.
 

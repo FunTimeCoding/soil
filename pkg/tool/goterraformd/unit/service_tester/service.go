@@ -1,6 +1,8 @@
 package service_tester
 
 import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/kubernetes/types/native/lease"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/provision/migrate"
 	"github.com/funtimecoding/soil/pkg/provision/pause_store"
@@ -8,9 +10,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/system/reaper"
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goterraformd/runner"
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd/service"
+	"github.com/funtimecoding/soil/pkg/tool/goterraformd/worker/apply_runner"
+	"github.com/funtimecoding/soil/pkg/tool/goterraformd/worker/lock_observer"
 	"github.com/prometheus/client_golang/prometheus"
+	"time"
 )
 
 func (o *Tester) Service() *service.Service {
@@ -31,7 +35,17 @@ func (o *Tester) Service() *service.Service {
 	k := reaper.New(o.Reporter, prometheus.NewRegistry())
 	k.Start()
 	o.t.Cleanup(k.Close)
-	r := runner.New(
+	c := p.Cluster()
+	b := lock_observer.New(
+		func(x context.Context) (*lease.Lease, error) {
+			return c.Lease(x, p.StateNamespace, p.StateLease)
+		},
+		time.Hour,
+		l,
+		o.Reporter,
+	)
+	o.t.Cleanup(b.Close)
+	r := apply_runner.New(
 		p,
 		s,
 		pauses,
@@ -39,7 +53,8 @@ func (o *Tester) Service() *service.Service {
 		o.Reporter,
 		k,
 		prometheus.NewRegistry(),
-		p.Cluster(),
+		c,
+		b,
 		nil,
 	)
 	r.Start()

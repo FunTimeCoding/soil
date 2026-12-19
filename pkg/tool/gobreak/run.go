@@ -1,6 +1,7 @@
 package gobreak
 
 import (
+	"context"
 	"fmt"
 	gitConstant "github.com/funtimecoding/soil/pkg/git/constant"
 	"github.com/funtimecoding/soil/pkg/system"
@@ -10,7 +11,7 @@ import (
 	"path/filepath"
 )
 
-func Run(file string) ([]*break_result.Result, int, error) {
+func Run(x context.Context, file string) ([]*break_result.Result, int, error) {
 	root := system.FindDirectoryUp(filepath.Dir(file), gitConstant.Directory)
 
 	if root == "" {
@@ -20,5 +21,5 @@ func Run(file string) ([]*break_result.Result, int, error) {
 	directory := system.TemporaryDirectory(constant.TemporaryPrefix)
 	defer system.Remove(directory)
 
-	return runBreaks(root, break_file.Load(file), directory)
+	return runBreaks(x, root, break_file.Load(file), directory)
 }

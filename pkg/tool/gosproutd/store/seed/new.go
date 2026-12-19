@@ -8,7 +8,7 @@ func New(
 	contentHash string,
 	content string,
 	position int,
-	modifiedAt time.Time,
+	modifyTime time.Time,
 ) *Seed {
 	return &Seed{
 		Name:        name,
@@ -16,6 +16,6 @@ func New(
 		ContentHash: contentHash,
 		Content:     content,
 		Position:    position,
-		ModifiedAt:  modifiedAt,
+		ModifyTime:  modifyTime,
 	}
 }

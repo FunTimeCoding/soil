@@ -1,6 +1,7 @@
 package gobuild
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/build"
 	buildOption "github.com/funtimecoding/soil/pkg/build/option"
@@ -9,7 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobuild/option"
 )
 
-func Run(o *option.Build) error {
+func Run(x context.Context, o *option.Build) error {
 	names := o.Names
 
 	if len(names) == 0 {
@@ -32,7 +33,7 @@ func Run(o *option.Build) error {
 			p.Module = o.Module
 			p.Version = o.Version
 
-			if e := build.Module(p); e != nil {
+			if e := build.Module(x, p); e != nil {
 				return e
 			}
 
@@ -52,7 +53,7 @@ func Run(o *option.Build) error {
 		}
 
 		p.Output = o.Output
-		build.Architectures(p)
+		build.Architectures(x, p)
 	}
 
 	return nil

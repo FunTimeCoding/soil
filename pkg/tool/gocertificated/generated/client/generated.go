@@ -181,11 +181,11 @@ type SigningRequestBody struct {
 
 // GetCertificatesParams defines parameters for GetCertificates.
 type GetCertificatesParams struct {
-	Authority     *string          `form:"authority,omitempty" json:"authority,omitempty"`
-	Kind          *CertificateKind `form:"kind,omitempty" json:"kind,omitempty"`
-	ExpiresBefore *time.Time       `form:"expiresBefore,omitempty" json:"expiresBefore,omitempty"`
-	Revoked       *bool            `form:"revoked,omitempty" json:"revoked,omitempty"`
-	Limit         *int             `form:"limit,omitempty" json:"limit,omitempty"`
+	Authority    *string          `form:"authority,omitempty" json:"authority,omitempty"`
+	Kind         *CertificateKind `form:"kind,omitempty" json:"kind,omitempty"`
+	ExpiryCutoff *time.Time       `form:"expiryCutoff,omitempty" json:"expiryCutoff,omitempty"`
+	Revoked      *bool            `form:"revoked,omitempty" json:"revoked,omitempty"`
+	Limit        *int             `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
 // GetRevocationListParams defines parameters for GetRevocationList.
@@ -682,9 +682,9 @@ func NewGetCertificatesRequest(server string, params *GetCertificatesParams) (*h
 
 		}
 
-		if params.ExpiresBefore != nil {
+		if params.ExpiryCutoff != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "expiresBefore", *params.ExpiresBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "expiryCutoff", *params.ExpiryCutoff, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -1308,6 +1308,8 @@ type GetCertificatesResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]CertificateResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ErrorResponse
 }
@@ -1315,6 +1317,11 @@ type GetCertificatesResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetCertificatesResponse) GetJSON200() *[]CertificateResponse {
 	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetCertificatesResponse) GetJSON400() *Error {
+	return r.JSON400
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -2096,6 +2103,13 @@ func ParseGetCertificatesResponse(rsp *http.Response) (*GetCertificatesResponse,
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ErrorResponse

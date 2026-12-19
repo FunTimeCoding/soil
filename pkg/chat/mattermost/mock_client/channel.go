@@ -9,9 +9,13 @@ import (
 )
 
 func (c *Client) Channel(
-	_ context.Context,
+	x context.Context,
 	q *channel_query.Query,
 ) (*model.Channel, error) {
+	if e := x.Err(); e != nil {
+		return nil, e
+	}
+
 	s := q.Criteria()
 
 	if s.Criterion == constant.MattermostChannelNameCriterion {

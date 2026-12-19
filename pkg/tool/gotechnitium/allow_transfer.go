@@ -20,10 +20,10 @@ func allowTransfer(
 		Short: "Allow zone transfers to a network with a TSIG key",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			m *cobra.Command,
 			arguments []string,
 		) {
-			o := c.MustZoneOptions(arguments[0])
+			o := c.MustZoneOptions(m.Context(), arguments[0])
 
 			if !slices.Contains(o.AvailableKeyNames, keyName) {
 				t.Exitf("no key %s on the server, add it first\n", keyName)
@@ -32,8 +32,8 @@ func allowTransfer(
 			}
 
 			technitium.AllowTransfer(o, network, keyName)
-			c.MustSetZoneOptions(o)
-			printZoneOptions(c.MustZoneOptions(arguments[0]))
+			c.MustSetZoneOptions(m.Context(), o)
+			printZoneOptions(c.MustZoneOptions(m.Context(), arguments[0]))
 		},
 	}
 	f := result.Flags()

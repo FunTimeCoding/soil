@@ -7,10 +7,10 @@ import (
 
 func (s *Store) listChildMemories(parentIdentifier int64) ([]record.MemorySummary, error) {
 	rows, e := s.database.Query(
-		`SELECT identifier, name, description, type, scope, updated_at, parent_identifier
+		`SELECT identifier, name, description, type, scope, update_time, parent_identifier
 		FROM memory
 		WHERE parent_identifier = ? AND is_active = 1
-		ORDER BY ordinal, updated_at DESC`,
+		ORDER BY ordinal, update_time DESC`,
 		parentIdentifier,
 	)
 
@@ -29,7 +29,7 @@ func (s *Store) listChildMemories(parentIdentifier int64) ([]record.MemorySummar
 			&m.Description,
 			&m.Type,
 			&m.Scope,
-			&m.UpdatedAt,
+			&m.UpdateTime,
 			&m.ParentIdentifier,
 		)
 

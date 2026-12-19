@@ -4,7 +4,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/gauge"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/metric"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/model_context"
@@ -24,8 +23,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/usage"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/session_cache"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/watcher"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/web"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/worker/finding_observer"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/worker/transcript_watcher"
 	"github.com/prometheus/client_golang/prometheus"
 )
 
@@ -120,8 +120,14 @@ func (d *Daemon) build(
 		r,
 		o.MemoryBase,
 	)
-	d.gauge = gauge.New(d.roster.Findings, constant.FindingInterval, l, y, r)
-	d.watcher = watcher.New(
+	d.observer = finding_observer.New(
+		d.roster.Findings,
+		constant.FindingInterval,
+		l,
+		r,
+	)
+	y.MustRegister(d.observer)
+	d.watcher = transcript_watcher.New(
 		d.startup.Rescan,
 		d.transcript.SyncChanged,
 		o.Sources,

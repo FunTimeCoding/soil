@@ -7,14 +7,14 @@ import (
 
 func (s *Store) ReleaseHeldCruise(sessionIdentifier string) (int64, error) {
 	result := s.database.Model(queue.Stub()).Where(
-		"session_identifier = ? AND kind IN ? AND immediate = ? AND consumed_at IS NULL",
+		"session_identifier = ? AND kind IN ? AND immediate = ? AND consume_time IS NULL",
 		sessionIdentifier,
 		constant.CruiseKinds,
 		false,
 	).Updates(
 		map[string]any{
 			constant.Immediate:      true,
-			"immediate_at":          s.clock(),
+			"promote_time":          s.clock(),
 			constant.ReleasedColumn: true,
 		},
 	)

@@ -67,6 +67,7 @@ const (
 	LogClass           = "log-pane"
 	ReferenceClass     = "reference"
 	ReferenceParameter = "reference"
+	StatusParameter    = "status"
 	BoardClass         = "board-table"
 
 	BoardEvent    = "board"
@@ -134,7 +135,12 @@ const (
 
 	CreateBranch = "create_branch"
 
-	SourceLabel = "source"
+	SourceLabel          = "source"
+	ProjectLabel         = "project"
+	ReferenceLabel       = "ref"
+	StatusLabel          = "status"
+	PipelineStatusMetric = "gitlab_pipeline_status"
+	PipelineStatusHelp   = "Latest pipeline status per project and branch (1 per entry)"
 
 	FixtureInstance      = "alfa"
 	FixtureOtherInstance = "bravo"

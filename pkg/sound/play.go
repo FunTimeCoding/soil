@@ -1,6 +1,7 @@
 package sound
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
@@ -11,6 +12,7 @@ import (
 )
 
 func Play(
+	x context.Context,
 	path string,
 	volume float64,
 	verbose bool,
@@ -22,6 +24,7 @@ func Play(
 		}
 	case systemConstant.Darwin:
 		result, e := system.RunError(
+			x,
 			constant.Afplay,
 			constant.VolumeArgument,
 			fmt.Sprintf("%.2f", volume),

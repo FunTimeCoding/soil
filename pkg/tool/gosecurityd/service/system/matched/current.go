@@ -11,7 +11,7 @@ func (m *Matched) Current(
 	trackers []*tracker.Tracker,
 	scores uint64,
 ) bool {
-	return m.Updated.Equal(v.UpdatedAt) &&
+	return m.Updated.Equal(v.UpdateTime) &&
 		slices.Equal(m.Trackers, trackers) &&
 		m.Scores == scores
 }

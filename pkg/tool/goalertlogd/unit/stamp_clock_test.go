@@ -30,7 +30,7 @@ func TestResolveEndRunsOnServiceClock(t *testing.T) {
 	s := base.New(t, service_tester.WithClock(clock_tester.Window))
 	s.SeedAlerts()
 	s.Alertmanager.Remove("fp1")
-	s.Clock().Poll()
+	s.Observer().Poll()
 	limit := 5
 	all, e := s.AlertClient().GetAlerts(
 		t.Context(),

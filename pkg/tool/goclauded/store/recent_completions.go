@@ -9,7 +9,7 @@ func (s *Store) RecentCompletions() ([]completion.Completion, error) {
 	var result []completion.Completion
 
 	return result, s.database.Where(
-		"created_at > ?",
+		"create_time > ?",
 		s.clock().Add(-24*time.Hour),
-	).Order("created_at DESC").Find(&result).Error
+	).Order("create_time DESC").Find(&result).Error
 }

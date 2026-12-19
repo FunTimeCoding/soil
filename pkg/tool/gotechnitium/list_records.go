@@ -13,10 +13,10 @@ func listRecords(c *technitium.Client) *cobra.Command {
 		Short: "List records for a zone or domain",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			for _, r := range c.MustRecords(arguments[0], all) {
+			for _, r := range c.MustRecords(o.Context(), arguments[0], all) {
 				console.Format("%s %s %v\n", r.Name, r.Type, r.Payload)
 			}
 		},

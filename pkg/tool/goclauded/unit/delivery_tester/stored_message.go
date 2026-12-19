@@ -12,7 +12,7 @@ func StoredMessage(
 ) *message.Message {
 	result := message.New(from, "Cedar", body)
 	result.Identifier = identifier
-	result.CreatedAt = time.Date(2026, 10, 10, 14, 35, 0, 0, time.UTC)
+	result.CreateTime = time.Date(2026, 10, 10, 14, 35, 0, 0, time.UTC)
 
 	return result
 }

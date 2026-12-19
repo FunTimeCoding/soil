@@ -4,7 +4,7 @@ import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/fable_snapshot"
 
 func (s *Store) LatestFableSnapshot() (*fable_snapshot.Snapshot, error) {
 	var result fable_snapshot.Snapshot
-	r := s.database.Order("created_at DESC").Limit(1).Find(&result)
+	r := s.database.Order("create_time DESC").Limit(1).Find(&result)
 
 	if r.Error != nil {
 		return nil, r.Error

@@ -1,6 +1,7 @@
 package base
 
 import (
+	"context"
 	"fmt"
 	braveConstant "github.com/funtimecoding/soil/pkg/brave/constant"
 	"github.com/funtimecoding/soil/pkg/browser/constant"
@@ -10,6 +11,7 @@ import (
 func (s *Stack) Start() {
 	s.T.Helper()
 	s.process = run.New().Open(
+		context.Background(),
 		braveConstant.BravePath,
 		"--headless=new",
 		fmt.Sprintf("--remote-debugging-port=%d", s.Port),

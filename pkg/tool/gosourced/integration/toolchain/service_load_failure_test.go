@@ -7,8 +7,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/integration/toolchain/module_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/unit/service_tester"
-	"os"
-	"path/filepath"
 	"testing"
 	"time"
 )
@@ -43,20 +41,13 @@ func TestBrokenCallerNobodyTouchesIsSettled(t *testing.T) {
 		t,
 		service_tester.WithFixture("rename-function/src"),
 	)
-	system_tester.New(t).Write(
+	s := system_tester.New(t)
+	s.Write(
 		o.Directory,
 		"pkg/broken/broken.go",
 		"package broken\n\nimport \"example/pkg/target\"\n\nfunc Broken() bool {\n\treturn target.IsGeneratedHeader(missing)\n}\n",
 	)
-	hourAgo := time.Now().Add(-time.Hour)
-	assert.FatalOnError(
-		t,
-		os.Chtimes(
-			filepath.Join(o.Directory, "pkg/broken/broken.go"),
-			hourAgo,
-			hourAgo,
-		),
-	)
+	s.AgeTree(o.Directory, time.Now().Add(-time.Hour))
 	_, e := o.Symbol.Rename(
 		t.Context(),
 		o.Directory,

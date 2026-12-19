@@ -50,7 +50,7 @@ func TestWebServiceResolve(t *testing.T) {
 	c := s.GeneratedClient()
 	x := context.Background()
 	s.Alertmanager.Remove("fp1")
-	s.Clock().Poll()
+	s.Observer().Poll()
 	alerts, e := c.GetAlertsWithResponse(
 		x,
 		&client.GetAlertsParams{Name: new("HighMemory")},

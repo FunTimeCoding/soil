@@ -32,6 +32,21 @@ func (c *Collector) Collect(m chan<- prometheus.Metric) {
 			}
 		}
 
+		if d, okay := p.(face.PeerDetached); okay {
+			detached := 0.0
+
+			if d.Detached() {
+				detached = 1
+			}
+
+			m <- prometheus.MustNewConstMetric(
+				c.detached,
+				prometheus.GaugeValue,
+				detached,
+				p.Name(),
+			)
+		}
+
 		o, okay := p.(face.PeerOutcomes)
 
 		if !okay {

@@ -3,7 +3,7 @@ package roster
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/finding"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/finding"
 )
 
 func (s *Service) Findings() ([]*finding.Finding, error) {

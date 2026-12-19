@@ -29,8 +29,8 @@ func (s *Server) GetUsage(
 		LastUpdated:     result.LastUpdated,
 	}
 
-	if !result.FableResetAt.IsZero() {
-		response.FableResetAt = &result.FableResetAt
+	if !result.FableResetTime.IsZero() {
+		response.FableResetTime = &result.FableResetTime
 	}
 
 	return response, nil

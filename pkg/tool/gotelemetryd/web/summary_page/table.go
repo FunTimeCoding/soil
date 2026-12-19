@@ -11,10 +11,10 @@ import (
 
 func Table(
 	rows []summary_row.Row,
-	group string,
+	dimension string,
 ) gomponents.Node {
-	surface := group == constant.Surface
-	kind := group == constant.Kind
+	surface := dimension == constant.Surface
+	kind := dimension == constant.Kind
 	columns := []string{"Tool"}
 
 	if surface {

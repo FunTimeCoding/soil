@@ -15,10 +15,10 @@ func deleteRecord(c *technitium.Client) *cobra.Command {
 		Short: "Delete a DNS record",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			c.MustDeleteRecord(arguments[0], recordType, value)
+			c.MustDeleteRecord(o.Context(), arguments[0], recordType, value)
 			console.Format(
 				"deleted: %s %s %s\n",
 				arguments[0],

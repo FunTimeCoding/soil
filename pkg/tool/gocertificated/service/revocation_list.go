@@ -4,7 +4,7 @@ import (
 	"crypto/x509"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/filter"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/certificate_filter"
 	"math/big"
 )
 
@@ -15,10 +15,9 @@ func (s *Service) RevocationList(name string) ([]byte, error) {
 		return nil, e
 	}
 
-	f := filter.New()
-	f.Authority = name
-	f.Revoked = new(true)
-	revoked, g := s.store.Certificates(f)
+	revoked, g := s.store.Certificates(
+		certificate_filter.New().Authority(name).Revoked(true),
+	)
 
 	if g != nil {
 		return nil, g

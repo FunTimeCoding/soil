@@ -21,15 +21,15 @@ func (s *Server) heatmap(
 		window = constant.DefaultWindow
 	}
 
-	group := q.Get(constant.GroupParameter)
+	dimension := q.Get(constant.DimensionParameter)
 
-	if group == "" {
-		group = constant.Tool
+	if dimension == "" {
+		dimension = constant.Tool
 	}
 
 	o := summary_option.New()
 	o.Span = windowSpan(window)
-	o.GroupBy = group
+	o.Dimension = dimension
 	rows, e := s.service.Summary(o)
 	errors.PanicOnError(e)
 	s.view.RenderPage(
@@ -37,7 +37,7 @@ func (s *Server) heatmap(
 		"",
 		constant.HeatmapPath,
 		html.H3(gomponents.Text(constant.HeatmapTitle)),
-		summary_page.Selectors(window, group),
-		summary_page.Table(rows, group),
+		summary_page.Selectors(window, dimension),
+		summary_page.Table(rows, dimension),
 	)
 }

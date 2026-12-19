@@ -1,6 +1,7 @@
 package client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/kubernetes/client/operation/list"
 	"github.com/funtimecoding/soil/pkg/kubernetes/filter"
 	"github.com/funtimecoding/soil/pkg/kubernetes/types/native/event"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) Events(
+	x context.Context,
 	f *filter.Filter,
 	limit int,
 	fieldSelector string,
@@ -22,7 +24,7 @@ func (c *Client) Events(
 
 	for _, l := range c.selectClients(f) {
 		for _, n := range namespaces {
-			v, e := list.Event(l.client, l.context, n, limit, fieldSelector)
+			v, e := list.Event(l.client, x, n, limit, fieldSelector)
 
 			if e != nil {
 				return nil, e

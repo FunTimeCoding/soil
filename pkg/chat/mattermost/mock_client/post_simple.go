@@ -6,10 +6,14 @@ import (
 )
 
 func (c *Client) PostSimple(
-	_ context.Context,
+	x context.Context,
 	channel *model.Channel,
 	message string,
 ) (*model.Post, error) {
+	if e := x.Err(); e != nil {
+		return nil, e
+	}
+
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

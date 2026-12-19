@@ -3,18 +3,19 @@ package client
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/generated/client"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/lease_filter"
 	"github.com/funtimecoding/soil/pkg/web/refusal"
 )
 
 func (c *Client) ListLeases(
 	x context.Context,
-	place string,
-	unclaimed bool,
+	f *lease_filter.Filter,
 ) ([]client.Lease, error) {
-	p := &client.ListLeasesParams{Host: optional(place)}
+	s := f.Criteria()
+	p := &client.ListLeasesParams{Host: s.Host}
 
-	if unclaimed {
-		p.Unclaimed = &unclaimed
+	if s.Unclaimed {
+		p.Unclaimed = &s.Unclaimed
 	}
 
 	r, e := c.client.ListLeasesWithResponse(x, p)
@@ -24,7 +25,7 @@ func (c *Client) ListLeases(
 	}
 
 	if r.JSON200 == nil {
-		return nil, refusal.New("list sightings", r.HTTPResponse, r.Body)
+		return nil, refusal.New("list leases", r.HTTPResponse, r.Body)
 	}
 
 	return *r.JSON200, nil

@@ -2,9 +2,12 @@ package netbox
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"fmt"
+	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
+	"github.com/funtimecoding/soil/pkg/netbox/name_match"
 	"github.com/funtimecoding/soil/pkg/netbox/power_port"
+	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
 func (c *Client) DevicePowerPort(
@@ -12,21 +15,24 @@ func (c *Client) DevicePowerPort(
 	d *device.Device,
 	name string,
 ) (*power_port.Port, error) {
-	result, e := c.DevicePowerPorts(x, d.Identifier)
+	listed, _, e := c.client.DcimAPI.DcimPowerPortsList(x).
+		DeviceId([]int64{d.Identifier}).
+		Name([]string{name}).
+		Execute()
 
 	if e != nil {
-		return nil, e
+		return nil, refusal.Classify(e)
 	}
 
-	for _, p := range result {
-		if p.Name == name {
-			return p, nil
-		}
-	}
-
-	return nil, not_found.Format(
-		"power port %s not found for device %s",
+	return name_match.Exact(
+		power_port.NewSlice(listed.Results),
 		name,
-		d.Name,
+		func(v *power_port.Port) string { return v.Name },
+		fmt.Sprintf(
+			constant.ScopedKindFormat,
+			constant.PowerPortKind,
+			constant.DeviceKind,
+			d.Name,
+		),
 	)
 }

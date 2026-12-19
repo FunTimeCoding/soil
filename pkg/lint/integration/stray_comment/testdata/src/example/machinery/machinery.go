@@ -8,7 +8,7 @@ import _ "embed"
 //go:embed data.txt
 var Data string
 
-//goanalyze:by-value measured - copied on every step
+//goanalyze:value-type measured - copied on every step
 type Step struct {
 	Value int
 }

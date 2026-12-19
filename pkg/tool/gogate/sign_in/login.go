@@ -79,7 +79,7 @@ func (s *SignIn) Login(x context.Context) (string, error) {
 		return "", validation.New(webConstant.SignInNoIdentity)
 	}
 
-	if f := s.store.SaveToken(t); f != nil {
+	if f := s.store.SaveToken(context.WithoutCancel(x), t); f != nil {
 		return "", f
 	}
 

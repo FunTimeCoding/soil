@@ -1,6 +1,7 @@
 package keychain
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/strings/join"
@@ -10,6 +11,7 @@ import (
 )
 
 func Save(
+	x context.Context,
 	service string,
 	account string,
 	secret string,
@@ -42,7 +44,7 @@ func Save(
 
 	r := run.New().NoPanic()
 	r.Input = strings.NewReader(join.Empty(command, "\n"))
-	r.Start(constant.KeychainCommand, "-i")
+	r.Start(x, constant.KeychainCommand, "-i")
 
 	return r.Error
 }

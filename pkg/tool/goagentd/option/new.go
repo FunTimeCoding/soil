@@ -1,6 +1,7 @@
 package option
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/system/run"
 	"io"
@@ -9,6 +10,7 @@ import (
 func New() *Agent {
 	return &Agent{
 		Stream: func(
+			x context.Context,
 			directory string,
 			stderr io.Writer,
 			s ...string,
@@ -17,7 +19,7 @@ func New() *Agent {
 			r.Directory = directory
 			r.Writers(nil, stderr)
 
-			return r.Stream(s...)
+			return r.Stream(x, s...)
 		},
 	}
 }

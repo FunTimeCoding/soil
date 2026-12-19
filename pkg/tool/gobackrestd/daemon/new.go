@@ -9,7 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobackrestd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobackrestd/option"
 	"github.com/funtimecoding/soil/pkg/tool/gobackrestd/service"
-	"github.com/funtimecoding/soil/pkg/tool/gobackrestd/worker"
+	"github.com/funtimecoding/soil/pkg/tool/gobackrestd/worker/backup_observer"
 )
 
 func New(
@@ -21,16 +21,8 @@ func New(
 	c := o.Source()
 	g := peer.New(constant.BackrestPeer, backrestConstant.Executable, c, l, r)
 	s := service.New(c, g)
+	b := backup_observer.New(s.Latest, constant.PollInterval, l, r)
+	m.Registry().MustRegister(b)
 
-	return &Daemon{
-		guard:   g,
-		service: s,
-		clock: worker.New(
-			s.Latest,
-			constant.PollInterval,
-			l,
-			m.Registry(),
-			r,
-		),
-	}
+	return &Daemon{guard: g, service: s, observer: b}
 }

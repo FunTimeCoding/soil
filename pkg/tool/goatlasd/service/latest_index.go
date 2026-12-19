@@ -6,17 +6,17 @@ import (
 )
 
 func (s *Service) latestIndex(x context.Context) (*host_index.Index, error) {
-	if g := s.gazetteer.Load(); g != nil {
-		return g, nil
+	if i := s.hostIndex.Load(); i != nil {
+		return i, nil
 	}
 
-	g, e := s.loadIndex(x)
+	i, e := s.loadIndex(x)
 
 	if e != nil {
 		return nil, e
 	}
 
-	s.gazetteer.Store(g)
+	s.hostIndex.Store(i)
 
-	return g, nil
+	return i, nil
 }

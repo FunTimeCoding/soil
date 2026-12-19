@@ -11,5 +11,5 @@ type Load struct {
 	Name              string    `gorm:"column:name"`
 	Tier              string    `gorm:"column:tier"`
 	Query             string    `gorm:"column:query"`
-	OccurredAt        time.Time `gorm:"column:occurred_at"`
+	LoadTime          time.Time `gorm:"column:load_time"`
 }

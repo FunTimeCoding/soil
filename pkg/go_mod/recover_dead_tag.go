@@ -1,12 +1,14 @@
 package go_mod
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/system/run"
 )
 
 func recoverDeadTag(
+	x context.Context,
 	directory string,
 	name string,
 	stderr string,
@@ -19,7 +21,7 @@ func recoverDeadTag(
 	}
 
 	console.Format("Dead tag: %s@%s - recovering\n", mod, version)
-	dropRequire(directory, mod)
+	dropRequire(x, directory, mod)
 	cleanSum(directory, mod, version)
 	r := run.New()
 	r.Panic = false
@@ -29,7 +31,7 @@ func recoverDeadTag(
 		r.Environment(soil.Proxy, soil.Direct)
 	}
 
-	r.Start(soil.Go, soil.Get, name)
+	r.Start(x, soil.Go, soil.Get, name)
 
 	return r
 }

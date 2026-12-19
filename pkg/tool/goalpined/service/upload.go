@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/system/linux/alpine/signature"
@@ -11,6 +12,7 @@ import (
 )
 
 func (s *Service) Upload(
+	x context.Context,
 	version string,
 	repository string,
 	architecture string,
@@ -68,5 +70,5 @@ func (s *Service) Upload(
 		return j
 	}
 
-	return s.indexer.Index(directory, s.keyPath())
+	return s.indexer.Index(context.WithoutCancel(x), directory, s.keyPath())
 }

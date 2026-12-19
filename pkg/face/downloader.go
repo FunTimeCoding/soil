@@ -1,6 +1,14 @@
 package face
 
+import "context"
+
 type Downloader interface {
-	Download(link string) (string, error)
-	Begin(link string) Process
+	Download(
+		x context.Context,
+		link string,
+	) (string, error)
+	Begin(
+		x context.Context,
+		link string,
+	) Process
 }

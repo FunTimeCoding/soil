@@ -11,7 +11,7 @@ func (s *Store) CreateAuthenticationSession(
 	userIdentifier string,
 	userAgent string,
 	address string,
-	authenticatedAt time.Time,
+	authenticationTime time.Time,
 ) (string, error) {
 	b := make([]byte, 32)
 	_, _ = rand.Read(b)
@@ -22,7 +22,7 @@ func (s *Store) CreateAuthenticationSession(
 			userIdentifier,
 			userAgent,
 			address,
-			authenticatedAt,
+			authenticationTime,
 		),
 	).Error
 

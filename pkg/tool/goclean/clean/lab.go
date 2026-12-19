@@ -39,7 +39,7 @@ func Lab(
 	lab.Registry(x, c, p)
 	lab.Package(x, c, p)
 	lab.Tag(x, c, p)
-	git.Fetch(o.Directory)
+	git.Fetch(x, o.Directory)
 
 	return nil
 }

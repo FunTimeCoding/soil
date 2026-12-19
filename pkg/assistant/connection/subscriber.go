@@ -1,5 +1,11 @@
 package connection
 
-import "github.com/funtimecoding/soil/pkg/assistant/message"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/assistant/message"
+)
 
-type Subscriber func(*message.Message)
+type Subscriber func(
+	x context.Context,
+	m *message.Message,
+)

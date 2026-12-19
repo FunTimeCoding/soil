@@ -26,14 +26,26 @@ func New(workers []face.Worker) *Collector {
 			[]string{constant.PeerLabel, constant.HostLabel},
 			nil,
 		),
+		detached: prometheus.NewDesc(
+			constant.PeerDetachedMetric,
+			constant.PeerDetachedHelp,
+			[]string{constant.PeerLabel},
+			nil,
+		),
 	}
 
 	for _, w := range workers {
-		if p, okay := w.(face.Peer); okay {
+		var v any = w
+
+		if s, okay := w.(face.PeerSource); okay {
+			v = s.Peer()
+		}
+
+		if p, okay := v.(face.Peer); okay {
 			result.peers = append(result.peers, p)
 		}
 
-		if c, okay := w.(face.PeerClaim); okay {
+		if c, okay := v.(face.PeerClaim); okay {
 			c.Claim()
 		}
 	}

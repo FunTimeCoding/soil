@@ -17,7 +17,7 @@ func (s *Store) Subscriptions(
 	case constant.SubscriptionCallsignCriterion:
 		return result, s.database.
 			Where("callsign = ?", c.Callsign).
-			Order("last_event_at DESC").
+			Order("last_event_time DESC").
 			Find(&result).Error
 	case constant.SubscriptionRootCriterion:
 		return result, s.database.

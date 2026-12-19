@@ -13,8 +13,8 @@ func Decide(
 		return constant.DeliveryDrop
 	}
 
-	if now.Sub(r.NewestAt) < constant.QuietWindow && now.Sub(
-		r.OldestAt,
+	if now.Sub(r.NewestInputTime) < constant.QuietWindow && now.Sub(
+		r.OldestInputTime,
 	) < constant.MaximumHold {
 		return constant.DeliveryHold
 	}

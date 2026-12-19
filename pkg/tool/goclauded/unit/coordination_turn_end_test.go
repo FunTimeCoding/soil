@@ -13,14 +13,14 @@ import (
 func TestTurnEndRecordsBoundary(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
-	assert.Nil(t, s.Store.GetSession(a.UUID).LastTurnEndAt)
+	assert.Nil(t, s.Store.GetSession(a.UUID).LastTurnEndTime)
 	response, e := s.RESTClient().PostTurnEndWithResponse(
 		context.Background(),
 		client.PostTurnEndJSONRequestBody{Session: a.UUID},
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 200, response.StatusCode())
-	assert.NotNil(t, s.Store.GetSession(a.UUID).LastTurnEndAt)
+	assert.NotNil(t, s.Store.GetSession(a.UUID).LastTurnEndTime)
 }
 
 func TestTurnEndAfterPromptReadsIdle(t *testing.T) {
@@ -35,7 +35,7 @@ func TestTurnEndAfterPromptReadsIdle(t *testing.T) {
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 200, response.StatusCode())
 	r := s.Store.GetSession(a.UUID)
-	assert.True(t, r.LastTurnEndAt.After(*r.LastPromptAt))
+	assert.True(t, r.LastTurnEndTime.After(*r.LastPromptTime))
 }
 
 func TestPromptAfterTurnEndReadsWorking(t *testing.T) {
@@ -50,7 +50,7 @@ func TestPromptAfterTurnEndReadsWorking(t *testing.T) {
 	s.Store.Advance(time.Minute)
 	a.CheckLive()
 	r := s.Store.GetSession(a.UUID)
-	assert.True(t, r.LastPromptAt.After(*r.LastTurnEndAt))
+	assert.True(t, r.LastPromptTime.After(*r.LastTurnEndTime))
 }
 
 func TestTurnEndForUnknownSessionSucceeds(t *testing.T) {

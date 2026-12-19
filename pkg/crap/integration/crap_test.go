@@ -35,11 +35,17 @@ func TestHalfOnly(t *testing.T) {
 func TestNothing(t *testing.T) {}
 `,
 	)
-	packages := coverage.TestPackages(root, constant.AllPackages)
+	packages := coverage.TestPackages(t.Context(), root, constant.AllPackages)
 	assert.Strings(t, []string{"example.test/m/pkg/a/unit"}, packages)
 	i, e := index.Load(root, constant.AllPackages)
 	assert.FatalOnError(t, e)
-	m := crap.Attribute(root, i, packages, []string{constant.AllPackages})
+	m := crap.Attribute(
+		t.Context(),
+		root,
+		i,
+		packages,
+		[]string{constant.AllPackages},
+	)
 	assert.Strings(
 		t,
 		[]string{
@@ -70,25 +76,40 @@ func TestNothing(t *testing.T) {}
 func TestCompileAndListTests(t *testing.T) {
 	root := crap_tester.New(t).Module()
 	binary := coverage.Compile(
+		t.Context(),
 		root,
 		t.TempDir(),
 		"example.test/m/pkg/a/unit",
 		[]string{constant.AllPackages},
 	)
 	assert.True(t, system.IsExecutable(binary))
-	assert.Strings(t, []string{"TestCovered"}, coverage.ListTests(binary))
-	profile := coverage.RunTestAlone(root, binary, "TestCovered", t.TempDir())
-	keys := coverage.CoveredKeys(coverage.Functions(root, profile))
+	assert.Strings(
+		t,
+		[]string{"TestCovered"},
+		coverage.ListTests(t.Context(), binary),
+	)
+	profile := coverage.RunTestAlone(
+		t.Context(),
+		root,
+		binary,
+		"TestCovered",
+		t.TempDir(),
+	)
+	keys := coverage.CoveredKeys(coverage.Functions(t.Context(), root, profile))
 	assert.Count(t, 2, keys)
 }
 
 func TestCoverageEndToEnd(t *testing.T) {
 	root := crap_tester.New(t).Module()
-	profile := coverage.Run(root, "", constant.AllPackages)
+	profile := coverage.Run(t.Context(), root, "", constant.AllPackages)
 	assert.True(t, system.FileExists(profile))
 	i, e := index.Load(root, constant.AllPackages)
 	assert.FatalOnError(t, e)
-	r := crap.Build(i, coverage.Functions(root, profile), constant.Pessimistic)
+	r := crap.Build(
+		i,
+		coverage.Functions(t.Context(), root, profile),
+		constant.Pessimistic,
+	)
 	assert.Count(t, 3, r.Entries)
 	percentages := map[string]float64{}
 	missing := map[string]bool{}
@@ -167,7 +188,7 @@ func TestRunAttributeRefusesUnscoped(t *testing.T) {
 	o.Patterns = []string{constant.AllPackages}
 	out := assert.Capture(
 		t,
-		func() { assert.Integer(t, 1, crap.RunAttribute(o)) },
+		func() { assert.Integer(t, 1, crap.RunAttribute(t.Context(), o)) },
 	)
 	assert.StringContains(t, "name the packages", out)
 }
@@ -177,7 +198,10 @@ func TestRunAttributeScopedPasses(t *testing.T) {
 	o.Root = crap_tester.New(t).Module()
 	o.Patterns = []string{"./pkg/a/..."}
 	o.Notation = true
-	assert.Capture(t, func() { assert.Integer(t, 0, crap.RunAttribute(o)) })
+	assert.Capture(
+		t,
+		func() { assert.Integer(t, 0, crap.RunAttribute(t.Context(), o)) },
+	)
 }
 
 func TestRunFailAboveThreshold(t *testing.T) {
@@ -185,9 +209,9 @@ func TestRunFailAboveThreshold(t *testing.T) {
 	o := crap_tester.Option(root)
 	o.FailAbove = true
 	o.Threshold = 100
-	assert.Integer(t, 0, crap.Run(o))
+	assert.Integer(t, 0, crap.Run(t.Context(), o))
 	o.Threshold = 10
-	assert.Integer(t, 1, crap.Run(o))
+	assert.Integer(t, 1, crap.Run(t.Context(), o))
 }
 
 func TestRunFailRegression(t *testing.T) {
@@ -195,12 +219,12 @@ func TestRunFailRegression(t *testing.T) {
 	o := crap_tester.Option(root)
 	o.Notation = true
 	o.Profile = ""
-	r := assert.Capture(t, func() { crap.Run(o) })
+	r := assert.Capture(t, func() { crap.Run(t.Context(), o) })
 	system_tester.New(t).Write(root, "baseline.json", r)
 	o.Notation = false
 	o.Baseline = filepath.Join(root, "baseline.json")
 	o.FailRegression = true
-	assert.Integer(t, 0, crap.Run(o))
+	assert.Integer(t, 0, crap.Run(t.Context(), o))
 	system_tester.New(t).Write(
 		root,
 		"pkg/a/covered.go",
@@ -219,9 +243,9 @@ func Covered(a bool) int {
 }
 `,
 	)
-	assert.Integer(t, 1, crap.Run(o))
+	assert.Integer(t, 1, crap.Run(t.Context(), o))
 	o.IgnoreCovered = true
-	assert.Integer(t, 1, crap.Run(o))
+	assert.Integer(t, 1, crap.Run(t.Context(), o))
 }
 
 func TestRunAttributeRefusesParallel(t *testing.T) {
@@ -236,7 +260,7 @@ func TestRunAttributeRefusesParallel(t *testing.T) {
 	o.Patterns = []string{"./pkg/a/..."}
 	out := assert.Capture(
 		t,
-		func() { assert.Integer(t, 1, crap.RunAttribute(o)) },
+		func() { assert.Integer(t, 1, crap.RunAttribute(t.Context(), o)) },
 	)
 	assert.StringContains(t, "parallel subtests", out)
 }
@@ -249,7 +273,7 @@ func TestRunAttributeNotation(t *testing.T) {
 	o.Notation = true
 	out := assert.Capture(
 		t,
-		func() { assert.Integer(t, 0, crap.RunAttribute(o)) },
+		func() { assert.Integer(t, 0, crap.RunAttribute(t.Context(), o)) },
 	)
 	var decoded map[string]any
 	notation.MustDecode(out, &decoded, false)

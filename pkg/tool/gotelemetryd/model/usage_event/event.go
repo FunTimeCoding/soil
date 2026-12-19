@@ -11,5 +11,5 @@ type Event struct {
 	Kind                string `gorm:"not null;index"`
 	DurationMillisecond int64
 	Detail              *string   `gorm:"type:jsonb"`
-	CreatedAt           time.Time `gorm:"index"`
+	CreateTime          time.Time `gorm:"index;column:create_time;autoCreateTime"`
 }

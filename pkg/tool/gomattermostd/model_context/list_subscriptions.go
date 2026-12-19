@@ -30,7 +30,7 @@ func (s *Server) ListSubscriptions(
 			v.RootIdentifier,
 			v.Label(),
 			v.ChannelIdentifier,
-			formatTime(v.LastEvent),
+			formatTime(v.LastEventTime),
 		)
 	}
 

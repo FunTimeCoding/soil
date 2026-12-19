@@ -41,6 +41,7 @@ func New(
 	clone := filepath.Join(base, "clone")
 	g := run.New()
 	g.Start(
+		t.Context(),
 		gitConstant.Command,
 		gitConstant.Init,
 		"--bare",
@@ -48,10 +49,11 @@ func New(
 		remote,
 	)
 	g = run.New()
-	g.Start("git", "clone", remote, clone)
+	g.Start(t.Context(), "git", "clone", remote, clone)
 	g = run.New()
 	g.Directory = clone
 	g.Start(
+		t.Context(),
 		"git",
 		"-c",
 		"user.name=terraform-tester",
@@ -64,7 +66,13 @@ func New(
 	)
 	g = run.New()
 	g.Directory = clone
-	g.Start("git", "push", "origin", provisionConstant.RunnerBranch)
+	g.Start(
+		t.Context(),
+		"git",
+		"push",
+		"origin",
+		provisionConstant.RunnerBranch,
+	)
 	executable := filepath.Join(base, "recorder")
 	planFile := filepath.Join(base, "plan.json")
 

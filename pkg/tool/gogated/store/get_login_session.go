@@ -22,7 +22,7 @@ func (s *Store) GetLoginSession(
 		return nil, e
 	}
 
-	if time.Since(row.CreatedAt) > constant.LoginSessionTimeToLive {
+	if time.Since(row.CreateTime) > constant.LoginSessionTimeToLive {
 		errors.PanicOnError(s.DeleteLoginSession(identifier))
 
 		return nil, nil

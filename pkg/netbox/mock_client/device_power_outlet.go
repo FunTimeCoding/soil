@@ -2,8 +2,10 @@ package mock_client
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"fmt"
+	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
+	"github.com/funtimecoding/soil/pkg/netbox/name_match"
 	"github.com/funtimecoding/soil/pkg/netbox/power_outlet"
 )
 
@@ -16,15 +18,15 @@ func (c *Client) DevicePowerOutlet(
 		return nil, c.Failure
 	}
 
-	for _, o := range c.outlets[d.Identifier] {
-		if o.Name == name {
-			return o, nil
-		}
-	}
-
-	return nil, not_found.Format(
-		"power outlet %s not found for device %s",
+	return name_match.Exact(
+		c.outlets[d.Identifier],
 		name,
-		d.Name,
+		func(v *power_outlet.Outlet) string { return v.Name },
+		fmt.Sprintf(
+			constant.ScopedKindFormat,
+			constant.PowerOutletKind,
+			constant.DeviceKind,
+			d.Name,
+		),
 	)
 }

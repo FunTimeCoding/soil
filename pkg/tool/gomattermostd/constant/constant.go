@@ -47,6 +47,7 @@ const (
 
 	MattermostPeer    = "mattermost upstream"
 	RosterPeer        = "goclauded"
+	SocketPeer        = "mattermost socket"
 	DebounceWindow    = 30 * time.Second
 	FlushTick         = time.Second
 	PendingRetryLimit = 10 * time.Minute

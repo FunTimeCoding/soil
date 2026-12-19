@@ -5,13 +5,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/store/event"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/store/snapshot"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/unit/service_tester"
-	"github.com/funtimecoding/soil/pkg/worker"
 	"net/http"
 	"testing"
 	"time"
@@ -19,7 +19,7 @@ import (
 
 func TestWorkerClosesTwice(t *testing.T) {
 	s := service_tester.New(t)
-	w := worker.New(
+	w := operation_clock.New(
 		s.Service().Prune,
 		logger.New(t.Context()),
 		s.Reporter,
@@ -43,7 +43,7 @@ func TestBluetoothSampleRecordsOnlyChanges(t *testing.T) {
 func TestWirelessSampleRecordsOnlyChanges(t *testing.T) {
 	s := service_tester.New(t)
 	s.System.Answer(constant.Sudo, constant.WirelessSample)
-	assert.True(t, s.Service().WirelessAvailable())
+	assert.True(t, s.Service().WirelessAvailable(t.Context()))
 	assert.Count(t, 0, s.Service().SampleWireless(t.Context()))
 	assert.Count(t, 0, s.Service().SampleWireless(t.Context()))
 	v, e := s.Service().Status()
@@ -55,8 +55,8 @@ func TestFailedCommandIsLoggedNotReported(t *testing.T) {
 	s := service_tester.New(t)
 	s.System.Fail(constant.SystemProfiler, errors.Format("exit", 1))
 	s.System.Fail(constant.Sudo, errors.Format("exit", 1))
-	assert.False(t, s.Service().WirelessAvailable())
-	owned := worker.New(
+	assert.False(t, s.Service().WirelessAvailable(t.Context()))
+	owned := operation_clock.New(
 		s.Service().SampleBluetooth,
 		logger.New(t.Context()),
 		s.Reporter,
@@ -72,7 +72,7 @@ func TestFailingStoreIsReportedByWorker(t *testing.T) {
 	s := service_tester.New(t)
 	s.System.Answer(constant.SystemProfiler, constant.BluetoothSample)
 	s.CloseStore()
-	owned := worker.New(
+	owned := operation_clock.New(
 		s.Service().SampleBluetooth,
 		logger.New(t.Context()),
 		s.Reporter,

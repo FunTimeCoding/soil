@@ -16,7 +16,7 @@ func (s *Server) summary(
 	o := summary_option.New()
 	o.Start = r.GetString(constant.Start, "")
 	o.End = r.GetString(constant.End, "")
-	o.GroupBy = r.GetString(constant.GroupBy, constant.Tool)
+	o.Dimension = r.GetString(constant.Dimension, constant.Tool)
 	o.Tool = r.GetString(constant.Tool, "")
 	o.Actor = r.GetString(constant.Actor, "")
 	rows, e := s.service.Summary(o)

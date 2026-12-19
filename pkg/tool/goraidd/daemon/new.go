@@ -10,7 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/store"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/web"
-	"github.com/funtimecoding/soil/pkg/tool/goraidd/worker"
+	"github.com/funtimecoding/soil/pkg/tool/goraidd/worker/raid_log_watcher"
 	goraidparsedConstant "github.com/funtimecoding/soil/pkg/tool/goraidparsed/constant"
 )
 
@@ -47,7 +47,7 @@ func New(
 	)
 	result.service = v
 	result.web = web.New(v, r)
-	result.watcher = worker.New(
+	result.watcher = raid_log_watcher.New(
 		v.HandleEvent,
 		v.WatchedPaths(),
 		l,

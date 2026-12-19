@@ -13,7 +13,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
 )
 
-func printNotation() {
+func printNotation(x context.Context) {
 	console.Line("=== raw /json ===")
 	r := requester.New(
 		locator.New(environment.Required(constant.ChromiumHostEnvironment)).Port(
@@ -23,10 +23,7 @@ func printNotation() {
 		).Insecure(),
 	).WithPool(stall_client.New().Untrusted().Build())
 	defer r.Close()
-	b, e := r.Bytes(
-		context.Background(),
-		request.Get(constant.ChromiumNotationPath),
-	)
+	b, e := r.Bytes(x, request.Get(constant.ChromiumNotationPath))
 	errors.PanicOnError(e)
 	console.Line(string(b))
 }

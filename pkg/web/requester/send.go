@@ -27,8 +27,7 @@ func (r *Requester) Send(
 		}
 
 		response, e := r.client(q).Do(h)
-		retry := q.Idempotent() && attempt < constant.Retries &&
-			x.Err() == nil
+		retry := q.Idempotent() && attempt < constant.Retries
 
 		if e != nil {
 			if retry && healable(e) {

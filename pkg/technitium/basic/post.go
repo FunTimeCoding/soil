@@ -9,11 +9,12 @@ import (
 )
 
 func (c *Client) Post(
+	x context.Context,
 	path string,
 	form url.Values,
 ) (json.RawMessage, error) {
 	q := request.PostForm("", form)
 	q.Locator = join.Empty(c.base, path)
 
-	return c.send(context.Background(), q)
+	return c.send(x, q)
 }

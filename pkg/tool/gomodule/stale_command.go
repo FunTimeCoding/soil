@@ -15,11 +15,11 @@ func staleCommand(directory string) *cobra.Command {
 		Short: "List dependencies by the age of their latest release, stalest first",
 		Args:  cobra.MaximumNArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
 			o.Path = argumentPath(directory, arguments)
-			stale.Check(o)
+			stale.Check(c.Context(), o)
 		},
 	}
 	f := result.Flags()

@@ -12,7 +12,7 @@ func (o *Tester) PendingQueue(
 		o.t,
 		o.Store.Database().Raw(
 			`SELECT COUNT(*) FROM queue
-			WHERE consumed_at IS NULL
+			WHERE consume_time IS NULL
 			AND COALESCE(session_identifier, '') = ?
 			AND body = ?`,
 			sessionIdentifier,

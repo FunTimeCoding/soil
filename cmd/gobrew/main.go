@@ -30,7 +30,7 @@ func main() {
 			o.Copyable = a.GetBoolean(argumentConstant.Copyable)
 			o.Notation = a.GetBoolean(argumentConstant.Notation)
 			o.All = a.GetBoolean(argumentConstant.All)
-			outdated.Check(o)
+			outdated.Check(x, o)
 		},
 	)
 }

@@ -1,6 +1,9 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/notification"
+import (
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/notification"
+)
 
 func (s *Store) PendingNotifications(
 	sessionIdentifier string,
@@ -12,7 +15,7 @@ func (s *Store) PendingNotifications(
 		sessionIdentifier,
 		false,
 	).Order(
-		"created_at",
+		constant.CreateTimeColumn,
 	).Find(
 		&result,
 	).Error; e != nil {

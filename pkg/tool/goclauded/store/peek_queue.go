@@ -1,6 +1,9 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
+import (
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
+)
 
 func (s *Store) PeekQueue(
 	sessionIdentifier string,
@@ -13,9 +16,9 @@ func (s *Store) PeekQueue(
 		condition,
 		arguments...,
 	).Where(
-		"consumed_at IS NULL",
+		"consume_time IS NULL",
 	).Order(
-		"created_at",
+		constant.CreateTimeColumn,
 	).Find(
 		&result,
 	).Error; e != nil {

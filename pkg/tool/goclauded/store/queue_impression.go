@@ -8,9 +8,9 @@ import (
 func (s *Store) QueueImpression(
 	source string,
 	content string,
-	capturedAt time.Time,
+	captureTime time.Time,
 ) error {
 	return s.database.Create(
-		impression_outbox.New(source, content, capturedAt),
+		impression_outbox.New(source, content, captureTime),
 	).Error
 }

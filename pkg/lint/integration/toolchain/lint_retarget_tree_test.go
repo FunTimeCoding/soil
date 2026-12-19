@@ -20,6 +20,7 @@ func TestRetargetTreeRewritesOnlyWhatMentionsMove(t *testing.T) {
 	system_tester.New(t).Write(d, "pkg/alfa/run.go", "package alfa\n")
 	system_tester.New(t).Write(d, "pkg/bravo/stay.go", "package bravo\n")
 	documents := lint.RetargetTree(
+		t.Context(),
 		d,
 		move_set.New(
 			[]*path_move.Move{path_move.New("pkg/alfa", "pkg/charlie")},
@@ -48,6 +49,7 @@ func TestRetargetFilesSkipsDocumentDeletedAfterWalk(t *testing.T) {
 	repository, _ := lint.Walk(d, o)
 	system.RemoveFile(filepath.Join(d, "doc/gone.md"))
 	documents := lint.RetargetFiles(
+		t.Context(),
 		repository,
 		o,
 		[]string{"doc/gone.md", "doc/note.md"},

@@ -4,7 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/provision/salt"
 	"github.com/funtimecoding/soil/pkg/provision/salt/face"
 	"github.com/funtimecoding/soil/pkg/provision/salt/salt_server"
-	"github.com/funtimecoding/soil/pkg/tool/gosaltd/runner"
+	"github.com/funtimecoding/soil/pkg/tool/gosaltd/worker/apply_runner"
 	"github.com/funtimecoding/soil/pkg/web/upstream_server"
 	"testing"
 	"time"
@@ -13,7 +13,7 @@ import (
 func KeySyncRunner(
 	t *testing.T,
 	m *salt_server.Server,
-) *runner.Runner {
+) *apply_runner.Runner {
 	t.Helper()
 	host, port := upstream_server.HostPort(t, m.URL)
 	_, result := New(

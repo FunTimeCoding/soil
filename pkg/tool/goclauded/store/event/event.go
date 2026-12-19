@@ -7,6 +7,6 @@ type Event struct {
 	SessionIdentifier string            `gorm:"column:session_identifier"`
 	Kind              string            `gorm:"column:kind"`
 	Actor             string            `gorm:"column:actor"`
-	CreatedAt         time.Time         `gorm:"column:created_at"`
+	CreateTime        time.Time         `gorm:"column:create_time;autoCreateTime"`
 	Metadata          map[string]string `gorm:"-"`
 }

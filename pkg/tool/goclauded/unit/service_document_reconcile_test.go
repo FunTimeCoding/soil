@@ -52,7 +52,7 @@ func TestReconcileRepushesSummaryWhoseMetadataChanged(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		s.Store.Store.Database().Exec(
-			`UPDATE session SET started_at = '2026-09-02 10:00:00+00:00'
+			`UPDATE session SET start_time = '2026-09-02 10:00:00+00:00'
 			WHERE identifier = 'session-1'`,
 		).Error,
 	)

@@ -27,7 +27,7 @@ func (s *Server) GetCheck(
 			server.QueueEntry{
 				Kind:      e.Kind,
 				Body:      e.Body,
-				Timestamp: e.CreatedAt.Format("2006-01-02T15:04:05Z"),
+				Timestamp: e.CreateTime.Format("2006-01-02T15:04:05Z"),
 			},
 		)
 	}

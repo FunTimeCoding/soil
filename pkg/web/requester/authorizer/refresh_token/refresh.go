@@ -21,12 +21,12 @@ func Refresh(
 	x context.Context,
 	c *http.Client,
 	issuer string,
-	locator string,
+	locate func(context.Context) (string, error),
 	client string,
 	store face.TokenStore,
 	audience string,
 ) (*oauth2.Token, error) {
-	kept, found, e := store.FindToken()
+	kept, found, e := store.FindToken(x)
 
 	if e != nil {
 		return nil, e
@@ -34,6 +34,12 @@ func Refresh(
 
 	if !found {
 		return nil, validation.New(constant.SignInMissingFormat, issuer)
+	}
+
+	locator, e := locate(x)
+
+	if e != nil {
+		return nil, e
 	}
 
 	form := url.Values{
@@ -97,6 +103,7 @@ func Refresh(
 
 	if t.RefreshToken != "" {
 		if f := store.SaveToken(
+			x,
 			&oauth2.Token{RefreshToken: t.RefreshToken},
 		); f != nil {
 			return nil, f

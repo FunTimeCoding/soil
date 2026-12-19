@@ -1,21 +1,9 @@
 package peer
 
-import (
-	"github.com/funtimecoding/soil/pkg/errors/classify"
-	"github.com/funtimecoding/soil/pkg/peer/constant"
-)
+import "github.com/funtimecoding/soil/pkg/peer/call_outcome"
 
 func (g *Guard) count(e error) {
-	class := constant.OkayOutcome
-
-	if e != nil {
-		class = classify.Class(e)
-
-		if class == "" {
-			class = constant.UnclassifiedOutcome
-		}
-	}
-
+	class := call_outcome.Class(e)
 	g.mutex.Lock()
 	defer g.mutex.Unlock()
 	g.outcomes[class]++

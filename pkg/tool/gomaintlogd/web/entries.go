@@ -3,7 +3,7 @@ package web
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/types/filter"
+	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/types/entry_filter"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/web/entry_page"
 	"maragu.dev/gomponents"
 	"maragu.dev/gomponents/html"
@@ -16,23 +16,32 @@ func (s *Server) entries(
 	r *http.Request,
 ) {
 	q := r.URL.Query()
-	f := filter.New()
-	f.System = q.Get(constant.System)
-	f.Service = q.Get(constant.Service)
-	f.Actor = q.Get(constant.Actor)
+	f := entry_filter.New()
+
+	if v := q.Get(constant.System); v != "" {
+		f.System(v)
+	}
+
+	if v := q.Get(constant.Service); v != "" {
+		f.Service(v)
+	}
+
+	if v := q.Get(constant.Actor); v != "" {
+		f.Actor(v)
+	}
 
 	if t, e := time.Parse(
 		constant.FilterFormat,
 		q.Get(constant.Start),
 	); e == nil {
-		f.Window.WithStart(t)
+		f.Start(t)
 	}
 
 	if t, e := time.Parse(
 		constant.FilterFormat,
 		q.Get(constant.End),
 	); e == nil {
-		f.Window.WithEnd(t)
+		f.End(t)
 	}
 
 	entries, e := s.service.Entries(f)

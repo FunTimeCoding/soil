@@ -23,7 +23,7 @@ func Table(clients []*client.Client) gomponents.Node {
 				),
 				html.Td(gomponents.Text(c.RedirectLocators)),
 				html.Td(gomponents.Text(c.GrantTypes)),
-				layout.TimeCell(c.CreatedAt),
+				layout.TimeCell(c.CreateTime),
 			),
 		)
 	}

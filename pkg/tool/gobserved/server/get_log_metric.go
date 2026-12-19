@@ -4,8 +4,8 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/convert/log_convert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/log_convert"
 )
 
 func (s *Server) GetLogMetric(

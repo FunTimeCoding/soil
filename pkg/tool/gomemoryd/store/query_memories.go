@@ -18,7 +18,7 @@ func (s *Store) queryMemories(
 	var arguments []any
 	parts = append(
 		parts,
-		`SELECT DISTINCT m.identifier, m.name, m.description, m.type, m.scope, m.ordinal, m.updated_at, m.parent_identifier
+		`SELECT DISTINCT m.identifier, m.name, m.description, m.type, m.scope, m.ordinal, m.update_time, m.parent_identifier
 		FROM memory m`,
 	)
 
@@ -50,7 +50,7 @@ func (s *Store) queryMemories(
 		parts = append(parts, `AND m.parent_identifier IS NULL`)
 	}
 
-	parts = append(parts, `ORDER BY m.updated_at DESC`)
+	parts = append(parts, `ORDER BY m.update_time DESC`)
 	rows, e := s.database.Query(join.Space(parts...), arguments...)
 
 	if e != nil {
@@ -69,7 +69,7 @@ func (s *Store) queryMemories(
 			&m.Type,
 			&m.Scope,
 			&m.Ordinal,
-			&m.UpdatedAt,
+			&m.UpdateTime,
 			&m.ParentIdentifier,
 		)
 

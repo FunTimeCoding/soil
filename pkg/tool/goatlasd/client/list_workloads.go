@@ -3,21 +3,21 @@ package client
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/generated/client"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/workload_filter"
 	"github.com/funtimecoding/soil/pkg/web/refusal"
 )
 
 func (c *Client) ListWorkloads(
 	x context.Context,
-	place string,
-	source string,
-	packageName string,
+	f *workload_filter.Filter,
 ) ([]client.Workload, error) {
+	s := f.Criteria()
 	r, e := c.client.ListWorkloadsWithResponse(
 		x,
 		&client.ListWorkloadsParams{
-			Host:    optional(place),
-			Source:  optional(source),
-			Package: optional(packageName),
+			Host:    s.Host,
+			Source:  s.Source,
+			Package: s.Package,
 		},
 	)
 
@@ -26,7 +26,7 @@ func (c *Client) ListWorkloads(
 	}
 
 	if r.JSON200 == nil {
-		return nil, refusal.New("list placements", r.HTTPResponse, r.Body)
+		return nil, refusal.New("list workloads", r.HTTPResponse, r.Body)
 	}
 
 	return *r.JSON200, nil

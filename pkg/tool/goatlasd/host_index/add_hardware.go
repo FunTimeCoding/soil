@@ -1,7 +1,7 @@
 package host_index
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/host"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/client"
 	"strings"
 )

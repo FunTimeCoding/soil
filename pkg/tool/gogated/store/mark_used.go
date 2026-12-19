@@ -12,13 +12,13 @@ func (s *Store) markUsed(row any) (bool, error) {
 				{Name: "client_identifier"},
 				{Name: "value"},
 			},
-			DoUpdates: clause.AssignmentColumns([]string{"expires_at"}),
+			DoUpdates: clause.AssignmentColumns([]string{"expire_time"}),
 			Where: clause.Where{
 				Exprs: []clause.Expression{
 					clause.Lt{
 						Column: clause.Column{
 							Table: clause.CurrentTable,
-							Name:  "expires_at",
+							Name:  "expire_time",
 						},
 						Value: time.Now(),
 					},

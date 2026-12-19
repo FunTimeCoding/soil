@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/assert/fixture"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
@@ -9,6 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/utilization/mock_client"
 	"github.com/funtimecoding/soil/pkg/generative/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/relational/lite"
@@ -18,7 +20,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/peer_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/store_tester"
-	"github.com/funtimecoding/soil/pkg/worker"
 	"github.com/prometheus/client_golang/prometheus"
 	"go.uber.org/goleak"
 	"testing"
@@ -60,7 +61,7 @@ func TestDaemonMigratesFreshDatabase(t *testing.T) {
 		lite.ColumnExists(
 			d,
 			constant.CompletionTable,
-			constant.CompletedAtColumn,
+			constant.CompleteTimeColumn,
 		),
 	)
 }
@@ -98,7 +99,7 @@ func TestUtilizationClockReadsOptionsCredential(t *testing.T) {
 	)
 	o.UtilizationFallback = true
 	o.Utilization = func() face.AnthropicClient { return u }
-	o.Credential = func() *credential.Credential {
+	o.Credential = func(context.Context) *credential.Credential {
 		return credential.New("alfa-token", "", "", time.Now().Add(time.Hour))
 	}
 	d := daemon.New(
@@ -111,7 +112,7 @@ func TestUtilizationClockReadsOptionsCredential(t *testing.T) {
 	t.Cleanup(d.Close)
 
 	for _, w := range d.Workers() {
-		if c, okay := w.(*worker.Worker); okay {
+		if c, okay := w.(*operation_clock.Clock); okay {
 			c.Poll()
 		}
 	}

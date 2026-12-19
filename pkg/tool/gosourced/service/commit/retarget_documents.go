@@ -1,6 +1,7 @@
 package commit
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/lint"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/lint/types/move_set"
@@ -13,6 +14,7 @@ import (
 )
 
 func (s *Service) retargetDocuments(
+	x context.Context,
 	directory string,
 	l *layer.Layer,
 	outs []*sink.Sink,
@@ -37,6 +39,7 @@ func (s *Service) retargetDocuments(
 		s.inventory.Requiring(directory),
 	) {
 		documents := lint.RetargetTree(
+			x,
 			root,
 			move_set.New(
 				RelativeMoves(root, renames),

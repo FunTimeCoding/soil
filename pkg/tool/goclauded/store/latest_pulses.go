@@ -13,7 +13,7 @@ func (s *Store) LatestPulses(
 
 	var rows []pulse.Pulse
 	e := s.database.Where("session_identifier IN ?", sessionIdentifiers).Order(
-		"created_at DESC, identifier DESC",
+		"create_time DESC, identifier DESC",
 	).Find(
 		&rows,
 	).Error

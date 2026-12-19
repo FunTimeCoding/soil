@@ -18,5 +18,5 @@ func standing(d *decision.Decision) string {
 		return "closed on my default"
 	}
 
-	return "closed on your answer"
+	return "closed on your input"
 }

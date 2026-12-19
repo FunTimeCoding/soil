@@ -1,15 +1,16 @@
 package installed
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/constant"
 	"golang.org/x/mod/semver"
 )
 
-func Check(root string) []*concern.Concern {
+func Check(x context.Context, root string) []*concern.Concern {
 	var result []*concern.Concern
 
-	for _, b := range Outdated(root) {
+	for _, b := range Outdated(x, root) {
 		if b.Meant != "" {
 			continue
 		}

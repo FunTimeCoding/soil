@@ -11,7 +11,7 @@ func (s *Store) DeleteQueueWindow(
 	to time.Time,
 ) (int64, error) {
 	result := s.database.Where(
-		"callsign = ? AND created_at >= ? AND created_at <= ?",
+		"callsign = ? AND create_time >= ? AND create_time <= ?",
 		callsign,
 		from,
 		to,

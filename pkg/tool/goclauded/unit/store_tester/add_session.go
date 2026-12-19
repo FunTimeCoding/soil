@@ -12,7 +12,7 @@ func (o *Tester) AddSession(
 	assert.FatalOnError(
 		o.t,
 		o.Store.Database().Exec(
-			`INSERT INTO session (identifier, name, callsign, started_at)
+			`INSERT INTO session (identifier, name, callsign, start_time)
 			VALUES (?, ?, ?, ?)`,
 			identifier,
 			name,

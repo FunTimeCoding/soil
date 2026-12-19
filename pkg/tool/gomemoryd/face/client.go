@@ -59,7 +59,7 @@ type Client interface {
 		x context.Context,
 		content string,
 		source string,
-		capturedAt time.Time,
+		captureTime time.Time,
 	) error
 	PostReferencesRetarget(
 		x context.Context,

@@ -10,7 +10,7 @@ func (s *Store) UnenrichedSessions() []session.Session {
 	errors.PanicOnError(
 		s.database.
 			Where(
-				"slug = '' OR slug IS NULL OR callsign IS NOT NULL OR started_at IS NULL OR started_at = ''",
+				"slug = '' OR slug IS NULL OR callsign IS NOT NULL OR start_time IS NULL OR start_time = ''",
 			).
 			Find(&result).Error,
 	)

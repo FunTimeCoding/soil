@@ -8,7 +8,7 @@ import (
 func (s *Store) newSessionName(reserved string) (string, error) {
 	if reserved != "" {
 		taken := s.database.Where(
-			"callsign = ? AND reserved_at > ?",
+			"callsign = ? AND reserve_time > ?",
 			reserved,
 			s.clock().Add(-constant.CallsignReservationWindow),
 		).Delete(callsign_reservation.Stub())

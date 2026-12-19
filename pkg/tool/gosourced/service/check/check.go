@@ -55,7 +55,7 @@ func (s *Service) Check(
 		o.CommitLock = s.commit.CommitLock()
 	}
 
-	r, f := gocheck.Run(o)
+	r, f := gocheck.Run(x, o)
 
 	if f != nil {
 		return nil, f

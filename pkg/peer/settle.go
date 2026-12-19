@@ -2,13 +2,13 @@ package peer
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
-	"github.com/funtimecoding/soil/pkg/peer/outage_tracker/edge"
+	"github.com/funtimecoding/soil/pkg/peer/outage_tracker/outage_edge"
 )
 
 func (g *Guard) settle(
 	trial bool,
 	e error,
-) (*edge.Edge, error) {
+) (*outage_edge.Edge, error) {
 	crossed, refused := g.outages.Triage(g.name, e)
 	g.mutex.Lock()
 	defer g.mutex.Unlock()

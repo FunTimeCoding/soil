@@ -5,7 +5,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/load_failure"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/integration/toolchain/usage_tester"
-	"path/filepath"
 	"testing"
 	"time"
 )
@@ -81,18 +80,38 @@ func TestUsageFailsOnBrokenTypePackage(t *testing.T) {
 }
 
 func TestUsageFailureOnUntouchedPackageIsSettled(t *testing.T) {
-	o := usage_tester.New(t).Prepare()
+	u := usage_tester.New(t)
+	o := u.Prepare()
 	s := system_tester.New(t)
 	s.Write(
 		o.Directory,
 		"pkg/service/broken.go",
 		"package service\n\nfunc broken() {\n\tundefinedCall()\n}\n",
 	)
-	s.Age(filepath.Join(o.Directory, "pkg/service"), time.Now().Add(-time.Hour))
+	s.AgeTree(o.Directory, time.Now().Add(-time.Hour))
+	s.AgeTree(u.Replacement(), time.Now().Add(-time.Hour))
 	_, e := o.Usage.Usage(o.Directory, "example/pkg/service", "Service")
 	failure, okay := load_failure.As(e)
 	assert.True(t, okay)
 	assert.False(t, failure.Expected())
+}
+
+func TestUsageFailureAfterReplacedDependencyChangeIsExpected(t *testing.T) {
+	u := usage_tester.New(t)
+	o := u.Prepare()
+	s := system_tester.New(t)
+	s.Write(
+		o.Directory,
+		"pkg/service/broken.go",
+		"package service\n\nfunc broken() {\n\tundefinedCall()\n}\n",
+	)
+	s.AgeTree(o.Directory, time.Now().Add(-time.Hour))
+	s.AgeTree(u.Replacement(), time.Now().Add(-time.Hour))
+	s.Age(u.Replacement(), time.Now())
+	_, e := o.Usage.Usage(o.Directory, "example/pkg/service", "Service")
+	failure, okay := load_failure.As(e)
+	assert.True(t, okay)
+	assert.True(t, failure.Expected())
 }
 
 func TestUsageSkipsBrokenTestOfTypePackage(t *testing.T) {

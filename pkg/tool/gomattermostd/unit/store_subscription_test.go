@@ -44,12 +44,12 @@ func TestStoreSubscriptionTouchRoot(t *testing.T) {
 	s.MustTouchRoot("alfa", stale)
 
 	for _, v := range s.MustSubscriptions(subscription_query.New().Root("alfa")) {
-		assert.True(t, v.LastEvent.Before(time.Now().Add(-8*24*time.Hour)))
+		assert.True(t, v.LastEventTime.Before(time.Now().Add(-8*24*time.Hour)))
 	}
 
 	assert.True(
 		t,
-		s.MustSubscriptions(subscription_query.New().Root("charlie"))[0].LastEvent.After(
+		s.MustSubscriptions(subscription_query.New().Root("charlie"))[0].LastEventTime.After(
 			time.Now().Add(-1*time.Hour),
 		),
 	)

@@ -9,8 +9,8 @@ func (c *Client) run(
 	x context.Context,
 	arguments ...string,
 ) (string, error) {
-	r := run.New().NoPanic().WithContext(x)
-	output := r.Start(append(c.command, arguments...)...)
+	r := run.New().NoPanic()
+	output := r.Start(x, append(c.command, arguments...)...)
 
 	return output, r.Error
 }

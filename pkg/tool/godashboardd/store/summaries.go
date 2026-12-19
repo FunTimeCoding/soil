@@ -29,7 +29,7 @@ func (s *Store) Summaries() ([]summary.Summary, error) {
 
 		result = append(
 			result,
-			summary.Summary{Label: g.Label, Count: g.Count, Last: c.CreatedAt},
+			summary.Summary{Label: g.Label, Count: g.Count, Last: c.CreateTime},
 		)
 	}
 

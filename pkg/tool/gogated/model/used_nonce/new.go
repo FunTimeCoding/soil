@@ -5,11 +5,11 @@ import "time"
 func New(
 	clientIdentifier string,
 	value string,
-	expiresAt time.Time,
+	expireTime time.Time,
 ) *UsedNonce {
 	return &UsedNonce{
 		ClientIdentifier: clientIdentifier,
 		Value:            value,
-		ExpiresAt:        expiresAt,
+		ExpireTime:       expireTime,
 	}
 }

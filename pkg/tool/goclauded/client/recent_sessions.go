@@ -46,9 +46,9 @@ func (c *Client) RecentSessions(
 		}
 
 		t := target.New(s.Identifier, name, lastSeen, labels)
-		t.LastPromptAt = parseMoment(s.LastPromptAt)
-		t.LastTurnEndAt = parseMoment(s.LastTurnEndAt)
-		t.ClosedAt = parseMoment(s.ClosedAt)
+		t.LastPromptTime = parseMoment(s.LastPromptTime)
+		t.LastTurnEndTime = parseMoment(s.LastTurnEndTime)
+		t.CloseTime = parseMoment(s.CloseTime)
 		t.TurnCount = s.TurnCount
 		result = append(result, t)
 	}

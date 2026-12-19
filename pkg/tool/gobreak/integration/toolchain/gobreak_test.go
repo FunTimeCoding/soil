@@ -13,6 +13,7 @@ import (
 
 func TestRunReadsEachStatus(t *testing.T) {
 	results, passed, e := gobreak.Run(
+		t.Context(),
 		break_tester.Fixture(t, constant.FixtureBreaks),
 	)
 	assert.FatalOnError(t, e)
@@ -48,6 +49,7 @@ func TestRunReadsEachStatus(t *testing.T) {
 func TestRunTimesOutHang(t *testing.T) {
 	begun := time.Now()
 	results, _, e := gobreak.Run(
+		t.Context(),
 		break_tester.Fixture(t, constant.FixtureHangBreaks),
 	)
 	assert.FatalOnError(t, e)
@@ -60,6 +62,7 @@ func TestRunTimesOutHang(t *testing.T) {
 
 func TestRunMarksMissedExpectations(t *testing.T) {
 	results, _, e := gobreak.Run(
+		t.Context(),
 		break_tester.Fixture(t, constant.FixtureBreaks),
 	)
 	assert.FatalOnError(t, e)
@@ -87,6 +90,7 @@ func TestRunMarksMissedExpectations(t *testing.T) {
 
 func TestRunFailsOnTestsPatternMatchingNothing(t *testing.T) {
 	_, _, e := gobreak.Run(
+		t.Context(),
 		break_tester.Fixture(t, constant.FixtureNoTestsBreaks),
 	)
 	assert.FatalNotNil(t, e)
@@ -95,6 +99,7 @@ func TestRunFailsOnTestsPatternMatchingNothing(t *testing.T) {
 
 func TestRunFailsOnUnknownExpect(t *testing.T) {
 	_, _, e := gobreak.Run(
+		t.Context(),
 		break_tester.Fixture(t, constant.FixtureUnknownExpectBreaks),
 	)
 	assert.FatalNotNil(t, e)
@@ -112,7 +117,7 @@ func TestRunFailsOnFailingBaseline(t *testing.T) {
 		"shape/failing_test.go",
 		constant.FixtureFailingTest,
 	)
-	_, _, e := gobreak.Run(path)
+	_, _, e := gobreak.Run(t.Context(), path)
 	assert.FatalNotNil(t, e)
 	assert.String(
 		t,

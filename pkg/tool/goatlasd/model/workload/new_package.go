@@ -1,8 +1,8 @@
 package workload
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/attribution"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/host"
 	"time"
 )
 
@@ -13,7 +13,7 @@ func NewPackage(
 	name string,
 	packageName string,
 	version string,
-	p *host.Host,
+	h host.Host,
 	seenAt time.Time,
 ) *Workload {
 	return &Workload{
@@ -23,6 +23,6 @@ func NewPackage(
 		Name:        name,
 		Package:     packageName,
 		Version:     version,
-		Attribution: *attribution.New(p, seenAt),
+		Attribution: *attribution.New(&h, seenAt),
 	}
 }

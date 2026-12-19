@@ -6,21 +6,21 @@ import (
 )
 
 func (s *Service) Collect(x context.Context) ([]*outcome.Outcome, error) {
-	g, e := s.loadIndex(x)
+	i, e := s.loadIndex(x)
 
 	if e != nil {
 		return nil, e
 	}
 
-	s.gazetteer.Store(g)
+	s.hostIndex.Store(i)
 	var result []*outcome.Outcome
 
 	for _, c := range s.collectors {
-		result = append(result, s.collectSource(x, c, g))
+		result = append(result, s.collectSource(x, c, i))
 	}
 
 	if s.lease != nil {
-		result = append(result, s.collectLeases(x, g))
+		result = append(result, s.collectLeases(x, i))
 	}
 
 	return result, nil

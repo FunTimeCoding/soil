@@ -1,6 +1,7 @@
 package coverage
 
 import (
+	"context"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/crap/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
@@ -12,6 +13,7 @@ import (
 )
 
 func Run(
+	x context.Context,
 	root string,
 	profile string,
 	patterns ...string,
@@ -25,6 +27,7 @@ func Run(
 	r := run.New()
 	r.Directory = root
 	r.Start(
+		x,
 		append(
 			[]string{
 				soil.Go,

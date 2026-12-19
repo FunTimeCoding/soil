@@ -6,7 +6,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/netbox/cluster_group"
 	"github.com/funtimecoding/soil/pkg/netbox/cluster_type"
 	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
+	"github.com/funtimecoding/soil/pkg/netbox/interface_list"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
+	"github.com/funtimecoding/soil/pkg/netbox/internet_address_list"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
 	"github.com/funtimecoding/soil/pkg/netbox/physical_address"
 	"github.com/funtimecoding/soil/pkg/netbox/site"
@@ -108,7 +110,7 @@ type VirtualizationClient interface {
 	VirtualMachineAddresses(
 		x context.Context,
 		machine string,
-	) ([]*internet_address.Address, error)
+	) (internet_address_list.List, error)
 	VirtualMachine(
 		x context.Context,
 		n string,
@@ -121,11 +123,11 @@ type VirtualizationClient interface {
 		x context.Context,
 		vm *virtual_machine.Machine,
 		name string,
-	) (*netbox.VMInterface, error)
+	) (*network.Interface, error)
 	VirtualMachineInterfaces(
 		x context.Context,
 		m *virtual_machine.Machine,
-	) ([]*network.Interface, error)
+	) (interface_list.List, error)
 	VirtualMachines(x context.Context) ([]*virtual_machine.Machine, error)
 	AssignPhysicalToVirtualInterface(
 		x context.Context,

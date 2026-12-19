@@ -8,9 +8,9 @@ func New(
 	cluster string,
 ) *MuteRule {
 	return &MuteRule{
-		Reason:    reason,
-		Message:   message,
-		Cluster:   cluster,
-		CreatedAt: time.Now(),
+		Reason:     reason,
+		Message:    message,
+		Cluster:    cluster,
+		CreateTime: time.Now(),
 	}
 }

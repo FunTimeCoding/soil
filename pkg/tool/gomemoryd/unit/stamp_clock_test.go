@@ -38,14 +38,14 @@ func TestRelationStampRunsOnServiceClock(t *testing.T) {
 	relations, f := s.Store().ListRelations()
 	assert.FatalOnError(t, f)
 	assert.Count(t, 1, relations)
-	assert.String(t, "2026-08-16T20:00:00Z", relations[0].CreatedAt)
+	assert.String(t, "2026-08-16T20:00:00Z", relations[0].CreateTime)
 }
 
 func TestMemoryCreateStampRunsOnServiceClock(t *testing.T) {
 	s := base.New(t, service_tester.WithClock(window_tester.Now))
 	m, e := s.Store().GetMemory(s.ClockedMemory())
 	assert.FatalOnError(t, e)
-	assert.String(t, "2026-08-16T20:00:00Z", m.CreatedAt)
+	assert.String(t, "2026-08-16T20:00:00Z", m.CreateTime)
 }
 
 func TestMemoryUpdateStampRunsOnServiceClock(t *testing.T) {
@@ -59,7 +59,7 @@ func TestMemoryUpdateStampRunsOnServiceClock(t *testing.T) {
 	assert.FatalOnError(t, e)
 	m, f := s.Store().GetMemory(identifier)
 	assert.FatalOnError(t, f)
-	assert.String(t, "2026-08-16T20:00:00Z", m.UpdatedAt)
+	assert.String(t, "2026-08-16T20:00:00Z", m.UpdateTime)
 }
 
 func TestMemoryForgetStampRunsOnServiceClock(t *testing.T) {
@@ -74,7 +74,7 @@ func TestMemoryForgetStampRunsOnServiceClock(t *testing.T) {
 	m, f := s.Store().GetMemory(identifier)
 	assert.FatalOnError(t, f)
 	assert.False(t, m.IsActive)
-	assert.String(t, "2026-08-16T20:00:00Z", m.UpdatedAt)
+	assert.String(t, "2026-08-16T20:00:00Z", m.UpdateTime)
 }
 
 func TestImpressionArrivalStampRunsOnServiceClock(t *testing.T) {
@@ -95,5 +95,5 @@ func TestImpressionArrivalStampRunsOnServiceClock(t *testing.T) {
 	impressions, g := s.Store().RecentImpressions("")
 	assert.FatalOnError(t, g)
 	assert.Count(t, 1, impressions)
-	assert.String(t, "2026-08-16T20:00:00Z", impressions[0].CreatedAt)
+	assert.String(t, "2026-08-16T20:00:00Z", impressions[0].CreateTime)
 }

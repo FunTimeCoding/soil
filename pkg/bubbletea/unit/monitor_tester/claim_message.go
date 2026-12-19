@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/bubbletea/model/monitor/claim/message"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/log/logger"
-	"github.com/funtimecoding/soil/pkg/peer/hold"
+	"github.com/funtimecoding/soil/pkg/peer/connection_supervisor"
 	"github.com/funtimecoding/soil/pkg/tool/gomonitord/client"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
@@ -26,7 +26,7 @@ func (o *Tester) ClaimMessage(
 	defer m.Close()
 	updates := make(chan message.Message, 1)
 	c := claim.New(m, updates)
-	h := hold.New(
+	h := connection_supervisor.New(
 		"gomonitord",
 		c,
 		logger.New(o.t.Context()),

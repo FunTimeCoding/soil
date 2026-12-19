@@ -15,8 +15,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosaltd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosaltd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gosaltd/option"
-	"github.com/funtimecoding/soil/pkg/tool/gosaltd/runner"
 	"github.com/funtimecoding/soil/pkg/tool/gosaltd/service"
+	"github.com/funtimecoding/soil/pkg/tool/gosaltd/worker/apply_runner"
 	"github.com/prometheus/client_golang/prometheus"
 )
 
@@ -41,7 +41,7 @@ func New(
 		reaper:   p,
 		salt:     c,
 		guard:    g,
-		runner:   runner.New(o, s, pauses, l, r, p, c, g),
+		runner:   apply_runner.New(o, s, pauses, l, r, p, c, g),
 	}
 	y.MustRegister(
 		pause_collector.New(result.runner),

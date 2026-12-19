@@ -17,7 +17,7 @@ import (
 func TestHolderListNamesProcessHoldingFile(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "held.sqlite")
 	assert.FatalOnError(t, os.WriteFile(path, nil, 0o600))
-	p := run.New().Begin("tail", "-f", path)
+	p := run.New().Begin(t.Context(), "tail", "-f", path)
 	t.Cleanup(
 		func() {
 			assert.FatalOnError(t, p.Signal(os.Kill))

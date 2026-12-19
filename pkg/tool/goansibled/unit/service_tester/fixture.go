@@ -30,12 +30,20 @@ func fixture(
 	remote := filepath.Join(base, "remote.git")
 	clone := filepath.Join(base, "clone")
 	c := run.New()
-	c.Start("git", "init", "--bare", "--initial-branch=main", remote)
+	c.Start(
+		t.Context(),
+		"git",
+		"init",
+		"--bare",
+		"--initial-branch=main",
+		remote,
+	)
 	c = run.New()
-	c.Start("git", "clone", remote, clone)
+	c.Start(t.Context(), "git", "clone", remote, clone)
 	c = run.New()
 	c.Directory = clone
 	c.Start(
+		t.Context(),
 		"git",
 		"-c",
 		"user.name=ansible-tester",
@@ -48,7 +56,13 @@ func fixture(
 	)
 	c = run.New()
 	c.Directory = clone
-	c.Start("git", "push", "origin", provisionConstant.RunnerBranch)
+	c.Start(
+		t.Context(),
+		"git",
+		"push",
+		"origin",
+		provisionConstant.RunnerBranch,
+	)
 	binary := filepath.Join(base, "bin")
 	system.EnsurePathExists(binary)
 	system.WriteFile(

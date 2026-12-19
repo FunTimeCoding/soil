@@ -2,9 +2,9 @@ package mock_client
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/choice_set"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
+	"github.com/funtimecoding/soil/pkg/netbox/name_match"
 )
 
 func (c *Client) ChoiceSet(
@@ -15,11 +15,10 @@ func (c *Client) ChoiceSet(
 		return nil, c.Failure
 	}
 
-	for _, v := range c.sets {
-		if v.Name == n {
-			return v, nil
-		}
-	}
-
-	return nil, not_found.New(constant.ChoiceSetKind, n)
+	return name_match.Exact(
+		c.sets,
+		n,
+		func(v *choice_set.Set) string { return v.Name },
+		constant.ChoiceSetKind,
+	)
 }

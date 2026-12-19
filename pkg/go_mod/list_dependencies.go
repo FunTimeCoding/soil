@@ -1,6 +1,7 @@
 package go_mod
 
 import (
+	"context"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/go_mod/constant"
 	"github.com/funtimecoding/soil/pkg/go_mod/dependency"
@@ -11,6 +12,7 @@ import (
 )
 
 func ListDependencies(
+	x context.Context,
 	path string,
 	verbose bool,
 ) []*dependency.Dependency {
@@ -18,6 +20,7 @@ func ListDependencies(
 	r.Directory = path
 	r.Verbose = verbose
 	r.Start(
+		x,
 		soil.Go,
 		soil.List,
 		constant.DependenciesArgument,

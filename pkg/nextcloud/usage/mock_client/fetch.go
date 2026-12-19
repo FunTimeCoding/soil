@@ -1,8 +1,15 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/nextcloud/usage"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/nextcloud/usage"
+)
 
-func (c *Client) Fetch() (*usage.Usage, error) {
+func (c *Client) Fetch(x context.Context) (*usage.Usage, error) {
+	if e := x.Err(); e != nil {
+		return nil, e
+	}
+
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

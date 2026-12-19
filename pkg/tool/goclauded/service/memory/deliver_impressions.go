@@ -13,14 +13,14 @@ func (s *Service) DeliverImpressions(x context.Context) []error {
 	}
 
 	for _, p := range pending {
-		f := s.saveImpression(x, p.Content, p.Source, p.CapturedAt)
+		f := s.saveImpression(x, p.Content, p.Source, p.CaptureTime)
 
 		if unavailable.Is(f) {
 			return nil
 		}
 
 		if f != nil {
-			s.reportRefusedImpression(f, p.Content, p.Source, p.CapturedAt)
+			s.reportRefusedImpression(f, p.Content, p.Source, p.CaptureTime)
 		}
 
 		if g := s.store.DeleteImpression(p.Identifier); g != nil {

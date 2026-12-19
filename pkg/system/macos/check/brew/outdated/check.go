@@ -1,6 +1,7 @@
 package outdated
 
 import (
+	"context"
 	"fmt"
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
 	"github.com/funtimecoding/soil/pkg/monitor"
@@ -9,8 +10,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/system/macos/check/brew/outdated/option"
 )
 
-func Check(o *option.Outdated) {
-	elements := collect()
+func Check(x context.Context, o *option.Outdated) {
+	elements := collect(x)
 
 	if o.Notation {
 		printNotation(elements, o)

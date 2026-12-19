@@ -14,7 +14,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/store"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/web"
-	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/worker"
+	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/worker/intent_observer"
 )
 
 func New(
@@ -40,13 +40,13 @@ func New(
 
 	if o.PowerIntent {
 		result.service.WithPowerIntent()
-		result.clock = worker.New(
+		result.observer = intent_observer.New(
 			result.service.Intents,
 			constant.IntentInterval,
 			l,
-			m.Registry(),
 			r,
 		)
+		m.Registry().MustRegister(result.observer)
 	}
 
 	return result

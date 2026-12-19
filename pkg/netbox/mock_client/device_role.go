@@ -2,9 +2,9 @@ package mock_client
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/device_role"
+	"github.com/funtimecoding/soil/pkg/netbox/name_match"
 )
 
 func (c *Client) DeviceRole(
@@ -15,11 +15,10 @@ func (c *Client) DeviceRole(
 		return nil, c.Failure
 	}
 
-	for _, r := range c.roles {
-		if r.Name == n {
-			return r, nil
-		}
-	}
-
-	return nil, not_found.New(constant.DeviceRoleKind, n)
+	return name_match.Exact(
+		c.roles,
+		n,
+		func(v *device_role.Role) string { return v.Name },
+		constant.DeviceRoleKind,
+	)
 }

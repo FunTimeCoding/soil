@@ -9,11 +9,11 @@ import (
 func (s *Store) SaveFableSnapshot(
 	percent int,
 	reset string,
-	resetAt *time.Time,
+	resetTime *time.Time,
 ) {
 	errors.PanicOnError(
 		s.database.Create(
-			fable_snapshot.New(percent, reset, resetAt, s.clock()),
+			fable_snapshot.New(percent, reset, resetTime, s.clock()),
 		).Error,
 	)
 }

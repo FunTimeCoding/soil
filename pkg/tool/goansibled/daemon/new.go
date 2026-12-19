@@ -17,8 +17,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/option"
-	"github.com/funtimecoding/soil/pkg/tool/goansibled/runner"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/service"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/worker/apply_runner"
 	"github.com/prometheus/client_golang/prometheus"
 )
 
@@ -39,7 +39,7 @@ func New(
 	result := &Daemon{
 		database: d,
 		reaper:   p,
-		runner:   runner.New(o, s, pauses, v, l, r, p),
+		runner:   apply_runner.New(o, s, pauses, v, l, r, p),
 	}
 	y.MustRegister(
 		pause_collector.New(result.runner),

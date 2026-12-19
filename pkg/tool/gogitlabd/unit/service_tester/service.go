@@ -1,6 +1,8 @@
 package service_tester
 
 import (
+	"github.com/funtimecoding/soil/pkg/gitlab/face"
+	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
@@ -10,7 +12,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/migrate"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/peered"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/store"
 )
@@ -26,10 +27,10 @@ func (o *Tester) Service() *service.Service {
 	i := o.Inventory()
 	p := pool.New(
 		i,
-		func(i *instance.Instance) (*peered.Peered, error) {
+		func(i *instance.Instance) (*instance_client.Client[face.GitLabClient], error) {
 			c := o.instances[i.Name]
 
-			return peered.New(
+			return instance_client.New[face.GitLabClient](
 				c,
 				peer.New(
 					join.Colon(constant.InstancePeer, i.Name),

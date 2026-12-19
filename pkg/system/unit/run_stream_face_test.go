@@ -9,7 +9,7 @@ import (
 )
 
 func TestStreamAndItsMockShareFace(t *testing.T) {
-	s := run.New().Stream("true")
+	s := run.New().Stream(t.Context(), "true")
 	assert.FatalOnError(t, s.Wait())
 	m := mock_stream.New(nil, false, nil)
 	defer m.Close()

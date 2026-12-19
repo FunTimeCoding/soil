@@ -1,6 +1,7 @@
 package client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/kubernetes/client/refusal"
 	"github.com/funtimecoding/soil/pkg/system"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) Log(
+	x context.Context,
 	namespace string,
 	pod string,
 	container string,
@@ -20,7 +22,7 @@ func (c *Client) Log(
 			Container: container,
 		},
 	)
-	l, e := r.Stream(c.context)
+	l, e := r.Stream(x)
 
 	if e != nil {
 		return "", refusal.Classify(e)

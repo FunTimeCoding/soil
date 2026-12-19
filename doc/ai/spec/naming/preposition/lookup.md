@@ -12,6 +12,11 @@ keeps its bare name and makes the list's request in private:
 `go:pkg/netbox.Client.Site` reads NetBox's name-filtered list itself, with no
 `SitesByName` beside it.
 
+A lookup inside a list the caller already holds is a method of the list's
+collection type, named for what it returns:
+`go:pkg/netbox/interface_list.List.Interface`,
+`go:pkg/netbox/internet_address_list.List.Address`.
+
 ## A role
 
 Where one kind of key plays two roles, the plain meaning keeps the bare word

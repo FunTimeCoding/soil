@@ -161,13 +161,15 @@ given. The daemon holds the worker, so the worker holding the daemon would be
 an import cycle.
 
 A worker that holds nothing but time is a clock over one service operation,
-built from `pkg/worker`:
+built from `pkg/operation_clock`:
 
 | Constructor | For |
 |-------------|-----|
-| `worker.New(op, l, r, interval)` | an operation taking the tick's context |
-| `worker.NewEvery(op, l, r, interval)` | an operation without a context |
-| `worker.NewOnce(op, l, r)` | an operation run once |
+| `operation_clock.New(op, l, r, interval)` | an operation on an interval |
+| `operation_clock.NewDaily(op, l, r, at)` | an operation once a day at a time |
+| `operation_clock.NewOnce(op, l, r)` | an operation run once |
+
+Every operation takes the tick's context, whether it calls a peer or not.
 
 A clock keeps only its ticker, gauges, stop channel and recovery. Its `Close`
 cancels the tick's context and waits for a tick in flight, so nothing the

@@ -6,7 +6,7 @@ func (c *Client) WithBackoff(
 	minimum time.Duration,
 	maximum time.Duration,
 ) *Client {
-	c.hold.WithBackoff(minimum, maximum)
+	c.supervisor.WithBackoff(minimum, maximum)
 
 	return c
 }

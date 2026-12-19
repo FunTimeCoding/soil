@@ -27,10 +27,10 @@ func (s *Store) UpsertCompletion(
 	if result.RowsAffected > 0 {
 		e := s.database.Model(&existing).Updates(
 			map[string]any{
-				"name":                     name,
-				"kind":                     kind,
-				constant.SummaryColumn:     message,
-				constant.CompletedAtColumn: now,
+				"name":                      name,
+				"kind":                      kind,
+				constant.SummaryColumn:      message,
+				constant.CompleteTimeColumn: now,
 			},
 		).Error
 
@@ -41,7 +41,7 @@ func (s *Store) UpsertCompletion(
 		existing.Name = name
 		existing.Kind = kind
 		existing.Summary = message
-		existing.CompletedAt = now
+		existing.CompleteTime = now
 
 		return &existing, nil
 	}
@@ -53,7 +53,7 @@ func (s *Store) UpsertCompletion(
 	).Count(&count)
 	c := completion.New(sessionIdentifier, name, kind, topic, message)
 	c.Sequence = int(count) + 1
-	c.CompletedAt = now
+	c.CompleteTime = now
 
 	if e := s.database.Create(c).Error; e != nil {
 		return nil, e

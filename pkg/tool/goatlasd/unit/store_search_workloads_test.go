@@ -3,6 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/workload_filter"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/store_tester"
 	"testing"
 	"time"
@@ -21,12 +22,12 @@ func TestSearchWorkloadsMatchesPartOfName(t *testing.T) {
 	assert.String(t, "gitlab-runner", v[1].Name)
 }
 
-func TestSearchWorkloadsWithoutNameCarriesEverything(t *testing.T) {
+func TestWorkloadsWithoutFilterCarriesEverything(t *testing.T) {
 	o := store_tester.New(t)
 	now := time.Now()
 	o.Save(constant.SourceKubernetes, "gitlab", now)
 	o.Save(constant.SourceProcess, "goqueryd", now)
-	v, e := o.Store.SearchWorkloads("")
+	v, e := o.Store.Workloads(workload_filter.New())
 	assert.FatalOnError(t, e)
 	assert.Count(t, 2, v)
 }

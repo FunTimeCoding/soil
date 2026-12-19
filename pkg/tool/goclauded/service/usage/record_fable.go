@@ -5,7 +5,7 @@ import "time"
 func (s *Service) RecordFable(
 	percent int,
 	reset string,
-	resetAt *time.Time,
+	resetTime *time.Time,
 ) error {
 	latest, e := s.store.LatestFableSnapshot()
 
@@ -17,7 +17,7 @@ func (s *Service) RecordFable(
 		return nil
 	}
 
-	s.store.SaveFableSnapshot(percent, reset, resetAt)
+	s.store.SaveFableSnapshot(percent, reset, resetTime)
 	s.store.TrimFableSnapshots()
 
 	return nil

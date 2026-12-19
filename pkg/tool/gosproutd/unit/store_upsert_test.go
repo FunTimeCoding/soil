@@ -108,7 +108,7 @@ func TestUpsertUpdatesModifiedTimeWithoutContentChange(t *testing.T) {
 	)
 	seeds := s.Store.Seeds()
 	assert.Count(t, 1, seeds)
-	assert.True(t, seeds[0].ModifiedAt.After(base.Add(-time.Minute)))
+	assert.True(t, seeds[0].ModifyTime.After(base.Add(-time.Minute)))
 }
 
 func TestUpsertSameNameDifferentPath(t *testing.T) {

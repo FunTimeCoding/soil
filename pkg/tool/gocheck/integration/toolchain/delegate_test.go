@@ -22,7 +22,7 @@ func TestDelegatedCheckMatchesLocalRun(t *testing.T) {
 	local := option.New()
 	local.Root = root
 	local.Index = t.TempDir()
-	expected, e := gocheck.Run(local)
+	expected, e := gocheck.Run(t.Context(), local)
 	assert.FatalOnError(t, e)
 	remote := option.New()
 	remote.Root = root

@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
-	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
 )
 
@@ -13,6 +12,12 @@ func (c *Client) SetVirtualMachinePrimaryAddress(
 	name string,
 	address string,
 ) (*virtual_machine.Machine, error) {
+	target, g := parseAddress(address)
+
+	if g != nil {
+		return nil, g
+	}
+
 	m, e := c.VirtualMachine(x, name)
 
 	if e != nil {
@@ -25,7 +30,7 @@ func (c *Client) SetVirtualMachinePrimaryAddress(
 		return nil, f
 	}
 
-	match := internet_address.Find(addresses, address)
+	match := addresses.Address(target)
 
 	if match == nil {
 		return nil, fmt.Errorf(

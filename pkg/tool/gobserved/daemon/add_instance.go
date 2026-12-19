@@ -23,7 +23,7 @@ func (d *Daemon) addInstance(
 	if i.Alertmanager != nil {
 		a, e := d.alertmanager.Client(i.Name)
 		errors.PanicOnError(e)
-		d.pooled = append(d.pooled, a.AlertmanagerGuard())
+		d.pooled = append(d.pooled, a.Guard())
 	}
 
 	if i.Loki != nil {

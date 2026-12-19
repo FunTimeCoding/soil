@@ -20,6 +20,6 @@ type Passkey struct {
 	CloneWarning       bool      `gorm:"column:clone_warning"`
 	Attachment         string    `gorm:"column:attachment"`
 	Discoverable       *bool     `gorm:"column:discoverable"`
-	CreatedAt          time.Time `gorm:"column:created_at"`
-	LastUsedAt         time.Time `gorm:"column:last_used_at"`
+	CreateTime         time.Time `gorm:"column:create_time;autoCreateTime"`
+	LastUseTime        time.Time `gorm:"column:last_use_time"`
 }

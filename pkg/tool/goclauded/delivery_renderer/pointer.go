@@ -13,7 +13,7 @@ func (r *Renderer) pointer(m *message.Message) string {
 		constant.DeliveryPointer,
 		m.Identifier,
 		m.FromName,
-		m.CreatedAt.In(r.location).Format(timeConstant.HourMinute),
+		m.CreateTime.In(r.location).Format(timeConstant.HourMinute),
 		humanize.Comma(int64(length(m.Body))),
 	)
 }

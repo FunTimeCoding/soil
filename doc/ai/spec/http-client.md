@@ -69,14 +69,20 @@ refresh token is a write - the server has dropped the old token before the new
 one is saved - so the refresh and its save run under
 `context.WithoutCancel(x)` (`TestRefreshTokenFinishesRefreshItsCallerLeft`).
 go-oidc's provider keeps only the HTTP client, so discovery runs on the
-caller's context and the provider is cached.
+caller's context and the provider is cached. The authorization code exchange
+is no such write: nothing it returns outlives the request, so it runs on the
+request's context, and finishing it for a browser that has gone would only
+spend the code.
 
 A requester's `Bytes`, `Notation`, `NotationHeader`, `Send`, `Exchange` and
 `Stream` take the call's context first, and a `request.Request` is data that
 carries none, so a request built in a helper or kept as a template cannot
 capture one. A write that has to finish passes `context.WithoutCancel(x)` at
 the call. Retries wait out their delay on the same context, so a cancelled call
-stops waiting at once (`TestCancelledCallStopsWaitingOutRetryDelay`).
+stops waiting at once (`TestCancelledCallStopsWaitingOutRetryDelay`), and one
+cancelled while a retryable answer is in flight returns the cancellation, not
+that answer - otherwise a peer's guard counts the 503 a hang-up left behind
+(`TestCallCancelledBeforeRetryableAnswerArrivesReturnsCancellation`).
 
 ## Owning
 

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/dependency_filter"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/web/component"
 	"maragu.dev/gomponents"
 	"maragu.dev/gomponents/html"
@@ -14,7 +15,7 @@ func (s *Server) dependencies(
 	w http.ResponseWriter,
 	_ *http.Request,
 ) {
-	v, e := s.service.Dependencies("")
+	v, e := s.service.Dependencies(dependency_filter.New())
 	errors.PanicOnError(e)
 	empty := constant.NothingDepends
 

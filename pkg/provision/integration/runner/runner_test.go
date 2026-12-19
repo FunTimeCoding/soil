@@ -119,7 +119,7 @@ func TestCloneFilemodeOff(t *testing.T) {
 	s.AwaitApply(1)
 	c := run.New()
 	c.Directory = s.CloneDirectory
-	c.Start("git", "config", "core.filemode")
+	c.Start(t.Context(), "git", "config", "core.filemode")
 	assert.String(t, "false", strings.TrimSpace(c.OutputString))
 }
 

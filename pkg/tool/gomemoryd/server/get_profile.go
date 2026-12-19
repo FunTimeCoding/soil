@@ -43,8 +43,8 @@ func (s *Server) GetProfile(
 			Content:     m.Content,
 			Description: m.Description,
 			Type:        m.Type,
-			CreatedAt:   m.CreatedAt,
-			UpdatedAt:   m.UpdatedAt,
+			CreateTime:  m.CreateTime,
+			UpdateTime:  m.UpdateTime,
 			IsActive:    m.IsActive,
 		}
 
@@ -65,7 +65,7 @@ func (s *Server) GetProfile(
 				Content:     r.Content,
 				Description: r.Description,
 				Type:        r.Type,
-				UpdatedAt:   r.UpdatedAt,
+				UpdateTime:  r.UpdateTime,
 				Rank:        float32(r.Rank),
 			}
 
@@ -85,7 +85,7 @@ func (s *Server) GetProfile(
 			Name:        m.Name,
 			Description: m.Description,
 			Type:        m.Type,
-			UpdatedAt:   m.UpdatedAt,
+			UpdateTime:  m.UpdateTime,
 		}
 
 		if len(m.Tags) > 0 {
@@ -113,7 +113,7 @@ func (s *Server) GetProfile(
 					Identifier: int(i.Identifier),
 					Content:    i.Content,
 					Source:     i.Source,
-					CreatedAt:  i.CreatedAt,
+					CreateTime: i.CreateTime,
 				},
 			)
 		}

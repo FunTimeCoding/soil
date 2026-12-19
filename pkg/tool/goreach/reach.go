@@ -1,12 +1,14 @@
 package goreach
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/lint/reach"
 	"github.com/funtimecoding/soil/pkg/source/inventory"
 	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
 )
 
 func Reach(
+	x context.Context,
 	trees *warm_forest.Forest,
 	i *inventory.Inventory,
 	root string,
@@ -24,7 +26,7 @@ func Reach(
 		return nil, nil, nil, e
 	}
 
-	files, f := reach.ChangedEdits(root, edits)
+	files, f := reach.ChangedEdits(x, root, edits)
 
 	if f != nil {
 		return nil, nil, nil, f

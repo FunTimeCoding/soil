@@ -12,6 +12,6 @@ func NewRegistered(
 		Name:       callsign,
 		Callsign:   &callsign,
 		LastSeen:   now,
-		StartedAt:  now,
+		StartTime:  now,
 	}
 }

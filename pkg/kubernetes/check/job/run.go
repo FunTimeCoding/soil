@@ -1,11 +1,13 @@
 package job
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/kubernetes/constant"
 	"github.com/funtimecoding/soil/pkg/kubernetes/face"
 )
 
 func Run(
+	x context.Context,
 	k face.KubernetesClient,
 	trivy bool,
 	lab bool,
@@ -20,6 +22,7 @@ func Run(
 
 	if trivy {
 		start(
+			x,
 			k,
 			wait,
 			constant.TrivyNamespace,
@@ -30,6 +33,7 @@ func Run(
 
 	if lab {
 		start(
+			x,
 			k,
 			wait,
 			constant.RenovateNamespace,
@@ -40,6 +44,7 @@ func Run(
 
 	if hub {
 		start(
+			x,
 			k,
 			wait,
 			constant.RenovateNamespace,

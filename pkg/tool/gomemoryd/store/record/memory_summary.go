@@ -7,7 +7,7 @@ type MemorySummary struct {
 	Type             string   `json:"type"`
 	Scope            string   `json:"scope,omitempty"`
 	Tags             []string `json:"tags,omitempty"`
-	UpdatedAt        string   `json:"updated_at"`
+	UpdateTime       string   `json:"update_time"`
 	ParentIdentifier *int64   `json:"parent_identifier,omitempty"`
 	Ordinal          int      `json:"ordinal,omitzero"`
 	Children         []string `json:"children,omitempty"`

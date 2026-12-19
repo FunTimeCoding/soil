@@ -13,7 +13,7 @@ func NewSummary(v *system.System) *Summary {
 		Priority:     v.Priority,
 		Labels:       v.Labels,
 		Coverage:     constant.CoverageUntracked,
-		Updated:      v.UpdatedAt,
+		Updated:      v.UpdateTime,
 		ListsUpdated: v.ListsUpdated,
 		KernelOffers: v.KernelOffers,
 	}

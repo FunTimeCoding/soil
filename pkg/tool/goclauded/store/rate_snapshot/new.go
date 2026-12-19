@@ -7,13 +7,13 @@ func New(
 	sevenDayPercent int,
 	fiveHourReset time.Time,
 	sevenDayReset time.Time,
-	createdAt time.Time,
+	createTime time.Time,
 ) *Snapshot {
 	return &Snapshot{
 		FiveHourPercent: fiveHourPercent,
 		SevenDayPercent: sevenDayPercent,
 		FiveHourReset:   fiveHourReset,
 		SevenDayReset:   sevenDayReset,
-		CreatedAt:       createdAt,
+		CreateTime:      createTime,
 	}
 }

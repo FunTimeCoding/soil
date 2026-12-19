@@ -1,6 +1,7 @@
 package environment
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/system/run"
 )
@@ -13,7 +14,12 @@ func exported(
 	baselineRun := run.New()
 	baselineRun.Panic = false
 	baselineRun.SetEnvironment(minimal)
-	baselineOutput := baselineRun.Start("/bin/sh", "-c", "env -0")
+	baselineOutput := baselineRun.Start(
+		context.Background(),
+		"/bin/sh",
+		"-c",
+		"env -0",
+	)
 
 	if baselineRun.Error != nil {
 		return nil, fmt.Errorf("baseline: %w", baselineRun.Error)
@@ -23,6 +29,7 @@ func exported(
 	sourcedRun.Panic = false
 	sourcedRun.SetEnvironment(minimal)
 	sourcedOutput := sourcedRun.Start(
+		context.Background(),
 		"/bin/sh",
 		"-c",
 		fmt.Sprintf(". %s && env -0", path),

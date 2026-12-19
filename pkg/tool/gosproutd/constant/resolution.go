@@ -3,6 +3,6 @@ package constant
 type Resolution string
 
 const (
-	ResolutionAnswer  Resolution = "answer"
+	ResolutionInput   Resolution = "input"
 	ResolutionDefault Resolution = "default"
 )

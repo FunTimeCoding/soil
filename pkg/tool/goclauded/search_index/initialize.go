@@ -26,7 +26,7 @@ func initialize(d *sql.DB) {
 			turn       TEXT NOT NULL,
 			role       TEXT NOT NULL,
 			kind       TEXT NOT NULL,
-			at         TEXT NOT NULL
+			turn_time         TEXT NOT NULL
 		)`,
 		"CREATE INDEX IF NOT EXISTS block_session ON block(session)",
 		`CREATE VIRTUAL TABLE IF NOT EXISTS block_text USING fts5(

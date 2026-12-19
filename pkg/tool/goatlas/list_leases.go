@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/goatlas/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/face"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/lease_filter"
 	"github.com/spf13/cobra"
 )
 
@@ -12,7 +13,7 @@ func listLeases(
 	t *terminal.Terminal,
 ) *cobra.Command {
 	var unclaimed bool
-	var place string
+	var host string
 	result := &cobra.Command{
 		Use:   "list-leases",
 		Short: "List DHCP leases seen on the network and the hosts they resolve to",
@@ -21,7 +22,17 @@ func listLeases(
 			o *cobra.Command,
 			_ []string,
 		) {
-			t.EmitValue(c.ListLeases(o.Context(), place, unclaimed))
+			f := lease_filter.New()
+
+			if o.Flags().Changed(constant.HostArgument) {
+				f.Host(host)
+			}
+
+			if unclaimed {
+				f.Unclaimed()
+			}
+
+			t.EmitValue(c.ListLeases(o.Context(), f))
 		},
 	}
 	result.Flags().BoolVar(
@@ -31,7 +42,7 @@ func listLeases(
 		constant.UnclaimedUsage,
 	)
 	result.Flags().StringVar(
-		&place,
+		&host,
 		constant.HostArgument,
 		"",
 		constant.HostUsage,

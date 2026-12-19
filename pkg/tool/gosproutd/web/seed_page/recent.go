@@ -16,7 +16,7 @@ func Recent(seeds []seed.Seed) gomponents.Node {
 		rows = append(
 			rows,
 			html.Tr(
-				layout.TimeCell(v.ModifiedAt),
+				layout.TimeCell(v.ModifyTime),
 				html.Td(gomponents.Text(v.Name)),
 				html.Td(
 					html.Class(constant.SeedPathClass),

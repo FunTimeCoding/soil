@@ -44,7 +44,7 @@ func (s *Service) Overview(show string) (*overview_result.Result, error) {
 		func(a *overview_result.Row, b *overview_result.Row) int {
 			return cmp.Or(
 				cmp.Compare(b.Flag.Score, a.Flag.Score),
-				a.Flag.CreatedAt.Compare(b.Flag.CreatedAt),
+				a.Flag.CreateTime.Compare(b.Flag.CreateTime),
 			)
 		},
 	)

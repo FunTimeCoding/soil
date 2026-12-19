@@ -19,6 +19,8 @@ const (
 	NotConfiguredClass = "not_configured"
 	ReportedClass      = "reported"
 	RemediableClass    = "remediable"
+	SuspendedClass     = "suspended"
+	AbsentClass        = "absent"
 )
 
 const ClassField = "class"
@@ -46,6 +48,8 @@ var Answers = map[string]*answer.Answer{
 	NotConfiguredClass: answer.NewCaptured(http.StatusInternalServerError),
 	ReportedClass:      answer.NewUncaptured(http.StatusBadGateway),
 	RemediableClass:    answer.NewUncaptured(http.StatusConflict),
+	SuspendedClass:     answer.NewUncaptured(http.StatusServiceUnavailable),
+	AbsentClass:        answer.NewUncaptured(http.StatusServiceUnavailable),
 }
 
 var UnclassifiedAnswer = answer.NewCaptured(http.StatusInternalServerError)

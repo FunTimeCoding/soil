@@ -11,7 +11,7 @@ func New(
 	domain string,
 	userIdentifier string,
 	name string,
-	createdAt time.Time,
+	createTime time.Time,
 ) *Passkey {
 	return &Passkey{
 		Identifier:         base64.RawURLEncoding.EncodeToString(c.ID),
@@ -31,7 +31,7 @@ func New(
 		CloneWarning:       c.Authenticator.CloneWarning,
 		Attachment:         string(c.Authenticator.Attachment),
 		Discoverable:       c.Extensions.RK,
-		CreatedAt:          createdAt,
-		LastUsedAt:         createdAt,
+		CreateTime:         createTime,
+		LastUseTime:        createTime,
 	}
 }

@@ -1,8 +1,12 @@
 package mock_client
 
-import "time"
+import (
+	"context"
+	"time"
+)
 
 func (c *Client) AwaitJob(
+	_ context.Context,
 	_ string,
 	_ string,
 	_ time.Duration,

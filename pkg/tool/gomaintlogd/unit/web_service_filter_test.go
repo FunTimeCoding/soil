@@ -69,3 +69,13 @@ func TestEntriesFilterOverRest(t *testing.T) {
 	assert.Integer(t, http.StatusOK, none.StatusCode())
 	assert.Count(t, 0, *none.JSON200)
 }
+
+func TestEntriesRefuseLimitOfZeroOverRest(t *testing.T) {
+	c := base.New(t).GeneratedClient()
+	r, e := c.GetEntriesWithResponse(
+		context.Background(),
+		&client.GetEntriesParams{Limit: new(0)},
+	)
+	assert.FatalOnError(t, e)
+	assert.Integer(t, http.StatusBadRequest, r.StatusCode())
+}

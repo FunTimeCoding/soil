@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/gogithubd/unit/base"
-	"github.com/funtimecoding/soil/pkg/tool/gogithubd/worker"
+	"github.com/funtimecoding/soil/pkg/tool/gogithubd/worker/workflow_observer"
 	"github.com/funtimecoding/soil/pkg/web/outage_tester"
 	"testing"
 )
@@ -14,7 +14,7 @@ import (
 func TestGitHubOutageStaysQuietAndFaultIsCapturedOnce(t *testing.T) {
 	s := base.New(t)
 	s.Source.Failure = errors.New("github answered nonsense")
-	w, okay := s.Daemon().Workers()[1].(*worker.Worker)
+	w, okay := s.Daemon().Workers()[1].(*workflow_observer.Observer)
 	assert.True(t, okay)
 	w.Poll()
 	assert.Count(t, 1, s.Reporter.Events())
@@ -30,7 +30,7 @@ func TestGitHubOutageStaysQuietAndFaultIsCapturedOnce(t *testing.T) {
 func TestMissingOwnerIsCaptured(t *testing.T) {
 	s := base.New(t)
 	s.Source.Failure = not_found.Format("Not Found")
-	w, okay := s.Daemon().Workers()[1].(*worker.Worker)
+	w, okay := s.Daemon().Workers()[1].(*workflow_observer.Observer)
 	assert.True(t, okay)
 	w.Poll()
 	assert.Count(t, 1, s.Reporter.Events())

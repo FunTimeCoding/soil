@@ -2,8 +2,8 @@ package outpost
 
 import (
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host_index"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/host"
 	"github.com/funtimecoding/soil/pkg/tool/gooutpostd/generated/client"
 	"strings"
 )

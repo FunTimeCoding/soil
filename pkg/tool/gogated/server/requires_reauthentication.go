@@ -11,7 +11,7 @@ import (
 
 func requiresReauthentication(
 	r *http.Request,
-	authenticatedAt time.Time,
+	authenticationTime time.Time,
 	now time.Time,
 ) bool {
 	query := r.URL.Query()
@@ -39,5 +39,5 @@ func requiresReauthentication(
 		return true
 	}
 
-	return now.Sub(authenticatedAt) > time.Duration(maxAge)*time.Second
+	return now.Sub(authenticationTime) > time.Duration(maxAge)*time.Second
 }

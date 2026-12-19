@@ -60,7 +60,7 @@ func collectOne(
 				v.Name,
 				text(v.Package),
 				text(v.Version),
-				where,
+				*where,
 				now,
 			),
 		)

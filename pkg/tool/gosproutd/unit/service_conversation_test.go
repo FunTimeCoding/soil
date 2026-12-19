@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-func TestClearWithHeardRecordsConversationAnswer(t *testing.T) {
+func TestClearWithHeardRecordsConversationInput(t *testing.T) {
 	s := service_tester.New(t)
 	d, e := s.Service.PushDecision(
 		stringsConstant.LowerAlfa,
@@ -24,11 +24,11 @@ func TestClearWithHeardRecordsConversationAnswer(t *testing.T) {
 		"keep it narrow, said in passing",
 	)
 	r := s.Service.Decisions(stringsConstant.LowerAlfa)[0]
-	assert.String(t, "answered", string(r.State))
-	assert.String(t, "keep it narrow, said in passing", r.Answer)
+	assert.String(t, "decided", string(r.State))
+	assert.String(t, "keep it narrow, said in passing", r.Input)
 }
 
-func TestConversationAnswerIsMarkedAsSuch(t *testing.T) {
+func TestConversationInputIsMarkedAsSuch(t *testing.T) {
 	s := service_tester.New(t)
 	d, e := s.Service.PushDecision(
 		stringsConstant.LowerAlfa,
@@ -46,11 +46,11 @@ func TestConversationAnswerIsMarkedAsSuch(t *testing.T) {
 	assert.String(
 		t,
 		"conversation",
-		string(s.Service.Decisions(stringsConstant.LowerAlfa)[0].AnswerChannel),
+		string(s.Service.Decisions(stringsConstant.LowerAlfa)[0].InputChannel),
 	)
 }
 
-func TestConversationAnswerResolvesAsAnswerNotDefault(t *testing.T) {
+func TestConversationInputResolvesAsInputNotDefault(t *testing.T) {
 	s := service_tester.New(t)
 	d, e := s.Service.PushDecision(
 		stringsConstant.LowerAlfa,
@@ -67,12 +67,12 @@ func TestConversationAnswerResolvesAsAnswerNotDefault(t *testing.T) {
 	)
 	assert.String(
 		t,
-		"answer",
+		"input",
 		string(s.Service.Decisions(stringsConstant.LowerAlfa)[0].Resolution),
 	)
 }
 
-func TestHeardNeverOverwritesQueueAnswer(t *testing.T) {
+func TestHeardNeverOverwritesQueueInput(t *testing.T) {
 	s := service_tester.New(t)
 	d, e := s.Service.PushDecision(
 		stringsConstant.LowerAlfa,
@@ -82,15 +82,15 @@ func TestHeardNeverOverwritesQueueAnswer(t *testing.T) {
 		nil,
 	)
 	assert.FatalOnError(t, e)
-	s.Service.Answer(d.Identifier, constant.AnswerKindChoice, "wide")
+	s.Service.Decide(d.Identifier, constant.InputKindChoice, "wide")
 	s.Service.Clear(
 		d.Identifier,
 		"going narrow",
 		"keep it narrow, said in passing",
 	)
 	r := s.Service.Decisions(stringsConstant.LowerAlfa)[0]
-	assert.String(t, "wide", r.Answer)
-	assert.String(t, "queue", string(r.AnswerChannel))
+	assert.String(t, "wide", r.Input)
+	assert.String(t, "queue", string(r.InputChannel))
 }
 
 func TestClearWithoutHeardStillTakesDefault(t *testing.T) {

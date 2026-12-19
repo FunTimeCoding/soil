@@ -1,8 +1,12 @@
 package go_mod
 
-import "strings"
+import (
+	"context"
+	"strings"
+)
 
 func UpdateDirectDependencies(
+	x context.Context,
 	directory string,
 	exclusiveMatches []string,
 	continueOnError bool,
@@ -30,6 +34,6 @@ func UpdateDirectDependencies(
 			}
 		}
 
-		Update(directory, d.Mod.Path, hasExclusive, continueOnError)
+		Update(x, directory, d.Mod.Path, hasExclusive, continueOnError)
 	}
 }

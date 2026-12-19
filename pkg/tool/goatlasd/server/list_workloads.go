@@ -4,29 +4,28 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/generated/server"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/workload_filter"
 )
 
 func (s *Server) ListWorkloads(
 	x context.Context,
 	r server.ListWorkloadsRequestObject,
 ) (server.ListWorkloadsResponseObject, error) {
-	var place string
-	var source string
-	var packageName string
+	f := workload_filter.New()
 
 	if r.Params.Host != nil {
-		place = *r.Params.Host
+		f.Host(*r.Params.Host)
 	}
 
 	if r.Params.Source != nil {
-		source = *r.Params.Source
+		f.Source(*r.Params.Source)
 	}
 
 	if r.Params.Package != nil {
-		packageName = *r.Params.Package
+		f.Package(*r.Params.Package)
 	}
 
-	v, e := s.service.MatchingWorkloads(place, source, packageName)
+	v, e := s.service.Workloads(f)
 
 	if e != nil {
 		return server.ListWorkloads500JSONResponse(*s.answer(x, e)), nil

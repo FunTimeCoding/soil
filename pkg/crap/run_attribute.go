@@ -1,6 +1,7 @@
 package crap
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/crap/constant"
 	"github.com/funtimecoding/soil/pkg/crap/coverage"
@@ -11,7 +12,7 @@ import (
 	"slices"
 )
 
-func RunAttribute(o *option.Attribute) int {
+func RunAttribute(x context.Context, o *option.Attribute) int {
 	if slices.Contains(o.Patterns, constant.AllPackages) {
 		console.Format(constant.AttributeUnscoped)
 
@@ -31,9 +32,10 @@ func RunAttribute(o *option.Attribute) int {
 	}
 
 	m := Attribute(
+		x,
 		o.Root,
 		i,
-		coverage.TestPackages(o.Root, o.Patterns...),
+		coverage.TestPackages(x, o.Root, o.Patterns...),
 		o.Patterns,
 	)
 

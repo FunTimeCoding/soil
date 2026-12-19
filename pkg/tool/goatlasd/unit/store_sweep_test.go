@@ -3,6 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/workload_filter"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/store_tester"
 	"testing"
 	"time"
@@ -19,7 +20,7 @@ func TestSweepRemovesOnlyStaleWorkloads(t *testing.T) {
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, int64(1), swept)
-	remaining, f := o.Store.Workloads()
+	remaining, f := o.Store.Workloads(workload_filter.New())
 	assert.FatalOnError(t, f)
 	assert.Count(t, 1, remaining)
 	assert.String(t, "relay", remaining[0].Name)
@@ -35,7 +36,7 @@ func TestSweepLeavesOtherSources(t *testing.T) {
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, int64(0), swept)
-	remaining, f := o.Store.Workloads()
+	remaining, f := o.Store.Workloads(workload_filter.New())
 	assert.FatalOnError(t, f)
 	assert.Count(t, 1, remaining)
 }
@@ -49,7 +50,7 @@ func TestSaveWorkloadUpsertsOnAttribution(t *testing.T) {
 		constant.FixtureService,
 		now.Add(time.Minute),
 	)
-	remaining, e := o.Store.Workloads()
+	remaining, e := o.Store.Workloads(workload_filter.New())
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, remaining)
 }

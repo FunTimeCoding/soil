@@ -3,8 +3,8 @@ package label
 import (
 	netboxConstant "github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/workload"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/host"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/client"
 	"time"
 )
@@ -24,7 +24,7 @@ func virtualWorkloads(
 					constant.KindService,
 					"",
 					name,
-					host.New(
+					*host.New(
 						netboxConstant.VirtualMachineAddress,
 						m.Identifier,
 						m.Name,

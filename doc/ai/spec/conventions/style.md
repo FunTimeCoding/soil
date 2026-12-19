@@ -26,7 +26,7 @@ wants, since `&pkg.X{}` trips `struct_literal` for owned packages. Generated
 types stay by value, since oapi-codegen types can't be made to travel by
 pointer. A type that must travel by value, such as a map key or a value
 compared on a hot path where a pointer would allocate each time, is declared
-with `//goanalyze:by-value` and its reason directly above it; a bare directive
+with `//goanalyze:value-type` and its reason directly above it; a bare directive
 doesn't count.
 
 Strings join with `join.Empty(a, b)` from `pkg/strings/join` when nothing is

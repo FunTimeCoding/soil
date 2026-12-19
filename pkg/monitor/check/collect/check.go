@@ -1,12 +1,14 @@
 package collect
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/bubbletea/model/monitor/fetch"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 )
 
 func Check(
+	x context.Context,
 	dryRun bool,
 	parallel bool,
 	collectors []string,
@@ -24,7 +26,7 @@ func Check(
 			continue
 		}
 
-		if items := fetch.Run(s); len(items) > 0 {
+		if items := fetch.Run(x, s); len(items) > 0 {
 			for _, i := range items {
 				console.Format("  %s: %s\n", i.Identifier, i.Detail)
 			}

@@ -1,6 +1,7 @@
 package goc
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/ceph/constant"
 	"github.com/funtimecoding/soil/pkg/console"
@@ -12,6 +13,7 @@ import (
 )
 
 func Run(
+	x context.Context,
 	base string,
 	selected string,
 	verbose bool,
@@ -70,6 +72,10 @@ func Run(
 		console.Format("newArgument: %s\n", newArgument)
 	}
 
-	environment.SetTerminal(constant.ConfigurationEnvironment, newConfiguration)
-	environment.SetTerminal(constant.ArgumentEnvironment, newArgument)
+	environment.SetTerminal(
+		x,
+		constant.ConfigurationEnvironment,
+		newConfiguration,
+	)
+	environment.SetTerminal(x, constant.ArgumentEnvironment, newArgument)
 }

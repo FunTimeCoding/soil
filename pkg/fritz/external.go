@@ -1,13 +1,14 @@
 package fritz
 
 import (
+	"context"
 	"encoding/xml"
 	"github.com/funtimecoding/soil/pkg/fritz/constant"
 	"github.com/funtimecoding/soil/pkg/fritz/response"
 )
 
-func (c *Client) External() (*response.External, error) {
-	body, e := c.wide(constant.ExternalAction)
+func (c *Client) External(x context.Context) (*response.External, error) {
+	body, e := c.wide(x, constant.ExternalAction)
 
 	if e != nil {
 		return nil, e

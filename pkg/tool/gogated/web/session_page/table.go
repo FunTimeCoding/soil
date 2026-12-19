@@ -33,8 +33,8 @@ func Table(
 				),
 				html.Td(gomponents.Text(s.UserAgent)),
 				html.Td(gomponents.Text(s.Address)),
-				layout.TimeCell(s.AuthenticatedAt),
-				layout.TimeCell(s.LastUsedAt),
+				layout.TimeCell(s.AuthenticationTime),
+				layout.TimeCell(s.LastUseTime),
 				html.Td(
 					action.New(
 						join.Empty(

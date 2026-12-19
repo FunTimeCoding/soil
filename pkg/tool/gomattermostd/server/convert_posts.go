@@ -12,7 +12,7 @@ func convertPosts(posts []*post.Post) []*server.Post {
 		r := &server.Post{
 			Identifier: p.Raw.Id,
 			Message:    p.Message,
-			CreatedAt:  p.Create,
+			CreateTime: p.Create,
 		}
 
 		if p.User != nil {

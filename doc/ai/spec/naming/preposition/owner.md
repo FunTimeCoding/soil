@@ -48,8 +48,8 @@ twin collides with `file_identity`'s one name per file. Passes sharing one
 workspace are methods of a run that owns it, and a variant taking one more
 argument folds into the one function: two writers differing by an argument are
 one writer taking it, where every value of the argument is a real variant. An
-empty value meaning all is in-band signalling: all is its own read beside the
-one taking the value.
+empty value meaning all is in-band signalling: a lookup refuses it, and a list
+read takes a filter where nothing set means all (`query.md#list-filters`).
 
 ## In tests
 

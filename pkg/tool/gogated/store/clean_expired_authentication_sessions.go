@@ -10,7 +10,7 @@ func (s *Store) CleanExpiredAuthenticationSessions() error {
 	now := time.Now()
 
 	return s.mapper.Where(
-		"last_used_at < ? OR created_at < ?",
+		"last_use_time < ? OR create_time < ?",
 		now.Add(-constant.AuthenticationIdleTimeToLive),
 		now.Add(-constant.AuthenticationAbsoluteTimeToLive),
 	).Delete(authentication_session.Stub()).Error

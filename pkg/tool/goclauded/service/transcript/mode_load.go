@@ -17,7 +17,7 @@ func modeLoad(
 	result.Reference = tag
 	result.Kind = constant.LoadKindMode
 	result.Name = tag
-	result.OccurredAt = callTime(c)
+	result.LoadTime = callTime(c)
 
 	return result
 }

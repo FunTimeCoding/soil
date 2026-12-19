@@ -36,7 +36,7 @@ func (c *Client) GetVersions(
 				Description:      v.Description,
 				ChangeType:       v.ChangeType,
 				Source:           v.Source,
-				ChangedAt:        v.ChangedAt,
+				ChangeTime:       v.ChangeTime,
 			},
 		)
 	}

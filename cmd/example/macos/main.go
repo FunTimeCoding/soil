@@ -1,12 +1,20 @@
 package main
 
-import "github.com/funtimecoding/soil/pkg/system/macos/example"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/interrupt"
+	"github.com/funtimecoding/soil/pkg/system/macos/example"
+)
 
 func main() {
-	example.Bundle()
+	interrupt.Run(
+		func(x context.Context) {
+			example.Bundle()
 
-	if false {
-		example.Sound()
-		example.Notify()
-	}
+			if false {
+				example.Sound(x)
+				example.Notify()
+			}
+		},
+	)
 }

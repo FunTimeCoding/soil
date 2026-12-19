@@ -10,6 +10,7 @@ func (o *Tester) BreakRemote() {
 	c := run.New()
 	c.Directory = o.CloneDirectory
 	c.Start(
+		o.t.Context(),
 		"git",
 		"config",
 		"remote.origin.url",

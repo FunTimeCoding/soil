@@ -19,7 +19,7 @@ func Filter(values url.Values) gomponents.Node {
 		Text(constant.Service, "Service", values.Get(constant.Service)).
 		Placeholder("e.g. nginx").
 		Text(constant.Actor, "Who", values.Get(constant.Actor)).
-		DateTime(constant.Start, "Since", values.Get(constant.Start)).
-		DateTime(constant.End, "Until", values.Get(constant.End)).
+		DateTime(constant.Start, "Start", values.Get(constant.Start)).
+		DateTime(constant.End, "End", values.Get(constant.End)).
 		Node()
 }

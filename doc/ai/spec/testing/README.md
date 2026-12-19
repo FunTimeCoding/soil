@@ -85,15 +85,15 @@ with `t.TempDir()` only when it needs a real file on disk.
 ## Poll cycles
 
 A worker's tick is tested by calling `Poll()` directly, with no goroutine or
-ticker. From `pkg/tool/goatlasd/unit/worker_poll_test.go`:
+ticker. From `pkg/tool/goatlasd/unit/source_observer_poll_test.go`:
 
 ```go
 r := memory.New()
-w := worker.New(
+w := source_observer.New(
 	v.Service.Collect,
 	constant.FixtureInterval,
 	logger.New(context.Background()),
-	prometheus.NewRegistry(),
+	metric.New(prometheus.NewRegistry()),
 	r,
 )
 defer w.Close()

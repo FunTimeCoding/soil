@@ -10,12 +10,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational/lite"
 	"github.com/funtimecoding/soil/pkg/system/reaper"
 	"github.com/funtimecoding/soil/pkg/tool/gosaltd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosaltd/runner"
 	"github.com/funtimecoding/soil/pkg/tool/gosaltd/service"
+	"github.com/funtimecoding/soil/pkg/tool/gosaltd/worker/apply_runner"
 	"github.com/prometheus/client_golang/prometheus"
 )
 
-func (o *Tester) Service() (*service.Service, *runner.Runner) {
+func (o *Tester) Service() (*service.Service, *apply_runner.Runner) {
 	o.t.Helper()
 
 	if o.service != nil {
@@ -35,7 +35,16 @@ func (o *Tester) Service() (*service.Service, *runner.Runner) {
 	l := logger.New(o.t.Context())
 	g := peer.New(constant.SaltPeer, c.Address(), c, l, o.Reporter)
 	o.t.Cleanup(g.Close)
-	o.runner = runner.New(o.DaemonOption(), s, pauses, l, o.Reporter, p, c, g)
+	o.runner = apply_runner.New(
+		o.DaemonOption(),
+		s,
+		pauses,
+		l,
+		o.Reporter,
+		p,
+		c,
+		g,
+	)
 	o.t.Cleanup(
 		func() {
 			o.runner.Close()

@@ -54,6 +54,23 @@ gobserved's `GET /api/history`, goalertlogd's `GET /api/alerts`. A route whose
 name lies about what it does goes when nothing calls it, and the real one
 takes the name.
 
+## List filters
+
+A list read narrowed by optional criteria takes a filter built the same way:
+`<entity>_filter` beside the reader's types, `New()` and one setter per
+narrowing, but the setters combine rather than replace, and nothing set means
+every row - said by setting nothing, never by an empty value
+(`go:pkg/tool/goatlasd/types/workload_filter.Filter`). Its `Selection` holds a
+pointer per narrowing, nil where unset, which maps straight onto a generated
+client's optional parameters. An edge sets only what it was given: a flag that
+was passed (`Flags().Changed`), a REST parameter that is present, an MCP
+argument that is not empty. A cap is one more setter
+(`go:pkg/tool/gomaintlogd/types/entry_filter.Filter.Limit`), and a read bounded
+at one end only takes that end as its narrowing
+(`go:pkg/tool/gocertificated/types/certificate_filter.Filter.ExpiryCutoff`). A
+contains-search stays a read of its own and requires its term
+(`go:pkg/tool/goatlasd/service.Service.SearchWorkloads`).
+
 ## Tried and not taken
 
 The primary key bare beside a role or key-first qualifier for the rest

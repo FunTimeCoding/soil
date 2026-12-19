@@ -22,7 +22,7 @@ func (s *Server) historyRow(
 		e.Kind,
 		e.Actor,
 		e.Metadata,
-		e.CreatedAt,
+		e.CreateTime,
 	)
 	entry.Full = true
 	s.view.RenderFragment(w, history_page.Row(entry, true))

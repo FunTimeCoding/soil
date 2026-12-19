@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/model_context/selection"
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/model_context"
@@ -13,7 +14,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/server"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/service"
 	gonetboxdConstant "github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
-	"github.com/funtimecoding/soil/pkg/worker"
 )
 
 func New(
@@ -22,7 +22,7 @@ func New(
 	r face.Reporter,
 	t face.Recorder,
 ) *Daemon {
-	p := pool.New(o.Inventory, peeredBuilder(o, l, r))
+	p := pool.New(o.Inventory, instanceClientBuilder(o, l, r))
 
 	for _, i := range o.Inventory.Instances {
 		_, e := p.Client(i.Name)
@@ -46,7 +46,7 @@ func New(
 			r,
 		)
 		result.service.WithNetbox(result.netbox, result.netboxGuard)
-		result.promoter = worker.New(
+		result.promoter = operation_clock.New(
 			result.promote(l),
 			l,
 			r,

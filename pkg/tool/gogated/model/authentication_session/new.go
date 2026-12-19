@@ -7,14 +7,14 @@ func New(
 	userIdentifier string,
 	userAgent string,
 	address string,
-	authenticatedAt time.Time,
+	authenticationTime time.Time,
 ) *AuthenticationSession {
 	return &AuthenticationSession{
-		Identifier:      identifier,
-		UserIdentifier:  userIdentifier,
-		UserAgent:       userAgent,
-		Address:         address,
-		AuthenticatedAt: authenticatedAt,
-		LastUsedAt:      authenticatedAt,
+		Identifier:         identifier,
+		UserIdentifier:     userIdentifier,
+		UserAgent:          userAgent,
+		Address:            address,
+		AuthenticationTime: authenticationTime,
+		LastUseTime:        authenticationTime,
 	}
 }

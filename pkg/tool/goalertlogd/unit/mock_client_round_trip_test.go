@@ -26,9 +26,9 @@ func TestMockAnswersWhatServerAnswers(t *testing.T) {
 		)
 	}
 
-	s.Clock().Poll()
+	s.Observer().Poll()
 	s.Alertmanager.Remove("fp1")
-	s.Clock().Poll()
+	s.Observer().Poll()
 	c := s.AlertClient()
 	m := client_tester.Mirror(t, c)
 	defer m.Close()

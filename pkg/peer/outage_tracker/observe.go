@@ -1,11 +1,11 @@
 package outage_tracker
 
-import "github.com/funtimecoding/soil/pkg/peer/outage_tracker/edge"
+import "github.com/funtimecoding/soil/pkg/peer/outage_tracker/outage_edge"
 
 func (r *Tracker) Observe(
 	name string,
 	e error,
-) *edge.Edge {
+) *outage_edge.Edge {
 	result, refused := r.Triage(name, e)
 
 	if refused != nil {

@@ -1,12 +1,12 @@
 package outage_tracker
 
-import "github.com/funtimecoding/soil/pkg/peer/outage_tracker/edge"
+import "github.com/funtimecoding/soil/pkg/peer/outage_tracker/outage_edge"
 
 func (r *Tracker) Outage(
 	name string,
 	reason string,
 	cause error,
-) *edge.Edge {
+) *outage_edge.Edge {
 	if x := r.Fail(name, reason); x != nil {
 		return x
 	}

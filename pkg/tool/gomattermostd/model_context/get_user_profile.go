@@ -25,16 +25,16 @@ func (s *Server) GetUserProfile(
 
 	return response.SuccessAny(
 		map[string]any{
-			"id":         u.Id,
-			"username":   u.Username,
-			"first_name": u.FirstName,
-			"last_name":  u.LastName,
-			"nickname":   u.Nickname,
-			"email":      u.Email,
-			"position":   u.Position,
-			"roles":      u.Roles,
-			"is_bot":     u.IsBot,
-			"create_at":  formatMilli(u.CreateAt),
+			"id":          u.Id,
+			"username":    u.Username,
+			"first_name":  u.FirstName,
+			"last_name":   u.LastName,
+			"nickname":    u.Nickname,
+			"email":       u.Email,
+			"position":    u.Position,
+			"roles":       u.Roles,
+			"is_bot":      u.IsBot,
+			"create_time": formatMilli(u.CreateAt),
 		},
 	)
 }

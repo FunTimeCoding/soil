@@ -12,6 +12,7 @@ import (
 )
 
 func rawGet(
+	x context.Context,
 	target string,
 	user string,
 	token string,
@@ -19,7 +20,7 @@ func rawGet(
 	r := requester.New(locator.NewOrigin(target)).
 		WithAuthorizer(basic.New(user, token))
 	defer r.Close()
-	response, e := r.Exchange(context.Background(), request.Absolute(target))
+	response, e := r.Exchange(x, request.Absolute(target))
 	errors.PanicOnError(e)
 	defer errors.PanicClose(response.Body)
 	body, f := io.ReadAll(response.Body)

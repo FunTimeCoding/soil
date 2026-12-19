@@ -1,11 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"k8s.io/api/networking/v1"
 )
 
 func (c *Client) NetworkPolicy(
+	_ context.Context,
 	namespace string,
 	name string,
 ) (*v1.NetworkPolicy, error) {

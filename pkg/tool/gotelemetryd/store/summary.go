@@ -12,7 +12,7 @@ func (s *Store) Summary(o *summary_option.Option) ([]summary_row.Row, error) {
 	selectClause := "tool, COUNT(*) as count"
 	groupClause := "tool"
 
-	switch o.GroupBy {
+	switch o.Dimension {
 	case constant.Surface:
 		selectClause = "tool, surface, COUNT(*) as count"
 		groupClause = "tool, surface"
@@ -41,7 +41,7 @@ func (s *Store) Summary(o *summary_option.Option) ([]summary_row.Row, error) {
 		t, e := time.Parse(time.RFC3339, o.Start)
 
 		if e == nil {
-			query = query.Where("created_at >= ?", t)
+			query = query.Where("create_time >= ?", t)
 		}
 	}
 
@@ -49,7 +49,7 @@ func (s *Store) Summary(o *summary_option.Option) ([]summary_row.Row, error) {
 		t, e := time.Parse(time.RFC3339, o.End)
 
 		if e == nil {
-			query = query.Where("created_at <= ?", t)
+			query = query.Where("create_time <= ?", t)
 		}
 	}
 

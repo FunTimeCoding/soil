@@ -2,9 +2,9 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/unit/service_tester"
-	"github.com/funtimecoding/soil/pkg/worker"
 	"go.uber.org/goleak"
 	"testing"
 )
@@ -22,7 +22,7 @@ func TestDaemonHandsItsGuardThenItsReconcileClockToLifecycle(t *testing.T) {
 	assert.Count(t, 2, workers)
 	_, guard := workers[0].(*peer.Guard)
 	assert.True(t, guard)
-	_, clock := workers[1].(*worker.Worker)
+	_, clock := workers[1].(*operation_clock.Clock)
 	assert.True(t, clock)
 }
 

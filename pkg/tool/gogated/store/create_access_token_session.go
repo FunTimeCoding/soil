@@ -12,7 +12,7 @@ func (s *Store) CreateAccessTokenSession(
 	q oauth2.Requester,
 ) error {
 	clientIdentifier := q.GetClient().GetID()
-	requestIdentifier, scopes, grantedScopes, grantedAudiences, session, form, requestedAt := toRequester(
+	requestIdentifier, scopes, grantedScopes, grantedAudiences, session, form, requestTime := toRequester(
 		q,
 	)
 
@@ -26,7 +26,7 @@ func (s *Store) CreateAccessTokenSession(
 			grantedAudiences,
 			session,
 			form,
-			requestedAt,
+			requestTime,
 		),
 	).Error
 }

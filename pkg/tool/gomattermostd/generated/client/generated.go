@@ -28,7 +28,7 @@ type ErrorResponse struct {
 
 // Post defines model for Post.
 type Post struct {
-	CreatedAt  time.Time `json:"created_at"`
+	CreateTime time.Time `json:"create_time"`
 	Files      *[]string `json:"files,omitempty"`
 	Identifier string    `json:"identifier"`
 	Message    string    `json:"message"`

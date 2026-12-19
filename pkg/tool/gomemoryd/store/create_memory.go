@@ -18,7 +18,7 @@ func (s *Store) CreateMemory(
 
 	defer rollback(t)
 	result, e := t.Exec(
-		`INSERT INTO memory (name, content, description, type, scope, created_at, updated_at, parent_identifier,
+		`INSERT INTO memory (name, content, description, type, scope, create_time, update_time, parent_identifier,
 			provenance_file, provenance_anchor, provenance_hash, ordinal)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 		o.Name,
@@ -46,7 +46,7 @@ func (s *Store) CreateMemory(
 	}
 
 	_, e = t.Exec(
-		`INSERT INTO memory_version (memory_identifier, name, content, description, changed_at, change_type, source)
+		`INSERT INTO memory_version (memory_identifier, name, content, description, change_time, change_type, source)
 		VALUES (?, ?, ?, ?, ?, 'created', ?)`,
 		identifier,
 		o.Name,

@@ -3,8 +3,6 @@ package metric
 import "github.com/prometheus/client_golang/prometheus"
 
 type Metric struct {
-	workloads      *prometheus.GaugeVec
-	leases         *prometheus.GaugeVec
 	sweptWorkloads *prometheus.CounterVec
 	sweptLeases    *prometheus.CounterVec
 	failures       *prometheus.CounterVec

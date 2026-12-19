@@ -26,7 +26,7 @@ func Table(events []usage_event.Event) gomponents.Node {
 		rows = append(
 			rows,
 			html.Tr(
-				layout.TimeCell(e.CreatedAt),
+				layout.TimeCell(e.CreateTime),
 				html.Td(gomponents.Text(e.Tool)),
 				html.Td(gomponents.Text(e.Surface)),
 				html.Td(gomponents.Text(e.Actor)),

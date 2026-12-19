@@ -13,7 +13,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gopatrold/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gopatrold/option"
 	"github.com/funtimecoding/soil/pkg/tool/gopatrold/unit/base"
-	"github.com/funtimecoding/soil/pkg/tool/gopatrold/worker"
+	"github.com/funtimecoding/soil/pkg/tool/gopatrold/worker/inspection_observer"
 	"github.com/prometheus/client_golang/prometheus/testutil"
 	"go.uber.org/goleak"
 	"strings"
@@ -154,7 +154,7 @@ func TestDaemonHandsOutGuardsBeforeClock(t *testing.T) {
 		assert.True(t, okay)
 	}
 
-	_, okay := w[2].(*worker.Worker)
+	_, okay := w[2].(*inspection_observer.Observer)
 	assert.True(t, okay)
 }
 

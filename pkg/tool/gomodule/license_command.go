@@ -15,11 +15,11 @@ func licenseCommand(directory string) *cobra.Command {
 		Short: "Check dependency licenses",
 		Args:  cobra.MaximumNArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
 			o.Path = argumentPath(directory, arguments)
-			license.Check(o)
+			license.Check(c.Context(), o)
 		},
 	}
 	f := result.Flags()

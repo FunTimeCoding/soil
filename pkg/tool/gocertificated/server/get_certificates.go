@@ -2,36 +2,44 @@ package server
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/filter"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/certificate_filter"
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
 func (s *Server) GetCertificates(
 	x context.Context,
 	r server.GetCertificatesRequestObject,
 ) (server.GetCertificatesResponseObject, error) {
-	f := filter.New()
+	f := certificate_filter.New()
 
 	if r.Params.Authority != nil {
-		f.Authority = *r.Params.Authority
+		f.Authority(*r.Params.Authority)
 	}
 
 	if r.Params.Kind != nil {
-		f.Kind = string(*r.Params.Kind)
+		f.Kind(string(*r.Params.Kind))
 	}
 
-	if r.Params.ExpiresBefore != nil {
-		f.Window.WithEnd(*r.Params.ExpiresBefore)
+	if r.Params.ExpiryCutoff != nil {
+		f.ExpiryCutoff(*r.Params.ExpiryCutoff)
 	}
 
-	f.Revoked = r.Params.Revoked
+	if r.Params.Revoked != nil {
+		f.Revoked(*r.Params.Revoked)
+	}
 
 	if r.Params.Limit != nil {
-		f.Limit = *r.Params.Limit
+		f.Limit(*r.Params.Limit)
 	}
 
 	result, e := s.service.Certificates(f)
+
+	if validation.Is(e) {
+		return server.GetCertificates400JSONResponse(*error_response.New(e)), nil
+	}
 
 	if e != nil {
 		return server.GetCertificates500JSONResponse(*s.answer(x, e)), nil

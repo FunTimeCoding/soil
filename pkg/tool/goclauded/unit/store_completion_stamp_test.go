@@ -29,11 +29,11 @@ func TestRecompletionMovesCompletionTime(t *testing.T) {
 		"second pass",
 	)
 	assert.FatalOnError(t, f)
-	assert.Duration(t, time.Hour, second.CompletedAt.Sub(first.CompletedAt))
+	assert.Duration(t, time.Hour, second.CompleteTime.Sub(first.CompleteTime))
 	stored := s.SessionCompletions("session-1")
 	assert.Count(t, 1, stored)
-	assert.True(t, stored[0].CompletedAt.Equal(second.CompletedAt))
-	assert.True(t, stored[0].CreatedAt.Equal(first.CreatedAt))
+	assert.True(t, stored[0].CompleteTime.Equal(second.CompleteTime))
+	assert.True(t, stored[0].CreateTime.Equal(first.CreateTime))
 }
 
 func TestCompletionWithoutStampTakesCreationTime(t *testing.T) {
@@ -44,7 +44,7 @@ func TestCompletionWithoutStampTakesCreationTime(t *testing.T) {
 		t,
 		s.Store.Database().Exec(
 			`INSERT INTO completion
-			(session_identifier, name, kind, topic, summary, sequence, created_at)
+			(session_identifier, name, kind, topic, summary, sequence, create_time)
 			VALUES ('session-1', 'Ash', 'complete', 'search index', 'old', 1,
 			'2026-09-02 10:00:00+00:00')`,
 		).Error,
@@ -53,6 +53,6 @@ func TestCompletionWithoutStampTakesCreationTime(t *testing.T) {
 		"session-1",
 	)
 	assert.Count(t, 1, stored)
-	assert.True(t, stored[0].CompletedAt.Equal(stored[0].CreatedAt))
-	assert.False(t, stored[0].CompletedAt.IsZero())
+	assert.True(t, stored[0].CompleteTime.Equal(stored[0].CreateTime))
+	assert.False(t, stored[0].CompleteTime.IsZero())
 }

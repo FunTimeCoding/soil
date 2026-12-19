@@ -9,7 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/environment"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/option"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/procfile"
-	"github.com/funtimecoding/soil/pkg/tool/goprocessd/supervisor"
+	"github.com/funtimecoding/soil/pkg/tool/goprocessd/worker/process_supervisor"
 	"go.uber.org/goleak"
 	"os"
 	"path/filepath"
@@ -58,7 +58,7 @@ func TestProcessDroppedOnReloadLeavesNothingRunning(t *testing.T) {
 	entries, e := procfile.Parse(path)
 	errors.PanicOnError(e)
 	before := goleak.IgnoreCurrent()
-	s := supervisor.New(
+	s := process_supervisor.New(
 		entries,
 		environment.New(os.Environ()),
 		path,

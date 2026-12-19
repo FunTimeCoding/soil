@@ -1,13 +1,14 @@
 package fritz
 
 import (
+	"context"
 	"encoding/xml"
 	"github.com/funtimecoding/soil/pkg/fritz/constant"
 	"github.com/funtimecoding/soil/pkg/fritz/response"
 )
 
-func (c *Client) Prefix() (*response.Prefix, error) {
-	body, e := c.wide(constant.PrefixAction)
+func (c *Client) Prefix(x context.Context) (*response.Prefix, error) {
+	body, e := c.wide(x, constant.PrefixAction)
 
 	if e != nil {
 		return nil, e

@@ -13,7 +13,7 @@ func fromRequester(
 	grantedAudiences string,
 	session string,
 	form string,
-	requestedAt time.Time,
+	requestTime time.Time,
 	s oauth2.Session,
 	clientGetter func(string) (oauth2.Client, error),
 ) (oauth2.Requester, error) {
@@ -25,7 +25,7 @@ func fromRequester(
 
 	return &oauth2.Request{
 		ID:              requestIdentifier,
-		RequestedAt:     requestedAt,
+		RequestedAt:     requestTime,
 		Client:          c,
 		RequestedScope:  unmarshalArguments(scopes),
 		GrantedScope:    unmarshalArguments(grantedScopes),

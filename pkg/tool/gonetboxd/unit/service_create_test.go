@@ -166,6 +166,6 @@ func TestCreateCableRefusesUnknownInterface(t *testing.T) {
 	c.SeedDevice("edge")
 	_, e := o.Service().CreateCable(t.Context(), "core", "eno1", "edge", "eno2")
 	assert.True(t, not_found.Is(e))
-	assert.String(t, "interface eno2 not found for device edge", e.Error())
+	assert.String(t, "interface of device edge not found: eno2", e.Error())
 	assert.Count(t, 0, c.Calls())
 }

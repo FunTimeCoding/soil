@@ -8,10 +8,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/event/notifier"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/message_worker"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/navigation"
@@ -22,7 +22,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/store"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/tab_map"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/web"
-	"github.com/funtimecoding/soil/pkg/worker"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/worker/reply_consumer"
 	"time"
 )
 
@@ -66,9 +66,14 @@ func New(
 		browser:   browser.New(c, g, w, o.DownloadDirectory),
 		whitelist: v,
 		web:       web.New(v, n, r),
-		blanks:    message_worker.New(blocked, k.AnswerBlocked, l, r),
-		sweeper:   worker.New(k.Sweep, l, r, constant.SweepInterval),
-		watcher:   worker.New(v.Watch, l, r, constant.ProfileWatchInterval),
+		blanks:    reply_consumer.New(blocked, k.AnswerBlocked, l, r),
+		sweeper:   operation_clock.New(k.Sweep, l, r, constant.SweepInterval),
+		watcher: operation_clock.New(
+			v.Watch,
+			l,
+			r,
+			constant.ProfileWatchInterval,
+		),
 	}
 	result.modelContext = model_context.New(result.browser, r, t, l)
 

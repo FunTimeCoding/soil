@@ -9,7 +9,7 @@ import (
 
 func Loop(x context.Context, collectors []string) {
 	console.Format("Commands: %s\n", join.Comma(collectors))
-	loopCheck(time.Now(), collectors)
+	loopCheck(x, time.Now(), collectors)
 	ticker := time.NewTicker(5 * time.Minute)
 	done := make(chan bool)
 	go func() {
@@ -18,7 +18,7 @@ func Loop(x context.Context, collectors []string) {
 			case <-done:
 				return
 			case t := <-ticker.C:
-				loopCheck(t, collectors)
+				loopCheck(x, t, collectors)
 			}
 		}
 	}()

@@ -17,7 +17,7 @@ func TestPropfindAcceptsMultiStatus(t *testing.T) {
 		upstream_server.WithStatus(http.StatusMultiStatus),
 		upstream_server.WithAnswer("<d:multistatus/>"),
 	)
-	assert.FatalOnError(t, nextcloud_tester.New(t, s.URL).Propfind())
+	assert.FatalOnError(t, nextcloud_tester.New(t, s.URL).Propfind(t.Context()))
 	r := s.Last()
 	assert.String(t, "PROPFIND", r.Method)
 	assert.String(t, "/remote.php/dav/files/alfa/", r.URL.Path)
@@ -32,7 +32,7 @@ func TestPropfindRefusalIsUnexpected(t *testing.T) {
 		t,
 		upstream_server.WithStatus(http.StatusUnauthorized),
 	)
-	e := nextcloud_tester.New(t, s.URL).Propfind()
+	e := nextcloud_tester.New(t, s.URL).Propfind(t.Context())
 	assert.True(t, unexpected.Is(e))
 	assert.StringContains(t, "status: 401", e.Error())
 }
@@ -47,7 +47,7 @@ func TestUsageSendsTokenAndReadsCounts(t *testing.T) {
 	host, p := upstream_server.HostPort(t, s.URL)
 	owned := client.New(host, p, false, "charlie-token")
 	defer owned.Close()
-	u, e := owned.Fetch()
+	u, e := owned.Fetch(t.Context())
 	assert.FatalOnError(t, e)
 	assert.Any(t, int64(12), u.Files)
 	assert.Any(t, int64(3), u.Shares)
@@ -65,6 +65,6 @@ func TestUsageRefusalIsUnexpected(t *testing.T) {
 	host, p := upstream_server.HostPort(t, s.URL)
 	owned := client.New(host, p, false, "charlie-token")
 	defer owned.Close()
-	_, e := owned.Fetch()
+	_, e := owned.Fetch(t.Context())
 	assert.True(t, unexpected.Is(e))
 }

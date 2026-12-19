@@ -7,7 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/time/clock_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/filter"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/certificate_filter"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/unit/authority_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/unit/server_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/unit/service_tester"
@@ -31,8 +31,8 @@ func TestRootValidityRunsOnServiceClock(t *testing.T) {
 func TestIntermediateValidityRunsOnServiceClock(t *testing.T) {
 	v := service_tester.New(t, service_tester.WithClock(clock_tester.Window)).
 		Chain()
-	f := filter.New()
-	f.Kind = string(constant.KindIntermediate)
+	f := certificate_filter.New()
+	f.Kind(string(constant.KindIntermediate))
 	intermediate, e := v.Certificates(f)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, intermediate)
@@ -111,7 +111,7 @@ func TestPublishStampRunsOnServiceClock(t *testing.T) {
 		Chain()
 	_, _, e := v.Publish(t.Context())
 	assert.FatalOnError(t, e)
-	published, f := v.Certificates(filter.New())
+	published, f := v.Certificates(certificate_filter.New())
 	assert.FatalOnError(t, f)
 	assert.Count(t, 2, published)
 

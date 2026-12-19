@@ -1,7 +1,10 @@
 package nextcloud
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
-func (c *Client) MustStatus() {
-	errors.PanicOnError(c.Status())
+func (c *Client) MustStatus(x context.Context) {
+	errors.PanicOnError(c.Status(x))
 }

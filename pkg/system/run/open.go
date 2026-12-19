@@ -1,13 +1,17 @@
 package run
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/system/run/process"
 	"os"
 )
 
-func (r *Run) Open(s ...string) *process.Process {
-	c := r.build(s...)
+func (r *Run) Open(
+	x context.Context,
+	s ...string,
+) *process.Process {
+	c := r.build(x, s...)
 
 	if r.stdio {
 		c.Stdout = os.Stdout

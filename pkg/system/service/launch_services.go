@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/system/types/service"
@@ -8,8 +9,8 @@ import (
 	"strings"
 )
 
-func (c *Client) launchServices() ([]*service.Service, error) {
-	list, e := listing(constant.Launchctl, constant.LaunchctlList)
+func (c *Client) launchServices(x context.Context) ([]*service.Service, error) {
+	list, e := listing(x, constant.Launchctl, constant.LaunchctlList)
 
 	if e != nil {
 		return nil, e

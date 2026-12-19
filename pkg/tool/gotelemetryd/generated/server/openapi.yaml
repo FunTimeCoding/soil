@@ -45,11 +45,11 @@ paths:
         in: query
         schema:
           type: string
-      - name: since
+      - name: start
         in: query
         schema:
           type: string
-      - name: until
+      - name: end
         in: query
         schema:
           type: string
@@ -82,15 +82,15 @@ paths:
     get:
       operationId: getSummary
       parameters:
-      - name: since
+      - name: start
         in: query
         schema:
           type: string
-      - name: until
+      - name: end
         in: query
         schema:
           type: string
-      - name: group_by
+      - name: dimension
         in: query
         schema:
           type: string
@@ -141,7 +141,7 @@ components:
           type: integer
     EventEntry:
       type: object
-      required: [id, tool, surface, actor, outcome, kind, created_at]
+      required: [id, tool, surface, actor, outcome, kind, create_time]
       properties:
         id:
           type: integer
@@ -161,7 +161,7 @@ components:
           type: object
           additionalProperties:
             type: string
-        created_at:
+        create_time:
           type: string
     SummaryEntry:
       type: object

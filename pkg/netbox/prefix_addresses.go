@@ -2,32 +2,23 @@ package netbox
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
+	"github.com/funtimecoding/soil/pkg/netbox/internet_address_list"
 )
 
 func (c *Client) PrefixAddresses(
 	x context.Context,
 	prefix string,
-) ([]*internet_address.Address, error) {
-	var result []netbox.IPAddress
-	var offset int32
+) (internet_address_list.List, error) {
+	result, e := everyPage(
+		func(limit int32, offset int32) ([]netbox.IPAddress, bool, error) {
+			return c.prefixAddressesPage(x, prefix, limit, offset)
+		},
+	)
 
-	for {
-		page, e := c.prefixAddressesOffset(x, prefix, offset)
-
-		if e != nil {
-			return nil, e
-		}
-
-		result = append(result, page...)
-
-		if len(page) < int(constant.PageLimit) {
-			break
-		}
-
-		offset += constant.PageLimit
+	if e != nil {
+		return nil, e
 	}
 
 	return internet_address.NewSlice(result), nil

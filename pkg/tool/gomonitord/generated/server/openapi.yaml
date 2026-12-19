@@ -81,15 +81,12 @@ components:
   schemas:
     Claim:
       type: object
-      required: [item, owner, created_at]
+      required: [item, owner]
       properties:
         item:
           type: string
         owner:
           type: string
-        created_at:
-          type: string
-          format: date-time
     ClaimRequest:
       type: object
       required: [item, owner]

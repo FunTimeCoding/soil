@@ -2,8 +2,10 @@ package netbox
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/errors/not_found"
-	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
+	"fmt"
+	"github.com/funtimecoding/soil/pkg/netbox/constant"
+	"github.com/funtimecoding/soil/pkg/netbox/name_match"
+	"github.com/funtimecoding/soil/pkg/netbox/network"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
 )
@@ -12,24 +14,25 @@ func (c *Client) VirtualMachineInterface(
 	x context.Context,
 	vm *virtual_machine.Machine,
 	name string,
-) (*netbox.VMInterface, error) {
-	result, _, e := c.client.VirtualizationAPI.VirtualizationInterfacesList(
-		x,
-	).VirtualMachineId([]int64{vm.Identifier}).Execute()
+) (*network.Interface, error) {
+	listed, _, e := c.client.VirtualizationAPI.VirtualizationInterfacesList(x).
+		VirtualMachineId([]int64{vm.Identifier}).
+		Name([]string{name}).
+		Execute()
 
 	if e != nil {
 		return nil, refusal.Classify(e)
 	}
 
-	for _, i := range result.Results {
-		if i.GetName() == name {
-			return &i, nil
-		}
-	}
-
-	return nil, not_found.Format(
-		"interface %s not found for VM %s",
+	return name_match.Exact(
+		network.NewVirtualSlice(listed.Results),
 		name,
-		vm.Name,
+		func(v *network.Interface) string { return v.Name },
+		fmt.Sprintf(
+			constant.ScopedKindFormat,
+			constant.InterfaceKind,
+			constant.VirtualMachineKind,
+			vm.Name,
+		),
 	)
 }

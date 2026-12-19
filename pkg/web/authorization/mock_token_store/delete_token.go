@@ -1,6 +1,8 @@
 package mock_token_store
 
-func (s *Store) DeleteToken() (bool, error) {
+import "context"
+
+func (s *Store) DeleteToken(_ context.Context) (bool, error) {
 	s.lock.Lock()
 	defer s.lock.Unlock()
 

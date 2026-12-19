@@ -15,16 +15,16 @@ func (s *Server) PostImpressions(
 		source = *r.Body.Source
 	}
 
-	capturedAt := ""
+	captureTime := ""
 
-	if r.Body.CreatedAt != nil {
-		capturedAt = *r.Body.CreatedAt
+	if r.Body.CreateTime != nil {
+		captureTime = *r.Body.CreateTime
 	}
 
 	identifier, e := s.service.CreateImpression(
 		r.Body.Content,
 		source,
-		capturedAt,
+		captureTime,
 	)
 
 	if e != nil {

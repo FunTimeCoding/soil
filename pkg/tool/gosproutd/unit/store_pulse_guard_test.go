@@ -7,44 +7,44 @@ import (
 	"testing"
 )
 
-func TestAnsweredDecisionsStartUnpulsed(t *testing.T) {
+func TestDecidedDecisionsStartUnpulsed(t *testing.T) {
 	s := store_tester.New(t)
-	s.Answered("first?")
-	s.Answered("second?")
-	assert.Count(t, 2, s.Store.UnpulsedAnswers(stringsConstant.LowerAlfa))
+	s.Decided("first?")
+	s.Decided("second?")
+	assert.Count(t, 2, s.Store.UnpulsedInputs(stringsConstant.LowerAlfa))
 }
 
 func TestPulsingBatchEmptiesIt(t *testing.T) {
 	s := store_tester.New(t)
-	s.Answered("first?")
-	s.Answered("second?")
+	s.Decided("first?")
+	s.Decided("second?")
 	s.Store.MarkPulsed(stringsConstant.LowerAlfa)
-	assert.Count(t, 0, s.Store.UnpulsedAnswers(stringsConstant.LowerAlfa))
+	assert.Count(t, 0, s.Store.UnpulsedInputs(stringsConstant.LowerAlfa))
 }
 
-func TestNewAnswerAfterPulsingTriggersAgain(t *testing.T) {
+func TestNewInputAfterPulsingTriggersAgain(t *testing.T) {
 	s := store_tester.New(t)
-	s.Answered("first?")
+	s.Decided("first?")
 	s.Store.MarkPulsed(stringsConstant.LowerAlfa)
-	s.Answered("second?")
-	assert.Count(t, 1, s.Store.UnpulsedAnswers(stringsConstant.LowerAlfa))
+	s.Decided("second?")
+	assert.Count(t, 1, s.Store.UnpulsedInputs(stringsConstant.LowerAlfa))
 }
 
 func TestPollingAlsoStopsTrigger(t *testing.T) {
 	s := store_tester.New(t)
-	s.Answered("first?")
-	s.Store.MarkSeen(stringsConstant.LowerAlfa)
-	assert.Count(t, 0, s.Store.UnpulsedAnswers(stringsConstant.LowerAlfa))
+	s.Decided("first?")
+	s.Store.MarkRead(stringsConstant.LowerAlfa)
+	assert.Count(t, 0, s.Store.UnpulsedInputs(stringsConstant.LowerAlfa))
 }
 
-func TestUnansweredDecisionsNeverTrigger(t *testing.T) {
+func TestUndecidedDecisionsNeverTrigger(t *testing.T) {
 	s := store_tester.New(t)
 	s.Store.PushDecision(
 		stringsConstant.LowerAlfa,
-		"unanswered?",
+		"undecided?",
 		"narrow",
 		nil,
 		nil,
 	)
-	assert.Count(t, 0, s.Store.UnpulsedAnswers(stringsConstant.LowerAlfa))
+	assert.Count(t, 0, s.Store.UnpulsedInputs(stringsConstant.LowerAlfa))
 }

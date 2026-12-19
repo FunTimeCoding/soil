@@ -1,6 +1,7 @@
 package gobreak
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/system/run"
 	"github.com/funtimecoding/soil/pkg/test_event"
@@ -10,6 +11,7 @@ import (
 )
 
 func runTests(
+	x context.Context,
 	root string,
 	f *break_file.File,
 	flags ...string,
@@ -34,6 +36,6 @@ func runTests(
 	r.Directory = root
 
 	return test_run.New(
-		test_event.Parse(r.Start(append(arguments, f.Packages...)...)),
+		test_event.Parse(r.Start(x, append(arguments, f.Packages...)...)),
 	)
 }

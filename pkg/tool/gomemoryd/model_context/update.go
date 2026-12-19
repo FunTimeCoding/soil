@@ -39,6 +39,7 @@ func (s *Server) update(
 
 	return response.Success(
 		s.withReferences(
+			x,
 			withRewritten(
 				fmt.Sprintf("Updated memory %d", m.Identifier),
 				rewritten,

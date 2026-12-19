@@ -1,8 +1,14 @@
 package mock_system
 
-import "github.com/funtimecoding/soil/pkg/face"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/face"
+)
 
-func (s *System) Stream(...string) face.Stream {
+func (s *System) Stream(
+	context.Context,
+	...string,
+) face.Stream {
 	s.mutex.Lock()
 	defer s.mutex.Unlock()
 

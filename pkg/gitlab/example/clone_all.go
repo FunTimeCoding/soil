@@ -32,7 +32,7 @@ func CloneAll(x context.Context) {
 		console.Format("  Clone %s to %s\n", p.Raw.SSHURLToRepo, repository)
 
 		if !system.DirectoryExists(repository) {
-			git.Run(group, gitConstant.Clone, p.Raw.SSHURLToRepo)
+			git.Run(x, group, gitConstant.Clone, p.Raw.SSHURLToRepo)
 
 			if false {
 				git.Clone(p.Raw.SSHURLToRepo, repository)

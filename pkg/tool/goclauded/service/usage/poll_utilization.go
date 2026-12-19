@@ -6,7 +6,7 @@ import (
 )
 
 func (s *Service) PollUtilization(x context.Context) []error {
-	c := s.credential()
+	c := s.credential(x)
 
 	if c == nil {
 		s.logger.Structured("utilization poll skipped", "reason", "credential")
@@ -19,8 +19,8 @@ func (s *Service) PollUtilization(x context.Context) []error {
 			"utilization poll skipped",
 			"reason",
 			"expired",
-			"expiredAt",
-			c.ExpiresAt,
+			"expire_time",
+			c.ExpireTime,
 		)
 
 		return nil

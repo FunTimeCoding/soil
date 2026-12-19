@@ -32,6 +32,6 @@ func (s *Server) usagePage(
 			extended.StreamSwap(constant.UsageChart),
 			usage_page.Chart(s.usage.UsageWindow()),
 		),
-		usage_page.Note(usage, s.usage.UtilizationCredential()),
+		usage_page.Note(usage, s.usage.UtilizationCredential(q.Context())),
 	)
 }

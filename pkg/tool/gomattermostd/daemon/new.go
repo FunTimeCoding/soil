@@ -3,6 +3,7 @@ package daemon
 import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/constant"
@@ -13,9 +14,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/server"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/store"
-	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/watcher"
+	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/worker/socket_watcher"
 	"github.com/funtimecoding/soil/pkg/watch/notifier"
-	"github.com/funtimecoding/soil/pkg/worker"
 )
 
 func New(
@@ -40,7 +40,7 @@ func New(
 	if c := o.Connector(); c != nil {
 		result.connector = c
 		result.rosterGuard = peer.New(constant.RosterPeer, c.Address(), c, l, r)
-		result.watcher = watcher.New(m, g, s, l, r).WithBackoff(
+		result.watcher = socket_watcher.New(m, g, s, l, r).WithBackoff(
 			o.ReconnectMinimum,
 			o.ReconnectMaximum,
 		)
@@ -50,8 +50,8 @@ func New(
 		)
 		result.clocks = append(
 			result.clocks,
-			worker.New(v.FlushDue, l, r, o.FlushInterval),
-			worker.New(v.Purge, l, r, o.PurgeInterval),
+			operation_clock.New(v.FlushDue, l, r, o.FlushInterval),
+			operation_clock.New(v.Purge, l, r, o.PurgeInterval),
 		)
 	}
 
@@ -59,7 +59,7 @@ func New(
 		v.WithMonitor(monitor.New(m, g, o.Monitor, l))
 		result.clocks = append(
 			result.clocks,
-			worker.New(v.PollMonitor, l, r, o.Monitor.Interval),
+			operation_clock.New(v.PollMonitor, l, r, o.Monitor.Interval),
 		)
 	}
 

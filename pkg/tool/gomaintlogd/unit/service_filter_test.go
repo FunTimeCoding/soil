@@ -2,7 +2,8 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/types/filter"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
+	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/types/entry_filter"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/unit/service_tester"
 	"testing"
 )
@@ -10,13 +11,13 @@ import (
 func TestEntriesFilterOnSystem(t *testing.T) {
 	o := service_tester.New(t)
 	o.SeedEntries()
-	f := filter.New()
-	f.System = "worker1"
+	f := entry_filter.New()
+	f.System("worker1")
 	entries, e := o.Service.Entries(f)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, entries)
 	assert.String(t, "restart", entries[0].Action)
-	f.System = "worker2"
+	f.System("worker2")
 	entries, e = o.Service.Entries(f)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 2, entries)
@@ -25,12 +26,12 @@ func TestEntriesFilterOnSystem(t *testing.T) {
 func TestEntriesFilterOnActor(t *testing.T) {
 	o := service_tester.New(t)
 	o.SeedEntries()
-	f := filter.New()
-	f.Actor = "alice"
+	f := entry_filter.New()
+	f.Actor("alice")
 	entries, e := o.Service.Entries(f)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 2, entries)
-	f.Actor = "bob"
+	f.Actor("bob")
 	entries, e = o.Service.Entries(f)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, entries)
@@ -40,12 +41,12 @@ func TestEntriesFilterOnActor(t *testing.T) {
 func TestEntriesFilterOnService(t *testing.T) {
 	o := service_tester.New(t)
 	o.SeedEntries()
-	f := filter.New()
-	f.Service = "nginx"
+	f := entry_filter.New()
+	f.Service("nginx")
 	entries, e := o.Service.Entries(f)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 2, entries)
-	f.Service = "postgres"
+	f.Service("postgres")
 	entries, e = o.Service.Entries(f)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, entries)
@@ -54,9 +55,9 @@ func TestEntriesFilterOnService(t *testing.T) {
 func TestEntriesFilterOnActorAndSystem(t *testing.T) {
 	o := service_tester.New(t)
 	o.SeedEntries()
-	f := filter.New()
-	f.Actor = "alice"
-	f.System = "worker2"
+	f := entry_filter.New()
+	f.Actor("alice")
+	f.System("worker2")
 	entries, e := o.Service.Entries(f)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, entries)
@@ -66,9 +67,24 @@ func TestEntriesFilterOnActorAndSystem(t *testing.T) {
 func TestEntriesFilterOnUnknownActor(t *testing.T) {
 	o := service_tester.New(t)
 	o.SeedEntries()
-	f := filter.New()
-	f.Actor = "nobody"
+	f := entry_filter.New()
+	f.Actor("nobody")
 	entries, e := o.Service.Entries(f)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, entries)
+}
+
+func TestEntriesFilterRefusesLimitOfZero(t *testing.T) {
+	o := service_tester.New(t)
+	o.SeedEntries()
+	_, e := o.Service.Entries(entry_filter.New().Limit(0))
+	assert.True(t, validation.Is(e))
+}
+
+func TestEntriesFilterCapsAtLimit(t *testing.T) {
+	o := service_tester.New(t)
+	o.SeedEntries()
+	entries, e := o.Service.Entries(entry_filter.New().Limit(2))
+	assert.FatalOnError(t, e)
+	assert.Count(t, 2, entries)
 }

@@ -3,6 +3,7 @@ package web
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/lease_filter"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/web/component"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/web/lease_page"
 	"maragu.dev/gomponents"
@@ -16,7 +17,13 @@ func (s *Server) leases(
 ) {
 	unclaimed := r.URL.Query().Get(constant.UnclaimedParameter) ==
 		constant.UnclaimedValue
-	v, e := s.service.MatchingLeases("", unclaimed)
+	f := lease_filter.New()
+
+	if unclaimed {
+		f.Unclaimed()
+	}
+
+	v, e := s.service.Leases(f)
 	errors.PanicOnError(e)
 	s.view.RenderSummaryPage(
 		w,

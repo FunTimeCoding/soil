@@ -17,5 +17,5 @@ func meta(
 		c.Meta(frames)
 	}
 
-	return c.Meta(join.Empty("pushed ", time.FormatCompact(d.CreatedAt)))
+	return c.Meta(join.Empty("pushed ", time.FormatCompact(d.CreateTime)))
 }

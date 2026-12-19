@@ -1,6 +1,7 @@
 package coverage
 
 import (
+	"context"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/crap/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join/key_value"
@@ -8,6 +9,7 @@ import (
 )
 
 func Functions(
+	x context.Context,
 	root string,
 	profile string,
 ) map[string]float64 {
@@ -16,6 +18,7 @@ func Functions(
 
 	return Parse(
 		r.Start(
+			x,
 			soil.Go,
 			constant.Tool,
 			constant.Cover,

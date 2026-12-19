@@ -1,6 +1,7 @@
 package client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/kubernetes/client/refusal"
 	"github.com/funtimecoding/soil/pkg/kubernetes/constant"
 	"github.com/funtimecoding/soil/pkg/kubernetes/types/custom/certificate"
@@ -8,9 +9,9 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 )
 
-func (c *Client) Certificates() ([]certificate.Certificate, error) {
+func (c *Client) Certificates(x context.Context) ([]certificate.Certificate, error) {
 	list, e := c.dynamic.Resource(constant.CertificateGVR).List(
-		c.context,
+		x,
 		v1.ListOptions{},
 	)
 

@@ -7,6 +7,6 @@ type Setting struct {
 	SessionIdentifier string         `gorm:"uniqueIndex;column:session_identifier"`
 	Grace             *time.Duration `gorm:"column:grace"`
 	Woken             int            `gorm:"column:woken;not null;default:0"`
-	WokenAt           *time.Time     `gorm:"column:woken_at"`
-	UpdatedAt         time.Time      `gorm:"column:updated_at"`
+	WakeTime          *time.Time     `gorm:"column:wake_time"`
+	UpdateTime        time.Time      `gorm:"column:update_time;autoUpdateTime"`
 }

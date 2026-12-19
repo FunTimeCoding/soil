@@ -1,8 +1,8 @@
 package session
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/deletion_result"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/deletion_result"
 )
 
 func (s *Service) deleteLifetimeWindow(
@@ -13,7 +13,7 @@ func (s *Service) deleteLifetimeWindow(
 		return nil
 	}
 
-	queued, e := s.store.DeleteQueueWindow(*r.Callsign, r.StartedAt, s.clock())
+	queued, e := s.store.DeleteQueueWindow(*r.Callsign, r.StartTime, s.clock())
 
 	if e != nil {
 		return e
@@ -22,7 +22,7 @@ func (s *Service) deleteLifetimeWindow(
 	result.Queue = queued
 	notified, f := s.store.DeleteNotificationWindow(
 		*r.Callsign,
-		r.StartedAt,
+		r.StartTime,
 		s.clock(),
 	)
 

@@ -1,6 +1,7 @@
 package lint
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/lint/option"
 	"github.com/funtimecoding/soil/pkg/lint/pointer/retarget"
@@ -12,12 +13,13 @@ import (
 )
 
 func RetargetFiles(
+	x context.Context,
 	p *repository.Repository,
 	o *option.Lint,
 	paths []string,
 	moves *move_set.Set,
 ) []*retargeted_document.Document {
-	r := newResolver(p, o)
+	r := newResolver(x, p, o)
 	root := system.Root(p.Root)
 	defer errors.PanicClose(root)
 	var result []*retargeted_document.Document

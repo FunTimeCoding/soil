@@ -167,8 +167,9 @@ func TestNewEntries(t *testing.T) {
 	)
 }
 
-func TestPushRefsUpdate(t *testing.T) {
-	r := changed.NewPushRefs(
+func TestPushReferencesUpdate(t *testing.T) {
+	r := changed.NewPushReferences(
+		t.Context(),
 		"",
 		"refs/heads/main abc123 refs/heads/main def456\n",
 	)
@@ -177,8 +178,9 @@ func TestPushRefsUpdate(t *testing.T) {
 	assert.String(t, "def456..abc123", r.String())
 }
 
-func TestPushRefsDeletionOnly(t *testing.T) {
-	r := changed.NewPushRefs(
+func TestPushReferencesDeletionOnly(t *testing.T) {
+	r := changed.NewPushReferences(
+		t.Context(),
 		"",
 		join.Space(
 			"(delete)",
@@ -189,11 +191,12 @@ func TestPushRefsDeletionOnly(t *testing.T) {
 	)
 	assert.True(t, r.None)
 	assert.String(t, "nothing pushed", r.String())
-	assert.Count(t, 0, r.Files(""))
+	assert.Count(t, 0, r.Files(t.Context(), ""))
 }
 
-func TestPushRefsNewBranchFallsBackToUpstream(t *testing.T) {
-	r := changed.NewPushRefs(
+func TestPushReferencesNewBranchFallsBackToUpstream(t *testing.T) {
+	r := changed.NewPushReferences(
+		t.Context(),
 		t.TempDir(),
 		join.Space(
 			"refs/heads/feature",
@@ -206,8 +209,9 @@ func TestPushRefsNewBranchFallsBackToUpstream(t *testing.T) {
 	assert.True(t, r.All)
 }
 
-func TestPushRefsSkipsDeletionBeforeUpdate(t *testing.T) {
-	r := changed.NewPushRefs(
+func TestPushReferencesSkipsDeletionBeforeUpdate(t *testing.T) {
+	r := changed.NewPushReferences(
+		t.Context(),
 		"",
 		join.Empty(
 			join.Space(
@@ -222,8 +226,8 @@ func TestPushRefsSkipsDeletionBeforeUpdate(t *testing.T) {
 	assert.String(t, "222..111", r.String())
 }
 
-func TestPushRefsEmptyInputUsesUpstream(t *testing.T) {
-	assert.True(t, changed.NewPushRefs(t.TempDir(), "").All)
+func TestPushReferencesEmptyInputUsesUpstream(t *testing.T) {
+	assert.True(t, changed.NewPushReferences(t.Context(), t.TempDir(), "").All)
 }
 
 func TestResolveRangeExplicitWinsOverInput(t *testing.T) {
@@ -232,12 +236,12 @@ func TestResolveRangeExplicitWinsOverInput(t *testing.T) {
 	o.Base = "a"
 	o.Head = "b"
 	o.Input = "refs/heads/main x refs/heads/main y\n"
-	assert.String(t, "a..b", gohook.ResolveRange("", o).String())
+	assert.String(t, "a..b", gohook.ResolveRange(t.Context(), "", o).String())
 }
 
 func TestResolveRangeInputOnlyForPrePush(t *testing.T) {
 	o := option.New()
 	o.Hook = "post-merge"
 	o.Input = "refs/heads/main x refs/heads/main y\n"
-	assert.True(t, gohook.ResolveRange("", o).All)
+	assert.True(t, gohook.ResolveRange(t.Context(), "", o).All)
 }

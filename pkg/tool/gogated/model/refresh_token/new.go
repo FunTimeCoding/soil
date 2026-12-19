@@ -12,7 +12,7 @@ func New(
 	grantedAudiences string,
 	session string,
 	form string,
-	requestedAt time.Time,
+	requestTime time.Time,
 ) *RefreshToken {
 	return &RefreshToken{
 		Signature:             signature,
@@ -25,6 +25,6 @@ func New(
 		Session:               session,
 		Form:                  form,
 		Active:                true,
-		RequestedAt:           requestedAt,
+		RequestTime:           requestTime,
 	}
 }

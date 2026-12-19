@@ -3,8 +3,8 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/lease"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/host"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/collector_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/web/component"
 	"testing"

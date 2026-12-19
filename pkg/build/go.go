@@ -1,6 +1,7 @@
 package build
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/build/option"
 	"github.com/funtimecoding/soil/pkg/console"
 	soil "github.com/funtimecoding/soil/pkg/constant"
@@ -14,7 +15,7 @@ import (
 	"runtime"
 )
 
-func Go(o *option.Build) {
+func Go(x context.Context, o *option.Build) {
 	p := *o
 
 	if p.Output == "" {
@@ -57,7 +58,7 @@ func Go(o *option.Build) {
 	r.Environment(soil.System, p.OperatingSystem)
 	r.Environment(soil.Architecture, p.Architecture)
 
-	if t := r.Start(s...); t != "" {
+	if t := r.Start(x, s...); t != "" {
 		console.Format("Output:\n%s", t)
 	}
 

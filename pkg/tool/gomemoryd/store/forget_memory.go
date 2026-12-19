@@ -22,7 +22,7 @@ func (s *Store) ForgetMemory(
 
 	defer rollback(t)
 	_, e = t.Exec(
-		`UPDATE memory SET is_active = 0, updated_at = ? WHERE identifier = ?`,
+		`UPDATE memory SET is_active = 0, update_time = ? WHERE identifier = ?`,
 		now,
 		identifier,
 	)
@@ -46,7 +46,7 @@ func (s *Store) ForgetMemory(
 	}
 
 	_, e = t.Exec(
-		`INSERT INTO memory_version (memory_identifier, name, content, description, changed_at, change_type, source)
+		`INSERT INTO memory_version (memory_identifier, name, content, description, change_time, change_type, source)
 		VALUES (?, ?, ?, ?, ?, 'forgotten', ?)`,
 		identifier,
 		name,

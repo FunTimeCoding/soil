@@ -1,6 +1,7 @@
 package process
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/system/run"
 	"github.com/funtimecoding/soil/pkg/system/writer"
 	"time"
@@ -13,7 +14,7 @@ func (p *Process) run(environment []string) bool {
 	r.SetEnvironment(environment)
 	r.Writers(p.logger, p.logger)
 	r.ProcessGroup()
-	handle, e := r.TryOpen("/bin/sh", "-c", p.Command)
+	handle, e := r.TryOpen(context.Background(), "/bin/sh", "-c", p.Command)
 
 	if e != nil {
 		writer.Print(p.logger, "Failed to start %s: %s\n", p.Name, e)

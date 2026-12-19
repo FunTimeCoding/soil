@@ -1,6 +1,7 @@
 package gohook_tester
 
 import (
+	"context"
 	gitConstant "github.com/funtimecoding/soil/pkg/git/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
@@ -29,7 +30,9 @@ func Attempt(
 		r.Environment(k, v)
 	}
 
-	r.Start(append([]string{gitConstant.Command}, arguments...)...)
+	r.Start(
+		context.Background(),
+		append([]string{gitConstant.Command}, arguments...)...)
 
 	return r
 }

@@ -33,13 +33,13 @@ func (s *Server) query(
 
 	for i, v := range events {
 		entries[i] = response.Event{
-			Tool:      v.Tool,
-			Surface:   v.Surface,
-			Actor:     v.Actor,
-			Outcome:   v.Outcome,
-			Kind:      v.Kind,
-			Duration:  v.DurationMillisecond,
-			CreatedAt: v.CreatedAt.Format(time.RFC3339),
+			Tool:       v.Tool,
+			Surface:    v.Surface,
+			Actor:      v.Actor,
+			Outcome:    v.Outcome,
+			Kind:       v.Kind,
+			Duration:   v.DurationMillisecond,
+			CreateTime: v.CreateTime.Format(time.RFC3339),
 		}
 		var detail map[string]string
 

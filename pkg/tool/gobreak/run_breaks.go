@@ -1,6 +1,7 @@
 package gobreak
 
 import (
+	"context"
 	"errors"
 	"github.com/funtimecoding/soil/pkg/go_mod"
 	"github.com/funtimecoding/soil/pkg/tool/gobreak/break_file"
@@ -11,6 +12,7 @@ import (
 )
 
 func runBreaks(
+	x context.Context,
 	root string,
 	f *break_file.File,
 	directory string,
@@ -20,7 +22,7 @@ func runBreaks(
 	}
 
 	profile := filepath.Join(directory, constant.CoverFile)
-	b := runTests(root, f, coverage(f, profile)...)
+	b := runTests(x, root, f, coverage(f, profile)...)
 
 	if problem := baselineProblem(b); problem != "" {
 		return nil, 0, errors.New(problem)
@@ -35,6 +37,7 @@ func runBreaks(
 		result = append(
 			result,
 			runBreak(
+				x,
 				root,
 				modulePath,
 				f,

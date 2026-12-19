@@ -1,6 +1,7 @@
 package goreach
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/source/inventory"
 	"github.com/funtimecoding/soil/pkg/system/writer"
 	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
@@ -9,12 +10,13 @@ import (
 )
 
 func Run(
+	x context.Context,
 	i *inventory.Inventory,
 	root string,
 	transcript string,
 	documents bool,
 ) error {
-	r, edits, files, e := Reach(warm_forest.New(), i, root, transcript)
+	r, edits, files, e := Reach(x, warm_forest.New(), i, root, transcript)
 
 	if e != nil {
 		return e

@@ -15,7 +15,7 @@ func (s *Store) ListRelated(identifier int64) ([]record.Related, error) {
 		END
 		WHERE (r.source_identifier = ? OR r.target_identifier = ?)
 		AND m.is_active = 1
-		ORDER BY r.created_at`,
+		ORDER BY r.create_time`,
 		identifier,
 		identifier,
 		identifier,

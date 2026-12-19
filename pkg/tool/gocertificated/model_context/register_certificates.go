@@ -11,7 +11,7 @@ func (s *Server) registerCertificates() {
 		mcp.NewTool(
 			constant.ListCertificates,
 			mcp.WithDescription(
-				"List issued certificates, newest expiry last. Use expires_before to find what needs renewing.",
+				"List issued certificates, newest expiry last. Use expiry_cutoff to find what needs renewing.",
 			),
 			mcp.WithString(
 				constant.AuthorityParameter,
@@ -31,7 +31,9 @@ func (s *Server) registerCertificates() {
 			),
 			mcp.WithBoolean(
 				constant.RevokedParameter,
-				mcp.Description("Only revoked certificates."),
+				mcp.Description(
+					"true for revoked certificates only, false for unrevoked only; leave out for both.",
+				),
 			),
 			mcp.WithNumber(
 				generativeConstant.ParameterLimit,

@@ -6,8 +6,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/requester/request"
 )
 
-func (c *Client) Get(path string) string {
-	result, e := c.requester.Bytes(context.Background(), request.Get(path))
+func (c *Client) Get(
+	x context.Context,
+	path string,
+) string {
+	result, e := c.requester.Bytes(x, request.Get(path))
 	errors.PanicOnError(e)
 
 	return string(result)

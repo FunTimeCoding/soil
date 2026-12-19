@@ -20,7 +20,7 @@ func TestReaperInterruptStopsOwnedProcess(t *testing.T) {
 	c := run.New().NoPanic().WithRegistry(r)
 	finished := make(chan struct{})
 	go func() {
-		c.Start("sleep", "30")
+		c.Start(t.Context(), "sleep", "30")
 		close(finished)
 	}()
 	timeout := time.After(5 * time.Second)

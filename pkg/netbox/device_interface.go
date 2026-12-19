@@ -2,9 +2,12 @@ package netbox
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"fmt"
+	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
+	"github.com/funtimecoding/soil/pkg/netbox/name_match"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
+	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
 func (c *Client) DeviceInterface(
@@ -12,21 +15,24 @@ func (c *Client) DeviceInterface(
 	d *device.Device,
 	name string,
 ) (*network.Interface, error) {
-	result, e := c.DeviceInterfaces(x, d.Identifier)
+	listed, _, e := c.client.DcimAPI.DcimInterfacesList(x).
+		DeviceId([]int64{d.Identifier}).
+		Name([]string{name}).
+		Execute()
 
 	if e != nil {
-		return nil, e
+		return nil, refusal.Classify(e)
 	}
 
-	for _, i := range result {
-		if i.Name == name {
-			return i, nil
-		}
-	}
-
-	return nil, not_found.Format(
-		"interface %s not found for device %s",
+	return name_match.Exact(
+		network.NewSlice(listed.Results),
 		name,
-		d.Name,
+		func(v *network.Interface) string { return v.Name },
+		fmt.Sprintf(
+			constant.ScopedKindFormat,
+			constant.InterfaceKind,
+			constant.DeviceKind,
+			d.Name,
+		),
 	)
 }

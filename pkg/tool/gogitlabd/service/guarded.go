@@ -3,7 +3,7 @@ package service
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/gitlab/face"
-	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
 )
 
 func guarded[T any](
@@ -22,9 +22,5 @@ func guarded[T any](
 		return result, e
 	}
 
-	return peer.Guarded(
-		x,
-		p.Guard(),
-		func(y context.Context) (T, error) { return f(y, p.Client()) },
-	)
+	return instance_client.Guarded(x, p, f)
 }

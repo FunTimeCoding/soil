@@ -1,8 +1,10 @@
 package daemon
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/migrate"
@@ -10,10 +12,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/server"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/store"
-	"github.com/funtimecoding/soil/pkg/worker"
 )
 
 func New(
+	x context.Context,
 	o *option.Flight,
 	l *logger.Logger,
 	r face.Reporter,
@@ -33,17 +35,27 @@ func New(
 	result := &Daemon{
 		database: d,
 		service:  v,
-		clocks: []*worker.Worker{
-			worker.New(v.CaptureStream, l, r, constant.StreamPause),
-			worker.New(v.SampleBluetooth, l, r, constant.BluetoothInterval),
-			worker.New(v.Prune, l, r, constant.PruneInterval),
+		clocks: []*operation_clock.Clock{
+			operation_clock.New(v.CaptureStream, l, r, constant.StreamPause),
+			operation_clock.New(
+				v.SampleBluetooth,
+				l,
+				r,
+				constant.BluetoothInterval,
+			),
+			operation_clock.New(v.Prune, l, r, constant.PruneInterval),
 		},
 	}
 
-	if v.WirelessAvailable() {
+	if v.WirelessAvailable(x) {
 		result.clocks = append(
 			result.clocks,
-			worker.New(v.SampleWireless, l, r, constant.WirelessInterval),
+			operation_clock.New(
+				v.SampleWireless,
+				l,
+				r,
+				constant.WirelessInterval,
+			),
 		)
 	} else {
 		l.Structured(

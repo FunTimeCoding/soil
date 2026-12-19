@@ -12,7 +12,7 @@ func (s *Service) pushImmediate(e *queue.Entry) (bool, error) {
 	e.Immediate = room
 
 	if e.Immediate {
-		e.ImmediateAt = new(s.clock())
+		e.PromoteTime = new(s.clock())
 	}
 
 	return e.Immediate, s.pushEntry(e)

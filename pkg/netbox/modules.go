@@ -2,19 +2,30 @@ package netbox
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/netbox/constant"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/module"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
 func (c *Client) Modules(x context.Context) ([]*module.Module, error) {
-	result, _, e := c.client.DcimAPI.DcimModulesList(x).Limit(
-		constant.PageLimit,
-	).Execute()
+	rows, e := everyPage(
+		func(limit int32, offset int32) ([]netbox.Module, bool, error) {
+			result, _, f := c.client.DcimAPI.DcimModulesList(x).
+				Limit(limit).
+				Offset(offset).
+				Execute()
+
+			if f != nil {
+				return nil, false, refusal.Classify(f)
+			}
+
+			return result.Results, result.Next.Get() != nil, nil
+		},
+	)
 
 	if e != nil {
-		return nil, refusal.Classify(e)
+		return nil, e
 	}
 
-	return module.NewSlice(result.Results), nil
+	return module.NewSlice(rows), nil
 }

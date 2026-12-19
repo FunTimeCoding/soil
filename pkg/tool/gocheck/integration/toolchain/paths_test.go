@@ -86,7 +86,7 @@ func TestPathsWithReachRefused(t *testing.T) {
 	o.Root = t.TempDir()
 	o.Paths = []string{"doc"}
 	o.Transcript = "session.jsonl"
-	_, e := gocheck.Run(o)
+	_, e := gocheck.Run(t.Context(), o)
 	assert.True(t, validation.Is(e))
 }
 
@@ -177,7 +177,7 @@ func TestDelegatedPathsMatchLocalRun(t *testing.T) {
 	local.Root = root
 	local.Index = t.TempDir()
 	local.Paths = []string{"pkg/response/note.go"}
-	expected, e := gocheck.Run(local)
+	expected, e := gocheck.Run(t.Context(), local)
 	assert.FatalOnError(t, e)
 	remote := option.New()
 	remote.Root = root
@@ -198,7 +198,7 @@ func TestDelegatedCommentMatchesLocalRun(t *testing.T) {
 	local.Index = t.TempDir()
 	local.Paths = []string{"pkg/echo"}
 	local.Comment = true
-	expected, e := gocheck.Run(local)
+	expected, e := gocheck.Run(t.Context(), local)
 	assert.FatalOnError(t, e)
 	remote := option.New()
 	remote.Root = root

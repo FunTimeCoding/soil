@@ -1,6 +1,7 @@
 package build
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/build/origin"
 	soil "github.com/funtimecoding/soil/pkg/constant"
@@ -8,6 +9,7 @@ import (
 )
 
 func ModuleOrigin(
+	x context.Context,
 	module string,
 	version string,
 ) (*origin.Origin, error) {
@@ -18,6 +20,7 @@ func ModuleOrigin(
 	r := run.New()
 	r.Panic = false
 	output := r.Start(
+		x,
 		soil.Go,
 		soil.List,
 		soil.ModuleArgument,

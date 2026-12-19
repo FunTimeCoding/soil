@@ -2,7 +2,6 @@ package netbox
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
 	"net"
 )
 
@@ -16,8 +15,5 @@ func (c *Client) FindUnusedAddress(
 		return nil, e
 	}
 
-	return internet_address.FindUnused(
-		internet_address.FilterSubnet(addresses, sub),
-		sub,
-	), nil
+	return addresses.FilterSubnet(sub).FirstUnused(sub), nil
 }

@@ -20,15 +20,20 @@ func TestPushRange(t *testing.T) {
 	repository_tester.Open(clone).Write("pkg/a.go", "package a\n")
 	repository_tester.Open(clone).Write("doc/x.md", "x\n")
 	repository_tester.Open(clone).Commit("work")
-	r := changed.NewPush(clone)
+	r := changed.NewPush(t.Context(), clone)
 	assert.False(t, r.All)
 	assert.String(t, "origin/main..HEAD", r.String())
-	assert.Strings(t, []string{"doc/x.md", "pkg/a.go"}, r.Files(clone))
+	assert.Strings(
+		t,
+		[]string{"doc/x.md", "pkg/a.go"},
+		r.Files(t.Context(), clone),
+	)
 }
 
 func TestPushRangeNothingToPush(t *testing.T) {
 	clone := repository_tester.New(t).Clone
-	assert.Count(t, 0, changed.NewPush(clone).Files(clone))
+	r := changed.NewPush(t.Context(), clone)
+	assert.Count(t, 0, r.Files(t.Context(), clone))
 }
 
 func TestStagedRange(t *testing.T) {
@@ -38,14 +43,14 @@ func TestStagedRange(t *testing.T) {
 	repository_tester.Command(clone, "add", "staged.go")
 	r := changed.NewStaged()
 	assert.String(t, "staged files", r.String())
-	assert.Strings(t, []string{"staged.go"}, r.Files(clone))
+	assert.Strings(t, []string{"staged.go"}, r.Files(t.Context(), clone))
 }
 
 func TestHookRanges(t *testing.T) {
 	clone := repository_tester.New(t).Clone
-	assert.False(t, changed.NewHook(clone, "pre-push").All)
-	assert.True(t, changed.NewHook(clone, "pre-commit").Staged)
-	assert.True(t, changed.NewHook(clone, "post-merge").All)
+	assert.False(t, changed.NewHook(t.Context(), clone, "pre-push").All)
+	assert.True(t, changed.NewHook(t.Context(), clone, "pre-commit").Staged)
+	assert.True(t, changed.NewHook(t.Context(), clone, "post-merge").All)
 	assert.String(t, "all files", changed.NewAll().String())
 }
 
@@ -58,7 +63,7 @@ func TestExplicitRange(t *testing.T) {
 	assert.Strings(
 		t,
 		[]string{"two.go"},
-		changed.New("HEAD~1", "HEAD").Files(clone),
+		changed.New("HEAD~1", "HEAD").Files(t.Context(), clone),
 	)
 }
 
@@ -70,8 +75,8 @@ func TestUpstreamWithoutTracking(t *testing.T) {
 		"--initial-branch=main",
 		soil.CurrentDirectory,
 	)
-	assert.String(t, "", changed.Upstream(root))
-	assert.True(t, changed.NewPush(root).All)
+	assert.String(t, "", changed.Upstream(t.Context(), root))
+	assert.True(t, changed.NewPush(t.Context(), root).All)
 }
 
 func TestInstallRefusesRedirectedHooksPath(t *testing.T) {
@@ -81,8 +86,11 @@ func TestInstallRefusesRedirectedHooksPath(t *testing.T) {
 		"pre-push:\n  - run: a\n",
 	)
 	repository_tester.Command(clone, "config", "core.hooksPath", "/dev/null")
-	assert.String(t, "/dev/null", git.HooksPath(clone))
-	assert.Panic(t, func() { gohook.Install(configuration.Load(clone)) })
+	assert.String(t, "/dev/null", git.HooksPath(t.Context(), clone))
+	assert.Panic(
+		t,
+		func() { gohook.Install(t.Context(), configuration.Load(clone)) },
+	)
 }
 
 func TestInstallAndUninstall(t *testing.T) {
@@ -97,7 +105,7 @@ func TestInstallAndUninstall(t *testing.T) {
 		"post-merge",
 		"#!/bin/sh\necho theirs\n",
 	)
-	gohook.Install(c)
+	gohook.Install(t.Context(), c)
 	stub := filepath.Join(c.HooksDirectory(), "pre-push")
 	assert.True(t, system.FileExists(stub))
 	assert.True(
@@ -131,7 +139,7 @@ func TestRunPreCommitUsesStagedFiles(t *testing.T) {
 	repository_tester.Command(clone, "add", "a.go")
 	o := option.New()
 	o.Hook = "pre-commit"
-	gohook.Run(configuration.Load(clone), o)
+	gohook.Run(t.Context(), configuration.Load(clone), o)
 	assert.True(t, system.FileExists(filepath.Join(clone, "ran-go")))
 	assert.False(t, system.FileExists(filepath.Join(clone, "ran-doc")))
 }
@@ -146,7 +154,7 @@ func TestRunCommitMessagePassesArgument(t *testing.T) {
 	o := option.New()
 	o.Hook = "commit-msg"
 	o.Arguments = []string{"message.txt"}
-	gohook.Run(configuration.Load(clone), o)
+	gohook.Run(t.Context(), configuration.Load(clone), o)
 	assert.String(
 		t,
 		"subject\n",
@@ -158,9 +166,9 @@ func TestUnstagedDetectsFixerOutput(t *testing.T) {
 	clone := repository_tester.New(t).Clone
 	repository_tester.Open(clone).Write("a.go", "package a\n")
 	repository_tester.Open(clone).Commit("add")
-	assert.Count(t, 0, changed.Unstaged(clone))
+	assert.Count(t, 0, changed.Unstaged(t.Context(), clone))
 	repository_tester.Open(clone).Write("a.go", "package a // fixed\n")
-	assert.Strings(t, []string{"a.go"}, changed.Unstaged(clone))
+	assert.Strings(t, []string{"a.go"}, changed.Unstaged(t.Context(), clone))
 }
 
 func TestRunPrePushFiltersJobs(t *testing.T) {
@@ -179,7 +187,7 @@ func TestRunPrePushFiltersJobs(t *testing.T) {
 	repository_tester.Open(clone).Commit("go change")
 	o := option.New()
 	o.Hook = "pre-push"
-	gohook.Run(configuration.Load(clone), o)
+	gohook.Run(t.Context(), configuration.Load(clone), o)
 	assert.True(t, system.FileExists(filepath.Join(clone, "ran-go")))
 	assert.False(t, system.FileExists(filepath.Join(clone, "ran-manifest")))
 	assert.True(t, system.FileExists(filepath.Join(clone, "ran-always")))
@@ -197,7 +205,7 @@ func TestRunExplicitRange(t *testing.T) {
 	o.Hook = "pre-push"
 	o.Base = "HEAD~1"
 	o.Head = "HEAD"
-	gohook.Run(configuration.Load(clone), o)
+	gohook.Run(t.Context(), configuration.Load(clone), o)
 	assert.True(t, system.FileExists(filepath.Join(clone, "ran-doc")))
 }
 
@@ -209,6 +217,6 @@ func TestRunHookWithoutJobs(t *testing.T) {
 	)
 	o := option.New()
 	o.Hook = "post-merge"
-	gohook.Run(configuration.Load(clone), o)
+	gohook.Run(t.Context(), configuration.Load(clone), o)
 	assert.False(t, system.FileExists(filepath.Join(clone, "never")))
 }

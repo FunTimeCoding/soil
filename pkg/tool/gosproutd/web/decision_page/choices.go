@@ -20,9 +20,9 @@ func Choices(d *decision.Decision) gomponents.Node {
 			buttons,
 			action.New(
 				actionPath(
-					constant.AnswerPath,
+					constant.DecidePath,
 					d.Identifier,
-					constant.AnswerKindChoice,
+					constant.InputKindChoice,
 				),
 				v.Label,
 			).

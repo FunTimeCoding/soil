@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/model_context/selection"
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	backupStore "github.com/funtimecoding/soil/pkg/relational/backup"
 	relationalConstant "github.com/funtimecoding/soil/pkg/relational/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/backup_role"
@@ -17,7 +18,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/catalog"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/query"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/web"
-	"github.com/funtimecoding/soil/pkg/worker"
 )
 
 func New(
@@ -54,7 +54,7 @@ func New(
 		catalog:   c,
 		query:     q,
 		backup:    b,
-		pruner: worker.NewEvery(
+		pruner: operation_clock.New(
 			b.Prune,
 			l,
 			r,

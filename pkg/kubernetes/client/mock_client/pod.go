@@ -1,6 +1,7 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/kubernetes/constant"
 	"github.com/funtimecoding/soil/pkg/kubernetes/types/native/pod"
 	"github.com/funtimecoding/soil/pkg/strings/join"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) Pod(
+	_ context.Context,
 	namespace string,
 	name string,
 ) (*pod.Pod, error) {

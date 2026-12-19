@@ -1,12 +1,16 @@
 package client
 
-import "github.com/funtimecoding/soil/pkg/errors/not_found"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/not_found"
+)
 
 func (c *Client) JobRunning(
+	x context.Context,
 	namespace string,
 	name string,
 ) (bool, error) {
-	j, e := c.Job(namespace, name)
+	j, e := c.Job(x, namespace, name)
 
 	if not_found.Is(e) {
 		return false, nil

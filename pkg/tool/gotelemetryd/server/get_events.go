@@ -29,12 +29,12 @@ func (s *Server) GetEvents(
 		o.Kind = *r.Params.Kind
 	}
 
-	if r.Params.Since != nil {
-		o.Start = *r.Params.Since
+	if r.Params.Start != nil {
+		o.Start = *r.Params.Start
 	}
 
-	if r.Params.Until != nil {
-		o.End = *r.Params.Until
+	if r.Params.End != nil {
+		o.End = *r.Params.End
 	}
 
 	if r.Params.Limit != nil {
@@ -55,13 +55,13 @@ func (s *Server) GetEvents(
 
 	for _, e := range events {
 		entry := server.EventEntry{
-			Id:        int(e.Identifier),
-			Tool:      e.Tool,
-			Surface:   e.Surface,
-			Actor:     e.Actor,
-			Outcome:   e.Outcome,
-			Kind:      e.Kind,
-			CreatedAt: e.CreatedAt.Format("2006-01-02T15:04:05Z07:00"),
+			Id:         int(e.Identifier),
+			Tool:       e.Tool,
+			Surface:    e.Surface,
+			Actor:      e.Actor,
+			Outcome:    e.Outcome,
+			Kind:       e.Kind,
+			CreateTime: e.CreateTime.Format("2006-01-02T15:04:05Z07:00"),
 		}
 
 		if e.DurationMillisecond > 0 {

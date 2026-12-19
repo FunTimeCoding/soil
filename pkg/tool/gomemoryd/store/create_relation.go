@@ -10,7 +10,7 @@ func (s *Store) CreateRelation(
 ) error {
 	now := at.UTC().Format(time.RFC3339)
 	_, e := s.database.Exec(
-		`INSERT INTO memory_relation (source_identifier, target_identifier, created_at, type)
+		`INSERT INTO memory_relation (source_identifier, target_identifier, create_time, type)
 		VALUES (?, ?, ?, ?)
 		ON CONFLICT(source_identifier, target_identifier)
 		DO UPDATE SET type = excluded.type WHERE excluded.type != ''`,

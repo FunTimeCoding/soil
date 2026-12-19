@@ -22,15 +22,15 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
-// Defines values for GetSummaryParamsGroupBy.
+// Defines values for GetSummaryParamsDimension.
 const (
-	Kind    GetSummaryParamsGroupBy = "kind"
-	Surface GetSummaryParamsGroupBy = "surface"
-	Tool    GetSummaryParamsGroupBy = "tool"
+	Kind    GetSummaryParamsDimension = "kind"
+	Surface GetSummaryParamsDimension = "surface"
+	Tool    GetSummaryParamsDimension = "tool"
 )
 
-// Valid indicates whether the value is a known member of the GetSummaryParamsGroupBy enum.
-func (e GetSummaryParamsGroupBy) Valid() bool {
+// Valid indicates whether the value is a known member of the GetSummaryParamsDimension enum.
+func (e GetSummaryParamsDimension) Valid() bool {
 	switch e {
 	case Kind:
 		return true
@@ -52,7 +52,7 @@ type ErrorResponse struct {
 // EventEntry defines model for EventEntry.
 type EventEntry struct {
 	Actor      string             `json:"actor"`
-	CreatedAt  string             `json:"created_at"`
+	CreateTime string             `json:"create_time"`
 	Detail     *map[string]string `json:"detail,omitempty"`
 	DurationMs *int               `json:"duration_ms,omitempty"`
 	Id         int                `json:"id"`
@@ -92,21 +92,21 @@ type GetEventsParams struct {
 	Surface *string `form:"surface,omitempty" json:"surface,omitempty"`
 	Actor   *string `form:"actor,omitempty" json:"actor,omitempty"`
 	Kind    *string `form:"kind,omitempty" json:"kind,omitempty"`
-	Since   *string `form:"since,omitempty" json:"since,omitempty"`
-	Until   *string `form:"until,omitempty" json:"until,omitempty"`
+	Start   *string `form:"start,omitempty" json:"start,omitempty"`
+	End     *string `form:"end,omitempty" json:"end,omitempty"`
 	Limit   *int    `form:"limit,omitempty" json:"limit,omitempty"`
 	Offset  *int    `form:"offset,omitempty" json:"offset,omitempty"`
 }
 
 // GetSummaryParams defines parameters for GetSummary.
 type GetSummaryParams struct {
-	Since   *string                  `form:"since,omitempty" json:"since,omitempty"`
-	Until   *string                  `form:"until,omitempty" json:"until,omitempty"`
-	GroupBy *GetSummaryParamsGroupBy `form:"group_by,omitempty" json:"group_by,omitempty"`
+	Start     *string                    `form:"start,omitempty" json:"start,omitempty"`
+	End       *string                    `form:"end,omitempty" json:"end,omitempty"`
+	Dimension *GetSummaryParamsDimension `form:"dimension,omitempty" json:"dimension,omitempty"`
 }
 
-// GetSummaryParamsGroupBy defines parameters for GetSummary.
-type GetSummaryParamsGroupBy string
+// GetSummaryParamsDimension defines parameters for GetSummary.
+type GetSummaryParamsDimension string
 
 // PostEventJSONRequestBody defines body for PostEvent for application/json ContentType.
 type PostEventJSONRequestBody = EventRequest
@@ -194,28 +194,28 @@ func (siw *ServerInterfaceWrapper) GetEvents(w http.ResponseWriter, r *http.Requ
 		return
 	}
 
-	// ------------- Optional query parameter "since" -------------
+	// ------------- Optional query parameter "start" -------------
 
-	err = runtime.BindQueryParameterWithOptions("form", true, false, "since", r.URL.Query(), &params.Since, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "start", r.URL.Query(), &params.Start, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
-			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "since"})
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "start"})
 		} else {
-			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "since", Err: err})
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "start", Err: err})
 		}
 		return
 	}
 
-	// ------------- Optional query parameter "until" -------------
+	// ------------- Optional query parameter "end" -------------
 
-	err = runtime.BindQueryParameterWithOptions("form", true, false, "until", r.URL.Query(), &params.Until, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "end", r.URL.Query(), &params.End, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
-			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "until"})
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "end"})
 		} else {
-			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "until", Err: err})
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "end", Err: err})
 		}
 		return
 	}
@@ -280,41 +280,41 @@ func (siw *ServerInterfaceWrapper) GetSummary(w http.ResponseWriter, r *http.Req
 	// Parameter object where we will unmarshal all parameters from the context
 	var params GetSummaryParams
 
-	// ------------- Optional query parameter "since" -------------
+	// ------------- Optional query parameter "start" -------------
 
-	err = runtime.BindQueryParameterWithOptions("form", true, false, "since", r.URL.Query(), &params.Since, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "start", r.URL.Query(), &params.Start, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
-			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "since"})
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "start"})
 		} else {
-			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "since", Err: err})
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "start", Err: err})
 		}
 		return
 	}
 
-	// ------------- Optional query parameter "until" -------------
+	// ------------- Optional query parameter "end" -------------
 
-	err = runtime.BindQueryParameterWithOptions("form", true, false, "until", r.URL.Query(), &params.Until, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "end", r.URL.Query(), &params.End, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
-			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "until"})
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "end"})
 		} else {
-			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "until", Err: err})
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "end", Err: err})
 		}
 		return
 	}
 
-	// ------------- Optional query parameter "group_by" -------------
+	// ------------- Optional query parameter "dimension" -------------
 
-	err = runtime.BindQueryParameterWithOptions("form", true, false, "group_by", r.URL.Query(), &params.GroupBy, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "dimension", r.URL.Query(), &params.Dimension, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
-			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "group_by"})
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "dimension"})
 		} else {
-			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "group_by", Err: err})
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "dimension", Err: err})
 		}
 		return
 	}
@@ -705,17 +705,17 @@ func (sh *strictHandler) GetSummary(w http.ResponseWriter, r *http.Request, para
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"xFZBb9s8DP0rgb7vaDTZhl5824Bs2K3osFNRBKpFu+xsSaWoAkaQ/z5Icutkkbu4K9qeXIuknh/fI7MV",
-	"lems0aDZiXIrXHULnYyPayJDl+Cs0Q7CC0vGAjFCPIZwHB64tyBK4ZhQN2JXCHgAzRtUoBlrhFzQrhAE",
-	"9x4JlCivhlqZzOviMdPc3EHFofw6BK01U38MSlY8AaoikAxqIzl7rIAltrGEUshotGwvDkofpRwBU55k",
-	"yNx0+wmoGRqgEIAq//4XapW9wniuTAfZM+epllX+jI1p/846KjGEjtWKgcLx7gHeAYOTbbmEew+O5zTm",
-	"TZh/J4ZPJfcZPqfsl9fScYdzpX/4rpPUT3ioMl7zTBpfjap0+THoEI66NrEQchvOGsPQQgdMfdDnA5BD",
-	"o0UpPpytzlaxuxa0tChK8Sm+KoSVfBu/ciktLuO8if82ED858BCV9F2JUnwDXqeIkEiyAwZyorzaCgz3",
-	"3HugXhRCy6Cgp27HEZr94nzeKI/ZqY96mp04eHo+VtQvQ+o144vYabFDPkhUUEvfsijPV0XGAfkypq4d",
-	"TNTJlbkO8kzmiwL5uFolc2iGZA9pbYtVVMvyzgXhbfeKI0MaRv8T1KIU/y3HRbsctuxyb5WNY00SyT4p",
-	"XoGrCC0nWf90soFF0uxZSDifielZKAfbPnP7V4ktqAWbRWR2xBFCrXEZ/1wYlwwkktfB8Rej+tfDvL9y",
-	"docThcnD7h97eMLd03zFgAVBZUiBes9+JQypYbFfuyKNP5f2wHPzb1gVpw3Atx8ODRlvNzd93tePExm0",
-	"77Lr+I/l+3Tbm5j/YAufYP/PTUPQhJ9gCx8nwdC+9x8FI5D49zsAAP//",
+	"xFXPb9s6DP5XAr53NJq8N/Ti2wZkw25Fh52KotAs2mVnSypFFzCC/O+DJLdOFrlLuqLNyZH44xP58eMG",
+	"Kts5a9CIh3IDvrrFTsXPNbPlS/TOGo/hwLF1yEIYrzFchw8ZHEIJXphMA9sC8AGN3JBGI1QT5oy2BTDe",
+	"98SoobwaY2U8r4tHT/vjDisJ4dfBaG2Eh0NQqpIZUBWjErwR6jB7r1EUtTGG1iRkjWov9mIfuBwg0z2r",
+	"4HnT7TqQEWyQgwHp/PlPMjqbwvZS2RnEvudaVfk7sbb9c9lJw2g6RSvGGk65R3j7JZxtzCXe9+jllNa8",
+	"SenfqcTHVveZes4NYJ5Mhy3Ohf7Wd53iYWaKKtsbObGMr1aqlPwQdDAnU9sYiKQNd40VbLFD4SEQ9AHZ",
+	"kzVQwn9nq7NV7K5DoxxBCR/iUQFOyW185VI5WkbFiX8bjE8OdYhM+qqhhC8o62QRHFl1KMgeyqsNUMhz",
+	"3yMPUIBRgUFP3Y4imn1x3m+ix8muj3w62XEc6tOximJ5iSO+LF9LHe3n01irvhUoz1dFhv/5MLauPc7E",
+	"yYW5DuRMoxfp8f9qlUbDCKbhUM61VEWuLO98oN1mJzgJJin6l7GGEv5ZTot2OW7Z5c4qm0RNMash8V2j",
+	"r5icJFJ/96rBRWLsWXA4PxHTs1D2tn0m+2dFLeqF2EWs7IQjmDrrM9NzYX0aH0iTjl4+WT28HubdhbPd",
+	"1xPhHrd/2cMjcs/XKxosGCvLGvV79ithSA2L/doWSfx82gLPqd+4KI6Tv7eWBk0dmqj42bF+lGM0fZfd",
+	"xb9t3qd0bzL7eyv4iOn/2DSMjRLUiz4Kwdi991eCCUj8/QoAAP//",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

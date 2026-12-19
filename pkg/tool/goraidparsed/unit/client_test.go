@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/reported"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
-	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/mock_parser"
+	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/parser/mock_parser"
 	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/unit/service_tester"
 	"path/filepath"

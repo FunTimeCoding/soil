@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/silence"
 	prometheusConstant "github.com/funtimecoding/soil/pkg/prometheus/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/alert_convert"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/convert/alert_convert"
 	"testing"
 )
 

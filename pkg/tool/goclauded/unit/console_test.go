@@ -149,11 +149,11 @@ func TestStatusLineRecordsFableFromModelScope(t *testing.T) {
 	assert.FatalNotNil(t, snapshot)
 	assert.Integer(t, 34, snapshot.Percent)
 	assert.String(t, "", snapshot.Reset)
-	assert.FatalNotNil(t, snapshot.ResetAt)
+	assert.FatalNotNil(t, snapshot.ResetTime)
 	assert.String(
 		t,
 		"2023-11-15T00:00:00Z",
-		snapshot.ResetAt.UTC().Format(time.RFC3339),
+		snapshot.ResetTime.UTC().Format(time.RFC3339),
 	)
 }
 
@@ -251,9 +251,9 @@ func TestTurnEndThroughHookCommand(t *testing.T) {
 	s := base.New(t)
 	c := console_tester.New(t, s.Client())
 	c.Register("session-1")
-	assert.Nil(t, s.Store.GetSession("session-1").LastTurnEndAt)
+	assert.Nil(t, s.Store.GetSession("session-1").LastTurnEndTime)
 	c.TurnEnd("session-1")
-	assert.NotNil(t, s.Store.GetSession("session-1").LastTurnEndAt)
+	assert.NotNil(t, s.Store.GetSession("session-1").LastTurnEndTime)
 }
 
 func TestHookCommandOrderingDecidesIdle(t *testing.T) {
@@ -264,7 +264,7 @@ func TestHookCommandOrderingDecidesIdle(t *testing.T) {
 	s.Store.Advance(time.Minute)
 	c.TurnEnd("session-1")
 	r := s.Store.GetSession("session-1")
-	assert.True(t, r.LastTurnEndAt.After(*r.LastPromptAt))
+	assert.True(t, r.LastTurnEndTime.After(*r.LastPromptTime))
 }
 
 func TestHookCommandOrderingDecidesWorking(t *testing.T) {
@@ -275,5 +275,5 @@ func TestHookCommandOrderingDecidesWorking(t *testing.T) {
 	s.Store.Advance(time.Minute)
 	c.Check("session-1")
 	r := s.Store.GetSession("session-1")
-	assert.True(t, r.LastPromptAt.After(*r.LastTurnEndAt))
+	assert.True(t, r.LastPromptTime.After(*r.LastTurnEndTime))
 }

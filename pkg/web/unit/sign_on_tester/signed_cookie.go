@@ -9,7 +9,7 @@ import (
 func (o *Tester) SignedCookie(ago time.Duration) *http.Cookie {
 	o.t.Helper()
 	u := signed_user.New("golf", "", "", "", time.Now().Add(time.Hour))
-	u.AuthenticatedAt = time.Now().Add(-ago)
+	u.AuthenticationTime = time.Now().Add(-ago)
 
 	return o.Party.Cookie(u)
 }

@@ -3,30 +3,30 @@ package mock_client
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/generated/client"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/workload_filter"
 )
 
 func (c *Client) ListWorkloads(
 	_ context.Context,
-	place string,
-	source string,
-	packageName string,
+	f *workload_filter.Filter,
 ) ([]client.Workload, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}
 
+	s := f.Criteria()
 	var result []client.Workload
 
 	for _, v := range c.WorkloadList {
-		if place != "" && (v.HostName == nil || *v.HostName != place) {
+		if s.Host != nil && (v.HostName == nil || *v.HostName != *s.Host) {
 			continue
 		}
 
-		if source != "" && v.Source != source {
+		if s.Source != nil && v.Source != *s.Source {
 			continue
 		}
 
-		if packageName != "" && (v.Package == nil || *v.Package != packageName) {
+		if s.Package != nil && (v.Package == nil || *v.Package != *s.Package) {
 			continue
 		}
 

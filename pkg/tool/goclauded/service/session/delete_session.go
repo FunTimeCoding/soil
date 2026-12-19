@@ -3,8 +3,8 @@ package session
 import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/deletion_result"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/sweep"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/deletion_result"
 	"os"
 	"path/filepath"
 )

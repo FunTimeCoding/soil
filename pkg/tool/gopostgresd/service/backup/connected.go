@@ -4,18 +4,19 @@ import (
 	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
+	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
+	"github.com/funtimecoding/soil/pkg/postgres/face"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/peered"
 )
 
 func connected(
 	x context.Context,
-	p *peered.Peered,
+	p *instance_client.Client[face.PostgresClient],
 ) error {
-	sessions, e := p.Guarded(
+	sessions, e := guarded(
 		x,
-		plain,
+		p,
 		constant.ConnectedSessionsQuery,
 		fmt.Sprintf(constant.OwnApplicationPattern, constant.Identity.Name()),
 	)

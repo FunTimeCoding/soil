@@ -2,13 +2,13 @@ package daemon
 
 import (
 	"database/sql"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/server"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/web"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/face"
-	"github.com/funtimecoding/soil/pkg/worker"
 	"sync"
 )
 
@@ -19,7 +19,7 @@ type Daemon struct {
 	service      *service.Service
 	modelContext *model_context.Server
 	web          *web.Server
-	clock        *worker.Worker
+	clock        *operation_clock.Clock
 	hiddenTag    string
 	closeOnce    sync.Once
 	server       *server.Server

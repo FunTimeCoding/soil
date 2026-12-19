@@ -1,6 +1,7 @@
 package check
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/strings/split"
@@ -10,23 +11,23 @@ import (
 	"slices"
 )
 
-func Check(port string) {
+func Check(x context.Context, port string) {
 	switch runtime.GOOS {
 	case systemConstant.Linux:
 		console.Line("Linux")
 		console.Format("Cores: %d\n", runtime.NumCPU())
 		console.Format(
 			"Failed: %s\n",
-			Execute(systemConstant.SystemdFailedCommand),
+			Execute(x, systemConstant.SystemdFailedCommand),
 		)
-		diskFull()
+		diskFull(x)
 
 		if run.CommandExists(systemConstant.Jc) {
 			if port != "" {
 				ports := split.Comma(port)
 				var found []string
 
-				for _, n := range Netstat(false) {
+				for _, n := range Netstat(x, false) {
 					if n.NetworkProtocol != "ipv4" {
 						continue
 					}

@@ -3,8 +3,8 @@ package pulse
 import "time"
 
 type Reading struct {
-	Unpulsed int
-	OldestAt time.Time
-	NewestAt time.Time
-	Closed   bool
+	Unpulsed        int
+	OldestInputTime time.Time
+	NewestInputTime time.Time
+	Closed          bool
 }

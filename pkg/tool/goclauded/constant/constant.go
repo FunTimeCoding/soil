@@ -20,7 +20,7 @@ const (
 const (
 	CallsignReservationWindow = time.Minute
 	CallsignReservationTable  = "callsign_reservation"
-	ReservedAt                = "reserved_at"
+	ReserveTimeColumn         = "reserve_time"
 )
 const AbandonedQueueWindow = 7 * 24 * time.Hour
 const SevenDayWindow = 7 * 24 * time.Hour
@@ -97,7 +97,7 @@ const (
 	ImpressionContext     = "impression"
 	ImpressionSource      = "source"
 	ImpressionContent     = "content"
-	ImpressionCapturedAt  = "captured_at"
+	ImpressionCaptureTime = "capture_time"
 )
 
 const (
@@ -162,7 +162,8 @@ const (
 	SummarySourceType    = "session-summary"
 	CompletionSourceType = "session-completion"
 
-	CompletionTimeMetadata = "completed_at"
+	CompletionTimeMetadata       = "complete_time"
+	CompletionCreateTimeMetadata = "create_time"
 
 	Collection    = "collection"
 	Outcome       = "outcome"
@@ -188,7 +189,7 @@ const (
 	CompletionTable           = "completion"
 	CruiseSettingTable        = "cruise_setting"
 	CruiseModeColumn          = "mode"
-	CompletedAtColumn         = "completed_at"
+	CompleteTimeColumn        = "complete_time"
 	GraceColumn               = "grace"
 	ReleasedColumn            = "released"
 )
@@ -226,6 +227,7 @@ const (
 	StreamBatch     = 200
 
 	StreamBuffer           = 64
+	StreamPeer             = "goclauded stream"
 	StreamLineBuffer       = 1048576
 	StreamIdentifierPrefix = "id: "
 	StreamPayloadPrefix    = "data: "

@@ -81,10 +81,10 @@ func TestUtilizationParseCredential(t *testing.T) {
 	assert.String(
 		t,
 		"2026-09-08T22:41:34Z",
-		result.ExpiresAt.UTC().Format("2006-01-02T15:04:05Z"),
+		result.ExpireTime.UTC().Format("2006-01-02T15:04:05Z"),
 	)
-	assert.True(t, result.Expired(result.ExpiresAt.Add(1)))
-	assert.False(t, result.Expired(result.ExpiresAt.Add(-1)))
+	assert.True(t, result.Expired(result.ExpireTime.Add(1)))
+	assert.False(t, result.Expired(result.ExpireTime.Add(-1)))
 }
 
 func TestUtilizationParseCredentialEmpty(t *testing.T) {

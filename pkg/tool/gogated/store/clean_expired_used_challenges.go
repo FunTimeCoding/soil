@@ -6,6 +6,6 @@ import (
 )
 
 func (s *Store) CleanExpiredUsedChallenges() error {
-	return s.mapper.Where("expires_at < ?", time.Now()).
+	return s.mapper.Where("expire_time < ?", time.Now()).
 		Delete(used_challenge.Stub()).Error
 }

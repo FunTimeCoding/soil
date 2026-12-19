@@ -22,7 +22,7 @@ func Listener(
 		logger.New(x),
 		r,
 		assistant.WithSubscriber(
-			func(m *message.Message) {
+			func(_ context.Context, m *message.Message) {
 				if m.Event != nil {
 					received <- m
 				}

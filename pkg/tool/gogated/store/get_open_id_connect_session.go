@@ -32,7 +32,7 @@ func (s *Store) GetOpenIDConnectSession(
 		row.GrantedAudiences,
 		row.Session,
 		row.Form,
-		row.RequestedAt,
+		row.RequestTime,
 		q.GetSession(),
 		func(identifier string) (oauth2.Client, error) {
 			return s.getClientInternal(identifier)

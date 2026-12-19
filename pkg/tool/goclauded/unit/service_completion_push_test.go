@@ -29,8 +29,8 @@ func TestRecompletionPushesLaterCompletionTime(t *testing.T) {
 	)
 	assert.Strings(
 		t,
-		(*pushed[0].Metadata)["created_at"],
-		(*pushed[1].Metadata)["created_at"],
+		(*pushed[0].Metadata)[constant.CompletionCreateTimeMetadata],
+		(*pushed[1].Metadata)[constant.CompletionCreateTimeMetadata],
 	)
 }
 
@@ -64,7 +64,9 @@ func TestReconcileRepushesCompletionMissingTime(t *testing.T) {
 	s.Store.AddSession("session-1", "Ash", "Ash", "2026-09-01 10:00:00+00:00")
 	s.Store.EditAlias("session-1", "ash-night")
 	s.Complete("session-1", "Ash", "search index", "indexed the corpus")
-	stale := map[string][]string{"created_at": {"2026-09-01T10:00:00Z"}}
+	stale := map[string][]string{
+		constant.CompletionCreateTimeMetadata: {"2026-09-01T10:00:00Z"},
+	}
 	_, e := s.Query.PostDocument(
 		t.Context(),
 		client.PostDocumentJSONRequestBody{

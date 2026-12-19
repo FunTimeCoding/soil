@@ -1,8 +1,14 @@
 package mock_token_store
 
-import "golang.org/x/oauth2"
+import (
+	"context"
+	"golang.org/x/oauth2"
+)
 
-func (s *Store) SaveToken(t *oauth2.Token) error {
+func (s *Store) SaveToken(
+	_ context.Context,
+	t *oauth2.Token,
+) error {
 	s.lock.Lock()
 	defer s.lock.Unlock()
 

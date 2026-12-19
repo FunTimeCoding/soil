@@ -7,11 +7,11 @@ import (
 
 func Path(
 	window string,
-	group string,
+	dimension string,
 ) string {
 	q := url.Values{}
 	q.Set(constant.WindowParameter, window)
-	q.Set(constant.GroupParameter, group)
+	q.Set(constant.DimensionParameter, dimension)
 
 	return (&url.URL{Path: constant.HeatmapPath, RawQuery: q.Encode()}).String()
 }

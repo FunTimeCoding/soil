@@ -1,11 +1,11 @@
 package daemon
 
 func (d *Daemon) Close() {
-	d.worker.Close()
+	d.observer.Close()
 	d.modelContext.Close()
 
 	if d.netbox != nil {
-		d.reconciler.Close()
+		d.reconcile.Close()
 		d.netboxGuard.Close()
 		d.netbox.Close()
 	}

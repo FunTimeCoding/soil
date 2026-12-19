@@ -7,14 +7,14 @@ import (
 
 func pendingDecision(d *decision.Decision) map[string]any {
 	result := map[string]any{
-		"identifier": d.Identifier,
-		"question":   d.Question,
-		"state":      d.State,
+		"identifier":         d.Identifier,
+		constant.PromptField: d.Prompt,
+		"state":              d.State,
 	}
 
-	if d.Answer != "" {
-		result[constant.AnswerField] = d.Answer
-		result["answer_kind"] = d.AnswerKind
+	if d.Input != "" {
+		result[constant.InputField] = d.Input
+		result[constant.InputKindField] = d.InputKind
 	}
 
 	var replies []string

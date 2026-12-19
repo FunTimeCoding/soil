@@ -2,8 +2,8 @@ package mock_client
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
+	"github.com/funtimecoding/soil/pkg/netbox/name_match"
 	"github.com/funtimecoding/soil/pkg/netbox/virtual_machine"
 )
 
@@ -15,11 +15,10 @@ func (c *Client) VirtualMachine(
 		return nil, c.Failure
 	}
 
-	for _, m := range c.machines {
-		if m.Name == n {
-			return m, nil
-		}
-	}
-
-	return nil, not_found.New(constant.VirtualMachineKind, n)
+	return name_match.Exact(
+		c.machines,
+		n,
+		func(v *virtual_machine.Machine) string { return v.Name },
+		constant.VirtualMachineKind,
+	)
 }

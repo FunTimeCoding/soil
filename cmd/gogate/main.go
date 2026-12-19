@@ -37,7 +37,7 @@ func main() {
 					t.Noticeln(
 						fmt.Sprintf(gogateConstant.OpeningFormat, locator),
 					)
-					system.OpenBrowser(locator)
+					system.OpenBrowser(x, locator)
 				},
 			)
 			defer n.Close()

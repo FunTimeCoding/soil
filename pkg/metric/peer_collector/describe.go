@@ -6,4 +6,5 @@ func (c *Collector) Describe(d chan<- *prometheus.Desc) {
 	d <- c.up
 	d <- c.calls
 	d <- c.dialed
+	d <- c.detached
 }

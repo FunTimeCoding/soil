@@ -10,24 +10,24 @@ func (s *Service) Reading(
 	target *target.Target,
 ) *pulse.Reading {
 	result := pulse.New()
-	unpulsed := s.store.UnpulsedAnswers(session)
+	unpulsed := s.store.UnpulsedInputs(session)
 	result.Unpulsed = len(unpulsed)
 
 	for _, v := range unpulsed {
-		if v.AnsweredAt == nil {
+		if v.InputTime == nil {
 			continue
 		}
 
-		if result.OldestAt.IsZero() || v.AnsweredAt.Before(result.OldestAt) {
-			result.OldestAt = *v.AnsweredAt
+		if result.OldestInputTime.IsZero() || v.InputTime.Before(result.OldestInputTime) {
+			result.OldestInputTime = *v.InputTime
 		}
 
-		if v.AnsweredAt.After(result.NewestAt) {
-			result.NewestAt = *v.AnsweredAt
+		if v.InputTime.After(result.NewestInputTime) {
+			result.NewestInputTime = *v.InputTime
 		}
 	}
 
-	result.Closed = target != nil && target.ClosedAt != nil
+	result.Closed = target != nil && target.CloseTime != nil
 
 	return result
 }

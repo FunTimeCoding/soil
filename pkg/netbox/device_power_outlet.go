@@ -2,9 +2,12 @@ package netbox
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"fmt"
+	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
+	"github.com/funtimecoding/soil/pkg/netbox/name_match"
 	"github.com/funtimecoding/soil/pkg/netbox/power_outlet"
+	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
 func (c *Client) DevicePowerOutlet(
@@ -12,21 +15,24 @@ func (c *Client) DevicePowerOutlet(
 	d *device.Device,
 	name string,
 ) (*power_outlet.Outlet, error) {
-	result, e := c.DevicePowerOutlets(x, d.Identifier)
+	listed, _, e := c.client.DcimAPI.DcimPowerOutletsList(x).
+		DeviceId([]int64{d.Identifier}).
+		Name([]string{name}).
+		Execute()
 
 	if e != nil {
-		return nil, e
+		return nil, refusal.Classify(e)
 	}
 
-	for _, o := range result {
-		if o.Name == name {
-			return o, nil
-		}
-	}
-
-	return nil, not_found.Format(
-		"power outlet %s not found for device %s",
+	return name_match.Exact(
+		power_outlet.NewSlice(listed.Results),
 		name,
-		d.Name,
+		func(v *power_outlet.Outlet) string { return v.Name },
+		fmt.Sprintf(
+			constant.ScopedKindFormat,
+			constant.PowerOutletKind,
+			constant.DeviceKind,
+			d.Name,
+		),
 	)
 }

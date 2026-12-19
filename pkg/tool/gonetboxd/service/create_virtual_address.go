@@ -32,7 +32,7 @@ func (s *Service) CreateVirtualAddress(
 
 			return s.client.CreateVirtualAddress(
 				y,
-				i.GetId(),
+				i.Identifier,
 				address,
 				status,
 				domainName,

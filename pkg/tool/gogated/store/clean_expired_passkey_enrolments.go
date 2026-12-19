@@ -9,6 +9,6 @@ import (
 func (s *Store) CleanExpiredPasskeyEnrolments() error {
 	cutoff := time.Now().Add(-constant.PasskeyEnrolmentTimeToLive)
 
-	return s.mapper.Where("created_at < ?", cutoff).
+	return s.mapper.Where("create_time < ?", cutoff).
 		Delete(passkey_enrolment.Stub()).Error
 }

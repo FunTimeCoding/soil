@@ -1,12 +1,13 @@
 package alert_tester
 
 import (
+	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/prometheus/face"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/loki_peered"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/log"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
 )
@@ -21,10 +22,10 @@ func (o *Tester) Log() *log.Service {
 	l := logger.New(o.t.Context())
 	k := pool.New(
 		o.Inventory(),
-		func(i *instance.Instance) (*loki_peered.Peered, error) {
+		func(i *instance.Instance) (*instance_client.Client[face.LokiClient], error) {
 			c := o.Instance(i.Name).Loki
 
-			return loki_peered.New(
+			return instance_client.New[face.LokiClient](
 				c,
 				peer.New(
 					join.Colon(constant.LokiPeer, i.Name),

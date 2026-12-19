@@ -1,10 +1,14 @@
 package client
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
 func (c *Client) MustDeleteJobWatch(
+	x context.Context,
 	namespace string,
 	name string,
 ) {
-	errors.PanicOnError(c.DeleteJobWatch(namespace, name))
+	errors.PanicOnError(c.DeleteJobWatch(x, namespace, name))
 }

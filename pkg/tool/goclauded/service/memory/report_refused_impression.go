@@ -9,15 +9,17 @@ func (s *Service) reportRefusedImpression(
 	e error,
 	content string,
 	source string,
-	capturedAt time.Time,
+	captureTime time.Time,
 ) {
 	s.reporter.CaptureDetail(
 		e,
 		constant.ImpressionContext,
 		map[string]any{
-			constant.ImpressionSource:     source,
-			constant.ImpressionContent:    content,
-			constant.ImpressionCapturedAt: capturedAt.UTC().Format(time.RFC3339),
+			constant.ImpressionSource:  source,
+			constant.ImpressionContent: content,
+			constant.ImpressionCaptureTime: captureTime.UTC().Format(
+				time.RFC3339,
+			),
 		},
 	)
 }

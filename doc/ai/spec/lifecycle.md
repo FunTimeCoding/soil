@@ -39,14 +39,14 @@ service or client it was given belongs to whoever built it, and stays open.
 closes everything registered and tests close workers they only called into. So
 whatever `Close` uses is built in the constructor, not in `Start`. It also has
 to be safe twice: the lifecycle closes a daemon's worker, and the daemon closes
-it again (`service-tool/daemon.md`, Workers). `pkg/worker` builds its cancel
-and its `finished` channel in `New`, so its `Close` holds both:
+it again (`service-tool/daemon.md`, Workers). `pkg/operation_clock` builds its
+cancel and its `finished` channel in `New`, so its `Close` holds both:
 
 ```go
-func (w *Worker) Close() {
-	w.cancel()
-	w.started.Do(func() { close(w.finished) })
-	<-w.finished
+func (c *Clock) Close() {
+	c.cancel()
+	c.started.Do(func() { close(c.finished) })
+	<-c.finished
 }
 ```
 
@@ -94,8 +94,8 @@ type that owns its own `*http.Server` becomes a route registrar with a
 
 ## Soil workers
 
-`pkg/worker` runs a function periodically. `pkg/system/reaper` reaps zombie
-processes: a daemon that runs subprocesses is PID 1 in its container, and
+`pkg/operation_clock` runs a function periodically. `pkg/system/reaper` reaps
+zombie processes: a daemon that runs subprocesses is PID 1 in its container, and
 Go's runtime never reaps the grandchildren reparented to it, so they pile up.
 `reaper.New(r, registry)` is registered before every other worker, so it is
 reaping before any subprocess starts. Pure HTTP clients and MCP bridges don't

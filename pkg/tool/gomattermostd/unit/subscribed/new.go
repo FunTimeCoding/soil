@@ -9,7 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/unit/worker_tester"
-	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/watcher"
+	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/worker/socket_watcher"
 	"github.com/funtimecoding/soil/pkg/watch/notifier"
 	"testing"
 	"time"
@@ -25,9 +25,10 @@ func New(t *testing.T) *Subscribed {
 	k := mock_client.New()
 	h := peer.New(constant.RosterPeer, k.Address(), k, l, r)
 	t.Cleanup(h.Close)
-	w := watcher.New(m, g, s, l, r)
+	w := socket_watcher.New(m, g, s, l, r)
 	t.Cleanup(w.Close)
 	result := &Subscribed{
+		t: t,
 		Service: service.New(s, m, g, l, r, 0, time.Hour).WithSubscription(
 			notifier.New(k, constant.Identity.Name(), h),
 			w,

@@ -1,11 +1,15 @@
 package technitium
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
 func (c *Client) MustDeleteRecord(
+	x context.Context,
 	domain string,
 	recordType string,
 	value string,
 ) {
-	errors.PanicOnError(c.DeleteRecord(domain, recordType, value))
+	errors.PanicOnError(c.DeleteRecord(x, domain, recordType, value))
 }

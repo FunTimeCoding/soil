@@ -58,7 +58,7 @@ func TestFramesAreScopedToTheirSession(t *testing.T) {
 	assert.Count(t, 1, s.Store.Frames(stringsConstant.LowerAlfa))
 }
 
-func TestOpenDecisionsExcludeAnswered(t *testing.T) {
+func TestOpenDecisionsExcludeDecided(t *testing.T) {
 	s := store_tester.New(t)
 	first := s.Store.PushDecision(
 		stringsConstant.LowerAlfa,
@@ -76,10 +76,10 @@ func TestOpenDecisionsExcludeAnswered(t *testing.T) {
 	)
 	frames := s.Store.Frames(stringsConstant.LowerAlfa)
 	assert.Count(t, 2, s.Store.OpenDecisions(frames[0].Identifier))
-	s.Store.Answer(
+	s.Store.Decide(
 		first.Identifier,
-		constant.AnswerKindOther,
-		constant.AnswerChannelQueue,
+		constant.InputKindOther,
+		constant.InputChannelQueue,
 		"neither",
 	)
 	assert.Count(t, 1, s.Store.OpenDecisions(frames[0].Identifier))

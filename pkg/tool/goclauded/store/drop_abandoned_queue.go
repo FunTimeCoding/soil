@@ -7,13 +7,13 @@ import (
 
 func (s *Store) DropAbandonedQueue(before time.Time) int64 {
 	result := s.database.Where(
-		`consumed_at IS NULL
+		`consume_time IS NULL
 		AND COALESCE(session_identifier, '') != ''
 		AND (
 			session_identifier NOT IN (SELECT identifier FROM session)
 			OR session_identifier IN (
 				SELECT identifier FROM session
-				WHERE (closed_at IS NOT NULL AND closed_at < ?)
+				WHERE (close_time IS NOT NULL AND close_time < ?)
 				OR (COALESCE(callsign, '') = '' AND last_seen < ?)
 			)
 		)`,

@@ -12,7 +12,7 @@ func (s *Store) SetCruise(
 	grace *time.Duration,
 ) error {
 	v := cruise_setting.New(sessionIdentifier, grace)
-	v.UpdatedAt = s.clock()
+	v.UpdateTime = s.clock()
 
 	return s.database.Clauses(
 		clause.OnConflict{
@@ -20,7 +20,7 @@ func (s *Store) SetCruise(
 			DoUpdates: clause.Assignments(
 				map[string]any{
 					constant.GraceColumn: grace,
-					"updated_at":         v.UpdatedAt,
+					"update_time":        v.UpdateTime,
 				},
 			),
 		},

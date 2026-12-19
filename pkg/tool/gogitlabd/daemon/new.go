@@ -6,17 +6,17 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/model_context/selection"
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/metric/pipeline_collector"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/option"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/store"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/web"
-	gitlabWorker "github.com/funtimecoding/soil/pkg/tool/gogitlabd/worker"
-	"github.com/funtimecoding/soil/pkg/worker"
 	"github.com/prometheus/client_golang/prometheus"
 )
 
@@ -27,7 +27,7 @@ func New(
 	t face.Recorder,
 	y *prometheus.Registry,
 ) *Daemon {
-	p := pool.New(o.Inventory, peeredBuilder(o, l, r))
+	p := pool.New(o.Inventory, instanceClientBuilder(o, l, r))
 
 	for _, i := range o.Inventory.Instances {
 		_, e := p.Client(i.Name)
@@ -43,16 +43,15 @@ func New(
 		selection: selection.New(),
 		service:   s,
 		web:       web.New(s, o.Inventory, r),
-		worker: gitlabWorker.New(
+		refresh: operation_clock.New(
 			s.Refresh,
-			s.Entries,
-			constant.PollInterval,
-			y,
 			l,
 			r,
-		),
+			constant.PollInterval,
+		).WithPace(s.PollInterval),
 		database: d,
 	}
+	y.MustRegister(pipeline_collector.New(s.Entries))
 
 	if c := o.Connector(); c != nil {
 		result.connector = c
@@ -60,8 +59,8 @@ func New(
 		s.WithWatches(store.New(d), c, result.rosterGuard, l, r)
 		result.clocks = append(
 			result.clocks,
-			worker.New(s.PollWatches, l, r, o.WatchInterval),
-			worker.New(s.SweepRoster, l, r, o.SweepInterval),
+			operation_clock.New(s.PollWatches, l, r, o.WatchInterval),
+			operation_clock.New(s.SweepRoster, l, r, o.SweepInterval),
 		)
 	}
 

@@ -1,6 +1,7 @@
 package license
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/go_mod/check/license/option"
 	"github.com/funtimecoding/soil/pkg/go_mod/constant"
@@ -8,8 +9,8 @@ import (
 	monitorConstant "github.com/funtimecoding/soil/pkg/monitor/constant"
 )
 
-func Check(o *option.License) {
-	elements := monitor.OnlyConcerns(collect(o), o.All)
+func Check(x context.Context, o *option.License) {
+	elements := monitor.OnlyConcerns(collect(x, o), o.All)
 
 	if o.Notation {
 		printNotation(elements, o)

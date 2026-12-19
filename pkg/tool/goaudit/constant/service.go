@@ -37,7 +37,7 @@ const (
 	DaemonCloseFile             = "close.go"
 	ServiceDirectory            = "service"
 	ServiceType                 = "Service"
-	WorkerPackage               = "worker"
+	ClockPackage                = "operation_clock"
 	WorkerDirectory             = "worker"
 	MapperImport                = "gorm.io/gorm"
 	LifecyclePackage            = "lifecycle"

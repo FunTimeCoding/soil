@@ -2,9 +2,9 @@ package mock_client
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/configuration_context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
+	"github.com/funtimecoding/soil/pkg/netbox/name_match"
 )
 
 func (c *Client) ConfigurationContext(
@@ -15,11 +15,10 @@ func (c *Client) ConfigurationContext(
 		return nil, c.Failure
 	}
 
-	for _, v := range c.contexts {
-		if v.Name == n {
-			return v, nil
-		}
-	}
-
-	return nil, not_found.New(constant.ConfigurationContextKind, n)
+	return name_match.Exact(
+		c.contexts,
+		n,
+		func(v *configuration_context.Context) string { return v.Name },
+		constant.ConfigurationContextKind,
+	)
 }

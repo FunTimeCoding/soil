@@ -4,22 +4,24 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/generated/server"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/lease_filter"
 )
 
 func (s *Server) ListLeases(
 	x context.Context,
 	r server.ListLeasesRequestObject,
 ) (server.ListLeasesResponseObject, error) {
-	var place string
+	f := lease_filter.New()
 
 	if r.Params.Host != nil {
-		place = *r.Params.Host
+		f.Host(*r.Params.Host)
 	}
 
-	v, e := s.service.MatchingLeases(
-		place,
-		r.Params.Unclaimed != nil && *r.Params.Unclaimed,
-	)
+	if r.Params.Unclaimed != nil && *r.Params.Unclaimed {
+		f.Unclaimed()
+	}
+
+	v, e := s.service.Leases(f)
 
 	if e != nil {
 		return server.ListLeases500JSONResponse(*s.answer(x, e)), nil

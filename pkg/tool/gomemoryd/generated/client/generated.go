@@ -109,7 +109,7 @@ type ProfileDetail struct {
 // ProfileImpression defines model for ProfileImpression.
 type ProfileImpression struct {
 	Content    string `json:"content"`
-	CreatedAt  string `json:"created_at"`
+	CreateTime string `json:"create_time"`
 	Identifier int    `json:"identifier"`
 	Source     string `json:"source"`
 }
@@ -117,14 +117,14 @@ type ProfileImpression struct {
 // ProfileMemory defines model for ProfileMemory.
 type ProfileMemory struct {
 	Content     string    `json:"content"`
-	CreatedAt   string    `json:"created_at"`
+	CreateTime  string    `json:"create_time"`
 	Description string    `json:"description"`
 	Identifier  int       `json:"identifier"`
 	IsActive    bool      `json:"is_active"`
 	Name        string    `json:"name"`
 	Tags        *[]string `json:"tags,omitempty"`
 	Type        string    `json:"type"`
-	UpdatedAt   string    `json:"updated_at"`
+	UpdateTime  string    `json:"update_time"`
 }
 
 // ProfileResponse defines model for ProfileResponse.
@@ -149,7 +149,7 @@ type ProfileSearchResult struct {
 	Rank        float32   `json:"rank"`
 	Tags        *[]string `json:"tags,omitempty"`
 	Type        string    `json:"type"`
-	UpdatedAt   string    `json:"updated_at"`
+	UpdateTime  string    `json:"update_time"`
 }
 
 // ProfileSummary defines model for ProfileSummary.
@@ -160,12 +160,12 @@ type ProfileSummary struct {
 	Name        string    `json:"name"`
 	Tags        *[]string `json:"tags,omitempty"`
 	Type        string    `json:"type"`
-	UpdatedAt   string    `json:"updated_at"`
+	UpdateTime  string    `json:"update_time"`
 }
 
 // Relation defines model for Relation.
 type Relation struct {
-	CreatedAt        *string `json:"created_at,omitempty"`
+	CreateTime       *string `json:"create_time,omitempty"`
 	SourceIdentifier int64   `json:"source_identifier"`
 	SourceName       string  `json:"source_name"`
 
@@ -268,8 +268,8 @@ type TokenSummary struct {
 
 // VersionEntry defines model for VersionEntry.
 type VersionEntry struct {
+	ChangeTime       string `json:"change_time"`
 	ChangeType       string `json:"change_type"`
-	ChangedAt        string `json:"changed_at"`
 	Description      string `json:"description"`
 	Identifier       int    `json:"identifier"`
 	MemoryIdentifier int    `json:"memory_identifier"`
@@ -281,9 +281,9 @@ type VersionEntry struct {
 type PostImpressionsJSONBody struct {
 	Content string `json:"content"`
 
-	// CreatedAt When the impression was captured, RFC 3339; the arrival time when absent.
-	CreatedAt *string `json:"created_at,omitempty"`
-	Source    *string `json:"source,omitempty"`
+	// CreateTime When the impression was captured, RFC 3339; the arrival time when absent.
+	CreateTime *string `json:"create_time,omitempty"`
+	Source     *string `json:"source,omitempty"`
 }
 
 // GetSourcedMemoriesParams defines parameters for GetSourcedMemories.

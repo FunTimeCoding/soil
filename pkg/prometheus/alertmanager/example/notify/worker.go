@@ -56,7 +56,7 @@ func worker(
 				s.Loaded = true
 			} else {
 				if len(add) > 0 {
-					sound.Play(soundConstant.SosumiPath, 1.0, false)
+					sound.Play(x, soundConstant.SosumiPath, 1.0, false)
 				}
 
 				for _, a := range add {

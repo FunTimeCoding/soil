@@ -3,13 +3,13 @@ package netbox
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/netbox/network"
+	"github.com/funtimecoding/soil/pkg/netbox/interface_list"
 )
 
 func (c *Client) MustDeviceInterfaces(
 	x context.Context,
 	device int64,
-) []*network.Interface {
+) interface_list.List {
 	result, e := c.DeviceInterfaces(x, device)
 	errors.PanicOnError(e)
 

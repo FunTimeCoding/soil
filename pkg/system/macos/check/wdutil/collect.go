@@ -1,13 +1,14 @@
 package wdutil
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/system/run"
 )
 
-func collect() *Result {
+func collect(x context.Context) *Result {
 	r := run.New()
-	r.Start("sudo", constant.Wdutil, constant.WdutilInformation)
+	r.Start(x, "sudo", constant.Wdutil, constant.WdutilInformation)
 
 	return &Result{Sequence: parseKey(r.OutputString, "Channel Sequence")}
 }

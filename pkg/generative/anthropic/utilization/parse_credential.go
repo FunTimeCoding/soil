@@ -26,6 +26,6 @@ func ParseCredential(raw string) *credential.Credential {
 		stored.Claude.AccessToken,
 		stored.Claude.SubscriptionType,
 		stored.Claude.RateLimitTier,
-		time.UnixMilli(stored.Claude.ExpiresAt),
+		time.UnixMilli(stored.Claude.ExpireTime),
 	)
 }

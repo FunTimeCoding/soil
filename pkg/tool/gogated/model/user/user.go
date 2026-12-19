@@ -10,6 +10,6 @@ type User struct {
 	DirectoryIdentifier *string   `gorm:"uniqueIndex;column:directory_identifier"`
 	Account             string    `gorm:"column:account"`
 	Name                string    `gorm:"column:name"`
-	CreatedAt           time.Time `gorm:"column:created_at"`
-	UpdatedAt           time.Time `gorm:"column:updated_at"`
+	CreateTime          time.Time `gorm:"column:create_time;autoCreateTime"`
+	UpdateTime          time.Time `gorm:"column:update_time;autoUpdateTime"`
 }

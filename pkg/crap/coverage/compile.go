@@ -1,6 +1,7 @@
 package coverage
 
 import (
+	"context"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/crap/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
@@ -10,6 +11,7 @@ import (
 )
 
 func Compile(
+	x context.Context,
 	root string,
 	directory string,
 	testPackage string,
@@ -22,6 +24,7 @@ func Compile(
 	r := run.New()
 	r.Directory = root
 	r.Start(
+		x,
 		soil.Go,
 		constant.TestCommand,
 		constant.CompileOnly,

@@ -62,7 +62,7 @@ func (s *Service) Timeline(
 			v.Kind,
 			v.Actor,
 			v.Metadata,
-			v.CreatedAt,
+			v.CreateTime,
 		)
 		entry.Alias = aliases[v.SessionIdentifier]
 		entry.Full = a.Full

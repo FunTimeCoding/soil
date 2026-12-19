@@ -2,7 +2,7 @@ package convert
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/goprocessd/status"
+	"github.com/funtimecoding/soil/pkg/tool/goprocessd/types/status"
 	"time"
 )
 

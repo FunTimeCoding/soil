@@ -12,6 +12,6 @@ func (s *Store) MarkClosed(
 		"identifier = ?",
 		identifier,
 	).Updates(
-		map[string]any{"closed_at": &closed, "closed_reason": reason},
+		map[string]any{"close_time": &closed, "closed_reason": reason},
 	).Error
 }

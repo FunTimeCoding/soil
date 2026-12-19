@@ -2,7 +2,7 @@ package service
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
 	"github.com/funtimecoding/soil/pkg/proxmox/face"
 )
 
@@ -12,16 +12,13 @@ func guarded[T any](
 	instance string,
 	f func(context.Context, face.ProxmoxClient) (T, error),
 ) (T, error) {
-	var result T
-	p, e := s.pool.Client(instance)
+	c, e := s.pool.Client(instance)
 
 	if e != nil {
+		var result T
+
 		return result, e
 	}
 
-	return peer.Guarded(
-		x,
-		p.Guard(),
-		func(y context.Context) (T, error) { return f(y, p.Client()) },
-	)
+	return instance_client.Guarded(x, c, f)
 }

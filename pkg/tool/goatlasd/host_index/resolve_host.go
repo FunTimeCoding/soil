@@ -1,6 +1,6 @@
 package host_index
 
-import "github.com/funtimecoding/soil/pkg/tool/goatlasd/host"
+import "github.com/funtimecoding/soil/pkg/tool/goatlasd/types/host"
 
 func (s *Index) ResolveHost(
 	address string,

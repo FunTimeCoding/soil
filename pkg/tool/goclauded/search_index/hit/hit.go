@@ -4,6 +4,6 @@ type Hit struct {
 	Identifier string
 	Role       string
 	Kind       string
-	At         string
+	TurnTime   string
 	Snippet    string
 }

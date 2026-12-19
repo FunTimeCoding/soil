@@ -5,6 +5,7 @@ import (
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/dependency"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/dependency_filter"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/client_tester"
 	"testing"
@@ -33,13 +34,16 @@ func TestClientListsDependenciesByHost(t *testing.T) {
 	)
 	assert.Count(t, 0, s.Service.Rest(t.Context()))
 	c := client_tester.New(t, s, generativeConstant.ModelContextTestToken)
-	all, f := c.ListDependencies(t.Context(), "")
+	all, f := c.ListDependencies(t.Context(), dependency_filter.New())
 	assert.FatalOnError(t, f)
 	assert.Count(t, 3, all)
 	assert.String(t, "papa", all[0].Peer)
 	assert.String(t, "delta", *all[0].HostName)
 	assert.Nil(t, all[2].HostName)
-	at, g := c.ListDependencies(t.Context(), constant.FixtureDeviceNode)
+	at, g := c.ListDependencies(
+		t.Context(),
+		dependency_filter.New().Host(constant.FixtureDeviceNode),
+	)
 	assert.FatalOnError(t, g)
 	assert.Count(t, 1, at)
 	assert.String(t, "romeo", at[0].Peer)

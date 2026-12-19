@@ -2,7 +2,7 @@ package usage_page
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/usage_result"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/usage_result"
 )
 
 func Summary(result *usage_result.Result) []string {

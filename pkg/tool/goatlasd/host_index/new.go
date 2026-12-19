@@ -2,7 +2,7 @@ package host_index
 
 import (
 	netboxConstant "github.com/funtimecoding/soil/pkg/netbox/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/host"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/client"
 )
 

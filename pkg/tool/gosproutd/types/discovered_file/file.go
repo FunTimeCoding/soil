@@ -7,5 +7,5 @@ type File struct {
 	Path        string
 	ContentHash string
 	Content     string
-	ModifiedAt  time.Time
+	ModifyTime  time.Time
 }

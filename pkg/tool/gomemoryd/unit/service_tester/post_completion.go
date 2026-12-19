@@ -2,18 +2,19 @@ package service_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/generated/client"
 )
 
 func (o *Tester) PostCompletion(
 	path string,
-	completedAt string,
+	completeTime string,
 ) {
 	o.t.Helper()
 	metadata := map[string][]string{"source_type": {"session-completion"}}
 
-	if completedAt != "" {
-		metadata["completed_at"] = []string{completedAt}
+	if completeTime != "" {
+		metadata[constant.CompleteTimeMetadata] = []string{completeTime}
 	}
 
 	_, e := o.Indexer.PostDocument(

@@ -6,8 +6,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/parse"
 )
 
-func (s *Service) SampleWireless(context.Context) []error {
-	output, e := s.wireless()
+func (s *Service) SampleWireless(x context.Context) []error {
+	output, e := s.wireless(x)
 
 	if e != nil {
 		s.logger.Structured("wdutil failed", "error", e.Error())

@@ -7,5 +7,6 @@ import (
 )
 
 func AutoMigrate(d *gorm.DB) {
+	renameMomentColumns(d)
 	errors.PanicOnError(d.AutoMigrate(click.Stub()))
 }

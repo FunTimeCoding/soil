@@ -10,7 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gopatrold/option"
 	"github.com/funtimecoding/soil/pkg/tool/gopatrold/service"
 	"github.com/funtimecoding/soil/pkg/tool/gopatrold/types/target"
-	"github.com/funtimecoding/soil/pkg/tool/gopatrold/worker"
+	"github.com/funtimecoding/soil/pkg/tool/gopatrold/worker/inspection_observer"
 )
 
 func New(
@@ -36,10 +36,8 @@ func New(
 	}
 
 	s := service.New(targets...)
+	i := inspection_observer.New(s.Round, constant.PollInterval, l, r)
+	m.Registry().MustRegister(i)
 
-	return &Daemon{
-		guards:  guards,
-		service: s,
-		clock:   worker.New(s.Round, constant.PollInterval, l, m.Registry(), r),
-	}
+	return &Daemon{guards: guards, service: s, observer: i}
 }

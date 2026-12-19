@@ -15,7 +15,7 @@ import (
 func TestMissingJobIsNotFound(t *testing.T) {
 	_, e := refusing_clientset.New(
 		kubernetes.NewNotFound(constant.JobResource, "alfa"),
-	).Job("default", "alfa")
+	).Job(t.Context(), "default", "alfa")
 	assert.True(t, not_found.Is(e))
 }
 
@@ -26,7 +26,7 @@ func TestRefusedListIsForbidden(t *testing.T) {
 			"",
 			errors.New("no permission"),
 		),
-	).Jobs("default")
+	).Jobs(t.Context(), "default")
 	assert.True(t, forbidden.Is(e))
 }
 
@@ -37,14 +37,14 @@ func TestConflictingWriteIsConflict(t *testing.T) {
 			"alfa",
 			errors.New("modified"),
 		),
-	).DeleteJob("default", "alfa")
+	).DeleteJob(t.Context(), "default", "alfa")
 	assert.True(t, conflict.Is(e))
 }
 
 func TestMissingJobIsNotRunning(t *testing.T) {
 	running, e := refusing_clientset.New(
 		kubernetes.NewNotFound(constant.JobResource, "alfa"),
-	).JobRunning("default", "alfa")
+	).JobRunning(t.Context(), "default", "alfa")
 	assert.FatalOnError(t, e)
 	assert.False(t, running)
 }
@@ -54,6 +54,6 @@ func TestMissingJobIsAlreadyDeleted(t *testing.T) {
 		t,
 		refusing_clientset.New(
 			kubernetes.NewNotFound(constant.JobResource, "alfa"),
-		).DeleteJob("default", "alfa"),
+		).DeleteJob(t.Context(), "default", "alfa"),
 	)
 }

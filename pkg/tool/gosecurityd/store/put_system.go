@@ -26,7 +26,7 @@ func (s *Store) PutSystem(
 
 			if found {
 				v.Identifier = existing.Identifier
-				v.CreatedAt = existing.CreatedAt
+				v.CreateTime = existing.CreateTime
 			}
 
 			if f := t.Save(v).Error; f != nil {

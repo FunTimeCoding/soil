@@ -11,7 +11,7 @@ func (s *Store) UpdateRefreshTokenSession(
 	signature string,
 	q oauth2.Requester,
 ) error {
-	_, scopes, grantedScopes, grantedAudiences, session, form, requestedAt := toRequester(
+	_, scopes, grantedScopes, grantedAudiences, session, form, requestTime := toRequester(
 		q,
 	)
 	r := s.mapper.Model(refresh_token.Stub()).
@@ -23,7 +23,7 @@ func (s *Store) UpdateRefreshTokenSession(
 				"granted_audiences": grantedAudiences,
 				"session_data":      session,
 				"form_data":         form,
-				"requested_at":      requestedAt,
+				"request_time":      requestTime,
 			},
 		)
 

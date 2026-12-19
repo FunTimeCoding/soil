@@ -1,8 +1,8 @@
 package server
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/finding"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/finding"
 )
 
 func statusFindings(findings []*finding.Finding) []server.FindingEntry {

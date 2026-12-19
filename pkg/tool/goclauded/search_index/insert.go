@@ -11,13 +11,13 @@ func insert(
 	n *entry.Entry,
 ) {
 	r, e := t.Exec(
-		"INSERT INTO block (identifier, session, turn, role, kind, at) VALUES (?, ?, ?, ?, ?, ?)",
+		"INSERT INTO block (identifier, session, turn, role, kind, turn_time) VALUES (?, ?, ?, ?, ?, ?)",
 		n.Identifier,
 		n.Session,
 		n.Turn,
 		n.Role,
 		n.Kind,
-		n.At,
+		n.TurnTime,
 	)
 	errors.PanicOnError(e)
 	row, e := r.LastInsertId()

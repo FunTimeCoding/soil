@@ -1,6 +1,7 @@
 package option
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/browser/chromium"
 	soilFace "github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/utilization/credential"
@@ -33,5 +34,5 @@ type Option struct {
 	Browser                func() *chromium.Client
 	Sources                func() []string
 	Utilization            func() generative.AnthropicClient
-	Credential             func() *credential.Credential
+	Credential             func(x context.Context) *credential.Credential
 }

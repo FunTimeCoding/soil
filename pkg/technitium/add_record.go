@@ -1,6 +1,7 @@
 package technitium
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/technitium/record"
 	"github.com/funtimecoding/soil/pkg/technitium/response"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) AddRecord(
+	x context.Context,
 	domain string,
 	recordType string,
 	value string,
@@ -30,5 +32,5 @@ func (c *Client) AddRecord(
 		path = fmt.Sprintf("%s&text=%s", path, url.QueryEscape(value))
 	}
 
-	return result.AddedRecord, c.get(path, &result)
+	return result.AddedRecord, c.get(x, path, &result)
 }

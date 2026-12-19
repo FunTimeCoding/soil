@@ -6,7 +6,7 @@ import (
 )
 
 type UsageClient interface {
-	Fetch() (*usage.Usage, error)
+	Fetch(x context.Context) (*usage.Usage, error)
 	Reachable(x context.Context) error
 	Close()
 }

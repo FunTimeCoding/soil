@@ -25,6 +25,7 @@ func (o *Tester) Start(directory string) (string, *instance.Instance) {
 	}
 	r := run.New().NoPanic()
 	r.Start(
+		o.t.Context(),
 		"podman",
 		"run",
 		"--detach",
@@ -48,7 +49,13 @@ func (o *Tester) Start(directory string) (string, *instance.Instance) {
 	assert.FatalOnError(o.t, r.Error)
 	o.t.Cleanup(
 		func() {
-			run.New().NoPanic().Start("podman", "rm", "--force", container)
+			run.New().NoPanic().Start(
+				o.t.Context(),
+				"podman",
+				"rm",
+				"--force",
+				container,
+			)
 		},
 	)
 	deadline := time.Now().Add(time.Minute)
@@ -56,6 +63,7 @@ func (o *Tester) Start(directory string) (string, *instance.Instance) {
 	for {
 		ready := run.New().NoPanic()
 		ready.Start(
+			o.t.Context(),
 			"podman",
 			"exec",
 			container,

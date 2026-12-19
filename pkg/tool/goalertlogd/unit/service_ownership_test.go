@@ -8,7 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert"
 	prometheusConstant "github.com/funtimecoding/soil/pkg/prometheus/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/unit/service_tester"
-	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/worker"
+	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/worker/alert_observer"
 	"go.uber.org/goleak"
 	"testing"
 	"time"
@@ -27,7 +27,7 @@ func TestDaemonHandsOutItsGuardThenItsClock(t *testing.T) {
 	assert.Count(t, 2, workers)
 	_, guard := workers[0].(*peer.Guard)
 	assert.True(t, guard)
-	_, clock := workers[1].(*worker.Worker)
+	_, clock := workers[1].(*alert_observer.Observer)
 	assert.True(t, clock)
 }
 

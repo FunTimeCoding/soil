@@ -4,6 +4,6 @@ type Block struct {
 	Identifier string
 	Role       string
 	Kind       string
-	At         string
+	TurnTime   string
 	Text       string
 }

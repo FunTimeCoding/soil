@@ -1,6 +1,9 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/gogated/model/passkey"
+import (
+	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/model/passkey"
+)
 
 func (s *Store) UserPasskeys(
 	userIdentifier string,
@@ -9,7 +12,7 @@ func (s *Store) UserPasskeys(
 	var result []*passkey.Passkey
 	e := s.mapper.Where(
 		map[string]any{"user_identifier": userIdentifier, "domain": domain},
-	).Order("created_at").Find(&result).Error
+	).Order(constant.CreateTimeColumn).Find(&result).Error
 
 	return result, e
 }

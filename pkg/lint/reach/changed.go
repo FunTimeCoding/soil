@@ -1,6 +1,7 @@
 package reach
 
 import (
+	"context"
 	gitConstant "github.com/funtimecoding/soil/pkg/git/constant"
 	"github.com/funtimecoding/soil/pkg/lint/constant"
 	"github.com/funtimecoding/soil/pkg/system/run"
@@ -8,10 +9,11 @@ import (
 	"strings"
 )
 
-func Changed(root string) (map[string]bool, error) {
+func Changed(x context.Context, root string) (map[string]bool, error) {
 	r := run.New().NoPanic()
 	r.Directory = root
 	r.Start(
+		x,
 		gitConstant.Command,
 		gitConstant.Status,
 		gitConstant.Porcelain,

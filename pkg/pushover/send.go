@@ -9,9 +9,12 @@ import (
 	"net/http"
 )
 
-func (c *Client) Send(s string) error {
+func (c *Client) Send(
+	x context.Context,
+	s string,
+) error {
 	r, e := c.requester.Send(
-		context.Background(),
+		x,
 		request.New(http.MethodPost, constant.Message).WithNotation(
 			notification.New(c.user, c.token, s),
 		),

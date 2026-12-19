@@ -1,6 +1,7 @@
 package client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/kubernetes/client/refusal"
 	"github.com/funtimecoding/soil/pkg/kubernetes/constant"
 	"k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -9,11 +10,12 @@ import (
 )
 
 func (c *Client) TriggerCertificateIssuance(
+	x context.Context,
 	namespace string,
 	name string,
 ) error {
 	resource := c.dynamic.Resource(constant.CertificateGVR).Namespace(namespace)
-	o, e := resource.Get(c.context, name, v1.GetOptions{})
+	o, e := resource.Get(x, name, v1.GetOptions{})
 
 	if e != nil {
 		return refusal.Classify(e)
@@ -64,7 +66,7 @@ func (c *Client) TriggerCertificateIssuance(
 		return g
 	}
 
-	_, h := resource.UpdateStatus(c.context, o, v1.UpdateOptions{})
+	_, h := resource.UpdateStatus(x, o, v1.UpdateOptions{})
 
 	return refusal.Classify(h)
 }

@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/recovery"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
-	"github.com/funtimecoding/soil/pkg/peer/hold"
+	"github.com/funtimecoding/soil/pkg/peer/connection_supervisor"
 )
 
 func New(
@@ -22,7 +22,7 @@ func New(
 	}
 
 	result.connection = connection.New(host, token, result.dispatch)
-	result.hold = hold.New(host, result.connection, l, r)
+	result.supervisor = connection_supervisor.New(host, result.connection, l, r)
 
 	return result
 }

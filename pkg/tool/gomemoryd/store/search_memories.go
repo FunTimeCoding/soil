@@ -24,7 +24,7 @@ func (s *Store) SearchMemories(
 	}
 	parts = append(
 		parts,
-		`SELECT m.identifier, m.name, m.content, m.description, m.type, m.scope, m.updated_at, rank, COALESCE(p.name, ''),
+		`SELECT m.identifier, m.name, m.content, m.description, m.type, m.scope, m.update_time, rank, COALESCE(p.name, ''),
 		snippet(memory_full_text_search, -1, ?, ?, ?, ?)
 		FROM memory_full_text_search f
 		JOIN memory m ON m.identifier = f.rowid
@@ -74,7 +74,7 @@ func (s *Store) SearchMemories(
 			&r.Description,
 			&r.Type,
 			&r.Scope,
-			&r.UpdatedAt,
+			&r.UpdateTime,
 			&r.Rank,
 			&r.ParentName,
 			&r.Snippet,

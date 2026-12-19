@@ -3,7 +3,7 @@ package web
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/filter"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/certificate_filter"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/web/certificate_page"
 	"maragu.dev/gomponents"
 	"maragu.dev/gomponents/html"
@@ -14,7 +14,7 @@ func (s *Server) certificates(
 	w http.ResponseWriter,
 	_ *http.Request,
 ) {
-	result, e := s.service.Certificates(filter.New())
+	result, e := s.service.Certificates(certificate_filter.New())
 	errors.PanicOnError(e)
 	s.view.RenderPage(
 		w,

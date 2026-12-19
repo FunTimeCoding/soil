@@ -2,31 +2,32 @@ package daemon
 
 import (
 	"github.com/funtimecoding/soil/pkg/generative/model_context/selection"
+	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/peer"
+	proxmoxFace "github.com/funtimecoding/soil/pkg/proxmox/face"
 	ssh "github.com/funtimecoding/soil/pkg/ssh/face"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/model_context"
-	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/peered"
-	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/reconciler"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/server"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/instance"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/web"
-	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/worker"
+	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/worker/hypervisor_observer"
 )
 
 type Daemon struct {
 	inventory    *instance.Inventory
-	pool         *pool.Pool[instance.Instance, *instance.Instance, *peered.Peered]
+	pool         *pool.Pool[instance.Instance, *instance.Instance, *instance_client.Client[proxmoxFace.ProxmoxClient]]
 	shells       *pool.Pool[instance.Instance, *instance.Instance, ssh.SSHClient]
 	selection    *selection.Selection
 	netbox       face.Client
 	netboxGuard  *peer.Guard
 	service      *service.Service
 	modelContext *model_context.Server
-	worker       *worker.Worker
-	reconciler   *reconciler.Reconciler
+	observer     *hypervisor_observer.Observer
+	reconcile    *operation_clock.Clock
 	web          *web.Server
 	server       *server.Server
 }

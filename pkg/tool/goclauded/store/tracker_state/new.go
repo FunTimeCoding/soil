@@ -5,11 +5,11 @@ import "time"
 func New(
 	identifier string,
 	payload string,
-	updatedAt time.Time,
+	updateTime time.Time,
 ) *Record {
 	return &Record{
 		Identifier: identifier,
 		Payload:    payload,
-		UpdatedAt:  updatedAt,
+		UpdateTime: updateTime,
 	}
 }

@@ -28,7 +28,7 @@ func (s *Store) TakePasskeyEnrolment(
 		return "", r.Error
 	}
 
-	if time.Since(row.CreatedAt) > constant.PasskeyEnrolmentTimeToLive {
+	if time.Since(row.CreateTime) > constant.PasskeyEnrolmentTimeToLive {
 		return "", nil
 	}
 

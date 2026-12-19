@@ -1,6 +1,7 @@
 package crap
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/crap/baseline"
 	"github.com/funtimecoding/soil/pkg/crap/constant"
@@ -11,7 +12,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/notation"
 )
 
-func Run(o *option.Report) int {
+func Run(x context.Context, o *option.Report) int {
 	i, okay := loadedIndex(o.Root, o.Patterns)
 
 	if !okay {
@@ -21,12 +22,12 @@ func Run(o *option.Report) int {
 	profile := o.Profile
 
 	if profile == "" {
-		profile = coverage.Run(o.Root, "", o.Patterns...)
+		profile = coverage.Run(x, o.Root, "", o.Patterns...)
 	}
 
 	r := Build(
 		i,
-		coverage.Functions(o.Root, profile),
+		coverage.Functions(x, o.Root, profile),
 		score.ParsePolicy(o.Missing),
 	)
 

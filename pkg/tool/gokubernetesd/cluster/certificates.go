@@ -56,12 +56,12 @@ func (c *Cluster) Certificates(
 		)
 		ready := resource.ExtractConditionStatus(cert.Object)
 		summary := response.CertificateSummary{
-			Name:      cert.GetName(),
-			Namespace: cert.GetNamespace(),
-			DnsNames:  join.CommaSpace(dnsNames),
-			Ready:     ready,
-			ExpiresAt: expiryTime,
-			Expires:   format.Expiry(expiryTime),
+			Name:       cert.GetName(),
+			Namespace:  cert.GetNamespace(),
+			DnsNames:   join.CommaSpace(dnsNames),
+			Ready:      ready,
+			ExpireTime: expiryTime,
+			Expires:    format.Expiry(expiryTime),
 		}
 		key := fmt.Sprintf("%s/%s", cert.GetNamespace(), cert.GetName())
 
@@ -75,7 +75,7 @@ func (c *Cluster) Certificates(
 	sort.Slice(
 		result,
 		func(i, j int) bool {
-			return result[i].ExpiresAt < result[j].ExpiresAt
+			return result[i].ExpireTime < result[j].ExpireTime
 		},
 	)
 

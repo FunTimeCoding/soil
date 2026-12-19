@@ -13,8 +13,8 @@ func (p *Page) facts() gomponents.Node {
 	return fact.New().
 		Row("Type", m.Type).
 		Row("Scope", component.ScopeName(m.Scope)).
-		RowNode("Created", stamp(m.CreatedAt)).
-		RowNode("Updated", stamp(m.UpdatedAt)).
+		RowNode("Created", stamp(m.CreateTime)).
+		RowNode("Updated", stamp(m.UpdateTime)).
 		Row("Active", fmt.Sprintf("%v", m.IsActive)).
 		Node()
 }

@@ -15,7 +15,7 @@ func (s *Store) Dismiss(
 			"identifier = ?",
 			identifier,
 		).Updates(
-			map[string]any{"state": state, "answered_at": s.clock()},
+			map[string]any{"state": state, "input_time": s.clock()},
 		).Error,
 	)
 }

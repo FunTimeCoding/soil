@@ -50,7 +50,7 @@ func (c *Collector) Collect(
 				constant.KindService,
 				"",
 				p.Name,
-				where,
+				*where,
 				now,
 			),
 		)

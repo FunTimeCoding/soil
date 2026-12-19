@@ -20,7 +20,7 @@ func (s *Service) StoreSize(
 		return 0, f
 	}
 
-	v, g := p.Guarded(x, plain, constant.DatabaseSizeQuery)
+	v, g := guarded(x, p, constant.DatabaseSizeQuery)
 
 	if g != nil {
 		return 0, g

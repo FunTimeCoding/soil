@@ -21,7 +21,7 @@ func (s *Server) listSeeds(
 				"name":        v.Name,
 				"path":        v.Path,
 				"position":    v.Position,
-				"modified_at": v.ModifiedAt,
+				"modify_time": v.ModifyTime,
 			},
 		)
 	}

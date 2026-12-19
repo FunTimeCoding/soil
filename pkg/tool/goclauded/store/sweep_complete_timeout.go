@@ -12,7 +12,7 @@ func (s *Store) SweepCompleteTimeout(cutoff time.Time) []session.Session {
 	errors.PanicOnError(
 		s.database.
 			Where(
-				"callsign IS NOT NULL AND callsign != '' AND last_seen < ? AND (last_active_at IS NULL OR last_active_at < ?) AND topic = '' AND timed_out = ''",
+				"callsign IS NOT NULL AND callsign != '' AND last_seen < ? AND (last_activity_time IS NULL OR last_activity_time < ?) AND topic = '' AND timed_out = ''",
 				cutoff,
 				cutoff,
 			).

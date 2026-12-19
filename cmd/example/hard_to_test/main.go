@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/basic/response"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
 	"github.com/funtimecoding/soil/pkg/brave"
@@ -12,7 +13,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/gitlab"
 	"github.com/funtimecoding/soil/pkg/kubernetes/client"
 	"github.com/funtimecoding/soil/pkg/kubernetes/markup"
-	"github.com/funtimecoding/soil/pkg/notifier/mattermost_notifier"
 	"github.com/funtimecoding/soil/pkg/project"
 	"github.com/funtimecoding/soil/pkg/prometheus/push"
 	"github.com/funtimecoding/soil/pkg/relational"
@@ -52,9 +52,8 @@ func main() {
 	client.MustNewContext("", "")
 	client.NewInCluster("")
 	chromium.NewCombined("")
-	brave.OpenProfileLink("", "", "")
+	brave.OpenProfileLink(context.Background(), "", "", "")
 	page.PrintBody(response.Body{})
 	strings.PrintTrim("")
-	mattermost_notifier.New(nil, "", "")
 	project.TemporaryPath("")
 }

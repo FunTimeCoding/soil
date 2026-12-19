@@ -44,7 +44,7 @@ func (s *Server) GetSessionWindow(
 				Identifier: b.Identifier,
 				Role:       b.Role,
 				Kind:       b.Kind,
-				At:         b.At,
+				At:         b.TurnTime,
 				Text:       b.Text,
 			},
 		)

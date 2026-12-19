@@ -8,12 +8,12 @@ import (
 func New(
 	authenticationSession string,
 	claims *jwt.IDTokenClaims,
-	requestedAt time.Time,
+	requestTime time.Time,
 ) *Session {
 	return &Session{
 		Claims:                claims,
 		Subject:               claims.Subject,
-		RequestedAt:           requestedAt.UTC(),
+		RequestedAt:           requestTime.UTC(),
 		AuthenticationSession: authenticationSession,
 	}
 }

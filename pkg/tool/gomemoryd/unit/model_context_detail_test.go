@@ -27,8 +27,8 @@ func TestGetMemoryCompactByDefault(t *testing.T) {
 	for _, key := range []string{
 		"provenance_file",
 		"provenance_hash",
-		"created_at",
-		"updated_at",
+		constant.CreateTimeField,
+		constant.UpdateTimeField,
 		"is_active",
 		constant.Type,
 		constant.Scope,
@@ -86,8 +86,8 @@ func TestGetMemoryGroupCompactByDefault(t *testing.T) {
 	child := children[0].(map[string]any)
 	assert.String(t, "shard", child[constant.MemoryName].(string))
 
-	if _, found := child["created_at"]; found {
-		t.Error("compact group child carries created_at")
+	if _, found := child[constant.CreateTimeField]; found {
+		t.Error("compact group child carries create_time")
 	}
 }
 
@@ -168,7 +168,7 @@ func TestSearchMemoriesCompactByDefault(t *testing.T) {
 	assert.Count(t, 1, results)
 	assert.String(t, "retry policy", results[0][constant.MemoryName].(string))
 
-	for _, key := range []string{constant.Type, "updated_at"} {
+	for _, key := range []string{constant.Type, constant.UpdateTimeField} {
 		if _, found := results[0][key]; found {
 			t.Errorf("compact search result carries %s", key)
 		}
@@ -223,8 +223,8 @@ func TestGetMemoryManyReturnsArray(t *testing.T) {
 	assert.String(t, "first", results[0][constant.MemoryName].(string))
 	assert.String(t, "second", results[1][constant.MemoryName].(string))
 
-	if _, found := results[0]["created_at"]; found {
-		t.Error("compact many-fetch carries created_at")
+	if _, found := results[0][constant.CreateTimeField]; found {
+		t.Error("compact many-fetch carries create_time")
 	}
 }
 
@@ -253,7 +253,7 @@ func TestProfileAlwaysTierCompact(t *testing.T) {
 	assert.StringContains(t, "## charlie (1)", always)
 	assert.StringContains(t, "charlie content", always)
 
-	for _, key := range []string{"created_at", "is_active", constant.Type} {
+	for _, key := range []string{constant.CreateTimeField, "is_active", constant.Type} {
 		assert.StringNotContains(t, key, always)
 	}
 }

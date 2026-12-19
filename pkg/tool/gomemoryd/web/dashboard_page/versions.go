@@ -17,7 +17,7 @@ func (p *Page) Versions() gomponents.Node {
 		rows = append(
 			rows,
 			html.Tr(
-				layout.TimeCell(soilTime.Parse(time.RFC3339, v.ChangedAt)),
+				layout.TimeCell(soilTime.Parse(time.RFC3339, v.ChangeTime)),
 				html.Td(gomponents.Text(v.ChangeType)),
 				html.Td(
 					html.A(

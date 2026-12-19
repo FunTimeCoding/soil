@@ -1,9 +1,9 @@
 package session
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/deletion_result"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/deletion"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/deletion_result"
 )
 
 func (s *Service) deleteCounts(r *session.Session) (*deletion_result.Result, error) {

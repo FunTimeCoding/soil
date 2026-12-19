@@ -11,9 +11,9 @@ func (s *Store) SetOpenIDConnectNonceUsed(
 	_ context.Context,
 	clientIdentifier string,
 	nonce string,
-	expiresAt time.Time,
+	expireTime time.Time,
 ) error {
-	fresh, e := s.markUsed(used_nonce.New(clientIdentifier, nonce, expiresAt))
+	fresh, e := s.markUsed(used_nonce.New(clientIdentifier, nonce, expireTime))
 
 	if e != nil {
 		return e

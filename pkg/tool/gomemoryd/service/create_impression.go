@@ -5,12 +5,12 @@ import "time"
 func (s *Service) CreateImpression(
 	content string,
 	source string,
-	capturedAt string,
+	captureTime string,
 ) (int64, error) {
 	at := s.clock().UTC()
 
-	if capturedAt != "" {
-		parsed, e := time.Parse(time.RFC3339, capturedAt)
+	if captureTime != "" {
+		parsed, e := time.Parse(time.RFC3339, captureTime)
 
 		if e != nil {
 			return 0, e

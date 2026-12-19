@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/unit/service_tester"
 	"github.com/funtimecoding/soil/pkg/web/authorization/actor"
 	"testing"
+	"time"
 )
 
 func TestServiceDeleteOfUnknownEntryIsNotFound(t *testing.T) {
@@ -22,6 +23,16 @@ func TestServiceRefusesEntryWithoutAction(t *testing.T) {
 	v.Action = ""
 	assert.True(t, validation.Is(o.Service.Add(v)))
 	assert.NotSignalled(t, c)
+}
+
+func TestServiceStampsCreateTime(t *testing.T) {
+	s := service_tester.New(t).Service
+	v := service_tester.Sample()
+	before := time.Now().Add(-time.Second)
+	assert.FatalOnError(t, s.Add(v))
+	stored, e := s.Entry(v.Identifier)
+	assert.FatalOnError(t, e)
+	assert.True(t, stored.CreateTime.After(before))
 }
 
 func TestServiceRefusesUpdateClearingAction(t *testing.T) {

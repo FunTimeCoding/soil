@@ -1,13 +1,14 @@
 package service_tester
 
 import (
+	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/proxmox/face"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	gonetboxdConstant "github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/peered"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/instance"
 )
@@ -23,10 +24,10 @@ func (o *Tester) Service() *service.Service {
 	l := logger.New(o.t.Context())
 	p := pool.New(
 		i,
-		func(n *instance.Instance) (*peered.Peered, error) {
+		func(n *instance.Instance) (*instance_client.Client[face.ProxmoxClient], error) {
 			c := o.Instance(n.Name).Hypervisor
 
-			return peered.New(
+			return instance_client.New[face.ProxmoxClient](
 				c,
 				peer.New(
 					join.Colon(constant.InstancePeer, n.Name),

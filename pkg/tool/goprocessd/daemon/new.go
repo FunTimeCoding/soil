@@ -10,7 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/procfile"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/server"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/service"
-	"github.com/funtimecoding/soil/pkg/tool/goprocessd/supervisor"
+	"github.com/funtimecoding/soil/pkg/tool/goprocessd/worker/process_supervisor"
 	"os"
 )
 
@@ -28,7 +28,7 @@ func New(
 		errors.Printf("warning: %s\n", f)
 	}
 
-	s := supervisor.New(entries, v, o.ProcfilePath, o.EnvrcPath)
+	s := process_supervisor.New(entries, v, o.ProcfilePath, o.EnvrcPath)
 	w := service.New(s)
 
 	return &Daemon{

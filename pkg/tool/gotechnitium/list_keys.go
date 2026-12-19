@@ -12,10 +12,10 @@ func listKeys(c *technitium.Client) *cobra.Command {
 		Short: "List TSIG keys and their algorithms, never their secrets",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			for _, k := range c.MustKeys() {
+			for _, k := range c.MustKeys(o.Context()) {
 				console.Format("%s %s\n", k.Name, k.Algorithm)
 			}
 		},

@@ -1,11 +1,13 @@
 package gopackage
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/system/linux/debian/packager"
 	"github.com/funtimecoding/soil/pkg/tool/gopackage/option"
 )
 
 func runDebian(
+	x context.Context,
 	directory string,
 	o *option.Debian,
 ) {
@@ -26,5 +28,5 @@ func runDebian(
 	}
 
 	p.MoveBinary()
-	p.Build()
+	p.Build(x)
 }

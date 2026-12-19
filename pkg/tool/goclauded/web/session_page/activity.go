@@ -6,8 +6,8 @@ import (
 )
 
 func activity(s *session.Session) time.Time {
-	if s.LastActiveAt.After(s.LastSeen) {
-		return s.LastActiveAt
+	if s.LastActivityTime.After(s.LastSeen) {
+		return s.LastActivityTime
 	}
 
 	return s.LastSeen

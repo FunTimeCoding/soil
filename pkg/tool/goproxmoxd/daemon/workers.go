@@ -15,8 +15,8 @@ func (d *Daemon) Workers() []face.Worker {
 	}
 
 	if d.netboxGuard == nil {
-		return append(result, d.worker)
+		return append(result, d.observer)
 	}
 
-	return append(result, d.netboxGuard, d.worker, d.reconciler)
+	return append(result, d.netboxGuard, d.observer, d.reconcile)
 }

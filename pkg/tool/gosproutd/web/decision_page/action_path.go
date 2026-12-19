@@ -10,7 +10,7 @@ import (
 func actionPath(
 	path string,
 	identifier uint,
-	kind constant.AnswerKind,
+	kind constant.InputKind,
 ) string {
 	parameters := url.Values{}
 	parameters.Set(

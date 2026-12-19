@@ -9,8 +9,8 @@ import (
 func Settled(now time.Time) *pulse.Reading {
 	r := pulse.New()
 	r.Unpulsed = 1
-	r.OldestAt = now.Add(-constant.QuietWindow - time.Minute)
-	r.NewestAt = now.Add(-constant.QuietWindow - time.Minute)
+	r.OldestInputTime = now.Add(-constant.QuietWindow - time.Minute)
+	r.NewestInputTime = now.Add(-constant.QuietWindow - time.Minute)
 
 	return r
 }

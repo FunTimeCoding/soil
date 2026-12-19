@@ -19,7 +19,7 @@ func (s *Server) PostGenerate(
 		date = *r.Body.Date
 	}
 
-	v, e := s.service.Generate(r.Body.Files, date)
+	v, e := s.service.Generate(x, r.Body.Files, date)
 
 	if validation.Is(e) {
 		return server.PostGenerate400JSONResponse(*error_response.New(e)), nil

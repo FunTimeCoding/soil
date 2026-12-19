@@ -1,21 +1,21 @@
 package outage_tracker
 
 import (
-	"github.com/funtimecoding/soil/pkg/peer/outage_tracker/edge"
-	"github.com/funtimecoding/soil/pkg/peer/outage_tracker/host"
+	"github.com/funtimecoding/soil/pkg/peer/outage_tracker/outage_edge"
+	"github.com/funtimecoding/soil/pkg/peer/outage_tracker/peer_state"
 )
 
 func (r *Tracker) Fail(
 	name string,
 	reason string,
-) *edge.Edge {
+) *outage_edge.Edge {
 	r.mutex.Lock()
 	defer r.mutex.Unlock()
-	h, present := r.hosts[name]
+	h, present := r.states[name]
 
 	if !present {
-		h = host.New(name)
-		r.hosts[name] = h
+		h = peer_state.New(name)
+		r.states[name] = h
 	}
 
 	if h.Down {
@@ -26,5 +26,5 @@ func (r *Tracker) Fail(
 	h.Since = r.clock()
 	h.Reason = reason
 
-	return edge.Down(name, reason)
+	return outage_edge.Down(name, reason)
 }

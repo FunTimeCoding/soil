@@ -11,10 +11,10 @@ func zoneOptions(c *technitium.Client) *cobra.Command {
 		Short: "Show a zone's dynamic update and zone transfer settings",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			printZoneOptions(c.MustZoneOptions(arguments[0]))
+			printZoneOptions(c.MustZoneOptions(o.Context(), arguments[0]))
 		},
 	}
 }

@@ -8,5 +8,5 @@ type Pulse struct {
 	FromName          string    `gorm:"column:from_name"`
 	Body              string    `gorm:"column:body"`
 	Consumed          bool      `gorm:"column:consumed"`
-	CreatedAt         time.Time `gorm:"column:created_at"`
+	CreateTime        time.Time `gorm:"column:create_time;autoCreateTime"`
 }

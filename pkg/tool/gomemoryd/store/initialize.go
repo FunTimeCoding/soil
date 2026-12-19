@@ -12,8 +12,8 @@ func initialize(database *sql.DB) {
 			content     TEXT NOT NULL,
 			description TEXT NOT NULL,
 			type        TEXT NOT NULL,
-			created_at  TEXT NOT NULL,
-			updated_at  TEXT NOT NULL,
+			create_time  TEXT NOT NULL,
+			update_time  TEXT NOT NULL,
 			embedding   BLOB,
 			is_active   INTEGER NOT NULL DEFAULT 1,
 			parent_identifier INTEGER REFERENCES memory(identifier)
@@ -25,7 +25,7 @@ func initialize(database *sql.DB) {
 			memory_identifier   INTEGER NOT NULL REFERENCES memory(identifier),
 			content     TEXT NOT NULL,
 			description TEXT NOT NULL,
-			changed_at  TEXT NOT NULL,
+			change_time  TEXT NOT NULL,
 			change_type TEXT NOT NULL
 		)`,
 		"CREATE INDEX IF NOT EXISTS idx_memory_version_memory ON memory_version(memory_identifier)",
@@ -38,7 +38,7 @@ func initialize(database *sql.DB) {
 		`CREATE TABLE IF NOT EXISTS memory_relation (
 			source_identifier  INTEGER NOT NULL REFERENCES memory(identifier),
 			target_identifier  INTEGER NOT NULL REFERENCES memory(identifier),
-			created_at TEXT NOT NULL,
+			create_time TEXT NOT NULL,
 			type TEXT NOT NULL DEFAULT '',
 			PRIMARY KEY (source_identifier, target_identifier)
 		)`,
@@ -75,7 +75,7 @@ func initialize(database *sql.DB) {
 			identifier  INTEGER PRIMARY KEY AUTOINCREMENT,
 			content    TEXT NOT NULL,
 			source     TEXT NOT NULL DEFAULT '',
-			created_at TEXT NOT NULL
+			create_time TEXT NOT NULL
 		)`,
 	}
 

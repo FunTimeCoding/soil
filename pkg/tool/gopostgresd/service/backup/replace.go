@@ -2,14 +2,15 @@ package backup
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
+	"github.com/funtimecoding/soil/pkg/postgres/face"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/inventory/instance"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/peered"
 )
 
 func (s *Service) replace(
 	x context.Context,
 	i *instance.Instance,
-	p *peered.Peered,
+	p *instance_client.Client[face.PostgresClient],
 	path string,
 ) error {
 	if e := connected(x, p); e != nil {

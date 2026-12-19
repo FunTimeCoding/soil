@@ -7,11 +7,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/github/mock_client"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/metric"
+	"github.com/funtimecoding/soil/pkg/tool/gogithubd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogithubd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gogithubd/option"
 	"github.com/funtimecoding/soil/pkg/tool/gogithubd/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gogithubd/unit/service_tester"
-	"github.com/funtimecoding/soil/pkg/tool/gogithubd/worker"
+	"github.com/funtimecoding/soil/pkg/tool/gogithubd/worker/workflow_observer"
 	"github.com/prometheus/client_golang/prometheus/testutil"
 	"go.uber.org/goleak"
 	"strings"
@@ -38,7 +39,7 @@ func TestClockGaugesOwnersLatestRuns(t *testing.T) {
 	)
 
 	for _, v := range s.Daemon().Workers() {
-		if w, okay := v.(*worker.Worker); okay {
+		if w, okay := v.(*workflow_observer.Observer); okay {
 			w.Poll()
 		}
 	}
@@ -54,7 +55,7 @@ func TestClockGaugesOwnersLatestRuns(t *testing.T) {
 github_workflow_run_status{branch="main",conclusion="success",owner="alfa",repo="bravo",workflow="release image"} 1
 `,
 			),
-			"github_workflow_run_status",
+			constant.RunStatusMetric,
 		),
 	)
 }

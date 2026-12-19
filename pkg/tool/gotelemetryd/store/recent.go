@@ -7,7 +7,7 @@ import (
 )
 
 func (s *Store) Recent(o *query_option.Option) ([]usage_event.Event, error) {
-	query := s.mapper.Order("created_at DESC")
+	query := s.mapper.Order("create_time DESC")
 
 	if o.Tool != "" {
 		query = query.Where("tool = ?", o.Tool)
@@ -29,7 +29,7 @@ func (s *Store) Recent(o *query_option.Option) ([]usage_event.Event, error) {
 		t, e := time.Parse(time.RFC3339, o.Start)
 
 		if e == nil {
-			query = query.Where("created_at >= ?", t)
+			query = query.Where("create_time >= ?", t)
 		}
 	}
 
@@ -37,7 +37,7 @@ func (s *Store) Recent(o *query_option.Option) ([]usage_event.Event, error) {
 		t, e := time.Parse(time.RFC3339, o.End)
 
 		if e == nil {
-			query = query.Where("created_at <= ?", t)
+			query = query.Where("create_time <= ?", t)
 		}
 	}
 

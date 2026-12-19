@@ -131,8 +131,8 @@ func TestPasskeyUseRecorded(t *testing.T) {
 	c.Authenticator.SignCount = 8
 	c.Flags.BackupState = false
 	c.Authenticator.CloneWarning = true
-	usedAt := time.Now().Add(time.Hour)
-	p.RecordUse(c, usedAt)
+	useTime := time.Now().Add(time.Hour)
+	p.RecordUse(c, useTime)
 	assert.FatalOnError(t, s.RecordPasskeyUse(p))
 	result, e := s.UserPasskeys("user-1", "localhost")
 	assert.FatalOnError(t, e)
@@ -140,5 +140,5 @@ func TestPasskeyUseRecorded(t *testing.T) {
 	assert.Integer(t, 8, int(result[0].SignCount))
 	assert.False(t, result[0].BackupState)
 	assert.True(t, result[0].CloneWarning)
-	assert.True(t, result[0].LastUsedAt.Equal(usedAt))
+	assert.True(t, result[0].LastUseTime.Equal(useTime))
 }

@@ -9,6 +9,9 @@ const (
 	UnownedNotification    = "unowned_notification"
 	StaleCallsign          = "stale_callsign"
 	MigrationIncomplete    = "migration_incomplete"
+
+	FindingsMetric = "goclauded_findings"
+	FindingsHelp   = "Inconsistencies found in the coordination state, by kind."
 )
 
 var FindingKinds = []string{

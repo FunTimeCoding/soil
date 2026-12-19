@@ -32,13 +32,13 @@ func (s *Service) RefreshSession(
 			time.RFC3339Nano,
 			state.FirstTimestamp,
 		); e == nil {
-			updates["started_at"] = t
+			updates[constant.StartTimeColumn] = t
 		}
 	}
 
 	if state.LastTimestamp != "" {
 		if t, e := time.Parse(time.RFC3339Nano, state.LastTimestamp); e == nil {
-			updates["last_active_at"] = t
+			updates[constant.LastActivityTimeColumn] = t
 		}
 	}
 

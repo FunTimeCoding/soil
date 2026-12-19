@@ -407,6 +407,11 @@ const FixtureDeviceTypeList = `{
   ]
 }`
 
+const (
+	FixturePagedNextFormat = "http://example/api/dcim/device-roles/?limit=1&offset=%d"
+	FixturePagedRowLocator = "http://example/api/dcim/device-roles/1/"
+)
+
 const FixtureDeviceRoleList = `{
   "count": 1,
   "results": [

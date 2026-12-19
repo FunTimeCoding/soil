@@ -15,9 +15,9 @@ func migrateForeignKeys(d *gorm.DB) {
 				REFERENCES session(identifier) ON DELETE CASCADE,
 			kind TEXT,
 			actor TEXT,
-			created_at DATETIME
+			create_time DATETIME
 		)`,
-		"identifier, session_identifier, kind, actor, created_at",
+		"identifier, session_identifier, kind, actor, create_time",
 	)
 	addForeignKeys(
 		d,
@@ -30,11 +30,11 @@ func migrateForeignKeys(d *gorm.DB) {
 			kind TEXT,
 			topic TEXT,
 			summary TEXT,
-			created_at DATETIME,
+			create_time DATETIME,
 			sequence INTEGER,
-			completed_at DATETIME
+			complete_time DATETIME
 		)`,
-		"identifier, session_identifier, name, kind, topic, summary, created_at, sequence, completed_at",
+		"identifier, session_identifier, name, kind, topic, summary, create_time, sequence, complete_time",
 	)
 	addForeignKeys(
 		d,
@@ -45,9 +45,9 @@ func migrateForeignKeys(d *gorm.DB) {
 				REFERENCES session(identifier) ON DELETE CASCADE,
 			name TEXT,
 			body TEXT,
-			created_at DATETIME
+			create_time DATETIME
 		)`,
-		"identifier, session_identifier, name, body, created_at",
+		"identifier, session_identifier, name, body, create_time",
 	)
 	addForeignKeys(
 		d,
@@ -74,9 +74,9 @@ func migrateForeignKeys(d *gorm.DB) {
 			from_name TEXT,
 			body TEXT,
 			consumed NUMERIC,
-			created_at DATETIME
+			create_time DATETIME
 		)`,
-		"identifier, session_identifier, from_name, body, consumed, created_at",
+		"identifier, session_identifier, from_name, body, consumed, create_time",
 	)
 	addForeignKeys(
 		d,
@@ -91,9 +91,9 @@ func migrateForeignKeys(d *gorm.DB) {
 			name TEXT,
 			tier TEXT,
 			query TEXT,
-			occurred_at DATETIME,
+			load_time DATETIME,
 			UNIQUE (session_identifier, call_identifier, reference)
 		)`,
-		"identifier, session_identifier, call_identifier, reference, kind, name, tier, query, occurred_at",
+		"identifier, session_identifier, call_identifier, reference, kind, name, tier, query, load_time",
 	)
 }

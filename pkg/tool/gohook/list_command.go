@@ -12,10 +12,10 @@ func listCommand(root string) *cobra.Command {
 		Short: "Show hooks, jobs and the change range each hook would use",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
-			List(configuration.Load(root))
+			List(c.Context(), configuration.Load(root))
 		},
 	}
 }

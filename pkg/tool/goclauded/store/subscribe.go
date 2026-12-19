@@ -29,7 +29,7 @@ func (s *Store) Subscribe(
 	result := subscription.Stub()
 	result.Name = name
 	result.Kinds = join.Comma(kinds)
-	result.CreatedAt = now
+	result.CreateTime = now
 	result.LastSeen = now
 
 	if e := s.database.Create(result).Error; e != nil {

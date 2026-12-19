@@ -1,11 +1,13 @@
 package mock_notifier
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/strings/join/key_value"
 )
 
 func (n *Notifier) Notify(
+	_ context.Context,
 	f string,
 	a ...any,
 ) {

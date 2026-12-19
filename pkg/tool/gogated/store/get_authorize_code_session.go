@@ -32,7 +32,7 @@ func (s *Store) GetAuthorizeCodeSession(
 		row.GrantedAudiences,
 		row.Session,
 		row.Form,
-		row.RequestedAt,
+		row.RequestTime,
 		i,
 		func(identifier string) (oauth2.Client, error) {
 			return s.getClientInternal(identifier)

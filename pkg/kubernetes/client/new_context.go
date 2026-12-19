@@ -1,10 +1,6 @@
 package client
 
-import (
-	"github.com/funtimecoding/soil/pkg/kubernetes/client/client_configuration"
-	"github.com/funtimecoding/soil/pkg/kubernetes/client/operation"
-	"k8s.io/apimachinery/pkg/apis/meta/v1"
-)
+import "github.com/funtimecoding/soil/pkg/kubernetes/client/client_configuration"
 
 func NewContext(
 	configurationPath string,
@@ -20,12 +16,6 @@ func NewContext(
 
 	if f != nil {
 		return nil, f
-	}
-
-	_, g := operation.Node(result.client).List(result.context, v1.ListOptions{})
-
-	if g != nil {
-		return nil, g
 	}
 
 	return result, nil

@@ -1,6 +1,7 @@
 package daemon
 
 import (
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/peer"
 	provision "github.com/funtimecoding/soil/pkg/provision/face"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model_context"
@@ -14,7 +15,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/vulnerability"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/web"
 	"github.com/funtimecoding/soil/pkg/vulnerability/face"
-	"github.com/funtimecoding/soil/pkg/worker"
 	"gorm.io/gorm"
 	"sync"
 )
@@ -35,12 +35,12 @@ type Daemon struct {
 	remediation      *remediation.Service
 	modelContext     *model_context.Server
 	web              *web.Server
-	clock            *worker.Worker
-	scoreClock       *worker.Worker
+	clock            *operation_clock.Clock
+	scoreClock       *operation_clock.Clock
 	ansible          provision.Client
 	ansibleGuard     *peer.Guard
 	feed             *feed.Service
-	feedClock        *worker.Worker
+	feedClock        *operation_clock.Clock
 	closeOnce        sync.Once
 	server           *server.Server
 }

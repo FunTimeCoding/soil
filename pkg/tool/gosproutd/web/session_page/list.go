@@ -27,7 +27,7 @@ func List(sessions []*session.Session) gomponents.Node {
 						html.Strong(gomponents.Textf("%d", v.Bumped)),
 					),
 				),
-				layout.TimeCell(v.LastAt),
+				layout.TimeCell(v.UpdateTime),
 			),
 		)
 	}

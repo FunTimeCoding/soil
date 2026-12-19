@@ -1,14 +1,16 @@
 package technitium
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/technitium/constant"
 	"github.com/funtimecoding/soil/pkg/technitium/policy"
 	"github.com/funtimecoding/soil/pkg/technitium/response"
 	"net/url"
 )
 
-func (c *Client) SetZoneOptions(o *response.ZoneOptions) error {
+func (c *Client) SetZoneOptions(x context.Context, o *response.ZoneOptions) error {
 	return c.post(
+		x,
 		constant.ZoneOptionsSetPath,
 		url.Values{
 			constant.ZoneParameter:          {o.Name},

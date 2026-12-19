@@ -1,6 +1,7 @@
 package gohook_tester
 
 import (
+	"context"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/git"
 	"github.com/funtimecoding/soil/pkg/strings/join"
@@ -16,6 +17,7 @@ func buildBinary() string {
 	r := run.New()
 	r.Directory = git.FindDirectory()
 	r.Start(
+		context.Background(),
 		soil.Go,
 		soil.Build,
 		soil.OutputArgument,

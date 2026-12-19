@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/utilization/credential"
 	soilTime "github.com/funtimecoding/soil/pkg/time"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/usage_result"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/usage_result"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"maragu.dev/gomponents"
 	"maragu.dev/gomponents/html"
@@ -33,7 +33,7 @@ func Note(
 			items,
 			fmt.Sprintf(
 				"credential expired %s, start a Claude Code session to refresh",
-				soilTime.FormatCompact(c.ExpiresAt),
+				soilTime.FormatCompact(c.ExpireTime),
 			),
 		)
 	}

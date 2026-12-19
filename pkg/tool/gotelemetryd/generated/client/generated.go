@@ -16,15 +16,15 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
-// Defines values for GetSummaryParamsGroupBy.
+// Defines values for GetSummaryParamsDimension.
 const (
-	Kind    GetSummaryParamsGroupBy = "kind"
-	Surface GetSummaryParamsGroupBy = "surface"
-	Tool    GetSummaryParamsGroupBy = "tool"
+	Kind    GetSummaryParamsDimension = "kind"
+	Surface GetSummaryParamsDimension = "surface"
+	Tool    GetSummaryParamsDimension = "tool"
 )
 
-// Valid indicates whether the value is a known member of the GetSummaryParamsGroupBy enum.
-func (e GetSummaryParamsGroupBy) Valid() bool {
+// Valid indicates whether the value is a known member of the GetSummaryParamsDimension enum.
+func (e GetSummaryParamsDimension) Valid() bool {
 	switch e {
 	case Kind:
 		return true
@@ -46,7 +46,7 @@ type ErrorResponse struct {
 // EventEntry defines model for EventEntry.
 type EventEntry struct {
 	Actor      string             `json:"actor"`
-	CreatedAt  string             `json:"created_at"`
+	CreateTime string             `json:"create_time"`
 	Detail     *map[string]string `json:"detail,omitempty"`
 	DurationMs *int               `json:"duration_ms,omitempty"`
 	Id         int                `json:"id"`
@@ -86,21 +86,21 @@ type GetEventsParams struct {
 	Surface *string `form:"surface,omitempty" json:"surface,omitempty"`
 	Actor   *string `form:"actor,omitempty" json:"actor,omitempty"`
 	Kind    *string `form:"kind,omitempty" json:"kind,omitempty"`
-	Since   *string `form:"since,omitempty" json:"since,omitempty"`
-	Until   *string `form:"until,omitempty" json:"until,omitempty"`
+	Start   *string `form:"start,omitempty" json:"start,omitempty"`
+	End     *string `form:"end,omitempty" json:"end,omitempty"`
 	Limit   *int    `form:"limit,omitempty" json:"limit,omitempty"`
 	Offset  *int    `form:"offset,omitempty" json:"offset,omitempty"`
 }
 
 // GetSummaryParams defines parameters for GetSummary.
 type GetSummaryParams struct {
-	Since   *string                  `form:"since,omitempty" json:"since,omitempty"`
-	Until   *string                  `form:"until,omitempty" json:"until,omitempty"`
-	GroupBy *GetSummaryParamsGroupBy `form:"group_by,omitempty" json:"group_by,omitempty"`
+	Start     *string                    `form:"start,omitempty" json:"start,omitempty"`
+	End       *string                    `form:"end,omitempty" json:"end,omitempty"`
+	Dimension *GetSummaryParamsDimension `form:"dimension,omitempty" json:"dimension,omitempty"`
 }
 
-// GetSummaryParamsGroupBy defines parameters for GetSummary.
-type GetSummaryParamsGroupBy string
+// GetSummaryParamsDimension defines parameters for GetSummary.
+type GetSummaryParamsDimension string
 
 // PostEventJSONRequestBody defines body for PostEvent for application/json ContentType.
 type PostEventJSONRequestBody = EventRequest
@@ -324,9 +324,9 @@ func NewGetEventsRequest(server string, params *GetEventsParams) (*http.Request,
 
 		}
 
-		if params.Since != nil {
+		if params.Start != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "since", *params.Since, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "start", *params.Start, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -336,9 +336,9 @@ func NewGetEventsRequest(server string, params *GetEventsParams) (*http.Request,
 
 		}
 
-		if params.Until != nil {
+		if params.End != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "until", *params.Until, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "end", *params.End, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -454,9 +454,9 @@ func NewGetSummaryRequest(server string, params *GetSummaryParams) (*http.Reques
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
-		if params.Since != nil {
+		if params.Start != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "since", *params.Since, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "start", *params.Start, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -466,9 +466,9 @@ func NewGetSummaryRequest(server string, params *GetSummaryParams) (*http.Reques
 
 		}
 
-		if params.Until != nil {
+		if params.End != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "until", *params.Until, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "end", *params.End, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -478,9 +478,9 @@ func NewGetSummaryRequest(server string, params *GetSummaryParams) (*http.Reques
 
 		}
 
-		if params.GroupBy != nil {
+		if params.Dimension != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "group_by", *params.GroupBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dimension", *params.Dimension, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {

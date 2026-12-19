@@ -12,7 +12,6 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
-	"time"
 
 	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"github.com/oapi-codegen/runtime"
@@ -20,9 +19,8 @@ import (
 
 // Claim defines model for Claim.
 type Claim struct {
-	CreatedAt time.Time `json:"created_at"`
-	Item      string    `json:"item"`
-	Owner     string    `json:"owner"`
+	Item  string `json:"item"`
+	Owner string `json:"owner"`
 }
 
 // ClaimRequest defines model for ClaimRequest.

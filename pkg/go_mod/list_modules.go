@@ -1,6 +1,7 @@
 package go_mod
 
 import (
+	"context"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/go_mod/response"
 	"github.com/funtimecoding/soil/pkg/notation"
@@ -8,6 +9,7 @@ import (
 )
 
 func ListModules(
+	x context.Context,
 	path string,
 	modules []string,
 	verbose bool,
@@ -20,6 +22,7 @@ func ListModules(
 	r.Directory = path
 	r.Verbose = verbose
 	r.Start(
+		x,
 		append(
 			[]string{
 				soil.Go,

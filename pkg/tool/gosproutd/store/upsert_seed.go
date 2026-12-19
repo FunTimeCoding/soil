@@ -11,7 +11,7 @@ func (s *Store) UpsertSeed(
 	path string,
 	contentHash string,
 	content string,
-	modifiedAt time.Time,
+	modifyTime time.Time,
 ) {
 	var existing seed.Seed
 	result := s.mapper.Where("path = ?", path).Limit(1).Find(&existing)
@@ -30,7 +30,7 @@ func (s *Store) UpsertSeed(
 					contentHash,
 					content,
 					maxPosition+1,
-					modifiedAt,
+					modifyTime,
 				),
 			).Error,
 		)
@@ -38,8 +38,8 @@ func (s *Store) UpsertSeed(
 		return
 	}
 
-	if existing.ContentHash != contentHash || !existing.ModifiedAt.Equal(
-		modifiedAt,
+	if existing.ContentHash != contentHash || !existing.ModifyTime.Equal(
+		modifyTime,
 	) {
 		errors.PanicOnError(
 			s.mapper.Model(&existing).Updates(
@@ -47,7 +47,7 @@ func (s *Store) UpsertSeed(
 					"name":         name,
 					"content_hash": contentHash,
 					"content":      content,
-					"modified_at":  modifiedAt,
+					"modify_time":  modifyTime,
 				},
 			).Error,
 		)

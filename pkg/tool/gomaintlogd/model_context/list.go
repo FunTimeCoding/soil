@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/notation"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/types/filter"
+	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/types/entry_filter"
 	"github.com/mark3labs/mcp-go/mcp"
 	"time"
 )
@@ -15,45 +15,45 @@ func (s *Server) list(
 	x context.Context,
 	r mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
-	filter := filter.New()
+	f := entry_filter.New()
 
 	if y := r.GetString(constant.System, ""); y != "" {
-		filter.System = y
+		f.System(y)
 	}
 
 	if v := r.GetString(constant.Service, ""); v != "" {
-		filter.Service = v
+		f.Service(v)
 	}
 
 	if u := r.GetString(constant.Actor, ""); u != "" {
-		filter.Actor = u
+		f.Actor(u)
 	}
 
-	if since := r.GetString(constant.Start, ""); since != "" {
-		i, parseFail := time.Parse(time.RFC3339, since)
+	if start := r.GetString(constant.Start, ""); start != "" {
+		i, parseFail := time.Parse(time.RFC3339, start)
 
 		if parseFail != nil {
-			return response.Fail("invalid since format: %v", parseFail)
+			return response.Fail("invalid start format: %v", parseFail)
 		}
 
-		filter.Window.WithStart(i)
+		f.Start(i)
 	}
 
-	if until := r.GetString(constant.End, ""); until != "" {
-		u, parseFail := time.Parse(time.RFC3339, until)
+	if end := r.GetString(constant.End, ""); end != "" {
+		u, parseFail := time.Parse(time.RFC3339, end)
 
 		if parseFail != nil {
-			return response.Fail("invalid until format: %v", parseFail)
+			return response.Fail("invalid end format: %v", parseFail)
 		}
 
-		filter.Window.WithEnd(u)
+		f.End(u)
 	}
 
-	if l := r.GetFloat(generativeConstant.ParameterLimit, 0); l > 0 {
-		filter.Limit = int(l)
+	if l := r.GetFloat(generativeConstant.ParameterLimit, 0); l != 0 {
+		f.Limit(int(l))
 	}
 
-	entries, e := s.service.Entries(filter)
+	entries, e := s.service.Entries(f)
 
 	if e != nil {
 		return s.answer(x, e)

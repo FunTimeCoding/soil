@@ -21,7 +21,7 @@ func (p *Page) completions() gomponents.Node {
 		rows = append(
 			rows,
 			html.Tr(
-				layout.TimeCell(c.CreatedAt),
+				layout.TimeCell(c.CreateTime),
 				html.Td(badge.New(c.Kind).Quiet().Node()),
 				html.Td(gomponents.Text(c.Topic)),
 				html.Td(html.Small(gomponents.Text(c.Summary))),

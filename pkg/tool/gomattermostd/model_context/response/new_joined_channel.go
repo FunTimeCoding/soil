@@ -5,13 +5,13 @@ func NewJoinedChannel(
 	name string,
 	displayName string,
 	kind string,
-	lastPostAt string,
+	lastPostTime string,
 ) *JoinedChannel {
 	return &JoinedChannel{
-		Identifier:  identifier,
-		Name:        name,
-		DisplayName: displayName,
-		Type:        kind,
-		LastPostAt:  lastPostAt,
+		Identifier:   identifier,
+		Name:         name,
+		DisplayName:  displayName,
+		Type:         kind,
+		LastPostTime: lastPostTime,
 	}
 }

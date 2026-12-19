@@ -5,13 +5,13 @@ import "time"
 func New(
 	percent int,
 	reset string,
-	resetAt *time.Time,
-	createdAt time.Time,
+	resetTime *time.Time,
+	createTime time.Time,
 ) *Snapshot {
 	return &Snapshot{
-		Percent:   percent,
-		Reset:     reset,
-		ResetAt:   resetAt,
-		CreatedAt: createdAt,
+		Percent:    percent,
+		Reset:      reset,
+		ResetTime:  resetTime,
+		CreateTime: createTime,
 	}
 }

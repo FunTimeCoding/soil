@@ -4,8 +4,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert"
 	"github.com/funtimecoding/soil/pkg/prometheus/rule"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/alert_convert"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/metric_convert"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/convert/alert_convert"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/convert/metric_convert"
 	"github.com/prometheus/client_golang/api/prometheus/v1"
 	"testing"
 )

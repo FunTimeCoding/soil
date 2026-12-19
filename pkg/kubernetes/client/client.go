@@ -1,7 +1,6 @@
 package client
 
 import (
-	"context"
 	"k8s.io/client-go/dynamic"
 	"k8s.io/client-go/kubernetes"
 	"k8s.io/client-go/rest"
@@ -10,7 +9,6 @@ import (
 
 type Client struct {
 	clients       map[string]*Client
-	context       context.Context
 	cluster       string
 	configuration *rest.Config
 	client        kubernetes.Interface

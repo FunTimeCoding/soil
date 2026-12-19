@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/requester"
 	"github.com/funtimecoding/soil/pkg/web/requester/request"
+	"github.com/funtimecoding/soil/pkg/web/unit/cancelling_transport"
 	"github.com/funtimecoding/soil/pkg/web/upstream_server"
 	"net/http"
 	"testing"
@@ -43,4 +44,16 @@ func TestCancelledCallStopsWaitingOutRetryDelay(t *testing.T) {
 		},
 	)
 	assert.True(t, errors.Canceled(e))
+}
+
+func TestCallCancelledBeforeRetryableAnswerArrivesReturnsCancellation(
+	t *testing.T,
+) {
+	x, cancel := context.WithCancel(t.Context())
+	p := cancelling_transport.New(http.StatusServiceUnavailable, cancel)
+	r := requester.NewAbsolute().WithClient(p.Client())
+	t.Cleanup(r.Close)
+	_, e := r.Bytes(x, request.Absolute("http://upstream.test/"))
+	assert.True(t, errors.Canceled(e))
+	assert.Integer(t, 1, p.Trips())
 }

@@ -15,10 +15,10 @@ func kubernetesEventCommand(c *Clients) *cobra.Command {
 		Short: "Kubernetes events, after deleting old and irrelevant ones when cleaning",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			m *cobra.Command,
 			_ []string,
 		) {
-			event.Check(o, c.Kubernetes())
+			event.Check(m.Context(), o, c.Kubernetes())
 		},
 	}
 	f := result.Flags()

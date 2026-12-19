@@ -19,7 +19,7 @@ func memoryLoad(
 	result.Reference = strconv.FormatInt(entry.Identifier, 10)
 	result.Kind = constant.LoadKindMemory
 	result.Name = entry.Name
-	result.OccurredAt = callTime(c)
+	result.LoadTime = callTime(c)
 
 	return result
 }

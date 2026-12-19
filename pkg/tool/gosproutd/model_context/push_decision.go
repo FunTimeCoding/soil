@@ -14,7 +14,7 @@ func (s *Server) pushDecision(
 ) (*mcp.CallToolResult, error) {
 	d, e := s.service.PushDecision(
 		a.Session,
-		a.Question,
+		a.Prompt,
 		a.DefaultAction,
 		a.Options,
 		a.Frames,

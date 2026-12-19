@@ -17,7 +17,7 @@ func Utilization(x context.Context) {
 		return
 	}
 
-	c := utilization.ReadCredential(system.Home())
+	c := utilization.ReadCredential(x, system.Home())
 
 	if c == nil {
 		console.Line("no credential found")
@@ -29,7 +29,7 @@ func Utilization(x context.Context) {
 		"Subscription: %s  Tier: %s  Expires: %s\n",
 		c.SubscriptionType,
 		c.RateLimitTier,
-		c.ExpiresAt.Local().Format(time.RFC3339),
+		c.ExpireTime.Local().Format(time.RFC3339),
 	)
 
 	if c.Expired(time.Now()) {

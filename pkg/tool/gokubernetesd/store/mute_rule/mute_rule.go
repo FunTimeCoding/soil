@@ -7,5 +7,5 @@ type MuteRule struct {
 	Reason     string    `gorm:"column:reason"`
 	Message    string    `gorm:"column:message"`
 	Cluster    string    `gorm:"column:cluster"`
-	CreatedAt  time.Time `gorm:"column:created_at"`
+	CreateTime time.Time `gorm:"column:create_time"`
 }

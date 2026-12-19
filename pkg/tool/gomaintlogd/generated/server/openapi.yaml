@@ -23,13 +23,13 @@ paths:
         required: false
         schema:
           type: string
-      - name: since
+      - name: start
         in: query
         required: false
         schema:
           type: string
           format: date-time
-      - name: until
+      - name: end
         in: query
         required: false
         schema:
@@ -49,6 +49,12 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/EntryResponse"
+        "400":
+          description: Entries refused, the limit is not above zero.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "500":
           description: Failed to query entries.
           content:
@@ -192,7 +198,7 @@ components:
           type: string
         description:
           type: string
-        created_at:
+        create_time:
           type: string
           format: date-time
     PostEntryRequest:

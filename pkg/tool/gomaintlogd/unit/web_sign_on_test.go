@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/types/entry_filter"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/unit/base"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"io"
@@ -96,7 +97,10 @@ func TestSignedInEntryRecordsUserShownByName(t *testing.T) {
 		"Entry added: restart by Alfa Bravo",
 		string(added),
 	)
-	listed, i := s.MaintenanceClient().GetEntries(t.Context(), nil)
+	listed, i := s.MaintenanceClient().GetEntries(
+		t.Context(),
+		entry_filter.New(),
+	)
 	assert.FatalOnError(t, i)
 	assert.Count(t, 1, listed)
 	assert.String(t, "user", listed[0].ActorKind)
@@ -110,7 +114,10 @@ func TestUnsignedEntryKeepsTypedNameAsSession(t *testing.T) {
 		constant.AddEntryPath,
 		url.Values{constant.Action: {"restart"}, constant.Actor: {"Delta"}},
 	)
-	listed, e := s.MaintenanceClient().GetEntries(t.Context(), nil)
+	listed, e := s.MaintenanceClient().GetEntries(
+		t.Context(),
+		entry_filter.New(),
+	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, listed)
 	assert.String(t, "session", listed[0].ActorKind)

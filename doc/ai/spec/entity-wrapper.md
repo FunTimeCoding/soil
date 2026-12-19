@@ -45,8 +45,12 @@ where goaudit expects them, not inside the entity package.
 
 ## Paging
 
-An upstream that pages gets a generic `page.Page[T]` and client methods in
-pairs: `LinksPage(page)` returns one page, and `Links()` calls it in a loop to
+An upstream that pages is fetched whole behind each list read, through one
+loop of its own generic over the row type, which stops on the upstream's own
+signal of more - a next link or a cursor, never a short page
+(`go:pkg/netbox.Client.DeviceRoles`). Where an edge answers a page at a time,
+that collection also gets its page read, in pairs: a generic `page.Page[T]`,
+`LinksPage(page)` returning one page, and `Links()` calling it in a loop to
 fetch everything. MCP tools convert their offset to a page number; REST passes
 the page number through.
 

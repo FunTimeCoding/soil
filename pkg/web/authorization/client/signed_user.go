@@ -32,8 +32,8 @@ func signedUser(
 		expiry,
 	)
 
-	if claims.AuthenticatedAt > 0 {
-		result.AuthenticatedAt = time.Unix(claims.AuthenticatedAt, 0)
+	if claims.AuthenticationTime > 0 {
+		result.AuthenticationTime = time.Unix(claims.AuthenticationTime, 0)
 	}
 
 	return result, nil

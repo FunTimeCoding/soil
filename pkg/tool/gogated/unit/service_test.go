@@ -4,12 +4,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/login_session"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/types/user_query"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/unit/base"
-	"github.com/funtimecoding/soil/pkg/worker"
 	"testing"
 	"time"
 )
@@ -50,7 +50,7 @@ func TestCleanDropsOnlyExpiredLoginSessions(t *testing.T) {
 		b.Database().Model(login_session.Stub()).
 			Where("identifier = ?", stale).
 			Update(
-				"created_at",
+				constant.CreateTimeColumn,
 				time.Now().Add(-2*constant.LoginSessionTimeToLive),
 			).Error,
 	)
@@ -66,7 +66,7 @@ func TestCleanTickReportsEachFailure(t *testing.T) {
 	v := b.Service()
 	relational.CloseMapper(b.Database())
 	r := memory.New()
-	owned := worker.New(v.Clean, logger.New(t.Context()), r, time.Hour)
+	owned := operation_clock.New(v.Clean, logger.New(t.Context()), r, time.Hour)
 	defer owned.Close()
 	owned.Poll()
 	assert.Count(t, 5, r.Events())

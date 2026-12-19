@@ -17,14 +17,14 @@ func TestRunStart(t *testing.T) {
 	r1 := run.New()
 	assert.True(t, r1.Panic)
 	r1.Panic = false
-	r1.Start("echo", constant.FixtureEchoText)
+	r1.Start(t.Context(), "echo", constant.FixtureEchoText)
 	assert.FatalOnError(t, r1.Error)
 	assert.String(t, "test", r1.OutputString)
 	assert.String(t, "", r1.ErrorString)
 	assert.Integer(t, 0, r1.Exit)
 	r2 := run.New()
 	r2.Panic = false
-	r2.Start("nonexistent")
+	r2.Start(t.Context(), "nonexistent")
 	assert.Error(t, r2.Error)
 	assert.String(t, "", r2.OutputString)
 	assert.String(t, "", r2.ErrorString)
@@ -48,7 +48,12 @@ func TestRunStart(t *testing.T) {
 func TestStartFailureCarriesCommandError(t *testing.T) {
 	assert.WindowsSkip(t)
 	c := run.New().NoPanic()
-	c.Start(constant.Shell, constant.ShellCommand, "echo oops >&2; exit 3")
+	c.Start(
+		t.Context(),
+		constant.Shell,
+		constant.ShellCommand,
+		"echo oops >&2; exit 3",
+	)
 	assert.Error(t, c.Error)
 	assert.Integer(t, 3, c.Exit)
 	assert.True(t, command.Is(c.Error))
@@ -66,7 +71,12 @@ func TestRunPanicMode(t *testing.T) {
 	assert.Panic(
 		t,
 		func() {
-			run.New().Start(constant.Shell, constant.ShellCommand, "exit 7")
+			run.New().Start(
+				t.Context(),
+				constant.Shell,
+				constant.ShellCommand,
+				"exit 7",
+			)
 		},
 	)
 }
@@ -77,7 +87,7 @@ func TestRunDirectory(t *testing.T) {
 	errors.PanicOnError(e)
 	r := run.New()
 	r.Directory = directory
-	output := r.Start(constant.Shell, constant.ShellCommand, "pwd")
+	output := r.Start(t.Context(), constant.Shell, constant.ShellCommand, "pwd")
 	assert.String(t, directory, strings.TrimSpace(output))
 }
 
@@ -86,6 +96,7 @@ func TestRunEnvironment(t *testing.T) {
 	r := run.New()
 	r.Environment("INTEGRATION_VALUE", "expected")
 	output := r.Start(
+		t.Context(),
 		constant.Shell,
 		constant.ShellCommand,
 		"echo $INTEGRATION_VALUE",
@@ -98,6 +109,7 @@ func TestRunSetEnvironment(t *testing.T) {
 	r := run.New()
 	r.SetEnvironment([]string{"INTEGRATION_ONLY=replaced"})
 	output := r.Start(
+		t.Context(),
 		constant.Shell,
 		constant.ShellCommand,
 		"echo $INTEGRATION_ONLY:$HOME",
@@ -109,7 +121,7 @@ func TestRunInput(t *testing.T) {
 	assert.WindowsSkip(t)
 	r := run.New()
 	r.Input = strings.NewReader("first\nsecond\n")
-	output := r.Start("cat")
+	output := r.Start(t.Context(), "cat")
 	assert.FatalOnError(t, r.Error)
 	assert.String(t, "first\nsecond", output)
 	assert.String(t, "first\nsecond", r.OutputString)
@@ -122,7 +134,7 @@ func TestRunInputWithWriters(t *testing.T) {
 	r.NoPanic()
 	r.Input = strings.NewReader("banana\napple\ncherry\n")
 	r.Writers(nil, &stderr)
-	output := r.Start("sort")
+	output := r.Start(t.Context(), "sort")
 	assert.FatalOnError(t, r.Error)
 	assert.String(t, "apple\nbanana\ncherry", output)
 	assert.String(t, "", stderr.String())
@@ -130,7 +142,7 @@ func TestRunInputWithWriters(t *testing.T) {
 
 func TestRunPipe(t *testing.T) {
 	assert.WindowsSkip(t)
-	stdout, stderr := run.New().Pipe("pipe input\n", "cat")
+	stdout, stderr := run.New().Pipe(t.Context(), "pipe input\n", "cat")
 	assert.String(t, "pipe input\n", stdout)
 	assert.String(t, "", stderr)
 }
@@ -141,6 +153,7 @@ func TestRunWritersStdout(t *testing.T) {
 	r := run.New()
 	r.Writers(&stdout, nil)
 	output := r.Start(
+		t.Context(),
 		constant.Shell,
 		constant.ShellCommand,
 		"echo out; echo err >&2",
@@ -157,6 +170,7 @@ func TestRunWritersStderr(t *testing.T) {
 	r := run.New()
 	r.Writers(nil, &stderr)
 	output := r.Start(
+		t.Context(),
 		constant.Shell,
 		constant.ShellCommand,
 		"echo out; echo err >&2",
@@ -169,7 +183,7 @@ func TestRunWritersStderr(t *testing.T) {
 
 func TestProcessKillIsNotError(t *testing.T) {
 	assert.WindowsSkip(t)
-	p := run.New().Open("sleep", "30")
+	p := run.New().Open(t.Context(), "sleep", "30")
 	assert.FatalOnError(t, p.Kill())
 	assert.Integer(t, -1, p.ExitCode())
 }

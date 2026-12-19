@@ -1179,7 +1179,7 @@ components:
           type: integer
         fable_reset:
           type: string
-        fable_reset_at:
+        fable_reset_time:
           type: string
           format: date-time
         last_updated:
@@ -1403,7 +1403,7 @@ components:
         default:
           type: boolean
           description: The grace follows the daemon's default rather than a setting of the session's own.
-        woken_at:
+        wake_time:
           type: string
           format: date-time
         woken:
@@ -1667,7 +1667,7 @@ components:
       - identifier
       - timestamp
       - lines
-      - turnCount
+      - turn_count
       properties:
         identifier:
           type: string
@@ -1677,17 +1677,17 @@ components:
           type: string
         timestamp:
           type: string
-        turnCount:
+        turn_count:
           type: integer
-        lastSeen:
+        last_seen:
           type: string
-        lastPromptAt:
+        last_prompt_time:
           type: string
-        lastTurnEndAt:
+        last_turn_end_time:
           type: string
-        closedAt:
+        close_time:
           type: string
-        workDirectory:
+        work_directory:
           type: string
         branch:
           type: string

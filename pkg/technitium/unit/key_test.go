@@ -47,7 +47,7 @@ func TestKeyGenerateNeverRepeatsSecret(t *testing.T) {
 	)
 }
 
-func TestKeyFindByName(t *testing.T) {
+func TestKeyFindMatchesName(t *testing.T) {
 	v := technitium_tester.Settings(
 		`{"tsigKeys":[{"keyName":"alfa","sharedSecret":"YWxmYQ==","algorithmName":"hmac-sha256"}]}`,
 	).Keys

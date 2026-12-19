@@ -11,7 +11,7 @@ func (s *Store) SessionCompletions(
 		"session_identifier = ?",
 		sessionIdentifier,
 	).Order(
-		"created_at ASC",
+		"create_time ASC",
 	).Find(
 		&result,
 	).Error

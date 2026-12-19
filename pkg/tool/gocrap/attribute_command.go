@@ -19,13 +19,13 @@ func attributeCommand(
 		Short: "Report which tests cover which functions",
 		Args:  cobra.ArbitraryArgs,
 		Run: func(
-			_ *cobra.Command,
+			m *cobra.Command,
 			arguments []string,
 		) {
 			o.Root = root
 			o.Patterns = patterns(arguments)
 
-			if c := crap.RunAttribute(o); c != 0 {
+			if c := crap.RunAttribute(m.Context(), o); c != 0 {
 				t.Exit(c)
 			}
 		},

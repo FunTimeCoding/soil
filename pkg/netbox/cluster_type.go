@@ -2,26 +2,28 @@ package netbox
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/cluster_type"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
+	"github.com/funtimecoding/soil/pkg/netbox/name_match"
+	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
 func (c *Client) ClusterType(
 	x context.Context,
 	n string,
 ) (*cluster_type.Type, error) {
-	result, e := c.ClusterTypes(x)
+	listed, _, e := c.client.VirtualizationAPI.VirtualizationClusterTypesList(x).
+		Name([]string{n}).
+		Execute()
 
 	if e != nil {
-		return nil, e
+		return nil, refusal.Classify(e)
 	}
 
-	for _, t := range result {
-		if t.Name == n {
-			return t, nil
-		}
-	}
-
-	return nil, not_found.New(constant.ClusterTypeKind, n)
+	return name_match.Exact(
+		cluster_type.NewSlice(listed.Results),
+		n,
+		func(v *cluster_type.Type) string { return v.Name },
+		constant.ClusterTypeKind,
+	)
 }

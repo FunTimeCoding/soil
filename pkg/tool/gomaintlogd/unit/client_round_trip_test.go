@@ -7,6 +7,7 @@ import (
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	maintenanceClient "github.com/funtimecoding/soil/pkg/tool/gomaintlogd/client"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/generated/client"
+	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/types/entry_filter"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/unit/base"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
@@ -31,7 +32,7 @@ func TestClientRoundTripsEntry(t *testing.T) {
 	assert.String(t, "restart", created.Action)
 	assert.String(t, "session", created.ActorKind)
 	assert.String(t, "alice", created.ActorName)
-	listed, f := c.GetEntries(x, &client.GetEntriesParams{System: &system})
+	listed, f := c.GetEntries(x, entry_filter.New().System(system))
 	assert.FatalOnError(t, f)
 	assert.Count(t, 1, listed)
 	updated, g := c.UpdateEntry(

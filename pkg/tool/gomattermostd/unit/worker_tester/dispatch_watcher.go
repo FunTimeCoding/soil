@@ -4,7 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/chat/mattermost/mock_client"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/log/logger"
-	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/watcher"
+	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/worker/socket_watcher"
 )
 
 func (o *Tester) DispatchWatcher() *Watcher {
@@ -13,7 +13,7 @@ func (o *Tester) DispatchWatcher() *Watcher {
 	r := memory.New()
 	chat := mock_client.New("selfuser")
 	result := &Watcher{
-		Watcher: watcher.New(
+		Watcher: socket_watcher.New(
 			chat,
 			o.Guard(chat, r),
 			s,

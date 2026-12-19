@@ -55,12 +55,12 @@ func (s *Server) UploadFile(
 
 	return response.SuccessAny(
 		map[string]any{
-			"post_id":   p.Id,
-			"file_id":   f.Id,
-			"file_name": name,
-			"channel":   s.service.ChannelDisplayName(x, ch),
-			"message":   message,
-			"create_at": formatMilli(p.CreateAt),
+			"post_id":     p.Id,
+			"file_id":     f.Id,
+			"file_name":   name,
+			"channel":     s.service.ChannelDisplayName(x, ch),
+			"message":     message,
+			"create_time": formatMilli(p.CreateAt),
 		},
 	)
 }

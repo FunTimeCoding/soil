@@ -28,11 +28,11 @@ func TestNullFilter(t *testing.T) {
 	assert.String(t, "up", query.Filter(constant.Up, nil))
 }
 
-func TestSumBy(t *testing.T) {
+func TestSum(t *testing.T) {
 	assert.String(
 		t,
 		`sum(kube_pod_container_status_restarts_total{namespace="Alfa"}) by (namespace, pod)`,
-		query.SumBy(
+		query.Sum(
 			constant.Restart,
 			filter.New().Namespace(stringsConstant.UpperAlfa),
 			constant.NamespaceLabel,
@@ -41,11 +41,11 @@ func TestSumBy(t *testing.T) {
 	)
 }
 
-func TestSumByRate(t *testing.T) {
+func TestSumRate(t *testing.T) {
 	assert.String(
 		t,
 		`sum(rate(kube_pod_container_status_restarts_total{namespace="Alfa"}[5m])) by (namespace, pod)`,
-		query.SumByRate(
+		query.SumRate(
 			constant.Restart,
 			filter.New().Namespace(stringsConstant.UpperAlfa),
 			5,
@@ -75,11 +75,11 @@ func TestChanges(t *testing.T) {
 	)
 }
 
-func TestSumByLabelReplace(t *testing.T) {
+func TestSumLabelReplace(t *testing.T) {
 	assert.String(
 		t,
 		`sum by (owner) (label_replace(up{instance="Alfa"}, "owner", "$1", "namespace", "([^-]*)-.*"))`,
-		query.SumByLabelReplace(
+		query.SumLabelReplace(
 			query.Filter(
 				constant.Up,
 				filter.New().Instance(stringsConstant.UpperAlfa),

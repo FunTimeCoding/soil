@@ -2,26 +2,28 @@ package netbox
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/location"
+	"github.com/funtimecoding/soil/pkg/netbox/name_match"
+	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
 func (c *Client) Location(
 	x context.Context,
 	n string,
 ) (*location.Location, error) {
-	result, e := c.Locations(x)
+	listed, _, e := c.client.DcimAPI.DcimLocationsList(x).
+		Name([]string{n}).
+		Execute()
 
 	if e != nil {
-		return nil, e
+		return nil, refusal.Classify(e)
 	}
 
-	for _, l := range result {
-		if l.Name == n {
-			return l, nil
-		}
-	}
-
-	return nil, not_found.New(constant.LocationKind, n)
+	return name_match.Exact(
+		location.NewSlice(listed.Results),
+		n,
+		func(v *location.Location) string { return v.Name },
+		constant.LocationKind,
+	)
 }

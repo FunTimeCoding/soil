@@ -3,6 +3,7 @@ package peer
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/caller_left"
+	"github.com/funtimecoding/soil/pkg/errors/suspended"
 )
 
 func (g *Guard) Attempt(
@@ -34,6 +35,13 @@ func (g *Guard) Attempt(
 		}
 
 		return caller_left.New(f)
+	}
+
+	if f = g.outages.Attribute(f); suspended.Is(f) {
+		g.abandon(trial)
+		g.count(f)
+
+		return f
 	}
 
 	crossed, refused := g.settle(trial, f)

@@ -65,7 +65,7 @@ func (s *Server) SearchChannels(
 		)
 
 		if c.LastPostAt > 0 {
-			r.LastPostAt = formatMilli(c.LastPostAt)
+			r.LastPostTime = formatMilli(c.LastPostAt)
 		}
 
 		rows = append(rows, r)

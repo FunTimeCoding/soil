@@ -1,12 +1,14 @@
 package go_mod
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/system/run"
 )
 
 func Update(
+	x context.Context,
 	directory string,
 	name string,
 	skipProxy bool,
@@ -21,10 +23,11 @@ func Update(
 		r.Environment(soil.Proxy, soil.Direct)
 	}
 
-	r.Start(soil.Go, soil.Get, name)
+	r.Start(x, soil.Go, soil.Get, name)
 
 	if r.Error != nil && IsDeadTag(r.ErrorString) {
 		if recovered := recoverDeadTag(
+			x,
 			directory,
 			name,
 			r.ErrorString,

@@ -11,15 +11,15 @@ func (c *Client) PostImpressions(
 	x context.Context,
 	content string,
 	source string,
-	capturedAt time.Time,
+	captureTime time.Time,
 ) error {
-	at := capturedAt.UTC().Format(time.RFC3339)
+	at := captureTime.UTC().Format(time.RFC3339)
 	r, e := c.client.PostImpressionsWithResponse(
 		x,
 		client.PostImpressionsJSONRequestBody{
-			Content:   content,
-			Source:    &source,
-			CreatedAt: &at,
+			Content:    content,
+			Source:     &source,
+			CreateTime: &at,
 		},
 	)
 

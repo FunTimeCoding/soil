@@ -16,7 +16,7 @@ func (p *Page) history() gomponents.Node {
 		rows = append(
 			rows,
 			html.Tr(
-				layout.TimeCell(soilTime.Parse(time.RFC3339, v.ChangedAt)),
+				layout.TimeCell(soilTime.Parse(time.RFC3339, v.ChangeTime)),
 				html.Td(gomponents.Text(v.ChangeType)),
 				html.Td(html.Small(gomponents.Text(v.Source))),
 				html.Td(html.Small(gomponents.Text(v.Description))),

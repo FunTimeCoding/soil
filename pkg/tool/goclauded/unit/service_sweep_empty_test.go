@@ -69,7 +69,7 @@ func TestSweptSessionReregistersOnResume(t *testing.T) {
 	second := s.Store.EnsureSession("husk")
 	r := s.Store.GetSession("husk")
 	assert.FatalNotNil(t, r)
-	assert.Nil(t, r.ClosedAt)
+	assert.Nil(t, r.CloseTime)
 	assert.Integer(t, 0, r.TurnCount)
 	assert.True(t, first.Callsign != "")
 	assert.True(t, second.Callsign != "")

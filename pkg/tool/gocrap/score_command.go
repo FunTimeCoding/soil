@@ -20,13 +20,13 @@ func scoreCommand(
 		Short: "Score every function by complexity against coverage",
 		Args:  cobra.ArbitraryArgs,
 		Run: func(
-			_ *cobra.Command,
+			m *cobra.Command,
 			arguments []string,
 		) {
 			o.Root = root
 			o.Patterns = patterns(arguments)
 
-			if c := crap.Run(o); c != 0 {
+			if c := crap.Run(m.Context(), o); c != 0 {
 				t.Exit(c)
 			}
 		},

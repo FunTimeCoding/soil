@@ -21,6 +21,6 @@ func New(
 		Scopes:                  scopes,
 		Public:                  public,
 		TokenEndpointAuthMethod: tokenEndpointAuthMethod,
-		CreatedAt:               time.Now(),
+		CreateTime:              time.Now(),
 	}
 }

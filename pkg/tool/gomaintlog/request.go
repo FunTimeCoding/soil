@@ -15,8 +15,8 @@ func request(o *cobra.Command) client.PostEntryRequest {
 	return client.PostEntryRequest{
 		Action:      action,
 		Actor:       declared,
-		System:      optional(o, constant.SystemFlag),
-		Service:     optional(o, constant.ServiceFlag),
-		Description: optional(o, constant.DescriptionFlag),
+		System:      passed(o, constant.SystemFlag),
+		Service:     passed(o, constant.ServiceFlag),
+		Description: passed(o, constant.DescriptionFlag),
 	}
 }

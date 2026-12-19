@@ -97,7 +97,7 @@ func (s *Server) listRoster(
 				"%s\n  pulse: %s (%s)",
 				line,
 				l.Body,
-				time.Relative(l.CreatedAt),
+				time.Relative(l.CreateTime),
 			)
 		}
 

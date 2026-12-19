@@ -2,8 +2,8 @@ package daemon
 
 import (
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/constant"
-	"github.com/funtimecoding/soil/pkg/worker"
 )
 
 func (d *Daemon) Workers() []face.Worker {
@@ -19,7 +19,7 @@ func (d *Daemon) Workers() []face.Worker {
 
 	return append(
 		result,
-		worker.New(
+		operation_clock.New(
 			d.service.Refresh,
 			d.logger,
 			d.reporter,

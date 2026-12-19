@@ -5,7 +5,7 @@ import "github.com/funtimecoding/soil/pkg/relational"
 func (d *Daemon) Close() {
 	d.closeOnce.Do(
 		func() {
-			d.clock.Close()
+			d.observer.Close()
 			d.modelContext.Close()
 			d.guard.Close()
 			d.alertmanager.Close()

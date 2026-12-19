@@ -1,12 +1,16 @@
 package run
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"os"
 )
 
-func (r *Run) Execute(s ...string) {
-	c := r.build(s...)
+func (r *Run) Execute(
+	x context.Context,
+	s ...string,
+) {
+	c := r.build(x, s...)
 	c.Stdout = os.Stdout
 	c.Stderr = os.Stderr
 	c.Stdin = os.Stdin

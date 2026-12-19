@@ -1,15 +1,18 @@
 package environment
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/system/run"
 )
 
 func SetTerminal(
+	x context.Context,
 	k string,
 	v string,
 ) {
 	run.New().Start(
+		x,
 		"osascript",
 		"-e",
 		fmt.Sprintf(

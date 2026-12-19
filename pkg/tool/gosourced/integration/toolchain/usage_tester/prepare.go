@@ -10,6 +10,7 @@ import (
 func (o *Tester) Prepare() *service_tester.Tester {
 	o.t.Helper()
 	gorm := o.t.TempDir()
+	o.replacement = gorm
 	testutil.CopyTree(
 		o.t,
 		service_tester.ServiceTestdata("service-usage/gorm"),

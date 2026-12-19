@@ -8,14 +8,9 @@ import (
 
 func (s *Store) SearchWorkloads(name string) ([]*workload.Workload, error) {
 	var result []*workload.Workload
-	m := s.mapper.Order(constant.WorkloadOrder)
 
-	if name != "" {
-		m = m.Where(
-			constant.NameCondition,
-			fmt.Sprintf(constant.NamePattern, name),
-		)
-	}
-
-	return result, m.Find(&result).Error
+	return result, s.mapper.Order(constant.WorkloadOrder).Where(
+		constant.NameCondition,
+		fmt.Sprintf(constant.NamePattern, name),
+	).Find(&result).Error
 }

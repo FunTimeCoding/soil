@@ -1,7 +1,6 @@
 package client
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/kubernetes/client/client"
 	"github.com/funtimecoding/soil/pkg/kubernetes/client/metrics"
 	"k8s.io/client-go/rest"
@@ -18,7 +17,6 @@ func FromConfiguration(
 	}
 
 	result := Stub()
-	result.context = context.Background()
 	result.configuration = configuration
 	result.client = client.New(configuration)
 	result.metric = metrics.New(configuration)

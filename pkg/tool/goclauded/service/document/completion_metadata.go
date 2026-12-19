@@ -10,9 +10,11 @@ func completionMetadata(
 	metadata map[string][]string,
 	c *completion.Completion,
 ) map[string][]string {
-	metadata["created_at"] = []string{c.CreatedAt.UTC().Format(time.RFC3339)}
+	metadata[constant.CompletionCreateTimeMetadata] = []string{
+		c.CreateTime.UTC().Format(time.RFC3339),
+	}
 	metadata[constant.CompletionTimeMetadata] = []string{
-		c.CompletedAt.UTC().Format(time.RFC3339),
+		c.CompleteTime.UTC().Format(time.RFC3339),
 	}
 
 	return metadata

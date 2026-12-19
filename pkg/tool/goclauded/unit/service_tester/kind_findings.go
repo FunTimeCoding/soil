@@ -2,7 +2,7 @@ package service_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/finding"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/finding"
 )
 
 func (o *Tester) KindFindings(kind string) []*finding.Finding {

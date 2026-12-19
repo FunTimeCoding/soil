@@ -10,21 +10,21 @@ func (s *Service) ForwardImpression(
 	x context.Context,
 	content string,
 	source string,
-	capturedAt time.Time,
+	captureTime time.Time,
 ) {
-	e := s.saveImpression(x, content, source, capturedAt)
+	e := s.saveImpression(x, content, source, captureTime)
 
 	if e == nil {
 		return
 	}
 
 	if !unavailable.Is(e) {
-		s.reportRefusedImpression(e, content, source, capturedAt)
+		s.reportRefusedImpression(e, content, source, captureTime)
 
 		return
 	}
 
-	if f := s.store.QueueImpression(source, content, capturedAt); f != nil {
+	if f := s.store.QueueImpression(source, content, captureTime); f != nil {
 		s.reporter.CaptureException(f)
 	}
 }

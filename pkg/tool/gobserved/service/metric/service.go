@@ -1,17 +1,18 @@
 package metric
 
 import (
+	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
+	prometheusFace "github.com/funtimecoding/soil/pkg/prometheus/face"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/face"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/lifetime_cache"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/prometheus_peered"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/directory"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
 	"time"
 )
 
 type Service struct {
-	pool        *pool.Pool[instance.Instance, *instance.Instance, *prometheus_peered.Peered]
+	pool        *pool.Pool[instance.Instance, *instance.Instance, *instance_client.Client[prometheusFace.PrometheusClient]]
 	inventory   *instance.Inventory
 	source      face.UsageSource
 	clock       func() time.Time

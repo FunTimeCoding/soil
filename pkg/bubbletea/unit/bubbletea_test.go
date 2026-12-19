@@ -22,7 +22,7 @@ func TestStyle(t *testing.T) {
 }
 
 func TestConstructors(t *testing.T) {
-	assert.NotNil(t, fetch.Command(nil))
+	assert.NotNil(t, fetch.Command(t.Context(), nil))
 	owned := monitor.New(
 		false,
 		true,

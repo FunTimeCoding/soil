@@ -1,11 +1,17 @@
 package service
 
 import (
+	"github.com/funtimecoding/soil/pkg/errors/validation"
+	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/store/entry"
-	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/types/filter"
+	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/types/entry_filter"
 )
 
-func (s *Service) Entries(f *filter.Filter) ([]entry.Entry, error) {
+func (s *Service) Entries(f *entry_filter.Filter) ([]entry.Entry, error) {
+	if l := f.Criteria().Limit; l != nil && *l <= 0 {
+		return nil, validation.New(constant.LimitNotPositive)
+	}
+
 	result, e := s.store.List(f)
 
 	if e != nil {

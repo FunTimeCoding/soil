@@ -1,9 +1,15 @@
 package run
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
-func (r *Run) Launch(s ...string) {
-	c := r.build(s...)
+func (r *Run) Launch(
+	x context.Context,
+	s ...string,
+) {
+	c := r.build(x, s...)
 	e := c.Start()
 
 	if r.Panic {

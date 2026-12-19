@@ -1,23 +1,20 @@
 package run
 
 import (
+	"context"
 	"os"
 	"os/exec"
 )
 
-func (r *Run) build(s ...string) *exec.Cmd {
-	c := exec.Command(
+func (r *Run) build(
+	x context.Context,
+	s ...string,
+) *exec.Cmd {
+	c := exec.CommandContext(
+		x,
 		s[0],
 		s[1:]...,
 	) // #nosec G204 goanalyze:ignore forbidden_call
-
-	if r.context != nil {
-		c = exec.CommandContext(
-			r.context,
-			s[0],
-			s[1:]...,
-		) // #nosec G204 goanalyze:ignore forbidden_call
-	}
 
 	if r.Directory != "" {
 		c.Dir = r.Directory

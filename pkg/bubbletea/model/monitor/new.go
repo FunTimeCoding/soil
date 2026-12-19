@@ -9,7 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	monitorConstant "github.com/funtimecoding/soil/pkg/monitor/constant"
-	"github.com/funtimecoding/soil/pkg/peer/hold"
+	"github.com/funtimecoding/soil/pkg/peer/connection_supervisor"
 	gomonitordConstant "github.com/funtimecoding/soil/pkg/tool/gomonitord/constant"
 	gomonitordFace "github.com/funtimecoding/soil/pkg/tool/gomonitord/face"
 )
@@ -54,7 +54,7 @@ func New(
 	result.monitor = m
 	result.updates = make(chan message.Message, 1)
 	c := claim.New(result.monitor, result.updates)
-	result.hold = hold.New(
+	result.supervisor = connection_supervisor.New(
 		gomonitordConstant.Identity.Name(),
 		c,
 		logger.New(context.Background()),

@@ -6,9 +6,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/prometheus/query_result"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/unit/service_tester"
-	"github.com/funtimecoding/soil/pkg/worker"
 	"github.com/prometheus/common/model"
 	"testing"
 	"time"
@@ -22,6 +22,16 @@ func TestClickOnBoardLabelIsCounted(t *testing.T) {
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, summaries)
 	assert.String(t, "Grafana", summaries[0].Label)
+}
+
+func TestClickSummaryCarriesClickTime(t *testing.T) {
+	v := service_tester.New(t).Service()
+	before := time.Now().Add(-time.Second)
+	assert.FatalOnError(t, v.Click("Grafana"))
+	summaries, e := v.Summaries()
+	assert.FatalOnError(t, e)
+	assert.Count(t, 1, summaries)
+	assert.True(t, summaries[0].Last.After(before))
 }
 
 func TestRefreshFillsEachPanel(t *testing.T) {
@@ -59,7 +69,7 @@ func TestFailingPanelIsReportedAndShownPending(t *testing.T) {
 	s := service_tester.New(t, service_tester.WithUsage())
 	s.Usage.Failure = errors.New("token expired")
 	v := s.Service()
-	owned := worker.New(
+	owned := operation_clock.New(
 		v.Refresh,
 		logger.New(t.Context()),
 		s.Reporter,
@@ -102,4 +112,12 @@ func TestInterruptedRefreshNeverReadsArgocd(t *testing.T) {
 		[]string{"–", "–", "–", "–"},
 		v.Values()["Argo CD"],
 	)
+}
+
+func TestInterruptedRefreshNeverReadsUsage(t *testing.T) {
+	v := service_tester.New(t, service_tester.WithUsage()).Service()
+	x, cancel := context.WithCancel(t.Context())
+	cancel()
+	v.Refresh(x)
+	assert.Strings(t, []string{"–", "–"}, v.Values()["Nextcloud"])
 }

@@ -23,7 +23,7 @@ func Detail(c *client.Client) gomponents.Node {
 				Row("Response Types", c.ResponseTypes).
 				Row("Scopes", c.Scopes).
 				Row("Auth Method", c.TokenEndpointAuthMethod).
-				Row("Created", time.FormatCompact(c.CreatedAt)).
+				Row("Created", time.FormatCompact(c.CreateTime)).
 				Node(),
 			action.New(
 				join.Empty(Path(c.Identifier), constant.DeleteSuffix),

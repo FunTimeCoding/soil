@@ -9,7 +9,7 @@ import (
 	"time"
 )
 
-func TestSettledAnswersAreSent(t *testing.T) {
+func TestSettledInputsAreSent(t *testing.T) {
 	now := time.Now()
 	assert.String(
 		t,
@@ -32,17 +32,17 @@ func TestClosedSessionDrops(t *testing.T) {
 	assert.String(t, "drop", string(pulse.Decide(r, now)))
 }
 
-func TestFreshAnswerHoldsForQuietWindow(t *testing.T) {
+func TestFreshInputHoldsForQuietWindow(t *testing.T) {
 	now := time.Now()
 	r := pulse_tester.Settled(now)
-	r.NewestAt = now.Add(-time.Minute)
+	r.NewestInputTime = now.Add(-time.Minute)
 	assert.String(t, "hold", string(pulse.Decide(r, now)))
 }
 
-func TestNewAnswersCannotHoldPastCeiling(t *testing.T) {
+func TestNewInputsCannotHoldPastCeiling(t *testing.T) {
 	now := time.Now()
 	r := pulse_tester.Settled(now)
-	r.NewestAt = now.Add(-time.Second)
-	r.OldestAt = now.Add(-constant.MaximumHold - time.Minute)
+	r.NewestInputTime = now.Add(-time.Second)
+	r.OldestInputTime = now.Add(-constant.MaximumHold - time.Minute)
 	assert.String(t, "send", string(pulse.Decide(r, now)))
 }

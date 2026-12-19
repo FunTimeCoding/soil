@@ -15,6 +15,6 @@ type System struct {
 	ListsUpdated               *time.Time            `gorm:"column:lists_updated"`
 	KernelOffers               []*kernel_offer.Offer `gorm:"serializer:json"`
 	KernelMetapackageInstalled *bool
-	CreatedAt                  time.Time `gorm:"not null"`
-	UpdatedAt                  time.Time `gorm:"not null"`
+	CreateTime                 time.Time `gorm:"not null;autoCreateTime"`
+	UpdateTime                 time.Time `gorm:"not null;autoUpdateTime"`
 }

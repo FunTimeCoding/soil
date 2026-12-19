@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/model_context/selection"
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/reader"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/recorder"
 	historyStore "github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/store"
@@ -27,7 +28,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/authorization/access_token"
 	"github.com/funtimecoding/soil/pkg/web/authorization/known_user/migrate"
 	"github.com/funtimecoding/soil/pkg/web/authorization/known_user/store"
-	"github.com/funtimecoding/soil/pkg/worker"
 )
 
 func New(
@@ -119,7 +119,7 @@ func New(
 	if len(alerting) > 0 {
 		result.clocks = append(
 			result.clocks,
-			worker.New(watch.Refresh, l, r, constant.AlertPollInterval),
+			operation_clock.New(watch.Refresh, l, r, constant.AlertPollInterval),
 		)
 	}
 

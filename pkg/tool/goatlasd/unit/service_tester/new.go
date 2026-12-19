@@ -64,7 +64,7 @@ func New(t *testing.T) *Tester {
 			n,
 			ng,
 			[]atlas.Collector{
-				kubernetesCollector.New(k, kg),
+				kubernetesCollector.New(k, kg, l),
 				label.New(n, ng),
 				processCollector.New(p, pg, o.ProcessHost),
 			},

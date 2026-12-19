@@ -1,16 +1,17 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/kubernetes/client"
 	"github.com/funtimecoding/soil/pkg/kubernetes/constant"
 )
 
-func Node() {
+func Node(x context.Context) {
 	k := client.NewEnvironment()
 	f := constant.Format
 
-	for _, n := range k.MustNodes() {
+	for _, n := range k.MustNodes(x) {
 		console.Line(n.Format(f))
 	}
 }

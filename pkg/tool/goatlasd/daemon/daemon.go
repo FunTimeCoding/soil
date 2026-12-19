@@ -10,7 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/server"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/web"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/worker"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/worker/source_observer"
 	netbox "github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"gorm.io/gorm"
 	"sync"
@@ -26,7 +26,7 @@ type Daemon struct {
 	lease        *dhcp.Collector
 	service      *service.Service
 	web          *web.Server
-	clock        *worker.Worker
+	observer     *source_observer.Observer
 	restClock    face.Worker
 	logger       *logger.Logger
 	reporter     face.Reporter

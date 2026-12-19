@@ -6,7 +6,7 @@ import (
 )
 
 func TestExecutableVersion(t *testing.T) {
-	v := runtime.ExecutableVersion()
+	v := runtime.ExecutableVersion(t.Context())
 
 	if v == nil {
 		t.Error("Expect version to be not nil")

@@ -42,9 +42,9 @@ const (
 	NameColumn           = "name"
 	PackageColumn        = "package"
 	VersionColumn        = "version"
-	HostKindColumn       = "place_kind"
-	HostIdentifierColumn = "place_identifier"
-	HostNameColumn       = "place_name"
+	HostKindColumn       = "host_kind"
+	HostIdentifierColumn = "host_identifier"
+	HostNameColumn       = "host_name"
 	SeenColumn           = "seen_at"
 
 	HardwareAddressColumn = "hardware_address"
@@ -57,17 +57,17 @@ const (
 
 	JobColumn     = "job"
 	PeerColumn    = "peer"
-	HostColumn    = "host"
+	TargetColumn  = "target"
 	RestingColumn = "resting"
 
-	WorkloadIndex   = "create unique index if not exists placement_attribution on placement (source, kind, scope, name, place_kind, place_identifier)"
-	LeaseIndex      = "create unique index if not exists sighting_host on sighting (source, hardware_address)"
-	PowerStateIndex = "create unique index if not exists presence_place on presence (place_kind, place_identifier)"
+	WorkloadIndex   = "create unique index if not exists workload_attribution on workload (source, kind, scope, name, host_kind, host_identifier)"
+	LeaseIndex      = "create unique index if not exists lease_hardware_address on lease (source, hardware_address)"
+	PowerStateIndex = "create unique index if not exists power_state_host on power_state (host_kind, host_identifier)"
 	DependencyIndex = "create unique index if not exists dependency_edge on dependency (job, peer)"
 
-	WorkloadOrder   = "place_name, scope, name"
-	LeaseOrder      = "place_name, hostname, address"
-	PowerStateOrder = "place_name"
+	WorkloadOrder   = "host_name, scope, name"
+	LeaseOrder      = "host_name, hostname, address"
+	PowerStateOrder = "host_name"
 	DependencyOrder = "job, peer"
 
 	PowerStateAsleep   = "asleep"
@@ -88,6 +88,10 @@ const (
 	StopMessage  = "stop collect worker"
 
 	MetricSourceLabel = "source"
+	WorkloadsMetric   = "atlas_workloads"
+	WorkloadsHelp     = "Workloads a source attributed in its last cycle"
+	LeasesMetric      = "atlas_leases"
+	LeasesHelp        = "Leases a source reported in its last cycle"
 
 	IntervalUsage = "Collection interval"
 
@@ -96,19 +100,19 @@ const (
 
 	SweepCondition           = "source = ? and seen_at < ?"
 	DependencySweepCondition = "seen_at < ?"
-	HostDependencyCondition  = "place_kind = ? and place_name = ?"
+	HostDependencyCondition  = "host_kind = ? and host_name = ?"
 
-	HostCondition      = "place_name = ?"
-	HostKindCondition  = "place_kind = ?"
+	HostCondition      = "host_name = ?"
+	HostKindCondition  = "host_kind = ?"
 	NameCondition      = "name like ?"
 	PackageCondition   = "package = ?"
 	NamePattern        = "%%%s%%"
 	SourceCondition    = "source = ?"
-	UnclaimedCondition = "place_kind = ''"
+	UnclaimedCondition = "host_kind = ''"
 
-	HostSelect = "place_name as name, place_kind as kind, place_identifier as identifier, count(*) as count"
-	HostGroup  = "place_name, place_kind, place_identifier"
-	HostOrder  = "count desc, place_name"
+	HostSelect = "host_name as name, host_kind as kind, host_identifier as identifier, count(*) as count"
+	HostGroup  = "host_name, host_kind, host_identifier"
+	HostOrder  = "count desc, host_name"
 
 	FixtureDeviceNode         = "golf"
 	FixtureVirtualMachineNode = "echo"
@@ -134,3 +138,6 @@ var (
 		PowerStateDarkWake,
 	}
 )
+
+const SearchNameMissing = "a workload search needs a name"
+const KubernetesNodeUnresolvedFormat = "kubernetes node %s is not in the inventory\n"

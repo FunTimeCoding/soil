@@ -1,8 +1,11 @@
 package mock_token_store
 
-import "golang.org/x/oauth2"
+import (
+	"context"
+	"golang.org/x/oauth2"
+)
 
-func (s *Store) FindToken() (*oauth2.Token, bool, error) {
+func (s *Store) FindToken(_ context.Context) (*oauth2.Token, bool, error) {
 	s.lock.Lock()
 	defer s.lock.Unlock()
 

@@ -1,6 +1,7 @@
 package lint
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/lint/option"
 	"github.com/funtimecoding/soil/pkg/lint/pointer"
 	"github.com/funtimecoding/soil/pkg/lint/pointer/resolver"
@@ -8,6 +9,7 @@ import (
 )
 
 func newResolver(
+	x context.Context,
 	p *repository.Repository,
 	o *option.Lint,
 ) *resolver.Resolver {
@@ -18,7 +20,7 @@ func newResolver(
 	r.Exists = p.Exists
 	r.SiblingExists = p.SiblingExists
 	r.Ignored = p.Ignored
-	r.Stdlib = stdlibMatcher()
+	r.Stdlib = stdlibMatcher(x)
 	r.Dependency = dependencyMatcher(p.Modules)
 	r.PrefixExists = p.PrefixExists
 	r.Literal = p.Literal

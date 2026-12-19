@@ -6,7 +6,7 @@ func New(
 	turn string,
 	role string,
 	kind string,
-	at string,
+	turnTime string,
 	body string,
 ) *Entry {
 	return &Entry{
@@ -15,7 +15,7 @@ func New(
 		Turn:       turn,
 		Role:       role,
 		Kind:       kind,
-		At:         at,
+		TurnTime:   turnTime,
 		Body:       body,
 	}
 }

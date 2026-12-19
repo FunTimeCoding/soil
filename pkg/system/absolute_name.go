@@ -1,5 +1,7 @@
 package system
 
-func AbsoluteName() string {
-	return Run("hostname", "-f")
+import "context"
+
+func AbsoluteName(x context.Context) string {
+	return Run(x, "hostname", "-f")
 }

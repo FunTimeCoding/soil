@@ -15,8 +15,8 @@ func (s *Server) issueCode(
 	authorizeRequest oauth2.AuthorizeRequester,
 	u *user.User,
 	authenticationSession string,
-	authenticatedAt time.Time,
-	requestedAt time.Time,
+	authenticationTime time.Time,
+	requestTime time.Time,
 ) {
 	for _, scope := range authorizeRequest.GetRequestedScopes() {
 		authorizeRequest.GrantScope(scope)
@@ -33,10 +33,10 @@ func (s *Server) issueCode(
 			authenticationSession,
 			&jwt.IDTokenClaims{
 				Subject:  u.Identifier,
-				AuthTime: jwt.NewNumericDate(authenticatedAt),
+				AuthTime: jwt.NewNumericDate(authenticationTime),
 				Extra:    u.IdentityClaims(authorizeRequest.GetGrantedScopes()),
 			},
-			requestedAt,
+			requestTime,
 		),
 	)
 

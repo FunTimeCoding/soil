@@ -62,3 +62,16 @@ const (
 	NameParameter = "name"
 	FilterFormat  = "2006-01-02T15:04"
 )
+
+const (
+	AlertsMetric       = "alertlog_alerts_total"
+	AlertsHelp         = "Total number of alerts recorded."
+	FiringMetric       = "alertlog_alerts_firing"
+	FiringHelp         = "Number of currently firing alerts."
+	RecordsMetric      = "alertlog_records_total"
+	RecordsHelp        = "Total number of stored alert records."
+	PollDurationMetric = "alertlog_poll_duration_seconds"
+	PollDurationHelp   = "Duration of a single poll cycle."
+	LastPollMetric     = "alertlog_last_poll_timestamp_seconds"
+	LastPollHelp       = "Unix timestamp of the last successful poll."
+)

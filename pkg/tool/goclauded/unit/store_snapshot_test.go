@@ -30,9 +30,9 @@ func TestFableSnapshotResetAt(t *testing.T) {
 	fable, e := s.Store.LatestFableSnapshot()
 	assert.FatalOnError(t, e)
 	assert.FatalNotNil(t, fable)
-	assert.FatalNotNil(t, fable.ResetAt)
+	assert.FatalNotNil(t, fable.ResetTime)
 	assert.String(t, "", fable.Reset)
-	assert.True(t, at.Equal(*fable.ResetAt))
+	assert.True(t, at.Equal(*fable.ResetTime))
 }
 
 func TestLatestRateSurvivesFableWrite(t *testing.T) {

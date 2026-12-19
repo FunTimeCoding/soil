@@ -2,8 +2,8 @@ package service
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host_index"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/host"
 	"net"
 )
 

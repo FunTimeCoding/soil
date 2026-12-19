@@ -10,7 +10,7 @@ func (o *Tester) Builds(directory string) {
 	o.t.Helper()
 	r := run.New().NoPanic()
 	r.Directory = directory
-	r.Execute(soil.Go, soil.Build, goModConstant.AllPackages)
+	r.Execute(o.t.Context(), soil.Go, soil.Build, goModConstant.AllPackages)
 
 	if r.Error != nil {
 		o.t.Errorf("module does not build: %v\n%s", r.Error, r.ErrorString)

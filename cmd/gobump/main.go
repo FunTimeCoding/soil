@@ -24,7 +24,7 @@ func main() {
 			o.Increase = a.RequiredPositional(0, "INCREASE")
 			o.Directory = system.WorkDirectory()
 
-			if e := gobump.Run(o); e != nil {
+			if e := gobump.Run(x, o); e != nil {
 				terminal.New(s).Exitf("%s\n", e)
 			}
 		},

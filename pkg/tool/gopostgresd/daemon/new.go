@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/model_context/selection"
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	backupStore "github.com/funtimecoding/soil/pkg/relational/backup"
 	relationalConstant "github.com/funtimecoding/soil/pkg/relational/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/backup_role"
@@ -17,7 +18,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/service/catalog"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/service/query"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/web"
-	"github.com/funtimecoding/soil/pkg/worker"
 )
 
 func New(
@@ -26,7 +26,7 @@ func New(
 	r face.Reporter,
 	t face.Recorder,
 ) *Daemon {
-	p := pool.New(o.Inventory, peeredBuilder(o, l, r))
+	p := pool.New(o.Inventory, instanceClientBuilder(o, l, r))
 
 	for _, i := range o.Inventory.Instances {
 		_, e := p.Client(i.Name)
@@ -54,7 +54,7 @@ func New(
 		catalog:   c,
 		query:     q,
 		backup:    b,
-		pruner: worker.NewEvery(
+		pruner: operation_clock.New(
 			b.Prune,
 			l,
 			r,

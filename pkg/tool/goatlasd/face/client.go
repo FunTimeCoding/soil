@@ -4,6 +4,9 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/generated/client"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/dependency_filter"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/lease_filter"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/workload_filter"
 	"time"
 )
 
@@ -12,24 +15,21 @@ type Client interface {
 	Address() string
 	ListWorkloads(
 		x context.Context,
-		place string,
-		source string,
-		packageName string,
+		f *workload_filter.Filter,
 	) ([]client.Workload, error)
 	ListHosts(x context.Context) ([]client.Host, error)
 	ListLeases(
 		x context.Context,
-		place string,
-		unclaimed bool,
+		f *lease_filter.Filter,
 	) ([]client.Lease, error)
 	ListPowerStates(x context.Context) ([]client.PowerState, error)
 	ListDependencies(
 		x context.Context,
-		place string,
+		f *dependency_filter.Filter,
 	) ([]client.Dependency, error)
 	AnnouncePowerState(
 		x context.Context,
-		place string,
+		host string,
 		state string,
 		since time.Time,
 	) error

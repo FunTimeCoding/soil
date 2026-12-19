@@ -8,5 +8,5 @@ type Snapshot struct {
 	SevenDayPercent int       `gorm:"column:seven_day_percent"`
 	FiveHourReset   time.Time `gorm:"column:five_hour_reset"`
 	SevenDayReset   time.Time `gorm:"column:seven_day_reset"`
-	CreatedAt       time.Time `gorm:"column:created_at"`
+	CreateTime      time.Time `gorm:"column:create_time;autoCreateTime"`
 }

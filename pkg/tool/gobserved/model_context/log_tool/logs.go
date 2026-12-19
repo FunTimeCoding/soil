@@ -3,7 +3,7 @@ package log_tool
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/log_convert"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/convert/log_convert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/model_context/log_tool/argument"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/log"
 	"github.com/mark3labs/mcp-go/mcp"

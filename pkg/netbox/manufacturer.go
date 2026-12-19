@@ -2,26 +2,28 @@ package netbox
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/manufacturer"
+	"github.com/funtimecoding/soil/pkg/netbox/name_match"
+	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
 func (c *Client) Manufacturer(
 	x context.Context,
 	n string,
 ) (*manufacturer.Manufacturer, error) {
-	result, e := c.Manufacturers(x)
+	listed, _, e := c.client.DcimAPI.DcimManufacturersList(x).
+		Name([]string{n}).
+		Execute()
 
 	if e != nil {
-		return nil, e
+		return nil, refusal.Classify(e)
 	}
 
-	for _, m := range result {
-		if m.Name == n {
-			return m, nil
-		}
-	}
-
-	return nil, not_found.New(constant.ManufacturerKind, n)
+	return name_match.Exact(
+		manufacturer.NewSlice(listed.Results),
+		n,
+		func(v *manufacturer.Manufacturer) string { return v.Name },
+		constant.ManufacturerKind,
+	)
 }

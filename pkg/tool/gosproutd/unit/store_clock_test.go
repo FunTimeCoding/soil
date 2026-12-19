@@ -9,7 +9,7 @@ import (
 	"time"
 )
 
-func TestAnsweredAtTakesInjectedClock(t *testing.T) {
+func TestInputTimeTakesInjectedClock(t *testing.T) {
 	s := store_tester.New(t)
 	d := s.Store.PushDecision(
 		stringsConstant.LowerAlfa,
@@ -19,16 +19,16 @@ func TestAnsweredAtTakesInjectedClock(t *testing.T) {
 		nil,
 	)
 	s.Advance(time.Hour)
-	s.Store.Answer(
+	s.Store.Decide(
 		d.Identifier,
-		constant.AnswerKindChoice,
-		constant.AnswerChannelQueue,
+		constant.InputKindChoice,
+		constant.InputChannelQueue,
 		"narrow",
 	)
-	answered := s.Store.Decisions(stringsConstant.LowerAlfa)[0].AnsweredAt
-	assert.FatalNotNil(t, answered)
-	assert.True(t, !answered.After(s.Clock()()))
-	assert.True(t, answered.Equal(s.Clock()()))
+	decided := s.Store.Decisions(stringsConstant.LowerAlfa)[0].InputTime
+	assert.FatalNotNil(t, decided)
+	assert.True(t, !decided.After(s.Clock()()))
+	assert.True(t, decided.Equal(s.Clock()()))
 }
 
 func TestDismissTakesInjectedClock(t *testing.T) {
@@ -42,7 +42,7 @@ func TestDismissTakesInjectedClock(t *testing.T) {
 	)
 	s.Advance(90 * time.Minute)
 	s.Store.Dismiss(d.Identifier, constant.StatePostponed)
-	answered := s.Store.Decisions(stringsConstant.LowerAlfa)[0].AnsweredAt
-	assert.FatalNotNil(t, answered)
-	assert.True(t, answered.Equal(s.Clock()()))
+	decided := s.Store.Decisions(stringsConstant.LowerAlfa)[0].InputTime
+	assert.FatalNotNil(t, decided)
+	assert.True(t, decided.Equal(s.Clock()()))
 }

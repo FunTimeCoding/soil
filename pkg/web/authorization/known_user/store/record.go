@@ -15,7 +15,7 @@ func (s *Store) Record(u *signed_user.User) error {
 			DoUpdates: clause.AssignmentColumns(
 				[]string{
 					constant.KnownUserNameColumn,
-					constant.KnownUserSeenColumn,
+					constant.KnownUserLastVisitColumn,
 				},
 			),
 		},

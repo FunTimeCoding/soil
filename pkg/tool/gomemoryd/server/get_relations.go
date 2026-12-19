@@ -84,8 +84,8 @@ func (s *Server) GetRelations(
 			entry.Type = new(relation.Type)
 		}
 
-		if relation.CreatedAt != "" {
-			entry.CreatedAt = new(relation.CreatedAt)
+		if relation.CreateTime != "" {
+			entry.CreateTime = new(relation.CreateTime)
 		}
 
 		result = append(result, entry)

@@ -14,7 +14,7 @@ func (d *Daemon) Workers() []face.Worker {
 		result = append(result, p.Guard())
 	}
 
-	result = append(result, d.worker)
+	result = append(result, d.refresh)
 
 	if d.rosterGuard != nil {
 		result = append(result, d.rosterGuard)

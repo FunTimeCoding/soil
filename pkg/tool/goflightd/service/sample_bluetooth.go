@@ -6,8 +6,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/parse"
 )
 
-func (s *Service) SampleBluetooth(context.Context) []error {
+func (s *Service) SampleBluetooth(x context.Context) []error {
 	output, e := s.command(
+		x,
 		constant.SystemProfiler,
 		constant.BluetoothSection,
 		constant.ProfilerNotation,

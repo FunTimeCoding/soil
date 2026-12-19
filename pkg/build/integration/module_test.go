@@ -21,7 +21,7 @@ func TestModuleBuildsEverySelectedArchitecture(t *testing.T) {
 	o.Version = "v0.11.190"
 	o.Targets = []string{"linux-amd64", "darwin-arm64"}
 	o.WorkDirectory = d
-	assert.FatalOnError(t, build.Module(o))
+	assert.FatalOnError(t, build.Module(t.Context(), o))
 	assert.True(
 		t,
 		system.FileExists(
@@ -54,7 +54,11 @@ func TestModuleBuildsEverySelectedArchitecture(t *testing.T) {
 
 	r := run.New()
 	r.Panic = false
-	assert.StringContains(t, "Version: v0.11.190", r.Start(native, "--version"))
+	assert.StringContains(
+		t,
+		"Version: v0.11.190",
+		r.Start(t.Context(), native, "--version"),
+	)
 }
 
 func TestModuleRefusesUnknownVersion(t *testing.T) {
@@ -64,7 +68,7 @@ func TestModuleRefusesUnknownVersion(t *testing.T) {
 	o.Version = "v0.0.0-not-a-version"
 	o.Targets = []string{"linux-amd64"}
 	o.WorkDirectory = t.TempDir()
-	assert.Error(t, build.Module(o))
+	assert.Error(t, build.Module(t.Context(), o))
 }
 
 func TestModuleRefusesMissingCommand(t *testing.T) {
@@ -74,5 +78,5 @@ func TestModuleRefusesMissingCommand(t *testing.T) {
 	o.Version = "v0.11.190"
 	o.Targets = []string{"linux-amd64"}
 	o.WorkDirectory = t.TempDir()
-	assert.Error(t, build.Module(o))
+	assert.Error(t, build.Module(t.Context(), o))
 }

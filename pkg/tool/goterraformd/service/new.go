@@ -2,12 +2,12 @@ package service
 
 import (
 	"github.com/funtimecoding/soil/pkg/provision/store"
-	"github.com/funtimecoding/soil/pkg/tool/goterraformd/runner"
+	"github.com/funtimecoding/soil/pkg/tool/goterraformd/worker/apply_runner"
 )
 
 func New(
 	s *store.Store,
-	r *runner.Runner,
+	r *apply_runner.Runner,
 ) *Service {
 	return &Service{store: s, runner: r}
 }

@@ -31,7 +31,7 @@ func (c *Connection) Serve(x context.Context) error {
 		case constant.Result:
 			c.consumeResult(&m)
 		case constant.Event:
-			c.consumeEvent(&m)
+			c.consumeEvent(x, &m)
 		}
 	}
 }

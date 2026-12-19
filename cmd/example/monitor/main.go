@@ -19,7 +19,7 @@ func main() {
 
 			if false {
 				collect.Loop(x, collectors)
-				collect.Check(false, false, collectors)
+				collect.Check(x, false, false, collectors)
 			}
 		},
 	)

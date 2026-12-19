@@ -7,7 +7,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/integration/toolchain/usage_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/unit/base"
-	"path/filepath"
 	"testing"
 	"time"
 )
@@ -33,14 +32,16 @@ func TestClientAnswersFreshLoadFailureWithoutCapture(t *testing.T) {
 }
 
 func TestClientCapturesSettledLoadFailure(t *testing.T) {
-	d := usage_tester.New(t).Prepare().Directory
+	u := usage_tester.New(t)
+	d := u.Prepare().Directory
 	o := system_tester.New(t)
 	o.Write(
 		d,
 		"pkg/service/broken.go",
 		"package service\n\nfunc broken() {\n\tundefinedCall()\n}\n",
 	)
-	o.Age(filepath.Join(d, "pkg/service"), time.Now().Add(-time.Hour))
+	o.AgeTree(d, time.Now().Add(-time.Hour))
+	o.AgeTree(u.Replacement(), time.Now().Add(-time.Hour))
 	s := base.New(t, base.WithModule("echo", d))
 	_, e := s.DaemonClient(generativeConstant.ModelContextTestToken).GetUsage(
 		t.Context(),

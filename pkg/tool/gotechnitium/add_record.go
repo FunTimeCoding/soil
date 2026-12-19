@@ -15,10 +15,10 @@ func addRecord(c *technitium.Client) *cobra.Command {
 		Short: "Add a DNS record",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			r := c.MustAddRecord(arguments[0], recordType, value)
+			r := c.MustAddRecord(o.Context(), arguments[0], recordType, value)
 			console.Format("added: %s %s %v\n", r.Name, r.Type, r.Payload)
 		},
 	}

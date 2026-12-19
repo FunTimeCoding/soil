@@ -22,7 +22,7 @@ func TestCheckReflowSkipsConfiguredDirectory(t *testing.T) {
 	o := option.New("", false)
 	o.ReflowSkips = []string{"pkg/runbook/"}
 	root := t.TempDir()
-	fixes := lint.Check(repository.New(root, v), o, &r)
+	fixes := lint.Check(t.Context(), repository.New(root, v), o, &r)
 	assert.Boolean(
 		t,
 		false,
@@ -37,7 +37,12 @@ func TestCheckReflowRunsEverywhereWithoutSkips(t *testing.T) {
 	v["pkg/runbook/Alert.md"] = &fstest.MapFile{Data: []byte(long)}
 	var r output.Results
 	root := t.TempDir()
-	fixes := lint.Check(repository.New(root, v), option.New("", false), &r)
+	fixes := lint.Check(
+		t.Context(),
+		repository.New(root, v),
+		option.New("", false),
+		&r,
+	)
 	assert.Boolean(
 		t,
 		true,

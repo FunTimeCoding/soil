@@ -1,12 +1,16 @@
 package reach
 
-import "sort"
+import (
+	"context"
+	"sort"
+)
 
 func ChangedEdits(
+	x context.Context,
 	root string,
 	edits *Edits,
 ) ([]string, error) {
-	changed, e := Changed(root)
+	changed, e := Changed(x, root)
 
 	if e != nil {
 		return nil, e

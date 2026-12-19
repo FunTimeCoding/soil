@@ -13,18 +13,18 @@ func (s *Service) Clear(
 	if heard != "" && s.store.DecisionState(
 		identifier,
 	) == constant.StateOpen {
-		s.store.Answer(
+		s.store.Decide(
 			identifier,
-			constant.AnswerKindOther,
-			constant.AnswerChannelConversation,
+			constant.InputKindOther,
+			constant.InputChannelConversation,
 			heard,
 		)
 	}
 
 	resolution := constant.ResolutionDefault
 
-	if s.store.DecisionState(identifier) == constant.StateAnswered {
-		resolution = constant.ResolutionAnswer
+	if s.store.DecisionState(identifier) == constant.StateDecided {
+		resolution = constant.ResolutionInput
 	}
 
 	s.store.Clear(identifier, line, resolution)

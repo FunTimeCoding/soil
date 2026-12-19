@@ -1,6 +1,9 @@
 package runner
 
-import "fmt"
+import (
+	"context"
+	"fmt"
+)
 
 func (r *Runner) gitDiffLog(
 	old string,
@@ -9,6 +12,7 @@ func (r *Runner) gitDiffLog(
 	c := r.newRun()
 	c.Directory = r.cloneDirectory
 	c.Start(
+		context.Background(),
 		"git",
 		"log",
 		"--oneline",

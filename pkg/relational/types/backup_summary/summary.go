@@ -6,4 +6,5 @@ type Summary struct {
 	Instance string
 	Size     int64
 	Backups  []*backup.Backup
+	Failure  string
 }

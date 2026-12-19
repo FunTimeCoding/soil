@@ -2,7 +2,7 @@ package log
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
 	"github.com/funtimecoding/soil/pkg/prometheus/face"
 )
 
@@ -19,9 +19,5 @@ func guarded[T any](
 		return result, e
 	}
 
-	return peer.Guarded(
-		x,
-		p.Guard(),
-		func(y context.Context) (T, error) { return f(y, p.Client()) },
-	)
+	return instance_client.Guarded(x, p, f)
 }

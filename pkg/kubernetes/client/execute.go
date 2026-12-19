@@ -1,6 +1,7 @@
 package client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/kubernetes/client/executor"
 	"github.com/funtimecoding/soil/pkg/kubernetes/client/refusal"
 	"github.com/funtimecoding/soil/pkg/kubernetes/constant"
@@ -11,6 +12,7 @@ import (
 )
 
 func (c *Client) Execute(
+	x context.Context,
 	stdout io.Writer,
 	stderr io.Writer,
 	namespace string,
@@ -37,7 +39,7 @@ func (c *Client) Execute(
 
 	return refusal.Classify(
 		executor.New(c.configuration, r).StreamWithContext(
-			c.context,
+			x,
 			remotecommand.StreamOptions{Stdout: stdout, Stderr: stderr},
 		),
 	)

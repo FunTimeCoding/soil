@@ -26,7 +26,7 @@ func List(
 		rows = append(
 			rows,
 			html.Tr(
-				layout.TimeCell(m.CreatedAt),
+				layout.TimeCell(m.CreateTime),
 				html.Td(gomponents.Text(m.FromName)),
 				html.Td(gomponents.Text(to)),
 				html.Td(gomponents.Text(m.Body)),

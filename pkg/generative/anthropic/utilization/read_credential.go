@@ -1,11 +1,14 @@
 package utilization
 
-import "github.com/funtimecoding/soil/pkg/generative/anthropic/utilization/credential"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/generative/anthropic/utilization/credential"
+)
 
-func ReadCredential(home string) *credential.Credential {
+func ReadCredential(x context.Context, home string) *credential.Credential {
 	if !Supported() {
 		return nil
 	}
 
-	return ParseCredential(rawCredential(home))
+	return ParseCredential(rawCredential(x, home))
 }

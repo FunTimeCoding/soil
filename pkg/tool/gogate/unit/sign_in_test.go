@@ -12,7 +12,7 @@ func TestLoginKeepsSignInAndNamesUser(t *testing.T) {
 	name, e := o.Login()
 	assert.FatalOnError(t, e)
 	assert.String(t, "admin@test.internal", name)
-	_, found, f := o.Store.FindToken()
+	_, found, f := o.Store.FindToken(t.Context())
 	assert.FatalOnError(t, f)
 	assert.True(t, found)
 }
@@ -32,7 +32,7 @@ func TestLogoutForgetsSignIn(t *testing.T) {
 	o := sign_in_tester.New(t)
 	_, e := o.Login()
 	assert.FatalOnError(t, e)
-	found, f := o.SignIn.Logout()
+	found, f := o.SignIn.Logout(t.Context())
 	assert.FatalOnError(t, f)
 	assert.True(t, found)
 	_, _, g := o.SignIn.Status(t.Context())

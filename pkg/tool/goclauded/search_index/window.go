@@ -12,14 +12,14 @@ func (x *Index) Window(
 ) ([]*block.Block, error) {
 	rows, e := x.database.Query(
 		`WITH ordered AS (
-			SELECT rowid, identifier, role, kind, at,
+			SELECT rowid, identifier, role, kind, turn_time,
 				row_number() OVER (ORDER BY rowid) AS position
 			FROM block WHERE session = ?
 		),
 		anchor AS (
 			SELECT min(position) AS position FROM ordered WHERE identifier = ?
 		)
-		SELECT o.identifier, o.role, o.kind, o.at, t.body
+		SELECT o.identifier, o.role, o.kind, o.turn_time, t.body
 		FROM ordered o
 		JOIN anchor a
 		JOIN block_text t ON t.rowid = o.rowid
@@ -39,13 +39,16 @@ func (x *Index) Window(
 	var result []*block.Block
 
 	for rows.Next() {
-		var identifier, role, kind, at, body string
+		var identifier, role, kind, turnTime, body string
 
-		if f := rows.Scan(&identifier, &role, &kind, &at, &body); f != nil {
+		if f := rows.Scan(&identifier, &role, &kind, &turnTime, &body); f != nil {
 			return nil, f
 		}
 
-		result = append(result, block.New(identifier, role, kind, at, body))
+		result = append(
+			result,
+			block.New(identifier, role, kind, turnTime, body),
+		)
 	}
 
 	return result, rows.Err()

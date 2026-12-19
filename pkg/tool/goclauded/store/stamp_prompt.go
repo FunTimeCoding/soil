@@ -1,6 +1,7 @@
 package store
 
 import (
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
 	"time"
 )
@@ -12,5 +13,5 @@ func (s *Store) StampPrompt(
 	return s.database.Model(session.Stub()).Where(
 		"identifier = ?",
 		sessionIdentifier,
-	).Update("last_prompt_at", at).Error
+	).Update(constant.LastPromptTimeColumn, at).Error
 }

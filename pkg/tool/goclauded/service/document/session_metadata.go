@@ -30,9 +30,9 @@ func (s *Service) SessionMetadata(
 		"session_id":   {sessionIdentifier},
 	}
 
-	if !session.StartedAt.IsZero() {
+	if !session.StartTime.IsZero() {
 		result["date"] = []string{
-			session.StartedAt.Format(timeConstant.DateYear),
+			session.StartTime.Format(timeConstant.DateYear),
 		}
 	}
 

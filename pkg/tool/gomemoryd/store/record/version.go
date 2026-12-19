@@ -6,7 +6,7 @@ type Version struct {
 	Name             string `json:"name"`
 	Content          string `json:"content"`
 	Description      string `json:"description"`
-	ChangedAt        string `json:"changed_at"`
+	ChangeTime       string `json:"change_time"`
 	ChangeType       string `json:"change_type"`
 	Source           string `json:"source"`
 }

@@ -1,6 +1,7 @@
 package status
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
 	"github.com/funtimecoding/soil/pkg/git/check/status/option"
@@ -10,9 +11,9 @@ import (
 	monitorConstant "github.com/funtimecoding/soil/pkg/monitor/constant"
 )
 
-func Check(o *option.Status) {
+func Check(x context.Context, o *option.Status) {
 	elements := repository.Filter(
-		monitor.OnlyConcerns(collect(o.Path, o.Depth), o.All),
+		monitor.OnlyConcerns(collect(x, o.Path, o.Depth), o.All),
 		o.Exclude,
 		o.All,
 	)

@@ -30,7 +30,11 @@ func TestEntrypointPanicIsReported(t *testing.T) {
 	received := sentry_receiver.New(t)
 	r := run.New().NoPanic()
 	r.Environment(constant.FixtureChildEnvironment, "1")
-	r.Start(os.Args[0], "-test.run=^TestEntrypointPanicIsReported$")
+	r.Start(
+		t.Context(),
+		os.Args[0],
+		"-test.run=^TestEntrypointPanicIsReported$",
+	)
 	assert.Integer(t, 1, r.Exit)
 	assert.Integer(t, 1, int(received.Load()))
 }

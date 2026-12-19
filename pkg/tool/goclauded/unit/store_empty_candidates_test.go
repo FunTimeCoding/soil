@@ -44,7 +44,7 @@ func TestStaleEmptyCandidatesRespectLogActivity(t *testing.T) {
 	now := s.Clock()()
 	s.Store.UpdateFields(
 		"touched",
-		map[string]any{"last_active_at": now.Add(time.Hour)},
+		map[string]any{"last_activity_time": now.Add(time.Hour)},
 	)
 	result, e := s.Store.StaleEmptyCandidates(now.Add(time.Minute))
 	assert.FatalOnError(t, e)

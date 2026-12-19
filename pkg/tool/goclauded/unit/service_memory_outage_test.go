@@ -63,7 +63,7 @@ func TestMomentWhileMemoryIsDownIsDeliveredLaterWithItsTime(t *testing.T) {
 	)
 	assert.True(
 		t,
-		s.MemoryPeer.Impressions[0].CapturedAt.Equal(pending[0].CapturedAt),
+		s.MemoryPeer.Impressions[0].CaptureTime.Equal(pending[0].CaptureTime),
 	)
 	left, f := s.Store.Store.PendingImpressions()
 	assert.FatalOnError(t, f)

@@ -18,7 +18,10 @@ is the procedure.
   `TypesInfo.Selections`, counting calls through the face and inside the
   package too, or a twin only those reach reads as dead. A name-level
   grep only proves a zero. A method gaining an error return still
-  compiles where a caller discards the result - errcheck finds those
+  compiles where a caller discards the result - errcheck finds those. The
+  package list is `./...` resolved under each build tag: an untagged
+  `go list` leaves out a package whose files are all tagged, and with it
+  that package's integration tests
 - A consumer on its own soil pin counts too, and its newest commits may sit
   on a second remote, so name the tree searched. A method nothing calls is a
   deletion to ask about before converting it; type-checking the consumer

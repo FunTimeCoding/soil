@@ -7,9 +7,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/requester/request"
 )
 
-func (c *Client) Get(path string) (json.RawMessage, error) {
-	return c.send(
-		context.Background(),
-		request.Absolute(join.Empty(c.base, path)),
-	)
+func (c *Client) Get(x context.Context, path string) (json.RawMessage, error) {
+	return c.send(x, request.Absolute(join.Empty(c.base, path)))
 }

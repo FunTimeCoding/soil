@@ -13,6 +13,6 @@ func New(
 		RootIdentifier:    root,
 		ChannelIdentifier: channel,
 		Alias:             alias,
-		LastEvent:         time.Now(),
+		LastEventTime:     time.Now(),
 	}
 }

@@ -9,6 +9,7 @@ import (
 
 func (s *Service) CaptureStream(c context.Context) []error {
 	v := s.stream(
+		c,
 		constant.LogCommand,
 		constant.LogStream,
 		constant.LogStyleFlag,

@@ -9,7 +9,7 @@ type SearchResult struct {
 	Scope            string            `json:"scope,omitempty"`
 	Tags             []string          `json:"tags,omitempty"`
 	Metadata         map[string]string `json:"metadata,omitempty"`
-	UpdatedAt        string            `json:"updated_at"`
+	UpdateTime       string            `json:"update_time"`
 	Rank             float64           `json:"rank"`
 	ParentIdentifier *int64            `json:"parent_identifier,omitempty"`
 	ParentName       string            `json:"parent_name,omitempty"`

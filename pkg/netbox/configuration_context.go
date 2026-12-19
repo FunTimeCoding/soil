@@ -2,26 +2,28 @@ package netbox
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/configuration_context"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
+	"github.com/funtimecoding/soil/pkg/netbox/name_match"
+	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
 func (c *Client) ConfigurationContext(
 	x context.Context,
 	n string,
 ) (*configuration_context.Context, error) {
-	result, e := c.ConfigurationContexts(x)
+	listed, _, e := c.client.ExtrasAPI.ExtrasConfigContextsList(x).
+		Name([]string{n}).
+		Execute()
 
 	if e != nil {
-		return nil, e
+		return nil, refusal.Classify(e)
 	}
 
-	for _, v := range result {
-		if v.Name == n {
-			return v, nil
-		}
-	}
-
-	return nil, not_found.New(constant.ConfigurationContextKind, n)
+	return name_match.Exact(
+		configuration_context.NewSlice(listed.Results),
+		n,
+		func(v *configuration_context.Context) string { return v.Name },
+		constant.ConfigurationContextKind,
+	)
 }

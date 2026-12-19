@@ -1,6 +1,7 @@
 package gohook
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/git/changed"
 	"github.com/funtimecoding/soil/pkg/strings/join"
@@ -8,14 +9,17 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gohook/constant"
 )
 
-func List(c *configuration.Configuration) {
+func List(
+	x context.Context,
+	c *configuration.Configuration,
+) {
 	console.Line(c.Path)
 
 	for _, name := range c.HookNames() {
 		console.Format(
 			constant.ListHook,
 			name,
-			changed.NewHook(c.Root, name).String(),
+			changed.NewHook(x, c.Root, name).String(),
 		)
 
 		for _, j := range c.Hooks[name] {

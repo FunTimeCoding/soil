@@ -205,3 +205,28 @@ func TestModelContextPermissionsCoverEveryInstanceToolRegistration(
 		),
 	)
 }
+
+func TestModelContextPermissionsControlToolCallsRegisterSharedTools(
+	t *testing.T,
+) {
+	base := t.TempDir()
+	scan_tester.WriteAlfaService(
+		base,
+		`{"permissions":{"allow":["mcp__alfa__status","mcp__alfa__pause","mcp__alfa__resume"]}}`,
+	)
+	assert.Integer(
+		t,
+		3,
+		len(
+			scan.ModelContextPermissions(base, scan_tester.AlfaConfiguration()),
+		),
+	)
+	scan_tester.WriteControlToolCall(base)
+	assert.Integer(
+		t,
+		0,
+		len(
+			scan.ModelContextPermissions(base, scan_tester.AlfaConfiguration()),
+		),
+	)
+}

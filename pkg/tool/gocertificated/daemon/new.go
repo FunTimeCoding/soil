@@ -7,7 +7,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/issued_gauge"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/option"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/publish"
@@ -15,6 +14,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/service"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/store"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/web"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/worker/expiry_observer"
 )
 
 func New(
@@ -41,20 +41,15 @@ func New(
 		o.Clock,
 	)
 	result := &Daemon{
-		database: d,
-		forge:    f,
-		guard:    g,
-		gauge: issued_gauge.New(
-			s.Live,
-			constant.GaugeInterval,
-			l,
-			m.Registry(),
-			r,
-		),
+		database:     d,
+		forge:        f,
+		guard:        g,
+		observer:     expiry_observer.New(s.Live, constant.GaugeInterval, l, r),
 		service:      s,
 		modelContext: model_context.New(s, r, t, l),
 		web:          web.New(s, r),
 	}
+	m.Registry().MustRegister(result.observer)
 	result.server = server.New(result.service, r, t)
 
 	return result

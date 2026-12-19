@@ -1,6 +1,7 @@
 package gobreak
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/gobreak/break_file"
 	"github.com/funtimecoding/soil/pkg/tool/gobreak/break_result"
@@ -11,6 +12,7 @@ import (
 )
 
 func runBreak(
+	x context.Context,
 	root string,
 	modulePath string,
 	f *break_file.File,
@@ -32,6 +34,7 @@ func runBreak(
 
 	result.Classify(
 		runTests(
+			x,
 			root,
 			f,
 			constant.OverlayFlag,

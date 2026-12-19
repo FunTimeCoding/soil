@@ -77,6 +77,7 @@ func (s *Service) attempt(
 	}
 
 	outs := s.retargetDocuments(
+		x,
 		directory,
 		l,
 		append([]*sink.Sink{out}, captures...),

@@ -1,6 +1,7 @@
 package gocheck
 
 import (
+	"context"
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/lint/reach"
@@ -11,7 +12,7 @@ import (
 	"slices"
 )
 
-func Run(o *option.Check) (*check_result.Result, error) {
+func Run(x context.Context, o *option.Check) (*check_result.Result, error) {
 	if f := refused(o); f != nil {
 		return nil, f
 	}
@@ -27,7 +28,7 @@ func Run(o *option.Check) (*check_result.Result, error) {
 	}
 
 	if o.Transcript != "" {
-		r, announcement, e := reached(o)
+		r, announcement, e := reached(x, o)
 
 		if e != nil {
 			return nil, e
@@ -50,7 +51,7 @@ func Run(o *option.Check) (*check_result.Result, error) {
 	fixes := layer.Over(
 		layer.New(o.Trees, slices.Concat([]string{o.Root}, replacing)...),
 	)
-	result.Sections = append(result.Sections, golintStage(o, scopes, fixes))
+	result.Sections = append(result.Sections, golintStage(x, o, scopes, fixes))
 	result.Sections = append(result.Sections, goauditStage(o)...)
 	top := fixes
 

@@ -14,9 +14,9 @@ type Entry struct {
 	MessageIdentifier *uint             `gorm:"column:message_identifier"`
 	Delivery          constant.Delivery `gorm:"column:delivery"`
 	Immediate         bool              `gorm:"column:immediate"`
-	ImmediateAt       *time.Time        `gorm:"column:immediate_at"`
+	PromoteTime       *time.Time        `gorm:"column:promote_time"`
 	Released          bool              `gorm:"column:released;not null;default:false"`
 	Consumed          bool              `gorm:"column:consumed"`
-	ConsumedAt        *time.Time        `gorm:"column:consumed_at"`
-	CreatedAt         time.Time         `gorm:"column:created_at"`
+	ConsumeTime       *time.Time        `gorm:"column:consume_time"`
+	CreateTime        time.Time         `gorm:"column:create_time;autoCreateTime"`
 }

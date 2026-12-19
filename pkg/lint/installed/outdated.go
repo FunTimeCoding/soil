@@ -1,11 +1,12 @@
 package installed
 
 import (
+	"context"
 	"golang.org/x/mod/semver"
 	"path/filepath"
 )
 
-func Outdated(root string) []*Binary {
+func Outdated(x context.Context, root string) []*Binary {
 	sources := modules(filepath.Dir(root))
 	names := commands(sources)
 	known := make(map[string]bool, len(names))
@@ -48,7 +49,7 @@ func Outdated(root string) []*Binary {
 		}
 
 		if _, okay := latest[b.Directory]; !okay {
-			latest[b.Directory] = latestTag(b.Directory)
+			latest[b.Directory] = latestTag(x, b.Directory)
 		}
 
 		if Stale(b.Version, latest[b.Directory]) {

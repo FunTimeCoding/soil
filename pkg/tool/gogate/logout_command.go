@@ -16,10 +16,10 @@ func logoutCommand(
 		Short: "Forget the kept sign-in and every cached token",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
-			found, e := s.Logout()
+			found, e := s.Logout(c.Context())
 			t.EmitDone(e)
 
 			if !found {

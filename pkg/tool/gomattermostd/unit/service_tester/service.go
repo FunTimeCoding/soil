@@ -10,7 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/monitor"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/store"
-	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/watcher"
+	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/worker/socket_watcher"
 	"github.com/funtimecoding/soil/pkg/watch/notifier"
 )
 
@@ -46,7 +46,7 @@ func (o *Tester) Service() *service.Service {
 		o.t.Cleanup(k.Close)
 		h := peer.New(constant.RosterPeer, k.Address(), k, l, o.Reporter)
 		o.t.Cleanup(h.Close)
-		w := watcher.New(c, g, s, l, o.Reporter).WithBackoff(
+		w := socket_watcher.New(c, g, s, l, o.Reporter).WithBackoff(
 			p.ReconnectMinimum,
 			p.ReconnectMaximum,
 		)

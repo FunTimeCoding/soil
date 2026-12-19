@@ -7,7 +7,7 @@ import (
 
 func (s *Store) RecentSeeds() []seed.Seed {
 	var result []seed.Seed
-	errors.PanicOnError(s.mapper.Order("modified_at DESC").Find(&result).Error)
+	errors.PanicOnError(s.mapper.Order("modify_time DESC").Find(&result).Error)
 
 	return result
 }

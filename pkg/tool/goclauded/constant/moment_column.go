@@ -1,0 +1,33 @@
+package constant
+
+const (
+	CreateTimeColumn       = "create_time"
+	UpdateTimeColumn       = "update_time"
+	LoadTimeColumn         = "load_time"
+	WakeTimeColumn         = "wake_time"
+	ResetTimeColumn        = "reset_time"
+	CaptureTimeColumn      = "capture_time"
+	PromoteTimeColumn      = "promote_time"
+	ConsumeTimeColumn      = "consume_time"
+	LastPromptTimeColumn   = "last_prompt_time"
+	LastTurnEndTimeColumn  = "last_turn_end_time"
+	StartTimeColumn        = "start_time"
+	LastActivityTimeColumn = "last_activity_time"
+	CloseTimeColumn        = "close_time"
+
+	OldCreateTimeColumn       = "created_at"
+	OldUpdateTimeColumn       = "updated_at"
+	OldCompleteTimeColumn     = "completed_at"
+	OldReserveTimeColumn      = "reserved_at"
+	OldLoadTimeColumn         = "occurred_at"
+	OldWakeTimeColumn         = "woken_at"
+	OldResetTimeColumn        = "reset_at"
+	OldCaptureTimeColumn      = "captured_at"
+	OldPromoteTimeColumn      = "immediate_at"
+	OldConsumeTimeColumn      = "consumed_at"
+	OldLastPromptTimeColumn   = "last_prompt_at"
+	OldLastTurnEndTimeColumn  = "last_turn_end_at"
+	OldStartTimeColumn        = "started_at"
+	OldLastActivityTimeColumn = "last_active_at"
+	OldCloseTimeColumn        = "closed_at"
+)

@@ -1,9 +1,12 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/system/types/service"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/system/types/service"
+)
 
-func (s *Service) Services(origin string) ([]*service.Service, error) {
-	all, e := s.reader.Services()
+func (s *Service) Services(x context.Context, origin string) ([]*service.Service, error) {
+	all, e := s.reader.Services(x)
 
 	if e != nil {
 		return nil, e

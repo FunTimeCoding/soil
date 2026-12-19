@@ -57,7 +57,7 @@ func main() {
 				o.Monitor = func() face.Client { return client.NewEnvironment() }
 			}
 
-			gomonitor.Run(o, s.Reporter())
+			gomonitor.Run(x, o, s.Reporter())
 		},
 	)
 }

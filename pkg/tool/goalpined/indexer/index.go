@@ -1,6 +1,7 @@
 package indexer
 
 import (
+	"context"
 	"fmt"
 	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/system/run"
@@ -8,6 +9,7 @@ import (
 )
 
 func (i *Indexer) Index(
+	x context.Context,
 	directory string,
 	keyPath string,
 ) error {
@@ -31,7 +33,7 @@ func (i *Indexer) Index(
 
 	r := run.New().NoPanic()
 	r.Directory = directory
-	r.Execute(arguments...)
+	r.Execute(x, arguments...)
 
 	if r.Error != nil {
 		return fmt.Errorf("index packages: %w", r.Error)
@@ -39,6 +41,7 @@ func (i *Indexer) Index(
 
 	s := run.New().NoPanic()
 	s.Execute(
+		x,
 		"abuild-sign",
 		"-k",
 		keyPath,

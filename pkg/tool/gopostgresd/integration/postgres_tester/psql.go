@@ -18,6 +18,7 @@ func (o *Tester) Psql(
 	o.t.Helper()
 	r := run.New().NoPanic()
 	result := r.Start(
+		o.t.Context(),
 		"podman",
 		"exec",
 		"--env",

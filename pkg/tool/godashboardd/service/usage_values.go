@@ -18,7 +18,7 @@ func (s *Service) usageValues(x context.Context) ([]string, error) {
 	result, e := peer.Guarded(
 		x,
 		s.usageGuard,
-		func(context.Context) (*usage.Usage, error) { return s.usage.Fetch() },
+		func(y context.Context) (*usage.Usage, error) { return s.usage.Fetch(y) },
 	)
 
 	if e != nil {

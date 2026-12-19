@@ -24,7 +24,11 @@ func New(
 		t.Cleanup(r.Close)
 		t.Cleanup(r.Interrupt)
 		s.hold = func() {
-			run.New().NoPanic().WithRegistry(r).Start("sleep", "30")
+			run.New().NoPanic().WithRegistry(r).Start(
+				t.Context(),
+				"sleep",
+				"30",
+			)
 		}
 		s.registry = r
 	}

@@ -18,13 +18,14 @@ func TestWatcherDispatchReplyInWatchedThread(t *testing.T) {
 	o.Store.MustCreate(subscription.New("kilo", "alfa", "bravo", "papa"))
 	o.Watcher.Index(t.Context(), "alfa")
 	o.Watcher.Dispatch(
+		t.Context(),
 		worker_tester.PostEvent(
 			&model.Post{
 				Id:       "reply",
 				RootId:   "alfa",
 				UserId:   "foxtrot",
 				Message:  "first message",
-				CreateAt: dispatch_tester.At().UnixMilli(),
+				CreateAt: dispatch_tester.PostTime().UnixMilli(),
 			},
 		),
 	)
@@ -33,7 +34,7 @@ func TestWatcherDispatchReplyInWatchedThread(t *testing.T) {
 	assert.String(t, "Foxtrot", events[0].Author)
 	assert.String(t, "message", events[0].Noun)
 	assert.String(t, "Foxtrot: first message", events[0].Line)
-	assert.True(t, events[0].At.Equal(dispatch_tester.At()))
+	assert.True(t, events[0].At.Equal(dispatch_tester.PostTime()))
 }
 
 func TestWatcherDispatchIgnoresUnwatchedThread(t *testing.T) {
@@ -41,6 +42,7 @@ func TestWatcherDispatchIgnoresUnwatchedThread(t *testing.T) {
 	o.Client.AddUser("foxtrot", "Foxtrot")
 	o.Store.MustCreate(subscription.New("kilo", "alfa", "bravo", "papa"))
 	o.Watcher.Dispatch(
+		t.Context(),
 		worker_tester.PostEvent(
 			&model.Post{
 				Id:      "reply",
@@ -59,6 +61,7 @@ func TestWatcherDispatchIgnoresOwnPost(t *testing.T) {
 	o.Store.MustCreate(subscription.New("kilo", "alfa", "bravo", "papa"))
 	o.Watcher.Index(t.Context(), "alfa")
 	o.Watcher.Dispatch(
+		t.Context(),
 		worker_tester.PostEvent(
 			&model.Post{
 				Id:      "reply",
@@ -79,6 +82,7 @@ func TestWatcherDispatchReactionResolvesThroughIndex(t *testing.T) {
 	o.Store.MustCreate(subscription.New("kilo", "alfa", "bravo", "papa"))
 	o.Watcher.Index(t.Context(), "alfa")
 	o.Watcher.Dispatch(
+		t.Context(),
 		worker_tester.ReactionEvent(
 			model.WebsocketEventReactionAdded,
 			&model.Reaction{
@@ -101,6 +105,7 @@ func TestWatcherDispatchFlattensMessageLine(t *testing.T) {
 	o.Client.AddUser("foxtrot", "Foxtrot")
 	o.Watcher.Index(t.Context(), "alfa")
 	o.Watcher.Dispatch(
+		t.Context(),
 		worker_tester.PostEvent(
 			&model.Post{
 				Id:      "reply",
@@ -123,6 +128,7 @@ func TestWatcherDispatchRemovedReactionLine(t *testing.T) {
 	o.Store.MustCreate(subscription.New("kilo", "alfa", "bravo", "papa"))
 	o.Watcher.Index(t.Context(), "alfa")
 	o.Watcher.Dispatch(
+		t.Context(),
 		worker_tester.ReactionEvent(
 			model.WebsocketEventReactionRemoved,
 			&model.Reaction{
@@ -145,6 +151,7 @@ func TestWatcherDispatchReactionOnUnknownPostIgnored(t *testing.T) {
 	o.Store.MustCreate(subscription.New("kilo", "alfa", "bravo", "papa"))
 	o.Watcher.Index(t.Context(), "alfa")
 	o.Watcher.Dispatch(
+		t.Context(),
 		worker_tester.ReactionEvent(
 			model.WebsocketEventReactionAdded,
 			&model.Reaction{
@@ -165,6 +172,7 @@ func TestWatcherForgetStopsMatching(t *testing.T) {
 	o.Watcher.Index(t.Context(), "alfa")
 	o.Watcher.Forget("alfa")
 	o.Watcher.Dispatch(
+		t.Context(),
 		worker_tester.PostEvent(
 			&model.Post{
 				Id:      "reply",
@@ -183,6 +191,7 @@ func TestWatcherDueHoldsRootInsideItsWindow(t *testing.T) {
 	o.Client.AddUser("foxtrot", "Foxtrot")
 	o.Watcher.Index(t.Context(), "alfa")
 	o.Watcher.Dispatch(
+		t.Context(),
 		worker_tester.PostEvent(
 			&model.Post{
 				Id:      "reply",
@@ -212,6 +221,7 @@ func TestWatcherDueCoalescesRootsEvents(t *testing.T) {
 
 	for _, m := range []string{"first", "second", "third"} {
 		o.Watcher.Dispatch(
+			t.Context(),
 			worker_tester.PostEvent(
 				&model.Post{
 					Id:      m,

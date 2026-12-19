@@ -12,8 +12,8 @@ func Flag(v *flag.Flag) *server.Flag {
 		Severity:   optional(v.Severity),
 		Mitigated:  v.Mitigated,
 		Mitigation: optional(v.Mitigation),
-		Flagged:    v.CreatedAt,
-		Updated:    v.UpdatedAt,
+		Flagged:    v.CreateTime,
+		Updated:    v.UpdateTime,
 	}
 
 	if v.Severity != "" {

@@ -3,6 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/types/entry_filter"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/unit/base"
 	"testing"
 )
@@ -21,7 +22,10 @@ func TestModelContext(t *testing.T) {
 			constant.Description: "nginx was unresponsive",
 		},
 	)
-	listed, e := s.MaintenanceClient().GetEntries(t.Context(), nil)
+	listed, e := s.MaintenanceClient().GetEntries(
+		t.Context(),
+		entry_filter.New(),
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "session", listed[0].ActorKind)
 	assert.StringContains(

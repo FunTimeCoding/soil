@@ -13,6 +13,6 @@ type RefreshToken struct {
 	Session               string    `gorm:"column:session_data"`
 	Form                  string    `gorm:"column:form_data"`
 	Active                bool      `gorm:"column:active"`
-	RequestedAt           time.Time `gorm:"column:requested_at"`
-	CreatedAt             time.Time `gorm:"column:created_at"`
+	RequestTime           time.Time `gorm:"column:request_time"`
+	CreateTime            time.Time `gorm:"column:create_time;autoCreateTime"`
 }

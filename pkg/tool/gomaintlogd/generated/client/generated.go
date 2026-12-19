@@ -24,7 +24,7 @@ type EntryResponse struct {
 	Actor       string     `json:"actor"`
 	ActorKind   string     `json:"actor_kind"`
 	ActorName   string     `json:"actor_name"`
-	CreatedAt   *time.Time `json:"created_at,omitempty"`
+	CreateTime  *time.Time `json:"create_time,omitempty"`
 	Description *string    `json:"description,omitempty"`
 	Id          int        `json:"id"`
 	Service     *string    `json:"service,omitempty"`
@@ -70,8 +70,8 @@ type GetEntriesParams struct {
 	System  *string    `form:"system,omitempty" json:"system,omitempty"`
 	Service *string    `form:"service,omitempty" json:"service,omitempty"`
 	Actor   *string    `form:"actor,omitempty" json:"actor,omitempty"`
-	Since   *time.Time `form:"since,omitempty" json:"since,omitempty"`
-	Until   *time.Time `form:"until,omitempty" json:"until,omitempty"`
+	Start   *time.Time `form:"start,omitempty" json:"start,omitempty"`
+	End     *time.Time `form:"end,omitempty" json:"end,omitempty"`
 	Limit   *int       `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
@@ -340,9 +340,9 @@ func NewGetEntriesRequest(server string, params *GetEntriesParams) (*http.Reques
 
 		}
 
-		if params.Since != nil {
+		if params.Start != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "since", *params.Since, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "start", *params.Start, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -352,9 +352,9 @@ func NewGetEntriesRequest(server string, params *GetEntriesParams) (*http.Reques
 
 		}
 
-		if params.Until != nil {
+		if params.End != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "until", *params.Until, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "end", *params.End, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -623,6 +623,8 @@ type GetEntriesResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]EntryResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ErrorResponse
 }
@@ -630,6 +632,11 @@ type GetEntriesResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetEntriesResponse) GetJSON200() *[]EntryResponse {
 	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetEntriesResponse) GetJSON400() *Error {
+	return r.JSON400
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -976,6 +983,13 @@ func ParseGetEntriesResponse(rsp *http.Response) (*GetEntriesResponse, error) {
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ErrorResponse

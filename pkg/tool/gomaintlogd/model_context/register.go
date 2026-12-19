@@ -30,11 +30,11 @@ func (s *Server) register() {
 			),
 			mcp.WithString(
 				constant.Start,
-				mcp.Description("Show entries since this time (RFC3339 format)"),
+				mcp.Description("Earliest entry time (RFC3339 format)"),
 			),
 			mcp.WithString(
 				constant.End,
-				mcp.Description("Show entries until this time (RFC3339 format)"),
+				mcp.Description("Latest entry time (RFC3339 format)"),
 			),
 			mcp.WithNumber(
 				generativeConstant.ParameterLimit,

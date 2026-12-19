@@ -12,7 +12,7 @@ func TestFindingsReportUnkeyedRows(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		s.Store.Store.Database().Exec(
-			`INSERT INTO queue (callsign, kind, body, consumed, created_at)
+			`INSERT INTO queue (callsign, kind, body, consumed, create_time)
 			VALUES ('Jade', 'message', 'unkeyed', 0, '2026-09-02 10:00:00+00:00')`,
 		).Error,
 	)

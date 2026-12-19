@@ -62,6 +62,12 @@ func RegisteredTools(
 			)
 		}
 
+		for _, v := range constant.ProvisionTools {
+			if len(parse.FindCalls(f, constant.ModelContextPackage, v[0])) > 0 {
+				names = append(names, v[1])
+			}
+		}
+
 		for _, c := range parse.FindCalls(f, "mcp", "NewTool") {
 			if len(c.Args) == 0 {
 				continue

@@ -1,8 +1,8 @@
 package workload
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/attribution"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/host"
 	"time"
 )
 
@@ -11,7 +11,7 @@ func New(
 	kind string,
 	scope string,
 	name string,
-	p *host.Host,
+	h host.Host,
 	seenAt time.Time,
 ) *Workload {
 	return &Workload{
@@ -19,6 +19,6 @@ func New(
 		Kind:        kind,
 		Scope:       scope,
 		Name:        name,
-		Attribution: *attribution.New(p, seenAt),
+		Attribution: *attribution.New(&h, seenAt),
 	}
 }

@@ -12,6 +12,6 @@ func messageEntry(m *message.Message) *server.MessageEntry {
 		From:       m.FromName,
 		To:         m.ToName,
 		Body:       m.Body,
-		Timestamp:  m.CreatedAt.UTC().Format(time.RFC3339),
+		Timestamp:  m.CreateTime.UTC().Format(time.RFC3339),
 	}
 }

@@ -18,7 +18,7 @@ func latestCompletions(
 
 	for _, r := range results {
 		slug := sessionSlug(r.Path)
-		at := completedAt(&r)
+		at := completeTime(&r)
 
 		if _, found := latest[slug]; found && !at.After(stamp[slug]) {
 			continue

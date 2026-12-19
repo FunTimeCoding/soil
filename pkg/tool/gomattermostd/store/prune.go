@@ -8,7 +8,7 @@ import (
 func (s *Store) Prune(cutoff time.Time) ([]subscription.Subscription, error) {
 	var result []subscription.Subscription
 	e := s.database.
-		Where("last_event_at < ?", cutoff).
+		Where("last_event_time < ?", cutoff).
 		Find(&result).Error
 
 	if e != nil {
@@ -20,6 +20,6 @@ func (s *Store) Prune(cutoff time.Time) ([]subscription.Subscription, error) {
 	}
 
 	return result, s.database.
-		Where("last_event_at < ?", cutoff).
+		Where("last_event_time < ?", cutoff).
 		Delete(subscription.Stub()).Error
 }

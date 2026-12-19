@@ -19,7 +19,7 @@ func Check(x context.Context) {
 			case <-done:
 				return
 			case t := <-ticker.C:
-				r := collect()
+				r := collect(x)
 
 				if past != r.Sequence {
 					fmt.Printf(

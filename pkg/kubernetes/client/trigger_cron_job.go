@@ -1,24 +1,26 @@
 package client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/kubernetes/client/refusal"
 	batch "k8s.io/api/batch/v1"
 	meta "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
 func (c *Client) TriggerCronJob(
+	x context.Context,
 	namespace string,
 	cron string,
 	name string,
 ) (*batch.Job, error) {
-	j, e := c.CronJob(namespace, cron)
+	j, e := c.CronJob(x, namespace, cron)
 
 	if e != nil {
 		return nil, e
 	}
 
 	result, f := c.client.BatchV1().Jobs(namespace).Create(
-		c.context,
+		x,
 		&batch.Job{
 			Name:      name,
 			Namespace: namespace,

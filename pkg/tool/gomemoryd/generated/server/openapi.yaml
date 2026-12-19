@@ -359,7 +359,7 @@ paths:
                   type: string
                 source:
                   type: string
-                created_at:
+                create_time:
                   type: string
                   description: When the impression was captured, RFC 3339; the arrival time when absent.
       responses:
@@ -494,7 +494,7 @@ components:
           type: integer
     VersionEntry:
       type: object
-      required: [identifier, memory_identifier, name, description, changed_at, change_type, source]
+      required: [identifier, memory_identifier, name, description, change_time, change_type, source]
       properties:
         identifier:
           type: integer
@@ -504,7 +504,7 @@ components:
           type: string
         description:
           type: string
-        changed_at:
+        change_time:
           type: string
         change_type:
           type: string
@@ -622,7 +622,7 @@ components:
           description: The length in bytes of the profile text, notice and section headings included.
     ProfileMemory:
       type: object
-      required: [identifier, name, content, description, type, created_at, updated_at, is_active]
+      required: [identifier, name, content, description, type, create_time, update_time, is_active]
       properties:
         identifier:
           type: integer
@@ -634,9 +634,9 @@ components:
           type: string
         type:
           type: string
-        created_at:
+        create_time:
           type: string
-        updated_at:
+        update_time:
           type: string
         is_active:
           type: boolean
@@ -646,7 +646,7 @@ components:
             type: string
     ProfileSearchResult:
       type: object
-      required: [identifier, name, content, description, type, updated_at, rank]
+      required: [identifier, name, content, description, type, update_time, rank]
       properties:
         identifier:
           type: integer
@@ -662,13 +662,13 @@ components:
           type: array
           items:
             type: string
-        updated_at:
+        update_time:
           type: string
         rank:
           type: number
     ProfileSummary:
       type: object
-      required: [identifier, name, description, type, updated_at]
+      required: [identifier, name, description, type, update_time]
       properties:
         identifier:
           type: integer
@@ -682,7 +682,7 @@ components:
           type: array
           items:
             type: string
-        updated_at:
+        update_time:
           type: string
         children:
           type: array
@@ -690,7 +690,7 @@ components:
             type: string
     ProfileImpression:
       type: object
-      required: [identifier, content, source, created_at]
+      required: [identifier, content, source, create_time]
       properties:
         identifier:
           type: integer
@@ -698,7 +698,7 @@ components:
           type: string
         source:
           type: string
-        created_at:
+        create_time:
           type: string
     ProfileCompletion:
       type: object
@@ -746,7 +746,7 @@ components:
         type:
           type: string
           description: Absent for an untyped relation.
-        created_at:
+        create_time:
           type: string
     NamedCount:
       type: object

@@ -67,7 +67,7 @@ func (s *Server) searchConversations(
 				lines,
 				fmt.Sprintf(
 					"  [%s %s %s %s] %s",
-					h.At,
+					h.TurnTime,
 					h.Role,
 					h.Kind,
 					h.Identifier,

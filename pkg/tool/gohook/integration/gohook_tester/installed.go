@@ -15,7 +15,7 @@ func Installed(
 	t.Helper()
 	clone := repository_tester.New(t).Clone
 	repository_tester.Open(clone).Write(constant.RootFile, hooks)
-	gohook.Install(configuration.Load(clone))
+	gohook.Install(t.Context(), configuration.Load(clone))
 
 	return clone
 }

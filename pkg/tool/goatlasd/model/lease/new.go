@@ -1,8 +1,8 @@
 package lease
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/attribution"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/host"
 	"time"
 )
 

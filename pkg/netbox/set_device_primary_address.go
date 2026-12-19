@@ -5,7 +5,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
-	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
 )
 
 func (c *Client) SetDevicePrimaryAddress(
@@ -13,6 +12,12 @@ func (c *Client) SetDevicePrimaryAddress(
 	name string,
 	address string,
 ) (*device.Device, error) {
+	target, g := parseAddress(address)
+
+	if g != nil {
+		return nil, g
+	}
+
 	d, e := c.Device(x, name)
 
 	if e != nil {
@@ -25,7 +30,7 @@ func (c *Client) SetDevicePrimaryAddress(
 		return nil, f
 	}
 
-	match := internet_address.Find(addresses, address)
+	match := addresses.Address(target)
 
 	if match == nil {
 		return nil, validation.New(

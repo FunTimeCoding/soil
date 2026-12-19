@@ -12,7 +12,7 @@ func rewriteCitation(
 	now string,
 ) error {
 	_, e := t.Exec(
-		`UPDATE memory SET content = ?, updated_at = ? WHERE identifier = ?`,
+		`UPDATE memory SET content = ?, update_time = ? WHERE identifier = ?`,
 		v.Content,
 		now,
 		v.MemoryIdentifier,
@@ -23,7 +23,7 @@ func rewriteCitation(
 	}
 
 	_, e = t.Exec(
-		`INSERT INTO memory_version (memory_identifier, name, content, description, changed_at, change_type, source)
+		`INSERT INTO memory_version (memory_identifier, name, content, description, change_time, change_type, source)
 		VALUES (?, ?, ?, ?, ?, 'rewritten', ?)`,
 		v.MemoryIdentifier,
 		v.Name,

@@ -6,7 +6,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/stream_event"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/target"
 )
 
@@ -232,10 +231,10 @@ type Client interface {
 		value string,
 		from string,
 	) error
-	Subscribe(
+	Subscription(
 		name string,
 		kinds []string,
 		l *logger.Logger,
 		r face.Reporter,
-	) (<-chan *stream_event.Event, func())
+	) Subscription
 }

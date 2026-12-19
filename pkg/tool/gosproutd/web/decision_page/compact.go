@@ -9,7 +9,7 @@ import (
 )
 
 func compact(d *decision.Decision) *card.Card {
-	return meta(card.New(d.Question).Task(), d).
+	return meta(card.New(d.Prompt).Task(), d).
 		State(region(d.Identifier, constant.StatusPart, Status(d))).
 		Footer(
 			buttonRegion(d.Identifier, constant.ChoicePart, Choices(d)),

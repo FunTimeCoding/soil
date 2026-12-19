@@ -11,6 +11,7 @@ import (
 )
 
 func AutoMigrate(d *gorm.DB) {
+	renameHostSchema(d)
 	errors.PanicOnError(d.AutoMigrate(workload.Stub()))
 	errors.PanicOnError(d.AutoMigrate(lease.Stub()))
 	errors.PanicOnError(d.AutoMigrate(power_state.Stub()))

@@ -19,11 +19,11 @@ func (s *Store) LiveCallsign(
 		return "", result.Error
 	}
 
-	if result.RowsAffected == 0 || i.LastPromptAt == nil {
+	if result.RowsAffected == 0 || i.LastPromptTime == nil {
 		return "", nil
 	}
 
-	if !i.LastPromptAt.After(since) {
+	if !i.LastPromptTime.After(since) {
 		return "", nil
 	}
 

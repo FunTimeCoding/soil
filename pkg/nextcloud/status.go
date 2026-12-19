@@ -1,5 +1,7 @@
 package nextcloud
 
-func (c *Client) Status() error {
-	return c.basic.Propfind()
+import "context"
+
+func (c *Client) Status(x context.Context) error {
+	return c.basic.Propfind(x)
 }

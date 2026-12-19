@@ -5,7 +5,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/unit/base"
-	"path/filepath"
 	"testing"
 	"time"
 )
@@ -48,7 +47,7 @@ func TestSettledLoadFailureIsCaptured(t *testing.T) {
 		"pkg/broken/broken.go",
 		"package broken\n\nimport \"example/pkg/target\"\n\nfunc Broken() bool {\n\treturn target.IsGeneratedHeader(missing)\n}\n",
 	)
-	o.Age(filepath.Join(s.Directory, "pkg/broken"), time.Now().Add(-time.Hour))
+	o.AgeTree(s.Directory, time.Now().Add(-time.Hour))
 	c := s.Served().Connect(t)
 	c.MustCallTool(constant.UseModule, map[string]any{"module": "test"})
 	c.MustCallToolError(

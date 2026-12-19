@@ -40,7 +40,7 @@ func (s *Server) GetChannel(
 			server.QueueEntry{
 				Kind:      entry.Kind,
 				Body:      entry.Body,
-				Timestamp: entry.CreatedAt.Format("2006-01-02T15:04:05Z"),
+				Timestamp: entry.CreateTime.Format("2006-01-02T15:04:05Z"),
 			},
 		)
 	}

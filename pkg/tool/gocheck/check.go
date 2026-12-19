@@ -17,5 +17,5 @@ func Check(x context.Context, o *option.Check) (*check_result.Result, error) {
 		return r, e
 	}
 
-	return Run(o)
+	return Run(x, o)
 }

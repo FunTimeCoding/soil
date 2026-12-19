@@ -4,6 +4,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/lease_filter"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/workload_filter"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/client_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/collector_tester"
@@ -24,15 +26,13 @@ func TestClientReadsCollectedWorkloads(t *testing.T) {
 	_, e := s.Service.Collect(t.Context())
 	assert.FatalOnError(t, e)
 	c := client_tester.New(t, s, generativeConstant.ModelContextTestToken)
-	placements, f := c.ListWorkloads(
+	workloads, f := c.ListWorkloads(
 		t.Context(),
-		constant.FixtureVirtualMachineNode,
-		"",
-		"",
+		workload_filter.New().Host(constant.FixtureVirtualMachineNode),
 	)
 	assert.FatalOnError(t, f)
-	assert.Count(t, 1, placements)
-	assert.String(t, "relay", placements[0].Name)
+	assert.Count(t, 1, workloads)
+	assert.String(t, "relay", workloads[0].Name)
 	places, g := c.ListHosts(t.Context())
 	assert.FatalOnError(t, g)
 	assert.Count(t, 2, places)
@@ -58,10 +58,10 @@ func TestClientFiltersLeases(t *testing.T) {
 	_, e := s.Service.Collect(t.Context())
 	assert.FatalOnError(t, e)
 	c := client_tester.New(t, s, generativeConstant.ModelContextTestToken)
-	all, f := c.ListLeases(t.Context(), "", false)
+	all, f := c.ListLeases(t.Context(), lease_filter.New())
 	assert.FatalOnError(t, f)
 	assert.Count(t, 2, all)
-	unclaimed, g := c.ListLeases(t.Context(), "", true)
+	unclaimed, g := c.ListLeases(t.Context(), lease_filter.New().Unclaimed())
 	assert.FatalOnError(t, g)
 	assert.Count(t, 1, unclaimed)
 	assert.String(t, "198.51.100.233", unclaimed[0].Address)

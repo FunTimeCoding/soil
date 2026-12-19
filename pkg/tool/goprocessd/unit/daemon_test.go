@@ -3,8 +3,8 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd"
-	"github.com/funtimecoding/soil/pkg/tool/goprocessd/supervisor"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/unit/base"
+	"github.com/funtimecoding/soil/pkg/tool/goprocessd/worker/process_supervisor"
 	"testing"
 	"time"
 )
@@ -12,7 +12,7 @@ import (
 func TestDaemonHandsItsSupervisorToLifecycle(t *testing.T) {
 	workers := base.New(t, "alfa: sleep 60\n").Daemon().Workers()
 	assert.Count(t, 1, workers)
-	_, okay := workers[0].(*supervisor.Supervisor)
+	_, okay := workers[0].(*process_supervisor.Supervisor)
 	assert.True(t, okay)
 }
 

@@ -11,10 +11,10 @@ func (s *Store) SetPKCEChallengeUsed(
 	_ context.Context,
 	clientIdentifier string,
 	challenge string,
-	expiresAt time.Time,
+	expireTime time.Time,
 ) error {
 	fresh, e := s.markUsed(
-		used_challenge.New(clientIdentifier, challenge, expiresAt),
+		used_challenge.New(clientIdentifier, challenge, expireTime),
 	)
 
 	if e != nil {

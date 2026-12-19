@@ -6,6 +6,6 @@ type Subscription struct {
 	Name            string    `gorm:"primaryKey;column:name"`
 	Kinds           string    `gorm:"column:kinds"`
 	EventIdentifier uint      `gorm:"column:event_identifier"`
-	CreatedAt       time.Time `gorm:"column:created_at"`
+	CreateTime      time.Time `gorm:"column:create_time;autoCreateTime"`
 	LastSeen        time.Time `gorm:"column:last_seen"`
 }

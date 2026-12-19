@@ -37,17 +37,11 @@ func (a *Authorizer) current(
 		return t, nil
 	}
 
-	locator, f := a.tokenLocator(x)
-
-	if f != nil {
-		return nil, f
-	}
-
 	t, f := Refresh(
 		context.WithoutCancel(x),
 		a.pool.Client(),
 		a.issuer,
-		locator,
+		a.tokenLocator,
 		a.client,
 		a.store,
 		a.audience,

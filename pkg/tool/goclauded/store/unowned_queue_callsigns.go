@@ -10,7 +10,7 @@ func (s *Store) UnownedQueueCallsigns() ([]string, error) {
 	var result []string
 
 	return result, s.database.Model(queue.Stub()).Where(
-		"consumed_at IS NULL AND callsign NOT IN (?)",
+		"consume_time IS NULL AND callsign NOT IN (?)",
 		s.database.Model(session.Stub()).Select(constant.Callsign).Where(
 			"callsign IS NOT NULL AND callsign != ''",
 		),

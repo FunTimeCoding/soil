@@ -9,20 +9,6 @@ func New(r *prometheus.Registry) *Metric {
 	label := []string{constant.MetricSourceLabel}
 	held := []string{constant.MetricHostLabel, constant.MetricStateLabel}
 	m := &Metric{
-		workloads: prometheus.NewGaugeVec(
-			prometheus.GaugeOpts{
-				Name: "atlas_workloads",
-				Help: "Workloads a source attributed in its last cycle",
-			},
-			label,
-		),
-		leases: prometheus.NewGaugeVec(
-			prometheus.GaugeOpts{
-				Name: "atlas_leases",
-				Help: "Leases a source reported in its last cycle",
-			},
-			label,
-		),
 		sweptWorkloads: prometheus.NewCounterVec(
 			prometheus.CounterOpts{
 				Name: "atlas_swept_workloads_total",
@@ -79,8 +65,6 @@ func New(r *prometheus.Registry) *Metric {
 		),
 	}
 	r.MustRegister(
-		m.workloads,
-		m.leases,
 		m.sweptWorkloads,
 		m.sweptLeases,
 		m.failures,

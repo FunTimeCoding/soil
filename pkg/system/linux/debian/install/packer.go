@@ -87,6 +87,7 @@ func (c *Client) Packer(
 		),
 	)
 	packer.New(c.workDirectory).Run(
+		x,
 		architecture,
 		imageName,
 		sum,

@@ -15,7 +15,7 @@ func (s *Store) SaveDependency(v *dependency.Dependency) error {
 			},
 			DoUpdates: clause.AssignmentColumns(
 				[]string{
-					constant.HostColumn,
+					constant.TargetColumn,
 					constant.RestingColumn,
 					constant.HostKindColumn,
 					constant.HostIdentifierColumn,

@@ -14,7 +14,7 @@ import (
 func EditRow(e *event.Event) gomponents.Node {
 	return html.Tr(
 		html.ID(mark(e.Identifier)),
-		layout.TimeCell(e.CreatedAt),
+		layout.TimeCell(e.CreateTime),
 		html.Td(
 			gomponents.Attr("colspan", "2"),
 			entry.New(EventPath(e.Identifier, true), "Save").

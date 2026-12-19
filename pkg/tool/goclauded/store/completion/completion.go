@@ -10,6 +10,6 @@ type Completion struct {
 	Topic             string    `gorm:"column:topic"`
 	Summary           string    `gorm:"column:summary"`
 	Sequence          int       `gorm:"column:sequence"`
-	CreatedAt         time.Time `gorm:"column:created_at"`
-	CompletedAt       time.Time `gorm:"column:completed_at"`
+	CreateTime        time.Time `gorm:"column:create_time;autoCreateTime"`
+	CompleteTime      time.Time `gorm:"column:complete_time"`
 }

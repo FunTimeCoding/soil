@@ -13,7 +13,8 @@ const (
 	PublicHostEnvironment = "NET_BOX_PUBLIC_HOST"
 	TokenEnvironment      = "NET_BOX_TOKEN" // #nosec G101
 
-	HeldTwiceFormat = "netbox holds more than one %s named %s"
+	HeldTwiceFormat  = "netbox holds more than one %s named %s"
+	ScopedKindFormat = "%s of %s %s"
 
 	NoName           = "no name"
 	NoGroup          = "no group"
@@ -51,6 +52,10 @@ const (
 	DeviceKind               = "device"
 	DeviceRoleKind           = "device role"
 	DeviceTypeKind           = "device type"
+	InterfaceKind            = "interface"
+	PowerOutletKind          = "power outlet"
+	PowerPortKind            = "power port"
+	TagKind                  = "tag"
 	LocationKind             = "location"
 	ManufacturerKind         = "manufacturer"
 	InternetAddressKind      = "address"

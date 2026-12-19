@@ -21,6 +21,7 @@ func TestGetUnwrapsEnvelope(t *testing.T) {
 		upstream_server.WithAnswer(`{"status":"ok","response":{"zones":[]}}`),
 	)
 	payload, e := technitium_tester.New(t, s.URL).Get(
+		t.Context(),
 		"/zones/records/get?domain=alfa.example&listZone=true",
 	)
 	assert.FatalOnError(t, e)
@@ -42,6 +43,7 @@ func TestPostSendsFormInBody(t *testing.T) {
 		upstream_server.WithAnswer(`{"status":"ok","response":{}}`),
 	)
 	_, e := technitium_tester.New(t, s.URL).Post(
+		t.Context(),
 		constant.SettingsSetPath,
 		url.Values{constant.KeysParameter: {"alfa|c2VjcmV0|hmac-sha256"}},
 	)
@@ -76,6 +78,7 @@ func TestPostErrorEnvelopeIsUnexpected(t *testing.T) {
 		),
 	)
 	_, e := technitium_tester.New(t, s.URL).Post(
+		t.Context(),
 		constant.ZoneOptionsSetPath,
 		url.Values{},
 	)
@@ -95,6 +98,7 @@ func TestErrorEnvelopeIsUnexpected(t *testing.T) {
 		),
 	)
 	_, e := technitium_tester.New(t, s.URL).Get(
+		t.Context(),
 		"/zones/delete?zone=bravo.example",
 	)
 	assert.True(t, unexpected.Is(e))
@@ -112,7 +116,7 @@ func TestInvalidTokenIsUnexpected(t *testing.T) {
 			`{"status":"invalid-token","errorMessage":"Invalid token or session expired."}`,
 		),
 	)
-	_, e := technitium_tester.New(t, s.URL).Get("/zones/list")
+	_, e := technitium_tester.New(t, s.URL).Get(t.Context(), "/zones/list")
 	assert.True(t, unexpected.Is(e))
 	assert.StringContains(t, "technitium invalid-token:", e.Error())
 }
@@ -125,7 +129,7 @@ func TestRefusalCarriesErrorMessage(t *testing.T) {
 			`{"status":"error","errorMessage":"Parameter 'zone' missing."}`,
 		),
 	)
-	_, e := technitium_tester.New(t, s.URL).Get("/zones/create")
+	_, e := technitium_tester.New(t, s.URL).Get(t.Context(), "/zones/create")
 	assert.True(t, unexpected.Is(e))
 	assert.StringContains(
 		t,
@@ -147,11 +151,11 @@ func TestUntrustedReachesSelfSignedServer(t *testing.T) {
 		),
 	)
 	t.Cleanup(s.Close)
-	_, e := technitium_tester.New(t, s.URL).Get("/zones/list")
+	_, e := technitium_tester.New(t, s.URL).Get(t.Context(), "/zones/list")
 	assert.True(t, unreachable.Is(e))
 	c := technitium_tester.New(t, s.URL)
 	defer c.Close()
 	c.Untrusted()
-	_, f := c.Get("/zones/list")
+	_, f := c.Get(t.Context(), "/zones/list")
 	assert.FatalOnError(t, f)
 }

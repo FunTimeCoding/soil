@@ -26,6 +26,7 @@ func TestOnlyEditsGitStillSeesChangedAreInReach(t *testing.T) {
 	system_tester.New(t).Write(root, "delta.go", "package alfa\n")
 	repository_tester.Identified(root, "mv", "charlie.go", "echo.go")
 	changed, f := reach.ChangedEdits(
+		t.Context(),
 		root,
 		reach.NewEdits(
 			[]string{
@@ -68,7 +69,7 @@ func TestGlobReachesChangedFilesItMatches(t *testing.T) {
 	)
 	edits := reach.NewEdits(nil)
 	edits.Patterns = []string{filepath.Join(root, "*.md")}
-	changed, f := reach.ChangedEdits(root, edits)
+	changed, f := reach.ChangedEdits(t.Context(), root, edits)
 	assert.FatalOnError(t, f)
 	assert.Strings(
 		t,

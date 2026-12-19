@@ -7,7 +7,7 @@ func (s *Store) AuthenticationSessions() (
 	error,
 ) {
 	var result []*authentication_session.AuthenticationSession
-	e := s.mapper.Order("last_used_at desc").Find(&result).Error
+	e := s.mapper.Order("last_use_time desc").Find(&result).Error
 
 	return result, e
 }

@@ -3,16 +3,17 @@ package daemon
 import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational/lite/connection"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/metric"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/option"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/server"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/web"
-	"github.com/funtimecoding/soil/pkg/tool/goqueryd/worker"
 	"github.com/prometheus/client_golang/prometheus"
 )
 
@@ -42,12 +43,11 @@ func New(
 	)
 	result.modelContext = model_context.New(result.service, r, t, l)
 	result.web = web.New(result.service, r)
-	result.clock = worker.New(
-		result.service.Maintain,
-		constant.MaintainInterval,
+	result.clock = operation_clock.New(
+		metric.New(y).Pruning(result.service.Maintain),
 		l,
-		y,
 		r,
+		constant.MaintainInterval,
 	)
 	result.server = server.New(result.service, r, t)
 

@@ -1,7 +1,7 @@
 package constant
 
 const SearchIndexFile = "search.sqlite"
-const SearchIndexVersion = 2
+const SearchIndexVersion = 3
 const (
 	BlockMessage = "message"
 	BlockEdit    = "edit"

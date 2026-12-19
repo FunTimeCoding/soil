@@ -11,6 +11,7 @@ import (
 )
 
 func AutoMigrate(d *gorm.DB) {
+	renameColumns(d)
 	errors.PanicOnError(
 		d.AutoMigrate(
 			seed.Stub(),

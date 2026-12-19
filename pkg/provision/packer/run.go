@@ -1,6 +1,7 @@
 package packer
 
 import (
+	"context"
 	"fmt"
 	"github.com/coreos/go-semver/semver"
 	"github.com/funtimecoding/soil/pkg/console"
@@ -15,6 +16,7 @@ import (
 )
 
 func (c *Client) Run(
+	x context.Context,
 	architecture string,
 	imageName string,
 	checksum string,
@@ -77,7 +79,7 @@ func (c *Client) Run(
 		}
 	}
 
-	output, e := system.RunError(arguments...)
+	output, e := system.RunError(x, arguments...)
 
 	if e != nil {
 		console.Line("Error:")

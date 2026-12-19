@@ -1,7 +1,13 @@
 package git
 
-import "github.com/funtimecoding/soil/pkg/git/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/git/constant"
+)
 
-func Fetch(directory string) {
-	Run(directory, constant.Fetch, constant.Prune, constant.PruneTags)
+func Fetch(
+	x context.Context,
+	directory string,
+) {
+	Run(x, directory, constant.Fetch, constant.Prune, constant.PruneTags)
 }

@@ -9,7 +9,7 @@ func (d *Daemon) Close() {
 				c.Close()
 			}
 
-			d.worker.Close()
+			d.refresh.Close()
 			d.modelContext.Close()
 
 			if d.connector != nil {

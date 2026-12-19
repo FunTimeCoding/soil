@@ -2,7 +2,7 @@ package usage
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/usage_result"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/usage_result"
 	"time"
 )
 
@@ -21,20 +21,20 @@ func (s *Service) FindUsage() (*usage_result.Result, bool, error) {
 
 	fablePercent := 0
 	fableReset := ""
-	var fableResetAt time.Time
-	updated := rate.CreatedAt
+	var fableResetTime time.Time
+	updated := rate.CreateTime
 	windowStart := rate.SevenDayReset.Add(-constant.SevenDayWindow)
 
-	if fable != nil && fable.CreatedAt.After(windowStart) {
+	if fable != nil && fable.CreateTime.After(windowStart) {
 		fablePercent = fable.Percent
 		fableReset = fable.Reset
 
-		if fable.ResetAt != nil {
-			fableResetAt = *fable.ResetAt
+		if fable.ResetTime != nil {
+			fableResetTime = *fable.ResetTime
 		}
 
-		if fable.CreatedAt.After(updated) {
-			updated = fable.CreatedAt
+		if fable.CreateTime.After(updated) {
+			updated = fable.CreateTime
 		}
 	}
 
@@ -45,7 +45,7 @@ func (s *Service) FindUsage() (*usage_result.Result, bool, error) {
 		rate.SevenDayReset,
 		fablePercent,
 		fableReset,
-		fableResetAt,
+		fableResetTime,
 		updated,
 	), true, nil
 }

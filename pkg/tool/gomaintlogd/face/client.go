@@ -3,12 +3,13 @@ package face
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/generated/client"
+	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/types/entry_filter"
 )
 
 type Client interface {
 	GetEntries(
 		x context.Context,
-		p *client.GetEntriesParams,
+		f *entry_filter.Filter,
 	) ([]client.EntryResponse, error)
 	PostEntry(
 		x context.Context,

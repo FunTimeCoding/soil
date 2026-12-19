@@ -40,6 +40,7 @@ func main() {
 				)
 			} else {
 				o.Password = keychain.Password(
+					x,
 					gocredentialdConstant.Identity.Name(),
 				)
 			}

@@ -9,7 +9,7 @@ import (
 
 func TestFailedListingIsErrorNotEmptyHost(t *testing.T) {
 	t.Setenv(constant.PathEnvironment, t.TempDir())
-	v, e := service.New(t.TempDir()).Services()
+	v, e := service.New(t.TempDir()).Services(t.Context())
 	assert.Error(t, e)
 	assert.Count(t, 0, v)
 }

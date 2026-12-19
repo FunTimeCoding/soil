@@ -5,6 +5,6 @@ type MessageMatch struct {
 	Channel    string   `json:"channel"`
 	Username   string   `json:"username"`
 	Message    string   `json:"message"`
-	CreateAt   string   `json:"create_at"`
+	CreateTime string   `json:"create_time"`
 	FileIds    []string `json:"file_ids,omitempty"`
 }

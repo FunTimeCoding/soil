@@ -11,7 +11,7 @@ func (o *Tester) AddQueueRow(
 	assert.FatalOnError(
 		o.t,
 		o.Store.Database().Exec(
-			`INSERT INTO queue (callsign, kind, body, consumed, created_at)
+			`INSERT INTO queue (callsign, kind, body, consumed, create_time)
 			VALUES (?, 'message', ?, 0, ?)`,
 			callsign,
 			body,

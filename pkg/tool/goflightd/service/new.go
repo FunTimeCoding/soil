@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/store"
@@ -13,8 +14,8 @@ func New(
 	predicate string,
 	retention time.Duration,
 	clock func() time.Time,
-	command func(s ...string) (string, error),
-	stream func(s ...string) face.Stream,
+	command func(x context.Context, s ...string) (string, error),
+	stream func(x context.Context, s ...string) face.Stream,
 ) *Service {
 	return &Service{
 		store:     s,

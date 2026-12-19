@@ -6,10 +6,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/daemon"
 	queryd "github.com/funtimecoding/soil/pkg/tool/goqueryd/face"
-	"github.com/funtimecoding/soil/pkg/tool/goqueryd/mock_embedder"
-	"github.com/funtimecoding/soil/pkg/tool/goqueryd/mock_reranker"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/option"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/rerank/mock_reranker"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/service"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/unit/mock_embedder"
 	"testing"
 )
 

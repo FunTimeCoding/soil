@@ -1,6 +1,7 @@
 package peer_tester
 
 import (
+	"context"
 	soilFace "github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/utilization/credential"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/face"
@@ -26,7 +27,7 @@ func (s *Peers) Option(
 	result.Query = func() queryd.Client { return s.Query }
 	result.Notifier = func() soilFace.EventNotifier { return s.Notifier }
 	result.Sources = func() []string { return []string{s.Source} }
-	result.Credential = func() *credential.Credential { return nil }
+	result.Credential = func(context.Context) *credential.Credential { return nil }
 	result.ChannelAlways = s.ChannelAlways
 
 	return result

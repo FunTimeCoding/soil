@@ -11,6 +11,6 @@ import (
 func TestAbsoluteName(t *testing.T) {
 	switch p := runtime.GOOS; p {
 	case constant.Linux:
-		assert.True(t, system.AbsoluteName() != "")
+		assert.True(t, system.AbsoluteName(t.Context()) != "")
 	}
 }

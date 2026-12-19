@@ -16,7 +16,7 @@ func (s *Server) ListServices(
 		origin = *r.Params.Origin
 	}
 
-	v, e := s.service.Services(origin)
+	v, e := s.service.Services(x, origin)
 
 	if e != nil {
 		return server.ListServices500JSONResponse(*s.answer(x, e)), nil

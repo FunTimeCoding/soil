@@ -46,8 +46,8 @@ func main() {
 			)
 			o.Home = system.Home()
 			o.Sources = func() []string { return sweep.SourceDirectories(o.Home) }
-			o.Credential = func() *credential.Credential {
-				return utilization.ReadCredential(o.Home)
+			o.Credential = func(y context.Context) *credential.Credential {
+				return utilization.ReadCredential(y, o.Home)
 			}
 			o.MemoryBase = join.Empty(
 				"http://",

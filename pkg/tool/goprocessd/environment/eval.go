@@ -1,6 +1,7 @@
 package environment
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/system/run"
 	"strings"
@@ -13,7 +14,12 @@ func eval(
 	r := run.New()
 	r.Panic = false
 	r.SetEnvironment(base)
-	output := r.Start("/bin/sh", "-c", fmt.Sprintf(". %s && env -0", path))
+	output := r.Start(
+		context.Background(),
+		"/bin/sh",
+		"-c",
+		fmt.Sprintf(". %s && env -0", path),
+	)
 
 	if r.Error != nil {
 		return nil, fmt.Errorf("eval %s: %w", path, r.Error)

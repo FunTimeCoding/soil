@@ -2,7 +2,6 @@ package constant
 
 import (
 	"github.com/funtimecoding/soil/pkg/identity"
-	"os"
 	"time"
 )
 
@@ -52,11 +51,6 @@ const (
 const (
 	CertificateFile = "certificate.pem"
 	KeyFile         = "key.pem"
-)
-
-const (
-	CertificateMode os.FileMode = 0644
-	KeyMode         os.FileMode = 0600
 )
 
 const (
@@ -114,6 +108,7 @@ const (
 	DatabaseRefused  = "database server refused TLS, answering %q"
 	ChainEmpty       = "the server presented no certificate"
 	AuthorityMissing = "no authority is held to verify against"
+	LimitNotPositive = "a limit must be above zero"
 	PortInvalid      = "port %d is outside 1 to 65535"
 )
 
@@ -159,7 +154,7 @@ const (
 	ValidYearParameter     = "valid_year"
 	ValidDayParameter      = "valid_day"
 	RevokedParameter       = "revoked"
-	ExpiryCutoffParameter  = "expires_before"
+	ExpiryCutoffParameter  = "expiry_cutoff"
 	ReplacesParameter      = "replaces"
 )
 

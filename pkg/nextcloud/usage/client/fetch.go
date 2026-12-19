@@ -8,11 +8,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/requester/request"
 )
 
-func (c *Client) Fetch() (*usage.Usage, error) {
+func (c *Client) Fetch(x context.Context) (*usage.Usage, error) {
 	p := response.NewPayload()
 
 	if e := c.requester.Notation(
-		context.Background(),
+		x,
 		request.Get(constant.InformationPath).WithParameter(
 			constant.FormatParameter,
 			constant.NotationFormat,

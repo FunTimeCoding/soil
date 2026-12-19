@@ -1,17 +1,11 @@
 package metric
 
 import (
-	"github.com/funtimecoding/soil/pkg/kubernetes/types/native/lease"
 	provisionConstant "github.com/funtimecoding/soil/pkg/provision/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goterraformd/types/lock_detail"
 	"github.com/prometheus/client_golang/prometheus"
-	"time"
 )
 
-func New(
-	r *prometheus.Registry,
-	held func() *lease.Lease,
-) *Metric {
+func New(r *prometheus.Registry) *Metric {
 	m := &Metric{
 		RunsTotal: prometheus.NewCounterVec(
 			prometheus.CounterOpts{
@@ -34,39 +28,7 @@ func New(
 			},
 		),
 	}
-	r.MustRegister(
-		m.RunsTotal,
-		m.ApplyDuration,
-		m.LockCleared,
-		prometheus.NewGaugeFunc(
-			prometheus.GaugeOpts{
-				Name: "terraform_state_locked",
-				Help: "Whether the terraform state lock is currently held.",
-			},
-			func() float64 {
-				if v := held(); v != nil && v.Held() {
-					return 1
-				}
-
-				return 0
-			},
-		),
-		prometheus.NewGaugeFunc(
-			prometheus.GaugeOpts{
-				Name: "terraform_state_lock_age_seconds",
-				Help: "How long the terraform state lock has been held.",
-			},
-			func() float64 {
-				d := lock_detail.New(held())
-
-				if d == nil {
-					return 0
-				}
-
-				return time.Since(d.Created).Seconds()
-			},
-		),
-	)
+	r.MustRegister(m.RunsTotal, m.ApplyDuration, m.LockCleared)
 
 	return m
 }

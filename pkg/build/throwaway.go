@@ -1,6 +1,7 @@
 package build
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/build/constant"
 	soil "github.com/funtimecoding/soil/pkg/constant"
@@ -12,6 +13,7 @@ import (
 )
 
 func throwaway(
+	x context.Context,
 	directory string,
 	module string,
 	version string,
@@ -25,6 +27,7 @@ func throwaway(
 	r.Panic = false
 	r.Directory = directory
 	r.Start(
+		x,
 		soil.Go,
 		soil.Get,
 		fmt.Sprintf(

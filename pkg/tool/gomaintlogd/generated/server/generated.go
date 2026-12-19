@@ -30,7 +30,7 @@ type EntryResponse struct {
 	Actor       string     `json:"actor"`
 	ActorKind   string     `json:"actor_kind"`
 	ActorName   string     `json:"actor_name"`
-	CreatedAt   *time.Time `json:"created_at,omitempty"`
+	CreateTime  *time.Time `json:"create_time,omitempty"`
 	Description *string    `json:"description,omitempty"`
 	Id          int        `json:"id"`
 	Service     *string    `json:"service,omitempty"`
@@ -76,8 +76,8 @@ type GetEntriesParams struct {
 	System  *string    `form:"system,omitempty" json:"system,omitempty"`
 	Service *string    `form:"service,omitempty" json:"service,omitempty"`
 	Actor   *string    `form:"actor,omitempty" json:"actor,omitempty"`
-	Since   *time.Time `form:"since,omitempty" json:"since,omitempty"`
-	Until   *time.Time `form:"until,omitempty" json:"until,omitempty"`
+	Start   *time.Time `form:"start,omitempty" json:"start,omitempty"`
+	End     *time.Time `form:"end,omitempty" json:"end,omitempty"`
 	Limit   *int       `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
@@ -163,28 +163,28 @@ func (siw *ServerInterfaceWrapper) GetEntries(w http.ResponseWriter, r *http.Req
 		return
 	}
 
-	// ------------- Optional query parameter "since" -------------
+	// ------------- Optional query parameter "start" -------------
 
-	err = runtime.BindQueryParameterWithOptions("form", true, false, "since", r.URL.Query(), &params.Since, runtime.BindQueryParameterOptions{Type: "string", Format: "date-time"})
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "start", r.URL.Query(), &params.Start, runtime.BindQueryParameterOptions{Type: "string", Format: "date-time"})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
-			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "since"})
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "start"})
 		} else {
-			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "since", Err: err})
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "start", Err: err})
 		}
 		return
 	}
 
-	// ------------- Optional query parameter "until" -------------
+	// ------------- Optional query parameter "end" -------------
 
-	err = runtime.BindQueryParameterWithOptions("form", true, false, "until", r.URL.Query(), &params.Until, runtime.BindQueryParameterOptions{Type: "string", Format: "date-time"})
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "end", r.URL.Query(), &params.End, runtime.BindQueryParameterOptions{Type: "string", Format: "date-time"})
 	if err != nil {
 		var requiredError *runtime.RequiredParameterError
 		if errors.As(err, &requiredError) {
-			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "until"})
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "end"})
 		} else {
-			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "until", Err: err})
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "end", Err: err})
 		}
 		return
 	}
@@ -440,6 +440,20 @@ func (response GetEntries200JSONResponse) VisitGetEntriesResponse(w http.Respons
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetEntries400JSONResponse Error
+
+func (response GetEntries400JSONResponse) VisitGetEntriesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -855,22 +869,22 @@ func (sh *strictHandler) GetStatus(w http.ResponseWriter, r *http.Request) {
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"5FfPb+Q0FP5XLIPEJZ0UKJfhhlgQByTEgjisVpVrvyRv69iu/dISVfO/I9uTmcnEU7bLLF3EnDJ+tt+X",
-	"73u/8sil7Z01YCjw9SMPsoNepMdXhvz4KwRnTYC44Lx14AkhmYUktCY+0eiAr3kgj6blmyqarD9tub5F",
-	"o54wG9FD0Sw9CAJ1LSiaG+v7+MSVILgg7IFXyzMKgvToTmLFQyRoCFrwcT2Av0dZxhHGQNAXTRFGING7",
-	"90W4qbiHuwE9KL5+E+EcXlJNNE+kziicEfZ2d7W9eQeSIppX3mch5tJJLUJ6mJHDf+uAQTzxRWBpS8Ue",
-	"OpQdow6YFFqDZyRuIbAbaKyHtB5I0BCYtAq+ZeImgCH20IE5NAYxBoa0KukDE8SFxUMPalzC/KMTxKQG",
-	"4UNykm6o9k63SKUwTEhi1pRdHxGfcSxIrPifF6292C6mTdd+mxOrTO/BlgvsnfUpOp2gjq95i9QNNytp",
-	"+7oZTBRWWoWmrYNFXbvbtn6Am3p+b8KW7j6dfadpg3swdI0KDGGDUNpUfPXCyVJI/WIDbSvD3QCBzlQY",
-	"/i5NXygdj7KvRMjrFOOnlSJLQkfGpv9HpebI42x7yd/vLsL/YAk+baKXLxw3omls8oqko621vUBD2rax",
-	"Bt6DD7kyfLm6XF1GNNaBEQ75mn+dlqqUjomaWjisYS9HC4m/yJ6IEH5SfM1/BJokiEe96IHAB75+88gx",
-	"erobwI+84rlVTcRU2/ZZTLkTJ7d0f8DRqSE83yeaI4/vJ1j5tljV9Nlu09gjlV5qny9vY+TkbEsKfnV5",
-	"mZqaNQQmiSmc0yiTnPW7kAN9fyES9Ong5x4avuaf1fsRqN7OP/V8+Nns8AvvxZijct6Vfo4RCUYYCUzb",
-	"lm1DjPWCZIemTa2pxXswrEEdo2kVr/3mmeCfxDxrGQWMPwjUoBhZllifMK7yXmdDIRV29Z7nhIVA39nc",
-	"ls8CetFPNvPSQH6AzT9U/BlCL0lLG5hQChQLg5QQQjNoPSb5rs4t32kEHpohgKqYYBM7rEHQimFg0Dsa",
-	"XzKghFIpnMYUTJtqVmfrR1SbPMhpIFgG2fdpfQqzUsFN49SuSqQpeR4jzywZV8u5MtOcIRalvvq3pDaW",
-	"WGMHo15S0UzEgagVd0OhQBzMIx9Pu/PXncIY9WlWniEB/U/Unv9bimRpCnUvf/c+NV7mrwb+EcPr6Luk",
-	"8CKv8+y5/Up/+XFkhyP9/goAAP//",
+	"5Fhdb+Q0FP0rlkHiJZ0UWF6GN8SCeEBCLIiH1ary2DeJt4nt2jdTQjX/Hfk6mZlMPGW7zG4X0afUnyfn",
+	"nPuReeDSds4aMBj4+oEH2UAn6PGlQT/8CsFZEyAOOG8deNRA00KitiY+4eCAr3lAr03Nd0Wcsv78zM2t",
+	"NuqRaSM6yE5LDwLhBnWar6zvBPI1VwLhikaL5SYFQXrtzoLVx1C0QajBx/EAfqtlHkgYAkKXnYowAorO",
+	"vSvCXcE93PXag+Lr1xHO8SHFxPPE6ozDGWNv9kfbzVuQGNG89D4pMddOtiLQw4wc/lsDDOKOLwKjJQW7",
+	"b7RsGDbApGhb8AzFLQS2gcp6oPGAAvvApFXwLRObAAbZfQPmeDKIITCNq5w+MEFczHjoQA1LmH80Apls",
+	"QfhAl9AJxeHSEakUhgmJzJr81SfEJxwLEgv+51Vtr8ZBWnTjx6BYJXqPllzpzlmPxLjAhq95rbHpNytp",
+	"u7LqTRRWWqVNXQar29Ld1uU9bMr5uYSNzj4ffudpgy0YvNEKDOpKQ25R9tUzO3OW+sUGHFPDXQ8BL5QZ",
+	"/ilMnykcT6IvR8gr8vh5pdCiaCNj0/8nqebkxtny3H2/uwj/vSX4tIlevnBcqE1l6VaNbZyrbSe0wdbW",
+	"MQduwYeUGb5cXa+uIxrrwAin+Zp/TUMFhSNRUwqnSzjIUQPxF9kTEcJPiq/5j4CTBHGrFx0g+MDXrx+4",
+	"jjfd9eAHXvBUqyZiirF+ZkPuzM6R7vfYOhWEp9+JwuNs47sJlj8NqBBd5qxWdxpzr3SIljfRNynWSL+v",
+	"rq+ppFmDYEhK4VyrJYlZvg3J5ocDNUJHGz/3UPE1/6w8dEDl2P6U895nt8cvvBdD8uS8Jv0c/QhGGAms",
+	"tTUbDcY6gbLRpqbCVOstGFbpNnppFY998UTwj2KmLJ7BNjqZeaj6AKogLMQ004EZi0xs7BbYX+Atofrm",
+	"0qgOTC7R/SB0C4qhZeSFiblVWutsyITnvgbxlEQg4Hc2tQoXAb2ocbt5ukLfw+5f+vAJ9stLOjChFCgW",
+	"eikhhKpv2+Hjmmo4WEqwiR1WaWhVdBZ0DofnNJRQiuw0kJl2xSz3lw9a7VJz2QLC0mTf0/hks1wRoBZv",
+	"n7uoc5975ImJ7MWy1000J4hZqV98LKljnqhsb9RzKpqIOBK14K7PJIijHunDaXf5vJNp7T7NzNMT0P9E",
+	"7vm/hUiSJpP30rf4Yy1v+pLhH9BeJ99KmRd5lfrh8ZeD529H9jjo7+8AAAD//w==",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

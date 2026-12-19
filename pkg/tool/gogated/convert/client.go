@@ -15,6 +15,6 @@ func Client(c *client.Client) *summary.Summary {
 		strings.Fields(c.ResponseTypes),
 		c.TokenEndpointAuthMethod,
 		c.Public,
-		c.CreatedAt,
+		c.CreateTime,
 	)
 }

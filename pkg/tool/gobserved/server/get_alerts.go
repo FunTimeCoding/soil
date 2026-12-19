@@ -3,8 +3,8 @@ package server
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert_filter"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/alert_convert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/convert/alert_convert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/server"
 	"strings"
 )

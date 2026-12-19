@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/system"
@@ -12,6 +13,7 @@ import (
 )
 
 func (s *Service) Generate(
+	x context.Context,
 	files []string,
 	date time.Time,
 ) (*report.Report, error) {
@@ -32,13 +34,13 @@ func (s *Service) Generate(
 		return nil, f
 	}
 
-	if f := s.parser.Parse(workdir, date); f != nil {
+	if f := s.parser.Parse(x, workdir, date); f != nil {
 		return nil, fmt.Errorf("parse: %w", f)
 	}
 
 	tidCount := countTiddlers(workdir)
 
-	if f := s.parser.Import(s.templatePath, workdir); f != nil {
+	if f := s.parser.Import(x, s.templatePath, workdir); f != nil {
 		return nil, fmt.Errorf("generate tiddlers: %w", f)
 	}
 

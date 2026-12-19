@@ -5,13 +5,13 @@ func NewThread(
 	replyCount int64,
 	unreadReplies int64,
 	unreadMentions int64,
-	lastReplyAt string,
+	lastReplyTime string,
 ) *Thread {
 	return &Thread{
 		PostIdentifier: postIdentifier,
 		ReplyCount:     replyCount,
 		UnreadReplies:  unreadReplies,
 		UnreadMentions: unreadMentions,
-		LastReplyAt:    lastReplyAt,
+		LastReplyTime:  lastReplyTime,
 	}
 }

@@ -1,7 +1,10 @@
 package keychain_store
 
-import "github.com/funtimecoding/soil/pkg/system/keychain"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/system/keychain"
+)
 
-func (s *Store) DeleteToken() (bool, error) {
-	return keychain.Delete(s.service, s.account)
+func (s *Store) DeleteToken(x context.Context) (bool, error) {
+	return keychain.Delete(x, s.service, s.account)
 }

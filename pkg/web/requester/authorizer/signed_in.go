@@ -17,11 +17,6 @@ func signedIn(audience string) face.Authorizer {
 	}
 
 	store := keychain_store.New(constant.SignInClient, constant.SignInClient)
-
-	if _, found, e := store.FindToken(); e != nil || !found {
-		return nil
-	}
-
 	directory, e := refresh_token.Directory()
 
 	if e != nil {

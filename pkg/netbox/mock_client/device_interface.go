@@ -2,8 +2,10 @@ package mock_client
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"fmt"
+	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
+	"github.com/funtimecoding/soil/pkg/netbox/name_match"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
 )
 
@@ -16,15 +18,15 @@ func (c *Client) DeviceInterface(
 		return nil, c.Failure
 	}
 
-	for _, i := range c.interfaces[d.Identifier] {
-		if i.Name == name {
-			return i, nil
-		}
-	}
-
-	return nil, not_found.Format(
-		"interface %s not found for device %s",
+	return name_match.Exact(
+		c.interfaces[d.Identifier],
 		name,
-		d.Name,
+		func(v *network.Interface) string { return v.Name },
+		fmt.Sprintf(
+			constant.ScopedKindFormat,
+			constant.InterfaceKind,
+			constant.DeviceKind,
+			d.Name,
+		),
 	)
 }

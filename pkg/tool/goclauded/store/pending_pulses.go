@@ -1,6 +1,9 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/pulse"
+import (
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/pulse"
+)
 
 func (s *Store) PendingPulses(sessionIdentifier string) ([]pulse.Pulse, error) {
 	var result []pulse.Pulse
@@ -9,7 +12,7 @@ func (s *Store) PendingPulses(sessionIdentifier string) ([]pulse.Pulse, error) {
 		"session_identifier = ? AND from_name = '' AND consumed = ?",
 		sessionIdentifier,
 		false,
-	).Order("created_at").Find(&result).Error; e != nil {
+	).Order(constant.CreateTimeColumn).Find(&result).Error; e != nil {
 		return nil, e
 	}
 

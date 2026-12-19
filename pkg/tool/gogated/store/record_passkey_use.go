@@ -13,7 +13,7 @@ func (s *Store) RecordPasskeyUse(p *passkey.Passkey) error {
 			"backup_state":    p.BackupState,
 			"sign_count":      p.SignCount,
 			"clone_warning":   p.CloneWarning,
-			"last_used_at":    p.LastUsedAt,
+			"last_use_time":   p.LastUseTime,
 		},
 	).Error
 }

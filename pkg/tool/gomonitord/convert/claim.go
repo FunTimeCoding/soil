@@ -6,9 +6,5 @@ import (
 )
 
 func Claim(c *claim.Claim) server.Claim {
-	return server.Claim{
-		Item:      c.Item,
-		Owner:     c.Owner,
-		CreatedAt: c.CreatedAt,
-	}
+	return server.Claim{Item: c.Item, Owner: c.Owner}
 }

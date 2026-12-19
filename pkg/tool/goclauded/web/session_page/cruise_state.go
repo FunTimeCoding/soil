@@ -20,12 +20,12 @@ func cruiseState(
 		result = fmt.Sprintf("%s, the default", result)
 	}
 
-	if setting.WokenAt != nil {
+	if setting.WakeTime != nil {
 		result = fmt.Sprintf(
 			"%s - woken %d times, last %s",
 			result,
 			setting.Woken,
-			woken(setting.WokenAt),
+			woken(setting.WakeTime),
 		)
 	}
 

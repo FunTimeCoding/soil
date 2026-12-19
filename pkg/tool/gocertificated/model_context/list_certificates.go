@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/model_context/argument"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/filter"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/certificate_filter"
 	"github.com/mark3labs/mcp-go/mcp"
 	"time"
 )
@@ -15,23 +15,32 @@ func (s *Server) listCertificates(
 	_ mcp.CallToolRequest,
 	a argument.ListCertificates,
 ) (*mcp.CallToolResult, error) {
-	f := filter.New()
-	f.Authority = a.Authority
-	f.Kind = a.Kind
-	f.Limit = int(a.Limit)
+	f := certificate_filter.New()
 
-	if a.Revoked {
-		f.Revoked = &a.Revoked
+	if a.Authority != "" {
+		f.Authority(a.Authority)
+	}
+
+	if a.Kind != "" {
+		f.Kind(a.Kind)
+	}
+
+	if a.Limit != 0 {
+		f.Limit(int(a.Limit))
+	}
+
+	if a.Revoked != nil {
+		f.Revoked(*a.Revoked)
 	}
 
 	if a.ExpiryCutoff != "" {
 		before, e := time.Parse(time.RFC3339, a.ExpiryCutoff)
 
 		if e != nil {
-			return response.Fail("expires_before is not a timestamp: %v", e)
+			return response.Fail("expiry_cutoff is not a timestamp: %v", e)
 		}
 
-		f.Window.WithEnd(before)
+		f.ExpiryCutoff(before)
 	}
 
 	result, e := s.service.Certificates(f)

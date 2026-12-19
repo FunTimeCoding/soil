@@ -9,7 +9,7 @@ import (
 
 func (o *Tester) Run(p *option.Check) *check_result.Result {
 	o.t.Helper()
-	result, e := gocheck.Run(p)
+	result, e := gocheck.Run(o.t.Context(), p)
 	assert.FatalOnError(o.t, e)
 
 	return result

@@ -19,11 +19,11 @@ func TestRunAgainstUpstream(t *testing.T) {
 	o.Directory = r.Clone
 	o.Pattern = "pkg/"
 	o.Execute = "touch ran"
-	assert.True(t, run_if.Run(o))
+	assert.True(t, run_if.Run(t.Context(), o))
 	assert.True(t, system.FileExists(filepath.Join(r.Clone, "ran")))
 	o.Pattern = "doc/"
 	o.Execute = "touch never"
-	assert.False(t, run_if.Run(o))
+	assert.False(t, run_if.Run(t.Context(), o))
 	assert.False(t, system.FileExists(filepath.Join(r.Clone, "never")))
 }
 
@@ -39,11 +39,11 @@ func TestRunExplicitRange(t *testing.T) {
 	o.Head = "HEAD"
 	o.Pattern = "doc/"
 	o.Execute = "touch never"
-	assert.False(t, run_if.Run(o))
+	assert.False(t, run_if.Run(t.Context(), o))
 	o.Pattern = soil.GoExtension
 	o.Suffix = true
 	o.Execute = "touch ran"
-	assert.True(t, run_if.Run(o))
+	assert.True(t, run_if.Run(t.Context(), o))
 	assert.True(t, system.FileExists(filepath.Join(r.Clone, "ran")))
 }
 
@@ -59,6 +59,6 @@ func TestRunWithoutUpstreamRunsAlways(t *testing.T) {
 	o.Directory = root
 	o.Pattern = "nothing/"
 	o.Execute = "touch ran"
-	assert.True(t, run_if.Run(o))
+	assert.True(t, run_if.Run(t.Context(), o))
 	assert.True(t, system.FileExists(filepath.Join(root, "ran")))
 }

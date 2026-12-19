@@ -83,6 +83,7 @@ func main() {
 			}
 
 			h := goreach.Run(
+				x,
 				inventory.LoadOptional(inventory.DefaultPath(system.Home())),
 				root,
 				transcript,

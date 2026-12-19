@@ -10,7 +10,7 @@ func (c *Client) PostImpressions(
 	x context.Context,
 	content string,
 	source string,
-	capturedAt time.Time,
+	captureTime time.Time,
 ) error {
 	if e := x.Err(); e != nil {
 		return e
@@ -23,9 +23,9 @@ func (c *Client) PostImpressions(
 	c.Impressions = append(
 		c.Impressions,
 		impression_call.Call{
-			Content:    content,
-			Source:     source,
-			CapturedAt: capturedAt,
+			Content:     content,
+			Source:      source,
+			CaptureTime: captureTime,
 		},
 	)
 

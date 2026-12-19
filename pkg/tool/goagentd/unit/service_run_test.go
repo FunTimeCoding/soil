@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"errors"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
@@ -20,6 +21,7 @@ func TestRunReturnsAgentOutput(t *testing.T) {
 	o := service_tester.New(
 		t,
 		func(
+			_ context.Context,
 			_ string,
 			_ io.Writer,
 			s ...string,
@@ -56,6 +58,7 @@ func TestFailedRunCarriesAgentError(t *testing.T) {
 	o := service_tester.New(
 		t,
 		func(
+			_ context.Context,
 			_ string,
 			stderr io.Writer,
 			_ ...string,
@@ -123,6 +126,7 @@ func TestLaunchThatPanicsEndsRun(t *testing.T) {
 	o := service_tester.New(
 		t,
 		func(
+			context.Context,
 			string,
 			io.Writer,
 			...string,

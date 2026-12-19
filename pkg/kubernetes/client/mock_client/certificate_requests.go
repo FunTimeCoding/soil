@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/kubernetes/types/custom/certificate_request"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/kubernetes/types/custom/certificate_request"
+)
 
-func (c *Client) CertificateRequests() ([]certificate_request.CertificateRequest, error) {
+func (c *Client) CertificateRequests(_ context.Context) ([]certificate_request.CertificateRequest, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

@@ -1,7 +1,9 @@
 package daemon
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/kubernetes/types/native/lease"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
 	provisionFace "github.com/funtimecoding/soil/pkg/provision/face"
@@ -17,8 +19,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd/option"
-	"github.com/funtimecoding/soil/pkg/tool/goterraformd/runner"
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd/service"
+	"github.com/funtimecoding/soil/pkg/tool/goterraformd/worker/apply_runner"
+	"github.com/funtimecoding/soil/pkg/tool/goterraformd/worker/lock_observer"
 	"github.com/prometheus/client_golang/prometheus"
 )
 
@@ -54,7 +57,16 @@ func New(
 		targets = append(targets, guarded(c, g))
 	}
 
-	result.runner = runner.New(
+	k := o.Cluster()
+	result.lock = lock_observer.New(
+		func(x context.Context) (*lease.Lease, error) {
+			return k.Lease(x, o.StateNamespace, o.StateLease)
+		},
+		constant.LockObserveInterval,
+		l,
+		r,
+	)
+	result.runner = apply_runner.New(
 		o,
 		s,
 		p,
@@ -62,10 +74,12 @@ func New(
 		r,
 		result.reaper,
 		y,
-		o.Cluster(),
+		k,
+		result.lock,
 		targets,
 	)
 	y.MustRegister(
+		result.lock,
 		pause_collector.New(result.runner),
 		success_collector.New(
 			s,

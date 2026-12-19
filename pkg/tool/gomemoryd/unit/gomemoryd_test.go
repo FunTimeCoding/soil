@@ -98,7 +98,7 @@ func TestIndexEntryOmitsTimestamp(t *testing.T) {
 				Identifier:  78,
 				Name:        "index rebuild is idempotent",
 				Description: "running it twice changes nothing",
-				UpdatedAt:   "2026-09-20T03:32:25Z",
+				UpdateTime:  "2026-09-20T03:32:25Z",
 			},
 		),
 	)

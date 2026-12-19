@@ -13,7 +13,7 @@ func (s *Store) DeletePendingQueue(
 		condition,
 		arguments...,
 	).Where(
-		"kind = ? AND consumed_at IS NULL",
+		"kind = ? AND consume_time IS NULL",
 		kind,
 	).Delete(queue.Stub()).Error
 }

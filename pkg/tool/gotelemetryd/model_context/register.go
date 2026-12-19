@@ -68,9 +68,9 @@ func (s *Server) register() {
 				mcp.Description("RFC3339 timestamp upper bound."),
 			),
 			mcp.WithString(
-				constant.GroupBy,
+				constant.Dimension,
 				mcp.Description(
-					"Group by: tool (default), surface, kind, or outcome.",
+					"Dimension to group on: tool (default), surface, kind, or outcome.",
 				),
 			),
 		),

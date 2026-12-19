@@ -80,7 +80,7 @@ func TestPrunePassRemovesEveryBackupPastKeepWindow(t *testing.T) {
 		)
 	}
 
-	assert.Count(t, 0, s.Backup().Prune())
+	assert.Count(t, 0, s.Backup().Prune(t.Context()))
 	listed, e := s.Backup().List("alfa")
 	assert.FatalOnError(t, e)
 	assert.Count(t, 1, listed)
@@ -100,7 +100,7 @@ func TestPrunePassRemovesNewestPastKeepWindow(t *testing.T) {
 			0o640,
 		),
 	)
-	assert.Count(t, 0, s.Backup().Prune())
+	assert.Count(t, 0, s.Backup().Prune(t.Context()))
 	listed, e := s.Backup().List("alfa")
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, listed)

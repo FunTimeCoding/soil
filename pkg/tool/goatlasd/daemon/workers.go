@@ -13,5 +13,5 @@ func (d *Daemon) Workers() []face.Worker {
 		result = append(result, d.restClock)
 	}
 
-	return append(result, d.clock)
+	return append(result, d.observer)
 }

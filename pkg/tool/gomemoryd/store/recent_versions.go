@@ -12,8 +12,8 @@ func (s *Store) RecentVersions(
 	excludeTag string,
 ) ([]record.Version, error) {
 	parts := []string{
-		`SELECT identifier, memory_identifier, name, content, description, changed_at, change_type, source
-		FROM memory_version WHERE changed_at > ?`,
+		`SELECT identifier, memory_identifier, name, content, description, change_time, change_type, source
+		FROM memory_version WHERE change_time > ?`,
 	}
 	arguments := []any{since}
 
@@ -44,7 +44,7 @@ func (s *Store) RecentVersions(
 			&v.Name,
 			&v.Content,
 			&v.Description,
-			&v.ChangedAt,
+			&v.ChangeTime,
 			&v.ChangeType,
 			&v.Source,
 		)

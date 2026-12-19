@@ -8,7 +8,7 @@ import (
 
 func (s *Store) PushDecision(
 	session string,
-	question string,
+	prompt string,
 	defaultAction string,
 	labels []string,
 	frames []string,
@@ -21,7 +21,7 @@ func (s *Store) PushDecision(
 
 	d := decision.New(
 		session,
-		question,
+		prompt,
 		defaultAction,
 		choices,
 		s.resolveFrames(session, frames),

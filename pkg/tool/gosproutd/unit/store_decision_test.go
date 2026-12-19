@@ -74,7 +74,7 @@ func TestDecisionsAreScopedToTheirSession(t *testing.T) {
 	assert.Count(t, 1, s.Store.Decisions(stringsConstant.LowerAlfa))
 }
 
-func TestAnswerMarksDecisionAnswered(t *testing.T) {
+func TestDecideMarksDecisionDecided(t *testing.T) {
 	s := store_tester.New(t)
 	d := s.Store.PushDecision(
 		stringsConstant.LowerAlfa,
@@ -83,20 +83,20 @@ func TestAnswerMarksDecisionAnswered(t *testing.T) {
 		nil,
 		nil,
 	)
-	s.Store.Answer(
+	s.Store.Decide(
 		d.Identifier,
-		constant.AnswerKindChoice,
-		constant.AnswerChannelQueue,
+		constant.InputKindChoice,
+		constant.InputChannelQueue,
 		"narrow",
 	)
 	assert.String(
 		t,
-		"answered",
+		"decided",
 		string(s.Store.Decisions(stringsConstant.LowerAlfa)[0].State),
 	)
 }
 
-func TestAnswerRecordsKindAndValue(t *testing.T) {
+func TestDecideRecordsKindAndValue(t *testing.T) {
 	s := store_tester.New(t)
 	d := s.Store.PushDecision(
 		stringsConstant.LowerAlfa,
@@ -105,15 +105,15 @@ func TestAnswerRecordsKindAndValue(t *testing.T) {
 		nil,
 		nil,
 	)
-	s.Store.Answer(
+	s.Store.Decide(
 		d.Identifier,
-		constant.AnswerKindConstraint,
-		constant.AnswerChannelQueue,
+		constant.InputKindConstraint,
+		constant.InputChannelQueue,
 		"you rule, stay cheap",
 	)
-	answered := s.Store.Decisions(stringsConstant.LowerAlfa)[0]
-	assert.String(t, "constraint", string(answered.AnswerKind))
-	assert.String(t, "you rule, stay cheap", answered.Answer)
+	decided := s.Store.Decisions(stringsConstant.LowerAlfa)[0]
+	assert.String(t, "constraint", string(decided.InputKind))
+	assert.String(t, "you rule, stay cheap", decided.Input)
 }
 
 func TestDismissKeepsGivenState(t *testing.T) {

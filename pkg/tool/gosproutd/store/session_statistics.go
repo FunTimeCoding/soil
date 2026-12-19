@@ -31,10 +31,10 @@ func (s *Store) SessionStatistics() []*session_statistic.Statistic {
 		found.Turns += len(v.Turns)
 
 		switch v.State {
-		case constant.StateAnswered:
-			found.Answered++
+		case constant.StateDecided:
+			found.Decided++
 
-			if v.AnswerChannel == constant.AnswerChannelConversation {
+			if v.InputChannel == constant.InputChannelConversation {
 				found.Bypassed++
 			}
 		case constant.StateDeclined:

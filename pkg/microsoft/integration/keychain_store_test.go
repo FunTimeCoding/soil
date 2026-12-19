@@ -14,6 +14,7 @@ func TestKeychainStoreSavesOnlyRefreshToken(t *testing.T) {
 	assert.FatalOnError(
 		t,
 		keychain_store.New("charlie", "client").SaveToken(
+			t.Context(),
 			&oauth2.Token{AccessToken: "alfa", RefreshToken: "bravo"},
 		),
 	)
@@ -27,6 +28,7 @@ func TestKeychainStoreSavesOnlyRefreshToken(t *testing.T) {
 func TestKeychainStoreRefusesTokenWithoutRefresh(t *testing.T) {
 	k := keychain_tester.New(t, "")
 	e := keychain_store.New("charlie", "client").SaveToken(
+		t.Context(),
 		&oauth2.Token{AccessToken: "alfa"},
 	)
 	assert.True(t, validation.Is(e))
@@ -35,7 +37,9 @@ func TestKeychainStoreRefusesTokenWithoutRefresh(t *testing.T) {
 
 func TestKeychainStoreLoadsRefreshTokenForRenewal(t *testing.T) {
 	keychain_tester.New(t, "")
-	token, found, e := keychain_store.New("charlie", "client").FindToken()
+	token, found, e := keychain_store.New("charlie", "client").FindToken(
+		t.Context(),
+	)
 	assert.FatalOnError(t, e)
 	assert.True(t, found)
 	assert.String(t, "stored-secret", token.RefreshToken)

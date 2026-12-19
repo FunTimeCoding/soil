@@ -3,7 +3,7 @@ package roster
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/finding"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/finding"
 )
 
 func unownedFinding(

@@ -4,7 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlog/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/face"
-	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/generated/client"
+	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/types/entry_filter"
 	"github.com/spf13/cobra"
 )
 
@@ -20,19 +20,28 @@ func entries(
 			o *cobra.Command,
 			_ []string,
 		) {
-			p := &client.GetEntriesParams{
-				System:  optional(o, constant.SystemFlag),
-				Service: optional(o, constant.ServiceFlag),
-				Actor:   optional(o, constant.ActorFlag),
-			}
-			limit, e := o.Flags().GetInt(constant.LimitFlag)
-			cobra.CheckErr(e)
+			f := entry_filter.New()
+			flags := o.Flags()
 
-			if limit > 0 {
-				p.Limit = &limit
+			if flags.Changed(constant.SystemFlag) {
+				f.System(stringFlag(o, constant.SystemFlag))
 			}
 
-			t.EmitValue(c.GetEntries(o.Context(), p))
+			if flags.Changed(constant.ServiceFlag) {
+				f.Service(stringFlag(o, constant.ServiceFlag))
+			}
+
+			if flags.Changed(constant.ActorFlag) {
+				f.Actor(stringFlag(o, constant.ActorFlag))
+			}
+
+			if flags.Changed(constant.LimitFlag) {
+				limit, e := flags.GetInt(constant.LimitFlag)
+				cobra.CheckErr(e)
+				f.Limit(limit)
+			}
+
+			t.EmitValue(c.GetEntries(o.Context(), f))
 		},
 	}
 	result.Flags().String(

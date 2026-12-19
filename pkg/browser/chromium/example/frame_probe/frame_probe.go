@@ -8,7 +8,7 @@ import (
 func FrameProbe(x context.Context) {
 	c := chromium.NewEnvironment()
 	defer c.Close()
-	printNotation()
+	printNotation(x)
 	printTargets(x, c)
 	printFrameTrees(x, c)
 	printIframeRoots(x, c)

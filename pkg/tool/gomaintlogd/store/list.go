@@ -4,36 +4,37 @@ import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/store/entry"
-	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/types/filter"
+	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/types/entry_filter"
 )
 
-func (s *Store) List(f *filter.Filter) ([]entry.Entry, error) {
+func (s *Store) List(f *entry_filter.Filter) ([]entry.Entry, error) {
+	c := f.Criteria()
 	q := s.database.Model(entry.Stub())
 
-	if f != nil {
-		if f.System != "" {
-			q = q.Where(map[string]any{"system": f.System})
-		}
+	if c.System != nil {
+		q = q.Where(map[string]any{"system": *c.System})
+	}
 
-		if f.Service != "" {
-			q = q.Where(map[string]any{"service": f.Service})
-		}
+	if c.Service != nil {
+		q = q.Where(map[string]any{"service": *c.Service})
+	}
 
-		if f.Actor != "" {
-			q = q.Where(map[string]any{constant.ActorColumn: f.Actor})
-		}
+	if c.Actor != nil {
+		q = q.Where(map[string]any{constant.ActorColumn: *c.Actor})
+	}
 
-		if start, started := f.Window.Start(); started {
+	if c.Window != nil {
+		if start, started := c.Window.Start(); started {
 			q = q.Where("timestamp >= ?", start)
 		}
 
-		if end, ended := f.Window.End(); ended {
+		if end, ended := c.Window.End(); ended {
 			q = q.Where("timestamp <= ?", end)
 		}
+	}
 
-		if f.Limit > 0 {
-			q = q.Limit(f.Limit)
-		}
+	if c.Limit != nil {
+		q = q.Limit(*c.Limit)
 	}
 
 	var result []entry.Entry

@@ -3,16 +3,17 @@ package client
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/kubernetes/client/client_configuration"
-	"github.com/funtimecoding/soil/pkg/kubernetes/client/client_context"
 )
 
 func New(
 	configurationPath string,
 	clusters []string,
 ) *Client {
+	current, e := client_configuration.CurrentContext(configurationPath)
+	errors.PanicOnError(e)
 	result, e := FromConfiguration(
 		client_configuration.New(configurationPath),
-		client_context.Current(),
+		current,
 	)
 	errors.PanicOnError(e)
 

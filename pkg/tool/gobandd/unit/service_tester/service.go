@@ -1,13 +1,14 @@
 package service_tester
 
 import (
+	"github.com/funtimecoding/soil/pkg/band/face"
+	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/inventory/instance"
-	"github.com/funtimecoding/soil/pkg/tool/gobandd/peered"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/service"
 	gonetboxdConstant "github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
 )
@@ -22,10 +23,10 @@ func (o *Tester) Service() *service.Service {
 	l := logger.New(o.t.Context())
 	p := pool.New(
 		o.Inventory(),
-		func(i *instance.Instance) (*peered.Peered, error) {
+		func(i *instance.Instance) (*instance_client.Client[face.BandClient], error) {
 			c := o.instances[i.Name]
 
-			return peered.New(
+			return instance_client.New[face.BandClient](
 				c,
 				peer.New(
 					join.Colon(constant.InstancePeer, i.Name),

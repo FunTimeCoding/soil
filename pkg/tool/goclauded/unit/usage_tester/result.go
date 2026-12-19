@@ -1,7 +1,7 @@
 package usage_tester
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/usage_result"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/usage_result"
 	"time"
 )
 

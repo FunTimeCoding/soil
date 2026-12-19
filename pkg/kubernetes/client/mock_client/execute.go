@@ -1,8 +1,12 @@
 package mock_client
 
-import "io"
+import (
+	"context"
+	"io"
+)
 
 func (c *Client) Execute(
+	_ context.Context,
 	_ io.Writer,
 	_ io.Writer,
 	_ string,

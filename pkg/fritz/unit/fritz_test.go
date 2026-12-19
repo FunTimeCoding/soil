@@ -19,7 +19,7 @@ func TestDeviceReadsInformation(t *testing.T) {
 		"secret",
 	)
 	t.Cleanup(c.Close)
-	d, e := c.Device()
+	d, e := c.Device(t.Context())
 	assert.FatalOnError(t, e)
 	assert.String(t, "FRITZ!Box 7590", d.Model)
 	assert.String(t, "154.08.01", d.Software)
@@ -37,7 +37,7 @@ func TestFaultNamesItsCode(t *testing.T) {
 		"secret",
 	)
 	t.Cleanup(c.Close)
-	_, e := c.Device()
+	_, e := c.Device(t.Context())
 	assert.True(t, unexpected.Is(e))
 	assert.StringContains(t, "fault 401 (Invalid Action)", e.Error())
 }
@@ -45,7 +45,7 @@ func TestFaultNamesItsCode(t *testing.T) {
 func TestRefusedDialIsConnectionFailure(t *testing.T) {
 	c := fritz.New("http://127.0.0.1:1", "alfa", "secret")
 	t.Cleanup(c.Close)
-	_, e := c.Device()
+	_, e := c.Device(t.Context())
 	var f *connection.Failure
 	assert.True(t, errors.As(e, &f))
 }

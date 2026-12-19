@@ -10,5 +10,5 @@ func (s *Store) SessionContextLoads(
 	return result, s.database.Where(
 		"session_identifier = ?",
 		sessionIdentifier,
-	).Order("occurred_at, identifier").Find(&result).Error
+	).Order("load_time, identifier").Find(&result).Error
 }

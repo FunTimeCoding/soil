@@ -4,20 +4,21 @@ import (
 	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
+	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
+	"github.com/funtimecoding/soil/pkg/postgres/face"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/inventory/instance"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/peered"
 	"github.com/jackc/pgx/v5"
 )
 
 func (s *Service) beside(
 	x context.Context,
 	i *instance.Instance,
-	p *peered.Peered,
+	p *instance_client.Client[face.PostgresClient],
 	target string,
 	path string,
 ) error {
-	existing, e := p.Guarded(x, plain, constant.DatabaseExistsQuery, target)
+	existing, e := guarded(x, p, constant.DatabaseExistsQuery, target)
 
 	if e != nil {
 		return e
@@ -27,9 +28,9 @@ func (s *Service) beside(
 		return conflict.Format(constant.DatabaseTaken, target)
 	}
 
-	if _, f := p.Guarded(
+	if _, f := guarded(
 		x,
-		plain,
+		p,
 		fmt.Sprintf(
 			constant.CreateDatabaseStatement,
 			pgx.Identifier{target}.Sanitize(),

@@ -3,8 +3,8 @@ package server
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/convert/metric_convert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/metric_convert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/rule_query"
 )
 

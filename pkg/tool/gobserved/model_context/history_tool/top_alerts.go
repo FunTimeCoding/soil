@@ -4,7 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	prometheusConstant "github.com/funtimecoding/soil/pkg/prometheus/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/history_convert"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/convert/history_convert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/model_context/history_tool/argument"
 	"github.com/mark3labs/mcp-go/mcp"
 )

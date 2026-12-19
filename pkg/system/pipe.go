@@ -1,10 +1,14 @@
 package system
 
-import "github.com/funtimecoding/soil/pkg/system/run"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/system/run"
+)
 
 func Pipe(
+	x context.Context,
 	input string,
 	s ...string,
 ) (string, string) {
-	return run.New().Pipe(input, s...)
+	return run.New().Pipe(x, input, s...)
 }

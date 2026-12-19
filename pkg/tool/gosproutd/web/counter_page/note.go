@@ -11,7 +11,7 @@ func Note() gomponents.Node {
 		html.Class(constant.CounterNoteClass),
 		html.Small(
 			gomponents.Text(
-				"Irrelevant counts my bad asks. Abandoned counts the ones you never needed to answer. Both are measurements of me, not of you.",
+				"Irrelevant counts my bad asks. Abandoned counts the ones you never needed to decide. Both are measurements of me, not of you.",
 			),
 		),
 	)

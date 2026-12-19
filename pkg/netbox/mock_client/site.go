@@ -2,8 +2,8 @@ package mock_client
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/netbox/constant"
+	"github.com/funtimecoding/soil/pkg/netbox/name_match"
 	"github.com/funtimecoding/soil/pkg/netbox/site"
 )
 
@@ -15,11 +15,10 @@ func (c *Client) Site(
 		return nil, c.Failure
 	}
 
-	for _, s := range c.sites {
-		if s.Name == n {
-			return s, nil
-		}
-	}
-
-	return nil, not_found.New(constant.SiteKind, n)
+	return name_match.Exact(
+		c.sites,
+		n,
+		func(v *site.Site) string { return v.Name },
+		constant.SiteKind,
+	)
 }

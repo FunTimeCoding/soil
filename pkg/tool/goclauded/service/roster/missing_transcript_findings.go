@@ -2,7 +2,7 @@ package roster
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/finding"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/finding"
 )
 
 func (s *Service) missingTranscriptFindings() ([]*finding.Finding, error) {

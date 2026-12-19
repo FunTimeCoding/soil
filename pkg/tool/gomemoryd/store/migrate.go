@@ -6,6 +6,7 @@ import (
 )
 
 func migrate(d *sql.DB) {
+	renameMomentColumns(d)
 	addColumnIfMissing(
 		d,
 		constant.MemoryTable,

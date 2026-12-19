@@ -22,7 +22,7 @@ func versionCommand(
 		Short: "Check the Go version of every project below a path",
 		Args:  cobra.MaximumNArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
 			if len(arguments) > 0 {
@@ -33,7 +33,7 @@ func versionCommand(
 				o.Skip = split.Comma(skip)
 			}
 
-			v := runtime.ExecutableVersion()
+			v := runtime.ExecutableVersion(c.Context())
 
 			if v == nil {
 				t.Exitf("could not get Go version\n")

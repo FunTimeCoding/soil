@@ -11,7 +11,11 @@ func (o *Tester) Child(arguments string) *run.Run {
 	o.t.Helper()
 	result := run.New().NoPanic()
 	result.Environment(constant.FixtureArgumentsEnvironment, arguments)
-	result.Start(os.Args[0], fmt.Sprintf("-test.run=^%s$", o.t.Name()))
+	result.Start(
+		o.t.Context(),
+		os.Args[0],
+		fmt.Sprintf("-test.run=^%s$", o.t.Name()),
+	)
 
 	return result
 }

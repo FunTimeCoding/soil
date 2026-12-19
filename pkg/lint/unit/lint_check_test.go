@@ -23,7 +23,12 @@ func TestCheckImportFix(t *testing.T) {
 	}
 	var r output.Results
 	root := t.TempDir()
-	fixes := lint.Check(repository.New(root, v), option.New("", false), &r)
+	fixes := lint.Check(
+		t.Context(),
+		repository.New(root, v),
+		option.New("", false),
+		&r,
+	)
 	assert.String(
 		t,
 		"package foo\n\nimport \"fmt\"\n\nfunc Foo() {\n\tfmt.Println(\"hello\")\n}\n",
@@ -43,7 +48,12 @@ func TestCheckLeavesFixedFileFormatted(t *testing.T) {
 	}
 	var r output.Results
 	root := t.TempDir()
-	fixes := lint.Check(repository.New(root, v), option.New("", false), &r)
+	fixes := lint.Check(
+		t.Context(),
+		repository.New(root, v),
+		option.New("", false),
+		&r,
+	)
 	assert.String(
 		t,
 		"package foo\n\ntype Foo struct {\n\tBar       string\n\tBaz       int\n\tQuxLonger bool\n}\n",
@@ -68,7 +78,12 @@ func TestCheckCleanNoFixes(t *testing.T) {
 	}
 	var r output.Results
 	root := t.TempDir()
-	fixes := lint.Check(repository.New(root, v), option.New("", false), &r)
+	fixes := lint.Check(
+		t.Context(),
+		repository.New(root, v),
+		option.New("", false),
+		&r,
+	)
 	assert.Boolean(t, false, fixes.Holds(filepath.Join(root, "pkg/foo/foo.go")))
 	assert.Boolean(
 		t,
@@ -86,7 +101,12 @@ func TestCheckSkipsGeneratedFile(t *testing.T) {
 	}
 	var r output.Results
 	root := t.TempDir()
-	fixes := lint.Check(repository.New(root, v), option.New("", false), &r)
+	fixes := lint.Check(
+		t.Context(),
+		repository.New(root, v),
+		option.New("", false),
+		&r,
+	)
 	assert.Boolean(
 		t,
 		false,
@@ -103,7 +123,12 @@ func TestCheckSkipsGeneratedHeader(t *testing.T) {
 	}
 	var r output.Results
 	root := t.TempDir()
-	fixes := lint.Check(repository.New(root, v), option.New("", false), &r)
+	fixes := lint.Check(
+		t.Context(),
+		repository.New(root, v),
+		option.New("", false),
+		&r,
+	)
 	assert.Boolean(
 		t,
 		false,
@@ -121,7 +146,12 @@ func TestCheckSkipsGeneratedHeaderLineThree(t *testing.T) {
 	}
 	var r output.Results
 	root := t.TempDir()
-	fixes := lint.Check(repository.New(root, v), option.New("", false), &r)
+	fixes := lint.Check(
+		t.Context(),
+		repository.New(root, v),
+		option.New("", false),
+		&r,
+	)
 	assert.Boolean(
 		t,
 		false,
@@ -139,7 +169,12 @@ func TestCheckDoesNotSkipNormalFile(t *testing.T) {
 	}
 	var r output.Results
 	root := t.TempDir()
-	fixes := lint.Check(repository.New(root, v), option.New("", false), &r)
+	fixes := lint.Check(
+		t.Context(),
+		repository.New(root, v),
+		option.New("", false),
+		&r,
+	)
 	assert.Boolean(t, true, fixes.Holds(filepath.Join(root, "pkg/foo/foo.go")))
 }
 
@@ -157,7 +192,12 @@ func TestCheckVariableFlaggedNoFix(t *testing.T) {
 	}
 	var r output.Results
 	root := t.TempDir()
-	fixes := lint.Check(repository.New(root, v), option.New("", false), &r)
+	fixes := lint.Check(
+		t.Context(),
+		repository.New(root, v),
+		option.New("", false),
+		&r,
+	)
 	assert.Boolean(t, false, fixes.Holds(filepath.Join(root, "pkg/foo/foo.go")))
 }
 
@@ -180,7 +220,12 @@ func TestCheckMultipleFilesOnlyBrokenFixed(t *testing.T) {
 	}
 	var r output.Results
 	root := t.TempDir()
-	fixes := lint.Check(repository.New(root, v), option.New("", false), &r)
+	fixes := lint.Check(
+		t.Context(),
+		repository.New(root, v),
+		option.New("", false),
+		&r,
+	)
 	assert.Boolean(t, true, fixes.Holds(filepath.Join(root, "pkg/foo/foo.go")))
 	assert.Boolean(t, false, fixes.Holds(filepath.Join(root, "pkg/foo/bar.go")))
 }
@@ -201,7 +246,7 @@ func TestCheckScoped(t *testing.T) {
 	o.Scopes = []string{"pkg/bar"}
 	var r output.Results
 	root := t.TempDir()
-	fixes := lint.Check(repository.New(root, v), o, &r)
+	fixes := lint.Check(t.Context(), repository.New(root, v), o, &r)
 	assert.Boolean(t, false, fixes.Holds(filepath.Join(root, "pkg/foo/foo.go")))
 	assert.Boolean(t, true, fixes.Holds(filepath.Join(root, "pkg/bar/bar.go")))
 }
@@ -214,7 +259,12 @@ func TestCheckResultImportCollapsed(t *testing.T) {
 		),
 	}
 	var r output.Results
-	lint.Check(repository.New(t.TempDir(), v), lint_tester.Fixing(), &r)
+	lint.Check(
+		t.Context(),
+		repository.New(t.TempDir(), v),
+		lint_tester.Fixing(),
+		&r,
+	)
 	lint_tester.New(t).Concern(
 		true,
 		"pkg/foo/foo.go",
@@ -231,7 +281,12 @@ func TestCheckReportsFixableConcernWithoutFix(t *testing.T) {
 		),
 	}
 	var r output.Results
-	lint.Check(repository.New(t.TempDir(), v), option.New("", false), &r)
+	lint.Check(
+		t.Context(),
+		repository.New(t.TempDir(), v),
+		option.New("", false),
+		&r,
+	)
 	lint_tester.New(t).Concern(
 		false,
 		"pkg/foo/foo.go",
@@ -246,7 +301,12 @@ func TestCheckResultBlankLineRemoved(t *testing.T) {
 		Data: []byte("package foo\n\nfunc Foo() {\n\ta := 1\n\n\t_ = a\n}\n"),
 	}
 	var r output.Results
-	lint.Check(repository.New(t.TempDir(), v), lint_tester.Fixing(), &r)
+	lint.Check(
+		t.Context(),
+		repository.New(t.TempDir(), v),
+		lint_tester.Fixing(),
+		&r,
+	)
 	lint_tester.New(t).Concern(
 		true,
 		"pkg/foo/foo.go",
@@ -263,7 +323,12 @@ func TestCheckResultBlankLineInserted(t *testing.T) {
 		),
 	}
 	var r output.Results
-	lint.Check(repository.New(t.TempDir(), v), lint_tester.Fixing(), &r)
+	lint.Check(
+		t.Context(),
+		repository.New(t.TempDir(), v),
+		lint_tester.Fixing(),
+		&r,
+	)
 	lint_tester.New(t).Concern(
 		true,
 		"pkg/foo/foo.go",

@@ -1,11 +1,19 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"k8s.io/api/networking/v1"
 )
 
-func (c *Client) UpdateNetworkPolicy(p *v1.NetworkPolicy) error {
+func (c *Client) UpdateNetworkPolicy(
+	x context.Context,
+	p *v1.NetworkPolicy,
+) error {
+	if e := x.Err(); e != nil {
+		return e
+	}
+
 	if c.Failure != nil {
 		return c.Failure
 	}

@@ -2,29 +2,32 @@ package store
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/store/record"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/filter"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/certificate_filter"
 )
 
-func (s *Store) Certificates(f *filter.Filter) ([]record.Record, error) {
+func (s *Store) Certificates(
+	f *certificate_filter.Filter,
+) ([]record.Record, error) {
+	c := f.Criteria()
 	var result []record.Record
 	d := s.database.Order("not_after")
 
-	if f.Authority != "" {
-		d = d.Where("issuer = ?", f.Authority)
+	if c.Authority != nil {
+		d = d.Where("issuer = ?", *c.Authority)
 	}
 
-	if f.Kind != "" {
-		d = d.Where("kind = ?", f.Kind)
+	if c.Kind != nil {
+		d = d.Where("kind = ?", *c.Kind)
 	}
 
-	if end, ended := f.Window.End(); ended {
-		d = d.Where("not_after < ?", end)
+	if c.ExpiryCutoff != nil {
+		d = d.Where("not_after < ?", *c.ExpiryCutoff)
 	}
 
-	d = revocationClause(d, f.Revoked)
+	d = revocationClause(d, c.Revoked)
 
-	if f.Limit > 0 {
-		d = d.Limit(f.Limit)
+	if c.Limit != nil {
+		d = d.Limit(*c.Limit)
 	}
 
 	return result, d.Find(&result).Error

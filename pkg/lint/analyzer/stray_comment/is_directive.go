@@ -8,7 +8,7 @@ import (
 func isDirective(text string) bool {
 	for _, prefix := range []string{
 		constant.DirectivePrefix,
-		constant.ByValueDirective,
+		constant.ValueTypeDirective,
 		"//line ",
 		"//nolint",
 		"//sys",

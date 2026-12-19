@@ -1,6 +1,7 @@
 package coverage
 
 import (
+	"context"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/crap/constant"
 	"github.com/funtimecoding/soil/pkg/strings/slice"
@@ -10,6 +11,7 @@ import (
 )
 
 func TestPackages(
+	x context.Context,
 	root string,
 	patterns ...string,
 ) []string {
@@ -20,6 +22,7 @@ func TestPackages(
 		split.NewLine(
 			strings.TrimSpace(
 				r.Start(
+					x,
 					append(
 						[]string{
 							soil.Go,

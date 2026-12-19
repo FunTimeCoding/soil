@@ -1,8 +1,8 @@
 package server
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/deletion_result"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/deletion_result"
 )
 
 func deletionResponse(r *deletion_result.Result) *server.DeletionResult {

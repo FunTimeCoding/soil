@@ -14,15 +14,15 @@ const (
 	Query   = "query"
 	Summary = "summary"
 
-	Tool    = "tool"
-	Surface = "surface"
-	Actor   = "actor"
-	Kind    = "kind"
-	Outcome = "outcome"
-	Start   = "since"
-	End     = "until"
-	Limit   = "limit"
-	GroupBy = "group_by"
+	Tool      = "tool"
+	Surface   = "surface"
+	Actor     = "actor"
+	Kind      = "kind"
+	Outcome   = "outcome"
+	Start     = "start"
+	End       = "end"
+	Limit     = "limit"
+	Dimension = "dimension"
 
 	SurfaceModelContext = "model_context"
 	SurfaceCommandLine  = "command_line"
@@ -37,11 +37,11 @@ const (
 	EventsTitle  = "Events"
 	EventsPath   = "/events"
 
-	WindowParameter = "window"
-	GroupParameter  = "group"
-	PageParameter   = "page"
-	DefaultWindow   = "24h"
-	EventPageSize   = 50
+	WindowParameter    = "window"
+	DimensionParameter = "dimension"
+	PageParameter      = "page"
+	DefaultWindow      = "24h"
+	EventPageSize      = 50
 
 	IngestPattern   = "POST /api/events"
 	IngestOperation = "PostEvent"

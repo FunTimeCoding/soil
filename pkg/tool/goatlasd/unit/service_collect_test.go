@@ -4,6 +4,8 @@ import (
 	"errors"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/lease_filter"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/workload_filter"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/collector_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/service_tester"
 	"testing"
@@ -20,10 +22,12 @@ func TestCollectKeepsSourcesAfterFailingOne(t *testing.T) {
 	assert.Error(t, outcomes[0].Error)
 	assert.FatalOnError(t, outcomes[2].Error)
 	assert.Integer(t, 1, outcomes[2].Count)
-	placed, f := v.Service.MatchingWorkloads("", constant.SourceProcess, "")
+	workloads, f := v.Service.Workloads(
+		workload_filter.New().Source(constant.SourceProcess),
+	)
 	assert.FatalOnError(t, f)
-	assert.Count(t, 1, placed)
-	assert.String(t, "echo", placed[0].HostName)
+	assert.Count(t, 1, workloads)
+	assert.String(t, "echo", workloads[0].HostName)
 }
 
 func TestCollectKeepsFailingSourceWorkloads(t *testing.T) {
@@ -36,9 +40,11 @@ func TestCollectKeepsFailingSourceWorkloads(t *testing.T) {
 	outcomes, f := v.Service.Collect(t.Context())
 	assert.FatalOnError(t, f)
 	assert.Error(t, outcomes[2].Error)
-	placed, g := v.Service.MatchingWorkloads("", constant.SourceProcess, "")
+	workloads, g := v.Service.Workloads(
+		workload_filter.New().Source(constant.SourceProcess),
+	)
 	assert.FatalOnError(t, g)
-	assert.Count(t, 1, placed)
+	assert.Count(t, 1, workloads)
 }
 
 func TestCollectFailsWithoutInventory(t *testing.T) {
@@ -64,7 +70,7 @@ func TestCollectSightsLeases(t *testing.T) {
 	assert.String(t, "gopnsensed", last.Source)
 	assert.True(t, last.Leases)
 	assert.Integer(t, 1, last.Count)
-	sighted, f := v.Service.MatchingLeases("delta", false)
+	leases, f := v.Service.Leases(lease_filter.New().Host("delta"))
 	assert.FatalOnError(t, f)
-	assert.Count(t, 1, sighted)
+	assert.Count(t, 1, leases)
 }

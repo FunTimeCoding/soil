@@ -1,9 +1,12 @@
 package sign_in
 
-import "os"
+import (
+	"context"
+	"os"
+)
 
-func (s *SignIn) Logout() (bool, error) {
-	found, e := s.store.DeleteToken()
+func (s *SignIn) Logout(x context.Context) (bool, error) {
+	found, e := s.store.DeleteToken(x)
 
 	if e != nil {
 		return false, e

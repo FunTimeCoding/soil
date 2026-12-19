@@ -1,9 +1,15 @@
 package face
 
-import "golang.org/x/oauth2"
+import (
+	"context"
+	"golang.org/x/oauth2"
+)
 
 type TokenStore interface {
-	FindToken() (*oauth2.Token, bool, error)
-	SaveToken(t *oauth2.Token) error
-	DeleteToken() (bool, error)
+	FindToken(x context.Context) (*oauth2.Token, bool, error)
+	SaveToken(
+		x context.Context,
+		t *oauth2.Token,
+	) error
+	DeleteToken(x context.Context) (bool, error)
 }

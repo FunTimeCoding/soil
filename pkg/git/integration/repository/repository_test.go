@@ -8,7 +8,7 @@ import (
 )
 
 func TestCommitTimes(t *testing.T) {
-	times, e := git.CommitTimes(git.FindDirectory())
+	times, e := git.CommitTimes(t.Context(), git.FindDirectory())
 	assert.FatalOnError(t, e)
 	modified, okay := times["go.mod"]
 	assert.True(t, okay)

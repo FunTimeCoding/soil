@@ -11,7 +11,7 @@ func New(
 	grantedAudiences string,
 	session string,
 	form string,
-	requestedAt time.Time,
+	requestTime time.Time,
 ) *Key {
 	return &Key{
 		Signature:         signature,
@@ -23,6 +23,6 @@ func New(
 		Session:           session,
 		Form:              form,
 		Active:            true,
-		RequestedAt:       requestedAt,
+		RequestTime:       requestTime,
 	}
 }

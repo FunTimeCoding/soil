@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/prometheus/label_result"
 	"github.com/funtimecoding/soil/pkg/prometheus/query_result"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/metric_convert"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/convert/metric_convert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/unit/metric_tester"
 	"github.com/prometheus/common/model"

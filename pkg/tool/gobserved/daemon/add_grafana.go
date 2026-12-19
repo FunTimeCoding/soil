@@ -3,13 +3,13 @@ package daemon
 import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/option"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/dashboard"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
-	"github.com/funtimecoding/soil/pkg/worker"
 )
 
 func (d *Daemon) addGrafana(
@@ -33,7 +33,7 @@ func (d *Daemon) addGrafana(
 	if i.Grafana.Writes() {
 		d.clocks = append(
 			d.clocks,
-			worker.New(s.Apply, l, r, constant.ApplyInterval),
+			operation_clock.New(s.Apply, l, r, constant.ApplyInterval),
 		)
 	}
 }

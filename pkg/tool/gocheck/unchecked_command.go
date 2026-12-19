@@ -19,7 +19,7 @@ func uncheckedCommand(
 		Use:   join.Space(constant.UncheckedCommand, "[path...]"),
 		Short: "List the markdown references golint's pointer check left unchecked, by reason",
 		Run: func(
-			_ *cobra.Command,
+			c *cobra.Command,
 			arguments []string,
 		) {
 			root, paths := repository(t, v, arguments)
@@ -27,7 +27,12 @@ func uncheckedCommand(
 			l.Scopes = paths
 			l.Unchecked = true
 
-			if found := lint.Lint(golintConstant.Identity.Name(), root, l); found {
+			if found := lint.Lint(
+				c.Context(),
+				golintConstant.Identity.Name(),
+				root,
+				l,
+			); found {
 				t.Exit(1)
 			}
 		},

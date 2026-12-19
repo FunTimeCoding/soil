@@ -54,7 +54,7 @@ func debianCommand(
 				)
 			}
 
-			runDebian(directory, o)
+			runDebian(c.Context(), directory, o)
 		},
 	}
 	f := result.Flags()

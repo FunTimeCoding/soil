@@ -6,7 +6,7 @@ func (d *Daemon) Close() {
 	d.closeOnce.Do(
 		func() {
 			d.modelContext.Close()
-			d.clock.Close()
+			d.observer.Close()
 
 			if d.restClock != nil {
 				d.restClock.Close()

@@ -1,6 +1,7 @@
 package client
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/errors/job"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
@@ -9,6 +10,7 @@ import (
 )
 
 func (c *Client) AwaitJob(
+	x context.Context,
 	namespace string,
 	name string,
 	limit time.Duration,
@@ -20,7 +22,7 @@ func (c *Client) AwaitJob(
 			return timeout.Format("job timeout: %s", name)
 		}
 
-		j, e := c.Job(namespace, name)
+		j, e := c.Job(x, namespace, name)
 
 		if not_found.Is(e) {
 			return nil

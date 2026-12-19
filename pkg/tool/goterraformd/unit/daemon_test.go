@@ -30,7 +30,7 @@ func TestDaemonHandsOutItsGuardsFirst(t *testing.T) {
 			mock_client.New("bravo:8080"),
 		),
 	).Daemon().Workers()
-	assert.Count(t, 4, workers)
+	assert.Count(t, 5, workers)
 
 	for n, w := range workers {
 		_, guard := w.(*peer.Guard)

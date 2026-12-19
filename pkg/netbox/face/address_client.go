@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/netbox/address_change"
 	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
+	"github.com/funtimecoding/soil/pkg/netbox/internet_address_list"
 	"github.com/funtimecoding/soil/pkg/netbox/internet_address_range"
 	"github.com/funtimecoding/soil/pkg/netbox/prefix"
 	"github.com/funtimecoding/soil/pkg/netbox/service"
@@ -74,7 +75,7 @@ type AddressClient interface {
 	DeviceAddresses(
 		x context.Context,
 		device string,
-	) ([]*internet_address.Address, error)
+	) (internet_address_list.List, error)
 	InternetAddressRanges(x context.Context) ([]*internet_address_range.Range, error)
 	Prefixes(x context.Context) ([]*prefix.Prefix, error)
 	CreateInternet(
@@ -88,7 +89,7 @@ type AddressClient interface {
 		x context.Context,
 		sub *net.IPNet,
 	) (net.IP, error)
-	InternetAddresses(x context.Context) ([]*internet_address.Address, error)
+	InternetAddresses(x context.Context) (internet_address_list.List, error)
 	MustCreateInternet(
 		x context.Context,
 		objectType string,
@@ -99,7 +100,7 @@ type AddressClient interface {
 	MustDeviceAddresses(
 		x context.Context,
 		device string,
-	) []*internet_address.Address
+	) internet_address_list.List
 	MustFindUnusedAddress(
 		x context.Context,
 		sub *net.IPNet,
@@ -116,7 +117,7 @@ type AddressClient interface {
 	PrefixAddresses(
 		x context.Context,
 		prefix string,
-	) ([]*internet_address.Address, error)
+	) (internet_address_list.List, error)
 	Prefix(
 		x context.Context,
 		q *prefix_query.Query,

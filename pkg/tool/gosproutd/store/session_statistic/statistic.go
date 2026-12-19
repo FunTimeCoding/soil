@@ -3,7 +3,7 @@ package session_statistic
 type Statistic struct {
 	Session    string
 	Emitted    int
-	Answered   int
+	Decided    int
 	Bypassed   int
 	Declined   int
 	Irrelevant int

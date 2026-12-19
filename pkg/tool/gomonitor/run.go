@@ -1,6 +1,7 @@
 package gomonitor
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/bubbletea"
 	"github.com/funtimecoding/soil/pkg/bubbletea/model/monitor"
 	"github.com/funtimecoding/soil/pkg/face"
@@ -10,11 +11,12 @@ import (
 )
 
 func Run(
+	x context.Context,
 	o *option.Monitor,
 	r face.Reporter,
 ) {
 	if o.Once {
-		collect.Check(o.DryRun, o.Parallel, o.Collectors)
+		collect.Check(x, o.DryRun, o.Parallel, o.Collectors)
 
 		return
 	}

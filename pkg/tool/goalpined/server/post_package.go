@@ -12,6 +12,7 @@ func (s *Server) PostPackage(
 	r server.PostPackageRequestObject,
 ) (server.PostPackageResponseObject, error) {
 	e := s.service.Upload(
+		x,
 		r.Version,
 		r.Repository,
 		r.Architecture,

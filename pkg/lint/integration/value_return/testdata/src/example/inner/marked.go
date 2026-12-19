@@ -1,11 +1,11 @@
 package inner
 
-//goanalyze:by-value measured - heap allocated on every step
+//goanalyze:value-type measured - heap allocated on every step
 type Marked struct {
 	Value int
 }
 
-//goanalyze:by-value
+//goanalyze:value-type
 type BareDirective struct {
 	Value int
 }

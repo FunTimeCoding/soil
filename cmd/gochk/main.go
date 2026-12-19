@@ -23,7 +23,7 @@ func main() {
 				"Port, multiple values separated by comma",
 			)
 			a.Parse()
-			check.Check(a.GetString(argumentConstant.Port))
+			check.Check(x, a.GetString(argumentConstant.Port))
 		},
 	)
 }

@@ -1,9 +1,9 @@
 package collector_tester
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/kubernetes/client/mock_client"
+	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/kubernetes"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/workload"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/host_index_tester"
@@ -12,8 +12,12 @@ import (
 
 func (o *Tester) CollectPods(f *mock_client.Client) []*workload.Workload {
 	o.t.Helper()
-	result, e := kubernetes.New(f, peer_tester.NewGuard(o.t, f)).Collect(
-		context.Background(),
+	result, e := kubernetes.New(
+		f,
+		peer_tester.NewGuard(o.t, f),
+		logger.New(o.t.Context()),
+	).Collect(
+		o.t.Context(),
 		host_index_tester.NewIndex(),
 	)
 	assert.FatalOnError(o.t, e)

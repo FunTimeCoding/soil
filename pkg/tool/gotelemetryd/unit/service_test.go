@@ -42,12 +42,14 @@ func TestServiceRecordsItsOwnUse(t *testing.T) {
 		constant.OutcomeSuccess,
 	)
 	e.Detail = map[string]string{"operation": "GetSummary"}
+	before := time.Now().Add(-time.Second)
 	v.Record(e)
 	events, f := v.Query(query_option.New())
 	assert.FatalOnError(t, f)
 	assert.Count(t, 1, events)
 	assert.String(t, "GetSummary", events[0].Tool)
 	assert.NotNil(t, events[0].Detail)
+	assert.True(t, events[0].CreateTime.After(before))
 }
 
 func TestFailingStoreIsAnsweredAndReported(t *testing.T) {

@@ -3,8 +3,8 @@ package server
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/reader"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/convert/history_convert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/history_convert"
 )
 
 func (s *Server) GetHistoryTop(

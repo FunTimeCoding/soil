@@ -21,7 +21,7 @@ func (s *Server) registerPipelines() {
 				mcp.Description("Filter by branch or tag"),
 			),
 			mcp.WithString(
-				"status",
+				constant.StatusParameter,
 				mcp.Description(
 					"Filter by status (running, pending, success, failed, canceled)",
 				),

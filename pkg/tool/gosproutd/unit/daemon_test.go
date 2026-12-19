@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/gosproutd/types/discovered_file"
 	"github.com/funtimecoding/soil/pkg/tool/gosproutd/unit/base"
-	"github.com/funtimecoding/soil/pkg/tool/gosproutd/worker"
+	"github.com/funtimecoding/soil/pkg/tool/gosproutd/worker/seed_watcher"
 	"go.uber.org/goleak"
 	"os"
 	"path/filepath"
@@ -24,7 +24,7 @@ func TestDaemonHandsOutItsWatcher(t *testing.T) {
 	d := base.New(t).Daemon()
 	workers := d.Workers()
 	assert.Count(t, 1, workers)
-	_, watcher := workers[0].(*worker.Watcher)
+	_, watcher := workers[0].(*seed_watcher.Watcher)
 	assert.True(t, watcher)
 }
 
@@ -57,7 +57,7 @@ func TestWatcherSyncsWhatItFindsAtStart(t *testing.T) {
 		),
 	)
 	found := make(chan []discovered_file.File, 1)
-	w := worker.New(
+	w := seed_watcher.New(
 		func(files []discovered_file.File) { found <- files },
 		directory,
 		logger.New(t.Context()),
@@ -78,7 +78,7 @@ func TestWatcherSyncsWhatItFindsAtStart(t *testing.T) {
 func TestWatcherClosesOnlyAfterItsSyncReturns(t *testing.T) {
 	entered := make(chan struct{})
 	release := make(chan struct{})
-	w := worker.New(
+	w := seed_watcher.New(
 		func([]discovered_file.File) {
 			close(entered)
 			<-release

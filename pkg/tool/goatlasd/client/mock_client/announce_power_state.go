@@ -9,7 +9,7 @@ import (
 
 func (c *Client) AnnouncePowerState(
 	x context.Context,
-	place string,
+	host string,
 	state string,
 	since time.Time,
 ) error {
@@ -31,7 +31,7 @@ func (c *Client) AnnouncePowerState(
 	}
 
 	v := client.PowerState{
-		HostName: place,
+		HostName: host,
 		State:    state,
 		Since:    since,
 		Seen:     time.Now(),
@@ -39,7 +39,7 @@ func (c *Client) AnnouncePowerState(
 	c.announced = append(c.announced, v)
 	c.PowerStateList = slices.DeleteFunc(
 		c.PowerStateList,
-		func(p client.PowerState) bool { return p.HostName == place },
+		func(p client.PowerState) bool { return p.HostName == host },
 	)
 	c.PowerStateList = append(c.PowerStateList, v)
 

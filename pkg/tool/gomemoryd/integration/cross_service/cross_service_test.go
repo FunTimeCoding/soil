@@ -40,9 +40,9 @@ func TestProfileShowsLatestCompletionPerSession(t *testing.T) {
 			goquerydConstant.Path:       "test-session/1",
 			goquerydConstant.Body:       "wrote the tests",
 			goquerydConstant.Metadata: map[string]string{
-				"source_type":  "session-completion",
-				"session_name": "test-session",
-				"completed_at": "2026-11-10T12:00:00Z",
+				"source_type":                 "session-completion",
+				"session_name":                "test-session",
+				constant.CompleteTimeMetadata: "2026-11-10T12:00:00Z",
 			},
 		},
 	)
@@ -53,9 +53,9 @@ func TestProfileShowsLatestCompletionPerSession(t *testing.T) {
 			goquerydConstant.Path:       "test-session/2",
 			goquerydConstant.Body:       "built the API",
 			goquerydConstant.Metadata: map[string]string{
-				"source_type":  "session-completion",
-				"session_name": "test-session",
-				"completed_at": "2026-11-09T12:00:00Z",
+				"source_type":                 "session-completion",
+				"session_name":                "test-session",
+				constant.CompleteTimeMetadata: "2026-11-09T12:00:00Z",
 			},
 		},
 	)

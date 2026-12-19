@@ -16,12 +16,12 @@ func TestHeatmapWindowRunsOnServiceClock(t *testing.T) {
 		t,
 		b.Store().Create(
 			&usage_event.Event{
-				Tool:      "clocked_tool",
-				Surface:   constant.SurfaceWebService,
-				Actor:     "tester",
-				Outcome:   constant.OutcomeSuccess,
-				Kind:      "call",
-				CreatedAt: clock_tester.Window().Add(-time.Hour),
+				Tool:       "clocked_tool",
+				Surface:    constant.SurfaceWebService,
+				Actor:      "tester",
+				Outcome:    constant.OutcomeSuccess,
+				Kind:       "call",
+				CreateTime: clock_tester.Window().Add(-time.Hour),
 			},
 		),
 	)

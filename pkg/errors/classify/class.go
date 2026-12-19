@@ -1,6 +1,7 @@
 package classify
 
 import (
+	"github.com/funtimecoding/soil/pkg/errors/absent"
 	"github.com/funtimecoding/soil/pkg/errors/ambiguous"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/constant"
@@ -11,6 +12,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_selected"
 	"github.com/funtimecoding/soil/pkg/errors/remediable"
 	"github.com/funtimecoding/soil/pkg/errors/reported"
+	"github.com/funtimecoding/soil/pkg/errors/suspended"
 	"github.com/funtimecoding/soil/pkg/errors/timeout"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/unreachable"
@@ -19,6 +21,10 @@ import (
 
 func Class(e error) string {
 	switch {
+	case suspended.Is(e):
+		return constant.SuspendedClass
+	case absent.Is(e):
+		return constant.AbsentClass
 	case remediable.Is(e):
 		return constant.RemediableClass
 	case reported.Is(e):

@@ -2,15 +2,17 @@ package run
 
 import (
 	"bytes"
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"log"
 )
 
 func (r *Run) Pipe(
+	x context.Context,
 	input string,
 	s ...string,
 ) (string, string) {
-	c := r.build(s...)
+	c := r.build(x, s...)
 	var stdout bytes.Buffer
 	var stderr bytes.Buffer
 	c.Stdout = &stdout

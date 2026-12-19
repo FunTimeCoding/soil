@@ -134,6 +134,10 @@ binding a request aren't documented, since the framework owns them.
 Paths are unversioned, `route:/api/<resource>`, because these APIs roll
 forward rather than keep old versions.
 
+Properties and query parameters are snake case, as columns and MCP arguments
+are, so one concept keeps one spelling on every surface: `last_prompt_time` in
+the store, the REST body and the tool argument alike.
+
 An optional array of objects declares its items `nullable: true` with an
 `allOf` around the `$ref`, which generates `*[]*Type` to match the pointer
 convention in `convert/`. A root-level `additionalProperties: true` breaks

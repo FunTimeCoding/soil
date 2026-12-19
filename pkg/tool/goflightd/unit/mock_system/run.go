@@ -1,6 +1,15 @@
 package mock_system
 
-func (s *System) Run(v ...string) (string, error) {
+import "context"
+
+func (s *System) Run(
+	x context.Context,
+	v ...string,
+) (string, error) {
+	if e := x.Err(); e != nil {
+		return "", e
+	}
+
 	s.mutex.Lock()
 	defer s.mutex.Unlock()
 

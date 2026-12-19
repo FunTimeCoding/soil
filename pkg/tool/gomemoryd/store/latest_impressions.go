@@ -7,7 +7,7 @@ import (
 
 func (s *Store) LatestImpressions(limit int) ([]record.Impression, error) {
 	rows, e := s.database.Query(
-		`SELECT identifier, content, source, created_at
+		`SELECT identifier, content, source, create_time
 		FROM impression ORDER BY identifier DESC LIMIT ?`,
 		limit,
 	)
@@ -21,7 +21,7 @@ func (s *Store) LatestImpressions(limit int) ([]record.Impression, error) {
 
 	for rows.Next() {
 		var i record.Impression
-		e := rows.Scan(&i.Identifier, &i.Content, &i.Source, &i.CreatedAt)
+		e := rows.Scan(&i.Identifier, &i.Content, &i.Source, &i.CreateTime)
 
 		if e != nil {
 			return nil, e

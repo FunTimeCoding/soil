@@ -32,7 +32,7 @@ func (s *Server) registerReading() {
 		mcp.NewTool(
 			constant.ListMemories,
 			mcp.WithDescription(
-				"List all active memories. Returns id, description, type, tags, updated_at. Optional type and tag filters.",
+				"List all active memories. Returns id, description, type, tags, update_time. Optional type and tag filters.",
 			),
 			mcp.WithString(
 				constant.Type,

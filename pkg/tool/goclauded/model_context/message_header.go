@@ -19,6 +19,6 @@ func messageHeader(m *message.Message) string {
 		m.Identifier,
 		m.FromName,
 		to,
-		m.CreatedAt.Local().Format(timeConstant.DateMinute),
+		m.CreateTime.Local().Format(timeConstant.DateMinute),
 	)
 }

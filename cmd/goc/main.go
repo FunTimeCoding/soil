@@ -23,7 +23,7 @@ func main() {
 			o := option.New()
 			o.Command = a.Argument(0)
 			o.Directory = cephGoc.ConfigurationDirectory(system.Home())
-			goc.Run(o)
+			goc.Run(x, o)
 		},
 	)
 }

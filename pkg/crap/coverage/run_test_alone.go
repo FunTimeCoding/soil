@@ -1,6 +1,7 @@
 package coverage
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/crap/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
@@ -10,6 +11,7 @@ import (
 )
 
 func RunTestAlone(
+	x context.Context,
 	root string,
 	binary string,
 	test string,
@@ -23,6 +25,7 @@ func RunTestAlone(
 	r.Panic = false
 	r.Directory = root
 	r.Start(
+		x,
 		binary,
 		key_value.Equals(
 			constant.TestRun,

@@ -3,6 +3,7 @@ package daemon
 import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/option"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/cruise"
@@ -12,7 +13,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/search"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/transcript"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/usage"
-	"github.com/funtimecoding/soil/pkg/worker"
 )
 
 func clocks(
@@ -28,19 +28,24 @@ func clocks(
 	r face.Reporter,
 ) []face.Worker {
 	result := []face.Worker{
-		worker.NewOnce(t.Warm, l, r),
-		worker.NewOnce(x.CatchUpSearch, l, r),
-		worker.New(d.Reconcile, l, r, constant.ReconcileInterval),
-		worker.New(
+		operation_clock.NewOnce(t.Warm, l, r),
+		operation_clock.NewOnce(x.CatchUpSearch, l, r),
+		operation_clock.New(d.Reconcile, l, r, constant.ReconcileInterval),
+		operation_clock.New(
 			v.RunTimeoutSweep,
 			l,
 			r,
 			constant.TimeoutSweepInterval,
 		).WithDelayedStart(),
-		worker.New(y.PollMemory, l, r, constant.MemoryPollInterval),
-		worker.New(y.DeliverImpressions, l, r, constant.ImpressionInterval),
-		worker.New(c.Release, l, r, constant.CruiseInterval),
-		worker.New(
+		operation_clock.New(y.PollMemory, l, r, constant.MemoryPollInterval),
+		operation_clock.New(
+			y.DeliverImpressions,
+			l,
+			r,
+			constant.ImpressionInterval,
+		),
+		operation_clock.New(c.Release, l, r, constant.CruiseInterval),
+		operation_clock.New(
 			t.RefreshReports,
 			l,
 			r,
@@ -51,14 +56,14 @@ func clocks(
 	if o.MonitorUsage {
 		result = append(
 			result,
-			worker.New(u.PollUsage, l, r, constant.UsagePollInterval),
+			operation_clock.New(u.PollUsage, l, r, constant.UsagePollInterval),
 		)
 	}
 
 	if o.UtilizationFallback {
 		result = append(
 			result,
-			worker.New(
+			operation_clock.New(
 				u.PollUtilization,
 				l,
 				r,

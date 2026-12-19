@@ -9,6 +9,6 @@ import (
 func (s *Store) CleanExpiredLoginSessions() error {
 	cutoff := time.Now().Add(-constant.LoginSessionTimeToLive)
 
-	return s.mapper.Where("created_at < ?", cutoff).
+	return s.mapper.Where("create_time < ?", cutoff).
 		Delete(login_session.Stub()).Error
 }

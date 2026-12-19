@@ -1,6 +1,7 @@
 package check
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	soilStrings "github.com/funtimecoding/soil/pkg/strings"
 	"github.com/funtimecoding/soil/pkg/strings/split"
@@ -8,8 +9,10 @@ import (
 	"strings"
 )
 
-func diskFull() {
-	for _, line := range split.NewLine(run.New().Start("df", "-h"))[1:] {
+func diskFull(x context.Context) {
+	output := run.New().Start(x, "df", "-h")
+
+	for _, line := range split.NewLine(output)[1:] {
 		p := strings.Fields(line)
 
 		if len(p) < 4 {

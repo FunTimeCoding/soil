@@ -11,7 +11,7 @@ func (s *Store) StaleEmptyCandidates(
 	var result []session.Session
 
 	return result, s.database.Where(
-		"closed_at IS NULL AND turn_count = 0 AND lines = 0 AND last_seen < ? AND (last_active_at IS NULL OR last_active_at < ?)",
+		"close_time IS NULL AND turn_count = 0 AND lines = 0 AND last_seen < ? AND (last_activity_time IS NULL OR last_activity_time < ?)",
 		cutoff,
 		cutoff,
 	).Find(&result).Error

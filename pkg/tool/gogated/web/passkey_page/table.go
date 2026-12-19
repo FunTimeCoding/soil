@@ -30,8 +30,8 @@ func Table(passkeys []*passkey.Passkey) gomponents.Node {
 						badge.New("refused: possible copy").Node(),
 					),
 				),
-				layout.TimeCell(p.CreatedAt),
-				layout.TimeCell(p.LastUsedAt),
+				layout.TimeCell(p.CreateTime),
+				layout.TimeCell(p.LastUseTime),
 				html.Td(
 					action.New(
 						join.Empty(

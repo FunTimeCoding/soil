@@ -7,12 +7,6 @@ import (
 )
 
 func (s *SignIn) Status(x context.Context) (string, time.Time, error) {
-	p, e := s.ensureProvider(x)
-
-	if e != nil {
-		return "", time.Time{}, e
-	}
-
 	unlock, e := refresh_token.Lock(s.directory)
 
 	if e != nil {
@@ -23,7 +17,7 @@ func (s *SignIn) Status(x context.Context) (string, time.Time, error) {
 		context.WithoutCancel(x),
 		s.pool.Client(),
 		s.issuer,
-		p.Endpoint().TokenURL,
+		s.tokenLocator,
 		s.client,
 		s.store,
 		"",

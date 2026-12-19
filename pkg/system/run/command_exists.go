@@ -1,9 +1,9 @@
 package run
 
-func CommandExists(name string) bool {
-	r := New()
-	r.Panic = false
-	r.Start("which", name)
+import "os/exec"
 
-	return r.Exit == 0
+func CommandExists(name string) bool {
+	_, e := exec.LookPath(name)
+
+	return e == nil
 }

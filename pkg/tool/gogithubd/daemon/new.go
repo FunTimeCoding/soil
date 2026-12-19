@@ -8,7 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gogithubd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogithubd/option"
 	"github.com/funtimecoding/soil/pkg/tool/gogithubd/service"
-	"github.com/funtimecoding/soil/pkg/tool/gogithubd/worker"
+	"github.com/funtimecoding/soil/pkg/tool/gogithubd/worker/workflow_observer"
 )
 
 func New(
@@ -20,18 +20,8 @@ func New(
 	c := o.Source()
 	g := peer.New(constant.GitHubPeer, constant.GitHubAddress, c, l, r)
 	s := service.New(c, g, o.Owner)
+	w := workflow_observer.New(s.Latest, o.Owner, constant.PollInterval, l, r)
+	m.Registry().MustRegister(w)
 
-	return &Daemon{
-		client:  c,
-		guard:   g,
-		service: s,
-		clock: worker.New(
-			s.Latest,
-			o.Owner,
-			constant.PollInterval,
-			l,
-			m.Registry(),
-			r,
-		),
-	}
+	return &Daemon{client: c, guard: g, service: s, observer: w}
 }

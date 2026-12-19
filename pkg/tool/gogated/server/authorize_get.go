@@ -30,7 +30,7 @@ func (s *Server) authorizeGet(
 	}
 
 	if row != nil &&
-		!requiresReauthentication(r, row.AuthenticatedAt, s.service.Now()) {
+		!requiresReauthentication(r, row.AuthenticationTime, s.service.Now()) {
 		u, f := s.service.AllowedUser(r.Context(), row.UserIdentifier)
 
 		switch {
@@ -49,7 +49,7 @@ func (s *Server) authorizeGet(
 				authorizeRequest,
 				u,
 				row.Identifier,
-				row.AuthenticatedAt,
+				row.AuthenticationTime,
 				time.Now(),
 			)
 

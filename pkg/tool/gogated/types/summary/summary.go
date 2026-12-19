@@ -10,5 +10,5 @@ type Summary struct {
 	ResponseType            []string  `json:"response_type"`
 	TokenEndpointAuthMethod string    `json:"token_endpoint_auth_method"`
 	Public                  bool      `json:"public"`
-	CreatedAt               time.Time `json:"created_at"`
+	CreateTime              time.Time `json:"create_time"`
 }

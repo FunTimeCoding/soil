@@ -1,12 +1,16 @@
 package technitium
 
-import "encoding/json"
+import (
+	"context"
+	"encoding/json"
+)
 
 func (c *Client) get(
+	x context.Context,
 	path string,
 	result any,
 ) error {
-	payload, e := c.basic.Get(path)
+	payload, e := c.basic.Get(x, path)
 
 	if e != nil {
 		return e

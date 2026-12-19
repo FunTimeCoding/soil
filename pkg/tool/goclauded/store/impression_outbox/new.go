@@ -5,7 +5,11 @@ import "time"
 func New(
 	source string,
 	content string,
-	capturedAt time.Time,
+	captureTime time.Time,
 ) *Impression {
-	return &Impression{Source: source, Content: content, CapturedAt: capturedAt}
+	return &Impression{
+		Source:      source,
+		Content:     content,
+		CaptureTime: captureTime,
+	}
 }

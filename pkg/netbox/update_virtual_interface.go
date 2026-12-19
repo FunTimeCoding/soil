@@ -28,10 +28,10 @@ func (c *Client) UpdateVirtualInterface(
 	}
 
 	assigned := p.ObjectType == constant.VirtualInterfaceAddress &&
-		p.ObjectIdentifier == i.GetId()
+		p.ObjectIdentifier == i.Identifier
 
 	if !assigned {
-		if _, g := c.AssignPhysicalToVirtualInterface(x, p, i.GetId()); g != nil {
+		if _, g := c.AssignPhysicalToVirtualInterface(x, p, i.Identifier); g != nil {
 			return nil, g
 		}
 	}
@@ -40,7 +40,7 @@ func (c *Client) UpdateVirtualInterface(
 	q.SetPrimaryMacAddress(p.Identifier)
 	result, _, k := c.client.VirtualizationAPI.VirtualizationInterfacesUpdate(
 		x,
-		i.GetId(),
+		i.Identifier,
 	).WritableVMInterfaceRequest(*q).Execute()
 
 	if k != nil {

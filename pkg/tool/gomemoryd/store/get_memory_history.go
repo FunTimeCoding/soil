@@ -7,7 +7,7 @@ import (
 
 func (s *Store) GetMemoryHistory(identifier int64) ([]record.Version, error) {
 	rows, e := s.database.Query(
-		`SELECT identifier, memory_identifier, name, content, description, changed_at, change_type, source
+		`SELECT identifier, memory_identifier, name, content, description, change_time, change_type, source
 		FROM memory_version WHERE memory_identifier = ? ORDER BY identifier`,
 		identifier,
 	)
@@ -27,7 +27,7 @@ func (s *Store) GetMemoryHistory(identifier int64) ([]record.Version, error) {
 			&v.Name,
 			&v.Content,
 			&v.Description,
-			&v.ChangedAt,
+			&v.ChangeTime,
 			&v.ChangeType,
 			&v.Source,
 		)

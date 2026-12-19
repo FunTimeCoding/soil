@@ -11,8 +11,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/lifecycle/constant"
 	"github.com/funtimecoding/soil/pkg/lifecycle/mock_drainer"
 	"github.com/funtimecoding/soil/pkg/lifecycle/mock_worker"
+	"github.com/funtimecoding/soil/pkg/lifecycle/registered_worker"
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
-	"github.com/funtimecoding/soil/pkg/lifecycle/worker"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/web/guard"
@@ -53,7 +53,7 @@ func TestStopInterruptsHeldDrainerAtGrace(t *testing.T) {
 
 func TestDrainReturnsWhenFinished(t *testing.T) {
 	var log []string
-	w := worker.New(mock_drainer.New("d", &log))
+	w := registered_worker.New(mock_drainer.New("d", &log))
 	w.Close()
 	w.Drain(time.Now().Add(time.Second))
 	assert.Strings(t, []string{"stop:d"}, log)
@@ -61,7 +61,7 @@ func TestDrainReturnsWhenFinished(t *testing.T) {
 
 func TestDrainInterruptsAtDeadline(t *testing.T) {
 	var log []string
-	w := worker.New(mock_drainer.New("d", &log).Hold())
+	w := registered_worker.New(mock_drainer.New("d", &log).Hold())
 	w.Close()
 	w.Drain(time.Now().Add(10 * time.Millisecond))
 	assert.Strings(t, []string{"stop:d", "interrupt:d"}, log)
@@ -69,7 +69,7 @@ func TestDrainInterruptsAtDeadline(t *testing.T) {
 
 func TestDrainIgnoresPlainWorker(t *testing.T) {
 	var log []string
-	w := worker.New(mock_worker.New("a", &log))
+	w := registered_worker.New(mock_worker.New("a", &log))
 	w.Close()
 	w.Drain(time.Now().Add(time.Hour))
 	assert.Strings(t, []string{"stop:a"}, log)

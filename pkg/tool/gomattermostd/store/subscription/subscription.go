@@ -9,6 +9,5 @@ type Subscription struct {
 	ChannelIdentifier string    `gorm:"column:channel_identifier"`
 	Alias             string    `gorm:"column:alias"`
 	Delivery          string    `gorm:"column:delivery"`
-	LastEvent         time.Time `gorm:"column:last_event_at"`
-	CreatedAt         time.Time `gorm:"column:created_at"`
+	LastEventTime     time.Time `gorm:"column:last_event_time"`
 }

@@ -36,7 +36,7 @@ func installCommand(
 
 			c.SilenceUsage = true
 
-			return Run(o)
+			return Run(c.Context(), o)
 		},
 	}
 	moduleFlags(result, o)

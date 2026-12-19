@@ -11,7 +11,7 @@ func Run(x context.Context, o *option.Wait) error {
 	} else if o.File != "" {
 		File(o)
 	} else if o.Process != "" {
-		Process(o)
+		Process(x, o)
 	}
 
 	return nil

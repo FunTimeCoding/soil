@@ -6,6 +6,6 @@ import (
 )
 
 func (s *Store) CleanExpiredUsedNonces() error {
-	return s.mapper.Where("expires_at < ?", time.Now()).
+	return s.mapper.Where("expire_time < ?", time.Now()).
 		Delete(used_nonce.Stub()).Error
 }

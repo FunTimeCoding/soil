@@ -18,7 +18,7 @@ func main() {
 			a := argument.NewInstance(gotrivyConstant.Identity)
 			a.Instrument(s)
 			a.Parse()
-			gotrivy.Run(client.NewEnvironment())
+			gotrivy.Run(x, client.NewEnvironment())
 		},
 	)
 }

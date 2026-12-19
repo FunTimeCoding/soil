@@ -8,14 +8,14 @@ import (
 
 func New(
 	session string,
-	question string,
+	prompt string,
 	defaultAction string,
 	choices []*choice.Choice,
 	frames []*frame.Frame,
 ) *Decision {
 	return &Decision{
 		Session:       session,
-		Question:      question,
+		Prompt:        prompt,
 		DefaultAction: defaultAction,
 		State:         constant.StateOpen,
 		Choices:       choices,

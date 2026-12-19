@@ -34,7 +34,7 @@ func (p *Page) loads() gomponents.Node {
 		rows = append(
 			rows,
 			html.Tr(
-				layout.TimeCell(entry.OccurredAt),
+				layout.TimeCell(entry.LoadTime),
 				html.Td(html.Small(gomponents.Text(displayKind(&entry)))),
 				referenceCell(&entry, base),
 				html.Td(gomponents.Text(entry.Name)),

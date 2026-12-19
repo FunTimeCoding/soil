@@ -14,7 +14,9 @@ func (o *Tester) FixingReport(
 	p := Fixing()
 	p.CommitHook = before
 	var r *output.Results
-	testutil.CaptureStdout(func() { r = lint.Report("golint", root, p) })
+	testutil.CaptureStdout(
+		func() { r = lint.Report(o.t.Context(), "golint", root, p) },
+	)
 
 	return r
 }

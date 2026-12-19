@@ -1,6 +1,7 @@
 package job
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
@@ -9,12 +10,13 @@ import (
 )
 
 func printLog(
+	x context.Context,
 	k face.KubernetesClient,
 	namespace string,
 	job string,
 ) {
 	console.Line("Fetch job log")
-	j, e := k.Job(namespace, job)
+	j, e := k.Job(x, namespace, job)
 
 	if not_found.Is(e) {
 		console.Format("Not found: %s/%s\n", namespace, job)
@@ -55,6 +57,7 @@ func printLog(
 	controller := string(j.Raw.UID)
 
 	for _, p := range k.MustPods(
+		x,
 		filter.New().AddNamespaces(namespace).AddNames(j.Name),
 	) {
 		if p.Label("batch.kubernetes.io/controller-uid") != controller {
@@ -62,7 +65,7 @@ func printLog(
 		}
 
 		console.Format("Pod: %s\n", p.Name)
-		log := k.MustLog(namespace, p.Name, "")
+		log := k.MustLog(x, namespace, p.Name, "")
 		console.Line("Log:")
 		console.Line(log)
 		console.Line("-----")

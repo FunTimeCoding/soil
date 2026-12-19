@@ -40,7 +40,7 @@ func (s *Service) CreateVirtualTunnelTermination(
 				y,
 				t,
 				netboxConstant.VirtualInterfaceAddress,
-				i.GetId(),
+				i.Identifier,
 				role,
 			)
 		},

@@ -10,11 +10,11 @@ import (
 	"time"
 )
 
-func TestSettledAnswerOfLiveSessionIsSent(t *testing.T) {
+func TestSettledInputOfLiveSessionIsSent(t *testing.T) {
 	s := cross_service_tester.New(t)
 	a := s.Goclauded.NewSession()
 	a.CheckLive()
-	s.AnswerOne(stringsConstant.LowerAlfa)
+	s.DecideOne(stringsConstant.LowerAlfa)
 	s.Advance(constant.QuietWindow + time.Minute)
 	assert.String(
 		t,
@@ -34,8 +34,8 @@ func TestPollingClearsBacklogSoNothingFires(t *testing.T) {
 	a.CheckLive()
 	s.Goclauded.Store.Advance(time.Minute)
 	s.EndTurn(a.UUID)
-	s.AnswerOne(stringsConstant.LowerAlfa)
-	s.Service.MarkSeen(stringsConstant.LowerAlfa)
+	s.DecideOne(stringsConstant.LowerAlfa)
+	s.Service.MarkRead(stringsConstant.LowerAlfa)
 	s.Advance(constant.QuietWindow + time.Minute)
 	assert.String(
 		t,
@@ -54,8 +54,8 @@ func TestCoordinatorReportsWorkingAfterPrompt(t *testing.T) {
 	a := s.Goclauded.NewSession()
 	a.CheckLive()
 	target := s.Target(a.UUID)
-	assert.NotNil(t, target.LastPromptAt)
-	assert.Nil(t, target.LastTurnEndAt)
+	assert.NotNil(t, target.LastPromptTime)
+	assert.Nil(t, target.LastTurnEndTime)
 }
 
 func TestCoordinatorReportsIdleAfterTurnEnd(t *testing.T) {
@@ -65,15 +65,15 @@ func TestCoordinatorReportsIdleAfterTurnEnd(t *testing.T) {
 	s.Goclauded.Store.Advance(time.Minute)
 	s.EndTurn(a.UUID)
 	target := s.Target(a.UUID)
-	assert.FatalNotNil(t, target.LastTurnEndAt)
-	assert.True(t, target.LastTurnEndAt.After(*target.LastPromptAt))
+	assert.FatalNotNil(t, target.LastTurnEndTime)
+	assert.True(t, target.LastTurnEndTime.After(*target.LastPromptTime))
 }
 
 func TestSessionWithoutHookReportsUnknown(t *testing.T) {
 	s := cross_service_tester.New(t)
 	a := s.Goclauded.NewSession()
 	a.CheckLive()
-	assert.Nil(t, s.Target(a.UUID).LastTurnEndAt)
+	assert.Nil(t, s.Target(a.UUID).LastTurnEndTime)
 }
 
 func TestSproutReachesCoordinator(t *testing.T) {
@@ -106,11 +106,11 @@ func TestQueueAndCoordinatorKeepSeparateClocks(t *testing.T) {
 	)
 	assert.FatalOnError(t, e)
 	s.Advance(time.Hour)
-	s.Service.Answer(d.Identifier, constant.AnswerKindChoice, "narrow")
-	answered := s.Service.Decisions(stringsConstant.LowerAlfa)[0].AnsweredAt
-	assert.FatalNotNil(t, answered)
+	s.Service.Decide(d.Identifier, constant.InputKindChoice, "narrow")
+	decided := s.Service.Decisions(stringsConstant.LowerAlfa)[0].InputTime
+	assert.FatalNotNil(t, decided)
 	assert.True(
 		t,
-		s.Goclauded.Store.GetSession(a.UUID).LastSeen.Before(*answered),
+		s.Goclauded.Store.GetSession(a.UUID).LastSeen.Before(*decided),
 	)
 }

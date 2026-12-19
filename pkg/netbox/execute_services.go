@@ -1,7 +1,6 @@
 package netbox
 
 import (
-	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 	"github.com/funtimecoding/soil/pkg/netbox/service"
@@ -10,11 +9,21 @@ import (
 func executeServices(
 	r netbox.ApiIpamServicesListRequest,
 ) ([]*service.Service, error) {
-	result, _, e := r.Limit(constant.PageLimit).Execute()
+	rows, e := everyPage(
+		func(limit int32, offset int32) ([]netbox.Service, bool, error) {
+			result, _, f := r.Limit(limit).Offset(offset).Execute()
+
+			if f != nil {
+				return nil, false, refusal.Classify(f)
+			}
+
+			return result.Results, result.Next.Get() != nil, nil
+		},
+	)
 
 	if e != nil {
-		return nil, refusal.Classify(e)
+		return nil, e
 	}
 
-	return service.NewSlice(result.Results), nil
+	return service.NewSlice(rows), nil
 }

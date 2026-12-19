@@ -9,7 +9,7 @@ import (
 )
 
 func TestOutputStream(t *testing.T) {
-	s := run.New().Stream("echo", "hello")
+	s := run.New().Stream(t.Context(), "echo", "hello")
 	assert.String(t, "hello\n", string(system.ReadAll(s.Reader())))
 	errors.PanicOnError(s.Wait())
 }

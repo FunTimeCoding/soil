@@ -6,5 +6,5 @@ type LoginSession struct {
 	Identifier       string    `gorm:"primaryKey;column:identifier"`
 	AuthorizeRequest string    `gorm:"column:authorize_request"`
 	PasskeyChallenge string    `gorm:"column:passkey_challenge"`
-	CreatedAt        time.Time `gorm:"column:created_at"`
+	CreateTime       time.Time `gorm:"column:create_time;autoCreateTime"`
 }

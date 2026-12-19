@@ -20,12 +20,12 @@ func cruiseLine(
 		result = fmt.Sprintf("%s (default)", result)
 	}
 
-	if v.WokenAt != nil {
+	if v.WakeTime != nil {
 		result = fmt.Sprintf(
 			"%s, woken %d times, last %s",
 			result,
 			v.Woken,
-			v.WokenAt.Format(time.RFC3339),
+			v.WakeTime.Format(time.RFC3339),
 		)
 	}
 

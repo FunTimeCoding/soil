@@ -1,6 +1,7 @@
 package status
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/git"
 	"github.com/funtimecoding/soil/pkg/git/constant"
@@ -12,6 +13,7 @@ import (
 )
 
 func collect(
+	x context.Context,
 	root string,
 	depth int,
 ) []*repository.Repository {
@@ -42,7 +44,7 @@ func collect(
 				if i.IsDir() && i.Name() == constant.Directory {
 					result = append(
 						result,
-						git.ReadRepository(filepath.Dir(path)),
+						git.ReadRepository(x, filepath.Dir(path)),
 					)
 
 					return filepath.SkipDir

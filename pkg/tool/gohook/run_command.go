@@ -21,14 +21,14 @@ func runCommand(
 		Short: "Run the jobs of one hook whose paths changed",
 		Args:  cobra.MinimumNArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			m *cobra.Command,
 			arguments []string,
 		) {
 			o.Hook = arguments[0]
 			o.Arguments = arguments[1:]
 			o.Input = input()
 
-			if c := Run(configuration.Load(root), o); c != 0 {
+			if c := Run(m.Context(), configuration.Load(root), o); c != 0 {
 				t.Exit(c)
 			}
 		},

@@ -1,15 +1,16 @@
 package example
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/fritz"
 )
 
-func Inventory() {
+func Inventory(x context.Context) {
 	c := fritz.NewEnvironment()
 	defer c.Close()
-	device, e := c.Device()
+	device, e := c.Device(x)
 	errors.PanicOnError(e)
 	fmt.Printf(
 		"%s %s, up %d seconds\n",
@@ -17,7 +18,7 @@ func Inventory() {
 		device.Software,
 		device.UpTimeSeconds,
 	)
-	external, f := c.External()
+	external, f := c.External(x)
 
 	if f != nil {
 		fmt.Printf("external IPv6: %v\n", f)
@@ -29,7 +30,7 @@ func Inventory() {
 		)
 	}
 
-	prefix, g := c.Prefix()
+	prefix, g := c.Prefix(x)
 
 	if g != nil {
 		fmt.Printf("IPv6 prefix: %v\n", g)

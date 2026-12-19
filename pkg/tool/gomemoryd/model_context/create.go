@@ -60,6 +60,7 @@ func (s *Server) create(
 	}
 
 	created := s.withReferences(
+		x,
 		fmt.Sprintf("Created memory %d tags: %v", m.Identifier, m.Tags),
 		m,
 	)

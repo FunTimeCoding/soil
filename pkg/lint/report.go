@@ -1,6 +1,7 @@
 package lint
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/constant"
 	"github.com/funtimecoding/soil/pkg/lint/installed"
@@ -11,6 +12,7 @@ import (
 )
 
 func Report(
+	x context.Context,
 	name string,
 	root string,
 	o *option.Lint,
@@ -102,7 +104,7 @@ func Report(
 		}
 	}
 
-	fixes := Check(repo, o, r)
+	fixes := Check(x, repo, o, r)
 
 	for _, p := range removals {
 		path := repo.Absolute(p)
@@ -115,7 +117,7 @@ func Report(
 	}
 
 	if len(o.Scopes) == 0 {
-		for _, c := range installed.Check(repo.Root) {
+		for _, c := range installed.Check(x, repo.Root) {
 			r.AddConcern(c)
 		}
 	}

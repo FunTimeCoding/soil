@@ -1,13 +1,17 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/system/run"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/system/run"
+)
 
 func listing(
+	x context.Context,
 	name string,
 	a ...string,
 ) (string, error) {
 	r := run.New().NoPanic()
-	r.Start(append([]string{name}, a...)...)
+	r.Start(x, append([]string{name}, a...)...)
 
 	return r.OutputString, r.Error
 }

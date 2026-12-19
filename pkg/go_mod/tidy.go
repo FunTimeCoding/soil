@@ -1,10 +1,11 @@
 package go_mod
 
 import (
+	"context"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/system"
 )
 
-func Tidy(directory string) {
-	system.RunDirectory(directory, soil.Go, soil.Mod, soil.Tidy)
+func Tidy(x context.Context, directory string) {
+	system.RunDirectory(x, directory, soil.Go, soil.Mod, soil.Tidy)
 }

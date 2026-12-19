@@ -7,7 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/server"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/web"
-	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/worker"
+	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/worker/alert_observer"
 	"gorm.io/gorm"
 	"sync"
 )
@@ -19,7 +19,7 @@ type Daemon struct {
 	service      *service.Service
 	modelContext *model_context.Server
 	web          *web.Server
-	clock        *worker.Worker
+	observer     *alert_observer.Observer
 	closeOnce    sync.Once
 	server       *server.Server
 }

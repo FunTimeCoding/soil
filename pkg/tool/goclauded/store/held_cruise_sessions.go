@@ -9,7 +9,7 @@ func (s *Store) HeldCruiseSessions() ([]string, error) {
 	var result []string
 
 	return result, s.database.Model(queue.Stub()).Where(
-		"kind IN ? AND immediate = ? AND consumed_at IS NULL",
+		"kind IN ? AND immediate = ? AND consume_time IS NULL",
 		constant.CruiseKinds,
 		false,
 	).Distinct().Pluck("session_identifier", &result).Error

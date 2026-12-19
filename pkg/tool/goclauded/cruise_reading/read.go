@@ -11,13 +11,13 @@ func Read(
 ) *Reading {
 	result := New()
 	result.Grace = grace
-	result.Closed = v.ClosedAt != nil
-	result.StateKnown = v.LastTurnEndAt != nil
+	result.Closed = v.CloseTime != nil
+	result.StateKnown = v.LastTurnEndTime != nil
 
 	if result.StateKnown {
-		result.IdleSince = *v.LastTurnEndAt
-		result.Idle = v.LastPromptAt == nil || v.LastTurnEndAt.After(
-			*v.LastPromptAt,
+		result.IdleSince = *v.LastTurnEndTime
+		result.Idle = v.LastPromptTime == nil || v.LastTurnEndTime.After(
+			*v.LastPromptTime,
 		)
 	}
 

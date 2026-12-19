@@ -14,7 +14,7 @@ func (s *Service) Sync(files []discovered_file.File) {
 			f.Path,
 			f.ContentHash,
 			f.Content,
-			f.ModifiedAt,
+			f.ModifyTime,
 		)
 	}
 

@@ -22,7 +22,7 @@ func (c *Client) tokenFlow(
 	link := o.AuthCodeURL("state-token", oauth2.AccessTypeOffline)
 
 	if !skipExisting {
-		system.OpenBrowser(link)
+		system.OpenBrowser(x, link)
 	} else {
 		console.Format("Link: %s\n", link)
 	}

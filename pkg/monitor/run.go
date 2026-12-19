@@ -1,6 +1,7 @@
 package monitor
 
 import (
+	"context"
 	"fmt"
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
 	soil "github.com/funtimecoding/soil/pkg/constant"
@@ -13,10 +14,11 @@ import (
 	"time"
 )
 
-func Run(name string) *report.Report {
+func Run(x context.Context, name string) *report.Report {
 	r := run.New()
 	r.Panic = false
 	r.Start(
+		x,
 		append(
 			split.Space(name),
 			fmt.Sprintf("--%s", argumentConstant.Notation),

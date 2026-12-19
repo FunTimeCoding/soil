@@ -8,7 +8,7 @@ func (o *Tester) ConsumptionTime(body string) string {
 	assert.FatalOnError(
 		o.t,
 		o.Store.Database().Raw(
-			`SELECT COALESCE(CAST(consumed_at AS TEXT), '') FROM queue
+			`SELECT COALESCE(CAST(consume_time AS TEXT), '') FROM queue
 			WHERE body = ?`,
 			body,
 		).Scan(&result).Error,

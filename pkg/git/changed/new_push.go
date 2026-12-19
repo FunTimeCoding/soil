@@ -1,9 +1,15 @@
 package changed
 
-import "github.com/funtimecoding/soil/pkg/git/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/git/constant"
+)
 
-func NewPush(directory string) *Range {
-	base := Upstream(directory)
+func NewPush(
+	x context.Context,
+	directory string,
+) *Range {
+	base := Upstream(x, directory)
 
 	if base == "" {
 		return NewAll()

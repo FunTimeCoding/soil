@@ -1,12 +1,13 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/lint"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/reference"
 )
 
-func (s *Service) ReferenceReports() ([]*reference.Report, error) {
+func (s *Service) ReferenceReports(x context.Context) ([]*reference.Report, error) {
 	if s.referenceRoot == "" {
 		return nil, unrooted()
 	}
@@ -17,7 +18,7 @@ func (s *Service) ReferenceReports() ([]*reference.Report, error) {
 		return nil, e
 	}
 
-	r := lint.ReferenceResolver(s.referenceRoot)
+	r := lint.ReferenceResolver(x, s.referenceRoot)
 	var result []*reference.Report
 
 	for _, m := range memories {

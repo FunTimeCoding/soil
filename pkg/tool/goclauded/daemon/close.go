@@ -14,7 +14,7 @@ func (d *Daemon) Close() {
 				c.Close()
 			}
 
-			d.gauge.Close()
+			d.observer.Close()
 			d.watcher.Close()
 			d.modelContext.Close()
 			d.memoryGuard.Close()

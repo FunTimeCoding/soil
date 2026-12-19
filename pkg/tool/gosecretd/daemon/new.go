@@ -9,7 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/option"
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/server"
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/service"
-	"github.com/funtimecoding/soil/pkg/tool/gosecretd/watch"
+	"github.com/funtimecoding/soil/pkg/tool/gosecretd/worker/seal_observer"
 	"github.com/prometheus/client_golang/prometheus"
 )
 
@@ -28,8 +28,9 @@ func New(
 		guard:        g,
 		service:      v,
 		modelContext: model_context.New(v, r, t, l),
-		watch:        watch.New(c.Health, y, l, r),
+		observer:     seal_observer.New(c.Health, l, r),
 	}
+	y.MustRegister(result.observer)
 	result.server = server.New(result.service, r, t)
 
 	return result

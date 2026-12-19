@@ -62,7 +62,7 @@ func (s *Service) SearchRelevant(
 				Content:     m.Content,
 				Description: m.Description,
 				Type:        m.Type,
-				UpdatedAt:   m.UpdatedAt,
+				UpdateTime:  m.UpdateTime,
 				Rank:        float64(r.Score),
 				Tags:        m.Tags,
 				Metadata:    m.Metadata,

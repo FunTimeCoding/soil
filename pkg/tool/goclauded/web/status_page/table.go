@@ -1,7 +1,7 @@
 package status_page
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/finding"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/finding"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/web/session_page"
 	"github.com/funtimecoding/soil/pkg/web/component/table"
 	"maragu.dev/gomponents"

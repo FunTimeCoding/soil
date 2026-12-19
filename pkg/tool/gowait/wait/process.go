@@ -1,6 +1,7 @@
 package wait
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/system/run"
@@ -9,7 +10,7 @@ import (
 	"time"
 )
 
-func Process(o *option.Wait) {
+func Process(x context.Context, o *option.Wait) {
 	start := time.Now()
 	attempt := 0
 
@@ -21,7 +22,7 @@ func Process(o *option.Wait) {
 		}
 
 		r := run.New().NoPanic()
-		r.Start("pgrep", "-f", o.Process)
+		r.Start(x, "pgrep", "-f", o.Process)
 
 		if r.Error != nil {
 			console.Format(
@@ -35,7 +36,7 @@ func Process(o *option.Wait) {
 		if o.Verbose {
 			console.Format(
 				"Running: %s",
-				run.New().Start("pgrep", "-fa", o.Process),
+				run.New().Start(x, "pgrep", "-fa", o.Process),
 			)
 		}
 

@@ -18,6 +18,8 @@ const (
 	BackupsNone       = "none"
 	BackupsEmpty      = "No backups yet."
 	InstancesEmpty    = "No instances configured."
+	InstanceUnreached = "not reachable"
+	InstanceFailing   = "failing"
 	BackupNowLabel    = "Back up now"
 	BackupDeleteLabel = "Delete"
 	BackupDeleteAsk   = "Delete backup %s of %s?"

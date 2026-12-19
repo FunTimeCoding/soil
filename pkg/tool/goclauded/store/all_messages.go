@@ -12,7 +12,7 @@ func (s *Store) AllMessages(
 	var result []message.Message
 	errors.PanicOnError(
 		s.database.
-			Order("created_at DESC").
+			Order("create_time DESC").
 			Limit(limit).
 			Offset(skip).
 			Find(&result).Error,

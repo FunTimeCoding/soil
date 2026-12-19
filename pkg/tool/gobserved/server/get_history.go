@@ -5,8 +5,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/reader"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/convert/history_convert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/history_convert"
 	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 

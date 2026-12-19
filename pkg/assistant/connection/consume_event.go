@@ -1,8 +1,14 @@
 package connection
 
-import "github.com/funtimecoding/soil/pkg/assistant/message"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/assistant/message"
+)
 
-func (c *Connection) consumeEvent(m *message.Message) {
+func (c *Connection) consumeEvent(
+	x context.Context,
+	m *message.Message,
+) {
 	c.RLock()
 	f, okay := c.subscribers[m.Identifier]
 	c.RUnlock()
@@ -11,5 +17,5 @@ func (c *Connection) consumeEvent(m *message.Message) {
 		return
 	}
 
-	go f(m)
+	go f(x, m)
 }

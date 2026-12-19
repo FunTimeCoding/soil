@@ -12,14 +12,14 @@ import (
 
 func Hero(
 	d *decision.Decision,
-	answerAlert string,
+	inputAlert string,
 	replyAlert string,
 ) gomponents.Node {
-	return meta(card.New(d.Question).Task().Hero(), d).
-		Meta(join.Empty("If you never answer: ", d.DefaultAction)).
+	return meta(card.New(d.Prompt).Task().Hero(), d).
+		Meta(join.Empty("If you never decide: ", d.DefaultAction)).
 		State(
 			region(d.Identifier, constant.StatusPart, Status(d)),
-			answerForm(d, answerAlert),
+			inputForm(d, inputAlert),
 			region(d.Identifier, constant.ThreadPart, Thread(d)),
 			replyForm(d, replyAlert),
 		).

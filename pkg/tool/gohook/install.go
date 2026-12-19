@@ -1,6 +1,7 @@
 package gohook
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/errors"
@@ -12,10 +13,10 @@ import (
 	"path/filepath"
 )
 
-func Install(c *configuration.Configuration) {
+func Install(x context.Context, c *configuration.Configuration) {
 	directory := c.HooksDirectory()
 
-	if p := git.HooksPath(c.Root); p != "" &&
+	if p := git.HooksPath(x, c.Root); p != "" &&
 		system.ResolvePath(c.Root, p) != directory {
 		panic(fmt.Sprintf(constant.HooksPathRedirected, p, directory))
 	}

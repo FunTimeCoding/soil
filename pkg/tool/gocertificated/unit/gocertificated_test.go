@@ -12,14 +12,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/authority"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/keystore"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/material"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/unit/authority_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/unit/server_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/unit/service_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/unit/store_tester"
-	"os"
-	"path/filepath"
 	"testing"
 	"time"
 )
@@ -118,10 +116,13 @@ func TestCertificateSurvivesArmorRoundTrip(t *testing.T) {
 }
 
 func TestKeySignsAfterArmorRoundTrip(t *testing.T) {
-	root := authority_tester.NewRoot()
-	directory := filepath.Join(t.TempDir(), "material")
-	keystore.Write(directory, root.Material())
-	restored := authority.New(keystore.Read(directory))
+	m := authority_tester.NewRoot().Material()
+	restored := authority.New(
+		material.New(
+			armor.DecodeCertificate(armor.MarshalCertificate(m.Certificate)),
+			armor.DecodeKey(armor.MarshalKey(m.Key)),
+		),
+	)
 	cluster := authority_tester.NewCluster(restored)
 	leaf := authority_tester.NewLeaf(
 		cluster,
@@ -132,28 +133,6 @@ func TestKeySignsAfterArmorRoundTrip(t *testing.T) {
 		t,
 		authority_tester.Verify(restored, cluster, leaf.Certificate),
 	)
-}
-
-func TestKeystoreRoundTripPreservesSubject(t *testing.T) {
-	directory := filepath.Join(t.TempDir(), "material")
-	keystore.Write(directory, authority_tester.NewRoot().Material())
-	assert.String(
-		t,
-		"Example Root CA",
-		keystore.Read(directory).Certificate.Subject.CommonName,
-	)
-}
-
-func TestKeyFileIsNotReadableByOthers(t *testing.T) {
-	directory := filepath.Join(t.TempDir(), "material")
-	keystore.Write(directory, authority_tester.NewRoot().Material())
-	i, e := os.Stat(filepath.Join(directory, constant.KeyFile))
-
-	if e != nil {
-		panic(e)
-	}
-
-	assert.String(t, "-rw-------", i.Mode().String())
 }
 
 func TestIntermediateInheritsRootUnderService(t *testing.T) {

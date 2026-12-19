@@ -3,6 +3,7 @@ package netbox
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/device_role"
+	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/refusal"
 )
 
@@ -11,13 +12,26 @@ func (c *Client) DeviceRoles(x context.Context) ([]*device_role.Role, error) {
 		return c.cache.DeviceRoles, nil
 	}
 
-	result, _, e := c.client.DcimAPI.DcimDeviceRolesList(x).Execute()
+	rows, e := everyPage(
+		func(limit int32, offset int32) ([]netbox.DeviceRole, bool, error) {
+			result, _, f := c.client.DcimAPI.DcimDeviceRolesList(x).
+				Limit(limit).
+				Offset(offset).
+				Execute()
+
+			if f != nil {
+				return nil, false, refusal.Classify(f)
+			}
+
+			return result.Results, result.Next.Get() != nil, nil
+		},
+	)
 
 	if e != nil {
-		return nil, refusal.Classify(e)
+		return nil, e
 	}
 
-	c.cache.DeviceRoles = device_role.NewSlice(result.Results)
+	c.cache.DeviceRoles = device_role.NewSlice(rows)
 
 	return c.cache.DeviceRoles, nil
 }

@@ -116,13 +116,16 @@ silently, until reads come back empty. To rename a field, rename the Go field
 and keep the column tag. To rename the column itself, use
 `go:pkg/relational/schema` in the same change.
 
-`schema` has `RenameColumns`, `RenameTable`, `RenameIndexes`,
-`RenameSequences`, `DropColumns` and `DropTable`. A table rename also renames
-gorm's `idx_<table>_<column>` indexes and, on postgres, the `_pkey` index and
-the `_seq` sequence. Each call runs on every start before its model's
-`AutoMigrate`, does nothing once applied, and panics rather than rename onto a
-name that already exists. Remove the call once every deployed store has
-migrated. Moving data - a backfill, a split table - is the daemon's own code.
+`schema` has `RenameColumns`, `RenameTable`, `RenameIndexes`, `RenameSequences`,
+`DropColumns` and `DropTable`. A table rename renames the table alone: its
+indexes - gorm's `idx_<table>_<column>`, the `_pkey` index - and on postgres its
+`<table>_<column>_seq` sequence keep the old table's name, so `RenameIndexes`
+and `RenameSequences` follow it in the same change
+(`go:pkg/relational/schema.RenameTable`). Each call runs on every start
+before its model's `AutoMigrate`, does nothing once applied, and panics rather
+than rename onto a name that already exists. Remove the call once every deployed
+store has migrated. Moving data - a backfill, a split table - is the daemon's
+own code.
 
 An upsert with `clause.OnConflict` lists every payload column in `DoUpdates`;
 a column missing there is written on the first insert and never updated after.

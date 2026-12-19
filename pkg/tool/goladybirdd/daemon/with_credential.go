@@ -6,8 +6,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/message_worker"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/option"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/worker/reply_consumer"
 )
 
 func (d *Daemon) withCredential(
@@ -22,5 +22,5 @@ func (d *Daemon) withCredential(
 	d.browser.WithCredential(k, h, secret)
 	d.credential = k
 	d.credentialGuard = h
-	d.messages = message_worker.New(queue, d.browser.Credential, l, r)
+	d.messages = reply_consumer.New(queue, d.browser.Credential, l, r)
 }

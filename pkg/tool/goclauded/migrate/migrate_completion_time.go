@@ -11,14 +11,14 @@ func migrateCompletionTime(d *gorm.DB) {
 	if !lite.ColumnExists(
 		d,
 		constant.CompletionTable,
-		constant.CompletedAtColumn,
+		constant.CompleteTimeColumn,
 	) {
 		return
 	}
 
 	result := d.Exec(
-		`UPDATE completion SET completed_at = created_at
-		WHERE completed_at IS NULL`,
+		`UPDATE completion SET complete_time = create_time
+		WHERE complete_time IS NULL`,
 	)
 
 	if result.Error != nil || result.RowsAffected == 0 {

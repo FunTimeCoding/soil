@@ -3,13 +3,13 @@ package outage_tracker
 import (
 	"github.com/funtimecoding/soil/pkg/errors/connection"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
-	"github.com/funtimecoding/soil/pkg/peer/outage_tracker/edge"
+	"github.com/funtimecoding/soil/pkg/peer/outage_tracker/outage_edge"
 )
 
 func (r *Tracker) Note(
 	name string,
 	e error,
-) (*edge.Edge, error) {
+) (*outage_edge.Edge, error) {
 	if e == nil {
 		return r.Succeed(name), nil
 	}

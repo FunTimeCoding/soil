@@ -26,12 +26,20 @@ func build(
 	remote := filepath.Join(base, "remote.git")
 	clone := filepath.Join(base, "clone")
 	c := run.New()
-	c.Start("git", "init", "--bare", "--initial-branch=main", remote)
+	c.Start(
+		t.Context(),
+		"git",
+		"init",
+		"--bare",
+		"--initial-branch=main",
+		remote,
+	)
 	c = run.New()
-	c.Start("git", "clone", remote, clone)
+	c.Start(t.Context(), "git", "clone", remote, clone)
 	c = run.New()
 	c.Directory = clone
 	c.Start(
+		t.Context(),
 		"git",
 		"-c",
 		"user.name=runner-tester",
@@ -44,7 +52,7 @@ func build(
 	)
 	c = run.New()
 	c.Directory = clone
-	c.Start("git", "push", "origin", constant.RunnerBranch)
+	c.Start(t.Context(), "git", "push", "origin", constant.RunnerBranch)
 	result := &Tester{
 		t:              t,
 		CloneDirectory: clone,

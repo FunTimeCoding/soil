@@ -9,8 +9,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/event_store"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/migrate"
-	"github.com/funtimecoding/soil/pkg/tool/goansibled/runner"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/service"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/worker/apply_runner"
 	"github.com/prometheus/client_golang/prometheus"
 )
 
@@ -32,7 +32,7 @@ func (o *Tester) Service() *service.Service {
 	o.t.Cleanup(k.Close)
 	v := event_store.New(m)
 	pauses := pause_store.New(m, constant.PauseTable)
-	r := runner.New(p, s, pauses, v, l, o.Reporter, k)
+	r := apply_runner.New(p, s, pauses, v, l, o.Reporter, k)
 
 	if p.Inventory != nil {
 		c := p.Inventory()

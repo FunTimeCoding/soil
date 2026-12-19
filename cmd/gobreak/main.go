@@ -28,6 +28,7 @@ func main() {
 			a.Parse()
 			t := terminal.New(s)
 			results, passed, e := gobreak.Run(
+				x,
 				system.ResolvePath(
 					system.WorkDirectory(),
 					a.RequiredPositional(

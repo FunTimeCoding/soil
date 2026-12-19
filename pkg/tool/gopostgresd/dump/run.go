@@ -14,14 +14,14 @@ func (p *Program) run(
 	application string,
 	a ...string,
 ) (string, error) {
-	r := run.New().NoPanic().WithContext(x)
+	r := run.New().NoPanic()
 
 	if i != nil {
 		r.Environment(constant.PasswordEnvironment, i.Password)
 	}
 
 	r.Environment(constant.ApplicationNameEnvironment, application)
-	result := r.Start(slices.Concat(p.program, a)...)
+	result := r.Start(x, slices.Concat(p.program, a)...)
 
 	if r.Error != nil && i != nil {
 		return result, failure(i, r.Error)

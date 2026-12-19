@@ -32,7 +32,7 @@ func (s *Store) QueuedCounts(
 	e := s.database.Model(queue.Stub()).Select(
 		"session_identifier, callsign, COUNT(*) AS waiting",
 	).Where(
-		"consumed_at IS NULL",
+		"consume_time IS NULL",
 	).Where(
 		`session_identifier IN ?
 		OR ((session_identifier IS NULL OR session_identifier = '')

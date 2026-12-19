@@ -44,10 +44,10 @@ func update(
 		console.Format("Downgrades: %s\n", join.Comma(downgrades))
 	}
 
-	go_mod.UpdateDirectDependencies(directory, exclusives, continueOnError)
-	go_mod.DowngradeDependencies(directory, downgrades)
-	go_mod.Tidy(directory)
-	v := runtime.ExecutableVersion()
+	go_mod.UpdateDirectDependencies(x, directory, exclusives, continueOnError)
+	go_mod.DowngradeDependencies(x, directory, downgrades)
+	go_mod.Tidy(x, directory)
+	v := runtime.ExecutableVersion(x)
 
 	if v == nil {
 		t.Exitf("could not determine Go version\n")
@@ -56,6 +56,7 @@ func update(
 	}
 
 	system.RunDirectory(
+		x,
 		directory,
 		soil.Go,
 		soil.Mod,

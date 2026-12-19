@@ -1,6 +1,7 @@
 package collect
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/bubbletea/model/monitor/fetch"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/monitor/collector"
@@ -10,6 +11,7 @@ import (
 )
 
 func runTime(
+	x context.Context,
 	s *collector.Collector,
 	t time.Time,
 ) {
@@ -19,5 +21,5 @@ func runTime(
 		s.Name,
 		duration.HumanDuration(s.Interval),
 	)
-	fetch.Run(s.Name)
+	fetch.Run(x, s.Name)
 }

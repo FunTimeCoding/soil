@@ -82,7 +82,10 @@ func TestNewerSignInInStoreReplacesTokenInMemory(t *testing.T) {
 	assert.FatalOnError(t, c.Reachable(t.Context()))
 	assert.FatalOnError(
 		t,
-		store.SaveToken(&oauth2.Token{RefreshToken: "login-refresh"}),
+		store.SaveToken(
+			t.Context(),
+			&oauth2.Token{RefreshToken: "login-refresh"},
+		),
 	)
 	assert.FatalOnError(t, c.Reachable(t.Context()))
 	refresh := s.Exchanges(graph_tester.TokenPath())

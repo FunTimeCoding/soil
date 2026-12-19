@@ -4,7 +4,8 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/netbox/device"
 	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
-	"github.com/funtimecoding/soil/pkg/netbox/internet_address"
+	"github.com/funtimecoding/soil/pkg/netbox/interface_list"
+	"github.com/funtimecoding/soil/pkg/netbox/internet_address_list"
 	"github.com/funtimecoding/soil/pkg/netbox/network"
 	"github.com/funtimecoding/soil/pkg/netbox/physical_address"
 	"net"
@@ -52,7 +53,7 @@ type InterfaceClient interface {
 	DeviceInterfaces(
 		x context.Context,
 		device int64,
-	) ([]*network.Interface, error)
+	) (interface_list.List, error)
 	AssignPhysicalToInterface(
 		x context.Context,
 		p *physical_address.Address,
@@ -90,7 +91,7 @@ type InterfaceClient interface {
 	InterfaceAddresses(
 		x context.Context,
 		interfaceIdentifier int64,
-	) ([]*internet_address.Address, error)
+	) (internet_address_list.List, error)
 	MustCreateInterface(
 		x context.Context,
 		d *device.Device,
@@ -114,11 +115,11 @@ type InterfaceClient interface {
 	MustDeviceInterfaces(
 		x context.Context,
 		device int64,
-	) []*network.Interface
+	) interface_list.List
 	MustInterfaceAddresses(
 		x context.Context,
 		interfaceIdentifier int64,
-	) []*internet_address.Address
+	) internet_address_list.List
 	MustPhysicalAddress(
 		x context.Context,
 		a net.HardwareAddr,

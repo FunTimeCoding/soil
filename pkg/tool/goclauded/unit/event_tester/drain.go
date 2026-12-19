@@ -1,7 +1,7 @@
 package event_tester
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/stream_event"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/stream_event"
 	"time"
 )
 

@@ -38,7 +38,7 @@ func (s *Server) readConversation(
 	for _, b := range blocks {
 		header := fmt.Sprintf(
 			"[%s %s %s %s]",
-			b.At,
+			b.TurnTime,
 			b.Role,
 			b.Kind,
 			b.Identifier,

@@ -2,6 +2,7 @@ package run
 
 import (
 	"bytes"
+	"context"
 	"errors"
 	"fmt"
 	soilErrors "github.com/funtimecoding/soil/pkg/errors"
@@ -11,12 +12,15 @@ import (
 	"os/exec"
 )
 
-func (r *Run) Start(s ...string) string {
+func (r *Run) Start(
+	x context.Context,
+	s ...string,
+) string {
 	if r.Verbose {
 		fmt.Printf("Run: %s\n", join.Space(s...))
 	}
 
-	c := r.build(s...)
+	c := r.build(x, s...)
 	var stdout bytes.Buffer
 	var stderr bytes.Buffer
 

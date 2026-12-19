@@ -6,12 +6,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/generated/client"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/metric"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/unit/client_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/unit/service_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/unit/store_tester"
-	"github.com/funtimecoding/soil/pkg/tool/goqueryd/worker"
 	"github.com/prometheus/client_golang/prometheus"
 	"net/http"
 	"testing"
@@ -33,7 +34,7 @@ func TestRefusedSearchEmbeddingIsReportedOnceBySurface(t *testing.T) {
 	assert.Count(t, 1, r.Events())
 }
 
-func TestWorkerReportsUnexpectedEmbeddingFailure(t *testing.T) {
+func TestMaintenanceReportsUnexpectedEmbeddingFailure(t *testing.T) {
 	q := service_tester.New(t)
 	m := q.Embedder
 	m.FailEmbedding(errors.New("embedder exploded"))
@@ -48,7 +49,12 @@ func TestWorkerReportsUnexpectedEmbeddingFailure(t *testing.T) {
 		nil,
 	)
 	assert.Count(t, 0, r.Events())
-	w := worker.New(v.Maintain, time.Hour, l, prometheus.NewRegistry(), r)
+	w := operation_clock.New(
+		metric.New(prometheus.NewRegistry()).Pruning(v.Maintain),
+		l,
+		r,
+		time.Hour,
+	)
 	w.Start()
 	defer w.Close()
 	deadline := time.Now().Add(time.Second)
@@ -61,7 +67,7 @@ func TestWorkerReportsUnexpectedEmbeddingFailure(t *testing.T) {
 	assert.StringContains(t, "embedder exploded", r.Events()[0].Error.Error())
 }
 
-func TestWorkerLeavesQuietEmbeddingRefusalOutOfSentry(t *testing.T) {
+func TestMaintenanceLeavesQuietEmbeddingRefusalOutOfSentry(t *testing.T) {
 	q := service_tester.New(t)
 	m := q.Embedder
 	m.FailEmbedding(validation.New("input too long"))
@@ -71,12 +77,11 @@ func TestWorkerLeavesQuietEmbeddingRefusalOutOfSentry(t *testing.T) {
 	directory := t.TempDir()
 	store_tester.New(t).WriteFixture(directory, "alfa.md", "# Alfa\n\nzulu.\n")
 	v.AddCollection("notes", directory, constant.DefaultGlob)
-	w := worker.New(
-		v.Maintain,
-		5*time.Millisecond,
+	w := operation_clock.New(
+		metric.New(prometheus.NewRegistry()).Pruning(v.Maintain),
 		l,
-		prometheus.NewRegistry(),
 		r,
+		5*time.Millisecond,
 	)
 	w.Start()
 	defer w.Close()

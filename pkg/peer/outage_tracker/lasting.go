@@ -11,10 +11,16 @@ func (r *Tracker) lasting(
 ) *outage.OutageError {
 	r.mutex.Lock()
 	defer r.mutex.Unlock()
-	h, present := r.hosts[name]
+	h, present := r.states[name]
 
 	if !present || !h.Down || h.Reported {
 		return nil
+	}
+
+	if r.suspension != nil {
+		if w := r.suspension.Resumed(); w.After(h.Since) {
+			h.Since = w
+		}
 	}
 
 	took := r.clock().Sub(h.Since)

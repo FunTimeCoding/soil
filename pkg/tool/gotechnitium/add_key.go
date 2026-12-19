@@ -20,10 +20,10 @@ func addKey(
 		Short: "Generate a TSIG key on the server and print only its secret",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			keys := c.MustKeys()
+			keys := c.MustKeys(o.Context())
 
 			if key.Find(keys, arguments[0]) != nil {
 				t.Exitf(
@@ -35,7 +35,7 @@ func addKey(
 			}
 
 			k := key.Generate(arguments[0], algorithm)
-			c.MustSetKeys(append(keys, k))
+			c.MustSetKeys(o.Context(), append(keys, k))
 			console.Line(k.Secret)
 		},
 	}

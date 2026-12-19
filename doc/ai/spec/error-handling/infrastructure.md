@@ -94,7 +94,8 @@ m.Peers(d.Workers())
 ```
 
 `go:pkg/metric.Metric.Peers` registers `peer_up{peer}` and
-`peer_calls_total{peer, class}` over every guard and hold among them, read at
+`peer_calls_total{peer, class}` over every guard and connection supervisor
+among them, read at
 scrape time. goaudit's `unmeasured_peers` holds the line. A guard built with an
 address also reports `peer_host{peer, host}` at 1: the host alone, without
 scheme, credentials, path or port, so a peer's place can be found from it
@@ -103,9 +104,13 @@ without the series carrying anything a caller configured beside the host
 the daemon's to know; the series says where it dials, and whatever holds
 intent joins on it.
 
-One fact takes one channel. Registering claims each guard and hold
-(`face.PeerClaim`), and the series become the outage's and the expected
-refusal's channel: a claimed guard no longer reports an outage that lasts, and
+One fact takes one channel. Registering claims each guard and connection
+supervisor (`face.PeerClaim`); a worker owning a supervisor names it through
+`face.PeerSource`, built before `Start`, because registering reads the worker
+list before anything starts (`TestPeerCollectorReadsAndClaimsSourcedPeer`,
+`TestClientSubscriptionNamesItsLineBeforeStart`). Once claimed, the series
+become the outage's and the expected refusal's channel: a claimed guard no
+longer reports an outage that lasts, and
 `Do` reports a refusal only when `classify.Reportable` calls it a fault - an
 `unclassified` answer still reaches Sentry, a `not_found` or `forbidden` is
 the series' (`TestClaimedGuardReportsOnlyFaultRefusals`,
@@ -113,6 +118,14 @@ the series' (`TestClaimedGuardReportsOnlyFaultRefusals`,
 reads would leave its guards' outages nowhere. A guard no registry claims, in a
 daemon that runs only on a workstation, keeps Sentry as its only channel and
 reports both as before (`TestUnclaimedGuardReportsEveryRefusal`).
+
+An expected condition is counted in a series, not logged and not reported. A
+failure caused on the caller's own side is one: `suspended`, a connection
+failure while the host is suspended (`face.Suspension`), and `absent`, a
+missing local device, which leaves a connection supervisor detached rather than
+down (`peer_detached`). Neither starts an outage
+(`TestSuspendedFailureIsCountedNotOutage`,
+`TestAbsentDeviceIsDetachedNotOutage`).
 
 A tick collecting from several peers returns each failure separately, because
 `errors.Join` classifies as its first match and one outage would hide a real
@@ -132,11 +145,13 @@ peer. A write that must finish once begun - a message posted, a change of
 several steps - takes `context.WithoutCancel` of it, and a guarded call that is
 one write says so with the guard's write form, `go:pkg/peer.Guard.Write` or
 `go:pkg/peer.GuardedWrite`, rather than wrapping its context by hand; `Attempt`
-and `Guarded` stay for reads. A guarded call that reads and then writes keeps
-`Attempt` and wraps only its write. Work no caller started
-runs under its worker's context, or `context.Background()` where the worker has
-none. Work a caller and a tick both start takes the caller's context under
-`WithoutCancel` when a caller starts it and the tick's own otherwise.
+and `Guarded` stay for reads. The function a guard runs calls with the context
+the guard hands it, never the caller's from outside: the guard's own
+cancellation reaches the transport only through it. A guarded call that reads
+and then writes keeps `Attempt` and wraps only its write. Work no caller started
+runs under its worker's context, which descends from the process root. Work a
+caller and a tick both start takes the caller's context under `WithoutCancel`
+when a caller starts it and the tick's own otherwise.
 
 A command writing across systems with no transaction between them - files on
 disk, an index, a daemon's queue - cannot promise to finish once begun: a
@@ -159,19 +174,21 @@ rotates the refresh token before saving it and a hang-up between the two
 would lose it. A constructor that dials uses `context.Background()` until
 construction takes a context.
 
-## Held connections
+## Supervised connections
 
-A long-lived connection - a WebSocket, an event stream - is held by
-`go:pkg/peer/hold/Hold` instead of a guard, since there are no calls to fail
-fast and a probe can't tell whether it reconnected. It implements
-`face.Connection`: `Open` dials, authenticates and subscribes, `Serve` reads
-until the connection ends and says why, and `Close` releases it. A type that is
-already a worker goes through `hold/adapter`.
+A long-lived connection - a WebSocket, an event stream - is supervised by
+`go:pkg/peer/connection_supervisor.Supervisor` instead of a guard, since there
+are no calls to fail fast and a probe can't tell whether it reconnected. The
+connection implements `face.Connection`: `Open` dials, authenticates and
+subscribes, `Serve` reads until the connection ends and says why, and `Close`
+releases it.
+A type that is already a worker goes through
+`connection_supervisor/connection_adapter`.
 
-A peer answering the dial with an HTTP status maps it through `refusal.New`; an
-absent local device answers `unavailable` itself. `WithReport` hands edges and
-refusals to a terminal UI rather than the log, where log lines would tear the
-display. `Unavailable` gives the surfaces the hold's state, and `Done` is for a
+A peer answering the dial with an HTTP status maps it through `refusal.New`; a
+missing local device answers `absent`. `WithReport` hands edges and refusals to
+a terminal UI rather than the log, where log lines would tear the display.
+`Unavailable` gives the surfaces the supervisor's state, and `Done` is for a
 consumer that must close a channel the session feeds.
 
 A pool that keeps a connection between calls, such as an SSH shell, forgets

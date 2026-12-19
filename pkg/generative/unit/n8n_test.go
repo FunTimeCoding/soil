@@ -17,6 +17,6 @@ func TestN8nKeyReachesItsHost(t *testing.T) {
 	)
 	c := n8n.New(locator.NewOrigin(s.URL), "n8n-key")
 	t.Cleanup(c.Close)
-	assert.Count(t, 0, c.Workflows())
+	assert.Count(t, 0, c.Workflows(t.Context()))
 	assert.String(t, "n8n-key", s.Last().Header.Get(constant.N8nTokenHeader))
 }

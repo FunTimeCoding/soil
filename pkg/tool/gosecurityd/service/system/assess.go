@@ -17,7 +17,7 @@ func (s *Service) assess(v *system.System) (*system_result.Detail, error) {
 	findings := m.Findings
 	now := s.clock()
 	summary := system_result.NewSummary(v)
-	summary.Stale = now.Sub(v.UpdatedAt) > s.snapshotMaximumAge
+	summary.Stale = now.Sub(v.UpdateTime) > s.snapshotMaximumAge
 	summary.RunningKernel = m.RunningKernel
 	summary.NewestKernel = m.NewestKernel
 	summary.KernelState = kernelState(m)

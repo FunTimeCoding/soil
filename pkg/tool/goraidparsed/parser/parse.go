@@ -1,15 +1,18 @@
 package parser
 
 import (
+	"context"
 	"path/filepath"
 	"time"
 )
 
 func (p *Parser) Parse(
+	x context.Context,
 	workdir string,
 	date time.Time,
 ) error {
 	return p.python(
+		x,
 		filepath.Join(p.path, "TW5_parse_top_stats_detailed.py"),
 		workdir,
 		"-d",

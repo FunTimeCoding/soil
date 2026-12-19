@@ -10,9 +10,10 @@ of value it is: `<Event>Time`, as Google's API guide spells timestamps
 (`create_time`, `update_time`, AIP-142) and Go's `ModTime()`. `CreatedAt` is
 `CreateTime`, `ExpiresAt` `ExpireTime`, and a function answering a moment
 `DueTime()`; a boolean keeps the bare state, `Deliverable` beside
-`DeliverableTime`. A tag or a column spelling the moment (`created_at`) is the
-wire's or the schema's and stays. gorm fills `CreatedAt` and `UpdatedAt` by
-their names, so a renamed field carries `autoCreateTime` or `autoUpdateTime`.
+`DeliverableTime`. The column moves with the field, `created_at` to
+`create_time` (`database.md`); only a tag spelling another system's wire stays
+(`wire.md`). gorm fills `CreatedAt` and `UpdatedAt` by their names, so a
+renamed field carries `autoCreateTime` or `autoUpdateTime`.
 
 ## The moment in the parameter
 

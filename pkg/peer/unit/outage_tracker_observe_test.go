@@ -7,7 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/remediable"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/peer/outage_tracker"
-	"github.com/funtimecoding/soil/pkg/peer/outage_tracker/edge"
+	"github.com/funtimecoding/soil/pkg/peer/outage_tracker/outage_edge"
 	"syscall"
 	"testing"
 )
@@ -69,13 +69,13 @@ func TestTriageHandsBackRemediableOverItsConnectionCause(t *testing.T) {
 
 func TestHandleLogsOutageOnceAndEachRefusalOncePerReason(t *testing.T) {
 	r := outage_tracker.New(memory.New())
-	var crossed []*edge.Edge
+	var crossed []*outage_edge.Edge
 	var refused []error
 	handle := func(e error) {
 		r.Handle(
 			"sentry",
 			e,
-			func(x *edge.Edge) { crossed = append(crossed, x) },
+			func(x *outage_edge.Edge) { crossed = append(crossed, x) },
 			func(f error) { refused = append(refused, f) },
 		)
 	}

@@ -1,12 +1,14 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/system/types/service"
 )
 
-func (c *Client) unitServices() ([]*service.Service, error) {
+func (c *Client) unitServices(x context.Context) ([]*service.Service, error) {
 	list, e := listing(
+		x,
 		constant.Systemctl,
 		constant.SystemctlList,
 		constant.SystemctlServiceType,
@@ -24,6 +26,7 @@ func (c *Client) unitServices() ([]*service.Service, error) {
 	path := unitPaths()
 	owner := ParseSearch(
 		output(
+			x,
 			constant.DpkgQuery,
 			append(
 				[]string{constant.DpkgSearch},
@@ -39,6 +42,7 @@ func (c *Client) unitServices() ([]*service.Service, error) {
 
 	policies := ParsePolicy(
 		output(
+			x,
 			constant.AptCache,
 			append(
 				[]string{constant.AptCachePolicy},
@@ -46,7 +50,7 @@ func (c *Client) unitServices() ([]*service.Service, error) {
 			)...,
 		),
 	)
-	manual := ParseManual(output(constant.AptMark, constant.AptMarkManual))
+	manual := ParseManual(output(x, constant.AptMark, constant.AptMarkManual))
 	var result []*service.Service
 
 	for unit, state := range units {

@@ -10,7 +10,7 @@ func (m *Model) Init() tea.Cmd {
 	result := []tea.Cmd{tick.Command()}
 
 	if m.monitor != nil {
-		m.hold.Start()
+		m.supervisor.Start()
 		result = append(result, claim.Wait(m.updates))
 	}
 

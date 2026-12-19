@@ -1,6 +1,7 @@
 package store
 
 import (
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
 	"time"
 )
@@ -21,7 +22,7 @@ func (s *Store) countImmediateQueue(
 		true,
 		false,
 	).Where(
-		"COALESCE(immediate_at, created_at) > ?",
+		"COALESCE(promote_time, create_time) > ?",
 		since,
 	).Count(&pushed).Error; e != nil {
 		return 0, e
@@ -33,10 +34,10 @@ func (s *Store) countImmediateQueue(
 		condition,
 		arguments...,
 	).Where(
-		"released = ? AND immediate_at > ?",
+		"released = ? AND promote_time > ?",
 		true,
 		since,
-	).Distinct("immediate_at").Count(&released).Error; e != nil {
+	).Distinct(constant.PromoteTimeColumn).Count(&released).Error; e != nil {
 		return 0, e
 	}
 

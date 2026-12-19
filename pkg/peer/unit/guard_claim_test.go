@@ -8,8 +8,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
-	"github.com/funtimecoding/soil/pkg/peer/hold"
-	"github.com/funtimecoding/soil/pkg/peer/unit/held_peer"
+	"github.com/funtimecoding/soil/pkg/peer/connection_supervisor"
+	"github.com/funtimecoding/soil/pkg/peer/unit/supervised_peer"
 	"github.com/funtimecoding/soil/pkg/peer/unit/switchable_peer"
 	"testing"
 	"time"
@@ -58,11 +58,11 @@ func TestUnclaimedGuardReportsEveryRefusal(t *testing.T) {
 	assert.Count(t, 1, r.Events())
 }
 
-func TestClaimedHoldReportsOnlyFaultRefusals(t *testing.T) {
-	p := held_peer.New()
+func TestClaimedSupervisorReportsOnlyFaultRefusals(t *testing.T) {
+	p := supervised_peer.New()
 	p.Refuse(not_found.New("model", "alfa"))
 	r := memory.New()
-	h := hold.New(
+	h := connection_supervisor.New(
 		"mike",
 		p,
 		logger.New(context.Background()),

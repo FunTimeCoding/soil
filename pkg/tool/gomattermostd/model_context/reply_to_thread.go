@@ -43,11 +43,11 @@ func (s *Server) ReplyToThread(
 	}
 
 	result := map[string]any{
-		"id":         p.Id,
-		"channel_id": p.ChannelId,
-		"root_id":    p.RootId,
-		"message":    p.Message,
-		"create_at":  formatMilli(p.CreateAt),
+		"id":          p.Id,
+		"channel_id":  p.ChannelId,
+		"root_id":     p.RootId,
+		"message":     p.Message,
+		"create_time": formatMilli(p.CreateAt),
 	}
 
 	if a.EmojiName != "" {

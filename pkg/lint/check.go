@@ -1,6 +1,7 @@
 package lint
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/git"
 	"github.com/funtimecoding/soil/pkg/lint/constant"
 	"github.com/funtimecoding/soil/pkg/lint/option"
@@ -13,6 +14,7 @@ import (
 )
 
 func Check(
+	x context.Context,
 	repo *repository.Repository,
 	o *option.Lint,
 	r *output.Results,
@@ -66,7 +68,7 @@ func Check(
 		[]*checker_step.Step{
 			checker_step.New(
 				constant.StepPointers,
-				pointerChecker(repo, o, r),
+				pointerChecker(x, repo, o, r),
 				false,
 			),
 			checker_step.New(

@@ -1,6 +1,7 @@
 package gobump
 
 import (
+	"context"
 	"fmt"
 	"github.com/coreos/go-semver/semver"
 	"github.com/funtimecoding/soil/pkg/console"
@@ -12,7 +13,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobump/option"
 )
 
-func Run(o *option.Bump) error {
+func Run(
+	x context.Context,
+	o *option.Bump,
+) error {
 	d := o.Directory
 
 	if r := system.FindDirectoryUp(
@@ -25,7 +29,7 @@ func Run(o *option.Bump) error {
 		)
 	}
 
-	if !git.IsCleanCommand(d) {
+	if !git.IsCleanCommand(x, d) {
 		s := git.Status(d)
 
 		if !git.IsClean(s, false) {
@@ -33,7 +37,7 @@ func Run(o *option.Bump) error {
 		}
 	}
 
-	git.Fetch(d)
+	git.Fetch(x, d)
 	var next *semver.Version
 
 	if versions := git.Versions(d); len(versions) == 0 {
@@ -55,8 +59,8 @@ func Run(o *option.Bump) error {
 
 	nextString := key_value.Empty(gitConstant.VersionPrefix, next.String())
 	console.Format("Tag: %s\n", nextString)
-	git.Tag(d, nextString)
-	git.Push(d)
+	git.Tag(x, d, nextString)
+	git.Push(x, d)
 
 	return nil
 }

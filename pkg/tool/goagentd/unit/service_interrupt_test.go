@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"errors"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
@@ -19,6 +20,7 @@ func TestInterruptBeforeLaunchKillsAgent(t *testing.T) {
 	o := service_tester.New(
 		t,
 		func(
+			context.Context,
 			string,
 			io.Writer,
 			...string,

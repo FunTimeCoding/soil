@@ -21,7 +21,7 @@ func (s *Socket) Serve(x context.Context) error {
 				)
 			}
 
-			s.dispatch(v)
+			s.dispatch(x, v)
 		case <-w.PingTimeoutChannel:
 			return dropped.Format("%s", constant.MattermostPingTimeout)
 		}

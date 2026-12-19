@@ -2,7 +2,8 @@ package alert
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
+	"github.com/funtimecoding/soil/pkg/prometheus/face"
 	"github.com/funtimecoding/soil/pkg/prometheus/rule/rule_list"
 )
 
@@ -16,11 +17,11 @@ func (s *Service) rules(
 		return nil, e
 	}
 
-	return peer.Guarded(
+	return instance_client.Guarded(
 		x,
-		p.Guard(),
-		func(y context.Context) (*rule_list.List, error) {
-			return p.Client().Rules(y)
+		p,
+		func(y context.Context, c face.PrometheusClient) (*rule_list.List, error) {
+			return c.Rules(y)
 		},
 	)
 }

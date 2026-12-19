@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/dependency"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/dependency_filter"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/service_tester"
 	"github.com/prometheus/client_golang/prometheus/testutil"
 	"strings"
@@ -71,7 +72,7 @@ func TestDependencyNamesHostItResolvedTo(t *testing.T) {
 	_, e := v.Service.Collect(t.Context())
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, v.Service.Rest(t.Context()))
-	d, f := v.Service.Dependencies("")
+	d, f := v.Service.Dependencies(dependency_filter.New())
 	assert.FatalOnError(t, f)
 	assert.Count(t, 3, d)
 	assert.String(t, "lost", d[0].Peer)
@@ -104,7 +105,7 @@ func TestDependencyOutlivesItsReport(t *testing.T) {
 		),
 	)
 	assert.Count(t, 0, v.Service.Rest(t.Context()))
-	d, f := v.Service.Dependencies("")
+	d, f := v.Service.Dependencies(dependency_filter.New())
 	assert.FatalOnError(t, f)
 	assert.Count(t, 1, d)
 	assert.True(t, d[0].Resting)
@@ -125,7 +126,7 @@ func TestDependencySweptPastRetention(t *testing.T) {
 	assert.FatalOnError(t, v.Store.SaveDependency(stale))
 	s.List = nil
 	assert.Count(t, 0, v.Service.Rest(t.Context()))
-	d, f := v.Service.Dependencies("")
+	d, f := v.Service.Dependencies(dependency_filter.New())
 	assert.FatalOnError(t, f)
 	assert.Count(t, 0, d)
 }

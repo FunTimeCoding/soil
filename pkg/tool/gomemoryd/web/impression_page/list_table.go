@@ -17,7 +17,7 @@ func listTable(impressions []record.Impression) gomponents.Node {
 		rows = append(
 			rows,
 			html.Tr(
-				layout.TimeCell(soilTime.Parse(time.RFC3339, i.CreatedAt)),
+				layout.TimeCell(soilTime.Parse(time.RFC3339, i.CreateTime)),
 				html.Td(html.Em(gomponents.Text(i.Source))),
 				html.Td(gomponents.Text(i.Content)),
 			),

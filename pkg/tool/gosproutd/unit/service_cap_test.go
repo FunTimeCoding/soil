@@ -11,7 +11,7 @@ import (
 	"testing"
 )
 
-func TestPushRejectsQuestionOverLimit(t *testing.T) {
+func TestPushRejectsPromptOverLimit(t *testing.T) {
 	s := service_tester.New(t)
 	_, e := s.Service.PushDecision(
 		stringsConstant.LowerAlfa,
@@ -23,7 +23,7 @@ func TestPushRejectsQuestionOverLimit(t *testing.T) {
 	assert.True(t, validation.Is(e))
 }
 
-func TestPushAcceptsQuestionAtLimit(t *testing.T) {
+func TestPushAcceptsPromptAtLimit(t *testing.T) {
 	s := service_tester.New(t)
 	d, e := s.Service.PushDecision(
 		stringsConstant.LowerAlfa,

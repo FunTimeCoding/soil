@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/gitlab/face"
+	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
 )
 
 func (s *Service) attempt(
@@ -19,10 +20,5 @@ func (s *Service) attempt(
 		return e
 	}
 
-	return p.Guard().Attempt(
-		x,
-		func(y context.Context) error {
-			return f(y, p.Client())
-		},
-	)
+	return instance_client.Attempt(x, p, f)
 }

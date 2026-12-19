@@ -39,7 +39,7 @@ func isValueType(
 			for _, c := range slices.Backward(o.List) {
 				if reason, found := strings.CutPrefix(
 					c.Text,
-					constant.ByValueDirective,
+					constant.ValueTypeDirective,
 				); found {
 					return strings.TrimSpace(reason) != ""
 				}

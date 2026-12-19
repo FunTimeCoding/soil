@@ -1,10 +1,11 @@
 package service_tester
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
-	"github.com/funtimecoding/soil/pkg/tool/goagentd/runner"
+	"github.com/funtimecoding/soil/pkg/tool/goagentd/worker/agent_runner"
 	"io"
 	"testing"
 )
@@ -12,6 +13,7 @@ import (
 func New(
 	t *testing.T,
 	stream func(
+		context.Context,
 		string,
 		io.Writer,
 		...string,
@@ -25,7 +27,12 @@ func New(
 		f(p)
 	}
 
-	n := runner.New(t.TempDir(), stream, logger.New(t.Context()), p.reporter)
+	n := agent_runner.New(
+		t.TempDir(),
+		stream,
+		logger.New(t.Context()),
+		p.reporter,
+	)
 	t.Cleanup(n.Close)
 
 	return &Tester{Runner: n, t: t}

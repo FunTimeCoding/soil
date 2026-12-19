@@ -10,7 +10,7 @@ import (
 func LoopIndividual(x context.Context, collectors []string) {
 	console.Format("Commands: %s\n", join.Comma(collectors))
 	lastRuns := make(map[string]*LastRun)
-	tick(lastRuns, time.Now())
+	tick(x, lastRuns, time.Now())
 	ticker := time.NewTicker(1 * time.Second)
 	done := make(chan bool)
 	go func() {
@@ -19,7 +19,7 @@ func LoopIndividual(x context.Context, collectors []string) {
 			case <-done:
 				return
 			case t := <-ticker.C:
-				tick(lastRuns, t)
+				tick(x, lastRuns, t)
 			}
 		}
 	}()

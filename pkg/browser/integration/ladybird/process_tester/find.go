@@ -9,7 +9,7 @@ import (
 func (p *Tester) find(pattern string) int {
 	p.t.Helper()
 	r := run.New().NoPanic()
-	output := r.Start("pgrep", "-f", pattern)
+	output := r.Start(p.t.Context(), "pgrep", "-f", pattern)
 
 	if r.Error != nil {
 		p.t.Fatalf("no process matches %q: %v", pattern, r.Error)

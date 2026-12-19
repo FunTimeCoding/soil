@@ -16,7 +16,7 @@ func (s *Server) Mount(g *guard.Mux) {
 	g.Open(route.Get(constant.CountersPath), s.counters)
 	g.Open(route.Get(constant.SessionPath), s.sessionDetail)
 	g.Open(route.Get(constant.DecisionPath), s.decision)
-	g.Open(route.Post(constant.AnswerPath), s.answer)
+	g.Open(route.Post(constant.DecidePath), s.decide)
 	g.Open(route.Post(constant.DismissPath), s.dismiss)
 	g.Open(route.Post(constant.ReplyPath), s.reply)
 }

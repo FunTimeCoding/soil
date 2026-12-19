@@ -13,10 +13,10 @@ func createZone(c *technitium.Client) *cobra.Command {
 		Short: "Create a new authoritative zone",
 		Args:  cobra.ExactArgs(1),
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			arguments []string,
 		) {
-			domain := c.MustCreateZone(arguments[0], zoneType)
+			domain := c.MustCreateZone(o.Context(), arguments[0], zoneType)
 			console.Format("created zone: %s\n", domain)
 		},
 	}

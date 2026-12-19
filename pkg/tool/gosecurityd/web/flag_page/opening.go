@@ -25,6 +25,6 @@ func opening(
 		html.Td(gomponents.Text(name)),
 		html.Td(SeverityBadge(r.Flag)),
 		systemsCell(c),
-		layout.TimeCell(r.Flag.CreatedAt),
+		layout.TimeCell(r.Flag.CreateTime),
 	)
 }

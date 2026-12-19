@@ -11,8 +11,8 @@ func (s *Store) Versions(
 	offset int,
 ) ([]record.Version, error) {
 	rows, e := s.database.Query(
-		`SELECT identifier, memory_identifier, name, content, description, changed_at, change_type, source
-		FROM memory_version WHERE changed_at > ? ORDER BY identifier LIMIT ? OFFSET ?`,
+		`SELECT identifier, memory_identifier, name, content, description, change_time, change_type, source
+		FROM memory_version WHERE change_time > ? ORDER BY identifier LIMIT ? OFFSET ?`,
 		since,
 		limit,
 		offset,
@@ -33,7 +33,7 @@ func (s *Store) Versions(
 			&v.Name,
 			&v.Content,
 			&v.Description,
-			&v.ChangedAt,
+			&v.ChangeTime,
 			&v.ChangeType,
 			&v.Source,
 		)

@@ -41,7 +41,7 @@ func (s *Service) FetchVersions(
 				v.Description,
 				v.ChangeType,
 				v.Source,
-				v.ChangedAt,
+				v.ChangeTime,
 			),
 		)
 	}

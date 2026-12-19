@@ -1,10 +1,14 @@
 package git
 
-import "github.com/funtimecoding/soil/pkg/git/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/git/constant"
+)
 
 func Tag(
+	x context.Context,
 	directory string,
 	name string,
 ) {
-	Run(directory, constant.Tag, name)
+	Run(x, directory, constant.Tag, name)
 }

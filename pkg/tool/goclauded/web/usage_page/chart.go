@@ -20,13 +20,13 @@ func Chart(window *usage_window.Window) gomponents.Node {
 	weekly := series.New("Weekly", "chart-series-a")
 
 	for _, snapshot := range window.Rate {
-		weekly.Add(snapshot.CreatedAt, float64(snapshot.SevenDayPercent))
+		weekly.Add(snapshot.CreateTime, float64(snapshot.SevenDayPercent))
 	}
 
 	fable := series.New("Fable", "chart-series-b")
 
 	for _, snapshot := range window.Fable {
-		fable.Add(snapshot.CreatedAt, float64(snapshot.Percent))
+		fable.Add(snapshot.CreateTime, float64(snapshot.Percent))
 	}
 
 	return chart.New(window.Start, window.End).

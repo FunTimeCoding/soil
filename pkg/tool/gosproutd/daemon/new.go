@@ -10,7 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosproutd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gosproutd/store"
 	"github.com/funtimecoding/soil/pkg/tool/gosproutd/web"
-	"github.com/funtimecoding/soil/pkg/tool/gosproutd/worker"
+	"github.com/funtimecoding/soil/pkg/tool/gosproutd/worker/seed_watcher"
 )
 
 func New(
@@ -29,6 +29,6 @@ func New(
 		service:      v,
 		modelContext: model_context.New(v, r, t, l),
 		web:          web.New(v, n, r),
-		watcher:      worker.New(v.Sync, o.SeedDirectory, l, r),
+		watcher:      seed_watcher.New(v.Sync, o.SeedDirectory, l, r),
 	}
 }

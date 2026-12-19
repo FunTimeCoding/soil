@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/system"
-	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/mock_parser"
+	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/parser/mock_parser"
 	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/unit/service_tester"
 	"path/filepath"
 	"testing"
@@ -17,6 +17,7 @@ func TestGenerateMovesReportOutUnderItsDate(t *testing.T) {
 	p := mock_parser.New(3, nil)
 	o := service_tester.New(t, p)
 	v, e := o.Service().Generate(
+		t.Context(),
 		[]string{service_tester.Input(t, "alfa.zevtc")},
 		time.Date(2026, 1, 2, 20, 0, 0, 0, time.UTC),
 	)
@@ -41,11 +42,13 @@ func TestTwoReportsMinuteApartBothSurvive(t *testing.T) {
 	s := o.Service()
 	first := time.Date(2026, 1, 2, 20, 0, 0, 0, time.UTC)
 	_, e := s.Generate(
+		t.Context(),
 		[]string{service_tester.Input(t, "foxtrot.zevtc")},
 		first,
 	)
 	assert.FatalOnError(t, e)
 	_, f := s.Generate(
+		t.Context(),
 		[]string{service_tester.Input(t, "golf.zevtc")},
 		first.Add(time.Minute),
 	)
@@ -67,6 +70,7 @@ func TestTwoReportsMinuteApartBothSurvive(t *testing.T) {
 func TestGenerateAnswersMissingInput(t *testing.T) {
 	p := mock_parser.New(1, nil)
 	_, e := service_tester.New(t, p).Service().Generate(
+		t.Context(),
 		[]string{filepath.Join(t.TempDir(), "absent.zevtc")},
 		time.Now(),
 	)
@@ -76,7 +80,11 @@ func TestGenerateAnswersMissingInput(t *testing.T) {
 
 func TestGenerateRefusesNoFiles(t *testing.T) {
 	p := mock_parser.New(1, nil)
-	_, e := service_tester.New(t, p).Service().Generate(nil, time.Now())
+	_, e := service_tester.New(t, p).Service().Generate(
+		t.Context(),
+		nil,
+		time.Now(),
+	)
 	assert.True(t, validation.Is(e))
 	assert.String(t, "no files to parse", e.Error())
 	assert.Integer(t, 0, p.Calls())
@@ -85,6 +93,7 @@ func TestGenerateRefusesNoFiles(t *testing.T) {
 func TestFailedParseNamesStep(t *testing.T) {
 	failure := errors.New("bravo parse failed")
 	_, e := service_tester.New(t, mock_parser.New(0, failure)).Service().Generate(
+		t.Context(),
 		[]string{service_tester.Input(t, "bravo.zevtc")},
 		time.Now(),
 	)

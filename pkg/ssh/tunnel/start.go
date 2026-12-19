@@ -1,6 +1,7 @@
 package tunnel
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/errors"
@@ -45,7 +46,7 @@ func (t *Tunnel) Start(
 			r = r.WithStdio()
 		}
 
-		t.process = r.Open(parts...)
+		t.process = r.Open(context.Background(), parts...)
 
 		for {
 			d, dialFail := net.DialTimeout(

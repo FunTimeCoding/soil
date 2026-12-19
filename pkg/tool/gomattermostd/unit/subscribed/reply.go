@@ -12,6 +12,7 @@ func (o *Subscribed) Reply(
 	message string,
 ) {
 	o.Watcher.Dispatch(
+		o.t.Context(),
 		worker_tester.PostEvent(
 			&model.Post{
 				Id:       identifier,

@@ -23,7 +23,7 @@ func main() {
 				brave.Extract(x)
 				brave.Open(x)
 				brave.Send(x)
-				brave.Profile()
+				brave.Profile(x)
 				chromium.Tabs(x)
 				chromium.Tab(x)
 				chromium.Open(x)

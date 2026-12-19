@@ -10,5 +10,5 @@ type Turn struct {
 	DecisionIdentifier uint            `gorm:"column:decision_identifier;not null;index"`
 	Author             constant.Author `gorm:"column:author;not null"`
 	Content            string          `gorm:"column:content;not null"`
-	CreatedAt          time.Time       `gorm:"column:created_at"`
+	CreateTime         time.Time       `gorm:"column:create_time;autoCreateTime"`
 }

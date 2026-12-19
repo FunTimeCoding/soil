@@ -14,8 +14,12 @@ func AutoMigrate(d *gorm.DB) {
 	schema.RenameColumns(
 		d,
 		entry.Stub(),
-		map[string]string{constant.UserColumn: constant.ActorColumn},
+		map[string]string{
+			constant.UserColumn:          constant.ActorColumn,
+			constant.OldCreateTimeColumn: constant.CreateTimeColumn,
+		},
 	)
+	schema.DropColumns(d, constant.EntryTable, constant.DroppedUpdateColumn)
 	errors.PanicOnError(d.AutoMigrate(entry.Stub()))
 	errors.PanicOnError(
 		d.Model(entry.Stub()).

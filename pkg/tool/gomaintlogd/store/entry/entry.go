@@ -14,6 +14,5 @@ type Entry struct {
 	System      string      `json:"system" gorm:"index"`
 	Service     string      `json:"service" gorm:"index"`
 	Description string      `json:"description" gorm:"type:text"`
-	CreatedAt   time.Time   `json:"created_at"`
-	UpdatedAt   time.Time   `json:"updated_at"`
+	CreateTime  time.Time   `json:"create_time" gorm:"column:create_time;autoCreateTime"`
 }

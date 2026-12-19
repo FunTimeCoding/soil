@@ -19,7 +19,7 @@ func (x *Index) ConversationBlocks(
 
 	rows, e := x.database.Query(
 		fmt.Sprintf(
-			`SELECT b.identifier, b.role, b.kind, b.at, t.body
+			`SELECT b.identifier, b.role, b.kind, b.turn_time, t.body
 			FROM block b JOIN block_text t ON t.rowid = b.rowid
 			WHERE b.session = ? AND b.kind IN (%s)
 			ORDER BY b.rowid`,
@@ -36,13 +36,16 @@ func (x *Index) ConversationBlocks(
 	var result []*block.Block
 
 	for rows.Next() {
-		var identifier, role, kind, at, body string
+		var identifier, role, kind, turnTime, body string
 
-		if f := rows.Scan(&identifier, &role, &kind, &at, &body); f != nil {
+		if f := rows.Scan(&identifier, &role, &kind, &turnTime, &body); f != nil {
 			return nil, f
 		}
 
-		result = append(result, block.New(identifier, role, kind, at, body))
+		result = append(
+			result,
+			block.New(identifier, role, kind, turnTime, body),
+		)
 	}
 
 	return result, rows.Err()

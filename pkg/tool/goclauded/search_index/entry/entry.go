@@ -6,6 +6,6 @@ type Entry struct {
 	Turn       string
 	Role       string
 	Kind       string
-	At         string
+	TurnTime   string
 	Body       string
 }

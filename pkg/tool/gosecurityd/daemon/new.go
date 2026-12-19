@@ -3,6 +3,7 @@ package daemon
 import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
@@ -21,7 +22,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/tracker_source"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/web"
 	vulnerabilityConstant "github.com/funtimecoding/soil/pkg/vulnerability/constant"
-	"github.com/funtimecoding/soil/pkg/worker"
 	"path/filepath"
 )
 
@@ -104,8 +104,18 @@ func New(
 		remediation:      w,
 		modelContext:     model_context.New(v, d, f, y, c, w, r, t, l),
 		web:              web.New(v, d, f, overview.New(f, d), y, c, w, r),
-		clock:            worker.New(d.Refresh, l, r, constant.RefreshInterval),
-		scoreClock:       worker.New(c.Sync, l, r, constant.ScoreInterval),
+		clock: operation_clock.New(
+			d.Refresh,
+			l,
+			r,
+			constant.RefreshInterval,
+		),
+		scoreClock: operation_clock.New(
+			c.Sync,
+			l,
+			r,
+			constant.ScoreInterval,
+		),
 	}
 
 	if o.Ansible != nil {

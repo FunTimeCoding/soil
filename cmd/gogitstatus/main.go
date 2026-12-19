@@ -58,7 +58,7 @@ func main() {
 				o.Path = system.WorkDirectory()
 			}
 
-			status.Check(o)
+			status.Check(x, o)
 		},
 	)
 }

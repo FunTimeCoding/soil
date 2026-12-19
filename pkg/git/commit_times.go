@@ -1,6 +1,7 @@
 package git
 
 import (
+	"context"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/git/constant"
 	"github.com/funtimecoding/soil/pkg/strings/split"
@@ -9,10 +10,11 @@ import (
 	"time"
 )
 
-func CommitTimes(directory string) (map[string]time.Time, error) {
+func CommitTimes(x context.Context, directory string) (map[string]time.Time, error) {
 	r := run.New().NoPanic()
 	r.Directory = directory
 	r.Start(
+		x,
 		constant.Command,
 		constant.Log,
 		constant.CommitTimeFormat,

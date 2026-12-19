@@ -1,17 +1,17 @@
 package alert
 
 import (
+	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/alertmanager_peered"
+	prometheusFace "github.com/funtimecoding/soil/pkg/prometheus/face"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/face"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/prometheus_peered"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
 	"time"
 )
 
 func New(
-	a *pool.Pool[instance.Instance, *instance.Instance, *alertmanager_peered.Peered],
-	p *pool.Pool[instance.Instance, *instance.Instance, *prometheus_peered.Peered],
+	a *pool.Pool[instance.Instance, *instance.Instance, *instance_client.Client[prometheusFace.AlertmanagerClient]],
+	p *pool.Pool[instance.Instance, *instance.Instance, *instance_client.Client[prometheusFace.PrometheusClient]],
 	clock func() time.Time,
 	userDetail face.UserDetail,
 	known face.KnownUsers,

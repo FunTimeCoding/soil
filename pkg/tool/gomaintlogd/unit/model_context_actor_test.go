@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/types/entry_filter"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/unit/base"
 	"testing"
 )
@@ -19,7 +20,10 @@ func TestSignedOnAddTakesSessionFromHeader(t *testing.T) {
 		constant.AddEntry,
 		map[string]any{constant.Action: "restarted web server"},
 	)
-	listed, e := s.MaintenanceClient().GetEntries(t.Context(), nil)
+	listed, e := s.MaintenanceClient().GetEntries(
+		t.Context(),
+		entry_filter.New(),
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "session", listed[0].ActorKind)
 	assert.String(t, "Kilo", listed[0].ActorName)
@@ -35,7 +39,10 @@ func TestSignedOnAddWithoutHeaderRefused(t *testing.T) {
 			map[string]any{constant.Action: "restarted web server"},
 		),
 	)
-	listed, e := s.MaintenanceClient().GetEntries(t.Context(), nil)
+	listed, e := s.MaintenanceClient().GetEntries(
+		t.Context(),
+		entry_filter.New(),
+	)
 	assert.FatalOnError(t, e)
 	assert.Count(t, 0, listed)
 }

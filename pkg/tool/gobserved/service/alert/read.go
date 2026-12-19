@@ -2,10 +2,12 @@ package alert
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert/advanced_option"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert/statistic"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert_filter"
+	"github.com/funtimecoding/soil/pkg/prometheus/face"
 	"github.com/funtimecoding/soil/pkg/prometheus/rule/rule_list"
 )
 
@@ -25,11 +27,12 @@ func (s *Service) read(
 	o.All = true
 	var v []*alert.Alert
 	var t *statistic.Statistic
-	g := p.AlertmanagerGuard().Attempt(
+	g := instance_client.Attempt(
 		x,
-		func(y context.Context) error {
+		p,
+		func(y context.Context, c face.AlertmanagerClient) error {
 			var h error
-			v, t, h = p.Alertmanager().Alerts(y, o, f, r)
+			v, t, h = c.Alerts(y, o, f, r)
 
 			return h
 		},

@@ -3,6 +3,7 @@ package web
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/lease_filter"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/web/component"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/web/host_page"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
@@ -17,7 +18,7 @@ func (s *Server) dashboard(
 ) {
 	places, e := s.service.Hosts()
 	errors.PanicOnError(e)
-	unclaimed, f := s.service.MatchingLeases("", true)
+	unclaimed, f := s.service.Leases(lease_filter.New().Unclaimed())
 	errors.PanicOnError(f)
 	s.view.RenderSummaryPage(
 		w,

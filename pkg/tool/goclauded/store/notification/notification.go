@@ -9,5 +9,5 @@ type Notification struct {
 	Source            string    `gorm:"column:source"`
 	Body              string    `gorm:"column:body"`
 	Consumed          bool      `gorm:"column:consumed"`
-	CreatedAt         time.Time `gorm:"column:created_at"`
+	CreateTime        time.Time `gorm:"column:create_time;autoCreateTime"`
 }

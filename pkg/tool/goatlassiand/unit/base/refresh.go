@@ -2,7 +2,7 @@ package base
 
 import (
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue"
-	"github.com/funtimecoding/soil/pkg/worker"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 )
 
 func (s *Server) Refresh(issues ...*issue.Issue) {
@@ -10,7 +10,7 @@ func (s *Server) Refresh(issues ...*issue.Issue) {
 	s.Jira.Issues = issues
 
 	for _, w := range s.Daemon.Workers() {
-		if c, okay := w.(*worker.Worker); okay {
+		if c, okay := w.(*operation_clock.Clock); okay {
 			c.Poll()
 
 			return

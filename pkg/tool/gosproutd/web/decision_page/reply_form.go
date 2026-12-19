@@ -17,6 +17,6 @@ func replyForm(
 		Inline().
 		Alert(alert).
 		Text(constant.ContentParameter, "Reply", "").
-		Placeholder("reply without answering").
+		Placeholder("reply without deciding").
 		Node()
 }

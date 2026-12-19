@@ -31,7 +31,7 @@ func TestFlushNotifiesEverySubscriberAndTouchesRoot(t *testing.T) {
 		func() bool {
 			return r.Store.MustSubscriptions(
 				subscription_query.New().Root("alfa"),
-			)[0].LastEvent.After(
+			)[0].LastEventTime.After(
 				time.Now().Add(-time.Minute),
 			)
 		},

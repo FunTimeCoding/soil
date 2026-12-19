@@ -1,6 +1,7 @@
 package changed
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/git/constant"
 	"github.com/funtimecoding/soil/pkg/strings/slice"
@@ -9,7 +10,7 @@ import (
 	"strings"
 )
 
-func (r *Range) Files(directory string) []string {
+func (r *Range) Files(x context.Context, directory string) []string {
 	if r.All || r.None {
 		return nil
 	}
@@ -19,6 +20,7 @@ func (r *Range) Files(directory string) []string {
 
 	if r.Staged {
 		c.Start(
+			x,
 			constant.Command,
 			constant.Diff,
 			constant.Cached,
@@ -26,6 +28,7 @@ func (r *Range) Files(directory string) []string {
 		)
 	} else {
 		c.Start(
+			x,
 			constant.Command,
 			constant.Diff,
 			constant.NameOnly,

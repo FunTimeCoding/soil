@@ -26,7 +26,7 @@ func (s *Store) EnsureReservedSession(
 				"last_seen":     s.clock(),
 				"turn_count":    i.TurnCount + 1,
 				"timed_out":     "",
-				"closed_at":     nil,
+				"close_time":    nil,
 				"closed_reason": "",
 			},
 		).Error; e != nil {

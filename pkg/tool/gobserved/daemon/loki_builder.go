@@ -2,11 +2,12 @@ package daemon
 
 import (
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
+	prometheusFace "github.com/funtimecoding/soil/pkg/prometheus/face"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/loki_peered"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/option"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
 )
@@ -15,15 +16,15 @@ func lokiBuilder(
 	o *option.Observe,
 	l *logger.Logger,
 	r face.Reporter,
-) func(*instance.Instance) (*loki_peered.Peered, error) {
-	return func(i *instance.Instance) (*loki_peered.Peered, error) {
+) func(*instance.Instance) (*instance_client.Client[prometheusFace.LokiClient], error) {
+	return func(i *instance.Instance) (*instance_client.Client[prometheusFace.LokiClient], error) {
 		c, e := o.Loki(i)
 
 		if e != nil {
 			return nil, e
 		}
 
-		return loki_peered.New(
+		return instance_client.New(
 			c,
 			peer.New(
 				join.Colon(constant.LokiPeer, i.Name),

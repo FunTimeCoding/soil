@@ -64,9 +64,9 @@ func TestModelContextSummarisesOutcomesForOneActor(t *testing.T) {
 	summary := c.MustCallTool(
 		constant.Summary,
 		map[string]any{
-			constant.GroupBy: constant.Outcome,
-			constant.Tool:    "deploy_check",
-			constant.Actor:   "Blair",
+			constant.Dimension: constant.Outcome,
+			constant.Tool:      "deploy_check",
+			constant.Actor:     "Blair",
 		},
 	)
 	assert.StringContains(

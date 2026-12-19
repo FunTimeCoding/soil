@@ -29,7 +29,7 @@ components:
           type: string
         message:
           type: string
-        created_at:
+        create_time:
           type: string
           format: date-time
         root:
@@ -41,7 +41,7 @@ components:
           type: array
           items:
             type: string
-      required: [identifier, username, message, created_at]
+      required: [identifier, username, message, create_time]
 
     Thread:
       type: object

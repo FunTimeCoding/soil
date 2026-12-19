@@ -8,5 +8,5 @@ type RelationOverview struct {
 	TargetName       string
 	TargetScope      string
 	Type             string
-	CreatedAt        string
+	CreateTime       string
 }

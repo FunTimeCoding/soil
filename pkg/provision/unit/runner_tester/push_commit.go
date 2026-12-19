@@ -16,14 +16,15 @@ func (o *Tester) PushCommit(
 	o.t.Helper()
 	writer := o.t.TempDir()
 	c := run.New()
-	c.Start("git", "clone", o.remote, writer)
+	c.Start(o.t.Context(), "git", "clone", o.remote, writer)
 	system.WriteFile(filepath.Join(writer, name), []byte(content), 0o644)
 	c = run.New()
 	c.Directory = writer
-	c.Start("git", "add", name)
+	c.Start(o.t.Context(), "git", "add", name)
 	c = run.New()
 	c.Directory = writer
 	c.Start(
+		o.t.Context(),
 		"git",
 		"-c",
 		"user.name=runner-tester",
@@ -35,5 +36,5 @@ func (o *Tester) PushCommit(
 	)
 	c = run.New()
 	c.Directory = writer
-	c.Start("git", "push", "origin", constant.RunnerBranch)
+	c.Start(o.t.Context(), "git", "push", "origin", constant.RunnerBranch)
 }

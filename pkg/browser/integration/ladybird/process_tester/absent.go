@@ -18,6 +18,7 @@ func (p *Tester) Absent(address string) bool {
 
 	r := run.New().NoPanic()
 	r.Start(
+		p.t.Context(),
 		"pgrep",
 		"-f",
 		fmt.Sprintf(

@@ -79,10 +79,12 @@ const (
 )
 
 const (
-	KnownUserTable         = "known_users"
-	KnownUserSubjectColumn = "subject"
-	KnownUserNameColumn    = "name"
-	KnownUserSeenColumn    = "seen_at"
+	KnownUserTable           = "known_users"
+	KnownUserSubjectColumn   = "subject"
+	KnownUserNameColumn      = "name"
+	KnownUserLastVisitColumn = "last_visit_time"
+
+	OldKnownUserLastVisitColumn = "seen_at"
 )
 
 const (

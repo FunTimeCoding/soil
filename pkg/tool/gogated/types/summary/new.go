@@ -10,7 +10,7 @@ func New(
 	responseType []string,
 	tokenEndpointAuthMethod string,
 	public bool,
-	createdAt time.Time,
+	createTime time.Time,
 ) *Summary {
 	return &Summary{
 		Identifier:              identifier,
@@ -20,6 +20,6 @@ func New(
 		ResponseType:            responseType,
 		TokenEndpointAuthMethod: tokenEndpointAuthMethod,
 		Public:                  public,
-		CreatedAt:               createdAt,
+		CreateTime:              createTime,
 	}
 }

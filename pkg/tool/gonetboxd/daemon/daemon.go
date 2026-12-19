@@ -7,7 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/server"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/web"
-	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/worker"
+	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/worker/intent_observer"
 	"gorm.io/gorm"
 	"sync"
 )
@@ -20,6 +20,6 @@ type Daemon struct {
 	server       *server.Server
 	modelContext *model_context.Server
 	web          *web.Server
-	clock        *worker.Worker
+	observer     *intent_observer.Observer
 	closeOnce    sync.Once
 }

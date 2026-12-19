@@ -19,10 +19,10 @@ const (
 	Description = "description"
 	Identifier  = "id"
 	Service     = "service"
-	Start       = "since"
+	Start       = "start"
 	System      = "system"
 	Timestamp   = "timestamp"
-	End         = "until"
+	End         = "end"
 	Actor       = "actor"
 
 	UserColumn      = "user"
@@ -59,4 +59,6 @@ const (
 	EntryColumns = 4
 
 	DetailContentClass = "detail-content"
+
+	LimitNotPositive = "a limit must be above zero"
 )

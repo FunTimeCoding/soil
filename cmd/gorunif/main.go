@@ -45,7 +45,7 @@ func main() {
 			o.Suffix = a.GetBoolean(gorunifConstant.Suffix)
 			o.Pattern = a.RequiredPositional(0, "PATTERN")
 			o.Execute = a.RequiredPositional(1, "EXECUTE")
-			run_if.Run(o)
+			run_if.Run(x, o)
 		},
 	)
 }

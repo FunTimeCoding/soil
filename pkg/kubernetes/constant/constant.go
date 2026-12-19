@@ -11,11 +11,6 @@ const (
 )
 
 const NodeAll = ""
-const (
-	Kubectl        = "kubectl"
-	Configuration  = "config"
-	CurrentContext = "current-context"
-)
 
 var (
 	Format = consoleConstant.ExtendedColorFormat

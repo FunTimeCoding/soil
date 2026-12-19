@@ -4,14 +4,14 @@ func New(
 	identifier string,
 	role string,
 	kind string,
-	at string,
+	turnTime string,
 	text string,
 ) *Block {
 	return &Block{
 		Identifier: identifier,
 		Role:       role,
 		Kind:       kind,
-		At:         at,
+		TurnTime:   turnTime,
 		Text:       text,
 	}
 }

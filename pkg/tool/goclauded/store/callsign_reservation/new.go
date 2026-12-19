@@ -4,7 +4,7 @@ import "time"
 
 func New(
 	callsign string,
-	reservedAt time.Time,
+	reserveTime time.Time,
 ) *Reservation {
-	return &Reservation{Callsign: callsign, ReservedAt: reservedAt}
+	return &Reservation{Callsign: callsign, ReserveTime: reserveTime}
 }

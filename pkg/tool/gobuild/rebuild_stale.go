@@ -1,6 +1,7 @@
 package gobuild
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/build"
 	"github.com/funtimecoding/soil/pkg/build/option"
 	"github.com/funtimecoding/soil/pkg/console"
@@ -12,10 +13,12 @@ import (
 )
 
 func rebuildStale(
+	x context.Context,
 	directory string,
 	home string,
 ) {
 	for _, b := range installed.Outdated(
+		x,
 		system.FindDirectoryUp(directory, gitConstant.Directory),
 	) {
 		console.Format("Rebuild %s in %s\n", b.Name, b.Directory)
@@ -34,6 +37,6 @@ func rebuildStale(
 		o.CopyToBin = true
 		o.OperatingSystem = runtime.GOOS
 		o.Architecture = runtime.GOARCH
-		build.Go(o)
+		build.Go(x, o)
 	}
 }

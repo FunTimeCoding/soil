@@ -32,12 +32,12 @@ func (s *Server) completeSignIn(
 		return
 	}
 
-	authenticatedAt := time.Now()
+	authenticationTime := time.Now()
 	authenticationIdentifier, e := s.service.CreateAuthenticationSession(
 		u.Identifier,
 		r.UserAgent(),
 		web.ClientAddress(r),
-		authenticatedAt,
+		authenticationTime,
 	)
 
 	if e != nil {
@@ -62,7 +62,7 @@ func (s *Server) completeSignIn(
 		authorizeRequest,
 		u,
 		authenticationIdentifier,
-		authenticatedAt,
-		session.CreatedAt,
+		authenticationTime,
+		session.CreateTime,
 	)
 }

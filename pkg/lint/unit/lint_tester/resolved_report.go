@@ -19,5 +19,5 @@ func (o *Tester) ResolvedReport(
 	p.Trees = f
 	p.Resolved = c
 
-	return lint.Report("golint", root, p)
+	return lint.Report(o.t.Context(), "golint", root, p)
 }

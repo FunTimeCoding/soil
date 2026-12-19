@@ -17,7 +17,7 @@ func searchConversation(
 				Identifier: h.Identifier,
 				Role:       h.Role,
 				Kind:       h.Kind,
-				At:         h.At,
+				At:         h.TurnTime,
 				Snippet:    h.Snippet,
 			},
 		)

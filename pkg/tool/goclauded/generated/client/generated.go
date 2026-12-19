@@ -178,11 +178,11 @@ type CruiseResponse struct {
 	Default bool `json:"default"`
 
 	// GraceMinutes Idle minutes before a wake delivers what waits; 0 is off.
-	GraceMinutes int `json:"grace_minutes"`
+	GraceMinutes int        `json:"grace_minutes"`
+	WakeTime     *time.Time `json:"wake_time,omitempty"`
 
 	// Woken How many times cruise has woken the session.
-	Woken   int        `json:"woken"`
-	WokenAt *time.Time `json:"woken_at,omitempty"`
+	Woken int `json:"woken"`
 }
 
 // DeletionResult defines model for DeletionResult.
@@ -493,22 +493,22 @@ type SendRequest struct {
 
 // SessionDetail defines model for SessionDetail.
 type SessionDetail struct {
-	Alias         *string       `json:"alias,omitempty"`
-	Branch        *string       `json:"branch,omitempty"`
-	ClosedAt      *string       `json:"closedAt,omitempty"`
-	Description   *string       `json:"description,omitempty"`
-	Identifier    string        `json:"identifier"`
-	Labels        *[]LabelEntry `json:"labels,omitempty"`
-	LastPromptAt  *string       `json:"lastPromptAt,omitempty"`
-	LastSeen      *string       `json:"lastSeen,omitempty"`
-	LastTurnEndAt *string       `json:"lastTurnEndAt,omitempty"`
-	Lines         int           `json:"lines"`
-	Name          *string       `json:"name,omitempty"`
-	Preview       *string       `json:"preview,omitempty"`
-	Slug          *string       `json:"slug,omitempty"`
-	Timestamp     string        `json:"timestamp"`
-	TurnCount     int           `json:"turnCount"`
-	WorkDirectory *string       `json:"workDirectory,omitempty"`
+	Alias           *string       `json:"alias,omitempty"`
+	Branch          *string       `json:"branch,omitempty"`
+	CloseTime       *string       `json:"close_time,omitempty"`
+	Description     *string       `json:"description,omitempty"`
+	Identifier      string        `json:"identifier"`
+	Labels          *[]LabelEntry `json:"labels,omitempty"`
+	LastPromptTime  *string       `json:"last_prompt_time,omitempty"`
+	LastSeen        *string       `json:"last_seen,omitempty"`
+	LastTurnEndTime *string       `json:"last_turn_end_time,omitempty"`
+	Lines           int           `json:"lines"`
+	Name            *string       `json:"name,omitempty"`
+	Preview         *string       `json:"preview,omitempty"`
+	Slug            *string       `json:"slug,omitempty"`
+	Timestamp       string        `json:"timestamp"`
+	TurnCount       int           `json:"turn_count"`
+	WorkDirectory   *string       `json:"work_directory,omitempty"`
 }
 
 // SessionDetailCompletion defines model for SessionDetailCompletion.
@@ -624,7 +624,7 @@ type TurnEndRequest struct {
 type UsageResponse struct {
 	FablePercent    int        `json:"fable_percent"`
 	FableReset      string     `json:"fable_reset"`
-	FableResetAt    *time.Time `json:"fable_reset_at,omitempty"`
+	FableResetTime  *time.Time `json:"fable_reset_time,omitempty"`
 	FiveHourPercent int        `json:"five_hour_percent"`
 	FiveHourReset   time.Time  `json:"five_hour_reset"`
 	LastUpdated     time.Time  `json:"last_updated"`

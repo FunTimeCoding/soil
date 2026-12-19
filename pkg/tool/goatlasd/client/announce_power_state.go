@@ -10,13 +10,13 @@ import (
 
 func (c *Client) AnnouncePowerState(
 	x context.Context,
-	place string,
+	host string,
 	state string,
 	since time.Time,
 ) error {
 	r, e := c.client.AnnouncePowerStateWithResponse(
 		x,
-		place,
+		host,
 		client.AnnouncePowerStateJSONRequestBody{
 			State: client.PowerStateAnnouncementState(state),
 			Since: since,

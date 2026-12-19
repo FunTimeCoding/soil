@@ -15,7 +15,7 @@ import (
 
 func TestReapedChildMovesCounterAndCapturesNothing(t *testing.T) {
 	assert.WindowsSkip(t)
-	child := run.New().Open("true").Pid()
+	child := run.New().Open(t.Context(), "true").Pid()
 	m := memory.New()
 	y := prometheus.NewRegistry()
 	r := reaper.New(m, y).WithZombies(

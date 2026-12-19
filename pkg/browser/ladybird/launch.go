@@ -1,6 +1,7 @@
 package ladybird
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/system/run"
@@ -15,5 +16,5 @@ func (c *Client) launch() {
 	c.address = net.JoinHostPort(webConstant.Loopback, strconv.Itoa(port))
 	r := run.New()
 	r.ProcessGroup()
-	c.driver = r.Open(c.arguments(port)...)
+	c.driver = r.Open(context.Background(), c.arguments(port)...)
 }

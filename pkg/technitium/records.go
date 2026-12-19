@@ -1,6 +1,7 @@
 package technitium
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/technitium/record"
 	"github.com/funtimecoding/soil/pkg/technitium/response"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) Records(
+	x context.Context,
 	domain string,
 	listZone bool,
 ) ([]*record.Record, error) {
@@ -18,5 +20,5 @@ func (c *Client) Records(
 		path = fmt.Sprintf("%s&listZone=true", path)
 	}
 
-	return result.Records, c.get(path, &result)
+	return result.Records, c.get(x, path, &result)
 }

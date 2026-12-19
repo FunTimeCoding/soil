@@ -21,6 +21,7 @@ func main() {
 			a.Instrument(s)
 			a.Parse()
 			found := gorenovate.Run(
+				x,
 				client.NewEnvironment(),
 				system.WorkDirectory(),
 			)

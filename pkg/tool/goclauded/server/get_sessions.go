@@ -61,18 +61,20 @@ func (s *Server) GetSessions(
 			d.LastSeen = new(i.LastSeen.UTC().Format(time.RFC3339Nano))
 		}
 
-		if i.LastPromptAt != nil {
-			d.LastPromptAt = new(i.LastPromptAt.UTC().Format(time.RFC3339Nano))
-		}
-
-		if i.LastTurnEndAt != nil {
-			d.LastTurnEndAt = new(
-				i.LastTurnEndAt.UTC().Format(time.RFC3339Nano),
+		if i.LastPromptTime != nil {
+			d.LastPromptTime = new(
+				i.LastPromptTime.UTC().Format(time.RFC3339Nano),
 			)
 		}
 
-		if i.ClosedAt != nil {
-			d.ClosedAt = new(i.ClosedAt.UTC().Format(time.RFC3339Nano))
+		if i.LastTurnEndTime != nil {
+			d.LastTurnEndTime = new(
+				i.LastTurnEndTime.UTC().Format(time.RFC3339Nano),
+			)
+		}
+
+		if i.CloseTime != nil {
+			d.CloseTime = new(i.CloseTime.UTC().Format(time.RFC3339Nano))
 		}
 
 		if i.Name != "" {

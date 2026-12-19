@@ -14,7 +14,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/server"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/web"
-	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/worker"
+	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/worker/alert_observer"
 )
 
 func New(
@@ -42,13 +42,13 @@ func New(
 	)
 	result.modelContext = model_context.New(result.service, r, t, l)
 	result.web = web.New(result.service, n)
-	result.clock = worker.New(
+	result.observer = alert_observer.New(
 		result.service.Record,
 		constant.PollInterval,
 		l,
-		m.Registry(),
 		r,
 	)
+	m.Registry().MustRegister(result.observer)
 	result.server = server.New(result.service, r, t)
 
 	return result

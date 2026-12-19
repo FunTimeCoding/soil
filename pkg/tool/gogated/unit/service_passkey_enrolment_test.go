@@ -171,7 +171,7 @@ func TestPasskeyEnrolmentExpiredRefused(t *testing.T) {
 		b.Database().Model(passkey_enrolment.Stub()).
 			Where("identifier = ?", enrolment).
 			Update(
-				"created_at",
+				constant.CreateTimeColumn,
 				time.Now().Add(-2*constant.PasskeyEnrolmentTimeToLive),
 			).Error,
 	)

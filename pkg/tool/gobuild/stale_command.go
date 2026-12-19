@@ -14,10 +14,10 @@ func staleCommand(
 		Short: "Rebuild every stale binary on the PATH into the binary directory",
 		Args:  cobra.NoArgs,
 		Run: func(
-			_ *cobra.Command,
+			c *cobra.Command,
 			_ []string,
 		) {
-			rebuildStale(directory, home)
+			rebuildStale(c.Context(), directory, home)
 		},
 	}
 }

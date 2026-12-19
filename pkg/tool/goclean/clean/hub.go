@@ -28,7 +28,7 @@ func Hub(
 		return e
 	}
 
-	git.Fetch(o.Directory)
+	git.Fetch(x, o.Directory)
 	hub.Run(x, c, namespace, repository)
 	hub.Image(x, c, namespace, repository)
 

@@ -1,6 +1,7 @@
 package crap
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/crap/attribution"
 	"github.com/funtimecoding/soil/pkg/crap/constant"
 	"github.com/funtimecoding/soil/pkg/crap/coverage"
@@ -12,6 +13,7 @@ import (
 )
 
 func Attribute(
+	x context.Context,
 	root string,
 	i *index.Index,
 	testPackages []string,
@@ -24,14 +26,15 @@ func Attribute(
 	for _, p := range testPackages {
 		directory := filepath.Join(work, join.Underscore(split.Slash(p)))
 		system.MakeDirectory(directory)
-		binary := coverage.Compile(root, directory, p, coverPackages)
+		binary := coverage.Compile(x, root, directory, p, coverPackages)
 
-		for _, t := range coverage.ListTests(binary) {
-			profile := coverage.RunTestAlone(root, binary, t, directory)
+		for _, t := range coverage.ListTests(x, binary) {
+			profile := coverage.RunTestAlone(x, root, binary, t, directory)
 			var keys []string
 
 			for _, k := range coverage.CoveredKeys(
 				coverage.Functions(
+					x,
 					root,
 					profile,
 				),

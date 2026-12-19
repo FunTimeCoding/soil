@@ -1,10 +1,18 @@
 package service
 
 import (
+	"github.com/funtimecoding/soil/pkg/errors/validation"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/store/record"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/filter"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/certificate_filter"
 )
 
-func (s *Service) Certificates(f *filter.Filter) ([]record.Record, error) {
+func (s *Service) Certificates(
+	f *certificate_filter.Filter,
+) ([]record.Record, error) {
+	if l := f.Criteria().Limit; l != nil && *l <= 0 {
+		return nil, validation.New(constant.LimitNotPositive)
+	}
+
 	return s.store.Certificates(f)
 }

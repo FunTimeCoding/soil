@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/store/record"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/types/record_query"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/history_convert"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/convert/history_convert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/model_context/history_tool/argument"
 	"github.com/mark3labs/mcp-go/mcp"
 )

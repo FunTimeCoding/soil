@@ -24,7 +24,7 @@ func (c *Client) GetChannelPosts(
 	var result []*client.Post
 
 	for _, v := range posts {
-		if !v.CreatedAt.Before(p.Since) {
+		if !v.CreateTime.Before(p.Since) {
 			result = append(result, v)
 		}
 	}

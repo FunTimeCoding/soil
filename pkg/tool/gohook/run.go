@@ -1,6 +1,7 @@
 package gohook
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/git/changed"
 	gitConstant "github.com/funtimecoding/soil/pkg/git/constant"
@@ -13,6 +14,7 @@ import (
 )
 
 func Run(
+	x context.Context,
 	c *configuration.Configuration,
 	o *option.Run,
 ) int {
@@ -26,7 +28,7 @@ func Run(
 		return 0
 	}
 
-	r := ResolveRange(c.Root, o)
+	r := ResolveRange(x, c.Root, o)
 
 	if r.None {
 		if o.Verbose {
@@ -36,7 +38,7 @@ func Run(
 		return 0
 	}
 
-	files := r.Files(c.Root)
+	files := r.Files(x, c.Root)
 	guard := o.Hook == gitConstant.HookPreCommit
 
 	for i, j := range jobs {
@@ -57,13 +59,13 @@ func Run(
 		var before []string
 
 		if guard {
-			before = changed.Unstaged(c.Root)
+			before = changed.Unstaged(x, c.Root)
 		}
 
 		e := run.New()
 		e.Panic = false
 		e.Directory = c.Root
-		e.Execute(systemConstant.Shell, systemConstant.ShellCommand, command)
+		e.Execute(x, systemConstant.Shell, systemConstant.ShellCommand, command)
 
 		if e.Error != nil {
 			console.Format(constant.JobFailed, o.Hook, i+1, command)
@@ -74,7 +76,7 @@ func Run(
 		if guard {
 			if touched := NewEntries(
 				before,
-				changed.Unstaged(c.Root),
+				changed.Unstaged(x, c.Root),
 			); len(touched) > 0 {
 				console.Format(
 					constant.JobModified,

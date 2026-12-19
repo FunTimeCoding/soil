@@ -18,7 +18,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/store"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/web"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/worker"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/worker/source_observer"
 	gonetboxdConstant "github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
 	"github.com/prometheus/client_golang/prometheus"
 )
@@ -41,9 +41,12 @@ func New(
 		netbox:      n,
 		netboxGuard: ng,
 		guards:      []*peer.Guard{kg},
-		collectors:  []atlas.Collector{kubernetes.New(k, kg), label.New(n, ng)},
-		logger:      l,
-		reporter:    r,
+		collectors: []atlas.Collector{
+			kubernetes.New(k, kg, l),
+			label.New(n, ng),
+		},
+		logger:   l,
+		reporter: r,
 	}
 
 	if o.Process != nil {
@@ -76,7 +79,14 @@ func New(
 	}
 
 	result.web = web.New(result.service)
-	result.clock = worker.New(result.service.Collect, o.Interval, l, m, r)
+	result.observer = source_observer.New(
+		result.service.Collect,
+		o.Interval,
+		l,
+		m,
+		r,
+	)
+	y.MustRegister(result.observer)
 	result.server = server.New(result.service, r, t)
 	result.modelContext = model_context.New(result.service, r, t, l)
 

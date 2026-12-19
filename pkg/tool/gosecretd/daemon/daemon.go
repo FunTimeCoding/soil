@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/server"
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/service"
-	"github.com/funtimecoding/soil/pkg/tool/gosecretd/watch"
+	"github.com/funtimecoding/soil/pkg/tool/gosecretd/worker/seal_observer"
 )
 
 type Daemon struct {
@@ -14,6 +14,6 @@ type Daemon struct {
 	guard        *peer.Guard
 	service      *service.Service
 	modelContext *model_context.Server
-	watch        *watch.Watch
+	observer     *seal_observer.Observer
 	server       *server.Server
 }

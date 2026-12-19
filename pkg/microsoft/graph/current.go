@@ -15,7 +15,7 @@ func (c *Client) current(
 ) (*oauth2.Token, error) {
 	c.lock.Lock()
 	defer c.lock.Unlock()
-	stored, found, e := c.store.FindToken()
+	stored, found, e := c.store.FindToken(x)
 
 	if e != nil {
 		return nil, fmt.Errorf("load graph token: %w", e)
@@ -47,7 +47,7 @@ func (c *Client) current(
 
 	c.token = t
 
-	if g := c.store.SaveToken(t); g != nil {
+	if g := c.store.SaveToken(context.WithoutCancel(x), t); g != nil {
 		return nil, fmt.Errorf("save graph token: %w", g)
 	}
 

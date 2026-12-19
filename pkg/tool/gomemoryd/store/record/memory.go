@@ -7,8 +7,8 @@ type Memory struct {
 	Description      string            `json:"description"`
 	Type             string            `json:"type"`
 	Scope            string            `json:"scope,omitempty"`
-	CreatedAt        string            `json:"created_at"`
-	UpdatedAt        string            `json:"updated_at"`
+	CreateTime       string            `json:"create_time"`
+	UpdateTime       string            `json:"update_time"`
 	IsActive         bool              `json:"is_active"`
 	Tags             []string          `json:"tags,omitempty"`
 	Metadata         map[string]string `json:"metadata,omitempty"`

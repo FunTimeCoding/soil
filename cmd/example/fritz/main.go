@@ -1,7 +1,10 @@
 package main
 
-import "github.com/funtimecoding/soil/pkg/fritz/example"
+import (
+	"github.com/funtimecoding/soil/pkg/fritz/example"
+	"github.com/funtimecoding/soil/pkg/interrupt"
+)
 
 func main() {
-	example.Inventory()
+	interrupt.Run(example.Inventory)
 }

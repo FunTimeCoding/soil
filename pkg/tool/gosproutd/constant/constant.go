@@ -36,7 +36,7 @@ const (
 	BumpDecision   = "bump_decision"
 
 	SessionParameter       = "session"
-	QuestionParameter      = "question"
+	PromptParameter        = "prompt"
 	DefaultActionParameter = "default_action"
 	OptionParameter        = "options"
 	FrameParameter         = "frames"
@@ -48,13 +48,15 @@ const (
 
 	IdentifierColumn = "identifier"
 
-	AnswerField = "answer"
+	PromptField    = "prompt"
+	InputField     = "input"
+	InputKindField = "input_kind"
 
 	SessionsTitle = "Sessions"
 	SessionsPath  = "/sessions"
 	SessionPath   = "/session"
 	DecisionPath  = "/decision"
-	AnswerPath    = "/answer"
+	DecidePath    = "/decide"
 	DismissPath   = "/dismiss"
 	ReplyPath     = "/reply"
 

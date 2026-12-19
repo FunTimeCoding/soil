@@ -1,7 +1,9 @@
 package service
 
-func (s *Service) WirelessAvailable() bool {
-	_, e := s.wireless()
+import "context"
+
+func (s *Service) WirelessAvailable(x context.Context) bool {
+	_, e := s.wireless(x)
 
 	return e == nil
 }

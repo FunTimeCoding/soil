@@ -7,7 +7,7 @@ import (
 
 func (p *Passkey) RecordUse(
 	c *webauthn.Credential,
-	usedAt time.Time,
+	useTime time.Time,
 ) {
 	p.UserPresent = c.Flags.UserPresent
 	p.UserVerified = c.Flags.UserVerified
@@ -15,5 +15,5 @@ func (p *Passkey) RecordUse(
 	p.BackupState = c.Flags.BackupState
 	p.SignCount = c.Authenticator.SignCount
 	p.CloneWarning = c.Authenticator.CloneWarning
-	p.LastUsedAt = usedAt
+	p.LastUseTime = useTime
 }

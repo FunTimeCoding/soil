@@ -7,8 +7,8 @@ import (
 
 func (s *Store) RecentImpressions(since string) ([]record.Impression, error) {
 	rows, e := s.database.Query(
-		`SELECT identifier, content, source, created_at
-		FROM impression WHERE created_at > ? ORDER BY identifier DESC`,
+		`SELECT identifier, content, source, create_time
+		FROM impression WHERE create_time > ? ORDER BY identifier DESC`,
 		since,
 	)
 
@@ -21,7 +21,7 @@ func (s *Store) RecentImpressions(since string) ([]record.Impression, error) {
 
 	for rows.Next() {
 		var i record.Impression
-		e := rows.Scan(&i.Identifier, &i.Content, &i.Source, &i.CreatedAt)
+		e := rows.Scan(&i.Identifier, &i.Content, &i.Source, &i.CreateTime)
 
 		if e != nil {
 			return nil, e

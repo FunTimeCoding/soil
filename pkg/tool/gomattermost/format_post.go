@@ -32,7 +32,7 @@ func formatPost(
 	}
 
 	s := status.New(f).String(
-		p.CreatedAt.Format(timeConstant.HourMinute),
+		p.CreateTime.Format(timeConstant.HourMinute),
 		p.Username,
 		lines[0],
 	)

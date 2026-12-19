@@ -10,5 +10,5 @@ func New(
 	trackers []*tracker.Tracker,
 	scores uint64,
 ) *Matched {
-	return &Matched{Updated: v.UpdatedAt, Trackers: trackers, Scores: scores}
+	return &Matched{Updated: v.UpdateTime, Trackers: trackers, Scores: scores}
 }

@@ -10,13 +10,13 @@ func toResponse(entries []entry.Entry) []server.EntryResponse {
 
 	for i, e := range entries {
 		r := server.EntryResponse{
-			Id:        int(e.Identifier),
-			Timestamp: e.Timestamp,
-			Action:    e.Action,
-			Actor:     e.Actor.Identifier,
-			ActorKind: e.Actor.Kind,
-			ActorName: e.ActorName,
-			CreatedAt: &e.CreatedAt,
+			Id:         int(e.Identifier),
+			Timestamp:  e.Timestamp,
+			Action:     e.Action,
+			Actor:      e.Actor.Identifier,
+			ActorKind:  e.Actor.Kind,
+			ActorName:  e.ActorName,
+			CreateTime: &e.CreateTime,
 		}
 
 		if e.System != "" {

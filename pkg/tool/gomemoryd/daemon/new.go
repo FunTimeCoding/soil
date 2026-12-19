@@ -3,6 +3,7 @@ package daemon
 import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational/lite/connection"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
@@ -13,7 +14,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/web"
 	goquerydConstant "github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
-	"github.com/funtimecoding/soil/pkg/worker"
 )
 
 func New(
@@ -48,7 +48,7 @@ func New(
 	)
 	result.modelContext = model_context.New(result.service, r, t, l)
 	result.web = web.New(result.service, r)
-	result.clock = worker.New(
+	result.clock = operation_clock.New(
 		result.service.Reconcile,
 		l,
 		r,

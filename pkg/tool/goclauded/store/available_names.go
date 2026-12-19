@@ -19,7 +19,7 @@ func (s *Store) AvailableNames() ([]string, error) {
 	var reserved []string
 
 	if e := s.database.Model(callsign_reservation.Stub()).Where(
-		fmt.Sprintf("%s > ?", constant.ReservedAt),
+		fmt.Sprintf("%s > ?", constant.ReserveTimeColumn),
 		s.clock().Add(-constant.CallsignReservationWindow),
 	).Pluck(constant.Callsign, &reserved).Error; e != nil {
 		return nil, e

@@ -18,23 +18,23 @@ func (x *Index) matches(
 		fmt.Sprintf(
 			`WITH matched AS MATERIALIZED (%s),
 			complete AS (
-				SELECT session, max(at) AS latest, count(DISTINCT row) AS hits
+				SELECT session, max(turn_time) AS latest, count(DISTINCT row) AS hits
 				FROM matched GROUP BY session
 				HAVING count(DISTINCT term) = ?
 				ORDER BY latest DESC LIMIT ?
 			),
 			scored AS (
-				SELECT m.row, m.session, count(DISTINCT m.term) AS terms, m.at
+				SELECT m.row, m.session, count(DISTINCT m.term) AS terms, m.turn_time
 				FROM matched m JOIN complete c ON c.session = m.session
 				GROUP BY m.row
 			),
 			ranked AS (
-				SELECT row, session, terms, at, row_number() OVER (
-					PARTITION BY session ORDER BY terms DESC, at DESC
+				SELECT row, session, terms, turn_time, row_number() OVER (
+					PARTITION BY session ORDER BY terms DESC, turn_time DESC
 				) AS position
 				FROM scored
 			)
-			SELECT c.session, c.latest, c.hits, b.identifier, b.role, b.kind, b.at, t.body
+			SELECT c.session, c.latest, c.hits, b.identifier, b.role, b.kind, b.turn_time, t.body
 			FROM ranked r
 			JOIN complete c ON c.session = r.session
 			JOIN block b ON b.rowid = r.row
@@ -55,7 +55,7 @@ func (x *Index) matches(
 	var current *conversation.Conversation
 
 	for rows.Next() {
-		var session, latest, identifier, role, kind, at, body string
+		var session, latest, identifier, role, kind, turnTime, body string
 		var count int
 
 		if f := rows.Scan(
@@ -65,7 +65,7 @@ func (x *Index) matches(
 			&identifier,
 			&role,
 			&kind,
-			&at,
+			&turnTime,
 			&body,
 		); f != nil {
 			return nil, f
@@ -78,7 +78,7 @@ func (x *Index) matches(
 
 		current.Hits = append(
 			current.Hits,
-			hit.New(identifier, role, kind, at, snippet(body, terms)),
+			hit.New(identifier, role, kind, turnTime, snippet(body, terms)),
 		)
 	}
 

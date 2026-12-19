@@ -36,7 +36,7 @@ func TestClientSeesResolutionByIdentifier(t *testing.T) {
 	s.SeedAlerts()
 	c := s.AlertClient()
 	s.Alertmanager.Remove("fp1")
-	s.Clock().Poll()
+	s.Observer().Poll()
 	result, e := c.GetAlerts(
 		t.Context(),
 		&client.GetAlertsParams{Identifier: new([]int{1, 2})},

@@ -47,7 +47,7 @@ func (s *Server) GetVersions(
 				MemoryIdentifier: int(v.MemoryIdentifier),
 				Name:             v.Name,
 				Description:      v.Description,
-				ChangedAt:        v.ChangedAt,
+				ChangeTime:       v.ChangeTime,
 				ChangeType:       v.ChangeType,
 				Source:           v.Source,
 			},

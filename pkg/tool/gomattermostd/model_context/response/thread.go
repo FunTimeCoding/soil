@@ -8,6 +8,6 @@ type Thread struct {
 	ReplyCount     int64          `json:"reply_count"`
 	UnreadReplies  int64          `json:"unread_replies"`
 	UnreadMentions int64          `json:"unread_mentions"`
-	LastReplyAt    string         `json:"last_reply_at"`
+	LastReplyTime  string         `json:"last_reply_time"`
 	Participants   []*Participant `json:"participants,omitempty"`
 }

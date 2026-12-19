@@ -14,7 +14,7 @@ func Listen(x context.Context) {
 		logger.New(x),
 		memory.New(),
 		assistant.WithSubscriber(
-			func(m *message.Message) {
+			func(_ context.Context, m *message.Message) {
 				if m.Event == nil {
 					console.Format("non-event message: %s\n", m.Type)
 

@@ -9,12 +9,13 @@ import (
 )
 
 func (c *Client) call(
+	x context.Context,
 	path string,
 	service string,
 	action string,
 ) ([]byte, error) {
 	return c.requester.Bytes(
-		context.Background(),
+		x,
 		request.New(http.MethodPost, path).
 			WithBody(
 				constant.ContentType,

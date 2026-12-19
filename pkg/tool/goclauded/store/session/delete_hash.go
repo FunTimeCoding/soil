@@ -13,7 +13,7 @@ func (s *Session) DeleteHash() string {
 				"%s|%d|%s",
 				s.Identifier,
 				s.TurnCount,
-				s.LastActiveAt.UTC().Format(time.RFC3339Nano),
+				s.LastActivityTime.UTC().Format(time.RFC3339Nano),
 			),
 		),
 	)

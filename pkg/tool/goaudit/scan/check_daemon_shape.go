@@ -26,7 +26,7 @@ func (s *Service) checkDaemonShape(
 		if owner, _, _ := strings.Cut(
 			name,
 			stringsConstant.Dot,
-		); owner == constant.WorkerPackage {
+		); owner == constant.ClockPackage {
 			s.addConcern(
 				constant.RunBuildsClockKey,
 				fmt.Sprintf(constant.RunBuildsClockText, name),

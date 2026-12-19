@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/git"
 	"github.com/funtimecoding/soil/pkg/git/constant"
@@ -27,7 +28,14 @@ func TestBranchIsMainOrDetachedHead(t *testing.T) {
 }
 
 func TestCommitTimesOutsideRepository(t *testing.T) {
-	_, e := git.CommitTimes(t.TempDir())
+	_, e := git.CommitTimes(t.Context(), t.TempDir())
+	assert.Error(t, e)
+}
+
+func TestCancelledCommitTimesNeverRunsGit(t *testing.T) {
+	x, cancel := context.WithCancel(t.Context())
+	cancel()
+	_, e := git.CommitTimes(x, git.FindDirectory())
 	assert.Error(t, e)
 }
 

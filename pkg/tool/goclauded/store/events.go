@@ -9,11 +9,11 @@ func (s *Store) Events(q *event_query.Query) ([]event.Event, error) {
 	g := s.database.Model(event.Stub())
 
 	if start, started := q.Window().Start(); started {
-		g = g.Where("created_at >= ?", start)
+		g = g.Where("create_time >= ?", start)
 	}
 
 	if end, ended := q.Window().End(); ended {
-		g = g.Where("created_at <= ?", end)
+		g = g.Where("create_time <= ?", end)
 	}
 
 	if len(q.Kinds()) == 1 {
@@ -24,7 +24,7 @@ func (s *Store) Events(q *event_query.Query) ([]event.Event, error) {
 
 	var result []event.Event
 
-	if e := g.Order("created_at DESC").Limit(q.Limit()).Offset(q.Offset()).Find(
+	if e := g.Order("create_time DESC").Limit(q.Limit()).Offset(q.Offset()).Find(
 		&result,
 	).Error; e != nil {
 		return nil, e

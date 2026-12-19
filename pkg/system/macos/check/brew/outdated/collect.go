@@ -1,13 +1,14 @@
 package outdated
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/system/macos/brew"
 	"github.com/funtimecoding/soil/pkg/system/macos/brew/formula"
 )
 
-func collect() []*formula.Formula {
+func collect(x context.Context) []*formula.Formula {
 	c := brew.New()
-	r := c.Outdated()
+	r := c.Outdated(x)
 	var result []*formula.Formula
 
 	for _, e := range r.Formulae {

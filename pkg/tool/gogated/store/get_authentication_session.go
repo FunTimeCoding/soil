@@ -23,8 +23,8 @@ func (s *Store) GetAuthenticationSession(
 	}
 
 	now := time.Now()
-	idle := now.Sub(row.LastUsedAt) > constant.AuthenticationIdleTimeToLive
-	absolute := now.Sub(row.CreatedAt) >
+	idle := now.Sub(row.LastUseTime) > constant.AuthenticationIdleTimeToLive
+	absolute := now.Sub(row.CreateTime) >
 		constant.AuthenticationAbsoluteTimeToLive
 
 	if idle || absolute {
@@ -33,10 +33,10 @@ func (s *Store) GetAuthenticationSession(
 		return nil, nil
 	}
 
-	row.LastUsedAt = now
+	row.LastUseTime = now
 	e = s.mapper.Model(authentication_session.Stub()).
 		Where("identifier = ?", identifier).
-		Update("last_used_at", now).Error
+		Update(constant.LastUseTimeColumn, now).Error
 
 	if e != nil {
 		return nil, e

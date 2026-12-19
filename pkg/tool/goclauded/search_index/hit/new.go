@@ -4,14 +4,14 @@ func New(
 	identifier string,
 	role string,
 	kind string,
-	at string,
+	turnTime string,
 	snippet string,
 ) *Hit {
 	return &Hit{
 		Identifier: identifier,
 		Role:       role,
 		Kind:       kind,
-		At:         at,
+		TurnTime:   turnTime,
 		Snippet:    snippet,
 	}
 }

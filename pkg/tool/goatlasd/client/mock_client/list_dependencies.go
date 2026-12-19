@@ -3,11 +3,12 @@ package mock_client
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/generated/client"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/dependency_filter"
 )
 
 func (c *Client) ListDependencies(
 	_ context.Context,
-	place string,
+	f *dependency_filter.Filter,
 ) ([]client.Dependency, error) {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
@@ -16,10 +17,11 @@ func (c *Client) ListDependencies(
 		return nil, c.Failure
 	}
 
+	host := f.Criteria().Host
 	result := []client.Dependency{}
 
 	for _, d := range c.DependencyList {
-		if place == "" || d.HostName != nil && *d.HostName == place {
+		if host == nil || d.HostName != nil && *d.HostName == *host {
 			result = append(result, d)
 		}
 	}

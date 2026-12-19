@@ -32,7 +32,7 @@ func (s *Server) GetChannel(
 	}
 
 	if ch.LastPostAt > 0 {
-		result["last_post_at"] = formatMilli(ch.LastPostAt)
+		result["last_post_time"] = formatMilli(ch.LastPostAt)
 	}
 
 	return response.SuccessAny(result)

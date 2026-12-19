@@ -11,7 +11,7 @@ func (s *Store) ReserveCallsign() (string, error) {
 	now := s.clock()
 
 	if e := s.database.Where(
-		"reserved_at <= ?",
+		"reserve_time <= ?",
 		now.Add(-constant.CallsignReservationWindow),
 	).Delete(callsign_reservation.Stub()).Error; e != nil {
 		return "", e

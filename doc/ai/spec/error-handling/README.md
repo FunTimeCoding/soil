@@ -111,7 +111,8 @@ it on unchanged; `classify.Class` tries `remediable` first, and a guard doesn't
 count it as an outage. A layer wraps only what it can name: a timeout it can't
 explain stays a timeout. `Expected() true` remains for what is expected and has
 no remedy, such as a caller that left, or a package that does not load while
-its files are still changing (`go:pkg/errors/load_failure`).
+its files, or those of a package it imports from the working trees, are still
+changing (`go:pkg/errors/load_failure`).
 
 ## An answer it cannot give
 

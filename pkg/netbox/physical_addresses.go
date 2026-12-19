@@ -3,7 +3,6 @@ package netbox
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
-	"github.com/funtimecoding/soil/pkg/netbox/constant"
 	"github.com/funtimecoding/soil/pkg/netbox/generated/client"
 	"github.com/funtimecoding/soil/pkg/netbox/physical_address"
 )
@@ -13,23 +12,14 @@ func (c *Client) PhysicalAddresses(x context.Context) ([]*physical_address.Addre
 		return c.cache.PhysicalAddresses, nil
 	}
 
-	var result []netbox.MACAddress
-	var offset int32
+	result, e := everyPage(
+		func(limit int32, offset int32) ([]netbox.MACAddress, bool, error) {
+			return c.physicalAddressesPage(x, limit, offset)
+		},
+	)
 
-	for {
-		page, e := c.physicalAddressesOffset(x, offset)
-
-		if e != nil {
-			return nil, e
-		}
-
-		result = append(result, page...)
-
-		if len(page) < int(constant.PageLimit) {
-			break
-		}
-
-		offset += constant.PageLimit
+	if e != nil {
+		return nil, e
 	}
 
 	if len(result) == 0 {

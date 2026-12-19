@@ -11,10 +11,10 @@ func listZones(c *technitium.Client) *cobra.Command {
 		Use:   "list-zones",
 		Short: "List all authoritative zones",
 		Run: func(
-			_ *cobra.Command,
+			o *cobra.Command,
 			_ []string,
 		) {
-			for _, z := range c.MustZones() {
+			for _, z := range c.MustZones(o.Context()) {
 				console.Format(
 					"%s (%s) internal=%v\n",
 					z.Name,

@@ -12,16 +12,16 @@ func (s *Server) GetSummary(
 ) (server.GetSummaryResponseObject, error) {
 	o := summary_option.New()
 
-	if r.Params.Since != nil {
-		o.Start = *r.Params.Since
+	if r.Params.Start != nil {
+		o.Start = *r.Params.Start
 	}
 
-	if r.Params.Until != nil {
-		o.End = *r.Params.Until
+	if r.Params.End != nil {
+		o.End = *r.Params.End
 	}
 
-	if r.Params.GroupBy != nil {
-		o.GroupBy = string(*r.Params.GroupBy)
+	if r.Params.Dimension != nil {
+		o.Dimension = string(*r.Params.Dimension)
 	}
 
 	rows, e := s.service.Summary(o)

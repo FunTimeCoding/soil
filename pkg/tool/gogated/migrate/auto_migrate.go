@@ -21,6 +21,7 @@ import (
 )
 
 func AutoMigrate(d *gorm.DB) {
+	renameMomentColumns(d)
 	errors.PanicOnError(d.AutoMigrate(client.Stub()))
 	errors.PanicOnError(d.AutoMigrate(authorization_code.Stub()))
 	errors.PanicOnError(d.AutoMigrate(access_token.Stub()))

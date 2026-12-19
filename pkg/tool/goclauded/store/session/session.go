@@ -23,10 +23,10 @@ type Session struct {
 	SessionTimestamp string     `gorm:"column:session_timestamp"`
 	TimedOut         string     `gorm:"column:timed_out"`
 	LastSeen         time.Time  `gorm:"column:last_seen"`
-	LastPromptAt     *time.Time `gorm:"column:last_prompt_at"`
-	LastTurnEndAt    *time.Time `gorm:"column:last_turn_end_at"`
-	StartedAt        time.Time  `gorm:"column:started_at"`
-	LastActiveAt     time.Time  `gorm:"column:last_active_at"`
-	ClosedAt         *time.Time `gorm:"column:closed_at"`
+	LastPromptTime   *time.Time `gorm:"column:last_prompt_time"`
+	LastTurnEndTime  *time.Time `gorm:"column:last_turn_end_time"`
+	StartTime        time.Time  `gorm:"column:start_time"`
+	LastActivityTime time.Time  `gorm:"column:last_activity_time"`
+	CloseTime        *time.Time `gorm:"column:close_time"`
 	ClosedReason     string     `gorm:"column:closed_reason"`
 }
