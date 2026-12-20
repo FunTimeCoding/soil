@@ -2,7 +2,7 @@ package service
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/cluster"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/external/cluster_client"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/describe_result"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/request"
 )
@@ -16,7 +16,7 @@ func (s *Service) DescribeResource(
 		s,
 		x,
 		clusterName,
-		func(c *cluster.Cluster) (*describe_result.Result, error) {
+		func(c *cluster_client.Client) (*describe_result.Result, error) {
 			return c.ResourceDescription(x, q)
 		},
 	)

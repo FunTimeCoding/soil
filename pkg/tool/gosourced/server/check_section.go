@@ -6,24 +6,6 @@ import (
 )
 
 func checkSection(r *output.Results) server.CheckSection {
-	entries := make([]server.CheckConcern, 0, len(r.Entries))
-
-	for _, c := range r.Entries {
-		entries = append(
-			entries,
-			server.CheckConcern{
-				Key:      c.Key,
-				Text:     c.Text,
-				Path:     c.Path,
-				Type:     c.Type,
-				Line:     c.Line,
-				LineText: c.LineText,
-				Fixed:    c.Fixed,
-				Planned:  c.Planned,
-			},
-		)
-	}
-
 	unchecked := make([]server.CheckUnchecked, 0, len(r.Unchecked))
 
 	for _, u := range r.Unchecked {
@@ -40,7 +22,7 @@ func checkSection(r *output.Results) server.CheckSection {
 
 	return server.CheckSection{
 		Header:    r.Header,
-		Entries:   entries,
+		Entries:   checkConcerns(r.Entries),
 		Unchecked: unchecked,
 	}
 }

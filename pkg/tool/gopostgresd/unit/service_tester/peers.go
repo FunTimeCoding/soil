@@ -8,7 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/postgres/face"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
 )
 
 func (o *Tester) peers() *pool.Pool[instance.Instance, *instance.Instance, *instance_client.Client[face.PostgresClient]] {

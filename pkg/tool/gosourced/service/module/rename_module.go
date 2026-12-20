@@ -3,6 +3,7 @@ package module
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 )
@@ -15,10 +16,17 @@ func (s *Service) RenameModule(
 	force bool,
 	dryRun bool,
 ) (*output.Results, error) {
+	contract := constant.CompilingTree
+
+	if force {
+		contract = constant.IntermediateStep
+	}
+
 	return s.commit.Transact(
 		x,
 		directory,
 		nil,
+		contract,
 		dryRun,
 		func(
 			v *view.View,

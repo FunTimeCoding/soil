@@ -30,5 +30,5 @@ func TestAdministratorSignsInThroughOwnClient(t *testing.T) {
 func TestClientPageWithoutSessionSendsToSignIn(t *testing.T) {
 	status, location := flow_tester.New(t).UnsignedPage()
 	assert.Integer(t, http.StatusFound, status)
-	assert.String(t, "/sign-in?return=%2F", location)
+	assert.String(t, "/login?return=%2F", location)
 }

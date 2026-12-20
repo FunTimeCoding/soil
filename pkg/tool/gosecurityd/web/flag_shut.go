@@ -2,6 +2,7 @@ package web
 
 import (
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/remediation_subject"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/web/flag_page"
 	"net/http"
 )
@@ -11,7 +12,9 @@ func (s *Server) flagShut(
 	r *http.Request,
 ) {
 	row, e := s.overview.Flagged(
-		r.URL.Query().Get(generativeConstant.ParameterIdentifier),
+		remediation_subject.Subject(
+			r.URL.Query().Get(generativeConstant.ParameterIdentifier),
+		),
 	)
 
 	if e != nil {

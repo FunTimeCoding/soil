@@ -25,7 +25,7 @@ func TestShutdownRecordsHostOffline(t *testing.T) {
 func TestStartRecordsHostActive(t *testing.T) {
 	o := service_tester.Intent(t)
 	v := o.Service()
-	o.Alfa().SetPower(bandConstant.PowerOffSoft, bandConstant.PowerOn)
+	o.Alfa().SetPower(bandConstant.PowerOffSoft, bandConstant.PowerRunning)
 	c, e := v.Power(t.Context(), "alfa", constant.OperationStart, false)
 	assert.FatalOnError(t, e)
 	assert.String(t, "active", *o.Netbox.Updated["alfa"].Status)
@@ -35,7 +35,7 @@ func TestStartRecordsHostActive(t *testing.T) {
 func TestRefusedPowerRequestRecordsNothing(t *testing.T) {
 	o := service_tester.Intent(t)
 	v := o.Service()
-	o.Alfa().SetPower(bandConstant.PowerOn, service_tester.HardStates()...)
+	o.Alfa().SetPower(bandConstant.PowerRunning, service_tester.HardStates()...)
 	_, e := v.Power(t.Context(), "alfa", constant.OperationShutdown, false)
 	assert.Error(t, e)
 	assert.Count(t, 0, o.Netbox.Updated)
@@ -54,7 +54,9 @@ func TestRebootRecordsNothing(t *testing.T) {
 func TestPowerActionWithoutSwitchRecordsNothing(t *testing.T) {
 	o := service_tester.New(t)
 	v := o.Service()
-	o.Alfa().SetPower(bandConstant.PowerOn, service_tester.RunningStates()...)
+	o.Alfa().SetPower(
+		bandConstant.PowerRunning,
+		service_tester.RunningStates()...)
 	c, e := v.Power(t.Context(), "alfa", constant.OperationShutdown, false)
 	assert.FatalOnError(t, e)
 	assert.Integers(t, []int{12}, o.Alfa().Requested())

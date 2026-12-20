@@ -159,8 +159,109 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /api/parameter/addition:
+    post:
+      operationId: postParameterAddition
+      description: >-
+        Add a parameter to functions and methods and pass an argument at every
+        call site, in the module and the modules replacing it - the
+        add_parameters rewrite, for callers that outlast an MCP call. A method
+        named by its interface takes the parameter across its family.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdditionRequest"
+      responses:
+        "200":
+          description: What was changed, or with dry_run what would be.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdditionResponse"
+        "400":
+          description: >-
+            The request or the rewrite was refused; the error lists every
+            refusal, one per line.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: The module is not in the inventory.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: The rewrite could not run.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
+    AdditionRequest:
+      type: object
+      required:
+      - module
+      - functions
+      properties:
+        module:
+          type: string
+          description: Module name from the gosourced inventory.
+        functions:
+          type: array
+          items:
+            $ref: "#/components/schemas/AdditionFunction"
+        imports:
+          type: array
+          items:
+            type: string
+          description: Package paths the type or arguments may name that the module does not load.
+        dry_run:
+          type: boolean
+          description: Report what would change without writing anything.
+    AdditionFunction:
+      type: object
+      required:
+      - package_path
+      - name
+      - parameter
+      - type
+      - position
+      - argument
+      properties:
+        package_path:
+          type: string
+        name:
+          type: string
+        receiver:
+          type: string
+          description: Receiver type for methods; the interface, for a method's family.
+        parameter:
+          type: string
+        type:
+          type: string
+        position:
+          type: integer
+        argument:
+          type: string
+        alternatives:
+          type: array
+          items:
+            type: string
+          description: Expressions tried in order where the argument does not resolve or is not assignable.
+    AdditionResponse:
+      type: object
+      required:
+      - concerns
+      properties:
+        concerns:
+          type: array
+          items:
+            $ref: "#/components/schemas/CheckConcern"
     CheckRequest:
       type: object
       required:

@@ -385,18 +385,18 @@ type Device struct {
 
 	// LocalContext The device's own context data, merged over every configuration context.
 	LocalContext *map[string]interface{} `json:"localContext,omitempty"`
-	Name         string                  `json:"name"`
 
-	// OutOfBandAddress The address its out-of-band controller (AMT, IPMI) answers on, on a management-only interface.
-	OutOfBandAddress *string   `json:"outOfBandAddress,omitempty"`
-	PrimaryAddress   *string   `json:"primaryAddress,omitempty"`
-	Role             *string   `json:"role,omitempty"`
-	Serial           *string   `json:"serial,omitempty"`
-	Site             *string   `json:"site,omitempty"`
-	Status           *string   `json:"status,omitempty"`
-	Tags             *[]string `json:"tags,omitempty"`
-	Tenant           *string   `json:"tenant,omitempty"`
-	Type             *string   `json:"type,omitempty"`
+	// ManagementAddress The address its out-of-band controller (AMT, IPMI) answers on, on a management-only interface.
+	ManagementAddress *string   `json:"managementAddress,omitempty"`
+	Name              string    `json:"name"`
+	PrimaryAddress    *string   `json:"primaryAddress,omitempty"`
+	Role              *string   `json:"role,omitempty"`
+	Serial            *string   `json:"serial,omitempty"`
+	Site              *string   `json:"site,omitempty"`
+	Status            *string   `json:"status,omitempty"`
+	Tags              *[]string `json:"tags,omitempty"`
+	Tenant            *string   `json:"tenant,omitempty"`
+	Type              *string   `json:"type,omitempty"`
 }
 
 // DeviceRole defines model for DeviceRole.
@@ -650,11 +650,11 @@ type UpdateDeviceRequest struct {
 	// Location Location name to assign (must already exist).
 	Location *string `json:"location,omitempty"`
 
+	// ManagementAddress Address its out-of-band controller (AMT, IPMI) answers on, to set as the management address (must be assigned to the device).
+	ManagementAddress *string `json:"managementAddress,omitempty"`
+
 	// Name New device name.
 	Name *string `json:"name,omitempty"`
-
-	// OutOfBandAddress Address to set as out-of-band (must be assigned to the device).
-	OutOfBandAddress *string `json:"outOfBandAddress,omitempty"`
 
 	// Platform Platform name to assign (must already exist).
 	Platform *string `json:"platform,omitempty"`

@@ -10,8 +10,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/client"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd"
 	gogitlabdConstant "github.com/funtimecoding/soil/pkg/tool/gogitlabd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/option"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/instance"
 )
 
 func main() {

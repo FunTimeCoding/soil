@@ -1,7 +1,7 @@
 package store
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/store/subscription"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/model/subscription"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/subscription_query"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/watched_request"
 )

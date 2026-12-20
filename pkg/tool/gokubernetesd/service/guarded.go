@@ -3,14 +3,14 @@ package service
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/peer"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/cluster"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/external/cluster_client"
 )
 
 func guarded[T any](
 	s *Service,
 	x context.Context,
 	clusterName string,
-	f func(*cluster.Cluster) (T, error),
+	f func(*cluster_client.Client) (T, error),
 ) (T, error) {
 	var result T
 	c, e := s.Cluster(clusterName)

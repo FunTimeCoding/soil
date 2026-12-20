@@ -1,5 +1,7 @@
 package registered_worker
 
-func (w *Worker) Start() {
-	w.Face.Start()
+import "context"
+
+func (w *Worker) Start(x context.Context) {
+	w.Face.Start(x)
 }

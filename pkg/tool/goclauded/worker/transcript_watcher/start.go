@@ -1,11 +1,12 @@
 package transcript_watcher
 
 import (
+	"context"
 	"github.com/fsnotify/fsnotify"
 	"github.com/funtimecoding/soil/pkg/errors"
 )
 
-func (w *Watcher) Start() {
+func (w *Watcher) Start(x context.Context) {
 	w.started.Do(
 		func() {
 			n, e := fsnotify.NewWatcher()

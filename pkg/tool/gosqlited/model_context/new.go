@@ -7,10 +7,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/inventory/instance_tool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/backup"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/catalog"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/query"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/types/instance"
 )
 
 func New(

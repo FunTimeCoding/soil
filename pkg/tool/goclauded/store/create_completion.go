@@ -9,7 +9,8 @@ func (s *Store) CreateCompletion(
 	topic string,
 	summary string,
 ) error {
-	return s.database.Create(
-		completion.New(sessionIdentifier, name, kind, topic, summary),
-	).Error
+	c := completion.New(sessionIdentifier, name, kind, topic, summary)
+	c.CompleteTime = s.clock()
+
+	return s.database.Create(c).Error
 }

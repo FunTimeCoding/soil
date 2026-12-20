@@ -1,8 +1,8 @@
 package peer
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/lifecycle/cancel_scope"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer/outage_tracker"
 	"sync"
@@ -19,8 +19,7 @@ type Guard struct {
 	minimum  time.Duration
 	maximum  time.Duration
 	wake     chan struct{}
-	context  context.Context
-	cancel   context.CancelFunc
+	scope    *cancel_scope.Scope
 	clock    func() time.Time
 	mutex    sync.Mutex
 	served   bool

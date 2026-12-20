@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/convert"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/served_chain"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/external/served_chain"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/certificate_check"
 )
 

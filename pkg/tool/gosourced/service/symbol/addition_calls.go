@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/concern_line"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/addition"
+	"go/ast"
 	"go/token"
 	"go/types"
 	"golang.org/x/tools/go/ast/astutil"
@@ -23,6 +24,13 @@ func additionCalls(
 	r *output.Results,
 ) []*addition.Call {
 	var result []*addition.Call
+	gaining := map[*ast.FuncDecl]*addition.Target{}
+
+	for _, t := range targets {
+		if t.Declaration != nil {
+			gaining[t.Declaration] = t
+		}
+	}
 
 	for _, t := range targets {
 		count := t.Function.Type().(*types.Signature).Params().Len()
@@ -75,45 +83,27 @@ func additionCalls(
 				}
 			}
 
-			argument, qualifiers, e := evaluate(
+			chosen, qualifiers, refusal := callArgument(
 				set,
 				owner,
-				call.Pos(),
-				t.Addition.Argument,
-				false,
+				call,
+				t,
+				gaining[enclosingDeclaration(path)],
 				names,
 				explicit,
 				index,
 			)
 
-			if e != nil {
+			if refusal != "" {
 				concern_line.Add(
 					r,
 					set,
 					call.Pos(),
 					constant.ConcernValidation,
 					false,
-					"%s: argument %s does not resolve here: %s",
+					"%s: %s",
 					t.Function.Name(),
-					t.Addition.Argument,
-					e,
-				)
-
-				continue
-			}
-
-			if !types.AssignableTo(argument, t.Type) {
-				concern_line.Add(
-					r,
-					set,
-					call.Pos(),
-					constant.ConcernValidation,
-					false,
-					"%s: argument %s (%s) is not assignable to %s",
-					t.Function.Name(),
-					t.Addition.Argument,
-					argument,
-					t.Type,
+					refusal,
 				)
 
 				continue
@@ -121,11 +111,13 @@ func additionCalls(
 
 			result = append(
 				result,
-				addition.NewCall(t, owner, file, call, qualifiers),
+				addition.NewCall(t, owner, file, call, qualifiers, chosen),
 			)
 		}
 
-		checkInterfaceSatisfaction(all, set, t.Function, r)
+		if !t.Family {
+			checkInterfaceSatisfaction(all, set, t.Function, r)
+		}
 	}
 
 	return result

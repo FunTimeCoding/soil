@@ -3,6 +3,7 @@ package model_context
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/concern_text"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/model_context/argument"
 	"github.com/mark3labs/mcp-go/mcp"
 )
@@ -33,7 +34,7 @@ func (s *Server) findLiterals(
 	}
 
 	if literals == nil {
-		return response.Fail("%s", formatConcerns(r.Entries))
+		return response.Fail("%s", concern_text.Join(r.Entries))
 	}
 
 	return response.SuccessAny(literals)

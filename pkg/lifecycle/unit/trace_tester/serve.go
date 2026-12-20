@@ -19,7 +19,7 @@ func (o *Tester) Serve(setup func(*guard.Mux)) int {
 		server.New(identity.Example(), option.New(""), memory.New(), setup).
 			WithListener(n),
 	)
-	l.Run()
+	l.Run(o.t.Context())
 	o.t.Cleanup(l.Close)
 	assert.Listen(o.t, p)
 

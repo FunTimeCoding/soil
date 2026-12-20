@@ -6,13 +6,13 @@ import (
 	nextcloud "github.com/funtimecoding/soil/pkg/nextcloud/face"
 	"github.com/funtimecoding/soil/pkg/peer"
 	metric "github.com/funtimecoding/soil/pkg/prometheus/face"
-	"github.com/funtimecoding/soil/pkg/tool/godashboardd/board"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/store"
+	"github.com/funtimecoding/soil/pkg/tool/godashboardd/types/board_definition"
 	"sync"
 )
 
 type Service struct {
-	board           *board.Board
+	board           *board_definition.Definition
 	store           *store.Store
 	prometheus      metric.PrometheusClient
 	prometheusGuard *peer.Guard

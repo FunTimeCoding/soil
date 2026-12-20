@@ -5,10 +5,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/port_forward"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/port_forward/registry"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/port_forward"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/request"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/unit/service_tester"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/worker/forward_supervisor"
 	"testing"
 	"time"
 )
@@ -43,7 +43,7 @@ func TestStoppingUnknownPortForwardIsNotFound(t *testing.T) {
 }
 
 func TestStoppingPortForwardEndsItAndForgetsIt(t *testing.T) {
-	r := registry.New()
+	r := forward_supervisor.New()
 	t.Cleanup(r.Close)
 	f := port_forward.New(
 		"pod-charlie-8080",
@@ -60,7 +60,7 @@ func TestStoppingPortForwardEndsItAndForgetsIt(t *testing.T) {
 }
 
 func TestClosingRegistryStopsEveryPortForward(t *testing.T) {
-	r := registry.New()
+	r := forward_supervisor.New()
 	f := port_forward.New("pod-delta-8080", "pod/delta", "default", 8080, 80)
 	g := port_forward.New("pod-echo-8081", "pod/echo", "default", 8081, 80)
 	r.Launch(f, func() { <-f.Stopping() })
@@ -72,7 +72,7 @@ func TestClosingRegistryStopsEveryPortForward(t *testing.T) {
 }
 
 func TestPortForwardThatEndsOnItsOwnLeavesRegistry(t *testing.T) {
-	r := registry.New()
+	r := forward_supervisor.New()
 	f := port_forward.New("pod-hotel-8080", "pod/hotel", "default", 8080, 80)
 	r.Launch(f, func() {})
 	r.Close()

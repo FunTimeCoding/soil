@@ -1,3 +1,5 @@
 package stopper
 
-func (s *Stopper) Start() {}
+import "context"
+
+func (s *Stopper) Start(x context.Context) {}

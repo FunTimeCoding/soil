@@ -13,7 +13,8 @@ plumbing is `pkg/inventory/`; gobserved is one to copy, and
 
 ## The instance type
 
-The daemon's `instance` package holds the instance struct. Credentials live in
+The daemon's `<path>/types/instance/` package holds the instance struct, as
+`go:pkg/tool/gobserved/types/instance.Instance` does. Credentials live in
 the instance rather than in environment variables, so each instance
 authenticates on its own. `InstanceName()` and `InstanceHost()` on the pointer
 receiver make it an inventory entry, `InstanceHost()` returning what
@@ -59,7 +60,12 @@ client. Services get the pool, and surfaces get the inventory and the
 selection (`service-tool/daemon.md`).
 
 A pool builds an instance's client on first use from the daemon's build
-function and keeps it. A failed build isn't kept, so the next call retries,
+function and keeps it. What it keeps is a
+`go:pkg/inventory/instance_client.Client` - the client of the outside system
+and that instance's guard together. The raw client stays private: a service
+calls it only through `instance_client.Guarded` or `instance_client.Attempt`,
+so no call can pass the guard, and the daemon hands each instance's `Guard()`
+to `Workers()`. A failed build isn't kept, so the next call retries,
 and a name outside the inventory is `not_found`. `Forget(instance, c)` closes
 and drops that client, so the next call builds a new one. The daemon's
 `Close()` closes each pool, which closes every client it built that has a

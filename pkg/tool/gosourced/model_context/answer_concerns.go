@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/concern_text"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 
@@ -20,8 +21,8 @@ func answerConcerns(r *output.Results) (*mcp.CallToolResult, error) {
 	}
 
 	if len(unfixed) > 0 {
-		return response.Fail("%s", formatConcerns(unfixed))
+		return response.Fail("%s", concern_text.Join(unfixed))
 	}
 
-	return response.Success(formatConcerns(fixed))
+	return response.Success(concern_text.Join(fixed))
 }

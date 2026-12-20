@@ -10,7 +10,7 @@ func (r *OpeningRow) Response() gomponents.Node {
 	return gomponents.Group(
 		[]gomponents.Node{
 			r.detailRow(),
-			html.Template(r.row(extended.OutOfBand("true"))),
+			html.Template(r.row(extended.Piggyback("true"))),
 		},
 	)
 }

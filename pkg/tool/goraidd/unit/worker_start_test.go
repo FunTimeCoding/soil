@@ -13,7 +13,7 @@ func TestWorkerStartedBeforeLogCacheSyncsItOnArrival(t *testing.T) {
 	o := service_tester.New(t)
 	s := o.Service()
 	w := o.Watcher(s)
-	w.Start()
+	w.Start(t.Context())
 	defer w.Close()
 	time.Sleep(50 * time.Millisecond)
 	service_tester.WriteLogCache(o.LogCache, "20261024-201500.zevtc")
@@ -29,7 +29,7 @@ func TestWorkerStartedBeforeLogCacheSyncsItOnArrival(t *testing.T) {
 func TestWorkerClosesSafelyTwice(t *testing.T) {
 	o := service_tester.New(t)
 	w := o.Watcher(o.Service())
-	w.Start()
+	w.Start(t.Context())
 	w.Close()
 	w.Close()
 }
@@ -40,7 +40,7 @@ func TestClosedWorkerHasStopped(t *testing.T) {
 		service_tester.WithLogCache(filepath.Join(t.TempDir(), "missing")),
 	)
 	w := o.Watcher(o.Service())
-	w.Start()
+	w.Start(t.Context())
 	w.Close()
 	closed := len(o.Reporter.Events())
 	time.Sleep(100 * time.Millisecond)
@@ -53,7 +53,7 @@ func TestWorkerThatCannotWatchReportsInsteadOfCrashing(t *testing.T) {
 		service_tester.WithLogCache(filepath.Join(t.TempDir(), "missing")),
 	)
 	w := o.Watcher(o.Service())
-	w.Start()
+	w.Start(t.Context())
 	deadline := time.Now().Add(2 * time.Second)
 
 	for time.Now().Before(deadline) && len(o.Reporter.Events()) < 2 {
@@ -74,7 +74,7 @@ func TestFailedStartUpStepLeavesNextOnesRunning(t *testing.T) {
 	old := time.Now().AddDate(0, 0, -30)
 	assert.FatalOnError(t, os.Chtimes(expired, old, old))
 	w := o.Watcher(o.Service())
-	w.Start()
+	w.Start(t.Context())
 	defer w.Close()
 	deadline := time.Now().Add(2 * time.Second)
 

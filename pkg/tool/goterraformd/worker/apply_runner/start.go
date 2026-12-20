@@ -1,5 +1,7 @@
 package apply_runner
 
-func (r *Runner) Start() {
-	r.provision.Start()
+import "context"
+
+func (r *Runner) Start(x context.Context) {
+	r.provision.Start(x)
 }

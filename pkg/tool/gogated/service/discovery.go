@@ -13,7 +13,11 @@ func (s *Service) Discovery() *response.Discovery {
 	d.TokenEndpoint = fmt.Sprintf("%s/token", s.issuer)
 	d.SigningKeysLocator = fmt.Sprintf("%s/jwks", s.issuer)
 	d.RegistrationEndpoint = fmt.Sprintf("%s/register", s.issuer)
-	d.EndSessionEndpoint = fmt.Sprintf("%s%s", s.issuer, constant.LogoutPath)
+	d.EndSessionEndpoint = fmt.Sprintf(
+		"%s%s",
+		s.issuer,
+		constant.EndSessionPath,
+	)
 	d.UserDetailEndpoint = fmt.Sprintf(
 		"%s%s",
 		s.issuer,

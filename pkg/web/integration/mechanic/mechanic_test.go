@@ -25,7 +25,7 @@ func TestEventAfterRequestResetsForm(t *testing.T) {
 	b.WaitCondition("document.querySelector('#note-input').value === ''")
 }
 
-func TestEventOutOfBandSwap(t *testing.T) {
+func TestEventPiggybackSwap(t *testing.T) {
 	address := mechanic_tester.Serve(t)
 	b := browser_tester.New(t)
 	b.Navigate(join.Empty(address, constant.NotifyPath))

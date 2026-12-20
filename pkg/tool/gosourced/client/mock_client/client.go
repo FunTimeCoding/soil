@@ -6,13 +6,15 @@ import (
 )
 
 type Client struct {
-	mutex   sync.Mutex
-	Usage   client.Usage
-	Check   client.CheckResponse
-	Diff    client.DiffResponse
-	Removed []string
-	Asked   []string
-	Failure error
-	Probe   error
-	Closed  int
+	mutex    sync.Mutex
+	Usage    client.Usage
+	Check    client.CheckResponse
+	Diff     client.DiffResponse
+	Addition client.AdditionResponse
+	Added    []client.AdditionRequest
+	Removed  []string
+	Asked    []string
+	Failure  error
+	Probe    error
+	Closed   int
 }

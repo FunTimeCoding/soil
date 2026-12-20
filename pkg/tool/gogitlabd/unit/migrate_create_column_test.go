@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational/lite"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/migrate"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/store/subscription"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/model/subscription"
 	"testing"
 )
 

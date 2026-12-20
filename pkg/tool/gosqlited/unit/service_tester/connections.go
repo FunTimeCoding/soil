@@ -3,8 +3,8 @@ package service_tester
 import (
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/face"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/option"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/types/instance"
 )
 
 func (o *Tester) connections() *pool.Pool[instance.Instance, *instance.Instance, face.Connection] {

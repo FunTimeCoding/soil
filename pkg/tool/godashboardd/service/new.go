@@ -6,12 +6,12 @@ import (
 	nextcloud "github.com/funtimecoding/soil/pkg/nextcloud/face"
 	"github.com/funtimecoding/soil/pkg/peer"
 	metric "github.com/funtimecoding/soil/pkg/prometheus/face"
-	"github.com/funtimecoding/soil/pkg/tool/godashboardd/board"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/store"
+	"github.com/funtimecoding/soil/pkg/tool/godashboardd/types/board_definition"
 )
 
 func New(
-	b *board.Board,
+	b *board_definition.Definition,
 	s *store.Store,
 	p metric.PrometheusClient,
 	prometheusGuard *peer.Guard,

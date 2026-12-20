@@ -19,7 +19,7 @@ func Client(
 		s.Issuer(),
 		r.Identifier,
 		r.Secret,
-		constant.SignInPath,
+		constant.LoginPath,
 		r.Redirect,
 		client.DeriveKey("secret"),
 	)

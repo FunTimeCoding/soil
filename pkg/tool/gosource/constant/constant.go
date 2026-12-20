@@ -9,11 +9,21 @@ var Identity = identity.New(
 )
 
 const (
-	ModuleFlag = "module"
-	SourceFlag = "source"
-	TargetFlag = "target"
-	TextFlag   = "text"
-	MethodFlag = "method"
+	ModuleFlag      = "module"
+	SourceFlag      = "source"
+	TargetFlag      = "target"
+	TextFlag        = "text"
+	MethodFlag      = "method"
+	PackageFlag     = "package"
+	NameFlag        = "name"
+	ReceiverFlag    = "receiver"
+	ParameterFlag   = "parameter"
+	TypeFlag        = "type"
+	PositionFlag    = "position"
+	ArgumentFlag    = "argument"
+	AlternativeFlag = "alternative"
+	ImportFlag      = "import"
+	DryRunFlag      = "dry-run"
 )
 
 const (

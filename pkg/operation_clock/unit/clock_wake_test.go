@@ -23,7 +23,7 @@ func TestWakeRunsTickBeforeItsInterval(t *testing.T) {
 		memory.New(),
 		time.Hour,
 	)
-	w.Start()
+	w.Start(t.Context())
 	defer w.Close()
 	assert.Eventually(t, func() bool { return ticks.Load() == 1 })
 	w.Wake()
@@ -45,7 +45,7 @@ func TestWakesDuringTickRunOneTickAfterIt(t *testing.T) {
 		memory.New(),
 		time.Hour,
 	)
-	w.Start()
+	w.Start(t.Context())
 	defer w.Close()
 	assert.Eventually(t, func() bool { return ticks.Load() == 1 })
 
@@ -72,7 +72,7 @@ func TestWakeBeforeStartAddsNoTick(t *testing.T) {
 		time.Hour,
 	)
 	w.Wake()
-	w.Start()
+	w.Start(t.Context())
 	assert.Eventually(t, func() bool { return ticks.Load() == 1 })
 	time.Sleep(50 * time.Millisecond)
 	w.Close()
@@ -86,7 +86,7 @@ func TestWakeAfterCloseReturns(t *testing.T) {
 		memory.New(),
 		time.Hour,
 	)
-	w.Start()
+	w.Start(t.Context())
 	w.Close()
 	w.Wake()
 	w.Wake()
@@ -105,7 +105,7 @@ func TestWakeOnRunsTickWhenItsChannelSignals(t *testing.T) {
 		memory.New(),
 		time.Hour,
 	).WakeSignal(signal)
-	w.Start()
+	w.Start(t.Context())
 	defer w.Close()
 	assert.Eventually(t, func() bool { return ticks.Load() == 1 })
 	signal <- struct{}{}

@@ -1,9 +1,9 @@
 package connection_supervisor
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/recovery"
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/lifecycle/cancel_scope"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer/constant"
 	"github.com/funtimecoding/soil/pkg/peer/outage_tracker"
@@ -16,7 +16,6 @@ func New(
 	l *logger.Logger,
 	r face.Reporter,
 ) *Supervisor {
-	x, cancel := context.WithCancel(context.Background())
 	o := outage_tracker.New(r)
 
 	return &Supervisor{
@@ -32,8 +31,7 @@ func New(
 		},
 		minimum:  constant.ProbeMinimum,
 		maximum:  constant.ProbeMaximum,
-		context:  x,
-		cancel:   cancel,
+		scope:    cancel_scope.New(),
 		done:     make(chan struct{}),
 		outcomes: map[string]uint64{},
 	}

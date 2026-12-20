@@ -59,7 +59,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 	d := s.Daemon()
 
 	for _, w := range d.Workers() {
-		w.Start()
+		w.Start(t.Context())
 	}
 
 	d.Close()

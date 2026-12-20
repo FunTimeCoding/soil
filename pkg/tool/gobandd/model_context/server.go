@@ -4,8 +4,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/inventory/instance_tool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
-	"github.com/funtimecoding/soil/pkg/tool/gobandd/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/service"
+	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/instance"
 	"github.com/mark3labs/mcp-go/server"
 )
 

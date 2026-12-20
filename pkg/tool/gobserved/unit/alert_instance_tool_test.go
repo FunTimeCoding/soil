@@ -14,7 +14,7 @@ import (
 func TestModelContextAlertsNeedSelectedInstance(t *testing.T) {
 	c := base.New(
 		t,
-		base.WithoutGrafana(),
+		base.SkipGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa", "bravo")),
 	).Tools()
 	assert.StringContains(
@@ -39,7 +39,7 @@ func TestModelContextAlertsNeedSelectedInstance(t *testing.T) {
 }
 
 func TestModelContextCreateSilenceRefusesInvalidMatchers(t *testing.T) {
-	c := base.New(t, base.WithoutGrafana(), base.WithAlert()).Tools()
+	c := base.New(t, base.SkipGrafana(), base.WithAlert()).Tools()
 	assert.StringContains(
 		t,
 		"invalid matchers",

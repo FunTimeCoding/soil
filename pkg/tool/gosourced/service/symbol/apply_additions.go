@@ -18,7 +18,11 @@ func applyAdditions(
 	r *output.Results,
 ) error {
 	for _, t := range targets {
-		d, e := decorated(set, decorations, t.Owner, t.File, t.Declaration)
+		if t.Declaration == nil && t.Method == nil {
+			continue
+		}
+
+		signature, e := decoratedSignature(set, decorations, t)
 
 		if e != nil {
 			return e
@@ -35,7 +39,7 @@ func applyAdditions(
 		}
 
 		insertDeclaredParameter(
-			d.(*dst.FuncDecl),
+			signature,
 			t.Addition.Position,
 			t.Addition.Parameter,
 			parameterType,
@@ -43,7 +47,7 @@ func applyAdditions(
 		concern_line.Add(
 			r,
 			set,
-			t.Declaration.Pos(),
+			t.Function.Pos(),
 			constant.ConcernAdded,
 			true,
 			"%s: added %s %s",
@@ -60,11 +64,7 @@ func applyAdditions(
 			return e
 		}
 
-		argument, f := decoratedExpression(
-			c.Target.Addition.Argument,
-			false,
-			c.Qualifiers,
-		)
+		argument, f := decoratedExpression(c.Argument, false, c.Qualifiers)
 
 		if f != nil {
 			return f
@@ -83,7 +83,7 @@ func applyAdditions(
 			true,
 			"%s: passed %s",
 			c.Target.Function.Name(),
-			c.Target.Addition.Argument,
+			c.Argument,
 		)
 	}
 

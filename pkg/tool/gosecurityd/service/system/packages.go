@@ -2,16 +2,16 @@ package system
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/minimum"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/package_group"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/package_result"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/score_minimum"
 )
 
 func (s *Service) Packages(
 	name string,
-	m float64,
+	m score_minimum.Minimum,
 ) (*package_result.Result, error) {
-	if e := minimum.Check(m); e != nil {
+	if e := m.Check(); e != nil {
 		return nil, e
 	}
 
@@ -33,7 +33,7 @@ func (s *Service) Packages(
 	groups := map[[3]string]*package_group.Group{}
 
 	for _, f := range d.Findings {
-		if f.Score < m {
+		if !m.Admits(f.Score) {
 			continue
 		}
 

@@ -21,7 +21,7 @@ func (s *Server) UpdateDevice(
 	c := device_change.New()
 	c.Name = filled(a.Name)
 	c.PrimaryAddress = filled(a.PrimaryAddress)
-	c.OutOfBandAddress = filled(a.OutOfBandAddress)
+	c.ManagementAddress = filled(a.ManagementAddress)
 	c.Location = filled(a.Location)
 	c.Platform = filled(a.Platform)
 	c.Type = filled(a.Type)

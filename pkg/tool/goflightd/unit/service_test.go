@@ -25,7 +25,7 @@ func TestWorkerClosesTwice(t *testing.T) {
 		s.Reporter,
 		time.Hour,
 	)
-	w.Start()
+	w.Start(t.Context())
 	w.Close()
 	w.Close()
 }

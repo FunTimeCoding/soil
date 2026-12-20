@@ -3,7 +3,7 @@ package security_tester
 import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/tracker_source"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/external/tracker_source"
 	"github.com/funtimecoding/soil/pkg/vulnerability/debian/mock_client"
 	"path/filepath"
 )

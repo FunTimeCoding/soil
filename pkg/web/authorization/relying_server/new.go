@@ -34,7 +34,7 @@ func New(
 		issuer,
 		identifier,
 		secret,
-		constant.SignInPath,
+		constant.LoginPath,
 		callback,
 		client.DeriveKey("relying-party"),
 	).WithReporter(result.Reporter).

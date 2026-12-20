@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/installed"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/score_minimum"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/system_selection"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/unit/security_tester"
 	vulnerabilityConstant "github.com/funtimecoding/soil/pkg/vulnerability/constant"
@@ -213,7 +214,11 @@ func TestGroupsRankByScoreAndCountWorstKind(t *testing.T) {
 func TestScoreOutsideRangeIsValidation(t *testing.T) {
 	s := security_tester.New(t).ScoredFleet().System()
 
-	for _, v := range []float64{-1, 10.5, math.NaN()} {
+	for _, v := range []score_minimum.Minimum{
+		-1,
+		10.5,
+		score_minimum.Minimum(math.NaN()),
+	} {
 		_, e := s.Summaries(v)
 		assert.True(t, validation.Is(e))
 		_, f := s.Board(system_selection.New().WithMinimum(v))

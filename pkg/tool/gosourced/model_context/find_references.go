@@ -3,6 +3,7 @@ package model_context
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/concern_text"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/model_context/argument"
 	"github.com/mark3labs/mcp-go/mcp"
 )
@@ -50,7 +51,7 @@ func (s *Server) findReferences(
 		}
 
 		if references == nil {
-			return response.Fail("%s", formatConcerns(r.Entries))
+			return response.Fail("%s", concern_text.Join(r.Entries))
 		}
 
 		for _, entry := range references.Symbols {
@@ -72,7 +73,7 @@ func (s *Server) findReferences(
 	}
 
 	if references == nil {
-		return response.Fail("%s", formatConcerns(r.Entries))
+		return response.Fail("%s", concern_text.Join(r.Entries))
 	}
 
 	references.Paginate(int(a.Limit), int(a.Offset))

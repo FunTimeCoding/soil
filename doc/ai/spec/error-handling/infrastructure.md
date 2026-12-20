@@ -58,6 +58,10 @@ value, `g.Attempt` for one returning only an error. From
 stanzas, e := peer.Guarded(x, s.guard, s.client.Stanzas)
 ```
 
+A peer with several instances is held per instance as an
+`go:pkg/inventory/instance_client.Client`, called through its own `Guarded` and
+`Attempt` (`multi-instance.md`, The daemon).
+
 The `unguarded_peer` analyzer holds that rule. `Attempt` fails at once with
 `unavailable` while the peer is down and hands every other error back for the
 caller to answer by class. A caller answers `unavailable` as itself - a 503

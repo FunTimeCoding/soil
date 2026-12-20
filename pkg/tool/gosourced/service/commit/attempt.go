@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 	"github.com/funtimecoding/soil/pkg/vfs/layer"
@@ -14,6 +15,7 @@ func (s *Service) attempt(
 	x context.Context,
 	directory string,
 	packagePaths []string,
+	contract constant.Contract,
 	dryRun bool,
 	operation func(
 		*view.View,
@@ -83,6 +85,12 @@ func (s *Service) attempt(
 		append([]*sink.Sink{out}, captures...),
 		r,
 	)
+
+	if contract == constant.CompilingTree {
+		if refused := s.compiles(v, l, directory, roots); refused != nil {
+			return refused, nil
+		}
+	}
 
 	if dryRun {
 		s.retargetMemories(x, outs, true, r)

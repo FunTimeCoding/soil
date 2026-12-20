@@ -1,20 +1,23 @@
 package peer
 
-import "time"
+import (
+	"context"
+	"time"
+)
 
-func (g *Guard) restore() {
+func (g *Guard) restore(y context.Context) {
 	delay := g.minimum
 
 	for g.Unavailable() != nil {
 		select {
-		case <-g.context.Done():
+		case <-y.Done():
 			return
 		case <-time.After(delay):
 		}
 
-		e := g.probe.Reachable(g.context)
+		e := g.probe.Reachable(y)
 
-		if g.context.Err() != nil {
+		if y.Err() != nil {
 			return
 		}
 

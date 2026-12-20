@@ -1,6 +1,8 @@
 package face
 
+import "context"
+
 type Worker interface {
-	Start()
+	Start(x context.Context)
 	Close()
 }

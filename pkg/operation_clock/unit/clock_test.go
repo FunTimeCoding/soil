@@ -26,7 +26,7 @@ func TestOnceRunsTickOnce(t *testing.T) {
 		logger.New(t.Context()),
 		memory.New(),
 	)
-	w.Start()
+	w.Start(t.Context())
 	w.Close()
 	assert.Integer(t, int64(1), ticks.Load())
 }
@@ -66,7 +66,7 @@ func TestCloseWaitsForRunningTick(t *testing.T) {
 		logger.New(t.Context()),
 		memory.New(),
 	)
-	w.Start()
+	w.Start(t.Context())
 	<-entered
 	w.Close()
 	assert.True(t, finished.Load())
@@ -85,7 +85,7 @@ func TestTickCancelledByCloseReportsNothing(t *testing.T) {
 		logger.New(t.Context()),
 		r,
 	)
-	w.Start()
+	w.Start(t.Context())
 	<-entered
 	w.Close()
 	assert.Count(t, 0, r.Events())
@@ -104,7 +104,7 @@ func TestDailyWaitsForItsTimeInsteadOfTickingAtStart(t *testing.T) {
 		memory.New(),
 		time_of_day.New(now.Hour(), now.Minute(), time.UTC),
 	)
-	w.Start()
+	w.Start(t.Context())
 	time.Sleep(50 * time.Millisecond)
 	w.Close()
 	assert.Integer(t, int64(0), ticks.Load())
@@ -222,7 +222,7 @@ func TestEveryTicksAtStart(t *testing.T) {
 		memory.New(),
 		time.Hour,
 	)
-	w.Start()
+	w.Start(t.Context())
 	assert.Eventually(t, func() bool { return ticks.Load() == 1 })
 	w.Close()
 	assert.Integer(t, int64(1), ticks.Load())
@@ -240,7 +240,7 @@ func TestDelayedStartWaitsOneIntervalBeforeItsFirstTick(t *testing.T) {
 		memory.New(),
 		time.Hour,
 	).WithDelayedStart()
-	w.Start()
+	w.Start(t.Context())
 	time.Sleep(50 * time.Millisecond)
 	w.Close()
 	assert.Integer(t, int64(0), ticks.Load())
@@ -258,7 +258,7 @@ func TestDelayedStartTicksAfterItsInterval(t *testing.T) {
 		memory.New(),
 		20*time.Millisecond,
 	).WithDelayedStart()
-	w.Start()
+	w.Start(t.Context())
 	assert.Eventually(t, func() bool { return ticks.Load() >= 1 })
 	w.Close()
 }

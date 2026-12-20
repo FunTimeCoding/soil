@@ -1,5 +1,7 @@
 package reaper
 
-func (r *Reaper) Start() {
+import "context"
+
+func (r *Reaper) Start(x context.Context) {
 	go r.loop()
 }

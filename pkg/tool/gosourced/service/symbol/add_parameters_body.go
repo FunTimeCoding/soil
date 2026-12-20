@@ -33,6 +33,14 @@ func (s *Service) addParametersBody(
 		return nil, e
 	}
 
+	if addsToFamily(all, additions) {
+		all, set, e = v.Whole(directory, paths...)
+
+		if e != nil {
+			return nil, e
+		}
+	}
+
 	var sources []string
 
 	for _, a := range additions {
@@ -52,7 +60,16 @@ func (s *Service) addParametersBody(
 	}
 
 	names := lookup.PackageNames(typing)
-	targets := additionTargets(all, set, additions, names, explicit, index, r)
+	targets := additionTargets(
+		v.Snapshot(directory),
+		all,
+		set,
+		additions,
+		names,
+		explicit,
+		index,
+		r,
+	)
 
 	if commit.HasUnfixed(r) {
 		return r, nil

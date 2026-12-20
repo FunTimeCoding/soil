@@ -39,7 +39,7 @@ func (s *Server) vulnerabilities(
 		system_page.ScoreFilter(
 			constant.VulnerabilitiesPath,
 			url.Values{},
-			m,
+			float64(m),
 			constant.FindingChips,
 		),
 		vulnerability_page.Table(groups),

@@ -13,5 +13,5 @@ func Directory() (string, error) {
 		return "", e
 	}
 
-	return filepath.Join(cache, constant.SignInClient), nil
+	return filepath.Join(cache, constant.LoginClient), nil
 }

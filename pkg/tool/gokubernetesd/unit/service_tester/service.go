@@ -6,9 +6,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/port_forward/registry"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/store"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/worker/forward_supervisor"
 )
 
 func (t *Tester) Service() *service.Service {
@@ -35,7 +35,7 @@ func (t *Tester) Service() *service.Service {
 		guards[name] = g
 	}
 
-	forwards := registry.New()
+	forwards := forward_supervisor.New()
 	t.t.Cleanup(forwards.Close)
 	t.service = service.New(
 		t.clusters,

@@ -1,7 +1,7 @@
 package authority_page
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/model/record"
 	"github.com/funtimecoding/soil/pkg/web/component/table"
 	"github.com/funtimecoding/soil/pkg/web/layout"
 	"maragu.dev/gomponents"

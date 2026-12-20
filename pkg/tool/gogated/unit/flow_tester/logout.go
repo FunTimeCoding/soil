@@ -9,7 +9,7 @@ import (
 
 func (o *Tester) Logout(authenticationCookie *http.Cookie) {
 	o.t.Helper()
-	q := o.Target(constant.LogoutPath).WithMethod(http.MethodPost)
+	q := o.Target(constant.EndSessionPath).WithMethod(http.MethodPost)
 
 	if authenticationCookie != nil {
 		q.WithCookie(authenticationCookie)

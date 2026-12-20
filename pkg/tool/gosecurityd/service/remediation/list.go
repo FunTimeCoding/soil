@@ -3,11 +3,10 @@ package remediation
 import (
 	"cmp"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/minimum"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/subject"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/remediation_builder"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/domain/remediation_builder"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/remediation_item"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/remediation_result"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/remediation_subject"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/system_selection"
 	"slices"
 )
@@ -17,7 +16,7 @@ func (s *Service) List(
 ) (*remediation_result.Result, error) {
 	m := selection.Minimum
 
-	if e := minimum.Check(m); e != nil {
+	if e := m.Check(); e != nil {
 		return nil, e
 	}
 
@@ -32,7 +31,7 @@ func (s *Service) List(
 	for _, d := range details {
 		if d.Summary.Coverage == constant.CoverageUntracked {
 			b.Item(
-				subject.Host(constant.RemediationRelease, d.Summary.Name),
+				remediation_subject.Host(constant.RemediationRelease, d.Summary.Name),
 				d.Summary,
 				nil,
 			).Unknown = true
@@ -41,7 +40,7 @@ func (s *Service) List(
 		}
 
 		for _, v := range d.Findings {
-			if v.Score < m {
+			if !m.Admits(v.Score) {
 				continue
 			}
 

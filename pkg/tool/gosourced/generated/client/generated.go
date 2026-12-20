@@ -17,6 +17,39 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// AdditionFunction defines model for AdditionFunction.
+type AdditionFunction struct {
+	// Alternatives Expressions tried in order where the argument does not resolve or is not assignable.
+	Alternatives *[]string `json:"alternatives,omitempty"`
+	Argument     string    `json:"argument"`
+	Name         string    `json:"name"`
+	PackagePath  string    `json:"package_path"`
+	Parameter    string    `json:"parameter"`
+	Position     int       `json:"position"`
+
+	// Receiver Receiver type for methods; the interface, for a method's family.
+	Receiver *string `json:"receiver,omitempty"`
+	Type     string  `json:"type"`
+}
+
+// AdditionRequest defines model for AdditionRequest.
+type AdditionRequest struct {
+	// DryRun Report what would change without writing anything.
+	DryRun    *bool              `json:"dry_run,omitempty"`
+	Functions []AdditionFunction `json:"functions"`
+
+	// Imports Package paths the type or arguments may name that the module does not load.
+	Imports *[]string `json:"imports,omitempty"`
+
+	// Module Module name from the gosourced inventory.
+	Module string `json:"module"`
+}
+
+// AdditionResponse defines model for AdditionResponse.
+type AdditionResponse struct {
+	Concerns []CheckConcern `json:"concerns"`
+}
+
 // CheckChange defines model for CheckChange.
 type CheckChange struct {
 	Current     []byte `json:"current"`
@@ -238,6 +271,9 @@ type GetUsageParams struct {
 // PostCheckJSONRequestBody defines body for PostCheck for application/json ContentType.
 type PostCheckJSONRequestBody = CheckRequest
 
+// PostParameterAdditionJSONRequestBody defines body for PostParameterAddition for application/json ContentType.
+type PostParameterAdditionJSONRequestBody = AdditionRequest
+
 // RequestEditorFn is the function signature for the RequestEditor callback function
 type RequestEditorFn func(ctx context.Context, req *http.Request) error
 
@@ -332,6 +368,18 @@ type ClientInterface interface {
 	// Delete every index generation but the daemon's own, and every build inside it untouched for a day.
 	PostIndexPrune(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// PostParameterAdditionWithBody performs a POST /api/parameter/addition (the `PostParameterAddition` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Add a parameter to functions and methods and pass an argument at every call site, in the module and the modules replacing it - the add_parameters rewrite, for callers that outlast an MCP call. A method named by its interface takes the parameter across its family.
+	PostParameterAdditionWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostParameterAddition performs a POST /api/parameter/addition (the `PostParameterAddition` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Add a parameter to functions and methods and pass an argument at every call site, in the module and the modules replacing it - the add_parameters rewrite, for callers that outlast an MCP call. A method named by its interface takes the parameter across its family.
+	PostParameterAddition(ctx context.Context, body PostParameterAdditionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetUsage performs a GET /api/usage (the `GetUsage` operationId) request.
 	GetUsage(ctx context.Context, params *GetUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
@@ -386,6 +434,38 @@ func (c *Client) GetDiff(ctx context.Context, params *GetDiffParams, reqEditors 
 // Delete every index generation but the daemon's own, and every build inside it untouched for a day.
 func (c *Client) PostIndexPrune(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPostIndexPruneRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostParameterAdditionWithBody performs a POST /api/parameter/addition (the `PostParameterAddition` operationId) request,
+// with any type of body and a specified content type.
+//
+// Add a parameter to functions and methods and pass an argument at every call site, in the module and the modules replacing it - the add_parameters rewrite, for callers that outlast an MCP call. A method named by its interface takes the parameter across its family.
+func (c *Client) PostParameterAdditionWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostParameterAdditionRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostParameterAddition performs a POST /api/parameter/addition (the `PostParameterAddition` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Add a parameter to functions and methods and pass an argument at every call site, in the module and the modules replacing it - the add_parameters rewrite, for callers that outlast an MCP call. A method named by its interface takes the parameter across its family.
+func (c *Client) PostParameterAddition(ctx context.Context, body PostParameterAdditionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostParameterAdditionRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -562,6 +642,46 @@ func NewPostIndexPruneRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewPostParameterAdditionRequest calls the generic PostParameterAddition builder with application/json body
+func NewPostParameterAdditionRequest(server string, body PostParameterAdditionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostParameterAdditionRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPostParameterAdditionRequestWithBody constructs an http.Request for the PostParameterAddition method, with any body, and a specified content type
+func NewPostParameterAdditionRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/parameter/addition")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewGetUsageRequest constructs an http.Request for the GetUsage method
 func NewGetUsageRequest(server string, params *GetUsageParams) (*http.Request, error) {
 	var err error
@@ -697,6 +817,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	PostIndexPruneWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*PostIndexPruneResponse, error)
+
+	// PostParameterAdditionWithBodyWithResponse performs a POST /api/parameter/addition (the `PostParameterAddition` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Add a parameter to functions and methods and pass an argument at every call site, in the module and the modules replacing it - the add_parameters rewrite, for callers that outlast an MCP call. A method named by its interface takes the parameter across its family.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	PostParameterAdditionWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostParameterAdditionResponse, error)
+
+	// PostParameterAdditionWithResponse performs a POST /api/parameter/addition (the `PostParameterAddition` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Add a parameter to functions and methods and pass an argument at every call site, in the module and the modules replacing it - the add_parameters rewrite, for callers that outlast an MCP call. A method named by its interface takes the parameter across its family.
+	PostParameterAdditionWithResponse(ctx context.Context, body PostParameterAdditionJSONRequestBody, reqEditors ...RequestEditorFn) (*PostParameterAdditionResponse, error)
 
 	// GetUsageWithResponse performs a GET /api/usage (the `GetUsage` operationId) request.
 	//
@@ -869,6 +1003,68 @@ func (r PostIndexPruneResponse) ContentType() string {
 	return ""
 }
 
+type PostParameterAdditionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AdditionResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PostParameterAdditionResponse) GetJSON200() *AdditionResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PostParameterAdditionResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r PostParameterAdditionResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r PostParameterAdditionResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PostParameterAdditionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostParameterAdditionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostParameterAdditionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostParameterAdditionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetUsageResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -979,6 +1175,32 @@ func (c *ClientWithResponses) PostIndexPruneWithResponse(ctx context.Context, re
 		return nil, err
 	}
 	return ParsePostIndexPruneResponse(rsp)
+}
+
+// PostParameterAdditionWithBodyWithResponse performs a POST /api/parameter/addition (the `PostParameterAddition` operationId) request,
+// with any type of body and a specified content type.
+//
+// Add a parameter to functions and methods and pass an argument at every call site, in the module and the modules replacing it - the add_parameters rewrite, for callers that outlast an MCP call. A method named by its interface takes the parameter across its family.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) PostParameterAdditionWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostParameterAdditionResponse, error) {
+	rsp, err := c.PostParameterAdditionWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostParameterAdditionResponse(rsp)
+}
+
+// PostParameterAdditionWithResponse performs a POST /api/parameter/addition (the `PostParameterAddition` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Add a parameter to functions and methods and pass an argument at every call site, in the module and the modules replacing it - the add_parameters rewrite, for callers that outlast an MCP call. A method named by its interface takes the parameter across its family.
+func (c *ClientWithResponses) PostParameterAdditionWithResponse(ctx context.Context, body PostParameterAdditionJSONRequestBody, reqEditors ...RequestEditorFn) (*PostParameterAdditionResponse, error) {
+	rsp, err := c.PostParameterAddition(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostParameterAdditionResponse(rsp)
 }
 
 // GetUsageWithResponse performs a GET /api/usage (the `GetUsage` operationId) request.
@@ -1099,6 +1321,53 @@ func ParsePostIndexPruneResponse(rsp *http.Response) (*PostIndexPruneResponse, e
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostParameterAdditionResponse parses an HTTP response from a PostParameterAdditionWithResponse call
+func ParsePostParameterAdditionResponse(rsp *http.Response) (*PostParameterAdditionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostParameterAdditionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AdditionResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ErrorResponse

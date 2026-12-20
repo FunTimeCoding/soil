@@ -43,7 +43,7 @@ func TestServerTakesItsAddressAndTokensFromWebOption(t *testing.T) {
 			},
 		),
 	)
-	l.Run()
+	l.Run(t.Context())
 	defer l.Close()
 	o := stall_client.New().Build()
 	defer o.Close()

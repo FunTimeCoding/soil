@@ -4,7 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/dhcp"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/lease_collector"
 	atlas "github.com/funtimecoding/soil/pkg/tool/goatlasd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/server"
@@ -23,7 +23,7 @@ type Daemon struct {
 	peers        []face.Closer
 	guards       []*peer.Guard
 	collectors   []atlas.Collector
-	lease        *dhcp.Collector
+	lease        *lease_collector.Collector
 	service      *service.Service
 	web          *web.Server
 	observer     *source_observer.Observer

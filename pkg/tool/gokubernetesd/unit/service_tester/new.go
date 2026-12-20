@@ -2,7 +2,7 @@ package service_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/cluster"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/external/cluster_client"
 	"k8s.io/apimachinery/pkg/runtime"
 	dynamicFake "k8s.io/client-go/dynamic/fake"
 	kubernetesFake "k8s.io/client-go/kubernetes/fake"
@@ -20,13 +20,19 @@ func New(
 		runtime.NewScheme(),
 		gvrListKinds(),
 	)
-	c := cluster.NewWithResources("test", set, dynamic, nil, apiResources())
+	c := cluster_client.NewWithResources(
+		"test",
+		set,
+		dynamic,
+		nil,
+		apiResources(),
+	)
 	result := &Tester{
 		Cluster:   c,
 		Clientset: set,
 		Dynamic:   dynamic,
 		Reporter:  memory.New(),
-		clusters:  map[string]*cluster.Cluster{c.Name(): c},
+		clusters:  map[string]*cluster_client.Client{c.Name(): c},
 		litePath:  filepath.Join(t.TempDir(), "gokubernetesd.db"),
 		t:         t,
 	}

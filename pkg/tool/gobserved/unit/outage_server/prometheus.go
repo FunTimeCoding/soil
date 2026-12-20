@@ -10,7 +10,7 @@ import (
 
 func (o *Server) Prometheus() (*model_context_server.Server, func() error) {
 	o.t.Helper()
-	s := base.New(o.t, base.WithoutGrafana(), base.WithMetric())
+	s := base.New(o.t, base.SkipGrafana(), base.WithMetric())
 	s.Reporter = o.r
 	s.Metric.Alfa().Failure = outage_tester.RefusedDial()
 

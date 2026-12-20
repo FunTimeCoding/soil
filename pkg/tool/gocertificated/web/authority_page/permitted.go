@@ -3,7 +3,7 @@ package authority_page
 import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/convert"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/model/record"
 )
 
 func permitted(r *record.Record) string {

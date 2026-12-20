@@ -1,12 +1,12 @@
 package service
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/cluster"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/external/cluster_client"
 	"sort"
 )
 
-func (s *Service) Clusters() []*cluster.Cluster {
-	var result []*cluster.Cluster
+func (s *Service) Clusters() []*cluster_client.Client {
+	var result []*cluster_client.Client
 
 	for _, c := range s.clusters {
 		result = append(result, c)

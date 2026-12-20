@@ -19,7 +19,7 @@ func TestOneCallTakesEveryWorkerInOrder(t *testing.T) {
 		mock_worker.New("b", &log),
 	}
 	l := lifecycle.New(logger.New(context.Background())).WithWorkers(workers...)
-	l.Run()
+	l.Run(t.Context())
 	assert.Strings(t, []string{"start:a", "start:d", "start:b"}, log)
 	log = nil
 	l.Close()

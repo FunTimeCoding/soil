@@ -15,5 +15,5 @@ func (c *Client) Mount(g *guard.Mux) {
 	)
 	g.Open(route.Get(c.signInPath), c.SignIn)
 	g.Open(route.Get(constant.CallbackPath), c.Callback)
-	g.Open(route.Get(constant.SignOutPath), c.SignOut)
+	g.Open(route.Get(constant.LogoutPath), c.SignOut)
 }

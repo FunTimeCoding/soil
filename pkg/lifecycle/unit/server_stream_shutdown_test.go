@@ -60,7 +60,7 @@ func TestShutdownEndsOpenStreamBeforeReturning(t *testing.T) {
 			},
 		).WithShutdownTimeout(webConstant.ShutdownTestTimeout),
 	)
-	l.Run()
+	l.Run(t.Context())
 	assert.Listen(t, p)
 	o := stall_client.New().Build()
 	defer o.Close()

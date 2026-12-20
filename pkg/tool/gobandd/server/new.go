@@ -3,8 +3,8 @@ package server
 import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/gobandd/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/service"
+	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/instance"
 	"github.com/funtimecoding/soil/pkg/web"
 	"net/http"
 )

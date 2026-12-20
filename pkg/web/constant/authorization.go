@@ -16,12 +16,12 @@ const (
 	AuthorizationTrustFileEnvironment        = "AUTHORIZATION_TRUST_FILE"
 	CredentialMissingFormat                  = "%s not set, nor %s, %s and %s for gate, nor a sign-in: run gogate login\n"
 	CredentialFixtureChildEnvironment        = "CREDENTIAL_FIXTURE_CHILD"
-	SignInClient                             = "gogate"
-	SignInTimeout                            = 5 * time.Minute
-	SignInRefusedFormat                      = "gate refused the sign-in: %s"
-	SignInStateMismatch                      = "the sign-in came back for another request"
-	SignInNoIdentity                         = "gate answered without naming the signed-in user"
-	SignedInPage                             = "Signed in. You can close this tab."
+	LoginClient                              = "gogate"
+	LoginTimeout                             = 5 * time.Minute
+	AuthenticationRefusedFormat              = "gate refused the sign-in: %s"
+	AuthenticationStateMismatch              = "the sign-in came back for another request"
+	AuthenticationNoIdentity                 = "gate answered without naming the signed-in user"
+	AuthenticatedPage                        = "Signed in. You can close this tab."
 	IdentityTokenField                       = "id_token"
 	NameClaim                                = "name"
 	AuthenticationTimeClaim                  = "auth_time"
@@ -32,15 +32,13 @@ const (
 	TokenCacheDirectoryMode                  = 0o700
 	TokenCacheSuffix                         = ".json"
 	TokenLockName                            = "lock"
-	SignInMissingFormat                      = "not signed in at %s: run gogate login"
-	SignInEndedFormat                        = "the sign-in at %s has ended: run gogate login"
+	AuthenticationMissingFormat              = "not signed in at %s: run gogate login"
+	AuthenticationEndedFormat                = "the sign-in at %s has ended: run gogate login"
 	TokenRefusedFormat                       = "the token endpoint refused: %s"
 	InvalidGrant                             = "invalid_grant"
 
-	SignInPath   = "/sign-in"
 	CallbackPath = "/callback"
-	SignOutPath  = "/sign-out"
-	SignOutTitle = "Sign out"
+	LogoutTitle  = "Log out"
 
 	AuthorizationFlowCookie     = "authorization_flow"
 	AuthorizationUserCookie     = "authorization_user"

@@ -2,15 +2,15 @@ package authority_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/authority"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/domain/certificate_authority"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/distinguished_name"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/issue_request"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/name_constraint"
 	"time"
 )
 
-func NewCode(root *authority.Authority) *authority.Authority {
+func NewCode(root *certificate_authority.Authority) *certificate_authority.Authority {
 	n := distinguished_name.New()
 	n.CommonName = constant.FixtureCodeCommonName
 	c := name_constraint.New()
@@ -25,5 +25,5 @@ func NewCode(root *authority.Authority) *authority.Authority {
 	m, e := root.Issue(r)
 	errors.PanicOnError(e)
 
-	return authority.New(m)
+	return certificate_authority.New(m)
 }

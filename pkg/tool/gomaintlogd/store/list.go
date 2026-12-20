@@ -29,7 +29,7 @@ func (s *Store) List(f *entry_filter.Filter) ([]entry.Entry, error) {
 		}
 
 		if end, ended := c.Window.End(); ended {
-			q = q.Where("timestamp <= ?", end)
+			q = q.Where("timestamp < ?", end)
 		}
 	}
 

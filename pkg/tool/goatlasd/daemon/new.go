@@ -6,9 +6,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/kubernetes"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/label"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/label_collector"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/pod_collector"
 	atlas "github.com/funtimecoding/soil/pkg/tool/goatlasd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/metric"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/migrate"
@@ -42,8 +42,8 @@ func New(
 		netboxGuard: ng,
 		guards:      []*peer.Guard{kg},
 		collectors: []atlas.Collector{
-			kubernetes.New(k, kg, l),
-			label.New(n, ng),
+			pod_collector.New(k, kg, l),
+			label_collector.New(n, ng),
 		},
 		logger:   l,
 		reporter: r,

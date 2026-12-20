@@ -5,12 +5,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/face"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/server"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/backup"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/catalog"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/query"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/types/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/web"
 )
 

@@ -4,7 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/inventory"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/instance"
 	"testing"
 )
 

@@ -94,8 +94,8 @@ func logSightings(s *allianceLog) {
 			labels = append(labels, "unverified")
 		}
 
-		if slices.Contains(s.atRisk, name) {
-			labels = append(labels, "at-risk")
+		if slices.Contains(s.endangered, name) {
+			labels = append(labels, "endangered")
 		}
 
 		console.Format("Never seen: %s %s\n", name, join.Space(labels...))

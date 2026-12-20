@@ -3,7 +3,7 @@ package store
 import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/model/record"
 )
 
 func (s *Store) Authority(name string) (*record.Record, error) {

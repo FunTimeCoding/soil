@@ -3,8 +3,8 @@ package service
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/kubernetes/dial_error"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/cluster"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/port_forward"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/external/cluster_client"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/port_forward"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/request"
 	"k8s.io/client-go/tools/portforward"
 	"k8s.io/client-go/transport/spdy"
@@ -14,7 +14,7 @@ import (
 )
 
 func (s *Service) launchForward(
-	c *cluster.Cluster,
+	c *cluster_client.Client,
 	q request.PortForward,
 	plural string,
 ) (*port_forward.Forward, error) {

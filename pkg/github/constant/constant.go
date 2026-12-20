@@ -36,9 +36,9 @@ var (
 )
 
 const (
-	CompletedStatus  = "completed"
-	QueuedStatus     = "queued"
-	InProgressStatus = "in_progress"
+	CompletedStatus = "completed"
+	QueuedStatus    = "queued"
+	RunningStatus   = "in_progress"
 )
 
 const (

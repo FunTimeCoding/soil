@@ -3,7 +3,7 @@ package option
 import (
 	"github.com/funtimecoding/soil/pkg/gitlab"
 	"github.com/funtimecoding/soil/pkg/gitlab/face"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/instance"
 	"github.com/funtimecoding/soil/pkg/web"
 )
 

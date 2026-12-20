@@ -48,7 +48,7 @@ const (
 	CounterPath    = "/counter"
 	RowPath        = "/row"
 	FailPath       = "/fail"
-	OutOfBandPath  = "/out-of-band"
+	PiggybackPath  = "/piggyback"
 	SubscribePath  = "/subscribe"
 	CounterMark    = "counter"
 	RowMark        = "row"

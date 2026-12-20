@@ -14,7 +14,7 @@ import (
 func TestShutdownToolNamesRecordedStatus(t *testing.T) {
 	s := base.New(t, service_tester.WithNetbox())
 	s.Alfa().SetPower(
-		bandConstant.PowerOn,
+		bandConstant.PowerRunning,
 		service_tester.RunningStates()...,
 	)
 	assert.String(
@@ -30,7 +30,7 @@ func TestShutdownToolNamesRecordedStatus(t *testing.T) {
 func TestShutdownToolNamesWhyNothingWasRecorded(t *testing.T) {
 	s := base.New(t, service_tester.WithNetbox())
 	s.Alfa().SetPower(
-		bandConstant.PowerOn,
+		bandConstant.PowerRunning,
 		service_tester.RunningStates()...,
 	)
 	s.Netbox.Failure = unavailable.Format("netbox restarting")
@@ -47,7 +47,7 @@ func TestShutdownToolNamesWhyNothingWasRecorded(t *testing.T) {
 func TestShutdownRouteCarriesRecordedStatus(t *testing.T) {
 	s := base.New(t, service_tester.WithNetbox())
 	s.Alfa().SetPower(
-		bandConstant.PowerOn,
+		bandConstant.PowerRunning,
 		service_tester.RunningStates()...,
 	)
 	r, e := s.GeneratedClient().RequestPowerWithResponse(

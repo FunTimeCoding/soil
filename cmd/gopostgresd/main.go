@@ -10,8 +10,8 @@ import (
 	relationalConstant "github.com/funtimecoding/soil/pkg/relational/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd"
 	gopostgresdConstant "github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/option"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
 )
 
 func main() {

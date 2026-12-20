@@ -16,11 +16,11 @@ func TestSetDevicePrimaryAddressRefusesMalformedAddress(t *testing.T) {
 	assert.True(t, validation.Is(e))
 }
 
-func TestSetDeviceOutOfBandAddressRefusesMalformedAddress(t *testing.T) {
+func TestSetDeviceManagementAddressRefusesMalformedAddress(t *testing.T) {
 	s := fixture.NewServer(fixture.NewRecorder())
 	defer s.Close()
 	_, e := netbox_tester.New(t, s.URL).
-		SetDeviceOutOfBandAddress(t.Context(), "alfa", "not-an-address")
+		SetDeviceManagementAddress(t.Context(), "alfa", "not-an-address")
 	assert.True(t, validation.Is(e))
 }
 

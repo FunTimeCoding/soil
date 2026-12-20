@@ -50,7 +50,7 @@ func main() {
 	git.MustModifiedFiles("")
 	secure_shell.Listen(nil, "")
 	client.MustNewContext("", "")
-	client.NewInCluster("")
+	client.NewServiceAccount("")
 	chromium.NewCombined("")
 	brave.OpenProfileLink(context.Background(), "", "", "")
 	page.PrintBody(response.Body{})

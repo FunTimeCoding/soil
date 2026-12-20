@@ -98,7 +98,7 @@ func build(
 	}
 
 	result.Runner = runner.New(o, logger.New(t.Context()), result.Reporter)
-	result.Runner.Start()
+	result.Runner.Start(t.Context())
 	t.Cleanup(func() { result.Runner.Close() })
 
 	return result

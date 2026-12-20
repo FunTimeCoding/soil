@@ -7,9 +7,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/external/repository_publisher"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/option"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/publish"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/service"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/store"
@@ -30,7 +30,7 @@ func New(
 	s := service.New(
 		store.New(d),
 		g,
-		publish.New(
+		repository_publisher.New(
 			f,
 			o.Project,
 			o.Branch,

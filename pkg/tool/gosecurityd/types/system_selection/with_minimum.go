@@ -1,6 +1,8 @@
 package system_selection
 
-func (s *Selection) WithMinimum(m float64) *Selection {
+import "github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/score_minimum"
+
+func (s *Selection) WithMinimum(m score_minimum.Minimum) *Selection {
 	result := s.clone()
 	result.Minimum = m
 

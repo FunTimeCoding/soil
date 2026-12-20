@@ -6,35 +6,35 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/flag"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/subject"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/remediation_subject"
 )
 
 func (s *Service) Flag(
 	x context.Context,
-	name string,
+	name remediation_subject.Subject,
 	note string,
 ) (*flag.Flag, error) {
-	if e := subject.Check(name); e != nil {
+	if e := name.Check(); e != nil {
 		return nil, e
 	}
 
-	result, f := s.store.Flag(name)
+	result, f := s.store.Flag(string(name))
 
 	if f != nil && !not_found.Is(f) {
 		return nil, f
 	}
 
 	if f == nil && !result.Mitigated {
-		return nil, conflict.Exists(constant.FlagKind, name)
+		return nil, conflict.Exists(constant.FlagKind, string(name))
 	}
 
 	if f != nil {
 		result = flag.Stub()
-		result.Subject = name
+		result.Subject = string(name)
 	}
 
-	if subject.Kind(name) == constant.RemediationVulnerability {
-		v, g := s.vulnerability.Vulnerability(x, name)
+	if name.Kind() == constant.RemediationVulnerability {
+		v, g := s.vulnerability.Vulnerability(x, string(name))
 
 		if g != nil && !not_found.Is(g) {
 			return nil, g

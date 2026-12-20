@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/relational/lite"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/publish"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/external/repository_publisher"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/service"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/store"
 	"strconv"
@@ -32,7 +32,7 @@ func (o *Tester) Service() *service.Service {
 	o.service = service.New(
 		store.New(d),
 		g,
-		publish.New(
+		repository_publisher.New(
 			o.Forge,
 			strconv.Itoa(constant.FixtureProject),
 			constant.PublishBranch,

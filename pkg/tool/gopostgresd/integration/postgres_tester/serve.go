@@ -10,10 +10,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/daemon"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/dump"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/external/dump_program"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/generated/client"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/option"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
 	"github.com/funtimecoding/soil/pkg/web"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 )
@@ -27,7 +27,7 @@ func (o *Tester) Serve(
 	p := option.New()
 	p.Inventory = inventory.New[instance.Instance](*i)
 	p.BackupDirectory = directory
-	p.Dump = dump.New(
+	p.Dump = dump_program.New(
 		"podman",
 		"exec",
 		"--env",

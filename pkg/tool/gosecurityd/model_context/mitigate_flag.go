@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model_context/argument"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/remediation_subject"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 
@@ -13,7 +14,10 @@ func (s *Server) MitigateFlag(
 	_ mcp.CallToolRequest,
 	a argument.MitigateFlag,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.flag.Mitigate(a.Identifier, a.Mitigation)
+	result, e := s.flag.Mitigate(
+		remediation_subject.Subject(a.Identifier),
+		a.Mitigation,
+	)
 
 	if e != nil {
 		return s.answer(x, e)

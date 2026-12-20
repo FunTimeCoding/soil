@@ -2,7 +2,7 @@ package service
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/cluster"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/external/cluster_client"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/response"
 )
 
@@ -14,7 +14,7 @@ func (s *Service) Certificates(
 		s,
 		x,
 		clusterName,
-		func(c *cluster.Cluster) ([]response.CertificateSummary, error) {
+		func(c *cluster_client.Client) ([]response.CertificateSummary, error) {
 			return c.Certificates(x)
 		},
 	)

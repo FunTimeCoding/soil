@@ -7,7 +7,7 @@ import (
 
 func RemediationItem(v *remediation_item.Item) server.RemediationItem {
 	result := server.RemediationItem{
-		Subject:         v.Subject,
+		Subject:         string(v.Subject),
 		Kind:            v.Kind,
 		Release:         optional(v.Release),
 		Source:          optional(v.Source),

@@ -21,7 +21,7 @@ func (s *Server) requireAdmin(next http.HandlerFunc) http.HandlerFunc {
 				r,
 				fmt.Sprintf(
 					"%s?return=%s",
-					webConstant.SignInPath,
+					webConstant.LoginPath,
 					url.QueryEscape(r.URL.Path),
 				),
 				http.StatusFound,

@@ -1,6 +1,8 @@
 package runner
 
-func (r *Runner) Start() {
+import "context"
+
+func (r *Runner) Start(x context.Context) {
 	r.mutex.Lock()
 	defer r.mutex.Unlock()
 

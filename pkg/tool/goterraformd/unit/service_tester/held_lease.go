@@ -29,6 +29,6 @@ func HeldLease(
 				HolderIdentity: new(constant.FixtureLock),
 			},
 		},
-		kubernetesConstant.InCluster,
+		kubernetesConstant.ServiceAccountCluster,
 	)
 }

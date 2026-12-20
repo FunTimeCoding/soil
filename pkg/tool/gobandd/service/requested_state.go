@@ -12,7 +12,7 @@ func requestedState(
 ) (int, error) {
 	switch operation {
 	case constant.OperationStart:
-		return bandConstant.PowerOn, nil
+		return bandConstant.PowerRunning, nil
 	case constant.OperationShutdown:
 		if force {
 			return bandConstant.PowerOffSoft, nil

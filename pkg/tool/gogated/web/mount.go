@@ -12,9 +12,9 @@ func (s *Server) Mount(g *guard.Mux) {
 	g.WithSession(s.requireAdmin)
 	a := s.authorization
 	g.WithFreshSession(a.RequireFresh)
-	g.Open(route.Get(webConstant.SignInPath), a.SignIn)
+	g.Open(route.Get(webConstant.LoginPath), a.SignIn)
 	g.Open(route.Get(webConstant.CallbackPath), a.Callback)
-	g.Open(route.Get(webConstant.SignOutPath), a.SignOut)
+	g.Open(route.Get(webConstant.LogoutPath), a.SignOut)
 	s.view.Mount(g)
 	g.Session(route.Get(webConstant.RootPattern), s.clients)
 	g.Session(route.Get(constant.CreatePath), s.create)

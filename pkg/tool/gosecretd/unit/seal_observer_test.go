@@ -116,7 +116,7 @@ func TestSealObserverCloseCancelsTickInFlight(t *testing.T) {
 		logger.New(context.Background()),
 		memory.New(),
 	)
-	w.Start()
+	w.Start(t.Context())
 	<-entered
 	closed := make(chan struct{})
 	go func() {

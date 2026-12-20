@@ -55,7 +55,7 @@ func TestMaintenanceReportsUnexpectedEmbeddingFailure(t *testing.T) {
 		r,
 		time.Hour,
 	)
-	w.Start()
+	w.Start(t.Context())
 	defer w.Close()
 	deadline := time.Now().Add(time.Second)
 
@@ -83,7 +83,7 @@ func TestMaintenanceLeavesQuietEmbeddingRefusalOutOfSentry(t *testing.T) {
 		r,
 		5*time.Millisecond,
 	)
-	w.Start()
+	w.Start(t.Context())
 	defer w.Close()
 	deadline := time.Now().Add(time.Second)
 

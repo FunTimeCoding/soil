@@ -32,7 +32,7 @@ func TestStopDrainerFirstAndOnce(t *testing.T) {
 		WithWorker(mock_worker.New("a", &log)).
 		WithWorker(mock_drainer.New("d", &log)).
 		WithWorker(mock_worker.New("b", &log))
-	l.Run()
+	l.Run(t.Context())
 	log = nil
 	l.Close()
 	assert.Strings(t, []string{"stop:d", "stop:b", "stop:a"}, log)
@@ -43,7 +43,7 @@ func TestStopInterruptsHeldDrainerAtGrace(t *testing.T) {
 	l := lifecycle.New(logger.New(context.Background())).
 		WithGrace(constant.InterruptMargin + 10*time.Millisecond).
 		WithWorker(mock_drainer.New("d", &log).Hold())
-	l.Run()
+	l.Run(t.Context())
 	log = nil
 	start := time.Now()
 	l.Close()
@@ -80,7 +80,7 @@ func TestCloseReturnsAfterIgnoredInterrupt(t *testing.T) {
 	l := lifecycle.New(logger.New(context.Background())).
 		WithGrace(constant.InterruptMargin).
 		WithWorker(mock_drainer.New("d", &log).Hold().Ignore())
-	l.Run()
+	l.Run(t.Context())
 	log = nil
 	start := time.Now()
 	l.Close()
@@ -95,7 +95,7 @@ func TestDrainersShareOneDeadline(t *testing.T) {
 		WithGrace(constant.InterruptMargin + 500*time.Millisecond).
 		WithWorker(mock_drainer.New("a", &log).Hold()).
 		WithWorker(mock_drainer.New("b", &log).Hold())
-	l.Run()
+	l.Run(t.Context())
 	log = nil
 	start := time.Now()
 	l.Close()
@@ -135,7 +135,7 @@ func TestServerShutdownCountsAgainstGrace(t *testing.T) {
 				},
 			).WithListener(n),
 		)
-	l.Run()
+	l.Run(t.Context())
 	o := stall_client.New().Build()
 	defer o.Close()
 	assert.Listen(t, p)

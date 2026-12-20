@@ -14,8 +14,8 @@ func logLists(s *allianceLog) {
 			labels = append(labels, "no-guild")
 		}
 
-		if slices.Contains(s.atRisk, e.Name) {
-			labels = append(labels, "at-risk")
+		if slices.Contains(s.endangered, e.Name) {
+			labels = append(labels, "endangered")
 		}
 
 		console.Format(
@@ -33,8 +33,8 @@ func logLists(s *allianceLog) {
 			labels = append(labels, "no-guild")
 		}
 
-		if slices.Contains(s.atRisk, e) {
-			labels = append(labels, "at-risk")
+		if slices.Contains(s.endangered, e) {
+			labels = append(labels, "endangered")
 		}
 
 		console.Format("Seen days: 0 %s %s\n", e, join.Space(labels...))

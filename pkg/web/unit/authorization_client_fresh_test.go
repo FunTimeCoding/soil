@@ -16,7 +16,7 @@ func TestFreshPageSendsStaleSignInBackWithMaximumAge(t *testing.T) {
 	o := sign_on_tester.New(t)
 	page := o.FreshPage(http.MethodGet, o.SignedCookie(time.Hour))
 	assert.Integer(t, http.StatusFound, page.Status)
-	assert.String(t, "/sign-in?max_age=300&return=%2Ffresh", page.Location)
+	assert.String(t, "/login?max_age=300&return=%2Ffresh", page.Location)
 }
 
 func TestFreshPageSendsSignInWithoutTimeBack(t *testing.T) {

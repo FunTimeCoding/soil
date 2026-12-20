@@ -2,7 +2,7 @@ package response
 
 import (
 	"github.com/funtimecoding/soil/pkg/gitlab/merge_request_detail"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/store/subscription"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/model/subscription"
 )
 
 func NewWatched(

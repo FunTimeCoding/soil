@@ -68,7 +68,7 @@ type DeviceClient interface {
 		name string,
 		address string,
 	) (*device.Device, error)
-	SetDeviceOutOfBandAddress(
+	SetDeviceManagementAddress(
 		x context.Context,
 		name string,
 		address string,

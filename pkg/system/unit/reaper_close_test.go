@@ -9,7 +9,7 @@ import (
 
 func TestReaperClosesTwice(t *testing.T) {
 	r := reaper.New(memory.New(), prometheus.NewRegistry())
-	r.Start()
+	r.Start(t.Context())
 	r.Close()
 	r.Close()
 }

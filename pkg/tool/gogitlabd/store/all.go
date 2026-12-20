@@ -1,6 +1,6 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/gogitlabd/store/subscription"
+import "github.com/funtimecoding/soil/pkg/tool/gogitlabd/model/subscription"
 
 func (s *Store) All() ([]subscription.Subscription, error) {
 	var result []subscription.Subscription

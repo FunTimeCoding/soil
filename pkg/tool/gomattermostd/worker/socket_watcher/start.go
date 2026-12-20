@@ -2,7 +2,7 @@ package socket_watcher
 
 import "context"
 
-func (w *Watcher) Start() {
+func (w *Watcher) Start(x context.Context) {
 	w.mutex.Lock()
 
 	if w.running {
@@ -24,6 +24,6 @@ func (w *Watcher) Start() {
 		w.Index(context.Background(), v.RootIdentifier)
 	}
 
-	w.supervisor.Start()
+	w.supervisor.Start(x)
 	w.logger.Structured("watcher_start", "subscriptions", len(subscriptions))
 }

@@ -4,7 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/subject"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/remediation_subject"
 	"testing"
 )
 
@@ -24,19 +24,25 @@ func TestSubjectKindReadsEveryForm(t *testing.T) {
 		{"bogus:alfa", ""},
 		{"juliett", ""},
 	} {
-		assert.String(t, v[1], subject.Kind(v[0]))
+		assert.String(t, v[1], remediation_subject.Subject(v[0]).Kind())
 	}
 
-	assert.True(t, validation.Is(subject.Check("juliett")))
-	assert.FatalOnError(t, subject.Check("reboot:foxtrot"))
+	assert.True(
+		t,
+		validation.Is(remediation_subject.Subject("juliett").Check()),
+	)
+	assert.FatalOnError(
+		t,
+		remediation_subject.Subject("reboot:foxtrot").Check(),
+	)
 	assert.String(
 		t,
 		"upgrade:bookworm:victor",
-		subject.Upgrade("bookworm", "victor"),
+		string(remediation_subject.Upgrade("bookworm", "victor")),
 	)
 	assert.String(
 		t,
 		"release:golf",
-		subject.Host(constant.RemediationRelease, "golf"),
+		string(remediation_subject.Host(constant.RemediationRelease, "golf")),
 	)
 }

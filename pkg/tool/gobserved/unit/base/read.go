@@ -13,7 +13,7 @@ func (s *Server) Read() *model_context_server.Server {
 	result := s.Served()
 
 	for _, w := range s.Daemon().Workers() {
-		w.Start()
+		w.Start(s.t.Context())
 	}
 
 	assert.Eventually(

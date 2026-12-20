@@ -5,9 +5,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/gitlab/face"
 	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/inventory/instance"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/note_writer"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/board_entry"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/note_writer"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/request_entry"
 )
 

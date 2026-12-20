@@ -13,10 +13,10 @@ import (
 )
 
 func itemCell(i *remediation_item.Item) gomponents.Node {
-	label := i.Subject
+	label := string(i.Subject)
 	link := system_page.Query(
 		constant.LookupPath,
-		url.Values{generativeConstant.ParameterIdentifier: {i.Subject}},
+		url.Values{generativeConstant.ParameterIdentifier: {string(i.Subject)}},
 	)
 
 	switch i.Kind {
@@ -39,6 +39,6 @@ func itemCell(i *remediation_item.Item) gomponents.Node {
 	return html.Td(
 		html.A(html.Href(link), gomponents.Text(label)),
 		html.Br(),
-		html.Small(html.Code(gomponents.Text(i.Subject))),
+		html.Small(html.Code(gomponents.Text(string(i.Subject)))),
 	)
 }

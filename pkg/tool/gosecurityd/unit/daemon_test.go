@@ -24,7 +24,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 	workers := d.Workers()
 
 	for _, w := range workers {
-		w.Start()
+		w.Start(t.Context())
 	}
 
 	for _, w := range workers {
@@ -45,7 +45,7 @@ func TestCloseStopsStartedWorkers(t *testing.T) {
 	)
 
 	for _, w := range d.Workers() {
-		w.Start()
+		w.Start(t.Context())
 	}
 
 	d.Close()

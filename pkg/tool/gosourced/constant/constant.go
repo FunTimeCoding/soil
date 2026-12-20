@@ -66,6 +66,7 @@ const (
 	ConcernRenamed             = "renamed"
 	ConcernFamily              = "family"
 	ConcernDroppedSatisfaction = "dropped_satisfaction"
+	ConcernCompile             = "compile"
 	ConcernMoved               = "moved"
 	ConcernExported            = "exported"
 	ConcernQualified           = "qualified"

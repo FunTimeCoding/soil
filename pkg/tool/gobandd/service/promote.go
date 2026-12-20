@@ -37,7 +37,7 @@ func (s *Service) Promote(
 		return false, e
 	}
 
-	if p.State != bandConstant.PowerOn {
+	if p.State != bandConstant.PowerRunning {
 		return false, nil
 	}
 

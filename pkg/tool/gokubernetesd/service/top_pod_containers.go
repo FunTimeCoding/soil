@@ -2,7 +2,7 @@ package service
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/cluster"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/external/cluster_client"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/request"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/response"
 )
@@ -16,7 +16,7 @@ func (s *Service) TopPodContainers(
 		s,
 		x,
 		clusterName,
-		func(c *cluster.Cluster) ([]response.ContainerMetrics, error) {
+		func(c *cluster_client.Client) ([]response.ContainerMetrics, error) {
 			return c.TopPodContainers(x, q)
 		},
 	)

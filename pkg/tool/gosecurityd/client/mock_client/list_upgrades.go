@@ -44,7 +44,7 @@ func (c *Client) ListUpgrades(
 	for _, g := range c.upgrades {
 		if g.Kernel != kernel ||
 			(release != "" && g.Release != release) ||
-			g.TopScore < lowest {
+			!lowest.Admits(g.TopScore) {
 			continue
 		}
 

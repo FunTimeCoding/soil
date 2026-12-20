@@ -16,7 +16,9 @@ func (s *SignIn) identity(
 	raw, okay := t.Extra(webConstant.IdentityTokenField).(string)
 
 	if !okay || raw == "" {
-		return "", time.Time{}, unexpected.Format(webConstant.SignInNoIdentity)
+		return "", time.Time{}, unexpected.Format(
+			webConstant.AuthenticationNoIdentity,
+		)
 	}
 
 	p, e := s.ensureProvider(x)

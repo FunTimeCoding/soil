@@ -19,6 +19,10 @@ type Client interface {
 		b client.CheckRequest,
 	) (client.CheckResponse, error)
 	PostIndexPrune(x context.Context) ([]string, error)
+	PostParameterAddition(
+		x context.Context,
+		b client.AdditionRequest,
+	) (client.AdditionResponse, error)
 	Reachable(x context.Context) error
 	Close()
 }

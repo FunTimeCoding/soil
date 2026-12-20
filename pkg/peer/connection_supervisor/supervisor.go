@@ -1,9 +1,9 @@
 package connection_supervisor
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/recovery"
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/lifecycle/cancel_scope"
 	"github.com/funtimecoding/soil/pkg/peer/outage_tracker"
 	"github.com/funtimecoding/soil/pkg/peer/outage_tracker/outage_edge"
 	"sync"
@@ -21,8 +21,7 @@ type Supervisor struct {
 	refusal    func(error)
 	minimum    time.Duration
 	maximum    time.Duration
-	context    context.Context
-	cancel     context.CancelFunc
+	scope      *cancel_scope.Scope
 	started    sync.Once
 	done       chan struct{}
 	outcomes   map[string]uint64

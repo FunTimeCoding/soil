@@ -4,7 +4,7 @@ import "github.com/funtimecoding/soil/pkg/band/constant"
 
 func PowerStateName(state int) string {
 	switch state {
-	case constant.PowerOn:
+	case constant.PowerRunning:
 		return "on"
 	case 3, 4:
 		return "sleep"

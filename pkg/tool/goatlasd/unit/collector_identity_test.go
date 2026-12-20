@@ -2,9 +2,9 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/kubernetes"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/label"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/label_collector"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/pod_collector"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/collector_tester"
 	"testing"
 )
@@ -15,7 +15,7 @@ func TestApplicationNamePrefersAppLabel(t *testing.T) {
 		map[string]string{"app": "relay", "app.kubernetes.io/name": "other"},
 		[]string{"container"},
 	)
-	assert.String(t, "relay", kubernetes.ApplicationName(p))
+	assert.String(t, "relay", pod_collector.ApplicationName(p))
 }
 
 func TestApplicationNameFallsBackToChartLabel(t *testing.T) {
@@ -24,17 +24,17 @@ func TestApplicationNameFallsBackToChartLabel(t *testing.T) {
 		map[string]string{"app.kubernetes.io/name": "loki"},
 		[]string{"container"},
 	)
-	assert.String(t, "loki", kubernetes.ApplicationName(p))
+	assert.String(t, "loki", pod_collector.ApplicationName(p))
 }
 
 func TestApplicationNameFallsBackToContainer(t *testing.T) {
 	p := collector_tester.NewPod("pod-abc", nil, []string{"sidecar"})
-	assert.String(t, "sidecar", kubernetes.ApplicationName(p))
+	assert.String(t, "sidecar", pod_collector.ApplicationName(p))
 }
 
 func TestApplicationNameFallsBackToPodName(t *testing.T) {
 	p := collector_tester.NewPod("lonely", nil, nil)
-	assert.String(t, "lonely", kubernetes.ApplicationName(p))
+	assert.String(t, "lonely", pod_collector.ApplicationName(p))
 }
 
 func TestApplicationNameIgnoresEmptyLabel(t *testing.T) {
@@ -43,11 +43,11 @@ func TestApplicationNameIgnoresEmptyLabel(t *testing.T) {
 		map[string]string{"app": ""},
 		[]string{"sidecar"},
 	)
-	assert.String(t, "sidecar", kubernetes.ApplicationName(p))
+	assert.String(t, "sidecar", pod_collector.ApplicationName(p))
 }
 
 func TestServiceNamesTakesPrefixedKeys(t *testing.T) {
-	v := label.ServiceNames(
+	v := label_collector.ServiceNames(
 		collector_tester.Labels(
 			"service.lighting",
 			"mesh lighting",
@@ -61,7 +61,7 @@ func TestServiceNamesTakesPrefixedKeys(t *testing.T) {
 }
 
 func TestServiceNamesIgnoresOtherKeys(t *testing.T) {
-	v := label.ServiceNames(
+	v := label_collector.ServiceNames(
 		collector_tester.Labels(
 			"owner",
 			"admin",
@@ -77,12 +77,12 @@ func TestServiceNamesIgnoresBarePrefix(t *testing.T) {
 	assert.Count(
 		t,
 		0,
-		label.ServiceNames(
+		label_collector.ServiceNames(
 			collector_tester.Labels(constant.ServiceLabelPrefix, "empty"),
 		),
 	)
 }
 
 func TestServiceNamesHandlesAbsentLabels(t *testing.T) {
-	assert.Count(t, 0, label.ServiceNames(nil))
+	assert.Count(t, 0, label_collector.ServiceNames(nil))
 }

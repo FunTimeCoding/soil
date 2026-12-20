@@ -42,7 +42,7 @@ func TestLogoutReturnsToRegisteredOrigin(t *testing.T) {
 	r := o.Register([]string{"https://localhost/callback"})
 	first := o.Authorize(r.ClientIdentifier, "https://localhost/callback")
 	response := o.Exchange(
-		o.Target(constant.LogoutPath).
+		o.Target(constant.EndSessionPath).
 			WithMethod(http.MethodPost).
 			WithCookie(first.AuthenticationCookie).
 			WithBody(
@@ -66,7 +66,7 @@ func TestLogoutToForeignOriginStaysSignedOutWithoutButton(t *testing.T) {
 	r := o.Register([]string{"https://localhost/callback"})
 	first := o.Authorize(r.ClientIdentifier, "https://localhost/callback")
 	response := o.Exchange(
-		o.Target(constant.LogoutPath).
+		o.Target(constant.EndSessionPath).
 			WithMethod(http.MethodPost).
 			WithCookie(first.AuthenticationCookie).
 			WithBody(
@@ -93,7 +93,7 @@ func TestLogoutFormCarriesReturn(t *testing.T) {
 	r := o.Register([]string{"https://localhost/callback"})
 	first := o.Authorize(r.ClientIdentifier, "https://localhost/callback")
 	response := o.Exchange(
-		o.Target(constant.LogoutPath).
+		o.Target(constant.EndSessionPath).
 			WithCookie(first.AuthenticationCookie).
 			WithParameter(
 				webConstant.ClientIdentifierParameter,
@@ -119,7 +119,7 @@ func TestSignedOutLogoutReturnsAtOnce(t *testing.T) {
 	o := flow_tester.New(t)
 	r := o.Register([]string{"https://localhost/callback"})
 	response := o.Exchange(
-		o.Target(constant.LogoutPath).
+		o.Target(constant.EndSessionPath).
 			WithParameter(
 				webConstant.ClientIdentifierParameter,
 				r.ClientIdentifier,
@@ -139,7 +139,7 @@ func TestLogoutGetDoesNotRevoke(t *testing.T) {
 	r := o.Register([]string{"https://localhost/callback"})
 	first := o.Authorize(r.ClientIdentifier, "https://localhost/callback")
 	confirm := o.Exchange(
-		o.Target(constant.LogoutPath).WithCookie(first.AuthenticationCookie),
+		o.Target(constant.EndSessionPath).WithCookie(first.AuthenticationCookie),
 	)
 	errors.PanicClose(confirm.Body)
 	assert.Integer(t, http.StatusOK, confirm.StatusCode)

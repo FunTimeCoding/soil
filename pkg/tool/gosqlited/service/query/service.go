@@ -3,7 +3,7 @@ package query
 import (
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/face"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/types/instance"
 )
 
 type Service struct {

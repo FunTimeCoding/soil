@@ -18,7 +18,7 @@ func (s *Server) Mount(g *guard.Mux) {
 	g.Open(route.Post(constant.RowPath), s.rowReplace)
 	g.Open(route.Get(constant.EchoPath), s.echo)
 	g.Open(route.Post(constant.FailPath), s.fail)
-	g.Open(route.Post(constant.OutOfBandPath), s.outOfBand)
+	g.Open(route.Post(constant.PiggybackPath), s.piggyback)
 	g.Open(route.Post(constant.SubscribePath), s.subscribe)
 	g.Open(route.Get(constant.ExtraPath), s.extra)
 	g.Open(route.Post(constant.RemovePath), s.remove)

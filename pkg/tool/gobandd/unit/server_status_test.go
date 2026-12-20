@@ -11,7 +11,7 @@ import (
 func TestStatusReportsPowerAndOperationsOffered(t *testing.T) {
 	s := base.New(t)
 	s.Alfa().SetPower(
-		bandConstant.PowerOn,
+		bandConstant.PowerRunning,
 		bandConstant.PowerCycle,
 		bandConstant.PowerOffSoft,
 		bandConstant.PowerOffSoftGraceful,

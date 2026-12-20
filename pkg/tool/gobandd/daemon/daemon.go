@@ -7,10 +7,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/peer"
-	"github.com/funtimecoding/soil/pkg/tool/gobandd/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/server"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/service"
+	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 )
 

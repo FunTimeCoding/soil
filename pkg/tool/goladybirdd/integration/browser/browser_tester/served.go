@@ -42,7 +42,7 @@ func (b *Tester) Served(
 		d := daemon.New(o, logger.New(b.t.Context()), r, mock_recorder.New())
 
 		for _, w := range d.Workers() {
-			w.Start()
+			w.Start(b.t.Context())
 		}
 
 		b.served.Mount(d)

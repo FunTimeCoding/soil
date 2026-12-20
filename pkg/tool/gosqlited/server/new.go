@@ -3,10 +3,10 @@ package server
 import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/backup"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/catalog"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/query"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/types/instance"
 	"github.com/funtimecoding/soil/pkg/web"
 	"net/http"
 )

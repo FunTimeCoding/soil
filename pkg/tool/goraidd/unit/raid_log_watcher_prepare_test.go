@@ -45,7 +45,7 @@ func TestCloseCancelsStartUpStepInFlightAndSkipsRest(t *testing.T) {
 			return nil
 		},
 	)
-	w.Start()
+	w.Start(t.Context())
 	<-entered
 	w.Close()
 	assert.True(t, errors.Is(<-seen, context.Canceled))

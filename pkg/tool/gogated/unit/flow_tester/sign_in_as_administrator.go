@@ -11,7 +11,7 @@ func (o *Tester) SignInAsAdministrator() (int, string) {
 	o.t.Helper()
 	page := o.Exchange(
 		o.Target(webConstant.RootPath).WithCookie(
-			o.walk(o.Target(webConstant.SignInPath)),
+			o.walk(o.Target(webConstant.LoginPath)),
 		),
 	)
 	defer errors.PanicClose(page.Body)

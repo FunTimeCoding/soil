@@ -4,7 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational/types/backup"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
 	"time"
 )
 

@@ -28,7 +28,7 @@ func (c *Client) tokenFlow(
 	}
 
 	s := callback.NewEnvironment(x, false)
-	s.Start()
+	s.Start(x)
 	defer s.Close()
 	code := s.WaitCallback(x)
 	console.Format("Callback code: %s\n", code)

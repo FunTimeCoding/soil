@@ -9,7 +9,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/operation_clock"
 	backupStore "github.com/funtimecoding/soil/pkg/relational/backup"
 	relationalConstant "github.com/funtimecoding/soil/pkg/relational/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/backup_role"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/option"
@@ -18,6 +17,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/catalog"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/service/query"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/web"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/web/backup_role"
 )
 
 func New(

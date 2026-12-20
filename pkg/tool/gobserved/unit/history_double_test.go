@@ -16,7 +16,7 @@ import (
 func TestHistoryDoubleAnswersWhatServerAnswers(t *testing.T) {
 	s := base.New(
 		t,
-		base.WithoutGrafana(),
+		base.SkipGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa")),
 	)
 

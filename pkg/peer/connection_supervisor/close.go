@@ -1,7 +1,7 @@
 package connection_supervisor
 
 func (s *Supervisor) Close() {
-	s.cancel()
+	s.scope.Cancel()
 	s.connection.Close()
 	s.started.Do(func() { close(s.done) })
 	<-s.done

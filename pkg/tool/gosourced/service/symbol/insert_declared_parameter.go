@@ -3,7 +3,7 @@ package symbol
 import "github.com/dave/dst"
 
 func insertDeclaredParameter(
-	f *dst.FuncDecl,
+	f *dst.FuncType,
 	position int,
 	name string,
 	t dst.Expr,
@@ -20,7 +20,7 @@ func insertDeclaredParameter(
 		added = true
 	}
 
-	for _, field := range f.Type.Params.List {
+	for _, field := range f.Params.List {
 		if field.Decs.Before == dst.NewLine {
 			multiline = true
 		}
@@ -63,5 +63,5 @@ func insertDeclaredParameter(
 		}
 	}
 
-	f.Type.Params.List = fields
+	f.Params.List = fields
 }

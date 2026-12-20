@@ -6,11 +6,11 @@ import (
 	kubernetes "github.com/funtimecoding/soil/pkg/kubernetes/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/relational"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/dhcp"
-	kubernetesCollector "github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/kubernetes"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/label"
-	processCollector "github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/process"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/label_collector"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/lease_collector"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/pod_collector"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/process_collector"
 	atlas "github.com/funtimecoding/soil/pkg/tool/goatlasd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/metric"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/migrate"
@@ -64,11 +64,11 @@ func New(t *testing.T) *Tester {
 			n,
 			ng,
 			[]atlas.Collector{
-				kubernetesCollector.New(k, kg, l),
-				label.New(n, ng),
-				processCollector.New(p, pg, o.ProcessHost),
+				pod_collector.New(k, kg, l),
+				label_collector.New(n, ng),
+				process_collector.New(p, pg, o.ProcessHost),
 			},
-			dhcp.New(d, dg),
+			lease_collector.New(d, dg),
 			o.Retention,
 			metric.New(y),
 		),

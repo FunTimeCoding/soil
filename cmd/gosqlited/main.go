@@ -10,8 +10,8 @@ import (
 	relationalConstant "github.com/funtimecoding/soil/pkg/relational/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited"
 	gosqlitedConstant "github.com/funtimecoding/soil/pkg/tool/gosqlited/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/option"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/types/instance"
 )
 
 func main() {

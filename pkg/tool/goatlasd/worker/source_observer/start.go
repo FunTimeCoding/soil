@@ -1,8 +1,11 @@
 package source_observer
 
-import "github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
+)
 
-func (o *Observer) Start() {
+func (o *Observer) Start(x context.Context) {
 	o.logger.Plain(constant.StartMessage)
-	o.clock.Start()
+	o.clock.Start(x)
 }

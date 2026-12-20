@@ -1,6 +1,8 @@
 package operation_clock
 
-func (c *Clock) Start() {
+import "context"
+
+func (c *Clock) Start(x context.Context) {
 	c.started.Do(
 		func() {
 			go func() {

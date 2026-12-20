@@ -10,7 +10,7 @@ func (o *Tester) FreshPage() int {
 	party := o.relyingParty()
 	page := o.Exchange(
 		party.Target(webConstant.FixtureFreshPath).WithCookie(
-			o.walk(party.Target(webConstant.SignInPath)),
+			o.walk(party.Target(webConstant.LoginPath)),
 		),
 	)
 	errors.PanicClose(page.Body)

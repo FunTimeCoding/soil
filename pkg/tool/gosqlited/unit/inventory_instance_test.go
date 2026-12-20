@@ -3,7 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/types/instance"
 	"testing"
 )
 

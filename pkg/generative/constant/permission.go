@@ -9,7 +9,7 @@ const (
 
 const (
 	AllowlistSource = "allowlist"
-	BuiltInSource   = "built-in"
+	DefaultSource   = "built-in"
 	ScratchSource   = "scratch"
 )
 

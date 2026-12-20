@@ -67,17 +67,17 @@ func TestUpdateVirtualMachineSetsRole(t *testing.T) {
 	assert.Strings(t, []string{"SetVirtualMachineRole alfa bravo"}, c.Calls())
 }
 
-func TestUpdateDeviceSetsOutOfBandAddress(t *testing.T) {
+func TestUpdateDeviceSetsManagementAddress(t *testing.T) {
 	o := service_tester.New(t)
 	c := o.Source
 	c.SeedDevice("core")
 	v := device_change.New()
-	v.OutOfBandAddress = new("192.0.2.18/24")
+	v.ManagementAddress = new("192.0.2.18/24")
 	_, e := o.Service().UpdateDevice(t.Context(), "core", v)
 	assert.FatalOnError(t, e)
 	assert.Strings(
 		t,
-		[]string{"SetDeviceOutOfBandAddress core 192.0.2.18/24"},
+		[]string{"SetDeviceManagementAddress core 192.0.2.18/24"},
 		c.Calls(),
 	)
 }

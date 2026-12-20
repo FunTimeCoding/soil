@@ -2,7 +2,7 @@ package service
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/cluster"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/external/cluster_client"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/argocd_detail"
 )
 
@@ -16,7 +16,7 @@ func (s *Service) ArgocdApplication(
 		s,
 		x,
 		clusterName,
-		func(c *cluster.Cluster) (*argocd_detail.Detail, error) {
+		func(c *cluster_client.Client) (*argocd_detail.Detail, error) {
 			return c.ArgocdApplication(x, name, unfiltered)
 		},
 	)

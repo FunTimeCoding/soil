@@ -2,12 +2,12 @@ package service
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/authority"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/domain/certificate_authority"
 )
 
 func checkLeaf(
-	a *authority.Authority,
+	a *certificate_authority.Authority,
 	name string,
 	kind constant.CertificateKind,
 	host []string,

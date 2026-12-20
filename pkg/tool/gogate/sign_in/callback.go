@@ -32,11 +32,13 @@ func callback(
 			switch {
 			case q.Get(webConstant.ErrorParameter) != "":
 				a.failure = validation.New(
-					webConstant.SignInRefusedFormat,
+					webConstant.AuthenticationRefusedFormat,
 					q.Get(webConstant.ErrorParameter),
 				)
 			case q.Get(gogatedConstant.StateParameter) != state:
-				a.failure = validation.New(webConstant.SignInStateMismatch)
+				a.failure = validation.New(
+					webConstant.AuthenticationStateMismatch,
+				)
 			}
 
 			once.Do(func() { answers <- a })
@@ -47,7 +49,11 @@ func callback(
 				return
 			}
 
-			web.WriteBytes(w, http.StatusOK, []byte(webConstant.SignedInPage))
+			web.WriteBytes(
+				w,
+				http.StatusOK,
+				[]byte(webConstant.AuthenticatedPage),
+			)
 		},
 	)
 }

@@ -82,7 +82,7 @@ func TestScopeComesFromEnvironment(t *testing.T) {
 	m := http.NewServeMux()
 	c.Mount(guard.New(m, []string{"lima"}))
 	l, e := url.Parse(
-		web_tester.Served(m, constant.SignInPath).Header().Get("Location"),
+		web_tester.Served(m, constant.LoginPath).Header().Get("Location"),
 	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "openid", l.Query().Get(constant.ScopeField))

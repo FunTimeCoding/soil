@@ -16,12 +16,12 @@ func (s *Server) renderLogoutForm(
 ) {
 	s.view.RenderPage(
 		w,
-		constant.SignOutTitle,
-		constant.LogoutPath,
+		constant.LogoutTitle,
+		constant.EndSessionPath,
 		html.P(gomponents.Text(message)),
 		html.Form(
 			html.Method("post"),
-			html.Action(constant.LogoutPath),
+			html.Action(constant.EndSessionPath),
 			gomponents.If(
 				back != "",
 				gomponents.Group{
@@ -34,7 +34,7 @@ func (s *Server) renderLogoutForm(
 			),
 			html.Button(
 				html.Type("submit"),
-				gomponents.Text(constant.SignOutTitle),
+				gomponents.Text(constant.LogoutTitle),
 			),
 		),
 	)

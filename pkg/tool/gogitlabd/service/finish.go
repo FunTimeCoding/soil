@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 	goclaudedConstant "github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/store/subscription"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/model/subscription"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/watched_request"
 )
 

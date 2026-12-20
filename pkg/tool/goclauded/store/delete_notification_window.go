@@ -1,21 +1,25 @@
 package store
 
 import (
+	"github.com/funtimecoding/soil/pkg/time/window"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/notification"
-	"time"
 )
 
 func (s *Store) DeleteNotificationWindow(
 	callsign string,
-	from time.Time,
-	to time.Time,
+	w *window.Window,
 ) (int64, error) {
-	result := s.database.Where(
-		"callsign = ? AND create_time >= ? AND create_time <= ?",
-		callsign,
-		from,
-		to,
-	).Delete(notification.Stub())
+	d := s.database.Where("callsign = ?", callsign)
+
+	if start, started := w.Start(); started {
+		d = d.Where("create_time >= ?", start)
+	}
+
+	if end, ended := w.End(); ended {
+		d = d.Where("create_time < ?", end)
+	}
+
+	result := d.Delete(notification.Stub())
 
 	return result.RowsAffected, result.Error
 }

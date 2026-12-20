@@ -12,7 +12,7 @@ import (
 func TestDaemonOneGuardPerPrometheus(t *testing.T) {
 	s := base.New(
 		t,
-		base.WithoutGrafana(),
+		base.SkipGrafana(),
 		base.WithMetric(metric_tester.WithInstances("alfa", "bravo")),
 	)
 	assert.Count(t, 2, s.Daemon().Workers())
@@ -23,7 +23,7 @@ func TestDaemonAlertmanagerPrometheusAndLokiGuardsBesideAlertClock(
 ) {
 	s := base.New(
 		t,
-		base.WithoutGrafana(),
+		base.SkipGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa", "bravo")),
 	)
 	assert.Count(t, 7, s.Daemon().Workers())
@@ -62,7 +62,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 	workers := d.Workers()
 
 	for _, w := range workers {
-		w.Start()
+		w.Start(t.Context())
 	}
 
 	for _, w := range workers {

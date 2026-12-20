@@ -17,7 +17,7 @@ func (s *Store) Events(
 	}
 
 	if end, ended := w.End(); ended {
-		q = q.Where("time <= ?", end)
+		q = q.Where("time < ?", end)
 	}
 
 	e := q.Order("time").Limit(limit).Find(&result).Error

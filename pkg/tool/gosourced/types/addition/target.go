@@ -14,4 +14,6 @@ type Target struct {
 	Declaration *ast.FuncDecl
 	Type        types.Type
 	Qualifiers  map[string]string
+	Method      *ast.Field
+	Family      bool
 }

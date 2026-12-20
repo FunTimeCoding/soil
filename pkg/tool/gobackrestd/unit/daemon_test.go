@@ -23,7 +23,7 @@ func TestClockGaugesLatestBackups(t *testing.T) {
 	s.Source.Add(service_tester.Stanzas("backed_up.json")...)
 
 	for _, w := range s.Daemon().Workers() {
-		w.Start()
+		w.Start(t.Context())
 		w.Close()
 	}
 
@@ -63,7 +63,7 @@ func TestClockGaugesStatusOfStanzaWithoutBackups(t *testing.T) {
 	s.Source.Add(service_tester.Stanzas("no_backup.json")...)
 
 	for _, w := range s.Daemon().Workers() {
-		w.Start()
+		w.Start(t.Context())
 		w.Close()
 	}
 
@@ -96,7 +96,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 	workers := d.Workers()
 
 	for _, w := range workers {
-		w.Start()
+		w.Start(t.Context())
 	}
 
 	for _, w := range workers {

@@ -33,7 +33,7 @@ func TestRunWorkerStartOrder(t *testing.T) {
 		mock_worker.New("c", &log),
 	)
 	defer owned.Close()
-	owned.Run()
+	owned.Run(t.Context())
 	assert.Count(t, 3, log)
 	assert.String(t, "start:a", log[0])
 	assert.String(t, "start:b", log[1])
@@ -46,7 +46,7 @@ func TestStopWorkerReverseOrder(t *testing.T) {
 		WithWorker(mock_worker.New("a", &log)).
 		WithWorker(mock_worker.New("b", &log)).
 		WithWorker(mock_worker.New("c", &log))
-	l.Run()
+	l.Run(t.Context())
 	log = nil
 	l.Close()
 	assert.Count(t, 3, log)
@@ -58,7 +58,7 @@ func TestStopWorkerReverseOrder(t *testing.T) {
 func TestRunEmpty(t *testing.T) {
 	owned := lifecycle.New(logger.New(context.Background()))
 	defer owned.Close()
-	owned.Run()
+	owned.Run(t.Context())
 }
 
 func TestStopEmpty(t *testing.T) {
@@ -75,7 +75,7 @@ func TestRunServerResponds(t *testing.T) {
 			func(_ *guard.Mux) {},
 		).WithListener(n),
 	)
-	l.Run()
+	l.Run(t.Context())
 	defer l.Close()
 	o := stall_client.New().Build()
 	defer o.Close()
@@ -99,7 +99,7 @@ func TestRunServerVersion(t *testing.T) {
 			func(_ *guard.Mux) {},
 		).WithListener(n),
 	)
-	l.Run()
+	l.Run(t.Context())
 	defer l.Close()
 	o := stall_client.New().Build()
 	defer o.Close()
@@ -127,7 +127,7 @@ func TestStopServerShutsDown(t *testing.T) {
 			func(_ *guard.Mux) {},
 		).WithListener(n),
 	)
-	l.Run()
+	l.Run(t.Context())
 	assert.Listen(t, p)
 	l.Close()
 	assert.NotListen(t, p)
@@ -155,7 +155,7 @@ func TestRunServerMiddleware(t *testing.T) {
 			},
 		),
 	)
-	l.Run()
+	l.Run(t.Context())
 	defer l.Close()
 	o := stall_client.New().Build()
 	defer o.Close()
@@ -183,7 +183,7 @@ func TestRunMixedOrder(t *testing.T) {
 			},
 		).WithListener(n),
 	).WithWorker(mock_worker.New("b", &log))
-	l.Run()
+	l.Run(t.Context())
 	assert.Count(t, 3, log)
 	assert.String(t, "start:a", log[0])
 	assert.String(t, "start:server", log[1])

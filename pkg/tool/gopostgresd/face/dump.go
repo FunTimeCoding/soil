@@ -2,7 +2,7 @@ package face
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
 )
 
 type Dump interface {

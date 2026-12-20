@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/model/record"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/unit/service_tester"
 	"sync/atomic"

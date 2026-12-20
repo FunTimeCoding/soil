@@ -46,7 +46,7 @@ func TestSignInAsksForProfileWithNonceAndChallenge(t *testing.T) {
 }
 
 func TestClientRefusesTokenWithoutItsNonce(t *testing.T) {
-	back := sign_on_tester.New(t, identity_server.WithoutNonce()).SignIn("")
+	back := sign_on_tester.New(t, identity_server.SkipNonce()).SignIn("")
 	assert.Integer(t, http.StatusUnauthorized, back.Status)
 	assert.StringContains(t, "nonce mismatch", back.Body)
 }
@@ -71,7 +71,7 @@ func TestClientKeepsForeignReturnOnSite(t *testing.T) {
 func TestProtectedPageSendsItsPathToSignIn(t *testing.T) {
 	page := sign_on_tester.New(t).Page(nil)
 	assert.Integer(t, http.StatusFound, page.Status)
-	assert.String(t, "/sign-in?return=%2F", page.Location)
+	assert.String(t, "/login?return=%2F", page.Location)
 }
 
 func TestCookiesStayPlainOverHttp(t *testing.T) {
@@ -79,7 +79,7 @@ func TestCookiesStayPlainOverHttp(t *testing.T) {
 		"http://issuer.example",
 		"delta",
 		"hotel",
-		constant.SignInPath,
+		constant.LoginPath,
 		"http://service.example/callback",
 		client.DeriveKey("foxtrot"),
 	)
@@ -103,7 +103,7 @@ func TestCookiesSecureOverHttps(t *testing.T) {
 		"https://issuer.example",
 		"delta",
 		"hotel",
-		constant.SignInPath,
+		constant.LoginPath,
 		"https://service.example/callback",
 		client.DeriveKey("foxtrot"),
 	)
@@ -139,7 +139,7 @@ func TestCallbackWithoutFlowStateIsRefused(t *testing.T) {
 
 func TestSignOutClearsSubjectAndLeavesForProvider(t *testing.T) {
 	o := sign_on_tester.New(t)
-	out := o.VisitParty(constant.SignOutPath)
+	out := o.VisitParty(constant.LogoutPath)
 	assert.Integer(t, http.StatusFound, out.Status)
 	end, e := url.Parse(out.Location)
 	assert.FatalOnError(t, e)

@@ -2,8 +2,8 @@ package web
 
 import (
 	"github.com/funtimecoding/soil/pkg/face"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/service"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/instance"
 	"github.com/funtimecoding/soil/pkg/web/view"
 )
 

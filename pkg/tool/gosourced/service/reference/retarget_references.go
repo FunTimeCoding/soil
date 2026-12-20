@@ -40,6 +40,7 @@ func (s *Service) RetargetReferences(
 		x,
 		directory,
 		nil,
+		constant.CompilingTree,
 		dryRun,
 		func(
 			_ *view.View,

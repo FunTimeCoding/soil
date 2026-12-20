@@ -28,7 +28,7 @@ func TestSupervisorCountsAbsentDeviceWithoutReporting(t *testing.T) {
 		time.Millisecond,
 		4*time.Millisecond,
 	)
-	h.Start()
+	h.Start(t.Context())
 	defer h.Close()
 	assert.Signalled(t, p.Served())
 	assert.False(t, h.Detached())

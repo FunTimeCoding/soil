@@ -1,8 +1,8 @@
 package board_page
 
-import "github.com/funtimecoding/soil/pkg/tool/godashboardd/board"
+import "github.com/funtimecoding/soil/pkg/tool/godashboardd/types/board_definition"
 
 type Page struct {
-	board  *board.Board
+	board  *board_definition.Definition
 	values map[string][]string
 }

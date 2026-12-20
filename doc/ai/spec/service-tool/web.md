@@ -77,7 +77,7 @@ navigation item.
 
 The layout writes the shared component style ahead of the daemon's own. Its
 command palette lists the navigation items, `WithCommands` adds the rest, and a
-signed session also gets Sign out; a layout with neither, like gogated's
+signed session also gets Log out; a layout with neither, like gogated's
 sign-in pages, has no palette. `s.view.Mount(g)` serves the favicon open and
 the palette behind sign-on when the guard has a session.
 

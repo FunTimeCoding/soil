@@ -25,7 +25,7 @@ func TestCloseWaitsForKeyAcceptInFlight(t *testing.T) {
 	m.Pend("charlie")
 	m.HoldPost()
 	r := service_tester.KeySyncRunner(t, m)
-	r.Start()
+	r.Start(t.Context())
 
 	select {
 	case <-m.Holding():
@@ -61,7 +61,7 @@ func TestCloseAbandonsHeldKeyListing(t *testing.T) {
 	m := salt_server.New(t, "bravo")
 	m.HoldKeys()
 	r := service_tester.KeySyncRunner(t, m)
-	r.Start()
+	r.Start(t.Context())
 
 	select {
 	case <-m.Holding():

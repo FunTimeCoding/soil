@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/gitlab/merge_request_detail"
 	goclaudedConstant "github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/store/subscription"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/model/subscription"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/watched_request"
 )
 

@@ -32,7 +32,7 @@ func (o *Tester) ClaimMessage(
 		logger.New(o.t.Context()),
 		r,
 	).WithReport(c.Crossed, c.Refused)
-	h.Start()
+	h.Start(o.t.Context())
 	defer h.Close()
 
 	select {

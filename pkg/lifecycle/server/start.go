@@ -1,6 +1,7 @@
 package server
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/lifecycle/constant"
 	"github.com/funtimecoding/soil/pkg/stamp"
 	"github.com/funtimecoding/soil/pkg/stamp/report"
@@ -12,7 +13,7 @@ import (
 	"net/http/pprof"
 )
 
-func (s *Server) Start() {
+func (s *Server) Start(x context.Context) {
 	s.Setup(s.Mux)
 	s.Mux.HandleFunc(
 		route.Get(webConstant.HealthPath),

@@ -10,7 +10,7 @@ import (
 
 func (o *Server) Alertmanager(peer string) (*model_context_server.Server, func() error) {
 	o.t.Helper()
-	s := base.New(o.t, base.WithoutGrafana(), base.WithAlert())
+	s := base.New(o.t, base.SkipGrafana(), base.WithAlert())
 	s.Reporter = o.r
 
 	switch peer {

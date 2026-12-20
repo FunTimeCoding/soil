@@ -12,7 +12,7 @@ func authorizationClient(o *option.Option) *client.Client {
 		o.Issuer,
 		o.AdminClientIdentifier,
 		o.AdminClientSecret,
-		webConstant.SignInPath,
+		webConstant.LoginPath,
 		join.Empty(o.Issuer, webConstant.CallbackPath),
 		client.DeriveKey(o.Secret),
 	)

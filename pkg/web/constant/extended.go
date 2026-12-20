@@ -5,7 +5,7 @@ const (
 	ExtendedPost       = "hx-post"
 	ExtendedTarget     = "hx-target"
 	ExtendedSwap       = "hx-swap"
-	ExtendedOutOfBand  = "hx-swap-oob"
+	ExtendedPiggyback  = "hx-swap-oob"
 	ExtendedTrigger    = "hx-trigger"
 	ExtendedInclude    = "hx-include"
 	ExtendedValue      = "hx-vals"

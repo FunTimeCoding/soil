@@ -3,13 +3,14 @@ package system_selection
 import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/score_minimum"
 	"maps"
 	"net/url"
 	"slices"
 	"strconv"
 )
 
-func (s *Selection) Query(fallback float64) url.Values {
+func (s *Selection) Query(fallback score_minimum.Minimum) url.Values {
 	result := url.Values{}
 
 	if s.Show != "" {
@@ -19,7 +20,7 @@ func (s *Selection) Query(fallback float64) url.Values {
 	if s.Minimum != fallback {
 		result.Set(
 			constant.ScoreField,
-			strconv.FormatFloat(s.Minimum, 'f', -1, 64),
+			strconv.FormatFloat(float64(s.Minimum), 'f', -1, 64),
 		)
 	}
 

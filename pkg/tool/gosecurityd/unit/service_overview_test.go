@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/remediation_subject"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/unit/security_tester"
 	vulnerabilityConstant "github.com/funtimecoding/soil/pkg/vulnerability/constant"
 	"testing"
@@ -26,7 +27,7 @@ func TestOverviewCountsAndClassifiesOpenFlags(t *testing.T) {
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
 	f := o.Flag()
 
-	for _, name := range []string{
+	for _, name := range []remediation_subject.Subject{
 		vulnerabilityConstant.FixtureIdentifier,
 		"CVE-2099-22222",
 		"CVE-2099-33333",

@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/relational/backup"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/face"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/types/instance"
 	"time"
 )
 

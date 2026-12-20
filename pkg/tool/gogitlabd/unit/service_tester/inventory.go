@@ -3,7 +3,7 @@ package service_tester
 import (
 	"github.com/funtimecoding/soil/pkg/inventory"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/instance"
 	"maps"
 	"slices"
 )

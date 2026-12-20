@@ -14,14 +14,26 @@ every package; one is introduced when its criterion is met, not before.
 | `<path>/model/` | stored entities: gorm-tagged structs and their methods |
 | `<path>/store/` | data access over the model |
 | `<path>/service/` | the use cases the surfaces call |
-| `<path>/face/` | one full interface per client |
+| `<path>/face/` | one full interface per client, and nothing else |
 | `<path>/daemon/` | the owner that builds everything and mounts the surfaces |
 | `<path>/server/` | the REST surface (`generated-api.md`) |
 | `<path>/model_context/` | the MCP surface (`model-context.md`) |
 | `<path>/web/` | the HTML surface (`service-tool/web.md`) |
+| `<path>/domain/` | rules and calculations over domain data, with no I/O |
+| `<path>/external/` | clients of systems outside the daemon |
+| `<path>/worker/` | the lifecycle workers holding state (`service-tool/daemon.md`) |
 | `<path>/convert/` | response shapes shared by REST and MCP |
 | `<path>/client/` | the daemon's own client, for its tool and other daemons |
 | `<path>/generated/` | oapi-codegen output, never edited by hand |
+| `<path>/example/` | runnable usage, entered from `cmd/example/` (`example.md`) |
+
+`<path>/types/`, `<path>/domain/`, `<path>/external/` and `<path>/worker/` are
+category directories: no code of their own, one sub-package per concept, even
+the first - `<path>/worker/life_runner/`,
+`<path>/domain/certificate_authority/`. A package that fits none of the roles is
+a sign the role is missing, not a place for a new top-level name. Shaping only
+one surface shows lives in that surface; `<path>/convert/` holds what REST and
+MCP share.
 
 `<path>/constant/` holds data and no logic (`conventions/constants.md`), and
 services and faces are described in `service-tool/daemon.md`, and the shared
@@ -29,12 +41,22 @@ web parts in `service-tool/web.md`.
 
 ## Dependency direction
 
-Imports point down: types at the bottom, then constants and the model, then
-stores, then services, then the surfaces. Nothing imports upward, or sideways
-between peers on the same level. Surfaces call services rather than stores,
-and the surfaces and the daemon's client are imported only by the daemon's
-wiring and by tests. When two packages need each other's types, the shared
-types move down to `<path>/types/`, or an interface to `<path>/face/`.
+Imports point down: types at the bottom, then constants, then the model with the
+domain rules beside it, then the external clients, then stores, then services,
+then the surfaces. A domain rule over types alone sits below the model, which
+may call it - `go:pkg/tool/gocertificated/model/record` encodes its material
+through `go:pkg/tool/gocertificated/domain/text_armor` - and a rule that reads
+models sits above them. Nothing imports upward, or sideways
+between peers on the same level. Surfaces call services rather than stores, and
+the surfaces and the daemon's client are imported only by the daemon's wiring
+and by tests. When two packages need each other's types, the shared types move
+down to `<path>/types/`, or an interface to `<path>/face/`.
+
+An outside system's records stop at its external package: what it hands inward
+is the daemon's own types, so a domain rule never takes another system's wire
+shapes. `go:pkg/tool/goatlasd/external/inventory_reader.Read` turns the
+inventory's records into hosts and builds
+`go:pkg/tool/goatlasd/domain/host_index.Index` from those.
 
 ## Types and model
 
@@ -55,6 +77,11 @@ Each kind of function has a real home:
 - A thin wrapper around a stdlib call is inlined where it is called.
 - A function several siblings share usually works on domain data, and belongs
   in a registry or a domain package.
+- Functions that check or read one bare value - a score threshold, an
+  identifier with a structure - mean the value lacks its type. It becomes a
+  type in `<path>/types/` with those functions as methods, converted where a
+  surface reads it; `go:pkg/tool/gosecurityd/types/remediation_subject.Subject`
+  is one.
 
 ## Registries
 

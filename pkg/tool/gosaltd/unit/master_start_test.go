@@ -17,7 +17,7 @@ func TestStartUpRunWaitsForMasterAndHappensOnce(t *testing.T) {
 		t,
 		service_tester.WithMaster(func() face.SaltClient { return c }),
 	).Service()
-	r.Start()
+	r.Start(t.Context())
 	time.Sleep(2500 * time.Millisecond)
 	assert.Integer(t, 0, c.Highstates())
 	c.Fail(c.Reachable, nil)
@@ -38,7 +38,7 @@ func TestShutdownDuringOutageWritesNoStartUpRun(t *testing.T) {
 		t,
 		service_tester.WithMaster(func() face.SaltClient { return c }),
 	).Service()
-	r.Start()
+	r.Start(t.Context())
 	time.Sleep(1500 * time.Millisecond)
 	r.Close()
 	<-r.Finished()

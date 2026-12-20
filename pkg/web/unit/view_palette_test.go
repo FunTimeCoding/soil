@@ -19,12 +19,12 @@ func TestPaletteListsItemsThenExtras(t *testing.T) {
 	assert.Integer(t, http.StatusOK, r.Code)
 	assert.StringContains(t, "Alfa", r.Body.String())
 	assert.StringContains(t, "Bravo", r.Body.String())
-	assert.StringNotContains(t, "Sign out", r.Body.String())
+	assert.StringNotContains(t, "Log out", r.Body.String())
 }
 
-func TestSignedSessionAlsoGetsSignOut(t *testing.T) {
+func TestAuthenticatedSessionAlsoGetsLogout(t *testing.T) {
 	r := view_tester.PaletteAnswer(t, view_tester.Palette(), false)
-	assert.StringContains(t, "Sign out", r.Body.String())
+	assert.StringContains(t, "Log out", r.Body.String())
 }
 
 func TestPaletteListsCommandAddedAfterStart(t *testing.T) {

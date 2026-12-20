@@ -61,7 +61,7 @@ func (s *Server) registerParameters() {
 		mcp.NewTool(
 			constant.AddParameters,
 			mcp.WithDescription(
-				"Add a parameter to Go functions and methods at a position, passing an argument expression at every call site in the module, replacing modules included. Package qualifiers in the type and the argument resolve to the one package of that name in the build graph, or to a listed import; imports are added where needed. Each call site type-checks the argument in its own scope: a site where it does not resolve, or is not assignable to the parameter type, is refused by position. Refuses a function used as a value or satisfying an interface, a call passing a multi-value result, unnamed parameters, a position out of range or past a variadic parameter, and a name the body already uses. All-or-nothing.",
+				"Add a parameter to Go functions and methods at a position, passing an argument expression at every call site in the module, replacing modules included. A method named by its interface (receiver = the interface) takes the parameter across its family - the interface, every workspace type satisfying it, and every other interface declaring the method that one of them satisfies - listed before anything is written. Package qualifiers in the type and the argument resolve to the one package of that name in the build graph, or to a listed import; imports are added where needed. Each call site type-checks the argument, then each alternative in order, in its own scope and passes the first that resolves and is assignable to the parameter type; a site where none does is refused by position. Refuses a function used as a value, a method satisfying an interface outside its family, a generated family member, a call passing a multi-value result, unnamed parameters, a position out of range or past a variadic parameter, and a name the body already uses. All-or-nothing.",
 			),
 			mcp.WithArray(
 				"functions",
@@ -98,6 +98,11 @@ func (s *Server) registerParameters() {
 							"argument": map[string]any{
 								"type":        "string",
 								"description": "Go expression passed at every call site, e.g. x or context.Background().",
+							},
+							"alternatives": map[string]any{
+								"type":        "array",
+								"items":       map[string]any{"type": "string"},
+								"description": "Expressions tried in order where the argument does not resolve or is not assignable, e.g. t.Context() after x.",
 							},
 						},
 						"required": []string{

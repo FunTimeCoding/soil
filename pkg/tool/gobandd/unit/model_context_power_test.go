@@ -12,7 +12,7 @@ import (
 
 func TestShutdownToolRefusesWithoutSendingAnything(t *testing.T) {
 	s := base.New(t, service_tester.WithInstances("alfa", "bravo"))
-	s.Alfa().SetPower(bandConstant.PowerOn, service_tester.HardStates()...)
+	s.Alfa().SetPower(bandConstant.PowerRunning, service_tester.HardStates()...)
 	c := s.Tools()
 	c.MustCallTool(
 		inventoryConstant.UseInstance,
@@ -28,7 +28,9 @@ func TestShutdownToolRefusesWithoutSendingAnything(t *testing.T) {
 
 func TestShutdownToolWithForceCutsPower(t *testing.T) {
 	s := base.New(t, service_tester.WithInstances("alfa", "bravo"))
-	s.Alfa().SetPower(bandConstant.PowerOn, service_tester.RunningStates()...)
+	s.Alfa().SetPower(
+		bandConstant.PowerRunning,
+		service_tester.RunningStates()...)
 	c := s.Tools()
 	c.MustCallTool(
 		inventoryConstant.UseInstance,

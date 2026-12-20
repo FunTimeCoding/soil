@@ -1,21 +1,24 @@
 package connection_supervisor
 
-import "time"
+import (
+	"context"
+	"time"
+)
 
-func (s *Supervisor) loop() {
+func (s *Supervisor) loop(y context.Context) {
 	defer close(s.done)
 	delay := s.minimum
 
-	for s.context.Err() == nil {
+	for y.Err() == nil {
 		served := false
-		s.recovery.Run(func() { served = s.session() })
+		s.recovery.Run(func() { served = s.session(y) })
 
 		if served {
 			delay = s.minimum
 		}
 
 		select {
-		case <-s.context.Done():
+		case <-y.Done():
 			return
 		case <-time.After(delay):
 		}

@@ -9,8 +9,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/inventory"
 	"github.com/funtimecoding/soil/pkg/tool/gobatteryd"
 	gobatterydConstant "github.com/funtimecoding/soil/pkg/tool/gobatteryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gobatteryd/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gobatteryd/option"
+	"github.com/funtimecoding/soil/pkg/tool/gobatteryd/types/instance"
 )
 
 func main() {

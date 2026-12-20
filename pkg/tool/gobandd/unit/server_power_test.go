@@ -11,7 +11,7 @@ import (
 
 func TestRefusedPowerRequestSendsNothingToEngine(t *testing.T) {
 	s := base.New(t)
-	s.Alfa().SetPower(bandConstant.PowerOn, service_tester.HardStates()...)
+	s.Alfa().SetPower(bandConstant.PowerRunning, service_tester.HardStates()...)
 	r, e := s.GeneratedClient().RequestPowerWithResponse(
 		t.Context(),
 		client.RequestPowerJSONRequestBody{
@@ -27,7 +27,9 @@ func TestRefusedPowerRequestSendsNothingToEngine(t *testing.T) {
 
 func TestGracefulShutdownRequestsOffSoftGraceful(t *testing.T) {
 	s := base.New(t)
-	s.Alfa().SetPower(bandConstant.PowerOn, service_tester.RunningStates()...)
+	s.Alfa().SetPower(
+		bandConstant.PowerRunning,
+		service_tester.RunningStates()...)
 	r, e := s.GeneratedClient().RequestPowerWithResponse(
 		t.Context(),
 		client.RequestPowerJSONRequestBody{
@@ -44,7 +46,9 @@ func TestGracefulShutdownRequestsOffSoftGraceful(t *testing.T) {
 
 func TestForcedRebootRequestsPowerCycle(t *testing.T) {
 	s := base.New(t, service_tester.WithInstances("alfa", "bravo"))
-	s.Alfa().SetPower(bandConstant.PowerOn, service_tester.RunningStates()...)
+	s.Alfa().SetPower(
+		bandConstant.PowerRunning,
+		service_tester.RunningStates()...)
 	r, e := s.GeneratedClient().RequestPowerWithResponse(
 		t.Context(),
 		client.RequestPowerJSONRequestBody{
@@ -61,8 +65,12 @@ func TestForcedRebootRequestsPowerCycle(t *testing.T) {
 
 func TestPowerWithoutInstanceIsRefusedWhileTwoAreConfigured(t *testing.T) {
 	s := base.New(t, service_tester.WithInstances("alfa", "bravo"))
-	s.Alfa().SetPower(bandConstant.PowerOn, service_tester.RunningStates()...)
-	s.Bravo().SetPower(bandConstant.PowerOn, service_tester.RunningStates()...)
+	s.Alfa().SetPower(
+		bandConstant.PowerRunning,
+		service_tester.RunningStates()...)
+	s.Bravo().SetPower(
+		bandConstant.PowerRunning,
+		service_tester.RunningStates()...)
 	r, e := s.GeneratedClient().RequestPowerWithResponse(
 		t.Context(),
 		client.RequestPowerJSONRequestBody{

@@ -23,6 +23,39 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// AdditionFunction defines model for AdditionFunction.
+type AdditionFunction struct {
+	// Alternatives Expressions tried in order where the argument does not resolve or is not assignable.
+	Alternatives *[]string `json:"alternatives,omitempty"`
+	Argument     string    `json:"argument"`
+	Name         string    `json:"name"`
+	PackagePath  string    `json:"package_path"`
+	Parameter    string    `json:"parameter"`
+	Position     int       `json:"position"`
+
+	// Receiver Receiver type for methods; the interface, for a method's family.
+	Receiver *string `json:"receiver,omitempty"`
+	Type     string  `json:"type"`
+}
+
+// AdditionRequest defines model for AdditionRequest.
+type AdditionRequest struct {
+	// DryRun Report what would change without writing anything.
+	DryRun    *bool              `json:"dry_run,omitempty"`
+	Functions []AdditionFunction `json:"functions"`
+
+	// Imports Package paths the type or arguments may name that the module does not load.
+	Imports *[]string `json:"imports,omitempty"`
+
+	// Module Module name from the gosourced inventory.
+	Module string `json:"module"`
+}
+
+// AdditionResponse defines model for AdditionResponse.
+type AdditionResponse struct {
+	Concerns []CheckConcern `json:"concerns"`
+}
+
 // CheckChange defines model for CheckChange.
 type CheckChange struct {
 	Current     []byte `json:"current"`
@@ -244,6 +277,9 @@ type GetUsageParams struct {
 // PostCheckJSONRequestBody defines body for PostCheck for application/json ContentType.
 type PostCheckJSONRequestBody = CheckRequest
 
+// PostParameterAdditionJSONRequestBody defines body for PostParameterAddition for application/json ContentType.
+type PostParameterAdditionJSONRequestBody = AdditionRequest
+
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
 
@@ -255,6 +291,9 @@ type ServerInterface interface {
 
 	// (POST /api/index/prune)
 	PostIndexPrune(w http.ResponseWriter, r *http.Request)
+
+	// (POST /api/parameter/addition)
+	PostParameterAddition(w http.ResponseWriter, r *http.Request)
 
 	// (GET /api/usage)
 	GetUsage(w http.ResponseWriter, r *http.Request, params GetUsageParams)
@@ -360,6 +399,20 @@ func (siw *ServerInterfaceWrapper) PostIndexPrune(w http.ResponseWriter, r *http
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.PostIndexPrune(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PostParameterAddition operation middleware
+func (siw *ServerInterfaceWrapper) PostParameterAddition(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostParameterAddition(w, r)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -552,6 +605,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/usage", wrapper.GetUsage)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/index/prune", wrapper.PostIndexPrune)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/check", wrapper.PostCheck)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/parameter/addition", wrapper.PostParameterAddition)
 
 	return m
 }
@@ -705,6 +759,70 @@ func (response PostIndexPrune500JSONResponse) VisitPostIndexPruneResponse(w http
 	return err
 }
 
+type PostParameterAdditionRequestObject struct {
+	Body *PostParameterAdditionJSONRequestBody
+}
+
+type PostParameterAdditionResponseObject interface {
+	VisitPostParameterAdditionResponse(w http.ResponseWriter) error
+}
+
+type PostParameterAddition200JSONResponse AdditionResponse
+
+func (response PostParameterAddition200JSONResponse) VisitPostParameterAdditionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostParameterAddition400JSONResponse Error
+
+func (response PostParameterAddition400JSONResponse) VisitPostParameterAdditionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostParameterAddition404JSONResponse Error
+
+func (response PostParameterAddition404JSONResponse) VisitPostParameterAdditionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostParameterAddition500JSONResponse ErrorResponse
+
+func (response PostParameterAddition500JSONResponse) VisitPostParameterAdditionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetUsageRequestObject struct {
 	Params GetUsageParams
 }
@@ -780,6 +898,9 @@ type StrictServerInterface interface {
 
 	// (POST /api/index/prune)
 	PostIndexPrune(ctx context.Context, request PostIndexPruneRequestObject) (PostIndexPruneResponseObject, error)
+
+	// (POST /api/parameter/addition)
+	PostParameterAddition(ctx context.Context, request PostParameterAdditionRequestObject) (PostParameterAdditionResponseObject, error)
 
 	// (GET /api/usage)
 	GetUsage(ctx context.Context, request GetUsageRequestObject) (GetUsageResponseObject, error)
@@ -905,6 +1026,37 @@ func (sh *strictHandler) PostIndexPrune(w http.ResponseWriter, r *http.Request) 
 	}
 }
 
+// PostParameterAddition operation middleware
+func (sh *strictHandler) PostParameterAddition(w http.ResponseWriter, r *http.Request) {
+	var request PostParameterAdditionRequestObject
+
+	var body PostParameterAdditionJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PostParameterAddition(ctx, request.(PostParameterAdditionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PostParameterAddition")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PostParameterAdditionResponseObject); ok {
+		if err := validResponse.VisitPostParameterAdditionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // GetUsage operation middleware
 func (sh *strictHandler) GetUsage(w http.ResponseWriter, r *http.Request, params GetUsageParams) {
 	var request GetUsageRequestObject
@@ -936,47 +1088,55 @@ func (sh *strictHandler) GetUsage(w http.ResponseWriter, r *http.Request, params
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
-	"/w==",
+	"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",
+	"/wIAAP//",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

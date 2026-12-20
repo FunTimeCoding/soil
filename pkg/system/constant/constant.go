@@ -84,7 +84,7 @@ var (
 )
 
 const (
-	EndOfFile                         = "EOF"
+	FileEnd                           = "EOF"
 	SecureShellConfigurationDirectory = ".ssh"
 	KnownHostsFile                    = "known_hosts"
 )

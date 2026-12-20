@@ -4,10 +4,10 @@ import (
 	"crypto/x509"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/armor"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/authority"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/convert"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/domain/certificate_authority"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/domain/text_armor"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/unit/authority_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/unit/server_tester"
@@ -31,12 +31,12 @@ func TestCodeSigningRequestVerifiesForCodeSigning(t *testing.T) {
 	assert.FatalOnError(t, f)
 	code, g := v.Authority(constant.FixtureCodeAuthority)
 	assert.FatalOnError(t, g)
-	leaf := armor.DecodeCertificate([]byte(r.Certificate))
+	leaf := text_armor.DecodeCertificate([]byte(r.Certificate))
 	assert.FatalOnError(
 		t,
 		authority_tester.VerifyCodeSigning(
-			authority.New(root.Material()),
-			authority.New(code.Material()),
+			certificate_authority.New(root.Material()),
+			certificate_authority.New(code.Material()),
 			leaf,
 		),
 	)

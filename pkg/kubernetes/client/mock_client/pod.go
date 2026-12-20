@@ -27,6 +27,6 @@ func (c *Client) Pod(
 
 	return pod.New(
 		&v1.Pod{Namespace: namespace, Name: name},
-		constant.InCluster,
+		constant.ServiceAccountCluster,
 	), nil
 }

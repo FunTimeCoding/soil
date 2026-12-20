@@ -9,9 +9,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/option"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/port_forward/registry"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/store"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/worker/forward_supervisor"
 )
 
 func New(
@@ -34,7 +34,7 @@ func New(
 		)
 	}
 
-	forwards := registry.New()
+	forwards := forward_supervisor.New()
 	s := service.New(clusters, guards, store.New(d), forwards, r)
 
 	return &Daemon{

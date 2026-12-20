@@ -4,12 +4,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/kubernetes/argocd"
 	"github.com/funtimecoding/soil/pkg/kubernetes/face"
 	"github.com/funtimecoding/soil/pkg/system/environment"
-	"github.com/funtimecoding/soil/pkg/tool/godashboardd/board"
-	"github.com/funtimecoding/soil/pkg/tool/godashboardd/board/connection"
 	godashboarddConstant "github.com/funtimecoding/soil/pkg/tool/godashboardd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/godashboardd/types/board_definition"
 )
 
-func argocdClient(b *board.Board) func() face.ArgocdClient {
+func argocdClient(b *board_definition.Definition) func() face.ArgocdClient {
 	return func() face.ArgocdClient {
 		if !b.HasWidget(godashboarddConstant.ArgocdWidget) {
 			return nil
@@ -19,7 +18,7 @@ func argocdClient(b *board.Board) func() face.ArgocdClient {
 
 		return argocd.New(
 			target.Host,
-			connection.Port(target),
+			target.Port,
 			target.Secure,
 			environment.Required(godashboarddConstant.ArgocdTokenEnvironment),
 		)

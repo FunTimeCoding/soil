@@ -2,7 +2,7 @@ package service
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/store/snapshot"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/model/snapshot"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/watched_request"
 )
 

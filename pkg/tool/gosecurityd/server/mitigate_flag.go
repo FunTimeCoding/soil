@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/generated/server"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/remediation_subject"
 	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
@@ -20,7 +21,10 @@ func (s *Server) MitigateFlag(
 		mitigation = *r.Body.Mitigation
 	}
 
-	result, e := s.flag.Mitigate(r.Identifier, mitigation)
+	result, e := s.flag.Mitigate(
+		remediation_subject.Subject(r.Identifier),
+		mitigation,
+	)
 
 	if validation.Is(e) {
 		return server.MitigateFlag400JSONResponse(*error_response.New(e)), nil

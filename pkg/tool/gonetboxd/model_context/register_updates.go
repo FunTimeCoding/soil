@@ -29,9 +29,9 @@ func (s *Server) registerUpdates() {
 				),
 			),
 			mcp.WithString(
-				constant.OutOfBandAddress,
+				constant.ManagementAddress,
 				mcp.Description(
-					"Address its out-of-band controller (AMT, IPMI) answers on, to set as out-of-band (must be assigned to the device)",
+					"Address its out-of-band controller (AMT, IPMI) answers on, to set as the management address (must be assigned to the device)",
 				),
 			),
 			mcp.WithString(

@@ -1,9 +1,12 @@
 package connection_supervisor
 
-import "github.com/funtimecoding/soil/pkg/peer/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/peer/constant"
+)
 
-func (s *Supervisor) session() bool {
-	e := s.connection.Open(s.context)
+func (s *Supervisor) session(y context.Context) bool {
+	e := s.connection.Open(y)
 	s.count(e)
 	s.outages.Handle(s.name, e, s.edge, s.refusal)
 
@@ -13,17 +16,17 @@ func (s *Supervisor) session() bool {
 
 	defer s.connection.Close()
 
-	if s.context.Err() != nil {
+	if y.Err() != nil {
 		return true
 	}
 
 	reason := constant.ClosedReason
 
-	if f := s.serve(); f != nil {
+	if f := s.serve(y); f != nil {
 		reason = f.Error()
 	}
 
-	if s.context.Err() != nil {
+	if y.Err() != nil {
 		return true
 	}
 

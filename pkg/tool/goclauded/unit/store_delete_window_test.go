@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/time/window"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/store_tester"
 	"testing"
@@ -33,18 +34,17 @@ func TestDeleteQueueWindow(t *testing.T) {
 		),
 	)
 	before := time.Now().Add(-time.Hour)
-	after := time.Now().Add(time.Hour)
 	early, e := s.Store.DeleteQueueWindow(
 		"Frost",
-		before,
-		before.Add(time.Minute),
+		window.New(before, before.Add(time.Minute)),
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 0, early)
-	removed, f := s.Store.DeleteQueueWindow("Frost", before, after)
+	since := window.Whole().WithStart(before)
+	removed, f := s.Store.DeleteQueueWindow("Frost", since)
 	assert.FatalOnError(t, f)
 	assert.Integer(t, 2, removed)
-	survivor, g := s.Store.DeleteQueueWindow("Nora", before, after)
+	survivor, g := s.Store.DeleteQueueWindow("Nora", since)
 	assert.FatalOnError(t, g)
 	assert.Integer(t, 1, survivor)
 }
@@ -60,18 +60,17 @@ func TestDeleteNotificationWindow(t *testing.T) {
 		s.Store.SendNotification("other", "Nora", "Dale", "other holder"),
 	)
 	before := time.Now().Add(-time.Hour)
-	after := time.Now().Add(time.Hour)
 	early, e := s.Store.DeleteNotificationWindow(
 		"Frost",
-		before,
-		before.Add(time.Minute),
+		window.New(before, before.Add(time.Minute)),
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 0, early)
-	removed, f := s.Store.DeleteNotificationWindow("Frost", before, after)
+	since := window.Whole().WithStart(before)
+	removed, f := s.Store.DeleteNotificationWindow("Frost", since)
 	assert.FatalOnError(t, f)
 	assert.Integer(t, 1, removed)
-	survivor, g := s.Store.DeleteNotificationWindow("Nora", before, after)
+	survivor, g := s.Store.DeleteNotificationWindow("Nora", since)
 	assert.FatalOnError(t, g)
 	assert.Integer(t, 1, survivor)
 }

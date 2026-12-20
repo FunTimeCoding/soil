@@ -43,7 +43,7 @@ func New(
 	workers := d.Workers()
 
 	for _, w := range workers {
-		w.Start()
+		w.Start(t.Context())
 	}
 
 	time.Sleep(100 * time.Millisecond)

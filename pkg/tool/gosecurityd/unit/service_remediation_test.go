@@ -35,7 +35,7 @@ func TestRemediationSortsEachCriticalFindingIntoOneItem(t *testing.T) {
 	items := map[string]*remediation_item.Item{}
 
 	for _, i := range r.Items {
-		items[i.Subject] = i
+		items[string(i.Subject)] = i
 	}
 
 	upgrade := items["upgrade:trixie:tango-utils"]
@@ -74,7 +74,7 @@ func TestRemediationKernelItemsCarryReason(t *testing.T) {
 	items := map[string]*remediation_item.Item{}
 
 	for _, i := range r.Items {
-		items[i.Subject] = i
+		items[string(i.Subject)] = i
 	}
 
 	echo := items["kernel:echo"]
@@ -214,7 +214,7 @@ func TestRemediationJoinsDecisions(t *testing.T) {
 	assert.Integer(t, 1, r.Addressed)
 	assert.Integer(t, 0, r.Kinds[constant.RemediationReboot])
 	last := r.Items[len(r.Items)-1]
-	assert.String(t, "reboot:foxtrot", last.Subject)
+	assert.String(t, "reboot:foxtrot", string(last.Subject))
 	assert.True(t, last.Addressed)
 	assert.String(t, "accepted: replaced next week", last.Decision.Mitigation)
 

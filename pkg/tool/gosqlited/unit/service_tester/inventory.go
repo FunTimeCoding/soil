@@ -2,7 +2,7 @@ package service_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/inventory"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/types/instance"
 )
 
 func (o *Tester) Inventory() *instance.Inventory {

@@ -1,5 +1,7 @@
 package mock_worker
 
-func (w *MockWorker) Start() {
+import "context"
+
+func (w *MockWorker) Start(x context.Context) {
 	*w.Log = append(*w.Log, w.start)
 }

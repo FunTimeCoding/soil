@@ -27,7 +27,7 @@ func TestReplyConsumerCloseCancelsReplyInFlight(t *testing.T) {
 		logger.New(context.Background()),
 		memory.New(),
 	)
-	w.Start()
+	w.Start(t.Context())
 	queue <- message.NewReply()
 	<-entered
 	closed := make(chan struct{})

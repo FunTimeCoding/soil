@@ -3,13 +3,13 @@ package system
 import (
 	"cmp"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/minimum"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/finding_group"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/score_minimum"
 	"slices"
 )
 
-func (s *Service) Groups(m float64) ([]*finding_group.Group, error) {
-	if e := minimum.Check(m); e != nil {
+func (s *Service) Groups(m score_minimum.Minimum) ([]*finding_group.Group, error) {
+	if e := m.Check(); e != nil {
 		return nil, e
 	}
 
@@ -23,7 +23,7 @@ func (s *Service) Groups(m float64) ([]*finding_group.Group, error) {
 
 	for _, d := range details {
 		for name, f := range worstEach(d.Findings) {
-			if f.Score < m {
+			if !m.Admits(f.Score) {
 				continue
 			}
 

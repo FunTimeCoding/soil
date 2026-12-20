@@ -3,6 +3,7 @@ package model_context
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/concern_text"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/model_context/argument"
 	"github.com/mark3labs/mcp-go/mcp"
 )
@@ -39,5 +40,5 @@ func (s *Server) addImport(
 		return s.answer(x, e)
 	}
 
-	return response.Success(formatConcerns(r.Entries))
+	return response.Success(concern_text.Join(r.Entries))
 }

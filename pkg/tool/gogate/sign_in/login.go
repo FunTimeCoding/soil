@@ -54,7 +54,7 @@ func (s *SignIn) Login(x context.Context) (string, error) {
 	web.ServeListenerAsynchronous(server, listener)
 	defer errors.LogClose(server)
 	s.open(c.AuthCodeURL(state, oauth2.S256ChallengeOption(verifier)))
-	waiting, cancel := context.WithTimeout(x, webConstant.SignInTimeout)
+	waiting, cancel := context.WithTimeout(x, webConstant.LoginTimeout)
 	defer cancel()
 	var code string
 
@@ -76,7 +76,7 @@ func (s *SignIn) Login(x context.Context) (string, error) {
 	}
 
 	if t.RefreshToken == "" {
-		return "", validation.New(webConstant.SignInNoIdentity)
+		return "", validation.New(webConstant.AuthenticationNoIdentity)
 	}
 
 	if f := s.store.SaveToken(context.WithoutCancel(x), t); f != nil {

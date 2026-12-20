@@ -2,14 +2,14 @@ package collector_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/outpost"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/outpost_collector"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/target"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/peer_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gooutpostd/client/mock_client"
 )
 
-func (o *Tester) Outpost(clients ...*mock_client.Client) *outpost.Collector {
+func (o *Tester) Outpost(clients ...*mock_client.Client) *outpost_collector.Collector {
 	o.t.Helper()
 	var targets []*target.Target
 
@@ -24,5 +24,5 @@ func (o *Tester) Outpost(clients ...*mock_client.Client) *outpost.Collector {
 		)
 	}
 
-	return outpost.New(targets, logger.New(o.t.Context()))
+	return outpost_collector.New(targets, logger.New(o.t.Context()))
 }

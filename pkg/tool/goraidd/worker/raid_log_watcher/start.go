@@ -1,6 +1,8 @@
 package raid_log_watcher
 
-func (w *Watcher) Start() {
+import "context"
+
+func (w *Watcher) Start(x context.Context) {
 	w.running.Go(
 		func() {
 			w.recovery.Run(w.run)

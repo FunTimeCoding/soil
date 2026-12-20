@@ -2,7 +2,7 @@ package service
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host_index"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/domain/host_index"
 )
 
 func (s *Service) latestIndex(x context.Context) (*host_index.Index, error) {

@@ -7,5 +7,8 @@ import (
 )
 
 func Annotated(v map[string]string) *lease.Lease {
-	return lease.New(&v1.Lease{Annotations: v}, kubernetesConstant.InCluster)
+	return lease.New(
+		&v1.Lease{Annotations: v},
+		kubernetesConstant.ServiceAccountCluster,
+	)
 }

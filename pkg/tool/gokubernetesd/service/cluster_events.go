@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/kubernetes/client/refusal"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/cluster"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/format"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/domain/quantity_text"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/external/cluster_client"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/request"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/response"
 	"k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -15,7 +15,7 @@ import (
 
 func (s *Service) clusterEvents(
 	x context.Context,
-	c *cluster.Cluster,
+	c *cluster_client.Client,
 	clusterName string,
 	q request.Events,
 ) ([]response.EventEntry, error) {
@@ -100,7 +100,7 @@ func (s *Service) clusterEvents(
 				),
 				Message: ev.Message,
 				Count:   ev.Count,
-				Age:     format.Age(ev.LastTimestamp.Time),
+				Age:     quantity_text.Age(ev.LastTimestamp.Time),
 			},
 		)
 	}

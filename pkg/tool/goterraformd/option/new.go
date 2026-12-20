@@ -13,7 +13,9 @@ func New() *Terraform {
 	result := &Terraform{
 		Executable: constant.Command,
 		Cluster: func() face.KubernetesClient {
-			return client.NewInCluster(kubernetesConstant.InCluster)
+			return client.NewServiceAccount(
+				kubernetesConstant.ServiceAccountCluster,
+			)
 		},
 	}
 	result.DownstreamClients = func() []provisionFace.Client {

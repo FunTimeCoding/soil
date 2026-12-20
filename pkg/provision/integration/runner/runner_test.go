@@ -38,7 +38,7 @@ func TestSetupReturnsFalseSkipsApply(t *testing.T) {
 		logger.New(context.Background()),
 		memory.New(),
 	)
-	r.Start()
+	r.Start(t.Context())
 	defer r.Close()
 	time.Sleep(100 * time.Millisecond)
 	assert.False(t, applied)
@@ -74,7 +74,7 @@ func TestDrainChannelsOnStop(t *testing.T) {
 		memory.New(),
 	)
 	defer r.Close()
-	r.Start()
+	r.Start(t.Context())
 	response := make(chan *trigger.Result, 1)
 	e := r.Trigger(trigger.Request{Response: response})
 	assert.FatalOnError(t, e)

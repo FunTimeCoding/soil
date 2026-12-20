@@ -2,9 +2,9 @@ package web
 
 import (
 	"github.com/funtimecoding/soil/pkg/face"
-	"github.com/funtimecoding/soil/pkg/tool/godashboardd/board"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/service"
+	"github.com/funtimecoding/soil/pkg/tool/godashboardd/types/board_definition"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/layout"
 	"github.com/funtimecoding/soil/pkg/web/layout/navigation_item"
@@ -16,7 +16,7 @@ import (
 
 func New(
 	v *service.Service,
-	b *board.Board,
+	b *board_definition.Definition,
 	n face.EventNotifier,
 	f face.Reporter,
 ) *Server {

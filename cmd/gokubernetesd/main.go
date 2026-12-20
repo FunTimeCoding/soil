@@ -9,8 +9,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/kubernetes/client/client_configuration"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/cluster"
 	gokubernetesdConstant "github.com/funtimecoding/soil/pkg/tool/gokubernetesd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/external/cluster_client"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/option"
 )
 
@@ -36,7 +36,7 @@ func main() {
 			o.PostgresLocator = a.GetString(argumentConstant.Postgres)
 			o.LitePath = a.GetString(argumentConstant.Lite)
 			path := client_configuration.Path(system.Home())
-			o.Clusters = func() map[string]*cluster.Cluster {
+			o.Clusters = func() map[string]*cluster_client.Client {
 				return option.BuildClusters(path)
 			}
 

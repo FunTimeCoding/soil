@@ -16,8 +16,8 @@ func New() *Atlas {
 			return netboxClient.NewEnvironment()
 		},
 		Kubernetes: func() kubernetes.KubernetesClient {
-			if c, e := kubernetesClient.TryInCluster(
-				kubernetesConstant.InCluster,
+			if c, e := kubernetesClient.TryServiceAccount(
+				kubernetesConstant.ServiceAccountCluster,
 			); e == nil {
 				return c
 			}

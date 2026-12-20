@@ -18,7 +18,7 @@ func New(t *testing.T) *Stack {
 		pool:    stall_client.New().Build(),
 	}
 	t.Cleanup(result.Close)
-	result.Start()
+	result.Start(t.Context())
 	result.Client = chromium.New("localhost", result.Port)
 
 	return result

@@ -29,7 +29,7 @@ func TestSupervisedConnectionReopensAfterItDrops(t *testing.T) {
 		time.Millisecond,
 		4*time.Millisecond,
 	)
-	h.Start()
+	h.Start(t.Context())
 	defer h.Close()
 	assert.Signalled(t, p.Served())
 	p.End(errors.New("event channel closed"))
@@ -56,7 +56,7 @@ func TestSupervisedConnectionWaitsOutOutage(t *testing.T) {
 		time.Millisecond,
 		4*time.Millisecond,
 	)
-	h.Start()
+	h.Start(t.Context())
 	defer h.Close()
 	assert.Signalled(t, p.Served())
 	assert.Integer(t, 4, p.Opens())
@@ -77,7 +77,7 @@ func TestSupervisedConnectionReportsRefusalOnce(t *testing.T) {
 		logger.New(context.Background()),
 		r,
 	).WithBackoff(time.Millisecond, 4*time.Millisecond)
-	h.Start()
+	h.Start(t.Context())
 	defer h.Close()
 	assert.Signalled(t, p.Served())
 	assert.Integer(t, 4, p.Opens())
@@ -99,7 +99,7 @@ func TestSupervisedConnectionReportsWhereItIsTold(t *testing.T) {
 		func(x *outage_edge.Edge) { crossed <- x },
 		func(e error) { refused <- e },
 	)
-	h.Start()
+	h.Start(t.Context())
 	defer h.Close()
 	assert.Signalled(t, p.Served())
 	assert.Count(t, 1, refused)
@@ -125,7 +125,7 @@ func TestSupervisedConnectionIsUnavailableUntilItServes(t *testing.T) {
 	e := h.Unavailable()
 	assert.True(t, unavailable.Is(e))
 	assert.StringContains(t, "not connected", e.Error())
-	h.Start()
+	h.Start(t.Context())
 	defer h.Close()
 	assert.True(t, assert.Signalled(t, crossed).Down)
 	assert.StringContains(t, "romeo unreachable since", h.Unavailable().Error())
@@ -139,7 +139,7 @@ func TestServingSupervisorIsAvailable(t *testing.T) {
 		logger.New(context.Background()),
 		memory.New(),
 	)
-	h.Start()
+	h.Start(t.Context())
 	defer h.Close()
 	assert.Signalled(t, p.Served())
 	assert.FatalOnError(t, h.Unavailable())
@@ -170,7 +170,7 @@ func TestAdapterHoldsThreeFunctions(t *testing.T) {
 		logger.New(context.Background()),
 		memory.New(),
 	).WithBackoff(time.Millisecond, 4*time.Millisecond)
-	h.Start()
+	h.Start(t.Context())
 	defer h.Close()
 	assert.Signalled(t, opened)
 	end <- errors.New("device disconnected")
@@ -186,7 +186,7 @@ func TestClosingHeldConnectionEndsItWithoutReopening(t *testing.T) {
 		logger.New(context.Background()),
 		memory.New(),
 	).WithBackoff(time.Millisecond, 4*time.Millisecond)
-	h.Start()
+	h.Start(t.Context())
 	assert.Signalled(t, p.Served())
 	h.Close()
 	assert.Signalled(t, h.Done())
@@ -228,7 +228,7 @@ func TestClosingWaitsForServeInFlight(t *testing.T) {
 		logger.New(context.Background()),
 		memory.New(),
 	)
-	h.Start()
+	h.Start(t.Context())
 	assert.Signalled(t, serving)
 	closed := make(chan struct{})
 	go func() {
@@ -287,7 +287,7 @@ func TestClosingDuringOpenClosesWhatItOpened(t *testing.T) {
 		logger.New(context.Background()),
 		memory.New(),
 	)
-	h.Start()
+	h.Start(t.Context())
 	assert.Signalled(t, opening)
 	closed := make(chan struct{})
 	go func() {

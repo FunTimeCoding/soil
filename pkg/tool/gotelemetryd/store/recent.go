@@ -37,7 +37,7 @@ func (s *Store) Recent(o *query_option.Option) ([]usage_event.Event, error) {
 		t, e := time.Parse(time.RFC3339, o.End)
 
 		if e == nil {
-			query = query.Where("create_time <= ?", t)
+			query = query.Where("create_time < ?", t)
 		}
 	}
 

@@ -3,8 +3,8 @@ package service
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/change"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/store/subscription"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/domain/request_change"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/model/subscription"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/request_event"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/watched_request"
 	"time"
@@ -33,7 +33,7 @@ func (s *Service) pollRequest(
 		return []error{f}
 	}
 
-	actor := change.Actor(d)
+	actor := request_change.Actor(d)
 
 	if !known {
 		if g := s.baseline(x, k, after); g != nil {
@@ -63,12 +63,12 @@ func (s *Service) pollRequest(
 
 			events = append(
 				events,
-				change.Comment(n, s.writers.Writer(n.Identifier), now),
+				request_change.Comment(n, s.writers.Writer(n.Identifier), now),
 			)
 		}
 	}
 
-	for _, v := range change.Compare(before, after, actor, now) {
+	for _, v := range request_change.Compare(before, after, actor, now) {
 		events = append(events, request_event.New(v, ""))
 	}
 

@@ -3,6 +3,7 @@ package symbol
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
@@ -30,6 +31,7 @@ func (s *Service) RenameSymbols(
 		x,
 		directory,
 		[]string{packagePath},
+		constant.CompilingTree,
 		dryRun,
 		func(
 			v *view.View,

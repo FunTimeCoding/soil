@@ -1,21 +1,25 @@
 package store
 
 import (
+	"github.com/funtimecoding/soil/pkg/time/window"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
-	"time"
 )
 
 func (s *Store) DeleteQueueWindow(
 	callsign string,
-	from time.Time,
-	to time.Time,
+	w *window.Window,
 ) (int64, error) {
-	result := s.database.Where(
-		"callsign = ? AND create_time >= ? AND create_time <= ?",
-		callsign,
-		from,
-		to,
-	).Delete(queue.Stub())
+	d := s.database.Where("callsign = ?", callsign)
+
+	if start, started := w.Start(); started {
+		d = d.Where("create_time >= ?", start)
+	}
+
+	if end, ended := w.End(); ended {
+		d = d.Where("create_time < ?", end)
+	}
+
+	result := d.Delete(queue.Stub())
 
 	return result.RowsAffected, result.Error
 }

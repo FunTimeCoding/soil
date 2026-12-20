@@ -12,7 +12,7 @@ func NewEnvironment() *Client {
 		environment.Required(constant.AuthorizationIssuerEnvironment),
 		environment.Required(constant.AuthorizationClientIdentifierEnvironment),
 		environment.Required(constant.AuthorizationClientSecretEnvironment),
-		constant.SignInPath,
+		constant.LoginPath,
 		join.Empty(
 			environment.Required(constant.PublicLocatorEnvironment),
 			constant.CallbackPath,

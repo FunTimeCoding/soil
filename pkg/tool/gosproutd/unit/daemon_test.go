@@ -35,7 +35,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 	workers := d.Workers()
 
 	for _, w := range workers {
-		w.Start()
+		w.Start(t.Context())
 	}
 
 	for _, w := range workers {
@@ -63,7 +63,7 @@ func TestWatcherSyncsWhatItFindsAtStart(t *testing.T) {
 		logger.New(t.Context()),
 		memory.New(),
 	)
-	w.Start()
+	w.Start(t.Context())
 	defer w.Close()
 
 	select {
@@ -87,7 +87,7 @@ func TestWatcherClosesOnlyAfterItsSyncReturns(t *testing.T) {
 		logger.New(t.Context()),
 		memory.New(),
 	)
-	w.Start()
+	w.Start(t.Context())
 	<-entered
 	closed := make(chan struct{})
 	go func() {

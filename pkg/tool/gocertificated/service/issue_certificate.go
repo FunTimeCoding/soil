@@ -1,10 +1,10 @@
 package service
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/armor"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/domain/text_armor"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/model/record"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/distinguished_name"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/issue_request"
 )
@@ -49,5 +49,5 @@ func (s *Service) IssueCertificate(
 		return nil, "", g
 	}
 
-	return result, string(armor.MarshalKey(m.Key)), nil
+	return result, string(text_armor.MarshalKey(m.Key)), nil
 }

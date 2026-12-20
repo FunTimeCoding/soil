@@ -105,7 +105,7 @@ const (
 	Warning     Severity = "warning"
 	Information Severity = "information"
 	Open        Status   = "open"
-	InProgress  Status   = "in-progress"
+	Active      Status   = "in-progress"
 	Resolved    Status   = "resolved"
 	Closed      Status   = "closed"
 )
@@ -113,7 +113,7 @@ const (
 var (
 	Severities = []Severity{Critical, Warning, Information}
 
-	Statuses = []Status{Open, InProgress, Resolved, Closed}
+	Statuses = []Status{Open, Active, Resolved, Closed}
 )
 
 const FixtureSignalWait = 5 * time.Second

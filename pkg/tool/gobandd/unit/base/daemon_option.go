@@ -2,8 +2,8 @@ package base
 
 import (
 	"github.com/funtimecoding/soil/pkg/band/face"
-	"github.com/funtimecoding/soil/pkg/tool/gobandd/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/option"
+	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/instance"
 	netbox "github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 )
 

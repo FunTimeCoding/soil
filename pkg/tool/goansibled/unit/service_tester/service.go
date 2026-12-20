@@ -28,7 +28,7 @@ func (o *Tester) Service() *service.Service {
 	migrate.AutoMigrate(m)
 	s := store.New(m, constant.RunsTable)
 	k := reaper.New(o.Reporter, prometheus.NewRegistry())
-	k.Start()
+	k.Start(o.t.Context())
 	o.t.Cleanup(k.Close)
 	v := event_store.New(m)
 	pauses := pause_store.New(m, constant.PauseTable)
@@ -40,7 +40,7 @@ func (o *Tester) Service() *service.Service {
 		r.WithInventory(c)
 	}
 
-	r.Start()
+	r.Start(o.t.Context())
 	o.t.Cleanup(
 		func() {
 			r.Close()

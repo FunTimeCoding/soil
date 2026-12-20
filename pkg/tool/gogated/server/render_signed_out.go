@@ -13,8 +13,8 @@ func (s *Server) renderSignedOut(
 ) {
 	s.view.RenderPage(
 		w,
-		constant.SignOutTitle,
-		constant.LogoutPath,
+		constant.LogoutTitle,
+		constant.EndSessionPath,
 		html.P(gomponents.Text(message)),
 	)
 }

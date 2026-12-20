@@ -2,6 +2,7 @@ package facet_count
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/score_minimum"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/system_result"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/system_selection"
 )
@@ -22,7 +23,7 @@ func (c *Count) Add(
 
 	if s.WithMinimum(0).Matches(v) {
 		for _, floor := range constant.ScoreFloors {
-			if v.TopScore >= floor {
+			if score_minimum.Minimum(floor).Admits(v.TopScore) {
 				c.Score[floor]++
 			}
 		}

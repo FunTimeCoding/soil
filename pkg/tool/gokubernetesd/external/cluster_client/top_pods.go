@@ -1,0 +1,100 @@
+package cluster_client
+
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/not_configured"
+	"github.com/funtimecoding/soil/pkg/kubernetes/client/refusal"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/domain/quantity_text"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/request"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/response"
+	"k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+	"sort"
+	"strings"
+)
+
+func (c *Client) TopPods(
+	x context.Context,
+	q request.Top,
+) ([]response.PodMetrics, error) {
+	namespace := q.Namespace
+
+	if namespace == "" {
+		namespace = "default"
+	}
+
+	var metrics *unstructured.UnstructuredList
+	var f error
+
+	if q.AllNamespaces {
+		metrics, f = c.Dynamic().Resource(constant.MetricsPodGVR).List(
+			x,
+			v1.ListOptions{},
+		)
+	} else {
+		metrics, f = c.Dynamic().Resource(constant.MetricsPodGVR).Namespace(
+			namespace,
+		).List(x, v1.ListOptions{})
+	}
+
+	if f != nil {
+		if strings.Contains(
+			f.Error(),
+			"could not find the requested resource",
+		) {
+			return nil, not_configured.Format(
+				"metrics API not available - install metrics-server",
+			)
+		}
+
+		return nil, refusal.Classify(f)
+	}
+
+	result := []response.PodMetrics{}
+
+	for _, item := range metrics.Items {
+		containers, _ := item.Object["containers"].([]any)
+		var totalCPU int64
+		var totalMem int64
+
+		for _, raw := range containers {
+			c, okay := raw.(map[string]any)
+
+			if !okay {
+				continue
+			}
+
+			usage, _ := c["usage"].(map[string]any)
+
+			if usage == nil {
+				continue
+			}
+
+			cpuRaw, _ := usage["cpu"].(string)
+			memRaw, _ := usage["memory"].(string)
+			totalCPU += quantity_text.QuantityMillis(cpuRaw)
+			totalMem += quantity_text.QuantityBytes(memRaw)
+		}
+
+		result = append(
+			result,
+			response.PodMetrics{
+				Name:      item.GetName(),
+				Namespace: item.GetNamespace(),
+				CPU:       quantity_text.MilliCores(totalCPU),
+				Memory:    quantity_text.MiB(totalMem),
+				CpuMillis: totalCPU,
+			},
+		)
+	}
+
+	sort.Slice(
+		result,
+		func(i, j int) bool {
+			return result[i].CpuMillis > result[j].CpuMillis
+		},
+	)
+
+	return result, nil
+}

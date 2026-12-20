@@ -30,8 +30,9 @@ A from-and-until pair is one noun, a window, its ends `Start` and `End`
 (`go:pkg/tool/goclauded/types/usage_window.Window`). A query's bounds are
 `go:pkg/time/window.Window`: an open end is said - `Start()` and `End()` answer
 `(t, bool)` - never a zero. A span of time whose ends are always known is
-`go:pkg/time/interval.Interval`, half-open: it contains its start and not its
-end, so two spans that meet never both claim the instant they share.
+`go:pkg/time/interval.Interval`. Both are half-open: they contain their start
+and not their end, so two spans that meet never both claim the instant they
+share, and a store bounds a query `>= start` and `< end`.
 
 ## Bounds and ages
 

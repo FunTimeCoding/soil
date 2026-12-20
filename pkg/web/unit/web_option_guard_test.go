@@ -24,7 +24,7 @@ func TestGuardMountsSignOnOnlyWhenOptionCarriesIt(t *testing.T) {
 	assert.Integer(
 		t,
 		http.StatusFound,
-		web_tester.Served(m, constant.SignInPath).Code,
+		web_tester.Served(m, constant.LoginPath).Code,
 	)
 	plain := http.NewServeMux()
 	p, done := option.New("", "token").Guard(plain, memory.New(), "")
@@ -33,7 +33,7 @@ func TestGuardMountsSignOnOnlyWhenOptionCarriesIt(t *testing.T) {
 	assert.Integer(
 		t,
 		http.StatusNotFound,
-		web_tester.Served(plain, constant.SignInPath).Code,
+		web_tester.Served(plain, constant.LoginPath).Code,
 	)
 	assert.Panic(t, func() { p.Session("GET /target", web_tester.Serve) })
 }

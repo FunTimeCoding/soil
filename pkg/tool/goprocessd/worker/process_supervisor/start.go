@@ -1,6 +1,8 @@
 package process_supervisor
 
-func (s *Supervisor) Start() {
+import "context"
+
+func (s *Supervisor) Start(x context.Context) {
 	for _, p := range s.snapshotProcesses() {
 		s.spawn(p)
 	}

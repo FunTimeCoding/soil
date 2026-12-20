@@ -69,7 +69,7 @@ func TestClaimedSupervisorReportsOnlyFaultRefusals(t *testing.T) {
 		r,
 	).WithBackoff(time.Millisecond, 4*time.Millisecond)
 	h.Claim()
-	h.Start()
+	h.Start(t.Context())
 	defer h.Close()
 	assert.Signalled(t, p.Served())
 	assert.Count(t, 0, r.Events())

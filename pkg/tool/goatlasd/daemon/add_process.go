@@ -2,7 +2,7 @@ package daemon
 
 import (
 	"github.com/funtimecoding/soil/pkg/peer"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/process"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/process_collector"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/option"
 	goprocessdConstant "github.com/funtimecoding/soil/pkg/tool/goprocessd/constant"
 )
@@ -18,5 +18,8 @@ func (d *Daemon) addProcess(o *option.Atlas) {
 	)
 	d.peers = append(d.peers, c)
 	d.guards = append(d.guards, g)
-	d.collectors = append(d.collectors, process.New(c, g, o.ProcessHost))
+	d.collectors = append(
+		d.collectors,
+		process_collector.New(c, g, o.ProcessHost),
+	)
 }

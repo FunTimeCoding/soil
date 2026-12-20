@@ -2,9 +2,9 @@ package base
 
 import (
 	"github.com/funtimecoding/soil/pkg/postgres/face"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/dump/mock_dump"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/external/dump_program/mock_dump"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/option"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
 )
 
 func (s *Server) daemonOption() *option.Postgres {

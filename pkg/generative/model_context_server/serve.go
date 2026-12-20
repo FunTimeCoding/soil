@@ -38,7 +38,7 @@ func (s *Server) Serve(setup func(*guard.Mux)) {
 	}
 
 	b := lifecycle.New(logger.New(context.Background())).WithServer(v)
-	b.Run()
+	b.Run(s.t.Context())
 	assert.Listen(s.t, p)
 	s.Port = p
 	s.Lifecycle = b

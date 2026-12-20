@@ -20,29 +20,21 @@ func (s *Server) addParameters(
 	var additions []*addition.Parameter
 
 	for _, f := range a.Functions {
-		if f.PackagePath == "" || f.Name == "" {
-			return response.Fail("every function needs package_path and name")
+		p := addition.NewParameter(
+			f.PackagePath,
+			f.Name,
+			f.Receiver,
+			f.Parameter,
+			f.Type,
+			f.Position,
+			f.Argument,
+		).WithAlternatives(f.Alternatives...)
+
+		if e := p.Validate(); e != nil {
+			return response.Fail("%s", e)
 		}
 
-		if f.Parameter == "" || f.Type == "" || f.Argument == "" {
-			return response.Fail(
-				"%s needs parameter, type and argument",
-				f.Name,
-			)
-		}
-
-		additions = append(
-			additions,
-			addition.NewParameter(
-				f.PackagePath,
-				f.Name,
-				f.Receiver,
-				f.Parameter,
-				f.Type,
-				f.Position,
-				f.Argument,
-			),
-		)
+		additions = append(additions, p)
 	}
 
 	directory, e := s.resolveDirectory(x)

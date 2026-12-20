@@ -7,7 +7,7 @@ func (o *Tester) Subjects(items []*remediation_item.Item) []string {
 	result := make([]string, 0, len(items))
 
 	for _, i := range items {
-		result = append(result, i.Subject)
+		result = append(result, string(i.Subject))
 	}
 
 	return result

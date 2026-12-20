@@ -1,13 +1,15 @@
 package peer
 
-func (g *Guard) loop() {
+import "context"
+
+func (g *Guard) loop(y context.Context) {
 	for {
 		select {
-		case <-g.context.Done():
+		case <-y.Done():
 			return
 		case <-g.wake:
 		}
 
-		g.restore()
+		g.restore(y)
 	}
 }

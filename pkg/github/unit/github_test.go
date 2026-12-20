@@ -31,7 +31,7 @@ func TestConstant(t *testing.T) {
 
 func TestStatusConstant(t *testing.T) {
 	assert.String(t, "completed", constant.CompletedStatus)
-	assert.String(t, "in_progress", constant.InProgressStatus)
+	assert.String(t, "in_progress", constant.RunningStatus)
 	assert.String(t, "queued", constant.QueuedStatus)
 	assert.String(t, "success", constant.SuccessConclusion)
 	assert.String(t, "failure", constant.FailureConclusion)

@@ -39,7 +39,7 @@ func TestClosingRunnerEndsItsSetup(t *testing.T) {
 		logger.New(context.Background()),
 		memory.New(),
 	)
-	r.Start()
+	r.Start(t.Context())
 	r.Close()
 
 	select {
@@ -52,7 +52,7 @@ func TestClosingRunnerEndsItsSetup(t *testing.T) {
 func TestTriggerAfterCloseIsRefused(t *testing.T) {
 	var setup atomic.Bool
 	r := runner_tester.SetupProbe(t.Context(), &setup)
-	r.Start()
+	r.Start(t.Context())
 	r.Close()
 	assert.Signalled(t, r.Finished())
 	assert.True(t, unavailable.Is(r.Trigger(trigger.Request{})))
@@ -61,7 +61,7 @@ func TestTriggerAfterCloseIsRefused(t *testing.T) {
 func TestSyncAfterCloseIsRefused(t *testing.T) {
 	var setup atomic.Bool
 	r := runner_tester.SetupProbe(t.Context(), &setup)
-	r.Start()
+	r.Start(t.Context())
 	r.Close()
 	assert.Signalled(t, r.Finished())
 	refused := make(chan error, 1)
@@ -97,7 +97,7 @@ func TestRunnerStartAfterCloseDoesNotRun(t *testing.T) {
 	var setup atomic.Bool
 	r := runner_tester.SetupProbe(t.Context(), &setup)
 	r.Close()
-	r.Start()
+	r.Start(t.Context())
 	time.Sleep(100 * time.Millisecond)
 	assert.False(t, setup.Load())
 

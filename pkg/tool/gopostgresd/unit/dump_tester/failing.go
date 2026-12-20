@@ -1,8 +1,8 @@
 package dump_tester
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/dump"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/external/dump_program"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
 	"path/filepath"
 	"testing"
 )
@@ -20,7 +20,7 @@ func Failing(
 		Database: "alfa",
 	}
 
-	return dump.New(
+	return dump_program.New(
 		"sh",
 		"-c",
 		"printf '%s\\n' \"$0\" >&2; exit 1",

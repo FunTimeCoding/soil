@@ -1,5 +1,7 @@
 package reply_consumer
 
-func (c *Consumer) Start() {
+import "context"
+
+func (c *Consumer) Start(x context.Context) {
 	c.start.Do(func() { go c.loop() })
 }

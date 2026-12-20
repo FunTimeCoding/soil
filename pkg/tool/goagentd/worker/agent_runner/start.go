@@ -1,3 +1,5 @@
 package agent_runner
 
-func (*Runner) Start() {}
+import "context"
+
+func (*Runner) Start(x context.Context) {}

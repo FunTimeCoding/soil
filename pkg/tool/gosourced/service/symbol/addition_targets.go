@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
+	"github.com/funtimecoding/soil/pkg/source/index"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/addition"
@@ -13,6 +14,7 @@ import (
 )
 
 func additionTargets(
+	snapshot *index.Snapshot,
 	all []*packages.Package,
 	set *token.FileSet,
 	additions []*addition.Parameter,
@@ -65,101 +67,59 @@ func additionTargets(
 			continue
 		}
 
-		seen[f.FullName()] = true
-		owner, file := lookup.FindOwningFile(all, f.Pos())
-		declaration := functionDeclaration(file, f.Pos())
-
-		if declaration == nil || declaration.Body == nil {
-			refuse("%s has no body to rewrite", f.FullName())
-
-			continue
-		}
-
 		if !token.IsIdentifier(a.Parameter) || a.Parameter == "_" {
 			refuse("%s is not a parameter name", a.Parameter)
 
 			continue
 		}
 
-		unnamed := false
+		members := []*types.Func{f}
+		family := isInterfaceMethod(f)
 
-		for _, field := range declaration.Type.Params.List {
-			if len(field.Names) == 0 {
-				unnamed = true
+		if family {
+			var refusals []string
+			members, refusals = familyMembers(snapshot, all, set, f, r)
+
+			for _, refusal := range refusals {
+				refuse("%s", refusal)
+			}
+
+			if len(refusals) > 0 {
+				continue
 			}
 		}
 
-		if unnamed {
-			refuse("%s has unnamed parameters; name them first", f.FullName())
+		var declared []*addition.Target
+		var elsewhere []*types.Func
 
-			continue
+		for _, m := range members {
+			if seen[m.FullName()] {
+				continue
+			}
+
+			seen[m.FullName()] = true
+
+			if _, file := lookup.FindOwningFile(all, m.Pos()); file == nil && family {
+				elsewhere = append(elsewhere, m)
+
+				continue
+			}
+
+			t := additionTarget(all, set, a, m, names, explicit, index, refuse)
+
+			if t != nil {
+				t.Family = family
+				declared = append(declared, t)
+			}
 		}
 
-		s := f.Type().(*types.Signature)
-		count := s.Params().Len()
+		result = append(result, declared...)
 
-		if a.Position < 0 || a.Position > count {
-			refuse(
-				"position %d is out of range for %s, which has %d parameters",
-				a.Position,
-				f.FullName(),
-				count,
-			)
-
-			continue
+		if len(elsewhere) > 0 && len(declared) > 0 {
+			for _, m := range elsewhere {
+				result = append(result, callTarget(a, m, declared[0].Type))
+			}
 		}
-
-		if s.Variadic() && a.Position == count {
-			refuse(
-				"position %d follows the variadic parameter of %s",
-				a.Position,
-				f.FullName(),
-			)
-
-			continue
-		}
-
-		if signatureNames(declaration.Type)[a.Parameter] {
-			refuse(
-				"%s already has a parameter or result named %s",
-				f.FullName(),
-				a.Parameter,
-			)
-
-			continue
-		}
-
-		if bodyUsesName(declaration.Body, a.Parameter) {
-			refuse(
-				"%s already uses %s in its body; the parameter would collide or shadow",
-				f.FullName(),
-				a.Parameter,
-			)
-
-			continue
-		}
-
-		t, qualifiers, g := evaluate(
-			set,
-			owner,
-			declaration.Pos(),
-			a.Type,
-			true,
-			names,
-			explicit,
-			index,
-		)
-
-		if g != nil {
-			refuse("%s: %s", f.FullName(), g)
-
-			continue
-		}
-
-		result = append(
-			result,
-			addition.NewTarget(a, f, owner, file, declaration, t, qualifiers),
-		)
 	}
 
 	return result

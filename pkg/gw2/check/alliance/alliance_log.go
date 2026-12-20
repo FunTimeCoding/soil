@@ -12,7 +12,7 @@ type allianceLog struct {
 	currentTeam        string
 	matchUpStart       time.Time
 	members            []string
-	atRisk             []string
+	endangered         []string
 	aleevaFile         string
 	exceptionNames     []string
 	t                  *table.Table

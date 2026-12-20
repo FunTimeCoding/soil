@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
-	"github.com/funtimecoding/soil/pkg/tool/gobandd/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/instance"
 )
 
 func New(

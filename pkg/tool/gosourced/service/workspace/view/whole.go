@@ -7,7 +7,7 @@ import (
 
 func (v *View) Whole(
 	directory string,
-	packagePath string,
+	packagePaths ...string,
 ) ([]*packages.Package, *token.FileSet, error) {
-	return wholeLoad(directory, v.Snapshot(directory), packagePath)
+	return wholeLoad(directory, v.Snapshot(directory), packagePaths...)
 }

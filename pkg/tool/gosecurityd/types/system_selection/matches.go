@@ -11,7 +11,7 @@ func (s *Selection) Matches(v *system_result.Summary) bool {
 		return false
 	}
 
-	if v.TopScore < s.Minimum {
+	if !s.Minimum.Admits(v.TopScore) {
 		return false
 	}
 

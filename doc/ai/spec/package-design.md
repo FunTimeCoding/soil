@@ -8,11 +8,11 @@ interfaces go is `conventions/interfaces.md`.
 ## The rule
 
 A package has at most one type with methods, and that type is its identity,
-named after the package, like `store.Store` and `worker.Worker` in
-`pkg/tool/goalertlogd/`. Any named type counts: a struct, a function type
-adapting an interface, a `type Kind int` with `String()`. A face, a package of
-interfaces, holds no adapter beside them; each adapter is a sub-package of the
-face named after it.
+named after the package, like `store.Store` and `alert_observer.Observer` in
+goalertlogd (`go:pkg/tool/goalertlogd/worker/alert_observer.Observer`). Any
+named type counts: a struct, a function type adapting an interface, a
+`type Kind int` with `String()`. A face, a package of interfaces, holds no
+adapter beside them; each adapter is a sub-package of the face named after it.
 
 When a second type gains methods, it moves into a sub-package named after it,
 taking its helper functions along. Functions without a receiver may sit beside

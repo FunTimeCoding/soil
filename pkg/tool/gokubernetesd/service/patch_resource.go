@@ -2,7 +2,7 @@ package service
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/cluster"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/external/cluster_client"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/request"
 )
 
@@ -15,6 +15,6 @@ func (s *Service) PatchResource(
 		s,
 		x,
 		clusterName,
-		func(c *cluster.Cluster) error { return c.PatchResource(x, q) },
+		func(c *cluster_client.Client) error { return c.PatchResource(x, q) },
 	)
 }

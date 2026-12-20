@@ -14,6 +14,7 @@ func (s *Service) Transact(
 	x context.Context,
 	directory string,
 	packagePaths []string,
+	contract constant.Contract,
 	dryRun bool,
 	operation func(
 		*view.View,
@@ -22,7 +23,14 @@ func (s *Service) Transact(
 	) (*output.Results, error),
 ) (*output.Results, error) {
 	if dryRun {
-		return s.attempt(x, directory, packagePaths, dryRun, operation)
+		return s.attempt(
+			x,
+			directory,
+			packagePaths,
+			contract,
+			dryRun,
+			operation,
+		)
 	}
 
 	g, e := s.turns.Take(x, turn.Session(x))
@@ -36,7 +44,14 @@ func (s *Service) Transact(
 	var unloaded []string
 
 	for range constant.CommitAttempts - 1 {
-		r, f := s.attempt(x, directory, packagePaths, dryRun, operation)
+		r, f := s.attempt(
+			x,
+			directory,
+			packagePaths,
+			contract,
+			dryRun,
+			operation,
+		)
 
 		if failure, okay := load_failure.As(f); okay && len(unloaded) == 0 {
 			unloaded = append(unloaded, failure.Package)
@@ -59,7 +74,7 @@ func (s *Service) Transact(
 		moved = append(moved, changed...)
 	}
 
-	r, f := s.attempt(x, directory, packagePaths, dryRun, operation)
+	r, f := s.attempt(x, directory, packagePaths, contract, dryRun, operation)
 
 	if f != nil {
 		return nil, f

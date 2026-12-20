@@ -1,6 +1,8 @@
 package face
 
+import "context"
+
 type Component interface {
-	Start()
+	Start(x context.Context)
 	Close()
 }

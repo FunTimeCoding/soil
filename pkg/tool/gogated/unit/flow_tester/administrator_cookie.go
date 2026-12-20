@@ -8,5 +8,5 @@ import (
 func (o *Tester) AdministratorCookie() *http.Cookie {
 	o.t.Helper()
 
-	return o.walk(o.Target(webConstant.SignInPath))
+	return o.walk(o.Target(webConstant.LoginPath))
 }

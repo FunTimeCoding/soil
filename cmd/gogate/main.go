@@ -27,11 +27,11 @@ func main() {
 			errors.PanicOnError(e)
 			n := sign_in.New(
 				t.Required(webConstant.AuthorizationIssuerEnvironment),
-				webConstant.SignInClient,
+				webConstant.LoginClient,
 				directory,
 				keychain_store.New(
-					webConstant.SignInClient,
-					webConstant.SignInClient,
+					webConstant.LoginClient,
+					webConstant.LoginClient,
 				),
 				func(locator string) {
 					t.Noticeln(

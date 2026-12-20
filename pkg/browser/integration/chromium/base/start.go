@@ -8,7 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/system/run"
 )
 
-func (s *Stack) Start() {
+func (s *Stack) Start(x context.Context) {
 	s.T.Helper()
 	s.process = run.New().Open(
 		context.Background(),

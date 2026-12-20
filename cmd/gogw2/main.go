@@ -40,8 +40,8 @@ func main() {
 				o.Tag = environment.Required(gw2Constant.AllianceEnvironment)
 			}
 
-			o.AtRiskCutOff = environment.Required(
-				gw2Constant.AtRiskCutOffEnvironment,
+			o.EndangeredCutoff = environment.Required(
+				gw2Constant.EndangeredCutoffEnvironment,
 			)
 			o.Team = environment.Required(gw2Constant.TeamEnvironment)
 			o.LinkStartDate = environment.Required(

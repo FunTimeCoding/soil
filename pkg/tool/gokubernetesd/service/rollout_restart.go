@@ -2,7 +2,7 @@ package service
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/cluster"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/external/cluster_client"
 )
 
 func (s *Service) RolloutRestart(
@@ -16,7 +16,7 @@ func (s *Service) RolloutRestart(
 		s,
 		x,
 		clusterName,
-		func(c *cluster.Cluster) error {
+		func(c *cluster_client.Client) error {
 			return c.RolloutRestart(x, resourceType, name, namespace)
 		},
 	)

@@ -1,6 +1,8 @@
 package connection_supervisor
 
-func (s *Supervisor) serve() error {
+import "context"
+
+func (s *Supervisor) serve(y context.Context) error {
 	s.mutex.Lock()
 	s.serving = true
 	s.mutex.Unlock()
@@ -10,5 +12,5 @@ func (s *Supervisor) serve() error {
 		s.mutex.Unlock()
 	}()
 
-	return s.connection.Serve(s.context)
+	return s.connection.Serve(y)
 }

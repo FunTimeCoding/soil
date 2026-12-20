@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/time/window"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/store_tester"
 	"testing"
@@ -19,8 +20,7 @@ func TestQueueWindowIgnoresBoundLocation(t *testing.T) {
 	now := time.Now()
 	removed, f := s.Store.DeleteQueueWindow(
 		"Nobody",
-		now.Add(-time.Hour).In(east),
-		now.Add(time.Hour).In(east),
+		window.New(now.Add(-time.Hour).In(east), now.Add(time.Hour).In(east)),
 	)
 	assert.FatalOnError(t, f)
 	assert.Integer(t, 1, removed)
@@ -37,8 +37,7 @@ func TestQueueWindowExcludesRowOutsideWindow(t *testing.T) {
 	now := time.Now()
 	removed, f := s.Store.DeleteQueueWindow(
 		"Nobody",
-		now.Add(time.Hour).In(utc),
-		now.Add(2*time.Hour).In(utc),
+		window.New(now.Add(time.Hour).In(utc), now.Add(2*time.Hour).In(utc)),
 	)
 	assert.FatalOnError(t, f)
 	assert.Integer(t, 0, removed)

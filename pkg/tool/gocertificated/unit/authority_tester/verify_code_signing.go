@@ -2,12 +2,12 @@ package authority_tester
 
 import (
 	"crypto/x509"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/authority"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/domain/certificate_authority"
 )
 
 func VerifyCodeSigning(
-	root *authority.Authority,
-	code *authority.Authority,
+	root *certificate_authority.Authority,
+	code *certificate_authority.Authority,
 	leaf *x509.Certificate,
 ) error {
 	roots := x509.NewCertPool()

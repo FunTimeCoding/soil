@@ -8,8 +8,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gobandd/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/option"
+	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/instance"
 )
 
 func instanceClientBuilder(

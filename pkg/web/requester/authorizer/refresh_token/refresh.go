@@ -33,7 +33,7 @@ func Refresh(
 	}
 
 	if !found {
-		return nil, validation.New(constant.SignInMissingFormat, issuer)
+		return nil, validation.New(constant.AuthenticationMissingFormat, issuer)
 	}
 
 	locator, e := locate(x)
@@ -82,7 +82,10 @@ func Refresh(
 
 		if json.Unmarshal(body, &refusal) == nil &&
 			refusal[constant.ErrorParameter] == constant.InvalidGrant {
-			return nil, validation.New(constant.SignInEndedFormat, issuer)
+			return nil, validation.New(
+				constant.AuthenticationEndedFormat,
+				issuer,
+			)
 		}
 
 		return nil, unexpected.Format(constant.TokenRefusedFormat, r.Status)

@@ -47,7 +47,7 @@ func (o *Tester) DaemonActor(
 			)
 		},
 	).WithListener(l)
-	s.Start()
+	s.Start(o.t.Context())
 	o.t.Cleanup(s.Close)
 	target := fmt.Sprintf("http://%s:%d/actor", webConstant.Loopback, port)
 	r := requester.New(locator.NewOrigin(target)).WithAuthorizer(a)

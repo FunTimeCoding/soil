@@ -19,10 +19,10 @@ func New(v *netbox.Device) *Device {
 		address = constant.NoPrimaryAddress
 	}
 
-	var outOfBand string
+	var management string
 
 	if o := v.OobIp.Get(); o != nil {
-		outOfBand = o.GetDisplay()
+		management = o.GetDisplay()
 	}
 
 	if v.Name.IsSet() {
@@ -48,22 +48,22 @@ func New(v *netbox.Device) *Device {
 	status := v.GetStatus()
 
 	return &Device{
-		Configuration:    configuration,
-		LocalContext:     local,
-		CustomFields:     v.CustomFields,
-		Identifier:       v.GetId(),
-		Name:             name,
-		Role:             v.Role.GetName(),
-		Type:             v.DeviceType.GetDisplay(),
-		Site:             v.Site.GetName(),
-		Tenant:           tenant,
-		Status:           string(status.GetValue()),
-		Serial:           v.GetSerial(),
-		Comment:          comment,
-		PrimaryAddress:   address,
-		OutOfBandAddress: outOfBand,
-		Tags:             tag.Names(v.Tags),
-		Link:             helper.ToWebLink(v.GetUrl()),
-		Raw:              v,
+		Configuration:     configuration,
+		LocalContext:      local,
+		CustomFields:      v.CustomFields,
+		Identifier:        v.GetId(),
+		Name:              name,
+		Role:              v.Role.GetName(),
+		Type:              v.DeviceType.GetDisplay(),
+		Site:              v.Site.GetName(),
+		Tenant:            tenant,
+		Status:            string(status.GetValue()),
+		Serial:            v.GetSerial(),
+		Comment:           comment,
+		PrimaryAddress:    address,
+		ManagementAddress: management,
+		Tags:              tag.Names(v.Tags),
+		Link:              helper.ToWebLink(v.GetUrl()),
+		Raw:               v,
 	}
 }

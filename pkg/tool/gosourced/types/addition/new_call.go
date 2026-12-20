@@ -11,8 +11,10 @@ func NewCall(
 	file *ast.File,
 	call *ast.CallExpr,
 	qualifiers map[string]string,
+	argument string,
 ) *Call {
 	return &Call{
+		Argument:   argument,
 		Target:     t,
 		Owner:      owner,
 		File:       file,

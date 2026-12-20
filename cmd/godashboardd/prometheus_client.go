@@ -3,15 +3,14 @@ package main
 import (
 	"github.com/funtimecoding/soil/pkg/prometheus"
 	"github.com/funtimecoding/soil/pkg/prometheus/face"
-	"github.com/funtimecoding/soil/pkg/tool/godashboardd/board"
-	"github.com/funtimecoding/soil/pkg/tool/godashboardd/board/connection"
+	"github.com/funtimecoding/soil/pkg/tool/godashboardd/types/board_definition"
 )
 
-func prometheusClient(b *board.Board) func() face.PrometheusClient {
+func prometheusClient(b *board_definition.Definition) func() face.PrometheusClient {
 	return func() face.PrometheusClient {
 		return prometheus.New(
 			b.Connection.Prometheus.Host,
-			connection.Port(b.Connection.Prometheus),
+			b.Connection.Prometheus.Port,
 			b.Connection.Prometheus.Secure,
 			"",
 			"",

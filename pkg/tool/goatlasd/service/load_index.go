@@ -2,7 +2,8 @@ package service
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/host_index"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/domain/host_index"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/inventory_reader"
 )
 
 func (s *Service) loadIndex(x context.Context) (*host_index.Index, error) {
@@ -11,7 +12,7 @@ func (s *Service) loadIndex(x context.Context) (*host_index.Index, error) {
 		x,
 		func(y context.Context) error {
 			var f error
-			result, f = host_index.Load(y, s.netbox)
+			result, f = inventory_reader.Read(y, s.netbox)
 
 			return f
 		},

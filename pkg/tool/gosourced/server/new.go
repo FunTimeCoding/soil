@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/check"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/diff"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/module"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/usage"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace"
 	"github.com/funtimecoding/soil/pkg/web"
@@ -18,6 +19,7 @@ func New(
 	d *diff.Service,
 	m *module.Service,
 	w *workspace.Service,
+	y *symbol.Service,
 	r face.Reporter,
 	t face.Recorder,
 ) *Server {
@@ -27,6 +29,7 @@ func New(
 		diff:      d,
 		module:    m,
 		workspace: w,
+		symbol:    y,
 		reporter:  r,
 	}
 	result.interfaceTree = server.HandlerFromMux(

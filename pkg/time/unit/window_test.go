@@ -40,14 +40,14 @@ func TestWindowWithOneEndLeavesOtherOpen(t *testing.T) {
 	assert.True(t, ended)
 }
 
-func TestWindowContainsBothEnds(t *testing.T) {
+func TestWindowContainsStartAndNotEnd(t *testing.T) {
 	start := time.Date(2030, time.January, 1, 0, 0, 0, 0, time.UTC)
 	end := time.Date(2030, time.January, 31, 0, 0, 0, 0, time.UTC)
 	w := window.New(start, end)
 	assert.True(t, w.Contains(start))
-	assert.True(t, w.Contains(end))
+	assert.True(t, w.Contains(end.Add(-time.Second)))
+	assert.False(t, w.Contains(end))
 	assert.False(t, w.Contains(start.Add(-time.Second)))
-	assert.False(t, w.Contains(end.Add(time.Second)))
 }
 
 func TestBoundWindowEndsAtNowAndReachesBackSpan(t *testing.T) {

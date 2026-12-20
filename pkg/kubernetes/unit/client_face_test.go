@@ -13,7 +13,7 @@ import (
 func TestClientAndItsMockShareFace(t *testing.T) {
 	c, e := client.FromConfiguration(
 		&rest.Config{Host: "https://kubernetes.test"},
-		constant.InCluster,
+		constant.ServiceAccountCluster,
 	)
 	assert.FatalOnError(t, e)
 	faces := []face.KubernetesClient{c, mock_client.New()}

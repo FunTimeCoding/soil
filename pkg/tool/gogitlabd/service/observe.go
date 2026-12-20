@@ -4,7 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/gitlab/face"
 	"github.com/funtimecoding/soil/pkg/gitlab/merge_request_detail"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/store/snapshot"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/model/snapshot"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/watched_request"
 )
 

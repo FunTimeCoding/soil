@@ -3,7 +3,7 @@ package service
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/cluster"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/external/cluster_client"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/apply_result"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/request"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
@@ -39,7 +39,7 @@ func (s *Service) ApplyResource(
 		s,
 		x,
 		clusterName,
-		func(c *cluster.Cluster) (*apply_result.Result, error) {
+		func(c *cluster_client.Client) (*apply_result.Result, error) {
 			return c.ApplyResource(x, q, resource)
 		},
 	)

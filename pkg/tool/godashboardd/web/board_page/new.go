@@ -1,9 +1,9 @@
 package board_page
 
-import "github.com/funtimecoding/soil/pkg/tool/godashboardd/board"
+import "github.com/funtimecoding/soil/pkg/tool/godashboardd/types/board_definition"
 
 func New(
-	b *board.Board,
+	b *board_definition.Definition,
 	values map[string][]string,
 ) *Page {
 	return &Page{board: b, values: values}

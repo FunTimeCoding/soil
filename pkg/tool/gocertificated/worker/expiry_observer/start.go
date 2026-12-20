@@ -1,5 +1,7 @@
 package expiry_observer
 
-func (o *Observer) Start() {
-	o.clock.Start()
+import "context"
+
+func (o *Observer) Start(x context.Context) {
+	o.clock.Start(x)
 }

@@ -19,7 +19,7 @@ func (s *Server) notification(
 		html.H1(gomponents.Text(constant.NotifyTitle)),
 		html.Form(
 			html.ID("reply-form"),
-			extended.Post(constant.OutOfBandPath),
+			extended.Post(constant.PiggybackPath),
 			extended.Target(selector(constant.ReplyMark)),
 			extended.Swap(constant.SwapInner),
 			extended.Completion(constant.EntryResetScript),

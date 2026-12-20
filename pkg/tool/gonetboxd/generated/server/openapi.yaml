@@ -4030,7 +4030,7 @@ components:
           type: string
         primaryAddress:
           type: string
-        outOfBandAddress:
+        managementAddress:
           type: string
           description: The address its out-of-band controller (AMT, IPMI) answers on, on a management-only interface.
         tags:
@@ -4533,9 +4533,9 @@ components:
         primaryAddress:
           type: string
           description: Address to set as primary (must be assigned to the device).
-        outOfBandAddress:
+        managementAddress:
           type: string
-          description: Address to set as out-of-band (must be assigned to the device).
+          description: Address its out-of-band controller (AMT, IPMI) answers on, to set as the management address (must be assigned to the device).
         location:
           type: string
           description: Location name to assign (must already exist).

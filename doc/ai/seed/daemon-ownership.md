@@ -18,10 +18,18 @@ proven by a cancelled-caller test against a double that refuses a done context
 (`../runbook/refactor.md`, Prove). What is left:
 `grep -rn 'context.Background()\|context.TODO()' --include=*.go pkg | grep -vE '_test.go|/unit/|/integration/|/example/|/testdata/|/generated/|pkg/interrupt/'`
 
-1. Lifetimes take their parent: a peer guard, the provision runner, a browser
-   connection, a connection supervisor, a watcher, a tunnel each is to build
-   `WithCancel(parent)`, still cancelled in its own `Close`, so a signal
-   reaches it with the root a little before `lifecycle.Close` does. The ones
+1. Workers cancel under their parent: `go:pkg/face.Worker`'s `Start(x)`
+   receives the root through `lifecycle.Run(x)`, and a worker opens a
+   `go:pkg/lifecycle/cancel_scope.Scope` on it in `Start` and cancels it in
+   `Close`, which also holds for a worker never started - the peer guard and
+   the connection supervisor do (`TestCancelledStartStopsGuardProbing`,
+   `TestCancelledStartEndsSupervisor`). Still building
+   `WithCancel(context.Background())` in `New`: the provision runner, the
+   operation clock (whose `Poll` takes the caller's context), the watchers and
+   consumers, and mint's runners, whose detached work is refused before `Start`
+   as after `Close`; a browser connection and a tunnel follow once they start
+   under a worker. `Close` stays the worker's own stop: tests and starters
+   outside the lifecycle close workers whose context is still live. The ones
    needing more than a parent:
    - chat mattermost's `New` looks up its team and opens its websocket while
      it is built, and panics on a failed dial, so gomattermostd's start-up
@@ -30,8 +38,9 @@ proven by a cancelled-caller test against a double that refuses a done context
    - discord's `Close` waits on its session's lifetime
    - gomattermostd's watcher looks itself up and re-indexes in `Start`, and its
      service flushes what it drained at close, all on `Background()`
-   - the bubbletea monitor's claims, its fetch command and its browser
-     keypress want the program's lifetime: the model
+   - the bubbletea monitor's claims, its fetch command, its browser keypress
+     and its `Init` starting the supervisor want the program's lifetime: the
+     model
      takes it when built, the program runs under it, and a claim's write
      finishes under `WithoutCancel`
    - the loggers telegram's `NewEnvironment`, the bubbletea monitor's `New`
@@ -49,7 +58,18 @@ proven by a cancelled-caller test against a double that refuses a done context
      the root it posts with `WithoutCancel`, so an interrupted run is still
      recorded
    - the lifecycle's web server shuts down gracefully on `Background()` in its
-     `Close`; with a parent it shuts down under `WithoutCancel` of it
+     `Close`; with a parent it shuts down under `WithoutCancel` of it, and
+     its requests' contexts descend from the root (`BaseContext`), so stop
+     ends what `layout.HandleServerSideEvent` streams - today an open live
+     view holds godashboardd, goladybirdd, gomonitord and godarwind for the
+     whole shutdown timeout
+   - goladybirdd's `daemon.New` subscribes to the browser's events on
+     `Background()` while it is built; the subscription moves to its start
+   - goprocessd reads a process's environment file through `/bin/sh` on
+     `Background()` (`environment` `eval`, `exported`); it takes the start's
+     context
+   - the browser clients' own lifetimes: firefox's read loop and send,
+     ladybird's launch, open, sessions and read loop, chromium's `New`
 2. Call-site roots without a lifetime: monitor/coder's `echo` makes each
    message's timeout from `context.Background()` rather than from its
    connection, and `face.Reporter.CaptureException` takes no context, so the

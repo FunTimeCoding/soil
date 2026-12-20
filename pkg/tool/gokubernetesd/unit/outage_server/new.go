@@ -4,8 +4,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/cluster"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/external/cluster_client"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/unit/service_tester"
 	"github.com/funtimecoding/soil/pkg/web/outage_tester"
@@ -20,7 +20,9 @@ func New(
 	c := service_tester.RefusingCluster("test")
 	s := base.New(
 		t,
-		service_tester.WithClusters(map[string]*cluster.Cluster{c.Name(): c}),
+		service_tester.WithClusters(
+			map[string]*cluster_client.Client{c.Name(): c},
+		),
 		service_tester.WithArmed(),
 		service_tester.WithReporter(r),
 	)

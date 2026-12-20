@@ -4,7 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/prometheus"
 	prometheusConstant "github.com/funtimecoding/soil/pkg/prometheus/constant"
 	"github.com/funtimecoding/soil/pkg/system/environment"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/dependency"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/dependency_source"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/option"
 )
@@ -15,7 +15,7 @@ func dependencies(o *option.Atlas) {
 	}
 
 	o.Dependency = func() face.DependencySource {
-		return dependency.New(
+		return dependency_source.New(
 			prometheus.New(
 				environment.Required(prometheusConstant.HostEnvironment),
 				environment.FallbackInteger(

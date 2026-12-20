@@ -2,7 +2,7 @@ package battery_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/nut/fixture"
-	"github.com/funtimecoding/soil/pkg/tool/gobatteryd/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobatteryd/types/instance"
 )
 
 func Instance(

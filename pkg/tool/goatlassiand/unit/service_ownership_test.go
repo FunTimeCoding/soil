@@ -19,7 +19,7 @@ func TestClosingClockCancelsPlateRefreshInFlight(t *testing.T) {
 	s.Jira.Hold(s.Jira.Search)
 	workers := s.Daemon().Workers()
 	clock := workers[len(workers)-1]
-	clock.Start()
+	clock.Start(t.Context())
 	<-s.Jira.Entered(s.Jira.Search)
 	closed := make(chan struct{})
 	go func() {
@@ -60,7 +60,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 	workers := d.Workers()
 
 	for _, w := range workers {
-		w.Start()
+		w.Start(t.Context())
 	}
 
 	for _, w := range workers {

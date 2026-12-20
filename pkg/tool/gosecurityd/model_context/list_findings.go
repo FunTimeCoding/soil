@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model_context/argument"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/score_minimum"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 
@@ -13,7 +14,7 @@ func (s *Server) ListFindings(
 	_ mcp.CallToolRequest,
 	a argument.ListFindings,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.system.Groups(a.Score)
+	result, e := s.system.Groups(score_minimum.Minimum(a.Score))
 
 	if e != nil {
 		return s.answer(x, e)

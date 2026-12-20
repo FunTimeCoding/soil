@@ -76,7 +76,7 @@ func (w *Walk) invoke(arguments []*syntax.Word) bool {
 	}
 
 	if slices.Contains(constant.ImplicitCommands, words[0]) {
-		return w.source(true, constant.BuiltInSource)
+		return w.source(true, constant.DefaultSource)
 	}
 
 	return w.source(w.allowlisted(words), constant.AllowlistSource) ||

@@ -33,7 +33,7 @@ func (o *Tester) Service() *service.Service {
 	migrate.AutoMigratePause(m, constant.PauseTable)
 	pauses := pause_store.New(m, constant.PauseTable)
 	k := reaper.New(o.Reporter, prometheus.NewRegistry())
-	k.Start()
+	k.Start(o.t.Context())
 	o.t.Cleanup(k.Close)
 	c := p.Cluster()
 	b := lock_observer.New(
@@ -57,7 +57,7 @@ func (o *Tester) Service() *service.Service {
 		b,
 		nil,
 	)
-	r.Start()
+	r.Start(o.t.Context())
 	o.t.Cleanup(
 		func() {
 			r.Close()

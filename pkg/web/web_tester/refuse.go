@@ -10,6 +10,6 @@ func Refuse(http.HandlerFunc) http.HandlerFunc {
 		w http.ResponseWriter,
 		q *http.Request,
 	) {
-		http.Redirect(w, q, constant.SignInPath, http.StatusFound)
+		http.Redirect(w, q, constant.LoginPath, http.StatusFound)
 	}
 }

@@ -1,5 +1,5 @@
 package peer
 
 func (g *Guard) Close() {
-	g.cancel()
+	g.scope.Cancel()
 }

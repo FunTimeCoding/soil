@@ -26,7 +26,7 @@ func TestClientSubscriptionDeliversParsedEvents(t *testing.T) {
 		logger.New(context.Background()),
 		memory.New(),
 	)
-	v.Start()
+	v.Start(t.Context())
 	defer v.Close()
 	e := event_tester.New(t).NextStream(v.Events())
 	assert.String(t, "announce", e.Kind)
@@ -48,7 +48,7 @@ func TestClientSubscriptionFiltersKinds(t *testing.T) {
 		logger.New(context.Background()),
 		memory.New(),
 	)
-	v.Start()
+	v.Start(t.Context())
 	defer v.Close()
 	e := event_tester.New(t).NextStream(v.Events())
 	assert.String(t, "label", e.Kind)
@@ -66,7 +66,7 @@ func TestClientSubscriptionResumesAfterClose(t *testing.T) {
 		logger.New(context.Background()),
 		memory.New(),
 	)
-	first.Start()
+	first.Start(t.Context())
 	v.NextStream(first.Events())
 	first.Close()
 	a.Announce("later topic")
@@ -76,7 +76,7 @@ func TestClientSubscriptionResumesAfterClose(t *testing.T) {
 		logger.New(context.Background()),
 		memory.New(),
 	)
-	second.Start()
+	second.Start(t.Context())
 	defer second.Close()
 	e := v.NextStream(second.Events())
 	assert.String(t, "later topic", e.Metadata[constant.Topic])
@@ -90,7 +90,7 @@ func TestClientSubscriptionClosesItsChannelOnClose(t *testing.T) {
 		logger.New(context.Background()),
 		memory.New(),
 	)
-	v.Start()
+	v.Start(t.Context())
 	v.Close()
 	event_tester.New(t).Drain(v.Events())
 }
@@ -121,7 +121,7 @@ func TestClientSubscriptionReportsRefusedTokenOnce(t *testing.T) {
 		logger.New(context.Background()),
 		r,
 	)
-	v.Start()
+	v.Start(t.Context())
 	defer v.Close()
 	r.Await(1, soil.FixtureSignalWait)
 	assert.Count(t, 1, r.Events())

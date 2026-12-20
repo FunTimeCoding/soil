@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/generated/client"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/score_minimum"
 )
 
 func (c *Client) ListFindings(
@@ -17,7 +18,7 @@ func (c *Client) ListFindings(
 		return nil, c.failure
 	}
 
-	lowest := 0.0
+	lowest := score_minimum.Minimum(0)
 
 	if p != nil {
 		lowest = convert.Minimum(p.Score)
@@ -26,7 +27,7 @@ func (c *Client) ListFindings(
 	result := []*client.FindingGroup{}
 
 	for _, g := range c.groups {
-		if convert.Minimum(g.Score) >= lowest {
+		if lowest.Admits(score(g.Score)) {
 			result = append(result, g)
 		}
 	}

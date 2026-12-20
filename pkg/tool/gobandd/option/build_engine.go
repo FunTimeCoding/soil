@@ -5,7 +5,7 @@ import (
 	bandConstant "github.com/funtimecoding/soil/pkg/band/constant"
 	"github.com/funtimecoding/soil/pkg/band/face"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
-	"github.com/funtimecoding/soil/pkg/tool/gobandd/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/instance"
 )
 
 func BuildEngine(i *instance.Instance) (face.BandClient, error) {

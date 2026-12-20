@@ -27,9 +27,9 @@ func pathConstants(
 		"MetricsPath":      webConstant.MetricsPath,
 		"ModelContextPath": webConstant.ModelContextPath,
 		"EventPath":        webConstant.EventPath,
-		"SignInPath":       webConstant.SignInPath,
+		"LoginPath":        webConstant.LoginPath,
 		"CallbackPath":     webConstant.CallbackPath,
-		"SignOutPath":      webConstant.SignOutPath,
+		"LogoutPath":       webConstant.LogoutPath,
 	}
 	directory := filepath.Join(path, constant.ConstantDirectory)
 

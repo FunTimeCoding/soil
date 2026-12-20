@@ -3,7 +3,7 @@ package service
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/cluster"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/external/cluster_client"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/exec_result"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/request"
 )
@@ -29,7 +29,7 @@ func (s *Service) Execute(
 		s,
 		x,
 		clusterName,
-		func(c *cluster.Cluster) (*exec_result.Result, error) {
+		func(c *cluster_client.Client) (*exec_result.Result, error) {
 			return c.Execute(x, q)
 		},
 	)

@@ -11,4 +11,5 @@ type Call struct {
 	File       *ast.File
 	Call       *ast.CallExpr
 	Qualifiers map[string]string
+	Argument   string
 }

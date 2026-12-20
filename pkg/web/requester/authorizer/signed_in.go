@@ -16,7 +16,7 @@ func signedIn(audience string) face.Authorizer {
 		return nil
 	}
 
-	store := keychain_store.New(constant.SignInClient, constant.SignInClient)
+	store := keychain_store.New(constant.LoginClient, constant.LoginClient)
 	directory, e := refresh_token.Directory()
 
 	if e != nil {
@@ -25,7 +25,7 @@ func signedIn(audience string) face.Authorizer {
 
 	result := refresh_token.New(
 		issuer,
-		constant.SignInClient,
+		constant.LoginClient,
 		audience,
 		directory,
 		store,

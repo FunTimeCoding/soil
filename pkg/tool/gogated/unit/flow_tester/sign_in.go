@@ -13,7 +13,7 @@ func (o *Tester) SignIn() string {
 	party := o.relyingParty()
 	page := o.Exchange(
 		party.Target(webConstant.RootPath).WithCookie(
-			o.walk(party.Target(webConstant.SignInPath)),
+			o.walk(party.Target(webConstant.LoginPath)),
 		),
 	)
 	defer errors.PanicClose(page.Body)

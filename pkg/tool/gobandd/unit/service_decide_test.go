@@ -74,7 +74,7 @@ func TestGracefulShutdownOfMachineThatIsOffDoesNotBlameLMS(t *testing.T) {
 	_, e := service.Decide(
 		constant.OperationShutdown,
 		false,
-		[]int{bandConstant.PowerOn},
+		[]int{bandConstant.PowerRunning},
 	)
 	assert.True(t, conflict.Is(e))
 	assert.String(
@@ -88,7 +88,7 @@ func TestGracefulRebootOfMachineThatIsOffDoesNotBlameLMS(t *testing.T) {
 	_, e := service.Decide(
 		constant.OperationReboot,
 		false,
-		[]int{bandConstant.PowerOn},
+		[]int{bandConstant.PowerRunning},
 	)
 	assert.True(t, conflict.Is(e))
 	assert.String(
@@ -111,7 +111,7 @@ func TestStartPowersOnMachineThatIsOff(t *testing.T) {
 	state, e := service.Decide(
 		constant.OperationStart,
 		false,
-		[]int{bandConstant.PowerOn},
+		[]int{bandConstant.PowerRunning},
 	)
 	assert.FatalOnError(t, e)
 	assert.Integer(t, 2, state)

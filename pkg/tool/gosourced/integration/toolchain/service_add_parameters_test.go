@@ -201,3 +201,34 @@ func TestAddParametersRefusesUnnamedParameters(t *testing.T) {
 		module_tester.ContextParameter("Unnamed", "", 0, "x"),
 	)
 }
+
+func TestAddParametersCallerInSameWritePassesItOn(t *testing.T) {
+	o := service_tester.New(t, service_tester.WithFixture("add-parameters/src"))
+	r, e := o.Symbol.AddParameters(
+		t.Context(),
+		o.Directory,
+		[]*addition.Parameter{
+			module_tester.ContextParameter("Unbound", "", 0, "x"),
+			addition.NewParameter(
+				"example/pkg/caller",
+				"Background",
+				"",
+				"x",
+				"context.Context",
+				0,
+				"x",
+			),
+		},
+		[]string{"context"},
+		false,
+	)
+	assert.FatalOnError(t, e)
+	testutil.AssertBlocked(t, r, 0)
+	caller := o.Read("pkg/caller/caller.go")
+	assert.StringContains(
+		t,
+		"func Background(x context.Context) string {",
+		caller,
+	)
+	assert.StringContains(t, "return target.Unbound(x, \"c\")", caller)
+}

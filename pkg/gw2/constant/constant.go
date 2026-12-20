@@ -1,11 +1,11 @@
 package constant
 
 const (
-	TokenEnvironment         = "GW2_TOKEN"
-	TeamEnvironment          = "GW2_TEAM"
-	AtRiskCutOffEnvironment  = "GW2_AT_RISK_CUT_OFF"
-	AllianceEnvironment      = "GW2_ALLIANCE"
-	LinkStartDateEnvironment = "GW2_LINK_START_DATE"
+	TokenEnvironment            = "GW2_TOKEN"
+	TeamEnvironment             = "GW2_TEAM"
+	EndangeredCutoffEnvironment = "GW2_ENDANGERED_CUTOFF"
+	AllianceEnvironment         = "GW2_ALLIANCE"
+	LinkStartDateEnvironment    = "GW2_LINK_START_DATE"
 
 	AleevaPrefix   = "aleeva-"
 	NotationSuffix = ".json"

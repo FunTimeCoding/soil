@@ -2,7 +2,7 @@ package service_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/dump/mock_dump"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/external/dump_program/mock_dump"
 	"testing"
 )
 

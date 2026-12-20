@@ -18,5 +18,5 @@ func New(refusal error) *client.Client {
 		},
 	)
 
-	return client.FromInterface(k, constant.InCluster)
+	return client.FromInterface(k, constant.ServiceAccountCluster)
 }

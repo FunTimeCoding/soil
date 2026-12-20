@@ -33,7 +33,7 @@ func Serve(t *testing.T) string {
 			u.Mount,
 		).WithListener(n).WithMiddleware(u.Recovery(memory.New())),
 	)
-	b.Run()
+	b.Run(t.Context())
 	t.Cleanup(b.Close)
 	assert.Listen(t, p)
 

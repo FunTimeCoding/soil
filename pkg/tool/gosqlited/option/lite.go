@@ -2,7 +2,7 @@ package option
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/face"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/types/instance"
 	"github.com/funtimecoding/soil/pkg/web/option"
 	"time"
 )

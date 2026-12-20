@@ -4,7 +4,6 @@ import (
 	"cmp"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/minimum"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/system_selection"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/upgrade_group"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/upgrade_host"
@@ -26,7 +25,7 @@ func (s *Service) Upgrades(
 
 	m := selection.Minimum
 
-	if e := minimum.Check(m); e != nil {
+	if e := m.Check(); e != nil {
 		return nil, e
 	}
 
@@ -53,7 +52,7 @@ func (s *Service) Upgrades(
 
 			if f.Kernel != kernelOnly ||
 				(release != "" && d.Summary.Release != release) ||
-				f.Score < m {
+				!m.Admits(f.Score) {
 				continue
 			}
 

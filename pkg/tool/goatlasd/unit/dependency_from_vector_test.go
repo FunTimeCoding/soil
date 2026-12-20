@@ -2,13 +2,13 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/dependency"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/dependency_source"
 	"github.com/prometheus/common/model"
 	"testing"
 )
 
 func TestDependenciesFromVectorKeepOneEdgePerJobAndPeer(t *testing.T) {
-	d := dependency.FromVector(
+	d := dependency_source.FromVector(
 		model.Vector{
 			{
 				Metric: model.Metric{

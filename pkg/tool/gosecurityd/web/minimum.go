@@ -3,6 +3,7 @@ package web
 import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/score_minimum"
 	"net/http"
 	"strconv"
 )
@@ -10,11 +11,11 @@ import (
 func minimum(
 	r *http.Request,
 	fallback float64,
-) (float64, error) {
+) (score_minimum.Minimum, error) {
 	v := r.URL.Query().Get(constant.ScoreField)
 
 	if v == "" {
-		return fallback, nil
+		return score_minimum.Minimum(fallback), nil
 	}
 
 	result, e := strconv.ParseFloat(v, 64)
@@ -23,5 +24,5 @@ func minimum(
 		return 0, validation.New("score not a number: %s", v)
 	}
 
-	return result, nil
+	return score_minimum.Minimum(result), nil
 }

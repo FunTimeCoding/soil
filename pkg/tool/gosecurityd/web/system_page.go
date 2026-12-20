@@ -40,7 +40,7 @@ func (s *Server) systemPage(
 		system_page.ScoreFilter(
 			constant.SystemPath,
 			url.Values{generativeConstant.ParameterName: {name}},
-			m,
+			float64(m),
 			constant.CriticalChips,
 		),
 		system_page.Kernel(p.Kernel),

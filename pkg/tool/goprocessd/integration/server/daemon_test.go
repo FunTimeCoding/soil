@@ -38,7 +38,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 	workers := d.Workers()
 
 	for _, w := range workers {
-		w.Start()
+		w.Start(t.Context())
 	}
 
 	for _, w := range workers {
@@ -64,7 +64,7 @@ func TestProcessDroppedOnReloadLeavesNothingRunning(t *testing.T) {
 		path,
 		filepath.Join(directory, ".envrc"),
 	)
-	s.Start()
+	s.Start(t.Context())
 	errors.PanicOnError(os.WriteFile(path, []byte("alfa: sleep 60\n"), 0644))
 	errors.PanicOnError(s.ReloadProcfile())
 	s.Close()

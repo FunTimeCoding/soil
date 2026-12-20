@@ -1,3 +1,5 @@
 package sourced_worker
 
-func (w *Worker) Start() {}
+import "context"
+
+func (w *Worker) Start(x context.Context) {}

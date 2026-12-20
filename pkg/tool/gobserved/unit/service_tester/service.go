@@ -17,7 +17,7 @@ func (o *Tester) Service() *dashboard.Service {
 			l,
 			o.Reporter,
 		).WithBackoff(constant.FixtureProbe, constant.FixtureProbe)
-		g.Start()
+		g.Start(o.t.Context())
 		o.t.Cleanup(g.Close)
 		o.service = dashboard.New(o.Client, g, o.Dashboards(), o.Instance, l)
 	}

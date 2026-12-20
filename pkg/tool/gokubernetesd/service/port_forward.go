@@ -3,9 +3,9 @@ package service
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/cluster"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/port_forward"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/external/cluster_client"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/port_forward"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/request"
 )
 
@@ -43,7 +43,7 @@ func (s *Service) PortForward(
 		s,
 		x,
 		clusterName,
-		func(c *cluster.Cluster) (*port_forward.Forward, error) {
+		func(c *cluster_client.Client) (*port_forward.Forward, error) {
 			return s.launchForward(c, q, plural)
 		},
 	)

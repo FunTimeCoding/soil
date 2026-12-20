@@ -15,9 +15,9 @@ move too.
 
 Operations reading only one object are its methods once it is the daemon's own
 type. gokubernetesd's cluster runs its own operations -
-`go:pkg/tool/gokubernetesd/cluster.Cluster.Logs` and its siblings - and the
-service only guards the call and picks the cluster. A shared client is not that
-type; its operations stay on the client.
+`go:pkg/tool/gokubernetesd/external/cluster_client.Client.Logs` and its
+siblings - and the service only guards the call and picks the cluster. A shared
+client is not that type; its operations stay on the client.
 
 ## Acts on their noun
 

@@ -3,8 +3,8 @@ package unit
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/process"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/process_collector"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/collector_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/host_index_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/peer_tester"
@@ -16,7 +16,7 @@ func TestProcessCollectsOnlyRunningEntries(t *testing.T) {
 	collector_tester.AddProcess(f, "gosublimed", true)
 	collector_tester.AddProcess(f, "goflightd", false)
 	collector_tester.AddProcess(f, "goqueryd", true)
-	v, e := process.New(f, peer_tester.NewGuard(t, f), "delta").Collect(
+	v, e := process_collector.New(f, peer_tester.NewGuard(t, f), "delta").Collect(
 		context.Background(),
 		host_index_tester.NewIndex(),
 	)
@@ -29,7 +29,7 @@ func TestProcessCollectsOnlyRunningEntries(t *testing.T) {
 func TestProcessCollectsOnConfiguredMachine(t *testing.T) {
 	f := collector_tester.New(t).ProcessClient()
 	collector_tester.AddProcess(f, "gosublimed", true)
-	v, e := process.New(
+	v, e := process_collector.New(
 		f,
 		peer_tester.NewGuard(t, f),
 		constant.FixtureVirtualMachineNode,
@@ -43,7 +43,7 @@ func TestProcessCollectsOnConfiguredMachine(t *testing.T) {
 func TestProcessRefusesUnknownMachine(t *testing.T) {
 	f := collector_tester.New(t).ProcessClient()
 	collector_tester.AddProcess(f, "gosublimed", true)
-	_, e := process.New(f, peer_tester.NewGuard(t, f), "nowhere").Collect(
+	_, e := process_collector.New(f, peer_tester.NewGuard(t, f), "nowhere").Collect(
 		context.Background(),
 		host_index_tester.NewIndex(),
 	)
@@ -53,7 +53,7 @@ func TestProcessRefusesUnknownMachine(t *testing.T) {
 func TestProcessCarriesNoScope(t *testing.T) {
 	f := collector_tester.New(t).ProcessClient()
 	collector_tester.AddProcess(f, "gosublimed", true)
-	v, e := process.New(f, peer_tester.NewGuard(t, f), "delta").Collect(
+	v, e := process_collector.New(f, peer_tester.NewGuard(t, f), "delta").Collect(
 		context.Background(),
 		host_index_tester.NewIndex(),
 	)

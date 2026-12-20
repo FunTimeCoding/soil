@@ -1,6 +1,6 @@
 package response
 
-import "github.com/funtimecoding/soil/pkg/tool/gogitlabd/store/subscription"
+import "github.com/funtimecoding/soil/pkg/tool/gogitlabd/model/subscription"
 
 func NewSubscription(v subscription.Subscription) *Subscription {
 	return &Subscription{

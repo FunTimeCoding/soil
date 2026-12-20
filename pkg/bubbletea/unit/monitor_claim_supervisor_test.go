@@ -44,7 +44,7 @@ func TestClosingWindowReleasesNoticeNobodyReads(t *testing.T) {
 		logger.New(t.Context()),
 		memory.New(),
 	).WithReport(c.Crossed, c.Refused)
-	h.Start()
+	h.Start(t.Context())
 	closed := make(chan struct{})
 	go func() {
 		h.Close()

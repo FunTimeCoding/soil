@@ -44,7 +44,7 @@ func TestDaemonCredentialMessageReachesService(t *testing.T) {
 	)
 
 	for _, w := range s.Daemon().Workers() {
-		w.Start()
+		w.Start(t.Context())
 	}
 
 	s.Client.Emit(s.Message("alfa", `{"kind":"offers"}`))
@@ -62,7 +62,7 @@ func TestDaemonWithCredentialLeavesNothingRunning(t *testing.T) {
 	d := s.Daemon()
 
 	for _, w := range d.Workers() {
-		w.Start()
+		w.Start(t.Context())
 	}
 
 	d.Close()

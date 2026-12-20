@@ -17,7 +17,7 @@ func TestClientBuiltBeforeBrowserConnectsOnFirstNeed(t *testing.T) {
 	defer c.Close()
 	_, e := c.Targets(t.Context())
 	assert.String(t, "unreachable", classify.Class(e))
-	s.Start()
+	s.Start(t.Context())
 	_, f := c.Targets(t.Context())
 	assert.FatalOnError(t, f)
 }
@@ -29,7 +29,7 @@ func TestClientComesBackAfterBrowserRestarts(t *testing.T) {
 	s.Stop()
 	_, f := s.Client.Targets(t.Context())
 	assert.String(t, "unreachable", classify.Class(f))
-	s.Start()
+	s.Start(t.Context())
 	_, g := s.Client.Targets(t.Context())
 	assert.FatalOnError(t, g)
 }

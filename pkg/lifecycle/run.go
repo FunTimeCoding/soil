@@ -1,8 +1,10 @@
 package lifecycle
 
-func (l *Lifecycle) Run() {
+import "context"
+
+func (l *Lifecycle) Run(x context.Context) {
 	for _, c := range l.component {
-		c.Start()
+		c.Start(x)
 	}
 
 	if l.logger != nil {

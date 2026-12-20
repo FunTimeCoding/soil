@@ -13,7 +13,7 @@ func (s *Store) Events(q *event_query.Query) ([]event.Event, error) {
 	}
 
 	if end, ended := q.Window().End(); ended {
-		g = g.Where("create_time <= ?", end)
+		g = g.Where("create_time < ?", end)
 	}
 
 	if len(q.Kinds()) == 1 {

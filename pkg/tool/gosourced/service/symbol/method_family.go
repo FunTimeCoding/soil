@@ -9,7 +9,9 @@ import (
 func methodFamily(
 	all []*packages.Package,
 	m *types.Func,
-) ([]*types.Func, []string) {
+) ([]*types.Func, []string, []string) {
+	modules := workspaceModules(all)
+	var dropped []string
 	name := m.Name()
 	owner := m.Type().(*types.Signature).Recv().Type().Underlying()
 	active := []*types.Interface{owner.(*types.Interface)}
@@ -18,11 +20,12 @@ func methodFamily(
 	joinedType := map[*types.Named]bool{}
 	var concrete []*types.Named
 	var refusals []string
+	candidates := namedTypes(workspacePackages(all))
 
 	for changed := true; changed; {
 		changed = false
 
-		for _, t := range namedTypes(all) {
+		for _, t := range candidates {
 			if joinedType[t] {
 				continue
 			}
@@ -76,6 +79,21 @@ func methodFamily(
 			}
 
 			joinedType[t] = true
+
+			if !inWorkspace(modules, f.Pkg().Path()) {
+				dropped = append(
+					dropped,
+					fmt.Sprintf(
+						"%s leaves the family: its %s is declared in %s, outside the workspace",
+						types.TypeString(t, nil),
+						name,
+						f.Pkg().Path(),
+					),
+				)
+
+				continue
+			}
+
 			concrete = append(concrete, t)
 
 			if !joined[f] {
@@ -87,5 +105,5 @@ func methodFamily(
 		}
 	}
 
-	return members, refusals
+	return members, refusals, dropped
 }

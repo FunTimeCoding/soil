@@ -160,6 +160,23 @@ built by the daemon and reaches back only through function values it was
 given. The daemon holds the worker, so the worker holding the daemon would be
 an import cycle.
 
+Each worker with state is a package of its own under `<path>/worker/`, named
+for its content and its kind, and owns its clock where it has one:
+
+| Kind | Holds | Example |
+|------|-------|---------|
+| `<content>_observer.Observer` | the last sample of external state | `go:pkg/tool/gocertificated/worker/expiry_observer` |
+| `<connection>_watcher`, `_consumer`, `_supervisor` | a connection, a queue or child processes | `go:pkg/tool/gomattermostd/worker/socket_watcher` |
+| `<content>_runner.Runner` | work it runs and the state between rounds | `go:pkg/tool/goterraformd/worker/apply_runner` |
+
+An observer is the `prometheus.Collector` for its own series: its tick replaces
+the sample under a mutex, and `Collect` builds the series from it at scrape. So
+a series reads from where its state lives. A tick never `Set()`s a gauge; an
+event is a counter or a histogram where it happens. A scrape never calls a
+peer; state held elsewhere is sampled on a clock, and a failed read keeps the
+last good sample. No second copy is kept of state a service already holds; a
+collector reads it there (`go:pkg/tool/gogitlabd/metric/pipeline_collector`).
+
 A worker that holds nothing but time is a clock over one service operation,
 built from `pkg/operation_clock`:
 
@@ -168,6 +185,10 @@ built from `pkg/operation_clock`:
 | `operation_clock.New(op, l, r, interval)` | an operation on an interval |
 | `operation_clock.NewDaily(op, l, r, at)` | an operation once a day at a time |
 | `operation_clock.NewOnce(op, l, r)` | an operation run once |
+
+`WithPace(f)` asks `f` for the next wait each round instead of the fixed
+interval - gogitlabd polls faster while a pipeline runs, and goi9nd's world
+runner keeps to the wall clock's whole seconds.
 
 Every operation takes the tick's context, whether it calls a peer or not.
 

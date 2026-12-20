@@ -21,7 +21,7 @@ func Log(
 ) {
 	path := o.Path
 	tag := o.Tag
-	atRiskCutOff := o.AtRiskCutOff
+	endangeredCutoff := o.EndangeredCutoff
 	currentTeam := o.Team
 	start := soilTime.Parse(timeConstant.DateYear, o.LinkStartDate)
 	matchUpStart := time.Date(
@@ -40,16 +40,16 @@ func Log(
 	)
 	console.Format("Alliance tag: %s\n", tag)
 	console.Format("Team: %s\n", currentTeam)
-	console.Format("At-risk cut-off member: %s\n", atRiskCutOff)
+	console.Format("Endangered cutoff member: %s\n", endangeredCutoff)
 	gw2.ImportAleevaFiles(o.Home, o.Temporary)
 	members := gw2.GuildMembers(c, tag)
 	console.Format("Members count: %d\n", len(members))
-	var atRisk []string
+	var endangered []string
 
 	for _, member := range members {
-		atRisk = append(atRisk, member)
+		endangered = append(endangered, member)
 
-		if member == atRiskCutOff {
+		if member == endangeredCutoff {
 			break
 		}
 	}
@@ -81,7 +81,7 @@ func Log(
 		currentTeam:    currentTeam,
 		matchUpStart:   matchUpStart,
 		members:        members,
-		atRisk:         atRisk,
+		endangered:     endangered,
 		aleevaFile:     aleevaFile,
 		exceptionNames: exceptionNames,
 		t:              t,

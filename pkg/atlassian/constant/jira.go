@@ -61,8 +61,8 @@ const (
 	JiraDevelopmentName  = "Development"
 	JiraParentEpic       = "parentEpic"
 
-	JiraInProgress = "In Progress"
-	JiraClosed     = "Closed"
+	JiraActive = "In Progress"
+	JiraClosed = "Closed"
 
 	JiraToDo            = "To Do"
 	JiraDone            = "Done"

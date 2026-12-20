@@ -16,7 +16,10 @@ import (
 func TestAnsweringClusterIsReachable(t *testing.T) {
 	assert.FatalOnError(
 		t,
-		client.FromInterface(fake.NewClientset(), constant.InCluster).
+		client.FromInterface(
+			fake.NewClientset(),
+			constant.ServiceAccountCluster,
+		).
 			Reachable(t.Context()),
 	)
 }

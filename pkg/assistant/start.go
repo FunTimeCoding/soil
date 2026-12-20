@@ -1,5 +1,7 @@
 package assistant
 
-func (c *Client) Start() {
-	c.supervisor.Start()
+import "context"
+
+func (c *Client) Start(x context.Context) {
+	c.supervisor.Start(x)
 }

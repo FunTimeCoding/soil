@@ -120,7 +120,7 @@ func TestGuardProbesUntilPeerReturns(t *testing.T) {
 		logger.New(context.Background()),
 		memory.New(),
 	).WithBackoff(time.Millisecond, 4*time.Millisecond)
-	g.Start()
+	g.Start(t.Context())
 	defer g.Close()
 	assert.True(
 		t,

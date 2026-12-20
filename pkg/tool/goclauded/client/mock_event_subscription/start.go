@@ -1,3 +1,5 @@
 package mock_event_subscription
 
-func (s *Subscription) Start() {}
+import "context"
+
+func (s *Subscription) Start(x context.Context) {}

@@ -2,14 +2,14 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/probe"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/domain/probe_snapshot"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/unit/security_tester"
 	"testing"
 	"time"
 )
 
 func TestCodenameOutputReadsPackagesAndCandidates(t *testing.T) {
-	s, e := probe.Parse(security_tester.ProbeFixture("codename"))
+	s, e := probe_snapshot.Parse(security_tester.ProbeFixture("codename"))
 	assert.FatalOnError(t, e)
 	assert.String(t, "trixie", s.Release)
 	assert.String(t, "9.12.48+deb13-amd64", *s.Kernel)
@@ -32,7 +32,7 @@ func TestCodenameOutputReadsPackagesAndCandidates(t *testing.T) {
 }
 
 func TestListsDateAndKernelOffersAreRead(t *testing.T) {
-	s, e := probe.Parse(security_tester.ProbeFixture("codename"))
+	s, e := probe_snapshot.Parse(security_tester.ProbeFixture("codename"))
 	assert.FatalOnError(t, e)
 	assert.Time(t, time.Unix(1763538000, 0).UTC(), *s.ListsUpdated)
 	offers := *s.KernelOffers
@@ -56,7 +56,7 @@ func TestListsDateAndKernelOffersAreRead(t *testing.T) {
 }
 
 func TestMetapackageStateComesFromInstalledLine(t *testing.T) {
-	missing, e := probe.Parse(
+	missing, e := probe_snapshot.Parse(
 		security_tester.ProbeFixture("metapackage-removed"),
 	)
 	assert.FatalOnError(t, e)
@@ -66,10 +66,10 @@ func TestMetapackageStateComesFromInstalledLine(t *testing.T) {
 		[]string{"/var/lib/dpkg/status"},
 		(*missing.KernelOffers)[1].Origins,
 	)
-	present, f := probe.Parse(security_tester.ProbeFixture("codename"))
+	present, f := probe_snapshot.Parse(security_tester.ProbeFixture("codename"))
 	assert.FatalOnError(t, f)
 	assert.True(t, *present.KernelMetapackageInstalled)
-	unreported, g := probe.Parse(
+	unreported, g := probe_snapshot.Parse(
 		security_tester.ProbeFixture("red-hat-release"),
 	)
 	assert.FatalOnError(t, g)
@@ -77,16 +77,18 @@ func TestMetapackageStateComesFromInstalledLine(t *testing.T) {
 }
 
 func TestMissingListsAndPolicyLeaveFieldsEmpty(t *testing.T) {
-	s, e := probe.Parse(security_tester.ProbeFixture("red-hat-release"))
+	s, e := probe_snapshot.Parse(
+		security_tester.ProbeFixture("red-hat-release"),
+	)
 	assert.FatalOnError(t, e)
 	assert.Nil(t, s.ListsUpdated)
 	assert.Nil(t, s.KernelOffers)
-	junk, f := probe.Parse(
+	junk, f := probe_snapshot.Parse(
 		"##release\nID=debian\nVERSION_CODENAME=trixie\n##lists\nsierra\n",
 	)
 	assert.FatalOnError(t, f)
 	assert.Nil(t, junk.ListsUpdated)
-	stray, g := probe.Parse(
+	stray, g := probe_snapshot.Parse(
 		"##release\nID=debian\nVERSION_CODENAME=trixie\n##kernel-policy\n        500 http://deb.debian.org/debian trixie/main amd64 Packages\n",
 	)
 	assert.FatalOnError(t, g)
@@ -94,32 +96,38 @@ func TestMissingListsAndPolicyLeaveFieldsEmpty(t *testing.T) {
 }
 
 func TestReleaseWithoutCodenameComesFromVersion(t *testing.T) {
-	s, e := probe.Parse(security_tester.ProbeFixture("without-codename"))
+	s, e := probe_snapshot.Parse(
+		security_tester.ProbeFixture("without-codename"),
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "kilo", s.Release)
 	assert.Count(t, 1, s.Packages)
 }
 
 func TestOtherReleaseComesFromIdentifierAndMajor(t *testing.T) {
-	s, e := probe.Parse(security_tester.ProbeFixture("other-identifier"))
+	s, e := probe_snapshot.Parse(
+		security_tester.ProbeFixture("other-identifier"),
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "november7", s.Release)
 	assert.Count(t, 0, s.Packages)
 }
 
 func TestReleaseWithoutOperatingSystemReleaseReadsRedHatRelease(t *testing.T) {
-	s, e := probe.Parse(security_tester.ProbeFixture("red-hat-release"))
+	s, e := probe_snapshot.Parse(
+		security_tester.ProbeFixture("red-hat-release"),
+	)
 	assert.FatalOnError(t, e)
 	assert.String(t, "mike6", s.Release)
 	assert.String(t, "9.6.0-1.mike6.x86_64", *s.Kernel)
 }
 
 func TestOutputWithoutReleaseIsRefused(t *testing.T) {
-	_, e := probe.Parse("host did not answer")
+	_, e := probe_snapshot.Parse("host did not answer")
 	assert.Error(t, e)
 }
 
 func TestUnknownReleaseIsRefused(t *testing.T) {
-	_, e := probe.Parse("##release\nNAME=sierra\n##kernel\n1.0\n")
+	_, e := probe_snapshot.Parse("##release\nNAME=sierra\n##kernel\n1.0\n")
 	assert.Error(t, e)
 }

@@ -8,7 +8,7 @@ import (
 func Intent(t *testing.T) *Tester {
 	t.Helper()
 	result := New(t, WithNetbox())
-	result.Alfa().SetPower(bandConstant.PowerOn, RunningStates()...)
+	result.Alfa().SetPower(bandConstant.PowerRunning, RunningStates()...)
 
 	return result
 }

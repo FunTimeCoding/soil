@@ -3,18 +3,18 @@ package flag
 import (
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/flag"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/subject"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/remediation_subject"
 )
 
 func (s *Service) Mitigate(
-	name string,
+	name remediation_subject.Subject,
 	mitigation string,
 ) (*flag.Flag, error) {
-	if e := subject.Check(name); e != nil {
+	if e := name.Check(); e != nil {
 		return nil, e
 	}
 
-	result, f := s.store.Flag(name)
+	result, f := s.store.Flag(string(name))
 
 	if f != nil {
 		return nil, f

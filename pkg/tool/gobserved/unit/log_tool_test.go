@@ -13,7 +13,7 @@ import (
 )
 
 func TestQueryLogsAnswersNewestFirstWithFields(t *testing.T) {
-	s := base.New(t, base.WithoutGrafana(), base.WithLog())
+	s := base.New(t, base.SkipGrafana(), base.WithLog())
 	s.Log.Alfa().Messages = []*message.Message{
 		message.New(
 			[]string{"100000000000", `{"msg":"alfa"}`},
@@ -36,7 +36,7 @@ func TestQueryLogsAnswersNewestFirstWithFields(t *testing.T) {
 }
 
 func TestQueryLogsSaysLimitCutAnswer(t *testing.T) {
-	s := base.New(t, base.WithoutGrafana(), base.WithLog())
+	s := base.New(t, base.SkipGrafana(), base.WithLog())
 	s.Log.Alfa().Messages = []*message.Message{
 		message.New([]string{"100000000000", "delta"}, nil),
 	}
@@ -51,7 +51,7 @@ func TestQueryLogsSaysLimitCutAnswer(t *testing.T) {
 }
 
 func TestQueryLogsRefusesInvalidStart(t *testing.T) {
-	s := base.New(t, base.WithoutGrafana(), base.WithLog())
+	s := base.New(t, base.SkipGrafana(), base.WithLog())
 	said := s.Tools().MustCallToolError(
 		constant.QueryLogs,
 		map[string]any{
@@ -64,7 +64,7 @@ func TestQueryLogsRefusesInvalidStart(t *testing.T) {
 }
 
 func TestQueryLogMetricAnswersSamples(t *testing.T) {
-	s := base.New(t, base.WithoutGrafana(), base.WithLog())
+	s := base.New(t, base.SkipGrafana(), base.WithLog())
 	r := query_result.New()
 	r.ResultType = "vector"
 	r.Result = []response.Result{
@@ -86,7 +86,7 @@ func TestQueryLogMetricAnswersSamples(t *testing.T) {
 }
 
 func TestLogLabelValuesPage(t *testing.T) {
-	s := base.New(t, base.WithoutGrafana(), base.WithLog())
+	s := base.New(t, base.SkipGrafana(), base.WithLog())
 	s.Log.Alfa().Names = []string{"india", "juliett", "kilo"}
 	said := s.Tools().MustCallTool(
 		constant.LogLabelValues,
@@ -103,7 +103,7 @@ func TestLogLabelValuesPage(t *testing.T) {
 }
 
 func TestLogSeriesAnswersLabelSets(t *testing.T) {
-	s := base.New(t, base.WithoutGrafana(), base.WithLog())
+	s := base.New(t, base.SkipGrafana(), base.WithLog())
 	s.Log.Alfa().Series = []map[string]string{{"namespace": "lima"}}
 	said := s.Tools().MustCallTool(
 		constant.LogSeries,
@@ -114,13 +114,13 @@ func TestLogSeriesAnswersLabelSets(t *testing.T) {
 }
 
 func TestLogLabelNamesWithoutAnyAnswerEmptyList(t *testing.T) {
-	s := base.New(t, base.WithoutGrafana(), base.WithLog())
+	s := base.New(t, base.SkipGrafana(), base.WithLog())
 	said := s.Tools().MustCallTool(constant.LogLabelNames, map[string]any{})
 	assert.StringContains(t, `"total": 0`, said)
 }
 
 func TestQueryLogsLimitHeldToLokiMaximum(t *testing.T) {
-	s := base.New(t, base.WithoutGrafana(), base.WithLog())
+	s := base.New(t, base.SkipGrafana(), base.WithLog())
 	s.Tools().MustCallTool(
 		constant.QueryLogs,
 		map[string]any{
@@ -132,7 +132,7 @@ func TestQueryLogsLimitHeldToLokiMaximum(t *testing.T) {
 }
 
 func TestQueryLogsDefaultsToHundredLines(t *testing.T) {
-	s := base.New(t, base.WithoutGrafana(), base.WithLog())
+	s := base.New(t, base.SkipGrafana(), base.WithLog())
 	s.Tools().MustCallTool(
 		constant.QueryLogs,
 		map[string]any{

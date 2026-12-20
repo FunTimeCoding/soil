@@ -3,7 +3,7 @@ package daemon
 import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/outpost"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/outpost_collector"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/option"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/target"
 	gooutpostdConstant "github.com/funtimecoding/soil/pkg/tool/gooutpostd/constant"
@@ -26,5 +26,8 @@ func (d *Daemon) addOutposts(o *option.Atlas) {
 		targets = append(targets, target.New(host, c, g))
 	}
 
-	d.collectors = append(d.collectors, outpost.New(targets, d.logger))
+	d.collectors = append(
+		d.collectors,
+		outpost_collector.New(targets, d.logger),
+	)
 }

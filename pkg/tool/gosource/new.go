@@ -15,7 +15,7 @@ func New(
 		Use:   constant.Identity.Usage(),
 		Short: constant.Identity.Description(),
 	}
-	result.AddCommand(diff(c, t), index(c, t), usage(c, t))
+	result.AddCommand(addParameters(c, t), diff(c, t), index(c, t), usage(c, t))
 
 	return result
 }

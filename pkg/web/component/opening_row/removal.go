@@ -9,6 +9,6 @@ import (
 
 func (r *OpeningRow) Removal() gomponents.Node {
 	return html.Template(
-		html.Tr(html.ID(r.identifier), extended.OutOfBand(constant.SwapDelete)),
+		html.Tr(html.ID(r.identifier), extended.Piggyback(constant.SwapDelete)),
 	)
 }

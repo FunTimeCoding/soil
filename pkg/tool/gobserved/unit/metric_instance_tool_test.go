@@ -15,7 +15,7 @@ import (
 func TestModelContextQueriesNeedSelectedInstance(t *testing.T) {
 	c := base.New(
 		t,
-		base.WithoutGrafana(),
+		base.SkipGrafana(),
 		base.WithMetric(metric_tester.WithInstances("alfa", "bravo")),
 	).Tools()
 	assert.StringContains(

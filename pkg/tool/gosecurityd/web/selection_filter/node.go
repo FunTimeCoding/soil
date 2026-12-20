@@ -3,6 +3,7 @@ package selection_filter
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/score_minimum"
 	"maps"
 	"maragu.dev/gomponents"
 	"maragu.dev/gomponents/html"
@@ -44,8 +45,8 @@ func (f *Filter) Node() gomponents.Node {
 			f.chip(
 				label,
 				f.count.Score[floor],
-				s.WithMinimum(floor),
-				s.Minimum == floor,
+				s.WithMinimum(score_minimum.Minimum(floor)),
+				s.Minimum == score_minimum.Minimum(floor),
 			),
 		)
 	}

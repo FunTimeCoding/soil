@@ -36,8 +36,8 @@ func Device(d *device.Device) *server.Device {
 		result.PrimaryAddress = &d.PrimaryAddress
 	}
 
-	if d.OutOfBandAddress != "" {
-		result.OutOfBandAddress = &d.OutOfBandAddress
+	if d.ManagementAddress != "" {
+		result.ManagementAddress = &d.ManagementAddress
 	}
 
 	if len(d.Tags) > 0 {

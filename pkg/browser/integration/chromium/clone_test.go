@@ -17,7 +17,7 @@ func TestBrowserRestartLeavesNoCodeSignClone(t *testing.T) {
 	s := base.New(t)
 	before := s.CloneCount()
 	s.Stop()
-	s.Start()
+	s.Start(t.Context())
 	s.Stop()
 	assert.Integer(t, before, s.CloneCount())
 }

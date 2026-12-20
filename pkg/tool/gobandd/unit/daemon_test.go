@@ -3,8 +3,8 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
-	"github.com/funtimecoding/soil/pkg/tool/gobandd/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/option"
+	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/unit/service_tester"
 	"go.uber.org/goleak"
@@ -36,7 +36,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 	workers := d.Workers()
 
 	for _, w := range workers {
-		w.Start()
+		w.Start(t.Context())
 	}
 
 	for _, w := range workers {

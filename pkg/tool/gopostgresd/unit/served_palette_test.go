@@ -23,5 +23,5 @@ func TestSignedInPaletteOffersBackupsAndSignOut(t *testing.T) {
 	assert.FatalOnError(t, f)
 	assert.Integer(t, http.StatusOK, r.StatusCode)
 	assert.StringContains(t, "Backups", string(body))
-	assert.StringContains(t, "Sign out", string(body))
+	assert.StringContains(t, "Log out", string(body))
 }

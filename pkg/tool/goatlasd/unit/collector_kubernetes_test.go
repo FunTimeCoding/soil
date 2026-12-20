@@ -6,8 +6,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/kubernetes/client/mock_client"
 	"github.com/funtimecoding/soil/pkg/log/logger"
-	"github.com/funtimecoding/soil/pkg/tool/goatlasd/collector/kubernetes"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/pod_collector"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/collector_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/host_index_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/peer_tester"
@@ -125,7 +125,7 @@ func TestInterruptedKubernetesCollectNeverListsPods(t *testing.T) {
 	collector_tester.AddPod(f, "alloy-a", "alloy", "delta", nil)
 	x, cancel := context.WithCancel(t.Context())
 	cancel()
-	_, e := kubernetes.New(
+	_, e := pod_collector.New(
 		f,
 		peer_tester.NewGuard(t, f),
 		logger.New(t.Context()),

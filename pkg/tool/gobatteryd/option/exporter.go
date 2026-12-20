@@ -2,7 +2,7 @@ package option
 
 import (
 	"github.com/funtimecoding/soil/pkg/nut/face"
-	"github.com/funtimecoding/soil/pkg/tool/gobatteryd/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobatteryd/types/instance"
 	"github.com/funtimecoding/soil/pkg/web/option"
 )
 

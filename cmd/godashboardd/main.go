@@ -6,10 +6,11 @@ import (
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
 	"github.com/funtimecoding/soil/pkg/instrument"
 	"github.com/funtimecoding/soil/pkg/interrupt"
+	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd"
-	"github.com/funtimecoding/soil/pkg/tool/godashboardd/board"
 	godashboarddConstant "github.com/funtimecoding/soil/pkg/tool/godashboardd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/option"
+	"github.com/funtimecoding/soil/pkg/tool/godashboardd/types/board_definition"
 )
 
 func main() {
@@ -23,7 +24,9 @@ func main() {
 			a.Parse()
 			o := option.New()
 			o.Metric.Address = a.MetricAddress()
-			o.Board = board.Load(a.GetString(argumentConstant.Board))
+			o.Board = board_definition.Parse(
+				system.MustReadBytesUnsafe(a.GetString(argumentConstant.Board)),
+			)
 			o.Prometheus = prometheusClient(o.Board)
 			o.Argocd = argocdClient(o.Board)
 			o.Usage = usageClient(o.Board)

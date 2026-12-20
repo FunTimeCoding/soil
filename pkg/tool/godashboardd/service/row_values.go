@@ -2,12 +2,12 @@ package service
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/godashboardd/board/layout/row"
+	"github.com/funtimecoding/soil/pkg/tool/godashboardd/types/board_definition/board_layout/query_row"
 )
 
 func (s *Service) rowValues(
 	x context.Context,
-	rows []*row.Row,
+	rows []*query_row.Row,
 ) ([]string, []error) {
 	var result []string
 	var failed []error

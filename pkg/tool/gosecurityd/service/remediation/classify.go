@@ -2,26 +2,26 @@ package remediation
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/subject"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/remediation_subject"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/system_result"
 )
 
 func classify(
 	s *system_result.Summary,
 	f *system_result.Finding,
-) string {
+) remediation_subject.Subject {
 	switch {
 	case f.Urgency == constant.Unimportant:
 		return ""
 	case s.Coverage == constant.CoverageTracked:
-		return subject.Host(constant.RemediationRelease, s.Name)
+		return remediation_subject.Host(constant.RemediationRelease, s.Name)
 	case f.Reboot:
-		return subject.Host(constant.RemediationReboot, s.Name)
+		return remediation_subject.Host(constant.RemediationReboot, s.Name)
 	case f.Upgradable:
-		return subject.Upgrade(s.Release, f.Label())
+		return remediation_subject.Upgrade(s.Release, f.Label())
 	case f.UnreachableKernel():
-		return subject.Host(constant.RemediationKernel, s.Name)
+		return remediation_subject.Host(constant.RemediationKernel, s.Name)
 	}
 
-	return f.Vulnerability
+	return remediation_subject.Subject(f.Vulnerability)
 }

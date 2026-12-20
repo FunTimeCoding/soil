@@ -3,7 +3,7 @@ package option
 import (
 	"github.com/funtimecoding/soil/pkg/postgres/face"
 	gopostgresd "github.com/funtimecoding/soil/pkg/tool/gopostgresd/face"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
 	"github.com/funtimecoding/soil/pkg/web/option"
 	"time"
 )

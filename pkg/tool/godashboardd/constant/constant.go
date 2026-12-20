@@ -25,7 +25,7 @@ const (
 	FilesLabel        = "Files"
 	SharesLabel       = "Shares"
 	ApplicationsLabel = "Apps"
-	OutOfSyncLabel    = "OutOfSync"
+	DriftLabel        = "OutOfSync"
 	DegradedLabel     = "Degraded"
 	MissingLabel      = "Missing"
 	RowEventPrefix    = "rows-"
@@ -38,8 +38,6 @@ const (
 	DefaultTailColumns = 4
 	NextcloudWidget    = "nextcloud"
 	ArgocdWidget       = "argocd"
-	SecurePort         = 443
-	InsecurePort       = 80
 
 	PrometheusPeer = "prometheus"
 	ArgocdPeer     = "argocd"

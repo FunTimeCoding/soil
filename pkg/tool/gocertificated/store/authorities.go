@@ -1,6 +1,6 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/gocertificated/store/record"
+import "github.com/funtimecoding/soil/pkg/tool/gocertificated/model/record"
 
 func (s *Store) Authorities() ([]record.Record, error) {
 	var result []record.Record

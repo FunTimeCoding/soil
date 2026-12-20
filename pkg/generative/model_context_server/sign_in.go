@@ -17,7 +17,7 @@ func (s *Server) SignIn(t *testing.T) *http.Cookie {
 	}
 
 	r := s.UnsignedRequester(t)
-	start := s.exchange(t, r, s.Target(webConstant.SignInPath).HaltRedirects())
+	start := s.exchange(t, r, s.Target(webConstant.LoginPath).HaltRedirects())
 	errors.PanicClose(start.Body)
 	assert.Integer(t, http.StatusFound, start.StatusCode)
 	provider := s.exchange(

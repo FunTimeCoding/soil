@@ -23,8 +23,8 @@ func New(
 		service_tester.WithReporter(r),
 	)
 	s.Alfa().SetPower(
-		bandConstant.PowerOn,
-		bandConstant.PowerOn,
+		bandConstant.PowerRunning,
+		bandConstant.PowerRunning,
 		bandConstant.PowerOffSoftGraceful,
 	)
 

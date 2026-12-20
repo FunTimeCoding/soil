@@ -3,7 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/cluster"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/external/cluster_client"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/request"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/unit/recovering_clientset"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/unit/service_tester"
@@ -32,7 +32,7 @@ func TestOneUnreachableClusterLeavesOthersAnswering(t *testing.T) {
 	s := service_tester.New(
 		t,
 		service_tester.WithClusters(
-			map[string]*cluster.Cluster{
+			map[string]*cluster_client.Client{
 				"test": down.Cluster,
 				"lima": up.Cluster,
 			},
@@ -46,7 +46,7 @@ func TestOneUnreachableClusterLeavesOthersAnswering(t *testing.T) {
 }
 
 func TestClusterThatFailsDiscoveryRecoversOnNextCall(t *testing.T) {
-	c := cluster.New(
+	c := cluster_client.New(
 		"mike",
 		recovering_clientset.New(
 			1,

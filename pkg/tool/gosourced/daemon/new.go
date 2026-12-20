@@ -32,6 +32,7 @@ func New(
 	w := workspace.New(o.IndexDirectory)
 	c := commit.New(o.Inventory, w, m, g, r)
 	u := module.New(o.Inventory, c)
+	y := symbol.New(w, c)
 	result := &Daemon{
 		memory:    m,
 		guard:     g,
@@ -46,7 +47,7 @@ func New(
 			packages.New(w, c),
 			pattern.New(w, c),
 			reference.New(w, c),
-			symbol.New(w, c),
+			y,
 			r,
 			t,
 			l,
@@ -58,6 +59,7 @@ func New(
 		result.diff,
 		result.module,
 		result.workspace,
+		y,
 		r,
 		t,
 	)

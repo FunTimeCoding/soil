@@ -17,6 +17,6 @@ func (s *Server) Mount(g *guard.Mux) {
 	g.Open(route.Post("/token"), s.token)
 	g.Open(route.Get("/jwks"), s.signingKeys)
 	g.Open(route.Get(constant.UserDetailPath), s.userDetail)
-	g.Open(route.Get(constant.LogoutPath), s.logoutGet)
-	g.Open(route.Post(constant.LogoutPath), s.logoutPost)
+	g.Open(route.Get(constant.EndSessionPath), s.logoutGet)
+	g.Open(route.Post(constant.EndSessionPath), s.logoutPost)
 }

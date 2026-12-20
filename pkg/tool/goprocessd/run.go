@@ -43,7 +43,7 @@ func Run(
 		).WithListener(socket.Listen(socket.Path(o.Home, o.ProcfilePath))).
 			WithMiddleware(web.RecoveryMiddleware(r)),
 	)
-	c.Run()
+	c.Run(x)
 	AwaitStop(x, d.Done())
 	c.Close()
 }

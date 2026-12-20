@@ -26,11 +26,11 @@ func (s *Service) UpdateDevice(
 				}
 			}
 
-			if c.OutOfBandAddress != nil {
-				if _, e := s.client.SetDeviceOutOfBandAddress(
+			if c.ManagementAddress != nil {
+				if _, e := s.client.SetDeviceManagementAddress(
 					y,
 					name,
-					*c.OutOfBandAddress,
+					*c.ManagementAddress,
 				); e != nil {
 					return nil, e
 				}

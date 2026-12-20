@@ -3,8 +3,8 @@ package base
 import (
 	"github.com/funtimecoding/soil/pkg/gitlab/face"
 	goclauded "github.com/funtimecoding/soil/pkg/tool/goclauded/face"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/option"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/instance"
 )
 
 func (s *Server) daemonOption() *option.Gitlab {

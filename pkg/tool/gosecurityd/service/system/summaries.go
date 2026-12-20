@@ -2,13 +2,13 @@ package system
 
 import (
 	"cmp"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/minimum"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/score_minimum"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/system_result"
 	"slices"
 )
 
-func (s *Service) Summaries(m float64) ([]*system_result.Summary, error) {
-	if e := minimum.Check(m); e != nil {
+func (s *Service) Summaries(m score_minimum.Minimum) ([]*system_result.Summary, error) {
+	if e := m.Check(); e != nil {
 		return nil, e
 	}
 
@@ -21,7 +21,7 @@ func (s *Service) Summaries(m float64) ([]*system_result.Summary, error) {
 	result := make([]*system_result.Summary, 0, len(details))
 
 	for _, d := range details {
-		if d.Summary.TopScore >= m {
+		if m.Admits(d.Summary.TopScore) {
 			result = append(result, d.Summary)
 		}
 	}

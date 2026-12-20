@@ -3,10 +3,10 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/peer"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/cluster"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/port_forward"
-	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/port_forward/registry"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/external/cluster_client"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/port_forward"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/unit/service_tester"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/worker/forward_supervisor"
 	"go.uber.org/goleak"
 	"testing"
 )
@@ -14,7 +14,7 @@ import (
 func TestDaemonClosesTwice(t *testing.T) {
 	d := service_tester.New(
 		t,
-		service_tester.WithClusters(map[string]*cluster.Cluster{}),
+		service_tester.WithClusters(map[string]*cluster_client.Client{}),
 	).Daemon()
 	d.Close()
 	d.Close()
@@ -26,7 +26,7 @@ func TestDaemonAnswersWhetherItHasClusters(t *testing.T) {
 		t,
 		service_tester.New(
 			t,
-			service_tester.WithClusters(map[string]*cluster.Cluster{}),
+			service_tester.WithClusters(map[string]*cluster_client.Client{}),
 		).Daemon().HasClusters(),
 	)
 }
@@ -36,7 +36,7 @@ func TestDaemonHandsItsGuardsThenItsForwardsToLifecycle(t *testing.T) {
 	workers := service_tester.New(
 		t,
 		service_tester.WithClusters(
-			map[string]*cluster.Cluster{
+			map[string]*cluster_client.Client{
 				"test":     a.Cluster,
 				"november": a.Cluster,
 			},
@@ -47,7 +47,7 @@ func TestDaemonHandsItsGuardsThenItsForwardsToLifecycle(t *testing.T) {
 	assert.True(t, first)
 	_, second := workers[1].(*peer.Guard)
 	assert.True(t, second)
-	_, forwards := workers[2].(*registry.Registry)
+	_, forwards := workers[2].(*forward_supervisor.Supervisor)
 	assert.True(t, forwards)
 }
 
@@ -56,7 +56,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 	s := service_tester.New(
 		t,
 		service_tester.WithClusters(
-			map[string]*cluster.Cluster{
+			map[string]*cluster_client.Client{
 				"test":     a.Cluster,
 				"november": a.Cluster,
 			},
@@ -67,11 +67,11 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 	workers := d.Workers()
 
 	for _, w := range workers {
-		w.Start()
+		w.Start(t.Context())
 	}
 
 	f := port_forward.New("pod-golf-8080", "pod/golf", "default", 8080, 80)
-	workers[len(workers)-1].(*registry.Registry).Launch(
+	workers[len(workers)-1].(*forward_supervisor.Supervisor).Launch(
 		f,
 		func() { <-f.Stopping() },
 	)

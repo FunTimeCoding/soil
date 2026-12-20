@@ -15,7 +15,7 @@ import (
 func TestDryRunSaysWhenShutdownWouldBeRefused(t *testing.T) {
 	s := base.New(t)
 	s.Alfa().SetPower(
-		bandConstant.PowerOn,
+		bandConstant.PowerRunning,
 		bandConstant.PowerCycle,
 		bandConstant.PowerOffSoft,
 	)
@@ -43,7 +43,7 @@ func TestDryRunSaysWhenShutdownWouldBeRefused(t *testing.T) {
 func TestDryRunDescribesAcceptedShutdown(t *testing.T) {
 	s := base.New(t)
 	s.Alfa().SetPower(
-		bandConstant.PowerOn,
+		bandConstant.PowerRunning,
 		bandConstant.PowerOffSoft,
 		bandConstant.PowerOffSoftGraceful,
 	)
@@ -70,7 +70,7 @@ func TestDryRunDescribesAcceptedShutdown(t *testing.T) {
 func TestShutdownWithYesRequestsOffSoftGraceful(t *testing.T) {
 	s := base.New(t)
 	s.Alfa().SetPower(
-		bandConstant.PowerOn,
+		bandConstant.PowerRunning,
 		bandConstant.PowerOffSoft,
 		bandConstant.PowerOffSoftGraceful,
 	)
@@ -94,7 +94,7 @@ func TestShutdownWithYesRequestsOffSoftGraceful(t *testing.T) {
 func TestRefusedShutdownExitsWithDaemonsMessage(t *testing.T) {
 	s := base.New(t)
 	s.Alfa().SetPower(
-		bandConstant.PowerOn,
+		bandConstant.PowerRunning,
 		bandConstant.PowerCycle,
 		bandConstant.PowerOffSoft,
 	)

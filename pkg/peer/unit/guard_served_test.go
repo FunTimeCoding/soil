@@ -50,7 +50,7 @@ func TestProbeDoesNotBringUnavailablePeerBack(t *testing.T) {
 		logger.New(context.Background()),
 		memory.New(),
 	).WithBackoff(time.Millisecond, 4*time.Millisecond)
-	g.Start()
+	g.Start(t.Context())
 	defer g.Close()
 	assert.True(
 		t,
@@ -78,7 +78,7 @@ func TestNextSuccessfulCallBringsUnavailablePeerBack(t *testing.T) {
 		logger.New(context.Background()),
 		memory.New(),
 	).WithBackoff(time.Second, 8*time.Second).WithClock(c.Now)
-	g.Start()
+	g.Start(t.Context())
 	defer g.Close()
 	failing := true
 	calls := 0

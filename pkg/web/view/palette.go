@@ -24,8 +24,8 @@ func (v *View) Palette(
 	if guard.Subject(q) != "" {
 		r.Register(
 			palette.NewCommand(
-				constant.SignOutTitle,
-				constant.SignOutPath,
+				constant.LogoutTitle,
+				constant.LogoutPath,
 				constant.PaletteAction,
 			),
 		)

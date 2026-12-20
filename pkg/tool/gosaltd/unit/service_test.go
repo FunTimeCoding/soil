@@ -35,7 +35,7 @@ func TestKeysAfterLoginAnswerMastersKeys(t *testing.T) {
 			},
 		),
 	).Service()
-	r.Start()
+	r.Start(t.Context())
 	deadline := time.Now().Add(5 * time.Second)
 
 	for time.Now().Before(deadline) {

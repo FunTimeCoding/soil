@@ -36,7 +36,7 @@ func TestRunningHostRecordedActiveIsLeftAlone(t *testing.T) {
 
 func TestHostThatIsOffIsNeverPromoted(t *testing.T) {
 	o := service_tester.Intent(t)
-	o.Alfa().SetPower(bandConstant.PowerOffSoft, bandConstant.PowerOn)
+	o.Alfa().SetPower(bandConstant.PowerOffSoft, bandConstant.PowerRunning)
 	o.Netbox.DeviceList = []*client.Device{
 		{Name: "alfa", Status: new(gonetboxdConstant.StatusOffline)},
 	}

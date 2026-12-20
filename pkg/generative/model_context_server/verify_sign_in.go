@@ -13,7 +13,7 @@ func (s *Server) VerifySignIn(t *testing.T) {
 	r := s.exchange(
 		t,
 		s.UnsignedRequester(t),
-		s.Target(webConstant.SignInPath).HaltRedirects(),
+		s.Target(webConstant.LoginPath).HaltRedirects(),
 	)
 	defer errors.PanicClose(r.Body)
 	assert.Integer(t, http.StatusFound, r.StatusCode)
@@ -24,5 +24,5 @@ func (s *Server) VerifySignIn(t *testing.T) {
 		}
 	}
 
-	t.Fatalf("%s set no authorization flow cookie", webConstant.SignInPath)
+	t.Fatalf("%s set no authorization flow cookie", webConstant.LoginPath)
 }

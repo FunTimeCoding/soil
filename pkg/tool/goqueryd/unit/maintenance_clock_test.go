@@ -30,7 +30,7 @@ func TestMaintenanceIndexesWhileEmbedderIsDown(t *testing.T) {
 		r,
 		time.Hour,
 	)
-	w.Start()
+	w.Start(t.Context())
 	defer w.Close()
 	deadline := time.Now().Add(time.Second)
 
@@ -65,7 +65,7 @@ func TestMaintenanceCountsWhatItPrunes(t *testing.T) {
 		memory.New(),
 		time.Hour,
 	)
-	w.Start()
+	w.Start(t.Context())
 	defer w.Close()
 	deadline := time.Now().Add(time.Second)
 

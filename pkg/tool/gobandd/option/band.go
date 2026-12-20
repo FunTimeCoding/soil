@@ -2,7 +2,7 @@ package option
 
 import (
 	band "github.com/funtimecoding/soil/pkg/band/face"
-	"github.com/funtimecoding/soil/pkg/tool/gobandd/inventory/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/funtimecoding/soil/pkg/web/option"
 )

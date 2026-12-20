@@ -1,12 +1,12 @@
 package board_page
 
-import "github.com/funtimecoding/soil/pkg/tool/godashboardd/board/layout"
+import "github.com/funtimecoding/soil/pkg/tool/godashboardd/types/board_definition/board_layout"
 
 func Pack(
-	sections []*layout.Section,
+	sections []*board_layout.Section,
 	columns int,
-) [][]*layout.Section {
-	result := make([][]*layout.Section, columns)
+) [][]*board_layout.Section {
+	result := make([][]*board_layout.Section, columns)
 	weights := make([]int, columns)
 
 	for _, v := range sections {

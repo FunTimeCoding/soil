@@ -17,7 +17,7 @@ func StatusItem(
 		html.Class(
 			join.Empty("container notification-status notification-", kind),
 		),
-		extended.OutOfBand(constant.SwapOuter),
+		extended.Piggyback(constant.SwapOuter),
 		gomponents.Attr("role", "status"),
 		html.Span(html.Class("notification-message"), gomponents.Text(message)),
 	)

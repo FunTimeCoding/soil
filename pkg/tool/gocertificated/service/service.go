@@ -2,7 +2,7 @@ package service
 
 import (
 	"github.com/funtimecoding/soil/pkg/peer"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/publish"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/external/repository_publisher"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/store"
 	"time"
 )
@@ -10,6 +10,6 @@ import (
 type Service struct {
 	store     *store.Store
 	guard     *peer.Guard
-	publisher *publish.Publisher
+	publisher *repository_publisher.Publisher
 	clock     func() time.Time
 }

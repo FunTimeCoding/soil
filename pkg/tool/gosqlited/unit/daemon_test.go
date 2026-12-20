@@ -28,7 +28,7 @@ func TestDaemonPrunerLeavesNothingRunning(t *testing.T) {
 	assert.Count(t, 1, workers)
 
 	for _, w := range workers {
-		w.Start()
+		w.Start(t.Context())
 	}
 
 	for _, w := range workers {

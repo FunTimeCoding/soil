@@ -1,10 +1,10 @@
 package service
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/armor"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/domain/text_armor"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/model/record"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/distinguished_name"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/issue_request"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/material"
@@ -19,7 +19,7 @@ func (s *Service) SignRequest(
 		return nil, e
 	}
 
-	q, g := armor.DecodeSigningRequest([]byte(b.Request))
+	q, g := text_armor.DecodeSigningRequest([]byte(b.Request))
 
 	if g != nil {
 		return nil, g

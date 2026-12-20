@@ -49,7 +49,7 @@ func (s *Store) Summary(o *summary_option.Option) ([]summary_row.Row, error) {
 		t, e := time.Parse(time.RFC3339, o.End)
 
 		if e == nil {
-			query = query.Where("create_time <= ?", t)
+			query = query.Where("create_time < ?", t)
 		}
 	}
 

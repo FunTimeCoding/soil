@@ -6,8 +6,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/metric"
 	"github.com/funtimecoding/soil/pkg/tool/gobatteryd/daemon"
-	"github.com/funtimecoding/soil/pkg/tool/gobatteryd/inventory/instance"
 	"github.com/funtimecoding/soil/pkg/tool/gobatteryd/option"
+	"github.com/funtimecoding/soil/pkg/tool/gobatteryd/types/instance"
 	"testing"
 )
 

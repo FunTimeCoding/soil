@@ -31,7 +31,7 @@ func TestKeySyncStaysQuietWhileMasterIsDown(t *testing.T) {
 	workers := s.Daemon().Workers()
 
 	for _, w := range workers {
-		w.Start()
+		w.Start(t.Context())
 	}
 
 	time.Sleep(200 * time.Millisecond)

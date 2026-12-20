@@ -1,7 +1,9 @@
 package remediation_item
 
+import "github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/remediation_subject"
+
 func New(
-	subject string,
+	subject remediation_subject.Subject,
 	kind string,
 	release string,
 	source string,

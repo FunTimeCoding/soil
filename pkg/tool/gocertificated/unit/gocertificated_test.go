@@ -8,11 +8,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/armor"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/authority"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/domain/certificate_authority"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/domain/text_armor"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/gocertificated/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/model/record"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/material"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/unit/authority_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/unit/server_tester"
@@ -111,16 +111,18 @@ func TestCertificateSurvivesArmorRoundTrip(t *testing.T) {
 	assert.String(
 		t,
 		c.Subject.CommonName,
-		armor.DecodeCertificate(armor.MarshalCertificate(c)).Subject.CommonName,
+		text_armor.DecodeCertificate(text_armor.MarshalCertificate(c)).Subject.CommonName,
 	)
 }
 
 func TestKeySignsAfterArmorRoundTrip(t *testing.T) {
 	m := authority_tester.NewRoot().Material()
-	restored := authority.New(
+	restored := certificate_authority.New(
 		material.New(
-			armor.DecodeCertificate(armor.MarshalCertificate(m.Certificate)),
-			armor.DecodeKey(armor.MarshalKey(m.Key)),
+			text_armor.DecodeCertificate(
+				text_armor.MarshalCertificate(m.Certificate),
+			),
+			text_armor.DecodeKey(text_armor.MarshalKey(m.Key)),
 		),
 	)
 	cluster := authority_tester.NewCluster(restored)
@@ -177,7 +179,7 @@ func TestIssuedLeafVerifiesAgainstChain(t *testing.T) {
 		authority_tester.Verify(
 			root,
 			cluster,
-			armor.DecodeCertificate([]byte(r.Certificate)),
+			text_armor.DecodeCertificate([]byte(r.Certificate)),
 		),
 	)
 }
@@ -211,7 +213,7 @@ func TestForeignNameStillFailsThroughService(t *testing.T) {
 		authority_tester.Verify(
 			root,
 			cluster,
-			armor.DecodeCertificate([]byte(r.Certificate)),
+			text_armor.DecodeCertificate([]byte(r.Certificate)),
 		),
 	)
 }
@@ -235,7 +237,7 @@ func TestSignedRequestVerifiesAndStoresNoKey(t *testing.T) {
 		authority_tester.Verify(
 			root,
 			cluster,
-			armor.DecodeCertificate([]byte(r.Certificate)),
+			text_armor.DecodeCertificate([]byte(r.Certificate)),
 		),
 	)
 }
@@ -271,7 +273,7 @@ func TestAuthorityRoundTripKeepsSigningKey(t *testing.T) {
 	s.MustCreate(
 		*record.New(constant.KindRoot, constant.RootAuthority, root.Material()),
 	)
-	restored := authority.New(
+	restored := certificate_authority.New(
 		s.MustAuthority(constant.RootAuthority).Material(),
 	)
 	cluster := authority_tester.NewCluster(restored)

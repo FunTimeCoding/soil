@@ -22,6 +22,7 @@ func TestCompletionTableAfterComplete(t *testing.T) {
 	assert.String(t, "complete", c[0].Kind)
 	assert.String(t, "search index", c[0].Topic)
 	assert.String(t, "search index implemented", c[0].Summary)
+	assert.False(t, c[0].CompleteTime.IsZero())
 }
 
 func TestCompletionTableAfterUpdate(t *testing.T) {
@@ -41,6 +42,7 @@ func TestCompletionTableAfterUpdate(t *testing.T) {
 	assert.String(t, "update", c[0].Kind)
 	assert.String(t, "milestone reached", c[0].Topic)
 	assert.String(t, "completed", c[0].Summary)
+	assert.False(t, c[0].CompleteTime.IsZero())
 }
 
 func TestCompletionTableHookContext(t *testing.T) {
