@@ -20,7 +20,7 @@ require (
 	github.com/anthropics/anthropic-sdk-go/v2 v2.24.0
 	github.com/apenella/go-ansible/v2 v2.5.0
 	github.com/bmatcuk/doublestar/v4 v4.10.7
-	github.com/chromedp/cdproto v0.162.1
+	github.com/chromedp/cdproto v0.162.2
 	github.com/chromedp/chromedp v0.24.8
 	github.com/coder/websocket v1.8.16
 	github.com/coreos/go-oidc/v3 v3.22.0
