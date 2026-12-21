@@ -13,6 +13,10 @@ func (s *Snapshot) walkExternals(k *kind.Kind) ([]any, []string) {
 		queue = append(queue, n.Imports...)
 	}
 
+	for _, u := range s.graph.Units {
+		queue = append(queue, u.Imports...)
+	}
+
 	seen := make(map[string]bool)
 	var result []any
 	var missing []string

@@ -141,3 +141,19 @@ func TestIndexRecomputesFactsForAnotherBuild(t *testing.T) {
 	)
 	assert.Integer(t, 4, extracted)
 }
+
+func TestIndexExtractsExternalsImportedOnlyByTests(t *testing.T) {
+	directory := kind_tester.New(t).TestImportingModule()
+	alfa := kind_tester.CountingSyntax("alfa", new(int))
+	var paths []string
+
+	for _, p := range index.Externals[*string](
+		index.New(t.TempDir(), warm_forest.New(), directory, alfa),
+		alfa,
+	) {
+		paths = append(paths, *p)
+	}
+
+	assert.True(t, slices.Contains(paths, "container/list"))
+	assert.True(t, slices.Contains(paths, "container/ring"))
+}
