@@ -68,7 +68,7 @@ require (
 	github.com/muesli/termenv v0.16.0
 	github.com/nwaples/rardecode/v2 v2.4.6
 	github.com/oapi-codegen/runtime v1.10.0
-	github.com/ollama/ollama v0.40.23
+	github.com/ollama/ollama v0.40.24
 	github.com/openai/openai-go/v4 v4.12.0
 	github.com/openbao/openbao/api/auth/kubernetes/v2 v2.7.0
 	github.com/openbao/openbao/api/v2 v2.7.1
