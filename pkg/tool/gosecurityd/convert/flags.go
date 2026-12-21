@@ -2,7 +2,7 @@ package convert
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/flag"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/flag"
 )
 
 func Flags(v []flag.Flag) []*server.Flag {

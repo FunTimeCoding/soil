@@ -21,7 +21,7 @@ import (
 
 func TestClientCoversEveryOperation(t *testing.T) {
 	s, e := server.GetSpec()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	methods := reflect.TypeFor[face.Client]()
 	var missing []string
 
@@ -60,7 +60,7 @@ func TestClientRoundTripsThroughDaemon(t *testing.T) {
 	)
 	defer c.Close()
 	x := t.Context()
-	assert.FatalOnError(t, c.Reachable(x))
+	assert.NoError(t, c.Reachable(x))
 	_, e := c.PostUser(
 		x,
 		generated.PostUserJSONRequestBody{
@@ -69,9 +69,9 @@ func TestClientRoundTripsThroughDaemon(t *testing.T) {
 			Surname: "Bravo",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	found, f := c.GetUserAccount(x, "alfa")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "alfa", found.Account)
 	_, g := c.GetUserAccount(x, "zulu")
 	assert.True(t, not_found.Is(g))

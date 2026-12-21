@@ -9,7 +9,7 @@ func UpdateDirectDependencies(
 	x context.Context,
 	directory string,
 	exclusiveMatches []string,
-	continueOnError bool,
+	tolerateError bool,
 ) {
 	hasExclusive := len(exclusiveMatches) > 0
 
@@ -34,6 +34,6 @@ func UpdateDirectDependencies(
 			}
 		}
 
-		Update(x, directory, d.Mod.Path, hasExclusive, continueOnError)
+		Update(x, directory, d.Mod.Path, hasExclusive, tolerateError)
 	}
 }

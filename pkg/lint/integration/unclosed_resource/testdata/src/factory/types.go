@@ -1,6 +1,7 @@
 package example
 
 import (
+	"errors"
 	"sync"
 	"testing"
 )
@@ -47,3 +48,5 @@ type Option struct {
 }
 
 func consume(*Option) {}
+
+var errNotOpened = errors.New("not opened")

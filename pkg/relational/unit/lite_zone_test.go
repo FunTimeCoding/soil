@@ -45,7 +45,7 @@ func TestZoneReadsLocalTime(t *testing.T) {
 	d := relational_tester.FallBackDatabase()
 	defer errors.PanicClose(d)
 	var read time.Time
-	errors.PanicOnError(
+	errors.Panic(
 		d.QueryRow(
 			constant.FixtureEventTime,
 			stringsConstant.LowerAlfa,
@@ -59,7 +59,7 @@ func TestNormalizeConvertsStoredOffsets(t *testing.T) {
 	d := connection.NewMemory()
 	defer errors.PanicClose(d)
 	_, e := d.Exec(constant.FixtureCreateEvent)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	for _, v := range [][]any{
 		{
@@ -71,7 +71,7 @@ func TestNormalizeConvertsStoredOffsets(t *testing.T) {
 		{stringsConstant.LowerCharlie, "2026-10-25 02:30:00+01:00", nil},
 	} {
 		_, f := d.Exec(constant.FixtureInsertNotedEvent, v...)
-		errors.PanicOnError(f)
+		errors.Panic(f)
 	}
 
 	zone.Normalize(d)
@@ -95,14 +95,14 @@ func TestNormalizeRunsOnce(t *testing.T) {
 	d := connection.NewMemory()
 	defer errors.PanicClose(d)
 	_, e := d.Exec(constant.FixtureCreateEvent)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	zone.Normalize(d)
 	_, e = d.Exec(
 		constant.FixtureInsertEvent,
 		stringsConstant.LowerAlfa,
 		"2026-10-25 02:30:00+02:00",
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	zone.Normalize(d)
 	assert.Strings(
 		t,

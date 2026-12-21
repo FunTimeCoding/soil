@@ -12,7 +12,7 @@ func (c *Client) MustContainer(
 	identifier int,
 ) *proxmox.Container {
 	result, e := c.Container(x, n, identifier)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -10,5 +10,5 @@ func (c *Client) MustDeletePipeline(
 	project int64,
 	identifier int64,
 ) {
-	errors.PanicOnError(c.DeletePipeline(x, project, identifier))
+	errors.Panic(c.DeletePipeline(x, project, identifier))
 }

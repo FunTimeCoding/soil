@@ -11,7 +11,7 @@ func (c *Client) MustDeviceInterfaces(
 	device int64,
 ) interface_list.List {
 	result, e := c.DeviceInterfaces(x, device)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

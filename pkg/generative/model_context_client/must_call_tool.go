@@ -8,7 +8,7 @@ func (c *Client) MustCallTool(
 ) string {
 	c.t.Helper()
 	result, e := c.CallTool(name, arguments)
-	assert.FatalOnError(c.t, e)
+	assert.NoError(c.t, e)
 
 	return result
 }

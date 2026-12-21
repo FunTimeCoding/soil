@@ -24,10 +24,10 @@ func (s *Server) Submit(
 	}
 
 	r, e := s.ContextServer.Requester(s.t).Exchange(s.t.Context(), q)
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 	defer errors.PanicClose(r.Body)
 	b, f := io.ReadAll(r.Body)
-	assert.FatalOnError(s.t, f)
+	assert.NoError(s.t, f)
 
 	return string(b)
 }

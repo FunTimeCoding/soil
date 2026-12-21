@@ -18,7 +18,7 @@ func (o *Tester) ShiftedValueReturn(pattern string) *output.Results {
 	directory := testutil.PrepareTestPackage(o.t, "testdata/src/example")
 	marked := filepath.Join(directory, "inner", "marked.go")
 	disk, e := os.ReadFile(marked)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	l := option.New(directory, nil)
 	l.Overlay = map[string][]byte{
 		marked: []byte(
@@ -31,7 +31,7 @@ func (o *Tester) ShiftedValueReturn(pattern string) *output.Results {
 		),
 	}
 	loaded, _, f := resolve.Load(l, pattern)
-	assert.FatalOnError(o.t, f)
+	assert.NoError(o.t, f)
 	s := load_source.New(l.Overlay, loaded...)
 	results := output.NewResultsWithDirectory(directory)
 

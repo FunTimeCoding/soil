@@ -6,13 +6,14 @@ import (
 )
 
 func (r *Runner) gitDiffLog(
+	x context.Context,
 	old string,
 	new string,
 ) string {
 	c := r.newRun()
 	c.Directory = r.cloneDirectory
 	c.Start(
-		context.Background(),
+		x,
 		"git",
 		"log",
 		"--oneline",

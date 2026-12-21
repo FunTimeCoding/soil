@@ -7,7 +7,7 @@ import (
 
 func labels(r *prometheus.Registry) []map[string]string {
 	families, e := r.Gather()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	var result []map[string]string
 
 	for _, f := range families {

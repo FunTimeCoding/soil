@@ -14,7 +14,7 @@ import (
 )
 
 func TestAnsweringClusterIsReachable(t *testing.T) {
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		client.FromInterface(
 			fake.NewClientset(),

@@ -26,7 +26,7 @@ func TestNameParametersNamesEveryBlankContext(t *testing.T) {
 		),
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	source := o.Read("pkg/handler/handler.go")
 	assert.StringContains(
@@ -80,7 +80,7 @@ func TestNameParametersCoversSubtree(t *testing.T) {
 		),
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(
 		t,
@@ -106,7 +106,7 @@ func TestNameParametersNamesOnlyListedFunctions(t *testing.T) {
 		),
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	source := o.Read("pkg/handler/handler.go")
 	assert.StringContains(
@@ -139,7 +139,7 @@ func TestNameParametersDryRunWritesNothing(t *testing.T) {
 		),
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(t, "Get: named x", rewrite_tester.JoinedConcerns(r))
 	assert.String(t, before, o.Read("pkg/handler/handler.go"))

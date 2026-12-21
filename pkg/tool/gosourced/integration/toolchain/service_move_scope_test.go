@@ -20,7 +20,7 @@ func TestMoveBesidePackageLevelNameAliases(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	rewrite_tester.New(t).Compiles(o.Directory)
 	assert.String(
@@ -42,7 +42,7 @@ func TestMoveUnderShadowedImportRefuses(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "delta is taken at")
 	testutil.AssertBlockedContains(t, r, "pkg/echo/use.go:11")

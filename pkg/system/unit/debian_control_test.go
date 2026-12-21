@@ -44,7 +44,7 @@ func TestDebianControlContinuationLineNotField(t *testing.T) {
 
 func TestDebianControlWithoutArchiveMagicRefused(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "plain.deb")
-	assert.FatalOnError(t, os.WriteFile(path, []byte("not an archive"), 0o644))
+	assert.NoError(t, os.WriteFile(path, []byte("not an archive"), 0o644))
 	assert.PanicContains(
 		t,
 		"not a Debian package",

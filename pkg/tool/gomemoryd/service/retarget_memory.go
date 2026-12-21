@@ -8,18 +8,18 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/types/retarget_change"
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/reference"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/base_directory"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 	"strings"
 )
 
 func retargetMemory(
 	r *resolver.Resolver,
 	moves *move_set.Set,
-	m *record.Memory,
+	m *memory_record.Memory,
 ) (string, string, []*retarget_change.Change) {
 	base := m.Metadata[constant.BaseKey]
-	bases := reference.Bases(base)
+	bases := base_directory.Parse(base)
 	declared := pointer.NewDeclared()
 
 	for _, b := range bases {

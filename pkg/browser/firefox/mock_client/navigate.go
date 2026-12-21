@@ -1,6 +1,9 @@
 package mock_client
 
+import "context"
+
 func (c *Client) Navigate(
+	x context.Context,
 	identifier int,
 	l string,
 ) error {

@@ -187,8 +187,7 @@ built from `pkg/operation_clock`:
 | `operation_clock.NewOnce(op, l, r)` | an operation run once |
 
 `WithPace(f)` asks `f` for the next wait each round instead of the fixed
-interval - gogitlabd polls faster while a pipeline runs, and goi9nd's world
-runner keeps to the wall clock's whole seconds.
+interval - gogitlabd polls faster while a pipeline runs.
 
 Every operation takes the tick's context, whether it calls a peer or not.
 

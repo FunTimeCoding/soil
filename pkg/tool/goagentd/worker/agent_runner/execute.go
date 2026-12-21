@@ -8,13 +8,16 @@ import (
 	"io"
 )
 
-func (r *Runner) execute(intent string) {
+func (r *Runner) execute(
+	x context.Context,
+	intent string,
+) {
 	var stderr bytes.Buffer
 	var output []byte
 	failure := errors.New(constant.Unfinished)
 	defer func() { r.finish(output, stderr.String(), failure) }()
 	s := r.stream(
-		context.Background(),
+		x,
 		r.workspace,
 		&stderr,
 		constant.Program,

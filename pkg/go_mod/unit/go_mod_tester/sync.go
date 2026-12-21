@@ -14,7 +14,7 @@ func Sync(
 ) string {
 	t.Helper()
 	b, e := go_mod.SyncReplaces([]byte(mod), managed)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	return string(b)
 }

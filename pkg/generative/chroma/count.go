@@ -8,7 +8,7 @@ import (
 
 func (c *Client) Count(x context.Context, l v2.Collection) int {
 	result, e := l.Count(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

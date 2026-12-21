@@ -20,7 +20,7 @@ func (s *Snapshot) compute(
 	o.Tests = false
 	o.Source = load_source.New(nil)
 	loaded, _, e := resolve.Load(o, paths...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	pathPackages := make(map[string]*packages.Package, len(loaded))
 
 	for _, p := range loaded {

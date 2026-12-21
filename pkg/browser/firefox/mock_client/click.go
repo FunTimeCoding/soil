@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/browser/firefox/element"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/browser/firefox/element"
+)
 
 func (c *Client) Click(
+	x context.Context,
 	identifier int,
 	selector string,
 ) (*element.Element, error) {

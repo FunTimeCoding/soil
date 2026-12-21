@@ -12,6 +12,6 @@ func (s *Shell) Close() {
 	var missing *ssh.ExitMissingError
 
 	if e := s.session.Wait(); !errors.As(e, &missing) {
-		soilErrors.LogOnError(e)
+		soilErrors.Log(e)
 	}
 }

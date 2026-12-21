@@ -31,7 +31,7 @@ func TestSuspendedFailureIsCountedNotOutage(t *testing.T) {
 		func(context.Context) error { return outage_tester.RefusedDial() },
 	)
 	assert.True(t, suspended.Is(e))
-	assert.FatalOnError(t, g.Unavailable())
+	assert.NoError(t, g.Unavailable())
 	assert.Integer(t, 1, int(g.Outcomes()[errorsConstant.SuspendedClass]))
 	assert.Count(t, 0, r.Events())
 }

@@ -5,24 +5,25 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 )
 
-func (w *Watcher) selfIdentifier() string {
-	w.once.Do(
-		func() {
-			result, e := peer.Guarded(
-				context.Background(),
-				w.guard,
-				w.client.Me,
-			)
+func (w *Watcher) selfIdentifier(x context.Context) string {
+	w.selfMutex.Lock()
+	defer w.selfMutex.Unlock()
 
-			if e != nil {
-				w.report(e)
+	if w.self != "" {
+		return w.self
+	}
 
-				return
-			}
+	result, e := peer.Guarded(x, w.guard, w.client.Me)
 
-			w.self = result.Id
-		},
-	)
+	if e != nil {
+		if x.Err() == nil {
+			w.report(e)
+		}
+
+		return ""
+	}
+
+	w.self = result.Id
 
 	return w.self
 }

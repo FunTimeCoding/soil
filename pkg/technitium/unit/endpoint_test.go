@@ -24,7 +24,7 @@ func TestGetUnwrapsEnvelope(t *testing.T) {
 		t.Context(),
 		"/zones/records/get?domain=alfa.example&listZone=true",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, `{"zones":[]}`, string(payload))
 	r := s.Last()
 	assert.String(t, "/api/zones/records/get", r.URL.Path)
@@ -47,7 +47,7 @@ func TestPostSendsFormInBody(t *testing.T) {
 		constant.SettingsSetPath,
 		url.Values{constant.KeysParameter: {"alfa|c2VjcmV0|hmac-sha256"}},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	r := s.Last()
 	assert.String(t, http.MethodPost, r.Method)
 	assert.String(t, "/api/settings/set", r.URL.Path)
@@ -62,7 +62,7 @@ func TestPostSendsFormInBody(t *testing.T) {
 		"Bearer alfa-token",
 		r.Header.Get(webConstant.AuthorizationHeader),
 	)
-	assert.FatalOnError(t, r.ParseForm())
+	assert.NoError(t, r.ParseForm())
 	assert.String(
 		t,
 		"alfa|c2VjcmV0|hmac-sha256",
@@ -146,7 +146,7 @@ func TestUntrustedReachesSelfSignedServer(t *testing.T) {
 				_ *http.Request,
 			) {
 				_, e := w.Write([]byte(`{"status":"ok","response":{}}`))
-				errors.PanicOnError(e)
+				errors.Panic(e)
 			},
 		),
 	)
@@ -157,5 +157,5 @@ func TestUntrustedReachesSelfSignedServer(t *testing.T) {
 	defer c.Close()
 	c.Untrusted()
 	_, f := c.Get(t.Context(), "/zones/list")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 }

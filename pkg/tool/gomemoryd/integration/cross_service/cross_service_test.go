@@ -87,7 +87,7 @@ func TestProfileExcludesAlwaysMemoriesFromRelevant(t *testing.T) {
 	)
 	var identifier int
 	_, e := fmt.Sscanf(result, "Created memory %d", &identifier)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	s.MemoryClient.MustCallTool(
 		constant.TagMemory,
 		map[string]any{
@@ -135,7 +135,7 @@ func TestProfileHidesNoIndexMemoriesFromIndex(t *testing.T) {
 	)
 	var identifier int
 	_, e := fmt.Sscanf(result, "Created memory %d", &identifier)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	s.MemoryClient.MustCallTool(
 		constant.TagMemory,
 		map[string]any{
@@ -183,7 +183,7 @@ func TestProfileCollapsesChildrenUnderParent(t *testing.T) {
 	)
 	var parentIdentifier int
 	_, e := fmt.Sscanf(parentResult, "Created memory %d", &parentIdentifier)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	childNames := []string{"captureFail", "captureDetail", "clientError"}
 
 	for _, name := range childNames {

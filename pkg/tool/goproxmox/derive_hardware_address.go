@@ -18,7 +18,7 @@ func deriveHardwareAddress(c *command_context.Context) *cobra.Command {
 			a []string,
 		) {
 			identifier, e := strconv.Atoi(a[0])
-			errors.PanicOnError(e)
+			errors.Panic(e)
 			c.Terminal().EmitValue(
 				c.Client().DeriveHardwareAddress(
 					o.Context(),

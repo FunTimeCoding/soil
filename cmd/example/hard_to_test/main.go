@@ -40,7 +40,7 @@ func main() {
 
 	if true {
 		_, e := system.FindHostnames("")
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 
 	web.DefaultServer(nil)

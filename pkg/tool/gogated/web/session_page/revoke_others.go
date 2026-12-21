@@ -12,6 +12,6 @@ func RevokeOthers() gomponents.Node {
 		"Revoke all other sessions",
 	).
 		ButtonClass("secondary").
-		Confirm("Sign out every other browser?").
+		Confirm("Log out every other browser?").
 		Node()
 }

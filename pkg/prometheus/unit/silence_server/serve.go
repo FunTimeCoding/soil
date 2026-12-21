@@ -14,16 +14,16 @@ func (s *Server) serve(
 
 	if r.Method == http.MethodGet {
 		_, e := w.Write([]byte(s.silences))
-		errors.PanicOnError(e)
+		errors.Panic(e)
 
 		return
 	}
 
 	b, f := io.ReadAll(r.Body)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 	s.mutex.Lock()
 	s.posted = append(s.posted, string(b))
 	s.mutex.Unlock()
 	_, g := w.Write([]byte(`{"silenceID":"posted"}`))
-	errors.PanicOnError(g)
+	errors.Panic(g)
 }

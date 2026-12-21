@@ -44,7 +44,7 @@ func Old(t *testing.T) *gorm.DB {
 		constant.FixtureOldAuthenticationSessionRow,
 		constant.FixtureOldUsedNonceRow,
 	} {
-		errors.PanicOnError(d.Exec(s).Error)
+		errors.Panic(d.Exec(s).Error)
 	}
 
 	return d

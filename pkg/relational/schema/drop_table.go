@@ -9,5 +9,5 @@ func DropTable(
 	d *gorm.DB,
 	name string,
 ) {
-	errors.PanicOnError(d.Migrator().DropTable(name))
+	errors.Panic(d.Migrator().DropTable(name))
 }

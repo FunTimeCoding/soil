@@ -22,7 +22,7 @@ import (
 
 func TestScopedLoadHandedToFixServesScopedAnalysis(t *testing.T) {
 	root, e := filepath.EvalSymlinks(t.TempDir())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.WriteModFile(t, root, "example")
 	system_tester.New(t).Write(
 		root,
@@ -40,11 +40,11 @@ func TestScopedLoadHandedToFixServesScopedAnalysis(t *testing.T) {
 		root,
 		build_tag.Discover(os.DirFS(root)),
 		patterns...)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	l := resolveOption.New(root, build_tag.Discover(os.DirFS(root)))
 	l.Source = load_source.New(nil)
 	loaded, set, g := resolve.Load(l, patterns...)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	handle := index.New(
 		directory,
 		warm_forest.New(),
@@ -61,7 +61,7 @@ func TestScopedLoadHandedToFixServesScopedAnalysis(t *testing.T) {
 	fix.FileSet = set
 	fix.Source = l.Source
 	w, failed := gofix.RunDefault(fix, output.NewResultsWithDirectory(root))
-	assert.FatalOnError(t, failed)
+	assert.NoError(t, failed)
 	remembered, source, okay := gofix.RememberedLoad(w, root, patterns)
 	assert.True(t, okay)
 	assert.True(t, remembered[0] == loaded[0])
@@ -78,7 +78,7 @@ func TestScopedLoadHandedToFixServesScopedAnalysis(t *testing.T) {
 		handle,
 	)
 	fresh, h := goanalyze.Analyze(analyze)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	testutil.AssertBlockedContains(
 		t,
 		shared,

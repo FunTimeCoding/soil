@@ -12,7 +12,7 @@ func (c *Client) renew() {
 	for _, x := range c.targets {
 		go func() {
 			if e := chromedp.Cancel(x); !errors.Deadline(e) {
-				errors.LogOnError(e)
+				errors.Log(e)
 			}
 		}()
 	}

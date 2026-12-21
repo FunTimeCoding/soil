@@ -10,7 +10,7 @@ func (c *Client) Login(
 	x context.Context,
 	show func(*oauth2.DeviceAuthResponse),
 ) error {
-	x = context.WithValue(x, oauth2.HTTPClient, c.pool.Client())
+	x = context.WithValue(x, oauth2.HTTPClient, c.pool.ExchangeClient())
 	a, e := c.configuration.DeviceAuth(x)
 
 	if e != nil {

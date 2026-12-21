@@ -13,7 +13,7 @@ func (l *Layer) touch(path string) {
 	before, e := l.Read(path)
 
 	if e != nil && !errors.Is(e, fs.ErrNotExist) {
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 
 	l.originals[path] = before

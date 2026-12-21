@@ -2,6 +2,7 @@ package connection
 
 import (
 	"context"
+	"github.com/coder/websocket/wsjson"
 	"github.com/funtimecoding/soil/pkg/assistant/constant"
 	"github.com/funtimecoding/soil/pkg/assistant/message"
 	"github.com/funtimecoding/soil/pkg/errors/unreachable"
@@ -23,7 +24,7 @@ func (c *Connection) Serve(x context.Context) error {
 	for {
 		var m message.Message
 
-		if e := s.ReadJSON(&m); e != nil {
+		if e := wsjson.Read(y, s, &m); e != nil {
 			return e
 		}
 

@@ -10,5 +10,5 @@ func Notify(
 	subtitle string,
 	body string,
 ) {
-	errors.PanicOnError(mack.Notify(body, title, subtitle))
+	errors.Panic(mack.Notify(body, title, subtitle))
 }

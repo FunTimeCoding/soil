@@ -25,7 +25,7 @@ func (s *Store) EnsureSigningKey() (*rsa.PrivateKey, string, error) {
 
 		block, _ := pem.Decode([]byte(row.PrivateKey))
 		key, e := x509.ParsePKCS1PrivateKey(block.Bytes)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 
 		return key, row.Identifier, nil
 	}
@@ -46,7 +46,7 @@ func (s *Store) EnsureSigningKey() (*rsa.PrivateKey, string, error) {
 		),
 	)
 	publicBytes, f := x509.MarshalPKIXPublicKey(&key.PublicKey)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 	publicEncoded := string(
 		pem.EncodeToMemory(&pem.Block{Type: "PUBLIC KEY", Bytes: publicBytes}),
 	)

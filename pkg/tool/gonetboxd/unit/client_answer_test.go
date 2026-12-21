@@ -17,9 +17,9 @@ func TestClientReadsDaemon(t *testing.T) {
 	m.SeedDevice("alfa")
 	c := client_tester.New(t, m)
 	v, e := c.GetDevice(context.Background(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa", v.Name)
-	assert.FatalOnError(t, c.Reachable(context.Background()))
+	assert.NoError(t, c.Reachable(context.Background()))
 }
 
 func TestClientAnswersUnknownDeviceAsNotFound(t *testing.T) {

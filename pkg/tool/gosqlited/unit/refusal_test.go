@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	relationalConstant "github.com/funtimecoding/soil/pkg/relational/constant"
 	"github.com/funtimecoding/soil/pkg/relational/lite/connection"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/refusal"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/external/sqlite_connection/refusal"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/unit/service_tester"
 	"testing"
 )
@@ -16,22 +16,22 @@ func TestStaleSnapshotWriteIsConflict(t *testing.T) {
 	d := connection.NewForeignChecked(s.Path("alfa"))
 	defer errors.PanicClose(d)
 	reader, e := d.Conn(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	defer errors.PanicClose(reader)
 	_, e = reader.ExecContext(
 		t.Context(),
 		relationalConstant.FixtureBeginDeferred,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	defer func() {
 		_, f := reader.ExecContext(
 			t.Context(),
 			relationalConstant.FixtureRollback,
 		)
-		assert.FatalOnError(t, f)
+		assert.NoError(t, f)
 	}()
 	var count int
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		reader.QueryRowContext(
 			t.Context(),

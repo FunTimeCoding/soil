@@ -15,7 +15,7 @@ func TestMachineDetailToolCarriesStartOnBootAndNetworkDevices(t *testing.T) {
 		constant.GetMachine,
 		map[string]any{"identifier": constant.FixtureMachine, "node": "alfa"},
 	)
-	assert.StringContains(t, `"onboot": true`, result)
+	assert.StringContains(t, `"auto_start": true`, result)
 	assert.StringContains(t, `"hardware_address": "02:00:00:00:00:01"`, result)
 }
 
@@ -27,8 +27,8 @@ func TestMachineDetailRouteCarriesStartOnBootAndNetworkDevices(t *testing.T) {
 		constant.FixtureMachine,
 		&client.GetMachineParams{Instance: new("alfa"), Node: new("alfa")},
 	)
-	assert.FatalOnError(t, e)
-	assert.Boolean(t, true, *d.Onboot)
+	assert.NoError(t, e)
+	assert.Boolean(t, true, *d.AutoStart)
 	assert.Integer(t, 1, len(*d.NetworkDevices))
 	assert.String(
 		t,

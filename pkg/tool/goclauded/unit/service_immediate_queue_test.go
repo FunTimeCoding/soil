@@ -14,7 +14,7 @@ func TestChannelDrainLeavesDeferredEntries(t *testing.T) {
 	r2 := s.Store.EnsureSession("session-2")
 	s.Send(r2.Callsign, r1.Callsign, "deferred message")
 	drained, e := s.Message.DrainImmediateQueue("session-1", r1.Callsign)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, drained)
 	remaining := s.Check("session-1")
 	assert.Count(
@@ -30,7 +30,7 @@ func TestChannelDrainTakesImmediateEntries(t *testing.T) {
 	r2 := s.Store.EnsureSession("session-2")
 	s.SendImmediate(r2.Callsign, r1.Callsign, "immediate message")
 	drained, e := s.Message.DrainImmediateQueue("session-1", r1.Callsign)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, drained)
 	assert.String(t, "message", drained[0].Kind)
 	remaining := s.Check("session-1")
@@ -47,7 +47,7 @@ func TestBroadcastIsNeverImmediate(t *testing.T) {
 	r2 := s.Store.EnsureSession("session-2")
 	s.SendImmediate(r2.Callsign, "", "hotel")
 	drained, e := s.Message.DrainImmediateQueue("session-1", r1.Callsign)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, drained)
 	remaining := s.Check("session-1")
 	assert.Count(
@@ -63,7 +63,7 @@ func TestRosterActivityIsNeverImmediate(t *testing.T) {
 	r2 := s.Store.EnsureSession("session-2")
 	s.Announce("session-2", r2.Callsign, "some work", "")
 	drained, e := s.Message.DrainImmediateQueue("session-1", r1.Callsign)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, drained)
 	remaining := s.Check("session-1")
 	assert.Count(

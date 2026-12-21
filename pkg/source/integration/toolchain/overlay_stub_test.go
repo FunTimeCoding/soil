@@ -15,7 +15,7 @@ import (
 
 func TestIgnoreStubOverlayHidesMovedFile(t *testing.T) {
 	root, e := filepath.EvalSymlinks(t.TempDir())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.WriteModFile(t, root, "example")
 	system_tester.New(t).Write(
 		root,
@@ -47,7 +47,7 @@ func TestIgnoreStubOverlayHidesMovedFile(t *testing.T) {
 	l := option.New(root, build_tag.Discover(os.DirFS(root)))
 	l.Overlay = overlay
 	loaded, _, f := resolve.Load(l, "./...")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	index := map[string]*packages.Package{}
 
 	for _, p := range loaded {
@@ -61,7 +61,7 @@ func TestIgnoreStubOverlayHidesMovedFile(t *testing.T) {
 
 func TestIgnoreStubOverlayOnWholePackage(t *testing.T) {
 	root, e := filepath.EvalSymlinks(t.TempDir())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.WriteModFile(t, root, "example")
 	system_tester.New(t).Write(
 		root,
@@ -77,7 +77,7 @@ func TestIgnoreStubOverlayOnWholePackage(t *testing.T) {
 	l := option.New(root, build_tag.Discover(os.DirFS(root)))
 	l.Overlay = overlay
 	loaded, _, f := resolve.Load(l, "./...")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	var paths []string
 
 	for _, p := range loaded {

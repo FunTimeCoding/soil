@@ -7,7 +7,7 @@ import (
 
 func SplitArchive(apkPath string) [][]byte {
 	result, e := os.ReadFile(apkPath)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return SplitArchiveBytes(result)
 }

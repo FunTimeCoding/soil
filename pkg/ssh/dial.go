@@ -1,16 +1,22 @@
 package ssh
 
 import (
-	"fmt"
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/errors/connection"
 	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"golang.org/x/crypto/ssh"
 	"net"
 	"strconv"
 )
 
-func (c *Client) Dial() error {
+func (c *Client) Dial(x context.Context) error {
+	c.mutex.Lock()
+	defer c.mutex.Unlock()
+
+	if c.client != nil {
+		return nil
+	}
+
 	callback, e := c.hostKeyCallback()
 
 	if e != nil {
@@ -42,21 +48,34 @@ func (c *Client) Dial() error {
 		configuration.KeyExchanges = c.keyExchanges
 	}
 
-	result, g := ssh.Dial(systemConstant.Transmission, address, configuration)
+	var d net.Dialer
+	n, g := d.DialContext(x, systemConstant.Transmission, address)
 
 	if g != nil {
-		if h := connection.Classify(g); h != nil {
-			if h.Host == "" {
-				return connection.New(h.Kind, c.host, h.Path, h.Reason)
-			}
-
-			return h
-		}
-
-		return fmt.Errorf("dial %s: %w", c.host, g)
+		return c.dialFailure(x, g)
 	}
 
-	c.client = result
+	stop := context.AfterFunc(x, func() { errors.LogReclose(n) })
+	connection, channels, requests, h := ssh.NewClientConn(
+		n,
+		address,
+		configuration,
+	)
+	stop()
+
+	if h != nil {
+		errors.LogReclose(n)
+
+		return c.dialFailure(x, h)
+	}
+
+	if x.Err() != nil {
+		errors.LogReclose(connection)
+
+		return c.dialFailure(x, x.Err())
+	}
+
+	c.client = ssh.NewClient(connection, channels, requests)
 
 	return nil
 }

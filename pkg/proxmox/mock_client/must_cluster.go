@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustCluster(x context.Context) *proxmox.Cluster {
 	result, e := c.Cluster(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

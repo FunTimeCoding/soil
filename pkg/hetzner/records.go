@@ -14,7 +14,7 @@ func (c *Client) Records(x context.Context, z *zone.Zone) []*record.Record {
 		z.Raw,
 		hcloud.ZoneRRSetListOpts{},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return record.NewSlice(result, z)
 }

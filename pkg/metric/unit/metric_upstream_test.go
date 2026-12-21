@@ -15,7 +15,7 @@ func TestUpstreamSharesOneHistogramAcrossIdentities(t *testing.T) {
 	m.Upstream(identity.New("alfa", "", "")).With(l).Observe(1)
 	m.Upstream(identity.New("bravo", "", "")).With(l).Observe(1)
 	families, e := m.Registry().Gather()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	assert.Count(t, 1, families)
 	assert.String(t, "upstream_request_duration_seconds", families[0].GetName())
 	var identities []string

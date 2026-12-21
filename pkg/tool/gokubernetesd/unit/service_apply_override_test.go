@@ -42,6 +42,6 @@ func TestOverrideOfMissingResourceCreatesIt(t *testing.T) {
 			Override: true,
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, v.Creates())
 }

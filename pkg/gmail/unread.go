@@ -9,7 +9,7 @@ func (c *Client) Unread() *gmail.ListMessagesResponse {
 	result, e := c.service.Users.Messages.List("me").Q("is:unread").MaxResults(
 		10,
 	).Do()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

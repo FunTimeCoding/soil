@@ -8,7 +8,7 @@ import (
 
 func New(path string) *rest.Config {
 	result, e := clientcmd.BuildConfigFromFlags("", path)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustJobs(x context.Context) []*job.Job {
 	result, e := c.Jobs(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

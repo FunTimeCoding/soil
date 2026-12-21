@@ -37,12 +37,12 @@ func TestMigrationWidensExistingMetadataTable(t *testing.T) {
 		`INSERT INTO document_metadata VALUES (1, 'author', 'one')`,
 	} {
 		_, e := database.Exec(s)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 
 	s := store.New(database, constant.FixtureEmbedModel)
 	var key int
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		database.QueryRow(
 			`SELECT pk FROM pragma_table_info('document_metadata')

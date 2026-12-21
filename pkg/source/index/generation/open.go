@@ -15,7 +15,7 @@ func Open(
 	owns func(string) bool,
 ) string {
 	result := filepath.Join(root, name)
-	errors.PanicOnError(os.MkdirAll(result, 0755))
+	errors.Panic(os.MkdirAll(result, 0755))
 	refresh(result, now)
 	Collect(root, name, now, constant.GenerationRetention, owns)
 

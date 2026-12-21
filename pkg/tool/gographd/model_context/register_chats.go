@@ -10,7 +10,7 @@ func (s *Server) registerChats() {
 		mcp.NewTool(
 			constant.MyChats,
 			mcp.WithDescription(
-				"List the signed-in user's one-to-one, group and meeting chats, most recent message first",
+				"List the authenticated user's one-to-one, group and meeting chats, most recent message first",
 			),
 			mcp.WithNumber(
 				"limit",
@@ -39,7 +39,7 @@ func (s *Server) registerChats() {
 		mcp.NewTool(
 			constant.SendChatMessage,
 			mcp.WithDescription(
-				"Send a message to a chat as the signed-in user; line breaks are kept",
+				"Send a message to a chat as the authenticated user; line breaks are kept",
 			),
 			mcp.WithString(
 				"chat",
@@ -93,7 +93,7 @@ func (s *Server) registerChats() {
 		mcp.NewTool(
 			constant.CreateChat,
 			mcp.WithDescription(
-				"Open a chat with the signed-in user and the given people: one person makes a one-on-one chat, more make a group chat",
+				"Open a chat with the authenticated user and the given people: one person makes a one-on-one chat, more make a group chat",
 			),
 			mcp.WithArray(
 				"members",

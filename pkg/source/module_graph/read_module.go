@@ -14,9 +14,9 @@ func readModule(
 ) (string, map[string]string, map[string]string) {
 	p := filepath.Join(root, goModConstant.ModFile)
 	b, e := trees.Tree(root).ReadFile(goModConstant.ModFile)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	f, e := modfile.Parse(p, b, nil)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	requirements := make(map[string]string, len(f.Require))
 
 	for _, r := range f.Require {

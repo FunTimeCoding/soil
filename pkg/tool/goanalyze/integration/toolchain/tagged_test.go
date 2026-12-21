@@ -12,7 +12,7 @@ import (
 
 func TestStandaloneAnalyzeLoadsTaggedFiles(t *testing.T) {
 	root, e := filepath.EvalSymlinks(t.TempDir())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.WriteModFile(t, root, "example")
 	system_tester.New(t).Write(
 		root,
@@ -29,7 +29,7 @@ func TestStandaloneAnalyzeLoadsTaggedFiles(t *testing.T) {
 	o.Patterns = []string{"./..."}
 	o.Index = t.TempDir()
 	r, f := goanalyze.Analyze(o)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	testutil.AssertBlockedContains(
 		t,
 		r,

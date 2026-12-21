@@ -92,10 +92,7 @@ func TestModuleTrimToolchainNamedByToolchainLineKept(t *testing.T) {
 func TestModuleTrimRootWithoutSumRefused(t *testing.T) {
 	m := module_tester.New(t)
 	stale := m.Extracted("example.com/bravo@v1.0.0", 48*time.Hour)
-	assert.FatalOnError(
-		t,
-		os.Remove(filepath.Join(m.Root, goModConstant.SumFile)),
-	)
+	assert.NoError(t, os.Remove(filepath.Join(m.Root, goModConstant.SumFile)))
 	assert.Count(t, 1, m.Cache().Trim(t.Context()))
 	m.AssertPresent(stale)
 }
@@ -103,10 +100,7 @@ func TestModuleTrimRootWithoutSumRefused(t *testing.T) {
 func TestModuleTrimRootWithoutModRefused(t *testing.T) {
 	m := module_tester.New(t)
 	stale := m.Extracted("example.com/bravo@v1.0.0", 48*time.Hour)
-	assert.FatalOnError(
-		t,
-		os.Remove(filepath.Join(m.Root, goModConstant.ModFile)),
-	)
+	assert.NoError(t, os.Remove(filepath.Join(m.Root, goModConstant.ModFile)))
 	assert.Count(t, 1, m.Cache().Trim(t.Context()))
 	m.AssertPresent(stale)
 }

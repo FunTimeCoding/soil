@@ -17,7 +17,7 @@ func TestStoreSizeReadsDatabaseSize(t *testing.T) {
 		result.New(nil, [][]any{{int64(7340032)}}),
 	)
 	v, e := s.Backup().StoreSize(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(t, int64(7340032), v)
 }
 

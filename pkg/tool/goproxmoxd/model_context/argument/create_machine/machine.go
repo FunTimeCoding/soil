@@ -15,7 +15,7 @@ type Machine struct {
 	CPUType             string `json:"cpu_type"`
 	OperatingSystemType string `json:"os_type"`
 	Agent               *bool  `json:"agent"`
-	OnBoot              *bool  `json:"onboot"`
+	AutoStart           *bool  `json:"auto_start"`
 	Start               bool   `json:"start"`
 	Tags                string `json:"tags"`
 	CIUser              string `json:"ci_user"`

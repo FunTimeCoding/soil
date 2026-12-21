@@ -24,7 +24,7 @@ func (s *Service) introduceConstructorBody(
 	packagePath string,
 	name string,
 	parameters []string,
-	fromSites bool,
+	siteParameters bool,
 	assignRest bool,
 	out *sink.Sink,
 ) (*output.Results, *result.Constructor, error) {
@@ -37,8 +37,8 @@ func (s *Service) introduceConstructorBody(
 		return r, nil, nil
 	}
 
-	if fromSites && len(parameters) > 0 {
-		return refuse("parameters and parameters_from_sites exclude each other")
+	if siteParameters && len(parameters) > 0 {
+		return refuse("parameters and site_parameters exclude each other")
 	}
 
 	all, set, e := v.DependentPackages(directory, packagePath)
@@ -75,7 +75,7 @@ func (s *Service) introduceConstructorBody(
 
 	found := literals.Report(all, set, named, structure, packagePath)
 
-	if fromSites {
+	if siteParameters {
 		parameters = siteIntersection(found.Sites)
 	}
 

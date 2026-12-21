@@ -11,7 +11,7 @@ func (c *Client) MustTeams(
 	organization string,
 ) []response.Team {
 	result, e := c.Teams(x, organization)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

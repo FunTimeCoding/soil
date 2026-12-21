@@ -12,9 +12,9 @@ import (
 func TestUserQueryReadsEachCriterion(t *testing.T) {
 	s := base.New(t).Store()
 	found, e := s.User(user_query.New().Mail(constant.FixtureMail))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	identified, f := s.User(user_query.New().Identifier(found.Identifier))
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, found.Identifier, identified.Identifier)
 }
 
@@ -23,7 +23,7 @@ func TestUserQueryLastCriterionWins(t *testing.T) {
 	u, e := s.User(
 		user_query.New().Identifier("no-such-user").Mail(constant.FixtureMail),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.NotNil(t, u)
 }
 
@@ -36,6 +36,6 @@ func TestUserQueryUnknownMailIsNil(t *testing.T) {
 	u, e := base.New(t).Store().User(
 		user_query.New().Mail("nobody@example.test"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Nil(t, u)
 }

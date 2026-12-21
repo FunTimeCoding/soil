@@ -1,7 +1,11 @@
 package mock_client
 
-import "github.com/mattermost/mattermost/server/public/model"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/not_configured"
+	"github.com/mattermost/mattermost/server/public/model"
+)
 
-func (c *Client) DefaultChannel() *model.Channel {
-	return nil
+func (c *Client) DefaultChannel(context.Context) (*model.Channel, error) {
+	return nil, not_configured.Format("no default channel configured")
 }

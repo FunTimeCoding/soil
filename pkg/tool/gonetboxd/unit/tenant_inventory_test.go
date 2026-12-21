@@ -16,7 +16,7 @@ func TestInventoryKeepsToItsTenants(t *testing.T) {
 		"",
 		"golf",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	m := i.Markup()
 	assert.StringContains(t, "alfa:", m)
 	assert.StringContains(t, "charlie:", m)
@@ -33,7 +33,7 @@ func TestInventoryTakesSeveralTenants(t *testing.T) {
 		"",
 		"golf, hotel",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	m := i.Markup()
 	assert.StringContains(t, "bravo:", m)
 	assert.StringNotContains(t, "delta:", m)
@@ -48,7 +48,7 @@ func TestInventoryWithoutTenantKeepsEveryHost(t *testing.T) {
 		"",
 		"",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	m := i.Markup()
 
 	for _, host := range []string{"alfa:", "bravo:", "charlie:", "delta:"} {

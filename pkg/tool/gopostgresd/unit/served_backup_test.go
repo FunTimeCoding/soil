@@ -19,7 +19,7 @@ func TestRestDeleteOfAbsentBackupIsNotFound(t *testing.T) {
 		"2030-01-02T03-04-05",
 		&client.DeleteBackupParams{Instance: new("alfa")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, v.StatusCode())
 	assert.Count(t, 0, b.Reporter.Events())
 }
@@ -32,7 +32,7 @@ func TestRestBackupNameOutsidePatternIsRefused(t *testing.T) {
 		"../alfa",
 		client.RestoreBackupJSONRequestBody{Instance: new("alfa")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusBadRequest, v.StatusCode())
 	assert.Count(t, 0, b.Reporter.Events())
 }
@@ -44,7 +44,7 @@ func TestRestRestoreReplaceWhileOthersAreConnectedIsConflict(t *testing.T) {
 		t.Context(),
 		client.CreateBackupJSONRequestBody{Instance: new("alfa")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, created.StatusCode())
 	b.Alfa().SeedResult(
 		constant.ConnectedSessionsQuery,
@@ -61,7 +61,7 @@ func TestRestRestoreReplaceWhileOthersAreConnectedIsConflict(t *testing.T) {
 			Target:   new("alfa"),
 		},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, http.StatusConflict, v.StatusCode())
 	assert.StringContains(t, "bravo (alfa@10.0.0.5", v.JSON409.Error)
 	assert.Count(t, 0, b.Reporter.Events())

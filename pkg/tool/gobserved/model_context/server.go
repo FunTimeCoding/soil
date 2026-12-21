@@ -4,7 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/inventory/instance_tool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/dashboard_set"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/dashboard_set"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
 	"github.com/mark3labs/mcp-go/server"
 )

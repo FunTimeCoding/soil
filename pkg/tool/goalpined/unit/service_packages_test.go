@@ -14,11 +14,11 @@ func TestPackagesReadsIndexesUnderRoot(t *testing.T) {
 		filepath.Join(o.PackageRoot, "v3.21", "main", "x86_64"),
 	)
 	all, e := o.Service.Packages("")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, all)
 	assert.String(t, "v3.21", all[0].Version)
 	assert.Count(t, 2, all[0].Packages)
 	one, f := o.Service.Packages("gohw")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, one[0].Packages)
 }

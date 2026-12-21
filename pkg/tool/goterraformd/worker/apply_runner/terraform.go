@@ -6,12 +6,13 @@ import (
 )
 
 func (r *Runner) terraform(
+	x context.Context,
 	directory string,
 	arguments ...string,
 ) *run.Run {
 	result := r.newRun().NoPanic()
 	result.Directory = directory
-	result.Start(context.Background(), arguments...)
+	result.Start(x, arguments...)
 
 	return result
 }

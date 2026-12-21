@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustNotificationGroups(x context.Context) []*notification_group.Group {
 	result, e := c.NotificationGroups(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

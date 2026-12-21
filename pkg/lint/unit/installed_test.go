@@ -12,7 +12,7 @@ import (
 
 func TestReadTakesStampFromBuildInformation(t *testing.T) {
 	path, e := os.Executable()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	b, okay := installed.Read(path)
 	assert.True(t, okay)
 	assert.String(t, "github.com/funtimecoding/soil", b.Module)

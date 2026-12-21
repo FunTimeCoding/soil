@@ -1,12 +1,16 @@
 package runner
 
-import "github.com/funtimecoding/soil/pkg/provision/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/provision/constant"
+)
 
 func (r *Runner) apply(
+	x context.Context,
 	parameters map[string]any,
 	triggerSource string,
 ) any {
-	value := r.applyFunction(r.context, parameters, triggerSource)
+	value := r.applyFunction(x, parameters, triggerSource)
 
 	if r.changeFunction == nil || len(r.downstream) == 0 {
 		return value
@@ -19,7 +23,7 @@ func (r *Runner) apply(
 	}
 
 	for _, d := range r.downstream {
-		if e := d.PostTrigger(r.context, c); e != nil {
+		if e := d.PostTrigger(context.WithoutCancel(x), c); e != nil {
 			r.reportDownstream(e, c)
 
 			continue

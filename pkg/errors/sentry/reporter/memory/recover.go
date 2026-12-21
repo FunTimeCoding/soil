@@ -12,9 +12,5 @@ func (m *Memory) Recover(v any) string {
 		e = fmt.Errorf("%v", v)
 	}
 
-	m.mutex.Lock()
-	defer m.mutex.Unlock()
-	m.events = append(m.events, reported_event.New(e))
-
-	return m.identifier()
+	return m.record(reported_event.New(e))
 }

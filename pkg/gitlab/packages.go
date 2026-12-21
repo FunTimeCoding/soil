@@ -10,7 +10,7 @@ import (
 func (c *Client) Packages(
 	x context.Context,
 	project int64,
-	panicOnForbidden bool,
+	panicForbidden bool,
 ) ([]*gitlab.Package, error) {
 	result, r, e := c.client.Packages.ListProjectPackages(
 		project,
@@ -18,7 +18,7 @@ func (c *Client) Packages(
 		gitlab.WithContext(x),
 	)
 
-	if !panicOnForbidden && r != nil && r.StatusCode == 403 {
+	if !panicForbidden && r != nil && r.StatusCode == 403 {
 		errors.Warning("packages 403")
 
 		return result, nil

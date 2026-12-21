@@ -10,16 +10,16 @@ func New(
 	clusters []string,
 ) *Client {
 	current, e := client_configuration.CurrentContext(configurationPath)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	result, e := FromConfiguration(
 		client_configuration.New(configurationPath),
 		current,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	if len(clusters) == 0 {
 		names, f := client_configuration.Contexts(configurationPath)
-		errors.PanicOnError(f)
+		errors.Panic(f)
 		clusters = client_configuration.DropExtended(names)
 	}
 

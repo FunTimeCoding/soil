@@ -9,7 +9,7 @@ import (
 
 func Signers(w io.ReadWriter) []ssh.Signer {
 	result, e := agent.NewClient(w).Signers()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -17,7 +17,7 @@ func TestSystemsPageListsAndFiltersSystems(t *testing.T) {
 	s.Started()
 	c := s.SecurityClient()
 	candidate := "8.6.1-1"
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.PutSystem(
 			t.Context(),
@@ -36,7 +36,7 @@ func TestSystemsPageListsAndFiltersSystems(t *testing.T) {
 			},
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.PutSystem(
 			t.Context(),

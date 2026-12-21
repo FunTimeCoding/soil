@@ -1,9 +1,9 @@
 package runner
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/recovery"
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/lifecycle/cancel_scope"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/provision/types/runner_option"
 	"github.com/funtimecoding/soil/pkg/provision/types/trigger"
@@ -15,8 +15,6 @@ func New(
 	l *logger.Logger,
 	r face.Reporter,
 ) *Runner {
-	x, cancel := context.WithCancel(context.Background())
-
 	return &Runner{
 		repository:          c.Repository,
 		cloneDirectory:      c.CloneDirectory,
@@ -39,8 +37,7 @@ func New(
 		sync:                make(chan update.Request, 1),
 		resumed:             make(chan struct{}, 1),
 		stop:                make(chan struct{}),
-		context:             x,
-		cancel:              cancel,
+		scope:               cancel_scope.New(),
 		finished:            make(chan struct{}),
 	}
 }

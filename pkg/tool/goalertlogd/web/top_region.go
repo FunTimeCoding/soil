@@ -9,7 +9,7 @@ import (
 
 func (s *Server) topRegion() gomponents.Node {
 	records, e := s.service.TopAlerts(25, window.Whole())
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return dashboard_page.Top(records)
 }

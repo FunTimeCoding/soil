@@ -16,8 +16,8 @@ func loadConfiguration(root string) *Configuration {
 		return result
 	}
 
-	errors.PanicOnError(e)
-	errors.PanicOnError(markup.Decode(string(b), result))
+	errors.Panic(e)
+	errors.Panic(markup.Decode(string(b), result))
 
 	return result
 }

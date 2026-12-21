@@ -7,8 +7,8 @@ import (
 	mdstatConstant "github.com/funtimecoding/soil/pkg/mdstat/constant"
 )
 
-func (c *Client) Arrays(_ context.Context) ([]*array.Array, error) {
-	s, e := c.dial()
+func (c *Client) Arrays(x context.Context) ([]*array.Array, error) {
+	s, e := c.dial(x)
 
 	if e != nil {
 		return nil, e

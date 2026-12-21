@@ -16,7 +16,7 @@ func Run(o *option.Measure) {
 		return
 	}
 
-	if o.ByFile {
+	if o.FileBreakdown {
 		printFiles(r)
 	} else {
 		printLanguages(r)

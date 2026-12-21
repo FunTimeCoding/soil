@@ -19,7 +19,7 @@ func (o *Tester) Answer(
 		o.t.Context(),
 		&client.GetDocumentParams{Path: path},
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return answer, q.Reporter
 }

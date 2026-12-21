@@ -11,7 +11,7 @@ func (s *Server) removeMemberSubmit(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	errors.PanicOnError(r.ParseForm())
+	errors.Panic(r.ParseForm())
 	_, e := s.service.RemoveMember(
 		r.Context(),
 		r.FormValue(constant.GroupField),

@@ -93,31 +93,31 @@ func TestBuildOptionsDefaults(t *testing.T) {
 		constant.InternetConfigurationOption,
 	)
 	assert.Boolean(t, false, hasCI)
-	_, hasOnBoot := service_tester.FindOption(options, constant.OnBootOption)
+	_, hasOnBoot := service_tester.FindOption(options, constant.AutoStartOption)
 	assert.Boolean(t, false, hasOnBoot)
 }
 
 func TestBuildOptionsOnBoot(t *testing.T) {
 	m := create_machine.New()
 	m.Name = "boot-vm"
-	m.OnBoot = new(true)
+	m.AutoStart = new(true)
 	options := m.BuildOptions()
 	assert.Integer(
 		t,
 		1,
-		service_tester.RequireOption(t, options, constant.OnBootOption).(int),
+		service_tester.RequireOption(t, options, constant.AutoStartOption).(int),
 	)
 }
 
 func TestBuildOptionsOnBootDisabled(t *testing.T) {
 	m := create_machine.New()
 	m.Name = "no-boot-vm"
-	m.OnBoot = new(false)
+	m.AutoStart = new(false)
 	options := m.BuildOptions()
 	assert.Integer(
 		t,
 		0,
-		service_tester.RequireOption(t, options, constant.OnBootOption).(int),
+		service_tester.RequireOption(t, options, constant.AutoStartOption).(int),
 	)
 }
 

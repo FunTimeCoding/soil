@@ -14,7 +14,7 @@ func (s *Server) RelatedTypes() []string {
 		map[string]any{constant.MemoryIdentifier: 1},
 	)
 	var parsed response.SlimMemoryDetail
-	assert.FatalOnError(s.t, json.Unmarshal([]byte(raw), &parsed))
+	assert.NoError(s.t, json.Unmarshal([]byte(raw), &parsed))
 	result := make([]string, 0, len(parsed.Related))
 
 	for _, r := range parsed.Related {

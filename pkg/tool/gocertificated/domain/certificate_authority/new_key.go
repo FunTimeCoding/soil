@@ -10,7 +10,7 @@ import (
 
 func newKey() crypto.Signer {
 	k, e := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return k
 }

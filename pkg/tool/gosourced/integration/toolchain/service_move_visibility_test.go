@@ -24,7 +24,7 @@ func TestMoveKeepsHelperOnlyBatchCallsPrivate(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	rewrite_tester.New(t).Compiles(o.Directory)
 	assert.StringContains(t, "func piece() int", o.Read("pkg/bravo/piece.go"))
@@ -47,7 +47,7 @@ func TestMoveExportsWhatStaysBehindCalls(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	rewrite_tester.New(t).Compiles(o.Directory)
 	assert.StringContains(t, "func Lone() int", o.Read("pkg/bravo/lone.go"))
@@ -70,7 +70,7 @@ func TestMoveExportsWhatInPackageTestCalls(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	rewrite_tester.New(t).Compiles(o.Directory)
 	assert.StringContains(t, "func Probe() int", o.Read("pkg/bravo/probe.go"))

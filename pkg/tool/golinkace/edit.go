@@ -23,7 +23,7 @@ func edit(c *command_context.Context) *cobra.Command {
 			arguments []string,
 		) {
 			identifier, e := strconv.Atoi(arguments[0])
-			errors.PanicOnError(e)
+			errors.Panic(e)
 			body := client.EditLinkJSONRequestBody{}
 
 			if name != "" {

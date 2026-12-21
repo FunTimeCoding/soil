@@ -30,7 +30,7 @@ func TestJoinedTeamsMapped(t *testing.T) {
 		`{"value":[{"id":"team-1","displayName":"Kitchen","description":"Lunch planning"}]}`,
 	)
 	result, e := teams_tester.New(t, s).Teams(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, result)
 	assert.String(t, "team-1", result[0].Identifier)
 	assert.String(t, "Kitchen", result[0].Name)
@@ -62,7 +62,7 @@ func TestChannelMessagesKeepUserMessagesOnly(t *testing.T) {
 		"19:channel@thread.tacv2",
 		0,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, result)
 	assert.String(t, "1", result[0].Identifier)
 	assert.String(t, "November", result[0].Author)
@@ -81,7 +81,7 @@ func TestChatsNewestFirstWithPageSize(t *testing.T) {
 		`{"value":[{"id":"19:a@thread.v2","topic":"Book club","chatType":"group","lastUpdatedDateTime":"2026-11-23T10:00:00Z"},{"id":"19:b@thread.v2","chatType":"oneOnOne"}]}`,
 	)
 	result, e := teams_tester.New(t, s).Chats(t.Context(), 1)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, result)
 	assert.String(t, "Book club", result[0].Topic)
 	assert.String(t, "group", result[0].Kind)
@@ -106,7 +106,7 @@ func TestChatMessagesPageSizeCapped(t *testing.T) {
 		"19:a@thread.v2",
 		500,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, result)
 	assert.String(t, "Bot", result[0].Author)
 	assert.String(t, "<b>raw</b>", result[0].Text)
@@ -128,7 +128,7 @@ func TestChatMessageSentAsHypertextWithLineBreaks(t *testing.T) {
 		"alfa <b>\nbravo",
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "9", result.Identifier)
 	assert.String(t, "Juliett", result.Author)
 	x := s.Exchanges(path)
@@ -152,7 +152,7 @@ func TestChatMembersMapped(t *testing.T) {
 		t.Context(),
 		destination.Chat("19:a@thread.v2"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, result)
 	assert.String(t, "Juliett", result[0].Name)
 	assert.String(t, "user-9", result[0].User)
@@ -171,7 +171,7 @@ func TestChatMessageTagsMentionedMember(t *testing.T) {
 		"@Juliett busy?",
 		[]*member.Member{member.New("Juliett", "user-9")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		`{"body":{"contentType":"html","content":"<at id=\"0\">Juliett</at> busy?"},"mentions":[{"id":0,"mentionText":"Juliett","mentioned":{"user":{"id":"user-9","displayName":"Juliett","userIdentityType":"aadUser"}}}]}`,
@@ -214,7 +214,7 @@ func TestChannelPostGoesToChannelMessages(t *testing.T) {
 		"status",
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "10", result.Identifier)
 	assert.Count(t, 1, s.Exchanges(path))
 	assert.String(t, http.MethodPost, s.Exchanges(path)[0].Method)
@@ -238,7 +238,7 @@ func TestThreadReplyGoesToReplies(t *testing.T) {
 		"done",
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "11", result.Identifier)
 	assert.Count(t, 1, s.Exchanges(path))
 }
@@ -258,7 +258,7 @@ func TestThreadMembersAreChannelMembers(t *testing.T) {
 		t.Context(),
 		destination.Thread("team-1", "19:channel@thread.tacv2", "100"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, result)
 	assert.String(t, "user-7", result[0].User)
 }
@@ -270,7 +270,7 @@ func TestUsersSearchedByStartOfNameOrMail(t *testing.T) {
 		`{"value":[{"id":"user-9","displayName":"O'Brien","mail":"obrien@example.com","userPrincipalName":"obrien@example.com","jobTitle":"Cook"}]}`,
 	)
 	result, e := teams_tester.New(t, s).Users(t.Context(), "o'b", 5)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, result)
 	assert.String(t, "user-9", result[0].Identifier)
 	assert.String(t, "O'Brien", result[0].Name)
@@ -294,7 +294,7 @@ func TestUserReadByMail(t *testing.T) {
 		`{"id":"user-9","displayName":"Juliett","mail":"juliett@example.com"}`,
 	)
 	result, e := teams_tester.New(t, s).User(t.Context(), "juliett@example.com")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "user-9", result.Identifier)
 	assert.String(t, "Juliett", result.Name)
 }
@@ -306,7 +306,7 @@ func TestMeMapped(t *testing.T) {
 		`{"id":"me-1","displayName":"Alfa","mail":"alfa@example.com"}`,
 	)
 	result, e := teams_tester.New(t, s).Me(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "me-1", result.Identifier)
 	assert.String(t, "Alfa", result.Name)
 }
@@ -323,7 +323,7 @@ func TestDirectChatCreatedWithBothMembers(t *testing.T) {
 		[]string{"me-1", "user-9"},
 		"",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "19:new@thread.v2", result.Identifier)
 	assert.String(t, "oneOnOne", result.Kind)
 	x := s.Exchanges(constant.TeamsCreateChatPath)
@@ -355,7 +355,7 @@ func TestChannelsAndRepliesMapped(t *testing.T) {
 		)
 	c := teams_tester.New(t, s)
 	channels, e := c.Channels(t.Context(), "team-1")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, channels)
 	assert.String(t, "General", channels[0].Name)
 	assert.String(t, "standard", channels[0].Membership)
@@ -367,7 +367,7 @@ func TestChannelsAndRepliesMapped(t *testing.T) {
 		"100",
 		0,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, replies)
 	assert.String(t, "Kilo", replies[0].Author)
 }

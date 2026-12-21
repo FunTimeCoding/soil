@@ -20,11 +20,11 @@ func DuplicateSummaries(t *testing.T) string {
 	migrate.AutoMigrate(d)
 	s := store.New(d, func() time.Time { return time.Now().UTC() })
 	_, e := s.EnsureSession("session-1")
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(t, d.Exec("DROP INDEX summary_session").Error)
+	assert.NoError(t, e)
+	assert.NoError(t, d.Exec("DROP INDEX summary_session").Error)
 
 	for _, body := range []string{"first draft", "rewrite"} {
-		assert.FatalOnError(
+		assert.NoError(
 			t,
 			d.Exec(
 				"INSERT INTO summary (session_identifier, name, body) VALUES (?, ?, ?)",

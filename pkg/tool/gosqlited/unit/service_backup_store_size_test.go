@@ -17,7 +17,7 @@ func TestStoreSizeCountsLog(t *testing.T) {
 	log := system.FileSize(join.Empty(path, constant.WalSuffix))
 	assert.True(t, log > 0)
 	v, e := s.Backup().StoreSize("alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(t, system.FileSize(path)+log, v)
 }
 
@@ -26,7 +26,7 @@ func TestStoreSizeWithoutLog(t *testing.T) {
 	path := s.Path("alfa")
 	assert.False(t, system.FileExists(join.Empty(path, constant.WalSuffix)))
 	v, e := s.Backup().StoreSize("alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(t, system.FileSize(path), v)
 }
 

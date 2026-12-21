@@ -15,7 +15,7 @@ func PushEvent(
 	n gomponents.Node,
 ) {
 	var b bytes.Buffer
-	errors.PanicOnError(n.Render(&b))
+	errors.Panic(n.Render(&b))
 	emit(w, "event: %s\n", name)
 
 	for _, l := range split.NewLine(b.String()) {

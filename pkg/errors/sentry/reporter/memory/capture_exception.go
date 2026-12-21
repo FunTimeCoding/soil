@@ -1,7 +1,7 @@
 package memory
 
-import "context"
+import "github.com/funtimecoding/soil/pkg/errors/types/reported_event"
 
 func (m *Memory) CaptureException(e error) string {
-	return m.Capture(context.Background(), e)
+	return m.record(reported_event.New(e))
 }

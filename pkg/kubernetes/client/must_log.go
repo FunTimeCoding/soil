@@ -12,7 +12,7 @@ func (c *Client) MustLog(
 	container string,
 ) string {
 	result, e := c.Log(x, namespace, pod, container)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

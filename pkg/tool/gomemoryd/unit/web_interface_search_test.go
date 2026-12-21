@@ -2,7 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/save_option"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/save_option"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/unit/service_tester"
 	"strings"
@@ -17,7 +17,7 @@ func TestSearchPartialWordMatches(t *testing.T) {
 	o.Content = "scripted rewrites bypass the read guard"
 	o.Type = "feedback"
 	_, e := s.Store().CreateMemory(o, time.Now())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	target := "/search?query=scr"
 	assert.StringContains(
 		t,
@@ -33,14 +33,14 @@ func TestSearchOmitsHiddenMemories(t *testing.T) {
 	visible.Content = "scripted reads stay visible"
 	visible.Type = "feedback"
 	_, e := s.Store().CreateMemory(visible, time.Now())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	hidden := save_option.New()
 	hidden.Name = "scripted rewrites"
 	hidden.Content = "scripted rewrites stay hidden"
 	hidden.Type = "feedback"
 	hidden.Tags = []string{"private"}
 	_, f := s.Store().CreateMemory(hidden, time.Now())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	target := "/search?query=scr"
 
 	for _, page := range []string{
@@ -80,7 +80,7 @@ func TestSearchMarksStemmedMatchInSnippet(t *testing.T) {
 	o.Content = "the crew kept rowing home before dark"
 	o.Type = "feedback"
 	_, e := s.Store().CreateMemory(o, time.Now())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(
 		t,
 		`kept <mark class="highlight">rowing</mark> home`,

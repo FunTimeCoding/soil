@@ -26,16 +26,16 @@ func TestMockAnswersWhatServerAnswers(t *testing.T) {
 		)
 	}
 
-	s.Observer().Poll()
+	s.Observer().Poll(t.Context())
 	s.Alertmanager.Remove("fp1")
-	s.Observer().Poll()
+	s.Observer().Poll(t.Context())
 	c := s.AlertClient()
 	m := client_tester.Mirror(t, c)
 	defer m.Close()
 	served, e := c.GetStatus(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	mocked, f := m.GetStatus(t.Context())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 30, served.LatestIdentifier)
 	assert.Integer(t, served.LatestIdentifier, mocked.LatestIdentifier)
 	assert.Integer(t, served.TotalRecords, mocked.TotalRecords)
@@ -51,9 +51,9 @@ func TestMockAnswersWhatServerAnswers(t *testing.T) {
 		{After: new(30)},
 	} {
 		want, g := c.GetAlerts(t.Context(), p)
-		assert.FatalOnError(t, g)
+		assert.NoError(t, g)
 		got, h := m.GetAlerts(t.Context(), p)
-		assert.FatalOnError(t, h)
+		assert.NoError(t, h)
 		assert.String(
 			t,
 			client_tester.AlertLines(want),
@@ -74,9 +74,9 @@ func TestMockAnswersWhatServerAnswers(t *testing.T) {
 		{Identifier: new([]int{999})},
 	} {
 		want, g := c.GetAlerts(t.Context(), p)
-		assert.FatalOnError(t, g)
+		assert.NoError(t, g)
 		got, h := m.GetAlerts(t.Context(), p)
-		assert.FatalOnError(t, h)
+		assert.NoError(t, h)
 		assert.String(
 			t,
 			client_tester.AlertLines(want),

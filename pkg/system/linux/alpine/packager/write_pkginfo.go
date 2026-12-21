@@ -18,5 +18,5 @@ func (p *Packager) WritePKGINFO(archiveHash string) {
 		p.ControlDirectory,
 		constant.AlpineMetadataFile,
 	)
-	errors.PanicOnError(os.WriteFile(pkginfoPath, []byte(content), 0644))
+	errors.Panic(os.WriteFile(pkginfoPath, []byte(content), 0644))
 }

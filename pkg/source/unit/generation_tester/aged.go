@@ -17,8 +17,8 @@ func Aged(
 ) {
 	t.Helper()
 	directory := filepath.Join(root, name)
-	assert.FatalOnError(t, os.MkdirAll(directory, 0755))
+	assert.NoError(t, os.MkdirAll(directory, 0755))
 	marker := filepath.Join(directory, constant.GenerationMarker)
-	assert.FatalOnError(t, os.WriteFile(marker, nil, 0644))
-	assert.FatalOnError(t, os.Chtimes(marker, touched, touched))
+	assert.NoError(t, os.WriteFile(marker, nil, 0644))
+	assert.NoError(t, os.Chtimes(marker, touched, touched))
 }

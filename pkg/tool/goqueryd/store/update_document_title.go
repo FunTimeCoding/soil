@@ -13,5 +13,5 @@ func (s *Store) updateDocumentTitle(
 		now,
 		identifier,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

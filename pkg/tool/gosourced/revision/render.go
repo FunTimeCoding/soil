@@ -13,7 +13,7 @@ func render(
 	n ast.Node,
 ) string {
 	var b bytes.Buffer
-	errors.PanicOnError(printer.Fprint(&b, s, n))
+	errors.Panic(printer.Fprint(&b, s, n))
 
 	return tokenText(b.Bytes())
 }

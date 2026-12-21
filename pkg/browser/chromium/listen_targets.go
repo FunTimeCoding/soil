@@ -24,7 +24,7 @@ func (c *Client) listenTargets() error {
 			}
 
 			go func() {
-				errors.LogOnError(chromedp.Cancel(x))
+				errors.Log(chromedp.Cancel(x))
 			}()
 		},
 	)

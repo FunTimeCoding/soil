@@ -2,7 +2,7 @@ package store
 
 import (
 	"github.com/funtimecoding/soil/pkg/time/window"
-	"github.com/funtimecoding/soil/pkg/tool/goflightd/store/snapshot"
+	"github.com/funtimecoding/soil/pkg/tool/goflightd/model/snapshot"
 )
 
 func (s *Store) Snapshots(

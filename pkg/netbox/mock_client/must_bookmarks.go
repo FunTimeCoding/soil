@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustBookmarks(x context.Context) []*bookmark.Bookmark {
 	result, e := c.Bookmarks(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

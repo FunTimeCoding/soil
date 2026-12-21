@@ -3,7 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/convert"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/system_result"
 	"testing"
 	"time"

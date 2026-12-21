@@ -18,10 +18,10 @@ func (x *Index) appendFile(
 		return
 	}
 
-	soilErrors.PanicOnError(e)
+	soilErrors.Panic(e)
 	defer soilErrors.PanicClose(f)
 	i, e := f.Stat()
-	soilErrors.PanicOnError(e)
+	soilErrors.Panic(e)
 	consumed, turn := x.position(session)
 
 	if consumed == i.Size() {
@@ -30,14 +30,14 @@ func (x *Index) appendFile(
 
 	if consumed > i.Size() {
 		_, e = x.remove(session)
-		soilErrors.PanicOnError(e)
+		soilErrors.Panic(e)
 		consumed, turn = 0, ""
 	}
 
 	_, e = f.Seek(consumed, io.SeekStart)
-	soilErrors.PanicOnError(e)
+	soilErrors.Panic(e)
 	t, e := x.database.Begin()
-	soilErrors.PanicOnError(e)
+	soilErrors.Panic(e)
 	defer rollback(t)
 	r := bufio.NewReader(f)
 
@@ -48,7 +48,7 @@ func (x *Index) appendFile(
 			break
 		}
 
-		soilErrors.PanicOnError(g)
+		soilErrors.Panic(g)
 		consumed += int64(len(line))
 		entries, next := extract(line, session, turn)
 		turn = next
@@ -65,6 +65,6 @@ func (x *Index) appendFile(
 		consumed,
 		turn,
 	)
-	soilErrors.PanicOnError(e)
-	soilErrors.PanicOnError(t.Commit())
+	soilErrors.Panic(e)
+	soilErrors.Panic(t.Commit())
 }

@@ -26,7 +26,7 @@ func TestStreamWritesBody(t *testing.T) {
 		request.Get("/items"),
 		&b,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa", b.String())
 	assert.Integer(t, 4, int(n))
 }
@@ -40,7 +40,7 @@ func TestStreamBrokenBodyIsUnreadable(t *testing.T) {
 			) {
 				w.Header().Set("Content-Length", "100")
 				_, e := w.Write([]byte("alfa"))
-				errors.PanicOnError(e)
+				errors.Panic(e)
 			},
 		),
 	)

@@ -3,14 +3,14 @@ package browser
 import (
 	"github.com/funtimecoding/soil/pkg/browser/face"
 	"github.com/funtimecoding/soil/pkg/peer"
-	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/navigation"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/external/navigation_tracker"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/types/offer"
 )
 
 func New(
 	c face.LadybirdClient,
 	g *peer.Guard,
-	w *navigation.Watcher,
+	w *navigation_tracker.Tracker,
 	downloadDirectory string,
 ) *Service {
 	return &Service{

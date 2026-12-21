@@ -12,7 +12,7 @@ func TestRefreshFillsFloor(t *testing.T) {
 	s := o.Service()
 	samples := s.Refresh(t.Context())
 	assert.Count(t, 1, samples)
-	assert.FatalOnError(t, samples[0].Failure)
+	assert.NoError(t, samples[0].Failure)
 	f := s.Floor()
 	assert.Count(t, 1, f.Nodes)
 	assert.Integer(t, 1, f.Nodes[0].UpdatesPending)

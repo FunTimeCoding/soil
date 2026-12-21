@@ -11,7 +11,7 @@ func (c *Client) MustRack(
 	n string,
 ) *rack.Rack {
 	result, e := c.Rack(x, n)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

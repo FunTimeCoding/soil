@@ -15,7 +15,7 @@ func New(
 ) *Tester {
 	t.Helper()
 	d := t.TempDir()
-	errors.PanicOnError(
+	errors.Panic(
 		os.WriteFile(
 			filepath.Join(d, constant.KeychainCommand),
 			[]byte(

@@ -18,13 +18,13 @@ func TestDeleteOfEmptiedSecretRemovesIt(t *testing.T) {
 		context.Background(),
 		&client.DeleteSecretParams{Path: "alfa/bravo"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa/bravo", r.JSON200.Path)
 	show, f := s.GeneratedClient().ShowSecretWithResponse(
 		context.Background(),
 		&client.ShowSecretParams{Path: "alfa/bravo"},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, http.StatusNotFound, show.StatusCode())
 }
 
@@ -38,7 +38,7 @@ func TestDeleteOfSecretWithKeysIsRefusedNamingThem(t *testing.T) {
 		context.Background(),
 		&client.DeleteSecretParams{Path: "alfa/bravo"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusConflict, r.StatusCode())
 	assert.StringContains(t, "CHARLIE, ECHO", r.JSON409.Error)
 	assert.Any(
@@ -55,7 +55,7 @@ func TestDeleteOfMissingSecretIsNotFound(t *testing.T) {
 		context.Background(),
 		&client.DeleteSecretParams{Path: "alfa/missing"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, r.StatusCode())
 	assert.Count(t, 0, s.Reporter.Events())
 }
@@ -68,7 +68,7 @@ func TestDeleteRefusedByPolicyIsCaptured(t *testing.T) {
 		context.Background(),
 		&client.DeleteSecretParams{Path: "alfa/bravo"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusInternalServerError, r.StatusCode())
 	assert.Count(t, 1, s.Reporter.Events())
 }
@@ -111,6 +111,6 @@ func TestDeleteOfClimbingPathIsRefused(t *testing.T) {
 		context.Background(),
 		&client.DeleteSecretParams{Path: "../bravo"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusBadRequest, r.StatusCode())
 }

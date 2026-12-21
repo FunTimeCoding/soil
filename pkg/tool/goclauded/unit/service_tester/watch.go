@@ -14,7 +14,7 @@ func (o *Tester) Watch(sessionIdentifier string) string {
 		constant.CompactionWatchLabel,
 		constant.CompactionWatchValue,
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return callsign
 }

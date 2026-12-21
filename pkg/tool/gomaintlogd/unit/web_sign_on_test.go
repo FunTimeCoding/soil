@@ -15,7 +15,7 @@ import (
 )
 
 func TestPagesNeedSignInWhereThereIsSignOn(t *testing.T) {
-	s := base.New(t, model_context_server.WithSignOn())
+	s := base.New(t, model_context_server.WithAuthentication())
 	form := []byte(url.Values{constant.Action: {"restart"}}.Encode())
 
 	for _, page := range []string{
@@ -29,7 +29,7 @@ func TestPagesNeedSignInWhereThereIsSignOn(t *testing.T) {
 			t.Context(),
 			s.ContextServer.Target(page).HaltRedirects(),
 		)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		errors.PanicClose(r.Body)
 		assert.Integer(t, http.StatusFound, r.StatusCode)
 	}
@@ -46,7 +46,7 @@ func TestPagesNeedSignInWhereThereIsSignOn(t *testing.T) {
 				WithBody(webConstant.FormEncoded, form).
 				HaltRedirects(),
 		)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		errors.PanicClose(r.Body)
 		assert.Integer(t, http.StatusFound, r.StatusCode)
 	}
@@ -67,16 +67,16 @@ func TestPagesOpenWithoutSignOn(t *testing.T) {
 }
 
 func TestSignedInEntryRecordsUserShownByName(t *testing.T) {
-	s := base.New(t, model_context_server.WithSignOn())
-	cookie := s.ContextServer.SignIn(t)
+	s := base.New(t, model_context_server.WithAuthentication())
+	cookie := s.ContextServer.Authenticate(t)
 	form, e := s.ContextServer.UnsignedRequester(t).Exchange(
 		t.Context(),
 		s.ContextServer.Target(constant.AddEntryPath).WithCookie(cookie),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	page, f := io.ReadAll(form.Body)
 	errors.PanicClose(form.Body)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.StringNotContains(t, `name="actor"`, string(page))
 	r, g := s.ContextServer.UnsignedRequester(t).Exchange(
 		t.Context(),
@@ -88,10 +88,10 @@ func TestSignedInEntryRecordsUserShownByName(t *testing.T) {
 				[]byte(url.Values{constant.Action: {"restart"}}.Encode()),
 			),
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	added, h := io.ReadAll(r.Body)
 	errors.PanicClose(r.Body)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.StringContains(
 		t,
 		"Entry added: restart by Alfa Bravo",
@@ -101,7 +101,7 @@ func TestSignedInEntryRecordsUserShownByName(t *testing.T) {
 		t.Context(),
 		entry_filter.New(),
 	)
-	assert.FatalOnError(t, i)
+	assert.NoError(t, i)
 	assert.Count(t, 1, listed)
 	assert.String(t, "user", listed[0].ActorKind)
 	assert.String(t, "Alfa Bravo", listed[0].ActorName)
@@ -118,7 +118,7 @@ func TestUnsignedEntryKeepsTypedNameAsSession(t *testing.T) {
 		t.Context(),
 		entry_filter.New(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, listed)
 	assert.String(t, "session", listed[0].ActorKind)
 	assert.String(t, "Delta", listed[0].Actor)

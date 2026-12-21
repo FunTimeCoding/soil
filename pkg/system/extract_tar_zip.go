@@ -24,7 +24,7 @@ func ExtractTarZip(
 			break
 		}
 
-		errors.PanicOnError(e)
+		errors.Panic(e)
 		path := join.Absolute(destinationDirectory, h.Name)
 
 		switch h.Typeflag {

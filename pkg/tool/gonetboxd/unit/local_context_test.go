@@ -21,7 +21,7 @@ func TestDeviceLocalContextRoundTrip(t *testing.T) {
 			LocalContext: &map[string]any{"charlie": "delta"},
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, set.StatusCode())
 	assert.Any(t, &map[string]any{"charlie": "delta"}, set.JSON200.LocalContext)
 	cleared, e := c.UpdateDeviceWithResponse(
@@ -29,7 +29,7 @@ func TestDeviceLocalContextRoundTrip(t *testing.T) {
 		"bravo",
 		client.UpdateDeviceRequest{LocalContext: &map[string]any{}},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, cleared.StatusCode())
 	assert.Nil(t, cleared.JSON200.LocalContext)
 }
@@ -46,13 +46,13 @@ func TestDeviceLocalContextUnchangedByOtherUpdate(t *testing.T) {
 			LocalContext: &map[string]any{"charlie": "delta"},
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	described, e := c.UpdateDeviceWithResponse(
 		x,
 		"bravo",
 		client.UpdateDeviceRequest{Description: new("echo")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, described.StatusCode())
 	assert.Any(
 		t,
@@ -73,7 +73,7 @@ func TestVirtualMachineLocalContextRoundTrip(t *testing.T) {
 			LocalContext: &map[string]any{"delta": "echo"},
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, set.StatusCode())
 	assert.Any(t, &map[string]any{"delta": "echo"}, set.JSON200.LocalContext)
 	cleared, e := c.UpdateVirtualMachineWithResponse(
@@ -81,7 +81,7 @@ func TestVirtualMachineLocalContextRoundTrip(t *testing.T) {
 		"charlie",
 		client.UpdateVirtualMachineRequest{LocalContext: &map[string]any{}},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, cleared.StatusCode())
 	assert.Nil(t, cleared.JSON200.LocalContext)
 }

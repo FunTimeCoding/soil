@@ -13,12 +13,12 @@ import (
 
 func NewSigningRequest(host string) string {
 	k, e := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	t := &x509.CertificateRequest{}
 	t.Subject = pkix.Name{CommonName: host}
 	t.DNSNames = []string{host}
 	b, f := x509.CreateCertificateRequest(rand.Reader, t, k)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	return string(
 		pem.EncodeToMemory(

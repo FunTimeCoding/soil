@@ -11,7 +11,7 @@ func (c *Client) MustSpacePages(
 	identifier string,
 ) []*page.Page {
 	result, e := c.SpacePages(x, identifier, "")
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

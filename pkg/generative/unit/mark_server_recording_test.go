@@ -13,7 +13,7 @@ func TestToolCallRecordedOnModelContextSurface(t *testing.T) {
 	q := mcp.CallToolRequest{}
 	q.Params.Name = "golf"
 	_, e := server_tester.New(t).Recording(r).CallTool(t.Context(), q)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	records := r.Records()
 	assert.Count(t, 1, records)
 	assert.String(t, "golf", records[0].Tool)

@@ -10,9 +10,9 @@ import (
 
 func TestFindDirectoryUp(t *testing.T) {
 	root := t.TempDir()
-	assert.FatalOnError(t, os.MkdirAll(filepath.Join(root, ".git"), 0755))
+	assert.NoError(t, os.MkdirAll(filepath.Join(root, ".git"), 0755))
 	nested := filepath.Join(root, "alfa", "bravo")
-	assert.FatalOnError(t, os.MkdirAll(nested, 0755))
+	assert.NoError(t, os.MkdirAll(nested, 0755))
 	assert.String(t, root, system.FindDirectoryUp(nested, ".git"))
 	assert.String(t, "", system.FindDirectoryUp(nested, "absent.marker"))
 }
@@ -20,15 +20,12 @@ func TestFindDirectoryUp(t *testing.T) {
 func TestFindDirectoryUpRelative(t *testing.T) {
 	root := t.TempDir()
 	nested := filepath.Join(root, "alfa", "bravo")
-	assert.FatalOnError(t, os.MkdirAll(nested, 0755))
-	assert.FatalOnError(
-		t,
-		os.MkdirAll(filepath.Join(root, "alfa", ".git"), 0755),
-	)
+	assert.NoError(t, os.MkdirAll(nested, 0755))
+	assert.NoError(t, os.MkdirAll(filepath.Join(root, "alfa", ".git"), 0755))
 	previous := system.WorkDirectory()
-	assert.FatalOnError(t, os.Chdir(root))
+	assert.NoError(t, os.Chdir(root))
 
-	defer func() { assert.FatalOnError(t, os.Chdir(previous)) }()
+	defer func() { assert.NoError(t, os.Chdir(previous)) }()
 	assert.String(
 		t,
 		filepath.Join("alfa"),

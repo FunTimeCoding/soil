@@ -21,7 +21,7 @@ func renameTestHome(
 ) {
 	packagePath := path.Join(module, filepath.ToSlash(relative))
 	_, e := s.RenamePackage(x, directory, packagePath, newName, false)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	if _, f := os.Stat(filepath.Join(directory, relative)); f == nil {
 		log.Panicf("refused: %s", packagePath)

@@ -22,7 +22,7 @@ func TestMoveRenamesShadowingLocal(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(
 		t,
@@ -56,7 +56,7 @@ func TestMoveRefusesShadowingLocalWithoutFreeLetter(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(t, r, "local echo")
 	assert.String(
 		t,

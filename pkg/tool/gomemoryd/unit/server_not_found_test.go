@@ -20,9 +20,9 @@ func TestUnknownMemoryIsAnsweredNotFound(t *testing.T) {
 			web.BearerEditor(generativeConstant.ModelContextTestToken),
 		),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	r, f := c.DeleteMemoryWithResponse(t.Context(), 999, nil)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, http.StatusNotFound, r.StatusCode())
 	assert.String(t, "memory not found: 999", r.JSON404.Error)
 	assert.Count(t, 0, s.Reporter.Events())

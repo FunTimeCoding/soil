@@ -9,5 +9,5 @@ func CopyDirectory(
 	source string,
 	destination string,
 ) {
-	errors.PanicOnError(os.CopyFS(destination, os.DirFS(source)))
+	errors.Panic(os.CopyFS(destination, os.DirFS(source)))
 }

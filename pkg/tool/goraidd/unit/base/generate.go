@@ -23,10 +23,10 @@ func (s *Server) Generate(names ...string) (int, string) {
 			).
 			HaltRedirects(),
 	)
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 	defer errors.LogClose(r.Body)
 	b, f := io.ReadAll(r.Body)
-	assert.FatalOnError(s.t, f)
+	assert.NoError(s.t, f)
 
 	return r.StatusCode, string(b)
 }

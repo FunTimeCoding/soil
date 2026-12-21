@@ -46,9 +46,9 @@ func createVirtualTunnelTermination(
 		"",
 		"termination role: peer, hub, spoke (required)",
 	)
-	errors.PanicOnError(result.MarkFlagRequired("tunnel"))
-	errors.PanicOnError(result.MarkFlagRequired("interface"))
-	errors.PanicOnError(result.MarkFlagRequired("role"))
+	errors.Panic(result.MarkFlagRequired("tunnel"))
+	errors.Panic(result.MarkFlagRequired("interface"))
+	errors.Panic(result.MarkFlagRequired("role"))
 
 	return result
 }

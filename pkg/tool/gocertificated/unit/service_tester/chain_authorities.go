@@ -9,9 +9,9 @@ import (
 
 func ChainAuthorities(v *service.Service) (*certificate_authority.Authority, *certificate_authority.Authority) {
 	root, e := v.Authority(constant.RootAuthority)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	cluster, f := v.Authority(constant.FixtureClusterAuthority)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	return certificate_authority.New(root.Material()),
 		certificate_authority.New(cluster.Material())

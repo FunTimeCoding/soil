@@ -19,10 +19,10 @@ func TestRecordStartRunsOnServiceClock(t *testing.T) {
 		t.Context(),
 		&client.GetAlertsParams{After: new(0), Limit: &limit},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, all)
 	start, f := time.Parse(constant.DateFormat, all[0].Start)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "2026-08-16T20:00:00Z", start.UTC().Format(time.RFC3339))
 }
 
@@ -30,16 +30,16 @@ func TestResolveEndRunsOnServiceClock(t *testing.T) {
 	s := base.New(t, service_tester.WithClock(clock_tester.Window))
 	s.SeedAlerts()
 	s.Alertmanager.Remove("fp1")
-	s.Observer().Poll()
+	s.Observer().Poll(t.Context())
 	limit := 5
 	all, e := s.AlertClient().GetAlerts(
 		t.Context(),
 		&client.GetAlertsParams{After: new(0), Limit: &limit},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "fp1", all[0].Fingerprint)
 	assert.FatalNotNil(t, all[0].End)
 	end, f := time.Parse(constant.DateFormat, *all[0].End)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "2026-08-16T20:00:00Z", end.UTC().Format(time.RFC3339))
 }

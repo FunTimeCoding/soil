@@ -12,19 +12,19 @@ import (
 
 func TestMigrationKeepsClickCreateTime(t *testing.T) {
 	d := lite.NewMemory()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		d.Exec(
 			"CREATE TABLE clicks (id integer PRIMARY KEY, label text NOT NULL, created_at datetime)",
 		).Error,
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		d.Exec(
 			"CREATE INDEX idx_clicks_created_at ON clicks (created_at)",
 		).Error,
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		d.Exec(
 			"INSERT INTO clicks (id, label, created_at) VALUES (1, 'alfa', '2026-01-02 03:04:05+00:00')",
@@ -33,7 +33,7 @@ func TestMigrationKeepsClickCreateTime(t *testing.T) {
 	migrate.AutoMigrate(d)
 	migrate.AutoMigrate(d)
 	var v click.Click
-	assert.FatalOnError(t, d.First(&v).Error)
+	assert.NoError(t, d.First(&v).Error)
 	assert.String(
 		t,
 		"2026-01-02 03:04:05",

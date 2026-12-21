@@ -18,7 +18,7 @@ func TestListResources(t *testing.T) {
 		"test",
 		request.List{ResourceType: "pods", Namespace: "default"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, result)
 	assert.String(t, "nginx", result[0].Name)
 	assert.String(t, "Running", result[0].Status)
@@ -34,7 +34,7 @@ func TestListResourcesWithRestarts(t *testing.T) {
 		"test",
 		request.List{ResourceType: "pods", Namespace: "default"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, result)
 	assert.FatalNotNil(t, result[0].Restarts)
 	assert.Integer(t, 47, int(*result[0].Restarts))
@@ -47,7 +47,7 @@ func TestListResourcesEmpty(t *testing.T) {
 		"test",
 		request.List{ResourceType: "pods", Namespace: "default"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, result)
 }
 

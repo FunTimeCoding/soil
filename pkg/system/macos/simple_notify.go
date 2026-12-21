@@ -6,5 +6,5 @@ import (
 )
 
 func SimpleNotify(text string) {
-	errors.PanicOnError(mack.Notify(text))
+	errors.Panic(mack.Notify(text))
 }

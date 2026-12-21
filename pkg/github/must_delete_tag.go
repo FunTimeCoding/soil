@@ -11,5 +11,5 @@ func (c *Client) MustDeleteTag(
 	repository string,
 	name string,
 ) {
-	errors.PanicOnError(c.DeleteTag(x, owner, repository, name))
+	errors.Panic(c.DeleteTag(x, owner, repository, name))
 }

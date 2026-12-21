@@ -19,7 +19,7 @@ func TestInstanceWithoutPartsRefused(t *testing.T) {
 func TestInstanceWithLokiAloneAccepted(t *testing.T) {
 	i := instance.New("alfa")
 	i.Loki = connection.New("bravo")
-	assert.FatalOnError(t, i.Validate())
+	assert.NoError(t, i.Validate())
 }
 
 func TestInstanceOwnedGrafanaWithoutDirectoryRefused(t *testing.T) {
@@ -34,7 +34,7 @@ func TestInstanceOwnedGrafanaWithoutDirectoryRefused(t *testing.T) {
 func TestInstanceGuestGrafanaAccepted(t *testing.T) {
 	i := instance.New("alfa")
 	i.Grafana = grafana_connection.New("bravo")
-	assert.FatalOnError(t, i.Validate())
+	assert.NoError(t, i.Validate())
 }
 
 func TestInventoryReadsUnknownInstanceRefused(t *testing.T) {
@@ -63,7 +63,7 @@ func TestInventoryReadsPrometheusInstanceAccepted(t *testing.T) {
 	g.Grafana.Reads = map[string]string{"bravo": "charlie"}
 	p := instance.New("charlie")
 	p.Prometheus = prometheus_connection.New("delta")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		instance.CheckReads(inventory.New[instance.Instance](*g, *p)),
 	)
@@ -72,5 +72,5 @@ func TestInventoryReadsPrometheusInstanceAccepted(t *testing.T) {
 func TestInstanceReadOnlyGrafanaAccepted(t *testing.T) {
 	i := instance.New("alfa")
 	i.Grafana = grafana_connection.New("")
-	assert.FatalOnError(t, i.Validate())
+	assert.NoError(t, i.Validate())
 }

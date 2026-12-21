@@ -11,7 +11,7 @@ func (c *Client) MustEmbedding(
 	p string,
 ) []float64 {
 	result, e := c.Embedding(x, model, p)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

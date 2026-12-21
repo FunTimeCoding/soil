@@ -10,7 +10,7 @@ func (o *Tester) Environment() face.ReachableEmbedder {
 	o.t.Helper()
 	result := embed.NewEnvironment()
 	o.t.Cleanup(result.Close)
-	assert.SkipOnOutage(o.t, result.Reachable(o.t.Context()))
+	assert.SkipOutage(o.t, result.Reachable(o.t.Context()))
 
 	return result
 }

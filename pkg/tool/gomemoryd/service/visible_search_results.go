@@ -1,6 +1,6 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 
 func (s *Service) VisibleSearchResults(
 	query string,
@@ -8,14 +8,14 @@ func (s *Service) VisibleSearchResults(
 	memoryType string,
 	tag string,
 	scope string,
-) ([]record.SearchResult, error) {
+) ([]memory_record.SearchResult, error) {
 	results, e := s.store.SearchMemories(query, limit, memoryType, tag, scope)
 
 	if e != nil {
 		return nil, e
 	}
 
-	result := make([]record.SearchResult, 0, len(results))
+	result := make([]memory_record.SearchResult, 0, len(results))
 
 	for _, v := range results {
 		if s.isHidden(v.Tags) {

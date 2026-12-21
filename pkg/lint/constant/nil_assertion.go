@@ -6,11 +6,11 @@ const (
 )
 
 const (
-	AssertTrue         = "assert.True"
-	AssertNil          = "assert.Nil"
-	AssertNotNil       = "assert.NotNil"
-	AssertFatalOnError = "assert.FatalOnError"
-	AssertError        = "assert.Error"
+	AssertTrue    = "assert.True"
+	AssertNil     = "assert.Nil"
+	AssertNotNil  = "assert.NotNil"
+	AssertNoError = "assert.NoError"
+	AssertError   = "assert.Error"
 )
 
 const (

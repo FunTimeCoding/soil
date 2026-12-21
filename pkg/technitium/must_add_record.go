@@ -13,7 +13,7 @@ func (c *Client) MustAddRecord(
 	value string,
 ) *record.Record {
 	result, e := c.AddRecord(x, domain, recordType, value)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

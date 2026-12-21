@@ -8,7 +8,7 @@ import (
 func (o *Tester) Sync() *update.Result {
 	o.t.Helper()
 	result, e := o.Runner.Sync()
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

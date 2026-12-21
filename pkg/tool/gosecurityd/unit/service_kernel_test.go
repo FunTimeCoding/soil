@@ -14,7 +14,7 @@ func TestKernelMatchesRunningImageOnly(t *testing.T) {
 	o := security_tester.New(t).KernelFleet()
 	s := o.System()
 	d, e := s.Detail("kilo")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	found := o.KernelFindings(d)
 	assert.Count(t, 2, found)
 	assert.True(t, found["CVE-2099-60001"].Reboot)
@@ -29,7 +29,7 @@ func TestKernelMatchesRunningImageOnly(t *testing.T) {
 	assert.String(t, "9.1.137-1", d.Summary.RunningKernel)
 	assert.String(t, "9.1.140-1", d.Summary.NewestKernel)
 	fixed, f := s.Detail("mike")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 0, fixed.Findings)
 }
 
@@ -37,7 +37,7 @@ func TestBackportsKernelMatchesNextRelease(t *testing.T) {
 	o := security_tester.New(t).KernelFleet()
 	s := o.System()
 	lima, e := s.Detail("lima")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	found := o.KernelFindings(lima)
 	assert.Count(t, 2, found)
 	assert.True(t, found["CVE-2099-60001"].Upgradable)
@@ -47,11 +47,11 @@ func TestBackportsKernelMatchesNextRelease(t *testing.T) {
 	assert.Integer(t, 2, lima.Summary.KernelFindings)
 	assert.Integer(t, 1, lima.Summary.KernelFixableFindings)
 	november, f := s.Detail("november")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, november.Findings)
 	assert.String(t, "CVE-2099-60002", november.Findings[0].Vulnerability)
 	oscar, g := s.Detail("oscar")
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	other := o.KernelFindings(oscar)
 	assert.Count(t, 2, other)
 	assert.String(t, "9.1.150-1", other["CVE-2099-60003"].Fixed)
@@ -59,7 +59,7 @@ func TestBackportsKernelMatchesNextRelease(t *testing.T) {
 
 func TestKernelWithoutRunningImageHasNoFinding(t *testing.T) {
 	d, e := security_tester.New(t).KernelFleet().System().Detail("papa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, d.Findings)
 	assert.String(t, "", d.Summary.RunningKernel)
 }
@@ -67,10 +67,10 @@ func TestKernelWithoutRunningImageHasNoFinding(t *testing.T) {
 func TestKernelUpgradesListBackportsApart(t *testing.T) {
 	s := security_tester.New(t).KernelFleet().System()
 	plain, e := s.Upgrades(system_selection.New(), "", false)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, plain.Groups)
 	r, f := s.Upgrades(system_selection.New(), "", true)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 2, r.Groups)
 	positions := map[string]int{}
 
@@ -85,14 +85,14 @@ func TestKernelUpgradesListBackportsApart(t *testing.T) {
 	backported := r.Groups[positions["linux (backports)"]]
 	assert.String(t, "lima", backported.Hosts[0].Name)
 	g, h := s.Upgrade("bookworm", "linux (backports)")
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.Strings(t, []string{"linux-image-amd64"}, g.Hosts[0].Binaries)
 }
 
 func TestKernelKindsCountOnBoardAndHits(t *testing.T) {
 	s := security_tester.New(t).KernelFleet().System()
 	b, e := s.Board(system_selection.New())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, b.Kernels[constant.KernelReboot])
 	assert.Integer(t, 1, b.Kernels[constant.KernelUpgrade])
 	assert.Integer(t, 1, b.Kernels[constant.KernelStuck])
@@ -110,14 +110,14 @@ func TestKernelKindsCountOnBoardAndHits(t *testing.T) {
 		names,
 	)
 	hits, f := s.Hits([]string{"CVE-2099-60001"})
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	c := hits["CVE-2099-60001"]
 	assert.Integer(t, 3, c.Systems)
 	assert.Integer(t, 1, c.Reboot)
 	assert.Integer(t, 1, c.Upgrade)
 	assert.Integer(t, 1, c.Pending)
 	a, g := s.Affected("CVE-2099-60001")
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.String(t, "kilo", a.Rows[0].System)
 	assert.String(t, "reboot fixes it", a.Rows[0].Kind)
 	assert.String(t, "upgrade and reboot fix it", a.Rows[1].Kind)
@@ -127,7 +127,7 @@ func TestKernelFollowsOtherTracker(t *testing.T) {
 	o := security_tester.New(t).KernelFleet()
 	s := o.System()
 	before, e := s.Detail("oscar")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, before.Findings)
 	o.SecurityTracker.SeedStatus(
 		"CVE-2099-60004",
@@ -141,6 +141,6 @@ func TestKernelFollowsOtherTracker(t *testing.T) {
 	)
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
 	after, f := s.Detail("oscar")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 3, after.Findings)
 }

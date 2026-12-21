@@ -14,7 +14,7 @@ func (c *Client) OnCalls(x context.Context, scheduleName string) *schedule.GetOn
 			Flat:               new(true),
 		},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

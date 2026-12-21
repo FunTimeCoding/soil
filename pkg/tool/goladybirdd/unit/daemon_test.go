@@ -2,6 +2,8 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/time/wait_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/unit/base"
@@ -83,4 +85,12 @@ func TestDaemonClosesClient(t *testing.T) {
 	s := base.New(t)
 	s.Daemon().Close()
 	assert.True(t, s.Client.Closed())
+}
+
+func TestDaemonListsBrowserBeforeItsGuard(t *testing.T) {
+	s := base.New(t)
+	workers := s.Daemon().Workers()
+	assert.True(t, workers[0] == face.Worker(s.Client))
+	_, guard := workers[1].(*peer.Guard)
+	assert.True(t, guard)
 }

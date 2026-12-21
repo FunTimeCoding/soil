@@ -10,7 +10,7 @@ func RelativePath(
 	target string,
 ) string {
 	result, e := filepath.Rel(base, target)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

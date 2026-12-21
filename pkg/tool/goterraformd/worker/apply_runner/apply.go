@@ -17,13 +17,13 @@ func (r *Runner) apply(
 	record := r.store.NewRun()
 	record.TriggerSource = triggerSource
 	record.Status = provisionConstant.StoreStatusRunning
-	record.GitHead = r.provision.CurrentHead()
+	record.GitHead = r.provision.CurrentHead(x)
 	r.store.Create(record)
 	r.logger.Structured("terraform_apply_start")
 	target, _ := parameters[constant.Target].(string)
 	record.Scope = target
 	start := time.Now()
-	e := r.planApply(record, target)
+	e := r.planApply(x, record, target)
 	record.DurationMillisecond = time.Since(start).Milliseconds()
 
 	if e != nil {

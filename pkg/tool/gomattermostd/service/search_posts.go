@@ -14,11 +14,13 @@ func (s *Service) SearchPosts(
 		x,
 		s.guard,
 		func(y context.Context) ([]*post.Post, error) {
-			list, e := s.mattermost.SearchPosts(
-				y,
-				s.mattermost.DefaultTeam(),
-				terms,
-			)
+			t, e := s.mattermost.DefaultTeam(y)
+
+			if e != nil {
+				return nil, e
+			}
+
+			list, e := s.mattermost.SearchPosts(y, t, terms)
 
 			if e != nil {
 				return nil, e

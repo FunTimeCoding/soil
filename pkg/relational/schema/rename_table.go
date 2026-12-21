@@ -11,6 +11,6 @@ func RenameTable(
 	to string,
 ) {
 	if m := d.Migrator(); m.HasTable(from) {
-		errors.PanicOnError(m.RenameTable(from, to))
+		errors.Panic(m.RenameTable(from, to))
 	}
 }

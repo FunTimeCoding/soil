@@ -9,5 +9,5 @@ func (s *Store) MustTouchRoot(
 	root string,
 	at time.Time,
 ) {
-	errors.PanicOnError(s.TouchRoot(root, at))
+	errors.Panic(s.TouchRoot(root, at))
 }

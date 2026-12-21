@@ -19,7 +19,7 @@ func TestProfileLeavesHiddenMemoriesOut(t *testing.T) {
 			Description: "alfa",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := c.PostMemory(
 		x,
 		client.PostMemoryJSONRequestBody{
@@ -29,9 +29,9 @@ func TestProfileLeavesHiddenMemoriesOut(t *testing.T) {
 			Tags:        &[]string{"private"},
 		},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	p, g := c.GetProfile(x, &client.GetProfileParams{})
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 1, p.Index)
 	assert.String(t, "alfa", p.Index[0].Name)
 }

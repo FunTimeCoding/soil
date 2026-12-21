@@ -20,7 +20,7 @@ func TestMatchPatternComparesQualifiersByPackage(t *testing.T) {
 		"",
 		"import deltaConstant \"example/pkg/delta/constant\"\n\nfunc pattern(n int) int {\n\treturn alfa.Advance(n, deltaConstant.Step)\n}",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.Integer(t, 3, match.Total)
 	assert.Integer(t, 2, match.Matched)
@@ -44,7 +44,7 @@ func TestApplyPatternKeepsSiteAliases(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(
 		t,

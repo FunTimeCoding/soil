@@ -16,7 +16,7 @@ func TestBoardComesFromEnvironment(t *testing.T) {
 	)
 	a := argument.NewInstance(constant.Identity)
 	godashboardd.Arguments(a)
-	assert.FatalOnError(t, a.ParseArguments(nil))
+	assert.NoError(t, a.ParseArguments(nil))
 	assert.String(
 		t,
 		"/etc/godashboard/godashboardd.yaml",
@@ -31,9 +31,6 @@ func TestBoardFlagOverridesEnvironment(t *testing.T) {
 	)
 	a := argument.NewInstance(constant.Identity)
 	godashboardd.Arguments(a)
-	assert.FatalOnError(
-		t,
-		a.ParseArguments([]string{"--board", "/explicit.yaml"}),
-	)
+	assert.NoError(t, a.ParseArguments([]string{"--board", "/explicit.yaml"}))
 	assert.String(t, "/explicit.yaml", a.GetString(argumentConstant.Board))
 }

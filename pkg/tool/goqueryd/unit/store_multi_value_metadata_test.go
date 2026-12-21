@@ -61,7 +61,7 @@ func TestTwoFiltersNarrowTogether(t *testing.T) {
 
 func TestReplaceRemovesDroppedValues(t *testing.T) {
 	s := store_tester.New(t).TaggedStore()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.SetMetadata(
 			"test",
@@ -137,7 +137,7 @@ func TestPanelQueryShape(t *testing.T) {
 
 func TestRepeatedValueStoresOnce(t *testing.T) {
 	s := store_tester.New(t).TaggedStore()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.SetMetadata(
 			"test",

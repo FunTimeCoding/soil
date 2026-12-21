@@ -12,7 +12,7 @@ func New(
 	token string,
 	o ...Option,
 ) *Client {
-	errors.FatalOnEmpty(token, "token")
+	errors.ExitMissing(token, "token")
 	result := &Client{
 		client: newGenerated(l.String(), token),
 		base:   l,
@@ -30,7 +30,7 @@ func New(
 	}
 
 	result.pool = b.Build()
-	result.client.GetConfig().HTTPClient = result.pool.Client()
+	result.client.GetConfig().HTTPClient = result.pool.ExchangeClient()
 
 	if result.verbose {
 		result.client.GetConfig().Debug = true

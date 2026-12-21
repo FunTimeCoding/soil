@@ -54,7 +54,7 @@ func TestTreeStopsAtNestedModule(t *testing.T) {
 func TestTreeSkipsLinkedDirectories(t *testing.T) {
 	base := t.TempDir()
 	scan_tester.WriteSource(base, "pkg/alfa/alfa_test.go")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.Symlink(
 			filepath.Join(base, constant.PackageDirectory),
@@ -73,7 +73,7 @@ func TestTreeVanishedFileListedUntilRead(t *testing.T) {
 	scan_tester.WriteSource(base, "pkg/alfa/alfa_test.go")
 	scan_tester.WriteSource(base, "pkg/bravo/bravo_test.go")
 	tree := warm_tree.New(base)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.Remove(
 			filepath.Join(base, filepath.FromSlash("pkg/bravo/bravo_test.go")),

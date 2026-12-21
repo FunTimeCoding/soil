@@ -14,7 +14,7 @@ func (o *Tester) Observe(
 ) *outcome.Outcome {
 	o.t.Helper()
 	result, e := o.Recorder.Observe(instance, alerts, at)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

@@ -7,7 +7,7 @@ import (
 
 func ReadDirectory(name string) []os.DirEntry {
 	result, e := os.ReadDir(name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

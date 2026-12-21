@@ -7,7 +7,7 @@ import (
 
 func LookPath(name string) string {
 	result, e := exec.LookPath(name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

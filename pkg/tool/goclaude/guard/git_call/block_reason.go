@@ -28,7 +28,7 @@ func (c *Call) BlockReason() string {
 		return ""
 	}
 
-	if c.fromInput {
+	if c.argumentsHidden {
 		return fmt.Sprintf(constant.GitUnreadableReason, c.subcommand)
 	}
 

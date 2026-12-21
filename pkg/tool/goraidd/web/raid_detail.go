@@ -15,7 +15,7 @@ func (s *Server) raidDetail(
 	r *http.Request,
 ) {
 	identifier, e := strconv.Atoi(r.PathValue(constant.IdentifierParameter))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	fights := s.service.RaidFights(identifier)
 	players := s.service.RaidPlayerStats(identifier)
 	s.view.RenderPage(

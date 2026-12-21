@@ -16,7 +16,7 @@ func TestUnclassifiedFailureAnswersItsOwnTextAndIsCaptured(t *testing.T) {
 		t.Context(),
 		&client.GetStatusParams{Instance: new("alfa")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 500, r.StatusCode())
 	assert.StringContains(t, "engine stalled", r.JSON500.Error)
 	assert.True(t, r.JSON500.EventIdentifier != "")

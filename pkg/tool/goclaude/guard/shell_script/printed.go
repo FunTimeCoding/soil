@@ -8,7 +8,7 @@ import (
 
 func Printed(w *syntax.Word) string {
 	var b strings.Builder
-	errors.PanicOnError(syntax.NewPrinter().Print(&b, w))
+	errors.Panic(syntax.NewPrinter().Print(&b, w))
 
 	return b.String()
 }

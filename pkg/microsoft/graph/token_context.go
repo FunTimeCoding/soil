@@ -6,5 +6,5 @@ import (
 )
 
 func (c *Client) tokenContext(x context.Context) context.Context {
-	return context.WithValue(x, oauth2.HTTPClient, c.pool.Client())
+	return context.WithValue(x, oauth2.HTTPClient, c.pool.ExchangeClient())
 }

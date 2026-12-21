@@ -19,7 +19,7 @@ func (s *Tester) OpenStream(
 	}
 
 	result, e := s.served.Requester(s.t).Exchange(s.t.Context(), q)
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 	assert.Integer(s.t, http.StatusOK, result.StatusCode)
 
 	return result

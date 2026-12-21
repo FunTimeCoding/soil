@@ -13,7 +13,7 @@ func (c *Client) MustDeviceInterface(
 	name string,
 ) *network.Interface {
 	result, e := c.DeviceInterface(x, d, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -8,9 +8,9 @@ import (
 )
 
 type Server struct {
-	server   *server.MCPServer
-	service  *service.Service
-	reporter face.Reporter
-	signOn   bool
-	logger   *logger.Logger
+	server         *server.MCPServer
+	service        *service.Service
+	reporter       face.Reporter
+	authentication bool
+	logger         *logger.Logger
 }

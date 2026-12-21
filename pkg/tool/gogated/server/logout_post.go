@@ -14,7 +14,7 @@ func (s *Server) logoutPost(
 	cookie, e := r.Cookie(constant.AuthenticationCookieName)
 
 	if e == nil {
-		errors.PanicOnError(s.service.DeleteAuthenticationSession(cookie.Value))
+		errors.Panic(s.service.DeleteAuthenticationSession(cookie.Value))
 	}
 
 	http.SetCookie(
@@ -29,7 +29,7 @@ func (s *Server) logoutPost(
 		r.FormValue(webConstant.ClientIdentifierParameter),
 		r.FormValue(webConstant.PostLogoutLocatorParameter),
 	)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	if back != "" {
 		http.Redirect(w, r, back, http.StatusSeeOther)
@@ -37,5 +37,5 @@ func (s *Server) logoutPost(
 		return
 	}
 
-	s.renderSignedOut(w, "You are signed out.")
+	s.renderLoggedOut(w, "You are logged out.")
 }

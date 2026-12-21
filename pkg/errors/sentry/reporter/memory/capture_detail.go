@@ -9,9 +9,6 @@ func (m *Memory) CaptureDetail(
 ) string {
 	v := reported_event.New(e)
 	v.Context = detail
-	m.mutex.Lock()
-	defer m.mutex.Unlock()
-	m.events = append(m.events, v)
 
-	return m.identifier()
+	return m.record(v)
 }

@@ -2,16 +2,13 @@ package service_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/notation"
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goterraformd/types/plan"
+	"github.com/funtimecoding/soil/pkg/tool/goterraformd/external/terraform_plan"
 )
 
-func Plan() *plan.Plan {
-	result := plan.New()
-	errors.PanicOnError(
-		notation.DecodeBytes([]byte(constant.FixturePlan), result),
-	)
+func Plan() *terraform_plan.Plan {
+	result, e := terraform_plan.Decode([]byte(constant.FixturePlan))
+	errors.Panic(e)
 
 	return result
 }

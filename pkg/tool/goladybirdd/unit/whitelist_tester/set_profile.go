@@ -14,5 +14,5 @@ func (o *Tester) SetProfile(profile string) {
 		browserConstant.LadybirdStorageDirectory,
 		browserConstant.LadybirdDatabaseFile,
 	)
-	assert.FatalOnError(o.t, os.MkdirAll(filepath.Dir(o.Profile), 0o700))
+	assert.NoError(o.t, os.MkdirAll(filepath.Dir(o.Profile), 0o700))
 }

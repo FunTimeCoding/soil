@@ -12,14 +12,11 @@ import (
 func TestRotatedRefreshTokenRotationRefused(t *testing.T) {
 	s := base.New(t).Store()
 	q := request_tester.New("request", "alfa")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.CreateRefreshTokenSession(t.Context(), "refresh", "access", q),
 	)
-	assert.FatalOnError(
-		t,
-		s.RotateRefreshToken(t.Context(), "request", "refresh"),
-	)
+	assert.NoError(t, s.RotateRefreshToken(t.Context(), "request", "refresh"))
 	assert.ErrorIs(
 		t,
 		s.RotateRefreshToken(t.Context(), "request", "refresh"),
@@ -30,15 +27,12 @@ func TestRotatedRefreshTokenRotationRefused(t *testing.T) {
 func TestRotationRevokesGrantAccessTokens(t *testing.T) {
 	s := base.New(t).Store()
 	q := request_tester.New("request", "alfa")
-	assert.FatalOnError(t, s.CreateAccessTokenSession(t.Context(), "access", q))
-	assert.FatalOnError(
+	assert.NoError(t, s.CreateAccessTokenSession(t.Context(), "access", q))
+	assert.NoError(
 		t,
 		s.CreateRefreshTokenSession(t.Context(), "refresh", "access", q),
 	)
-	assert.FatalOnError(
-		t,
-		s.RotateRefreshToken(t.Context(), "request", "refresh"),
-	)
+	assert.NoError(t, s.RotateRefreshToken(t.Context(), "request", "refresh"))
 	_, e := s.GetAccessTokenSession(t.Context(), "access", nil)
 	assert.ErrorIs(t, e, oauth2.ErrInactiveToken)
 }
@@ -48,20 +42,14 @@ func TestRotationLeavesOtherGrantAccessTokens(t *testing.T) {
 	s := b.Store()
 	q := request_tester.New("request", "alfa")
 	other := request_tester.New("other", "alfa")
-	assert.FatalOnError(
-		t,
-		s.CreateAccessTokenSession(t.Context(), "kept", other),
-	)
-	assert.FatalOnError(
+	assert.NoError(t, s.CreateAccessTokenSession(t.Context(), "kept", other))
+	assert.NoError(
 		t,
 		s.CreateRefreshTokenSession(t.Context(), "refresh", "access", q),
 	)
-	assert.FatalOnError(
-		t,
-		s.RotateRefreshToken(t.Context(), "request", "refresh"),
-	)
+	assert.NoError(t, s.RotateRefreshToken(t.Context(), "request", "refresh"))
 	var row access_token.AccessToken
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		b.Database().Where("signature = ?", "kept").Find(&row).Error,
 	)

@@ -13,9 +13,9 @@ func ReplaceFile(
 	s := Open(source)
 	defer errors.LogClose(s)
 	d, e := os.CreateTemp(filepath.Dir(destination), filepath.Base(destination))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	Copy(s, d)
 	errors.PanicClose(d)
 	ChangeMode(d.Name(), Mode(source))
-	errors.PanicOnError(os.Rename(d.Name(), destination))
+	errors.Panic(os.Rename(d.Name(), destination))
 }

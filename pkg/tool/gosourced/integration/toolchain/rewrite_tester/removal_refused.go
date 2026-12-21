@@ -30,7 +30,7 @@ func (o *Tester) RemovalRefused(
 		},
 		false,
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	testutil.AssertBlockedContains(o.t, r, expect)
 	assert.String(o.t, before, s.Read("pkg/caller/caller.go"))
 }

@@ -8,7 +8,7 @@ import (
 
 func (c *Client) Escalations(x context.Context) []escalation.Escalation {
 	r, e := c.userClient.Escalation.List(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return r.Escalations
 }

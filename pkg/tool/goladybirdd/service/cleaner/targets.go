@@ -2,7 +2,7 @@ package cleaner
 
 import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/tab_map"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/external/tab_tracker"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"slices"
 )
@@ -14,7 +14,7 @@ func (s *Service) targets(
 	origins := map[string]string{}
 
 	for _, v := range due {
-		_, host := tab_map.Origin(v)
+		_, host := tab_tracker.Origin(v)
 		origins[host] = v
 	}
 

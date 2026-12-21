@@ -20,7 +20,7 @@ func TestLaunchPassesOverWrapperScript(t *testing.T) {
 		false,
 		func(string) string { return "" },
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, o.Program, l.Program)
 }
 
@@ -48,7 +48,7 @@ func TestLaunchRunsBash(t *testing.T) {
 		false,
 		func(string) string { return "" },
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(
 		t,
 		slices.Contains(
@@ -75,7 +75,7 @@ func TestLaunchReservesFreshName(t *testing.T) {
 			return "Alfa"
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{""}, asked)
 	assert.True(t, slices.Contains(l.Environment, "GOCLAUDE_NAME=Alfa"))
 	assert.False(t, slices.Contains(l.Environment, "GOCLAUDE_NAME=Kilo"))
@@ -100,7 +100,7 @@ func TestLaunchResumeAsksForSessionsName(t *testing.T) {
 				return "Alfa"
 			},
 		)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		assert.Strings(t, []string{"bravo"}, asked)
 	}
 }
@@ -127,7 +127,7 @@ func TestLaunchChosenConversationNamesNobody(t *testing.T) {
 				return ""
 			},
 		)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		assert.False(t, slices.Contains(l.Environment, "GOCLAUDE_NAME=Kilo"))
 	}
 }
@@ -137,7 +137,7 @@ func TestLaunchAddsChannelOnlyAtTerminal(t *testing.T) {
 	none := func(string) string { return "" }
 	environment := []string{key_value.Equals(constant.PathEnvironment, o.Path)}
 	at, e := claude_launch.New([]string{"-c"}, environment, true, none)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(
 		t,
 		[]string{
@@ -148,7 +148,7 @@ func TestLaunchAddsChannelOnlyAtTerminal(t *testing.T) {
 		at.Arguments,
 	)
 	piped, f := claude_launch.New([]string{"-c"}, environment, false, none)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Strings(t, []string{"-c"}, piped.Arguments)
 	printed, g := claude_launch.New(
 		[]string{"-p", "hi"},
@@ -156,7 +156,7 @@ func TestLaunchAddsChannelOnlyAtTerminal(t *testing.T) {
 		true,
 		none,
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Strings(t, []string{"-p", "hi"}, printed.Arguments)
 }
 
@@ -171,6 +171,6 @@ func TestLaunchCarriesITermProfile(t *testing.T) {
 		false,
 		func(string) string { return "" },
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "LLM", l.Profile)
 }

@@ -12,7 +12,7 @@ func (s *Store) SaveTrackerState(
 	identifier string,
 	state *tracker.State,
 ) {
-	errors.PanicOnError(
+	errors.Panic(
 		s.database.Clauses(clause.OnConflict{UpdateAll: true}).
 			Create(
 				tracker_state.New(

@@ -10,16 +10,16 @@ import (
 )
 
 type Client struct {
-	Failure        error
-	PodList        []*pod.Pod
-	lease          *lease.Lease
-	pods           map[string]bool
-	podError       error
-	lookups        []string
-	failures       *failure.Failure
-	certificates   []*certificate.Certificate
-	triggered      []string
-	issueOnTrigger bool
-	policies       map[string]*v1.NetworkPolicy
-	mutex          sync.Mutex
+	Failure          error
+	PodList          []*pod.Pod
+	lease            *lease.Lease
+	pods             map[string]bool
+	podError         error
+	lookups          []string
+	failures         *failure.Failure
+	certificates     []*certificate.Certificate
+	triggered        []string
+	issueImmediately bool
+	policies         map[string]*v1.NetworkPolicy
+	mutex            sync.Mutex
 }

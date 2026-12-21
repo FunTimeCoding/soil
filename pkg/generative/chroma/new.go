@@ -26,7 +26,7 @@ func New(
 	}
 
 	client, e := v2.NewHTTPClient(o...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return &Client{client: client}
 }

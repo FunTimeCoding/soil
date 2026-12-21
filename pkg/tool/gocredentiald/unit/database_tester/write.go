@@ -52,9 +52,9 @@ func (o *Tester) Write() string {
 	environment.Entries = append(environment.Entries, group)
 	root.Groups = append(root.Groups, environment)
 	database.Content.Root.Groups = []gokeepasslib.Group{root}
-	errors.PanicOnError(database.LockProtectedEntries())
+	errors.Panic(database.LockProtectedEntries())
 	f := system.Create(path)
-	errors.PanicOnError(gokeepasslib.NewEncoder(f).Encode(database))
+	errors.Panic(gokeepasslib.NewEncoder(f).Encode(database))
 	errors.PanicClose(f)
 
 	return path

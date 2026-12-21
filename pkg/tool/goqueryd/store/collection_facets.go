@@ -63,14 +63,14 @@ func (s *Store) CollectionFacets(
 		ORDER BY m.key, count(*) DESC`,
 	)
 	rows, e := s.database.Query(join.Space(parts...), arguments...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer errors.PanicClose(rows)
 	counts := map[string]map[string]int{}
 
 	for rows.Next() {
 		var key, value string
 		var count int
-		errors.PanicOnError(rows.Scan(&key, &value, &count))
+		errors.Panic(rows.Scan(&key, &value, &count))
 
 		if counts[key] == nil {
 			counts[key] = map[string]int{}
@@ -79,7 +79,7 @@ func (s *Store) CollectionFacets(
 		counts[key][value] = count
 	}
 
-	errors.PanicOnError(rows.Err())
+	errors.Panic(rows.Err())
 	sorted := make([]string, 0, len(counts))
 
 	for k := range counts {

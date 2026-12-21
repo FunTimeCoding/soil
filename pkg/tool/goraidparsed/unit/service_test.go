@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/system"
-	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/parser/mock_parser"
+	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/external/top_stats_program/mock_parser"
 	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/unit/service_tester"
 	"path/filepath"
 	"testing"
@@ -21,7 +21,7 @@ func TestGenerateMovesReportOutUnderItsDate(t *testing.T) {
 		[]string{service_tester.Input(t, "alfa.zevtc")},
 		time.Date(2026, 1, 2, 20, 0, 0, 0, time.UTC),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		filepath.Join(o.Output, "ONYX Log 2026-01-02 20-00.html"),
@@ -46,13 +46,13 @@ func TestTwoReportsMinuteApartBothSurvive(t *testing.T) {
 		[]string{service_tester.Input(t, "foxtrot.zevtc")},
 		first,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := s.Generate(
 		t.Context(),
 		[]string{service_tester.Input(t, "golf.zevtc")},
 		first.Add(time.Minute),
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.True(
 		t,
 		system.FileExists(

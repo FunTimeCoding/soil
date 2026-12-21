@@ -18,7 +18,7 @@ func New(
 	password string,
 	o ...Option,
 ) *Client {
-	errors.FatalOnEmpty(host, "host")
+	errors.ExitMissing(host, "host")
 	scheme := webConstant.Insecure
 
 	if secure {
@@ -33,7 +33,7 @@ func New(
 		client.DefaultBasePath,
 		[]string{scheme},
 	)
-	t.Transport = b.Client().Transport
+	t.Transport = b.ExchangeClient().Transport
 
 	if user != "" && password != "" {
 		t.DefaultAuthentication = transport.BasicAuth(user, password)

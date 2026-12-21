@@ -10,7 +10,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gomonitord/server"
 	"github.com/funtimecoding/soil/pkg/tool/gomonitord/service"
 	"github.com/funtimecoding/soil/pkg/tool/gomonitord/store"
-	"github.com/funtimecoding/soil/pkg/tool/gomonitord/stream"
 )
 
 func New(
@@ -24,7 +23,6 @@ func New(
 	n := notifier.New()
 	result := &Daemon{database: d, service: service.New(store.New(d, n), n)}
 	result.server = server.New(result.service, r, t)
-	result.claims = stream.Claims(result.service, r)
 
 	return result
 }

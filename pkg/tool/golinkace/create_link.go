@@ -38,7 +38,7 @@ func createLink(c *command_context.Context) *cobra.Command {
 		"list name or ID",
 	)
 	result.Flags().StringVar(&title, "title", "", "link title")
-	errors.PanicOnError(result.MarkFlagRequired("title"))
+	errors.Panic(result.MarkFlagRequired("title"))
 
 	return result
 }

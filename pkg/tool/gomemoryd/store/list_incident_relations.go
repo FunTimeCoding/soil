@@ -4,12 +4,12 @@ import (
 	"fmt"
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
 func (s *Store) ListIncidentRelations(
 	identifiers []int64,
-) ([]record.RelationOverview, error) {
+) ([]memory_record.RelationOverview, error) {
 	if len(identifiers) == 0 {
 		return nil, nil
 	}

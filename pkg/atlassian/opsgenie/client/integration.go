@@ -8,7 +8,7 @@ import (
 
 func Integration(c *client.Config) *integration.Client {
 	result, e := integration.NewClient(c)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

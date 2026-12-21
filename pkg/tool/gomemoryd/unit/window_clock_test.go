@@ -17,7 +17,7 @@ func TestImpressionWindowRunsOnServiceClock(t *testing.T) {
 		"tester",
 		window_tester.Now().Add(-time.Hour),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(
 		t,
 		"clocked impression",
@@ -32,7 +32,7 @@ func TestDashboardImpressionsRunOnServiceClock(t *testing.T) {
 		"tester",
 		window_tester.Now().Add(-time.Hour),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(
 		t,
 		"clocked impression",

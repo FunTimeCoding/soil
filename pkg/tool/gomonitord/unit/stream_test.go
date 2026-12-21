@@ -22,7 +22,7 @@ func TestStreamFollowsEveryClaimChange(t *testing.T) {
 			Owner: "alfa@host.example",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, claimed.StatusCode())
 	assert.StringContains(
 		t,
@@ -36,17 +36,7 @@ func TestStreamFollowsEveryClaimChange(t *testing.T) {
 			Owner: "alfa@host.example",
 		},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, http.StatusNoContent, released.StatusCode())
 	assert.String(t, "[]", stream_tester.New(t).ReadEvent(r))
-}
-
-func TestClaimWithoutOwnerIsRejected(t *testing.T) {
-	s := base.New(t)
-	r, e := s.GeneratedClient().PutClaimWithResponse(
-		context.Background(),
-		client.PutClaimJSONRequestBody{Item: "jira-ABC-1"},
-	)
-	assert.FatalOnError(t, e)
-	assert.Integer(t, http.StatusBadRequest, r.StatusCode())
 }

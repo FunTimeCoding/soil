@@ -11,5 +11,5 @@ func (c *Client) MustDeleteRecord(
 	recordType string,
 	value string,
 ) {
-	errors.PanicOnError(c.DeleteRecord(x, domain, recordType, value))
+	errors.Panic(c.DeleteRecord(x, domain, recordType, value))
 }

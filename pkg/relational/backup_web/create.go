@@ -12,7 +12,7 @@ func (s *Server) create(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	errors.PanicOnError(r.ParseForm())
+	errors.Panic(r.ParseForm())
 	instance := r.FormValue(constant.InstanceField)
 	b, e := s.backups.Create(r.Context(), instance)
 	var success string

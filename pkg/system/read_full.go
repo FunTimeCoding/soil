@@ -10,7 +10,7 @@ func ReadFull(
 	b []byte,
 ) int {
 	result, e := io.ReadFull(r, b)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

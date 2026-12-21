@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustInventoryItems(x context.Context) []*inventory_item.Item {
 	result, e := c.InventoryItems(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

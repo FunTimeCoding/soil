@@ -10,7 +10,7 @@ func (c *Client) MustEmbedSingle(
 	v string,
 ) []float32 {
 	result, e := c.EmbedSingle(x, v)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

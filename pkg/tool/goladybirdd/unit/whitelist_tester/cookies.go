@@ -13,14 +13,14 @@ func (o *Tester) Cookies(
 	domains ...string,
 ) {
 	o.t.Helper()
-	assert.FatalOnError(o.t, os.WriteFile(o.Profile, nil, 0o600))
+	assert.NoError(o.t, os.WriteFile(o.Profile, nil, 0o600))
 	d := connection.NewForeign(o.Profile)
 	defer errors.PanicClose(d)
 	_, e := d.Exec(table)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	for _, v := range domains {
 		_, f := d.Exec(constant.FixtureCookieInsert, v)
-		assert.FatalOnError(o.t, f)
+		assert.NoError(o.t, f)
 	}
 }

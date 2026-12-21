@@ -10,7 +10,7 @@ func (d *Daemon) Workers() []face.Worker {
 
 	for _, i := range d.inventory.Instances {
 		p, e := d.pool.Client(i.Name)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 		result = append(result, p.Guard())
 	}
 

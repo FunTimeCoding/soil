@@ -7,9 +7,9 @@ import (
 
 func NewPiped(c *exec.Cmd) *Process {
 	stdout, e := c.StdoutPipe()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	stderr, f := c.StderrPipe()
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	return &Process{command: c, stdout: stdout, stderr: stderr}
 }

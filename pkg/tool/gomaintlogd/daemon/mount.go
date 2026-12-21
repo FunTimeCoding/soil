@@ -7,7 +7,7 @@ func (d *Daemon) Mount(g *guard.Mux) {
 	d.modelContext.Mount(g)
 
 	if g.HasSession() {
-		g.SignedIn(d.service.RecordKnownUser)
+		g.Authenticated(d.service.RecordKnownUser)
 	}
 
 	d.web.Mount(g)

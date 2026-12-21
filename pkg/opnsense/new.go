@@ -13,9 +13,9 @@ func New(
 	secret string,
 	untrusted bool,
 ) *Client {
-	errors.FatalOnEmpty(host, "host")
-	errors.FatalOnEmpty(key, "key")
-	errors.FatalOnEmpty(secret, "secret")
+	errors.ExitMissing(host, "host")
+	errors.ExitMissing(key, "key")
+	errors.ExitMissing(secret, "secret")
 	l := locator.New(host).Base(constant.Base)
 
 	return &Client{

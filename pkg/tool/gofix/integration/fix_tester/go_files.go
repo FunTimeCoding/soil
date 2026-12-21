@@ -11,7 +11,7 @@ import (
 func (o *Tester) GoFiles(directory string) map[string]string {
 	o.t.Helper()
 	entries, e := os.ReadDir(directory)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	result := make(map[string]string)
 
 	for _, entry := range entries {

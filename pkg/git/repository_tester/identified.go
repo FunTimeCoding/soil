@@ -1,12 +1,17 @@
 package repository_tester
 
-import "slices"
+import (
+	"context"
+	"slices"
+)
 
 func Identified(
+	x context.Context,
 	directory string,
 	arguments ...string,
 ) string {
 	return Command(
+		x,
 		directory,
 		slices.Concat(
 			[]string{

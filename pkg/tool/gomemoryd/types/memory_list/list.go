@@ -1,9 +1,9 @@
 package memory_list
 
-import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 
 type List struct {
-	Memories []record.MemorySummary
+	Memories []memory_record.MemorySummary
 	Total    int
 	Page     int
 	Limit    int

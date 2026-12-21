@@ -8,7 +8,7 @@ import (
 
 func (c *Client) Services(x context.Context) []service.Service {
 	r, e := c.userClient.Service.List(x, &service.ListRequest{})
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return r.Services
 }

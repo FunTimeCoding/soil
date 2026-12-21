@@ -5,21 +5,21 @@ import (
 	"github.com/funtimecoding/soil/pkg/provision/types/host_result"
 	"github.com/funtimecoding/soil/pkg/strings/split"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goansibled/host_report"
-	"github.com/funtimecoding/soil/pkg/tool/goansibled/types/run_event"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/external/ansible_event"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/external/host_report"
 	"testing"
 )
 
 func TestHostReportReadsAnsibleEvents(t *testing.T) {
-	var events []*run_event.Event
+	var events []*ansible_event.Event
 
 	for _, line := range split.NewLine(constant.FixtureAdHocEvents) {
 		if line == "" {
 			continue
 		}
 
-		e, f := run_event.Parse([]byte(line))
-		assert.FatalOnError(t, f)
+		e, f := ansible_event.Parse([]byte(line))
+		assert.NoError(t, f)
 		events = append(events, e)
 	}
 

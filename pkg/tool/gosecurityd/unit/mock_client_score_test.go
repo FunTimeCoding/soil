@@ -37,21 +37,21 @@ func TestMockNarrowsByScoreLikeDaemon(t *testing.T) {
 	)
 	critical := 9.0
 	systems, e := m.ListSystems(x, &client.ListSystemsParams{Score: &critical})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, systems)
 	assert.String(t, "tango", systems[0].Name)
 	groups, f := m.ListFindings(x, &client.ListFindingsParams{Score: &critical})
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, groups)
 	assert.String(t, "CVE-2099-55001", groups[0].Vulnerability)
 	all, g := m.ListFindings(x, nil)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 3, all)
 	upgrades, h := m.ListUpgrades(
 		x,
 		&client.ListUpgradesParams{Score: &critical},
 	)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.Count(t, 1, upgrades.Groups)
 	assert.String(t, "alpha", upgrades.Groups[0].Source)
 }

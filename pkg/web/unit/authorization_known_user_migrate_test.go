@@ -12,13 +12,13 @@ import (
 
 func TestKnownUserMigrationKeepsLastVisit(t *testing.T) {
 	d := lite.NewMemory()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		d.Exec(
 			"CREATE TABLE known_users (subject text PRIMARY KEY, name text, seen_at datetime)",
 		).Error,
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		d.Exec(
 			"INSERT INTO known_users (subject, name, seen_at) VALUES ('alfa', 'bravo', '2026-01-02 03:04:05+00:00')",
@@ -27,7 +27,7 @@ func TestKnownUserMigrationKeepsLastVisit(t *testing.T) {
 	migrate.AutoMigrate(d)
 	migrate.AutoMigrate(d)
 	var v user.User
-	assert.FatalOnError(t, d.First(&v).Error)
+	assert.NoError(t, d.First(&v).Error)
 	assert.String(
 		t,
 		"2026-01-02 03:04:05",

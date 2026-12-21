@@ -36,7 +36,7 @@ func TestSingleSignOnSkipsLoginForm(t *testing.T) {
 	}
 
 	redirect, e := url.Parse(location)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	if redirect.Query().Get(constant.ResponseCode) == "" {
 		t.Fatalf("expected code in redirect: %s", location)

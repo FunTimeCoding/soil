@@ -22,13 +22,13 @@ func TestVirtualMachineCustomFieldRoundTrip(t *testing.T) {
 			Choices: []string{"echo", "foxtrot"},
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusCreated, set.StatusCode())
 	field, e := c.CreateCustomFieldWithResponse(
 		x,
 		client.CreateCustomFieldRequest{Name: "bravo", ChoiceSet: new("alfa")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusCreated, field.StatusCode())
 	assert.String(t, "multiselect", field.JSON201.Kind)
 	updated, e := c.UpdateVirtualMachineWithResponse(
@@ -38,7 +38,7 @@ func TestVirtualMachineCustomFieldRoundTrip(t *testing.T) {
 			CustomFields: &map[string]any{"bravo": []string{"echo", "foxtrot"}},
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, updated.StatusCode())
 	assert.Any(
 		t,
@@ -62,12 +62,12 @@ func TestAnsibleInventoryGroupsByPlaybook(t *testing.T) {
 			},
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	response, e := c.GetAnsibleInventoryWithResponse(
 		x,
 		&client.GetAnsibleInventoryParams{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, response.StatusCode())
 	assert.String(
 		t,
@@ -90,7 +90,7 @@ func TestCustomFieldOnMissingChoiceSetIsNotFound(t *testing.T) {
 		context.Background(),
 		client.CreateCustomFieldRequest{Name: "bravo", ChoiceSet: new("alfa")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, response.StatusCode())
 	assert.Count(t, 0, s.Reporter.Events())
 }

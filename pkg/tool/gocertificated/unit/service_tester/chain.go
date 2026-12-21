@@ -10,9 +10,9 @@ func (o *Tester) Chain() *service.Service {
 	o.t.Helper()
 	v := o.Service()
 	_, e := v.CreateAuthority(server_tester.RootBody())
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	_, f := v.CreateAuthority(server_tester.ClusterBody())
-	assert.FatalOnError(o.t, f)
+	assert.NoError(o.t, f)
 
 	return v
 }

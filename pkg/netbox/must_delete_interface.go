@@ -9,5 +9,5 @@ func (c *Client) MustDeleteInterface(
 	x context.Context,
 	identifier int64,
 ) {
-	errors.PanicOnError(c.DeleteInterface(x, identifier))
+	errors.Panic(c.DeleteInterface(x, identifier))
 }

@@ -12,7 +12,7 @@ func (c *Client) MustProject(
 	q *project_query.Query,
 ) *project.Project {
 	result, e := c.Project(x, q)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

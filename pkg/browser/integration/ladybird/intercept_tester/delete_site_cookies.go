@@ -7,6 +7,6 @@ func (o *Tester) DeleteSiteCookies(
 	locator string,
 ) {
 	o.t.Helper()
-	assert.FatalOnError(o.t, o.Client.Navigate(o.t.Context(), tab, locator))
-	assert.FatalOnError(o.t, o.Client.DeleteCookies(o.t.Context(), tab))
+	assert.NoError(o.t, o.Client.Navigate(o.t.Context(), tab, locator))
+	assert.NoError(o.t, o.Client.DeleteCookies(o.t.Context(), tab))
 }

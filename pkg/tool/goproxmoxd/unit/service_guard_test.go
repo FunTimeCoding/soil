@@ -35,6 +35,6 @@ func TestMissingGuestLeavesGuardClosed(t *testing.T) {
 	_, e := s.GetMachine(t.Context(), "alfa", 999, "alfa")
 	assert.True(t, not_found.Is(e))
 	nodes, f := s.ListNodes(t.Context(), "alfa")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, nodes)
 }

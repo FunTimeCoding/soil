@@ -17,7 +17,7 @@ func (s *Server) addSubmit(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	errors.PanicOnError(r.ParseForm())
+	errors.Panic(r.ParseForm())
 	e := entry.Stub()
 	e.Action = r.FormValue(constant.Action)
 	e.Actor = *guard.Actor(r.Context(), r.FormValue(constant.Actor))

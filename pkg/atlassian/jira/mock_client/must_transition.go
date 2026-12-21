@@ -10,5 +10,5 @@ func (c *Client) MustTransition(
 	key string,
 	transitionIdentifier string,
 ) {
-	errors.PanicOnError(c.Transition(x, key, transitionIdentifier))
+	errors.Panic(c.Transition(x, key, transitionIdentifier))
 }

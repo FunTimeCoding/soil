@@ -14,6 +14,6 @@ func (t *Terminal) Exitf(
 	}
 
 	_, e := fmt.Fprintf(t.failure, format, a...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	t.Exit(1)
 }

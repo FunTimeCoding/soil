@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustUsers(x context.Context) []*proxmox.User {
 	result, e := c.Users(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

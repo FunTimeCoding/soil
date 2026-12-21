@@ -30,7 +30,7 @@ func (o *Tester) UserDetail(token string) (int, string, map[string]any) {
 	}
 
 	var result map[string]any
-	assert.FatalOnError(o.t, json.NewDecoder(r.Body).Decode(&result))
+	assert.NoError(o.t, json.NewDecoder(r.Body).Decode(&result))
 
 	return r.StatusCode, challenge, result
 }

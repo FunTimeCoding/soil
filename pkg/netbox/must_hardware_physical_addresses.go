@@ -12,7 +12,7 @@ func (c *Client) MustHardwarePhysicalAddresses(
 	a net.HardwareAddr,
 ) []*physical_address.Address {
 	result, e := c.HardwarePhysicalAddresses(x, a)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

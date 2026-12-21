@@ -31,7 +31,7 @@ func TestDeleteHostAcceptsDeleted(t *testing.T) {
 		upstream_server.WithSecure(),
 		upstream_server.WithAnswer(`{"result":"deleted"}`),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		opnsense_tester.New(t, s.URL).DeleteHost(t.Context(), "abc"),
 	)
@@ -110,6 +110,6 @@ func TestAddHostReturnsIdentifier(t *testing.T) {
 		t.Context(),
 		request.New(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "a-b-c", result)
 }

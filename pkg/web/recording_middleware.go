@@ -39,7 +39,7 @@ func RecordingMiddleware[F ~func(
 			request any,
 		) (any, error) {
 			response, e := f(x, w, q, request)
-			RecordTelemetry(t, operation, e)
+			RecordTelemetry(x, t, operation, e)
 
 			return response, e
 		}

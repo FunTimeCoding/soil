@@ -2,12 +2,12 @@ package store
 
 import (
 	"database/sql"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
 func rewriteCitation(
 	t *sql.Tx,
-	v *record.Version,
+	v *memory_record.Version,
 	source string,
 	now string,
 ) error {

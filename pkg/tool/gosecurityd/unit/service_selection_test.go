@@ -12,7 +12,7 @@ import (
 func TestBoardSelectsByLabel(t *testing.T) {
 	s := security_tester.New(t).LabeledFleet().System()
 	b, e := s.Board(system_selection.New().WithLabel("exposure", "internet"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	names := make([]string, 0, len(b.Rows))
 
 	for _, v := range b.Rows {
@@ -27,7 +27,7 @@ func TestBoardSelectsByLabel(t *testing.T) {
 			WithLabel("exposure", "internal").
 			WithLabel("tenant", "one"),
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, both.Rows)
 	assert.String(t, "charlie", both.Rows[0].Name)
 }
@@ -35,7 +35,7 @@ func TestBoardSelectsByLabel(t *testing.T) {
 func TestFacetsCountEachChipWithOtherFiltersApplied(t *testing.T) {
 	s := security_tester.New(t).LabeledFleet().System()
 	c, e := s.Facets(system_selection.New().WithLabel("exposure", "internet"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 4, c.Labels["exposure"][""])
 	assert.Integer(t, 2, c.Labels["exposure"]["internet"])
 	assert.Integer(t, 2, c.Labels["exposure"]["internal"])
@@ -50,7 +50,7 @@ func TestFacetsCountEachChipWithOtherFiltersApplied(t *testing.T) {
 			WithLabel("exposure", "internal").
 			WithLabel("tenant", "one"),
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 1, both.Labels["exposure"]["internet"])
 	_, g := s.Facets(system_selection.New().WithCoverage("bogus"))
 	assert.True(t, validation.Is(g))
@@ -59,12 +59,12 @@ func TestFacetsCountEachChipWithOtherFiltersApplied(t *testing.T) {
 func TestBoardSearchesNamesIgnoringCase(t *testing.T) {
 	s := security_tester.New(t).LabeledFleet().System()
 	b, e := s.Board(system_selection.New().WithSearch("RAV"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, b.Rows)
 	assert.String(t, "bravo", b.Rows[0].Name)
 	assert.Integer(t, 1, b.Total)
 	c, f := s.Facets(system_selection.New().WithSearch("RAV"))
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 1, c.Labels["exposure"]["internet"])
 }
 
@@ -99,7 +99,7 @@ func TestSelectionBuildsLinksWithoutChangingItself(t *testing.T) {
 		t,
 		validation.Is(system_selection.New().WithMinimum(11).Check()),
 	)
-	assert.FatalOnError(t, s.Check())
+	assert.NoError(t, s.Check())
 }
 
 func TestSelectionLinksCarryScoreOnlyAwayFromDefault(t *testing.T) {
@@ -111,7 +111,7 @@ func TestSelectionLinksCarryScoreOnlyAwayFromDefault(t *testing.T) {
 
 func TestSelectionReadsLabelText(t *testing.T) {
 	s, e := system_selection.New().WithLabelText("group:red")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "red", s.Labels["group"])
 
 	for _, v := range []string{"group", "group:", ":red", ""} {

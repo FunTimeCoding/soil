@@ -15,7 +15,7 @@ func TestClientReadsProject(t *testing.T) {
 	j := mock_client.New()
 	j.AddProject(&jira.Project{Key: "ALFA", Name: "Alfa Operations"})
 	p, e := client_tester.New(t).Client(j).GetProject(t.Context(), "ALFA")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "ALFA", p.Key)
 	assert.String(t, "Alfa Operations", p.Name)
 }
@@ -32,12 +32,12 @@ func TestClientReadsBody(t *testing.T) {
 	spaces, e := client_tester.New(t).Client(mock_client.New()).ListSpaces(
 		context.Background(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, spaces)
 }
 
 func TestClientAcceptsNoContent(t *testing.T) {
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		client_tester.New(t).Client(mock_client.New()).TransitionIssue(
 			context.Background(),

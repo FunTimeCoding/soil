@@ -21,7 +21,7 @@ func TestSelectorsFromParsedQuery(t *testing.T) {
 		t.Context(),
 		"rate(charlie_total[5m]) / (bravo_total + alfa * alfa)",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	var names []string
 
 	for _, n := range v {
@@ -49,7 +49,7 @@ func TestSelectorReadsItsMatchers(t *testing.T) {
 		upstream_server.WithAnswer(constant.FixtureParsedQuery),
 	)
 	v, e := prometheus_tester.New(t, s.URL).Selectors(t.Context(), "bravo")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	var bravo *selector.Selector
 
 	for _, n := range v {

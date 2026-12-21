@@ -10,9 +10,9 @@ import (
 func RefusingCluster(name string) *cluster_client.Client {
 	c := refusingConfiguration()
 	set, e := kubernetes.NewForConfig(c)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	d, f := dynamic.NewForConfig(c)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	return cluster_client.NewWithResources(name, set, d, c, apiResources())
 }

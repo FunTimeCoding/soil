@@ -8,7 +8,7 @@ import (
 
 func (s *Server) whitelistTable() gomponents.Node {
 	entries, e := s.whitelist.Entries()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return whitelist_page.Table(entries)
 }

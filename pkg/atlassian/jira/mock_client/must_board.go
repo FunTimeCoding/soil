@@ -12,7 +12,7 @@ func (c *Client) MustBoard(
 	q *board_query.Query,
 ) *jira.Board {
 	result, e := c.Board(x, q)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

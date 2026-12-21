@@ -22,7 +22,7 @@ func TestMoveCommentTargetDrift(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	moved := o.Read("pkg/target/constant/constant.go")
 	rewrite_tester.New(t).Formatted(moved)
@@ -49,7 +49,7 @@ func TestMoveCommentSourceScrub(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	source := o.Read("pkg/keeper/constant.go")
 	rewrite_tester.New(t).Formatted(source)
@@ -76,7 +76,7 @@ func TestMoveCommentGroupScrub(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	source := o.Read("pkg/keeper/constant.go")
 	rewrite_tester.New(t).Formatted(source)
@@ -104,7 +104,7 @@ func TestMoveCommentGroupDocument(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	source := o.Read("pkg/keeper/constant.go")
 	rewrite_tester.New(t).Formatted(source)

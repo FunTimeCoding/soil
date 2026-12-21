@@ -19,7 +19,7 @@ func signingIssuer(
 			Use:       jwt.JSONWebTokenUseSignature,
 		},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

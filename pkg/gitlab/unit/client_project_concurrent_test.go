@@ -42,7 +42,7 @@ func TestConcurrentProjectLookupsShareCache(t *testing.T) {
 					t.Context(),
 					project_query.New().Identifier(7),
 				)
-				assert.FatalOnError(t, e)
+				assert.NoError(t, e)
 			},
 		)
 	}
@@ -50,7 +50,7 @@ func TestConcurrentProjectLookupsShareCache(t *testing.T) {
 	g.Wait()
 	hits.Store(0)
 	p, e := r.Client.Project(t.Context(), project_query.New().Identifier(7))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "seven", p.Name)
 	assert.Integer(t, 0, int(hits.Load()))
 }

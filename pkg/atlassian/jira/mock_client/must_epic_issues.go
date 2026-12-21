@@ -11,7 +11,7 @@ func (c *Client) MustEpicIssues(
 	name string,
 ) []*issue.Issue {
 	result, e := c.EpicIssues(x, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -42,7 +42,10 @@ type Container struct {
 
 // ContainerDetail defines model for ContainerDetail.
 type ContainerDetail struct {
-	Arch        *string `json:"arch,omitempty"`
+	Arch *string `json:"arch,omitempty"`
+
+	// AutoStart Whether the container starts when its node boots
+	AutoStart   *bool   `json:"auto_start,omitempty"`
 	Cores       *int    `json:"cores,omitempty"`
 	Cpus        *int    `json:"cpus,omitempty"`
 	Description *string `json:"description,omitempty"`
@@ -54,17 +57,15 @@ type ContainerDetail struct {
 	Memory      *int    `json:"memory,omitempty"`
 	Name        string  `json:"name"`
 	Node        *string `json:"node,omitempty"`
-
-	// Onboot Whether the container starts when its node boots
-	Onboot *bool   `json:"onboot,omitempty"`
-	Status *string `json:"status,omitempty"`
-	Tags   *string `json:"tags,omitempty"`
-	Uptime *int64  `json:"uptime,omitempty"`
+	Status      *string `json:"status,omitempty"`
+	Tags        *string `json:"tags,omitempty"`
+	Uptime      *int64  `json:"uptime,omitempty"`
 }
 
 // CreateMachineRequest defines model for CreateMachineRequest.
 type CreateMachineRequest struct {
 	Agent           *bool   `json:"agent,omitempty"`
+	AutoStart       *bool   `json:"auto_start,omitempty"`
 	Bridge          *string `json:"bridge,omitempty"`
 	Cdrom           *string `json:"cdrom,omitempty"`
 	CiPassword      *string `json:"ciPassword,omitempty"`
@@ -81,7 +82,6 @@ type CreateMachineRequest struct {
 	Memory          *int    `json:"memory,omitempty"`
 	Name            string  `json:"name"`
 	Node            string  `json:"node"`
-	Onboot          *bool   `json:"onboot,omitempty"`
 	OsType          *string `json:"osType,omitempty"`
 	SearchDomain    *string `json:"searchDomain,omitempty"`
 	SshKeys         *string `json:"sshKeys,omitempty"`
@@ -141,6 +141,8 @@ type Machine struct {
 
 // MachineDetail defines model for MachineDetail.
 type MachineDetail struct {
+	// AutoStart Whether the machine starts when its node boots
+	AutoStart      *bool            `json:"auto_start,omitempty"`
 	Cores          *int             `json:"cores,omitempty"`
 	Cpu            *float64         `json:"cpu,omitempty"`
 	Cpus           *int             `json:"cpus,omitempty"`
@@ -153,14 +155,11 @@ type MachineDetail struct {
 	Name           string           `json:"name"`
 	NetworkDevices *[]NetworkDevice `json:"network_devices,omitempty"`
 	Node           *string          `json:"node,omitempty"`
-
-	// Onboot Whether the machine starts when its node boots
-	Onboot  *bool   `json:"onboot,omitempty"`
-	OsType  *string `json:"osType,omitempty"`
-	Sockets *int    `json:"sockets,omitempty"`
-	Status  *string `json:"status,omitempty"`
-	Tags    *string `json:"tags,omitempty"`
-	Uptime  *int64  `json:"uptime,omitempty"`
+	OsType         *string          `json:"osType,omitempty"`
+	Sockets        *int             `json:"sockets,omitempty"`
+	Status         *string          `json:"status,omitempty"`
+	Tags           *string          `json:"tags,omitempty"`
+	Uptime         *int64           `json:"uptime,omitempty"`
 }
 
 // MemoryInfo defines model for MemoryInfo.
@@ -316,12 +315,12 @@ type TaskResult struct {
 
 // UpdateMachineRequest defines model for UpdateMachineRequest.
 type UpdateMachineRequest struct {
+	AutoStart   *bool   `json:"auto_start,omitempty"`
 	Cores       *int    `json:"cores,omitempty"`
 	Delete      *string `json:"delete,omitempty"`
 	Description *string `json:"description,omitempty"`
 	Memory      *int    `json:"memory,omitempty"`
 	Name        *string `json:"name,omitempty"`
-	Onboot      *bool   `json:"onboot,omitempty"`
 	Tags        *string `json:"tags,omitempty"`
 }
 

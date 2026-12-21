@@ -19,6 +19,6 @@ func refresh(
 		return
 	}
 
-	errors.LogOnError(os.WriteFile(marker, nil, 0644))
-	errors.LogOnError(os.Chtimes(marker, now, now))
+	errors.Log(os.WriteFile(marker, nil, 0644))
+	errors.Log(os.Chtimes(marker, now, now))
 }

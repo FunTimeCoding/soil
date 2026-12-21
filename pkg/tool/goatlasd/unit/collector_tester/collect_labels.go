@@ -15,7 +15,7 @@ func (o *Tester) CollectLabels(f *mock_client.Client) []*workload.Workload {
 		context.Background(),
 		nil,
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

@@ -10,5 +10,5 @@ func Copy(
 	destination io.Writer,
 ) {
 	_, e := io.Copy(destination, source)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

@@ -3,7 +3,7 @@ package service
 import (
 	"github.com/funtimecoding/soil/pkg/time/window"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goflightd/store/event"
+	"github.com/funtimecoding/soil/pkg/tool/goflightd/model/event"
 )
 
 func (s *Service) Events(

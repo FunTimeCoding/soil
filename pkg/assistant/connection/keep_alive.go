@@ -15,7 +15,7 @@ func (c *Connection) keepAlive(x context.Context) {
 		case <-x.Done():
 			return
 		case <-t.C:
-			if c.Ping() != nil {
+			if c.Ping(x) != nil {
 				c.Close()
 
 				return

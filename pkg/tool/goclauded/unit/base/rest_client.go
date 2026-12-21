@@ -17,7 +17,7 @@ func (s *Server) RESTClient() *client.ClientWithResponses {
 			web.BearerEditor(generativeConstant.ModelContextTestToken),
 		),
 	)
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 
 	return c
 }

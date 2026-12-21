@@ -14,7 +14,7 @@ func collect(
 	o *option.Release,
 ) []response.Release {
 	result, e := c.Releases(x, o.Organization, o.Query, o.Limit)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

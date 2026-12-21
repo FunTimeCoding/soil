@@ -10,5 +10,5 @@ func (c *Client) MustDeletePackage(
 	project int64,
 	repository int64,
 ) {
-	errors.PanicOnError(c.DeletePackage(x, project, repository))
+	errors.Panic(c.DeletePackage(x, project, repository))
 }

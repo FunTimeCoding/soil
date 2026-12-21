@@ -21,7 +21,7 @@ func New(
 		}
 
 		if !open {
-			errors.PanicOnError(w.Close())
+			errors.Panic(w.Close())
 		}
 	}()
 	result := &Stream{reader: r, writer: w, ending: ending}

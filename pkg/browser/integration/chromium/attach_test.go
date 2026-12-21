@@ -17,9 +17,9 @@ func TestProtocolSecondCallOnFreshTargetCompletes(t *testing.T) {
 		s.Client,
 		identifier,
 	).WithTimeout(constant.ChromiumFixtureEventTimeout)
-	assert.FatalOnError(t, p.ResumePage(t.Context()))
+	assert.NoError(t, p.ResumePage(t.Context()))
 	var sum int
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		p.Evaluate(t.Context(), constant.ChromiumFixtureSum, &sum),
 	)
@@ -35,7 +35,7 @@ func TestProtocolCallAfterNeedReloadCompletes(t *testing.T) {
 	).WithTimeout(constant.ChromiumFixtureEventTimeout)
 	p.NeedReload(t.Context(), s.Locator(constant.ChromiumFixtureQuietRoute))
 	var sum int
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		p.Evaluate(t.Context(), constant.ChromiumFixtureSum, &sum),
 	)
@@ -47,7 +47,7 @@ func TestProtocolCallAfterActivateCompletes(t *testing.T) {
 	identifier := s.OpenTab(constant.ChromiumFixtureQuietRoute)
 	s.Client.Activate(t.Context(), identifier)
 	var sum int
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		protocol.NewIdentifier(
 			s.Client,

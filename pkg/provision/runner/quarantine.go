@@ -15,7 +15,7 @@ func (r *Runner) quarantine() {
 		constant.RunnerQuarantineSuffix,
 		time.Now().UTC().Format(constant.RunnerQuarantineFormat),
 	)
-	errors.PanicOnError(os.Rename(r.cloneDirectory, target))
+	errors.Panic(os.Rename(r.cloneDirectory, target))
 	r.reporter.CaptureException(
 		fmt.Errorf("repository quarantined: %s", target),
 	)

@@ -15,12 +15,13 @@ func (s *Service) SearchUsers(
 		x,
 		s.guard,
 		func(y context.Context) ([]*model.User, error) {
-			return s.mattermost.SearchUsers(
-				y,
-				s.mattermost.DefaultTeam(),
-				query,
-				limit,
-			)
+			t, e := s.mattermost.DefaultTeam(y)
+
+			if e != nil {
+				return nil, e
+			}
+
+			return s.mattermost.SearchUsers(y, t, query, limit)
 		},
 	)
 }

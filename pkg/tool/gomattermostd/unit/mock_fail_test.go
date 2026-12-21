@@ -22,6 +22,6 @@ func TestMockReactionsFailOnTheirOwn(t *testing.T) {
 		"charlie",
 		&client.GetChannelPostsParams{Since: time.Time{}},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, posts)
 }

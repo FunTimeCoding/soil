@@ -22,7 +22,7 @@ func (o *Tester) SubscribeStream(
 			WithParameter(constant.Subscriber, name).
 			WithParameter(constant.Kinds, kinds),
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	events := make(chan Event, 50)
 	go func() {
 		scanner := bufio.NewScanner(response.Body)

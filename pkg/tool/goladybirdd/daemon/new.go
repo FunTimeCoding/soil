@@ -1,10 +1,10 @@
 package daemon
 
 import (
-	"context"
+	"crypto/rand"
 	browserConstant "github.com/funtimecoding/soil/pkg/browser/constant"
+	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/ladybird_option"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/message"
-	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/event/notifier"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
@@ -12,15 +12,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/external/navigation_tracker"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/external/tab_tracker"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/model_context"
-	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/navigation"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/option"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/service/browser"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/service/cleaner"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/service/whitelist"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/store"
-	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/tab_map"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/web"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/worker/reply_consumer"
 	"time"
@@ -37,26 +37,29 @@ func New(
 	n := notifier.New()
 	v := whitelist.New(store.New(d), profileDatabase(o.ProfilePath), n)
 	cleanProfile(v, l, r)
-	w := navigation.New(constant.NavigationWindow, constant.NavigationLimit)
-	m := tab_map.New(o.CleanDelay, time.Now)
+	w := navigation_tracker.New(
+		constant.NavigationWindow,
+		constant.NavigationLimit,
+	)
+	m := tab_tracker.New(o.CleanDelay, time.Now)
 	messages := make(chan *message.Reply, constant.CredentialQueue)
 	blocked := make(chan *message.Reply, constant.BlockedQueue)
-	c := o.Client(dispatch(w, m, messages, blocked))
-	x := context.Background()
-	errors.PanicOnError(c.Subscribe(x, navigation.Events()...))
-	errors.PanicOnError(
-		c.Subscribe(
-			x,
-			browserConstant.LadybirdDestroyedEvent,
-			browserConstant.LadybirdRequestEvent,
-		),
+	p := ladybird_option.New()
+	p.Event = dispatch(w, m, messages, blocked)
+	p.Events = append(
+		navigation_tracker.Events(),
+		browserConstant.LadybirdDestroyedEvent,
+		browserConstant.LadybirdRequestEvent,
 	)
 	secret := ""
 
 	if o.Credential != nil {
-		secret = installCredential(x, c)
+		secret = rand.Text()[:constant.CredentialSecret]
+		p.Events = append(p.Events, browserConstant.LadybirdMessageEvent)
+		p.Preloads = append(p.Preloads, credentialPreload(secret))
 	}
 
+	c := o.Client(p)
 	g := peer.New(constant.LadybirdPeer, c.Address(), c, l, r)
 	k := cleaner.New(c, g, v, m)
 	result := &Daemon{

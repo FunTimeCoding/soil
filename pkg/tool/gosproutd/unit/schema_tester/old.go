@@ -16,7 +16,7 @@ import (
 func Old(t *testing.T) *gorm.DB {
 	t.Helper()
 	d := lite.NewMemory()
-	errors.PanicOnError(
+	errors.Panic(
 		d.AutoMigrate(seed.Stub(), decision.Stub(), frame.Stub(), turn.Stub()),
 	)
 	created := map[string]string{
@@ -53,7 +53,7 @@ func Old(t *testing.T) *gorm.DB {
 		constant.FixtureOldSeedRow,
 		constant.FixtureOldDecisionRow,
 	} {
-		errors.PanicOnError(d.Exec(s).Error)
+		errors.Panic(d.Exec(s).Error)
 	}
 
 	return d

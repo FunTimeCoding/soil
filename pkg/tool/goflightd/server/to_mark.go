@@ -3,7 +3,7 @@ package server
 import (
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/goflightd/store/mark"
+	"github.com/funtimecoding/soil/pkg/tool/goflightd/model/mark"
 )
 
 func toMark(v mark.Mark) *server.MarkResponse {

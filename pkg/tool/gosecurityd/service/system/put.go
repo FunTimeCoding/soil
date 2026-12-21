@@ -3,13 +3,13 @@ package system
 import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/installed"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/installed_package"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
 )
 
 func (s *Service) Put(
 	v *system.System,
-	packages []installed.Installed,
+	packages []installed_package.Package,
 ) error {
 	if !constant.SystemNamePattern.MatchString(v.Name) {
 		return validation.New("system name malformed: %s", v.Name)

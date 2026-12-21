@@ -28,7 +28,11 @@ func (c *Client) RequireFresh(
 		}
 
 		if r.Method != http.MethodGet {
-			http.Error(w, constant.RecentSignInRequired, http.StatusForbidden)
+			http.Error(
+				w,
+				constant.RecentAuthenticationRequired,
+				http.StatusForbidden,
+			)
 
 			return
 		}
@@ -37,7 +41,7 @@ func (c *Client) RequireFresh(
 			w,
 			r,
 			join.Empty(
-				c.signInPath,
+				c.loginPath,
 				stringsConstant.Question,
 				url.Values{
 					constant.ReturnParameter: {r.URL.RequestURI()},

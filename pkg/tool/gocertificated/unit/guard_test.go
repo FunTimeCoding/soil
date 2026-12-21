@@ -11,5 +11,5 @@ func TestGuard(t *testing.T) {
 	c.VerifyGuarded(t, "/api/certificates")
 	c.VerifyFavicon(t)
 	c.VerifyModelContext(t)
-	c.VerifySignIn(t)
+	c.VerifyLogin(t)
 }

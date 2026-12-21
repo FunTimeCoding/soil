@@ -26,7 +26,7 @@ func TestFindingObserverPublishesEveryKind(t *testing.T) {
 	)
 	defer g.Close()
 	r.MustRegister(g)
-	g.Poll()
+	g.Poll(t.Context())
 
 	for _, kind := range constant.FindingKinds {
 		assert.Float(t, 0, finding_tester.Findings(t, r, kind))
@@ -37,7 +37,7 @@ func TestFindingObserverCountsItemsNotFindings(t *testing.T) {
 	s := service_tester.New(t)
 
 	for range 3 {
-		assert.FatalOnError(
+		assert.NoError(
 			t,
 			s.Store.Store.PushQueue(
 				"",
@@ -57,13 +57,13 @@ func TestFindingObserverCountsItemsNotFindings(t *testing.T) {
 	)
 	defer g.Close()
 	r.MustRegister(g)
-	g.Poll()
+	g.Poll(t.Context())
 	assert.Float(t, 3, finding_tester.Findings(t, r, constant.UnownedQueue))
 }
 
 func TestFindingObserverResetsWhenFindingResolves(t *testing.T) {
 	s := service_tester.New(t)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Store.PushQueue(
 			"",
@@ -81,13 +81,13 @@ func TestFindingObserverResetsWhenFindingResolves(t *testing.T) {
 	)
 	defer g.Close()
 	r.MustRegister(g)
-	g.Poll()
+	g.Poll(t.Context())
 	assert.Float(t, 1, finding_tester.Findings(t, r, constant.UnownedQueue))
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Store.DeletePendingQueue("", "Nobody", constant.QueueTimeout),
 	)
-	g.Poll()
+	g.Poll(t.Context())
 	assert.Float(t, 0, finding_tester.Findings(t, r, constant.UnownedQueue))
 }
 
@@ -102,6 +102,6 @@ func TestFindingObserverReportsFailedPoll(t *testing.T) {
 		m,
 	)
 	defer g.Close()
-	g.Poll()
+	g.Poll(t.Context())
 	assert.Count(t, 1, m.Events())
 }

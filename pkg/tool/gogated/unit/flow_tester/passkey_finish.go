@@ -30,7 +30,7 @@ func (o *Tester) PasskeyFinish(
 	)
 	defer errors.PanicClose(result.Body)
 	body, e := io.ReadAll(result.Body)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result.StatusCode, result.Header.Get("Location"), string(body)
 }

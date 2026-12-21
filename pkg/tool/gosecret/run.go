@@ -26,7 +26,7 @@ func Run(
 	console.Format("Found %d secret manifest(s)\n", len(secrets))
 	var (
 		processed  int
-		inSync     int
+		matches    int
 		fails      []string
 		mismatches []string
 	)
@@ -63,7 +63,7 @@ func Run(
 			}
 		case constant.Encode:
 			if s.InSync {
-				inSync++
+				matches++
 			} else {
 				console.Format("✓ %s <- %s\n", path, s.DecodedPath)
 			}
@@ -96,8 +96,8 @@ func Run(
 	case constant.Encode:
 		console.Format(
 			"\nEncoded %d secret(s), %d in sync\n",
-			processed-inSync,
-			inSync,
+			processed-matches,
+			matches,
 		)
 	default:
 		console.Format("\nProcessed %d secret(s)\n", processed)

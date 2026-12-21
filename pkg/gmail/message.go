@@ -7,7 +7,7 @@ import (
 
 func (c *Client) Message(m *gmail.Message) *gmail.Message {
 	result, e := c.service.Users.Messages.Get("me", m.Id).Do()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -18,7 +18,7 @@ func (s *Server) GetSnippet(
 		return s.answer(x, e)
 	}
 
-	b, e := s.service.GetSnippet(instance, a.Name)
+	b, e := s.service.GetSnippet(x, instance, a.Name)
 
 	if e != nil {
 		return s.answer(x, e)

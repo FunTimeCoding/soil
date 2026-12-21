@@ -15,7 +15,7 @@ func (o *Tester) WriteTranscript(
 	name string,
 ) {
 	o.t.Helper()
-	errors.PanicOnError(
+	errors.Panic(
 		os.WriteFile(
 			filepath.Join(
 				o.Harbor,

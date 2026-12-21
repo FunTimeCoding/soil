@@ -2,13 +2,13 @@ package score
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/mirror"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/score_mirror"
 	"time"
 )
 
 func (s *Service) fill(
 	x context.Context,
-	m *mirror.Mirror,
+	m *score_mirror.Mirror,
 	now time.Time,
 ) error {
 	if m.Start == 0 {

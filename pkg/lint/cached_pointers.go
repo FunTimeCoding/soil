@@ -25,7 +25,7 @@ func cachedPointers(
 		reader io.Reader,
 	) *file_report.Report {
 		b, e := io.ReadAll(reader)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 		content := string(b)
 		cached, found := o.Resolved.Find(repo.Root, p, content)
 

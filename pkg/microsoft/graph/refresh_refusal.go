@@ -19,7 +19,7 @@ func refreshRefusal(e error) error {
 	case constant.ExpiredGrant, constant.InteractionRequired:
 		return not_configured.Format(
 			"%s: %s",
-			constant.SignInExpired,
+			constant.AuthenticationExpired,
 			refusalCode(r),
 		)
 	case constant.InvalidClient, constant.UnauthorizedClient:

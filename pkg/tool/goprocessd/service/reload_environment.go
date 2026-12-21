@@ -1,5 +1,7 @@
 package service
 
-func (s *Service) ReloadEnvironment() error {
-	return s.supervisor.ReloadEnvironment()
+import "context"
+
+func (s *Service) ReloadEnvironment(x context.Context) error {
+	return s.supervisor.ReloadEnvironment(x)
 }

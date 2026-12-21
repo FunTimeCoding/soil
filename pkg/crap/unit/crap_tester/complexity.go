@@ -17,7 +17,7 @@ func (o *Tester) Complexity(body string) int {
 		join.Empty("package p\n\n", body),
 		0,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return complexity.Complexity(file.Decls[0].(*ast.FuncDecl))
 }

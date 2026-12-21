@@ -10,8 +10,8 @@ func New(
 	host string,
 	token string,
 ) *Client {
-	errors.FatalOnEmpty(host, "host")
-	errors.FatalOnEmpty(token, "token")
+	errors.ExitMissing(host, "host")
+	errors.ExitMissing(token, "token")
 
 	return &Client{basic: basic.New(locator.New(host), token)}
 }

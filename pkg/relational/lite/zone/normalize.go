@@ -9,7 +9,7 @@ import (
 
 func Normalize(d *sql.DB) {
 	var count int
-	errors.PanicOnError(
+	errors.Panic(
 		d.QueryRow(
 			constant.LiteTableExistsQuery,
 			constant.LiteUniversalTable,
@@ -21,7 +21,7 @@ func Normalize(d *sql.DB) {
 	}
 
 	t, e := d.Begin()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer rollback(t)
 
 	for _, table := range names(t, constant.LiteTableQuery) {
@@ -29,7 +29,7 @@ func Normalize(d *sql.DB) {
 			_, f := t.Exec(
 				fmt.Sprintf(constant.LiteUniversalQuery, table, column),
 			)
-			errors.PanicOnError(f)
+			errors.Panic(f)
 		}
 	}
 
@@ -39,6 +39,6 @@ func Normalize(d *sql.DB) {
 			constant.LiteUniversalTable,
 		),
 	)
-	errors.PanicOnError(e)
-	errors.PanicOnError(t.Commit())
+	errors.Panic(e)
+	errors.Panic(t.Commit())
 }

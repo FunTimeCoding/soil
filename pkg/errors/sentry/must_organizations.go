@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustOrganizations(x context.Context) []response.Organization {
 	result, e := c.Organizations(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

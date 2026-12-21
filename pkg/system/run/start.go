@@ -20,6 +20,10 @@ func (r *Run) Start(
 		fmt.Printf("Run: %s\n", join.Space(s...))
 	}
 
+	if r.registry != nil {
+		x = context.WithoutCancel(x)
+	}
+
 	c := r.build(x, s...)
 	var stdout bytes.Buffer
 	var stderr bytes.Buffer
@@ -60,7 +64,7 @@ func (r *Run) Start(
 	}
 
 	if r.Panic && e != nil {
-		soilErrors.PanicOnError(r.Error)
+		soilErrors.Panic(r.Error)
 	}
 
 	return r.OutputString

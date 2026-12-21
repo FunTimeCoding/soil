@@ -6,5 +6,5 @@ import (
 )
 
 func (t *Tester) WriteProcfile(content string) {
-	errors.PanicOnError(os.WriteFile(t.ProcfilePath, []byte(content), 0644))
+	errors.Panic(os.WriteFile(t.ProcfilePath, []byte(content), 0644))
 }

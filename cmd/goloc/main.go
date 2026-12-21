@@ -43,7 +43,7 @@ func main() {
 			a.Parse()
 			o := option.New()
 			o.Notation = a.GetBoolean(argumentConstant.Notation)
-			o.ByFile = a.GetBoolean(argumentConstant.File)
+			o.FileBreakdown = a.GetBoolean(argumentConstant.File)
 			o.Verbose = a.GetBoolean(argumentConstant.Verbose)
 			o.Skips = a.Slice(argumentConstant.Skip)
 			o.Languages = a.Slice(argumentConstant.Language)

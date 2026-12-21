@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustTabs(x context.Context) []*tab.Tab {
 	result, e := c.Tabs(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

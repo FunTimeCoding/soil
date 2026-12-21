@@ -8,11 +8,17 @@ import (
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/message"
 )
 
-func (c *Client) readLoop(connection *websocket.Conn) {
+func (c *Client) readLoop(
+	x context.Context,
+	connection *websocket.Conn,
+	lost chan struct{},
+) {
+	defer c.lose(connection, lost)
+
 	for {
 		r := message.NewReply()
 
-		if e := wsjson.Read(context.Background(), connection, r); e != nil {
+		if e := wsjson.Read(x, connection, r); e != nil {
 			return
 		}
 

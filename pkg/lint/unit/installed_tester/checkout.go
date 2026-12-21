@@ -18,10 +18,10 @@ func (o *Tester) Checkout(
 ) string {
 	o.t.Helper()
 	result := filepath.Join(o.parent, directory)
-	assert.FatalOnError(o.t, os.MkdirAll(result, 0o755))
+	assert.NoError(o.t, os.MkdirAll(result, 0o755))
 
 	for _, c := range commands {
-		assert.FatalOnError(
+		assert.NoError(
 			o.t,
 			os.MkdirAll(
 				filepath.Join(result, constant.CommandDirectory, c),
@@ -32,14 +32,14 @@ func (o *Tester) Checkout(
 
 	var b strings.Builder
 	_, e := fmt.Fprintf(&b, "module %s\n", module)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	for _, r := range required {
 		_, f := fmt.Fprintf(&b, "require %s v0.0.0\n", r)
-		assert.FatalOnError(o.t, f)
+		assert.NoError(o.t, f)
 	}
 
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		os.WriteFile(
 			filepath.Join(result, goModConstant.ModFile),

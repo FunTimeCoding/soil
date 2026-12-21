@@ -1,11 +1,13 @@
 package service
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 )
 
 func (s *Service) CreateSnippet(
+	x context.Context,
 	instance string,
 	name string,
 	content string,
@@ -20,7 +22,7 @@ func (s *Service) CreateSnippet(
 		return "", validation.New("content is required")
 	}
 
-	c, e := s.shells.Client(instance)
+	c, e := s.shell(x, instance)
 
 	if e != nil {
 		return "", e

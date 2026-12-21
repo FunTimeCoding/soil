@@ -13,16 +13,16 @@ import (
 func TestPasskeySignInBeginStoresChallenge(t *testing.T) {
 	b := base.New(t)
 	session, e := b.Service().CreateLoginSession("query")
-	assert.FatalOnError(t, e)
-	assertion, f := b.Service().BeginPasskeySignIn(
+	assert.NoError(t, e)
+	assertion, f := b.Service().BeginPasskeyAuthentication(
 		session,
 		protocol.MediationDefault,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	stored, g := b.Store().TakePasskeyChallenge(session)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	var result webauthn.SessionData
-	assert.FatalOnError(t, notation.Decode(stored, &result))
+	assert.NoError(t, notation.Decode(stored, &result))
 	assert.String(t, assertion.Response.Challenge.String(), result.Challenge)
 	assert.Count(t, 0, result.UserID)
 	assert.String(t, "localhost", assertion.Response.RelyingPartyID)
@@ -33,17 +33,17 @@ func TestPasskeySignInBeginStoresChallenge(t *testing.T) {
 func TestPasskeySignInConditionalBeginAsksAutofill(t *testing.T) {
 	b := base.New(t)
 	session, e := b.Service().CreateLoginSession("query")
-	assert.FatalOnError(t, e)
-	assertion, f := b.Service().BeginPasskeySignIn(
+	assert.NoError(t, e)
+	assertion, f := b.Service().BeginPasskeyAuthentication(
 		session,
 		protocol.MediationConditional,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "conditional", string(assertion.Mediation))
 }
 
 func TestPasskeySignInBeginUnknownSessionNotFound(t *testing.T) {
-	_, e := base.New(t).Service().BeginPasskeySignIn(
+	_, e := base.New(t).Service().BeginPasskeyAuthentication(
 		"missing",
 		protocol.MediationDefault,
 	)

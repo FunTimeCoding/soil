@@ -28,9 +28,7 @@ func customFieldFlag(c *cobra.Command) func() *map[string]any {
 			field, values, okay := strings.Cut(a, "=")
 
 			if !okay || field == "" {
-				errors.PanicOnError(
-					unexpected.Format("not field=values: %s", a),
-				)
+				errors.Panic(unexpected.Format("not field=values: %s", a))
 			}
 
 			selected := []string{}

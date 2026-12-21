@@ -15,7 +15,7 @@ import (
 func TestReplaceAppliesEveryBlock(t *testing.T) {
 	path := goreplace_tester.Target(t, "alpha\nbeta\ngamma\n")
 	var out bytes.Buffer
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		goreplace.Run(
 			path,
@@ -32,7 +32,7 @@ func TestReplaceAppliesEveryBlock(t *testing.T) {
 func TestReplaceDryRunWritesNothing(t *testing.T) {
 	path := goreplace_tester.Target(t, "alpha\nbeta\n")
 	var out bytes.Buffer
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		goreplace.Run(
 			path,
@@ -100,7 +100,7 @@ func TestReplaceMatchesAgainstOriginal(t *testing.T) {
 
 func TestReplaceDeletesWholeLine(t *testing.T) {
 	path := goreplace_tester.Target(t, "alpha\nbeta\ngamma\n")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		goreplace.Run(
 			path,
@@ -169,8 +169,8 @@ func TestReplaceRefusesMissingDivider(t *testing.T) {
 
 func TestReplaceKeepsFileMode(t *testing.T) {
 	path := goreplace_tester.Target(t, "alpha\n")
-	assert.FatalOnError(t, os.Chmod(path, 0o755))
-	assert.FatalOnError(
+	assert.NoError(t, os.Chmod(path, 0o755))
+	assert.NoError(
 		t,
 		goreplace.Run(
 			path,
@@ -180,14 +180,14 @@ func TestReplaceKeepsFileMode(t *testing.T) {
 		),
 	)
 	i, e := os.Stat(path)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "-rwxr-xr-x", i.Mode().String())
 }
 
 func TestSpanUntilDeletesSectionAndKeepsEnd(t *testing.T) {
 	path := goreplace_tester.Target(t, "# a\n\n## Alfa\nx\ny\n\n## Bravo\nz\n")
 	var out bytes.Buffer
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		goreplace.Run(
 			path,
@@ -211,7 +211,7 @@ func TestSpanUntilDeletesSectionAndKeepsEnd(t *testing.T) {
 
 func TestSpanUntilKeepsEndOnItsOwnLine(t *testing.T) {
 	path := goreplace_tester.Target(t, "## Alfa\nold\n## Bravo\n")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		goreplace.Run(
 			path,
@@ -234,7 +234,7 @@ func TestSpanUntilKeepsEndOnItsOwnLine(t *testing.T) {
 
 func TestSpanThroughRemovesEnd(t *testing.T) {
 	path := goreplace_tester.Target(t, "a charlie b. delta. tail\n")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		goreplace.Run(
 			path,
@@ -253,7 +253,7 @@ func TestSpanThroughRemovesEnd(t *testing.T) {
 
 func TestSpanToEndReplacesRest(t *testing.T) {
 	path := goreplace_tester.Target(t, "keep\n## Echo\nold\n")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		goreplace.Run(
 			path,
@@ -275,7 +275,7 @@ func TestSpanTakesFirstEndAfterStart(t *testing.T) {
 		t,
 		"## End\n## Start\nx\n## End\ny\n## End\n",
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		goreplace.Run(
 			path,
@@ -350,7 +350,7 @@ func TestSpanRefusesTextAfterToEnd(t *testing.T) {
 func TestAfterInsertsBelowAnchorLine(t *testing.T) {
 	path := goreplace_tester.Target(t, "| a | 1 |\n| b | 2 |\n")
 	var out bytes.Buffer
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		goreplace.Run(
 			path,
@@ -373,7 +373,7 @@ func TestAfterInsertsBelowAnchorLine(t *testing.T) {
 
 func TestAfterLastLineWithoutNewline(t *testing.T) {
 	path := goreplace_tester.Target(t, "alpha\nbeta")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		goreplace.Run(
 			path,
@@ -387,7 +387,7 @@ func TestAfterLastLineWithoutNewline(t *testing.T) {
 
 func TestBeforeInsertsAboveAnchorLine(t *testing.T) {
 	path := goreplace_tester.Target(t, "alpha\n| **Foxtrot** | | |\n")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		goreplace.Run(
 			path,
@@ -409,7 +409,7 @@ func TestBeforeInsertsAboveAnchorLine(t *testing.T) {
 
 func TestInsertAtSpanStartIsNoOverlap(t *testing.T) {
 	path := goreplace_tester.Target(t, "a\n## S\nx\n## E\n")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		goreplace.Run(
 			path,

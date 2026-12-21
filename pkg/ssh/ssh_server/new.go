@@ -17,15 +17,15 @@ func New(
 ) *Server {
 	t.Helper()
 	_, key, e := ed25519.GenerateKey(rand.Reader)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	signer, e := ssh.NewSignerFromKey(key)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	curve, e := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	second, e := ssh.NewSignerFromKey(curve)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	l, e := net.Listen("tcp", "127.0.0.1:0")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	result := &Server{
 		t:        t,
 		listener: l,

@@ -13,7 +13,7 @@ func (r *Run) Begin(
 ) face.Process {
 	c := r.build(x, s...)
 	p := process.NewPiped(c)
-	errors.PanicOnError(c.Start())
+	errors.Panic(c.Start())
 
 	return p
 }

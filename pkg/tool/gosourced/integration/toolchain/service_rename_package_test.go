@@ -20,7 +20,7 @@ func TestRenamePackage(t *testing.T) {
 		"depot",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(
 		t,
@@ -61,7 +61,7 @@ func TestRenamePackageShadowed(t *testing.T) {
 		"depot",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "taken")
 }
@@ -75,7 +75,7 @@ func TestRenamePackageSameName(t *testing.T) {
 		"store",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "already named")
 }

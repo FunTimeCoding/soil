@@ -15,7 +15,7 @@ func TestClientAndItsMockShareFace(t *testing.T) {
 		&rest.Config{Host: "https://kubernetes.test"},
 		constant.ServiceAccountCluster,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	faces := []face.KubernetesClient{c, mock_client.New()}
 	assert.Count(t, 2, faces)
 }

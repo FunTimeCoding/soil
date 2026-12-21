@@ -7,7 +7,7 @@ import (
 	githubConstant "github.com/funtimecoding/soil/pkg/github/constant"
 	"github.com/funtimecoding/soil/pkg/github/release"
 	"github.com/funtimecoding/soil/pkg/project"
-	semverTrim "github.com/funtimecoding/soil/pkg/semver"
+	"github.com/funtimecoding/soil/pkg/semantic_version"
 	"github.com/funtimecoding/soil/pkg/system"
 	"path/filepath"
 )
@@ -36,7 +36,7 @@ func updateContainerFile(
 		),
 		v,
 	); r != nil {
-		d = project.ReplaceDelveVersion(d, semverTrim.Trim(r.Name))
+		d = project.ReplaceDelveVersion(d, semantic_version.Trim(r.Name))
 	}
 
 	system.SaveFile(filepath.Join(directory, file), d)

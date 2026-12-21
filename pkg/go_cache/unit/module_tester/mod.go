@@ -9,7 +9,7 @@ import (
 
 func (t *Tester) Mod(content string) {
 	t.t.Helper()
-	assert.FatalOnError(
+	assert.NoError(
 		t.t,
 		os.WriteFile(
 			filepath.Join(t.Root, goModConstant.ModFile),

@@ -21,7 +21,7 @@ func TestRenameRewritesReplacingModule(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	source := system_tester.New(t).Read(library, "lib.go")
 	assert.StringContains(t, "func Write(prefix string) string {", source)
@@ -49,7 +49,7 @@ func TestRenameFieldReachesReplacingModuleThroughAnotherPackage(t *testing.T) {
 		"Shape",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(
 		t,
@@ -70,7 +70,7 @@ func TestRenameDryRunLeavesReplacingModuleUntouched(t *testing.T) {
 		"",
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(t, source, o.Read("pkg/user/user.go"))
 	assert.Integer(t, 3, len(r.Entries))
@@ -94,7 +94,7 @@ func TestRenameRefusesUnexportingWhatReplacingModuleUses(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	assert.StringContains(
 		t,
@@ -139,7 +139,7 @@ func TestRenameSkipsReplacingModuleThatDoesNotReach(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(
 		t,

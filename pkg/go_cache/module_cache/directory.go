@@ -17,7 +17,7 @@ func Directory() string {
 
 	if p == "" {
 		h, e := os.UserHomeDir()
-		errors.PanicOnError(e)
+		errors.Panic(e)
 		p = filepath.Join(h, constant.PathFolder)
 	}
 

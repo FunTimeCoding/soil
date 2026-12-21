@@ -11,7 +11,7 @@ func (s *Store) TurnCount(
 	author constant.Author,
 ) int64 {
 	var result int64
-	errors.PanicOnError(
+	errors.Panic(
 		s.mapper.Model(turn.Stub()).Where(
 			"decision_identifier = ? AND author = ?",
 			identifier,

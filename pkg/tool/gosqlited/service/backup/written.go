@@ -3,7 +3,7 @@ package backup
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/relational/types/backup"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/backup_file"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/external/sqlite_file"
 	"time"
 )
 
@@ -22,7 +22,7 @@ func (s *Service) written(
 		return nil, f
 	}
 
-	tables, g := backup_file.Check(x, path)
+	tables, g := sqlite_file.Check(x, path)
 
 	if g != nil {
 		return nil, g

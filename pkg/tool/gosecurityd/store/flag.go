@@ -3,7 +3,7 @@ package store
 import (
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/flag"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/flag"
 )
 
 func (s *Store) Flag(subject string) (*flag.Flag, error) {

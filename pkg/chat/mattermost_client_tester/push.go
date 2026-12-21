@@ -18,11 +18,8 @@ func (t *Tester) Push(v *model.WebSocketEvent) {
 	}
 
 	b, e := v.ToJSON()
-	assert.FatalOnError(t.t, e)
+	assert.NoError(t.t, e)
 	t.mutex.Lock()
 	defer t.mutex.Unlock()
-	assert.FatalOnError(
-		t.t,
-		t.connection.WriteMessage(websocket.TextMessage, b),
-	)
+	assert.NoError(t.t, t.connection.WriteMessage(websocket.TextMessage, b))
 }

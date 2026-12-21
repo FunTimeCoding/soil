@@ -69,6 +69,6 @@ func TestMergeRequestsAllStatesWithFilter(t *testing.T) {
 		constant.FixtureInstance,
 		f,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, result)
 }

@@ -19,7 +19,6 @@ type ChromiumClient interface {
 		x context.Context,
 		identifier string,
 	) error
-	Context() context.Context
 	CreateTab(
 		x context.Context,
 		l string,
@@ -34,10 +33,6 @@ type ChromiumClient interface {
 		x context.Context,
 		steps ...chromedp.Action[chromedp.Void],
 	) error
-	RunContext(
-		o context.Context,
-		steps ...chromedp.Action[chromedp.Void],
-	) error
 	HostTab(
 		x context.Context,
 		s string,
@@ -45,6 +40,7 @@ type ChromiumClient interface {
 	Tabs(x context.Context) ([]*tab.Tab, error)
 	TargetContext(identifier string) (context.Context, error)
 	TargetCount() int
+	Start(x context.Context)
 	Targets(x context.Context) ([]*target.Info, error)
 	Wake(
 		x context.Context,

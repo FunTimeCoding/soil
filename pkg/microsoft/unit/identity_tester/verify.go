@@ -11,14 +11,14 @@ func (o *Tester) Verify(
 ) *Claims {
 	o.t.Helper()
 	p, e := oidc.NewProvider(o.t.Context(), o.Server.Issuer())
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	verified, e := p.Verifier(&oidc.Config{ClientID: client}).Verify(
 		o.t.Context(),
 		token,
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	var result Claims
-	assert.FatalOnError(o.t, verified.Claims(&result))
+	assert.NoError(o.t, verified.Claims(&result))
 
 	return &result
 }

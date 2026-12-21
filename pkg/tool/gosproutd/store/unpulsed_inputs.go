@@ -8,7 +8,7 @@ import (
 
 func (s *Store) UnpulsedInputs(session string) []*decision.Decision {
 	var result []*decision.Decision
-	errors.PanicOnError(
+	errors.Panic(
 		s.mapper.Where(
 			"session = ? AND input_time IS NOT NULL AND read_time IS NULL AND pulse_time IS NULL",
 			session,

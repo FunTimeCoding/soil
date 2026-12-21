@@ -3,20 +3,24 @@ package store
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/relational"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/installed"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/installed_package"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
 	"gorm.io/gorm"
+	"slices"
 )
 
 func (s *Store) PutSystem(
 	v *system.System,
-	packages []installed.Installed,
+	packages []installed_package.Package,
 ) error {
-	return s.database.Transaction(
+	return relational.WriteSerializable(
+		s.database,
 		func(t *gorm.DB) error {
+			stored := *v
+			rows := slices.Clone(packages)
 			var existing system.System
 			found, e := relational.FindOne(
-				t.Where(map[string]any{"name": v.Name}),
+				t.Where(map[string]any{"name": stored.Name}),
 				&existing,
 			)
 
@@ -25,30 +29,30 @@ func (s *Store) PutSystem(
 			}
 
 			if found {
-				v.Identifier = existing.Identifier
-				v.CreateTime = existing.CreateTime
+				stored.Identifier = existing.Identifier
+				stored.CreateTime = existing.CreateTime
 			}
 
-			if f := t.Save(v).Error; f != nil {
+			if f := t.Save(&stored).Error; f != nil {
 				return fmt.Errorf("save system: %w", f)
 			}
 
 			if g := t.Where(
-				map[string]any{"system_identifier": v.Identifier},
-			).Delete(installed.Stub()).Error; g != nil {
+				map[string]any{"system_identifier": stored.Identifier},
+			).Delete(installed_package.Stub()).Error; g != nil {
 				return fmt.Errorf("clear packages: %w", g)
 			}
 
-			for i := range packages {
-				packages[i].Identifier = 0
-				packages[i].SystemIdentifier = v.Identifier
+			for i := range rows {
+				rows[i].Identifier = 0
+				rows[i].SystemIdentifier = stored.Identifier
 			}
 
-			if len(packages) == 0 {
+			if len(rows) == 0 {
 				return nil
 			}
 
-			if h := t.CreateInBatches(packages, 500).Error; h != nil {
+			if h := t.CreateInBatches(rows, 500).Error; h != nil {
 				return fmt.Errorf("save packages: %w", h)
 			}
 

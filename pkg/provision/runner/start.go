@@ -11,5 +11,5 @@ func (r *Runner) Start(x context.Context) {
 	}
 
 	r.started = true
-	go r.run()
+	go r.run(r.scope.Open(x))
 }

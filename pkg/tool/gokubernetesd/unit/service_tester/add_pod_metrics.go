@@ -48,5 +48,5 @@ func (t *Tester) AddPodMetrics(
 		},
 		v1.CreateOptions{},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

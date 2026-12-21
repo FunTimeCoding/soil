@@ -7,7 +7,7 @@ import (
 
 func (s *Store) MustListDocuments(collection string) []result.Search {
 	results, e := s.ListDocuments(collection, nil, 0, 0, false)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return results
 }

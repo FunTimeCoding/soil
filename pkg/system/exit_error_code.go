@@ -12,7 +12,7 @@ func ExitErrorCode(e error) int {
 			return f.ExitCode()
 		}
 
-		soilErrors.PanicOnError(e)
+		soilErrors.Panic(e)
 	}
 
 	return 0

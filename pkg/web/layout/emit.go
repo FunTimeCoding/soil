@@ -12,5 +12,5 @@ func emit(
 	a ...any,
 ) {
 	_, e := fmt.Fprintf(w, format, a...)
-	web.PanicOnWriteError(e)
+	web.PanicWriteError(e)
 }

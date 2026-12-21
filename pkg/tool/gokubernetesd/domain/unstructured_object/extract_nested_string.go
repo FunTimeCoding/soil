@@ -10,7 +10,7 @@ func ExtractNestedString(
 	fields ...string,
 ) string {
 	v, _, e := unstructured.NestedString(object, fields...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return v
 }

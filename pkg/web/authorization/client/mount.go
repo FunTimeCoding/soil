@@ -10,10 +10,10 @@ import (
 func (c *Client) Mount(g *guard.Mux) {
 	g.WithSession(c.Require)
 	g.WithFreshSession(c.RequireFresh)
-	g.WithSignedIn(
-		func(hook func(*signed_user.User) error) { c.WithSignedIn(hook) },
+	g.WithAuthenticated(
+		func(hook func(*signed_user.User) error) { c.WithAuthenticated(hook) },
 	)
-	g.Open(route.Get(c.signInPath), c.SignIn)
+	g.Open(route.Get(c.loginPath), c.Login)
 	g.Open(route.Get(constant.CallbackPath), c.Callback)
-	g.Open(route.Get(constant.LogoutPath), c.SignOut)
+	g.Open(route.Get(constant.LogoutPath), c.Logout)
 }

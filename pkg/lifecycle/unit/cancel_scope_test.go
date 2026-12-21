@@ -27,7 +27,7 @@ func TestScopeEndsWithItsParent(t *testing.T) {
 	l := cancel_scope.New()
 	parent, cancel := context.WithCancel(t.Context())
 	x := l.Open(parent)
-	assert.FatalOnError(t, x.Err())
+	assert.NoError(t, x.Err())
 	cancel()
 	<-x.Done()
 }

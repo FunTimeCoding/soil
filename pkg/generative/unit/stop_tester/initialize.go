@@ -23,7 +23,7 @@ func (s *Tester) Initialize() string {
 				),
 			),
 	)
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 	errors.PanicClose(r.Body)
 
 	return r.Header.Get(webConstant.SessionIdentifierHeader)

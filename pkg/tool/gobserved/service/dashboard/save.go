@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/grafana/request"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/expansion"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/external/grafana_dashboard"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/dashboard"
 )
 
@@ -15,7 +15,7 @@ func (s *Service) save(
 	sources map[string]*request.Datasource,
 	folder string,
 ) error {
-	m, e := expansion.New(d, sources)
+	m, e := grafana_dashboard.Expand(d, sources)
 
 	if e != nil {
 		return e

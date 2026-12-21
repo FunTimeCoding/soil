@@ -8,7 +8,7 @@ import (
 
 func marshalSession(s oauth2.Session) string {
 	b, e := json.Marshal(s)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return string(b)
 }

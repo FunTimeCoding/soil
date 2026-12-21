@@ -12,7 +12,7 @@ func (s *Server) NavigateBack(
 	_ mcp.CallToolRequest,
 	a argument.NavigateBack,
 ) (*mcp.CallToolResult, error) {
-	if e := s.service.NavigateBack(int(a.TabIdentifier)); e != nil {
+	if e := s.service.NavigateBack(x, int(a.TabIdentifier)); e != nil {
 		return s.answer(x, e)
 	}
 

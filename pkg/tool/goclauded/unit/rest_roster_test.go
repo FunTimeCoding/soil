@@ -20,7 +20,7 @@ func TestRestRosterWindow(t *testing.T) {
 		t.Context(),
 		&client.GetRosterParams{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 200, current.StatusCode())
 	assert.Count(t, 1, current.JSON200.Entries)
 	assert.String(t, b.Name(), current.JSON200.Entries[0].Callsign)
@@ -31,7 +31,7 @@ func TestRestRosterWindow(t *testing.T) {
 		t.Context(),
 		&client.GetRosterParams{SeenWithin: &day},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 2, wide.JSON200.Entries)
 	state := map[string]bool{}
 
@@ -46,7 +46,7 @@ func TestRestRosterWindow(t *testing.T) {
 		t.Context(),
 		&client.GetRosterParams{SeenWithin: &day},
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 0, gone.JSON200.Entries)
 }
 
@@ -56,7 +56,7 @@ func TestRestRosterUnreadableWindow(t *testing.T) {
 		t.Context(),
 		&client.GetRosterParams{SeenWithin: &soon},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 400, r.StatusCode())
 	assert.StringContains(
 		t,

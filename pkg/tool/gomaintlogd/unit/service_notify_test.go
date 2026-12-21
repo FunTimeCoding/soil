@@ -11,7 +11,7 @@ func TestServiceNotifiesOnAdd(t *testing.T) {
 	o := service_tester.New(t)
 	c := o.Notifier.Subscribe()
 	defer o.Notifier.Unsubscribe(c)
-	assert.FatalOnError(t, o.Service.Add(service_tester.Sample()))
+	assert.NoError(t, o.Service.Add(service_tester.Sample()))
 	assert.Signalled(t, c)
 }
 
@@ -19,17 +19,17 @@ func TestServiceNotifiesOnUpdateAndDelete(t *testing.T) {
 	o := service_tester.New(t)
 	s := o.Service
 	v := service_tester.Sample()
-	assert.FatalOnError(t, s.Add(v))
+	assert.NoError(t, s.Add(v))
 	c := o.Notifier.Subscribe()
 	defer o.Notifier.Unsubscribe(c)
 	system := "bravo"
 	h := change.New()
 	h.System = &system
 	result, e := s.Update(v.Identifier, h)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, system, result.System)
 	assert.Signalled(t, c)
-	assert.FatalOnError(t, s.Delete(v.Identifier))
+	assert.NoError(t, s.Delete(v.Identifier))
 	assert.Signalled(t, c)
 }
 

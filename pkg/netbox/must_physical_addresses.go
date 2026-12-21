@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustPhysicalAddresses(x context.Context) []*physical_address.Address {
 	result, e := c.PhysicalAddresses(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

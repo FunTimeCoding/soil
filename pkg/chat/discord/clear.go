@@ -1,13 +1,14 @@
 package discord
 
 import (
+	"context"
 	"github.com/disgoorg/disgo/rest"
 	"github.com/disgoorg/snowflake/v2"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 )
 
-func (c *Client) Clear(channel snowflake.ID) (int, error) {
+func (c *Client) Clear(x context.Context, channel snowflake.ID) (int, error) {
 	var deleted int
 
 	for range constant.DiscordClearBatchLimit {
@@ -17,7 +18,7 @@ func (c *Client) Clear(channel snowflake.ID) (int, error) {
 			0,
 			0,
 			constant.DiscordMessageMaxPerPage,
-			rest.WithCtx(c.context),
+			rest.WithCtx(x),
 		)
 
 		if e != nil {
@@ -29,7 +30,7 @@ func (c *Client) Clear(channel snowflake.ID) (int, error) {
 		}
 
 		for _, m := range page {
-			f := c.DeleteMessage(channel, m.ID)
+			f := c.DeleteMessage(x, channel, m.ID)
 
 			if not_found.Is(f) {
 				continue

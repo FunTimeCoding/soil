@@ -5,10 +5,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
+	"github.com/funtimecoding/soil/pkg/system/unix_socket"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/daemon"
+	"github.com/funtimecoding/soil/pkg/tool/goprocessd/domain/control_socket"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/option"
-	"github.com/funtimecoding/soil/pkg/tool/goprocessd/socket"
 	"github.com/funtimecoding/soil/pkg/web"
 	"github.com/funtimecoding/soil/pkg/web/guard"
 )
@@ -40,7 +41,9 @@ func Run(
 			&o.Local,
 			r,
 			func(g *guard.Mux) { d.MountLocal(g) },
-		).WithListener(socket.Listen(socket.Path(o.Home, o.ProcfilePath))).
+		).WithListener(
+			unix_socket.Listen(control_socket.Path(o.Home, o.ProcfilePath)),
+		).
 			WithMiddleware(web.RecoveryMiddleware(r)),
 	)
 	c.Run(x)

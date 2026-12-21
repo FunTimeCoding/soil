@@ -15,11 +15,11 @@ import (
 
 func Report() {
 	root, _, f := lint.Root("", system.WorkDirectory())
-	errors.PanicOnError(f)
+	errors.Panic(f)
 	o := option.New(root, build_tag.Discover(os.DirFS(root)))
 	o.Strict = true
 	all, _, e := resolve.Load(o, goModConstant.AllPackages)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	results := output.NewResultsWithDirectory(root)
 
 	for _, p := range resolve.PreferTestVariants(all) {

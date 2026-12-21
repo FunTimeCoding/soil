@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustRacks(x context.Context) []*rack.Rack {
 	result, e := c.Racks(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

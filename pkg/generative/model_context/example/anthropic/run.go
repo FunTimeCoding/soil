@@ -40,5 +40,5 @@ func Run(x context.Context) {
 			return nil, Output{Greeting: fmt.Sprintf("Hi %s", i.Name)}, nil
 		},
 	)
-	errors.PanicOnError(s.Run(x, &mcp.StdioTransport{}))
+	errors.Panic(s.Run(x, &mcp.StdioTransport{}))
 }

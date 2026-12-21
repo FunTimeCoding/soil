@@ -25,7 +25,7 @@ func TestToolsOnGrafanaOutage(t *testing.T) {
 
 func TestOperationsOnGrafanaOutage(t *testing.T) {
 	spec, e := server.GetSpec()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	outage_tester.New(t).Operations(
 		func(r *memory.Memory) (*model_context_server.Server, func() error) {
 			return outage_server.New(t, r).Grafana()
@@ -45,7 +45,7 @@ func TestOperationsOnGrafanaOutage(t *testing.T) {
 
 func TestOperationsOnAlertmanagerOutage(t *testing.T) {
 	spec, e := server.GetSpec()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	outage_tester.New(t).Operations(
 		func(r *memory.Memory) (*model_context_server.Server, func() error) {
 			return outage_server.New(t, r).Alertmanager(
@@ -67,7 +67,7 @@ func TestOperationsOnAlertmanagerOutage(t *testing.T) {
 
 func TestOperationsOnPrometheusOutage(t *testing.T) {
 	spec, e := server.GetSpec()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	outage_tester.New(t).Operations(
 		func(r *memory.Memory) (*model_context_server.Server, func() error) {
 			return outage_server.New(t, r).Prometheus()
@@ -131,7 +131,7 @@ func TestToolsOnAlertingPrometheusOutage(t *testing.T) {
 
 func TestOperationsOnLokiOutage(t *testing.T) {
 	spec, e := server.GetSpec()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	outage_tester.New(t).Operations(
 		func(r *memory.Memory) (*model_context_server.Server, func() error) {
 			return outage_server.New(t, r).Loki()

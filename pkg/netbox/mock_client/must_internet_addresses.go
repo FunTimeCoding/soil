@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustInternetAddresses(x context.Context) []*internet_address.Address {
 	result, e := c.InternetAddresses(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

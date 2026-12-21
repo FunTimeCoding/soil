@@ -12,7 +12,7 @@ func (t *Tree) Content(p string) ([]byte, bool) {
 		return nil, false
 	}
 
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return b, true
 }

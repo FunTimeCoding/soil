@@ -20,7 +20,7 @@ func TestDescribeResource(t *testing.T) {
 			Namespace:    "default",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.NotNil(t, result.Resource)
 	assert.NotNil(t, result.Events)
 }
@@ -37,7 +37,7 @@ func TestDescribeResourceFiltered(t *testing.T) {
 			Namespace:    "default",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	metadata, _ := result.Resource["metadata"].(map[string]any)
 	_, hasManagedFields := metadata["managedFields"]
 	assert.False(t, hasManagedFields)

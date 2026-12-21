@@ -2,7 +2,7 @@ package search_page
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/web/memory_page"
 	"github.com/funtimecoding/soil/pkg/web/component/highlight"
 	"github.com/funtimecoding/soil/pkg/web/component/table"
@@ -12,7 +12,7 @@ import (
 
 func Results(
 	query string,
-	results []record.SearchResult,
+	results []memory_record.SearchResult,
 ) gomponents.Node {
 	if query == "" {
 		return gomponents.Group(nil)

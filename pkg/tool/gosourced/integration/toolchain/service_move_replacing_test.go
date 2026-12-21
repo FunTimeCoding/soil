@@ -21,7 +21,7 @@ func TestMoveSymbolsRequalifiesReplacingModule(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(
 		t,
@@ -52,7 +52,7 @@ func TestMoveSymbolsToNewPackageRequalifiesReplacingModule(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(
 		t,
@@ -74,7 +74,7 @@ func TestMoveSymbolsByFileRequalifiesReplacingModule(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(
 		t,
@@ -99,7 +99,7 @@ func TestExtractTypeRequalifiesReplacingModule(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	widget := o.Read("pkg/widget/widget.go")
 	rewrite_tester.New(t).Formatted(widget)
@@ -122,7 +122,7 @@ func TestMoveSymbolsRequalifiesReplacingModuleOnWholeLoad(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(
 		t,
@@ -145,7 +145,7 @@ func TestMoveSymbolsDryRunLeavesReplacingModuleUntouched(t *testing.T) {
 		false,
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(t, before, rewrite_tester.New(t).DirectoryTree(o.Directory))
 	assert.StringContains(

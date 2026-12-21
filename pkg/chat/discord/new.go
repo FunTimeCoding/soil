@@ -1,7 +1,6 @@
 package discord
 
 import (
-	"context"
 	"fmt"
 	"github.com/disgoorg/disgo"
 	"github.com/disgoorg/disgo/discord"
@@ -12,10 +11,7 @@ import (
 )
 
 func New(o ...Option) *Client {
-	result := &Client{
-		context: context.Background(),
-		host:    constant.DiscordHost,
-	}
+	result := &Client{host: constant.DiscordHost}
 
 	for _, p := range o {
 		p(result)
@@ -41,7 +37,7 @@ func New(o ...Option) *Client {
 	result.client = rest.New(
 		rest.NewClient(
 			result.token,
-			rest.WithHTTPClient(result.pool.Client()),
+			rest.WithHTTPClient(result.pool.ExchangeClient()),
 			rest.WithURL(l.String()),
 			rest.WithUserAgent(
 				fmt.Sprintf(

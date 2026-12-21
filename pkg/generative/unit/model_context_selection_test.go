@@ -15,13 +15,13 @@ func TestSelectionRemembersPerSession(t *testing.T) {
 	one := m.WithContext(t.Context(), session_tester.New("one"))
 	two := m.WithContext(t.Context(), session_tester.New("two"))
 	s := selection.New()
-	assert.FatalOnError(t, s.Select(one, "delta"))
-	assert.FatalOnError(t, s.Select(two, "bravo"))
+	assert.NoError(t, s.Select(one, "delta"))
+	assert.NoError(t, s.Select(two, "bravo"))
 	active, e := s.Active(one)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "delta", active)
 	other, f := s.Active(two)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "bravo", other)
 }
 
@@ -30,7 +30,7 @@ func TestSelectionIsEmptyUntilChosen(t *testing.T) {
 	defer errors.PanicClose(m)
 	x := m.WithContext(t.Context(), session_tester.New("one"))
 	active, e := selection.New().Active(x)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "", active)
 }
 
@@ -39,10 +39,10 @@ func TestSelectionClearForgetsSession(t *testing.T) {
 	defer errors.PanicClose(m)
 	x := m.WithContext(t.Context(), session_tester.New("one"))
 	s := selection.New()
-	assert.FatalOnError(t, s.Select(x, "delta"))
+	assert.NoError(t, s.Select(x, "delta"))
 	s.Clear("one")
 	active, e := s.Active(x)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "", active)
 }
 

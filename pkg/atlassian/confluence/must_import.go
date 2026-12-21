@@ -14,7 +14,7 @@ func (c *Client) MustImport(
 	name string,
 ) *page.Page {
 	result, e := c.Import(x, space, parent, base, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

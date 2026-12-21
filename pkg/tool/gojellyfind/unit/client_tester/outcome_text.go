@@ -19,7 +19,7 @@ func outcomeText(
 	}
 
 	b, f := json.Marshal(v)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	return string(b)
 }

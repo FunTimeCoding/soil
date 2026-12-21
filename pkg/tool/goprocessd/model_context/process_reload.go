@@ -19,7 +19,7 @@ func (s *Server) processReload(
 			return s.answer(x, e)
 		}
 	case constant.EnvironmentScope:
-		if e := s.service.ReloadEnvironment(); e != nil {
+		if e := s.service.ReloadEnvironment(x); e != nil {
 			return s.answer(x, e)
 		}
 	default:

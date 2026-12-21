@@ -21,23 +21,23 @@ func TestPowerStateResolvesItsHost(t *testing.T) {
 	v := service_tester.New(t)
 	v.SeedInventory()
 	_, e := v.Service.Collect(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	f := v.Service.Announce(
 		t.Context(),
 		"DELTA",
 		constant.PowerStateAsleep,
 		constant.FixturePowerStateStart,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	g := v.Service.Announce(
 		t.Context(),
 		"delta",
 		constant.PowerStateAwake,
 		constant.FixturePowerStateStart.Add(time.Hour),
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	held, h := v.Service.PowerStates()
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.Count(t, 1, held)
 	assert.String(t, "delta", held[0].HostName)
 	assert.String(t, "dcim.device", held[0].HostKind)
@@ -57,9 +57,9 @@ func TestPowerStateLoadsInventoryBeforeAnyCollection(t *testing.T) {
 		constant.PowerStateDarkWake,
 		constant.FixturePowerStateStart,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	held, f := v.Service.PowerStates()
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, held)
 	assert.String(t, "dark_wake", held[0].State)
 }
@@ -68,7 +68,7 @@ func TestPowerStateResolvesThroughLastCollectionWhileInventoryAway(t *testing.T)
 	v := service_tester.New(t)
 	v.SeedInventory()
 	_, e := v.Service.Collect(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	v.Netbox.Failure = outage_tester.RefusedDial()
 	f := v.Service.Announce(
 		t.Context(),
@@ -76,7 +76,7 @@ func TestPowerStateResolvesThroughLastCollectionWhileInventoryAway(t *testing.T)
 		constant.PowerStateAsleep,
 		constant.FixturePowerStateStart,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 }
 
 func TestPowerStateRefusesHostOutsideInventory(t *testing.T) {
@@ -124,7 +124,7 @@ func TestPowerStateSeriesHoldOneStateAndCountEachAnnouncement(t *testing.T) {
 		constant.PowerStateDarkWake,
 		constant.PowerStateAsleep,
 	} {
-		assert.FatalOnError(
+		assert.NoError(
 			t,
 			v.Service.Announce(
 				t.Context(),
@@ -146,7 +146,7 @@ atlas_power_state{host="delta",state="dark_wake"} 0
 atlas_power_state_announcements_total{host="delta",state="asleep"} 2
 atlas_power_state_announcements_total{host="delta",state="dark_wake"} 1
 `
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			v.Registry,
@@ -160,7 +160,7 @@ atlas_power_state_announcements_total{host="delta",state="dark_wake"} 1
 func TestPowerStateSeriesSurviveRestart(t *testing.T) {
 	v := service_tester.New(t)
 	v.SeedInventory()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		v.Service.Announce(
 			t.Context(),
@@ -171,7 +171,7 @@ func TestPowerStateSeriesSurviveRestart(t *testing.T) {
 	)
 	y := prometheus.NewRegistry()
 	restarted := service.New(v.Store, v.Netbox, nil, nil, nil, 0, metric.New(y))
-	assert.FatalOnError(t, restarted.RestorePowerStates())
+	assert.NoError(t, restarted.RestorePowerStates())
 	expected := `
 # HELP atlas_power_state The power state a host last announced, 1 for the state it holds
 # TYPE atlas_power_state gauge
@@ -179,7 +179,7 @@ atlas_power_state{host="delta",state="asleep"} 1
 atlas_power_state{host="delta",state="awake"} 0
 atlas_power_state{host="delta",state="dark_wake"} 0
 `
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			y,

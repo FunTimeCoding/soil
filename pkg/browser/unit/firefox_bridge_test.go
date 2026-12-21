@@ -26,7 +26,7 @@ func TestClientAndItsMockShareFace(t *testing.T) {
 
 func TestWithoutExtensionEveryCallIsUnavailable(t *testing.T) {
 	c, _ := firefox_tester.New(t).Bridge()
-	_, e := c.Tabs()
+	_, e := c.Tabs(t.Context())
 	assert.True(t, unavailable.Is(e))
 	assert.False(t, classify.Reportable(e))
 }
@@ -38,8 +38,8 @@ func TestCreatedTabComesBack(t *testing.T) {
 		"create_tab",
 		map[string]any{"tab_id": 7, "url": "https://example.com"},
 	)
-	v, e := c.CreateTab("https://example.com")
-	assert.FatalOnError(t, e)
+	v, e := c.CreateTab(t.Context(), "https://example.com")
+	assert.NoError(t, e)
 	assert.Integer(t, 7, v.Identifier)
 }
 
@@ -47,22 +47,22 @@ func TestExtensionRefusalsCarryClasses(t *testing.T) {
 	c, s := firefox_tester.New(t).Bridge()
 	x := firefox_tester.New(t).Connected(c, s.URL)
 	x.Refuse("click", "selector matched nothing: #missing")
-	_, e := c.Click(1, "#missing")
+	_, e := c.Click(t.Context(), 1, "#missing")
 	assert.True(t, not_found.Is(e))
 	x.Refuse("await_load", "selector not found within timeout: #late")
-	_, f := c.AwaitLoad(1, "#late", 1)
+	_, f := c.AwaitLoad(t.Context(), 1, "#late", 1)
 	assert.True(t, not_found.Is(f))
 	x.Refuse("evaluate", constant.FirefoxExpressionRequired)
-	_, g := c.Evaluate(1, "")
+	_, g := c.Evaluate(t.Context(), 1, "")
 	assert.True(t, validation.Is(g))
 	x.Refuse("fill", constant.FirefoxSelectorRequired)
-	_, k := c.Fill(1, "", "", false)
+	_, k := c.Fill(t.Context(), 1, "", "", false)
 	assert.True(t, validation.Is(k))
 	x.Refuse("download_file", constant.FirefoxLocatorRequired)
-	_, l := c.DownloadFile("", "")
+	_, l := c.DownloadFile(t.Context(), "", "")
 	assert.True(t, validation.Is(l))
 	x.Refuse("navigate", "page not loaded: https://host.invalid/: unknown host")
-	n := c.Navigate(1, "https://host.invalid/")
+	n := c.Navigate(t.Context(), 1, "https://host.invalid/")
 	assert.True(t, not_found.Is(n))
 	assert.String(
 		t,
@@ -70,10 +70,10 @@ func TestExtensionRefusalsCarryClasses(t *testing.T) {
 		n.Error(),
 	)
 	x.Refuse("read_tab", constant.FirefoxHostPermission)
-	_, p := c.ReadTab(1, false)
+	_, p := c.ReadTab(t.Context(), 1, false)
 	assert.True(t, validation.Is(p))
 	x.Refuse("read_tab", "Invalid tab ID: 9")
-	_, h := c.ReadTab(9, false)
+	_, h := c.ReadTab(t.Context(), 9, false)
 	assert.True(t, classify.Reportable(h))
 }
 
@@ -82,11 +82,11 @@ func TestClosedBridgeRefusesExtension(t *testing.T) {
 	firefox_tester.New(t).Connected(c, s.URL)
 	c.Close()
 	c.Close()
-	_, e := c.Tabs()
+	_, e := c.Tabs(t.Context())
 	assert.True(t, unavailable.Is(e))
 	extension_peer.Connect(t, s.URL)
 	time.Sleep(50 * time.Millisecond)
-	_, f := c.Tabs()
+	_, f := c.Tabs(t.Context())
 	assert.True(t, unavailable.Is(f))
 }
 
@@ -98,6 +98,6 @@ func TestNewConnectionSurvivesOldOneEnding(t *testing.T) {
 	time.Sleep(50 * time.Millisecond)
 	first.Disconnect()
 	time.Sleep(50 * time.Millisecond)
-	_, e := c.Tabs()
-	assert.FatalOnError(t, e)
+	_, e := c.Tabs(t.Context())
+	assert.NoError(t, e)
 }

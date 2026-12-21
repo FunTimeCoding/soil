@@ -30,7 +30,7 @@ func TestMockFailsOnlyMethodItIsToldTo(t *testing.T) {
 	m := mock_client.New()
 	m.Fail(m.GetView, errors.New("view refused"))
 	_, e := m.GetViews(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := m.GetView(t.Context(), 1)
 	assert.String(t, "view refused", f.Error())
 }

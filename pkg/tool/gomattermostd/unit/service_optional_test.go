@@ -14,7 +14,7 @@ func TestSubscriptionsNeedGoclauded(t *testing.T) {
 	s := o.Service()
 	assert.False(t, s.Subscribing())
 	p, e := o.Mattermost.FindPost(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, _, f := s.Subscribe(t.Context(), p, "kilo", "", "")
 	assert.True(t, not_configured.Is(f))
 	_, g := s.Unsubscribe("kilo", "alfa")

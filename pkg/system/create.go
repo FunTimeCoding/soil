@@ -7,7 +7,7 @@ import (
 
 func Create(name string) *os.File {
 	result, e := os.Create(name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

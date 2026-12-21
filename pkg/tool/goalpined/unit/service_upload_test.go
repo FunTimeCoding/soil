@@ -12,7 +12,7 @@ func TestCancelledUploadStillIndexes(t *testing.T) {
 	o := service_tester.New(t)
 	x, cancel := context.WithCancel(t.Context())
 	cancel()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Service.Upload(
 			x,

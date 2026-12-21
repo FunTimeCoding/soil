@@ -22,7 +22,7 @@ func New(t *testing.T) *Tester {
 	}
 	t.Cleanup(
 		func() {
-			assert.FatalOnError(
+			assert.NoError(
 				t,
 				filepath.WalkDir(
 					result.Directory,

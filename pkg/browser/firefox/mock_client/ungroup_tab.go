@@ -1,6 +1,8 @@
 package mock_client
 
-func (c *Client) UngroupTab(identifier int) error {
+import "context"
+
+func (c *Client) UngroupTab(x context.Context, identifier int) error {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

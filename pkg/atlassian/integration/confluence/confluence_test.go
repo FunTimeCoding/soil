@@ -13,10 +13,10 @@ func TestUserAndSpacesRead(t *testing.T) {
 	c := confluence.NewEnvironment()
 	defer c.Close()
 	u, e := c.User(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.NotNil(t, u)
 	spaces, f := c.Spaces(t.Context())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.NotEmpty(t, spaces)
 }
 

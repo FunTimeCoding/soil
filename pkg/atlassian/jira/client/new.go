@@ -14,7 +14,7 @@ func New(
 ) *jira.Client {
 	t.Transport = r
 	result, e := jira.NewClient(t.Client(), locator.New(host).String())
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -50,7 +50,7 @@ func TestDaemonLeavesNothingRunningWithExtensionConnected(t *testing.T) {
 	defer x.Disconnect()
 	deadline := time.Now().Add(5 * time.Second)
 
-	for _, e := c.Tabs(); unavailable.Is(e); _, e = c.Tabs() {
+	for _, e := c.Tabs(t.Context()); unavailable.Is(e); _, e = c.Tabs(t.Context()) {
 		if time.Now().After(deadline) {
 			t.Fatal("extension never connected")
 		}

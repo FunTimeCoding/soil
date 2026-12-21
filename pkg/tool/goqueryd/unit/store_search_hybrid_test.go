@@ -40,7 +40,7 @@ func TestSearchHybridFusesKeywordAndVectorResults(t *testing.T) {
 		now,
 	)
 	results, e := s.SearchHybrid(search_option.New("zulu", 10), []float32{1, 0})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	var paths []string
 
 	for _, r := range results {

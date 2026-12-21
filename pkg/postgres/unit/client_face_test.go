@@ -10,7 +10,7 @@ import (
 
 func TestClientAndItsMockShareFace(t *testing.T) {
 	c, e := postgres.New("postgres://alfa:bravo@127.0.0.1:1/charlie")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	t.Cleanup(c.Close)
 	m := mock_client.New()
 	assert.Count(t, 2, []face.PostgresClient{c, m})

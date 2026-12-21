@@ -16,7 +16,7 @@ func TestInvalidStatIsAnsweredAsBadRequest(t *testing.T) {
 		context.Background(),
 		client.AllocateStatParamsStat("bravo"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.FatalNotNil(t, r.JSON400)
 	assert.String(t, `"bravo" is not a valid Stat.`, r.JSON400.Error)
 	assert.Count(t, 0, s.Reporter.Events())

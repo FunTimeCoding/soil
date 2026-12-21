@@ -124,7 +124,7 @@ func TestWatchOwnNoteLeftOut(t *testing.T) {
 		"on it",
 		"kilo",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	v.UserNotesCount++
 	o.Poll()
 	assert.Count(t, 0, o.Bodies("kilo"))
@@ -145,7 +145,7 @@ func TestWatchNoteWithoutCallsignShownToAll(t *testing.T) {
 		"automation",
 		"",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	v.UserNotesCount++
 	o.Poll()
 	kilo := o.Bodies("kilo")
@@ -269,7 +269,7 @@ func TestWatchMergedEndsWatch(t *testing.T) {
 	)
 	assert.String(t, "queued", string(notes[1].Delivery))
 	left, e := o.Service().MergeRequestSubscriptions("kilo")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, left)
 	o.Poll()
 	assert.Count(t, 2, o.Connector().Notes())
@@ -298,7 +298,7 @@ func TestWatchGoneEndsWatch(t *testing.T) {
 		o.Bodies("kilo"),
 	)
 	left, e := o.Service().MergeRequestSubscriptions("kilo")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, left)
 }
 
@@ -350,10 +350,10 @@ func TestWatchSubscribeTwice(t *testing.T) {
 		"",
 		goclaudedConstant.DeliveryImmediate,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, existing)
 	all, f := o.Service().MergeRequestSubscriptions("kilo")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, all)
 }
 
@@ -387,7 +387,7 @@ func TestWatchUnsubscribe(t *testing.T) {
 		constant.FixtureRequest,
 		"kilo",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, removed)
 	again, f := o.Service().UnsubscribeMergeRequest(
 		constant.FixtureInstance,
@@ -395,7 +395,7 @@ func TestWatchUnsubscribe(t *testing.T) {
 		constant.FixtureRequest,
 		"kilo",
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.False(t, again)
 	v.HeadPipeline.Status = "failed"
 	o.Poll()
@@ -412,7 +412,7 @@ func TestWatchResubscribeStartsFresh(t *testing.T) {
 		constant.FixtureRequest,
 		"kilo",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	v.HeadPipeline.Status = "failed"
 	o.Subscribe("kilo")
 	o.Poll()
@@ -427,10 +427,10 @@ func TestWatchSweepDropsAbsentCallsigns(t *testing.T) {
 	o.Connector().Roster = []client.RosterEntry{{Callsign: "lima"}}
 	assert.Count(t, 0, o.Service().SweepRoster(t.Context()))
 	kilo, e := o.Service().MergeRequestSubscriptions("kilo")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, kilo)
 	lima, f := o.Service().MergeRequestSubscriptions("lima")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, lima)
 }
 
@@ -441,6 +441,6 @@ func TestWatchSweepKeepsWatchesOnRosterOutage(t *testing.T) {
 	o.Connector().Failure = outage_tester.RefusedDial()
 	assert.Count(t, 0, o.Service().SweepRoster(t.Context()))
 	kilo, e := o.Service().MergeRequestSubscriptions("kilo")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, kilo)
 }

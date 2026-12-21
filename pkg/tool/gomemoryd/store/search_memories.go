@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
 func (s *Store) SearchMemories(
@@ -14,7 +14,7 @@ func (s *Store) SearchMemories(
 	memoryType string,
 	tag string,
 	scope string,
-) ([]record.SearchResult, error) {
+) ([]memory_record.SearchResult, error) {
 	var parts []string
 	arguments := []any{
 		constant.SnippetOpen,
@@ -63,10 +63,10 @@ func (s *Store) SearchMemories(
 	}
 
 	defer errors.LogClose(rows)
-	var result []record.SearchResult
+	var result []memory_record.SearchResult
 
 	for rows.Next() {
-		var r record.SearchResult
+		var r memory_record.SearchResult
 		e := rows.Scan(
 			&r.Identifier,
 			&r.Name,

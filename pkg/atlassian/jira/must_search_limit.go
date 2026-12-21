@@ -13,7 +13,7 @@ func (c *Client) MustSearchLimit(
 	a ...any,
 ) []*issue.Issue {
 	result, e := c.SearchLimit(x, limit, query, a...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

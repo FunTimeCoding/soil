@@ -7,7 +7,7 @@ import (
 
 func (c *Client) MustSeries(x context.Context, series string) string {
 	result, e := c.Series(x, series)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

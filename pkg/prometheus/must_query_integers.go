@@ -12,7 +12,7 @@ func (c *Client) MustQueryIntegers(
 	t time.Time,
 ) map[string]int {
 	result, e := c.QueryIntegers(x, q, t)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

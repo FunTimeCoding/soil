@@ -27,7 +27,16 @@ func Run(
 		c = o.Monitor()
 	}
 
-	m := monitor.New(o.Connect, o.Auto, c, o.Collectors, o.User, o.Hostname, r)
+	m := monitor.New(
+		x,
+		o.Connect,
+		o.Auto,
+		c,
+		o.Collectors,
+		o.User,
+		o.Hostname,
+		r,
+	)
 	defer m.Close()
-	bubbletea.RunLogged(m, o.LogPath)
+	bubbletea.RunLogged(x, m, o.LogPath)
 }

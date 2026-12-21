@@ -22,5 +22,9 @@ func (s *Server) Daemon() *daemon.Daemon {
 	)
 	s.t.Cleanup(s.daemon.Close)
 
+	for _, w := range s.daemon.Workers() {
+		w.Start(s.t.Context())
+	}
+
 	return s.daemon
 }

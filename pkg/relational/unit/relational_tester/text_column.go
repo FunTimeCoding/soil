@@ -11,17 +11,17 @@ func TextColumn(
 	v ...any,
 ) []string {
 	r, e := d.Query(query, v...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer errors.PanicClose(r)
 	var result []string
 
 	for r.Next() {
 		var s string
-		errors.PanicOnError(r.Scan(&s))
+		errors.Panic(r.Scan(&s))
 		result = append(result, s)
 	}
 
-	errors.PanicOnError(r.Err())
+	errors.Panic(r.Err())
 
 	return result
 }

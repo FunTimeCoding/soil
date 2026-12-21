@@ -8,7 +8,7 @@ import (
 
 func SplitHostPort(s string) (string, int) {
 	host, port, e := net.SplitHostPort(s)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return host, strings.MustToInteger(port)
 }

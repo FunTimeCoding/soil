@@ -25,7 +25,7 @@ func (o *Tester) AdditionRefused(
 		nil,
 		false,
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	testutil.AssertBlockedContains(o.t, r, expect)
 	assert.String(o.t, caller, s.Read("pkg/caller/caller.go"))
 	assert.String(o.t, target, s.Read("pkg/target/target.go"))

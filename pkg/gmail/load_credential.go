@@ -14,7 +14,7 @@ func (c *Client) loadCredential() *oauth2.Config {
 		system.MustReadBytes(c.directory, constant.CredentialFile),
 		gmail.GmailReadonlyScope,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -16,11 +16,11 @@ import (
 
 func TestStallClientSocketDialsPath(t *testing.T) {
 	directory, e := os.MkdirTemp("/tmp", "socket")
-	assert.FatalOnError(t, e)
-	t.Cleanup(func() { assert.FatalOnError(t, os.RemoveAll(directory)) })
+	assert.NoError(t, e)
+	t.Cleanup(func() { assert.NoError(t, os.RemoveAll(directory)) })
 	path := filepath.Join(directory, "alfa.sock")
 	l, f := net.Listen("unix", path)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	s := httptest.NewUnstartedServer(
 		http.HandlerFunc(
 			func(
@@ -28,7 +28,7 @@ func TestStallClientSocketDialsPath(t *testing.T) {
 				_ *http.Request,
 			) {
 				_, g := w.Write([]byte("bravo"))
-				assert.FatalOnError(t, g)
+				assert.NoError(t, g)
 			},
 		),
 	)
@@ -38,8 +38,8 @@ func TestStallClientSocketDialsPath(t *testing.T) {
 	p := stall_client.New().Socket(path).Build()
 	defer p.Close()
 	b, g := requester_tester.New(t, "http://goprocessd/").
-		WithClient(p.Client()).
+		WithClient(p.ExchangeClient()).
 		Bytes(t.Context(), request.Get(constant.RootPath))
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.String(t, "bravo", string(b))
 }

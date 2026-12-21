@@ -32,11 +32,11 @@ func Facts(v *system_result.Summary) gomponents.Node {
 		lists = time.FormatCompact(*v.ListsUpdated)
 	}
 
-	offers := make([]string, 0, len(v.KernelOffers))
+	versions := make([]string, 0, len(v.KernelVersions))
 
-	for _, o := range v.KernelOffers {
-		offers = append(
-			offers,
+	for _, o := range v.KernelVersions {
+		versions = append(
+			versions,
 			fmt.Sprintf(
 				"%s (%d: %s)",
 				o.Version,
@@ -62,7 +62,7 @@ func Facts(v *system_result.Summary) gomponents.Node {
 			"Kernel findings with a fix",
 			fmt.Sprintf("%d of %d", v.KernelFixableFindings, v.KernelFindings),
 		).
-		Row("Kernel offered by", join.SemicolonSpace(offers)).
+		Row("Kernel offered by", join.SemicolonSpace(versions)).
 		Row("Package lists dated", lists).
 		Row("Reported", time.FormatCompact(v.Updated)).
 		Row("Stale report", component.YesNo(v.Stale)).

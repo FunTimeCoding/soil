@@ -14,7 +14,7 @@ func TestPanickingToolAnswersReadableErrorWithEventIdentifier(t *testing.T) {
 	q := mcp.CallToolRequest{}
 	q.Params.Name = "golf"
 	result, e := c.CallTool(t.Context(), q)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, result.IsError)
 	assert.String(
 		t,

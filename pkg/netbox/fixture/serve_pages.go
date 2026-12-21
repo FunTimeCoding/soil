@@ -22,7 +22,7 @@ func servePages(
 
 		if v := q.URL.Query().Get("offset"); v != "" {
 			parsed, e := strconv.Atoi(v)
-			errors.PanicOnError(e)
+			errors.Panic(e)
 			offset = parsed
 		}
 
@@ -63,7 +63,7 @@ func servePages(
 				"results":  results,
 			},
 		)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 		respond(w, string(b))
 	}
 }

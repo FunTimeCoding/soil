@@ -4,7 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/browser/face"
 	"github.com/funtimecoding/soil/pkg/peer"
 	credentialFace "github.com/funtimecoding/soil/pkg/tool/gocredentiald/face"
-	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/navigation"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/external/navigation_tracker"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/types/offer"
 	"sync"
 )
@@ -12,7 +12,7 @@ import (
 type Service struct {
 	client            face.LadybirdClient
 	guard             *peer.Guard
-	navigation        *navigation.Watcher
+	navigation        *navigation_tracker.Tracker
 	downloadDirectory string
 	references        map[string]map[string]string
 	credential        credentialFace.Client

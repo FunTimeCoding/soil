@@ -33,11 +33,11 @@ func (s *Service) argocdValues(x context.Context) ([]string, error) {
 		return pending, e
 	}
 
-	var outOfSync, degraded, missing int
+	var drifted, degraded, missing int
 
 	for _, v := range applications {
 		if v.Sync != kubernetesConstant.ArgocdSyncSynced {
-			outOfSync++
+			drifted++
 		}
 
 		if v.Health == kubernetesConstant.ArgocdHealthDegraded {
@@ -51,7 +51,7 @@ func (s *Service) argocdValues(x context.Context) ([]string, error) {
 
 	return []string{
 		strconv.Itoa(len(applications)),
-		strconv.Itoa(outOfSync),
+		strconv.Itoa(drifted),
 		strconv.Itoa(degraded),
 		strconv.Itoa(missing),
 	}, nil

@@ -7,7 +7,7 @@ import (
 
 func (s *Store) UnenrichedSessions() []session.Session {
 	var result []session.Session
-	errors.PanicOnError(
+	errors.Panic(
 		s.database.
 			Where(
 				"slug = '' OR slug IS NULL OR callsign IS NOT NULL OR start_time IS NULL OR start_time = ''",

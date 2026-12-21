@@ -10,7 +10,5 @@ func (c *Client) MustDeletePackageVersion(
 	packageName string,
 	versionIdentifier int64,
 ) {
-	errors.PanicOnError(
-		c.DeletePackageVersion(x, packageName, versionIdentifier),
-	)
+	errors.Panic(c.DeletePackageVersion(x, packageName, versionIdentifier))
 }

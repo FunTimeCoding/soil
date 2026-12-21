@@ -41,19 +41,19 @@ func Save(
 
 	if h != nil {
 		errors.LogClose(file)
-		errors.LogOnError(root.Remove(partial))
+		errors.Log(root.Remove(partial))
 
 		return result, h
 	}
 
 	if i := file.Close(); i != nil {
-		errors.LogOnError(root.Remove(partial))
+		errors.Log(root.Remove(partial))
 
 		return result, i
 	}
 
 	if j := root.Rename(partial, name); j != nil {
-		errors.LogOnError(root.Remove(partial))
+		errors.Log(root.Remove(partial))
 
 		return result, j
 	}

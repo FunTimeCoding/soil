@@ -12,13 +12,13 @@ import (
 
 func TestStoreKeepsMuteRuleCreateTime(t *testing.T) {
 	d := lite.NewMemory()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		d.Exec(
 			"CREATE TABLE mute_rule (identifier integer PRIMARY KEY, reason text, created_at datetime)",
 		).Error,
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		d.Exec(
 			"INSERT INTO mute_rule (identifier, reason, created_at) VALUES (1, 'alfa', '2026-01-02 03:04:05+00:00')",
@@ -27,7 +27,7 @@ func TestStoreKeepsMuteRuleCreateTime(t *testing.T) {
 	store.New(d)
 	s := store.New(d)
 	v, e := s.MuteRules()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 	assert.String(
 		t,

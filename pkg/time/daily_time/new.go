@@ -1,0 +1,11 @@
+package daily_time
+
+import "time"
+
+func New(
+	hour int,
+	minute int,
+	location *time.Location,
+) *Time {
+	return &Time{hour: hour, minute: minute, location: location}
+}

@@ -72,9 +72,9 @@ func allowUpdate(
 		nil,
 		"Record types the key may update, comma separated",
 	)
-	errors.PanicOnError(result.MarkFlagRequired(argumentConstant.Key))
-	errors.PanicOnError(result.MarkFlagRequired(argumentConstant.Network))
-	errors.PanicOnError(result.MarkFlagRequired(argumentConstant.Type))
+	errors.Panic(result.MarkFlagRequired(argumentConstant.Key))
+	errors.Panic(result.MarkFlagRequired(argumentConstant.Network))
+	errors.Panic(result.MarkFlagRequired(argumentConstant.Type))
 
 	return result
 }

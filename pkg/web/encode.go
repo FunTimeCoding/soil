@@ -9,5 +9,5 @@ func Encode(
 	w http.ResponseWriter,
 	a any,
 ) {
-	PanicOnWriteError(json.MarshalWrite(w, a, json.Deterministic(true)))
+	PanicWriteError(json.MarshalWrite(w, a, json.Deterministic(true)))
 }

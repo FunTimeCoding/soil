@@ -25,7 +25,7 @@ func Run(
 	d := daemon.New(o, l, r, t)
 	defer d.Close()
 	m.Peers(d.Workers())
-	errors.PanicOnError(d.Wait(x))
+	errors.Panic(d.Wait(x))
 	c := lifecycle.New(l)
 	c.WithWorkers(d.Workers()...)
 	c.WithServer(

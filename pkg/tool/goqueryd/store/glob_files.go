@@ -13,7 +13,7 @@ func globFiles(
 	var result []string
 	base := os.DirFS(root)
 	matches, e := doublestar.Glob(base, pattern)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	for _, match := range matches {
 		if isHidden(match) {

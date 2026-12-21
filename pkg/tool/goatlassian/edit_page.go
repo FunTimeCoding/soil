@@ -42,8 +42,8 @@ func editPage(
 	result.Flags().StringVar(&title, "title", "", "new page title")
 	result.Flags().StringVar(&message, "message", "", "version message")
 	result.Flags().BoolVar(&draft, "draft", false, "edit the draft")
-	errors.PanicOnError(result.MarkFlagRequired("old"))
-	errors.PanicOnError(result.MarkFlagRequired("new"))
+	errors.Panic(result.MarkFlagRequired("old"))
+	errors.Panic(result.MarkFlagRequired("new"))
 
 	return result
 }

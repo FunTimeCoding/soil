@@ -18,7 +18,7 @@ func (s *Server) DeleteSnippet(
 		return s.answer(x, e)
 	}
 
-	if f := s.service.DeleteSnippet(instance, a.Name); f != nil {
+	if f := s.service.DeleteSnippet(x, instance, a.Name); f != nil {
 		return s.answer(x, f)
 	}
 

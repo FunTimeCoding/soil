@@ -29,7 +29,7 @@ func (s *Server) entryPage(
 		return
 	}
 
-	errors.PanicOnError(f)
+	errors.Panic(f)
 	s.view.RenderPage(
 		w,
 		constant.EntryTitle,

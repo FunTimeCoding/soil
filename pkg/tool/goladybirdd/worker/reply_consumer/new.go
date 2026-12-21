@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/message"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/recovery"
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/lifecycle/cancel_scope"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 )
 
@@ -14,17 +15,13 @@ func New(
 	l *logger.Logger,
 	r face.Reporter,
 ) *Consumer {
-	x, cancel := context.WithCancel(context.Background())
-
 	return &Consumer{
 		queue:    queue,
 		handle:   handle,
 		logger:   l,
 		reporter: r,
 		recovery: recovery.New(l, r),
-		context:  x,
-		cancel:   cancel,
-		stop:     make(chan struct{}),
+		scope:    cancel_scope.New(),
 		done:     make(chan struct{}),
 	}
 }

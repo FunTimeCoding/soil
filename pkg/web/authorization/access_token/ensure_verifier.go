@@ -13,7 +13,10 @@ func (v *Verifier) ensureVerifier(x context.Context) (*oidc.IDTokenVerifier, err
 		return v.verifier, nil
 	}
 
-	p, e := oidc.NewProvider(oidc.ClientContext(x, v.pool.Client()), v.issuer)
+	p, e := oidc.NewProvider(
+		oidc.ClientContext(x, v.pool.ExchangeClient()),
+		v.issuer,
+	)
 
 	if e != nil {
 		return nil, e

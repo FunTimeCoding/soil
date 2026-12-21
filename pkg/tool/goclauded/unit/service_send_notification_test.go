@@ -31,7 +31,7 @@ func TestSendNotificationReachesHolder(t *testing.T) {
 		"a file landed",
 		constant.DeliveryQueued,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	drained := s.Check("session-1")
 	assert.Count(
 		t,

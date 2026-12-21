@@ -13,7 +13,7 @@ func NewRoot() *certificate_authority.Authority {
 		constant.RootValidityYear,
 		time.Now(),
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

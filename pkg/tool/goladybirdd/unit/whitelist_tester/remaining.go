@@ -13,13 +13,13 @@ func (o *Tester) Remaining() []string {
 	d := connection.NewForeign(o.Profile)
 	defer errors.PanicClose(d)
 	r, e := d.Query(constant.CookieDomainsQuery)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	defer errors.PanicClose(r)
 	result := []string{}
 
 	for r.Next() {
 		var v string
-		assert.FatalOnError(o.t, r.Scan(&v))
+		assert.NoError(o.t, r.Scan(&v))
 		result = append(result, v)
 	}
 

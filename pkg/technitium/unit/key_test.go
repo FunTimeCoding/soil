@@ -31,7 +31,7 @@ func TestKeyEncodeOfNothingClearsList(t *testing.T) {
 func TestKeyGenerateMakesA32ByteSecret(t *testing.T) {
 	k := key.Generate("alfa", constant.DefaultAlgorithm)
 	b, e := base64.StdEncoding.DecodeString(k.Secret)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 32, b)
 	assert.String(t, "alfa", k.Name)
 	assert.String(t, "hmac-sha256", k.Algorithm)

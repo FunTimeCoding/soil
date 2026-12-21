@@ -13,9 +13,9 @@ func HostPort(
 ) (string, int) {
 	t.Helper()
 	u, e := url.Parse(server)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	port, f := strconv.Atoi(u.Port())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 
 	return u.Hostname(), port
 }

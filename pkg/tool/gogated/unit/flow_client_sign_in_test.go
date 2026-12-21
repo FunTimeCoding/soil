@@ -9,20 +9,20 @@ import (
 
 func TestClientSignsInAgainstGogated(t *testing.T) {
 	o := flow_tester.New(t)
-	assert.String(t, o.AdministratorIdentifier(), o.SignIn())
+	assert.String(t, o.AdministratorIdentifier(), o.Authenticate())
 }
 
 func TestClientHandsGogatedProfileToHook(t *testing.T) {
 	o := flow_tester.New(t)
-	o.SignIn()
-	u := o.SignedInUser()
+	o.Authenticate()
+	u := o.AuthenticatedUser()
 	assert.String(t, o.AdministratorIdentifier(), u.Subject)
 	assert.String(t, "admin@test.internal", u.Name)
 	assert.String(t, "admin@test.internal", u.Mail)
 }
 
 func TestAdministratorSignsInThroughOwnClient(t *testing.T) {
-	status, body := flow_tester.New(t).SignInAsAdministrator()
+	status, body := flow_tester.New(t).AuthenticateAdministrator()
 	assert.Integer(t, http.StatusOK, status)
 	assert.StringContains(t, "Clients", body)
 }

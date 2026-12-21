@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustModuleBays(x context.Context) []*module_bay.Bay {
 	result, e := c.ModuleBays(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

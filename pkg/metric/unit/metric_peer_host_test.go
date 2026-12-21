@@ -8,12 +8,53 @@ import (
 	"github.com/funtimecoding/soil/pkg/metric/constant"
 	"github.com/funtimecoding/soil/pkg/metric/peer_collector"
 	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/peer/connection_supervisor"
+	"github.com/funtimecoding/soil/pkg/peer/unit/supervised_peer"
 	"github.com/funtimecoding/soil/pkg/peer/unit/switchable_peer"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/testutil"
 	"strings"
 	"testing"
 )
+
+func TestPeerHostNamesSupervisedLineHost(t *testing.T) {
+	l := logger.New(t.Context())
+	r := prometheus.NewRegistry()
+	r.MustRegister(
+		peer_collector.New(
+			[]face.Worker{
+				connection_supervisor.New(
+					"echo",
+					supervised_peer.New().WithAddress(
+						"https://server.test:8443",
+					),
+					l,
+					memory.New(),
+				),
+				connection_supervisor.New(
+					"foxtrot",
+					supervised_peer.New(),
+					l,
+					memory.New(),
+				),
+			},
+		),
+	)
+	assert.NoError(
+		t,
+		testutil.GatherAndCompare(
+			r,
+			strings.NewReader(
+				`
+# HELP peer_host Where a guarded peer is dialed: the host of its address
+# TYPE peer_host gauge
+peer_host{host="server.test",peer="echo"} 1
+`,
+			),
+			constant.PeerHostMetric,
+		),
+	)
+}
 
 func TestPeerHostNamesHostAlone(t *testing.T) {
 	l := logger.New(t.Context())
@@ -32,7 +73,7 @@ func TestPeerHostNamesHostAlone(t *testing.T) {
 
 	r := prometheus.NewRegistry()
 	r.MustRegister(peer_collector.New(workers))
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			r,

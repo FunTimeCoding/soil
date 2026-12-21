@@ -47,5 +47,5 @@ func TestCloseClosesHabiticaClient(t *testing.T) {
 }
 
 func TestWaitAnswersOnceHabiticaAnswers(t *testing.T) {
-	assert.FatalOnError(t, base.New(t).Daemon().Wait(t.Context()))
+	assert.NoError(t, base.New(t).Daemon().Wait(t.Context()))
 }

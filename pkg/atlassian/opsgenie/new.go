@@ -10,8 +10,8 @@ func New(
 	teamKey string,
 	webHost string,
 ) *Client {
-	errors.FatalOnEmpty(userKey, "userKey")
-	errors.FatalOnEmpty(webHost, "webHost")
+	errors.ExitMissing(userKey, "userKey")
+	errors.ExitMissing(webHost, "webHost")
 	result := &Client{
 		webHost:    webHost,
 		userClient: client.New(userKey),

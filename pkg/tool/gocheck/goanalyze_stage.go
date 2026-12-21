@@ -42,7 +42,7 @@ func goanalyzeStage(
 		l.Overlay = overlay
 		l.Source = load_source.New(overlay)
 		raw, _, e := resolve.Load(l, patterns...)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 
 		if failures := loadFailures(o.Root, raw); len(failures.Entries) > 0 {
 			failures.Header = header

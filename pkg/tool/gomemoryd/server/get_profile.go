@@ -2,6 +2,7 @@ package server
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/domain/profile_text"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/profile"
 )
@@ -30,6 +31,7 @@ func (s *Server) GetProfile(
 		result.Impressions,
 		result.Completions,
 	).WithNotice(result.Notice)
+	visible.Text = profile_text.Render(visible)
 	response := server.GetProfile200JSONResponse{
 		Text:   visible.Text,
 		Always: make([]server.ProfileMemory, 0, len(visible.Always)),

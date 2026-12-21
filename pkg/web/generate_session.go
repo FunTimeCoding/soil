@@ -9,7 +9,7 @@ import (
 func GenerateSession() string {
 	b := make([]byte, 32)
 	_, e := rand.Read(b)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return hex.EncodeToString(b)
 }

@@ -16,7 +16,7 @@ func New(
 ) *Server {
 	t.Helper()
 	l, e := net.Listen("tcp", "127.0.0.1:0")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	result := &Server{
 		t:           t,
 		listener:    l,

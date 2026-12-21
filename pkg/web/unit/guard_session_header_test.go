@@ -26,7 +26,7 @@ func TestGuardServiceTokenWithSessionActsAsSession(t *testing.T) {
 		},
 	)
 	q := httptest.NewRequest(http.MethodGet, "/target", nil)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		claude_session.New("Kilo", bearer.New("alfa")).Authorize(q),
 	)
@@ -53,7 +53,7 @@ func TestGuardVerifiedTokenWithSessionActsAsSession(t *testing.T) {
 			},
 		)
 	q := httptest.NewRequest(http.MethodGet, "/target", nil)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		claude_session.New("Kilo", bearer.New("bravo")).Authorize(q),
 	)

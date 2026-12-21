@@ -24,7 +24,7 @@ func TestWarmForestAnswersEachCallerSinceItsOwnGeneration(t *testing.T) {
 	assert.Strings(t, []string{"alfa.go"}, changes[root])
 	changes, _ = f.Changed(second)
 	assert.Count(t, 0, changes[root])
-	assert.FatalOnError(t, os.Remove(filepath.Join(root, "bravo.go")))
+	assert.NoError(t, os.Remove(filepath.Join(root, "bravo.go")))
 	system_tester.New(t).Write(root, "charlie/delta.go", "package charlie\n")
 	f.Refresh()
 	changes, _ = f.Changed(first)
@@ -50,7 +50,7 @@ func TestWarmForestNumbersDriftSeenOnRead(t *testing.T) {
 	first := f.Generation(root)
 	system_tester.New(t).Write(root, "alfa.go", "package alfa\n\nvar A = 1\n")
 	b, e := f.Tree(root).ReadFile("alfa.go")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "package alfa\n\nvar A = 1\n", string(b))
 	changes, second := f.Changed(first)
 	assert.Strings(t, []string{"alfa.go"}, changes[root])
@@ -124,7 +124,7 @@ func TestWarmForestListsWhileReadsDrop(t *testing.T) {
 	tree := f.Tree(root)
 
 	for i := range 20 {
-		assert.FatalOnError(
+		assert.NoError(
 			t,
 			os.Remove(filepath.Join(root, "alfa", fmt.Sprintf("%d.go", i))),
 		)

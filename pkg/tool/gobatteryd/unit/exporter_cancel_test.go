@@ -9,7 +9,7 @@ import (
 	"testing"
 )
 
-func TestClosedClockTickNeverDialsBattery(t *testing.T) {
+func TestCancelledTickNeverDialsBattery(t *testing.T) {
 	s := fixture.NewServer(
 		map[string]string{
 			nutConstant.ListBatteries: nutConstant.FixtureAlfaBattery,
@@ -18,11 +18,11 @@ func TestClosedClockTickNeverDialsBattery(t *testing.T) {
 	)
 	defer s.Close()
 	b := battery_tester.New(t, battery_tester.Instance("golf", s))
-	b.PollClosed()
+	b.PollCancelled(t.Context())
 	count, e := testutil.GatherAndCount(
 		b.Metric.Registry(),
 		"battery_charge_percent",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 0, count)
 }

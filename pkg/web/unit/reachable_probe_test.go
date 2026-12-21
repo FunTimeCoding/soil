@@ -23,7 +23,7 @@ func TestProbeReachesGuardedDaemon(t *testing.T) {
 		WithClient(s.Client()).
 		WithAuthorizer(bearer.New("alfa"))
 	t.Cleanup(r.Close)
-	assert.FatalOnError(t, reachable_probe.Probe(context.Background(), r))
+	assert.NoError(t, reachable_probe.Probe(context.Background(), r))
 }
 
 func TestProbeFailsOnWrongToken(t *testing.T) {

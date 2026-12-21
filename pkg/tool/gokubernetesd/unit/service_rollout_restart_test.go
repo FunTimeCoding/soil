@@ -18,13 +18,13 @@ func TestRolloutRestart(t *testing.T) {
 		"nginx",
 		"default",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	deployment, f := s.Clientset.AppsV1().Deployments("default").Get(
 		context.Background(),
 		"nginx",
 		v1.GetOptions{},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	annotations := deployment.Spec.Template.Annotations
 	_, hasRestart := annotations["kubectl.kubernetes.io/restartedAt"]
 	assert.True(t, hasRestart)

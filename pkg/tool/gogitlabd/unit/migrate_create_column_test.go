@@ -11,13 +11,13 @@ import (
 
 func TestMigrationDropsSubscriptionCreateColumn(t *testing.T) {
 	d := lite.NewMemory()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		d.Exec(
 			"CREATE TABLE subscription (identifier integer PRIMARY KEY, callsign text, created_at datetime)",
 		).Error,
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		d.Exec(
 			"INSERT INTO subscription (identifier, callsign, created_at) VALUES (1, 'alfa', '2026-01-02 03:04:05+00:00')",
@@ -26,7 +26,7 @@ func TestMigrationDropsSubscriptionCreateColumn(t *testing.T) {
 	migrate.AutoMigrate(d)
 	migrate.AutoMigrate(d)
 	var v subscription.Subscription
-	assert.FatalOnError(t, d.First(&v).Error)
+	assert.NoError(t, d.First(&v).Error)
 	assert.String(t, "alfa", v.Callsign)
 	assert.False(
 		t,

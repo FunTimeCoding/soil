@@ -28,7 +28,7 @@ func TestQuietRefusalLeavesGuardOpen(t *testing.T) {
 	_, e := s.FindPost(t.Context(), "missing")
 	assert.True(t, not_found.Is(e))
 	p, f := s.FindPost(t.Context(), "alfa")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "alfa", p.Id)
 	assert.Count(t, 0, o.Reporter.Events())
 }

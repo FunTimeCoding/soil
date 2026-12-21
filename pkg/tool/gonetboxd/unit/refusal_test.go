@@ -35,7 +35,7 @@ func TestRefusedChoiceRemovalBadRequestWithoutSentry(t *testing.T) {
 		"bravo",
 		"alfa",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusBadRequest, response.StatusCode())
 	assert.StringContains(
 		t,

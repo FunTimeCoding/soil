@@ -24,7 +24,7 @@ func TestMain(m *testing.M) {
 func TestServiceAccountWritesUsers(t *testing.T) {
 	c := directory_tester.Service(t)
 	name := directory.UserName(c.Base(), "authorized")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.Add(
 			t.Context(),
@@ -38,13 +38,10 @@ func TestServiceAccountWritesUsers(t *testing.T) {
 		),
 	)
 
-	defer func() { assert.FatalOnError(t, c.Delete(t.Context(), name)) }()
-	assert.FatalOnError(
-		t,
-		c.SetPassword(t.Context(), name, "authorizedpassword"),
-	)
+	defer func() { assert.NoError(t, c.Delete(t.Context(), name)) }()
+	assert.NoError(t, c.SetPassword(t.Context(), name, "authorizedpassword"))
 	entry, e := c.Authenticate(t.Context(), "authorized", "authorizedpassword")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "authorized", entry.Account)
 }
 
@@ -60,7 +57,7 @@ func TestServiceAccountRefusedOutsideScope(t *testing.T) {
 	)
 
 	if e == nil {
-		assert.FatalOnError(
+		assert.NoError(
 			t,
 			c.Delete(t.Context(), fmt.Sprintf("ou=elsewhere,%s", c.Base())),
 		)
@@ -87,7 +84,7 @@ func TestAuthenticateMember(t *testing.T) {
 		"member",
 		"memberpassword",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "member", entry.Account)
 	assert.String(t, "member@example.test", entry.Mail)
 	assert.String(t, "Member Person", entry.Name)
@@ -108,7 +105,7 @@ func TestAuthenticateByMail(t *testing.T) {
 		"member@example.test",
 		"memberpassword",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "member", entry.Account)
 }
 
@@ -141,29 +138,29 @@ func TestAuthenticateFilterInjection(t *testing.T) {
 
 func TestInGroupMember(t *testing.T) {
 	member, e := directory.NewEnvironment().InGroup(t.Context(), "member")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, member)
 }
 
 func TestInGroupOutsider(t *testing.T) {
 	member, e := directory.NewEnvironment().InGroup(t.Context(), "outsider")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, member)
 }
 
 func TestUniqueIdentifierStable(t *testing.T) {
 	c := directory.NewEnvironment()
 	first, e := c.Authenticate(t.Context(), "member", "memberpassword")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	second, f := c.Authenticate(t.Context(), "member", "memberpassword")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, first.Unique, second.Unique)
 }
 
 func TestAddModifyDelete(t *testing.T) {
 	c := directory.NewEnvironment()
 	name := directory.UserName(c.Base(), "written")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.Add(t.Context(), name, directory_tester.Attributes("written")),
 	)
@@ -172,10 +169,10 @@ func TestAddModifyDelete(t *testing.T) {
 		"(uid=written)",
 		[]string{constant.NameAttribute, constant.SurnameAttribute},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, found)
 	assert.String(t, "written", found[0].Attributes[constant.NameAttribute][0])
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.Modify(
 			t.Context(),
@@ -188,31 +185,31 @@ func TestAddModifyDelete(t *testing.T) {
 		"(uid=written)",
 		[]string{constant.NameAttribute},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(
 		t,
 		"Renamed Person",
 		after[0].Attributes[constant.NameAttribute][0],
 	)
-	assert.FatalOnError(t, c.Delete(t.Context(), name))
+	assert.NoError(t, c.Delete(t.Context(), name))
 	gone, g := c.Search(
 		t.Context(),
 		"(uid=written)",
 		[]string{constant.NameAttribute},
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 0, gone)
 }
 
 func TestAddDuplicateConflicts(t *testing.T) {
 	c := directory.NewEnvironment()
 	name := directory.UserName(c.Base(), "duplicate")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.Add(t.Context(), name, directory_tester.Attributes("duplicate")),
 	)
 
-	defer func() { assert.FatalOnError(t, c.Delete(t.Context(), name)) }()
+	defer func() { assert.NoError(t, c.Delete(t.Context(), name)) }()
 	assert.True(
 		t,
 		conflict.Is(
@@ -250,12 +247,12 @@ func TestSetPasswordAuthenticates(t *testing.T) {
 	name := directory.UserName(c.Base(), "rotated")
 	attributes := directory_tester.Attributes("rotated")
 	attributes[constant.PasswordAttribute] = []string{"firstpassword"}
-	assert.FatalOnError(t, c.Add(t.Context(), name, attributes))
+	assert.NoError(t, c.Add(t.Context(), name, attributes))
 
-	defer func() { assert.FatalOnError(t, c.Delete(t.Context(), name)) }()
-	assert.FatalOnError(t, c.SetPassword(t.Context(), name, "secondpassword"))
+	defer func() { assert.NoError(t, c.Delete(t.Context(), name)) }()
+	assert.NoError(t, c.SetPassword(t.Context(), name, "secondpassword"))
 	entry, e := c.Authenticate(t.Context(), "rotated", "secondpassword")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "rotated", entry.Account)
 }
 
@@ -264,10 +261,10 @@ func TestDeleteRemovesAuthentication(t *testing.T) {
 	name := directory.UserName(c.Base(), "transient")
 	attributes := directory_tester.Attributes("transient")
 	attributes[constant.PasswordAttribute] = []string{"transientpassword"}
-	assert.FatalOnError(t, c.Add(t.Context(), name, attributes))
+	assert.NoError(t, c.Add(t.Context(), name, attributes))
 	_, e := c.Authenticate(t.Context(), "transient", "transientpassword")
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(t, c.Delete(t.Context(), name))
+	assert.NoError(t, e)
+	assert.NoError(t, c.Delete(t.Context(), name))
 	_, f := c.Authenticate(t.Context(), "transient", "transientpassword")
 	assert.True(t, not_found.Is(f))
 }

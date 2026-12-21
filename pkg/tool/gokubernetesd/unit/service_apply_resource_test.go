@@ -16,7 +16,7 @@ func TestApplyResource(t *testing.T) {
 		"test",
 		request.Apply{Manifest: constant.FixtureManifest, Namespace: "default"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "ConfigMap", result.Kind)
 	assert.String(t, "test-config", result.Name)
 	assert.String(t, "default", result.Namespace)
@@ -29,7 +29,7 @@ func TestApplyResourceAlreadyExists(t *testing.T) {
 		"test",
 		request.Apply{Manifest: constant.FixtureManifest, Namespace: "default"},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	_, e := s.Service().ApplyResource(
 		context.Background(),
 		"test",
@@ -45,7 +45,7 @@ func TestApplyResourceOverride(t *testing.T) {
 		"test",
 		request.Apply{Manifest: constant.FixtureManifest, Namespace: "default"},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	result, e := s.Service().ApplyResource(
 		context.Background(),
 		"test",
@@ -55,7 +55,7 @@ func TestApplyResourceOverride(t *testing.T) {
 			Override:  true,
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "test-config", result.Name)
 }
 
@@ -70,6 +70,6 @@ func TestApplyResourceDryRun(t *testing.T) {
 			DryRun:    true,
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "test-config", result.Name)
 }

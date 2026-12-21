@@ -12,7 +12,7 @@ import (
 func (o *Tester) Token(a *refresh_token.Authorizer) (string, error) {
 	o.t.Helper()
 	r, e := http.NewRequest(http.MethodGet, "http://bravo.test", nil)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	if f := a.Authorize(r); f != nil {
 		return "", f

@@ -20,9 +20,9 @@ func newCertificate(
 		public,
 		signer,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	c, f := x509.ParseCertificate(b)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	return c
 }

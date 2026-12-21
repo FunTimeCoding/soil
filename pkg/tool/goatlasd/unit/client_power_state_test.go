@@ -23,9 +23,9 @@ func TestClientAnnouncesAndReadsPowerState(t *testing.T) {
 		constant.PowerStateAsleep,
 		constant.FixturePowerStateStart,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	held, f := c.ListPowerStates(t.Context())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, held)
 	assert.String(t, "delta", held[0].HostName)
 	assert.String(t, "asleep", held[0].State)

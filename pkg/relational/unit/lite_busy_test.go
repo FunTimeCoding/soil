@@ -20,18 +20,18 @@ func TestStaleReadSnapshotWritingIsBusy(t *testing.T) {
 	)
 	defer errors.PanicClose(d)
 	_, e := d.Exec(constant.FixtureCreateEvent)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	reader, e := d.Conn(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	defer errors.PanicClose(reader)
 	_, e = reader.ExecContext(t.Context(), constant.FixtureBeginDeferred)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	defer func() {
 		_, f := reader.ExecContext(t.Context(), constant.FixtureRollback)
-		assert.FatalOnError(t, f)
+		assert.NoError(t, f)
 	}()
 	var count int
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		reader.QueryRowContext(
 			t.Context(),
@@ -43,7 +43,7 @@ func TestStaleReadSnapshotWritingIsBusy(t *testing.T) {
 		stringsConstant.LowerCharlie,
 		time.Now(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := reader.ExecContext(
 		t.Context(),
 		constant.FixtureInsertEvent,

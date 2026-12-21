@@ -6,8 +6,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/provision/types/command_run"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goansibled/event_writer"
-	"github.com/funtimecoding/soil/pkg/tool/goansibled/host_report"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/external/host_report"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/worker/apply_runner/event_writer"
 	"path/filepath"
 	"time"
 )
@@ -35,7 +35,7 @@ func (r *Runner) hostCommandRun(
 	}
 
 	directory := filepath.Join(r.cloneDirectory, r.ansibleDirectory)
-	pattern, g := r.hostPattern(d, host, directory, inventoryDirectory)
+	pattern, g := r.hostPattern(x, d, host, directory, inventoryDirectory)
 
 	if g != nil {
 		return nil, g
@@ -45,7 +45,7 @@ func (r *Runner) hostCommandRun(
 	record.Scope = command
 	record.TriggerSource = source
 	record.Status = provisionConstant.StoreStatusRunning
-	record.GitHead = r.provision.CurrentHead()
+	record.GitHead = r.provision.CurrentHead(x)
 	r.store.Create(record)
 	start := time.Now()
 	w := event_writer.New(r.events, r.reporter, record.Identifier)
@@ -55,7 +55,7 @@ func (r *Runner) hostCommandRun(
 	c.Environment(constant.LoadCallbackEnvironment, constant.LoadCallback)
 	c.Writers(w, nil)
 	c.Start(
-		context.Background(),
+		x,
 		adHoc(
 			inventoryDirectory,
 			pattern,

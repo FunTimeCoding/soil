@@ -28,5 +28,5 @@ func (f *Filter) match(a *alert.Alert) bool {
 		}
 	}
 
-	return f.KeepByDefault
+	return f.KeepUnlisted
 }

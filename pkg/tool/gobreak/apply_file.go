@@ -22,7 +22,7 @@ func applyFile(
 ) ([]*edit_span.Span, string) {
 	path := filepath.Join(root, file)
 	content, e := os.ReadFile(path)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	blocks, failure := fileBlocks(b, file)
 
 	if failure != "" {

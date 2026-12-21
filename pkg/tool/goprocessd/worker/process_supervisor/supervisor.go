@@ -1,15 +1,16 @@
 package process_supervisor
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goprocessd/environment"
-	"github.com/funtimecoding/soil/pkg/tool/goprocessd/process"
+	"github.com/funtimecoding/soil/pkg/lifecycle/cancel_scope"
+	"github.com/funtimecoding/soil/pkg/tool/goprocessd/external/child_process"
+	"github.com/funtimecoding/soil/pkg/tool/goprocessd/external/shell_environment"
 	"sync"
 )
 
 type Supervisor struct {
-	processes    []*process.Process
+	processes    []*child_process.Process
 	maxNameWidth int
-	environment  *environment.Environment
+	environment  *shell_environment.Environment
 	procfilePath string
 	envrcPath    string
 	running      int
@@ -19,4 +20,5 @@ type Supervisor struct {
 	commandMutex sync.Mutex
 	waveMutex    sync.Mutex
 	allDone      chan struct{}
+	scope        *cancel_scope.Scope
 }

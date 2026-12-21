@@ -26,11 +26,9 @@ func New(
 	migrate.AutoMigrate(d)
 	s := store.New(d)
 	signingKey, keyIdentifier, e := s.EnsureSigningKey()
-	errors.PanicOnError(e)
-	errors.PanicOnError(
-		s.SeedAdministrator(o.SuperUserMail, o.SuperUserPassword),
-	)
-	errors.PanicOnError(
+	errors.Panic(e)
+	errors.Panic(s.SeedAdministrator(o.SuperUserMail, o.SuperUserPassword))
+	errors.Panic(
 		s.SeedAdminClient(
 			o.AdminClientIdentifier,
 			o.AdminClientSecret,

@@ -21,7 +21,7 @@ func TestExtractFunctionNotFound(t *testing.T) {
 		"Missing",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "not found")
 }
@@ -48,7 +48,7 @@ func TestExtractFunctionTargetExists(t *testing.T) {
 	)
 	target := filepath.Join(o.Directory, "pkg/target/format_name.go")
 	e := os.WriteFile(target, []byte("package target\n"), 0644)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	r, e := o.File.ExtractToFile(
 		t.Context(),
 		o.Directory,
@@ -56,7 +56,7 @@ func TestExtractFunctionTargetExists(t *testing.T) {
 		"FormatName",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "already exists")
 }
@@ -73,7 +73,7 @@ func TestExtractFunctionRenamesSourceToType(t *testing.T) {
 		"NewWidget",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	extracted := o.Read("pkg/target/new_widget.go")
 	assert.StringContains(t, "func NewWidget(", extracted)
@@ -95,7 +95,7 @@ func TestExtractTypeRenamesSourceToFunction(t *testing.T) {
 		"Widget",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	extracted := o.Read("pkg/target/widget.go")
 	assert.StringContains(t, "type Widget struct", extracted)
@@ -117,7 +117,7 @@ func TestExtractGroupedTypeRefuses(t *testing.T) {
 		"Alfa",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "type group")
 	source := o.Read("pkg/target/combined.go")
@@ -136,7 +136,7 @@ func TestExtractTypeRefusesEmptyFile(t *testing.T) {
 		"Only",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "empty file")
 }
@@ -153,7 +153,7 @@ func TestExtractLeavesVariableBehind(t *testing.T) {
 		"Register",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	extracted := o.Read("pkg/target/register.go")
 	assert.StringContains(t, "func Register(", extracted)
@@ -173,7 +173,7 @@ func TestExtractRefusesEmptyFile(t *testing.T) {
 		"OnlyFunction",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "empty file")
 	source := o.Read("pkg/target/only.go")

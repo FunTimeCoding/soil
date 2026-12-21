@@ -18,7 +18,7 @@ func TestStoreFaultCarriesItsOwnText(t *testing.T) {
 		context.Background(),
 		&client.GetAlertsParams{Name: new("HighMemory")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusInternalServerError, r.StatusCode())
 	assert.String(t, "sql: database is closed", r.JSON500.Error)
 }

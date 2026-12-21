@@ -1,19 +1,18 @@
 package apply_runner
 
 import (
+	"context"
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/notation"
 	"github.com/funtimecoding/soil/pkg/provision/model/run"
-	"github.com/funtimecoding/soil/pkg/provision/types/change"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goterraformd/host_mapping"
-	"github.com/funtimecoding/soil/pkg/tool/goterraformd/types/plan"
+	"github.com/funtimecoding/soil/pkg/tool/goterraformd/external/terraform_plan"
 	"path/filepath"
 )
 
 func (r *Runner) planApply(
+	x context.Context,
 	record *run.Run,
 	target string,
 ) error {
@@ -32,7 +31,7 @@ func (r *Runner) planApply(
 		arguments = append(arguments, fmt.Sprintf("-target=%s", target))
 	}
 
-	c := r.terraform(directory, arguments...)
+	c := r.terraform(x, directory, arguments...)
 	record.Output = c.OutputString
 	record.ErrorOutput = c.ErrorString
 
@@ -41,6 +40,7 @@ func (r *Runner) planApply(
 	}
 
 	s := r.terraform(
+		x,
 		directory,
 		r.executable,
 		constant.ShowArgument,
@@ -54,13 +54,14 @@ func (r *Runner) planApply(
 		return s.Error
 	}
 
-	p := plan.New()
+	p, e := terraform_plan.Decode([]byte(s.OutputString))
 
-	if e := notation.DecodeBytes([]byte(s.OutputString), p); e != nil {
+	if e != nil {
 		return e
 	}
 
 	a := r.terraform(
+		x,
 		directory,
 		r.executable,
 		constant.ApplyArgument,
@@ -75,10 +76,7 @@ func (r *Runner) planApply(
 		return a.Error
 	}
 
-	r.pending = change.New(
-		host_mapping.Addresses(p),
-		host_mapping.New(p, constant.HostAttribute).Events(p.ResourceChanges),
-	)
+	r.pending = terraform_plan.Downstream(p, constant.HostAttribute)
 
 	return nil
 }

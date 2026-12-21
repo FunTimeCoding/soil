@@ -3,9 +3,9 @@ package security_tester
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/installed"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/kernel_offer"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/installed_package"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/policy_version"
 	vulnerabilityConstant "github.com/funtimecoding/soil/pkg/vulnerability/constant"
 	"time"
 )
@@ -58,14 +58,14 @@ func (o *Tester) RemediationFleet() *Tester {
 		"foxtrot",
 		"trixie",
 		"9.12.1-amd64",
-		*installed.New(
+		*installed_package.New(
 			"linux-image-9.12.1-amd64",
 			"9.12.1-1",
 			"linux-signed-amd64",
 			"9.12.1+1",
 			"",
 		),
-		*installed.New(
+		*installed_package.New(
 			"linux-image-9.12.2-amd64",
 			"9.12.2-1",
 			"linux-signed-amd64",
@@ -75,22 +75,22 @@ func (o *Tester) RemediationFleet() *Tester {
 	)
 	hotel := system.New("hotel", "trixie", 0)
 	hotel.Kernel = "9.12.1-amd64"
-	hotel.KernelOffers = []*kernel_offer.Offer{
-		kernel_offer.New("9.12.2-1", 500, []string{"trixie-security"}),
+	hotel.KernelVersions = []*policy_version.Version{
+		policy_version.New("9.12.2-1", 500, []string{"trixie-security"}),
 	}
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		o.System().Put(
 			hotel,
-			[]installed.Installed{
-				*installed.New(
+			[]installed_package.Package{
+				*installed_package.New(
 					"linux-image-9.12.1-amd64",
 					"9.12.1-1",
 					"linux-signed-amd64",
 					"9.12.1+1",
 					"",
 				),
-				*installed.New(
+				*installed_package.New(
 					"linux-image-amd64",
 					"9.12.1-1",
 					"linux-signed-amd64",
@@ -100,20 +100,20 @@ func (o *Tester) RemediationFleet() *Tester {
 			},
 		),
 	)
-	assert.FatalOnError(o.t, o.System().Put(system.New("golf", "kilo", 0), nil))
-	assert.FatalOnError(
+	assert.NoError(o.t, o.System().Put(system.New("golf", "kilo", 0), nil))
+	assert.NoError(
 		o.t,
 		o.System().Put(
 			system.New("delta", "trixie", 0),
-			[]installed.Installed{
-				*installed.New(
+			[]installed_package.Package{
+				*installed_package.New(
 					"libtango5",
 					"8.4.0-1",
 					"tango-utils",
 					"8.4.0-1",
 					"",
 				),
-				*installed.New("romeo", "1.0-1", "romeo", "1.0-1", ""),
+				*installed_package.New("romeo", "1.0-1", "romeo", "1.0-1", ""),
 			},
 		),
 	)

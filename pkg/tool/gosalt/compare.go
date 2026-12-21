@@ -59,7 +59,7 @@ func compare(
 	factsFlag(result, &snapshots)
 	f := result.Flags()
 	f.StringSliceVar(&baseRoots, constant.BaseArgument, nil, constant.BaseUsage)
-	errors.PanicOnError(result.MarkFlagRequired(constant.BaseArgument))
+	errors.Panic(result.MarkFlagRequired(constant.BaseArgument))
 
 	return result
 }

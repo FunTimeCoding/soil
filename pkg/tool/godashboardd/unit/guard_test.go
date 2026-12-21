@@ -13,7 +13,7 @@ func TestGuard(t *testing.T) {
 	s := model_context_server.New(
 		t,
 		option.New(""),
-		model_context_server.WithSignOn(),
+		model_context_server.WithAuthentication(),
 	)
 	s.Serve(
 		func(g *guard.Mux) {
@@ -23,5 +23,5 @@ func TestGuard(t *testing.T) {
 	defer s.Close()
 	s.VerifyBase(t)
 	s.VerifyFavicon(t)
-	s.VerifySignIn(t)
+	s.VerifyLogin(t)
 }

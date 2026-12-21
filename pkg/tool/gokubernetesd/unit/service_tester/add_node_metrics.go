@@ -30,5 +30,5 @@ func (t *Tester) AddNodeMetrics(
 		},
 		v1.CreateOptions{},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

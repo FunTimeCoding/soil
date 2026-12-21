@@ -23,7 +23,7 @@ func callArgument(
 	var reasons []string
 
 	for _, expression := range t.Addition.Arguments() {
-		if passesOn(enclosing, expression, t.Type) {
+		if forwards(enclosing, expression, t.Type) {
 			return expression, nil, ""
 		}
 

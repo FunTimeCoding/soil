@@ -17,7 +17,7 @@ func Parse(output string) []*Event {
 		}
 
 		e := &Event{}
-		errors.PanicOnError(notation.Decode(line, e))
+		errors.Panic(notation.Decode(line, e))
 		result = append(result, e)
 	}
 

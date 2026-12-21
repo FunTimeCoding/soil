@@ -24,9 +24,9 @@ func (s *Store) RemoveContext(
 		collection,
 		pathPrefix,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	affected, e := result.RowsAffected()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return affected > 0
 }

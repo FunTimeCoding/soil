@@ -14,7 +14,7 @@ func TestProjectsWithoutSearchListsEveryProject(t *testing.T) {
 	c.SeedProject(1, "group", "app")
 	c.SeedProject(2, "group", "web")
 	projects, e := s.Projects(t.Context(), constant.FixtureInstance, "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, projects)
 }
 
@@ -25,7 +25,7 @@ func TestProjectsWithSearchNarrows(t *testing.T) {
 	c.SeedProject(1, "group", "app")
 	c.SeedProject(2, "group", "web")
 	projects, e := s.Projects(t.Context(), constant.FixtureInstance, "web")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, projects)
 	assert.String(t, "group/web", projects[0].CombinedName())
 }

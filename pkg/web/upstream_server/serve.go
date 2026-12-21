@@ -14,7 +14,7 @@ func (s *Server) serve(
 	q *http.Request,
 ) {
 	sent, f := io.ReadAll(q.Body)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 	kept := q.Clone(q.Context())
 	kept.Body = io.NopCloser(bytes.NewReader(sent))
 	s.mutex.Lock()
@@ -37,5 +37,5 @@ func (s *Server) serve(
 	}
 
 	_, e := w.Write([]byte(s.answer))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

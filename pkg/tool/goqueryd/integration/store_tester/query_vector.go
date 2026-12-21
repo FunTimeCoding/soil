@@ -12,7 +12,7 @@ func (o *Tester) QueryVector(
 ) []float32 {
 	o.t.Helper()
 	result, e := embed.Single(o.t.Context(), c, query)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

@@ -11,11 +11,11 @@ import (
 
 func TestDeleteQueueWindow(t *testing.T) {
 	s := store_tester.New(t)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.PushQueue("held", "Frost", constant.QueueTimeout, "first"),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.PushQueue(
 			"held",
@@ -24,7 +24,7 @@ func TestDeleteQueueWindow(t *testing.T) {
 			"second",
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.PushQueue(
 			"other",
@@ -38,24 +38,24 @@ func TestDeleteQueueWindow(t *testing.T) {
 		"Frost",
 		window.New(before, before.Add(time.Minute)),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 0, early)
 	since := window.Whole().WithStart(before)
 	removed, f := s.Store.DeleteQueueWindow("Frost", since)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 2, removed)
 	survivor, g := s.Store.DeleteQueueWindow("Nora", since)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Integer(t, 1, survivor)
 }
 
 func TestDeleteNotificationWindow(t *testing.T) {
 	s := store_tester.New(t)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.SendNotification("held", "Frost", "Dale", "settled"),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.SendNotification("other", "Nora", "Dale", "other holder"),
 	)
@@ -64,13 +64,13 @@ func TestDeleteNotificationWindow(t *testing.T) {
 		"Frost",
 		window.New(before, before.Add(time.Minute)),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 0, early)
 	since := window.Whole().WithStart(before)
 	removed, f := s.Store.DeleteNotificationWindow("Frost", since)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 1, removed)
 	survivor, g := s.Store.DeleteNotificationWindow("Nora", since)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Integer(t, 1, survivor)
 }

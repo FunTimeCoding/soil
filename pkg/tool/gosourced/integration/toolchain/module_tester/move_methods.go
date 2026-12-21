@@ -22,7 +22,7 @@ func (o *Tester) MoveMethods(
 		"",
 		false,
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return s, r
 }

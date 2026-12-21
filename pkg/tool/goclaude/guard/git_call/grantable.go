@@ -8,7 +8,7 @@ import (
 )
 
 func (c *Call) Grantable() bool {
-	if c.hidden || !c.readable || c.fromInput || !c.topLevel {
+	if c.hidden || !c.readable || c.argumentsHidden || !c.topLevel {
 		return false
 	}
 

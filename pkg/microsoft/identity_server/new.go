@@ -17,7 +17,7 @@ func New(
 ) *Server {
 	t.Helper()
 	key, e := rsa.GenerateKey(rand.Reader, 2048)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	result := &Server{
 		User: User{
 			Object:            constant.FixtureObject,

@@ -12,6 +12,6 @@ func ZipAdd(
 	path string,
 ) {
 	write, e := w.Create(path)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	Copy(f, write)
 }

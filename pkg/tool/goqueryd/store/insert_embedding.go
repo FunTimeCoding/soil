@@ -21,5 +21,5 @@ func (s *Store) InsertEmbedding(
 		s.model,
 		now,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

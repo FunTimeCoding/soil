@@ -2,10 +2,10 @@ package store
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
-func (s *Store) LatestImpressions(limit int) ([]record.Impression, error) {
+func (s *Store) LatestImpressions(limit int) ([]memory_record.Impression, error) {
 	rows, e := s.database.Query(
 		`SELECT identifier, content, source, create_time
 		FROM impression ORDER BY identifier DESC LIMIT ?`,
@@ -17,10 +17,10 @@ func (s *Store) LatestImpressions(limit int) ([]record.Impression, error) {
 	}
 
 	defer errors.LogClose(rows)
-	var result []record.Impression
+	var result []memory_record.Impression
 
 	for rows.Next() {
-		var i record.Impression
+		var i memory_record.Impression
 		e := rows.Scan(&i.Identifier, &i.Content, &i.Source, &i.CreateTime)
 
 		if e != nil {

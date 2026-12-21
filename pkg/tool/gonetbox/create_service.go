@@ -88,8 +88,8 @@ func createService(
 		"",
 		"the name clients reach it by, where that differs from its addresses' DNS name",
 	)
-	errors.PanicOnError(result.MarkFlagRequired("protocol"))
-	errors.PanicOnError(result.MarkFlagRequired("port"))
+	errors.Panic(result.MarkFlagRequired("protocol"))
+	errors.Panic(result.MarkFlagRequired("port"))
 
 	return result
 }

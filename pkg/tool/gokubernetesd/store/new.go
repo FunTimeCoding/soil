@@ -16,7 +16,7 @@ func New(d *gorm.DB) *Store {
 			constant.OldCreateTimeColumn: constant.CreateTimeColumn,
 		},
 	)
-	errors.PanicOnError(d.AutoMigrate(mute_rule.Stub()))
+	errors.Panic(d.AutoMigrate(mute_rule.Stub()))
 
 	return &Store{database: d}
 }

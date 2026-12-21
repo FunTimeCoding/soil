@@ -3,16 +3,16 @@ package example
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost"
+	"github.com/funtimecoding/soil/pkg/errors"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
 func dialogPostButtons(x context.Context, m *mattermost.Client) {
-	p := &model.Post{
-		ChannelId: m.DefaultChannel().Id,
-		Message:   "Some message with buttons",
-	}
+	h, e := m.DefaultChannel(x)
+	errors.Panic(e)
+	p := &model.Post{ChannelId: h.Id, Message: "Some message with buttons"}
 	callback := locator.New(webConstant.Localhost).Port(
 		webConstant.ListenPort,
 	).Insecure().Path(

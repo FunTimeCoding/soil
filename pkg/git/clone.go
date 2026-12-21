@@ -10,7 +10,7 @@ func Clone(
 	path string,
 ) *git.Repository {
 	result, e := git.PlainClone(path, false, &git.CloneOptions{URL: locator})
-	errors.FatalOnError(e)
+	errors.Exit(e)
 
 	return result
 }

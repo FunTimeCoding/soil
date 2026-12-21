@@ -18,7 +18,7 @@ func (s *Server) CreateSnippet(
 		return s.answer(x, e)
 	}
 
-	volume, e := s.service.CreateSnippet(instance, a.Name, a.Content)
+	volume, e := s.service.CreateSnippet(x, instance, a.Name, a.Content)
 
 	if e != nil {
 		return s.answer(x, e)

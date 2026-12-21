@@ -59,6 +59,6 @@ func TestReadMessageToolRequiresIdentifiers(t *testing.T) {
 		constant.ReadMessage,
 		map[string]any{constant.Identifiers: []any{}},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, "identifiers is required", message)
 }

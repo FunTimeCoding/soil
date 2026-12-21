@@ -27,7 +27,7 @@ func TestRestartAnswersFromCacheWithoutDownload(t *testing.T) {
 	assert.Count(t, 0, second.Debian().Refresh(t.Context()))
 	assert.Integer(t, 0, second.SecurityTracker.Downloads())
 	r, e := second.Debian().Status(vulnerabilityConstant.FixtureIdentifier, "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, r.Statuses)
 }
 
@@ -97,14 +97,14 @@ func TestChangedTrackerIsDownloadedAgain(t *testing.T) {
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
 	assert.Integer(t, 2, o.SecurityTracker.Downloads())
 	r, e := o.Debian().Status(vulnerabilityConstant.FixtureIdentifier, "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, r.Statuses)
 }
 
 func TestDamagedCacheIsReplaced(t *testing.T) {
 	o := security_tester.New(t)
 	o.SecurityTracker.SeedKnown()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.WriteFile(
 			filepath.Join(o.Cache, constant.DebianCache),
@@ -115,7 +115,7 @@ func TestDamagedCacheIsReplaced(t *testing.T) {
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
 	assert.Integer(t, 1, o.SecurityTracker.Downloads())
 	_, e := o.Debian().Status(vulnerabilityConstant.FixtureIdentifier, "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 }
 
 func TestExtendedTrackerAnswersUnsupportedReleases(t *testing.T) {
@@ -144,13 +144,13 @@ func TestExtendedTrackerAnswersUnsupportedReleases(t *testing.T) {
 	)
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
 	r, e := o.Debian().Status(vulnerabilityConstant.FixtureIdentifier, "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 3, r.Statuses)
 	bullseye, f := o.Debian().Status(
 		vulnerabilityConstant.FixtureIdentifier,
 		"bullseye",
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, bullseye.Statuses)
 	assert.String(t, "resolved", bullseye.Statuses[0].Status)
 	assert.String(t, "8.2.5-2.1~deb11u9", bullseye.Statuses[0].Fixed)
@@ -158,7 +158,7 @@ func TestExtendedTrackerAnswersUnsupportedReleases(t *testing.T) {
 		vulnerabilityConstant.FixtureIdentifier,
 		"trixie",
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 1, trixie.Statuses)
 	assert.String(t, "resolved", trixie.Statuses[0].Status)
 }

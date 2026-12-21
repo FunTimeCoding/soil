@@ -1,6 +1,8 @@
 package mock_client
 
-func (c *Client) CloseTab(identifier int) error {
+import "context"
+
+func (c *Client) CloseTab(x context.Context, identifier int) error {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

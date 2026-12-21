@@ -15,7 +15,7 @@ func TestListedRoleCarriesVirtualMachineFlag(t *testing.T) {
 	response, e := s.GeneratedClient().ListDeviceRolesWithResponse(
 		context.Background(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, *response.JSON200)
 	assert.True(t, (*response.JSON200)[0].VirtualMachine)
 }
@@ -26,7 +26,7 @@ func TestMissingDeviceIsNotFoundWithoutSentry(t *testing.T) {
 		context.Background(),
 		"alfa",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, response.StatusCode())
 	assert.Count(t, 0, s.Reporter.Events())
 }
@@ -37,7 +37,7 @@ func TestMissingVirtualMachineIsNotFoundWithoutSentry(t *testing.T) {
 		context.Background(),
 		"alfa",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, response.StatusCode())
 	assert.Count(t, 0, s.Reporter.Events())
 }
@@ -49,7 +49,7 @@ func TestUpdateMissingVirtualMachineIsNotFound(t *testing.T) {
 		"alfa",
 		client.UpdateVirtualMachineRequest{Role: new("bravo")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, response.StatusCode())
 	assert.Count(t, 0, s.Reporter.Events())
 }
@@ -60,7 +60,7 @@ func TestInterfacesOfMissingDeviceAreNotFound(t *testing.T) {
 		context.Background(),
 		"alfa",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, response.StatusCode())
 	assert.Count(t, 0, s.Reporter.Events())
 }
@@ -76,7 +76,7 @@ func TestTunnelTerminationOnMissingDeviceIsNotFound(t *testing.T) {
 			Tunnel:    "charlie",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, response.StatusCode())
 	assert.Count(t, 0, s.Reporter.Events())
 }
@@ -88,7 +88,7 @@ func TestLabelOfMissingDeviceIsNotFound(t *testing.T) {
 		"alfa",
 		"bravo",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, response.StatusCode())
 	assert.Count(t, 0, s.Reporter.Events())
 }
@@ -100,7 +100,7 @@ func TestVirtualMachineTagOnMissingMachineIsNotFound(t *testing.T) {
 		"alfa",
 		"bravo",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, response.StatusCode())
 	assert.Count(t, 0, s.Reporter.Events())
 }

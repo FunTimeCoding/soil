@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustSilences(x context.Context, expired bool) []*silence.Silence {
 	result, e := c.Silences(x, expired)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -13,7 +13,7 @@ func (c *Client) MustCustomFieldValues(
 	fieldName string,
 ) []custom_field_value.Value {
 	result, e := c.CustomFieldValues(x, key, issueType, fieldName)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -11,7 +11,7 @@ import (
 func New(t *testing.T) *Tester {
 	t.Helper()
 	key, e := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	return &Tester{key: key, t: t}
 }

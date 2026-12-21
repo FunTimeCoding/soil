@@ -12,7 +12,7 @@ func callReason(c *shell_script.Call) string {
 		return ""
 	}
 
-	if c.FromInput {
+	if c.ArgumentsHidden {
 		return constant.GitHubUnreadableReason
 	}
 

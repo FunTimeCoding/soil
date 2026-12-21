@@ -16,7 +16,7 @@ func TestQueryAnswersSelectedRows(t *testing.T) {
 		"alfa",
 		"SELECT name FROM pet ORDER BY name",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"name"}, v.Columns)
 	assert.Count(t, 2, v.Rows)
 	assert.Any(t, "charlie", v.Rows[1][0])
@@ -32,7 +32,7 @@ func TestQueryCountsRowsEachCallChanged(t *testing.T) {
 		"alfa",
 		"UPDATE pet SET name = upper(name); DELETE FROM pet WHERE name = 'CHARLIE'",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer[int64](t, 3, v.Changed)
 	assert.Integer(t, 1, s.Count("alfa", "pet"))
 	again, f := s.Query().Query(
@@ -40,7 +40,7 @@ func TestQueryCountsRowsEachCallChanged(t *testing.T) {
 		"alfa",
 		"UPDATE pet SET name = 'delta'",
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer[int64](t, 1, again.Changed)
 }
 
@@ -50,7 +50,7 @@ func TestQueryRunsEveryStatementAnswersLast(t *testing.T) {
 		"alfa",
 		"INSERT INTO owner (name) VALUES ('delta'); SELECT name FROM owner ORDER BY id",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, v.Rows)
 	assert.Any(t, "delta", v.Rows[1][0])
 	assert.Integer[int64](t, 1, v.Changed)
@@ -63,7 +63,7 @@ func TestQueryTruncatesBeyondRowLimit(t *testing.T) {
 		"WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 1001) INSERT INTO owner (name) SELECT 'owner' || i FROM n",
 	)
 	over, e := s.Query().Query(t.Context(), "alfa", "SELECT id FROM owner")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1000, over.Rows)
 	assert.True(t, over.Truncated)
 	exact, f := s.Query().Query(
@@ -71,7 +71,7 @@ func TestQueryTruncatesBeyondRowLimit(t *testing.T) {
 		"alfa",
 		"SELECT id FROM owner LIMIT 1000",
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1000, exact.Rows)
 	assert.False(t, exact.Truncated)
 }
@@ -83,7 +83,7 @@ func TestQueryRollsBackTransactionLeftOpen(t *testing.T) {
 		"alfa",
 		"BEGIN; INSERT INTO owner (name) VALUES ('delta')",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, v.RolledBack)
 	assert.Integer(t, 1, s.Count("alfa", "owner"))
 	s.Exec("alfa", "INSERT INTO owner (name) VALUES ('echo')")
@@ -97,7 +97,7 @@ func TestQueryCommitsTransactionWithinCall(t *testing.T) {
 		"alfa",
 		"BEGIN; INSERT INTO owner (name) VALUES ('delta'); COMMIT",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, v.RolledBack)
 	assert.Integer(t, 2, s.Count("alfa", "owner"))
 }
@@ -138,7 +138,7 @@ func TestExplainShowsPlanThroughIndex(t *testing.T) {
 		"alfa",
 		"SELECT name FROM pet WHERE owner = 1",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"id", "parent", "notused", "detail"}, v.Columns)
 	var plan []string
 

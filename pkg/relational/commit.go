@@ -6,5 +6,5 @@ import (
 )
 
 func (d *Database) Commit(t pgx.Tx) {
-	errors.PanicOnError(t.Commit(d.context))
+	errors.Panic(t.Commit(d.context))
 }

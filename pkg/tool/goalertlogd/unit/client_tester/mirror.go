@@ -24,16 +24,16 @@ func Mirror(
 			t.Context(),
 			&client.GetAlertsParams{After: &cursor, Limit: &limit},
 		)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 
 		for _, a := range page {
 			start, f := time.Parse(constant.DateFormat, a.Start)
-			assert.FatalOnError(t, f)
+			assert.NoError(t, f)
 			result.SeedAlert(a.Name, a.Labels, start)
 
 			if a.End != nil {
 				end, g := time.Parse(constant.DateFormat, *a.End)
-				assert.FatalOnError(t, g)
+				assert.NoError(t, g)
 				result.Resolve(a.Identifier, end)
 			}
 

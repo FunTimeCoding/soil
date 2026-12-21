@@ -11,7 +11,7 @@ func (c *Client) NotificationRules(x context.Context, user string) []notificatio
 		x,
 		&notification.ListRuleRequest{UserIdentifier: user},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return r.SimpleNotificationRules
 }

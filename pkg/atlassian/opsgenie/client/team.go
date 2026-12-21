@@ -8,7 +8,7 @@ import (
 
 func Team(c *client.Config) *team.Client {
 	result, e := team.NewClient(c)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

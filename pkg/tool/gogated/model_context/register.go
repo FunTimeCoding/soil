@@ -20,7 +20,7 @@ func (s *Server) register() {
 		mcp.NewTool(
 			constant.CreateClient,
 			mcp.WithDescription(
-				"Register a daemon or scheduled job as one client under its own identity name, with the grants its roles need: a redirect locator signs people in (authorization_code and refresh_token, openid, offline, profile and email scopes), daemons to call give it the client_credentials grant, whose tokens name it as subject and open only those daemons. client_secret_post; the secret is returned once. For RFC 7591 dynamic registration with protocol defaults, POST /register instead.",
+				"Register a daemon or scheduled job as one client under its own identity name, with the grants its roles need: a redirect locator authenticates people (authorization_code and refresh_token, openid, offline, profile and email scopes), daemons to call give it the client_credentials grant, whose tokens name it as subject and open only those daemons. client_secret_post; the secret is returned once. For RFC 7591 dynamic registration with protocol defaults, POST /register instead.",
 			),
 			mcp.WithString(
 				"name",
@@ -30,7 +30,7 @@ func (s *Server) register() {
 			mcp.WithString(
 				"redirect_locator",
 				mcp.Description(
-					"Callback locator for signing people in, normally https://<host>/callback; several separated by spaces",
+					"Callback locator for authenticating people, normally https://<host>/callback; several separated by spaces",
 				),
 			),
 			mcp.WithString(
@@ -42,13 +42,13 @@ func (s *Server) register() {
 			mcp.WithString(
 				"scope",
 				mcp.Description(
-					"Space-separated scopes for signing people in; defaults to 'openid offline profile email', which covers what soil's sign-in client requests",
+					"Space-separated scopes for authenticating people; defaults to 'openid offline profile email', which covers what soil's login client requests",
 				),
 			),
 			mcp.WithBoolean(
 				constant.PublicParameter,
 				mcp.Description(
-					"A client holding no secret, as a command-line tool: it signs people in with PKCE, and its audience bounds the daemons a signed-in user's refresh may name, without the client_credentials grant",
+					"A client holding no secret, as a command-line tool: it authenticates people with PKCE, and its audience bounds the daemons an authenticated user's refresh may name, without the client_credentials grant",
 				),
 			),
 		),
@@ -91,7 +91,7 @@ func (s *Server) register() {
 			mcp.WithString(
 				"audience",
 				mcp.Description(
-					"Replacement identity names of the daemons it may call, separated by spaces; also gives a confidential client the client_credentials grant, a public one keeps its sign-in grants",
+					"Replacement identity names of the daemons it may call, separated by spaces; also gives a confidential client the client_credentials grant, a public one keeps its login grants",
 				),
 			),
 		),

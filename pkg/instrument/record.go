@@ -10,6 +10,7 @@ func (i *Instrument) record(
 	outcome string,
 ) {
 	i.recorder.Record(
+		i.context,
 		record.NewDomain(
 			name,
 			telemetryConstant.CommandLine,

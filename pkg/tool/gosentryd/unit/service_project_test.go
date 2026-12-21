@@ -15,7 +15,7 @@ func TestSearchIssuesResolvesProjectSlug(t *testing.T) {
 	s.Source.AddIssue("100", "41", constant.UnresolvedStatus)
 	s.Source.AddIssue("200", "42", constant.UnresolvedStatus)
 	issues, e := s.Service().SearchIssues(t.Context(), "", "backend", 0, "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "41", s.Source.IssueSearchProject())
 	assert.Count(t, 1, issues.Items)
 	assert.String(t, "100", issues.Items[0].Identifier)
@@ -27,7 +27,7 @@ func TestSearchIssuesWithoutProjectSearchesEveryProject(t *testing.T) {
 	s.Source.AddIssue("100", "41", constant.UnresolvedStatus)
 	s.Source.AddIssue("200", "42", constant.UnresolvedStatus)
 	issues, e := s.Service().SearchIssues(t.Context(), "", "", 0, "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "", s.Source.IssueSearchProject())
 	assert.Count(t, 2, issues.Items)
 }
@@ -42,7 +42,7 @@ func TestSearchEventsResolvesProjectSlug(t *testing.T) {
 		0,
 		"",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "42", s.Source.EventSearchProject())
 }
 

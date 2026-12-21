@@ -12,5 +12,5 @@ func write(
 	a ...any,
 ) {
 	_, e := fmt.Fprintln(out, fmt.Sprintf(format, a...))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

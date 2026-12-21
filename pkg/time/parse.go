@@ -10,7 +10,7 @@ func Parse(
 	s string,
 ) time.Time {
 	result, e := time.Parse(layout, s)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -25,7 +25,7 @@ func Old(t *testing.T) *gorm.DB {
 		constant.FixtureOldDependencyTable,
 		constant.FixtureOldDependencyRow,
 	} {
-		errors.PanicOnError(d.Exec(s).Error)
+		errors.Panic(d.Exec(s).Error)
 	}
 
 	return d

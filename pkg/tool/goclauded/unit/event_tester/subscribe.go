@@ -16,7 +16,7 @@ func (o *Tester) Subscribe(s *base.Server) (<-chan Event, func()) {
 		o.t.Context(),
 		s.ContextServer.Target("/event?subscribe=roster,activity,summary"),
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	events := make(chan Event, 10)
 	go func() {
 		scanner := bufio.NewScanner(r.Body)

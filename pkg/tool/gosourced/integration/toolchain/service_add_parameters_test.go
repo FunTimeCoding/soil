@@ -23,7 +23,7 @@ func TestAddParametersPassesArgumentAtEveryCall(t *testing.T) {
 		nil,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	answer := o.Read("pkg/target/answer.go")
 	assert.StringContains(t, "import \"context\"", answer)
@@ -67,7 +67,7 @@ func TestAddParametersImportsPackageCallSiteLacks(t *testing.T) {
 		nil,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	other := o.Read("pkg/other/other.go")
 	assert.StringContains(t, "\"context\"", other)
@@ -87,7 +87,7 @@ func TestAddParametersDryRunWritesNothing(t *testing.T) {
 		nil,
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(t, "passed x", rewrite_tester.JoinedConcerns(r))
 	assert.String(t, before, o.Read("pkg/caller/caller.go"))
@@ -120,7 +120,7 @@ func TestAddParametersRewritesReplacingModule(t *testing.T) {
 			nil,
 			false,
 		)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		testutil.AssertBlocked(t, r, 0)
 		assert.String(
 			t,
@@ -222,7 +222,7 @@ func TestAddParametersCallerInSameWritePassesItOn(t *testing.T) {
 		[]string{"context"},
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	caller := o.Read("pkg/caller/caller.go")
 	assert.StringContains(

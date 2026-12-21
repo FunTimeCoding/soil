@@ -6,5 +6,5 @@ import (
 )
 
 func Beep() {
-	errors.PanicOnError(mack.Beep(1))
+	errors.Panic(mack.Beep(1))
 }

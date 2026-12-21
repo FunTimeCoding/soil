@@ -7,7 +7,7 @@ import (
 
 func (c *Client) MustReadDirectory(path string) []os.FileInfo {
 	result, e := c.ReadDirectory(path)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

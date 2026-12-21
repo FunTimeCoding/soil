@@ -3,15 +3,15 @@ package service
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/forbidden"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/save_option"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/save_option"
 )
 
 func (s *Service) EditMemory(
 	x context.Context,
 	identifier int64,
 	o *save_option.Option,
-) (*record.Memory, []*record.Memory, error) {
+) (*memory_record.Memory, []*memory_record.Memory, error) {
 	existing, e := s.store.GetMemory(identifier)
 
 	if e != nil {

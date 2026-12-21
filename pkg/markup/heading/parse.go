@@ -13,7 +13,7 @@ func Parse(content string) []*Heading {
 	source := []byte(body(content))
 	seen := map[string]int{}
 	var result []*Heading
-	errors.PanicOnError(
+	errors.Panic(
 		ast.Walk(
 			parser.New().Parse(source),
 			func(

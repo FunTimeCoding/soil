@@ -17,7 +17,7 @@ func (o *Tester) Offers() *Tester {
 		constant.CredentialReceive,
 		`{"type":"string","value":"shown"}`,
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		o.Service().Credential(
 			o.t.Context(),

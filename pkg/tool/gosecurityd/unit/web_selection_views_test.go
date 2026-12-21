@@ -23,7 +23,7 @@ func TestUpgradesAndRemediationFollowSelectionOnPagesRestAndTools(t *testing.T) 
 		"bravo":   {"exposure": "internet", "group": "blue"},
 		"charlie": {"exposure": "internal", "group": "red"},
 	} {
-		assert.FatalOnError(
+		assert.NoError(
 			t,
 			c.PutSystem(
 				x,
@@ -111,11 +111,11 @@ func TestUpgradesAndRemediationFollowSelectionOnPagesRestAndTools(t *testing.T) 
 	)
 	internet := []string{"exposure:internet"}
 	listed, e := c.ListUpgrades(x, &client.ListUpgradesParams{Label: &internet})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 2, listed.Hosts)
 	yes := true
 	kernels, i := c.ListUpgrades(x, &client.ListUpgradesParams{Kernel: &yes})
-	assert.FatalOnError(t, i)
+	assert.NoError(t, i)
 	assert.Count(t, 0, kernels.Groups)
 	everything := 0.0
 	red := []string{"group:red"}
@@ -123,10 +123,10 @@ func TestUpgradesAndRemediationFollowSelectionOnPagesRestAndTools(t *testing.T) 
 		x,
 		&client.ListRemediationParams{Label: &red, Score: &everything},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Strings(t, []string{"alfa", "charlie"}, items.Items[0].Hosts)
 	systems, g := c.ListSystems(x, &client.ListSystemsParams{Label: &internet})
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 2, systems)
 	malformed := []string{"group"}
 	_, h := c.ListUpgrades(x, &client.ListUpgradesParams{Label: &malformed})

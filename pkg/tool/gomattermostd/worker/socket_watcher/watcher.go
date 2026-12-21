@@ -1,6 +1,7 @@
 package socket_watcher
 
 import (
+	"context"
 	chat "github.com/funtimecoding/soil/pkg/chat/face"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
@@ -20,10 +21,12 @@ type Watcher struct {
 	reporter   face.Reporter
 	supervisor *connection_supervisor.Supervisor
 	self       string
+	selfMutex  sync.Mutex
+	parent     context.Context
+	flush      func(context.Context, map[string][]*event.Event)
 	index      map[string]string
 	buffer     map[string][]*event.Event
 	opened     map[string]time.Time
 	running    bool
-	once       sync.Once
 	mutex      sync.Mutex
 }

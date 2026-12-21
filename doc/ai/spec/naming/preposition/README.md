@@ -43,7 +43,7 @@ The leaves:
 - a parameter or local that is the bare word, such as `from` or `since`
 - rates, a unit rather than a relation: `HoursPerDay`
 - an act carrying `to` or `on` mid-name, outside the word table's places:
-  `PanicOnError`
+  `AddToRepository`
 
 Nothing else is an exception, however well argued: an exemption left in is a
 precedent the next name cites. Code that cannot change - generated code,

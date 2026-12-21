@@ -9,10 +9,10 @@ import (
 func (c *Client) MustPackages(
 	x context.Context,
 	project int64,
-	panicOnForbidden bool,
+	panicForbidden bool,
 ) []*gitlab.Package {
-	result, e := c.Packages(x, project, panicOnForbidden)
-	errors.PanicOnError(e)
+	result, e := c.Packages(x, project, panicForbidden)
+	errors.Panic(e)
 
 	return result
 }

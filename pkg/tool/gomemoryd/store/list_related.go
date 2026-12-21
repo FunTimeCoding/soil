@@ -2,10 +2,10 @@ package store
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
-func (s *Store) ListRelated(identifier int64) ([]record.Related, error) {
+func (s *Store) ListRelated(identifier int64) ([]memory_record.Related, error) {
 	rows, e := s.database.Query(
 		`SELECT m.identifier, m.name, m.description, m.scope, r.type
 		FROM memory_relation r
@@ -26,10 +26,10 @@ func (s *Store) ListRelated(identifier int64) ([]record.Related, error) {
 	}
 
 	defer errors.LogClose(rows)
-	var result []record.Related
+	var result []memory_record.Related
 
 	for rows.Next() {
-		var r record.Related
+		var r memory_record.Related
 		f := rows.Scan(
 			&r.Identifier,
 			&r.Name,

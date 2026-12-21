@@ -19,8 +19,17 @@ func (s *Server) serveConnection(c net.Conn) {
 	go ssh.DiscardRequests(requests)
 
 	for n := range channels {
+		if n.ChannelType() == "direct-tcpip" {
+			s.group.Add(1)
+			go s.serveForward(n)
+
+			continue
+		}
+
 		if n.ChannelType() != "session" {
-			errors.LogOnError(n.Reject(ssh.UnknownChannelType, "session only"))
+			errors.Log(
+				n.Reject(ssh.UnknownChannelType, "session or forward only"),
+			)
 
 			continue
 		}

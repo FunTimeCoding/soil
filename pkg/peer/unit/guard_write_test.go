@@ -21,7 +21,7 @@ func TestWriteOfCallerGoneStillRuns(t *testing.T) {
 	defer g.Close()
 	x, cancel := context.WithCancel(t.Context())
 	cancel()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		g.Write(x, func(y context.Context) error { return y.Err() }),
 	)
@@ -43,6 +43,6 @@ func TestGuardedWriteOfCallerGoneHandsBackValue(t *testing.T) {
 		g,
 		func(y context.Context) (string, error) { return "juliett", y.Err() },
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "juliett", result)
 }

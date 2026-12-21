@@ -17,7 +17,7 @@ func TestReplyToDiscussionPostsIntoThread(t *testing.T) {
 		constant.FixtureDiscussion,
 		"see the runbook",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(t, int64(11), n.Identifier)
 	assert.Strings(
 		t,
@@ -30,7 +30,7 @@ func TestReplyToDiscussionPostsIntoThread(t *testing.T) {
 
 func TestResolveDiscussionPutsResolved(t *testing.T) {
 	s := discussion_server.New(t)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Client().ResolveDiscussion(
 			t.Context(),

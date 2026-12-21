@@ -51,7 +51,7 @@ func (s *Snapshot) refreshReferences() map[string]*record.References {
 		o,
 		slices.Compact(slices.Sorted(slices.Values(directories)))...,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	workspace := make(map[string]bool, len(g.Nodes))
 
 	for path := range g.Nodes {

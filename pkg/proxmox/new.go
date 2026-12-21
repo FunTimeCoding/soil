@@ -60,7 +60,7 @@ func New(
 	}
 
 	result.pool = b.Build()
-	c := result.pool.Client()
+	c := result.pool.ExchangeClient()
 	c.Transport = refusal_transport.New(host, c.Transport)
 	option = append(option, proxmox.WithHTTPClient(c))
 	p := constant.Port

@@ -32,7 +32,7 @@ func TestClientAddsParameterAcrossFamily(t *testing.T) {
 				},
 			},
 		)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(
 		t,
 		"r.clock.Start(x)",
@@ -65,7 +65,7 @@ func TestClientDryRunListsFamilyWithoutWriting(t *testing.T) {
 				DryRun: &dryRun,
 			},
 		)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	var family []string
 
 	for _, c := range r.Concerns {

@@ -12,7 +12,7 @@ func (s *Server) UngroupTab(
 	_ mcp.CallToolRequest,
 	a argument.UngroupTab,
 ) (*mcp.CallToolResult, error) {
-	if e := s.service.UngroupTab(int(a.TabIdentifier)); e != nil {
+	if e := s.service.UngroupTab(x, int(a.TabIdentifier)); e != nil {
 		return s.answer(x, e)
 	}
 

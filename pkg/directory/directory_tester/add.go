@@ -19,5 +19,5 @@ func add(
 		return
 	}
 
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

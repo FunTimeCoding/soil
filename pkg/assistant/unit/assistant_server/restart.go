@@ -1,7 +1,5 @@
 package assistant_server
 
-import "github.com/funtimecoding/soil/pkg/errors"
-
 func (s *Server) Restart() {
 	s.mutex.Lock()
 	defer s.mutex.Unlock()
@@ -10,6 +8,6 @@ func (s *Server) Restart() {
 		return
 	}
 
-	errors.LogClose(s.socket)
+	closeNow(s.socket)
 	s.socket = nil
 }

@@ -43,7 +43,7 @@ func Table(passkeys []*passkey.Passkey) gomponents.Node {
 					).
 						ButtonClass("secondary").
 						Confirm(
-							"Delete this passkey? It can no longer sign in.",
+							"Delete this passkey? It can no longer log in.",
 						).
 						Small().
 						Node(),

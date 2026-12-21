@@ -19,7 +19,7 @@ func TestRenameModule(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	caller := o.Read("pkg/caller/run.go")
 	rewrite_tester.New(t).Formatted(caller)
@@ -38,7 +38,7 @@ func TestRenameModuleBreakage(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(t, r, "Gone no longer exists")
 	testutil.AssertBlockedContains(t, r, "size int")
 	testutil.AssertBlockedContains(t, r, "→")
@@ -56,7 +56,7 @@ func TestRenameModuleTreatsAnyAsEmptyInterface(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(t, "\"example/lib/v3\"", o.Read("pkg/caller/run.go"))
 }
@@ -74,7 +74,7 @@ func TestRenameModuleIgnoresParameterAndResultNames(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(t, "\"example/lib/v3\"", o.Read("pkg/caller/run.go"))
 }
@@ -92,7 +92,7 @@ func TestRenameModuleReadsInternalTypeThroughPublicAlias(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	caller := o.Read("pkg/caller/run.go")
 	assert.StringContains(t, "\"example/lib/v3\"", caller)
@@ -112,7 +112,7 @@ func TestRenameModuleReportsInternalTypeWithoutAlias(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(t, r, "internal/scan.Token")
 	caller := o.Read("pkg/caller/run.go")
 	assert.StringContains(t, "\"example/lib/v2\"", caller)
@@ -128,7 +128,7 @@ func TestRenameModuleForce(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	caller := o.Read("pkg/caller/run.go")
 	assert.StringContains(t, "\"example/lib/v3\"", caller)
@@ -144,7 +144,7 @@ func TestRenameModuleDryRun(t *testing.T) {
 		false,
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	caller := o.Read("pkg/caller/run.go")
 	assert.StringContains(t, "\"example/lib/v2\"", caller)
@@ -160,7 +160,7 @@ func TestRenameModuleUnused(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(t, r, "no references")
 }
 
@@ -174,7 +174,7 @@ func TestRenameModuleMissingTarget(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(t, r, "package not found")
 	caller := o.Read("pkg/caller/run.go")
 	assert.StringContains(t, "\"example/lib/v2\"", caller)

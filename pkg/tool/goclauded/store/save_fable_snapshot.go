@@ -11,7 +11,7 @@ func (s *Store) SaveFableSnapshot(
 	reset string,
 	resetTime *time.Time,
 ) {
-	errors.PanicOnError(
+	errors.Panic(
 		s.database.Create(
 			fable_snapshot.New(percent, reset, resetTime, s.clock()),
 		).Error,

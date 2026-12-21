@@ -15,7 +15,7 @@ func TestDeletingSessionWithTranscriptNeedsConfirmation(t *testing.T) {
 		"doomed",
 		&client.DeleteSessionParams{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusConflict, r.StatusCode())
 	assert.String(
 		t,

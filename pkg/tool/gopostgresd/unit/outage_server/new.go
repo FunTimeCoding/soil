@@ -25,7 +25,7 @@ func New(
 		"alfa",
 		"2030-01-02T03-04-05",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	system.SaveFile(path, "dump")
 
 	return s.Served(), outage_tester.New(t).Guard(

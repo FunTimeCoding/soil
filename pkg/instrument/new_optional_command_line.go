@@ -16,6 +16,7 @@ func NewOptionalCommandLine(x context.Context, i *identity.Tool) *Instrument {
 		recorder: telemetry.NewEnvironment(
 			stall_client.WithTimeout(telemetryConstant.CommandLineTimeout),
 		),
-		logger: logger.New(x),
+		logger:  logger.New(x),
+		context: x,
 	}
 }

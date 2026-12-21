@@ -18,7 +18,7 @@ func TestRunningHostRecordedOfflineIsPromoted(t *testing.T) {
 		{Name: "alfa", Status: new(gonetboxdConstant.StatusOffline)},
 	}
 	promoted, e := o.Service().Promote(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, promoted)
 	assert.String(t, "active", *o.Netbox.Updated["alfa"].Status)
 }
@@ -29,7 +29,7 @@ func TestRunningHostRecordedActiveIsLeftAlone(t *testing.T) {
 		{Name: "alfa", Status: new(gonetboxdConstant.StatusActive)},
 	}
 	promoted, e := o.Service().Promote(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, promoted)
 	assert.Count(t, 0, o.Netbox.Updated)
 }
@@ -41,7 +41,7 @@ func TestHostThatIsOffIsNeverPromoted(t *testing.T) {
 		{Name: "alfa", Status: new(gonetboxdConstant.StatusOffline)},
 	}
 	promoted, e := o.Service().Promote(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, promoted)
 	assert.Count(t, 0, o.Netbox.Updated)
 }

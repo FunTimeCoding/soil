@@ -16,8 +16,8 @@ func (s *Service) SearchMessages(
 	return peer.Guarded(
 		x,
 		s.guard,
-		func(context.Context) ([]*message.Message, error) {
-			return s.discord.SearchMessages(guild, query, limit)
+		func(y context.Context) ([]*message.Message, error) {
+			return s.discord.SearchMessages(y, guild, query, limit)
 		},
 	)
 }

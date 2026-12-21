@@ -24,7 +24,7 @@ func TestRenameSendsItsMovesToMemories(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.Count(t, 1, o.Memory.Retargets)
 	moves := o.Memory.Retargets[0]
@@ -54,7 +54,7 @@ func TestMemoryFailurePeerCapturedIsNotCapturedAgain(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, p.Reporter.Events())
 	assert.Count(t, 0, o.Reporter.Events())
 	assert.StringContains(
@@ -80,7 +80,7 @@ func TestRenameCommitsWhileMemoriesAreDown(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.True(
 		t,

@@ -77,6 +77,6 @@ func TestCatchUpSearchStopsWhenCancelled(t *testing.T) {
 	cancel()
 	assert.Count(t, 0, s.Search.CatchUpSearch(x))
 	r, e := s.Index.Search("login bug", nil, 20)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, r)
 }

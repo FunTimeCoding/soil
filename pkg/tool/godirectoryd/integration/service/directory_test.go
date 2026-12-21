@@ -29,7 +29,7 @@ func TestUserLifecycle(t *testing.T) {
 		"lifecycle@example.test",
 		"lifecyclepassword",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "lifecycle", created.Account)
 	assert.String(t, "lifecycle@example.test", created.Mail)
 
@@ -44,10 +44,10 @@ func TestUserLifecycle(t *testing.T) {
 		"",
 		"moved@example.test",
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "moved@example.test", modified.Mail)
 	assert.String(t, created.Unique, modified.Unique)
-	assert.FatalOnError(t, s.DeleteUser(t.Context(), "lifecycle"))
+	assert.NoError(t, s.DeleteUser(t.Context(), "lifecycle"))
 	_, g := s.User(t.Context(), "lifecycle")
 	assert.True(t, not_found.Is(g))
 }
@@ -55,9 +55,9 @@ func TestUserLifecycle(t *testing.T) {
 func TestCreateUserDuplicateConflicts(t *testing.T) {
 	s := service_tester.Stack(t)
 	_, e := s.CreateUser(t.Context(), "twice", "Twice", "Person", "", "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
-	defer func() { assert.FatalOnError(t, s.DeleteUser(t.Context(), "twice")) }()
+	defer func() { assert.NoError(t, s.DeleteUser(t.Context(), "twice")) }()
 	_, f := s.CreateUser(t.Context(), "twice", "Twice", "Person", "", "")
 	assert.True(t, conflict.Is(f))
 }
@@ -72,53 +72,50 @@ func TestSetPasswordThenAuthenticate(t *testing.T) {
 		"",
 		"firstpassword",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
-	defer func() { assert.FatalOnError(t, s.DeleteUser(t.Context(), "rotate")) }()
-	assert.FatalOnError(
-		t,
-		s.SetPassword(t.Context(), "rotate", "secondpassword"),
-	)
+	defer func() { assert.NoError(t, s.DeleteUser(t.Context(), "rotate")) }()
+	assert.NoError(t, s.SetPassword(t.Context(), "rotate", "secondpassword"))
 	entry, f := directory.NewEnvironment().Authenticate(
 		t.Context(),
 		"rotate",
 		"secondpassword",
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "rotate", entry.Account)
 }
 
 func TestGroupLifecycle(t *testing.T) {
 	s := service_tester.Stack(t)
 	created, e := s.CreateGroup(t.Context(), "editors")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "editors", created.Name)
 	assert.Greater(t, 4999, created.Number)
 
 	defer func() {
-		assert.FatalOnError(t, s.DeleteGroup(t.Context(), "editors"))
+		assert.NoError(t, s.DeleteGroup(t.Context(), "editors"))
 	}()
 	_, f := s.CreateUser(t.Context(), "joiner", "Joiner", "Person", "", "")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 
-	defer func() { assert.FatalOnError(t, s.DeleteUser(t.Context(), "joiner")) }()
+	defer func() { assert.NoError(t, s.DeleteUser(t.Context(), "joiner")) }()
 	joined, g := s.AddMember(t.Context(), "editors", "joiner")
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 1, joined.Member)
 	assert.String(t, "joiner", joined.Member[0])
 	_, h := s.AddMember(t.Context(), "editors", "joiner")
 	assert.True(t, conflict.Is(h))
 	left, j := s.RemoveMember(t.Context(), "editors", "joiner")
-	assert.FatalOnError(t, j)
+	assert.NoError(t, j)
 	assert.Count(t, 0, left.Member)
 }
 
 func TestAddMemberUnknownUser(t *testing.T) {
 	s := service_tester.Stack(t)
 	_, e := s.CreateGroup(t.Context(), "empty")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
-	defer func() { assert.FatalOnError(t, s.DeleteGroup(t.Context(), "empty")) }()
+	defer func() { assert.NoError(t, s.DeleteGroup(t.Context(), "empty")) }()
 	_, f := s.AddMember(t.Context(), "empty", "ghost")
 	assert.True(t, not_found.Is(f))
 }
@@ -126,12 +123,12 @@ func TestAddMemberUnknownUser(t *testing.T) {
 func TestGroupNumberIncrements(t *testing.T) {
 	s := service_tester.Stack(t)
 	first, e := s.CreateGroup(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
-	defer func() { assert.FatalOnError(t, s.DeleteGroup(t.Context(), "alfa")) }()
+	defer func() { assert.NoError(t, s.DeleteGroup(t.Context(), "alfa")) }()
 	second, f := s.CreateGroup(t.Context(), "bravo")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 
-	defer func() { assert.FatalOnError(t, s.DeleteGroup(t.Context(), "bravo")) }()
+	defer func() { assert.NoError(t, s.DeleteGroup(t.Context(), "bravo")) }()
 	assert.Integer(t, first.Number+1, second.Number)
 }

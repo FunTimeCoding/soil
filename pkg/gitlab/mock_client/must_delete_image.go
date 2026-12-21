@@ -11,5 +11,5 @@ func (c *Client) MustDeleteImage(
 	repository int64,
 	tag string,
 ) {
-	errors.PanicOnError(c.DeleteImage(x, project, repository, tag))
+	errors.Panic(c.DeleteImage(x, project, repository, tag))
 }

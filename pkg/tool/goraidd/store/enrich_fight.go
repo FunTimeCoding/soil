@@ -100,7 +100,7 @@ func (s *Store) EnrichFight(
 		row.ProtectionUptime = stat.Boons.Protection
 		row.ResistanceUptime = stat.Boons.Resistance
 		row.DistToCom = stat.Identity.DistToCom
-		errors.PanicOnError(s.mapper.Create(row).Error)
+		errors.Panic(s.mapper.Create(row).Error)
 	}
 
 	return true, len(stats)

@@ -4,7 +4,7 @@ import "github.com/funtimecoding/soil/pkg/errors"
 
 func (s *Store) DeleteCollection(name string) bool {
 	var exists int
-	errors.PanicOnError(
+	errors.Panic(
 		s.database.QueryRow(
 			"SELECT COUNT(*) FROM collection WHERE name = ?",
 			name,
@@ -25,35 +25,35 @@ func (s *Store) DeleteCollection(name string) bool {
 		name,
 		name,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer errors.PanicClose(rows)
 	var orphanedHashes []string
 
 	for rows.Next() {
 		var hash string
-		errors.PanicOnError(rows.Scan(&hash))
+		errors.Panic(rows.Scan(&hash))
 		orphanedHashes = append(orphanedHashes, hash)
 	}
 
-	errors.PanicOnError(rows.Err())
+	errors.Panic(rows.Err())
 	_, e = s.database.Exec("DELETE FROM document WHERE collection = ?", name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	for _, hash := range orphanedHashes {
-		errors.PanicOnError(s.DeleteEmbeddings(hash))
+		errors.Panic(s.DeleteEmbeddings(hash))
 		_, e = s.database.Exec("DELETE FROM content WHERE hash = ?", hash)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 
 	_, e = s.database.Exec("DELETE FROM context WHERE collection = ?", name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	_, e = s.database.Exec(
 		"DELETE FROM source_type_tag WHERE collection = ?",
 		name,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	_, e = s.database.Exec("DELETE FROM collection WHERE name = ?", name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return true
 }

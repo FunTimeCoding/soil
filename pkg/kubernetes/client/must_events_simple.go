@@ -12,7 +12,7 @@ func (c *Client) MustEventsSimple(
 	warning bool,
 ) []*event.Event {
 	result, e := c.EventsSimple(x, normal, warning)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -12,24 +12,40 @@ func New(t *testing.T) *Tester {
 	root := t.TempDir()
 	upstream := filepath.Join(root, "upstream.git")
 	result := &Tester{Clone: filepath.Join(root, constant.Clone)}
-	Command(root, constant.Init, "--bare", "--initial-branch=main", upstream)
-	Command(root, constant.Clone, upstream, result.Clone)
 	Command(
+		t.Context(),
+		root,
+		constant.Init,
+		"--bare",
+		"--initial-branch=main",
+		upstream,
+	)
+	Command(t.Context(), root, constant.Clone, upstream, result.Clone)
+	Command(
+		t.Context(),
 		result.Clone,
 		constant.Configuration,
 		"user.email",
 		"test@example.com",
 	)
-	Command(result.Clone, constant.Configuration, "user.name", "Test")
 	Command(
+		t.Context(),
+		result.Clone,
+		constant.Configuration,
+		"user.name",
+		"Test",
+	)
+	Command(
+		t.Context(),
 		result.Clone,
 		constant.Configuration,
 		constant.HooksPathKey,
 		".git/hooks",
 	)
 	result.Write(soil.ReadmeFile, "# base\n")
-	result.Commit("base")
+	result.Commit(t.Context(), "base")
 	Command(
+		t.Context(),
 		result.Clone,
 		constant.Push,
 		constant.SetUpstreamArgument,

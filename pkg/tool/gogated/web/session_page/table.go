@@ -58,7 +58,7 @@ func Table(
 		"Identifier",
 		"User Agent",
 		"Address",
-		"Signed In",
+		"Authenticated",
 		"Last Used",
 		"",
 	).

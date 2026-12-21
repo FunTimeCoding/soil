@@ -16,5 +16,5 @@ func MustDecodeBytes(
 		fmt.Printf("Could not decode: %s\n", value)
 	}
 
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

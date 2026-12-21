@@ -38,7 +38,7 @@ func addForeignKeys(
 	).Error; e != nil {
 		d.Exec(fmt.Sprintf("DROP TABLE %s_new", table))
 		d.Exec("PRAGMA foreign_keys = ON")
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 
 	d.Exec(fmt.Sprintf("DROP TABLE %s", table))

@@ -22,7 +22,7 @@ func Rewriting(
 		},
 		func(p *packages.Package) any {
 			if p.PkgPath == trigger {
-				errors.PanicOnError(os.WriteFile(path, []byte(content), 0644))
+				errors.Panic(os.WriteFile(path, []byte(content), 0644))
 			}
 
 			var typed []string

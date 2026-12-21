@@ -7,7 +7,7 @@ func (o *Tester) Clickable() *Tester {
 	o.Client.AddContext("alfa", "https://alfa.example/")
 	o.Page("Probe", "Press")
 	_, e := o.Service().Snapshot(o.t.Context(), "")
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return o
 }

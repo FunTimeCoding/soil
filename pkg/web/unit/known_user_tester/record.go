@@ -11,7 +11,7 @@ func (o *Tester) Record(
 	name string,
 ) {
 	o.t.Helper()
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		o.Store().Record(
 			signed_user.New(subject, name, "", "", time.Now().Add(time.Hour)),

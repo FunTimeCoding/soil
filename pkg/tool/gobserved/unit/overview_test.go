@@ -107,7 +107,7 @@ func TestOverviewNotifiesAlertReplacedAtSameCount(t *testing.T) {
 func TestFiringLeavesUnratedAlertsOut(t *testing.T) {
 	a := alert_tester.New(t)
 	_, e := a.Serving("[]", "[]").Firing(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, a.Asked)
 	assert.Strings(t, []string{`severity!="none"`}, a.Asked[0]["filter"])
 }

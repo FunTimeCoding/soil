@@ -20,7 +20,7 @@ func (c *Client) MustCreateDevice(
 	n *tenant.Tenant,
 ) *device.Device {
 	result, e := c.CreateDevice(x, name, o, tags, y, s, n)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

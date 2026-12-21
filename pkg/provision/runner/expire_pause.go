@@ -12,6 +12,6 @@ func (r *Runner) expirePause() {
 		return
 	}
 
-	errors.PanicOnError(r.lift())
+	errors.Panic(r.lift())
 	r.logger.Structured("apply_pause_expired")
 }

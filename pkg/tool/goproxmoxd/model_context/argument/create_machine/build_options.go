@@ -63,11 +63,11 @@ func (m *Machine) BuildOptions() []proxmox.VirtualMachineOption {
 		result = append(result, option(constant.AgentOption, 1))
 	}
 
-	if m.OnBoot != nil {
-		if *m.OnBoot {
-			result = append(result, option(constant.OnBootOption, 1))
+	if m.AutoStart != nil {
+		if *m.AutoStart {
+			result = append(result, option(constant.AutoStartOption, 1))
 		} else {
-			result = append(result, option(constant.OnBootOption, 0))
+			result = append(result, option(constant.AutoStartOption, 0))
 		}
 	}
 

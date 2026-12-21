@@ -19,7 +19,7 @@ func unmarshalSession(
 		e = token_session.Stub()
 	}
 
-	errors.PanicOnError(json.Unmarshal([]byte(s), e))
+	errors.Panic(json.Unmarshal([]byte(s), e))
 
 	return e
 }

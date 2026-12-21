@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"errors"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
@@ -31,8 +32,8 @@ func TestObserverExportsEachObjectsStatus(t *testing.T) {
 	)
 	y.MustRegister(w)
 	defer w.Close()
-	w.Poll()
-	assert.FatalOnError(
+	w.Poll(t.Context())
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			y,
@@ -50,7 +51,7 @@ netbox_status{kind="virtual_machine",name="charlie",status="offline"} 1
 	)
 }
 
-func TestClosedObserverTickNeverReadsNetbox(t *testing.T) {
+func TestCancelledTickNeverReadsNetbox(t *testing.T) {
 	o := service_tester.New(t)
 	o.Source.SeedDevice("alfa").Status = "active"
 	y := prometheus.NewRegistry()
@@ -61,10 +62,12 @@ func TestClosedObserverTickNeverReadsNetbox(t *testing.T) {
 		memory.New(),
 	)
 	y.MustRegister(w)
-	w.Close()
-	w.Poll()
+	defer w.Close()
+	x, cancel := context.WithCancel(t.Context())
+	cancel()
+	w.Poll(x)
 	count, e := testutil.GatherAndCount(y, constant.StatusMetric)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 0, count)
 }
 
@@ -82,10 +85,10 @@ func TestChangedStatusLeavesNoStaleSeries(t *testing.T) {
 	)
 	y.MustRegister(w)
 	defer w.Close()
-	w.Poll()
+	w.Poll(t.Context())
 	d.Status = "active"
-	w.Poll()
-	assert.FatalOnError(
+	w.Poll(t.Context())
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			y,
@@ -113,10 +116,10 @@ func TestUnavailableNetboxIsOnlyLogged(t *testing.T) {
 		r,
 	)
 	defer w.Close()
-	w.Poll()
+	w.Poll(t.Context())
 	assert.Count(t, 1, r.Events())
 	c.Failure = unavailable.Format("netbox restarting")
-	w.Poll()
+	w.Poll(t.Context())
 	assert.Count(t, 1, r.Events())
 }
 
@@ -132,6 +135,6 @@ func TestQuietFailureIsOnlyLogged(t *testing.T) {
 		r,
 	)
 	defer w.Close()
-	w.Poll()
+	w.Poll(t.Context())
 	assert.Count(t, 0, r.Events())
 }

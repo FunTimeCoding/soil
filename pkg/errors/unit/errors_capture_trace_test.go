@@ -42,7 +42,7 @@ func TestReporterSendsOnItsOwnHubOutsideRequest(t *testing.T) {
 	c, e := sentry.NewClient(
 		sentry.ClientOptions{Dsn: "http://key@localhost:1/1", Transport: m},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	defer c.Close()
 	sentry.CurrentHub().BindClient(c)
 	r.Capture(t.Context(), errors.New("disk full"))
@@ -55,7 +55,7 @@ func TestReporterSendsOnHubOfItsContext(t *testing.T) {
 	c, e := sentry.NewClient(
 		sentry.ClientOptions{Dsn: "http://key@localhost:1/1", Transport: m},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	defer c.Close()
 	r.Capture(trace_tester.Context(t, c), errors.New("disk full"))
 	assert.Count(t, 1, m.Events())

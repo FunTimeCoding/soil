@@ -11,6 +11,7 @@ import (
 type Tester struct {
 	client     *mattermost.Client
 	building   sync.Once
+	connecting sync.Once
 	server     *httptest.Server
 	options    []mattermost.Option
 	t          *testing.T

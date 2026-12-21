@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"github.com/disgoorg/snowflake/v2"
 	"github.com/funtimecoding/soil/pkg/argument"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
@@ -10,7 +11,7 @@ import (
 	"time"
 )
 
-func Post() {
+func Post(x context.Context) {
 	a := argument.NewSimple("discord-post")
 	a.ParseSimple()
 	channel := snowflake.MustParse(a.RequiredPositional(0, "CHANNEL"))
@@ -24,13 +25,13 @@ func Post() {
 		"client test 2 of 3",
 		"client test 3 of 3",
 	} {
-		posted = append(posted, c.MustPostSimple(channel, text))
+		posted = append(posted, c.MustPostSimple(x, channel, text))
 	}
 
-	c.MustReply(posted[0], "client test reply to 1")
-	c.MustReact(posted[1], "👍")
+	c.MustReply(x, posted[0], "client test reply to 1")
+	c.MustReact(x, posted[1], "👍")
 
-	for _, m := range c.MustMessages(channel, start) {
+	for _, m := range c.MustMessages(x, channel, start) {
 		console.Line(m.Format(constant.DiscordFormat))
 	}
 }

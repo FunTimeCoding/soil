@@ -23,7 +23,7 @@ func TestLiveDashboardHearsWrite(t *testing.T) {
 		s.ContextServer.Target(webConstant.LivePath).
 			WithParameter(webConstant.ParameterSubscribe, constant.EventRecent),
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	defer errors.PanicClose(r.Body)
 	stream := bufio.NewReader(r.Body)
 	s.AwaitLine(stream, join.Empty("event: ", constant.EventRecent))
@@ -31,6 +31,6 @@ func TestLiveDashboardHearsWrite(t *testing.T) {
 		x,
 		client.PostEntryRequest{Action: "restart", Actor: "zulu"},
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	s.AwaitLine(stream, "zulu")
 }

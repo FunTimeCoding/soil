@@ -12,7 +12,7 @@ func (c *Client) MustDirectMessage(
 	text string,
 ) *model.Post {
 	result, e := c.DirectMessage(x, u, text)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -19,14 +19,14 @@ func TestNilAssertionFlagsEachShape(t *testing.T) {
 	testutil.AssertBlocked(t, results, 13)
 
 	for _, text := range []string{
-		"assert.True(t, e == nil) compares with nil by hand - use assert.FatalOnError",
+		"assert.True(t, e == nil) compares with nil by hand - use assert.NoError",
 		"assert.True(t, e != nil) compares with nil by hand - use assert.Error",
 		"assert.True(t, p == nil) compares with nil by hand - use assert.Nil",
 		"assert.True(t, nil != p) compares with nil by hand - use assert.NotNil",
 		"assert.True(t, f == nil) compares with nil by hand - use assert.Nil",
-		"assert.Nil(t, e) checks an error with a nil helper - use assert.FatalOnError",
+		"assert.Nil(t, e) checks an error with a nil helper - use assert.NoError",
 		"assert.NotNil(t, e) checks an error with a nil helper - use assert.Error",
-		"assert.FatalOnError(t, f) takes *example.Failure, whose nil pointer is not a nil error - use assert.Nil",
+		"assert.NoError(t, f) takes *example.Failure, whose nil pointer is not a nil error - use assert.Nil",
 		"assert.Error(t, f) takes *example.Failure, whose nil pointer is not a nil error - use assert.NotNil",
 		"assert.NotNil(t, p) keeps going when it fails, and line 22 reads p.Name",
 		"assert.NotNil(t, r.Body) keeps going when it fails, and line 29 reads r.Body.Length",

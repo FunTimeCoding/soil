@@ -10,7 +10,7 @@ func (s *Server) deleteSession(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	errors.PanicOnError(
+	errors.Panic(
 		s.service.DeleteAuthenticationSession(
 			r.PathValue(constant.IdentifierParameter),
 		),

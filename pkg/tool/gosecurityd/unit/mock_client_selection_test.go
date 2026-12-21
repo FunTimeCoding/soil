@@ -17,7 +17,7 @@ func TestMockSelectsSystemsLikeDaemon(t *testing.T) {
 		"quebec": {"group": "red"},
 		"romeo":  {"group": "blue"},
 	} {
-		assert.FatalOnError(
+		assert.NoError(
 			t,
 			m.PutSystem(
 				x,
@@ -29,17 +29,17 @@ func TestMockSelectsSystemsLikeDaemon(t *testing.T) {
 
 	red := []string{"group:red"}
 	labeled, e := m.ListSystems(x, &client.ListSystemsParams{Label: &red})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, labeled)
 	assert.String(t, "quebec", labeled[0].Name)
 	part := "ROM"
 	found, f := m.ListSystems(x, &client.ListSystemsParams{Search: &part})
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, found)
 	assert.String(t, "romeo", found[0].Name)
 	supported := constant.ShowSupported
 	none, g := m.ListSystems(x, &client.ListSystemsParams{Show: &supported})
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 0, none)
 	malformed := []string{"group"}
 	_, h := m.ListSystems(x, &client.ListSystemsParams{Label: &malformed})

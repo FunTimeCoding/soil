@@ -28,7 +28,7 @@ func (s *Server) DeleteSnippet(
 		return server.DeleteSnippet500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	e = s.service.DeleteSnippet(instance, r.Name)
+	e = s.service.DeleteSnippet(x, instance, r.Name)
 
 	switch {
 	case validation.Is(e):

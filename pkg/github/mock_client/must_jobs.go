@@ -13,7 +13,7 @@ func (c *Client) MustJobs(
 	run int64,
 ) []*job.Job {
 	result, e := c.Jobs(x, owner, name, run)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

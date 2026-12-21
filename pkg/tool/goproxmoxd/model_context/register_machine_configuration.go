@@ -36,7 +36,7 @@ func (s *Server) registerMachineConfiguration() {
 				mcp.Description("Semicolon-separated tags (replaces existing)"),
 			),
 			mcp.WithBoolean(
-				constant.OnBootOption,
+				constant.AutoStartParameter,
 				mcp.Description("Start VM automatically on host boot"),
 			),
 			mcp.WithNumber(constant.CoresOption, mcp.Description("CPU cores")),

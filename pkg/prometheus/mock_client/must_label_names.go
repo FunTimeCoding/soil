@@ -14,7 +14,7 @@ func (c *Client) MustLabelNames(
 	end time.Time,
 ) *label_result.Result {
 	result, e := c.LabelNames(x, matches, start, end)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

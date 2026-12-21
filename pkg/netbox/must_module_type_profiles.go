@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustModuleTypeProfiles(x context.Context) []*module_type_profile.Profile {
 	result, e := c.ModuleTypeProfiles(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

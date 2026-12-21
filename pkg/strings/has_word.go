@@ -14,7 +14,7 @@ func HasWord(
 		fmt.Sprintf(`\b%s\b`, regexp.QuoteMeta(word)),
 		text,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

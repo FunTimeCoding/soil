@@ -18,7 +18,7 @@ func TestExactMatchesOneName(t *testing.T) {
 		func(v *tag.Tag) string { return v.Name },
 		constant.TagKind,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(t, rows[0], result)
 }
 

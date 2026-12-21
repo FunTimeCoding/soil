@@ -11,7 +11,7 @@ func (c *Client) MustContainers(
 	n *proxmox.Node,
 ) proxmox.Containers {
 	result, e := c.Containers(x, n)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

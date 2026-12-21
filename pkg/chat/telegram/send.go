@@ -7,5 +7,5 @@ import (
 
 func (c *Client) Send(m tgbotapi.Chattable) {
 	_, e := c.client.Send(m)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

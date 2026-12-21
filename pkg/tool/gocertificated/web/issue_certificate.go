@@ -15,7 +15,7 @@ func (s *Server) issueCertificate(
 	r *http.Request,
 ) {
 	authorities, e := s.service.Authorities()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	s.view.RenderPage(
 		w,
 		constant.IssueCertificateTitle,

@@ -2175,7 +2175,7 @@ components:
           type: integer
         cores:
           type: integer
-        onboot:
+        auto_start:
           type: boolean
           description: Whether the machine starts when its node boots
         network_devices:
@@ -2282,7 +2282,7 @@ components:
           type: integer
         memory:
           type: integer
-        onboot:
+        auto_start:
           type: boolean
           description: Whether the container starts when its node boots
     TaskResult:
@@ -2412,7 +2412,7 @@ components:
           type: string
         agent:
           type: boolean
-        onboot:
+        auto_start:
           type: boolean
         ciUser:
           type: string
@@ -2449,7 +2449,7 @@ components:
           type: string
         tags:
           type: string
-        onboot:
+        auto_start:
           type: boolean
         cores:
           type: integer

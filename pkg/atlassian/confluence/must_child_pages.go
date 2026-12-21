@@ -11,7 +11,7 @@ func (c *Client) MustChildPages(
 	parent string,
 ) []*page.Page {
 	result, e := c.ChildPages(x, parent)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

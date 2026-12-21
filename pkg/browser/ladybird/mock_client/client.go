@@ -3,6 +3,7 @@ package mock_client
 import (
 	"encoding/json"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/call"
+	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/ladybird_option"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/message"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/request"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/response"
@@ -26,4 +27,6 @@ type Client struct {
 	cleared     []string
 	image       []byte
 	closed      bool
+	setup       *ladybird_option.Option
+	subscribed  []string
 }

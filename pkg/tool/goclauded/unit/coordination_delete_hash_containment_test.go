@@ -25,11 +25,11 @@ func TestDeleteHashRendersOnDetailPage(t *testing.T) {
 		t.Context(),
 		s.ContextServer.Target(fmt.Sprintf("/sessions/%s", identifier)),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	defer errors.PanicClose(response.Body)
 	body, f := io.ReadAll(response.Body)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.StringContains(t, hash, string(body))
 }
 
@@ -49,13 +49,13 @@ func TestDeleteHashStaysOutOfMachineSurfaces(t *testing.T) {
 		context.Background(),
 		"11111111-2222-3333-4444-555555555555",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringNotContains(t, hash, string(detail.Body))
 	list, f := c.GetSessionsWithResponse(
 		context.Background(),
 		&client.GetSessionsParams{},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.StringNotContains(t, hash, string(list.Body))
 	a := s.NewSession()
 	a.Announce("hash containment")

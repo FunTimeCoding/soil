@@ -10,5 +10,5 @@ func (c *Client) MustQuery(
 	q string,
 	response any,
 ) {
-	errors.PanicOnError(c.Query(x, q, response))
+	errors.Panic(c.Query(x, q, response))
 }

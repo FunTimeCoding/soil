@@ -15,15 +15,15 @@ func TestScriptedShell(t *testing.T) {
 		WithShell(
 			func(c ssh.Channel) {
 				_, e := c.Write([]byte("bravo"))
-				errors.LogOnError(e)
+				errors.Log(e)
 			},
 		).
 		Dial()
 	s := screen.New(1, 10)
 	h, e := c.Shell(s)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	defer h.Close()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Await(
 			func(l []string) bool { return l[0] == "bravo" },

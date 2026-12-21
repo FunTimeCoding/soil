@@ -28,5 +28,5 @@ func discard(
 		path = trash
 	}
 
-	errors.LogOnError(os.RemoveAll(path))
+	errors.Log(os.RemoveAll(path))
 }

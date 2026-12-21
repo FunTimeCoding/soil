@@ -29,7 +29,7 @@ func TestClientCloseDropsIdleConnections(t *testing.T) {
 					webConstant.Object,
 				)
 				_, e := w.Write([]byte("[]"))
-				errors.PanicOnError(e)
+				errors.Panic(e)
 			},
 		),
 	)
@@ -52,9 +52,9 @@ func TestClientCloseDropsIdleConnections(t *testing.T) {
 	defer c.Close()
 	p := &generated.GetAlertsParams{Name: new("HighMemory")}
 	_, f := c.GetAlerts(t.Context(), p)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	c.Close()
 	_, g := c.GetAlerts(t.Context(), p)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Integer(t, int64(2), opened.Load())
 }

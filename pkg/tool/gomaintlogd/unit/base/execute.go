@@ -12,5 +12,5 @@ func (s *Server) Execute(statement string) {
 	d := connection.New(logger.New(s.t.Context()), s.LitePath)
 	defer errors.PanicClose(d)
 	_, e := d.Exec(statement)
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 }

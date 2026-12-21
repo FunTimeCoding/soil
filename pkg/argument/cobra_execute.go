@@ -11,5 +11,5 @@ func CobraExecute(
 	c *cobra.Command,
 ) {
 	c.SetFlagErrorFunc(cobraFlagError)
-	errors.PanicOnError(c.ExecuteContext(x))
+	errors.Panic(c.ExecuteContext(x))
 }

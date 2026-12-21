@@ -7,12 +7,12 @@ import (
 
 func (s *Store) RemoveMissing(paths []string) {
 	if len(paths) == 0 {
-		errors.PanicOnError(s.mapper.Where("1 = 1").Delete(seed.Stub()).Error)
+		errors.Panic(s.mapper.Where("1 = 1").Delete(seed.Stub()).Error)
 
 		return
 	}
 
-	errors.PanicOnError(
+	errors.Panic(
 		s.mapper.Where("path NOT IN ?", paths).Delete(seed.Stub()).Error,
 	)
 }

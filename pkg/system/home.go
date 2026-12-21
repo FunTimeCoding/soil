@@ -7,7 +7,7 @@ import (
 
 func Home() string {
 	result, e := os.UserHomeDir()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

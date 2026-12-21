@@ -27,8 +27,8 @@ func (c *Client) TriggerCertificateIssuance(
 		}
 
 		c.triggered = append(c.triggered, key(namespace, name))
-		v.Issuing = !c.issueOnTrigger
-		v.Ready = c.issueOnTrigger
+		v.Issuing = !c.issueImmediately
+		v.Ready = c.issueImmediately
 
 		return nil
 	}

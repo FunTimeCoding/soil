@@ -10,7 +10,7 @@ func (o *Tester) Pulse(
 	d constant.Delivery,
 ) bool {
 	delivered, e := o.Message.SendPulse(sessionIdentifier, "", "news", d)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return delivered
 }

@@ -38,8 +38,8 @@ func createTunnel(
 		"",
 		"tunnel group name (required)",
 	)
-	errors.PanicOnError(result.MarkFlagRequired("encapsulation"))
-	errors.PanicOnError(result.MarkFlagRequired("group"))
+	errors.Panic(result.MarkFlagRequired("encapsulation"))
+	errors.Panic(result.MarkFlagRequired("group"))
 
 	return result
 }

@@ -7,7 +7,7 @@ import (
 
 func Marshal(a any) []byte {
 	result, e := json.Marshal(a, json.Deterministic(true))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

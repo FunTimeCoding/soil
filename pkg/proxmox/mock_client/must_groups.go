@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustGroups(x context.Context) proxmox.Groups {
 	result, e := c.Groups(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

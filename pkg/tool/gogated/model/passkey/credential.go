@@ -9,7 +9,7 @@ import (
 
 func (p *Passkey) Credential() webauthn.Credential {
 	identifier, e := base64.RawURLEncoding.DecodeString(p.Identifier)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return webauthn.Credential{
 		ID:                identifier,

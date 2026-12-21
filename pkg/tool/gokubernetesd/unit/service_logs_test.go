@@ -19,7 +19,7 @@ func TestLogsDirectPod(t *testing.T) {
 		"test",
 		request.Logs{Name: "nginx-abc123", Namespace: "default"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 }
 
 func TestLogsAmbiguousPods(t *testing.T) {
@@ -49,5 +49,5 @@ func TestLogsSinglePodDeployment(t *testing.T) {
 		"test",
 		request.Logs{Name: "deployment/redis", Namespace: "default"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 }

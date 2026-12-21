@@ -1,8 +1,8 @@
 package convert
 
-import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 
-func SearchResult(r *record.SearchResult) *SlimSearchResult {
+func SearchResult(r *memory_record.SearchResult) *SlimSearchResult {
 	return &SlimSearchResult{
 		Identifier:       r.Identifier,
 		Name:             r.Name,

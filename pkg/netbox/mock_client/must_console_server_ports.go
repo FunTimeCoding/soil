@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustConsoleServerPorts(x context.Context) []*console_server_port.Port {
 	result, e := c.ConsoleServerPorts(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

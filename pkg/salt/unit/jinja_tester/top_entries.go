@@ -10,7 +10,7 @@ import (
 func (s *Tester) TopEntries(name string) []string {
 	s.t.Helper()
 	entries, e := top_reader.New().Read(s.Template(name))
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 	result := []string{}
 
 	for _, entry := range entries {

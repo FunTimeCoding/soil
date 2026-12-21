@@ -11,7 +11,7 @@ func (c *Client) Contacts(x context.Context, user string) []contact.Contact {
 		x,
 		&contact.ListRequest{UserIdentifier: user},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return r.Contact
 }

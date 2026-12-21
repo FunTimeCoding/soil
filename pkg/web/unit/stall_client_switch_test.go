@@ -16,16 +16,16 @@ func TestStallClientBasicAuthReachesBothViews(t *testing.T) {
 	p := stall_client.New().BasicAuth("alfa", "bravo").Build()
 	defer p.Close()
 	_, e := requester_tester.New(t, s.URL).
-		WithClient(p.Client()).
+		WithClient(p.ExchangeClient()).
 		Bytes(t.Context(), request.Get(constant.RootPath))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	user, password, _ := s.Last().BasicAuth()
 	assert.String(t, "alfa", user)
 	assert.String(t, "bravo", password)
 	_, f := requester_tester.New(t, s.URL).
-		WithClient(p.Halting()).
+		WithClient(p.ManualRedirectClient()).
 		Bytes(t.Context(), request.Get(constant.RootPath))
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 2, s.Count())
 	user, password, _ = s.Last().BasicAuth()
 	assert.String(t, "alfa", user)
@@ -38,9 +38,9 @@ func TestStallClientVerboseNeverLogsCredentials(t *testing.T) {
 	p := stall_client.New().Verbose().BasicAuth("alfa", "bravo").Build()
 	defer p.Close()
 	_, e := requester_tester.New(t, s.URL).
-		WithClient(p.Client()).
+		WithClient(p.ExchangeClient()).
 		Bytes(t.Context(), request.Get(constant.RootPath))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	user, password, _ := s.Last().BasicAuth()
 	assert.String(t, "alfa", user)
 	assert.String(t, "bravo", password)

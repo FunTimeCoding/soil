@@ -103,9 +103,9 @@ func TestNextSuccessfulCallBringsUnavailablePeerBack(t *testing.T) {
 	assert.Integer(t, 2, calls)
 	c.Advance(time.Second)
 	failing = false
-	assert.FatalOnError(t, g.Attempt(t.Context(), call))
+	assert.NoError(t, g.Attempt(t.Context(), call))
 	assert.Integer(t, 3, calls)
-	assert.FatalOnError(t, g.Unavailable())
+	assert.NoError(t, g.Unavailable())
 	assert.Integer(t, 0, p.Probes())
 }
 
@@ -133,7 +133,7 @@ func TestPanickingTrialLeavesNextTrialAdmitted(t *testing.T) {
 	c.Advance(time.Second)
 	assert.Any(t, "trial", guard_tester.Panicked(t.Context(), g))
 	calls := 0
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		g.Attempt(
 			t.Context(),
@@ -145,7 +145,7 @@ func TestPanickingTrialLeavesNextTrialAdmitted(t *testing.T) {
 		),
 	)
 	assert.Integer(t, 1, calls)
-	assert.FatalOnError(t, g.Unavailable())
+	assert.NoError(t, g.Unavailable())
 }
 
 func TestLastingUnavailablePeerIsCapturedOnce(t *testing.T) {
@@ -223,7 +223,7 @@ func TestOnlyOneTrialReachesUnavailablePeer(t *testing.T) {
 		),
 	)
 	close(release)
-	assert.FatalOnError(t, <-done)
+	assert.NoError(t, <-done)
 	assert.Integer(t, 1, int(calls.Load()))
-	assert.FatalOnError(t, g.Unavailable())
+	assert.NoError(t, g.Unavailable())
 }

@@ -28,23 +28,23 @@ func TestClientRoundTripsEntry(t *testing.T) {
 			System: &system,
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "restart", created.Action)
 	assert.String(t, "session", created.ActorKind)
 	assert.String(t, "alice", created.ActorName)
 	listed, f := c.GetEntries(x, entry_filter.New().System(system))
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, listed)
 	updated, g := c.UpdateEntry(
 		x,
 		created.Id,
 		client.UpdateEntryRequest{Action: "reboot"},
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.String(t, "reboot", updated.Action)
-	assert.FatalOnError(t, c.DeleteEntry(x, created.Id))
+	assert.NoError(t, c.DeleteEntry(x, created.Id))
 	status, h := c.GetStatus(x)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.Integer(t, 0, status.TotalEntries)
 }
 
@@ -62,7 +62,7 @@ func TestSessionClientEntryRecordsSessionOverDeclared(t *testing.T) {
 		t.Context(),
 		client.PostEntryRequest{Action: "restart", Actor: "alice"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "session", created.ActorKind)
 	assert.String(t, "Kilo", created.ActorName)
 }

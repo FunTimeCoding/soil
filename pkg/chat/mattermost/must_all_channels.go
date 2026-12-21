@@ -12,7 +12,7 @@ func (c *Client) MustAllChannels(
 	offset int,
 ) []*model.ChannelWithTeamData {
 	result, e := c.AllChannels(x, limit, offset)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

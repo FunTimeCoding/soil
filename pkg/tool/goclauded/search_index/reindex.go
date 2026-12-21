@@ -9,6 +9,6 @@ func (x *Index) Reindex(
 	x.mutex.Lock()
 	defer x.mutex.Unlock()
 	_, e := x.remove(session)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	x.appendFile(session, path)
 }

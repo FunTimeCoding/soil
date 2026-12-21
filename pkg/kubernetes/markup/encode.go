@@ -7,7 +7,7 @@ import (
 
 func Encode(a any) []byte {
 	result, e := yaml.Marshal(a)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

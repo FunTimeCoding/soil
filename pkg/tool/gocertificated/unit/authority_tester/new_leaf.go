@@ -24,7 +24,7 @@ func NewLeaf(
 	r.Start = time.Now()
 	r.ValidDay = constant.LeafValidityDay
 	result, e := cluster.Issue(r)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -12,7 +12,7 @@ func (s *Server) SignedTarget(
 	t.Helper()
 
 	if s.signer == nil {
-		t.Fatal("signed target on a server without sign-on")
+		t.Fatal("signed target on a server without authentication")
 	}
 
 	return s.Target(path).WithCookie(s.signer.UserCookie(s.User))

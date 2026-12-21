@@ -18,7 +18,7 @@ func PlayerStats() {
 	a.ParseSimple()
 	directory := a.RequiredPositional(0, "DIRECTORY")
 	entries, e := os.ReadDir(directory)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	var allStats []*elite_parser.PlayerFightStatistic
 	fightCount := 0
 	skipped := 0
@@ -30,9 +30,9 @@ func PlayerStats() {
 
 		path := filepath.Join(directory, entry.Name())
 		b, readError := os.ReadFile(path)
-		errors.PanicOnError(readError)
+		errors.Panic(readError)
 		var fight elite.Fight
-		errors.PanicOnError(json.Unmarshal(b, &fight))
+		errors.Panic(json.Unmarshal(b, &fight))
 
 		if !elite_parser.IsValidFight(&fight) {
 			skipped++

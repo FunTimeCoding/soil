@@ -38,7 +38,7 @@ func TestClientReadsPermissionReport(t *testing.T) {
 		t.Context(),
 		&client.GetPermissionsParams{},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 7, r.Days)
 	assert.Integer(t, 1, r.Prompts)
 	assert.Count(t, 1, r.Rows)

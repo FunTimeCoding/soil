@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustWirelessNetworkGroups(x context.Context) []*wireless_network_group.Group {
 	result, e := c.WirelessNetworkGroups(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

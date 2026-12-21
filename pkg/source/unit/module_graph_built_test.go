@@ -31,12 +31,9 @@ func TestBuiltReportsChangedAddedAndRemovedFiles(t *testing.T) {
 			func() {
 				system_tester.New(t).Write(root, "a.go", "package other\n\n")
 				system_tester.New(t).Write(root, "pkg/new.go", "package pkg\n")
-				assert.FatalOnError(
-					t,
-					os.Remove(filepath.Join(root, "gone.go")),
-				)
+				assert.NoError(t, os.Remove(filepath.Join(root, "gone.go")))
 				later := time.Now().Add(time.Hour)
-				assert.FatalOnError(
+				assert.NoError(
 					t,
 					os.Chtimes(filepath.Join(root, "same.go"), later, later),
 				)

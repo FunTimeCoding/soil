@@ -24,7 +24,7 @@ func TestMoveMethodsRetypesReceiver(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(
 		t,
@@ -49,7 +49,7 @@ func TestMoveMethodsQualifiesBackReference(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	rewrite_tester.New(t).FixedContains("prefix → Prefix", r)
 	assert.String(
@@ -159,7 +159,7 @@ func TestMoveMethodsRefusesOutsideCaller(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "Greet is called at")
 	assert.StringContains(

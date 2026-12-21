@@ -16,7 +16,7 @@ func (s *Server) dependencies(
 	_ *http.Request,
 ) {
 	v, e := s.service.Dependencies(dependency_filter.New())
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	empty := constant.NothingDepends
 
 	if !s.service.CollectsDependencies() {

@@ -13,7 +13,7 @@ func Generate(
 ) *Key {
 	b := make([]byte, constant.SecretSize)
 	_, e := rand.Read(b)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return &Key{
 		Name:      name,

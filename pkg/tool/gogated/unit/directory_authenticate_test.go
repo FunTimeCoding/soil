@@ -21,7 +21,7 @@ func TestLocalUserNeverReachesDirectory(t *testing.T) {
 		constant.FixturePassword,
 		constant.SourceLocal,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.FatalNotNil(t, row)
 	assert.String(t, "local", row.Source)
 }
@@ -36,7 +36,7 @@ func TestDirectoryUserShadowCreated(t *testing.T) {
 		"secret",
 		constant.SourceDirectory,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.FatalNotNil(t, row)
 	assert.String(t, "directory", row.Source)
 	assert.String(t, "member", row.Account)
@@ -53,7 +53,7 @@ func TestDirectoryUserByAccount(t *testing.T) {
 		"secret",
 		constant.SourceDirectory,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.FatalNotNil(t, row)
 	assert.String(t, "member", row.Account)
 }
@@ -68,14 +68,14 @@ func TestDirectoryUserReusesRow(t *testing.T) {
 		"secret",
 		constant.SourceDirectory,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	second, f := b.Service().AuthenticateUser(
 		t.Context(),
 		"member@example.test",
 		"secret",
 		constant.SourceDirectory,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, first.Identifier, second.Identifier)
 }
 
@@ -89,7 +89,7 @@ func TestDirectoryMailChangeKeepsIdentity(t *testing.T) {
 		"secret",
 		constant.SourceDirectory,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	d.SetMail("unique-1", "renamed@example.test")
 	second, f := b.Service().AuthenticateUser(
 		t.Context(),
@@ -97,7 +97,7 @@ func TestDirectoryMailChangeKeepsIdentity(t *testing.T) {
 		"secret",
 		constant.SourceDirectory,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, first.Identifier, second.Identifier)
 	assert.String(t, "renamed@example.test", second.Mail)
 }
@@ -112,7 +112,7 @@ func TestDirectoryUserOutsideGroupRefused(t *testing.T) {
 		"secret",
 		constant.SourceDirectory,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	if row != nil {
 		t.Errorf("expected refusal for a non-member")
@@ -129,7 +129,7 @@ func TestDirectoryWrongPasswordRefused(t *testing.T) {
 		"wrong",
 		constant.SourceDirectory,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	if row != nil {
 		t.Errorf("expected refusal for a wrong password")
@@ -146,7 +146,7 @@ func TestLocalSourceRejectsDirectoryUser(t *testing.T) {
 		"secret",
 		constant.SourceLocal,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	if row != nil {
 		t.Errorf("expected refusal for a directory user choosing local")
@@ -162,7 +162,7 @@ func TestDirectorySourceRejectsLocalUser(t *testing.T) {
 		constant.FixturePassword,
 		constant.SourceDirectory,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	if row != nil {
 		t.Errorf("expected refusal for a local user choosing directory")
@@ -204,7 +204,7 @@ func TestWithoutDirectoryIgnoresSource(t *testing.T) {
 		constant.FixturePassword,
 		constant.SourceDirectory,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.FatalNotNil(t, row)
 	assert.String(t, "local", row.Source)
 }

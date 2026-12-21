@@ -1,5 +1,7 @@
 package service
 
-func (s *Service) CloseTab(identifier int) error {
-	return s.client.CloseTab(identifier)
+import "context"
+
+func (s *Service) CloseTab(x context.Context, identifier int) error {
+	return s.client.CloseTab(x, identifier)
 }

@@ -20,12 +20,13 @@ func (s *Service) UserThreads(
 				return nil, e
 			}
 
-			return s.mattermost.UserThreads(
-				y,
-				me,
-				s.mattermost.DefaultTeam(),
-				o,
-			)
+			t, f := s.mattermost.DefaultTeam(y)
+
+			if f != nil {
+				return nil, f
+			}
+
+			return s.mattermost.UserThreads(y, me, t, o)
 		},
 	)
 }

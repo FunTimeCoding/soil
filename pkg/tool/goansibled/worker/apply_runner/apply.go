@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/provision/model/run"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goansibled/event_writer"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/worker/apply_runner/event_writer"
 	"path/filepath"
 	"time"
 )
@@ -17,7 +17,7 @@ func (r *Runner) apply(
 	triggerSource string,
 ) any {
 	directory := filepath.Join(r.cloneDirectory, r.ansibleDirectory)
-	head := r.provision.CurrentHead()
+	head := r.provision.CurrentHead(x)
 	playbooks := r.playbook
 
 	if v, okay := parameters[constant.Playbook]; okay {
@@ -58,7 +58,7 @@ func (r *Runner) apply(
 		c.Directory = directory
 		c.Environment(constant.CallbackEnvironment, constant.EventCallback)
 		c.Writers(w, nil)
-		c.Start(context.Background(), command(inventoryDirectory, p, hosts)...)
+		c.Start(x, command(inventoryDirectory, p, hosts)...)
 		w.Flush()
 		record.DurationMillisecond = time.Since(start).Milliseconds()
 		record.Output = c.OutputString

@@ -1,9 +1,7 @@
 package mattermost
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
-	"github.com/funtimecoding/soil/pkg/chat/mattermost/types/channel_query"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost/user_map"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/stall_client"
@@ -11,7 +9,6 @@ import (
 )
 
 func New(o ...Option) *Client {
-	x := context.Background()
 	result := &Client{keepAlive: constant.MattermostKeepAlive}
 
 	for _, p := range o {
@@ -44,21 +41,8 @@ func New(o ...Option) *Client {
 
 	result.pool = b.Build()
 	result.client = model.NewAPIv4Client(l.String())
-	result.client.HTTPClient = result.pool.Client()
+	result.client.HTTPClient = result.pool.ExchangeClient()
 	result.client.SetOAuthToken(result.token)
-
-	if result.teamName != "" {
-		result.team = result.MustTeam(x, result.teamName)
-
-		if result.channelName != "" {
-			result.channel = result.MustChannel(
-				x,
-				channel_query.New().Team(result.team).Name(result.channelName),
-			)
-		}
-	}
-
-	result.MustRefreshSocket(x)
 
 	return result
 }

@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustSpaces(x context.Context) []*space.Space {
 	result, e := c.Spaces(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

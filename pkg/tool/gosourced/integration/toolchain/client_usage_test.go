@@ -24,7 +24,7 @@ func TestClientReadsUsage(t *testing.T) {
 			Type:    "Service",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 7, r.Methods)
 	assert.String(t, "Place", r.Methods[1].Name)
 	assert.Strings(t, []string{"orders"}, r.Methods[1].Tables.Read)

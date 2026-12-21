@@ -62,10 +62,10 @@ func TestInstanceToolUseInstanceSelectsForSession(t *testing.T) {
 		mcp.CallToolRequest{},
 		argument.UseInstance{Instance: "bravo"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, r.IsError)
 	selected, f := v.Resolve(one)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "bravo", selected)
 	_, g := v.Resolve(two)
 	assert.True(t, not_selected.Is(g))
@@ -81,7 +81,7 @@ func TestInstanceToolUseInstanceRefusesEmptyAndUnknown(t *testing.T) {
 	)
 	x := s.WithContext(t.Context(), session_tester.New("one"))
 	empty, e := v.UseInstance(x, mcp.CallToolRequest{}, argument.UseInstance{})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		"instance is required",
@@ -92,7 +92,7 @@ func TestInstanceToolUseInstanceRefusesEmptyAndUnknown(t *testing.T) {
 		mcp.CallToolRequest{},
 		argument.UseInstance{Instance: "charlie"},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(
 		t,
 		"unknown instance: charlie",
@@ -112,7 +112,7 @@ func TestInstanceToolCapturesCallWithoutSession(t *testing.T) {
 		mcp.CallToolRequest{},
 		argument.UseInstance{Instance: "bravo"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, r.IsError)
 	assert.Count(t, 1, m.Events())
 	_, f := v.Resolve(t.Context())
@@ -134,9 +134,9 @@ func TestInstanceToolListMarksActiveInstance(t *testing.T) {
 		mcp.CallToolRequest{},
 		argument.UseInstance{Instance: "bravo"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	r, f := v.ListInstances(x, mcp.CallToolRequest{}, argument.ListInstances{})
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	var listed []instance_response.Response
 	notation.MustDecodeBytes(
 		[]byte(r.Content[0].(mcp.TextContent).Text),

@@ -11,7 +11,7 @@ func (c *Client) MustDeviceAddresses(
 	device string,
 ) internet_address_list.List {
 	result, e := c.DeviceAddresses(x, device)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

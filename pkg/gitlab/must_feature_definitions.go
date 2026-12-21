@@ -10,7 +10,7 @@ func (c *Client) MustFeatureDefinitions(
 	x context.Context,
 ) []*gitlab.FeatureDefinition {
 	result, e := c.FeatureDefinitions(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

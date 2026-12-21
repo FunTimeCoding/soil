@@ -23,12 +23,12 @@ func TestDelegatedCheckMatchesLocalRun(t *testing.T) {
 	local.Root = root
 	local.Index = t.TempDir()
 	expected, e := gocheck.Run(t.Context(), local)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	remote := option.New()
 	remote.Root = root
 	remote.SourceDaemon = c.SourceDaemon()
 	actual, delegated, f := gocheck.Delegate(t.Context(), remote)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.True(t, delegated)
 	assert.True(t, len(actual.Sections) > 0)
 	assert.True(t, len(actual.Changes) > 0)
@@ -44,7 +44,7 @@ func TestDelegatedFixCommitsThroughDaemon(t *testing.T) {
 	o.Fix = true
 	o.SourceDaemon = c.SourceDaemon()
 	actual, delegated, e := gocheck.Delegate(t.Context(), o)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, delegated)
 	assert.Count(t, 0, actual.Changes)
 	assert.String(
@@ -62,7 +62,7 @@ func TestDelegatedCheckSeesChangeBetweenChecks(t *testing.T) {
 	first.Root = root
 	first.SourceDaemon = c.SourceDaemon()
 	before, _, e := gocheck.Delegate(t.Context(), first)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, check_tester.Changes(before, "pkg/spacing/alfa.go"))
 	system_tester.New(t).Write(
 		root,
@@ -73,7 +73,7 @@ func TestDelegatedCheckSeesChangeBetweenChecks(t *testing.T) {
 	second.Root = root
 	second.SourceDaemon = c.SourceDaemon()
 	after, _, f := gocheck.Delegate(t.Context(), second)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.False(t, check_tester.Changes(after, "pkg/spacing/alfa.go"))
 }
 
@@ -84,7 +84,7 @@ func TestDelegateDeclinesRootOutsideInventory(t *testing.T) {
 	o.Root = c.StackModule()
 	o.SourceDaemon = c.SourceDaemon()
 	_, delegated, e := gocheck.Delegate(t.Context(), o)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, delegated)
 }
 
@@ -100,6 +100,6 @@ func TestDelegateDeclinesWithoutDaemon(t *testing.T) {
 	o.Root = t.TempDir()
 	o.SourceDaemon = check_tester.New(t).SourceDaemon()
 	_, delegated, e := gocheck.Delegate(t.Context(), o)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, delegated)
 }

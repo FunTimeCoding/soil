@@ -14,14 +14,14 @@ const (
 	AuthorizationEncryptionSecretEnvironment = "AUTHORIZATION_ENCRYPTION_SECRET"
 	AuthorizationScopeEnvironment            = "AUTHORIZATION_SCOPE"
 	AuthorizationTrustFileEnvironment        = "AUTHORIZATION_TRUST_FILE"
-	CredentialMissingFormat                  = "%s not set, nor %s, %s and %s for gate, nor a sign-in: run gogate login\n"
+	CredentialMissingFormat                  = "%s not set, nor %s, %s and %s for gate, nor a login: run gogate login\n"
 	CredentialFixtureChildEnvironment        = "CREDENTIAL_FIXTURE_CHILD"
 	LoginClient                              = "gogate"
 	LoginTimeout                             = 5 * time.Minute
-	AuthenticationRefusedFormat              = "gate refused the sign-in: %s"
-	AuthenticationStateMismatch              = "the sign-in came back for another request"
-	AuthenticationNoIdentity                 = "gate answered without naming the signed-in user"
-	AuthenticatedPage                        = "Signed in. You can close this tab."
+	AuthenticationRefusedFormat              = "gate refused the authentication: %s"
+	AuthenticationStateMismatch              = "the authentication came back for another request"
+	AuthenticationNoIdentity                 = "gate answered without naming the authenticated user"
+	AuthenticatedPage                        = "Authenticated. You can close this tab."
 	IdentityTokenField                       = "id_token"
 	NameClaim                                = "name"
 	AuthenticationTimeClaim                  = "auth_time"
@@ -32,8 +32,8 @@ const (
 	TokenCacheDirectoryMode                  = 0o700
 	TokenCacheSuffix                         = ".json"
 	TokenLockName                            = "lock"
-	AuthenticationMissingFormat              = "not signed in at %s: run gogate login"
-	AuthenticationEndedFormat                = "the sign-in at %s has ended: run gogate login"
+	AuthenticationMissingFormat              = "not authenticated at %s: run gogate login"
+	AuthenticationEndedFormat                = "the authentication at %s has ended: run gogate login"
 	TokenRefusedFormat                       = "the token endpoint refused: %s"
 	InvalidGrant                             = "invalid_grant"
 
@@ -46,7 +46,7 @@ const (
 	AuthorizationSessionCeiling = 24 * time.Hour
 	NonceParameter              = "nonce"
 	MaximumAgeParameter         = "max_age"
-	FreshSignInSkew             = time.Minute
+	FreshAuthenticationSkew     = time.Minute
 	ReturnParameter             = "return"
 	TokenTypeHeader             = "typ"
 	AccessTokenType             = "at+jwt"
@@ -91,9 +91,9 @@ const (
 )
 
 const (
-	TokenExchangeFailed     = "token exchange failed"
-	ProviderDiscoveryFailed = "identity provider discovery failed"
-	SignInRecordFailed      = "sign-in could not be recorded"
-	SignInNotRecent         = "the provider did not confirm a recent sign-in"
-	RecentSignInRequired    = "this needs a recent sign-in: reload the page to sign in again"
+	TokenExchangeFailed          = "token exchange failed"
+	ProviderDiscoveryFailed      = "identity provider discovery failed"
+	AuthenticationRecordFailed   = "authentication could not be recorded"
+	AuthenticationNotRecent      = "the provider did not confirm a recent authentication"
+	RecentAuthenticationRequired = "this needs a recent authentication: reload the page to log in again"
 )

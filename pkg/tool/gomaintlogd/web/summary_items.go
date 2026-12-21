@@ -7,7 +7,7 @@ import (
 
 func (s *Server) summaryItems() []string {
 	count, e := s.service.Count()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return []string{fmt.Sprintf("%d entries", count)}
 }

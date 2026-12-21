@@ -24,7 +24,6 @@ const (
 
 	FirefoxReadLimit = 64 * 1024 * 1024
 
-	FirefoxWaitTimeout = 30 * time.Second
 	FirefoxSendTimeout = 60 * time.Second
 )
 

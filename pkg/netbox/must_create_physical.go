@@ -13,7 +13,7 @@ func (c *Client) MustCreatePhysical(
 	description string,
 ) *physical_address.Address {
 	result, e := c.CreatePhysical(x, a, description)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

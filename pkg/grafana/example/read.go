@@ -11,7 +11,7 @@ func Read(x context.Context) {
 	c := grafana.NewEnvironment()
 	console.Line("Folders")
 	folders, e := c.Folders(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	for _, o := range folders {
 		console.Format("  %s\n", o.Title)
@@ -19,13 +19,13 @@ func Read(x context.Context) {
 
 	console.Line("Dashboards")
 	dashboards, f := c.Dashboards(x)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	for _, d := range dashboards {
 		console.Format("  %s %s\n", d.Identifier, d.Title)
 	}
 
 	h, g := c.HomeDashboard(x)
-	errors.PanicOnError(g)
+	errors.Panic(g)
 	console.Format("Home: %s\n", h)
 }

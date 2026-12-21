@@ -14,13 +14,13 @@ func TestSnippetRoutesAnswerMissingSnippetNotFound(t *testing.T) {
 		"alfa.yaml",
 		&client.GetSnippetParams{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 404, got.StatusCode())
 	removed, e := c.DeleteSnippetWithResponse(
 		t.Context(),
 		"alfa.yaml",
 		&client.DeleteSnippetParams{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 404, removed.StatusCode())
 }

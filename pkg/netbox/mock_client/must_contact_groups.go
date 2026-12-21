@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustContactGroups(x context.Context) []*contact_group.Group {
 	result, e := c.ContactGroups(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

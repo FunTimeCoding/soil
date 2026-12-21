@@ -1,6 +1,7 @@
 package discord
 
 import (
+	"context"
 	"github.com/disgoorg/disgo/discord"
 	"github.com/disgoorg/disgo/rest"
 	"github.com/disgoorg/snowflake/v2"
@@ -10,6 +11,7 @@ import (
 )
 
 func (c *Client) Messages(
+	x context.Context,
 	channel snowflake.ID,
 	since time.Time,
 ) ([]*message.Message, error) {
@@ -27,7 +29,7 @@ func (c *Client) Messages(
 			0,
 			after,
 			constant.DiscordMessageMaxPerPage,
-			rest.WithCtx(c.context),
+			rest.WithCtx(x),
 		)
 
 		if e != nil {

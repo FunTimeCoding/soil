@@ -13,7 +13,5 @@ func (c *Client) MustCreate(
 	description string,
 	generator string,
 ) {
-	errors.PanicOnError(
-		c.Create(x, name, instance, summary, description, generator),
-	)
+	errors.Panic(c.Create(x, name, instance, summary, description, generator))
 }

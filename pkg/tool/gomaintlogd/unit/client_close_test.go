@@ -28,7 +28,7 @@ func TestClientCloseDropsIdleConnections(t *testing.T) {
 					webConstant.Object,
 				)
 				_, e := w.Write([]byte(`{"totalEntries":0}`))
-				errors.PanicOnError(e)
+				errors.Panic(e)
 			},
 		),
 	)
@@ -50,9 +50,9 @@ func TestClientCloseDropsIdleConnections(t *testing.T) {
 	)
 	defer c.Close()
 	_, f := c.GetStatus(t.Context())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	c.Close()
 	_, g := c.GetStatus(t.Context())
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Integer(t, int64(2), opened.Load())
 }

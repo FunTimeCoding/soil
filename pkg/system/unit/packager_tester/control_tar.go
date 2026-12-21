@@ -27,7 +27,7 @@ func (o *Tester) ControlTar(controlTarPath string) string {
 			break
 		}
 
-		errors.PanicOnError(e)
+		errors.Panic(e)
 
 		if h.Name == constant.AlpineMetadataFile {
 			foundPackageInformation = true

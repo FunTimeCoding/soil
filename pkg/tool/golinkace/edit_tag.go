@@ -19,7 +19,7 @@ func editTag(c *command_context.Context) *cobra.Command {
 			arguments []string,
 		) {
 			identifier, e := strconv.Atoi(arguments[0])
-			errors.PanicOnError(e)
+			errors.Panic(e)
 			body := client.EditTagJSONRequestBody{}
 
 			if name != "" {
@@ -32,7 +32,7 @@ func editTag(c *command_context.Context) *cobra.Command {
 		},
 	}
 	result.Flags().StringVar(&name, "name", "", "new name")
-	errors.PanicOnError(result.MarkFlagRequired("name"))
+	errors.Panic(result.MarkFlagRequired("name"))
 
 	return result
 }

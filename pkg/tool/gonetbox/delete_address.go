@@ -21,7 +21,7 @@ func deleteAddress(
 			arguments []string,
 		) {
 			identifier, e := strconv.Atoi(arguments[0])
-			errors.PanicOnError(e)
+			errors.Panic(e)
 			t.EmitDone(c.DeleteAddress(o.Context(), int64(identifier)))
 		},
 	}

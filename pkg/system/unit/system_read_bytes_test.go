@@ -11,7 +11,7 @@ import (
 
 func TestReadBytesLeavesNoHandleOpen(t *testing.T) {
 	base := t.TempDir()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.WriteFile(filepath.Join(base, "alfa"), []byte("bravo"), 0o600),
 	)

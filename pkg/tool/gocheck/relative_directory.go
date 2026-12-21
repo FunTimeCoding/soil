@@ -10,7 +10,7 @@ func relativeDirectory(
 	directory string,
 ) string {
 	result, e := filepath.Rel(root, directory)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return filepath.ToSlash(result)
 }

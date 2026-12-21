@@ -3,7 +3,7 @@ package server
 import (
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/goflightd/store/snapshot"
+	"github.com/funtimecoding/soil/pkg/tool/goflightd/model/snapshot"
 )
 
 func toSnapshots(v []snapshot.Snapshot) []server.SnapshotResponse {

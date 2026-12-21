@@ -2,7 +2,7 @@ package browser_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/browser/face"
-	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/message"
+	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/ladybird_option"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
 	"github.com/funtimecoding/soil/pkg/log/logger"
@@ -28,8 +28,8 @@ func (b *Tester) Served(
 		o.LitePath = filepath.Join(b.t.TempDir(), "goladybirdd.sqlite")
 		o.CleanDelay = constant.FixtureCleanDelay
 		launch := o.Client
-		o.Client = func(events func(*message.Reply)) face.LadybirdClient {
-			c := launch(events)
+		o.Client = func(p *ladybird_option.Option) face.LadybirdClient {
+			c := launch(p)
 			b.tree = c.Tree
 			b.typing = c.Type
 			b.create = c.CreateTab

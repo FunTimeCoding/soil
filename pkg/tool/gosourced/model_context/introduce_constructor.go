@@ -33,7 +33,7 @@ func (s *Server) introduceConstructor(
 		a.PackagePath,
 		a.Type,
 		a.Parameters,
-		a.ParametersFromSites,
+		a.SiteParameters,
 		a.AssignRest,
 		a.DryRun,
 	)

@@ -25,18 +25,18 @@ func TestWebService(t *testing.T) {
 			Description: &description,
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, create.StatusCode())
 	assert.FatalNotNil(t, create.JSON200)
 	assert.String(t, "restarted web server", create.JSON200.Action)
 	assert.String(t, "jdoe", create.JSON200.Actor)
 	identifier := create.JSON200.Id
 	status, e := c.GetStatusWithResponse(x)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, status.StatusCode())
 	assert.Integer(t, 1, status.JSON200.TotalEntries)
 	entries, e := c.GetEntriesWithResponse(x, &client.GetEntriesParams{})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, entries.StatusCode())
 	assert.Count(t, 1, *entries.JSON200)
 	newAction := "cleared and documented"
@@ -50,16 +50,16 @@ func TestWebService(t *testing.T) {
 			Description: &description,
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, update.StatusCode())
 	assert.String(t, newAction, update.JSON200.Action)
 	entries, e = c.GetEntriesWithResponse(x, &client.GetEntriesParams{})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, newAction, (*entries.JSON200)[0].Action)
 	del, e := c.DeleteEntryWithResponse(x, identifier)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNoContent, del.StatusCode())
 	status, e = c.GetStatusWithResponse(x)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 0, status.JSON200.TotalEntries)
 }

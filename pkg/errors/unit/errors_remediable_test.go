@@ -41,7 +41,7 @@ func TestRemediableFormatHasNoCause(t *testing.T) {
 	e := remediable.Format("authorize", "authorize %s again", "alfa")
 	assert.String(t, "authorize alfa again", e.Error())
 	assert.String(t, "authorize", remediable.Remedy(e))
-	assert.FatalOnError(t, errors.Unwrap(e))
+	assert.NoError(t, errors.Unwrap(e))
 }
 
 func TestRemedyOfPlainErrorIsEmpty(t *testing.T) {

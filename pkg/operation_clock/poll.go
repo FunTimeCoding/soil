@@ -1,11 +1,14 @@
 package operation_clock
 
-import "github.com/funtimecoding/soil/pkg/errors/classify"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/classify"
+)
 
-func (c *Clock) Poll() {
-	failures := c.tick(c.context)
+func (c *Clock) Poll(x context.Context) {
+	failures := c.tick(x)
 
-	if c.context.Err() != nil {
+	if x.Err() != nil {
 		return
 	}
 

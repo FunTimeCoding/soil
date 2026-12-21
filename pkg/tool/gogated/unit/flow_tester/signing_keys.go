@@ -13,7 +13,7 @@ func (o *Tester) SigningKeys() *response.SigningKeySet {
 	defer errors.PanicClose(r.Body)
 	assert.Integer(o.t, 200, r.StatusCode)
 	var keys response.SigningKeySet
-	assert.FatalOnError(o.t, json.NewDecoder(r.Body).Decode(&keys))
+	assert.NoError(o.t, json.NewDecoder(r.Body).Decode(&keys))
 
 	return &keys
 }

@@ -1,6 +1,9 @@
 package service
 
+import "context"
+
 func (s *Service) GetSnippet(
+	x context.Context,
 	instance string,
 	name string,
 ) ([]byte, error) {
@@ -10,7 +13,7 @@ func (s *Service) GetSnippet(
 		return nil, e
 	}
 
-	c, e := s.shells.Client(instance)
+	c, e := s.shell(x, instance)
 
 	if e != nil {
 		return nil, e

@@ -38,7 +38,7 @@ func TestMockKeepsPasswordItWasGiven(t *testing.T) {
 			Password: new("hotel"),
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "hotel", m.Passwords["golf"])
 }
 
@@ -46,7 +46,7 @@ func TestMockFailsOnlyMethodItIsToldTo(t *testing.T) {
 	m := mock_client.New()
 	m.Fail(m.GetUserAccount, errors.New("account refused"))
 	_, e := m.GetUser(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := m.GetUserAccount(t.Context(), "alfa")
 	assert.String(t, "account refused", f.Error())
 }

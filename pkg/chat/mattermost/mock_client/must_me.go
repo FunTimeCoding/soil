@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustMe(x context.Context) *model.User {
 	result, e := c.Me(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

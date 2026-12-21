@@ -6,7 +6,6 @@ import (
 	peerConstant "github.com/funtimecoding/soil/pkg/peer/constant"
 	goclauded "github.com/funtimecoding/soil/pkg/tool/goclauded/face"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/monitor/option"
 )
 
 func New() *Mattermost {
@@ -15,7 +14,7 @@ func New() *Mattermost {
 			return mattermost.NewEnvironment()
 		},
 		Connector:        func() goclauded.Client { return nil },
-		Monitor:          option.New(),
+		Monitor:          NewMonitor(),
 		DebounceWindow:   constant.DebounceWindow,
 		PurgeWindow:      constant.PurgeWindow,
 		PurgeInterval:    constant.PurgeInterval,

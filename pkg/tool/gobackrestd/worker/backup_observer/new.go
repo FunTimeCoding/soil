@@ -17,7 +17,7 @@ func New(
 	l *logger.Logger,
 	r face.Reporter,
 ) *Observer {
-	byType := []string{constant.StanzaLabel, constant.TypeLabel}
+	typeLabels := []string{constant.StanzaLabel, constant.TypeLabel}
 	result := &Observer{
 		latest: latest,
 		status: prometheus.NewDesc(
@@ -29,25 +29,25 @@ func New(
 		completion: prometheus.NewDesc(
 			constant.CompletionMetric,
 			constant.CompletionHelp,
-			byType,
+			typeLabels,
 			nil,
 		),
 		size: prometheus.NewDesc(
 			constant.SizeMetric,
 			constant.SizeHelp,
-			byType,
+			typeLabels,
 			nil,
 		),
 		repository: prometheus.NewDesc(
 			constant.RepositorySizeMetric,
 			constant.RepositorySizeHelp,
-			byType,
+			typeLabels,
 			nil,
 		),
 		damage: prometheus.NewDesc(
 			constant.ErrorMetric,
 			constant.ErrorHelp,
-			byType,
+			typeLabels,
 			nil,
 		),
 	}

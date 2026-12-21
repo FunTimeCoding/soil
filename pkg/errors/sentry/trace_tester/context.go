@@ -16,7 +16,7 @@ func Context(
 		"0123456789abcdef0123456789abcdef-0123456789abcdef-1",
 		"sentry-trace_id=0123456789abcdef0123456789abcdef",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	h := sentry.NewHub(c, sentry.NewScope())
 	h.Scope().SetPropagationContext(p)
 

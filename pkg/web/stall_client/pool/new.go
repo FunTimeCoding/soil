@@ -12,8 +12,8 @@ func New(
 ) *Pool {
 	return &Pool{
 		transport: t,
-		client:    &http.Client{Transport: r, Timeout: timeout},
-		halting: &http.Client{
+		exchange:  &http.Client{Transport: r, Timeout: timeout},
+		manualRedirect: &http.Client{
 			Transport: r,
 			Timeout:   timeout,
 			CheckRedirect: func(
@@ -23,5 +23,6 @@ func New(
 				return http.ErrUseLastResponse
 			},
 		},
+		stream: &http.Client{Transport: r},
 	}
 }

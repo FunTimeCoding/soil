@@ -19,4 +19,5 @@ type Server struct {
 	window     string
 	missing    string
 	clearings  int
+	gate       chan struct{}
 }

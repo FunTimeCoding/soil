@@ -26,7 +26,7 @@ func TestExpiryHorizonRunsOnServiceClock(t *testing.T) {
 	d := relational.Open(logger.New(t.Context()), "", s.LitePath)
 	t.Cleanup(func() { relational.CloseMapper(d) })
 	root := record.Record{}
-	assert.FatalOnError(t, d.First(&root).Error)
+	assert.NoError(t, d.First(&root).Error)
 	now.Store(root.End.AddDate(0, 0, -10).UnixNano())
 	assert.StringContains(
 		t,

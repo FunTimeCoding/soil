@@ -12,7 +12,7 @@ func (s *Store) Decide(
 	channel constant.InputChannel,
 	value string,
 ) {
-	errors.PanicOnError(
+	errors.Panic(
 		s.mapper.Model(decision.Stub()).Where(
 			"identifier = ?",
 			identifier,

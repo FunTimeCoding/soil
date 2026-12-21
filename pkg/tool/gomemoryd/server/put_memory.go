@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/save_option"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/save_option"
 	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 

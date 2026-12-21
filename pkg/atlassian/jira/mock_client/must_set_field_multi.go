@@ -14,7 +14,7 @@ func (c *Client) MustSetFieldMulti(
 	fieldName string,
 	valueNames []string,
 ) {
-	errors.PanicOnError(
+	errors.Panic(
 		c.SetFieldMulti(x, projectKey, issueType, i, fieldName, valueNames),
 	)
 }

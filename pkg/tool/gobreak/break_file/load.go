@@ -9,7 +9,7 @@ import (
 
 func Load(path string) *File {
 	b, e := os.ReadFile(path)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	result := &File{}
 	markup.MustDecode(string(b), result)
 

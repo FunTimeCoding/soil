@@ -19,7 +19,7 @@ func TestRecentAlertWindowRunsOnServiceClock(t *testing.T) {
 	s.SeedAlerts()
 	d := relational.Open(logger.New(t.Context()), "", s.Path)
 	t.Cleanup(func() { relational.CloseMapper(d) })
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		store.New(d).Create(
 			record.Record{
@@ -34,7 +34,7 @@ func TestRecentAlertWindowRunsOnServiceClock(t *testing.T) {
 		t.Context(),
 		&client.GetRecentAlertsParams{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, recent)
 	assert.String(t, "clocked", recent[0].Fingerprint)
 }
@@ -44,7 +44,7 @@ func TestTopAlertWindowRunsOnServiceClock(t *testing.T) {
 	s.SeedAlerts()
 	d := relational.Open(logger.New(t.Context()), "", s.Path)
 	t.Cleanup(func() { relational.CloseMapper(d) })
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		store.New(d).Create(
 			record.Record{
@@ -59,7 +59,7 @@ func TestTopAlertWindowRunsOnServiceClock(t *testing.T) {
 		t.Context(),
 		&client.GetTopAlertsParams{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, top)
 	assert.String(t, "HypervisorUnreachable", top[0].Name)
 }
@@ -69,7 +69,7 @@ func TestRecentAlertWindowGivenOnlyEndReachesBackFromEnd(t *testing.T) {
 	s.SeedAlerts()
 	d := relational.Open(logger.New(t.Context()), "", s.Path)
 	t.Cleanup(func() { relational.CloseMapper(d) })
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		store.New(d).Create(
 			record.Record{
@@ -85,7 +85,7 @@ func TestRecentAlertWindowGivenOnlyEndReachesBackFromEnd(t *testing.T) {
 		t.Context(),
 		&client.GetRecentAlertsParams{End: &end},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, recent)
 	assert.String(t, "earlier", recent[0].Fingerprint)
 }
@@ -95,7 +95,7 @@ func TestTopAlertWindowGivenOnlyEndReachesBackFromEnd(t *testing.T) {
 	s.SeedAlerts()
 	d := relational.Open(logger.New(t.Context()), "", s.Path)
 	t.Cleanup(func() { relational.CloseMapper(d) })
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		store.New(d).Create(
 			record.Record{
@@ -111,7 +111,7 @@ func TestTopAlertWindowGivenOnlyEndReachesBackFromEnd(t *testing.T) {
 		t.Context(),
 		&client.GetTopAlertsParams{End: &end},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, top)
 	assert.String(t, "HypervisorUnreachable", top[0].Name)
 }

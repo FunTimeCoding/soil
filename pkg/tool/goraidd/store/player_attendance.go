@@ -11,13 +11,13 @@ import (
 
 func (s *Store) PlayerAttendance(since time.Time) []record.Attendance {
 	var available int64
-	errors.PanicOnError(
+	errors.Panic(
 		s.mapper.Model(raid.Stub()).
 			Where("date >= ?", since).
 			Count(&available).Error,
 	)
 	var rows []record.Attendance
-	errors.PanicOnError(
+	errors.Panic(
 		s.mapper.Model(player_fight_statistic.Stub()).
 			Select(
 				constant.AccountColumn,

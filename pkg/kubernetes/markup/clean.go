@@ -7,7 +7,7 @@ import (
 
 func Clean(v []byte) []byte {
 	var result map[string]any
-	errors.PanicOnError(yaml.Unmarshal(v, &result))
+	errors.Panic(yaml.Unmarshal(v, &result))
 
 	return Encode(RemoveEmpty(result).(map[string]any))
 }

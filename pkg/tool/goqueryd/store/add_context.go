@@ -29,5 +29,5 @@ func (s *Store) AddContext(
 		pathPrefix,
 		description,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

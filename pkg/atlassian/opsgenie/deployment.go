@@ -14,7 +14,7 @@ func (c *Client) Deployment(x context.Context, identifier string) *deployment.Ge
 			IdentifierValue: identifier,
 		},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -28,14 +28,14 @@ func TestGuardCountsOutcomesByClass(t *testing.T) {
 		return forbidden.Format("token lacks Sys.Audit")
 	}
 	nonsense := errors.New("answered nonsense")
-	assert.FatalOnError(t, g.Attempt(t.Context(), answered))
+	assert.NoError(t, g.Attempt(t.Context(), answered))
 	assert.True(t, forbidden.Is(g.Attempt(t.Context(), refused)))
 	assert.ErrorIs(
 		t,
 		g.Attempt(t.Context(), func(context.Context) error { return nonsense }),
 		nonsense,
 	)
-	assert.FatalOnError(t, g.Attempt(t.Context(), answered))
+	assert.NoError(t, g.Attempt(t.Context(), answered))
 	assert.Any(
 		t,
 		map[string]uint64{"ok": 2, "forbidden": 1, "unclassified": 1},

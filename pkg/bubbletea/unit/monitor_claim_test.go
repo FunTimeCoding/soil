@@ -22,16 +22,25 @@ func TestWindowReleasesItsClaimsOnItemsGone(t *testing.T) {
 	monitor_tester.New(t).Connect(s.Served().Port)
 	w := gomonitord.NewEnvironment()
 	defer w.Close()
-	m := monitor.New(true, true, w, nil, "alfa", "bravo", memory.New())
+	m := monitor.New(
+		t.Context(),
+		true,
+		true,
+		w,
+		nil,
+		"alfa",
+		"bravo",
+		memory.New(),
+	)
 	defer m.Close()
 	owner := fmt.Sprintf(monitorConstant.OwnerFormat, "alfa", "bravo")
 	d := gomonitord.NewEnvironment()
 	defer d.Close()
 	x := t.Context()
 	_, e := d.PutClaim(x, "jira-GONE-1", owner)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := d.PutClaim(x, "jira-GONE-1", "someone@elsewhere")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	m.Update(
 		message.Message{
 			Claims: []client.Claim{
@@ -52,7 +61,7 @@ func TestWindowReleasesItsClaimsOnItemsGone(t *testing.T) {
 	_, c := m.Update(fetch.Message{Items: []*item.Item{present}})
 	monitor_tester.Run(c)
 	r, g := d.GetClaims(x)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 1, r)
 	assert.String(t, "someone@elsewhere", r[0].Owner)
 }

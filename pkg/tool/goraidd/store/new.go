@@ -9,9 +9,9 @@ import (
 )
 
 func New(m *gorm.DB) *Store {
-	errors.PanicOnError(m.AutoMigrate(raid.Stub()))
-	errors.PanicOnError(m.AutoMigrate(fight.Stub()))
-	errors.PanicOnError(m.AutoMigrate(player_fight_statistic.Stub()))
+	errors.Panic(m.AutoMigrate(raid.Stub()))
+	errors.Panic(m.AutoMigrate(fight.Stub()))
+	errors.Panic(m.AutoMigrate(player_fight_statistic.Stub()))
 
 	return &Store{mapper: m}
 }

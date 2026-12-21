@@ -47,7 +47,7 @@ func (t *Tester) AddDeployment(
 		},
 		meta.CreateOptions{},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	_, f := t.Clientset.AppsV1().Deployments(namespace).Create(
 		t.context(),
 		&apps.Deployment{
@@ -62,5 +62,5 @@ func (t *Tester) AddDeployment(
 		},
 		meta.CreateOptions{},
 	)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 }

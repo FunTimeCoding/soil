@@ -26,6 +26,6 @@ func TestTranscriptPathWithoutTranscriptIsNotFound(t *testing.T) {
 
 func TestTranscriptPathTakesFlagAsGiven(t *testing.T) {
 	path, e := goreach.TranscriptPath(t.Context(), "charlie.jsonl", nil, "", "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "charlie.jsonl", path)
 }

@@ -4,8 +4,9 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/recovery"
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/lifecycle/cancel_scope"
 	"github.com/funtimecoding/soil/pkg/log/logger"
-	"github.com/funtimecoding/soil/pkg/time/time_of_day"
+	"github.com/funtimecoding/soil/pkg/time/daily_time"
 	"sync"
 	"time"
 )
@@ -17,11 +18,10 @@ type Clock struct {
 	recovery   *recovery.Recovery
 	interval   time.Duration
 	pace       func() time.Duration
-	at         *time_of_day.Time
+	at         *daily_time.Time
 	once       bool
 	delayed    bool
-	context    context.Context
-	cancel     context.CancelFunc
+	scope      *cancel_scope.Scope
 	started    sync.Once
 	finished   chan struct{}
 	wake       chan struct{}

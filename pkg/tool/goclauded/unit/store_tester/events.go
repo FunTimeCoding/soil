@@ -8,7 +8,7 @@ import (
 
 func (o *Tester) Events(q *event_query.Query) []event.Event {
 	result, e := o.Store.Events(q)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

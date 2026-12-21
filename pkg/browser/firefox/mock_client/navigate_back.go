@@ -1,6 +1,8 @@
 package mock_client
 
-func (c *Client) NavigateBack(identifier int) error {
+import "context"
+
+func (c *Client) NavigateBack(x context.Context, identifier int) error {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

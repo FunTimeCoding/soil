@@ -11,7 +11,7 @@ func (c *Client) MustSite(
 	n string,
 ) *site.Site {
 	result, e := c.Site(x, n)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

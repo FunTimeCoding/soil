@@ -83,8 +83,8 @@ func TestLogoutToForeignOriginStaysSignedOutWithoutButton(t *testing.T) {
 	defer errors.PanicClose(response.Body)
 	assert.Integer(t, http.StatusOK, response.StatusCode)
 	page, e := io.ReadAll(response.Body)
-	assert.FatalOnError(t, e)
-	assert.StringContains(t, "You are signed out.", string(page))
+	assert.NoError(t, e)
+	assert.StringContains(t, "You are logged out.", string(page))
 	assert.StringNotContains(t, `type="submit"`, string(page))
 }
 
@@ -106,7 +106,7 @@ func TestLogoutFormCarriesReturn(t *testing.T) {
 	)
 	defer errors.PanicClose(response.Body)
 	page, e := io.ReadAll(response.Body)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(
 		t,
 		`<input type="hidden" name="post_logout_redirect_uri" value="https://localhost/">`,
@@ -157,7 +157,7 @@ func TestLogoutGetDoesNotRevoke(t *testing.T) {
 	}
 
 	redirect, e := url.Parse(location)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	if redirect.Query().Get(constant.ResponseCode) == "" {
 		t.Fatalf("expected code in redirect: %s", location)

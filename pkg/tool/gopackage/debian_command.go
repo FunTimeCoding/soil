@@ -2,7 +2,7 @@ package gopackage
 
 import (
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
-	"github.com/funtimecoding/soil/pkg/semver"
+	"github.com/funtimecoding/soil/pkg/semantic_version"
 	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gopackage/constant"
@@ -24,7 +24,7 @@ func debianCommand(
 			arguments []string,
 		) {
 			o.Executable = arguments[0]
-			o.PackageVersion = semver.Trim(arguments[1])
+			o.PackageVersion = semantic_version.Trim(arguments[1])
 
 			if o.MaintainerName == "" || o.MaintainerMail == "" {
 				t.Exitf(

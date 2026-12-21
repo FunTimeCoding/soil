@@ -76,7 +76,7 @@ func TestImage(t *testing.T) {
 			},
 		},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	i := image.New(
 		&github.PackageVersion{
 			ID:        new(int64(1)),

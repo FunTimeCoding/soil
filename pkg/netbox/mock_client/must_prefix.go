@@ -12,7 +12,7 @@ func (c *Client) MustPrefix(
 	q *prefix_query.Query,
 ) *prefix.Prefix {
 	result, e := c.Prefix(x, q)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

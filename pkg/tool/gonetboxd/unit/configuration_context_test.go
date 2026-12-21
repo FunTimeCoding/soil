@@ -24,7 +24,7 @@ func TestConfigurationContextRoundTrip(t *testing.T) {
 			},
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusCreated, created.StatusCode())
 	assert.Integer(t, 1000, created.JSON201.Weight)
 	updated, e := c.UpdateConfigurationContextWithResponse(
@@ -34,18 +34,18 @@ func TestConfigurationContextRoundTrip(t *testing.T) {
 			Payload: &map[string]any{"delta": "echo"},
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, updated.StatusCode())
 	assert.Any(t, map[string]any{"delta": "echo"}, updated.JSON200.Payload)
 	assert.Any(t, []string{"golf"}, *updated.JSON200.Assignment.Roles)
 	listed, e := c.ListConfigurationContextsWithResponse(x)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, *listed.JSON200)
 	deleted, e := c.DeleteConfigurationContextWithResponse(x, "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNoContent, deleted.StatusCode())
 	gone, e := c.GetConfigurationContextWithResponse(x, "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, gone.StatusCode())
 	assert.Count(t, 0, s.Reporter.Events())
 }
@@ -57,7 +57,7 @@ func TestUnknownConfigurationContextIsNotFoundWithoutSentry(t *testing.T) {
 		"alfa",
 		client.UpdateConfigurationContextRequest{Weight: new(int32(500))},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, response.StatusCode())
 	assert.StringContains(t, "alfa", response.JSON404.Error)
 	assert.Count(t, 0, s.Reporter.Events())

@@ -30,7 +30,7 @@ func TestPrefixAddressesNameWhatHoldsEach(t *testing.T) {
 		context.Background(),
 		"192.0.2.0/24",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, v)
 	assert.String(t, "192.0.2.5", v[0].Address)
 	assert.String(t, "alfa", *v[0].Device)
@@ -79,13 +79,13 @@ func TestDaemonMockListsPrefixLikeDaemon(t *testing.T) {
 	m.SeedHostAddress("bravo", "192.0.2.130/32", "dcim.interface", 2)
 	daemon := client_tester.New(t, m)
 	every, e := daemon.ListPrefixAddresses(context.Background(), "192.0.2.0/24")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	mock := gonetboxdMock.New()
 	mock.AddressList = every
 
 	for _, c := range []face.Client{daemon, mock} {
 		v, f := c.ListPrefixAddresses(context.Background(), "192.0.2.128/25")
-		assert.FatalOnError(t, f)
+		assert.NoError(t, f)
 		assert.Count(t, 1, v)
 		assert.String(t, "bravo", *v[0].Device)
 		_, g := c.ListPrefixAddresses(context.Background(), "bravo")

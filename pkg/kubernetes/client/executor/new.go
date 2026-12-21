@@ -12,7 +12,7 @@ func New(
 	r *rest.Request,
 ) remotecommand.Executor {
 	result, e := remotecommand.NewSPDYExecutor(c, webConstant.Post, r.URL())
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

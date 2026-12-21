@@ -16,5 +16,5 @@ func (o *Tester) SendImmediate(
 		body,
 		constant.DeliveryImmediate,
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 }

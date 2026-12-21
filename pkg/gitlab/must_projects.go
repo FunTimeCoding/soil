@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustProjects(x context.Context) []*project.Project {
 	result, e := c.Projects(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

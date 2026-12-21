@@ -10,5 +10,5 @@ func (c *Client) MustDeleteJobWatch(
 	namespace string,
 	name string,
 ) {
-	errors.PanicOnError(c.DeleteJobWatch(x, namespace, name))
+	errors.Panic(c.DeleteJobWatch(x, namespace, name))
 }

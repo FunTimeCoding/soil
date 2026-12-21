@@ -10,5 +10,5 @@ import (
 
 func AutoMigrate(d *gorm.DB) {
 	schema.DropColumns(d, constant.ClaimTable, constant.DroppedCreateColumn)
-	errors.PanicOnError(d.AutoMigrate(claim.New("", "")))
+	errors.Panic(d.AutoMigrate(claim.New("", "")))
 }

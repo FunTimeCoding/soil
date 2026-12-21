@@ -13,7 +13,7 @@ func (c *Client) MustIssuesSimple(
 	verbose bool,
 ) []*issue.Issue {
 	result, e := c.IssuesSimple(x, organization, projects, verbose)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

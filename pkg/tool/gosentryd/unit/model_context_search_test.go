@@ -13,7 +13,7 @@ func TestSearchIssuesAnswersIssuesWithCursor(t *testing.T) {
 	s := base.New(t)
 	s.Source.AddIssue("100", "41", constant.UnresolvedStatus)
 	var answer map[string]json.RawMessage
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		json.Unmarshal(
 			[]byte(
@@ -23,7 +23,7 @@ func TestSearchIssuesAnswersIssuesWithCursor(t *testing.T) {
 		),
 	)
 	var issues []map[string]any
-	assert.FatalOnError(t, json.Unmarshal(answer[constant.IssuesKey], &issues))
+	assert.NoError(t, json.Unmarshal(answer[constant.IssuesKey], &issues))
 	assert.Count(t, 1, issues)
 	assert.Any(t, "100", issues[0]["id"])
 	assert.String(t, `""`, string(answer[errorsConstant.Cursor]))

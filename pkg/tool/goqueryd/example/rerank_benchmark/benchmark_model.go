@@ -3,15 +3,15 @@ package rerank_benchmark
 import (
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/tool/goqueryd/rerank"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/external/cross_encoder"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/types/rerank_model"
 	"time"
 )
 
 func benchmarkModel(m *rerank_model.Model) {
 	start := time.Now()
-	r, e := rerank.NewModel(m)
-	errors.PanicOnError(e)
+	r, e := cross_encoder.NewModel(m)
+	errors.Panic(e)
 	console.Format("== %s, sequence %d\n", m.Name, r.SequenceLength())
 
 	defer errors.PanicClose(r)
@@ -32,7 +32,7 @@ func benchmarkModel(m *rerank_model.Model) {
 	} {
 		start = time.Now()
 		results, f := r.Rank("database migration strategy", c.documents)
-		errors.PanicOnError(f)
+		errors.Panic(f)
 		console.Format(
 			"%s: %v (first score %.4f, last score %.4f)\n",
 			c.label,

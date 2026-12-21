@@ -10,5 +10,5 @@ func Format(
 	a ...any,
 ) {
 	_, e := fmt.Printf(format, a...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

@@ -21,7 +21,7 @@ func TestClientAnswersFailedUsageReadAsFailure(t *testing.T) {
 func TestClientAnswersNoUsageAsAbsent(t *testing.T) {
 	s := base.New(t)
 	r, found, e := s.Client().GetUsage(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, found)
 	assert.Nil(t, r)
 }
@@ -31,7 +31,7 @@ func TestClientReadsRecordedUsage(t *testing.T) {
 	now := s.Store.Clock()()
 	s.Store.Store.SaveRateSnapshot(0, 20, time.Time{}, now.Add(24*time.Hour))
 	r, found, e := s.Client().GetUsage(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, found)
 	assert.Integer(t, 20, r.SevenDayPercent)
 }
@@ -47,7 +47,7 @@ func TestClientAnswersReleasedCallsignHoldAsAbsent(t *testing.T) {
 			Since:   s.Store.Clock()(),
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, found)
 	assert.Nil(t, r)
 }
@@ -60,7 +60,7 @@ func TestClientReturnsMatchesOfAmbiguousQuery(t *testing.T) {
 		t.Context(),
 		&client.GetResolveParams{Query: "abc"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Nil(t, r)
 	assert.Count(t, 2, matches)
 }
@@ -72,7 +72,7 @@ func TestClientResolvesUniqueQuery(t *testing.T) {
 		t.Context(),
 		&client.GetResolveParams{Query: "abc"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, matches)
 	assert.String(t, "abc-1111", r.Identifier)
 }

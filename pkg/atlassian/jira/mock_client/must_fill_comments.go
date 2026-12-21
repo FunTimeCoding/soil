@@ -10,5 +10,5 @@ func (c *Client) MustFillComments(
 	x context.Context,
 	v []*issue.Issue,
 ) {
-	errors.PanicOnError(c.FillComments(x, v))
+	errors.Panic(c.FillComments(x, v))
 }

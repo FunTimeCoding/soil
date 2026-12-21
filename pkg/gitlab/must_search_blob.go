@@ -11,7 +11,7 @@ func (c *Client) MustSearchBlob(
 	query string,
 ) []*gitlab.Blob {
 	result, e := c.SearchBlob(x, query)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

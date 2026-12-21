@@ -12,7 +12,7 @@ func (c *Client) MustWorkflows(
 	name string,
 ) []*workflow.Workflow {
 	result, e := c.Workflows(x, owner, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

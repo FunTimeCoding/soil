@@ -10,7 +10,7 @@ import (
 
 func MarshalKey(k crypto.Signer) []byte {
 	b, e := x509.MarshalPKCS8PrivateKey(k)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return pem.EncodeToMemory(&pem.Block{Type: constant.KeyBlock, Bytes: b})
 }

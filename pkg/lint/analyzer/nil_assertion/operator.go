@@ -6,7 +6,7 @@ import (
 )
 
 func operator(name string) token.Token {
-	if name == constant.AssertNil || name == constant.AssertFatalOnError {
+	if name == constant.AssertNil || name == constant.AssertNoError {
 		return token.EQL
 	}
 

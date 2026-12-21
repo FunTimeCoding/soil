@@ -12,7 +12,7 @@ import (
 func TestRosterCardClampsDescriptionAndKeepsItWhole(t *testing.T) {
 	s := base.New(t)
 	s.Store.EnsureSession("session-1")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Store.EditSession(
 			"session-1",
@@ -33,7 +33,7 @@ func TestRosterCardClampsDescriptionAndKeepsItWhole(t *testing.T) {
 func TestRosterCardClampsTopicAndKeepsItWhole(t *testing.T) {
 	s := base.New(t)
 	s.Store.EnsureSession("session-1")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Store.EditSession(
 			"session-1",

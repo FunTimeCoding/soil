@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustCables(x context.Context) []*cable.Cable {
 	result, e := c.Cables(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

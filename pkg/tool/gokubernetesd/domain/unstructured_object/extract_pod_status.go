@@ -8,9 +8,9 @@ import (
 
 func ExtractPodStatus(u *unstructured.Unstructured) string {
 	reason, _, e := unstructured.NestedString(u.Object, "status", "phase")
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	r, okay, f := unstructured.NestedString(u.Object, "status", "reason")
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	if okay && r != "" {
 		reason = r
@@ -21,7 +21,7 @@ func ExtractPodStatus(u *unstructured.Unstructured) string {
 		"status",
 		"containerStatuses",
 	)
-	errors.PanicOnError(g)
+	errors.Panic(g)
 
 	for _, container := range slices.Backward(containers) {
 		c, okay := container.(map[string]any)

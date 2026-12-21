@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustDesks(x context.Context) *models.ServiceDeskPageScheme {
 	result, e := c.Desks(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

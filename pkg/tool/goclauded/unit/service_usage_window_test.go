@@ -14,7 +14,7 @@ import (
 func TestUsageWindowNowRunsOnServiceClock(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.Advance(usage_tester.Now().Sub(s.Store.Clock()()))
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Usage.RecordRateLimits(
 			0,
@@ -37,6 +37,6 @@ func TestUsageChartWithoutNowDrawsNoNowMarker(t *testing.T) {
 		nil,
 	)
 	var markup strings.Builder
-	assert.FatalOnError(t, usage_page.Chart(w).Render(&markup))
+	assert.NoError(t, usage_page.Chart(w).Render(&markup))
 	assert.StringNotContains(t, "chart-now", markup.String())
 }

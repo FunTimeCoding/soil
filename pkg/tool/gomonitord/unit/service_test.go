@@ -24,8 +24,8 @@ func TestServiceRejectsReleaseWithoutOwner(t *testing.T) {
 func TestServiceClaimsThroughItsOwnDatabase(t *testing.T) {
 	s := service_tester.New(t).Service()
 	_, e := s.ClaimItem("jira-ABC-1", "alfa@host.example")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	v, f := s.Claims()
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, v)
 }

@@ -40,7 +40,7 @@ func TestAlertChartKeepsCarriedSeries(t *testing.T) {
 		),
 	)
 	c, e := s.AlertCharts(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, c)
 	assert.Count(t, 1, c[0].Left)
 	assert.String(t, "charlie", string(c[0].Left[0].Metric["instance"]))
@@ -69,7 +69,7 @@ func TestAlertChartSeriesThresholdQueried(t *testing.T) {
 		),
 	)
 	c, e := s.AlertCharts(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, c[0].Right)
 }
 
@@ -79,7 +79,7 @@ func TestAlertChartPerComparison(t *testing.T) {
 		alert_tester.ChartNow().Add(-10*time.Minute),
 	)
 	c, e := s.AlertCharts(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, c)
 	assert.String(t, "juliett", c[1].Comparison.Left)
 }
@@ -90,7 +90,7 @@ func TestAlertChartAbsentNone(t *testing.T) {
 		alert_tester.ChartNow().Add(-10*time.Minute),
 	)
 	c, e := s.AlertCharts(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, c)
 }
 
@@ -100,7 +100,7 @@ func TestAlertChartYoungAlertLeadsByHour(t *testing.T) {
 		alert_tester.ChartNow().Add(-10*time.Minute),
 	)
 	c, e := s.AlertCharts(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		"2026-12-14T16:50:00Z",
@@ -114,7 +114,7 @@ func TestAlertChartOldAlertReachesDay(t *testing.T) {
 		alert_tester.ChartNow().Add(-72*time.Hour),
 	)
 	c, e := s.AlertCharts(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		"2026-12-13T18:00:00Z",

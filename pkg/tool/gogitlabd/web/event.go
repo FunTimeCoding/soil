@@ -63,7 +63,7 @@ func (s *Server) event() http.HandlerFunc {
 						pipeline,
 						0,
 					)
-					errors.PanicOnError(e)
+					errors.Panic(e)
 					layout.PushEvent(
 						w,
 						constant.PipelineEvent,

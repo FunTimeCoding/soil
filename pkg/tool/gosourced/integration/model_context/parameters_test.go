@@ -33,7 +33,7 @@ func TestAddParametersThroughTool(t *testing.T) {
 	)
 	assert.StringContains(t, "Answer: passed x", result)
 	caller, e := os.ReadFile(filepath.Join(s.Directory, "pkg/caller/caller.go"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, `target.Answer(x, "a", 1)`, string(caller))
 }
 
@@ -59,7 +59,7 @@ func TestNameParametersThroughTool(t *testing.T) {
 	source, e := os.ReadFile(
 		filepath.Join(s.Directory, "pkg/handler/handler.go"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, "\tx context.Context,\n", string(source))
 }
 

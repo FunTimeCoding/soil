@@ -28,8 +28,8 @@ func TestDependencyRestsWhereItsHostIsAwayOrNotActive(t *testing.T) {
 		dependency.New("charlie", "cluster", "cluster.test"),
 	)
 	_, e := v.Service.Collect(t.Context())
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(
+	assert.NoError(t, e)
+	assert.NoError(
 		t,
 		v.Service.Announce(
 			t.Context(),
@@ -39,7 +39,7 @@ func TestDependencyRestsWhereItsHostIsAwayOrNotActive(t *testing.T) {
 		),
 	)
 	assert.Count(t, 0, v.Service.Rest(t.Context()))
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			v.Registry,
@@ -70,10 +70,10 @@ func TestDependencyNamesHostItResolvedTo(t *testing.T) {
 		dependency.New("alfa", "lost", "lost.example"),
 	)
 	_, e := v.Service.Collect(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, v.Service.Rest(t.Context()))
 	d, f := v.Service.Dependencies(dependency_filter.New())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 3, d)
 	assert.String(t, "lost", d[0].Peer)
 	assert.String(t, "", d[0].HostName)
@@ -92,10 +92,10 @@ func TestDependencyOutlivesItsReport(t *testing.T) {
 		dependency.New("alfa", "romeo", "203.0.113.7"),
 	)
 	_, e := v.Service.Collect(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, v.Service.Rest(t.Context()))
 	s.List = nil
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		v.Service.Announce(
 			t.Context(),
@@ -106,7 +106,7 @@ func TestDependencyOutlivesItsReport(t *testing.T) {
 	)
 	assert.Count(t, 0, v.Service.Rest(t.Context()))
 	d, f := v.Service.Dependencies(dependency_filter.New())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, d)
 	assert.True(t, d[0].Resting)
 }
@@ -120,14 +120,14 @@ func TestDependencySweptPastRetention(t *testing.T) {
 		dependency.New("alfa", "romeo", "203.0.113.7"),
 	)
 	_, e := v.Service.Collect(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	stale := dependency.New("bravo", "sierra", "203.0.113.7")
 	stale.SeenAt = time.Now().Add(-2 * constant.FixtureRetention)
-	assert.FatalOnError(t, v.Store.SaveDependency(stale))
+	assert.NoError(t, v.Store.SaveDependency(stale))
 	s.List = nil
 	assert.Count(t, 0, v.Service.Rest(t.Context()))
 	d, f := v.Service.Dependencies(dependency_filter.New())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 0, d)
 }
 
@@ -137,9 +137,9 @@ func TestDependencyRestoredAtStart(t *testing.T) {
 	stored.Resting = true
 	stored.HostName = constant.FixtureDeviceNode
 	stored.SeenAt = time.Now()
-	assert.FatalOnError(t, v.Store.SaveDependency(stored))
-	assert.FatalOnError(t, v.Service.RestoreDependencies())
-	assert.FatalOnError(
+	assert.NoError(t, v.Store.SaveDependency(stored))
+	assert.NoError(t, v.Service.RestoreDependencies())
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			v.Registry,

@@ -34,7 +34,7 @@ func TestAlertLogsPodEventsAndLines(t *testing.T) {
 		message.NewDecoded(alert_tester.ChartNow(), nil, "plain foxtrot", nil),
 	)
 	l, e := s.AlertLogs(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, l.Named)
 	assert.True(t, l.Pod)
 	assert.Count(t, 1, l.Events)
@@ -55,7 +55,7 @@ func TestAlertLogsContainerNarrowsLines(t *testing.T) {
 		},
 	)
 	_, e := s.AlertLogs(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(
 		t,
 		[]string{
@@ -72,7 +72,7 @@ func TestAlertLogsDeploymentEventsWithoutLines(t *testing.T) {
 		map[string]string{"namespace": "delta", "deployment": "hotel"},
 	)
 	l, e := s.AlertLogs(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, l.Named)
 	assert.False(t, l.Pod)
 	assert.Strings(
@@ -88,7 +88,7 @@ func TestAlertLogsNodeEventsWithoutNamespace(t *testing.T) {
 	a := alert_tester.New(t)
 	s := a.LabelledOverview(map[string]string{"node": "india"})
 	_, e := s.AlertLogs(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(
 		t,
 		[]string{
@@ -102,7 +102,7 @@ func TestAlertLogsUnnamedAsksNothing(t *testing.T) {
 	a := alert_tester.New(t)
 	s := a.LabelledOverview(map[string]string{"instance": "juliett:9100"})
 	l, e := s.AlertLogs(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, l.Named)
 	assert.False(t, l.Pod)
 	assert.Count(t, 0, a.Alfa().Loki.Asked)
@@ -139,7 +139,7 @@ func TestAlertLogsRepeatedEventsFolded(t *testing.T) {
 		),
 	)
 	l, e := s.AlertLogs(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, l.Events)
 	assert.Integer(t, 2, l.Events[0].Count)
 	assert.Integer(t, 1, l.Events[1].Count)
@@ -151,7 +151,7 @@ func TestAlertLogsCapped(t *testing.T) {
 		map[string]string{"namespace": "delta", "pod": "echo"},
 	)
 	_, e := s.AlertLogs(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integers(t, []int{20, 40}, a.Alfa().Loki.Limits)
 }
 
@@ -170,7 +170,7 @@ func TestAlertLogsStructuredLevelRead(t *testing.T) {
 		),
 	)
 	l, e := s.AlertLogs(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, l.Lines)
 	assert.String(t, "ERROR", l.Lines[0].Level)
 	assert.String(t, "lima", l.Lines[0].Text)
@@ -228,7 +228,7 @@ func TestAlertLogsNewestFirstAcrossStreams(t *testing.T) {
 		message.NewDecoded(alert_tester.ChartNow(), nil, "sierra", nil),
 	)
 	l, e := s.AlertLogs(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, l.Events)
 	assert.Count(t, 2, l.Lines)
 	assert.String(t, "papa", l.Events[0].Text)
@@ -259,7 +259,7 @@ func TestAlertLogsSameReasonOtherMessageApart(t *testing.T) {
 		),
 	)
 	l, e := s.AlertLogs(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, l.Events)
 	assert.Integer(t, 1, l.Events[0].Count)
 	assert.Integer(t, 1, l.Events[1].Count)

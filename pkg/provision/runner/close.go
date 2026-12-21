@@ -10,7 +10,7 @@ func (r *Runner) Close() {
 
 	r.closed = true
 	close(r.stop)
-	r.cancel()
+	r.scope.Cancel()
 
 	if !r.started {
 		r.drainChannels()

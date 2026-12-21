@@ -20,7 +20,7 @@ func TestServiceReadsBriefAddressesParentAndOverride(t *testing.T) {
 		upstream_server.WithAnswer(constant.FixtureServiceRecord),
 	)
 	v, e := netbox_tester.New(t, s.URL).Service(t.Context(), 4)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "/api/ipam/services/4/", s.Last().URL.Path)
 	assert.String(t, "delta", v.Name)
 	assert.String(t, "tcp", v.Protocol)
@@ -45,7 +45,7 @@ func TestServiceCreateSendsParentAddressesAndOverride(t *testing.T) {
 	r.Addresses = []int64{7}
 	r.DomainNameOverride = "delta.example.org"
 	_, e := netbox_tester.New(t, s.URL).CreateService(t.Context(), r)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, http.MethodPost, s.Last().Method)
 	assert.Any(
 		t,
@@ -74,7 +74,7 @@ func TestServiceUpdateSendsOnlyChangeAndClearsOverrideWithNull(t *testing.T) {
 	d.Ports = &[]int32{8080, 8443}
 	d.DomainNameOverride = new("")
 	_, e := netbox_tester.New(t, s.URL).UpdateService(t.Context(), 4, d)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, http.MethodPatch, s.Last().Method)
 	assert.Any(
 		t,
@@ -106,7 +106,7 @@ func TestAddressUpdateSendsDomainName(t *testing.T) {
 	d := address_change.New()
 	d.DomainName = new("alfa.example.org")
 	v, e := netbox_tester.New(t, s.URL).UpdateAddress(t.Context(), 7, d)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(
 		t,
 		map[string]any{"dns_name": "alfa.example.org"},

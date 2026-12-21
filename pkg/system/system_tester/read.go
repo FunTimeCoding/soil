@@ -12,7 +12,7 @@ func (o *Tester) Read(
 ) string {
 	o.t.Helper()
 	b, e := os.ReadFile(filepath.Join(base, path))
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return string(b)
 }

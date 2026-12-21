@@ -30,11 +30,11 @@ func TestStallClientObservesResponseAndRefusal(t *testing.T) {
 	)
 	p := stall_client.New().Observe(o.Histogram).Build()
 	defer p.Close()
-	v, e := p.Client().Get(s.URL)
-	assert.FatalOnError(t, e)
+	v, e := p.ExchangeClient().Get(s.URL)
+	assert.NoError(t, e)
 	errors.PanicClose(v.Body)
 	s.Close()
-	_, e = p.Client().Get(s.URL)
+	_, e = p.ExchangeClient().Get(s.URL)
 	assert.Error(t, e)
 	assert.Any(
 		t,
@@ -51,11 +51,11 @@ func TestStallClientObservesDefaultPort(t *testing.T) {
 	x, cancel := context.WithCancel(context.Background())
 	cancel()
 	_, e := requester_tester.New(t, "https://charlie.example/").
-		WithClient(p.Client()).
+		WithClient(p.ExchangeClient()).
 		Exchange(x, request.Get(constant.RootPath))
 	assert.Error(t, e)
 	_, e = requester_tester.New(t, "http://charlie.example/").
-		WithClient(p.Client()).
+		WithClient(p.ExchangeClient()).
 		Exchange(x, request.Get(constant.RootPath))
 	assert.Error(t, e)
 	assert.Strings(
@@ -82,7 +82,7 @@ func TestStallClientObservesTimeoutAndCancel(t *testing.T) {
 	defer p.Close()
 	x, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
 	defer cancel()
-	r := requester_tester.New(t, s.URL).WithClient(p.Client())
+	r := requester_tester.New(t, s.URL).WithClient(p.ExchangeClient())
 	_, e := r.Exchange(x, request.Get(constant.RootPath))
 	assert.Error(t, e)
 	y, stop := context.WithCancel(context.Background())
@@ -105,8 +105,8 @@ func TestStallClientObservesDroppedConnection(t *testing.T) {
 				_ *http.Request,
 			) {
 				c, _, e := http.NewResponseController(w).Hijack()
-				errors.PanicOnError(e)
-				errors.PanicOnError(c.(*net.TCPConn).SetLinger(0))
+				errors.Panic(e)
+				errors.Panic(c.(*net.TCPConn).SetLinger(0))
 				errors.PanicClose(c)
 			},
 		),
@@ -114,7 +114,7 @@ func TestStallClientObservesDroppedConnection(t *testing.T) {
 	defer s.Close()
 	p := stall_client.New().Observe(o.Histogram).Build()
 	defer p.Close()
-	_, e := p.Client().Get(s.URL)
+	_, e := p.ExchangeClient().Get(s.URL)
 	assert.Error(t, e)
 	assert.Any(t, map[string]uint64{"dropped GET": 1}, o.Codes())
 }

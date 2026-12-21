@@ -2,14 +2,14 @@ package store
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
 func (s *Store) Versions(
 	since string,
 	limit int,
 	offset int,
-) ([]record.Version, error) {
+) ([]memory_record.Version, error) {
 	rows, e := s.database.Query(
 		`SELECT identifier, memory_identifier, name, content, description, change_time, change_type, source
 		FROM memory_version WHERE change_time > ? ORDER BY identifier LIMIT ? OFFSET ?`,
@@ -23,10 +23,10 @@ func (s *Store) Versions(
 	}
 
 	defer errors.LogClose(rows)
-	var versions []record.Version
+	var versions []memory_record.Version
 
 	for rows.Next() {
-		var v record.Version
+		var v memory_record.Version
 		e := rows.Scan(
 			&v.Identifier,
 			&v.MemoryIdentifier,

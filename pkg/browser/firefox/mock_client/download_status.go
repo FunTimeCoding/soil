@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/browser/firefox/download"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/browser/firefox/download"
+)
 
-func (c *Client) DownloadStatus(identifier int) ([]*download.Download, error) {
+func (c *Client) DownloadStatus(x context.Context, identifier int) ([]*download.Download, error) {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

@@ -11,7 +11,7 @@ import (
 func printTargets(x context.Context, c *chromium.Client) {
 	console.Line("=== Target.getTargets ===")
 	targets, e := c.Targets(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	for _, t := range targets {
 		console.Line(notation.MarshalIndent(t))

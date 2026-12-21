@@ -8,7 +8,7 @@ import (
 
 func (c *Client) Databases(x context.Context, t v2.Tenant) []v2.Database {
 	result, e := c.client.ListDatabases(x, t)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

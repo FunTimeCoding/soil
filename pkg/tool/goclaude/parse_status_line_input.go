@@ -7,7 +7,7 @@ import (
 
 func parseStatusLineInput(body []byte) *StatusLineInput {
 	var input StatusLineInput
-	errors.PanicOnError(json.Unmarshal(body, &input))
+	errors.Panic(json.Unmarshal(body, &input))
 
 	return &input
 }

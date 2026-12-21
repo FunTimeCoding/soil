@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustVirtualNetworks(x context.Context) []*virtual_network.Network {
 	result, e := c.VirtualNetworks(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

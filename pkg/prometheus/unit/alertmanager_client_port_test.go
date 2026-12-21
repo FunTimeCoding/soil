@@ -14,6 +14,6 @@ func TestAlertmanagerClientDialsConfiguredPort(t *testing.T) {
 		upstream_server.WithObject(),
 	)
 	_, e := alertmanager_tester.New(t, s.URL).Status(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "/api/v2/status", s.Last().URL.Path)
 }

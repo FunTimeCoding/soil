@@ -128,7 +128,7 @@ func TestPolicyRefusesDotGlob(t *testing.T) {
 
 func TestPolicyRefusesSymlinkOutOfScratch(t *testing.T) {
 	p := policy_tester.New(t)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.Symlink(
 			filepath.Join(p.Root, "doc"),
@@ -409,14 +409,14 @@ func TestPolicyAllowsGitBelowRepositoryRoot(t *testing.T) {
 
 func TestPolicyRefusesGitBelowNestedCheckout(t *testing.T) {
 	p := policy_tester.New(t)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.MkdirAll(
 			filepath.Join(p.Root, "doc", "vendor", constant.GitMetadata),
 			0o755,
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.MkdirAll(filepath.Join(p.Root, "doc", "vendor", "inner"), 0o755),
 	)

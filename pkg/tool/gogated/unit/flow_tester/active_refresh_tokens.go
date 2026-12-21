@@ -8,7 +8,7 @@ import (
 func (o *Tester) ActiveRefreshTokens(clientIdentifier string) int {
 	o.t.Helper()
 	var result int64
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		o.server.Database().
 			Model(refresh_token.Stub()).

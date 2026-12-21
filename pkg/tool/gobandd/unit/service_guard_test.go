@@ -20,5 +20,5 @@ func TestUnreachableHostFailsFastWithoutBeingAskedAgain(t *testing.T) {
 	assert.True(t, unavailable.Is(f))
 	assert.StringContains(t, "band:alfa unreachable since", f.Error())
 	_, g := v.Status(t.Context(), "bravo")
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 }

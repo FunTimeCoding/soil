@@ -61,7 +61,7 @@ func register(c *command_context.Context) *cobra.Command {
 						constant.NameEnvironment,
 						name,
 					)
-					errors.PanicOnError(f.Close())
+					errors.Panic(f.Close())
 				}
 			}
 
@@ -72,7 +72,7 @@ func register(c *command_context.Context) *cobra.Command {
 				lines = append(lines, warning)
 			}
 
-			errors.PanicOnError(
+			errors.Panic(
 				json.NewEncoder(os.Stdout).Encode(
 					HookOutput{
 						SystemMessage: warning,

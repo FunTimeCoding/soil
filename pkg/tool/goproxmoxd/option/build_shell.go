@@ -15,11 +15,5 @@ func BuildShell(i *instance.Instance) (face.SSHClient, error) {
 		)
 	}
 
-	result := ssh.NewWithPassword(i.SSHUser, i.Host, i.SSHPassword, false)
-
-	if e := result.Dial(); e != nil {
-		return nil, e
-	}
-
-	return result, nil
+	return ssh.NewWithPassword(i.SSHUser, i.Host, i.SSHPassword, false), nil
 }

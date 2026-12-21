@@ -9,23 +9,23 @@ import (
 
 func TestDerive(t *testing.T) {
 	result, e := network_device.Derive(0, 106)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "02:00:00:00:00:6a", result)
 }
 
 func TestDeriveSeparatesInstances(t *testing.T) {
 	first, e := network_device.Derive(0, 100)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	second, f := network_device.Derive(1, 100)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.True(t, first != second)
 }
 
 func TestDerivedAddressIsLocallyAdministered(t *testing.T) {
 	result, e := network_device.Derive(3, 999999)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	address, f := net.ParseMAC(result)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 2, int(address[0]&0x02))
 	assert.Integer(t, 0, int(address[0]&0x01))
 }

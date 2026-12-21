@@ -37,14 +37,14 @@ func (s *Store) documentIdentifiers(keys []record.DocumentKey) map[record.Docume
 	for rows.Next() {
 		var collection, path string
 		var identifier int
-		errors.PanicOnError(rows.Scan(&collection, &path, &identifier))
+		errors.Panic(rows.Scan(&collection, &path, &identifier))
 		result[record.DocumentKey{
 			Collection: collection,
 			Path:       path,
 		}] = identifier
 	}
 
-	errors.PanicOnError(rows.Err())
+	errors.Panic(rows.Err())
 
 	return result
 }

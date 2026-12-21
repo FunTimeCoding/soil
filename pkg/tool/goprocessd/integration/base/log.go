@@ -10,7 +10,7 @@ func (t *Tester) Log(
 	all bool,
 ) *client.Log {
 	result, e := t.Client.GetLog(t.t.Context(), name, all)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

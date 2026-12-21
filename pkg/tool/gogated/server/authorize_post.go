@@ -34,7 +34,7 @@ func (s *Server) authorizePost(
 		return
 	}
 
-	errors.PanicOnError(r.ParseForm())
+	errors.Panic(r.ParseForm())
 	mail := r.FormValue(constant.MailField)
 	password := r.FormValue(constant.PasswordField)
 	source := r.FormValue(constant.SourceField)
@@ -69,5 +69,5 @@ func (s *Server) authorizePost(
 		return
 	}
 
-	s.completeSignIn(w, r, session, u)
+	s.completeAuthentication(w, r, session, u)
 }

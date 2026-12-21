@@ -3,14 +3,14 @@ package relation_page
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"maragu.dev/gomponents"
 	"maragu.dev/gomponents/html"
 )
 
 func filters(
-	relations []record.RelationOverview,
+	relations []memory_record.RelationOverview,
 	current string,
 ) gomponents.Node {
 	counts := map[string]int{}

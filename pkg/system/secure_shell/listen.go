@@ -12,7 +12,7 @@ func Listen(
 	address string,
 ) net.Listener {
 	result, e := c.Listen(constant.Transmission, address)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

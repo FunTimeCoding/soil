@@ -9,13 +9,13 @@ import (
 
 func TestEmptyMessageRaisesNoAlert(t *testing.T) {
 	var b strings.Builder
-	assert.FatalOnError(t, component.Alert("").Render(&b))
+	assert.NoError(t, component.Alert("").Render(&b))
 	assert.String(t, "", b.String())
 }
 
 func TestMessageRaisesAlert(t *testing.T) {
 	var b strings.Builder
-	assert.FatalOnError(t, component.Alert("refused").Render(&b))
+	assert.NoError(t, component.Alert("refused").Render(&b))
 	assert.StringContains(t, `role="alert"`, b.String())
 	assert.StringContains(t, "refused", b.String())
 }

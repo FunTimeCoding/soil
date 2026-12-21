@@ -11,7 +11,7 @@ func (c *Client) MustRunners(
 	all bool,
 ) []*runner.Runner {
 	result, e := c.Runners(x, all)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

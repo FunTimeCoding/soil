@@ -10,7 +10,7 @@ import (
 func (o *Tester) OperationCommands() []string {
 	o.t.Helper()
 	s, e := server.GetSpec()
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	word := regexp.MustCompile(`([a-z0-9])([A-Z])`)
 	var result []string
 

@@ -18,7 +18,7 @@ func walk(root string) (
 ) {
 	entries := make(map[string]*tree_entry.Entry)
 	children := make(map[string][]string)
-	errors.PanicOnError(
+	errors.Panic(
 		filepath.WalkDir(
 			root,
 			func(
@@ -35,7 +35,7 @@ func walk(root string) (
 				}
 
 				relative, f := filepath.Rel(root, p)
-				errors.PanicOnError(f)
+				errors.Panic(f)
 				relative = filepath.ToSlash(relative)
 
 				if d.IsDir() && relative != soil.CurrentDirectory &&

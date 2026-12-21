@@ -8,7 +8,7 @@ import (
 
 func Policy(c *client.Config) *policy.Client {
 	result, e := policy.NewClient(c)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -7,7 +7,7 @@ func (s *Store) MustFindSimilarFiles(
 	limit int,
 ) []string {
 	result, e := s.FindSimilarFiles(query, limit)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

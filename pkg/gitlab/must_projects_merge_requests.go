@@ -10,7 +10,7 @@ func (c *Client) MustProjectsMergeRequests(
 	x context.Context,
 ) []*merge_request.Request {
 	result, e := c.ProjectsMergeRequests(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -90,7 +90,7 @@ func TestLayerCommitWritesAndRemoves(t *testing.T) {
 	to := filepath.Join(root, "alfa/foxtrot.go")
 	l.Move(from, to)
 	refused, e := l.Commit()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, refused)
 	assert.False(t, system.FileExists(from))
 	assert.True(t, system.FileExists(to))
@@ -103,14 +103,14 @@ func TestLayerCommitRefusesConcurrentWriteWithoutGraph(t *testing.T) {
 	charlie := filepath.Join(root, "charlie/charlie.go")
 	l.CommitHook(
 		func() {
-			assert.FatalOnError(
+			assert.NoError(
 				t,
 				os.WriteFile(charlie, []byte("package charlie\n\n"), 0644),
 			)
 		},
 	)
 	refused, e := l.Commit(concurrent_write.Guard(l.Roots(), nil))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{charlie}, refused)
 	assert.String(
 		t,
@@ -125,7 +125,7 @@ func TestLayerCommitPassesWriteOutsideReach(t *testing.T) {
 	l.Write(filepath.Join(root, "alfa/alfa.go"), []byte("package alfa\n\n"))
 	l.CommitHook(
 		func() {
-			assert.FatalOnError(
+			assert.NoError(
 				t,
 				os.WriteFile(
 					filepath.Join(root, "charlie/charlie.go"),
@@ -143,7 +143,7 @@ func TestLayerCommitPassesWriteOutsideReach(t *testing.T) {
 			},
 		),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, refused)
 	assert.String(
 		t,
@@ -159,7 +159,7 @@ func TestLayerCommitRefusesWriteInImporter(t *testing.T) {
 	delta := filepath.Join(root, "delta/delta.go")
 	l.CommitHook(
 		func() {
-			assert.FatalOnError(
+			assert.NoError(
 				t,
 				os.WriteFile(
 					delta,
@@ -179,7 +179,7 @@ func TestLayerCommitRefusesWriteInImporter(t *testing.T) {
 			},
 		),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{delta}, refused)
 }
 
@@ -190,14 +190,11 @@ func TestLayerCommitRefusesStaleDocument(t *testing.T) {
 	l.Rewrite(echo, []byte("echo\n"), []byte("echo golf\n"))
 	l.CommitHook(
 		func() {
-			assert.FatalOnError(
-				t,
-				os.WriteFile(echo, []byte("echo hotel\n"), 0644),
-			)
+			assert.NoError(t, os.WriteFile(echo, []byte("echo hotel\n"), 0644))
 		},
 	)
 	refused, e := l.Commit()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{echo}, refused)
 	assert.String(t, "echo hotel\n", testutil.ReadFile(t, echo))
 }
@@ -226,7 +223,7 @@ func TestLayerMoveDirectoryCarriesEveryFile(t *testing.T) {
 			},
 		),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, refused)
 	assert.String(
 		t,
@@ -248,7 +245,7 @@ func TestLayerCommitRefusesPackageStartingToImport(t *testing.T) {
 	charlie := filepath.Join(root, "charlie/charlie.go")
 	l.CommitHook(
 		func() {
-			assert.FatalOnError(
+			assert.NoError(
 				t,
 				os.WriteFile(
 					charlie,
@@ -268,7 +265,7 @@ func TestLayerCommitRefusesPackageStartingToImport(t *testing.T) {
 			},
 		),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{charlie}, refused)
 }
 
@@ -292,7 +289,7 @@ func TestLayerCommitIgnoresChangeBeforeItWasMade(t *testing.T) {
 			},
 		),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, refused)
 }
 
@@ -339,11 +336,11 @@ func TestLayerCommitGuardsTreeWithoutGo(t *testing.T) {
 	l.Move(alfa, filepath.Join(root, "charlie", "alfa.jpg"))
 	l.CommitHook(
 		func() {
-			assert.FatalOnError(t, os.WriteFile(alfa, []byte("delta!"), 0644))
+			assert.NoError(t, os.WriteFile(alfa, []byte("delta!"), 0644))
 		},
 	)
 	refused, e := l.Commit()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{alfa}, refused)
 	assert.String(t, "delta!", testutil.ReadFile(t, alfa))
 }
@@ -357,7 +354,7 @@ func TestLayerCommitRefusesChangeItsOwnReadSaw(t *testing.T) {
 	l.Write(alfa, []byte("bravo echo\n"))
 	assert.String(t, "charlie delta\n", string(l.Changes()[0].Original))
 	refused, e := l.Commit()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{alfa}, refused)
 	assert.String(t, "charlie delta\n", testutil.ReadFile(t, alfa))
 }
@@ -370,11 +367,11 @@ func TestLayerCommitTrustsContentGuardOverStat(t *testing.T) {
 	l.CommitHook(
 		func() {
 			later := time.Now().Add(time.Hour)
-			assert.FatalOnError(t, os.Chtimes(echo, later, later))
+			assert.NoError(t, os.Chtimes(echo, later, later))
 		},
 	)
 	refused, e := l.Commit()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, refused)
 	assert.String(t, "echo golf\n", testutil.ReadFile(t, echo))
 }

@@ -8,7 +8,7 @@ import (
 
 func New(c *rest.Config) *kubernetes.Clientset {
 	result, e := kubernetes.NewForConfig(c)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

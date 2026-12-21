@@ -20,7 +20,7 @@ func controlText(archive []byte) string {
 			panic("control archive holds no control file")
 		}
 
-		errors.PanicOnError(e)
+		errors.Panic(e)
 
 		if h.Typeflag == tar.TypeReg &&
 			path.Base(h.Name) == constant.DebianControlFile {

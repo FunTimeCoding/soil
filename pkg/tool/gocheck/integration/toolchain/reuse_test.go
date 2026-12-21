@@ -21,7 +21,7 @@ import (
 
 func TestAnalysisOverCleanFixLoadMatchesFreshAnalysis(t *testing.T) {
 	root, e := filepath.EvalSymlinks(t.TempDir())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.WriteModFile(t, root, "example")
 	system_tester.New(t).Write(
 		root,
@@ -34,7 +34,7 @@ func TestAnalysisOverCleanFixLoadMatchesFreshAnalysis(t *testing.T) {
 		root,
 		build_tag.Discover(os.DirFS(root)),
 		patterns...)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	handle := index.New(
 		directory,
 		warm_forest.New(),
@@ -48,7 +48,7 @@ func TestAnalysisOverCleanFixLoadMatchesFreshAnalysis(t *testing.T) {
 	fix.Reported = reported
 	fix.Snapshot = handle
 	w, failed := gofix.RunDefault(fix, output.NewResultsWithDirectory(root))
-	assert.FatalOnError(t, failed)
+	assert.NoError(t, failed)
 	loaded, source, okay := gofix.RememberedLoad(w, root, patterns)
 	assert.True(t, okay)
 	analyze := goanalyzeOption.New()
@@ -57,7 +57,7 @@ func TestAnalysisOverCleanFixLoadMatchesFreshAnalysis(t *testing.T) {
 	analyze.Index = directory
 	shared := goanalyze.AnalyzeLoaded(analyze, loaded, source, reported, handle)
 	fresh, g := goanalyze.Analyze(analyze)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	testutil.AssertBlockedContains(
 		t,
 		shared,
@@ -68,7 +68,7 @@ func TestAnalysisOverCleanFixLoadMatchesFreshAnalysis(t *testing.T) {
 
 func TestFixThatRewritesLeavesNoLoadToReuse(t *testing.T) {
 	root, e := filepath.EvalSymlinks(t.TempDir())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.WriteModFile(t, root, "example")
 	system_tester.New(t).Write(
 		root,
@@ -87,7 +87,7 @@ func TestFixThatRewritesLeavesNoLoadToReuse(t *testing.T) {
 			w, f = gofix.RunDefault(fix, output.NewResultsWithDirectory(root))
 		},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	_, _, okay := gofix.RememberedLoad(w, root, fix.Patterns)
 	assert.False(t, okay)
 }

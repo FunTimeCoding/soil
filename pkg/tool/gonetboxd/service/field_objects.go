@@ -7,7 +7,7 @@ import (
 
 func fieldObjects(names []string) ([]string, error) {
 	if len(names) == 0 {
-		names = []string{constant.FieldOnDevice, constant.FieldOnMachine}
+		names = []string{constant.DeviceObjectType, constant.MachineObjectType}
 	}
 
 	var result []string

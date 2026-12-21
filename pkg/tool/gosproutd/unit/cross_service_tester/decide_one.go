@@ -14,6 +14,6 @@ func (o *Tester) DecideOne(session string) {
 		nil,
 		nil,
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	o.Service.Decide(d.Identifier, constant.InputKindChoice, "narrow")
 }

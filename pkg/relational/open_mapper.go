@@ -11,13 +11,13 @@ import (
 
 func openMapper(locator string) *gorm.DB {
 	c, e := pgx.ParseConfig(locator)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	c.DefaultQueryExecMode = pgx.QueryExecModeExec
 	d := stdlib.OpenDB(*c)
 	d.SetMaxOpenConns(constant.MaxOpenConnections)
 	d.SetMaxIdleConns(constant.MaxIdleConnections)
 	m, f := gorm.Open(postgres.New(postgres.Config{Conn: d}), &gorm.Config{})
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	return m
 }

@@ -42,7 +42,7 @@ checks `surface_holds_daemon` everywhere.
 with `o.Read(a)`; the rest of `main` is in `entrypoint.md`. The option embeds
 `option.Web` from `pkg/web/option`, so `o.Address`, `o.ServiceTokens` and
 `o.Authorization` read as its own fields, and `Read` takes the tokens from
-`SERVICE_TOKEN`. A daemon with sign-on defaults `Authorization` to
+`SERVICE_TOKEN`. A daemon with authentication defaults `Authorization` to
 `client.NewEnvironment()` in `option.New()`, and that client reads its own
 `AUTHORIZATION_*` variables and `PUBLIC_LOCATOR`.
 
@@ -82,7 +82,7 @@ func Run(
 	m := metric.New()
 	d := daemon.New(o, l, r, t, m)
 	defer d.Close()
-	errors.PanicOnError(d.Wait(x))
+	errors.Panic(d.Wait(x))
 	c := lifecycle.New(l)
 	c.WithWorkers(d.Workers()...)
 	c.WithServer(
@@ -106,13 +106,13 @@ first. `x` is the process root its `main` makes with
 it as surely as one during `Serve`, and either way the deferred `Close` runs
 (`TestAwaitingPeerStopsWhenCallerStops`).
 
-Every server is `server.New(identity, &o.Web, r, setup)`, and the option
-decides the guarding: its tokens guard `Token` and `Session` routes, and with
-no tokens the guard serves only `Open` routes and refuses a protected one at
-mount, so nothing private starts unguarded. A set `Authorization` adds
-sign-on. The setup hands the mux to `d.Mount`, which registers every route;
-`run.go` registers none. A guard with tokens serves `route:/api/reachable`
-itself (`error-handling/infrastructure.md`, Peers).
+Every server is `server.New(identity, &o.Web, r, setup)`, and the option decides
+the guarding: its tokens guard `Token` and `Session` routes, and with no tokens
+the guard serves only `Open` routes and refuses a protected one at mount, so
+nothing private starts unguarded. A set `Authorization` adds authentication. The
+setup hands the mux to `d.Mount`, which registers every route; `run.go`
+registers none. A guard with tokens serves `route:/api/reachable` itself
+(`error-handling/infrastructure.md`, Peers).
 
 The recovery middleware is the web package's `d.Recovery(r)` where the daemon
 has one, and `web.RecoveryMiddleware(r)` otherwise (`web.md`). A plain REST

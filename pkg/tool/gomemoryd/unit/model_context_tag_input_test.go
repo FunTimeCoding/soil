@@ -20,7 +20,7 @@ func TestTagInputStripsNotationArray(t *testing.T) {
 	assert.StringContains(t, "Stripped", result)
 	assert.StringContains(t, "saved as: build, go-conventions", result)
 	m, e := s.Store().GetMemory(1)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, m.Tags)
 	assert.String(t, "build", m.Tags[0])
 }
@@ -37,6 +37,6 @@ func TestTagInputStaysQuietWhenClean(t *testing.T) {
 	)
 	assert.StringNotContains(t, "Stripped", result)
 	m, e := s.Store().GetMemory(1)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, m.Tags)
 }

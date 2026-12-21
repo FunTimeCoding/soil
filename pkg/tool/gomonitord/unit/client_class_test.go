@@ -19,7 +19,7 @@ func TestClientReachesDaemon(t *testing.T) {
 		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
-	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
 }
 
 func TestProbeRefusesUnknownToken(t *testing.T) {

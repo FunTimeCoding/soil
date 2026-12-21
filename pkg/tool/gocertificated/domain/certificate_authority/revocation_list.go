@@ -24,7 +24,7 @@ func (a *Authority) RevocationList(
 		a.material.Certificate,
 		a.material.Key,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return text_armor.MarshalRevocationList(b)
 }

@@ -42,9 +42,9 @@ func TestUserIsFetchedOnFirstNeed(t *testing.T) {
 	)
 	assert.Integer(t, 0, int(users.Load()))
 	_, e := r.Client.AssignedMergeRequests(t.Context(), true)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, e = r.Client.AssignedMergeRequests(t.Context(), true)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, int(users.Load()))
 	assert.Any(t, "42", assignee.Load())
 }

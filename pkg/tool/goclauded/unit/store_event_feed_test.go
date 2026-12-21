@@ -12,7 +12,7 @@ func TestEventFeedWalksForward(t *testing.T) {
 	s.EnsureSession("session-1")
 
 	for _, topic := range []string{"first", "second", "third"} {
-		assert.FatalOnError(
+		assert.NoError(
 			t,
 			s.Store.LogEvent(
 				"session-1",
@@ -24,7 +24,7 @@ func TestEventFeedWalksForward(t *testing.T) {
 	}
 
 	page, e := s.Store.EventFeed(0, nil, 10)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 3, page.Records)
 	assert.String(t, "first", page.Records[0].Metadata[constant.Topic])
 	assert.String(t, "third", page.Records[2].Metadata[constant.Topic])
@@ -36,7 +36,7 @@ func TestEventFeedRespectsCursor(t *testing.T) {
 	s.EnsureSession("session-1")
 
 	for _, topic := range []string{"first", "second", "third"} {
-		assert.FatalOnError(
+		assert.NoError(
 			t,
 			s.Store.LogEvent(
 				"session-1",
@@ -48,9 +48,9 @@ func TestEventFeedRespectsCursor(t *testing.T) {
 	}
 
 	all, e := s.Store.EventFeed(0, nil, 10)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	page, e := s.Store.EventFeed(all.Records[0].Identifier, nil, 10)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, page.Records)
 	assert.String(t, "second", page.Records[0].Metadata[constant.Topic])
 }
@@ -58,7 +58,7 @@ func TestEventFeedRespectsCursor(t *testing.T) {
 func TestEventFeedFiltersKinds(t *testing.T) {
 	s := store_tester.New(t)
 	s.EnsureSession("session-1")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.LogEvent(
 			"session-1",
@@ -67,7 +67,7 @@ func TestEventFeedFiltersKinds(t *testing.T) {
 			map[string]string{constant.Topic: "announced"},
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.LogEvent(
 			"session-1",
@@ -77,7 +77,7 @@ func TestEventFeedFiltersKinds(t *testing.T) {
 		),
 	)
 	page, e := s.Store.EventFeed(0, []string{constant.Label}, 10)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, page.Records)
 	assert.String(t, "character", page.Records[0].Metadata[constant.Key])
 }
@@ -87,7 +87,7 @@ func TestEventFeedHonoursLimit(t *testing.T) {
 	s.EnsureSession("session-1")
 
 	for _, topic := range []string{"first", "second", "third"} {
-		assert.FatalOnError(
+		assert.NoError(
 			t,
 			s.Store.LogEvent(
 				"session-1",
@@ -99,7 +99,7 @@ func TestEventFeedHonoursLimit(t *testing.T) {
 	}
 
 	page, e := s.Store.EventFeed(0, nil, 2)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, page.Records)
 	assert.String(t, "first", page.Records[0].Metadata[constant.Topic])
 	assert.Integer(t, int(page.Records[1].Identifier), int(page.Next))
@@ -109,7 +109,7 @@ func TestEventFeedHonoursLimit(t *testing.T) {
 func TestEventFeedEmptyBeyondEnd(t *testing.T) {
 	s := store_tester.New(t)
 	s.EnsureSession("session-1")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.LogEvent(
 			"session-1",
@@ -119,7 +119,7 @@ func TestEventFeedEmptyBeyondEnd(t *testing.T) {
 		),
 	)
 	page, e := s.Store.EventFeed(9000, nil, 10)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, page.Records)
 	assert.Integer(t, 9000, int(page.Next))
 }

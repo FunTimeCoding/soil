@@ -16,7 +16,7 @@ func TestDependencyTableLinksCallerAndHost(t *testing.T) {
 	d.HostName = constant.FixtureDeviceNode
 	d.Resting = true
 	var b bytes.Buffer
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		component.DependencyTable(
 			[]*dependency.Dependency{d},
@@ -33,7 +33,7 @@ func TestDependencyTableLeavesHostOutOnHostPage(t *testing.T) {
 	d := dependency.New("alfa", "romeo", "203.0.113.7")
 	d.HostName = constant.FixtureDeviceNode
 	var b bytes.Buffer
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		component.DependencyTable(
 			[]*dependency.Dependency{d},

@@ -14,8 +14,8 @@ func (s *Service) Channels(
 	return peer.Guarded(
 		x,
 		s.guard,
-		func(context.Context) ([]discord.GuildChannel, error) {
-			return s.discord.Channels(guild)
+		func(y context.Context) ([]discord.GuildChannel, error) {
+			return s.discord.Channels(y, guild)
 		},
 	)
 }

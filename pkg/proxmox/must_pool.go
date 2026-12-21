@@ -11,7 +11,7 @@ func (c *Client) MustPool(
 	name string,
 ) *proxmox.Pool {
 	result, e := c.Pool(x, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

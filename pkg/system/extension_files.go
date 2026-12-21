@@ -12,7 +12,7 @@ func ExtensionFiles(
 	extension ...string,
 ) []string {
 	var result []string
-	errors.PanicOnError(
+	errors.Panic(
 		filepath.Walk(
 			root,
 			func(

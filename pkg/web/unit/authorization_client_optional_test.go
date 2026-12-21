@@ -13,7 +13,7 @@ func TestOptionalSignOnIsOffForCallingClient(t *testing.T) {
 	t.Setenv(constant.AuthorizationClientIdentifierEnvironment, "alfa")
 	t.Setenv(constant.AuthorizationClientSecretEnvironment, "bravo")
 	t.Setenv(constant.AuthorizationEncryptionSecretEnvironment, "")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.Unsetenv(constant.AuthorizationEncryptionSecretEnvironment),
 	)

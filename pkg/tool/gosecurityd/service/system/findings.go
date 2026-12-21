@@ -2,8 +2,8 @@ package system
 
 import (
 	"cmp"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/system/matched"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/system_result"
 	"slices"
 )

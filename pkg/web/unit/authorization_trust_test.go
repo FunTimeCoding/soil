@@ -18,12 +18,12 @@ func TestTrustFileVerifiesItsCertificate(t *testing.T) {
 	c := certificate_tester.New(t)
 	s := secure_server.New(t, c)
 	roots, e := trust.Read(c.Path())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	p := stall_client.New().Trust(roots).Build()
 	t.Cleanup(p.Close)
-	r, f := p.Client().Get(s.URL)
-	assert.FatalOnError(t, f)
-	assert.FatalOnError(t, r.Body.Close())
+	r, f := p.ExchangeClient().Get(s.URL)
+	assert.NoError(t, f)
+	assert.NoError(t, r.Body.Close())
 	assert.Integer(t, http.StatusNoContent, r.StatusCode)
 }
 

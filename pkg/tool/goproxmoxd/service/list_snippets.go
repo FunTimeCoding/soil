@@ -1,12 +1,13 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/constant"
 	"io/fs"
 )
 
-func (s *Service) ListSnippets(instance string) ([]fs.FileInfo, error) {
-	c, e := s.shells.Client(instance)
+func (s *Service) ListSnippets(x context.Context, instance string) ([]fs.FileInfo, error) {
+	c, e := s.shell(x, instance)
 
 	if e != nil {
 		return nil, e

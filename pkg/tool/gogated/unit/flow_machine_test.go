@@ -15,7 +15,7 @@ func TestMachineTokenNamesClientAndDaemon(t *testing.T) {
 	status, token := o.MachineToken(c, "bravo")
 	assert.Integer(t, http.StatusOK, status)
 	verified, e := o.VerifyAccessToken(token, "bravo")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa", verified.Subject)
 	assert.String(t, "alfa", o.ClientClaim(verified))
 	assert.Strings(t, []string{"bravo"}, verified.Audience)
@@ -31,7 +31,7 @@ func TestUserAccessTokenNamesUserAndClient(t *testing.T) {
 		o.Authorize(r.ClientIdentifier, "https://localhost/callback"),
 	)
 	verified, e := o.VerifyAccessToken(token.AccessToken, "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, o.AdministratorIdentifier(), verified.Subject)
 	assert.String(t, r.ClientIdentifier, o.ClientClaim(verified))
 	assert.String(t, "at+jwt", access_token.TokenType(token.AccessToken))

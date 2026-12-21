@@ -25,7 +25,7 @@ func TestUnnamedSessionsFilterAndOrder(t *testing.T) {
 	)
 	s.EditAlias("session-3", "charted")
 	sessions, e := s.Store.UnnamedSessions(0, 0)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, sessions)
 	assert.String(t, "session-2", sessions[0].Identifier)
 	assert.String(t, "session-1", sessions[1].Identifier)
@@ -44,7 +44,7 @@ func TestUnnamedSessionsLimit(t *testing.T) {
 		map[string]any{"session_timestamp": "2026-07-02T10:00:00Z"},
 	)
 	sessions, e := s.Store.UnnamedSessions(1, 1)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, sessions)
 	assert.String(t, "session-2", sessions[0].Identifier)
 }

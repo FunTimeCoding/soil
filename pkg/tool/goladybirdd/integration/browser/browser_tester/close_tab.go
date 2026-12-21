@@ -9,5 +9,5 @@ func (b *Tester) CloseTab(context string) {
 		b.t.Fatal("no daemon served yet")
 	}
 
-	assert.FatalOnError(b.t, b.close(b.t.Context(), context))
+	assert.NoError(b.t, b.close(b.t.Context(), context))
 }

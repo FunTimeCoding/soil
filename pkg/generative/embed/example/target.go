@@ -14,7 +14,7 @@ func Target(x context.Context) {
 		x,
 		[]string{"What are embeddings?", "A second document."},
 	)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	for _, vector := range result {
 		console.Format(

@@ -25,7 +25,7 @@ func TestBatchFile(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	_, e = os.Stat(filepath.Join(o.Directory, "pkg/target/constant.go"))
 	assert.True(t, os.IsNotExist(e))
@@ -57,7 +57,7 @@ func TestBatchEnum(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	moved := o.Read("pkg/target/constant/constant.go")
 	rewrite_tester.New(t).Formatted(moved)
@@ -88,7 +88,7 @@ func TestBatchSubset(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	source := o.Read("pkg/target/constant.go")
 	rewrite_tester.New(t).Formatted(source)
@@ -118,7 +118,7 @@ func TestBatchCollision(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "both move as Mode")
 }
@@ -139,7 +139,7 @@ func TestBatchDependencyTogether(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	moved := o.Read("pkg/target/constant/constant.go")
 	rewrite_tester.New(t).Formatted(moved)
@@ -162,7 +162,7 @@ func TestBatchMultiName(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	moved := o.Read("pkg/target/constant/constant.go")
 	rewrite_tester.New(t).Formatted(moved)
@@ -187,7 +187,7 @@ func TestBatchMultiNamePartial(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "move them together")
 }
@@ -205,7 +205,7 @@ func TestBatchMethodRefused(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(
 		t,
@@ -227,7 +227,7 @@ func TestBatchMethodSetRefused(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "Store has methods")
 	testutil.AssertBlockedContains(t, r, constant.ExtractType)
@@ -246,7 +246,7 @@ func TestBackReferenceQualified(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	moved := o.Read("pkg/target/mover.go")
 	rewrite_tester.New(t).Formatted(moved)
@@ -271,7 +271,7 @@ func TestBackReferenceCycleRefused(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "cycle")
 }
@@ -292,7 +292,7 @@ func TestBackReferenceUnexportedIsExported(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	rewrite_tester.New(t).FixedContains("stayer → Stayer", r)
 	rewrite_tester.New(t).FixedContains(
@@ -328,7 +328,7 @@ func TestBackReferenceExportCollisionRefused(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "Stayer already exists")
 }

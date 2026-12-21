@@ -8,7 +8,7 @@ import (
 
 func (o *Tester) SeedTagged(identifier string) {
 	o.t.Helper()
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		o.Client.SaveDashboard(
 			o.t.Context(),

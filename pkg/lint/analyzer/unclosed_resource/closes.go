@@ -20,12 +20,7 @@ func closes(
 				return false
 			}
 
-			switch v := n.(type) {
-			case *ast.SelectorExpr:
-				result = s.isReleasing(p, v) && s.ownerRoot(p, v.X) == o
-			case *ast.CallExpr:
-				result = s.disposesArgument(p, v, o)
-			}
+			result = s.releasesVariable(p, n, o)
 
 			return !result
 		},

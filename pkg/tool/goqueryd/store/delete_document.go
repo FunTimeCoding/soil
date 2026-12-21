@@ -35,7 +35,7 @@ func (s *Store) DeleteDocument(
 	}
 
 	var otherRefs int
-	errors.PanicOnError(
+	errors.Panic(
 		s.database.QueryRow(
 			"SELECT COUNT(*) FROM document WHERE hash = ?",
 			hash,
@@ -43,9 +43,9 @@ func (s *Store) DeleteDocument(
 	)
 
 	if otherRefs == 0 {
-		errors.PanicOnError(s.DeleteEmbeddings(hash))
+		errors.Panic(s.DeleteEmbeddings(hash))
 		_, e = s.database.Exec("DELETE FROM content WHERE hash = ?", hash)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 
 	return true, nil

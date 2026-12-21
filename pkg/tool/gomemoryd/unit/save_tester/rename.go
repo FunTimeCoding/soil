@@ -1,12 +1,12 @@
 package save_tester
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/save_option"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/save_option"
 )
 
 func Rename(
-	m *record.Memory,
+	m *memory_record.Memory,
 	name string,
 ) *save_option.Option {
 	o := save_option.New()

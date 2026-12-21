@@ -6,11 +6,11 @@ any code that can fail; the leaves at the end cover each surface and boundary.
 ## Principle
 
 Errors panic by default, and a recovery layer catches them:
-`errors.PanicOnError(s.store.Save(record))`. Code that a recovery layer covers -
+`errors.Panic(s.store.Save(record))`. Code that a recovery layer covers -
 web handlers, workers, route handlers - writes no `if e != nil` and doesn't
 return the error up. This departs from idiomatic Go, where nearly everything
 returns `(T, error)`, and from the habit of threading errors up the stack; when
-in doubt, `PanicOnError`. Variable names for errors are in
+in doubt, `errors.Panic`. Variable names for errors are in
 `../naming/local-variables.md`.
 
 Closing follows the same posture. Use `errors.PanicClose`; `LogClose` in a loop

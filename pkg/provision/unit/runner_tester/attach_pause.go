@@ -25,7 +25,7 @@ func (o *Tester) attachPause(
 	p := pause.Stub()
 	p.CreatedAt = time.Now()
 	p.Reason = reason
-	assert.FatalOnError(o.t, pauses.Set(p))
+	assert.NoError(o.t, pauses.Set(p))
 	c.Runs = o.Runs
 	c.Pauses = pauses
 }

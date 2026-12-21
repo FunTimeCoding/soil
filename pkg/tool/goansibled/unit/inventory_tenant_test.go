@@ -24,7 +24,7 @@ func TestApplyAsksInventoryForItsTenant(t *testing.T) {
 				}
 
 				_, e := w.Write([]byte(constant.FixtureMarkup))
-				errors.PanicOnError(e)
+				errors.Panic(e)
 			},
 		),
 		service_tester.WithTenant("golf,hotel"),

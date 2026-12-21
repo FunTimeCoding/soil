@@ -20,7 +20,7 @@ func TestRetargetReferencesFollowsHandMove(t *testing.T) {
 		},
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(t, "See `pkg/alfa/renamed.go`.\n", o.Read("doc/note.md"))
 	assert.Count(t, 1, o.Memory.Retargets)
@@ -41,7 +41,7 @@ func TestRetargetReferencesDryRunWritesNothing(t *testing.T) {
 		},
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(t, "See `pkg/alfa/old_name.go`.\n", o.Read("doc/note.md"))
 }
@@ -54,7 +54,7 @@ func TestRetargetReferencesRefusesPathOutsideModule(t *testing.T) {
 		[]*path_move.Move{path_move.New("../elsewhere.md", "doc/here.md")},
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(
 		t,
@@ -73,7 +73,7 @@ func TestRetargetReferencesSaysWhenNothingCitesMove(t *testing.T) {
 		},
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(
 		t,
 		"nothing references the moved paths",

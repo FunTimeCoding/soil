@@ -13,7 +13,7 @@ func TestServedDashboardsRoundTrip(t *testing.T) {
 	s := base.New(t)
 	assert.Count(t, 0, s.Apply())
 	l, e := s.DaemonClient().GetDashboards(t.Context(), "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 3, l)
 	assert.String(t, "alfa", l[0].Identifier)
 	assert.FatalNotNil(t, l[0].EditedBy)
@@ -28,7 +28,7 @@ func TestServedDashboardRoundTrip(t *testing.T) {
 		constant.FixtureInstance,
 		"alfa",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.FatalNotNil(t, d.Git)
 	assert.String(t, "Alfa", d.Git.Title)
 	assert.Count(t, 5, d.Git.Panels)
@@ -40,7 +40,7 @@ func TestServedQueriesRoundTrip(t *testing.T) {
 	s := base.New(t)
 	assert.Count(t, 0, s.Apply())
 	q, e := s.DaemonClient().GetDashboardQueries(t.Context(), "", "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 5, q)
 }
 
@@ -48,7 +48,7 @@ func TestServedExportRoundTrip(t *testing.T) {
 	s := base.New(t)
 	assert.Count(t, 0, s.Apply())
 	x, e := s.DaemonClient().GetDashboardExport(t.Context(), "", "bravo")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, "logs: Golf Lines", x.File)
 	assert.Count(t, 0, x.Dropped)
 }

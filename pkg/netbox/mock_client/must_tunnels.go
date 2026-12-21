@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustTunnels(x context.Context) []*tunnel.Tunnel {
 	result, e := c.Tunnels(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

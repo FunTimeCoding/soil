@@ -26,7 +26,7 @@ func TestGetDocumentByVirtualPath(t *testing.T) {
 func TestFindDocumentMissIsNotFound(t *testing.T) {
 	s := store_tester.New(t).IndexedTestStore()
 	d, found, e := s.FindDocument("test/nonexistent.md")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, found)
 	assert.Nil(t, d)
 }

@@ -13,10 +13,10 @@ import (
 
 func TestWhitelistKeepsNormalizedDomains(t *testing.T) {
 	s := whitelist_tester.New(t).Service()
-	assert.FatalOnError(t, s.Keep(" .Gate.Example "))
-	assert.FatalOnError(t, s.Keep("alfa.example"))
+	assert.NoError(t, s.Keep(" .Gate.Example "))
+	assert.NoError(t, s.Keep("alfa.example"))
 	entries, e := s.Entries()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, entries)
 	assert.String(t, "alfa.example", entries[0].Domain)
 	assert.String(t, "gate.example", entries[1].Domain)
@@ -24,7 +24,7 @@ func TestWhitelistKeepsNormalizedDomains(t *testing.T) {
 
 func TestWhitelistDomainTwiceConflict(t *testing.T) {
 	s := whitelist_tester.New(t).Service()
-	assert.FatalOnError(t, s.Keep("gate.example"))
+	assert.NoError(t, s.Keep("gate.example"))
 	assert.True(t, conflict.Is(s.Keep("GATE.example")))
 }
 
@@ -43,7 +43,7 @@ func TestWhitelistNonDomainValidation(t *testing.T) {
 	}
 
 	entries, e := s.Entries()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, entries)
 }
 
@@ -57,9 +57,9 @@ func TestCleanProfileKeepsWhitelistedDomains(t *testing.T) {
 		"example",
 		"tracker.test",
 	)
-	assert.FatalOnError(t, o.Service().Keep("gate.example"))
+	assert.NoError(t, o.Service().Keep("gate.example"))
 	removed, e := o.Service().CleanProfile()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 3, int(removed))
 	assert.Strings(
 		t,
@@ -70,7 +70,7 @@ func TestCleanProfileKeepsWhitelistedDomains(t *testing.T) {
 
 func TestCleanProfileWithoutDatabaseNothing(t *testing.T) {
 	removed, e := whitelist_tester.New(t).Service().CleanProfile()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 0, int(removed))
 }
 
@@ -91,7 +91,7 @@ func TestProfileDomainsCountedWithKeepingEntry(t *testing.T) {
 		"dash.gate.example",
 	)
 	o.CookiePath("tracker.test", "/deep")
-	assert.FatalOnError(t, o.Service().Keep("gate.example"))
+	assert.NoError(t, o.Service().Keep("gate.example"))
 	assert.Strings(
 		t,
 		[]string{
@@ -124,12 +124,12 @@ func TestProfileDomainsParentFromPublicSuffix(t *testing.T) {
 
 func TestWhitelistChangesNotified(t *testing.T) {
 	o := whitelist_tester.New(t)
-	assert.FatalOnError(t, o.Service().Keep("gate.example"))
+	assert.NoError(t, o.Service().Keep("gate.example"))
 	assert.Integer(t, 1, o.Notifier.Notified)
 	assert.Error(t, o.Service().Keep("https://gate.example"))
 	assert.Error(t, o.Service().Release("other.example"))
 	assert.Integer(t, 1, o.Notifier.Notified)
-	assert.FatalOnError(t, o.Service().Release("gate.example"))
+	assert.NoError(t, o.Service().Release("gate.example"))
 	assert.Integer(t, 2, o.Notifier.Notified)
 }
 
@@ -162,10 +162,10 @@ func TestProfileDomainsWithoutDatabaseEmpty(t *testing.T) {
 
 func TestWhitelistReleaseRemovesEntry(t *testing.T) {
 	s := whitelist_tester.New(t).Service()
-	assert.FatalOnError(t, s.Keep("gate.example"))
-	assert.FatalOnError(t, s.Release("Gate.Example"))
+	assert.NoError(t, s.Keep("gate.example"))
+	assert.NoError(t, s.Release("Gate.Example"))
 	entries, e := s.Entries()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, entries)
 	assert.True(t, not_found.Is(s.Release("gate.example")))
 }

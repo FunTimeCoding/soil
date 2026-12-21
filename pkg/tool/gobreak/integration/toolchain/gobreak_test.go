@@ -16,7 +16,7 @@ func TestRunReadsEachStatus(t *testing.T) {
 		t.Context(),
 		break_tester.Fixture(t, constant.FixtureBreaks),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 4, passed)
 	assert.Count(t, 12, results)
 	assert.String(t, "killed", results[0].Status)
@@ -52,7 +52,7 @@ func TestRunTimesOutHang(t *testing.T) {
 		t.Context(),
 		break_tester.Fixture(t, constant.FixtureHangBreaks),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, results)
 	assert.String(t, "timed out", results[0].Status)
 	assert.Strings(t, []string{"TestRatio"}, results[0].Tests)
@@ -65,7 +65,7 @@ func TestRunMarksMissedExpectations(t *testing.T) {
 		t.Context(),
 		break_tester.Fixture(t, constant.FixtureBreaks),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	var missed []string
 
 	for _, r := range results {

@@ -15,7 +15,7 @@ func Environment() *x509.CertPool {
 	}
 
 	result, e := Read(path)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

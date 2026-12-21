@@ -1,12 +1,14 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/disgoorg/snowflake/v2"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"slices"
 )
 
 func (c *Client) DeleteMessage(
+	x context.Context,
 	channel snowflake.ID,
 	message snowflake.ID,
 ) error {

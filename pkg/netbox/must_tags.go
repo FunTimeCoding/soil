@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustTags(x context.Context) []*tag.Tag {
 	result, e := c.Tags(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

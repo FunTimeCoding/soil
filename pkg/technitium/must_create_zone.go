@@ -11,7 +11,7 @@ func (c *Client) MustCreateZone(
 	zoneType string,
 ) string {
 	result, e := c.CreateZone(x, name, zoneType)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

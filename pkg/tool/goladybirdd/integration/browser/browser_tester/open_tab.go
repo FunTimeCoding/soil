@@ -10,7 +10,7 @@ func (b *Tester) OpenTab() string {
 	}
 
 	result, e := b.create(b.t.Context(), false)
-	assert.FatalOnError(b.t, e)
+	assert.NoError(b.t, e)
 
 	return result
 }

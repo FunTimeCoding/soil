@@ -31,7 +31,7 @@ func TestRunReturnsAgentOutput(t *testing.T) {
 			return mock_stream.New([]string{"alfa", "bravo"}, false, nil)
 		},
 	)
-	assert.FatalOnError(t, o.Service().Run("charlie"))
+	assert.NoError(t, o.Service().Run("charlie"))
 	assert.String(t, "alfa\nbravo", o.AwaitDone().Result)
 	assert.Strings(t, []string{"claude", "--print", "charlie"}, arguments)
 }
@@ -48,7 +48,7 @@ func TestSecondRunWhileRunningConflicts(t *testing.T) {
 	s := mock_stream.New(nil, true, nil)
 	defer s.Close()
 	o := service_tester.New(t, service_tester.Fixed(s))
-	assert.FatalOnError(t, o.Service().Run("delta"))
+	assert.NoError(t, o.Service().Run("delta"))
 	assert.True(t, conflict.Is(o.Service().Run("echo")))
 	o.Runner.Interrupt()
 	o.AwaitDone()
@@ -64,7 +64,7 @@ func TestFailedRunCarriesAgentError(t *testing.T) {
 			_ ...string,
 		) face.Stream {
 			_, e := io.WriteString(stderr, "token expired")
-			assert.FatalOnError(t, e)
+			assert.NoError(t, e)
 
 			return mock_stream.New(
 				[]string{"foxtrot"},
@@ -73,7 +73,7 @@ func TestFailedRunCarriesAgentError(t *testing.T) {
 			)
 		},
 	)
-	assert.FatalOnError(t, o.Service().Run("golf"))
+	assert.NoError(t, o.Service().Run("golf"))
 	assert.String(
 		t,
 		"foxtrot\n\nerror: exit status 1\ntoken expired",
@@ -86,7 +86,7 @@ func TestShutdownWaitsForRunThenInterrupts(t *testing.T) {
 	defer s.Close()
 	o := service_tester.New(t, service_tester.Fixed(s))
 	d := o.Runner
-	assert.FatalOnError(t, o.Service().Run("hotel"))
+	assert.NoError(t, o.Service().Run("hotel"))
 	o.Runner.Close()
 	assert.True(t, unavailable.Is(o.Service().Run("india")))
 
@@ -135,7 +135,7 @@ func TestLaunchThatPanicsEndsRun(t *testing.T) {
 		},
 		service_tester.WithReporter(r),
 	)
-	assert.FatalOnError(t, o.Service().Run("kilo"))
+	assert.NoError(t, o.Service().Run("kilo"))
 	assert.String(
 		t,
 		"error: agent stopped before it finished",

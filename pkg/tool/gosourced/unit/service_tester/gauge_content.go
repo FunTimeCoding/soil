@@ -13,7 +13,7 @@ func GaugeContent(
 ) string {
 	t.Helper()
 	b, e := os.ReadFile(filepath.Join(directory, "pkg/gauge/run.go"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	return string(b)
 }

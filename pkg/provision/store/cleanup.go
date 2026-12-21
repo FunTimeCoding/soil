@@ -8,7 +8,7 @@ import (
 )
 
 func (s *Store) Cleanup() {
-	errors.PanicOnError(
+	errors.Panic(
 		s.mapper.
 			Table(s.tableName).
 			Where(

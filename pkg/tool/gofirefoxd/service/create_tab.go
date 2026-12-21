@@ -1,7 +1,10 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/browser/firefox/tab"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/browser/firefox/tab"
+)
 
-func (s *Service) CreateTab(l string) (*tab.Tab, error) {
-	return s.client.CreateTab(l)
+func (s *Service) CreateTab(x context.Context, l string) (*tab.Tab, error) {
+	return s.client.CreateTab(x, l)
 }

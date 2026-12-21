@@ -2,7 +2,7 @@ package cache_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/time/clock_tester"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/lifetime_cache"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric/lifetime_cache"
 	"sync/atomic"
 	"testing"
 )

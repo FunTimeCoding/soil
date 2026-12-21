@@ -16,7 +16,7 @@ func TestPingLoopbackAnswers(t *testing.T) {
 		constant.LocalhostAddressString,
 		2,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "", r.Failure)
 	assert.Integer(t, 2, r.Sent)
 	assert.Integer(t, 2, r.Received)

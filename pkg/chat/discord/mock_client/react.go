@@ -1,12 +1,14 @@
 package mock_client
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/chat/discord/message"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 )
 
 func (c *Client) React(
+	x context.Context,
 	m *message.Message,
 	emoji string,
 ) error {

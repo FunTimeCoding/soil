@@ -12,10 +12,6 @@ import (
 func AutoMigrate(d *gorm.DB) {
 	migrate.AutoMigrate(d, constant.RunsTable)
 	migrate.AutoMigratePause(d, constant.PauseTable)
-	errors.PanicOnError(
-		d.Table(constant.EventTable).AutoMigrate(event_line.Stub()),
-	)
-	errors.PanicOnError(
-		d.Table(constant.TaskTable).AutoMigrate(task_result.Stub()),
-	)
+	errors.Panic(d.Table(constant.EventTable).AutoMigrate(event_line.Stub()))
+	errors.Panic(d.Table(constant.TaskTable).AutoMigrate(task_result.Stub()))
 }

@@ -9,18 +9,18 @@ import (
 )
 
 func wrappedCommand(words []*syntax.Word) ([]*syntax.Word, bool) {
-	fromInput := false
+	argumentsHidden := false
 
 	for len(words) > 0 {
 		name, literal := Argument(words[0])
 		name = path.Base(name)
 
 		if !literal || !slices.Contains(constant.CommandWrappers, name) {
-			return words, fromInput
+			return words, argumentsHidden
 		}
 
 		if name == constant.XargsCommand {
-			fromInput = true
+			argumentsHidden = true
 		}
 
 		words = words[1:]
@@ -45,5 +45,5 @@ func wrappedCommand(words []*syntax.Word) ([]*syntax.Word, bool) {
 		}
 	}
 
-	return words, fromInput
+	return words, argumentsHidden
 }

@@ -10,6 +10,6 @@ func (c *Client) Close() {
 	c.mutex.Unlock()
 
 	if connection != nil {
-		errors.LogOnError(connection.CloseNow())
+		errors.Log(connection.CloseNow())
 	}
 }

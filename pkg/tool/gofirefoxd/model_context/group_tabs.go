@@ -13,6 +13,7 @@ func (s *Server) GroupTabs(
 	a argument.GroupTabs,
 ) (*mcp.CallToolResult, error) {
 	groupIdentifier, e := s.service.GroupTabs(
+		x,
 		a.TabIdentifiers,
 		int(a.GroupIdentifier),
 		a.Title,

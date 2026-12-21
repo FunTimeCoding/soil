@@ -11,7 +11,7 @@ import (
 
 func (t *Tester) Sum(line ...string) {
 	t.t.Helper()
-	assert.FatalOnError(
+	assert.NoError(
 		t.t,
 		os.WriteFile(
 			filepath.Join(t.Root, goModConstant.SumFile),

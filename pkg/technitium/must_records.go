@@ -12,7 +12,7 @@ func (c *Client) MustRecords(
 	listZone bool,
 ) []*record.Record {
 	result, e := c.Records(x, domain, listZone)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

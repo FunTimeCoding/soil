@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustTunnelGroups(x context.Context) []*tunnel_group.Group {
 	result, e := c.TunnelGroups(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

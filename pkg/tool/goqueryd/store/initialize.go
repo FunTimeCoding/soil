@@ -13,7 +13,7 @@ func initialize(database *sql.DB) {
 
 	for _, s := range statements {
 		_, e := database.Exec(s)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 
 	migrateMetadataValue(database)
@@ -25,7 +25,7 @@ func initialize(database *sql.DB) {
 		_, e := database.Exec(m)
 
 		if e != nil && !strings.Contains(e.Error(), "duplicate column") {
-			errors.PanicOnError(e)
+			errors.Panic(e)
 		}
 	}
 }

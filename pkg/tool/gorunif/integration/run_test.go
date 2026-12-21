@@ -14,7 +14,7 @@ import (
 func TestRunAgainstUpstream(t *testing.T) {
 	r := repository_tester.New(t)
 	r.Write("pkg/a.go", "package a\n")
-	r.Commit("go change")
+	r.Commit(t.Context(), "go change")
 	o := option.New()
 	o.Directory = r.Clone
 	o.Pattern = "pkg/"
@@ -30,9 +30,9 @@ func TestRunAgainstUpstream(t *testing.T) {
 func TestRunExplicitRange(t *testing.T) {
 	r := repository_tester.New(t)
 	r.Write("doc/x.md", "x\n")
-	r.Commit("doc")
+	r.Commit(t.Context(), "doc")
 	r.Write("pkg/a.go", "package a\n")
-	r.Commit("code")
+	r.Commit(t.Context(), "code")
 	o := option.New()
 	o.Directory = r.Clone
 	o.Base = "HEAD~1"
@@ -50,6 +50,7 @@ func TestRunExplicitRange(t *testing.T) {
 func TestRunWithoutUpstreamRunsAlways(t *testing.T) {
 	root := t.TempDir()
 	repository_tester.Command(
+		t.Context(),
 		root,
 		"init",
 		"--initial-branch=main",

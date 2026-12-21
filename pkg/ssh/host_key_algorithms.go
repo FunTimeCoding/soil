@@ -15,9 +15,9 @@ func hostKeyAlgorithms(
 	address string,
 ) []string {
 	public, _, e := ed25519.GenerateKey(rand.Reader)
-	soilErrors.PanicOnError(e)
+	soilErrors.Panic(e)
 	probe, f := ssh.NewPublicKey(public)
-	soilErrors.PanicOnError(f)
+	soilErrors.Panic(f)
 	var mismatch *knownhosts.KeyError
 
 	if !errors.As(

@@ -9,5 +9,5 @@ func (p *Protocol) MustWaitVisible(
 	x context.Context,
 	s string,
 ) {
-	errors.PanicOnError(p.WaitVisible(x, s))
+	errors.Panic(p.WaitVisible(x, s))
 }

@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/unit/cleaner_tester"
-	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/unit/tab_map_tester"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/unit/tab_tracker_tester"
 	"testing"
 )
 
@@ -17,7 +17,7 @@ func TestCleanerCleansClosedSiteInBackgroundTab(t *testing.T) {
 	assert.Strings(t, []string{"https://a.example/"}, o.Client.Cleared())
 	assert.Integer(t, 0, o.Client.Intercepts())
 	tabs, e := o.Client.Tree(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, tabs)
 }
 
@@ -30,7 +30,7 @@ func TestCleanerWaitsForDelay(t *testing.T) {
 
 func TestCleanerSparesKeptAndOpenSites(t *testing.T) {
 	o := cleaner_tester.New(t)
-	assert.FatalOnError(t, o.Whitelist.Service().Keep("kept.example"))
+	assert.NoError(t, o.Whitelist.Service().Keep("kept.example"))
 	o.Opened("bravo", "https://b.example/")
 	o.Closed(
 		"alfa",
@@ -54,7 +54,9 @@ func TestCleanerCalledOffWhenSiteReopened(t *testing.T) {
 
 func TestCleanerCleansTabClosedWithoutEvent(t *testing.T) {
 	o := cleaner_tester.New(t)
-	o.Tabs.Map.Observe(tab_map_tester.Load("alfa", "https://a.example/page"))
+	o.Tabs.Map.Observe(
+		tab_tracker_tester.Load("alfa", "https://a.example/page"),
+	)
 	o.Opened("bravo", "https://b.example/")
 	assert.Count(t, 0, o.Service().Sweep(context.Background()))
 	o.Due()
@@ -82,11 +84,11 @@ func TestCleanerVisitsProfileCookiePaths(t *testing.T) {
 
 func TestCleanerAnswersBlockedRequest(t *testing.T) {
 	o := cleaner_tester.New(t)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Service().AnswerBlocked(
 			t.Context(),
-			tab_map_tester.Request("cleaner", "https://a.example/", true),
+			tab_tracker_tester.Request("cleaner", "https://a.example/", true),
 		),
 	)
 	assert.Strings(t, []string{"r1"}, o.Client.Provided())

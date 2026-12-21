@@ -23,7 +23,7 @@ func TestExtractType(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	_, e = os.Stat(filepath.Join(o.Directory, "pkg/target/store.go"))
 	assert.True(t, os.IsNotExist(e))
@@ -63,7 +63,7 @@ func TestExtractTypeIntoNamesakePackageImportsPlain(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	queue := o.Read("pkg/alfa/queue.go")
 	assert.StringContains(t, "import \"example/pkg/alfa/waiter\"\n", queue)
@@ -86,7 +86,7 @@ func TestExtractTypeInternalStaysUnexported(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	helper := o.Read("pkg/model/helper.go")
 	rewrite_tester.New(t).Formatted(helper)
@@ -112,7 +112,7 @@ func TestExtractTypeCollision(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "already exists")
 }
@@ -132,7 +132,7 @@ func TestExtractTypeQualifiesBackReference(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	rewrite_tester.New(t).FixedContains("prefix → Prefix", r)
 	rewrite_tester.New(t).FixedContains(
@@ -167,7 +167,7 @@ func TestExtractTypeBackReferenceCycleRefused(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(
 		t,
@@ -191,7 +191,7 @@ func TestExtractTypeFieldCollision(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "collides")
 }
@@ -211,7 +211,7 @@ func TestExtractTypeUnexported(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	moved := o.Read("pkg/model/store.go")
 	rewrite_tester.New(t).Formatted(moved)
@@ -237,7 +237,7 @@ func TestExtractTypeTargetFile(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	moved := o.Read("pkg/model/store.go")
 	rewrite_tester.New(t).Formatted(moved)

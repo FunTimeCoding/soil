@@ -24,7 +24,7 @@ func TestRenameSymbols(t *testing.T) {
 		},
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	rewrite_tester.New(t).Compiles(o.Directory)
 	declaration := o.Read("pkg/target/is_generated.go")
@@ -51,7 +51,7 @@ func TestRenameSymbolsRefusedItemBlocksBatch(t *testing.T) {
 		},
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "not found")
 	declaration := o.Read("pkg/target/is_generated_header.go")
@@ -73,7 +73,7 @@ func TestRenameSymbolsSameTarget(t *testing.T) {
 		},
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(
 		t,
@@ -97,7 +97,7 @@ func TestRenameSymbolsListedTwice(t *testing.T) {
 		},
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "Check is renamed twice")
 }
@@ -117,7 +117,7 @@ func TestRenameSymbolsOntoFreedName(t *testing.T) {
 		},
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "already exists")
 }

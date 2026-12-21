@@ -29,7 +29,7 @@ func TestDashboardsReadFromSearch(t *testing.T) {
 		upstream_server.WithAnswer(`[{"uid":"alfa","title":"Alfa"}]`),
 	)
 	d, e := grafana_tester.New(t).Client(s.URL).Dashboards(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, d)
 	assert.String(t, "alfa", d[0].Identifier)
 	assert.String(t, "Alfa", d[0].Title)
@@ -44,7 +44,7 @@ func TestSaveDashboardOverwrites(t *testing.T) {
 		upstream_server.WithObject(),
 		upstream_server.WithAnswer(`{"status":"success","uid":"alfa"}`),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		grafana_tester.New(t).Client(s.URL).SaveDashboard(
 			t.Context(),
@@ -65,7 +65,7 @@ func TestHomeDashboardReadsOrganisationPreference(t *testing.T) {
 		upstream_server.WithAnswer(`{"homeDashboardUID":"alfa","theme":""}`),
 	)
 	home, e := grafana_tester.New(t).Client(s.URL).HomeDashboard(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa", home)
 	assert.String(t, "/api/org/preferences", s.Last().URL.Path)
 }

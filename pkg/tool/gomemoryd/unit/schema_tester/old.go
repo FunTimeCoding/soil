@@ -23,7 +23,7 @@ func Old(t *testing.T) *sql.DB {
 		constant.FixtureOldImpressionRow,
 	} {
 		_, e := d.Exec(s)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 
 	return d

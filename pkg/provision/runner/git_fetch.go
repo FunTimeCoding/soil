@@ -2,8 +2,8 @@ package runner
 
 import "context"
 
-func (r *Runner) gitFetch() {
+func (r *Runner) gitFetch(x context.Context) {
 	c := r.newRun()
 	c.Directory = r.cloneDirectory
-	c.Start(context.Background(), "git", "fetch", "origin")
+	c.Start(x, "git", "fetch", "origin")
 }

@@ -17,7 +17,7 @@ func TestExportRoundTripsEverySavedDashboard(t *testing.T) {
 
 	for _, identifier := range []string{"bravo", "charlie"} {
 		x, e := s.Service().Export(t.Context(), identifier)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		assert.Count(t, 0, x.Dropped)
 		expected := fixture.Read(
 			systemConstant.GrafanaPath,
@@ -31,7 +31,7 @@ func TestExportOrdersThresholdsByValue(t *testing.T) {
 	s := service_tester.New(t)
 	assert.Count(t, 0, s.Apply())
 	x, e := s.Service().Export(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, x.Dropped)
 	assert.StringContains(t, "thresholds: {yellow: 1, red: 3}", x.File)
 }
@@ -40,7 +40,7 @@ func TestExportKeepsHome(t *testing.T) {
 	s := service_tester.New(t)
 	assert.Count(t, 0, s.Apply())
 	x, e := s.Service().Export(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, "home: true", x.File)
 }
 
@@ -50,7 +50,7 @@ func TestExportBrowserEditIntoFormat(t *testing.T) {
 		fixture.Read(systemConstant.GrafanaPath, "export", "delta-browser.json"),
 	)
 	x, e := s.Service().Export(t.Context(), "delta")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	expected := fixture.Read(systemConstant.GrafanaPath, "export", "delta.yaml")
 	assert.String(t, expected, x.File)
 	assert.Strings(
@@ -66,7 +66,7 @@ func TestExportReportsWhatFormatCannotKeep(t *testing.T) {
 		fixture.Read(systemConstant.GrafanaPath, "export", "echo-browser.json"),
 	)
 	x, e := s.Service().Export(t.Context(), "echo")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(
 		t,
 		[]string{
@@ -90,7 +90,7 @@ func TestExportLegacyDatasourceNameKept(t *testing.T) {
 			"datasource":"Prometheus","targets":[{"expr":"romeo"}]}]}`,
 	)
 	x, e := s.Service().Export(t.Context(), "papa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, x.Dropped)
 	assert.StringContains(t, "- stat: Quebec\n  query: romeo\n", x.File)
 }
@@ -104,7 +104,7 @@ func TestExportRowPanelsKept(t *testing.T) {
 			"targets":[{"expr":"sierra"}]}]}]}`,
 	)
 	x, e := s.Service().Export(t.Context(), "papa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, "- stat: Romeo\n  query: sierra\n", x.File)
 	assert.Strings(
 		t,

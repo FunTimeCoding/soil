@@ -22,7 +22,7 @@ func (o *Tester) WriteRecentTranscript(
 		o.Store.Clock()().UTC().Format(time.RFC3339),
 		`"`,
 	)
-	errors.PanicOnError(
+	errors.Panic(
 		os.WriteFile(
 			filepath.Join(
 				o.Harbor,

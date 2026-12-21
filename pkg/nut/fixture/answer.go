@@ -17,7 +17,7 @@ func (s *Server) answer(n net.Conn) {
 
 		if command == constant.Logout {
 			_, e := io.WriteString(n, constant.FixtureGoodbye)
-			errors.LogOnError(e)
+			errors.Log(e)
 
 			return
 		}
@@ -29,6 +29,6 @@ func (s *Server) answer(n net.Conn) {
 		}
 
 		_, e := io.WriteString(n, a)
-		errors.LogOnError(e)
+		errors.Log(e)
 	}
 }

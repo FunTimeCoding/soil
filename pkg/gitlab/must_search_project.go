@@ -11,7 +11,7 @@ func (c *Client) MustSearchProject(
 	query string,
 ) []*project.Project {
 	result, e := c.SearchProject(x, query)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

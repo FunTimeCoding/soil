@@ -22,10 +22,10 @@ func TestUpdateDeviceRoleRenames(t *testing.T) {
 		"alfa",
 		client.UpdateDeviceRoleRequest{Name: new("bravo")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, updated.StatusCode())
 	listed, e := c.ListDeviceRolesWithResponse(x)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, *listed.JSON200)
 	assert.String(t, "bravo", (*listed.JSON200)[0].Name)
 }
@@ -38,7 +38,7 @@ func TestUpdateDeviceRoleWithoutNameKeepsRole(t *testing.T) {
 		"alfa",
 		client.UpdateDeviceRoleRequest{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, updated.StatusCode())
 	assert.String(t, "alfa", updated.JSON200.Name)
 }
@@ -50,7 +50,7 @@ func TestUpdateMissingDeviceRoleNotFound(t *testing.T) {
 		"alfa",
 		client.UpdateDeviceRoleRequest{Name: new("bravo")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, updated.StatusCode())
 	assert.Count(t, 0, s.Reporter.Events())
 }

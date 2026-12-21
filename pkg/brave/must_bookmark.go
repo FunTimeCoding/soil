@@ -10,7 +10,7 @@ func MustBookmark(
 	profile string,
 ) *bookmark.File {
 	result, e := Bookmark(settings, profile)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

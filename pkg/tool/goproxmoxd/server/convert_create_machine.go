@@ -54,8 +54,8 @@ func convertCreateMachine(b *server.CreateMachineRequest) *create_machine.Machin
 		m.Agent = b.Agent
 	}
 
-	if b.Onboot != nil {
-		m.OnBoot = b.Onboot
+	if b.AutoStart != nil {
+		m.AutoStart = b.AutoStart
 	}
 
 	if b.Start != nil {

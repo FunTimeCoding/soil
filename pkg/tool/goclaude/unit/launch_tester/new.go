@@ -18,7 +18,7 @@ func New(t *testing.T) *Tester {
 		content string,
 	) string {
 		path := filepath.Join(directory, name)
-		assert.FatalOnError(t, os.WriteFile(path, []byte(content), 0o755))
+		assert.NoError(t, os.WriteFile(path, []byte(content), 0o755))
 
 		return path
 	}

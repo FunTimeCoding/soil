@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustZoneOptions(x context.Context, zone string) *response.ZoneOptions {
 	result, e := c.ZoneOptions(x, zone)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

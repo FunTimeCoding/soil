@@ -9,7 +9,7 @@ import (
 
 func (s *Store) TrackerStates() map[string]*tracker.State {
 	var records []tracker_state.Record
-	errors.PanicOnError(s.database.Find(&records).Error)
+	errors.Panic(s.database.Find(&records).Error)
 	result := make(map[string]*tracker.State, len(records))
 
 	for _, r := range records {

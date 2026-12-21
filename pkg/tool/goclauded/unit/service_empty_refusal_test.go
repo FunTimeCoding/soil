@@ -13,7 +13,7 @@ func TestEmptyRefusalAcceptsHusk(t *testing.T) {
 	s.Store.EnsureSession("husk")
 	r := s.Store.GetSession("husk")
 	result, e := s.Session.EmptyRefusal(r)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Nil(t, result)
 }
 
@@ -41,14 +41,14 @@ func TestEmptyRefusalNamesCompletions(t *testing.T) {
 		"a topic",
 		"a summary",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "session has completions", s.SessionRefusal("held"))
 }
 
 func TestEmptyRefusalNamesSummary(t *testing.T) {
 	s := service_tester.New(t)
 	r := s.Store.EnsureSession("held")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Store.UpsertSummary("held", r.Callsign, "a summary"),
 	)
@@ -63,17 +63,14 @@ func TestEmptyRefusalNamesLabels(t *testing.T) {
 		constant.FixtureLabelKey,
 		[]string{"reviewer"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "session has labels", s.SessionRefusal("held"))
 }
 
 func TestEmptyRefusalNamesPulses(t *testing.T) {
 	s := service_tester.New(t)
 	r := s.Store.EnsureSession("held")
-	assert.FatalOnError(
-		t,
-		s.Store.Store.SendPulse("held", r.Callsign, "a pulse"),
-	)
+	assert.NoError(t, s.Store.Store.SendPulse("held", r.Callsign, "a pulse"))
 	assert.String(t, "session has pulses", s.SessionRefusal("held"))
 }
 
@@ -85,7 +82,7 @@ func TestEmptyRefusalNamesContextLoads(t *testing.T) {
 	load.CallIdentifier = "call-1"
 	load.Reference = "memory-1"
 	load.Kind = "memory"
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Store.SaveContextLoads([]context_load.Load{*load}),
 	)
@@ -95,7 +92,7 @@ func TestEmptyRefusalNamesContextLoads(t *testing.T) {
 func TestEmptyRefusalNamesEventsBeyondLifecycle(t *testing.T) {
 	s := service_tester.New(t)
 	r := s.Store.EnsureSession("held")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Store.LogEvent(
 			"held",
@@ -114,9 +111,9 @@ func TestEmptyRefusalNamesEventsBeyondLifecycle(t *testing.T) {
 func TestEmptyRefusalIgnoresLifecycleEvents(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("husk")
-	assert.FatalOnError(t, s.Roster.CloseSession("husk", "logout"))
+	assert.NoError(t, s.Roster.CloseSession("husk", "logout"))
 	r := s.Store.GetSession("husk")
 	result, e := s.Session.EmptyRefusal(r)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Nil(t, result)
 }

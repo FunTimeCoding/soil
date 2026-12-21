@@ -17,7 +17,7 @@ func TestClearWithHeardRecordsConversationInput(t *testing.T) {
 		nil,
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	s.Service.Clear(
 		d.Identifier,
 		"going narrow",
@@ -37,7 +37,7 @@ func TestConversationInputIsMarkedAsSuch(t *testing.T) {
 		nil,
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	s.Service.Clear(
 		d.Identifier,
 		"going narrow",
@@ -59,7 +59,7 @@ func TestConversationInputResolvesAsInputNotDefault(t *testing.T) {
 		nil,
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	s.Service.Clear(
 		d.Identifier,
 		"going narrow",
@@ -81,7 +81,7 @@ func TestHeardNeverOverwritesQueueInput(t *testing.T) {
 		nil,
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	s.Service.Decide(d.Identifier, constant.InputKindChoice, "wide")
 	s.Service.Clear(
 		d.Identifier,
@@ -102,7 +102,7 @@ func TestClearWithoutHeardStillTakesDefault(t *testing.T) {
 		nil,
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	s.Service.Clear(d.Identifier, "went narrow", "")
 	r := s.Service.Decisions(stringsConstant.LowerAlfa)[0]
 	assert.String(t, "default", string(r.Resolution))

@@ -32,7 +32,7 @@ func TestHypervisorWithTokenIsBuilt(t *testing.T) {
 		Secret: "secret",
 	}
 	c, e := option.BuildHypervisor(&alfa)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	defer c.Close()
 	assert.NotNil(t, c)
 }
@@ -41,4 +41,17 @@ func TestShellWithoutCredentialsIsNotConfigured(t *testing.T) {
 	alfa := instance.Instance{Name: "alfa", Host: "alfa.example"}
 	_, e := option.BuildShell(&alfa)
 	assert.True(t, not_configured.Is(e))
+}
+
+func TestShellBuildsWithoutConnecting(t *testing.T) {
+	alfa := instance.Instance{
+		Name:        "alfa",
+		Host:        "127.0.0.1",
+		SSHUser:     "alfa",
+		SSHPassword: "secret",
+	}
+	c, e := option.BuildShell(&alfa)
+	assert.NoError(t, e)
+	defer c.Close()
+	assert.NotNil(t, c)
 }

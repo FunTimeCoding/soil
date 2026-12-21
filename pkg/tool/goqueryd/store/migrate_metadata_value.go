@@ -35,6 +35,6 @@ func migrateMetadataValue(database *sql.DB) {
 			ON document_metadata(key, value)`,
 	} {
 		_, e := database.Exec(s)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 }

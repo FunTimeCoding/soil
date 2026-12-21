@@ -10,7 +10,7 @@ func (b *Tester) FirstTab() string {
 	}
 
 	contexts, e := b.tree(b.t.Context())
-	assert.FatalOnError(b.t, e)
+	assert.NoError(b.t, e)
 
 	return contexts[0].Identifier
 }

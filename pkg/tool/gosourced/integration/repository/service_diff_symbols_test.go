@@ -16,7 +16,7 @@ func TestDiffSymbolsComparesHeadWithIndex(t *testing.T) {
 		service_tester.WithInventory(service_tester.Inventory(r.Clone)),
 	)
 	result, e := v.Diff.DiffSymbols("echo", "", "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(
 		t,
 		[]string{"unchanged . alfa Charlie", "body . alfa Bravo"},
@@ -26,15 +26,15 @@ func TestDiffSymbolsComparesHeadWithIndex(t *testing.T) {
 
 func TestDiffSymbolsComparesTwoCommits(t *testing.T) {
 	r := revision_tester.New(t).DiffRepository()
-	r.Commit("bravo")
+	r.Commit(t.Context(), "bravo")
 	r.Write("alfa.go", "package alfa\n\nfunc Charlie() int {\n\treturn 3\n}\n")
-	r.Commit("charlie")
+	r.Commit(t.Context(), "charlie")
 	v := service_tester.New(
 		t,
 		service_tester.WithInventory(service_tester.Inventory(r.Clone)),
 	)
 	result, e := v.Diff.DiffSymbols("echo", "HEAD~2", "HEAD")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(
 		t,
 		[]string{"unchanged . alfa Charlie", "removed . alfa Bravo"},

@@ -17,7 +17,7 @@ func markupToMarkdown(markup string) string {
 		),
 	)
 	result, e := c.ConvertString(markup)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -26,12 +26,12 @@ func TestClientRoundTripsMemory(t *testing.T) {
 			ProvenanceFile: &file,
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	sourced, f := c.GetSourcedMemories(
 		x,
 		&client.GetSourcedMemoriesParams{Scope: scope},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, sourced)
 	assert.Integer(t, int(created.Identifier), int(sourced[0].Identifier))
 	content := "retry with jitter"
@@ -40,17 +40,17 @@ func TestClientRoundTripsMemory(t *testing.T) {
 		created.Identifier,
 		client.PutMemoryJSONRequestBody{Content: &content},
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	versions, h := c.GetVersions(x, "2000-01-01T00:00:00Z", 10)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.Count(t, 2, versions)
 	_, i := c.DeleteMemory(x, created.Identifier, &client.DeleteMemoryParams{})
-	assert.FatalOnError(t, i)
+	assert.NoError(t, i)
 	gone, j := c.GetSourcedMemories(
 		x,
 		&client.GetSourcedMemoriesParams{Scope: scope},
 	)
-	assert.FatalOnError(t, j)
+	assert.NoError(t, j)
 	assert.Count(t, 0, gone)
 }
 
@@ -65,7 +65,7 @@ func TestClientRoundTripsRelation(t *testing.T) {
 			Description: "first",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	second, f := c.PostMemory(
 		x,
 		client.PostMemoryJSONRequestBody{
@@ -74,8 +74,8 @@ func TestClientRoundTripsRelation(t *testing.T) {
 			Description: "second",
 		},
 	)
-	assert.FatalOnError(t, f)
-	assert.FatalOnError(
+	assert.NoError(t, f)
+	assert.NoError(
 		t,
 		c.PostRelation(
 			x,
@@ -86,10 +86,10 @@ func TestClientRoundTripsRelation(t *testing.T) {
 		),
 	)
 	relations, g := c.GetRelations(x, &client.GetRelationsParams{})
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 1, relations)
 	assert.String(t, "first", relations[0].SourceName)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.DeleteRelation(
 			x,
@@ -100,7 +100,7 @@ func TestClientRoundTripsRelation(t *testing.T) {
 		),
 	)
 	left, h := c.GetRelations(x, &client.GetRelationsParams{})
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.Count(t, 0, left)
 }
 
@@ -115,19 +115,19 @@ func TestClientReadsProfileTokensAndStatistics(t *testing.T) {
 			Description: "retry policy",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	p, f := c.GetProfile(x, &client.GetProfileParams{})
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.True(t, strings.Contains(p.Text, "retry policy"))
 	tokens, g := c.GetTokens(x, &client.GetTokensParams{})
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 1, tokens.Statistic)
 	_, h := c.GetStatistics(x)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	redacted, i := c.GetRedactedMemories(x)
-	assert.FatalOnError(t, i)
+	assert.NoError(t, i)
 	assert.Count(t, 0, redacted)
-	assert.FatalOnError(t, c.PostImpressions(x, "held", "test", time.Now()))
+	assert.NoError(t, c.PostImpressions(x, "held", "test", time.Now()))
 }
 
 func TestClientClassifiesRefusals(t *testing.T) {

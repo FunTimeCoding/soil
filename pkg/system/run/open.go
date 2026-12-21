@@ -18,7 +18,7 @@ func (r *Run) Open(
 		c.Stderr = os.Stderr
 	}
 
-	errors.PanicOnError(c.Start())
+	errors.Panic(c.Start())
 
 	return process.New(c)
 }

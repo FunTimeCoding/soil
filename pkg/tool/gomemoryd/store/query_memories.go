@@ -4,7 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
 func (s *Store) queryMemories(
@@ -13,7 +13,7 @@ func (s *Store) queryMemories(
 	scope string,
 	activeOnly bool,
 	rootsOnly *bool,
-) ([]record.MemorySummary, error) {
+) ([]memory_record.MemorySummary, error) {
 	var parts []string
 	var arguments []any
 	parts = append(
@@ -58,10 +58,10 @@ func (s *Store) queryMemories(
 	}
 
 	defer errors.LogClose(rows)
-	var result []record.MemorySummary
+	var result []memory_record.MemorySummary
 
 	for rows.Next() {
-		var m record.MemorySummary
+		var m memory_record.MemorySummary
 		e := rows.Scan(
 			&m.Identifier,
 			&m.Name,

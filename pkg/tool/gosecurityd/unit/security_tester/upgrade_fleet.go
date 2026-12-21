@@ -3,8 +3,8 @@ package security_tester
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/installed"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/installed_package"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
 	vulnerabilityConstant "github.com/funtimecoding/soil/pkg/vulnerability/constant"
 )
 
@@ -55,34 +55,34 @@ func (o *Tester) UpgradeFleet() *Tester {
 	)
 	assert.Count(o.t, 0, o.Debian().Refresh(o.t.Context()))
 	s := o.System()
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		s.Put(
 			system.New("alfa", "trixie", 2),
-			[]installed.Installed{
-				*installed.New(
+			[]installed_package.Package{
+				*installed_package.New(
 					"libtango5",
 					"8.4.0-1",
 					"tango-utils",
 					"8.4.0-1",
 					"8.6.1-1",
 				),
-				*installed.New(
+				*installed_package.New(
 					"tango-utils",
 					"8.4.0-1",
 					"tango-utils",
 					"8.4.0-1",
 					"8.6.1-1",
 				),
-				*installed.New(
+				*installed_package.New(
 					"libtango-dev",
 					"8.4.0-1",
 					"tango-utils",
 					"8.4.0-1",
 					"",
 				),
-				*installed.New("romeo", "1.0-1", "romeo", "1.0-1", ""),
-				*installed.New(
+				*installed_package.New("romeo", "1.0-1", "romeo", "1.0-1", ""),
+				*installed_package.New(
 					"linux-libc-dev",
 					"9.12.1-1",
 					constant.KernelSource,
@@ -92,19 +92,19 @@ func (o *Tester) UpgradeFleet() *Tester {
 			},
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		s.Put(
 			system.New("bravo", "trixie", 1),
-			[]installed.Installed{
-				*installed.New(
+			[]installed_package.Package{
+				*installed_package.New(
 					"libtango5",
 					"8.2.0-1",
 					"tango-utils",
 					"8.2.0-1",
 					"8.6.1-1",
 				),
-				*installed.New(
+				*installed_package.New(
 					"linux-image-9.12.1-amd64",
 					"9.12.1+1",
 					"linux-signed-amd64",
@@ -114,12 +114,12 @@ func (o *Tester) UpgradeFleet() *Tester {
 			},
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		s.Put(
 			system.New("charlie", "bullseye", 1),
-			[]installed.Installed{
-				*installed.New(
+			[]installed_package.Package{
+				*installed_package.New(
 					"libtango5",
 					"8.2.5-2.1~deb11u1",
 					"tango-utils",
@@ -129,12 +129,12 @@ func (o *Tester) UpgradeFleet() *Tester {
 			},
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		s.Put(
 			system.New("delta", "trixie", 0),
-			[]installed.Installed{
-				*installed.New(
+			[]installed_package.Package{
+				*installed_package.New(
 					"libtango5",
 					"8.4.0-1",
 					"tango-utils",

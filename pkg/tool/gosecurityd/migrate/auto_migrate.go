@@ -2,23 +2,23 @@ package migrate
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/flag"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/installed"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/mirror"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/score"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/flag"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/installed_package"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/score"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/score_mirror"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
 	"gorm.io/gorm"
 )
 
 func AutoMigrate(d *gorm.DB) {
 	renameMomentColumns(d)
-	errors.PanicOnError(
+	errors.Panic(
 		d.AutoMigrate(
 			flag.Stub(),
 			system.Stub(),
-			installed.Stub(),
+			installed_package.Stub(),
 			score.Stub(),
-			mirror.Stub(),
+			score_mirror.Stub(),
 		),
 	)
 }

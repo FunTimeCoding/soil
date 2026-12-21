@@ -13,7 +13,7 @@ import (
 func (r *Runner) pruneQuarantine() {
 	prefix := join.Empty(r.cloneDirectory, constant.RunnerQuarantineSuffix)
 	paths, e := filepath.Glob(join.Empty(prefix, "*"))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	for _, path := range paths {
 		at, f := time.Parse(

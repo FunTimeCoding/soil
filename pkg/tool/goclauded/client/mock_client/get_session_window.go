@@ -10,5 +10,5 @@ func (c *Client) GetSessionWindow(
 	_ string,
 	_ *client.GetSessionWindowParams,
 ) (*client.WindowResponse, error) {
-	return &client.WindowResponse{}, c.Failure
+	return &client.WindowResponse{Blocks: c.WindowBlocks}, c.Failure
 }

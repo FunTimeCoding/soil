@@ -23,5 +23,5 @@ func (v *View) RenderSummaryLivePage(
 		WithContent(content...).
 		Render()
 	w.Header().Set(constant.ContentTypeHeader, constant.MarkupUnicode)
-	web.PanicOnWriteError(page.Render(w))
+	web.PanicWriteError(page.Render(w))
 }

@@ -1,6 +1,7 @@
 package server
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/identity"
 	"net"
 	"net/http"
@@ -26,4 +27,5 @@ type Server struct {
 	verbose      bool
 	stopping     chan struct{}
 	stopped      sync.Once
+	started      context.Context
 }

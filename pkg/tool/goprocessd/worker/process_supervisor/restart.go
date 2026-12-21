@@ -13,7 +13,5 @@ func (s *Supervisor) Restart(name string) error {
 		return f
 	}
 
-	s.spawn(p)
-
-	return nil
+	return s.spawn(p)
 }

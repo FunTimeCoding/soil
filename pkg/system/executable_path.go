@@ -7,7 +7,7 @@ import (
 
 func ExecutablePath() string {
 	result, e := os.Executable()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

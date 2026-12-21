@@ -23,8 +23,9 @@ func (c *Client) AcquireTarget(identifier string) (context.Context, error) {
 	}
 
 	x, _ := chromedp.NewContext(
-		context.WithoutCancel(c.context),
+		c.context,
 		chromedp.WithTargetID(target.ID(identifier)),
+		chromedp.WithDetachOnCancel(),
 	)
 	c.targets[identifier] = x
 

@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustPages(x context.Context) []*page.Page {
 	result, e := c.Pages(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

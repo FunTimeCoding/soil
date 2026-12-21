@@ -11,6 +11,7 @@ import (
 
 func CloseTab(x context.Context) {
 	c := chromium.NewEnvironment()
+	c.Start(x)
 	defer c.Close()
 	console.Line("listing tabs via HTTP...")
 
@@ -24,7 +25,7 @@ func CloseTab(x context.Context) {
 
 	console.Format("listing targets via CDP...\n")
 	targets, f := c.Targets(x)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	for _, t := range targets {
 		console.Format("  %s %s\n", t.TargetID, t.Title)

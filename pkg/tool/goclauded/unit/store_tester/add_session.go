@@ -9,7 +9,7 @@ func (o *Tester) AddSession(
 	started string,
 ) {
 	o.t.Helper()
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		o.Store.Database().Exec(
 			`INSERT INTO session (identifier, name, callsign, start_time)

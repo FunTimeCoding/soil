@@ -14,7 +14,7 @@ func (c *Client) AlertAttachments(x context.Context, identifier string) []alert.
 			IdentifierValue: identifier,
 		},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return r.Attachment
 }

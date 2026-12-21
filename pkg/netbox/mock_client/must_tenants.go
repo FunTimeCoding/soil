@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustTenants(x context.Context) []*tenant.Tenant {
 	result, e := c.Tenants(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

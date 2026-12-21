@@ -11,7 +11,7 @@ func (o *Tester) Create(count int) {
 	o.t.Helper()
 
 	for i := range count {
-		assert.FatalOnError(
+		assert.NoError(
 			o.t,
 			o.Store.Create(
 				record.Record{

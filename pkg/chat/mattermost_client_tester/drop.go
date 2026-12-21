@@ -6,5 +6,5 @@ func (t *Tester) Drop() {
 	t.t.Helper()
 	t.mutex.Lock()
 	defer t.mutex.Unlock()
-	assert.FatalOnError(t.t, t.connection.Close())
+	assert.NoError(t.t, t.connection.Close())
 }

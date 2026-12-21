@@ -16,7 +16,7 @@ func NewBase(
 		client: openai.NewClient(
 			option.WithBaseURL(base),
 			option.WithAPIKey(""),
-			option.WithHTTPClient(p.Client()),
+			option.WithHTTPClient(p.ExchangeClient()),
 			option.WithMaxRetries(0),
 		),
 		model: model,

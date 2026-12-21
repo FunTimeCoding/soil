@@ -10,7 +10,7 @@ func (s *Store) AllMessages(
 	skip int,
 ) []message.Message {
 	var result []message.Message
-	errors.PanicOnError(
+	errors.Panic(
 		s.database.
 			Order("create_time DESC").
 			Limit(limit).

@@ -32,7 +32,7 @@ func ParseLogs(
 		}
 
 		var l response.Log
-		errors.PanicOnError(notation.Decode(notation.Encode(v, false), &l))
+		errors.Panic(notation.Decode(notation.Encode(v, false), &l))
 		result = append(result, &l)
 	}
 

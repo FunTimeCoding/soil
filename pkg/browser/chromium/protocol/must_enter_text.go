@@ -10,5 +10,5 @@ func (p *Protocol) MustEnterText(
 	s string,
 	text string,
 ) {
-	errors.PanicOnError(p.EnterText(x, s, text))
+	errors.Panic(p.EnterText(x, s, text))
 }

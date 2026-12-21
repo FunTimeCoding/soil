@@ -10,5 +10,9 @@ func (c *Client) AllChannels(
 	_ int,
 	_ int,
 ) ([]*model.ChannelWithTeamData, error) {
-	return nil, c.Failure
+	if c.Failure != nil {
+		return nil, c.Failure
+	}
+
+	return c.ChannelList, nil
 }

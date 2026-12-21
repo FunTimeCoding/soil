@@ -17,18 +17,18 @@ func New(
 	token string,
 	o ...Option,
 ) *Client {
-	errors.FatalOnEmpty(host, "host")
-	errors.FatalOnEmpty(user, "user")
-	errors.FatalOnEmpty(token, "token")
+	errors.ExitMissing(host, "host")
+	errors.ExitMissing(user, "user")
+	errors.ExitMissing(token, "token")
 	p := stall_client.New().Build()
 	result := &Client{
 		client: client.New(
 			jira.BasicAuthTransport{Username: user, Password: token},
 			host,
-			p.Client().Transport,
+			p.ExchangeClient().Transport,
 		),
 		basic:   basic.New(locator.New(host), user, token),
-		service: service_client.New(host, user, token, p.Client()),
+		service: service_client.New(host, user, token, p.ExchangeClient()),
 		pool:    p,
 		locator: locator.New(host).String(),
 		user:    user,

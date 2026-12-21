@@ -12,7 +12,7 @@ func (c *Client) MustRuns(
 	verbose bool,
 ) []*run.Run {
 	result, e := c.Runs(x, loadJobs, verbose)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

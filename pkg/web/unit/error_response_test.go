@@ -18,7 +18,7 @@ func TestErrorResponseCarriesClassAcrossRefusal(t *testing.T) {
 	body, e := json.Marshal(
 		error_response.New(ambiguous.Format("two devices named %s", "alfa")),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		`{"error":"two devices named alfa","class":"ambiguous"}`,
@@ -37,7 +37,7 @@ func TestErrorResponseCarriesRemedy(t *testing.T) {
 	body, e := json.Marshal(
 		error_response.New(remediable.Format("sign_in", "session expired")),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		`{"error":"session expired","remedy":"sign_in"}`,
@@ -49,9 +49,9 @@ func TestErrorResponseLeavesUncarriedClassOut(t *testing.T) {
 	body, e := json.Marshal(
 		error_response.New(not_found.Format("no %s", "bravo")),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, `{"error":"no bravo","class":"not_found"}`, string(body))
 	g, f := json.Marshal(error_response.New(http.ErrHandlerTimeout))
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, `{"error":"http: Handler timeout"}`, string(g))
 }

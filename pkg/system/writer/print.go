@@ -12,5 +12,5 @@ func Print(
 	a ...any,
 ) {
 	_, e := fmt.Fprintf(w, format, a...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

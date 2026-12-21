@@ -16,7 +16,7 @@ func TestAlertsRefuseTwoSelectors(t *testing.T) {
 		context.Background(),
 		&client.GetAlertsParams{Name: new("HighMemory"), After: new(0)},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusBadRequest, r.StatusCode())
 	assert.FatalNotNil(t, r.JSON400)
 	assert.StringContains(
@@ -32,6 +32,6 @@ func TestAlertsRefuseNoSelector(t *testing.T) {
 		context.Background(),
 		&client.GetAlertsParams{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusBadRequest, r.StatusCode())
 }

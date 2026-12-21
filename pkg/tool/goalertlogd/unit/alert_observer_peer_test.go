@@ -12,8 +12,8 @@ import (
 func TestAlertmanagerOutageIsLeftToGuard(t *testing.T) {
 	o := observer_tester.New(t)
 	o.Alertmanager.Fail(outage_tester.RefusedDial())
-	o.Observer.Poll()
-	o.Observer.Poll()
+	o.Observer.Poll(t.Context())
+	o.Observer.Poll(t.Context())
 	assert.Count(t, 0, o.Reporter.Events())
 	_, e := o.Service.Record(t.Context())
 	assert.True(t, unavailable.Is(e))
@@ -22,6 +22,6 @@ func TestAlertmanagerOutageIsLeftToGuard(t *testing.T) {
 func TestAlertmanagerFaultIsCapturedOnce(t *testing.T) {
 	o := observer_tester.New(t)
 	o.Alertmanager.Fail(errors.Format("alertmanager answered", "garbage"))
-	o.Observer.Poll()
+	o.Observer.Poll(t.Context())
 	assert.Count(t, 1, o.Reporter.Events())
 }

@@ -11,6 +11,6 @@ func ServeListenerAsynchronous(
 	l net.Listener,
 ) {
 	go func() {
-		errors.PanicOnUnclean(s.Serve(l))
+		errors.PanicServeFail(s.Serve(l))
 	}()
 }

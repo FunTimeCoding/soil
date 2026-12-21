@@ -9,11 +9,11 @@ import (
 
 func DecodeKey(b []byte) crypto.Signer {
 	k, e := x509.ParsePKCS8PrivateKey(decodeBlock(b, constant.KeyBlock))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	s, okay := k.(crypto.Signer)
 
 	if !okay {
-		errors.PanicOnError(errors.Format("key cannot sign", k))
+		errors.Panic(errors.Format("key cannot sign", k))
 	}
 
 	return s

@@ -2,7 +2,7 @@ package store_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
 func (o *Tester) ListMemories(
@@ -10,10 +10,10 @@ func (o *Tester) ListMemories(
 	tag string,
 	scope string,
 	activeOnly bool,
-) []record.MemorySummary {
+) []memory_record.MemorySummary {
 	o.t.Helper()
 	result, e := o.Store.ListMemories(memoryType, tag, scope, activeOnly)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

@@ -35,7 +35,7 @@ func Paging(x context.Context) {
 		false,
 		false,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	console.Format("Requested per_page 1000, received %d\n", len(page.Order))
 	seen := map[string]int{}
 	total := 0
@@ -67,7 +67,7 @@ func Paging(x context.Context) {
 			)
 		}
 
-		errors.PanicOnError(e)
+		errors.Panic(e)
 
 		if len(chunk.Order) == 0 {
 			break

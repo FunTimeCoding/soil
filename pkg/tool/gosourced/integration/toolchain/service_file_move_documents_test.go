@@ -29,7 +29,7 @@ func TestMoveSymbolsRetargetsEmptiedFile(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(
 		t,
@@ -59,7 +59,7 @@ func TestMoveSymbolsRetargetsSplitFileToPackage(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(t, "Helpers live in `pkg/bravo`.\n", o.Read("doc/note.md"))
 }
@@ -81,7 +81,7 @@ func TestExtractToFileRetargetsRenamedResidual(t *testing.T) {
 		"FormatName",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(
 		t,

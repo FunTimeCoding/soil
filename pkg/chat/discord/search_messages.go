@@ -9,6 +9,7 @@ import (
 )
 
 func (c *Client) SearchMessages(
+	x context.Context,
 	guild snowflake.ID,
 	query string,
 	limit int,
@@ -17,10 +18,10 @@ func (c *Client) SearchMessages(
 		limit = constant.DiscordSearchMaxPerPage
 	}
 
-	x, cancel := context.WithTimeout(c.context, constant.DiscordSearchWait)
+	y, cancel := context.WithTimeout(x, constant.DiscordSearchWait)
 	defer cancel()
 	result, e := c.client.SearchGuildMessages(
-		x,
+		y,
 		guild,
 		discord.GuildMessagesSearch{Content: query, Limit: limit},
 	)

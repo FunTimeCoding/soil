@@ -7,7 +7,7 @@ import (
 
 func RemotesRaw(path string) []*git.Remote {
 	result, e := MustOpen(path).Remotes()
-	errors.FatalOnError(e)
+	errors.Exit(e)
 
 	return result
 }

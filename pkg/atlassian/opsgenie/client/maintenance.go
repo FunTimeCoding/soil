@@ -8,7 +8,7 @@ import (
 
 func Maintenance(c *client.Config) *maintenance.Client {
 	result, e := maintenance.NewClient(c)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

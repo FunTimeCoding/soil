@@ -33,11 +33,11 @@ func TestOverviewCountsAndClassifiesOpenFlags(t *testing.T) {
 		"CVE-2099-33333",
 	} {
 		_, e := f.Flag(t.Context(), name, "")
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 	}
 
 	r, e := o.Overview().Overview("")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 3, r.Open)
 	assert.Integer(t, 1, r.Critical)
 	assert.Integer(t, 1, r.DebianFix)
@@ -54,11 +54,11 @@ func TestOverviewCountsOnlyOpenFlags(t *testing.T) {
 	o := security_tester.New(t)
 	f := o.Flag()
 	_, e := f.Flag(t.Context(), vulnerabilityConstant.FixtureIdentifier, "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, g := f.Mitigate(vulnerabilityConstant.FixtureIdentifier, "")
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	r, h := o.Overview().Overview("all")
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.Integer(t, 0, r.Open)
 	assert.Count(t, 1, r.Rows)
 }

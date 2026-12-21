@@ -9,7 +9,7 @@ import (
 
 func (c *Client) MustNamespaces(x context.Context, f *filter.Filter) []*namespace.Namespace {
 	result, e := c.Namespaces(x, f)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

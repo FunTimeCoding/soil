@@ -1,7 +1,6 @@
 package browser_tester
 
 import (
-	"context"
 	"github.com/chromedp/chromedp"
 	"testing"
 	"time"
@@ -20,7 +19,7 @@ func New(t *testing.T) *Browser {
 		chromedp.DisableGPU,
 	)
 	allocator, allocatorCancel := chromedp.NewExecAllocator(
-		context.Background(),
+		t.Context(),
 		opts...,
 	)
 	c, cancel := chromedp.NewContext(allocator)

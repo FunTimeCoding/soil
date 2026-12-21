@@ -7,7 +7,7 @@ import (
 
 func ToUnstructured(b []byte) *unstructured.Unstructured {
 	result := &unstructured.Unstructured{}
-	errors.PanicOnError(result.UnmarshalJSON(b))
+	errors.Panic(result.UnmarshalJSON(b))
 
 	return result
 }

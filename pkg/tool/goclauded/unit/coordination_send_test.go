@@ -63,7 +63,7 @@ func TestRestReportsWhetherSendWokeAnyone(t *testing.T) {
 			Delivery: new(client.Immediate),
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, broadcast.JSON200.Immediate)
 	named, f := a.GeneratedClient.PostSendWithResponse(
 		a.Context,
@@ -74,7 +74,7 @@ func TestRestReportsWhetherSendWokeAnyone(t *testing.T) {
 			To:       &[]string{b.Name()},
 		},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.True(t, named.JSON200.Immediate)
 }
 
@@ -93,12 +93,12 @@ func TestRestSendPastImmediateLimitSaysItWasHeld(t *testing.T) {
 
 	for range constant.ImmediateLimit {
 		r, e := a.GeneratedClient.PostSendWithResponse(a.Context, request)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		assert.True(t, r.JSON200.Immediate)
 	}
 
 	r, e := a.GeneratedClient.PostSendWithResponse(a.Context, request)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, r.JSON200.Immediate)
 }
 

@@ -7,7 +7,7 @@ import (
 
 func (s *Store) MustUsers() []*user.User {
 	result, e := s.Users()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

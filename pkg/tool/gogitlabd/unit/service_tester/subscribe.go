@@ -17,5 +17,5 @@ func (o *Tester) Subscribe(callsign string) {
 		"",
 		goclaudedConstant.DeliveryImmediate,
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 }

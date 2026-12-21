@@ -18,7 +18,7 @@ func readPresent(
 		return nil, false
 	}
 
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result, true
 }

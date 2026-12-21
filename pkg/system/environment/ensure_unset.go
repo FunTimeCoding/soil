@@ -7,6 +7,6 @@ import (
 
 func EnsureUnset(name string) {
 	if os.Getenv(name) != "" {
-		errors.PanicOnError(os.Unsetenv(name))
+		errors.Panic(os.Unsetenv(name))
 	}
 }

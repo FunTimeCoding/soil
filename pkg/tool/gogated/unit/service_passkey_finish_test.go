@@ -16,19 +16,19 @@ func TestPasskeySignInFinishSignsInOwner(t *testing.T) {
 	administrator, e := b.Store().User(
 		user_query.New().Mail(constant.FixtureMail),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	handle := key.Enrol(b, administrator.Identifier, "laptop")
 	session, challenge := key.Begin(b)
-	u, f := b.Service().FinishPasskeySignIn(
+	u, f := b.Service().FinishPasskeyAuthentication(
 		t.Context(),
 		session,
 		key.Sign("laptop", handle, challenge, b.Issuer(), 4),
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.FatalNotNil(t, u)
 	assert.String(t, administrator.Identifier, u.Identifier)
 	rows, g := b.Store().UserPasskeys(administrator.Identifier, "localhost")
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Integer(t, 4, int(rows[0].SignCount))
 }
 
@@ -38,14 +38,22 @@ func TestPasskeySignInResponseUsedOnce(t *testing.T) {
 	administrator, e := b.Store().User(
 		user_query.New().Mail(constant.FixtureMail),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	handle := key.Enrol(b, administrator.Identifier, "laptop")
 	session, challenge := key.Begin(b)
 	response := key.Sign("laptop", handle, challenge, b.Issuer(), 4)
-	_, f := b.Service().FinishPasskeySignIn(t.Context(), session, response)
-	assert.FatalOnError(t, f)
-	again, g := b.Service().FinishPasskeySignIn(t.Context(), session, response)
-	assert.FatalOnError(t, g)
+	_, f := b.Service().FinishPasskeyAuthentication(
+		t.Context(),
+		session,
+		response,
+	)
+	assert.NoError(t, f)
+	again, g := b.Service().FinishPasskeyAuthentication(
+		t.Context(),
+		session,
+		response,
+	)
+	assert.NoError(t, g)
 	assert.Nil(t, again)
 }
 
@@ -54,16 +62,16 @@ func TestPasskeySignInOtherKeyRejected(t *testing.T) {
 	administrator, e := b.Store().User(
 		user_query.New().Mail(constant.FixtureMail),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	handle := passkey_tester.New(t).Enrol(b, administrator.Identifier, "laptop")
 	other := passkey_tester.New(t)
 	session, challenge := other.Begin(b)
-	u, f := b.Service().FinishPasskeySignIn(
+	u, f := b.Service().FinishPasskeyAuthentication(
 		t.Context(),
 		session,
 		other.Sign("laptop", handle, challenge, b.Issuer(), 4),
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Nil(t, u)
 }
 
@@ -73,18 +81,18 @@ func TestPasskeySignInSignCountReplayRejected(t *testing.T) {
 	administrator, e := b.Store().User(
 		user_query.New().Mail(constant.FixtureMail),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	handle := key.Enrol(b, administrator.Identifier, "laptop")
 	session, challenge := key.Begin(b)
-	u, f := b.Service().FinishPasskeySignIn(
+	u, f := b.Service().FinishPasskeyAuthentication(
 		t.Context(),
 		session,
 		key.Sign("laptop", handle, challenge, b.Issuer(), 2),
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Nil(t, u)
 	rows, g := b.Store().UserPasskeys(administrator.Identifier, "localhost")
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.True(t, rows[0].CloneWarning)
 }
 
@@ -94,22 +102,22 @@ func TestPasskeySignInCopiedKeyStaysRefused(t *testing.T) {
 	administrator, e := b.Store().User(
 		user_query.New().Mail(constant.FixtureMail),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	handle := key.Enrol(b, administrator.Identifier, "laptop")
 	session, challenge := key.Begin(b)
-	_, f := b.Service().FinishPasskeySignIn(
+	_, f := b.Service().FinishPasskeyAuthentication(
 		t.Context(),
 		session,
 		key.Sign("laptop", handle, challenge, b.Issuer(), 2),
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	later, again := key.Begin(b)
-	u, g := b.Service().FinishPasskeySignIn(
+	u, g := b.Service().FinishPasskeyAuthentication(
 		t.Context(),
 		later,
 		key.Sign("laptop", handle, again, b.Issuer(), 9),
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Nil(t, u)
 }
 
@@ -119,11 +127,11 @@ func TestPasskeySignInCountStayingZeroAccepted(t *testing.T) {
 	administrator, e := b.Store().User(
 		user_query.New().Mail(constant.FixtureMail),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	creation, enrolment, f := b.Service().BeginPasskeyEnrolment(
 		administrator.Identifier,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	_, g := b.Service().FinishPasskeyEnrolment(
 		administrator.Identifier,
 		enrolment,
@@ -134,21 +142,21 @@ func TestPasskeySignInCountStayingZeroAccepted(t *testing.T) {
 			b.Issuer(),
 		),
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	handle, h := b.Store().EnsurePasskeyHandle(
 		administrator.Identifier,
 		"localhost",
 	)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 
 	for range 2 {
 		session, challenge := key.Begin(b)
-		u, i := b.Service().FinishPasskeySignIn(
+		u, i := b.Service().FinishPasskeyAuthentication(
 			t.Context(),
 			session,
 			key.Sign("phone-key", handle, challenge, b.Issuer(), 0),
 		)
-		assert.FatalOnError(t, i)
+		assert.NoError(t, i)
 		assert.FatalNotNil(t, u)
 	}
 }
@@ -159,23 +167,27 @@ func TestPasskeySignInUnknownHandleRejected(t *testing.T) {
 	administrator, e := b.Store().User(
 		user_query.New().Mail(constant.FixtureMail),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	key.Enrol(b, administrator.Identifier, "laptop")
 	session, challenge := key.Begin(b)
-	u, f := b.Service().FinishPasskeySignIn(
+	u, f := b.Service().FinishPasskeyAuthentication(
 		t.Context(),
 		session,
 		key.Sign("laptop", []byte("unknown"), challenge, b.Issuer(), 4),
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Nil(t, u)
 }
 
 func TestPasskeySignInMalformedResponseRejected(t *testing.T) {
 	b := base.New(t)
 	session, _ := passkey_tester.New(t).Begin(b)
-	u, e := b.Service().FinishPasskeySignIn(t.Context(), session, []byte("{}"))
-	assert.FatalOnError(t, e)
+	u, e := b.Service().FinishPasskeyAuthentication(
+		t.Context(),
+		session,
+		[]byte("{}"),
+	)
+	assert.NoError(t, e)
 	assert.Nil(t, u)
 }
 
@@ -190,15 +202,15 @@ func TestPasskeySignInRemovedDirectoryMemberRefused(t *testing.T) {
 		"member@example.test",
 		"Member",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	handle := key.Enrol(b, member.Identifier, "laptop")
 	d.SetMember("member", false)
 	session, challenge := key.Begin(b)
-	u, f := b.Service().FinishPasskeySignIn(
+	u, f := b.Service().FinishPasskeyAuthentication(
 		t.Context(),
 		session,
 		key.Sign("laptop", handle, challenge, b.Issuer(), 4),
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Nil(t, u)
 }

@@ -19,7 +19,7 @@ func TestUpgradesAnswerOnPageRestAndTools(t *testing.T) {
 	c := s.SecurityClient()
 	x := t.Context()
 	candidate := "8.6.1-1"
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.PutSystem(
 			x,
@@ -54,14 +54,14 @@ func TestUpgradesAnswerOnPageRestAndTools(t *testing.T) {
 		},
 	)
 	list, e := c.ListUpgrades(x, nil)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, list.Groups)
 	assert.Integer(t, 1, list.Hosts)
 	bogus := "bogus"
 	_, f := c.ListUpgrades(x, &client.ListUpgradesParams{Show: &bogus})
 	assert.True(t, validation.Is(f))
 	g, h := c.GetUpgrade(x, "trixie", "tango-utils")
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.Strings(
 		t,
 		[]string{"libtango5", "tango-utils"},

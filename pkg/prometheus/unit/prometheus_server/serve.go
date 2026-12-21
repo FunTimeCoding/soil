@@ -15,12 +15,12 @@ func (s *Server) serve(
 				`{"status":"success","data":{"resultType":"vector","result":[]}}`,
 			),
 		)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 
 		return
 	}
 
 	w.WriteHeader(s.status)
 	_, e := w.Write([]byte(s.body))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

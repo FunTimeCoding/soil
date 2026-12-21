@@ -17,11 +17,11 @@ func TestUntracedClientSendsNoTrace(t *testing.T) {
 	s := upstream_server.New(t)
 	p := stall_client.New().Build()
 	defer p.Close()
-	r, e := requester_tester.New(t, s.URL).WithClient(p.Client()).Exchange(
+	r, e := requester_tester.New(t, s.URL).WithClient(p.ExchangeClient()).Exchange(
 		trace_tester.Context(t, nil),
 		request.Get(constant.RootPath),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	errors.PanicClose(r.Body)
 	assert.String(t, "", s.Last().Header.Get(sentry.SentryTraceHeader))
 	assert.String(t, "", s.Last().Header.Get(sentry.SentryBaggageHeader))
@@ -31,11 +31,11 @@ func TestTracedClientSendsTrace(t *testing.T) {
 	s := upstream_server.New(t)
 	p := stall_client.New().Traced().Build()
 	defer p.Close()
-	r, e := requester_tester.New(t, s.URL).WithClient(p.Client()).Exchange(
+	r, e := requester_tester.New(t, s.URL).WithClient(p.ExchangeClient()).Exchange(
 		trace_tester.Context(t, nil),
 		request.Get(constant.RootPath),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	errors.PanicClose(r.Body)
 	assert.Prefix(
 		t,

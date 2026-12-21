@@ -2,8 +2,8 @@ package security_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/installed"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/installed_package"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
 )
 
 func (o *Tester) LabeledFleet() *Tester {
@@ -19,12 +19,12 @@ func (o *Tester) LabeledFleet() *Tester {
 	} {
 		v := system.New(name, "trixie", 0)
 		v.Labels = labels
-		assert.FatalOnError(
+		assert.NoError(
 			o.t,
 			o.System().Put(
 				v,
-				[]installed.Installed{
-					*installed.New(
+				[]installed_package.Package{
+					*installed_package.New(
 						"libtango5",
 						"8.4.0-1",
 						"tango-utils",

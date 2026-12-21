@@ -23,13 +23,13 @@ func TestClientListsLogsAndReports(t *testing.T) {
 	s.Service().SyncLogCache(t.Context())
 	c := s.Client(generativeConstant.ModelContextTestToken)
 	logs, e := c.GetLogs(t.Context(), &client.GetLogsParams{})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 2, logs.Total)
 	reports, f := c.GetReports(t.Context())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, reports)
 	assert.String(t, "hotel.html", reports[0].FileName)
-	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
 }
 
 func TestRefusedTokenIsError(t *testing.T) {

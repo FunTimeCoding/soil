@@ -6,5 +6,5 @@ func (c *Client) MustDownloadFile(
 	path string,
 	destination string,
 ) {
-	errors.PanicOnError(c.DownloadFile(path, destination))
+	errors.Panic(c.DownloadFile(path, destination))
 }

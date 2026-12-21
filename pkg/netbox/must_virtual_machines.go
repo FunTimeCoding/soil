@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustVirtualMachines(x context.Context) []*virtual_machine.Machine {
 	result, e := c.VirtualMachines(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

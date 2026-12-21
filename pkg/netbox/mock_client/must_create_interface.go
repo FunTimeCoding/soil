@@ -15,7 +15,7 @@ func (c *Client) MustCreateInterface(
 	t netbox.BulkInterfaceRequestType,
 ) *network.Interface {
 	result, e := c.CreateInterface(x, d, name, t)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

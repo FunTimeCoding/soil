@@ -11,7 +11,7 @@ func (c *Client) MustIssue(
 	key string,
 ) *issue.Issue {
 	result, e := c.Issue(x, key)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

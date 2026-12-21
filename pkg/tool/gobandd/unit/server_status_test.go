@@ -20,7 +20,7 @@ func TestStatusReportsPowerAndOperationsOffered(t *testing.T) {
 		t.Context(),
 		&client.GetStatusParams{Instance: new("alfa")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 200, r.StatusCode())
 	assert.String(t, "on", r.JSON200.Power)
 	assert.Strings(

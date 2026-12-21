@@ -19,7 +19,7 @@ func TestPaceSpacesRequests(t *testing.T) {
 
 	for range 3 {
 		_, e := r.Bytes(t.Context(), request.Get("/items"))
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 	}
 
 	assert.True(t, time.Since(start) >= 80*time.Millisecond)
@@ -38,7 +38,7 @@ func TestPaceSpacesRetry(t *testing.T) {
 	r := requester_tester.New(t, s.URL).WithPace(40 * time.Millisecond)
 	start := time.Now()
 	_, e := r.Bytes(t.Context(), request.Get("/items"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, time.Since(start) >= 40*time.Millisecond)
 	assert.Integer(t, 2, s.Count())
 }
@@ -47,7 +47,7 @@ func TestPaceEndsWithItsContext(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer("charlie"))
 	r := requester_tester.New(t, s.URL).WithPace(time.Hour)
 	_, e := r.Bytes(t.Context(), request.Get("/items"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	x, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)
 	defer cancel()
 	_, e = r.Bytes(x, request.Get("/items"))

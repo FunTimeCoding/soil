@@ -16,7 +16,7 @@ func TestPowerIntentServiceKeepsActiveHosts(t *testing.T) {
 	i, e := o.Service().
 		WithPowerIntent().
 		AnsibleInventory(t.Context(), constant.AnsibleField, "", "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		`all:
@@ -29,11 +29,11 @@ func TestPowerIntentServiceKeepsActiveHosts(t *testing.T) {
 		i.Markup(),
 	)
 	machines, e := o.Source.VirtualMachines(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, machines)
 	assert.String(t, "bravo", machines[1].Name)
 	devices, e := o.Source.Devices(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, devices)
 	assert.String(t, "delta", devices[1].Name)
 }
@@ -45,7 +45,7 @@ func TestPowerIntentDaemonKeepsActiveHosts(t *testing.T) {
 		context.Background(),
 		&client.GetAnsibleInventoryParams{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		`all:
@@ -68,7 +68,7 @@ func TestInventoryKeepsEveryHost(t *testing.T) {
 		"",
 		"",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		`all:

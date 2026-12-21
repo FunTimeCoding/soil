@@ -13,7 +13,7 @@ func (s *Service) MustPushDocument(
 	metadata map[string][]string,
 ) string {
 	result, e := s.PushDocument(x, collection, path, body, metadata)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

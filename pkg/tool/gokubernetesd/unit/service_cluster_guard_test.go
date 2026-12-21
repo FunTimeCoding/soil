@@ -42,7 +42,7 @@ func TestOneUnreachableClusterLeavesOthersAnswering(t *testing.T) {
 	_, e := s.ListResources(t.Context(), "test", list)
 	assert.True(t, unavailable.Is(e))
 	_, f := s.ListResources(t.Context(), "lima", list)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 }
 
 func TestClusterThatFailsDiscoveryRecoversOnNextCall(t *testing.T) {
@@ -65,6 +65,6 @@ func TestClusterThatFailsDiscoveryRecoversOnNextCall(t *testing.T) {
 	_, _, e := c.ResolveResource("pod")
 	assert.Error(t, e)
 	_, namespaced, f := c.ResolveResource("pod")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.True(t, namespaced)
 }

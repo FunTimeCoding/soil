@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustContactRoles(x context.Context) []*contact_role.Role {
 	result, e := c.ContactRoles(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

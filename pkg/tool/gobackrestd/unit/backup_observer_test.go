@@ -34,9 +34,9 @@ func TestPollDropsStanzaNoLongerListed(t *testing.T) {
 	)
 	y.MustRegister(o)
 	defer o.Close()
-	o.Poll()
-	o.Poll()
-	assert.FatalOnError(
+	o.Poll(t.Context())
+	o.Poll(t.Context())
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			y,
@@ -73,10 +73,10 @@ func TestFailedReadKeepsLastSample(t *testing.T) {
 	)
 	y.MustRegister(o)
 	defer o.Close()
-	o.Poll()
+	o.Poll(t.Context())
 	failing = true
-	o.Poll()
-	assert.FatalOnError(
+	o.Poll(t.Context())
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			y,

@@ -14,11 +14,11 @@ import (
 func TestRevisionFilesRefuseRelativePath(t *testing.T) {
 	r := repository_tester.New(t)
 	r.Write("alfa.go", "package alfa\n")
-	r.Commit("alfa")
+	r.Commit(t.Context(), "alfa")
 	work, e := os.Getwd()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	relative, f := filepath.Rel(work, r.Clone)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	_, g := git.RevisionFiles(relative, constant.HeadReference, system.IsGoFile)
 	assert.Error(t, g)
 }

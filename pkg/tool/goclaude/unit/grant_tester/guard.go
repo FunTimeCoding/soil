@@ -23,17 +23,17 @@ func (r *Tester) Guard(
 			ToolInput:         request.ToolInput{Command: command},
 		},
 	)
-	assert.FatalOnError(r.t, e)
+	assert.NoError(r.t, e)
 	path := filepath.Join(r.t.TempDir(), "input.json")
-	assert.FatalOnError(r.t, os.WriteFile(path, raw, 0600))
+	assert.NoError(r.t, os.WriteFile(path, raw, 0600))
 	input, f := os.Open(path)
-	assert.FatalOnError(r.t, f)
+	assert.NoError(r.t, f)
 	previous := os.Stdin
 	os.Stdin = input
 	r.t.Cleanup(
 		func() {
 			os.Stdin = previous
-			assert.FatalOnError(r.t, input.Close())
+			assert.NoError(r.t, input.Close())
 		},
 	)
 

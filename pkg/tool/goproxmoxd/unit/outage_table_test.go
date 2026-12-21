@@ -16,7 +16,7 @@ import (
 
 func TestOperationsOnInstanceOutage(t *testing.T) {
 	spec, e := server.GetSpec()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	outage_tester.New(t).Operations(
 		func(r *memory.Memory) (*model_context_server.Server, func() error) {
 			return outage_server.New(
@@ -41,7 +41,7 @@ func TestOperationsOnInstanceOutage(t *testing.T) {
 
 func TestOperationsOnNetboxOutage(t *testing.T) {
 	spec, e := server.GetSpec()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	outage_tester.New(t).Operations(
 		func(r *memory.Memory) (*model_context_server.Server, func() error) {
 			return outage_server.New(t, r, gonetboxdConstant.Identity.Name())

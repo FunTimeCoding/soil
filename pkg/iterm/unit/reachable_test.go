@@ -13,7 +13,7 @@ import (
 )
 
 func TestAnsweringBridgeIsReachable(t *testing.T) {
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		iterm_tester.New(t, http.StatusOK, `{"sessions":[]}`).Reachable(
 			t.Context(),

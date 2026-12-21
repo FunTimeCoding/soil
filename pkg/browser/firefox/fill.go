@@ -1,18 +1,21 @@
 package firefox
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/browser/firefox/element"
 )
 
 func (c *Client) Fill(
+	x context.Context,
 	identifier int,
 	selector string,
 	value string,
 	direct bool,
 ) (*element.Element, error) {
 	r, e := c.send(
+		x,
 		"fill",
 		map[string]any{
 			"tab_id":   identifier,

@@ -18,7 +18,7 @@ func (o *Tester) AwaitImmediateQueue(
 		callsign,
 		constant.ChannelHold,
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return drained
 }

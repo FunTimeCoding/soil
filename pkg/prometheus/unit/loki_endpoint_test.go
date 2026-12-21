@@ -30,7 +30,7 @@ func TestQueryRangeSendsWindow(t *testing.T) {
 		end,
 		5,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	r := s.Last()
 	assert.String(t, "/loki/api/v1/query_range", r.URL.Path)
 	assert.String(t, `{namespace="alfa"}`, r.URL.Query().Get("query"))
@@ -81,7 +81,7 @@ func TestPushPostsStreams(t *testing.T) {
 	)
 	v := stream.New(map[string]string{"application": "delta"})
 	v.Add(time.Unix(300, 0), "echo")
-	assert.FatalOnError(t, loki_tester.New(t, s.URL).Push(t.Context(), v))
+	assert.NoError(t, loki_tester.New(t, s.URL).Push(t.Context(), v))
 	r := s.Last()
 	assert.String(t, http.MethodPost, r.Method)
 	assert.String(t, "/loki/api/v1/push", r.URL.Path)
@@ -91,7 +91,7 @@ func TestPushPostsStreams(t *testing.T) {
 		r.Header.Get(webConstant.ContentTypeHeader),
 	)
 	b, e := io.ReadAll(r.Body)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, `"application":"delta"`, string(b))
 	assert.StringContains(t, `"echo"`, string(b))
 }

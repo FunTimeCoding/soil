@@ -13,12 +13,12 @@ func TestNavigateTargetsFirstTab(t *testing.T) {
 	o := service_tester.New(t)
 	o.Client.AddContext("alfa", "about:blank")
 	o.Client.AddContext("bravo", "about:blank")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Service().Navigate(t.Context(), "", "https://alfa.example/"),
 	)
 	tabs, e := o.Client.Tree(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "https://alfa.example/", tabs[0].Locator)
 	assert.String(t, "about:blank", tabs[1].Locator)
 }
@@ -27,12 +27,12 @@ func TestNavigateTargetsNamedTab(t *testing.T) {
 	o := service_tester.New(t)
 	o.Client.AddContext("alfa", "about:blank")
 	o.Client.AddContext("bravo", "about:blank")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Service().Navigate(t.Context(), "bravo", "https://bravo.example/"),
 	)
 	tabs, e := o.Client.Tree(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "about:blank", tabs[0].Locator)
 	assert.String(t, "https://bravo.example/", tabs[1].Locator)
 }
@@ -69,7 +69,7 @@ func TestEvaluateReturnsResult(t *testing.T) {
 	o.Client.AddContext("alfa", "about:blank")
 	o.Client.SetResult("1+2", `{"type":"number","value":3}`)
 	result, e := o.Service().Evaluate(t.Context(), "", "1+2")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, `{"type":"number","value":3}`, string(result))
 }
 
@@ -84,9 +84,9 @@ func TestScreenshotSavesImage(t *testing.T) {
 	o := service_tester.New(t)
 	o.Client.AddContext("alfa", "about:blank")
 	path, e := o.Service().Screenshot(t.Context(), "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Suffix(t, "ladybird_alfa.png", path)
 	b, f := os.ReadFile(path)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "png", string(b))
 }

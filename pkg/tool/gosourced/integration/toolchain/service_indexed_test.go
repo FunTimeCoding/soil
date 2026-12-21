@@ -39,7 +39,7 @@ func TestIndexedFindReferencesMatchesFullLoad(t *testing.T) {
 		"NewServer",
 		"",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		`[{"file":"alfa/server.go","line":14,"package":"example/alfa"},{"file":"alfa/server_test.go","line":6,"package":"example/alfa"},{"file":"bravo/external_test.go","line":9,"package":"example/bravo_test"},{"file":"bravo/use.go","line":6,"package":"example/bravo"}]`,
@@ -57,7 +57,7 @@ func TestFieldReferencesCrossTestVariant(t *testing.T) {
 			"Port",
 			"Server",
 		)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		assert.String(
 			t,
 			`[{"file":"bravo/use.go","line":9,"package":"example/bravo"},{"file":"charlie/unit/only_test.go","line":9,"package":"example/charlie/unit"},{"file":"echo/pool.go","line":6,"package":"example/echo"},{"file":"echo/pool.go","line":6,"package":"example/echo"}]`,

@@ -23,7 +23,7 @@ func TestMoveConstant(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	_, e = os.Stat(filepath.Join(o.Directory, "pkg/target/constant.go"))
 	assert.True(t, os.IsNotExist(e))
@@ -52,7 +52,7 @@ func TestMoveIntoReferenced(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	moved := o.Read("pkg/target/constant/constant.go")
 	rewrite_tester.New(t).Formatted(moved)
@@ -79,7 +79,7 @@ func TestMoveCrossPackage(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	run := o.Read("pkg/target/run.go")
 	rewrite_tester.New(t).Formatted(run)
@@ -103,7 +103,7 @@ func TestMoveAlias(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	caller := o.Read("pkg/caller/run.go")
 	rewrite_tester.New(t).Formatted(caller)
@@ -128,7 +128,7 @@ func TestMoveCreateRefused(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "not found")
 }
@@ -145,7 +145,7 @@ func TestMoveCreate(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	moved := o.Read("pkg/target/constant/constant.go")
 	rewrite_tester.New(t).Formatted(moved)
@@ -168,7 +168,7 @@ func TestMoveCollision(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "already exists")
 }
@@ -185,7 +185,7 @@ func TestMoveCycle(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "cycle")
 }
@@ -205,7 +205,7 @@ func TestMoveIntoImporterOnlyOfMovedSymbol(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(
 		t,
@@ -229,7 +229,7 @@ func TestMoveIntoImporterOfSourceWithoutCycle(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(
 		t,
@@ -258,7 +258,7 @@ func TestMoveCycleThroughImporterLosingSource(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "example/pkg/relay")
 }
@@ -278,7 +278,7 @@ func TestMoveCycleThroughCarriedImport(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(
 		t,
@@ -302,7 +302,7 @@ func TestMoveSymbolQualifiesSibling(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	rewrite_tester.New(t).FixedContains("prefix → Prefix", r)
 	assert.StringContains(
@@ -330,7 +330,7 @@ func TestMoveGroup(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	source := o.Read("pkg/target/constant.go")
 	rewrite_tester.New(t).Formatted(source)
@@ -356,7 +356,7 @@ func TestMoveFunction(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	_, e = os.Stat(filepath.Join(o.Directory, "pkg/target/is_valid.go"))
 	assert.True(t, os.IsNotExist(e))

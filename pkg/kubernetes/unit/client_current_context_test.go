@@ -16,7 +16,7 @@ func TestClientTakesCurrentContextFromItsConfiguration(t *testing.T) {
 	other := filepath.Join(d, "other")
 
 	for name, current := range map[string]string{path: "alfa", other: "bravo"} {
-		assert.FatalOnError(
+		assert.NoError(
 			t,
 			os.WriteFile(
 				name,

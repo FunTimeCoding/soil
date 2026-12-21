@@ -16,14 +16,14 @@ func (s *Service) Reply(
 	return peer.GuardedWrite(
 		x,
 		s.guard,
-		func(context.Context) (*message.Message, error) {
-			m, e := s.discord.Message(channel, original)
+		func(y context.Context) (*message.Message, error) {
+			m, e := s.discord.Message(y, channel, original)
 
 			if e != nil {
 				return nil, e
 			}
 
-			return s.discord.Reply(m, text)
+			return s.discord.Reply(y, m, text)
 		},
 	)
 }

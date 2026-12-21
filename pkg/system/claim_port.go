@@ -12,7 +12,7 @@ func ClaimPort() (int, net.Listener) {
 		constant.Transmission,
 		net.JoinHostPort(webConstant.Loopback, constant.AnyPort),
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return l.Addr().(*net.TCPAddr).Port, l
 }

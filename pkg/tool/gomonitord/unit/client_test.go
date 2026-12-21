@@ -29,7 +29,7 @@ func TestClientClaimsReleasesAndStreams(t *testing.T) {
 	events := make(chan []client.Claim, 8)
 	ended := make(chan error, 1)
 	b, e := c.Listen(x)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	defer soilErrors.LogClose(b)
 	go func() {
 		ended <- gomonitord.ReadClaims(
@@ -39,12 +39,12 @@ func TestClientClaimsReleasesAndStreams(t *testing.T) {
 	}()
 	assert.Count(t, 0, assert.Signalled(t, events))
 	put, f := c.PutClaim(x, "jira-ABC-1", "alfa@host.example")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "alfa@host.example", put.Owner)
 	claimed := assert.Signalled(t, events)
 	assert.Count(t, 1, claimed)
 	assert.String(t, "alfa@host.example", claimed[0].Owner)
-	assert.FatalOnError(t, c.DeleteClaim(x, "jira-ABC-1", "alfa@host.example"))
+	assert.NoError(t, c.DeleteClaim(x, "jira-ABC-1", "alfa@host.example"))
 	assert.Count(t, 0, assert.Signalled(t, events))
 	cancel()
 	assert.True(t, errors.Is(assert.Signalled(t, ended), context.Canceled))

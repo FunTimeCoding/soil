@@ -5,10 +5,10 @@ import (
 	"strings"
 )
 
-func (r *Runner) gitRevision(reference string) string {
+func (r *Runner) gitRevision(x context.Context, reference string) string {
 	c := r.newRun()
 	c.Directory = r.cloneDirectory
-	c.Start(context.Background(), "git", "rev-parse", reference)
+	c.Start(x, "git", "rev-parse", reference)
 
 	return strings.TrimSpace(c.OutputString)
 }

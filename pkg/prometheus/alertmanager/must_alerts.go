@@ -17,7 +17,7 @@ func (c *Client) MustAlerts(
 	r *rule_list.List,
 ) ([]*alert.Alert, *statistic.Statistic) {
 	v, s, e := c.Alerts(x, p, f, r)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return v, s
 }

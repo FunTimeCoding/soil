@@ -32,7 +32,7 @@ func TestRenameRefusedWhenFileKeepsChangingBeforeCommit(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	assert.String(
 		t,
@@ -68,7 +68,7 @@ func TestRenameRunsAgainAfterFileChangedOnce(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(
 		t,
@@ -105,7 +105,7 @@ func TestRenameCommitsPastChangeOutsideReach(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringNotContains(
 		t,
@@ -142,7 +142,7 @@ func TestRenameRefusedWhenPackageStartsImportingTarget(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	assert.StringContains(
 		t,
@@ -173,7 +173,7 @@ func TestRenameRefusedWhenReplacingModuleChangesBeforeCommit(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	assert.StringContains(
 		t,
@@ -207,7 +207,7 @@ func TestRenameCommitsPastReplacingModuleChangeOutsideReach(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(t, "lib.Write(\"a\")", o.Read("pkg/user/user.go"))
 }
@@ -232,7 +232,7 @@ func TestRenameCommitsWhenNothingChanged(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.True(t, called)
 	assert.StringContains(

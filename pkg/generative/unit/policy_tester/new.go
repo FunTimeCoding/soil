@@ -18,7 +18,7 @@ func New(t *testing.T) *Tester {
 		constant.FixtureDocumentDirectory,
 		constant.SettingsDirectory,
 	} {
-		assert.FatalOnError(t, os.MkdirAll(filepath.Join(root, d), 0o755))
+		assert.NoError(t, os.MkdirAll(filepath.Join(root, d), 0o755))
 	}
 
 	b, e := json.Marshal(
@@ -26,8 +26,8 @@ func New(t *testing.T) *Tester {
 			"permissions": map[string]any{"allow": constant.FixtureAllowlist},
 		},
 	)
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(t, os.WriteFile(settingPath(root), b, 0o644))
+	assert.NoError(t, e)
+	assert.NoError(t, os.WriteFile(settingPath(root), b, 0o644))
 
 	return &Tester{Root: root, Scratchpad: t.TempDir(), t: t}
 }

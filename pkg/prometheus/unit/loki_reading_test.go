@@ -36,7 +36,7 @@ func TestStreamLabelsKeptWhole(t *testing.T) {
 		time.Unix(200, 0),
 		5,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	v, _ := message.NewSlice(r)
 	assert.Count(t, 1, v)
 	assert.String(t, "bravo", v[0].Labels["source"])
@@ -55,7 +55,7 @@ func TestMetricQueryKeepsSample(t *testing.T) {
 		t.Context(),
 		`sum by (namespace) (count_over_time({namespace="alfa"}[5m]))`,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "vector", r.ResultType)
 	assert.String(t, "alfa", r.Result[0].Metric[constant.NamespaceLabel])
 	assert.String(t, "3", r.Result[0].Value[1].(string))
@@ -74,7 +74,7 @@ func TestSeriesLabelsAnswerEachSet(t *testing.T) {
 		time.Unix(100, 0),
 		time.Unix(200, 0),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, v)
 	r := s.Last()
 	assert.String(t, "/loki/api/v1/series", r.URL.Path)
@@ -90,7 +90,7 @@ func TestReachableAsksBuildInformation(t *testing.T) {
 		t,
 		upstream_server.WithAnswer(`{"version":"3.6.0"}`),
 	)
-	assert.FatalOnError(t, loki_tester.New(t, s.URL).Reachable(t.Context()))
+	assert.NoError(t, loki_tester.New(t, s.URL).Reachable(t.Context()))
 	assert.String(t, "/loki/api/v1/status/buildinfo", s.Last().URL.Path)
 }
 
@@ -107,7 +107,7 @@ func TestLokiWithoutCredentialsSendsNoAuthorization(t *testing.T) {
 	)
 	t.Cleanup(c.Close)
 	_, e := c.Labels(t.Context(), time.Unix(100, 0), time.Unix(200, 0))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, _, okay := s.Last().BasicAuth()
 	assert.False(t, okay)
 }

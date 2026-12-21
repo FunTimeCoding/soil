@@ -34,7 +34,7 @@ func Find(c *shell_script.Call) *Call {
 	}
 
 	subcommand, literal := shell_script.Argument(words[0])
-	result := New(subcommand, literal, words[1:], c.FromInput)
+	result := New(subcommand, literal, words[1:], c.ArgumentsHidden)
 	result.topLevel = c.TopLevel
 
 	return result

@@ -28,26 +28,26 @@ func TestMockListsSeededUpgradesLikeDaemon(t *testing.T) {
 		},
 	)
 	all, e := m.ListUpgrades(x, nil)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, all.Groups)
 	assert.Integer(t, 1, all.Hosts)
 	kernel := true
 	k, f := m.ListUpgrades(x, &client.ListUpgradesParams{Kernel: &kernel})
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "linux", k.Groups[0].Source)
 	trixie := "trixie"
 	none, g := m.ListUpgrades(x, &client.ListUpgradesParams{Release: &trixie})
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 0, none.Groups)
 	elsewhere := "golf"
 	missed, j := m.ListUpgrades(
 		x,
 		&client.ListUpgradesParams{Search: &elsewhere},
 	)
-	assert.FatalOnError(t, j)
+	assert.NoError(t, j)
 	assert.Count(t, 0, missed.Groups)
 	one, h := m.GetUpgrade(x, "bookworm", "victor")
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.String(t, "foxtrot", one.Hosts[0].Name)
 	_, i := m.GetUpgrade(x, "bookworm", "romeo")
 	assert.True(t, not_found.Is(i))

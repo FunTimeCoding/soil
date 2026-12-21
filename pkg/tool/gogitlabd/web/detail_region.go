@@ -15,7 +15,7 @@ func (s *Server) detailRegion(
 	requested int64,
 ) gomponents.Node {
 	v, e := s.service.PipelineView(x, instance, project, pipeline, requested)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return pipeline_page.New(v).Detail()
 }

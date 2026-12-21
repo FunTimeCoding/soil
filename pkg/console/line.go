@@ -7,5 +7,5 @@ import (
 
 func Line(a ...any) {
 	_, e := fmt.Println(a...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

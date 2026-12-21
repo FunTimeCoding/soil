@@ -3,7 +3,7 @@ package dashboard
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/peer"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/export"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/external/grafana_dashboard"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/exported"
 )
 
@@ -23,5 +23,5 @@ func (s *Service) Export(
 		return nil, f
 	}
 
-	return export.New(identifier, d.Model, home == identifier)
+	return grafana_dashboard.Export(identifier, d.Model, home == identifier)
 }

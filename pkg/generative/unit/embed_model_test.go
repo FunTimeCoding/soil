@@ -24,7 +24,7 @@ func TestOpenAIClientSendsItsModel(t *testing.T) {
 	c := openai.NewBase(join.Empty(s.URL, "/v1"), "nomic-embed-text-v1.5.f16")
 	defer c.Close()
 	_, e := c.Embed(t.Context(), []string{"alfa"})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "nomic-embed-text-v1.5.f16", embedding_tester.Model(s))
 }
 
@@ -39,7 +39,7 @@ func TestOpenAIClientRequestsFloatVectors(t *testing.T) {
 	c := openai.NewBase(join.Empty(s.URL, "/v1"), "nomic-embed-text-v1.5.f16")
 	defer c.Close()
 	v, e := c.Embed(t.Context(), []string{"alfa"})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "float", embedding_tester.EncodingFormat(s))
 	assert.Any(t, [][]float32{{0.5}}, v)
 }
@@ -54,7 +54,7 @@ func TestOllamaClientSendsItsModel(t *testing.T) {
 		s.URL,
 		ollama.WithEmbedModel("nomic-embed-text:v1.5"),
 	).Embed(t.Context(), []string{"alfa"})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "nomic-embed-text:v1.5", embedding_tester.Model(s))
 }
 
@@ -64,7 +64,7 @@ func TestOllamaClientWithoutModelSendsDefault(t *testing.T) {
 		upstream_server.WithAnswer(`{"embeddings":[[0.5]]}`),
 	)
 	_, e := ollama_tester.New(t, s.URL).Embed(t.Context(), []string{"alfa"})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "nomic-embed-text", embedding_tester.Model(s))
 }
 

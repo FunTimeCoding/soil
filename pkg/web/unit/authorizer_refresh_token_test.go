@@ -13,9 +13,9 @@ import (
 func TestRefreshTokenOpensItsDaemon(t *testing.T) {
 	o := refresh_token_tester.New(t)
 	token, e := o.Token(o.Authorizer(t.TempDir(), o.Store))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	verified, f := o.Gate.VerifyAccessToken(token, "bravo")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, o.Gate.AdministratorIdentifier(), verified.Subject)
 }
 
@@ -23,9 +23,9 @@ func TestRefreshTokenCacheServesAnotherProcess(t *testing.T) {
 	o := refresh_token_tester.New(t)
 	directory := t.TempDir()
 	token, e := o.Token(o.Authorizer(directory, o.Store))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	again, f := o.Token(o.Authorizer(directory, o.Store))
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, token, again)
 	assert.Count(t, 1, o.Store.Saved())
 }
@@ -51,21 +51,21 @@ func TestRefreshTokenParallelRefreshesKeepSignIn(t *testing.T) {
 	close(failures)
 
 	for e := range failures {
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 	}
 
 	_, e := o.Token(o.Authorizer(t.TempDir(), o.Store))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 }
 
 func TestRefreshTokenFinishesRefreshItsCallerLeft(t *testing.T) {
 	o := refresh_token_tester.New(t)
 	a := o.Authorizer(t.TempDir(), o.Store)
 	_, e := o.Token(a)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	x, cancel := context.WithCancel(t.Context())
 	cancel()
-	assert.FatalOnError(t, a.Renew(x))
+	assert.NoError(t, a.Renew(x))
 	assert.Count(t, 2, o.Store.Saved())
 }
 
@@ -74,7 +74,11 @@ func TestRefreshTokenWithoutSignInNamesLogin(t *testing.T) {
 	_, e := o.Token(o.Authorizer(t.TempDir(), mock_token_store.New(nil)))
 	assert.String(
 		t,
-		join.Empty("not signed in at ", o.Gate.Issuer(), ": run gogate login"),
+		join.Empty(
+			"not authenticated at ",
+			o.Gate.Issuer(),
+			": run gogate login",
+		),
 		e.Error(),
 	)
 }

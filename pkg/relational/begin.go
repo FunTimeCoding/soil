@@ -7,7 +7,7 @@ import (
 
 func (d *Database) Begin() pgx.Tx {
 	result, e := d.client.Begin(d.context)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

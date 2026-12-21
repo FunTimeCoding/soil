@@ -1,12 +1,14 @@
 package service
 
 import (
+	"context"
 	browserConstant "github.com/funtimecoding/soil/pkg/browser/constant"
 	"github.com/funtimecoding/soil/pkg/browser/firefox/element"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 )
 
 func (s *Service) Fill(
+	x context.Context,
 	identifier int,
 	selector string,
 	value string,
@@ -16,5 +18,5 @@ func (s *Service) Fill(
 		return nil, validation.New(browserConstant.FirefoxSelectorRequired)
 	}
 
-	return s.client.Fill(identifier, selector, value, direct)
+	return s.client.Fill(x, identifier, selector, value, direct)
 }

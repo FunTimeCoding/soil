@@ -31,7 +31,7 @@ func TestClientHostCommandReturnsRun(t *testing.T) {
 	)
 	defer c.Close()
 	result, e := c.PostHostCommand(t.Context(), "alfa", "bravo", "charlie")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(
 		t,
 		client.HostCommandRun{
@@ -67,7 +67,7 @@ func TestClientHostCommandWithoutHostSendsNone(t *testing.T) {
 	)
 	defer c.Close()
 	_, e := c.PostHostCommand(t.Context(), "alfa", "", "charlie")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, `{"command":"alfa","source":"charlie"}`, s.LastBody())
 }
 

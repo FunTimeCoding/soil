@@ -15,7 +15,7 @@ func (s *Store) SetSourceType(
 			collection,
 			pathPrefix,
 		)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 
 		return
 	}
@@ -28,5 +28,5 @@ func (s *Store) SetSourceType(
 		pathPrefix,
 		sourceType,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

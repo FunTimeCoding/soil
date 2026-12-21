@@ -39,7 +39,7 @@ func (o *Tester) Serve(
 	s := model_context_server.New(
 		o.t,
 		&p.Web,
-		model_context_server.WithSignOn(),
+		model_context_server.WithAuthentication(),
 	)
 	d := daemon.New(
 		p,
@@ -56,7 +56,7 @@ func (o *Tester) Serve(
 			web.BearerEditor(generativeConstant.ModelContextTestToken),
 		),
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result, r
 }

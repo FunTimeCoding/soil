@@ -66,7 +66,7 @@ func typedStages(
 	l.Overlay = parent.Overlay()
 	l.Source = load_source.New(l.Overlay)
 	loaded, set, e := resolve.Load(l, work...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	if failures := loadFailures(o.Root, loaded); len(failures.Entries) > 0 {
 		failures.Header = lint.HeaderLine(

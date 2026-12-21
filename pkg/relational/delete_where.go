@@ -7,5 +7,5 @@ func (d *Database) DeleteWhere(
 	query string,
 	a ...any,
 ) {
-	errors.PanicOnError(d.Mapper().Where(query, a...).Delete(t).Error)
+	errors.Panic(d.Mapper().Where(query, a...).Delete(t).Error)
 }

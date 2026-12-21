@@ -1,6 +1,6 @@
 package raid_log_watcher
 
 func (w *Watcher) Close() {
-	w.cancel()
+	w.scope.Cancel()
 	w.running.Wait()
 }

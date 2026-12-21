@@ -9,7 +9,7 @@ import (
 
 func (o *Origin) Seed(source string) string {
 	o.t.Helper()
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		filepath.WalkDir(
 			source,

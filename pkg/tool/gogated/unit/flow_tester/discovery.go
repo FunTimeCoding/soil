@@ -13,7 +13,7 @@ func (o *Tester) Discovery() *response.Discovery {
 	defer errors.PanicClose(r.Body)
 	assert.Integer(o.t, 200, r.StatusCode)
 	var d response.Discovery
-	assert.FatalOnError(o.t, json.NewDecoder(r.Body).Decode(&d))
+	assert.NoError(o.t, json.NewDecoder(r.Body).Decode(&d))
 
 	return &d
 }

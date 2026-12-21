@@ -7,21 +7,21 @@ func (s *Store) Prune() int64 {
 		`DELETE FROM embedding
 		WHERE NOT EXISTS (SELECT 1 FROM document d WHERE d.hash = embedding.hash)`,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	_, e = s.database.Exec(
 		`DELETE FROM embedding_failure
 		WHERE NOT EXISTS (
 			SELECT 1 FROM document d WHERE d.hash = embedding_failure.hash
 		)`,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	r, e := s.database.Exec(
 		`DELETE FROM content
 		WHERE NOT EXISTS (SELECT 1 FROM document d WHERE d.hash = content.hash)`,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	result, f := r.RowsAffected()
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	return result
 }

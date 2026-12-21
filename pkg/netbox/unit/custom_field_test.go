@@ -20,7 +20,7 @@ func TestChoiceSetSendsValueLabelPairs(t *testing.T) {
 	)
 	defer c.Close()
 	v, e := c.CreateChoiceSet(t.Context(), "alfa", []string{"bravo", "charlie"})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(
 		t,
 		map[string]any{
@@ -52,7 +52,7 @@ func TestSelectionFieldTargetsDevicesAndVirtualMachines(t *testing.T) {
 		"alfa",
 		[]string{constant.DeviceObject, constant.VirtualMachineObject},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(
 		t,
 		map[string]any{
@@ -86,7 +86,7 @@ func TestTextFieldOnServicesCarriesNoChoiceSet(t *testing.T) {
 		"Echo",
 		[]string{constant.ServiceObject},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(
 		t,
 		map[string]any{
@@ -110,7 +110,7 @@ func TestAddedChoiceSetChoiceSentWithWholeList(t *testing.T) {
 	)
 	defer c.Close()
 	_, e := c.AddChoiceSetChoice(t.Context(), "alfa", "delta")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(
 		t,
 		map[string]any{
@@ -135,7 +135,7 @@ func TestPresentChoiceSetChoiceAddedWithoutWrite(t *testing.T) {
 	)
 	defer c.Close()
 	v, e := c.AddChoiceSetChoice(t.Context(), "alfa", "bravo")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Nil(t, r.Patched)
 	assert.Strings(t, []string{"bravo", "charlie"}, v.Choices)
 }
@@ -151,7 +151,7 @@ func TestRemovedChoiceSetChoiceSentWithRestOfList(t *testing.T) {
 	)
 	defer c.Close()
 	_, e := c.RemoveChoiceSetChoice(t.Context(), "alfa", "bravo")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(
 		t,
 		map[string]any{"extra_choices": []any{[]any{"charlie", "charlie"}}},
@@ -170,7 +170,7 @@ func TestAbsentChoiceSetChoiceRemovedWithoutWrite(t *testing.T) {
 	)
 	defer c.Close()
 	v, e := c.RemoveChoiceSetChoice(t.Context(), "alfa", "delta")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Nil(t, r.Patched)
 	assert.Strings(t, []string{"bravo", "charlie"}, v.Choices)
 }

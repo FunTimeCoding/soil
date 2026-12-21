@@ -12,7 +12,7 @@ func (c *Client) MustLatestEvent(
 	issueIdentifier string,
 ) *response.Event {
 	result, e := c.LatestEvent(x, organization, issueIdentifier)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

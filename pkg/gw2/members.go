@@ -7,7 +7,7 @@ import (
 
 func (c *Client) Members(identifier string) []*gw2api.GuildMember {
 	result, e := c.client.GuildMembers(identifier)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

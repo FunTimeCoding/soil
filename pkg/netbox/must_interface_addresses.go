@@ -11,7 +11,7 @@ func (c *Client) MustInterfaceAddresses(
 	interfaceIdentifier int64,
 ) internet_address_list.List {
 	result, e := c.InterfaceAddresses(x, interfaceIdentifier)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

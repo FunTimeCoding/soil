@@ -40,5 +40,5 @@ func TestDialErrorTimeoutBecomesTimeout(t *testing.T) {
 func TestDialErrorLeavesOtherErrorsUntouched(t *testing.T) {
 	e := errors.New("command terminated with exit code 1")
 	assert.True(t, dial_error.Translate(e, "alfa") == e)
-	assert.FatalOnError(t, dial_error.Translate(nil, "alfa"))
+	assert.NoError(t, dial_error.Translate(nil, "alfa"))
 }

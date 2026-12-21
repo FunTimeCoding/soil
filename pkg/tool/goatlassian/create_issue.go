@@ -71,8 +71,8 @@ func createIssue(
 		"",
 		"additional fields as a JSON object",
 	)
-	errors.PanicOnError(result.MarkFlagRequired("project"))
-	errors.PanicOnError(result.MarkFlagRequired("type"))
+	errors.Panic(result.MarkFlagRequired("project"))
+	errors.Panic(result.MarkFlagRequired("type"))
 
 	return result
 }

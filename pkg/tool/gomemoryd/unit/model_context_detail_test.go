@@ -164,7 +164,7 @@ func TestSearchMemoriesCompactByDefault(t *testing.T) {
 		map[string]any{constant.Query: "retry"},
 	)
 	var results []map[string]any
-	assert.FatalOnError(t, json.Unmarshal([]byte(raw), &results))
+	assert.NoError(t, json.Unmarshal([]byte(raw), &results))
 	assert.Count(t, 1, results)
 	assert.String(t, "retry policy", results[0][constant.MemoryName].(string))
 
@@ -190,7 +190,7 @@ func TestSearchMemoriesDetailCarriesType(t *testing.T) {
 		map[string]any{constant.Query: "retry", constant.Detail: true},
 	)
 	var results []map[string]any
-	assert.FatalOnError(t, json.Unmarshal([]byte(raw), &results))
+	assert.NoError(t, json.Unmarshal([]byte(raw), &results))
 	assert.Count(t, 1, results)
 	assert.String(t, "feedback", results[0][constant.Type].(string))
 }
@@ -218,7 +218,7 @@ func TestGetMemoryManyReturnsArray(t *testing.T) {
 		map[string]any{constant.MemoryIdentifiers: "1, 2"},
 	)
 	var results []map[string]any
-	assert.FatalOnError(t, json.Unmarshal([]byte(raw), &results))
+	assert.NoError(t, json.Unmarshal([]byte(raw), &results))
 	assert.Count(t, 2, results)
 	assert.String(t, "first", results[0][constant.MemoryName].(string))
 	assert.String(t, "second", results[1][constant.MemoryName].(string))

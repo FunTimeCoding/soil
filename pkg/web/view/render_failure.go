@@ -18,7 +18,7 @@ func (v *View) renderFailure(
 	if v.IsExtendedRequest(q) {
 		w.Header().Set(constant.NotificationItemHeader, "true")
 		w.WriteHeader(status)
-		errors.LogOnError(item.Render(w))
+		errors.Log(item.Render(w))
 
 		return
 	}
@@ -29,5 +29,5 @@ func (v *View) renderFailure(
 		WithPath(q.URL.Path).
 		WithContent(item).
 		Render()
-	errors.LogOnError(page.Render(w))
+	errors.Log(page.Render(w))
 }

@@ -11,7 +11,7 @@ type RegistryForge interface {
 	RegistryRepositories(
 		x context.Context,
 		project int64,
-		panicOnForbidden bool,
+		panicForbidden bool,
 	) ([]*registry_repository.Repository, error)
 	DeleteRegistryRepository(
 		x context.Context,
@@ -58,12 +58,12 @@ type RegistryForge interface {
 	MustPackages(
 		x context.Context,
 		project int64,
-		panicOnForbidden bool,
+		panicForbidden bool,
 	) []*gitlab.Package
 	MustRegistryRepositories(
 		x context.Context,
 		project int64,
-		panicOnForbidden bool,
+		panicForbidden bool,
 	) []*registry_repository.Repository
 	PackageFiles(
 		x context.Context,
@@ -73,6 +73,6 @@ type RegistryForge interface {
 	Packages(
 		x context.Context,
 		project int64,
-		panicOnForbidden bool,
+		panicForbidden bool,
 	) ([]*gitlab.Package, error)
 }

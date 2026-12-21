@@ -26,7 +26,7 @@ func createVirtualMachine(
 		},
 	}
 	result.Flags().StringVar(&cluster, "cluster", "", "cluster name (required)")
-	errors.PanicOnError(result.MarkFlagRequired("cluster"))
+	errors.Panic(result.MarkFlagRequired("cluster"))
 
 	return result
 }

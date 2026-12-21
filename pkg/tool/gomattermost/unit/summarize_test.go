@@ -36,7 +36,7 @@ func TestEachThreadCarriesSummaryOfItsOwnLog(t *testing.T) {
 		"juliett",
 		time.Now(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, result)
 	assert.String(t, "alfa is down", result[0].Thread.Root.Message)
 	assert.String(t, "kilo", result[0].Summary)
@@ -61,7 +61,7 @@ func TestNothingUnresolvedIsEmptyList(t *testing.T) {
 		"juliett",
 		time.Now(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "[]", string(notation.Marshal(result)))
 	assert.Count(t, 0, o.Prompts)
 }

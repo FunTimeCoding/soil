@@ -18,8 +18,13 @@ func Connect(
 		strings.Replace(address, "http://", "ws://", 1),
 		nil,
 	)
-	assert.FatalOnError(t, e)
-	result := &Extension{connection: c, replies: map[string]*message.Reply{}}
+	assert.NoError(t, e)
+	c.SetReadLimit(-1)
+	result := &Extension{
+		connection: c,
+		replies:    map[string]*message.Reply{},
+		withheld:   map[string]bool{},
+	}
 	t.Cleanup(result.Disconnect)
 	go result.serve(t)
 

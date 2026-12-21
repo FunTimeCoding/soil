@@ -15,7 +15,7 @@ func (s *Server) certificates(
 	_ *http.Request,
 ) {
 	result, e := s.service.Certificates(certificate_filter.New())
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	s.view.RenderPage(
 		w,
 		constant.CertificatesTitle,

@@ -15,7 +15,7 @@ Any Go code:
 - `comments.md` - which comments to delete, move to a design doc, or keep
 - `error-handling/` - the principle in the README, a leaf per boundary: mcp,
   rest, external-api, infrastructure
-- `stdlib-wrappers.md` - the PanicOnError wrappers for filesystem, JSON and
+- `stdlib-wrappers.md` - the `errors.Panic` wrappers for filesystem, JSON and
   time calls
 - `locator.md` - the fluent URL builder, for every URL
 - `package-design.md` - one type with methods per package, and when to split
@@ -71,4 +71,3 @@ Build and CI:
   infrastructure stays in that consumer
 - `graft/` - code in languages other than Go, one directory per language
 - `doc/ai/runbook/` - the runbooks behind the plugin skills
-- `doc/ai/seed/` - open work across sessions

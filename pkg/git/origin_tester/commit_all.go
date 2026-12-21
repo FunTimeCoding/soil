@@ -11,8 +11,8 @@ import (
 func (o *Origin) commitAll(message string) string {
 	o.t.Helper()
 	w, e := o.repository.Worktree()
-	assert.FatalOnError(o.t, e)
-	assert.FatalOnError(o.t, w.AddWithOptions(&git.AddOptions{All: true}))
+	assert.NoError(o.t, e)
+	assert.NoError(o.t, w.AddWithOptions(&git.AddOptions{All: true}))
 	hash, f := w.Commit(
 		message,
 		&git.CommitOptions{
@@ -23,7 +23,7 @@ func (o *Origin) commitAll(message string) string {
 			},
 		},
 	)
-	assert.FatalOnError(o.t, f)
+	assert.NoError(o.t, f)
 
 	return hash.String()[:constant.HashLength]
 }

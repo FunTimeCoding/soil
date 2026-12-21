@@ -31,10 +31,7 @@ func TestSubjectKindReadsEveryForm(t *testing.T) {
 		t,
 		validation.Is(remediation_subject.Subject("juliett").Check()),
 	)
-	assert.FatalOnError(
-		t,
-		remediation_subject.Subject("reboot:foxtrot").Check(),
-	)
+	assert.NoError(t, remediation_subject.Subject("reboot:foxtrot").Check())
 	assert.String(
 		t,
 		"upgrade:bookworm:victor",

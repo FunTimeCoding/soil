@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustCustomerInformation(x context.Context) *models.InfoScheme {
 	result, e := c.CustomerInformation(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

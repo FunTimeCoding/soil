@@ -11,7 +11,7 @@ func (c *Client) AlertPolicies(x context.Context, team string) []policy.PolicyPr
 		x,
 		&policy.ListAlertPoliciesRequest{TeamId: team},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return r.Policies
 }

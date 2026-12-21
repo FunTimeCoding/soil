@@ -9,7 +9,7 @@ import (
 func (o *Tester) ClientClaim(verified *oidc.IDToken) string {
 	o.t.Helper()
 	var claims map[string]any
-	assert.FatalOnError(o.t, verified.Claims(&claims))
+	assert.NoError(o.t, verified.Claims(&claims))
 	result, _ := claims[webConstant.ClientIdentifierClaim].(string)
 
 	return result

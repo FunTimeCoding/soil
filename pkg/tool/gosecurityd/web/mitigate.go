@@ -13,7 +13,7 @@ func (s *Server) mitigate(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	errors.PanicOnError(r.ParseForm())
+	errors.Panic(r.ParseForm())
 	name := r.FormValue(generativeConstant.ParameterIdentifier)
 	_, e := s.flag.Mitigate(
 		remediation_subject.Subject(name),

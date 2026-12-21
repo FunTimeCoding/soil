@@ -39,7 +39,7 @@ func (o *Tester) MachineToken(
 	}
 
 	var body response.Token
-	assert.FatalOnError(o.t, json.NewDecoder(r.Body).Decode(&body))
+	assert.NoError(o.t, json.NewDecoder(r.Body).Decode(&body))
 
 	return r.StatusCode, body.AccessToken
 }

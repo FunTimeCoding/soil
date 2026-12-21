@@ -16,6 +16,7 @@ import (
 
 func Tabs(x context.Context) {
 	c := chromium.NewEnvironment()
+	c.Start(x)
 	defer c.Close()
 
 	for _, t := range c.MustTabs(x) {

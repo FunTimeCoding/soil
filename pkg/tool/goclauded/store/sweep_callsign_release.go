@@ -9,7 +9,7 @@ import (
 
 func (s *Store) SweepCallsignRelease(cutoff time.Time) []session.Session {
 	var sessions []session.Session
-	errors.PanicOnError(
+	errors.Panic(
 		s.database.
 			Where(
 				"callsign IS NOT NULL AND callsign != '' AND last_seen < ?",
@@ -19,7 +19,7 @@ func (s *Store) SweepCallsignRelease(cutoff time.Time) []session.Session {
 	)
 
 	for _, e := range sessions {
-		errors.PanicOnError(
+		errors.Panic(
 			s.database.Model(session.Stub()).
 				Where("callsign = ?", e.CallsignValue()).
 				Update(constant.Callsign, nil).Error,

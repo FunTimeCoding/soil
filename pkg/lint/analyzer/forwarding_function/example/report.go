@@ -19,7 +19,7 @@ func Report() {
 	)
 	o.Strict = true
 	all, _, e := resolve.Load(o, goModConstant.AllPackages)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	results := output.NewResultsWithDirectory(soil.CurrentDirectory)
 
 	for _, p := range resolve.PreferTestVariants(all) {

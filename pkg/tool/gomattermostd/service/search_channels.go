@@ -14,11 +14,13 @@ func (s *Service) SearchChannels(
 		x,
 		s.guard,
 		func(y context.Context) ([]*model.Channel, error) {
-			return s.mattermost.SearchChannels(
-				y,
-				s.mattermost.DefaultTeam(),
-				query,
-			)
+			t, e := s.mattermost.DefaultTeam(y)
+
+			if e != nil {
+				return nil, e
+			}
+
+			return s.mattermost.SearchChannels(y, t, query)
 		},
 	)
 }

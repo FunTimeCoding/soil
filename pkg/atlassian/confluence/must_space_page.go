@@ -12,7 +12,7 @@ func (c *Client) MustSpacePage(
 	name string,
 ) *page.Page {
 	result, e := c.SpacePage(x, spaceName, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

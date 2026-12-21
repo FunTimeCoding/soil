@@ -24,7 +24,7 @@ func TestOutpostCollectsDeployedService(t *testing.T) {
 		context.Background(),
 		host_index_tester.NewIndex(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 	assert.String(t, "goagentd.service", v[0].Name)
 	assert.String(t, "echo", v[0].HostName)
@@ -44,7 +44,7 @@ func TestOutpostRefusesBaseSystem(t *testing.T) {
 		context.Background(),
 		host_index_tester.NewIndex(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, v)
 }
 
@@ -61,7 +61,7 @@ func TestOutpostRefusesSynthesizedUnit(t *testing.T) {
 		context.Background(),
 		host_index_tester.NewIndex(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, v)
 }
 
@@ -78,7 +78,7 @@ func TestOutpostResolvesByHardwareAddress(t *testing.T) {
 		context.Background(),
 		host_index_tester.NewIndex(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 	assert.String(t, "echo", v[0].HostName)
 }
@@ -114,7 +114,7 @@ func TestOutpostCarriesPackageAndVersion(t *testing.T) {
 		context.Background(),
 		host_index_tester.NewIndex(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 	assert.String(t, "goagentd", v[0].Package)
 	assert.String(t, "0.11.154", v[0].Version)
@@ -133,7 +133,7 @@ func TestOutpostWithoutPackageCarriesNone(t *testing.T) {
 		context.Background(),
 		host_index_tester.NewIndex(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 	assert.String(t, "", v[0].Package)
 	assert.String(t, "", v[0].Version)
@@ -156,7 +156,7 @@ func TestOutpostCollectsPastFailedTarget(t *testing.T) {
 		context.Background(),
 		host_index_tester.NewIndex(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 	assert.String(t, "0.11.154", v[0].Version)
 }

@@ -1,14 +1,15 @@
 package runner
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/recovery"
 	"github.com/funtimecoding/soil/pkg/provision/constant"
 )
 
-func (r *Runner) syncTick() bool {
+func (r *Runner) syncTick(x context.Context) bool {
 	changed := false
-	v := recovery.Catch(func() { changed = r.gitSync() })
+	v := recovery.Catch(func() { changed = r.gitSync(x) })
 
 	if v == nil {
 		if r.syncFailures > 0 {
@@ -21,6 +22,10 @@ func (r *Runner) syncTick() bool {
 		}
 
 		return changed
+	}
+
+	if x.Err() != nil {
+		return false
 	}
 
 	r.syncFailures++
@@ -44,7 +49,7 @@ func (r *Runner) syncTick() bool {
 		)
 	}
 
-	r.recovery.Run(r.healRepository)
+	r.recovery.RunContext(x, func() { r.healRepository(x) })
 
 	return false
 }

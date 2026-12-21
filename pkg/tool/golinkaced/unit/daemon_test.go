@@ -21,7 +21,7 @@ func TestCloseClosesLinkAceClient(t *testing.T) {
 }
 
 func TestWaitAnswersOnceLinkAceAnswers(t *testing.T) {
-	assert.FatalOnError(t, base.New(t).Daemon().Wait(t.Context()))
+	assert.NoError(t, base.New(t).Daemon().Wait(t.Context()))
 }
 
 func TestDaemonLeavesNothingRunning(t *testing.T) {

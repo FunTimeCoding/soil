@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustUser(x context.Context) *jira.User {
 	result, e := c.User(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

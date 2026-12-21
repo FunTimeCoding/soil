@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustPackages(x context.Context, user string) []*container.Container {
 	result, e := c.Packages(x, user)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

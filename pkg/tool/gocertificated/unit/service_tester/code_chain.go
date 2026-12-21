@@ -10,7 +10,7 @@ func (o *Tester) CodeChain() *service.Service {
 	o.t.Helper()
 	v := o.Chain()
 	_, e := v.CreateAuthority(server_tester.CodeBody())
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return v
 }

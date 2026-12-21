@@ -8,7 +8,7 @@ import (
 
 func (s *Store) MustRecords(q *record_query.Query) []record.Record {
 	result, e := s.Records(q)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -9,7 +9,7 @@ import (
 func (o *Tester) Discovery() map[string]any {
 	o.t.Helper()
 	var result map[string]any
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		o.requester.Notation(
 			o.t.Context(),

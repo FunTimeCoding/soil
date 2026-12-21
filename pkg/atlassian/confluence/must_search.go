@@ -12,7 +12,7 @@ func (c *Client) MustSearch(
 	a ...any,
 ) []*search_result.Result {
 	result, e := c.Search(x, query, a...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

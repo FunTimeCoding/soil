@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustInventoryItemRoles(x context.Context) []*inventory_item_role.Role {
 	result, e := c.InventoryItemRoles(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

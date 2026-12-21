@@ -7,5 +7,5 @@ import (
 )
 
 func (c *Client) MustSetKeys(x context.Context, v []*key.Key) {
-	errors.PanicOnError(c.SetKeys(x, v))
+	errors.Panic(c.SetKeys(x, v))
 }

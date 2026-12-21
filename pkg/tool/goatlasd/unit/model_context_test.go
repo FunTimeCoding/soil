@@ -39,10 +39,10 @@ func TestModelContextListsDependenciesAtHost(t *testing.T) {
 		dependency.New("alfa", "papa", "198.51.100.8"),
 	)
 	_, e := s.Service.Collect(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, s.Service.Rest(t.Context()))
 	var v []server.Dependency
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		notation.Decode(
 			s.Tools().MustCallTool(

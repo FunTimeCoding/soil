@@ -9,11 +9,14 @@ func (d *Daemon) Close() {
 				c.Close()
 			}
 
+			if d.topics != nil {
+				d.topics.Close()
+			}
+
 			d.modelContext.Close()
 
 			if d.watcher != nil {
 				d.watcher.Close()
-				d.service.FlushDrained(d.watcher.Drain())
 				d.rosterGuard.Close()
 				d.connector.Close()
 			}

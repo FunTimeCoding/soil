@@ -13,7 +13,7 @@ func (o *Tester) StoredRuns() []run.Run {
 	o.t.Helper()
 	d := lite.New(logger.New(o.t.Context()), o.litePath)
 	defer relational.CloseMapper(d)
-	result, e := store.New(d, constant.RunsTable).Recent(10)
+	result, e := store.New(d, constant.RunsTable).Recent(10, "")
 
 	if e != nil {
 		o.t.Fatal(e)

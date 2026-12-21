@@ -5,7 +5,7 @@ import "github.com/funtimecoding/soil/pkg/assert"
 func (o *Tester) Gauge(name string) float64 {
 	o.t.Helper()
 	families, e := o.Registry.Gather()
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	for _, f := range families {
 		if f.GetName() == name {

@@ -15,7 +15,7 @@ func (o *Tester) Open(s *model_context_server.Server) *bufio.Reader {
 		o.t.Context(),
 		s.Target(constant.StreamPath),
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	o.t.Cleanup(func() { errors.PanicClose(r.Body) })
 	assert.Integer(o.t, http.StatusOK, r.StatusCode)
 

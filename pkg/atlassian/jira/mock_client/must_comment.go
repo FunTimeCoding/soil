@@ -10,5 +10,5 @@ func (c *Client) MustComment(
 	key string,
 	body string,
 ) {
-	errors.PanicOnError(c.Comment(x, key, body))
+	errors.Panic(c.Comment(x, key, body))
 }

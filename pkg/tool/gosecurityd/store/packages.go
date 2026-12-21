@@ -2,11 +2,11 @@ package store
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/installed"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/installed_package"
 )
 
-func (s *Store) Packages(system uint) ([]installed.Installed, error) {
-	var result []installed.Installed
+func (s *Store) Packages(system uint) ([]installed_package.Package, error) {
+	var result []installed_package.Package
 
 	if e := s.database.Where(
 		map[string]any{"system_identifier": system},

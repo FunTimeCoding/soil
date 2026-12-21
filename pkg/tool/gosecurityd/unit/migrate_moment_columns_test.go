@@ -4,8 +4,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/migrate"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/flag"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/flag"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/unit/schema_tester"
 	"testing"
 	"time"
@@ -16,7 +16,7 @@ func TestMigrationKeepsFlagTimesUnderNewColumns(t *testing.T) {
 	migrate.AutoMigrate(d)
 	migrate.AutoMigrate(d)
 	var v []*flag.Flag
-	assert.FatalOnError(t, d.Find(&v).Error)
+	assert.NoError(t, d.Find(&v).Error)
 	assert.Count(t, 1, v)
 	assert.String(
 		t,
@@ -38,7 +38,7 @@ func TestMigrationKeepsSystemTimesUnderNewColumns(t *testing.T) {
 	d := schema_tester.Old(t)
 	migrate.AutoMigrate(d)
 	var v []*system.System
-	assert.FatalOnError(t, d.Find(&v).Error)
+	assert.NoError(t, d.Find(&v).Error)
 	assert.Count(t, 1, v)
 	assert.String(
 		t,

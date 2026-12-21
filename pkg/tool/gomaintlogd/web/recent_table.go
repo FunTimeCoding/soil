@@ -10,7 +10,7 @@ import (
 func (s *Server) recentTable() gomponents.Node {
 	f := entry_filter.New().Limit(50)
 	entries, e := s.service.Entries(f)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return entry_page.Table(entries)
 }

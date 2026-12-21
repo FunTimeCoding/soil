@@ -10,6 +10,7 @@ import (
 
 func History(x context.Context) {
 	c := chromium.NewEnvironment()
+	c.Start(x)
 	defer c.Close()
 	identifier := environment.Required("CHROMIUM_TAB_ID")
 	console.Format("reading navigation history for tab %s...\n", identifier)

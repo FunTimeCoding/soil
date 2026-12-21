@@ -17,7 +17,7 @@ func TestTraceStates(t *testing.T) {
 		[]string{fixture.Path(systemConstant.SaltPath, "state")},
 		constant.DefaultEnvironments,
 	).Trace("web*")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(
 		t,
 		[]*trace_report.Node{
@@ -37,7 +37,7 @@ func TestTraceFiles(t *testing.T) {
 		[]string{fixture.Path(systemConstant.SaltPath, "state")},
 		constant.DefaultEnvironments,
 	).Trace("web*")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(
 		t,
 		[]*trace_report.Node{
@@ -54,7 +54,7 @@ func TestTraceDeadTarget(t *testing.T) {
 		[]string{fixture.Path(systemConstant.SaltPath, "state")},
 		constant.DefaultEnvironments,
 	).Trace("st*")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(
 		t,
 		[]*top_entry.Entry{
@@ -83,7 +83,7 @@ func TestTraceIgnoresDeadEntries(t *testing.T) {
 		[]string{fixture.Path(systemConstant.SaltPath, "state")},
 		constant.DefaultEnvironments,
 	).Trace("db*")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(
 		t,
 		[]*trace_report.Node{{Name: "conditional", Orphaned: true}},

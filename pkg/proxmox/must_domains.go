@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustDomains(x context.Context) proxmox.Domains {
 	result, e := c.Domains(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

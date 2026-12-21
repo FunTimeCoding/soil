@@ -25,7 +25,7 @@ func Install(x context.Context, c *configuration.Configuration) {
 
 	for _, name := range c.HookNames() {
 		path := filepath.Join(directory, name)
-		errors.PanicOnError(
+		errors.Panic(
 			os.WriteFile(
 				path,
 				[]byte(fmt.Sprintf(constant.Stub, name)),

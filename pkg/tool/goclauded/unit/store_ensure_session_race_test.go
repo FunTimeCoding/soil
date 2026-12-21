@@ -19,14 +19,14 @@ func TestConcurrentEnsuresShareOneSessionAndPickDistinctCallsigns(t *testing.T) 
 			g.Go(
 				func() {
 					r, e := s.Store.EnsureSession("shared")
-					assert.FatalOnError(t, e)
+					assert.NoError(t, e)
 					shared[i] = r.Callsign
 				},
 			)
 			g.Go(
 				func() {
 					r, e := s.Store.EnsureSession(fmt.Sprintf("distinct-%d", i))
-					assert.FatalOnError(t, e)
+					assert.NoError(t, e)
 					distinct[i] = r.Callsign
 				},
 			)
@@ -56,7 +56,7 @@ func TestDiscoveryRacingEnsuresCreatesOneSession(t *testing.T) {
 			g.Go(
 				func() {
 					_, e := s.Store.EnsureSession("shared")
-					assert.FatalOnError(t, e)
+					assert.NoError(t, e)
 				},
 			)
 			g.Go(func() { s.Store.CreateDiscovered("shared") })
@@ -64,7 +64,7 @@ func TestDiscoveryRacingEnsuresCreatesOneSession(t *testing.T) {
 
 		g.Wait()
 		all, e := s.Store.AllSessions(0, 0)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		assert.Count(t, 1, all)
 	}
 }

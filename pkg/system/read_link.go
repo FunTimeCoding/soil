@@ -7,7 +7,7 @@ import (
 
 func ReadLink(name string) string {
 	result, e := os.Readlink(name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

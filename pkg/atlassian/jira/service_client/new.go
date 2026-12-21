@@ -14,7 +14,7 @@ func New(
 	h *http.Client,
 ) *sm.Client {
 	result, e := sm.New(h, locator.New(host).String())
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	result.Auth.SetBasicAuth(user, token)
 
 	return result

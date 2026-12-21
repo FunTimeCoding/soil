@@ -12,7 +12,7 @@ func (c *Client) MustUser(
 	q *user_query.Query,
 ) *model.User {
 	result, e := c.User(x, q)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

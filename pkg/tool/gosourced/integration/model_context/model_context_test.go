@@ -61,7 +61,7 @@ func TestChangeVisibilityExport(t *testing.T) {
 	helper, e := os.ReadFile(
 		filepath.Join(s.Directory, "pkg/target/is_generated.go"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, "func IsGenerated(", string(helper))
 }
 
@@ -117,7 +117,7 @@ func TestRenameSymbol(t *testing.T) {
 	helper, e := os.ReadFile(
 		filepath.Join(s.Directory, "pkg/target/is_generated.go"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, "func IsGenerated(", string(helper))
 }
 

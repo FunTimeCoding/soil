@@ -18,5 +18,5 @@ func (s *Server) SeedOutcome(
 	e.Actor = actor
 	e.Outcome = outcome
 	e.Detail = new(detail)
-	errors.PanicOnError(s.Store().Create(e))
+	errors.Panic(s.Store().Create(e))
 }

@@ -70,9 +70,9 @@ func TestFailedStartUpStepLeavesNextOnesRunning(t *testing.T) {
 		service_tester.WithLogCache(filepath.Join(t.TempDir(), "missing")),
 	)
 	expired := filepath.Join(o.Elite, "20260101-120000_detailed_wvw_kill.json")
-	assert.FatalOnError(t, os.WriteFile(expired, []byte("{}"), 0o600))
+	assert.NoError(t, os.WriteFile(expired, []byte("{}"), 0o600))
 	old := time.Now().AddDate(0, 0, -30)
-	assert.FatalOnError(t, os.Chtimes(expired, old, old))
+	assert.NoError(t, os.Chtimes(expired, old, old))
 	w := o.Watcher(o.Service())
 	w.Start(t.Context())
 	defer w.Close()

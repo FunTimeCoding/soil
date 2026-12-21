@@ -8,7 +8,7 @@ import (
 func (t *Table) Numeric(columns ...int) *Table {
 	for _, c := range columns {
 		if c < 0 || c >= constant.NumericColumnLimit {
-			errors.PanicOnError(
+			errors.Panic(
 				errors.Format("numeric column outside the shared rules", c),
 			)
 		}

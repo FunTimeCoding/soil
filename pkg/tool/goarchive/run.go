@@ -26,7 +26,7 @@ func Run(
 	}
 
 	r, e := rardecode.OpenReader(path, options...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer errors.PanicClose(r)
 	count := 0
 
@@ -37,7 +37,7 @@ func Run(
 			break
 		}
 
-		errors.PanicOnError(e)
+		errors.Panic(e)
 		target := filepath.Join(output, header.Name)
 
 		if header.IsDir {
@@ -49,7 +49,7 @@ func Run(
 		system.MakeDirectory(filepath.Dir(target))
 		f := system.Create(target)
 		_, e = io.Copy(f, r)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 		errors.PanicClose(f)
 		count++
 	}

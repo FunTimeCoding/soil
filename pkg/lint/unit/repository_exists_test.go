@@ -39,7 +39,7 @@ func TestRepositoryExistsAnswersFromWalk(t *testing.T) {
 	root := t.TempDir()
 	system_tester.New(t).Write(root, "doc/a.md", "# A\n")
 	system.MakeDirectory(filepath.Join(root, "real"))
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.Symlink(filepath.Join(root, "real"), filepath.Join(root, "linked")),
 	)
@@ -72,7 +72,7 @@ func TestRepositoryLiteralInSiblingFromOneWalk(t *testing.T) {
 
 func TestRepositoryLiteralInSiblingVanishedFileAbsent(t *testing.T) {
 	repo, sibling := repository_tester.New(t).Sibling()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.Remove(
 			filepath.Join(sibling, filepath.FromSlash("pkg/charlie/charlie.go")),

@@ -13,7 +13,7 @@ func TestMemoryOfCallerGoneStillReachesIndex(t *testing.T) {
 	x, cancel := context.WithCancel(t.Context())
 	cancel()
 	_, e := o.Service().CreateMemory(x, save_tester.Scoped("retry policy", ""))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, o.Indexer.Pushed)
 	assert.Count(t, 0, o.Reporter.Events())
 }

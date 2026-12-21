@@ -15,32 +15,32 @@ func TestMirrorClonesAndFollows(t *testing.T) {
 	o := origin_tester.New(t)
 	directory := filepath.Join(t.TempDir(), "checkout")
 	m := mirror.New(o.Directory, "", constant.MainBranch, directory)
-	assert.FatalOnError(t, m.Sync(t.Context()))
+	assert.NoError(t, m.Sync(t.Context()))
 	second := o.Commit("hosts.yml", "---\n")
-	assert.FatalOnError(t, m.Sync(t.Context()))
+	assert.NoError(t, m.Sync(t.Context()))
 	assert.String(t, second, m.Revision())
 	_, e := os.Stat(filepath.Join(directory, "hosts.yml"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 }
 
 func TestMirrorKeepsLocalChanges(t *testing.T) {
 	o := origin_tester.New(t)
 	directory := filepath.Join(t.TempDir(), "checkout")
 	m := mirror.New(o.Directory, "", constant.MainBranch, directory)
-	assert.FatalOnError(t, m.Sync(t.Context()))
+	assert.NoError(t, m.Sync(t.Context()))
 	changed := filepath.Join(directory, "site.yml")
-	assert.FatalOnError(t, os.WriteFile(changed, []byte("edited\n"), 0o600))
+	assert.NoError(t, os.WriteFile(changed, []byte("edited\n"), 0o600))
 	o.Commit("hosts.yml", "---\n")
 	assert.True(t, conflict.Is(m.Sync(t.Context())))
 	b, e := os.ReadFile(changed)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "edited\n", string(b))
 }
 
 func TestMirrorRefusesOccupiedDirectory(t *testing.T) {
 	o := origin_tester.New(t)
 	directory := t.TempDir()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.WriteFile(filepath.Join(directory, "notes"), nil, 0o600),
 	)
@@ -51,7 +51,7 @@ func TestMirrorRefusesOccupiedDirectory(t *testing.T) {
 func TestMirrorRefusesForeignClone(t *testing.T) {
 	o := origin_tester.New(t)
 	directory := filepath.Join(t.TempDir(), "checkout")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		mirror.New(
 			o.Directory,
@@ -78,9 +78,9 @@ func TestMirrorFailsOnUnreachableRemote(t *testing.T) {
 	o := origin_tester.New(t)
 	directory := filepath.Join(t.TempDir(), "checkout")
 	m := mirror.New(o.Directory, "", constant.MainBranch, directory)
-	assert.FatalOnError(t, m.Sync(t.Context()))
+	assert.NoError(t, m.Sync(t.Context()))
 	before := m.Revision()
-	assert.FatalOnError(t, os.RemoveAll(o.Directory))
+	assert.NoError(t, os.RemoveAll(o.Directory))
 	assert.Error(t, m.Sync(t.Context()))
 	assert.Error(t, m.Fetch(t.Context()))
 	assert.String(t, before, m.Revision())
@@ -89,7 +89,7 @@ func TestMirrorFailsOnUnreachableRemote(t *testing.T) {
 func TestMirrorWithoutLocatorReadsDirectory(t *testing.T) {
 	directory := t.TempDir()
 	m := mirror.New("", "", constant.MainBranch, directory)
-	assert.FatalOnError(t, m.Sync(t.Context()))
-	assert.FatalOnError(t, m.Fetch(t.Context()))
+	assert.NoError(t, m.Sync(t.Context()))
+	assert.NoError(t, m.Fetch(t.Context()))
 	assert.String(t, "", m.Revision())
 }

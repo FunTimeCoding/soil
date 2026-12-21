@@ -21,7 +21,7 @@ func update(
 	directory string,
 	exclusives []string,
 	downgrades []string,
-	continueOnError bool,
+	tolerateError bool,
 	token string,
 ) {
 	images := configuration.Load(directory).GolangImage
@@ -44,7 +44,7 @@ func update(
 		console.Format("Downgrades: %s\n", join.Comma(downgrades))
 	}
 
-	go_mod.UpdateDirectDependencies(x, directory, exclusives, continueOnError)
+	go_mod.UpdateDirectDependencies(x, directory, exclusives, tolerateError)
 	go_mod.DowngradeDependencies(x, directory, downgrades)
 	go_mod.Tidy(x, directory)
 	v := runtime.ExecutableVersion(x)

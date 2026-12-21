@@ -12,11 +12,11 @@ import (
 func TestBookmarkFileIsReadFromItsProfile(t *testing.T) {
 	s := brave_tester.Settings(
 		t,
-		constant.FixtureSignedIn,
+		constant.FixtureAccounts,
 		constant.FixtureBookmarkBar,
 	)
 	b, e := brave.Bookmark(s, constant.DefaultProfile)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "https://example.org/kid", b.Root.Bar.Children[0].Locator)
 }
 
@@ -28,7 +28,7 @@ func TestMissingSettingsAreError(t *testing.T) {
 func TestUnknownProfileIsNotFound(t *testing.T) {
 	s := brave_tester.Settings(
 		t,
-		constant.FixtureSignedIn,
+		constant.FixtureAccounts,
 		constant.FixtureBookmarkBar,
 	)
 	_, e := brave.Profile(s, "Profile 9")
@@ -36,13 +36,13 @@ func TestUnknownProfileIsNotFound(t *testing.T) {
 }
 
 func TestMissingBookmarkFileIsError(t *testing.T) {
-	s := brave_tester.Settings(t, constant.FixtureSignedIn, "")
+	s := brave_tester.Settings(t, constant.FixtureAccounts, "")
 	_, e := brave.Bookmark(s, constant.DefaultProfile)
 	assert.Error(t, e)
 }
 
 func TestBrokenBookmarkFileIsError(t *testing.T) {
-	s := brave_tester.Settings(t, constant.FixtureSignedIn, "{roots")
+	s := brave_tester.Settings(t, constant.FixtureAccounts, "{roots")
 	_, e := brave.Bookmark(s, constant.DefaultProfile)
 	assert.Error(t, e)
 }

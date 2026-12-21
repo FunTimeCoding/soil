@@ -1,5 +1,11 @@
 package mock_client
 
-func (c *Client) Dial() error {
-	return nil
+import "context"
+
+func (c *Client) Dial(x context.Context) error {
+	c.mutex.Lock()
+	defer c.mutex.Unlock()
+	c.Dialed++
+
+	return x.Err()
 }

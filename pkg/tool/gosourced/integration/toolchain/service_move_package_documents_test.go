@@ -20,7 +20,7 @@ func TestMovePackageRetargetsDocuments(t *testing.T) {
 		"example/pkg/store",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(
 		t,
@@ -38,7 +38,7 @@ func TestMovePackageDryRunLeavesDocuments(t *testing.T) {
 		"example/pkg/store",
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(
 		t,
@@ -70,7 +70,7 @@ func TestMovePackageKeepsDocumentEditedMeanwhile(t *testing.T) {
 		"example/pkg/store",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(
 		t,

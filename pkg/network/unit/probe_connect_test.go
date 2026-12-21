@@ -18,7 +18,7 @@ func TestConnectListeningPortOpen(t *testing.T) {
 		constant.LocalhostAddressString,
 		port,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "open", c.State)
 	assert.String(t, fmt.Sprintf("127.0.0.1:%d", port), c.Address)
 	assert.String(t, "", c.Failure)
@@ -30,7 +30,7 @@ func TestConnectClosedPortRefused(t *testing.T) {
 		constant.LocalhostAddressString,
 		probe_tester.New(t).ClosedPort(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "refused", c.State)
 	assert.StringContains(t, "refused", c.Failure)
 }

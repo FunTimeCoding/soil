@@ -12,7 +12,7 @@ func (c *Client) MustChannel(
 	q *channel_query.Query,
 ) *model.Channel {
 	result, e := c.Channel(x, q)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -10,5 +10,5 @@ func WriteFile(
 	b []byte,
 	m os.FileMode,
 ) {
-	errors.PanicOnError(os.WriteFile(name, b, m))
+	errors.Panic(os.WriteFile(name, b, m))
 }

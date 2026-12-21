@@ -10,10 +10,10 @@ func (w *Watcher) Start(x context.Context) {
 	w.started.Do(
 		func() {
 			n, e := fsnotify.NewWatcher()
-			errors.PanicOnError(e)
+			errors.Panic(e)
 			w.notifier = n
 			w.addDirectories()
-			go w.run()
+			go w.run(w.scope.Open(x))
 		},
 	)
 }

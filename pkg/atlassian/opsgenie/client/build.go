@@ -11,7 +11,7 @@ func build(
 	address client.ApiUrl,
 ) *Client {
 	p := stall_client.New().Timeout(constant.OpsgenieTimeout).Build()
-	l := Configuration(key, address, p.Client())
+	l := Configuration(key, address, p.ExchangeClient())
 
 	return &Client{
 		pool:         p,

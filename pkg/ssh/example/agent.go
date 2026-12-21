@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/errors"
@@ -9,12 +10,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/system/secure_shell"
 )
 
-func Agent(host string) {
+func Agent(
+	x context.Context,
+	host string,
+) {
 	s := ssh.New(system.User().Username, host, true).WithKnownHosts(
 		secure_shell.KnownHostsPath(system.Home()),
 	)
 
-	if e := s.Dial(); e != nil {
+	if e := s.Dial(x); e != nil {
 		console.Format("Dial: %v\n", e)
 
 		return
@@ -24,6 +28,6 @@ func Agent(host string) {
 	console.Format("Hostname: %s\n", s.Run("hostname").OutputString)
 	console.Format("Uptime: %s\n", s.Run("uptime").OutputString)
 	entries, e := s.ListDirectory(soil.CurrentDirectory)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	console.Format("Home: %d entries\n", len(entries))
 }

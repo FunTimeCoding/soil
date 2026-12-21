@@ -8,7 +8,7 @@ import (
 )
 
 func (w *Watcher) addDirectories(n *fsnotify.Watcher) {
-	errors.PanicOnError(
+	errors.Panic(
 		filepath.Walk(
 			w.seedDirectory,
 			func(
@@ -21,7 +21,7 @@ func (w *Watcher) addDirectories(n *fsnotify.Watcher) {
 				}
 
 				if i.IsDir() {
-					errors.PanicOnError(n.Add(path))
+					errors.Panic(n.Add(path))
 				}
 
 				return nil

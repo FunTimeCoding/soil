@@ -18,7 +18,7 @@ func removeTag(c *command_context.Context) *cobra.Command {
 			arguments []string,
 		) {
 			identifier, e := strconv.Atoi(arguments[0])
-			errors.PanicOnError(e)
+			errors.Panic(e)
 			c.Terminal().EmitValue(
 				c.Client().RemoveTag(
 					o.Context(),

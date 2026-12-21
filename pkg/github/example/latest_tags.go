@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/github"
 	"github.com/funtimecoding/soil/pkg/github/constant"
-	"github.com/funtimecoding/soil/pkg/semver"
+	"github.com/funtimecoding/soil/pkg/semantic_version"
 )
 
 func LatestTags(x context.Context) {
@@ -19,7 +19,7 @@ func LatestTags(x context.Context) {
 			tags = append(tags, v.Tags...)
 		}
 
-		latest := semver.Latest(tags)
+		latest := semantic_version.Latest(tags)
 
 		if latest == "" {
 			console.Format("%s: no semver tags\n", p.Name)

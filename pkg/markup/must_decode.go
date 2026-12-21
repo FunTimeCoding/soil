@@ -6,5 +6,5 @@ func MustDecode(
 	value string,
 	structure any,
 ) {
-	errors.PanicOnError(Decode(value, structure))
+	errors.Panic(Decode(value, structure))
 }

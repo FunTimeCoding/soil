@@ -20,6 +20,6 @@ func (s *Peers) WriteSessionFile(
 		slug,
 		identifier,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	errors.PanicClose(f)
 }

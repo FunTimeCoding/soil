@@ -9,6 +9,6 @@ import (
 
 func echo(c ssh.Channel) {
 	if _, e := io.Copy(c, c); e != nil && !errors.Is(e, io.EOF) {
-		soilErrors.LogOnError(e)
+		soilErrors.Log(e)
 	}
 }

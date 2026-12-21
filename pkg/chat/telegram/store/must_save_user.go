@@ -6,5 +6,5 @@ func (s *Store) MustSaveUser(
 	identifier int64,
 	name string,
 ) {
-	errors.PanicOnError(s.SaveUser(identifier, name))
+	errors.Panic(s.SaveUser(identifier, name))
 }

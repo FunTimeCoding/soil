@@ -20,7 +20,7 @@ func (s *Service) companions(
 			continue
 		}
 
-		p := modulePathOnDisk(m.Directory)
+		p := diskModulePath(m.Directory)
 		from, inWas := was[p]
 		next, inNow := now[p]
 

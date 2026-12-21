@@ -7,7 +7,7 @@ import (
 
 func (s *Store) RaidPlayerStats(raidIdentifier int) []record.RaidPlayer {
 	var rows []record.RaidPlayer
-	errors.PanicOnError(
+	errors.Panic(
 		s.mapper.
 			Table("player_fight_statistics").
 			Select(

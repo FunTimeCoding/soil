@@ -9,7 +9,7 @@ func (o *Tester) SessionCompletions(
 	sessionIdentifier string,
 ) []completion.Completion {
 	result, e := o.Store.SessionCompletions(sessionIdentifier)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

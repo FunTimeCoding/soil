@@ -9,12 +9,12 @@ import (
 
 func initialize(d *sql.DB) {
 	var version int
-	errors.PanicOnError(d.QueryRow("PRAGMA user_version").Scan(&version))
+	errors.Panic(d.QueryRow("PRAGMA user_version").Scan(&version))
 
 	if version != constant.SearchIndexVersion {
 		for _, table := range []string{"block", "block_text", "harbor_file"} {
 			_, e := d.Exec(fmt.Sprintf("DROP TABLE IF EXISTS %s", table))
-			errors.PanicOnError(e)
+			errors.Panic(e)
 		}
 	}
 
@@ -41,6 +41,6 @@ func initialize(d *sql.DB) {
 		fmt.Sprintf("PRAGMA user_version = %d", constant.SearchIndexVersion),
 	} {
 		_, e := d.Exec(statement)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 }

@@ -18,20 +18,20 @@ func (s *Store) ResolveContext(
 		WHERE collection = ? ORDER BY length(path_prefix)`,
 		collection,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer errors.PanicClose(rows)
 	var descriptions []string
 
 	for rows.Next() {
 		var prefix, description string
-		errors.PanicOnError(rows.Scan(&prefix, &description))
+		errors.Panic(rows.Scan(&prefix, &description))
 
 		if prefixes[prefix] {
 			descriptions = append(descriptions, description)
 		}
 	}
 
-	errors.PanicOnError(rows.Err())
+	errors.Panic(rows.Err())
 
 	return strings.Join(descriptions, "\n\n")
 }

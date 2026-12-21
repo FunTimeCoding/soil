@@ -7,7 +7,7 @@ import (
 
 func MustReadBytesUnsafe(path string) []byte {
 	result, e := os.ReadFile(path)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

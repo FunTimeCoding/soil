@@ -31,7 +31,7 @@ func updateConfigurationContext(
 
 		if o.Flags().Changed("payload") {
 			p := map[string]any{}
-			errors.PanicOnError(notation.Decode(payload, &p))
+			errors.Panic(notation.Decode(payload, &p))
 			body.Payload = &p
 		}
 

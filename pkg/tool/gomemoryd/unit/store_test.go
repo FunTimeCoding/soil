@@ -3,7 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/save_option"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/save_option"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/unit/store_tester"
 	"testing"
 )
@@ -89,14 +89,14 @@ func TestListDocumentSourced(t *testing.T) {
 	child.Ordinal = 1
 	s.CreateMemory(child)
 	sourced, e := s.Store.ListDocumentSourced("alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, sourced)
 	assert.String(t, "Example", sourced[0].Name)
 	assert.String(t, "parent-hash", sourced[0].ProvenanceHash)
 	assert.String(t, "Shard", sourced[1].Name)
 	assert.Integer(t, 1, sourced[1].Ordinal)
 	empty, f := s.Store.ListDocumentSourced("")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 0, empty)
 }
 
@@ -154,7 +154,7 @@ func TestChildrenOrderedByOrdinal(t *testing.T) {
 	first.Ordinal = 1
 	s.CreateMemory(first)
 	children, e := s.Store.ListChildren(parent)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, children)
 	assert.String(t, "first shard", children[0].Name)
 	assert.String(t, "second shard", children[1].Name)

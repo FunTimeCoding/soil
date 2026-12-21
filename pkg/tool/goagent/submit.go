@@ -21,7 +21,7 @@ func submit(
 			arguments []string,
 		) {
 			content, e := os.ReadFile(arguments[0])
-			errors.PanicOnError(e)
+			errors.Panic(e)
 			t.EmitDone(c.PostRun(o.Context(), string(content)))
 		},
 	}

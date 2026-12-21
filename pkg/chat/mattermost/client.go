@@ -22,6 +22,7 @@ type Client struct {
 	stopPing    chan struct{}
 	closed      bool
 	socketMutex sync.Mutex
+	defaults    sync.Mutex
 	meCache     *model.User
 	user        *user_map.Map
 	verbose     bool

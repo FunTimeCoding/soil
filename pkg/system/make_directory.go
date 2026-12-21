@@ -6,5 +6,5 @@ import (
 )
 
 func MakeDirectory(path string) {
-	errors.PanicOnError(os.MkdirAll(path, 0755))
+	errors.Panic(os.MkdirAll(path, 0755))
 }

@@ -14,12 +14,12 @@ import (
 	prometheusConstant "github.com/funtimecoding/soil/pkg/prometheus/constant"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/dashboard_set"
 	observeFace "github.com/funtimecoding/soil/pkg/tool/gobserved/face"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/option"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/server"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/dashboard_set"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/log"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/overview"
@@ -36,7 +36,7 @@ func New(
 	r face.Reporter,
 	t face.Recorder,
 ) *Daemon {
-	errors.PanicOnError(instance.CheckReads(o.Inventory))
+	errors.Panic(instance.CheckReads(o.Inventory))
 	p := pool.New(o.Inventory, prometheusBuilder(o, l, r))
 	a := pool.New(o.Inventory, alertmanagerBuilder(o, l, r))
 	k := pool.New(o.Inventory, lokiBuilder(o, l, r))

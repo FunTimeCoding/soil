@@ -14,7 +14,7 @@ func (s *Server) createMessage(
 ) {
 	channel := snowflake.MustParse(q.PathValue("channel"))
 	body, e := io.ReadAll(q.Body)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	var create messagePayload
 	notation.MustDecodeBytes(body, &create, false)
 	s.mutex.Lock()

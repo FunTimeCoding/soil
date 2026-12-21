@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustContacts(x context.Context) []*contact.Contact {
 	result, e := c.Contacts(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

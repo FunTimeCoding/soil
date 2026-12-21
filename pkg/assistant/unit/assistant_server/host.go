@@ -7,7 +7,7 @@ import (
 
 func (s *Server) Host() string {
 	u, e := url.Parse(s.server.URL)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return u.Host
 }

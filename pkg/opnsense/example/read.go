@@ -11,7 +11,7 @@ func Read(x context.Context) {
 	c := opnsense.NewEnvironment()
 	defer c.Close()
 	leases, e := c.Leases(x, "")
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	for _, l := range leases {
 		console.Format(
@@ -24,7 +24,7 @@ func Read(x context.Context) {
 	}
 
 	rules, f := c.Rules(x, "")
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	for _, r := range rules {
 		console.Format(

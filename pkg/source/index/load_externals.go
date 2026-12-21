@@ -21,7 +21,7 @@ func (s *Snapshot) loadExternals(
 	o.Tests = false
 	o.Mode = mode
 	closure, _, e := resolve.Load(o, paths...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	packages.Visit(
 		closure,
 		nil,
@@ -44,7 +44,7 @@ func (s *Snapshot) loadExternals(
 
 	o.Mode = packages.LoadSyntax
 	loaded, _, e := resolve.Load(o, paths...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	for _, p := range loaded {
 		if p.Types == nil {

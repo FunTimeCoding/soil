@@ -20,7 +20,7 @@ func TestPollSavesNewAlert(t *testing.T) {
 			"Memory above 90%",
 		),
 	)
-	o.Observer.Poll()
+	o.Observer.Poll(t.Context())
 	records := o.Alerts("HighMemory")
 	assert.Count(t, 1, records)
 	assert.String(t, "abc123", records[0].Fingerprint)
@@ -38,9 +38,9 @@ func TestPollResolvesRemovedAlert(t *testing.T) {
 			"",
 		),
 	)
-	o.Observer.Poll()
+	o.Observer.Poll(t.Context())
 	o.Alertmanager.Remove("abc123")
-	o.Observer.Poll()
+	o.Observer.Poll(t.Context())
 	records := o.Alerts("HighMemory")
 	assert.Count(t, 1, records)
 	assert.NotNil(t, records[0].End)
@@ -56,9 +56,9 @@ func TestPollIgnoresDuplicateFiring(t *testing.T) {
 			"",
 		),
 	)
-	o.Observer.Poll()
-	o.Observer.Poll()
-	o.Observer.Poll()
+	o.Observer.Poll(t.Context())
+	o.Observer.Poll(t.Context())
+	o.Observer.Poll(t.Context())
 	assert.Count(t, 1, o.Alerts("HighMemory"))
 }
 
@@ -80,7 +80,7 @@ func TestPollIgnoresDuplicateInResponse(t *testing.T) {
 			"",
 		),
 	)
-	o.Observer.Poll()
+	o.Observer.Poll(t.Context())
 	assert.Count(t, 1, o.Alerts("HighMemory"))
 }
 
@@ -94,9 +94,9 @@ func TestRestartPollKeepsFiringOpen(t *testing.T) {
 			"",
 		),
 	)
-	o.Observer.Poll()
+	o.Observer.Poll(t.Context())
 	fresh := o.Restart()
-	fresh.Observer.Poll()
+	fresh.Observer.Poll(t.Context())
 	assert.Integer(t, 1, fresh.Firing())
 	records := fresh.Alerts("HighMemory")
 	assert.Count(t, 1, records)
@@ -113,10 +113,10 @@ func TestRestartPollResolvesGone(t *testing.T) {
 			"",
 		),
 	)
-	o.Observer.Poll()
+	o.Observer.Poll(t.Context())
 	o.Alertmanager.Remove("abc123")
 	fresh := o.Restart()
-	fresh.Observer.Poll()
+	fresh.Observer.Poll(t.Context())
 	assert.Integer(t, 0, fresh.Firing())
 	records := fresh.Alerts("HighMemory")
 	assert.Count(t, 1, records)
@@ -133,16 +133,16 @@ func TestPollPrunesOldRecords(t *testing.T) {
 			"",
 		),
 	)
-	o.Observer.Poll()
+	o.Observer.Poll(t.Context())
 	o.Alertmanager.Remove("abc123")
-	o.Observer.Poll()
+	o.Observer.Poll(t.Context())
 	assert.Count(t, 0, o.Alerts("HighMemory"))
 }
 
 func TestPollTracksLastPollTime(t *testing.T) {
 	o := observer_tester.New(t)
 	assert.True(t, o.Service.LastPoll().IsZero())
-	o.Observer.Poll()
+	o.Observer.Poll(t.Context())
 	assert.False(t, o.Service.LastPoll().IsZero())
 }
 
@@ -164,7 +164,7 @@ func TestPollSetsGauges(t *testing.T) {
 			"",
 		),
 	)
-	o.Observer.Poll()
+	o.Observer.Poll(t.Context())
 	assert.Float(t, 2, o.Gauge(constant.FiringMetric))
 	assert.Float(t, 2, o.Gauge(constant.RecordsMetric))
 	assert.True(t, o.Gauge(constant.LastPollMetric) > 0)

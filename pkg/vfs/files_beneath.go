@@ -15,7 +15,7 @@ func FilesBeneath(
 	}
 
 	var result []string
-	errors.PanicOnError(
+	errors.Panic(
 		fs.WalkDir(
 			system,
 			directory,

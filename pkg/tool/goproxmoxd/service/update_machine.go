@@ -40,17 +40,17 @@ func (s *Service) UpdateMachine(
 		)
 	}
 
-	if a.OnBoot != nil {
+	if a.AutoStart != nil {
 		value := 0
 
-		if *a.OnBoot {
+		if *a.AutoStart {
 			value = 1
 		}
 
 		options = append(
 			options,
 			proxmox.VirtualMachineOption{
-				Name:  constant.OnBootOption,
+				Name:  constant.AutoStartOption,
 				Value: value,
 			},
 		)

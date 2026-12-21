@@ -10,7 +10,7 @@ func (c *Client) MustDeviceTagNames(
 	name string,
 ) []string {
 	result, e := c.DeviceTagNames(x, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

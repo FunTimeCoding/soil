@@ -20,7 +20,7 @@ func TestCreateTabAnswersLoadedState(t *testing.T) {
 		t.Context(),
 		"https://alfa.example/laan1995.pdf",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "tab1", v.Identifier)
 	assert.String(t, "https://alfa.example/laan1995.pdf", v.Locator)
 	assert.String(t, "complete", v.Ready)
@@ -35,7 +35,7 @@ func TestCreateTabAnswersUnfinishedLoad(t *testing.T) {
 		t.Context(),
 		"https://alfa.example/laan1995.pdf",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "loading", v.Ready)
 }
 
@@ -54,7 +54,7 @@ func TestCreateTabAnswersUnreachableTabAsAsleep(t *testing.T) {
 		t.Context(),
 		"https://alfa.example/laan1995.pdf",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "asleep", v.Ready)
 }
 

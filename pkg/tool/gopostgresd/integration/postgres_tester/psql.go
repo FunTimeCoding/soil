@@ -38,7 +38,7 @@ func (o *Tester) Psql(
 		"--command",
 		sql,
 	)
-	assert.FatalOnError(o.t, r.Error)
+	assert.NoError(o.t, r.Error)
 
 	return result
 }

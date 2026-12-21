@@ -24,7 +24,7 @@ func TestReconcileRouteAnswersPlan(t *testing.T) {
 		t.Context(),
 		&client.ReconcileParams{Instance: new("alfa")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 200, r.StatusCode())
 	assert.String(t, "alfa", r.JSON200.Hypervisor)
 	assert.False(t, r.JSON200.Written)
@@ -32,6 +32,6 @@ func TestReconcileRouteAnswersPlan(t *testing.T) {
 		t.Context(),
 		&client.ReconcileParams{Instance: new("missing")},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 404, unknown.StatusCode())
 }

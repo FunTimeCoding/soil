@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/generated/client"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/save_option"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/save_option"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/unit/base"
 	"github.com/funtimecoding/soil/pkg/web"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
@@ -22,7 +22,7 @@ func TestPutMemoryWithDescriptionOnly(t *testing.T) {
 	o.Content = "Original body."
 	o.Description = "a test"
 	identifier, e := s.Store().CreateMemory(o, time.Now())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	c, f := client.NewClientWithResponses(
 		s.ContextServer.Address(webConstant.RootPath),
 		client.WithHTTPClient(s.ContextServer.Client()),
@@ -30,16 +30,16 @@ func TestPutMemoryWithDescriptionOnly(t *testing.T) {
 			web.BearerEditor(generativeConstant.ModelContextTestToken),
 		),
 	)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 	r, g := c.PutMemoryWithResponse(
 		context.Background(),
 		identifier,
 		client.PutMemoryJSONRequestBody{Description: new("a better test")},
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Integer(t, http.StatusOK, r.StatusCode())
 	m, h := s.Store().GetMemory(identifier)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.String(t, "pace", m.Name)
 	assert.String(t, "Original body.", m.Content)
 	assert.String(t, "a better test", m.Description)
@@ -52,7 +52,7 @@ func TestPutMemoryWithEmptyContentSetsIt(t *testing.T) {
 	o.Content = "Original body."
 	o.Description = "a test"
 	identifier, e := s.Store().CreateMemory(o, time.Now())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	c, f := client.NewClientWithResponses(
 		s.ContextServer.Address(webConstant.RootPath),
 		client.WithHTTPClient(s.ContextServer.Client()),
@@ -60,16 +60,16 @@ func TestPutMemoryWithEmptyContentSetsIt(t *testing.T) {
 			web.BearerEditor(generativeConstant.ModelContextTestToken),
 		),
 	)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 	r, g := c.PutMemoryWithResponse(
 		context.Background(),
 		identifier,
 		client.PutMemoryJSONRequestBody{Content: new("")},
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Integer(t, http.StatusOK, r.StatusCode())
 	m, h := s.Store().GetMemory(identifier)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.String(t, "pace", m.Name)
 	assert.String(t, "", m.Content)
 	assert.String(t, "a test", m.Description)

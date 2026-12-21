@@ -7,7 +7,7 @@ import (
 
 func (s *Store) Compact() {
 	var result []seed.Seed
-	errors.PanicOnError(s.mapper.Order("position").Find(&result).Error)
+	errors.Panic(s.mapper.Order("position").Find(&result).Error)
 
 	for i, v := range result {
 		target := i + 1
@@ -16,7 +16,7 @@ func (s *Store) Compact() {
 			continue
 		}
 
-		errors.PanicOnError(
+		errors.Panic(
 			s.mapper.Model(seed.Stub()).
 				Where("identifier = ?", v.Identifier).
 				Update("position", target).Error,

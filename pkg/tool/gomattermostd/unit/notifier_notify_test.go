@@ -26,7 +26,7 @@ func TestNotifierNotifyOfCancelledCallerStillDelivers(t *testing.T) {
 	)
 	x, cancel := context.WithCancel(t.Context())
 	cancel()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		n.Notify(x, "kilo", "first message", goclaudedConstant.DeliveryQueued),
 	)
@@ -37,7 +37,7 @@ func TestNotifierNotify(t *testing.T) {
 	sink, c := worker_tester.New(t).Sink()
 	r := memory.New()
 	n := notifier.New(c, "mattermost", worker_tester.New(t).RosterGuard(c, r))
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		n.Notify(
 			t.Context(),
@@ -61,7 +61,7 @@ func TestNotifierNotifySkipsEmptyCallsign(t *testing.T) {
 	t.Cleanup(c.Close)
 	r := memory.New()
 	n := notifier.New(c, "mattermost", worker_tester.New(t).RosterGuard(c, r))
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		n.Notify(
 			t.Context(),

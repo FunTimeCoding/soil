@@ -20,6 +20,6 @@ func main() {
 	directory, _, e := c.Entry(
 		entry_query.New().Title(keepassConstant.DirectoryTitle),
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	console.Format("Entry: %+v\n", directory)
 }

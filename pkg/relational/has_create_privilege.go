@@ -18,7 +18,7 @@ func (d *Database) HasCreatePrivilege(
 	}
 
 	var result bool
-	errors.PanicOnError(
+	errors.Panic(
 		d.QueryRow(
 			`SELECT has_database_privilege($1, $2, 'CREATE')`,
 			user,

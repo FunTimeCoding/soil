@@ -24,7 +24,7 @@ func (r *Runner) clearOrphanedLock(x context.Context) {
 	c := r.newRun().NoPanic()
 	c.Directory = filepath.Join(r.cloneDirectory, r.terraformDirectory)
 	c.Start(
-		context.Background(),
+		x,
 		r.executable,
 		constant.ForceUnlock,
 		constant.ForceArgument,

@@ -24,7 +24,7 @@ func TestRenameRetargetsSymbolAndItsFile(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(
 		t,
@@ -49,7 +49,7 @@ func TestRenameMethodRetargetsQualifiedName(t *testing.T) {
 		"Store",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(
 		t,
@@ -79,7 +79,7 @@ func TestMoveRetargetsExportedSymbol(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(t, "See `go:pkg/bravo.Lone`.\n", o.Read("doc/note.md"))
 }
@@ -102,7 +102,7 @@ func TestMoveMethodsRetargetsMethodSpan(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(
 		t,
@@ -129,7 +129,7 @@ func TestMoveMethodsRetargetsExportedBackReference(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(t, "Uses `go:pkg/alfa.Prefix`.\n", o.Read("doc/note.md"))
 }
@@ -155,7 +155,7 @@ func TestMoveSymbolsRetargetsExportedBackReference(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(t, "Uses `go:pkg/source.Stayer`.\n", o.Read("doc/note.md"))
 }
@@ -180,7 +180,7 @@ func TestExtractTypeRetargetsExportedBackReference(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(t, "Uses `go:pkg/target.Prefix`.\n", o.Read("doc/note.md"))
 }

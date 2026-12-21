@@ -8,7 +8,7 @@ import (
 
 func Escalation(c *client.Config) *escalation.Client {
 	result, e := escalation.NewClient(c)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -12,7 +12,7 @@ func (c *Client) MustQueryFloat(
 	t time.Time,
 ) float64 {
 	result, e := c.QueryFloat(x, q, t)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -1,10 +1,10 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 
 func (s *Service) GetMemoryGroup(
 	identifier int64,
-) (*record.Memory, []record.Memory, error) {
+) (*memory_record.Memory, []memory_record.Memory, error) {
 	parent, e := s.store.GetMemory(identifier)
 
 	if e != nil {
@@ -17,7 +17,7 @@ func (s *Service) GetMemoryGroup(
 		return nil, nil, e
 	}
 
-	var children []record.Memory
+	var children []memory_record.Memory
 
 	for _, sum := range summaries {
 		m, f := s.store.GetMemory(sum.Identifier)

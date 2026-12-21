@@ -6,5 +6,5 @@ func (o *Tester) Release(
 	sessionIdentifier string,
 	name string,
 ) {
-	assert.FatalOnError(o.t, o.Roster.Release(sessionIdentifier, name))
+	assert.NoError(o.t, o.Roster.Release(sessionIdentifier, name))
 }

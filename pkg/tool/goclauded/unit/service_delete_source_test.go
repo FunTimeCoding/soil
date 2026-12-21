@@ -18,10 +18,10 @@ func TestDeletionResultListsRemovedSources(t *testing.T) {
 		s.Source,
 		join.Empty(identifier, soil.NotationLogExtension),
 	)
-	errors.PanicOnError(os.WriteFile(transcript, []byte("{}\n"), 0o644))
+	errors.Panic(os.WriteFile(transcript, []byte("{}\n"), 0o644))
 	companion := filepath.Join(s.Source, identifier)
-	errors.PanicOnError(os.MkdirAll(companion, 0o755))
-	errors.PanicOnError(
+	errors.Panic(os.MkdirAll(companion, 0o755))
+	errors.Panic(
 		os.WriteFile(
 			filepath.Join(companion, "note.json"),
 			[]byte("{}\n"),
@@ -30,7 +30,7 @@ func TestDeletionResultListsRemovedSources(t *testing.T) {
 	)
 	s.Store.EnsureSession(identifier)
 	result, e := s.Session.DeleteSession(identifier, "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, result.Sources)
 	assert.StringContains(t, transcript, result.Sources[0])
 	assert.StringContains(t, companion, result.Sources[1])
@@ -44,6 +44,6 @@ func TestDeleteReportsNoSourcesWhenNoneExist(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("absent")
 	result, e := s.Session.DeleteSession("absent", "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, result.Sources)
 }

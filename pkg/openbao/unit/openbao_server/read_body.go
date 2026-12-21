@@ -8,7 +8,7 @@ import (
 
 func readBody(r *http.Request) []byte {
 	b, e := io.ReadAll(r.Body)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return b
 }

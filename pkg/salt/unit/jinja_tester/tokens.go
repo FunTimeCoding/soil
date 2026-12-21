@@ -13,7 +13,7 @@ func (s *Tester) Tokens(name string) []*token.Token {
 	result, e := jinja_lexer.New(
 		fixture.Read(systemConstant.SaltPath, "jinja", name),
 	).Tokens()
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 
 	return result
 }

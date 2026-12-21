@@ -20,7 +20,7 @@ func TestProcessCollectsOnlyRunningEntries(t *testing.T) {
 		context.Background(),
 		host_index_tester.NewIndex(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, v)
 	assert.String(t, "gosublimed", v[0].Name)
 	assert.String(t, "goqueryd", v[1].Name)
@@ -34,7 +34,7 @@ func TestProcessCollectsOnConfiguredMachine(t *testing.T) {
 		peer_tester.NewGuard(t, f),
 		constant.FixtureVirtualMachineNode,
 	).Collect(context.Background(), host_index_tester.NewIndex())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "echo", v[0].HostName)
 	assert.String(t, "virtualization.virtualmachine", v[0].HostKind)
 	assert.String(t, "goprocessd", v[0].Source)
@@ -57,6 +57,6 @@ func TestProcessCarriesNoScope(t *testing.T) {
 		context.Background(),
 		host_index_tester.NewIndex(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "", v[0].Scope)
 }

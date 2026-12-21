@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/unit/service_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/unit/worker_tester"
+	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/worker/topic_runner"
 	"go.uber.org/goleak"
 	"testing"
 )
@@ -32,7 +33,7 @@ func TestGoclaudedAddsRosterGuardWatcherAndTwoClocks(t *testing.T) {
 	}
 }
 
-func TestMonitorAddsItsClock(t *testing.T) {
+func TestMonitorAddsItsRunner(t *testing.T) {
 	_, k := worker_tester.New(t).SinkConnector()
 	workers := service_tester.New(
 		t,
@@ -40,6 +41,15 @@ func TestMonitorAddsItsClock(t *testing.T) {
 		service_tester.WithMonitor(),
 	).Daemon().Workers()
 	assert.Count(t, 6, workers)
+	runners := 0
+
+	for _, w := range workers {
+		if _, okay := w.(*topic_runner.Runner); okay {
+			runners++
+		}
+	}
+
+	assert.Integer(t, 1, runners)
 }
 
 func TestDaemonClosesMattermostOnce(t *testing.T) {

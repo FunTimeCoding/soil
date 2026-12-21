@@ -17,7 +17,7 @@ func TestLocatorFindsContainedText(t *testing.T) {
 	o.Locator = s.URL
 	o.Contains = "ready"
 	o.Timeout = 5 * time.Second
-	assert.FatalOnError(t, wait.Locator(t.Context(), o))
+	assert.NoError(t, wait.Locator(t.Context(), o))
 	assert.Integer(t, 1, s.Count())
 }
 

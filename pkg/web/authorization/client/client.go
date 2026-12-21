@@ -14,11 +14,11 @@ type Client struct {
 	issuer          string
 	identifier      string
 	secret          string
-	signInPath      string
+	loginPath       string
 	callbackLocator string
 	scope           string
 	secure          bool
-	signedIn        func(*signed_user.User) error
+	authenticated   func(*signed_user.User) error
 	seal            cipher.AEAD
 	requester       *requester.Requester
 	reporter        face.Reporter

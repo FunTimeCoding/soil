@@ -22,7 +22,7 @@ func Create(
 		context.Background(),
 		client.CreateSiteJSONRequestBody{Name: "alfa"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	return response.StatusCode(), len(s.Reporter.Events())
 }

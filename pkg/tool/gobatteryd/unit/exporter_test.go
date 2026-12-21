@@ -20,8 +20,8 @@ func TestBatteryMeasuresExported(t *testing.T) {
 	)
 	defer s.Close()
 	b := battery_tester.New(t, battery_tester.Instance("golf", s))
-	b.Poll()
-	assert.FatalOnError(
+	b.Poll(t.Context())
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			b.Metric.Registry(),
@@ -77,10 +77,10 @@ func TestStaleBatteryDetachedQuietly(t *testing.T) {
 	b := battery_tester.New(t, battery_tester.Instance("golf", s))
 
 	for range 2 {
-		b.Poll()
+		b.Poll(t.Context())
 	}
 
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			b.Metric.Registry(),
@@ -114,8 +114,8 @@ func TestDriverlessBatteryDriverDisconnected(t *testing.T) {
 	)
 	defer s.Close()
 	b := battery_tester.New(t, battery_tester.Instance("golf", s))
-	b.Poll()
-	assert.FatalOnError(
+	b.Poll(t.Context())
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			b.Metric.Registry(),
@@ -145,12 +145,12 @@ func TestUnreportedVariableNotExported(t *testing.T) {
 	)
 	defer s.Close()
 	b := battery_tester.New(t, battery_tester.Instance("golf", s))
-	b.Poll()
+	b.Poll(t.Context())
 	count, e := testutil.GatherAndCount(
 		b.Metric.Registry(),
 		"battery_output_volts",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 0, count)
 }
 
@@ -163,8 +163,8 @@ func TestUnknownStatusFlagPassesThrough(t *testing.T) {
 	)
 	defer s.Close()
 	b := battery_tester.New(t, battery_tester.Instance("golf", s))
-	b.Poll()
-	assert.FatalOnError(
+	b.Poll(t.Context())
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			b.Metric.Registry(),
@@ -189,10 +189,10 @@ func TestUnreachableServerQuiet(t *testing.T) {
 	b := battery_tester.New(t, gone)
 
 	for range 2 {
-		b.Poll()
+		b.Poll(t.Context())
 	}
 
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			b.Metric.Registry(),
@@ -218,6 +218,6 @@ func TestRefusedListCapturedOnce(t *testing.T) {
 	)
 	defer s.Close()
 	b := battery_tester.New(t, battery_tester.Instance("golf", s))
-	b.Poll()
+	b.Poll(t.Context())
 	assert.Count(t, 1, b.Reporter.Events())
 }

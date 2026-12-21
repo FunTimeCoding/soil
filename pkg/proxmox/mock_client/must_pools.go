@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustPools(x context.Context) []*proxmox.Pool {
 	result, e := c.Pools(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

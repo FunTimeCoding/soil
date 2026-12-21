@@ -4,14 +4,14 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
-	"github.com/funtimecoding/soil/pkg/time/time_of_day"
+	"github.com/funtimecoding/soil/pkg/time/daily_time"
 )
 
 func NewDaily(
 	tick func(context.Context) []error,
 	l *logger.Logger,
 	r face.Reporter,
-	at *time_of_day.Time,
+	at *daily_time.Time,
 ) *Clock {
 	result := New(tick, l, r, 0)
 	result.at = at

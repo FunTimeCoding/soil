@@ -7,7 +7,7 @@ import (
 
 func (o *Tester) ReadMessages(identifiers ...uint) []*message.Message {
 	result, e := o.Message.ReadMessages(identifiers)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

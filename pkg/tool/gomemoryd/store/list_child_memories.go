@@ -2,10 +2,10 @@ package store
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
-func (s *Store) listChildMemories(parentIdentifier int64) ([]record.MemorySummary, error) {
+func (s *Store) listChildMemories(parentIdentifier int64) ([]memory_record.MemorySummary, error) {
 	rows, e := s.database.Query(
 		`SELECT identifier, name, description, type, scope, update_time, parent_identifier
 		FROM memory
@@ -19,10 +19,10 @@ func (s *Store) listChildMemories(parentIdentifier int64) ([]record.MemorySummar
 	}
 
 	defer errors.LogClose(rows)
-	var result []record.MemorySummary
+	var result []memory_record.MemorySummary
 
 	for rows.Next() {
-		var m record.MemorySummary
+		var m memory_record.MemorySummary
 		e := rows.Scan(
 			&m.Identifier,
 			&m.Name,

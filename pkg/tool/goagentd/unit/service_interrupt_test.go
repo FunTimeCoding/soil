@@ -31,7 +31,7 @@ func TestInterruptBeforeLaunchKillsAgent(t *testing.T) {
 			return s
 		},
 	)
-	assert.FatalOnError(t, o.Service().Run("romeo"))
+	assert.NoError(t, o.Service().Run("romeo"))
 	<-launching
 	o.Runner.Interrupt()
 	close(release)
@@ -49,7 +49,7 @@ func TestAgentAlreadyGoneIsNotReported(t *testing.T) {
 		service_tester.Fixed(stream),
 		service_tester.WithReporter(r),
 	)
-	assert.FatalOnError(t, o.Service().Run("sierra"))
+	assert.NoError(t, o.Service().Run("sierra"))
 	o.Runner.Interrupt()
 	o.AwaitDone()
 	assert.Count(t, 0, r.Events())
@@ -65,7 +65,7 @@ func TestKillThatFailsIsReported(t *testing.T) {
 		service_tester.Fixed(stream),
 		service_tester.WithReporter(r),
 	)
-	assert.FatalOnError(t, o.Service().Run("tango"))
+	assert.NoError(t, o.Service().Run("tango"))
 	o.Runner.Interrupt()
 	o.AwaitDone()
 	assert.Count(t, 1, r.Events())

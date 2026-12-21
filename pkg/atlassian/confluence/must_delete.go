@@ -9,5 +9,5 @@ func (c *Client) MustDelete(
 	x context.Context,
 	pageIdentifier string,
 ) {
-	errors.PanicOnError(c.Delete(x, pageIdentifier))
+	errors.Panic(c.Delete(x, pageIdentifier))
 }

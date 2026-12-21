@@ -12,7 +12,7 @@ import (
 
 func TestHeatmapWindowRunsOnServiceClock(t *testing.T) {
 	b := base.New(t, base.WithClock(clock_tester.Window))
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		b.Store().Create(
 			&usage_event.Event{
@@ -30,6 +30,6 @@ func TestHeatmapWindowRunsOnServiceClock(t *testing.T) {
 		t.Context(),
 		s.Target(constant.HeatmapPath),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, "clocked_tool", string(heatmap))
 }

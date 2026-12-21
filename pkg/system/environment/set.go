@@ -9,5 +9,5 @@ func Set(
 	k string,
 	v string,
 ) {
-	errors.PanicOnError(os.Setenv(k, v))
+	errors.Panic(os.Setenv(k, v))
 }

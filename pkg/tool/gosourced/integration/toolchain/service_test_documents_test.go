@@ -30,7 +30,7 @@ func TestRenameTestRetargetsBareCitation(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(
 		t,
@@ -67,7 +67,7 @@ func TestRenameRepeatedTestLeavesCitationForHand(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "Pinned by `TestGuard`.\n", o.Read("doc/note.md"))
 	reported := false
 

@@ -8,7 +8,7 @@ import (
 
 func (c *Client) Heartbeats(x context.Context) []heartbeat.Heartbeat {
 	r, e := c.userClient.Heartbeat.List(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return r.Heartbeats
 }

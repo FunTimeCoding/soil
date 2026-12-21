@@ -32,10 +32,7 @@ func TestBodyThatIsNotPackageIsRefusedQuietly(t *testing.T) {
 
 func TestMissingSignatureKeyIsCaptured(t *testing.T) {
 	s := base.New(t)
-	assert.FatalOnError(
-		t,
-		os.Remove(filepath.Join(s.KeyDirectory, s.SignatureKey)),
-	)
+	assert.NoError(t, os.Remove(filepath.Join(s.KeyDirectory, s.SignatureKey)))
 	assert.Integer(
 		t,
 		http.StatusInternalServerError,
@@ -59,6 +56,6 @@ func TestEmptyRootListsNothing(t *testing.T) {
 	o := service_tester.New(t)
 	assert.False(t, system.FileExists(o.PackageRoot))
 	result, e := o.Service.Packages("")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, result)
 }

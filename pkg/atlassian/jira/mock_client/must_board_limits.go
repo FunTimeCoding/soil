@@ -11,7 +11,7 @@ func (c *Client) MustBoardLimits(
 	identifier int,
 ) []*board_limit.Limit {
 	result, e := c.BoardLimits(x, identifier)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

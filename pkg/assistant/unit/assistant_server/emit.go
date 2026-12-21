@@ -8,8 +8,9 @@ import (
 func (s *Server) Emit(kind string) {
 	s.mutex.Lock()
 	defer s.mutex.Unlock()
-	errors.PanicOnError(
+	errors.Panic(
 		say(
+			s.t.Context(),
 			s.socket,
 			fmt.Sprintf(
 				`{"id":%d,"type":"event","event":{"event_type":%q}}`,

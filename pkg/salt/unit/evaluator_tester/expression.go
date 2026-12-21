@@ -15,9 +15,9 @@ func (s *Tester) expression(text string) *expression.Expression {
 	tokens, e := jinja_lexer.New(
 		join.Space(constant.VariableBegin, text, constant.VariableEnd),
 	).Tokens()
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 	template, f := jinja_parser.New(tokens).Parse()
-	assert.FatalOnError(s.t, f)
+	assert.NoError(s.t, f)
 	var result *expression.Expression
 	var walk func([]*node.Node)
 	walk = func(nodes []*node.Node) {

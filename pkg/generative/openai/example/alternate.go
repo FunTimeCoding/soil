@@ -20,6 +20,6 @@ func Alternate(x context.Context) {
 			},
 		},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	console.Line(r.Choices[0].Message.Content)
 }

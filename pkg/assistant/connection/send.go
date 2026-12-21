@@ -1,11 +1,14 @@
 package connection
 
 import (
+	"context"
 	"fmt"
+	"github.com/coder/websocket/wsjson"
 	"github.com/funtimecoding/soil/pkg/errors/unreachable"
 )
 
 func (c *Connection) send(
+	x context.Context,
 	o command,
 	s Subscriber,
 ) error {
@@ -23,7 +26,7 @@ func (c *Connection) send(
 		c.subscribers[c.lastIdentifier] = s
 	}
 
-	if e := c.connection.WriteJSON(o); e != nil {
+	if e := wsjson.Write(x, c.connection, o); e != nil {
 		delete(c.subscribers, c.lastIdentifier)
 
 		return fmt.Errorf("send: %w", e)

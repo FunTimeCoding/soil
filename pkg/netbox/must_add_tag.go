@@ -12,7 +12,7 @@ func (c *Client) MustAddTag(
 	tag string,
 ) *device.Device {
 	result, e := c.AddTag(x, deviceName, tag)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

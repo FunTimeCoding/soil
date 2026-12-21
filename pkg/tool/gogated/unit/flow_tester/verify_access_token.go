@@ -14,7 +14,7 @@ func (o *Tester) VerifyAccessToken(
 		oidc.ClientContext(o.t.Context(), o.server.Served().Client()),
 		o.server.Issuer(),
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return provider.Verifier(
 		&oidc.Config{ClientID: audience, SkipClientIDCheck: audience == ""},

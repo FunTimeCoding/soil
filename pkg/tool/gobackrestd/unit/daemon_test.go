@@ -27,7 +27,7 @@ func TestClockGaugesLatestBackups(t *testing.T) {
 		w.Close()
 	}
 
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			s.Metric.Registry(),
@@ -67,7 +67,7 @@ func TestClockGaugesStatusOfStanzaWithoutBackups(t *testing.T) {
 		w.Close()
 	}
 
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			s.Metric.Registry(),

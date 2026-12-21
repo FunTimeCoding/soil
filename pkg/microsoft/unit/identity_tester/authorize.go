@@ -43,12 +43,12 @@ func (o *Tester) Authorize(
 			WithParameter("code_challenge_method", "S256").
 			HaltRedirects(),
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	defer errors.PanicClose(r.Body)
 
 	if r.StatusCode != http.StatusFound {
 		b, f := io.ReadAll(r.Body)
-		assert.FatalOnError(o.t, f)
+		assert.NoError(o.t, f)
 
 		return r.StatusCode, string(b)
 	}

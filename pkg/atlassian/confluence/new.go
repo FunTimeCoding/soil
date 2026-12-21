@@ -12,9 +12,9 @@ func New(
 	token string,
 	o ...Option,
 ) *Client {
-	errors.FatalOnEmpty(host, "host")
-	errors.FatalOnEmpty(user, "user")
-	errors.FatalOnEmpty(token, "token")
+	errors.ExitMissing(host, "host")
+	errors.ExitMissing(user, "user")
+	errors.ExitMissing(token, "token")
 	result := &Client{host: host}
 
 	for _, f := range o {

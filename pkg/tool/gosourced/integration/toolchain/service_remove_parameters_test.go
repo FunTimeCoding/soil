@@ -36,7 +36,7 @@ func TestRemoveParametersFollowsChainThroughBatch(t *testing.T) {
 		},
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	mount := o.Read("pkg/target/mount.go")
 	assert.StringContains(t, "\tname string,\n\tport int,\n) string {", mount)
@@ -73,7 +73,7 @@ func TestRemoveParametersDropsEveryVariadicArgument(t *testing.T) {
 		},
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	caller := o.Read("pkg/caller/main.go")
 	assert.StringContains(t, `target.Log("a")`, caller)
@@ -105,7 +105,7 @@ func TestRemoveParametersDryRunWritesNothing(t *testing.T) {
 		},
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(t, before, o.Read("pkg/target/log.go"))
 }
@@ -160,7 +160,7 @@ func TestRemoveParametersRefusesMethodSatisfyingInterface(t *testing.T) {
 		},
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(
 		t,
 		r,
@@ -186,7 +186,7 @@ func TestRemoveParametersRefusesUnknownParameter(t *testing.T) {
 		},
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(t, r, "has no parameter missing")
 }
 
@@ -206,7 +206,7 @@ func TestRemoveParametersRewritesReplacingModule(t *testing.T) {
 			module_tester.LogValues(),
 			false,
 		)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		testutil.AssertBlocked(t, r, 0)
 		assert.String(
 			t,
@@ -237,7 +237,7 @@ func TestRemoveParametersRefusesSideEffectInReplacingModule(t *testing.T) {
 		module_tester.LogValues(),
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	assert.StringContains(
 		t,
@@ -262,7 +262,7 @@ func TestRemoveParametersRefusesValueUseInReplacingModule(t *testing.T) {
 		module_tester.LogValues(),
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	assert.StringContains(
 		t,

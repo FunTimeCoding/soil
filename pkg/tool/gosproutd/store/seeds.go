@@ -7,7 +7,7 @@ import (
 
 func (s *Store) Seeds() []seed.Seed {
 	var result []seed.Seed
-	errors.PanicOnError(s.mapper.Order("position").Find(&result).Error)
+	errors.Panic(s.mapper.Order("position").Find(&result).Error)
 
 	return result
 }

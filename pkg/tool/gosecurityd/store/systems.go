@@ -2,7 +2,7 @@ package store
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
 )
 
 func (s *Store) Systems() ([]system.System, error) {

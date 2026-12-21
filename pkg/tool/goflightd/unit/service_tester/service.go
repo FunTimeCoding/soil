@@ -2,6 +2,9 @@ package service_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/tool/goflightd/external/bluetooth_profiler"
+	"github.com/funtimecoding/soil/pkg/tool/goflightd/external/log_stream"
+	"github.com/funtimecoding/soil/pkg/tool/goflightd/external/wireless_diagnostics"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/option"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/service"
 )
@@ -14,14 +17,15 @@ func (o *Tester) Service() *service.Service {
 	}
 
 	p := option.New()
+	l := logger.New(o.t.Context())
 	o.service = service.New(
 		o.Store,
-		logger.New(o.t.Context()),
-		p.Predicate,
+		l,
 		p.Retention,
 		p.Clock,
-		o.System.Run,
-		o.System.Stream,
+		bluetooth_profiler.New(o.System.Run),
+		wireless_diagnostics.New(o.System.Run),
+		log_stream.New(o.System.Stream, p.Predicate, p.Clock, l),
 	)
 
 	return o.service

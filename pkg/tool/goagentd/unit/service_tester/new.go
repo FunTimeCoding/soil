@@ -33,6 +33,7 @@ func New(
 		logger.New(t.Context()),
 		p.reporter,
 	)
+	n.Start(t.Context())
 	t.Cleanup(n.Close)
 
 	return &Tester{Runner: n, t: t}

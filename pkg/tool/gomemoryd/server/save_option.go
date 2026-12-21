@@ -2,7 +2,7 @@ package server
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/save_option"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/save_option"
 )
 
 func saveOption(r server.MemoryRequest) *save_option.Option {

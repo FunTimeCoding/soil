@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustConfigurationTemplates(x context.Context) []*configuration_template.Template {
 	result, e := c.ConfigurationTemplates(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

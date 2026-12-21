@@ -12,6 +12,7 @@ func New(
 	tab string,
 ) *Session {
 	c := chromium.NewEnvironment()
+	c.Start(x)
 
 	if c.MustHostTab(x, tab) == nil {
 		c.Close()

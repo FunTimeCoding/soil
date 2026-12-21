@@ -1,27 +1,27 @@
 package process_supervisor
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goprocessd/process"
-	"github.com/funtimecoding/soil/pkg/tool/goprocessd/procfile"
+	"github.com/funtimecoding/soil/pkg/tool/goprocessd/external/child_process"
+	"github.com/funtimecoding/soil/pkg/tool/goprocessd/types/procfile_entry"
 )
 
 func (s *Supervisor) ReloadProcfile() error {
 	s.commandMutex.Lock()
 	defer s.commandMutex.Unlock()
-	entries, e := procfile.Parse(s.procfilePath)
+	entries, e := procfile_entry.Parse(s.procfilePath)
 
 	if e != nil {
 		return e
 	}
 
 	existing := s.snapshotProcesses()
-	current := make(map[string]*process.Process, len(existing))
+	current := make(map[string]*child_process.Process, len(existing))
 
 	for _, p := range existing {
 		current[p.Name] = p
 	}
 
-	wanted := make(map[string]procfile.Entry, len(entries))
+	wanted := make(map[string]procfile_entry.Entry, len(entries))
 
 	for _, entry := range entries {
 		wanted[entry.Name] = entry
@@ -31,7 +31,7 @@ func (s *Supervisor) ReloadProcfile() error {
 		}
 	}
 
-	var result []*process.Process
+	var result []*child_process.Process
 
 	for _, p := range existing {
 		entry, exists := wanted[p.Name]
@@ -49,8 +49,12 @@ func (s *Supervisor) ReloadProcfile() error {
 				return f
 			}
 
-			replacement := process.Replace(p, entry.Command)
-			s.spawn(replacement)
+			replacement := child_process.Replace(p, entry.Command)
+
+			if e := s.spawn(replacement); e != nil {
+				return e
+			}
+
 			result = append(result, replacement)
 
 			continue
@@ -64,8 +68,17 @@ func (s *Supervisor) ReloadProcfile() error {
 			continue
 		}
 
-		p := process.New(entry.Name, entry.Command, len(result), s.maxNameWidth)
-		s.spawn(p)
+		p := child_process.New(
+			entry.Name,
+			entry.Command,
+			len(result),
+			s.maxNameWidth,
+		)
+
+		if e := s.spawn(p); e != nil {
+			return e
+		}
+
 		result = append(result, p)
 	}
 

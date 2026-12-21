@@ -6,5 +6,5 @@ import (
 )
 
 func (s *Store) MustCreate(v *subscription.Subscription) {
-	errors.PanicOnError(s.Create(v))
+	errors.Panic(s.Create(v))
 }

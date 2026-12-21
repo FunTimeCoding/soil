@@ -20,6 +20,7 @@ func New(t *testing.T) *Stack {
 	t.Cleanup(result.Close)
 	result.Start(t.Context())
 	result.Client = chromium.New("localhost", result.Port)
+	result.Client.Start(t.Context())
 
 	return result
 }

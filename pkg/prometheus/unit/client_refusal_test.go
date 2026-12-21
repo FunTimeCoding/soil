@@ -85,6 +85,6 @@ func TestRefusedPostFallsBackToGet(t *testing.T) {
 		prometheus_server.New(t, http.StatusForbidden, "").URL,
 	)
 	result, e := c.Query(t.Context(), constant.Up, time.Now())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.NotNil(t, result)
 }

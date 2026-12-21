@@ -18,13 +18,13 @@ func TestMockListsAndDeletesChannelsPosts(t *testing.T) {
 		m.MustChannel(t.Context(), channel_query.New().Name("alfa")),
 		0,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, posts)
 	assert.String(t, "bravo", posts[0].Raw.Id)
-	assert.FatalOnError(t, m.DeletePost(t.Context(), posts[0].Raw))
+	assert.NoError(t, m.DeletePost(t.Context(), posts[0].Raw))
 	assert.True(t, not_found.Is(m.DeletePost(t.Context(), posts[0].Raw)))
 	_, f := m.FindPost(t.Context(), "echo")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 }
 
 func TestMockPostsToLookedUpChannelByIdentifier(t *testing.T) {

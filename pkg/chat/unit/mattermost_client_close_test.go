@@ -10,7 +10,7 @@ import (
 
 func TestCloseReleasesSocket(t *testing.T) {
 	r := mattermost_client_tester.New(t, func(_ *http.ServeMux) {})
-	c := r.Client()
+	c := r.Connected()
 	deadline := time.Now().Add(2 * time.Second)
 
 	for time.Now().Before(deadline) && r.Accepted() < 1 {

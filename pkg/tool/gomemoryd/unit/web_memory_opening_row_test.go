@@ -3,7 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/save_option"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/save_option"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/unit/service_tester"
 	"github.com/funtimecoding/soil/pkg/web/markup_tester"
@@ -21,7 +21,7 @@ func TestMemoryRowOpensEditsAndSavesInPlace(t *testing.T) {
 	o.Content = "alfa content"
 	o.Type = "feedback"
 	identifier, e := s.Store().CreateMemory(o, time.Now())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	page := s.ContextServer.Body(t, constant.MemoriesPath)
 	markup_tester.New(t).AssertCount(1, page, "tbody tr.opening-row")
 	markup_tester.New(t).AssertAttribute(
@@ -69,7 +69,7 @@ func TestMemoryRowOpensEditsAndSavesInPlace(t *testing.T) {
 	markup_tester.New(t).AssertText("alfa edited", saved, "pre")
 	markup_tester.New(t).AssertText("rewritten", saved, "td.clamp-cell span")
 	history, f := s.Store().GetMemoryHistory(identifier)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "web", history[len(history)-1].Source)
 	closed := s.ContextServer.ExtendedBody(t, "/memories/1/close")
 	assert.True(t, !strings.Contains(closed, "alfa edited"))
@@ -89,7 +89,7 @@ func TestDocumentSourcedMemoryOpensReadOnly(t *testing.T) {
 	o.Type = "reference"
 	o.ProvenanceFile = "doc/lore.md"
 	identifier, e := s.Store().CreateMemory(o, time.Now())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	opened := s.ContextServer.ExtendedBody(t, "/memories/1/open")
 	assert.StringContains(t, "loaded from doc/lore.md", opened)
 	markup_tester.New(t).AssertCount(0, opened, `a[href="/memories/1/edit"]`)
@@ -103,7 +103,7 @@ func TestDocumentSourcedMemoryOpensReadOnly(t *testing.T) {
 	)
 	assert.StringContains(t, "document-sourced and read-only", refused)
 	m, f := s.Store().GetMemory(identifier)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "lore content", m.Content)
 }
 
@@ -115,7 +115,7 @@ func TestHiddenMemoryRefusesWebEdit(t *testing.T) {
 	o.Type = "feedback"
 	o.Tags = []string{"private"}
 	identifier, e := s.Store().CreateMemory(o, time.Now())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	answer := s.ContextServer.PostBody(
 		t,
 		"/memories/1/edit",
@@ -126,6 +126,6 @@ func TestHiddenMemoryRefusesWebEdit(t *testing.T) {
 	)
 	assert.StringContains(t, "memory not found: 1", answer)
 	m, f := s.Store().GetMemory(identifier)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "zulu content", m.Content)
 }

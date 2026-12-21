@@ -12,7 +12,7 @@ func (c *Client) Collection(
 	o ...v2.CreateCollectionOption,
 ) v2.Collection {
 	result, e := c.client.GetOrCreateCollection(x, name, o...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

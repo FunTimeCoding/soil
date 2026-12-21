@@ -13,8 +13,8 @@ func New(
 ) *Client {
 	p := stall_client.New().Build()
 	result := gowebdav.NewClient(fileRoot, user, password)
-	result.SetTransport(p.Client().Transport)
-	errors.PanicOnError(result.Connect())
+	result.SetTransport(p.ExchangeClient().Transport)
+	errors.Panic(result.Connect())
 
 	return &Client{client: result, pool: p}
 }

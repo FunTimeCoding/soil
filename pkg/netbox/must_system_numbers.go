@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustSystemNumbers(x context.Context) []*system_number.Number {
 	result, e := c.SystemNumbers(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

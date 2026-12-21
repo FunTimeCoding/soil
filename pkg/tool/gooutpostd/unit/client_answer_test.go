@@ -14,10 +14,10 @@ import (
 func TestClientReadsHost(t *testing.T) {
 	c := client_tester.New(t, base.New(t))
 	h, e := c.GetHost(context.Background())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, system.Hostname(), h.Hostname)
 	assert.String(t, runtime.GOOS, h.Platform)
-	assert.FatalOnError(t, c.Reachable(context.Background()))
+	assert.NoError(t, c.Reachable(context.Background()))
 }
 
 func TestClientPassesOriginFilter(t *testing.T) {
@@ -25,7 +25,7 @@ func TestClientPassesOriginFilter(t *testing.T) {
 		context.Background(),
 		"unknown",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, v)
 }
 

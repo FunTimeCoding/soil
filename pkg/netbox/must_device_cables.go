@@ -11,7 +11,7 @@ func (c *Client) MustDeviceCables(
 	device string,
 ) []*cable.Cable {
 	result, e := c.DeviceCables(x, device)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

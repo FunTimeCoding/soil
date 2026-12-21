@@ -10,7 +10,7 @@ func (o *Tester) RegisterFleet(redirectLocator string) *register_client.Response
 	result, e := o.server.Service().RegisterClient(
 		register_client.NewFleetRequest("", []string{redirectLocator}, nil, nil),
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

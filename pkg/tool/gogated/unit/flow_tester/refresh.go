@@ -33,7 +33,7 @@ func (o *Tester) Refresh(
 	var answer result.Token
 
 	if r.StatusCode == http.StatusOK {
-		assert.FatalOnError(o.t, json.NewDecoder(r.Body).Decode(&answer))
+		assert.NoError(o.t, json.NewDecoder(r.Body).Decode(&answer))
 	}
 
 	return r.StatusCode, &answer

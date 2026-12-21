@@ -19,7 +19,7 @@ import (
 func TestFileDownloadWritesBody(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer("alfa"))
 	base := t.TempDir()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		file_download.New(s.URL).Write(t.Context(), base, "bravo"),
 	)
@@ -31,16 +31,13 @@ func TestFileDownloadCreatesDirectories(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer("alfa"))
 	base := filepath.Join(t.TempDir(), "charlie")
 	name := filepath.Join("delta", "bravo")
-	assert.FatalOnError(
-		t,
-		file_download.New(s.URL).Write(t.Context(), base, name),
-	)
+	assert.NoError(t, file_download.New(s.URL).Write(t.Context(), base, name))
 	assert.String(t, "alfa", system.MustReadFile(base, name))
 }
 
 func TestFileDownloadSendsHeader(t *testing.T) {
 	s := upstream_server.New(t)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		file_download.New(s.URL).
 			WithHeader("X-Alfa", "bravo").
@@ -68,7 +65,7 @@ func TestFileDownloadBrokenBodyLeavesNoFile(t *testing.T) {
 			) {
 				w.Header().Set("Content-Length", "100")
 				_, e := w.Write([]byte("alfa"))
-				errors.PanicOnError(e)
+				errors.Panic(e)
 			},
 		),
 	)

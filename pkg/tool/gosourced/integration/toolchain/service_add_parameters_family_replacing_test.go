@@ -30,7 +30,7 @@ func TestAddParametersFamilyReachesReplacingModuleCalls(t *testing.T) {
 		[]string{"context"},
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(
 		t,

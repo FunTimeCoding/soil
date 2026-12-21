@@ -10,7 +10,12 @@ func (r *Reporter) Start() *Reporter {
 		return r
 	}
 
-	r.client = sentry.Start(r.project, r.locator, r.version, r.pool.Client())
+	r.client = sentry.Start(
+		r.project,
+		r.locator,
+		r.version,
+		r.pool.ExchangeClient(),
+	)
 	r.hub = sentryLibrary.CurrentHub()
 
 	return r

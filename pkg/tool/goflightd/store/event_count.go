@@ -1,6 +1,6 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goflightd/store/event"
+import "github.com/funtimecoding/soil/pkg/tool/goflightd/model/event"
 
 func (s *Store) EventCount() (int64, error) {
 	var result int64

@@ -15,7 +15,7 @@ import (
 func TestEncodeSecret(t *testing.T) {
 	path := secret_tester.New(t).Manifest()
 	decodedPath := gosecret.GetDecodedPath(path)
-	errors.PanicOnError(
+	errors.Panic(
 		os.WriteFile(
 			decodedPath,
 			[]byte("=== ALFA ===\ntwo\n=== BRAVO ===\nfirst\nsecond\n"),
@@ -23,42 +23,42 @@ func TestEncodeSecret(t *testing.T) {
 		),
 	)
 	s, e := gosecret.EncodeSecret(path)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	assert.True(t, !s.InSync)
 	b, e := os.ReadFile(path)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	content := string(b)
 	assert.True(t, strings.Contains(content, "# noinspection"))
 	assert.True(t, strings.HasPrefix(content, "---\napiVersion: v1"))
 	var m gosecret.SecretManifest
-	errors.PanicOnError(yaml.Unmarshal(b, &m))
+	errors.Panic(yaml.Unmarshal(b, &m))
 	assert.Integer(t, 2, len(m.Payload))
 	alfa, e := base64.StdEncoding.DecodeString(m.Payload["ALFA"])
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	assert.String(t, "two", string(alfa))
 	bravo, e := base64.StdEncoding.DecodeString(m.Payload["BRAVO"])
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	assert.String(t, "first\nsecond\n", string(bravo))
 	s, e = gosecret.EncodeSecret(path)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	assert.True(t, s.InSync)
 }
 
 func TestEncodeSecretWithoutDecoded(t *testing.T) {
 	s, e := gosecret.EncodeSecret(secret_tester.New(t).Manifest())
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	assert.Nil(t, s)
 }
 
 func TestCheckSyncAfterDecode(t *testing.T) {
 	path := secret_tester.New(t).Manifest()
 	s, e := gosecret.ProcessSecret(path, false)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	assert.True(t, s.InSync)
 	inSync, e := gosecret.CheckSync(
 		s.DecodedPath,
 		map[string]string{"ALFA": "one", "CHARLIE": "three"},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	assert.True(t, inSync)
 }

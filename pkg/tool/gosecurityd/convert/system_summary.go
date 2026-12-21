@@ -33,18 +33,18 @@ func SystemSummary(v *system_result.Summary) *server.SystemSummary {
 		ListsUpdated:   v.ListsUpdated,
 	}
 
-	if len(v.KernelOffers) > 0 {
-		offers := make([]server.KernelOffer, len(v.KernelOffers))
+	if len(v.KernelVersions) > 0 {
+		versions := make([]server.PolicyVersion, len(v.KernelVersions))
 
-		for i, o := range v.KernelOffers {
-			offers[i] = server.KernelOffer{
+		for i, o := range v.KernelVersions {
+			versions[i] = server.PolicyVersion{
 				Version:  o.Version,
 				Priority: o.Priority,
 				Origins:  o.Origins,
 			}
 		}
 
-		result.KernelOffers = &offers
+		result.KernelVersions = &versions
 	}
 
 	if len(v.Labels) > 0 {

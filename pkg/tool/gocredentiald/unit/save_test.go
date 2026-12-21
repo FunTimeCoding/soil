@@ -22,7 +22,7 @@ func TestFailedSaveLeavesEntriesReadable(t *testing.T) {
 	system_tester.New(t).ReadOnly(filepath.Dir(path))
 	assert.Error(t, c.Save())
 	entry, _, e := c.Entry(entry_query.New().Title("Forge"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "hunter2", entry.GetPassword())
 }
 
@@ -30,7 +30,7 @@ func TestSaveOverChangeOnDiskIsConflict(t *testing.T) {
 	path := database_tester.New(t).Write()
 	c := keepass.MustNew(path, "secret")
 	at := time.Now().Add(time.Hour)
-	assert.FatalOnError(t, os.Chtimes(path, at, at))
+	assert.NoError(t, os.Chtimes(path, at, at))
 	assert.True(t, conflict.Is(c.Save()))
 }
 
@@ -55,7 +55,7 @@ func TestFailedBackupRefusesWrite(t *testing.T) {
 	at := time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
 	s := service_tester.New(t, path, service_tester.WithClock(at)).Service()
 	identifier := s.Search("forge")[0].Identifier
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.Mkdir(join.Empty(path, ".2026-01-02-030405.bak"), 0o700),
 	)
@@ -80,10 +80,10 @@ func TestFailedSaveLeavesNoTemporaryFile(t *testing.T) {
 	path := database_tester.New(t).Write()
 	c := keepass.MustNew(path, "secret")
 	i, e := os.Stat(path)
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(t, os.Remove(path))
-	assert.FatalOnError(t, os.MkdirAll(filepath.Join(path, "occupied"), 0o700))
-	assert.FatalOnError(t, os.Chtimes(path, i.ModTime(), i.ModTime()))
+	assert.NoError(t, e)
+	assert.NoError(t, os.Remove(path))
+	assert.NoError(t, os.MkdirAll(filepath.Join(path, "occupied"), 0o700))
+	assert.NoError(t, os.Chtimes(path, i.ModTime(), i.ModTime()))
 	assert.Error(t, c.Save())
 	_, e = os.Stat(join.Empty(path, ".tmp"))
 	assert.True(t, os.IsNotExist(e))

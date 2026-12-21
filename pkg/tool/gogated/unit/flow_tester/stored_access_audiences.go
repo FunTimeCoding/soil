@@ -9,7 +9,7 @@ import (
 func (o *Tester) StoredAccessAudiences() []string {
 	o.t.Helper()
 	var rows []access_token.AccessToken
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		o.server.Database().Order(constant.CreateTimeColumn).Find(&rows).Error,
 	)

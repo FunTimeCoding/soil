@@ -16,7 +16,7 @@ func TestEnrichSessionIndexesSearch(t *testing.T) {
 	s.WriteSessionFile("alfa", "alfa-slug")
 	s.Transcript.EnrichSession("alfa")
 	r, e := s.Index.Search("login bug", nil, 20)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, len(r))
 	assert.String(t, "alfa", r[0].Session)
 }
@@ -27,12 +27,12 @@ func TestCatchUpSearchIndexesAndDropsVanished(t *testing.T) {
 	s.WriteSessionFile("bravo", "bravo-slug")
 	assert.Count(t, 0, s.Search.CatchUpSearch(t.Context()))
 	r, e := s.Index.Search("login bug", nil, 20)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 2, len(r))
 	system.Remove(filepath.Join(s.Harbor, "bravo.jsonl"))
 	assert.Count(t, 0, s.Search.CatchUpSearch(t.Context()))
 	r, e = s.Index.Search("login bug", nil, 20)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, len(r))
 	assert.String(t, "alfa", r[0].Session)
 }
@@ -52,7 +52,7 @@ func TestReadConversationTruncatesLongBlocks(t *testing.T) {
 	)
 	assert.Count(t, 0, s.Search.CatchUpSearch(t.Context()))
 	blocks, e := s.Search.ReadConversation("long", "w1", 0)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, len(blocks))
 	assert.String(
 		t,
@@ -68,9 +68,9 @@ func TestDeletionResultCountsSearchEntries(t *testing.T) {
 	s.Transcript.CheckConsistency()
 	s.Transcript.EnrichSession("doomed")
 	r, e := s.Session.DeleteSession("doomed", s.Session.DeleteHash("doomed"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 2, int(r.SearchEntries))
 	found, e := s.Index.Search("login bug", nil, 20)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 0, len(found))
 }

@@ -91,7 +91,7 @@ to the plugin root:
   what lint enforces
 - `doc/ai/spec/naming/` - variable names, error
   progression, package names, constants
-- `doc/ai/spec/error-handling/` - PanicOnError
+- `doc/ai/spec/error-handling/` - `errors.Panic`
   default, when to return errors, MCP exception
 
 ## Common situations

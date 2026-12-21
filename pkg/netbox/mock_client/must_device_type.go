@@ -11,7 +11,7 @@ func (c *Client) MustDeviceType(
 	n string,
 ) *device_type.Type {
 	result, e := c.DeviceType(x, n)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

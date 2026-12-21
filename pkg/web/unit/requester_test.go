@@ -34,7 +34,7 @@ func TestNotationSendsAgentHeaderAndAuthorization(t *testing.T) {
 			request.Get("/items").WithParameter("page", "2"),
 			&out,
 		)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa", out.Name)
 	r := s.Last()
 	assert.String(t, "/items", r.URL.Path)
@@ -112,7 +112,7 @@ func TestGetRetriesTransientStatus(t *testing.T) {
 		t.Context(),
 		request.Get("/items"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa", string(b))
 	assert.Integer(t, 2, s.Count())
 }
@@ -141,7 +141,7 @@ func TestUnauthorizedRenewsOnce(t *testing.T) {
 	e := requester_tester.New(t, s.URL).
 		WithAuthorizer(a).
 		Notation(t.Context(), request.Get("/items"), &out)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa", out.Name)
 	assert.Integer(t, 1, a.Renewed)
 }
@@ -169,7 +169,7 @@ func TestAbsoluteLocatorLeavesBase(t *testing.T) {
 		t.Context(),
 		request.Absolute(join.Empty(s.URL, "/files/a.png")),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa", string(b))
 	assert.String(t, "/files/a.png", s.Last().URL.Path)
 }
@@ -183,7 +183,7 @@ func TestAbsoluteLocatorKeepsItsParameters(t *testing.T) {
 		request.Absolute(join.Empty(s.URL, "/files/a.png?size=full")).
 			WithParameter("sid", "bravo"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "full", s.Last().URL.Query().Get("size"))
 	assert.String(t, "bravo", s.Last().URL.Query().Get("sid"))
 }

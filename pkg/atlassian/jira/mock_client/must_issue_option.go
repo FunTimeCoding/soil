@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustIssueOption(x context.Context) *option.Issue {
 	result, e := c.IssueOption(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

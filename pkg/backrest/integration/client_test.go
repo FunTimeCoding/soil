@@ -23,7 +23,7 @@ func TestStanzasDecodesBackups(t *testing.T) {
 		`cat "$0"`,
 		fixture.Path(systemConstant.BackrestPath, "backed_up.json"),
 	).Stanzas(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, s)
 	assert.String(t, "fixture", s[0].Name)
 	assert.Integer(t, 0, s[0].Status.Code)
@@ -41,7 +41,7 @@ func TestStanzasDecodesMissingStanza(t *testing.T) {
 		`cat "$0"`,
 		fixture.Path(systemConstant.BackrestPath, "missing_stanza.json"),
 	).Stanzas(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, s[0].Status.Code)
 	assert.String(t, "missing stanza path", s[0].Status.Message)
 	assert.Count(t, 0, s[0].Backup)
@@ -65,5 +65,5 @@ func TestStanzasFailureOfPgbackrestItselfIsFault(t *testing.T) {
 }
 
 func TestReachableWhenVersionAnswers(t *testing.T) {
-	assert.FatalOnError(t, backrest.New("true").Reachable(t.Context()))
+	assert.NoError(t, backrest.New("true").Reachable(t.Context()))
 }

@@ -2,7 +2,7 @@ package backup
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/backup_file"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/external/sqlite_file"
 )
 
 func (s *Service) Restore(
@@ -36,7 +36,7 @@ func (s *Service) Restore(
 		return "", j
 	}
 
-	if k := backup_file.Stage(path, i.Path, wal); k != nil {
+	if k := sqlite_file.Stage(path, i.Path, wal); k != nil {
 		return "", k
 	}
 

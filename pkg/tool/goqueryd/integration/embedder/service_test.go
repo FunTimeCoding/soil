@@ -36,7 +36,7 @@ func TestGoquerydRefusesDenseChunkItself(t *testing.T) {
 		nil,
 	)
 	failed, e := v.Failed("")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, failed)
 	assert.StringContains(t, "over the embedder's window", failed[0].Reason)
 }

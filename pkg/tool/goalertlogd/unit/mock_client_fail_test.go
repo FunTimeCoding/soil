@@ -16,6 +16,6 @@ func TestMockFailsOneMethodByItsValue(t *testing.T) {
 	_, e := m.GetAlerts(t.Context(), &client.GetAlertsParams{After: new(0)})
 	assert.StringContains(t, "page refused", e.Error())
 	status, f := m.GetStatus(t.Context())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 1, status.LatestIdentifier)
 }

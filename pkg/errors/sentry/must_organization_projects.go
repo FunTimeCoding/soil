@@ -11,7 +11,7 @@ func (c *Client) MustOrganizationProjects(
 	organization string,
 ) []response.Project {
 	result, e := c.OrganizationProjects(x, organization)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

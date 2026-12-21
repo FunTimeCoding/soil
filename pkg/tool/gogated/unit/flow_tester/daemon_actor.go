@@ -42,7 +42,7 @@ func (o *Tester) DaemonActor(
 				) {
 					c := guard.Actor(q.Context(), "")
 					_, e := r.Write([]byte(join.Space(c.Kind, c.Identifier)))
-					errors.PanicOnError(e)
+					errors.Panic(e)
 				},
 			)
 		},
@@ -53,10 +53,10 @@ func (o *Tester) DaemonActor(
 	r := requester.New(locator.NewOrigin(target)).WithAuthorizer(a)
 	defer r.Close()
 	response, e := r.Exchange(o.t.Context(), request.Absolute(target))
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	defer errors.PanicClose(response.Body)
 	body, f := io.ReadAll(response.Body)
-	assert.FatalOnError(o.t, f)
+	assert.NoError(o.t, f)
 
 	return response.StatusCode, string(body)
 }

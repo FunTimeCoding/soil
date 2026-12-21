@@ -18,7 +18,7 @@ func TestReportsListOnlyGeneratedPages(t *testing.T) {
 	system.EnsurePathExists(filepath.Join(o.Output, "charlie.html"))
 	s := o.Service()
 	reports, e := s.Reports()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, reports)
 	assert.String(t, "alfa.html", reports[0].Name)
 }

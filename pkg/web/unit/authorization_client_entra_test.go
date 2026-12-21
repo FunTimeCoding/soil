@@ -7,7 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/authorization/client"
 	"github.com/funtimecoding/soil/pkg/web/authorization/signed_user"
 	"github.com/funtimecoding/soil/pkg/web/constant"
-	"github.com/funtimecoding/soil/pkg/web/unit/sign_on_tester"
+	"github.com/funtimecoding/soil/pkg/web/unit/authentication_tester"
 	"net/http"
 	"net/url"
 	"strings"
@@ -16,8 +16,8 @@ import (
 )
 
 func TestClientSignsInAgainstEntra(t *testing.T) {
-	o := sign_on_tester.New(t)
-	back := o.SignIn("")
+	o := authentication_tester.New(t)
+	back := o.Authenticate("")
 	assert.Integer(t, http.StatusFound, back.Status)
 	assert.String(t, "/", back.Location)
 	page := o.Page(o.UserCookie(back))
@@ -27,9 +27,9 @@ func TestClientSignsInAgainstEntra(t *testing.T) {
 }
 
 func TestSignInAsksForProfileWithNonceAndChallenge(t *testing.T) {
-	o := sign_on_tester.New(t)
+	o := authentication_tester.New(t)
 	l, e := url.Parse(o.Start("").Location)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		join.Empty(
@@ -46,13 +46,15 @@ func TestSignInAsksForProfileWithNonceAndChallenge(t *testing.T) {
 }
 
 func TestClientRefusesTokenWithoutItsNonce(t *testing.T) {
-	back := sign_on_tester.New(t, identity_server.SkipNonce()).SignIn("")
+	back := authentication_tester.New(t, identity_server.SkipNonce()).Authenticate(
+		"",
+	)
 	assert.Integer(t, http.StatusUnauthorized, back.Status)
 	assert.StringContains(t, "nonce mismatch", back.Body)
 }
 
 func TestClientReturnsToRequestedPage(t *testing.T) {
-	back := sign_on_tester.New(t).SignIn("/alfa?bravo=charlie")
+	back := authentication_tester.New(t).Authenticate("/alfa?bravo=charlie")
 	assert.String(t, "/alfa?bravo=charlie", back.Location)
 }
 
@@ -63,13 +65,13 @@ func TestClientKeepsForeignReturnOnSite(t *testing.T) {
 		"https://evil.example/alfa",
 		"alfa",
 	} {
-		back := sign_on_tester.New(t).SignIn(foreign)
+		back := authentication_tester.New(t).Authenticate(foreign)
 		assert.String(t, "/", back.Location)
 	}
 }
 
 func TestProtectedPageSendsItsPathToSignIn(t *testing.T) {
-	page := sign_on_tester.New(t).Page(nil)
+	page := authentication_tester.New(t).Page(nil)
 	assert.Integer(t, http.StatusFound, page.Status)
 	assert.String(t, "/login?return=%2F", page.Location)
 }
@@ -93,9 +95,9 @@ func TestCookiesStayPlainOverHttp(t *testing.T) {
 }
 
 func TestCookiesSecureThroughSignIn(t *testing.T) {
-	o := sign_on_tester.New(t)
+	o := authentication_tester.New(t)
 	assert.True(t, o.FlowCookie(o.Start("")).Secure)
-	assert.True(t, o.UserCookie(o.SignIn("")).Secure)
+	assert.True(t, o.UserCookie(o.Authenticate("")).Secure)
 }
 
 func TestCookiesSecureOverHttps(t *testing.T) {
@@ -117,8 +119,8 @@ func TestCookiesSecureOverHttps(t *testing.T) {
 }
 
 func TestRefusedExchangeAnswersWithProviderReason(t *testing.T) {
-	o := sign_on_tester.New(t, identity_server.WithCodeLifetime(0))
-	back := o.SignIn("")
+	o := authentication_tester.New(t, identity_server.WithCodeLifetime(0))
+	back := o.Authenticate("")
 	assert.Integer(t, http.StatusBadGateway, back.Status)
 	assert.StringContains(t, "token exchange failed", back.Body)
 	assert.StringContains(t, "AADSTS70008", back.Body)
@@ -126,23 +128,23 @@ func TestRefusedExchangeAnswersWithProviderReason(t *testing.T) {
 }
 
 func TestFailedDiscoveryIsRetriedNextSignIn(t *testing.T) {
-	o := sign_on_tester.New(t, identity_server.WithRefusedDiscovery())
+	o := authentication_tester.New(t, identity_server.WithRefusedDiscovery())
 	assert.Integer(t, http.StatusBadGateway, o.Start("").Status)
 	assert.Integer(t, http.StatusBadGateway, o.Start("").Status)
 	assert.Integer(t, 2, o.Provider.Discoveries())
 }
 
 func TestCallbackWithoutFlowStateIsRefused(t *testing.T) {
-	back := sign_on_tester.New(t).VisitParty(constant.CallbackPath)
+	back := authentication_tester.New(t).VisitParty(constant.CallbackPath)
 	assert.Integer(t, http.StatusBadRequest, back.Status)
 }
 
 func TestSignOutClearsSubjectAndLeavesForProvider(t *testing.T) {
-	o := sign_on_tester.New(t)
+	o := authentication_tester.New(t)
 	out := o.VisitParty(constant.LogoutPath)
 	assert.Integer(t, http.StatusFound, out.Status)
 	end, e := url.Parse(out.Location)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	query := end.Query()
 	end.RawQuery = ""
 	assert.String(

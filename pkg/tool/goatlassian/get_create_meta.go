@@ -40,8 +40,8 @@ func getCreateMeta(
 		"",
 		"comma-separated field names to expand allowed values",
 	)
-	errors.PanicOnError(result.MarkFlagRequired("project"))
-	errors.PanicOnError(result.MarkFlagRequired("type"))
+	errors.Panic(result.MarkFlagRequired("project"))
+	errors.Panic(result.MarkFlagRequired("type"))
 
 	return result
 }

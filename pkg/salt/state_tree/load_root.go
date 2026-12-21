@@ -9,7 +9,7 @@ import (
 )
 
 func (t *Tree) loadRoot(directory string) {
-	errors.PanicOnError(
+	errors.Panic(
 		filepath.WalkDir(
 			directory,
 			func(

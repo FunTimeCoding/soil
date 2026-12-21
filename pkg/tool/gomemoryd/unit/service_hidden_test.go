@@ -12,16 +12,16 @@ func TestDashboardViewCountsOnlyVisibleMemories(t *testing.T) {
 	alfa := o.CreateTagged("alfa", "shared")
 	bravo := o.CreateTagged("bravo", "shared", "private")
 	charlie := o.CreateTagged("charlie")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Service().CreateRelation(alfa.Identifier, bravo.Identifier, ""),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Service().CreateRelation(alfa.Identifier, charlie.Identifier, ""),
 	)
 	v, e := o.Service().DashboardView()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 2, v.Active)
 	assert.Integer(t, 2, v.Types["feedback"])
 	assert.Count(t, 1, v.Tags)
@@ -41,7 +41,7 @@ func TestMemoryListLeavesHiddenMemoriesOut(t *testing.T) {
 	o.CreateTagged("alfa")
 	o.CreateTagged("bravo", "private")
 	l, e := o.Service().MemoryList("", "", "", 1)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, l.Total)
 	assert.Count(t, 1, l.Memories)
 	assert.String(t, "alfa", l.Memories[0].Name)
@@ -59,16 +59,16 @@ func TestMemoryViewLeavesHiddenRelatedOut(t *testing.T) {
 	alfa := o.CreateTagged("alfa")
 	bravo := o.CreateTagged("bravo", "private")
 	charlie := o.CreateTagged("charlie")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Service().CreateRelation(alfa.Identifier, bravo.Identifier, ""),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Service().CreateRelation(alfa.Identifier, charlie.Identifier, ""),
 	)
 	v, e := o.Service().MemoryView(alfa.Identifier)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, v.Related)
 	assert.String(t, "charlie", v.Related[0].Name)
 }
@@ -78,16 +78,16 @@ func TestVisibleRelationsLeaveHiddenEndpointsOut(t *testing.T) {
 	alfa := o.CreateTagged("alfa")
 	bravo := o.CreateTagged("bravo", "private")
 	charlie := o.CreateTagged("charlie")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Service().CreateRelation(bravo.Identifier, alfa.Identifier, ""),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Service().CreateRelation(alfa.Identifier, charlie.Identifier, ""),
 	)
 	relations, e := o.Service().VisibleRelations()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, relations)
 	assert.String(t, "charlie", relations[0].TargetName)
 }

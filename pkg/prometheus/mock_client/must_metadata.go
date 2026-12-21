@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustMetadata(x context.Context, metric string) map[string][]v1.Metadata {
 	result, e := c.Metadata(x, metric)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -3,7 +3,7 @@ package log
 import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/moment"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/domain/time_bound"
 	"time"
 )
 
@@ -16,7 +16,7 @@ func (s *Service) window(
 	var e error
 
 	if start != "" {
-		if from, e = moment.Parse(start, now); e != nil {
+		if from, e = time_bound.Parse(start, now); e != nil {
 			return time.Time{}, time.Time{}, validation.New(
 				"invalid start: %s",
 				e,
@@ -27,7 +27,7 @@ func (s *Service) window(
 	to := now
 
 	if end != "" {
-		if to, e = moment.Parse(end, now); e != nil {
+		if to, e = time_bound.Parse(end, now); e != nil {
 			return time.Time{}, time.Time{}, validation.New(
 				"invalid end: %s",
 				e,

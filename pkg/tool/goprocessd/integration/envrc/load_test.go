@@ -5,7 +5,7 @@ import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join/key_value"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
-	"github.com/funtimecoding/soil/pkg/tool/goprocessd/environment"
+	"github.com/funtimecoding/soil/pkg/tool/goprocessd/external/shell_environment"
 	"os"
 	"path/filepath"
 	"slices"
@@ -15,7 +15,7 @@ import (
 func TestLoadRemovesVanishedExport(t *testing.T) {
 	directory := t.TempDir()
 	path := filepath.Join(directory, ".envrc")
-	e := environment.New(
+	e := shell_environment.New(
 		[]string{
 			key_value.Equals("PATH", os.Getenv("PATH")),
 			key_value.Equals(
@@ -30,14 +30,14 @@ func TestLoadRemovesVanishedExport(t *testing.T) {
 		".envrc",
 		"export GHOST=stale\nexport FRESH=1\n",
 	)
-	assert.FatalOnError(t, e.Load(path))
+	assert.NoError(t, e.Load(t.Context(), path))
 
 	if !slices.Contains(e.Build(), "GHOST=stale") {
 		t.Fatal("expected GHOST before removal")
 	}
 
 	system_tester.New(t).Write(directory, ".envrc", "export FRESH=1\n")
-	assert.FatalOnError(t, e.Load(path))
+	assert.NoError(t, e.Load(t.Context(), path))
 	built := e.Build()
 
 	if slices.Contains(built, "GHOST=stale") {
@@ -52,7 +52,7 @@ func TestLoadRemovesVanishedExport(t *testing.T) {
 func TestLoadRestoresReturnedExport(t *testing.T) {
 	directory := t.TempDir()
 	path := filepath.Join(directory, ".envrc")
-	e := environment.New(
+	e := shell_environment.New(
 		[]string{
 			key_value.Equals("PATH", os.Getenv("PATH")),
 			key_value.Equals(
@@ -63,16 +63,16 @@ func TestLoadRestoresReturnedExport(t *testing.T) {
 		},
 	)
 	system_tester.New(t).Write(directory, ".envrc", "export GHOST=stale\n")
-	assert.FatalOnError(t, e.Load(path))
+	assert.NoError(t, e.Load(t.Context(), path))
 	system_tester.New(t).Write(directory, ".envrc", "export OTHER=1\n")
-	assert.FatalOnError(t, e.Load(path))
+	assert.NoError(t, e.Load(t.Context(), path))
 
 	if slices.Contains(e.Build(), "GHOST=stale") {
 		t.Fatal("expected GHOST removed")
 	}
 
 	system_tester.New(t).Write(directory, ".envrc", "export GHOST=returned\n")
-	assert.FatalOnError(t, e.Load(path))
+	assert.NoError(t, e.Load(t.Context(), path))
 
 	if !slices.Contains(e.Build(), "GHOST=returned") {
 		t.Fatal("expected GHOST restored with new value")
@@ -82,7 +82,7 @@ func TestLoadRestoresReturnedExport(t *testing.T) {
 func TestLoadKeepsUnrelatedBase(t *testing.T) {
 	directory := t.TempDir()
 	path := filepath.Join(directory, ".envrc")
-	e := environment.New(
+	e := shell_environment.New(
 		[]string{
 			key_value.Equals("PATH", os.Getenv("PATH")),
 			key_value.Equals(
@@ -93,9 +93,9 @@ func TestLoadKeepsUnrelatedBase(t *testing.T) {
 		},
 	)
 	system_tester.New(t).Write(directory, ".envrc", "export SOMETHING=1\n")
-	assert.FatalOnError(t, e.Load(path))
+	assert.NoError(t, e.Load(t.Context(), path))
 	system_tester.New(t).Write(directory, ".envrc", "export SOMETHING=2\n")
-	assert.FatalOnError(t, e.Load(path))
+	assert.NoError(t, e.Load(t.Context(), path))
 
 	if !slices.Contains(e.Build(), "UNRELATED=keep") {
 		t.Fatal("expected unrelated base variable to survive reloads")

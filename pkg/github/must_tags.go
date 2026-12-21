@@ -12,7 +12,7 @@ func (c *Client) MustTags(
 	repository string,
 ) []*github.RepositoryTag {
 	result, e := c.Tags(x, owner, repository)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

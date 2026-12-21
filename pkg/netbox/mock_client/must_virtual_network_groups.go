@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustVirtualNetworkGroups(x context.Context) []*virtual_network_group.Group {
 	result, e := c.VirtualNetworkGroups(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -1,9 +1,9 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 
 func (s *Service) ListDocumentSourced(
 	scope string,
-) ([]record.SourcedMemory, error) {
+) ([]memory_record.SourcedMemory, error) {
 	return s.store.ListDocumentSourced(scope)
 }

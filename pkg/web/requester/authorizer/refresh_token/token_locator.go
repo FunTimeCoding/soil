@@ -10,7 +10,10 @@ func (a *Authorizer) tokenLocator(x context.Context) (string, error) {
 		return a.locator, nil
 	}
 
-	p, e := oidc.NewProvider(oidc.ClientContext(x, a.pool.Client()), a.issuer)
+	p, e := oidc.NewProvider(
+		oidc.ClientContext(x, a.pool.ExchangeClient()),
+		a.issuer,
+	)
 
 	if e != nil {
 		return "", e

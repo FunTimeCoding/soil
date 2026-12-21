@@ -12,7 +12,7 @@ func (c *Client) MustSearchRepository(
 	a ...any,
 ) []*repository.Repository {
 	result, e := c.SearchRepository(x, query, a...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -26,10 +26,10 @@ func TestMockAnswersWhatWasSeeded(t *testing.T) {
 	m.SeedResult(constant.Up, r)
 	m.SeedFloat("free", 0.25)
 	result, e := m.Query(t.Context(), constant.Up, time.Now())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, result == r)
 	value, f := m.QueryFloat(t.Context(), "free", time.Now())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Float(t, 0.25, value)
 }
 

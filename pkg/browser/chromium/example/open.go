@@ -11,8 +11,9 @@ import (
 
 func Open(x context.Context) {
 	c := chromium.NewEnvironment()
+	c.Start(x)
 	defer c.Close()
-	errors.PanicOnError(
+	errors.Panic(
 		c.Run(
 			x,
 			chromedp.Navigate(locator.New("pkg.go.dev").Path("/time").String()),

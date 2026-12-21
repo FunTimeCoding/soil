@@ -30,7 +30,7 @@ func TestLayerTreeSpeaksFileSystem(t *testing.T) {
 	top := layer.Over(base)
 	top.Write(filepath.Join(root, "kilo.go"), []byte("package example\n"))
 	tree := layer_tree.New(top, root)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		fstest.TestFS(
 			tree,
@@ -48,7 +48,7 @@ func TestLayerTreeSpeaksFileSystem(t *testing.T) {
 	}
 
 	charlie, e := tree.ReadDir("charlie")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, charlie)
 }
 
@@ -59,10 +59,10 @@ func TestLayerTreeBringsBackMovedDirectoryWrittenInto(t *testing.T) {
 	l.Write(filepath.Join(root, "delta/new.go"), []byte("package delta\n"))
 	tree := layer_tree.New(l, root)
 	stat, e := tree.Stat("delta")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, stat.IsDir())
 	entries, f := tree.ReadDir("delta")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, entries)
 }
 
@@ -71,7 +71,7 @@ func TestLayerTreeKeepsEmptyDirectoryOnDisk(t *testing.T) {
 	system.MakeDirectory(filepath.Join(root, "lima"))
 	tree := layer_tree.New(layer.New(warm_forest.New(), root), root)
 	stat, e := tree.Stat("lima")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, stat.IsDir())
 }
 
@@ -85,7 +85,7 @@ func TestLayerTreeFindsRootOfPath(t *testing.T) {
 	assert.True(t, found)
 	assert.String(t, "alfa/alfa.go", relative)
 	_, e := tree.Stat(relative)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, _, outside := layer_tree.Find(l, t.TempDir())
 	assert.False(t, outside)
 }

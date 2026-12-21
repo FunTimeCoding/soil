@@ -39,10 +39,10 @@ func (o *Tester) Redeem(
 				),
 			),
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	defer errors.PanicClose(response.Body)
 	var result Reply
-	assert.FatalOnError(o.t, json.NewDecoder(response.Body).Decode(&result))
+	assert.NoError(o.t, json.NewDecoder(response.Body).Decode(&result))
 
 	return response.StatusCode, &result
 }

@@ -12,7 +12,7 @@ func TestRegionFindReturnsTextBetweenMarkers(t *testing.T) {
 		"# Title\n\n<!-- alfa:start -->\n- one\n<!-- alfa:end -->\n\nafter\n",
 		constant.FixtureRegion,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "\n- one\n", inner)
 }
 
@@ -22,7 +22,7 @@ func TestRegionReplaceKeepsEverythingOutsideMarkers(t *testing.T) {
 		constant.FixtureRegion,
 		"new",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		"before\n<!-- alfa:start -->\nnew\n<!-- alfa:end -->\nafter\n",

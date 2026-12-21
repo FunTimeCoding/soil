@@ -14,7 +14,7 @@ func LocatorHost(s string) string {
 
 		if e != nil {
 			if !strings.Contains(e.Error(), "missing port in address") {
-				errors.PanicOnError(e)
+				errors.Panic(e)
 			}
 		}
 

@@ -20,12 +20,12 @@ func TestAcquireTargetDoesNotCloseTab(t *testing.T) {
 		target.CreateTarget,
 		target.CreateTargetParams{URL: "about:blank"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	cached, _ := chromedp.NewContext(
 		b.Context,
 		chromedp.WithTargetID(created.TargetID),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		chromedp.Do(
 			cached,
@@ -33,7 +33,7 @@ func TestAcquireTargetDoesNotCloseTab(t *testing.T) {
 		),
 	)
 	title, e := chromedp.Run(cached, chromedp.Title())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "test", title)
 	t.Run(
 		"cached context survives repeated use",
@@ -47,7 +47,7 @@ func TestAcquireTargetDoesNotCloseTab(t *testing.T) {
 
 				select {
 				case f := <-done:
-					assert.FatalOnError(t, f)
+					assert.NoError(t, f)
 				case <-time.After(5 * time.Second):
 					t.Fatalf("iteration %d: timed out", i)
 				}
@@ -55,7 +55,7 @@ func TestAcquireTargetDoesNotCloseTab(t *testing.T) {
 
 			time.Sleep(time.Second)
 			alive, f := chromedp.Run(cached, chromedp.Title())
-			assert.FatalOnError(t, f)
+			assert.NoError(t, f)
 			assert.String(t, "test", alive)
 		},
 	)

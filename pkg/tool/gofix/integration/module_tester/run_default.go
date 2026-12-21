@@ -13,5 +13,5 @@ func (o *Tester) RunDefault(
 ) {
 	o.t.Helper()
 	_, e := gofix.RunDefault(p, r)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 }

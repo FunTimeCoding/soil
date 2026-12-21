@@ -10,7 +10,7 @@ func (s *Store) Dismiss(
 	identifier uint,
 	state constant.State,
 ) {
-	errors.PanicOnError(
+	errors.Panic(
 		s.mapper.Model(decision.Stub()).Where(
 			"identifier = ?",
 			identifier,

@@ -2,8 +2,8 @@ package service
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_list"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
 func (s *Service) MemoryList(
@@ -25,7 +25,7 @@ func (s *Service) MemoryList(
 		return nil, e
 	}
 
-	visible := make([]record.MemorySummary, 0, len(memories))
+	visible := make([]memory_record.MemorySummary, 0, len(memories))
 
 	for _, m := range memories {
 		if !s.isHidden(m.Tags) {

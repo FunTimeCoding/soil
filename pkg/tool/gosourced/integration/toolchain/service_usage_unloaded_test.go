@@ -17,7 +17,7 @@ func TestUsageSkipsBrokenCallerPackage(t *testing.T) {
 		"package worker\n\nfunc broken() {\n\tundefinedCall()\n}\n",
 	)
 	c, e := o.Usage.Usage(o.Directory, "example/pkg/service", "Service")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, c.Unloaded)
 	assert.String(t, "example/pkg/worker", c.Unloaded[0].Package)
 	assert.String(t, "callers", c.Unloaded[0].Lost)
@@ -44,7 +44,7 @@ func TestUsageSkipsBrokenStorePackage(t *testing.T) {
 		"package store\n\nfunc broken() {\n\tundefinedCall()\n}\n",
 	)
 	c, e := o.Usage.Usage(o.Directory, "example/pkg/service", "Service")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, c.Unloaded)
 	assert.String(t, "example/pkg/store", c.Unloaded[0].Package)
 	assert.String(t, "tables", c.Unloaded[0].Lost)
@@ -59,7 +59,7 @@ func TestUsageSkipsBrokenModelPackage(t *testing.T) {
 		"package receipt\n\nfunc broken() {\n\tundefinedCall()\n}\n",
 	)
 	c, e := o.Usage.Usage(o.Directory, "example/pkg/service", "Service")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, c.Unloaded)
 	assert.String(t, "example/pkg/model/receipt", c.Unloaded[0].Package)
 	assert.String(t, "tables", c.Unloaded[0].Lost)
@@ -122,7 +122,7 @@ func TestUsageSkipsBrokenTestOfTypePackage(t *testing.T) {
 		"package service\n\nimport \"testing\"\n\nfunc TestBroken(t *testing.T) {\n\tundefinedCall()\n}\n",
 	)
 	c, e := o.Usage.Usage(o.Directory, "example/pkg/service", "Service")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, c.Unloaded)
 	assert.String(
 		t,

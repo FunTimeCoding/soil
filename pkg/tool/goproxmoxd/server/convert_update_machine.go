@@ -23,8 +23,8 @@ func convertUpdateMachine(
 		m.Tags = *r.Body.Tags
 	}
 
-	if r.Body.Onboot != nil {
-		m.OnBoot = r.Body.Onboot
+	if r.Body.AutoStart != nil {
+		m.AutoStart = r.Body.AutoStart
 	}
 
 	if r.Body.Cores != nil {

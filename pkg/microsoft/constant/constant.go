@@ -66,10 +66,10 @@ const (
 )
 
 const (
-	SignInMissing       = "graph sign-in required: run gograph login"
-	SignInExpired       = "graph sign-in expired: run gograph login"
-	RegistrationRefused = "graph app registration refused the sign-in"
-	SignInUnfinished    = "graph sign-in not finished"
+	AuthenticationMissing    = "graph authentication required: run gograph login"
+	AuthenticationExpired    = "graph authentication expired: run gograph login"
+	RegistrationRefused      = "graph app registration refused the authentication"
+	AuthenticationUnfinished = "graph authentication not finished"
 )
 
 var DirectoryCode = regexp.MustCompile(`AADSTS[0-9]+`)

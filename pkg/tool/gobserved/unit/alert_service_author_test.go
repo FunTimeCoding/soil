@@ -22,7 +22,7 @@ func TestCreateSilenceAuthoredByCaller(t *testing.T) {
 		actor.NewService("kilo"),
 	).Context()
 	_, e := a.Service().CreateSilence(x, "alfa", "Watchdog", nil, "", time.Hour)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"kilo"}, a.Alfa().Alertmanager.Authors)
 }
 
@@ -36,7 +36,7 @@ func TestCreateSilenceWithoutCallerAuthoredByDaemon(t *testing.T) {
 		"",
 		time.Hour,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"gobserved"}, a.Alfa().Alertmanager.Authors)
 }
 
@@ -58,7 +58,7 @@ func TestCreateSilenceByUserNamedThroughUserDetail(t *testing.T) {
 		"",
 		time.Hour,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"Yankee"}, a.Alfa().Alertmanager.Authors)
 	assert.Strings(t, []string{"lima"}, u.Asked)
 	assert.String(t, "Yankee", k.Known["kilo"])
@@ -82,7 +82,7 @@ func TestCreateSilenceByUserFallsBackToKnownName(t *testing.T) {
 		"",
 		time.Hour,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"November"}, a.Alfa().Alertmanager.Authors)
 }
 
@@ -103,6 +103,6 @@ func TestCreateSilenceByUnknownUserNamedBySubject(t *testing.T) {
 		"",
 		time.Hour,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"kilo"}, a.Alfa().Alertmanager.Authors)
 }

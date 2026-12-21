@@ -7,5 +7,5 @@ import (
 
 func (o *Tester) Trigger(request trigger.Request) {
 	o.t.Helper()
-	assert.FatalOnError(o.t, o.Runner.Trigger(request))
+	assert.NoError(o.t, o.Runner.Trigger(request))
 }

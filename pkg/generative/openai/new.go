@@ -12,7 +12,7 @@ func New(token string) *Client {
 	return &Client{
 		client: openai.NewClient(
 			option.WithAPIKey(token),
-			option.WithHTTPClient(p.Client()),
+			option.WithHTTPClient(p.ExchangeClient()),
 		),
 		pool: p,
 	}

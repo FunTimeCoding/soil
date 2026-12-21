@@ -12,7 +12,7 @@ func (c *Client) MustRunnerJobs(
 	limit int,
 ) []*job.Job {
 	result, e := c.RunnerJobs(x, runner, limit)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

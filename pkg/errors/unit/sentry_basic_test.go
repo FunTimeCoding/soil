@@ -25,7 +25,7 @@ func TestGetSendsTokenToTrailingPath(t *testing.T) {
 		map[string]string{"query": "is:unresolved"},
 		&out,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "7", out[0]["id"])
 	r := s.Last()
 	assert.String(t, http.MethodGet, r.Method)
@@ -48,7 +48,7 @@ func TestGetValuesKeepsRepeatedFields(t *testing.T) {
 		url.Values{"field": {"id", "title"}},
 		&out,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"id", "title"}, s.Last().URL.Query()["field"])
 }
 
@@ -64,19 +64,19 @@ func TestPutSendsNotation(t *testing.T) {
 		map[string]string{"status": "resolved"},
 		&out,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "resolved", out[constant.Status])
 	r := s.Last()
 	assert.String(t, http.MethodPut, r.Method)
 	assert.String(t, "/api/0/organizations/alfa/issues/7/", r.URL.Path)
 	b, f := io.ReadAll(r.Body)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, `{"status":"resolved"}`, string(b))
 }
 
 func TestDeleteAcceptsAccepted(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithStatus(http.StatusAccepted))
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		sentry_tester.New(t).Basic(s.URL).Delete(
 			t.Context(),

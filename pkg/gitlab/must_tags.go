@@ -11,7 +11,7 @@ func (c *Client) MustTags(
 	project int64,
 ) []*tag.Tag {
 	result, e := c.Tags(x, project)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

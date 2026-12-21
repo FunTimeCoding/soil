@@ -7,7 +7,7 @@ import (
 
 func (s *Store) MustPrune(cutoff time.Time) int {
 	result, e := s.Prune(cutoff)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

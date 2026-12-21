@@ -14,7 +14,7 @@ func (c *Client) MustUpdateChannelHeader(
 	separator string,
 ) *model.Channel {
 	result, e := c.UpdateChannelHeader(x, h, prefix, text, separator)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

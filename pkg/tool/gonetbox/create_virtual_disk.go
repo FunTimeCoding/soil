@@ -21,7 +21,7 @@ func createVirtualDisk(
 			arguments []string,
 		) {
 			size, e := strconv.Atoi(arguments[2])
-			errors.PanicOnError(e)
+			errors.Panic(e)
 			t.EmitValue(
 				c.CreateVirtualDisk(
 					o.Context(),

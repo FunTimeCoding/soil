@@ -11,20 +11,32 @@ import (
 
 func TestOnlyEditsGitStillSeesChangedAreInReach(t *testing.T) {
 	root, e := filepath.EvalSymlinks(t.TempDir())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	system_tester.New(t).Write(root, "alfa.go", "package alfa\n")
 	system_tester.New(t).Write(root, "bravo.go", "package alfa\n")
 	system_tester.New(t).Write(root, "charlie.go", "package alfa\n")
-	repository_tester.Identified(root, "init", "-q")
-	repository_tester.Identified(root, "add", "--all")
-	repository_tester.Identified(root, "commit", "--quiet", "--message=alfa")
+	repository_tester.Identified(t.Context(), root, "init", "-q")
+	repository_tester.Identified(t.Context(), root, "add", "--all")
+	repository_tester.Identified(
+		t.Context(),
+		root,
+		"commit",
+		"--quiet",
+		"--message=alfa",
+	)
 	system_tester.New(t).Write(
 		root,
 		"bravo.go",
 		"package alfa\n\nfunc Bravo() {}\n",
 	)
 	system_tester.New(t).Write(root, "delta.go", "package alfa\n")
-	repository_tester.Identified(root, "mv", "charlie.go", "echo.go")
+	repository_tester.Identified(
+		t.Context(),
+		root,
+		"mv",
+		"charlie.go",
+		"echo.go",
+	)
 	changed, f := reach.ChangedEdits(
 		t.Context(),
 		root,
@@ -38,7 +50,7 @@ func TestOnlyEditsGitStillSeesChangedAreInReach(t *testing.T) {
 			},
 		),
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Strings(
 		t,
 		[]string{
@@ -53,13 +65,19 @@ func TestOnlyEditsGitStillSeesChangedAreInReach(t *testing.T) {
 
 func TestGlobReachesChangedFilesItMatches(t *testing.T) {
 	root, e := filepath.EvalSymlinks(t.TempDir())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	system_tester.New(t).Write(root, "alfa.md", "alfa\n")
 	system_tester.New(t).Write(root, "bravo.md", "bravo\n")
 	system_tester.New(t).Write(root, "charlie.go", "package charlie\n")
-	repository_tester.Identified(root, "init", "-q")
-	repository_tester.Identified(root, "add", "--all")
-	repository_tester.Identified(root, "commit", "--quiet", "--message=alfa")
+	repository_tester.Identified(t.Context(), root, "init", "-q")
+	repository_tester.Identified(t.Context(), root, "add", "--all")
+	repository_tester.Identified(
+		t.Context(),
+		root,
+		"commit",
+		"--quiet",
+		"--message=alfa",
+	)
 	system_tester.New(t).Write(root, "bravo.md", "bravo changed\n")
 	system_tester.New(t).Write(root, "delta.md", "delta\n")
 	system_tester.New(t).Write(
@@ -70,7 +88,7 @@ func TestGlobReachesChangedFilesItMatches(t *testing.T) {
 	edits := reach.NewEdits(nil)
 	edits.Patterns = []string{filepath.Join(root, "*.md")}
 	changed, f := reach.ChangedEdits(t.Context(), root, edits)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Strings(
 		t,
 		[]string{

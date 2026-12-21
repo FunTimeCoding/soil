@@ -13,8 +13,8 @@ func (t *Tester) Work(
 ) string {
 	t.t.Helper()
 	result := filepath.Join(t.Temporary, name)
-	assert.FatalOnError(t.t, os.MkdirAll(result, 0o755))
-	assert.FatalOnError(
+	assert.NoError(t.t, os.MkdirAll(result, 0o755))
+	assert.NoError(
 		t.t,
 		os.WriteFile(filepath.Join(result, name), []byte(name), 0o644),
 	)

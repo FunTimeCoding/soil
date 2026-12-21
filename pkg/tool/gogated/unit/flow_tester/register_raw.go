@@ -11,7 +11,7 @@ import (
 func (o *Tester) RegisterRaw(body map[string]any) int {
 	o.t.Helper()
 	encoded, e := json.Marshal(body)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	r := o.Exchange(
 		o.Target("/register").
 			WithMethod(http.MethodPost).

@@ -143,17 +143,17 @@ type InstalledPackage struct {
 	Version       string  `json:"version"`
 }
 
-// KernelOffer defines model for KernelOffer.
-type KernelOffer struct {
+// MitigationRequest defines model for MitigationRequest.
+type MitigationRequest struct {
+	Mitigation *string `json:"mitigation,omitempty"`
+}
+
+// PolicyVersion One line of apt-cache policy's version table.
+type PolicyVersion struct {
 	// Origins Where apt finds this version, e.g. "http://deb.debian.org/debian bookworm-backports/main", or /var/lib/dpkg/status for the installed one.
 	Origins  []string `json:"origins"`
 	Priority int      `json:"priority"`
 	Version  string   `json:"version"`
-}
-
-// MitigationRequest defines model for MitigationRequest.
-type MitigationRequest struct {
-	Mitigation *string `json:"mitigation,omitempty"`
 }
 
 // ProbeOutcome defines model for ProbeOutcome.
@@ -280,9 +280,9 @@ type SystemSnapshot struct {
 	// KernelMetapackageInstalled Whether the kernel metapackage is installed, from apt-cache policy's Installed line; absent when not reported. Without it apt never offers a kernel upgrade.
 	KernelMetapackageInstalled *bool `json:"kernel_metapackage_installed,omitempty"`
 
-	// KernelOffers The versions the host's sources offer for its kernel metapackage, as apt-cache policy lists them.
-	KernelOffers *[]KernelOffer     `json:"kernel_offers,omitempty"`
-	Labels       *map[string]string `json:"labels,omitempty"`
+	// KernelVersions The kernel metapackage's version table, as apt-cache policy lists it - each version with its pin priority and the archives that provide it.
+	KernelVersions *[]PolicyVersion   `json:"kernel_versions,omitempty"`
+	Labels         *map[string]string `json:"labels,omitempty"`
 
 	// ListsUpdated The date of the newest package index the host holds (its newest Release or InRelease file).
 	ListsUpdated *time.Time          `json:"lists_updated,omitempty"`
@@ -307,14 +307,14 @@ type SystemSummary struct {
 	Kernel   *string `json:"kernel,omitempty"`
 
 	// KernelFindings Kernel findings, with and without a fix.
-	KernelFindings int            `json:"kernel_findings"`
-	KernelOffers   *[]KernelOffer `json:"kernel_offers,omitempty"`
+	KernelFindings int `json:"kernel_findings"`
 
 	// KernelReason Why some of Debian's kernel fixes are out of the host's reach, from its sources and package lists; set whenever any are, not only when the kernel has no upgrade path.
 	KernelReason *string `json:"kernel_reason,omitempty"`
 
 	// KernelState The kernel's state - up to date, reboot fixes it, upgrade and reboot, no upgrade path, paid support only, or no kernel data.
-	KernelState string `json:"kernel_state"`
+	KernelState    string           `json:"kernel_state"`
+	KernelVersions *[]PolicyVersion `json:"kernel_versions,omitempty"`
 
 	// KernelWithFix Kernel findings with a fix in Debian or paid support.
 	KernelWithFix int                `json:"kernel_with_fix"`

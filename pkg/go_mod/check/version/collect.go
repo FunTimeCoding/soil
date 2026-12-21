@@ -14,7 +14,7 @@ import (
 
 func collect(o *option.Version) []*project.Project {
 	var result []*project.Project
-	errors.PanicOnError(
+	errors.Panic(
 		filepath.Walk(
 			o.Path,
 			func(

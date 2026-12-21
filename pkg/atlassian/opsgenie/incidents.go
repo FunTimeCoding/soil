@@ -8,7 +8,7 @@ import (
 
 func (c *Client) Incidents(x context.Context, query string) []incident.Incident {
 	r, e := c.userClient.Incident.List(x, &incident.ListRequest{Query: query})
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return r.Incidents
 }

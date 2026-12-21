@@ -1,7 +1,6 @@
 package model_context_server
 
 import (
-	"context"
 	"crypto/tls"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
@@ -20,7 +19,7 @@ func (s *Server) Serve(setup func(*guard.Mux)) {
 		panic("model context server served twice")
 	}
 
-	if s.signOn {
+	if s.authentication {
 		s.signer = authorization_tester.Client(s.t, s.callback)
 	}
 
@@ -37,7 +36,7 @@ func (s *Server) Serve(setup func(*guard.Mux)) {
 		v.WithShutdownTimeout(s.shutdown)
 	}
 
-	b := lifecycle.New(logger.New(context.Background())).WithServer(v)
+	b := lifecycle.New(logger.New(s.t.Context())).WithServer(v)
 	b.Run(s.t.Context())
 	assert.Listen(s.t, p)
 	s.Port = p

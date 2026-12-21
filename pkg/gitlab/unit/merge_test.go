@@ -21,7 +21,7 @@ func TestMergeSendsReviewedSha(t *testing.T) {
 		3,
 		"abc123",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "merged", v.State)
 	assert.String(t, http.MethodPut, s.Last().Method)
 	assert.String(

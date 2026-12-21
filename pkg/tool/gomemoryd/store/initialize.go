@@ -81,7 +81,7 @@ func initialize(database *sql.DB) {
 
 	for _, s := range statements {
 		_, e := database.Exec(s)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 
 	migrate(database)

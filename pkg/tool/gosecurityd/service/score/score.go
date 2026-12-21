@@ -1,6 +1,6 @@
 package score
 
-import "github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/score"
+import "github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/score"
 
 func (s *Service) Score(identifier string) (*score.Score, bool) {
 	s.mutex.RLock()

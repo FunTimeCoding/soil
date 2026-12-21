@@ -10,7 +10,7 @@ import (
 
 func TestDeleteDocument(t *testing.T) {
 	s, o := store_tester.New(t).Open()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		store_tester.Push(
 			t.Context(),
@@ -23,7 +23,7 @@ func TestDeleteDocument(t *testing.T) {
 		),
 	)
 	deleted, e := s.DeleteDocument("notes", "doomed.md")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, deleted)
 	entries := s.MustListDocuments("notes")
 	assert.Count(t, 0, entries)
@@ -32,13 +32,13 @@ func TestDeleteDocument(t *testing.T) {
 func TestDeleteDocumentNotFound(t *testing.T) {
 	s, _ := store_tester.New(t).Open()
 	deleted, e := s.DeleteDocument("notes", "nonexistent.md")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, deleted)
 }
 
 func TestDeleteDocumentCleansOrphanedContent(t *testing.T) {
 	s, o := store_tester.New(t).Open()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		store_tester.Push(
 			t.Context(),
@@ -51,23 +51,23 @@ func TestDeleteDocumentCleansOrphanedContent(t *testing.T) {
 		),
 	)
 	_, e := s.DeleteDocument("notes", "unique.md")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 0, s.ContentCount())
 }
 
 func TestDeleteDocumentPreservesSharedContent(t *testing.T) {
 	s, o := store_tester.New(t).Open()
 	body := "# Shared\n\nTwo documents share this body.\n"
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		store_tester.Push(t.Context(), s, o, "first", "shared.md", body, ""),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		store_tester.Push(t.Context(), s, o, "second", "shared.md", body, ""),
 	)
 	_, e := s.DeleteDocument("first", "shared.md")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, s.ContentCount())
 	d := s.MustGetDocument("second/shared.md")
 	assert.NotNil(t, d)
@@ -75,7 +75,7 @@ func TestDeleteDocumentPreservesSharedContent(t *testing.T) {
 
 func TestDeleteDocumentRemovesFromSearch(t *testing.T) {
 	s, o := store_tester.New(t).Open()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		store_tester.Push(
 			t.Context(),
@@ -90,7 +90,7 @@ func TestDeleteDocumentRemovesFromSearch(t *testing.T) {
 	results := s.MustSearchKeyword("wolverine", 10, "", false, nil)
 	assert.Count(t, 1, results)
 	_, e := s.DeleteDocument("notes", "findable.md")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	results = s.MustSearchKeyword("wolverine", 10, "", false, nil)
 	assert.Count(t, 0, results)
 }

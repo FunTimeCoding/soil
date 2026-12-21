@@ -19,7 +19,7 @@ func TestSublimeOutageIsAnsweredUnavailableWithoutCaptureOverRest(
 
 	for range 2 {
 		answer, e := c.GetViewsWithResponse(t.Context())
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		assert.Integer(t, http.StatusServiceUnavailable, answer.StatusCode())
 		assert.FatalNotNil(t, answer.JSON503)
 	}

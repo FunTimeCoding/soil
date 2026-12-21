@@ -13,6 +13,6 @@ func TestCertificatesRefuseLimitOfZeroOverRest(t *testing.T) {
 		t.Context(),
 		&client.GetCertificatesParams{Limit: new(0)},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusBadRequest, r.StatusCode())
 }

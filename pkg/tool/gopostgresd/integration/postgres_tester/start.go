@@ -13,7 +13,7 @@ import (
 func (o *Tester) Start(directory string) (string, *instance.Instance) {
 	o.t.Helper()
 	port, l := system.ClaimPort()
-	assert.FatalOnError(o.t, l.Close())
+	assert.NoError(o.t, l.Close())
 	container := fmt.Sprintf("gopostgresd-backup-%d", port)
 	i := instance.Instance{
 		Name:     "alfa",
@@ -46,7 +46,7 @@ func (o *Tester) Start(directory string) (string, *instance.Instance) {
 		"-p",
 		strconv.Itoa(port),
 	)
-	assert.FatalOnError(o.t, r.Error)
+	assert.NoError(o.t, r.Error)
 	o.t.Cleanup(
 		func() {
 			run.New().NoPanic().Start(

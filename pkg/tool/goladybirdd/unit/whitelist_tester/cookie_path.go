@@ -15,5 +15,5 @@ func (o *Tester) CookiePath(
 	d := connection.NewForeign(o.Profile)
 	defer errors.PanicClose(d)
 	_, e := d.Exec(constant.FixtureCookiePathInsert, domain, path)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 }

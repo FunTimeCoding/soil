@@ -19,8 +19,8 @@ func (s *Server) TriggerServed() {
 			web.BearerEditor(generativeConstant.ModelContextTestToken),
 		),
 	)
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 	r, f := c.PostTriggerWithResponse(s.t.Context(), client.TriggerRequest{})
-	assert.FatalOnError(s.t, f)
+	assert.NoError(s.t, f)
 	assert.Integer(s.t, http.StatusAccepted, r.StatusCode())
 }

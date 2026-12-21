@@ -13,7 +13,7 @@ func (s *Store) resolveFrames(
 
 	for _, v := range names {
 		f := frame.New(session, v)
-		errors.PanicOnError(
+		errors.Panic(
 			s.mapper.Where(
 				"session = ? AND name = ?",
 				session,

@@ -7,7 +7,7 @@ import (
 
 func (t *Tester) Running() string {
 	v, e := t.Client.ListProcesses(t.t.Context())
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	var result []string
 
 	for _, p := range v {

@@ -11,9 +11,9 @@ func (s *Server) serve(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	errors.PanicOnError(r.ParseForm())
+	errors.Panic(r.ParseForm())
 	body, e := io.ReadAll(r.Body)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	s.lock.Lock()
 	defer s.lock.Unlock()
 	s.exchanges = append(
@@ -44,5 +44,5 @@ func (s *Server) serve(
 	w.Header().Set(webConstant.ContentTypeHeader, webConstant.Object)
 	w.WriteHeader(a.Status)
 	_, f := w.Write([]byte(a.Body))
-	errors.PanicOnError(f)
+	errors.Panic(f)
 }

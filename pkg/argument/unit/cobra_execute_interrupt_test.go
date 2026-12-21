@@ -16,7 +16,7 @@ func TestRootReachesCobraCommandInterruptible(t *testing.T) {
 	c := &cobra.Command{
 		Use: "probe",
 		RunE: func(c *cobra.Command, _ []string) error {
-			assert.FatalOnError(t, syscall.Kill(os.Getpid(), syscall.SIGINT))
+			assert.NoError(t, syscall.Kill(os.Getpid(), syscall.SIGINT))
 			<-c.Context().Done()
 
 			return c.Context().Err()

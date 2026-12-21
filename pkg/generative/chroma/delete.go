@@ -11,5 +11,5 @@ func (c *Client) Delete(
 	l v2.Collection,
 	o ...v2.CollectionDeleteOption,
 ) {
-	errors.PanicOnError(l.Delete(x, o...))
+	errors.Panic(l.Delete(x, o...))
 }

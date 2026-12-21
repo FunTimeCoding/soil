@@ -12,7 +12,7 @@ func (c *Client) MustRequestTypes(
 	group int,
 ) *models.ProjectRequestTypePageScheme {
 	result, e := c.RequestTypes(x, desk, group)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

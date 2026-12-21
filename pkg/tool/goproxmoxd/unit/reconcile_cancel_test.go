@@ -14,7 +14,7 @@ func TestReconcileCancelledAfterMachineListStillWrites(t *testing.T) {
 	x, cancel := context.WithCancel(t.Context())
 	o.Netbox.MachineListHook = cancel
 	p, e := o.Service().Reconcile(x, "alfa", false, true)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, p.Written)
 	assert.String(t, "active", *o.Netbox.UpdatedMachines["alfa"].Status)
 }

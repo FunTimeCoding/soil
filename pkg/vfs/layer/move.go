@@ -7,11 +7,11 @@ func (l *Layer) Move(
 	to string,
 ) {
 	l.moves[from] = to
-	source, onDisk := l.diskSource(from)
+	source, persisted := l.diskSource(from)
 
-	if !onDisk {
+	if !persisted {
 		content, e := l.Read(from)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 		l.Write(to, content)
 		l.Remove(from)
 

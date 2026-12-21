@@ -20,6 +20,7 @@ func (s *Server) serveSocket(
 		return
 	}
 
+	connection.SetReadLimit(-1)
 	s.mutex.Lock()
 	s.connection = connection
 	s.mutex.Unlock()
@@ -37,6 +38,18 @@ func (s *Server) serveSocket(
 			s.reply(command),
 		); g != nil {
 			return
+		}
+
+		s.mutex.Lock()
+		gate := s.gate
+		s.mutex.Unlock()
+
+		if gate != nil {
+			select {
+			case <-gate:
+			case <-s.t.Context().Done():
+				return
+			}
 		}
 	}
 }

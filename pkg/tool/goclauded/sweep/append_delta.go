@@ -12,16 +12,16 @@ func appendDelta(
 	offset int64,
 ) {
 	s, e := os.Open(source)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer errors.PanicClose(s)
 	_, e = s.Seek(offset, io.SeekStart)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	d, f := os.OpenFile(destination, os.O_APPEND|os.O_WRONLY, 0644)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 	defer errors.PanicClose(d)
 	_, g := io.Copy(d, s)
-	errors.PanicOnError(g)
+	errors.Panic(g)
 	i, h := os.Stat(source)
-	errors.PanicOnError(h)
-	errors.PanicOnError(os.Chtimes(destination, i.ModTime(), i.ModTime()))
+	errors.Panic(h)
+	errors.Panic(os.Chtimes(destination, i.ModTime(), i.ModTime()))
 }

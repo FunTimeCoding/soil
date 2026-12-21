@@ -23,7 +23,7 @@ func TestGetSendsCredentialsAndUnwrapsEnvelope(t *testing.T) {
 		),
 	)
 	var out []map[string]string
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		habitica_tester.New(t, s.URL).Get(
 			t.Context(),
@@ -46,7 +46,7 @@ func TestPostSendsParametersAndNotation(t *testing.T) {
 		upstream_server.WithAnswer(`{"success":true,"data":{"str":3}}`),
 	)
 	var out map[string]int
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		habitica_tester.New(t, s.URL).Post(
 			t.Context(),
@@ -62,13 +62,13 @@ func TestPostSendsParametersAndNotation(t *testing.T) {
 	assert.String(t, "/api/v3/user/allocate", r.URL.Path)
 	assert.String(t, "str", r.URL.Query().Get(constant.StatParameter))
 	b, e := io.ReadAll(r.Body)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, `{"text":"delta"}`, string(b))
 }
 
 func TestPostDiscardIgnoresAnswer(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer("not notation"))
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		habitica_tester.New(t, s.URL).PostDiscard(t.Context(), "/cron"),
 	)

@@ -16,7 +16,7 @@ func TestMatchPattern(t *testing.T) {
 		"Client",
 		"func pattern(c *client.Client) {\n\tif c.Ready() {\n\t}\n}",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.FatalNotNil(t, match)
 	assert.String(t, "Ready", match.Symbol)
@@ -43,7 +43,7 @@ func TestMatchPatternImported(t *testing.T) {
 		"",
 		"func pattern(v string) {\n\tfmt.Println(v)\n}",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.FatalNotNil(t, match)
 	assert.Integer(t, 4, match.Total)
@@ -66,7 +66,7 @@ func TestMatchPatternHoleConsistency(t *testing.T) {
 		"",
 		"func pattern(x int) int {\n\treturn pair.Compare(x, x)\n}",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.FatalNotNil(t, match)
 	assert.Integer(t, 3, match.Total)
@@ -85,7 +85,7 @@ func TestMatchPatternType(t *testing.T) {
 		"",
 		"func pattern(c *client.Client, x []any) {\n\tif c.Client(x...) {\n\t}\n}",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.FatalNotNil(t, match)
 	assert.Integer(t, 5, match.Total)
@@ -105,7 +105,7 @@ func TestListCalls(t *testing.T) {
 		"example/pkg/monitor",
 		0,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.FatalNotNil(t, inventory)
 	assert.Integer(t, 3, inventory.Total)
@@ -134,7 +134,7 @@ func TestMatchPatternWhitespace(t *testing.T) {
 		"Client",
 		"func   pattern( c  *client.Client )  {\n\n\tif   c . Ready( )   {\n\t}\n\n}",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.FatalNotNil(t, match)
 	assert.Integer(t, 4, match.Total)

@@ -1,7 +1,7 @@
 package gopackage
 
 import (
-	"github.com/funtimecoding/soil/pkg/semver"
+	"github.com/funtimecoding/soil/pkg/semantic_version"
 	"github.com/funtimecoding/soil/pkg/tool/gopackage/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gopackage/option"
 	"github.com/spf13/cobra"
@@ -18,7 +18,7 @@ func alpineCommand(directory string) *cobra.Command {
 		) {
 			o := option.NewAlpine()
 			o.Executable = arguments[0]
-			o.PackageVersion = semver.Trim(arguments[1])
+			o.PackageVersion = semantic_version.Trim(arguments[1])
 			runAlpine(directory, o)
 		},
 	}

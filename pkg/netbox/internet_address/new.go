@@ -8,7 +8,7 @@ import (
 
 func New(a *netbox.IPAddress) *Address {
 	address, network, e := net.ParseCIDR(a.Display)
-	errors.FatalOnError(e)
+	errors.Exit(e)
 	var objectType string
 
 	if t := a.AssignedObjectType.Get(); t != nil {

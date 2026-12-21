@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/recovery"
 	soilFace "github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/lifecycle/cancel_scope"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/provision/face"
 	"github.com/funtimecoding/soil/pkg/provision/model/pause"
@@ -26,7 +27,7 @@ type Runner struct {
 		parameters map[string]any,
 		triggerSource string,
 	) any
-	initFunction        func()
+	initFunction        func(context.Context)
 	setupFunction       func(context.Context) bool
 	cleanupFunction     func()
 	changeFunction      func(value any) *change.Change
@@ -51,8 +52,7 @@ type Runner struct {
 	trigger      chan trigger.Request
 	sync         chan update.Request
 	stop         chan struct{}
-	context      context.Context
-	cancel       context.CancelFunc
+	scope        *cancel_scope.Scope
 	mutex        sync.Mutex
 	started      bool
 	closed       bool

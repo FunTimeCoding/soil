@@ -25,12 +25,12 @@ func TestClientRoundTripsDocument(t *testing.T) {
 			Metadata:   &metadata,
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	document, f := c.GetDocument(
 		x,
 		&client.GetDocumentParams{Path: "notes/alfa.md"},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "Alfa", document.Title)
 	limit := 10
 	mode := client.Keyword
@@ -43,7 +43,7 @@ func TestClientRoundTripsDocument(t *testing.T) {
 			Mode:       &mode,
 		},
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 1, found.Results)
 	listed, h := c.GetList(
 		x,
@@ -52,9 +52,9 @@ func TestClientRoundTripsDocument(t *testing.T) {
 			Metadata:   &map[string]string{"scope": "alfa"},
 		},
 	)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.Count(t, 1, listed.Results)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.PostContext(
 			x,
@@ -66,24 +66,24 @@ func TestClientRoundTripsDocument(t *testing.T) {
 		),
 	)
 	contexts, i := c.GetContext(x)
-	assert.FatalOnError(t, i)
+	assert.NoError(t, i)
 	assert.Count(t, 1, contexts)
 	deleted, j := c.DeleteDocument(
 		x,
 		&client.DeleteDocumentParams{Collection: "notes", Path: "alfa.md"},
 	)
-	assert.FatalOnError(t, j)
+	assert.NoError(t, j)
 	assert.True(t, deleted)
 	again, k := c.DeleteDocument(
 		x,
 		&client.DeleteDocumentParams{Collection: "notes", Path: "alfa.md"},
 	)
-	assert.FatalOnError(t, k)
+	assert.NoError(t, k)
 	assert.False(t, again)
 	status, l := c.GetStatus(x)
-	assert.FatalOnError(t, l)
+	assert.NoError(t, l)
 	assert.Integer(t, 0, status.TotalDocuments)
-	assert.FatalOnError(t, c.Reachable(x))
+	assert.NoError(t, c.Reachable(x))
 }
 
 func TestClientAnswersEachClass(t *testing.T) {

@@ -14,9 +14,7 @@ func TestIndexSkipsListedFileThatIsGone(t *testing.T) {
 	s := store_tester.New(t).OpenTestStore()
 	directory := t.TempDir()
 	store_tester.New(t).WriteFixture(directory, "alfa.md", "# Alfa\n\nStays.\n")
-	errors.PanicOnError(
-		os.Symlink("charlie.md", filepath.Join(directory, "bravo.md")),
-	)
+	errors.Panic(os.Symlink("charlie.md", filepath.Join(directory, "bravo.md")))
 	s.AddCollection("test", directory, constant.DefaultGlob)
 	result := s.Index("test")
 	assert.Integer(t, 1, result.Indexed)

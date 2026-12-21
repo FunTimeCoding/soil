@@ -15,7 +15,7 @@ func (o *Tester) WatchKind(
 ) chan *event.Event {
 	o.t.Helper()
 	result := make(chan *event.Event, constant.ChromiumFixtureWatchBuffer)
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		s.Client.Watch(
 			func(e *event.Event) {

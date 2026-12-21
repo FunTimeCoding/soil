@@ -30,14 +30,13 @@ func carriers(
 		}
 
 		visited[o] = true
+		values, _ := assignedValues(p, body, o)
 
-		for _, a := range assignedValues(p, body, o) {
-			if a != nil {
-				result = append(
-					result,
-					carriers(p, body, a, indices, visited)...,
-				)
-			}
+		for _, a := range values {
+			result = append(
+				result,
+				carriers(p, body, a, indices, visited)...,
+			)
 		}
 	case *ast.UnaryExpr:
 		if v.Op == token.AND {

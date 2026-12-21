@@ -11,7 +11,7 @@ func OpenFile(
 	m fs.FileMode,
 ) *os.File {
 	result, e := os.OpenFile(name, os.O_CREATE|os.O_RDWR, m)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

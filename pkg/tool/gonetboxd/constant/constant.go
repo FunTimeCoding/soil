@@ -229,9 +229,9 @@ const (
 )
 
 const (
-	FieldOnDevice  = "device"
-	FieldOnMachine = "machine"
-	FieldOnService = "service"
+	DeviceObjectType  = "device"
+	MachineObjectType = "machine"
+	ServiceObjectType = "service"
 
 	FieldKindUnknown    = "custom field kind %q is neither multiselect nor text"
 	FieldObjectUnknown  = "custom field object type %q is none of device, machine, service"
@@ -243,9 +243,9 @@ const (
 )
 
 var FieldObjects = map[string]string{
-	FieldOnDevice:  netboxConstant.DeviceObject,
-	FieldOnMachine: netboxConstant.VirtualMachineObject,
-	FieldOnService: netboxConstant.ServiceObject,
+	DeviceObjectType:  netboxConstant.DeviceObject,
+	MachineObjectType: netboxConstant.VirtualMachineObject,
+	ServiceObjectType: netboxConstant.ServiceObject,
 }
 
 const ScopeNameKey = "name"

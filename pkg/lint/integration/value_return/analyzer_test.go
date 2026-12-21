@@ -49,7 +49,7 @@ func TestMarkedTypeReadFromLoadedSyntax(t *testing.T) {
 func TestMarkedTypeJudgedAsLoadedAfterDiskChanged(t *testing.T) {
 	directory := testutil.PrepareTestPackage(t, "testdata/src/example")
 	loaded, _, e := resolve.Load(option.New(directory, nil), "./...")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	system_tester.New(t).Write(
 		directory,
 		"inner/marked.go",

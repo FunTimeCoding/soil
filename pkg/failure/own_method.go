@@ -11,7 +11,7 @@ func (f *Failure) ownMethod(method any) string {
 	result := runtime.MethodName(method)
 
 	if !strings.HasPrefix(result, f.owner) {
-		errors.PanicOnError(
+		errors.Panic(
 			unexpected.Format("%s is not a method of %s", result, f.owner),
 		)
 	}

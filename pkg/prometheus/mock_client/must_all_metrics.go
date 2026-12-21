@@ -7,7 +7,7 @@ import (
 
 func (c *Client) MustAllMetrics(x context.Context) []string {
 	result, e := c.AllMetrics(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

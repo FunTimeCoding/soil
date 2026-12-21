@@ -13,7 +13,7 @@ func ReadDirectory(path string) *modfile.File {
 		system.MustReadBytes(path, constant.ModFile),
 		nil,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

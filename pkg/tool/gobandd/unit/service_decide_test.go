@@ -17,7 +17,7 @@ func TestShutdownAsksOperatingSystemByDefault(t *testing.T) {
 		false,
 		service_tester.RunningStates(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 12, state)
 }
 
@@ -27,7 +27,7 @@ func TestShutdownWithForceCutsPower(t *testing.T) {
 		true,
 		service_tester.RunningStates(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 8, state)
 }
 
@@ -37,7 +37,7 @@ func TestRebootAsksOperatingSystemByDefault(t *testing.T) {
 		false,
 		service_tester.RunningStates(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 14, state)
 }
 
@@ -47,7 +47,7 @@ func TestRebootWithForcePowerCycles(t *testing.T) {
 		true,
 		service_tester.RunningStates(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 5, state)
 }
 
@@ -113,7 +113,7 @@ func TestStartPowersOnMachineThatIsOff(t *testing.T) {
 		false,
 		[]int{bandConstant.PowerRunning},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 2, state)
 }
 

@@ -8,7 +8,7 @@ import (
 
 func (c *Client) Integrations(x context.Context) []integration.GenericFields {
 	r, e := c.userClient.Integration.List(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return r.Integrations
 }

@@ -25,7 +25,7 @@ func TestIntroduceConstructorRewritesExactSites(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(t, "New", c.Name)
 	assert.String(t, "pkg/single/new.go", c.File)
@@ -76,7 +76,7 @@ func TestIntroduceConstructorReportsWhySiteStays(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 2, c.Rewritten)
 	assert.Strings(
 		t,
@@ -107,7 +107,7 @@ func TestIntroduceConstructorImportsParameterTypes(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	constructor := o.Read("pkg/single/new.go")
 	assert.StringContains(t, "import \"time\"", constructor)
 	assert.StringContains(
@@ -132,7 +132,7 @@ func TestIntroduceConstructorNamesBagConstructorsAfterType(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "NewPayload", c.Name)
 	assert.String(t, "pkg/bag/new_payload.go", c.File)
 	constructor := o.Read("pkg/bag/new_payload.go")
@@ -156,7 +156,7 @@ func TestIntroduceConstructorTakesParametersFromSites(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"Key"}, c.Parameters)
 	assert.Integer(t, 1, c.Rewritten)
 	payloads := o.Read("pkg/caller/payloads.go")
@@ -183,7 +183,7 @@ func TestIntroduceConstructorRefusesTaintedPackage(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Nil(t, c)
 	testutil.AssertBlockedContains(
 		t,
@@ -207,7 +207,7 @@ func TestIntroduceConstructorRefusesUnknownParameter(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Nil(t, c)
 	testutil.AssertBlockedContains(t, r, "no field Missing")
 }
@@ -227,7 +227,7 @@ func TestIntroduceConstructorDryRunWritesNothing(t *testing.T) {
 		false,
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 2, c.Rewritten)
 	_, f := os.Stat(filepath.Join(o.Directory, "pkg/single/new.go"))
 	assert.True(t, os.IsNotExist(f))

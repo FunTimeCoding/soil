@@ -8,7 +8,7 @@ func (s *Session) Label(key string) string {
 		s.Context,
 		s.UUID,
 	)
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 
 	for _, l := range response.JSON200.Labels {
 		if l.Key == key {

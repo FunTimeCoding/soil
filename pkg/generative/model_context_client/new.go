@@ -13,7 +13,7 @@ func New(
 ) *Client {
 	t.Helper()
 	s, e := Session(t.Context(), endpoint, base)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	result := &Client{t: t, session: s}
 	t.Cleanup(result.Close)
 

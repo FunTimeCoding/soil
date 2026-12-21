@@ -20,7 +20,7 @@ func (c *Client) Alert(
 			IdentifierValue: identifier,
 		},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return c.processor().ProcessOne(
 		alert.NewDetail(result, c.AlertOption(x), t),

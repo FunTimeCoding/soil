@@ -14,7 +14,7 @@ func New(
 	token string,
 ) *Client {
 	u, e := url.Parse(l.String())
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return &Client{
 		client: client.NewHTTPClientWithConfig(

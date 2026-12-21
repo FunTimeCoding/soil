@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustConfigurationContexts(x context.Context) []*configuration_context.Context {
 	result, e := c.ConfigurationContexts(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

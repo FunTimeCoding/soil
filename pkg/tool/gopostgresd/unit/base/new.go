@@ -20,7 +20,7 @@ func New(
 	result.served = model_context_server.New(
 		t,
 		&result.option.Web,
-		model_context_server.WithSignOn(),
+		model_context_server.WithAuthentication(),
 	)
 
 	return result

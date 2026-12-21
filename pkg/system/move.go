@@ -14,7 +14,7 @@ func Move(
 		if errors.Is(e, syscall.EXDEV) {
 			MoveCopy(from, to)
 		} else {
-			errors.PanicOnError(e)
+			errors.Panic(e)
 		}
 	}
 }

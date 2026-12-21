@@ -12,8 +12,9 @@ func (w *Watcher) Start(x context.Context) {
 	}
 
 	w.running = true
+	w.parent = x
 	w.mutex.Unlock()
-	w.selfIdentifier()
+	w.selfIdentifier(x)
 	subscriptions, e := w.store.All()
 
 	if e != nil {
@@ -21,7 +22,7 @@ func (w *Watcher) Start(x context.Context) {
 	}
 
 	for _, v := range subscriptions {
-		w.Index(context.Background(), v.RootIdentifier)
+		w.Index(x, v.RootIdentifier)
 	}
 
 	w.supervisor.Start(x)

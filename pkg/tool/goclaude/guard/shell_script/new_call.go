@@ -19,7 +19,7 @@ func newCall(
 		}
 	}
 
-	words, fromInput := wrappedCommand(x.Args)
+	words, argumentsHidden := wrappedCommand(x.Args)
 	name := ""
 
 	if len(words) > 0 {
@@ -28,14 +28,14 @@ func newCall(
 	}
 
 	return &Call{
-		Statement: statement,
-		Expr:      x,
-		Script:    in,
-		Nested:    nested,
-		Name:      name,
-		Words:     words,
-		FromInput: fromInput,
-		Readable:  readable,
-		TopLevel:  in.Parent == nil,
+		Statement:       statement,
+		Expr:            x,
+		Script:          in,
+		Nested:          nested,
+		Name:            name,
+		Words:           words,
+		ArgumentsHidden: argumentsHidden,
+		Readable:        readable,
+		TopLevel:        in.Parent == nil,
 	}
 }

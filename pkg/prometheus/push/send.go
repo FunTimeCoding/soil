@@ -6,5 +6,5 @@ import (
 )
 
 func Send(p *push.Pusher) {
-	errors.PanicOnError(p.Push())
+	errors.Panic(p.Push())
 }

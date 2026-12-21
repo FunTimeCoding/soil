@@ -17,7 +17,7 @@ func (c *Client) AccountName(x context.Context) (string, error) {
 	}
 
 	if r.Payload == nil {
-		return "", unexpected.Format("grafana named no signed-in account")
+		return "", unexpected.Format("grafana named no authenticated account")
 	}
 
 	return r.Payload.Name, nil

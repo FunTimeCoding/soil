@@ -18,10 +18,10 @@ func TestSweepRemovesOnlyStaleWorkloads(t *testing.T) {
 		constant.SourceKubernetes,
 		now.Add(-7*24*time.Hour),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, int64(1), swept)
 	remaining, f := o.Store.Workloads(workload_filter.New())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, remaining)
 	assert.String(t, "relay", remaining[0].Name)
 }
@@ -34,10 +34,10 @@ func TestSweepLeavesOtherSources(t *testing.T) {
 		constant.SourceKubernetes,
 		now.Add(-7*24*time.Hour),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, int64(0), swept)
 	remaining, f := o.Store.Workloads(workload_filter.New())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, remaining)
 }
 
@@ -51,6 +51,6 @@ func TestSaveWorkloadUpsertsOnAttribution(t *testing.T) {
 		now.Add(time.Minute),
 	)
 	remaining, e := o.Store.Workloads(workload_filter.New())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, remaining)
 }

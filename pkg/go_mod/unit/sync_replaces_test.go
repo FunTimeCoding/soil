@@ -101,7 +101,7 @@ func TestSyncReplacesKeepsUpstreamComments(t *testing.T) {
 		),
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		"module alfa\n\n// managed by replace\nreplace (\n\t// Avoid a CVE\n\tbravo.test/b => bravo.test/b v1.0.0\n)\n",

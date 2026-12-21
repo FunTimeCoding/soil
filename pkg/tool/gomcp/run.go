@@ -29,14 +29,14 @@ func Run(
 	}
 
 	c, e := client.NewStreamableHttpClient(locator, opts...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer errors.PanicClose(c)
-	errors.PanicOnError(c.Start(x))
+	errors.Panic(c.Start(x))
 	_, e = c.Initialize(x, mcp.InitializeRequest{})
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	console.Format("Session ID: %s\n", c.GetTransport().GetSessionId())
 	result, f := c.ListTools(x, mcp.ListToolsRequest{})
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	for _, t := range result.Tools {
 		console.Format("%s: %s\n", t.Name, t.Description)

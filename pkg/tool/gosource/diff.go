@@ -64,7 +64,7 @@ func diff(
 		false,
 		"print each changed symbol's text under its line",
 	)
-	errors.PanicOnError(result.MarkFlagRequired(constant.ModuleFlag))
+	errors.Panic(result.MarkFlagRequired(constant.ModuleFlag))
 
 	return result
 }

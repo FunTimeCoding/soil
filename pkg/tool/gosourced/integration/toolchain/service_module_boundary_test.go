@@ -24,14 +24,14 @@ func TestMoveWithCgoConsumerStaysInsideModule(t *testing.T) {
 		true,
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	rewrite_tester.New(t).ModuleEntries(r)
 }
 
 func TestMovePackageWithTestVariantsStaysInsideModule(t *testing.T) {
 	o := service_tester.New(t, service_tester.WithFixture("test-home/src"))
 	e := os.MkdirAll(filepath.Join(o.Directory, "pkg/alfa/integration"), 0755)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	r, f := o.Packages.MovePackage(
 		t.Context(),
 		o.Directory,
@@ -39,6 +39,6 @@ func TestMovePackageWithTestVariantsStaysInsideModule(t *testing.T) {
 		"example/pkg/alfa/integration/client",
 		false,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	rewrite_tester.New(t).ModuleEntries(r)
 }

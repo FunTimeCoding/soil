@@ -7,7 +7,7 @@ import (
 
 func User() *user.User {
 	result, e := user.Current()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

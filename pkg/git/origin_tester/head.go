@@ -8,7 +8,7 @@ import (
 func (o *Origin) Head() string {
 	o.t.Helper()
 	r, e := o.repository.Head()
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return r.Hash().String()[:constant.HashLength]
 }

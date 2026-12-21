@@ -13,6 +13,6 @@ func (o *Tester) Copy(
 ) {
 	o.t.Helper()
 	content, e := os.ReadFile(source)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	o.replace(destination, content, at)
 }

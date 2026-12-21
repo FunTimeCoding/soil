@@ -23,7 +23,7 @@ func Run(x context.Context, c *graph.Client) error {
 		return e
 	}
 
-	console.Format("Signed in; the token is in the Keychain.\n")
+	console.Format("Authenticated; the token is in the Keychain.\n")
 
 	return nil
 }

@@ -12,7 +12,7 @@ func (c *Client) MustProjectIssues(
 	name string,
 ) []*github.Issue {
 	result, e := c.ProjectIssues(x, owner, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

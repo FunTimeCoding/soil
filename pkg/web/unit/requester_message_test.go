@@ -43,7 +43,7 @@ func TestBrokenBodyIsUnreadable(t *testing.T) {
 			) {
 				w.Header().Set("Content-Length", "100")
 				_, e := w.Write([]byte("alfa"))
-				soilErrors.PanicOnError(e)
+				soilErrors.Panic(e)
 			},
 		),
 	)

@@ -29,14 +29,14 @@ func TestClientReadsTasksAndTags(t *testing.T) {
 	s.Source.AddTag(g)
 	c := client_tester.New(t, s, generativeConstant.ModelContextTestToken)
 	all, e := c.GetTasks(t.Context(), "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, all)
 	dailies, h := c.GetTasks(t.Context(), "dailys")
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.Count(t, 1, dailies)
 	assert.String(t, "Deploy fleet", dailies[0].Text)
 	tags, f := c.GetTags(t.Context())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, tags)
 	assert.String(t, "deploy", tags[0].Name)
 }
@@ -48,7 +48,7 @@ func TestClientCreatesTask(t *testing.T) {
 		generativeConstant.ModelContextTestToken,
 	)
 	v, e := c.CreateTask(t.Context(), "todo", "Ship loop C", "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "Ship loop C", v.Text)
 }
 
@@ -66,7 +66,7 @@ func TestClientReachesDaemon(t *testing.T) {
 		base.New(t),
 		generativeConstant.ModelContextTestToken,
 	)
-	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
 }
 
 func TestClientRefusesWrongToken(t *testing.T) {

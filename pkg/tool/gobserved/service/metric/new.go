@@ -6,7 +6,7 @@ import (
 	prometheusFace "github.com/funtimecoding/soil/pkg/prometheus/face"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/face"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/lifetime_cache"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric/lifetime_cache"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/directory"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
 	"time"

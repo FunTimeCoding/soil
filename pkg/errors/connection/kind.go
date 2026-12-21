@@ -36,6 +36,8 @@ func kind(e error) (string, string) {
 		errors.Is(e, syscall.ENETUNREACH):
 
 		return constant.Unreachable, constant.NoRoute
+	case errors.Is(e, syscall.ENETDOWN):
+		return constant.Unreachable, constant.NetworkDown
 	case errors.Is(e, io.ErrUnexpectedEOF),
 		errors.Is(e, io.EOF),
 		errors.Is(e, syscall.ECONNRESET),

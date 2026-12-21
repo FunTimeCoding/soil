@@ -15,7 +15,7 @@ func TestAptlyPublishSignsDistribution(t *testing.T) {
 			`{"Distribution":"rolling","Prefix":".","SourceKind":"local"}`,
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		aptly_tester.New(t, s.URL).UpdatePublish(
 			t.Context(),

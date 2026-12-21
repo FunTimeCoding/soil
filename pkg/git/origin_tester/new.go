@@ -14,7 +14,7 @@ func New(t *testing.T) *Origin {
 		directory,
 		&git.PlainInitOptions{DefaultBranch: plumbing.Main},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	result := &Origin{Directory: directory, repository: r, t: t}
 	result.Commit("site.yml", "---\n")
 

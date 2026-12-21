@@ -12,7 +12,7 @@ func (p *Process) Output() string {
 	}
 
 	b, e := io.ReadAll(p.stdout)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return strings.TrimSpace(string(b))
 }

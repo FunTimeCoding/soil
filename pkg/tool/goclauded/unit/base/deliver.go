@@ -23,5 +23,5 @@ func (s *Server) deliver(
 	}
 
 	_, e := s.Client().PostSend(s.t.Context(), request)
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 }

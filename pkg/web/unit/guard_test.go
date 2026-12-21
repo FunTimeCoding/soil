@@ -118,7 +118,7 @@ func TestSignedInHookWithoutSignOnPanics(t *testing.T) {
 	assert.Panic(
 		t,
 		func() {
-			guard.New(http.NewServeMux(), []string{"alfa"}).SignedIn(
+			guard.New(http.NewServeMux(), []string{"alfa"}).Authenticated(
 				func(*signed_user.User) error { return nil },
 			)
 		},

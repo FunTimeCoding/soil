@@ -10,34 +10,34 @@ import (
 func TestClaimingTwiceKeepsOneClaim(t *testing.T) {
 	s := store_tester.New(t, notifier.New())
 	_, e := s.ClaimItem("jira-ABC-1", "alfa@host.example")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, e = s.ClaimItem("jira-ABC-1", "alfa@host.example")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	v, e := s.Claims()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 }
 
 func TestTwoOwnersClaimSameItem(t *testing.T) {
 	s := store_tester.New(t, notifier.New())
 	_, e := s.ClaimItem("jira-ABC-1", "alfa@host.example")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, e = s.ClaimItem("jira-ABC-1", "bravo@host.example")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	v, e := s.Claims()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, v)
 }
 
 func TestReleaseRemovesOnlyOwnersClaim(t *testing.T) {
 	s := store_tester.New(t, notifier.New())
 	_, e := s.ClaimItem("jira-ABC-1", "alfa@host.example")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, e = s.ClaimItem("jira-ABC-1", "bravo@host.example")
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(t, s.Release("jira-ABC-1", "alfa@host.example"))
+	assert.NoError(t, e)
+	assert.NoError(t, s.Release("jira-ABC-1", "alfa@host.example"))
 	v, e := s.Claims()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 	assert.String(t, "bravo@host.example", v[0].Owner)
 }

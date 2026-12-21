@@ -11,5 +11,5 @@ func (c *Client) Add(
 	l v2.Collection,
 	o ...v2.CollectionAddOption,
 ) {
-	errors.PanicOnError(l.Add(x, o...))
+	errors.Panic(l.Add(x, o...))
 }

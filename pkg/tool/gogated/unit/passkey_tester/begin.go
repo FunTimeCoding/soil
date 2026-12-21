@@ -9,12 +9,12 @@ import (
 func (t *Tester) Begin(b *base.Server) (string, string) {
 	t.t.Helper()
 	session, e := b.Service().CreateLoginSession("query")
-	assert.FatalOnError(t.t, e)
-	assertion, f := b.Service().BeginPasskeySignIn(
+	assert.NoError(t.t, e)
+	assertion, f := b.Service().BeginPasskeyAuthentication(
 		session,
 		protocol.MediationDefault,
 	)
-	assert.FatalOnError(t.t, f)
+	assert.NoError(t.t, f)
 
 	return session, assertion.Response.Challenge.String()
 }

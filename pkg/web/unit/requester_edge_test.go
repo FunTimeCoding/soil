@@ -29,12 +29,12 @@ func TestCredentialsStayOnTheirHost(t *testing.T) {
 	r := requester_tester.New(t, own.URL)
 	r.WithAuthorizer(basic.New("charlie", "delta"))
 	_, e := r.Bytes(t.Context(), request.Get("/items"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, e = r.Bytes(
 		t.Context(),
 		request.Absolute(join.Empty(other.URL, "/files/a.png")),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, own.Last().Header.Get(constant.AuthorizationHeader) != "")
 	assert.String(t, "", other.Last().Header.Get(constant.AuthorizationHeader))
 }
@@ -73,7 +73,7 @@ func TestPatchSendsNotation(t *testing.T) {
 			map[string]string{"name": "alfa"},
 		),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	r := s.Last()
 	assert.String(t, http.MethodPatch, r.Method)
 	assert.String(
@@ -82,7 +82,7 @@ func TestPatchSendsNotation(t *testing.T) {
 		r.Header.Get(constant.ContentTypeHeader),
 	)
 	b, f := io.ReadAll(r.Body)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, `{"name":"alfa"}`, string(b))
 }
 
@@ -98,7 +98,7 @@ func TestUntrustedCertificateIsUnreachable(t *testing.T) {
 	defer p.Close()
 	insecure := requester.New(locator.New("unused.example"))
 	defer insecure.Close()
-	insecure.WithClient(p.Client())
+	insecure.WithClient(p.ExchangeClient())
 	_, e = insecure.Bytes(t.Context(), request.Absolute(s.URL))
 	assert.True(t, !unreachable.Is(e))
 }
@@ -148,6 +148,6 @@ func TestNoContentSucceeds(t *testing.T) {
 		t.Context(),
 		request.New(http.MethodDelete, "/items/1"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, b)
 }

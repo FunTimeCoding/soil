@@ -14,11 +14,11 @@ import (
 
 func QueryErrors(x context.Context) {
 	directory, e := os.MkdirTemp("", "goclauded-query-errors-*")
-	errors.PanicOnError(e)
-	defer func() { errors.PanicOnError(os.RemoveAll(directory)) }()
+	errors.Panic(e)
+	defer func() { errors.Panic(os.RemoveAll(directory)) }()
 	path := filepath.Join(directory, soil.TestDatabase)
 	d := lite.New(logger.New(x), path)
-	errors.PanicOnError(d.AutoMigrate(session.Stub()))
+	errors.Panic(d.AutoMigrate(session.Stub()))
 	console.Line("=== Find on empty table (not found) ===")
 	var i session.Session
 	result := d.Where("alias = ?", "missing").Limit(1).Find(&i)
@@ -29,14 +29,14 @@ func QueryErrors(x context.Context) {
 	result = d.Where("nonexistent_column = ?", "x").Limit(1).Find(&j)
 	console.Format("  Error: %v (type: %T)\n", result.Error, result.Error)
 	console.Line("\n=== Find after database file deleted ===")
-	errors.PanicOnError(os.Remove(path))
+	errors.Panic(os.Remove(path))
 	var k session.Session
 	result = d.Where("alias = ?", "test").Limit(1).Find(&k)
 	console.Format("  Error: %v (type: %T)\n", result.Error, result.Error)
 	console.Line("\n=== Find after database closed ===")
 	inner, e := d.DB()
-	errors.PanicOnError(e)
-	errors.PanicOnError(inner.Close())
+	errors.Panic(e)
+	errors.Panic(inner.Close())
 	var l session.Session
 	result = d.Where("alias = ?", "test").Limit(1).Find(&l)
 	console.Format("  Error: %v (type: %T)\n", result.Error, result.Error)

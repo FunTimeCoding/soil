@@ -10,7 +10,7 @@ func New(
 	base *locator.Locator,
 	token string,
 ) *Client {
-	errors.FatalOnEmpty(token, "token")
+	errors.ExitMissing(token, "token")
 
 	return &Client{basic: basic.New(base, token)}
 }

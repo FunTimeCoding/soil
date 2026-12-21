@@ -16,4 +16,5 @@ type Client struct {
 	Commands    []*command.Command
 	Shells      []*mock_shell.Shell
 	Closed      int
+	Dialed      int
 }

@@ -11,7 +11,7 @@ func (c *Client) loadToken(path string) *oauth2.Token {
 	f := system.Open(path)
 	defer errors.PanicClose(f)
 	result := &oauth2.Token{}
-	errors.PanicOnError(json.NewDecoder(f).Decode(result))
+	errors.Panic(json.NewDecoder(f).Decode(result))
 
 	return result
 }

@@ -7,7 +7,10 @@ import (
 
 func (c *Client) GetSessionTools(
 	_ context.Context,
-	_ string,
+	identifier string,
 ) (*client.ToolsResponse, error) {
-	return &client.ToolsResponse{}, c.Failure
+	return &client.ToolsResponse{
+		Calls: c.ToolCalls[identifier],
+		Total: len(c.ToolCalls[identifier]),
+	}, c.Failure
 }

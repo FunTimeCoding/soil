@@ -20,7 +20,7 @@ func TestMissingScanPolicy(t *testing.T) {
 	files.Write(root, "tmp/charlie.md", "charlie\n")
 	files.Write(root, "doc/delta.md", "delta\n")
 	tree := warm_tree.New(root)
-	assert.FatalOnError(t, os.Remove(filepath.Join(root, "doc", "delta.md")))
+	assert.NoError(t, os.Remove(filepath.Join(root, "doc", "delta.md")))
 	usage := map[string]*dictionary.WordUsage{
 		"alfa":    dictionary.NewWordUsage("alfa", "Test", false),
 		"bravo":   dictionary.NewWordUsage("bravo", "Test", false),

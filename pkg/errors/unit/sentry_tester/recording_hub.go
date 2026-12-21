@@ -16,7 +16,7 @@ func (o *Tester) RecordingHub() (*sentry1.Hub, *sentry1.MockTransport) {
 			BeforeSend: sentry.Enrich,
 		},
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	o.t.Cleanup(client.Close)
 
 	return sentry1.NewHub(client, sentry1.NewScope()), transport

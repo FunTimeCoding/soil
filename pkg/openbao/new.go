@@ -13,9 +13,9 @@ func New(l *locator.Locator) *Client {
 	c := api.DefaultConfig()
 	c.Address = l.String()
 	c.Timeout = constant.RequestTimeout
-	c.HttpClient = p.Halting()
+	c.HttpClient = p.ManualRedirectClient()
 	client, e := api.NewClient(c)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return &Client{client: client, pool: p}
 }

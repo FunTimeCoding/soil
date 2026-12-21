@@ -15,5 +15,5 @@ func (s *Store) updateDocument(
 		now,
 		identifier,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

@@ -5,6 +5,7 @@ import (
 	"github.com/fsnotify/fsnotify"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/recovery"
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/lifecycle/cancel_scope"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"sync"
 )
@@ -19,7 +20,6 @@ type Watcher struct {
 	logger   *logger.Logger
 	reporter face.Reporter
 	recovery *recovery.Recovery
-	context  context.Context
-	cancel   context.CancelFunc
+	scope    *cancel_scope.Scope
 	running  sync.WaitGroup
 }

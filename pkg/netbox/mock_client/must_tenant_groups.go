@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustTenantGroups(x context.Context) []*tenant_group.Group {
 	result, e := c.TenantGroups(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

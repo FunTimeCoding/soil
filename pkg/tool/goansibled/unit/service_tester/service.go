@@ -3,13 +3,13 @@ package service_tester
 import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/provision/pause_store"
-	"github.com/funtimecoding/soil/pkg/provision/store"
+	provisionStore "github.com/funtimecoding/soil/pkg/provision/store"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/system/reaper"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goansibled/event_store"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/service"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/store"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/worker/apply_runner"
 	"github.com/prometheus/client_golang/prometheus"
 )
@@ -26,11 +26,11 @@ func (o *Tester) Service() *service.Service {
 	m := relational.Open(l, p.PostgresLocator, p.LitePath)
 	o.t.Cleanup(func() { relational.CloseMapper(m) })
 	migrate.AutoMigrate(m)
-	s := store.New(m, constant.RunsTable)
+	s := provisionStore.New(m, constant.RunsTable)
 	k := reaper.New(o.Reporter, prometheus.NewRegistry())
 	k.Start(o.t.Context())
 	o.t.Cleanup(k.Close)
-	v := event_store.New(m)
+	v := store.New(m)
 	pauses := pause_store.New(m, constant.PauseTable)
 	r := apply_runner.New(p, s, pauses, v, l, o.Reporter, k)
 

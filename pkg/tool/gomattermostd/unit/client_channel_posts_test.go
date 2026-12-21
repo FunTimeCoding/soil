@@ -77,7 +77,7 @@ func TestChannelPosts(t *testing.T) {
 		"alfa",
 		&client.GetChannelPostsParams{Since: time.UnixMilli(1000)},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(t, 3, len(posts))
 	assert.Any(t, "bravo", posts[0].Identifier)
 	assert.Any(t, "echo", posts[0].Username)

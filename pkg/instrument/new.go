@@ -13,5 +13,6 @@ func New(x context.Context, i *identity.Tool) *Instrument {
 		reporter: reporter.New(i.Name()).Start(),
 		recorder: telemetry.NewEnvironment(),
 		logger:   logger.New(x),
+		context:  x,
 	}
 }

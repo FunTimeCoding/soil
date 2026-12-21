@@ -1,6 +1,7 @@
 package example
 
 import (
+	"context"
 	"github.com/disgoorg/snowflake/v2"
 	"github.com/funtimecoding/soil/pkg/argument"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
@@ -8,7 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/console"
 )
 
-func DeleteLoop() {
+func DeleteLoop(x context.Context) {
 	a := argument.NewSimple("discord-delete-loop")
 	a.String(
 		constant.DeleteLoopArgument,
@@ -27,7 +28,7 @@ func DeleteLoop() {
 	channel := snowflake.MustParse(h)
 
 	for {
-		deleted := c.MustClear(channel)
+		deleted := c.MustClear(x, channel)
 
 		if deleted == 0 {
 			break

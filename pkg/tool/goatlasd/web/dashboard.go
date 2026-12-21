@@ -17,9 +17,9 @@ func (s *Server) dashboard(
 	_ *http.Request,
 ) {
 	places, e := s.service.Hosts()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	unclaimed, f := s.service.Leases(lease_filter.New().Unclaimed())
-	errors.PanicOnError(f)
+	errors.Panic(f)
 	s.view.RenderSummaryPage(
 		w,
 		constant.DashboardTitle,

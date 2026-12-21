@@ -12,6 +12,6 @@ func (s *Server) ServeLocal() {
 		server.WithErrorLogger(log.NewGenericLogger()),
 		server.WithStdioContextFunc(LegacyProtocol),
 	); !errors.Canceled(e) {
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 }

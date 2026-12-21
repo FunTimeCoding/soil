@@ -26,7 +26,7 @@ func ExportTestHelpers(x context.Context) {
 	relative := os.Args[3]
 	target := os.Args[4]
 	content, e := os.ReadFile(os.Args[5])
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	dryRun := len(os.Args) < 7 || os.Args[6] != "apply"
 	packagePath := path.Join(module, filepath.ToSlash(relative))
 	targetPath := path.Join(packagePath, target)

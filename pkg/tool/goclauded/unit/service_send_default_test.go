@@ -13,9 +13,9 @@ func TestSendWithoutDeliveryWakesNamedRecipient(t *testing.T) {
 	r1 := s.Check("session-1")
 	r2 := s.Store.EnsureSession("session-2")
 	_, e := s.Message.Send(r2.Callsign, []string{r1.Callsign}, "india", "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	drained, f := s.Message.DrainImmediateQueue("session-1", r1.Callsign)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, drained)
 }
 
@@ -24,9 +24,9 @@ func TestBroadcastWithoutDeliveryStaysQueued(t *testing.T) {
 	r1 := s.Check("session-1")
 	r2 := s.Store.EnsureSession("session-2")
 	_, e := s.Message.Send(r2.Callsign, nil, "juliett", "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	drained, f := s.Message.DrainImmediateQueue("session-1", r1.Callsign)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 0, drained)
 	remaining := s.Check("session-1")
 	assert.Count(

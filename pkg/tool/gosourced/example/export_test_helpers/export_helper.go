@@ -28,7 +28,7 @@ func exportHelper(
 	}
 
 	r, e := s.ChangeVisibility(x, directory, name, packagePath, "", false)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	if reason := refused(r); reason != "" {
 		fmt.Printf("REFUSED export %s: %s\n", name, reason)
@@ -46,7 +46,7 @@ func exportHelper(
 		true,
 		false,
 	)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	if reason := refused(t); reason != "" {
 		fmt.Printf("REFUSED move %s: %s\n", exported, reason)

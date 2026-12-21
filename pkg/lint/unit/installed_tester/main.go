@@ -15,7 +15,7 @@ func (o *Tester) Main(
 	imported string,
 ) {
 	o.t.Helper()
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		os.WriteFile(
 			filepath.Join(

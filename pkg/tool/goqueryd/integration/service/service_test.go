@@ -112,7 +112,7 @@ func TestEmbedCreatesEmbeddings(t *testing.T) {
 	s := service_tester.New(t)
 	s.IndexFixtures()
 	result, e := s.Service.Embed(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Greater(t, 0, result.Documents)
 	assert.Greater(t, 0, result.Chunks)
 	status := s.Service.MustStatus()
@@ -124,9 +124,9 @@ func TestEmbedIdempotent(t *testing.T) {
 	s := service_tester.New(t)
 	s.IndexFixtures()
 	first, e := s.Service.Embed(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	second, e := s.Service.Embed(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 0, second.Documents)
 	assert.Integer(t, 0, second.Chunks)
 	status := s.Service.MustStatus()
@@ -154,7 +154,7 @@ func TestGetDocument(t *testing.T) {
 	s := service_tester.New(t)
 	s.IndexFixtures()
 	document, similar, e := s.Service.GetDocument("test/alfa.md")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.FatalNotNil(t, document)
 	assert.String(t, "Search Pipeline", document.Title)
 	assert.Count(t, 0, similar)
@@ -193,7 +193,7 @@ func TestIndexCollections(t *testing.T) {
 	s := service_tester.New(t)
 	s.IndexFixtures()
 	results, e := s.Service.IndexCollections("")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, results)
 	assert.String(t, "test", results[0].Collection)
 	assert.Integer(t, 0, results[0].Indexed)
@@ -204,7 +204,7 @@ func TestIndexCollectionsFilter(t *testing.T) {
 	s := service_tester.New(t)
 	s.IndexFixtures()
 	results, e := s.Service.IndexCollections("nonexistent")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, results)
 }
 
@@ -222,7 +222,7 @@ func TestPushDocumentAppearsInList(t *testing.T) {
 		),
 	)
 	outcome, e := s.Service.ListDocuments("notes", nil, 0, 0, false)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, outcome.Results)
 	assert.String(t, "First Note", outcome.Results[0].Title)
 	assert.String(t, "qmd://notes/first.md", outcome.Results[0].VirtualPath)
@@ -244,7 +244,7 @@ func TestPushDocumentAppearsInSearch(t *testing.T) {
 	o := search_option.New("platypus", 10)
 	o.Mode = "keyword"
 	result, e := s.Service.Search(t.Context(), o)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, result.Results)
 	assert.String(t, "Searchable", result.Results[0].Title)
 }
@@ -263,7 +263,7 @@ func TestPushDocumentDedup(t *testing.T) {
 		s.Service.MustPushDocument(t.Context(), "notes", "first.md", body, nil),
 	)
 	outcome, e := s.Service.ListDocuments("notes", nil, 0, 0, false)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, outcome.Results)
 	status := s.Service.MustStatus()
 	assert.Integer(t, 1, status.TotalDocuments)
@@ -294,7 +294,7 @@ func TestPushDocumentUpdate(t *testing.T) {
 		),
 	)
 	d, _, e := s.Service.GetDocument("notes/evolving.md")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.FatalNotNil(t, d)
 	assert.String(t, "Updated", d.Title)
 	assert.StringContains(t, "revised content", d.Body)
@@ -332,7 +332,7 @@ func TestSearchKeyword(t *testing.T) {
 	o := search_option.New("hybrid search pipeline", 10)
 	o.Mode = "keyword"
 	outcome, e := s.Service.Search(t.Context(), o)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Greater(t, 0, len(outcome.Results))
 	assert.String(t, "Search Pipeline", outcome.Results[0].Title)
 }
@@ -341,12 +341,12 @@ func TestSearchHybrid(t *testing.T) {
 	s := service_tester.New(t)
 	s.IndexFixtures()
 	_, e := s.Service.Embed(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	outcome, f := s.Service.Search(
 		t.Context(),
 		search_option.New("semantic meaning", 10),
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Greater(t, 0, len(outcome.Results))
 }
 
@@ -357,7 +357,7 @@ func TestSearchCollectionFilter(t *testing.T) {
 	o.Collection = "test"
 	o.Mode = "keyword"
 	outcome, e := s.Service.Search(t.Context(), o)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Greater(t, 0, len(outcome.Results))
 	assert.String(t, "test", outcome.Results[0].Collection)
 }
@@ -369,6 +369,6 @@ func TestHybridSearchWithoutEmbeddingsFindsKeywordMatches(t *testing.T) {
 		t.Context(),
 		search_option.New("chunking strategy", 10),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Greater(t, 0, len(outcome.Results))
 }

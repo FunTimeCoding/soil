@@ -13,7 +13,7 @@ func TestClientAddsAndRemovesOneValue(t *testing.T) {
 	a.Announce("working")
 	a.CheckLive()
 	c := s.Client()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.SetLabel(
 			t.Context(),
@@ -23,7 +23,7 @@ func TestClientAddsAndRemovesOneValue(t *testing.T) {
 			"reconciler",
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.AddLabel(
 			t.Context(),
@@ -34,7 +34,7 @@ func TestClientAddsAndRemovesOneValue(t *testing.T) {
 		),
 	)
 	assert.String(t, "lead,on_call", a.Label(constant.FixtureLabelKey))
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.RemoveLabel(
 			t.Context(),

@@ -2,7 +2,7 @@ package store
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/flag"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/flag"
 )
 
 func (s *Store) Save(v *flag.Flag) error {

@@ -1,5 +1,7 @@
 package socket_watcher
 
+import "context"
+
 func (w *Watcher) Close() {
 	w.mutex.Lock()
 
@@ -10,6 +12,11 @@ func (w *Watcher) Close() {
 	}
 
 	w.running = false
+	parent := w.parent
 	w.mutex.Unlock()
 	w.supervisor.Close()
+
+	if w.flush != nil {
+		w.flush(context.WithoutCancel(parent), w.Drain())
+	}
 }

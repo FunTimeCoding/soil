@@ -6,5 +6,5 @@ import (
 )
 
 func Remove(path string) {
-	errors.PanicOnError(os.RemoveAll(path))
+	errors.Panic(os.RemoveAll(path))
 }

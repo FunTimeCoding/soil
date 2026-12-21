@@ -9,7 +9,7 @@ import (
 func (o *Tester) ObjectModes() []fs.FileMode {
 	o.t.Helper()
 	var result []fs.FileMode
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		filepath.WalkDir(
 			filepath.Join(o.CloneDirectory, ".git", "objects"),

@@ -7,5 +7,5 @@ import (
 
 func (t *Terminal) Noticeln(a ...any) {
 	_, e := fmt.Fprintln(t.failure, a...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

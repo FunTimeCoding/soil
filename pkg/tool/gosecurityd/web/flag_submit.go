@@ -14,7 +14,7 @@ func (s *Server) flagSubmit(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	errors.PanicOnError(r.ParseForm())
+	errors.Panic(r.ParseForm())
 	name := r.FormValue(generativeConstant.ParameterIdentifier)
 	_, e := s.flag.Flag(
 		r.Context(),

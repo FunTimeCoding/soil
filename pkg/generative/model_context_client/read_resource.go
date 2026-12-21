@@ -11,7 +11,7 @@ func (c *Client) ReadResource(uri string) *mcp.ReadResourceResult {
 		c.t.Context(),
 		&mcp.ReadResourceParams{URI: uri},
 	)
-	assert.FatalOnError(c.t, e)
+	assert.NoError(c.t, e)
 
 	return result
 }

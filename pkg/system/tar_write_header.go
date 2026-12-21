@@ -9,5 +9,5 @@ func TarWriteHeader(
 	w *tar.Writer,
 	h *tar.Header,
 ) {
-	errors.PanicOnError(w.WriteHeader(h))
+	errors.Panic(w.WriteHeader(h))
 }

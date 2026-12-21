@@ -12,5 +12,5 @@ func (t *Tester) backdate(
 ) {
 	t.t.Helper()
 	instant := t.Clock.Now().Add(-age)
-	assert.FatalOnError(t.t, os.Chtimes(path, instant, instant))
+	assert.NoError(t.t, os.Chtimes(path, instant, instant))
 }

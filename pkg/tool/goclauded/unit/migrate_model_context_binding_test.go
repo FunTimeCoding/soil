@@ -11,7 +11,7 @@ import (
 func TestModelContextBindingColumnDropped(t *testing.T) {
 	m := lite.NewMemory()
 	migrate.AutoMigrate(m)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		m.Exec("ALTER TABLE session ADD COLUMN model_context_session TEXT").Error,
 	)

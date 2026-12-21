@@ -7,5 +7,5 @@ func (c *Client) MustUploadFile(
 	sourcePath string,
 	sourceName string,
 ) {
-	errors.PanicOnError(c.UploadFile(path, sourcePath, sourceName))
+	errors.Panic(c.UploadFile(path, sourcePath, sourceName))
 }

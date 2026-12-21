@@ -34,13 +34,13 @@ func TestServiceRoundTripThroughRest(t *testing.T) {
 			DomainNameOverride: new("delta.example.org"),
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusCreated, created.StatusCode())
 	listed, f := c.ListServicesWithResponse(
 		t.Context(),
 		&client.ListServicesParams{Device: new("alfa")},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, *listed.JSON200)
 	assert.Any(
 		t,

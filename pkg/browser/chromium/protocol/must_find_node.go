@@ -12,7 +12,7 @@ func (p *Protocol) MustFindNode(
 	index int,
 ) (*chromedp.Node, bool) {
 	result, okay, e := p.FindNode(x, s, index)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result, okay
 }

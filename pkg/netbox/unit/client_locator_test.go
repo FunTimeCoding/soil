@@ -27,9 +27,9 @@ func TestClientSendsPublicHostThroughLocator(t *testing.T) {
 	)
 	defer c.Close()
 	a, e := net.ParseMAC(constant.FixturePhysicalAddress)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, e = c.HardwarePhysicalAddresses(t.Context(), a)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	h := s.Last().Header
 	assert.String(t, "netbox.example", h.Get("X-Forwarded-Host"))
 	assert.String(t, "https", h.Get("X-Forwarded-Proto"))
@@ -50,9 +50,9 @@ func TestClientObservesRequestDuration(t *testing.T) {
 	)
 	defer c.Close()
 	a, e := net.ParseMAC(constant.FixturePhysicalAddress)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, e = c.HardwarePhysicalAddresses(t.Context(), a)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, testutil.CollectAndCount(h))
 }
 
@@ -66,9 +66,9 @@ func TestClientWithoutPublicHostSendsNoForwardedHeaders(t *testing.T) {
 	c := netbox.New(locator.New(host).Port(port).Insecure(), "token")
 	defer c.Close()
 	a, e := net.ParseMAC(constant.FixturePhysicalAddress)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, e = c.HardwarePhysicalAddresses(t.Context(), a)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	h := s.Last().Header
 	assert.String(t, "", h.Get("X-Forwarded-Host"))
 	assert.String(t, "", h.Get("X-Forwarded-Proto"))

@@ -28,6 +28,7 @@ func TestRefusedTelemetryDaemonCostsCommandNothing(t *testing.T) {
 	defer c.Close()
 	started := time.Now()
 	c.Record(
+		t.Context(),
 		record.NewDomain(
 			"alfa_list",
 			constant.CommandLine,
@@ -62,6 +63,7 @@ func TestStalledTelemetryDaemonHoldsCommandOnlyToItsTimeout(t *testing.T) {
 	)
 	defer c.Close()
 	c.Record(
+		t.Context(),
 		record.NewDomain(
 			"alfa_list",
 			constant.CommandLine,

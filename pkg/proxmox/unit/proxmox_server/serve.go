@@ -44,6 +44,6 @@ func (s *Server) serve(
 		len(a.Body),
 		a.Body,
 	)
-	errors.LogOnError(e)
-	errors.LogOnError(i.Flush())
+	errors.Log(e)
+	errors.Log(i.Flush())
 }

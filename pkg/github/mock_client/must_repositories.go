@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustRepositories(x context.Context, owner string) []*github.Repository {
 	result, e := c.Repositories(x, owner)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

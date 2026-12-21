@@ -47,7 +47,7 @@ func TestPushWhileEmbedderIsDownIsStoredWithItsMetadata(t *testing.T) {
 		0,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, listed.Results)
 }
 
@@ -79,7 +79,7 @@ func TestKeywordSearchNeedsNoEmbedder(t *testing.T) {
 	o := search_option.New("zulu", 10)
 	o.Mode = "keyword"
 	found, e := v.Search(t.Context(), o)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, found.Results)
 }
 

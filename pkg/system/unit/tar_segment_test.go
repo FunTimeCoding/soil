@@ -53,7 +53,7 @@ func TestTarSegmentsConcatenateIntoOneArchive(t *testing.T) {
 			break
 		}
 
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		names = append(names, h.Name)
 	}
 

@@ -7,7 +7,10 @@ import (
 	"testing"
 )
 
-func New(t *testing.T) *Server {
+func New(
+	t *testing.T,
+	o ...Option,
+) *Server {
 	t.Helper()
 	result := &Server{
 		t:        t,
@@ -15,6 +18,11 @@ func New(t *testing.T) *Server {
 		messages: map[snowflake.ID][]*messagePayload{},
 		members:  map[snowflake.ID][]*memberPayload{},
 	}
+
+	for _, f := range o {
+		f(result)
+	}
+
 	m := http.NewServeMux()
 	m.HandleFunc("GET /api/v10/users/@me/guilds", result.guildPage)
 	m.HandleFunc("POST /api/v10/users/@me/channels", result.openDirect)
@@ -43,6 +51,11 @@ func New(t *testing.T) *Server {
 		"PUT /api/v10/channels/{channel}/messages/{message}/reactions/{emoji}/@me",
 		result.addReaction,
 	)
+
+	if result.asked != nil {
+		m.HandleFunc("GET /api/v10/users/@me", result.heldSelf)
+	}
+
 	result.Server = httptest.NewServer(m)
 	t.Cleanup(result.Close)
 

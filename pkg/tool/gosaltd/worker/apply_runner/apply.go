@@ -19,7 +19,7 @@ func (r *Runner) apply(
 	parameters map[string]any,
 	triggerSource string,
 ) any {
-	head := r.provision.CurrentHead()
+	head := r.provision.CurrentHead(x)
 	target := constant.EveryMinion
 
 	if v, okay := parameters[constant.Target]; okay {
@@ -49,7 +49,7 @@ func (r *Runner) apply(
 		r.logger.Structured("highstate_error", "error", e.Error())
 	} else {
 		output, marshalError := json.MarshalIndent(result, "", "  ")
-		errors.PanicOnError(marshalError)
+		errors.Panic(marshalError)
 		record.Output = string(output)
 		var silent []string
 

@@ -11,5 +11,5 @@ import (
 
 func TestReachableAnswersWhileBrowserRuns(t *testing.T) {
 	s := base.New(t)
-	assert.FatalOnError(t, s.Client.Reachable(context.Background()))
+	assert.NoError(t, s.Client.Reachable(context.Background()))
 }

@@ -11,7 +11,7 @@ func text(
 	source []byte,
 ) string {
 	var result strings.Builder
-	errors.PanicOnError(
+	errors.Panic(
 		ast.Walk(
 			h,
 			func(

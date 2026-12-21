@@ -12,7 +12,7 @@ func (s *Server) DownloadFile(
 	_ mcp.CallToolRequest,
 	a argument.DownloadFile,
 ) (*mcp.CallToolResult, error) {
-	v, e := s.service.DownloadFile(a.Locator, a.Path)
+	v, e := s.service.DownloadFile(x, a.Locator, a.Path)
 
 	if e != nil {
 		return s.answer(x, e)

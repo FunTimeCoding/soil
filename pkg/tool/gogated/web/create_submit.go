@@ -14,7 +14,7 @@ func (s *Server) createSubmit(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	errors.PanicOnError(r.ParseForm())
+	errors.Panic(r.ParseForm())
 	name := strings.TrimSpace(r.FormValue(constant.DaemonField))
 	rawLocators := r.FormValue(constant.LocatorsField)
 	audiences := r.FormValue(constant.AudiencesField)

@@ -1,11 +1,14 @@
 package runner
 
-import "github.com/funtimecoding/soil/pkg/provision/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/provision/constant"
+)
 
-func (r *Runner) timed() {
-	if r.holding(constant.RunnerTriggerTimer) {
+func (r *Runner) timed(x context.Context) {
+	if r.holding(x, constant.RunnerTriggerTimer) {
 		return
 	}
 
-	r.apply(nil, constant.RunnerTriggerTimer)
+	r.apply(x, nil, constant.RunnerTriggerTimer)
 }

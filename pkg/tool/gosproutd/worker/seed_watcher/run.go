@@ -1,16 +1,17 @@
 package seed_watcher
 
 import (
+	"context"
 	"github.com/fsnotify/fsnotify"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"time"
 )
 
-func (w *Watcher) run() {
-	w.recovery.Run(w.scan)
+func (w *Watcher) run(y context.Context) {
+	w.recovery.RunContext(y, func() { w.scan(y) })
 	n, e := fsnotify.NewWatcher()
-	errors.PanicOnError(e)
-	defer func() { errors.PanicOnError(n.Close()) }()
+	errors.Panic(e)
+	defer func() { errors.Panic(n.Close()) }()
 	w.addDirectories(n)
 	sweep := time.NewTicker(10 * time.Minute)
 	defer sweep.Stop()
@@ -20,13 +21,14 @@ func (w *Watcher) run() {
 
 	for {
 		select {
-		case <-w.stop:
+		case <-y.Done():
 			return
 		case <-sweep.C:
-			w.recovery.Run(
+			w.recovery.RunContext(
+				y,
 				func() {
 					w.addDirectories(n)
-					w.scan()
+					w.scan(y)
 				},
 			)
 		case v, okay := <-n.Events:
@@ -43,10 +45,11 @@ func (w *Watcher) run() {
 			debounce.Reset(1 * time.Second)
 		case <-debounce.C:
 			if dirty {
-				w.recovery.Run(
+				w.recovery.RunContext(
+					y,
 					func() {
 						w.addDirectories(n)
-						w.scan()
+						w.scan(y)
 					},
 				)
 				dirty = false

@@ -24,7 +24,7 @@ func TestAbandonRunningFailsOnlyRunsLeftRunning(t *testing.T) {
 	s.Create(done)
 	s.AbandonRunning()
 	abandoned, e := s.Find(left.Identifier)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "error", abandoned.Status)
 	assert.String(
 		t,
@@ -32,7 +32,7 @@ func TestAbandonRunningFailsOnlyRunsLeftRunning(t *testing.T) {
 		abandoned.ErrorOutput,
 	)
 	kept, f := s.Find(done.Identifier)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "success", kept.Status)
 	assert.String(t, "", kept.ErrorOutput)
 	assert.String(t, "applied", kept.Output)

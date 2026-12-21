@@ -8,7 +8,7 @@ import (
 )
 
 func (c *Client) Execute(x context.Context, p *playbook.AnsiblePlaybookCmd) {
-	errors.PanicOnError(
+	errors.Panic(
 		execute.NewDefaultExecute(
 			execute.WithCmd(p),
 			execute.WithErrorEnrich(playbook.NewAnsiblePlaybookErrorEnrich()),

@@ -21,7 +21,7 @@ func TestApplyHomeDashboardSet(t *testing.T) {
 	s := service_tester.New(t)
 	assert.Count(t, 0, s.Apply())
 	home, e := s.Client.HomeDashboard(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa", home)
 }
 
@@ -30,7 +30,7 @@ func TestApplyHomeUnsetAfterFailedSave(t *testing.T) {
 	s.Client.Fail(s.Client.SaveDashboard, errors.New("alfa"))
 	s.Apply()
 	home, e := s.Client.HomeDashboard(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "", home)
 }
 

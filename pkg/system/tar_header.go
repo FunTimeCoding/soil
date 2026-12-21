@@ -11,7 +11,7 @@ func TarHeader(
 	link string,
 ) *tar.Header {
 	result, e := tar.FileInfoHeader(i, link)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

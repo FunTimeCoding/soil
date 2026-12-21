@@ -77,14 +77,14 @@ func TestCachedDirectoryKeptForItsLifetime(t *testing.T) {
 	o := metric_tester.New(t, metric_tester.WithClock(c.Now))
 	first := o.Directory()
 	cached, e := o.Service().CachedDirectory(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	again, f := o.Service().CachedDirectory(t.Context(), "alfa")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.True(t, cached == again)
 	assert.True(t, cached != first)
 	c.Advance(constant.DirectoryLifetime)
 	later, g := o.Service().CachedDirectory(t.Context(), "alfa")
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.True(t, later != cached)
 }
 

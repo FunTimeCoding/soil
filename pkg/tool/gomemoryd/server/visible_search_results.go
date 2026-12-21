@@ -1,11 +1,11 @@
 package server
 
-import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 
 func (s *Server) visibleSearchResults(
-	results []record.SearchResult,
-) []record.SearchResult {
-	result := make([]record.SearchResult, 0, len(results))
+	results []memory_record.SearchResult,
+) []memory_record.SearchResult {
+	result := make([]memory_record.SearchResult, 0, len(results))
 
 	for _, r := range results {
 		if s.skipHidden(r.Tags) {

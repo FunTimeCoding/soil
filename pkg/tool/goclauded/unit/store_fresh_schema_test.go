@@ -17,7 +17,7 @@ func TestFreshStoreCarriesEveryModelColumnAndIndex(t *testing.T) {
 
 	for _, model := range migrate.Models() {
 		parsed, e := schema.Parse(model, &sync.Map{}, d.NamingStrategy)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 
 		for _, column := range parsed.DBNames {
 			if !d.Migrator().HasColumn(model, column) {

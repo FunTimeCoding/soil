@@ -25,7 +25,7 @@ func TestBackupRestoresBesideAndInPlace(t *testing.T) {
 		t.Context(),
 		client.CreateBackupJSONRequestBody{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, created.StatusCode())
 	assert.Integer(t, 1, *created.JSON200.Tables)
 	name := created.JSON200.Name
@@ -33,14 +33,14 @@ func TestBackupRestoresBesideAndInPlace(t *testing.T) {
 		t.Context(),
 		&client.ListBackupsParams{},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, listed.JSON200.Backups)
 	beside, g := c.RestoreBackupWithResponse(
 		t.Context(),
 		name,
 		client.RestoreBackupJSONRequestBody{},
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Integer(t, http.StatusOK, beside.StatusCode())
 	assert.String(t, join.Empty("alfa_restore_", name), beside.JSON200.Database)
 	assert.String(
@@ -59,7 +59,7 @@ func TestBackupRestoresBesideAndInPlace(t *testing.T) {
 		name,
 		client.RestoreBackupJSONRequestBody{Target: new("alfa")},
 	)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.Integer(t, http.StatusOK, place.StatusCode())
 	assert.String(
 		t,
@@ -76,7 +76,7 @@ func TestBackupRestoresBesideAndInPlace(t *testing.T) {
 		name,
 		&client.DeleteBackupParams{},
 	)
-	assert.FatalOnError(t, j)
+	assert.NoError(t, j)
 	assert.Integer(t, http.StatusNoContent, removed.StatusCode())
 	assert.Count(t, 0, r.Events())
 }

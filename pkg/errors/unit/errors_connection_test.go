@@ -67,6 +67,22 @@ func TestConnectionNoRouteIsUnreachable(t *testing.T) {
 	assert.String(t, "charlie.example:8080: no route to host", f.Error())
 }
 
+func TestConnectionNetworkDownIsUnreachable(t *testing.T) {
+	f := connection.Classify(
+		&url.Error{
+			Op:  "Post",
+			URL: "https://delta.example/token",
+			Err: &net.OpError{
+				Op:  "dial",
+				Net: "tcp",
+				Err: os.NewSyscallError("connect", syscall.ENETDOWN),
+			},
+		},
+	)
+	assert.True(t, unreachable.Is(f))
+	assert.String(t, "delta.example: network is down", f.Error())
+}
+
 func TestConnectionDeadlineIsTimeout(t *testing.T) {
 	f := connection.Classify(
 		&url.Error{

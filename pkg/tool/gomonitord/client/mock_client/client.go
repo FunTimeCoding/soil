@@ -6,4 +6,5 @@ type Client struct {
 	ClaimList []client.Claim
 	Failure   error
 	Closed    int
+	Listens   int
 }

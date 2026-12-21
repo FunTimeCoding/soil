@@ -21,6 +21,6 @@ func (o *Tester) Push(
 			Body:       body,
 		},
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	assert.Integer(o.t, http.StatusOK, answer.StatusCode())
 }

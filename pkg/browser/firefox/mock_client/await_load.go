@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/browser/firefox/tab"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/browser/firefox/tab"
+)
 
 func (c *Client) AwaitLoad(
+	x context.Context,
 	identifier int,
 	_ string,
 	_ int,

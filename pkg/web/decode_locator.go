@@ -7,7 +7,7 @@ import (
 
 func DecodeLocator(s string) string {
 	result, e := url.QueryUnescape(s)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

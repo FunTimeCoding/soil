@@ -9,10 +9,10 @@ import (
 func (c *Client) MustRegistryRepositories(
 	x context.Context,
 	project int64,
-	panicOnForbidden bool,
+	panicForbidden bool,
 ) []*registry_repository.Repository {
-	result, e := c.RegistryRepositories(x, project, panicOnForbidden)
-	errors.PanicOnError(e)
+	result, e := c.RegistryRepositories(x, project, panicForbidden)
+	errors.Panic(e)
 
 	return result
 }

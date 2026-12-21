@@ -12,7 +12,7 @@ func (s *Service) MustEditEvent(
 	message string,
 ) *event.Event {
 	result, e := s.EditEvent(x, identifier, message)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

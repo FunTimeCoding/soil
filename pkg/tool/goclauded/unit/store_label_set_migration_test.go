@@ -17,7 +17,7 @@ func TestSingleValueIndexIsDroppedOnStart(t *testing.T) {
 		store_tester.WithFile(filepath.Join(t.TempDir(), "label.sqlite")),
 	)
 	s.EnsureSession("session-1")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Mapper().Exec(
 			"CREATE UNIQUE INDEX session_key ON label (session_identifier, key)",
@@ -30,8 +30,8 @@ func TestSingleValueIndexIsDroppedOnStart(t *testing.T) {
 		constant.FixtureLabelKey,
 		[]string{constant.FixtureCompatible, "on_call"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	values, f := reopened.GetLabel("session-1", constant.FixtureLabelKey)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Any(t, []string{"lead", "on_call"}, values)
 }

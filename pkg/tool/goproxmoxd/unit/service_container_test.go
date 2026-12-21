@@ -29,6 +29,6 @@ func TestStartContainerFound(t *testing.T) {
 	o := service_tester.New(t)
 	o.Alfa().Hypervisor.AddContainer("alfa", 101, "target-container")
 	task, e := o.Service().StartContainer(t.Context(), "alfa", 101, "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, "ct-start", task.Identifier)
 }

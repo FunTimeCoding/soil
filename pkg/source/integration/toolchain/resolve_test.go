@@ -30,7 +30,7 @@ func TestLoadPackagesDiscoversBuildTags(t *testing.T) {
 	l := option.New(directory, build_tag.Discover(os.DirFS(directory)))
 	l.Strict = true
 	result, _, e := resolve.Load(l, "./...")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	var found bool
 
 	for _, p := range result {
@@ -57,7 +57,7 @@ func TestLoadPackagesTagOnlyTestPackage(t *testing.T) {
 	l := option.New(directory, build_tag.Discover(os.DirFS(directory)))
 	l.Strict = true
 	_, _, e := resolve.Load(l, "./...")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 }
 
 func TestLoadRecordsWhatItParsed(t *testing.T) {
@@ -71,7 +71,7 @@ func TestLoadRecordsWhatItParsed(t *testing.T) {
 	l := option.New(directory, nil)
 	l.Source = load_source.New(nil)
 	loaded, _, e := resolve.Load(l, "./...")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	system_tester.New(t).Write(
 		directory,
 		"pkg/example/example.go",
@@ -79,7 +79,7 @@ func TestLoadRecordsWhatItParsed(t *testing.T) {
 	)
 	path := filepath.Join(directory, "pkg", "example", "example.go")
 	b, f := l.Source.Read(path)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(
 		t,
 		"package example\n\nfunc Hello() string { return \"hello\" }\n",

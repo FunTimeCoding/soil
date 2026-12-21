@@ -9,7 +9,7 @@ import (
 var IndexDirectory = sync.OnceValue(
 	func() string {
 		result, e := os.MkdirTemp("", "gosourced-index-")
-		errors.PanicOnError(e)
+		errors.Panic(e)
 
 		return result
 	},

@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/disgoorg/disgo/discord"
+import (
+	"context"
+	"github.com/disgoorg/disgo/discord"
+)
 
-func (c *Client) Me() (*discord.OAuth2User, error) {
+func (c *Client) Me(x context.Context) (*discord.OAuth2User, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

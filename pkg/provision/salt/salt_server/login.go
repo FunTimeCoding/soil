@@ -12,7 +12,7 @@ func (s *Server) login(
 	r *http.Request,
 ) {
 	var body map[string]string
-	errors.PanicOnError(json.NewDecoder(r.Body).Decode(&body))
+	errors.Panic(json.NewDecoder(r.Body).Decode(&body))
 
 	if body["password"] != s.password {
 		w.WriteHeader(http.StatusUnauthorized)

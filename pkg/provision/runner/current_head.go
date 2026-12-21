@@ -1,8 +1,10 @@
 package runner
 
-func (r *Runner) CurrentHead() string {
+import "context"
+
+func (r *Runner) CurrentHead(x context.Context) string {
 	var head string
-	r.recovery.Run(func() { head = r.gitRevision("HEAD") })
+	r.recovery.RunContext(x, func() { head = r.gitRevision(x, "HEAD") })
 
 	return head
 }

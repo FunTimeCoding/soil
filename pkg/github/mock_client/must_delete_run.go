@@ -11,5 +11,5 @@ func (c *Client) MustDeleteRun(
 	name string,
 	run int64,
 ) {
-	errors.PanicOnError(c.DeleteRun(x, owner, name, run))
+	errors.Panic(c.DeleteRun(x, owner, name, run))
 }

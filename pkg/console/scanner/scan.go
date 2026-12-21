@@ -9,7 +9,7 @@ func (s *Scanner) Scan() []string {
 		result = append(result, s.scanner.Text())
 	}
 
-	errors.PanicOnError(s.scanner.Err())
+	errors.Panic(s.scanner.Err())
 
 	return result
 }

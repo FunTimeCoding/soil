@@ -10,7 +10,7 @@ func (s *Server) revokeOtherSessions(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	errors.PanicOnError(
+	errors.Panic(
 		s.service.DeleteOtherAuthenticationSessions(currentSessionIdentifier(r)),
 	)
 	http.Redirect(w, r, constant.SessionsPath, http.StatusFound)

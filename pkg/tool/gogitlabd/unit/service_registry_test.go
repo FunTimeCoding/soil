@@ -21,7 +21,7 @@ func TestDeleteRegistryPathRemovesPathAndItsCache(t *testing.T) {
 		7,
 		"group/app",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"group/app", "group/app/cache"}, deleted)
 	remaining, f := s.RegistryRepositories(
 		t.Context(),
@@ -29,7 +29,7 @@ func TestDeleteRegistryPathRemovesPathAndItsCache(t *testing.T) {
 		7,
 		false,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, remaining)
 	assert.String(t, "group/other", remaining[0].Path)
 }
@@ -44,7 +44,7 @@ func TestDeleteRegistryPathWithoutCacheDeletesWhatExists(t *testing.T) {
 		7,
 		"group/app",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"group/app"}, deleted)
 }
 
@@ -66,7 +66,7 @@ func TestDeleteRegistryPathRefusesWhenNothingMatches(t *testing.T) {
 		7,
 		false,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, remaining)
 }
 
@@ -82,13 +82,13 @@ func TestDeleteRegistryPathStaysInsideItsProject(t *testing.T) {
 		7,
 		"group/app",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	other, f := s.RegistryRepositories(
 		t.Context(),
 		constant.FixtureInstance,
 		8,
 		false,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, other)
 }

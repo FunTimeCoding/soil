@@ -3,7 +3,7 @@ package server
 import (
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/goflightd/store/event"
+	"github.com/funtimecoding/soil/pkg/tool/goflightd/model/event"
 )
 
 func toEvents(v []event.Event) []server.EventResponse {

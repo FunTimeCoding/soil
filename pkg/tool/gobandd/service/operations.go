@@ -19,7 +19,7 @@ func operations(available []int) []*operation.Operation {
 
 		for _, force := range forces {
 			state, e := requestedState(name, force)
-			errors.PanicOnError(e)
+			errors.Panic(e)
 			var refusal string
 
 			if _, f := Decide(name, force, available); f != nil {

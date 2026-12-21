@@ -20,13 +20,13 @@ func TestServiceKeepsUsersAndGroups(t *testing.T) {
 		"alfa@example.test",
 		"",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa", u.Account)
 	g, f := v.CreateGroup(t.Context(), "operators")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "operators", g.Name)
 	m, h := v.AddMember(t.Context(), "operators", "alfa")
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.Count(t, 1, m.Member)
 	_, i := v.AddMember(t.Context(), "operators", "alfa")
 	assert.True(t, conflict.Is(i))

@@ -21,7 +21,7 @@ func TestAddImportToGrouped(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	source := o.Read("pkg/target/example.go")
 	assert.StringContains(t, "\"os\"", source)
@@ -45,7 +45,7 @@ func TestAddImportToEmpty(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	source := o.Read("pkg/target/example.go")
 	assert.StringContains(t, "\"fmt\"", source)
@@ -61,7 +61,7 @@ func TestAddImportWithAlias(t *testing.T) {
 		"fp",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	source := o.Read("pkg/target/example.go")
 	assert.StringContains(t, "fp \"path/filepath\"", source)
@@ -76,7 +76,7 @@ func TestRemoveImport(t *testing.T) {
 		"strings",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	source := o.Read("pkg/target/example.go")
 	assert.True(t, !strings.Contains(source, "\"strings\""))
@@ -93,7 +93,7 @@ func TestRemoveImportNotFound(t *testing.T) {
 		"os",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "not found")
 }
@@ -113,7 +113,7 @@ func TestAddImportRefusesFileOutsideModule(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "outside the active module")
 	assert.String(t, source, other.Read("pkg/target/example.go"))
@@ -140,7 +140,7 @@ func TestAddImportRefusedWhenAnyFileKeepsChanging(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "changed since it was read")
 }

@@ -12,12 +12,12 @@ import (
 
 func AutoMigrate(d *gorm.DB) {
 	renameHostSchema(d)
-	errors.PanicOnError(d.AutoMigrate(workload.Stub()))
-	errors.PanicOnError(d.AutoMigrate(lease.Stub()))
-	errors.PanicOnError(d.AutoMigrate(power_state.Stub()))
-	errors.PanicOnError(d.AutoMigrate(dependency.Stub()))
-	errors.PanicOnError(d.Exec(constant.WorkloadIndex).Error)
-	errors.PanicOnError(d.Exec(constant.LeaseIndex).Error)
-	errors.PanicOnError(d.Exec(constant.PowerStateIndex).Error)
-	errors.PanicOnError(d.Exec(constant.DependencyIndex).Error)
+	errors.Panic(d.AutoMigrate(workload.Stub()))
+	errors.Panic(d.AutoMigrate(lease.Stub()))
+	errors.Panic(d.AutoMigrate(power_state.Stub()))
+	errors.Panic(d.AutoMigrate(dependency.Stub()))
+	errors.Panic(d.Exec(constant.WorkloadIndex).Error)
+	errors.Panic(d.Exec(constant.LeaseIndex).Error)
+	errors.Panic(d.Exec(constant.PowerStateIndex).Error)
+	errors.Panic(d.Exec(constant.DependencyIndex).Error)
 }

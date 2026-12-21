@@ -2,7 +2,7 @@ package web
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/web/search_page"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"maragu.dev/gomponents"
@@ -15,7 +15,7 @@ func (s *Server) searchPage(
 	q *http.Request,
 ) {
 	query := q.URL.Query().Get(constant.Query)
-	var results []record.SearchResult
+	var results []memory_record.SearchResult
 
 	if query != "" {
 		var e error

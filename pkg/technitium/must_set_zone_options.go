@@ -7,5 +7,5 @@ import (
 )
 
 func (c *Client) MustSetZoneOptions(x context.Context, o *response.ZoneOptions) {
-	errors.PanicOnError(c.SetZoneOptions(x, o))
+	errors.Panic(c.SetZoneOptions(x, o))
 }

@@ -20,7 +20,7 @@ func (s *Server) SeedDisks(
 
 	for _, name := range reportNames {
 		r, e := smartctl.Report(fixture.Read(systemConstant.DiskPath, name))
-		errors.PanicOnError(e)
+		errors.Panic(e)
 		c.AddDrive(r)
 	}
 }

@@ -12,7 +12,7 @@ func (s *Server) openDirect(
 	q *http.Request,
 ) {
 	body, e := io.ReadAll(q.Body)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	var open directPayload
 	notation.MustDecodeBytes(body, &open, false)
 	answer(

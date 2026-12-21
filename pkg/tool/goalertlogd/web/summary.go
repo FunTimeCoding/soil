@@ -7,7 +7,7 @@ import (
 
 func (s *Server) summary() []string {
 	status, e := s.service.Status()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return dashboard_page.Summary(status, s.service.LastPoll())
 }

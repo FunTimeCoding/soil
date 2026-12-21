@@ -23,7 +23,7 @@ func ContainerDetail(c *proxmox.Container) *server.ContainerDetail {
 	}
 
 	if c.ContainerConfig != nil {
-		result.Onboot = new(bool(c.ContainerConfig.OnBoot))
+		result.AutoStart = new(bool(c.ContainerConfig.OnBoot))
 
 		if c.ContainerConfig.Hostname != "" {
 			result.Hostname = &c.ContainerConfig.Hostname

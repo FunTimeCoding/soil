@@ -8,7 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/authorization/client"
 	"github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/guard"
-	"github.com/funtimecoding/soil/pkg/web/unit/sign_on_tester"
+	"github.com/funtimecoding/soil/pkg/web/unit/authentication_tester"
 	"github.com/funtimecoding/soil/pkg/web/web_tester"
 	"net/http"
 	"net/url"
@@ -17,10 +17,10 @@ import (
 )
 
 func TestSignInHandsUserToHook(t *testing.T) {
-	o := sign_on_tester.New(t)
-	back := o.SignIn("")
+	o := authentication_tester.New(t)
+	back := o.Authenticate("")
 	page := o.Page(o.UserCookie(back))
-	u := o.SignedInUser()
+	u := o.AuthenticatedUser()
 	assert.String(t, page.Body, u.Subject)
 	assert.String(t, "Alfa Bravo", u.Name)
 	assert.String(t, "alfa.bravo@example.org", u.PreferredUsername)
@@ -28,7 +28,7 @@ func TestSignInHandsUserToHook(t *testing.T) {
 }
 
 func TestUserWithoutMailSignsInWithoutMail(t *testing.T) {
-	o := sign_on_tester.New(
+	o := authentication_tester.New(
 		t,
 		identity_server.WithUser(
 			identity_server.User{
@@ -38,34 +38,37 @@ func TestUserWithoutMailSignsInWithoutMail(t *testing.T) {
 			},
 		),
 	)
-	o.SignIn("")
-	u := o.SignedInUser()
+	o.Authenticate("")
+	u := o.AuthenticatedUser()
 	assert.String(t, "India Juliett", u.Name)
 	assert.String(t, "", u.Mail)
 }
 
 func TestFailedHookRefusesSignIn(t *testing.T) {
-	o := sign_on_tester.New(t)
-	o.Party.FailSignIn(errors.New("name store away"))
-	back := o.SignIn("")
+	o := authentication_tester.New(t)
+	o.Party.FailAuthentication(errors.New("name store away"))
+	back := o.Authenticate("")
 	assert.Integer(t, http.StatusInternalServerError, back.Status)
-	assert.StringContains(t, "sign-in could not be recorded", back.Body)
+	assert.StringContains(t, "authentication could not be recorded", back.Body)
 	assert.False(t, o.CarriesUser(back))
 	assert.Count(t, 1, o.Party.Reporter.Events())
 }
 
 func TestSessionEndsWithIdentifierToken(t *testing.T) {
-	o := sign_on_tester.New(t)
+	o := authentication_tester.New(t)
 	before := time.Now()
-	o.SignIn("")
-	u := o.SignedInUser()
+	o.Authenticate("")
+	u := o.AuthenticatedUser()
 	assert.True(t, u.Expiry.After(before.Add(50*time.Minute)))
 	assert.True(t, u.Expiry.Before(before.Add(61*time.Minute)))
 }
 
 func TestUserCookieStaysOnSite(t *testing.T) {
-	o := sign_on_tester.New(t)
-	assert.True(t, o.UserCookie(o.SignIn("")).SameSite == http.SameSiteLaxMode)
+	o := authentication_tester.New(t)
+	assert.True(
+		t,
+		o.UserCookie(o.Authenticate("")).SameSite == http.SameSiteLaxMode,
+	)
 }
 
 func TestScopeComesFromEnvironment(t *testing.T) {
@@ -84,6 +87,6 @@ func TestScopeComesFromEnvironment(t *testing.T) {
 	l, e := url.Parse(
 		web_tester.Served(m, constant.LoginPath).Header().Get("Location"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "openid", l.Query().Get(constant.ScopeField))
 }

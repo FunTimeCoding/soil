@@ -10,12 +10,12 @@ func TestClean(t *testing.T) {
 	var p *Thing
 	var f *Failure
 	var w Wrapper
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Error(t, e)
 	assert.Nil(t, p)
 	assert.Nil(t, f)
 	assert.NotNil(t, f)
-	assert.FatalOnError(t, w)
+	assert.NoError(t, w)
 	assert.True(t, p.Name == "")
 	assert.FatalNotNil(t, p)
 	t.Log(p.Name)

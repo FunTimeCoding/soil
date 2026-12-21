@@ -20,7 +20,7 @@ func TestApplyPatternUnknownHole(t *testing.T) {
 		true,
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Nil(t, apply)
 	testutil.AssertBlockedContains(t, r, "z")
 }

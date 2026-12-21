@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/save_option"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/save_option"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/unit/save_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/unit/service_tester"
 	"testing"
@@ -20,7 +20,7 @@ func TestServiceCreateMemory(t *testing.T) {
 	p.Description = "retry with backoff"
 	p.Source = "test"
 	m, e := o.Service().CreateMemory(t.Context(), p)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "retry policy", m.Name)
 	assert.String(t, "feedback", m.Type)
 	assert.Count(t, 1, o.Indexer.Pushed)
@@ -37,7 +37,7 @@ func TestServiceCreateMemoryWithExplicitType(t *testing.T) {
 	p.Type = "user"
 	p.Source = "test"
 	m, e := o.Service().CreateMemory(t.Context(), p)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "user", m.Type)
 }
 
@@ -50,8 +50,8 @@ func TestServiceForgetMemory(t *testing.T) {
 	p.Type = "feedback"
 	p.Source = "test"
 	m, e := o.Service().CreateMemory(t.Context(), p)
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(
+	assert.NoError(t, e)
+	assert.NoError(
 		t,
 		o.Service().ForgetMemory(t.Context(), m.Identifier, "test"),
 	)
@@ -59,7 +59,7 @@ func TestServiceForgetMemory(t *testing.T) {
 	assert.String(t, "memory/1", o.Indexer.Deleted[0].Path)
 	assert.String(t, "memories", o.Indexer.Deleted[0].Collection)
 	active, e := o.Service().ListMemories("", "", "", true)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, active)
 }
 
@@ -72,9 +72,9 @@ func TestHiddenTagLeavesIndex(t *testing.T) {
 	p.Type = "project"
 	p.Source = "test"
 	m, e := o.Service().CreateMemory(t.Context(), p)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, o.Indexer.Pushed)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Service().AddTags(t.Context(), m.Identifier, []string{"private"}),
 	)
@@ -86,16 +86,16 @@ func TestHiddenTagLeavesIndex(t *testing.T) {
 	q.Description = "quiet description"
 	q.Source = "test"
 	_, _, e = o.Service().UpdateMemory(t.Context(), m.Identifier, q)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, o.Indexer.Pushed)
 	assert.Count(t, 2, o.Indexer.Deleted)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Service().RemoveTags(t.Context(), m.Identifier, []string{"private"}),
 	)
 	assert.Count(t, 2, o.Indexer.Pushed)
 	hidden, e := o.Service().HiddenIdentifiers()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, hidden)
 }
 
@@ -107,13 +107,13 @@ func TestRetiredMemoryStaysOutOfIndexOnTagEdit(t *testing.T) {
 	p.Description = "a test"
 	p.Source = "test"
 	m, e := o.Service().CreateMemory(t.Context(), p)
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(
+	assert.NoError(t, e)
+	assert.NoError(
 		t,
 		o.Service().ForgetMemory(t.Context(), m.Identifier, "test"),
 	)
 	pushed := len(o.Indexer.Pushed)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Service().ReplaceTags(t.Context(), m.Identifier, []string{"build"}),
 	)
@@ -133,9 +133,9 @@ func TestActiveMemoryIsIndexedOnTagEdit(t *testing.T) {
 	p.Description = "a test"
 	p.Source = "test"
 	m, e := o.Service().CreateMemory(t.Context(), p)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	pushed := len(o.Indexer.Pushed)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Service().ReplaceTags(t.Context(), m.Identifier, []string{"build"}),
 	)
@@ -169,13 +169,13 @@ func TestServiceCreateRoutesCollectionByScope(t *testing.T) {
 		t.Context(),
 		save_tester.Scoped("default entry", ""),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "memories", o.Indexer.Pushed[0].Collection)
 	_, f := o.Service().CreateMemory(
 		t.Context(),
 		save_tester.Scoped("scoped entry", "alfa"),
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 2, o.Indexer.Pushed)
 	assert.String(t, "alfa", o.Indexer.Pushed[1].Collection)
 	scope := (*o.Indexer.Pushed[1].Metadata)[constant.Scope]
@@ -189,14 +189,14 @@ func TestServiceUpdatePreservesMetadataAndOrdinal(t *testing.T) {
 	p.Metadata = map[string]string{"kind": "mechanism"}
 	p.Ordinal = 2
 	m, e := o.Service().CreateMemory(t.Context(), p)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	q := save_option.New()
 	q.Name = "scoped entry"
 	q.Content = "updated"
 	q.Description = "scoped entry"
 	q.Source = "test"
 	updated, _, f := o.Service().UpdateMemory(t.Context(), m.Identifier, q)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "mechanism", updated.Metadata["kind"])
 	assert.Integer(t, 2, updated.Ordinal)
 	assert.String(t, "alfa", o.Indexer.Pushed[1].Collection)
@@ -207,7 +207,7 @@ func TestServiceCreateMemoryWithBase(t *testing.T) {
 	p := save_tester.Scoped("error capture", "")
 	p.Base = new("../soil/doc/ai/spec/error-handling")
 	m, e := o.Service().CreateMemory(t.Context(), p)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		"../soil/doc/ai/spec/error-handling",
@@ -223,7 +223,7 @@ func TestServiceUpdateKeepsBaseWhenOmitted(t *testing.T) {
 		m.Identifier,
 		save_tester.Update(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "doc", updated.Metadata[constant.BaseKey])
 	assert.String(t, "mechanism", updated.Metadata["kind"])
 }
@@ -234,7 +234,7 @@ func TestServiceUpdateClearsBaseWhenEmpty(t *testing.T) {
 	q := save_tester.Update()
 	q.Base = new("")
 	updated, _, e := o.Service().UpdateMemory(t.Context(), m.Identifier, q)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, found := updated.Metadata[constant.BaseKey]
 	assert.Boolean(t, false, found)
 	assert.String(t, "mechanism", updated.Metadata["kind"])
@@ -246,7 +246,7 @@ func TestServiceUpdateReplacesBase(t *testing.T) {
 	q := save_tester.Update()
 	q.Base = new("pkg")
 	updated, _, e := o.Service().UpdateMemory(t.Context(), m.Identifier, q)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "pkg", updated.Metadata[constant.BaseKey])
 	assert.String(t, "mechanism", updated.Metadata["kind"])
 }
@@ -257,26 +257,26 @@ func TestServiceProfileScoped(t *testing.T) {
 		t.Context(),
 		save_tester.Scoped("default entry", ""),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := o.Service().CreateMemory(
 		t.Context(),
 		save_tester.Scoped("scoped entry", "alfa"),
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	parent, g := o.Service().GetMemory(2)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	second := save_tester.Scoped("second shard", "alfa")
 	second.ParentIdentifier = &parent.Identifier
 	second.Ordinal = 2
 	_, h := o.Service().CreateMemory(t.Context(), second)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	first := save_tester.Scoped("first shard", "alfa")
 	first.ParentIdentifier = &parent.Identifier
 	first.Ordinal = 1
 	_, i := o.Service().CreateMemory(t.Context(), first)
-	assert.FatalOnError(t, i)
+	assert.NoError(t, i)
 	result, _, g := o.Service().Profile(t.Context(), "", "alfa", false)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 1, result.Index)
 	assert.String(t, "scoped entry", result.Index[0].Name)
 	assert.Count(t, 2, result.Index[0].Children)
@@ -285,7 +285,7 @@ func TestServiceProfileScoped(t *testing.T) {
 	assert.Count(t, 0, result.Completions)
 	assert.Count(t, 0, result.Impressions)
 	defaultResult, _, h := o.Service().Profile(t.Context(), "", "", false)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.Count(t, 1, defaultResult.Index)
 	assert.String(t, "default entry", defaultResult.Index[0].Name)
 }
@@ -299,8 +299,8 @@ func TestServiceUpdateMemoryPreservesTags(t *testing.T) {
 	p.Type = "feedback"
 	p.Source = "test"
 	m, e := o.Service().CreateMemory(t.Context(), p)
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(
+	assert.NoError(t, e)
+	assert.NoError(
 		t,
 		o.Service().AddTags(
 			t.Context(),
@@ -314,7 +314,7 @@ func TestServiceUpdateMemoryPreservesTags(t *testing.T) {
 	q.Description = "updated desc"
 	q.Source = "test"
 	updated, _, e := o.Service().UpdateMemory(t.Context(), m.Identifier, q)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "updated content", updated.Content)
 	assert.Count(t, 2, updated.Tags)
 	assert.Count(t, 3, o.Indexer.Pushed)
@@ -337,7 +337,7 @@ func TestServiceUpdateWritesGivenEmptyContent(t *testing.T) {
 	q := save_tester.Rename(m, "pace")
 	q.Content = ""
 	updated, _, e := o.Service().UpdateMemory(t.Context(), m.Identifier, q)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "", updated.Content)
 	assert.String(t, "pace", updated.Description)
 }
@@ -348,11 +348,11 @@ func TestServiceRenameRewritesCitations(t *testing.T) {
 	citing := o.CreateNamed("citing", "", "See `memory://default/pace` first.")
 	q := save_tester.Rename(m, "tempo")
 	_, rewritten, e := o.Service().UpdateMemory(t.Context(), m.Identifier, q)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, rewritten)
 	assert.String(t, "citing", rewritten[0].Name)
 	reloaded, f := o.Service().GetMemory(citing.Identifier)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "See `memory://default/tempo` first.", reloaded.Content)
 }
 
@@ -366,10 +366,10 @@ func TestServiceRenameLeavesSimilarNames(t *testing.T) {
 	)
 	q := save_tester.Rename(m, "tempo")
 	_, rewritten, e := o.Service().UpdateMemory(t.Context(), m.Identifier, q)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, rewritten)
 	reloaded, f := o.Service().GetMemory(citing.Identifier)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(
 		t,
 		"See `memory://default/pace of work` first.",
@@ -387,9 +387,9 @@ func TestServiceRenameFollowsScope(t *testing.T) {
 	)
 	q := save_tester.Rename(m, "tempo")
 	_, _, e := o.Service().UpdateMemory(t.Context(), m.Identifier, q)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	reloaded, f := o.Service().GetMemory(citing.Identifier)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(
 		t,
 		"See `memory://alfa/tempo` and `memory://default/pace`.",
@@ -412,7 +412,7 @@ func TestServiceRenameOntoExistingNameIsRefused(t *testing.T) {
 	_, _, e := o.Service().UpdateMemory(t.Context(), m.Identifier, q)
 	assert.True(t, conflict.Is(e))
 	reloaded, f := o.Service().GetMemory(m.Identifier)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "pace", reloaded.Name)
 }
 
@@ -422,9 +422,9 @@ func TestServiceRenameVersionsRewrittenMemory(t *testing.T) {
 	citing := o.CreateNamed("citing", "", "See `memory://default/pace`.")
 	q := save_tester.Rename(m, "tempo")
 	_, _, e := o.Service().UpdateMemory(t.Context(), m.Identifier, q)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	history, f := o.Service().GetMemoryHistory(citing.Identifier)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	last := history[len(history)-1]
 	assert.String(t, "rewritten", last.ChangeType)
 	assert.String(t, "test", last.Source)

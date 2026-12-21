@@ -21,6 +21,6 @@ func (o *Tester) Embedded(
 		service_tester.New(o.t).Reranker,
 	) {
 		_, f := embed.Single(o.t.Context(), e, c.Text)
-		assert.FatalOnError(o.t, f)
+		assert.NoError(o.t, f)
 	}
 }

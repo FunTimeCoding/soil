@@ -1,14 +1,14 @@
 package score
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/mirror"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/score"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/score"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/score_mirror"
 	nvdScore "github.com/funtimecoding/soil/pkg/vulnerability/national_database/score"
 )
 
 func (s *Service) apply(
 	page []*nvdScore.Score,
-	m *mirror.Mirror,
+	m *score_mirror.Mirror,
 ) error {
 	rows := make([]*score.Score, 0, len(page))
 

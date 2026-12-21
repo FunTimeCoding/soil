@@ -2,13 +2,8 @@ package symbol
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/package_importer"
-	"go/ast"
-	"go/parser"
 	"go/token"
 	"go/types"
-	"sort"
-	"strings"
 )
 
 func probeType(
@@ -17,43 +12,34 @@ func probeType(
 	qualifiers map[string]string,
 	index map[string]*types.Package,
 ) (types.Type, error) {
-	var lines []string
+	probe := types.NewPackage("probe", "probe")
 
 	for name, path := range qualifiers {
-		lines = append(lines, fmt.Sprintf("\t%s %q", name, path))
+		p, okay := index[path]
+
+		if !okay {
+			return nil, fmt.Errorf(
+				"package %s is not in the loaded build graph",
+				path,
+			)
+		}
+
+		probe.Scope().Insert(types.NewPkgName(token.NoPos, probe, name, p))
 	}
 
-	sort.Strings(lines)
-	declaration := fmt.Sprintf("var _ = %s", source)
-
-	if isType {
-		declaration = fmt.Sprintf("var _ %s", source)
-	}
-
-	content := fmt.Sprintf(
-		"package probe\n\nimport (\n%s\n)\n\n%s\n",
-		strings.Join(lines, "\n"),
-		declaration,
-	)
-	set := token.NewFileSet()
-	file, e := parser.ParseFile(set, "probe.go", content, 0)
+	t, e := types.Eval(token.NewFileSet(), probe, token.NoPos, source)
 
 	if e != nil {
-		return nil, fmt.Errorf("%s does not parse: %w", source, e)
+		return nil, fmt.Errorf("%s: %w", source, e)
 	}
 
-	checked := &types.Info{Types: map[ast.Expr]types.TypeAndValue{}}
-	c := types.Config{Importer: package_importer.New(index)}
-
-	if _, f := c.Check("probe", set, []*ast.File{file}, checked); f != nil {
-		return nil, fmt.Errorf("%s: %w", source, f)
+	if isType && !t.IsType() {
+		return nil, fmt.Errorf("%s is not a type", source)
 	}
 
-	spec := file.Decls[len(file.Decls)-1].(*ast.GenDecl).Specs[0].(*ast.ValueSpec)
-
-	if isType {
-		return checked.TypeOf(spec.Type), nil
+	if !isType && !t.IsValue() {
+		return nil, fmt.Errorf("%s is not a value", source)
 	}
 
-	return checked.TypeOf(spec.Values[0]), nil
+	return t.Type, nil
 }

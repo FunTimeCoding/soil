@@ -3,8 +3,8 @@ package system
 import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/installed"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/installed_package"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/system_result"
 	vulnerabilityConstant "github.com/funtimecoding/soil/pkg/vulnerability/constant"
 	"github.com/funtimecoding/soil/pkg/vulnerability/debian/version"
@@ -13,9 +13,9 @@ import (
 
 func (s *Service) matchKernel(
 	v *system.System,
-	packages []installed.Installed,
+	packages []installed_package.Package,
 ) ([]*system_result.Finding, string, string, bool) {
-	var running *installed.Installed
+	var running *installed_package.Package
 	newest := ""
 	candidate := ""
 

@@ -19,7 +19,7 @@ func TestProjectPathReadsOneProjectByItsFullPath(t *testing.T) {
 		t.Context(),
 		project_query.New().Path("alfa/bravo"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 7, int(p.Identifier))
 	assert.String(
 		t,

@@ -11,7 +11,7 @@ func (s *Store) Clear(
 	line string,
 	resolution constant.Resolution,
 ) {
-	errors.PanicOnError(
+	errors.Panic(
 		s.mapper.Model(decision.Stub()).Where(
 			"identifier = ?",
 			identifier,

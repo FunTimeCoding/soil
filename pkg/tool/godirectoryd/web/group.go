@@ -16,7 +16,7 @@ func (s *Server) group(
 	r *http.Request,
 ) {
 	found, e := s.service.Groups(r.Context())
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	values := r.URL.Query()
 	s.view.RenderPage(
 		w,

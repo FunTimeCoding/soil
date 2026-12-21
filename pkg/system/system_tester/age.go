@@ -13,10 +13,10 @@ func (o *Tester) Age(
 ) {
 	o.t.Helper()
 	entries, e := os.ReadDir(directory)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	for _, entry := range entries {
-		assert.FatalOnError(
+		assert.NoError(
 			o.t,
 			os.Chtimes(filepath.Join(directory, entry.Name()), touched, touched),
 		)

@@ -1790,6 +1790,9 @@ components:
           type: string
         detail:
           type: string
+        input:
+          type: string
+          description: The call's input as the transcript recorded it, JSON.
     ToolCount:
       type: object
       required:

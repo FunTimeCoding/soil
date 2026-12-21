@@ -12,7 +12,7 @@ func (s *Server) click(
 	q *http.Request,
 ) {
 	b, e := io.ReadAll(q.Body)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	f := s.service.Click(string(b))
 
 	if validation.Is(f) {

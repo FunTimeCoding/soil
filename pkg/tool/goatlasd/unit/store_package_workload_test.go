@@ -20,7 +20,7 @@ func TestSavePackageRefreshesVersion(t *testing.T) {
 		now.Add(time.Minute),
 	)
 	v, e := o.Store.Workloads(workload_filter.New())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 	assert.String(t, "0.11.154", v[0].Version)
 }
@@ -33,7 +33,7 @@ func TestWorkloadsFilterByPackage(t *testing.T) {
 	v, e := o.Store.Workloads(
 		workload_filter.New().Source(constant.SourceOutpost).Package("goagentd"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 	assert.String(t, "goagentd", v[0].Package)
 }

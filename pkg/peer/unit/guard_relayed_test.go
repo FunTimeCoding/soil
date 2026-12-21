@@ -32,10 +32,10 @@ func TestRelayedAnswerLeavesPeerUp(t *testing.T) {
 	e := g.Attempt(t.Context(), call)
 	assert.True(t, relayed.Is(e))
 	assert.True(t, unavailable.Is(e))
-	assert.FatalOnError(t, g.Unavailable())
+	assert.NoError(t, g.Unavailable())
 	assert.True(t, relayed.Is(g.Do(t.Context(), call)))
 	assert.Integer(t, 2, calls)
-	assert.FatalOnError(t, g.Unavailable())
+	assert.NoError(t, g.Unavailable())
 	assert.Count(t, 0, r.Events())
 	assert.Any(t, map[string]uint64{"unavailable": 2}, g.Outcomes())
 }

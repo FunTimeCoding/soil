@@ -2,8 +2,8 @@ package runner
 
 import "context"
 
-func (r *Runner) gitConfigure() {
+func (r *Runner) gitConfigure(x context.Context) {
 	c := r.newRun()
 	c.Directory = r.cloneDirectory
-	c.Start(context.Background(), "git", "config", "core.filemode", "false")
+	c.Start(context.WithoutCancel(x), "git", "config", "core.filemode", "false")
 }

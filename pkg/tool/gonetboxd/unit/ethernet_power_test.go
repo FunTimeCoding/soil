@@ -24,10 +24,10 @@ func TestInterfaceEthernetPowerShowsOnInterfaceList(t *testing.T) {
 			Type: new("type1-ieee802.3af"),
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, set.StatusCode())
 	listed, e := c.ListInterfacesWithResponse(x, "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, *listed.JSON200)
 	i := (*listed.JSON200)[0]
 	assert.Any(t, new("pd"), i.EthernetPowerMode)
@@ -41,7 +41,7 @@ func TestDeleteMissingCableNotFound(t *testing.T) {
 		context.Background(),
 		7,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, response.StatusCode())
 	assert.Count(t, 0, s.Reporter.Events())
 }

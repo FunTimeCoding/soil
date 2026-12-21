@@ -20,7 +20,7 @@ func TestMovePackage(t *testing.T) {
 		"example/pkg/store",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	_, e = os.Stat(filepath.Join(o.Directory, "pkg/outer/store"))
 	assert.True(t, os.IsNotExist(e))
@@ -40,7 +40,7 @@ func TestMovePackage(t *testing.T) {
 func TestMovePackageTargetExists(t *testing.T) {
 	o := service_tester.New(t, service_tester.WithFixture("package-move/src"))
 	e := os.MkdirAll(filepath.Join(o.Directory, "pkg/store"), 0755)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	r, e := o.Packages.MovePackage(
 		t.Context(),
 		o.Directory,
@@ -48,7 +48,7 @@ func TestMovePackageTargetExists(t *testing.T) {
 		"example/pkg/store",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "already exists")
 }
@@ -62,7 +62,7 @@ func TestMovePackageNotFound(t *testing.T) {
 		"example/pkg/missing",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "not found")
 }

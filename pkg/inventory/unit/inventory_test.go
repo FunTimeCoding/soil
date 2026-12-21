@@ -30,7 +30,7 @@ func TestInventoryFindsInstanceByName(t *testing.T) {
 
 func TestInventoryResolveInstanceDefaultsToOnlyOne(t *testing.T) {
 	name, e := instance_tester.Inventory("alfa").ResolveInstance("")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa", name)
 }
 
@@ -46,14 +46,14 @@ func TestInventoryResolveInstanceRefusesUnknownName(t *testing.T) {
 
 func TestInventoryResolveParameterAbsentDefaultsToOnlyOne(t *testing.T) {
 	name, e := instance_tester.Inventory("alfa").ResolveParameter(nil)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa", name)
 }
 
 func TestInventoryResolveParameterNamesInstance(t *testing.T) {
 	name, e := instance_tester.Inventory("alfa", "bravo").
 		ResolveParameter(new("bravo"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "bravo", name)
 }
 
@@ -70,7 +70,7 @@ func TestInventoryValidateRefusesBrokenInstance(t *testing.T) {
 
 func TestInventoryLoadReadsFile(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "inventory.yaml")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.WriteFile(
 			path,

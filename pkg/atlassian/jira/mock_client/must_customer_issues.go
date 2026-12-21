@@ -11,7 +11,7 @@ func (c *Client) MustCustomerIssues(
 	all bool,
 ) []*customer.Issue {
 	result, e := c.CustomerIssues(x, all)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

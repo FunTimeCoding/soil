@@ -14,7 +14,7 @@ func TestGuard(t *testing.T) {
 	v.VerifyOpenPost(t, "/token")
 	v.VerifyFavicon(t)
 	v.VerifyModelContext(t)
-	v.VerifySignIn(t)
+	v.VerifyLogin(t)
 	v.VerifySession(t, webConstant.PalettePath)
 	v.VerifyFreshSession(t, constant.PasskeysPath)
 }

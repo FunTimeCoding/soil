@@ -11,7 +11,7 @@ func (c *Client) MustChannelUsers(
 	h *model.Channel,
 ) []*model.User {
 	result, e := c.ChannelUsers(x, h)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

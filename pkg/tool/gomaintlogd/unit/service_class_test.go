@@ -29,9 +29,9 @@ func TestServiceStampsCreateTime(t *testing.T) {
 	s := service_tester.New(t).Service
 	v := service_tester.Sample()
 	before := time.Now().Add(-time.Second)
-	assert.FatalOnError(t, s.Add(v))
+	assert.NoError(t, s.Add(v))
 	stored, e := s.Entry(v.Identifier)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, stored.CreateTime.After(before))
 }
 
@@ -39,7 +39,7 @@ func TestServiceRefusesUpdateClearingAction(t *testing.T) {
 	o := service_tester.New(t)
 	s := o.Service
 	v := service_tester.Sample()
-	assert.FatalOnError(t, s.Add(v))
+	assert.NoError(t, s.Add(v))
 	c := o.Notifier.Subscribe()
 	defer o.Notifier.Unsubscribe(c)
 	empty := ""
@@ -49,7 +49,7 @@ func TestServiceRefusesUpdateClearingAction(t *testing.T) {
 	assert.True(t, validation.Is(e))
 	assert.NotSignalled(t, c)
 	stored, f := s.Entry(v.Identifier)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "restart", stored.Action)
 }
 
@@ -57,12 +57,12 @@ func TestServiceUpdateKeepsWhoActed(t *testing.T) {
 	o := service_tester.New(t)
 	s := o.Service
 	v := service_tester.Sample()
-	assert.FatalOnError(t, s.Add(v))
+	assert.NoError(t, s.Add(v))
 	action := "reboot"
 	h := change.New()
 	h.Action = &action
 	result, e := s.Update(v.Identifier, h)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(t, *actor.NewSession("alice"), result.Actor)
 	assert.String(t, "alice", result.ActorName)
 }

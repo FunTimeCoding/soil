@@ -17,7 +17,7 @@ func TestMigrationKeepsSessionTimesUnderNewColumns(t *testing.T) {
 	migrate.AutoMigrate(d)
 	migrate.AutoMigrate(d)
 	var v session.Session
-	assert.FatalOnError(t, d.First(&v, "identifier = ?", "alfa").Error)
+	assert.NoError(t, d.First(&v, "identifier = ?", "alfa").Error)
 	assert.String(
 		t,
 		"2026-01-02 03:04:05",
@@ -48,7 +48,7 @@ func TestMigrationKeepsCompletionTimesUnderNewColumns(t *testing.T) {
 	d := schema_tester.Old(t)
 	migrate.AutoMigrate(d)
 	var v completion.Completion
-	assert.FatalOnError(t, d.First(&v).Error)
+	assert.NoError(t, d.First(&v).Error)
 	assert.String(
 		t,
 		"2026-01-06 03:04:05",

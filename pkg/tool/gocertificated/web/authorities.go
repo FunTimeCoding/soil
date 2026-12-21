@@ -14,7 +14,7 @@ func (s *Server) authorities(
 	_ *http.Request,
 ) {
 	result, e := s.service.Authorities()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	s.view.RenderPage(
 		w,
 		constant.AuthoritiesTitle,

@@ -5,17 +5,17 @@ import (
 	"errors"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
-func (s *Store) GetMemory(identifier int64) (*record.Memory, error) {
+func (s *Store) GetMemory(identifier int64) (*memory_record.Memory, error) {
 	row := s.database.QueryRow(
 		`SELECT identifier, name, content, description, type, scope, create_time, update_time, is_active, parent_identifier,
 			provenance_file, provenance_anchor, provenance_hash, ordinal
 		FROM memory WHERE identifier = ?`,
 		identifier,
 	)
-	m := record.NewMemory()
+	m := memory_record.NewMemory()
 	var active int
 	e := row.Scan(
 		&m.Identifier,

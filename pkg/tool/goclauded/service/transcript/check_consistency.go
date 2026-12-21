@@ -7,7 +7,7 @@ import (
 
 func (s *Service) CheckConsistency() {
 	databaseSessions, e := s.store.AllSessions(0, 0)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	databaseSet := make(map[string]bool, len(databaseSessions))
 
 	for _, i := range databaseSessions {

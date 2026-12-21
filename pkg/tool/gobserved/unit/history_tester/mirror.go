@@ -24,16 +24,16 @@ func Mirror(
 			t.Context(),
 			&client.GetHistoryParams{After: &cursor, Limit: &limit},
 		)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 
 		for _, r := range page {
 			start, f := time.Parse(time.RFC3339, r.Start)
-			assert.FatalOnError(t, f)
+			assert.NoError(t, f)
 			result.SeedHistory(r.Instance, r.Name, r.Labels, start)
 
 			if r.End != nil {
 				end, g := time.Parse(time.RFC3339, *r.End)
-				assert.FatalOnError(t, g)
+				assert.NoError(t, g)
 				result.ResolveHistory(r.Identifier, end)
 			}
 

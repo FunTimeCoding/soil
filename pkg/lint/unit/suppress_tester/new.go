@@ -14,7 +14,7 @@ func New(
 	t.Helper()
 	s := token.NewFileSet()
 	f, e := parser.ParseFile(s, "example.go", source, parser.ParseComments)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	return &Tester{t: t, fileSet: s, file: f}
 }

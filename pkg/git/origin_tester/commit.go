@@ -12,8 +12,8 @@ func (o *Origin) Commit(
 ) string {
 	o.t.Helper()
 	path := filepath.Join(o.Directory, name)
-	assert.FatalOnError(o.t, os.MkdirAll(filepath.Dir(path), 0o700))
-	assert.FatalOnError(o.t, os.WriteFile(path, []byte(content), 0o600))
+	assert.NoError(o.t, os.MkdirAll(filepath.Dir(path), 0o700))
+	assert.NoError(o.t, os.WriteFile(path, []byte(content), 0o600))
 
 	return o.commitAll(name)
 }

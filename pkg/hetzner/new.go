@@ -18,7 +18,7 @@ func New(
 	result.pool = stall_client.New().Build()
 	result.client = hcloud.NewClient(
 		hcloud.WithToken(token),
-		hcloud.WithHTTPClient(result.pool.Client()),
+		hcloud.WithHTTPClient(result.pool.ExchangeClient()),
 	)
 
 	return result

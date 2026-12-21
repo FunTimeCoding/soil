@@ -9,7 +9,7 @@ import (
 func (o *Tester) Alerts(name string) []record.Record {
 	o.t.Helper()
 	result, e := o.Service.Alerts(record_query.New().Name(name))
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

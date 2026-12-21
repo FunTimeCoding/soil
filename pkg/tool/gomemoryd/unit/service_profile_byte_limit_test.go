@@ -13,7 +13,7 @@ func TestProfileStaysWithinByteLimit(t *testing.T) {
 	o.CreateTagged("standing rule", constant.AlwaysTag)
 	o.CreateBulky()
 	result, d, e := o.Service().Profile(t.Context(), "", "", true)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Greater(t, 0, d.IndexTrimmed)
 	assert.Integer(t, len(result.Text), d.TotalBytes)
 	assert.LessEqual(t, 50000, len(result.Text))
@@ -26,7 +26,7 @@ func TestProfileCountsNoticeAgainstByteLimit(t *testing.T) {
 	o.CreateBulky()
 	o.Indexer.Failure = unavailable.Format("goqueryd down")
 	result, d, e := o.Service().Profile(t.Context(), "retry", "", true)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		"goqueryd is away - topic-matched memories and completions left out",

@@ -22,7 +22,7 @@ func (t *Tester) Sign(
 	clientHash := sha256.Sum256(client)
 	digest := sha256.Sum256(append(authenticator, clientHash[:]...))
 	signature, e := ecdsa.SignASN1(rand.Reader, t.key, digest[:])
-	assert.FatalOnError(t.t, e)
+	assert.NoError(t.t, e)
 	encode := base64.RawURLEncoding.EncodeToString
 	credential := encode([]byte(identifier))
 

@@ -6,7 +6,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/generated/client"
 )
 
-func (c *Client) send(r *record.Record) {
+func (c *Client) send(
+	x context.Context,
+	r *record.Record,
+) {
 	body := client.PostEventJSONRequestBody{
 		Tool:    r.Tool,
 		Surface: r.Surface,
@@ -19,7 +22,7 @@ func (c *Client) send(r *record.Record) {
 		body.Detail = &r.Detail
 	}
 
-	if _, e := c.client.PostEvent(context.Background(), body); e != nil {
+	if _, e := c.client.PostEvent(x, body); e != nil {
 		return
 	}
 }

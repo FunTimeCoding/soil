@@ -11,11 +11,11 @@ import (
 func TestLegacyCruiseColumnsAreDropped(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "goclauded.db")
 	s := store_tester.New(t, store_tester.WithFile(path))
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Database().Exec("DROP TABLE cruise_setting").Error,
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Database().Exec(
 			`CREATE TABLE cruise_setting (
@@ -30,11 +30,11 @@ func TestLegacyCruiseColumnsAreDropped(t *testing.T) {
 		).Error,
 	)
 	reopened := store_tester.New(t, store_tester.WithFile(path))
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		reopened.Store.SetCruise("session-1", new(10*time.Minute)),
 	)
 	setting, e := reopened.Store.CruiseSetting("session-1")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Duration(t, 10*time.Minute, *setting.Grace)
 }

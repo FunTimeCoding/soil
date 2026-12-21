@@ -1,7 +1,7 @@
 package connection
 
 import (
-	"github.com/gorilla/websocket"
+	"github.com/coder/websocket"
 	"sync"
 )
 

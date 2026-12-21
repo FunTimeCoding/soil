@@ -13,7 +13,7 @@ func New(base *locator.Locator) *Requester {
 	return &Requester{
 		base:       base,
 		pool:       p,
-		poolClient: p.Client(),
+		poolClient: p.ExchangeClient(),
 		header:     map[string]string{},
 		table:      refusal.NewTable(),
 		reason:     refusal.Reason,

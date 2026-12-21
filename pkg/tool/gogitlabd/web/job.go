@@ -26,6 +26,6 @@ func (s *Server) job(
 		queryInteger(r, argumentConstant.Pipeline),
 		queryInteger(r, argumentConstant.Job),
 	)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 	s.view.RenderFragment(w, pipeline_page.New(v).LogPane())
 }

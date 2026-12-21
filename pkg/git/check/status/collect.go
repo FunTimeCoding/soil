@@ -18,7 +18,7 @@ func collect(
 	depth int,
 ) []*repository.Repository {
 	var result []*repository.Repository
-	errors.PanicOnError(
+	errors.Panic(
 		filepath.Walk(
 			root,
 			func(

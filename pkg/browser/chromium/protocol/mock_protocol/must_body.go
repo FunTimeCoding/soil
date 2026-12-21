@@ -7,7 +7,7 @@ import (
 
 func (p *Protocol) MustBody(x context.Context) string {
 	result, e := p.Body(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

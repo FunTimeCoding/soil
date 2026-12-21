@@ -21,7 +21,7 @@ func TestCreateDeviceWithTenantAndTags(t *testing.T) {
 		"acme",
 		[]string{"prod"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "acme", d.Tenant)
 	assert.Strings(t, []string{"prod"}, d.Tags)
 }
@@ -38,7 +38,7 @@ func TestCreateDeviceWithoutTenant(t *testing.T) {
 		"",
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "no tenant", d.Tenant)
 }
 
@@ -60,7 +60,7 @@ func TestCreateDeviceRefusesUnknownRoleBeforeCreating(t *testing.T) {
 	assert.True(t, not_found.Is(e))
 	assert.String(t, "device role not found: server", e.Error())
 	devices, _, f := s.Devices(t.Context(), "")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 0, devices)
 }
 
@@ -77,7 +77,7 @@ func TestCreateInterfaceAttachesPhysicalAddress(t *testing.T) {
 		"02:00:00:00:00:01",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "eno1", i.Name)
 	assert.Strings(
 		t,
@@ -98,7 +98,7 @@ func TestCreateInterfaceWithoutPhysicalAddress(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, c.Calls())
 }
 
@@ -114,7 +114,7 @@ func TestCreateInterfaceMarksManagementOnly(t *testing.T) {
 		"",
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, i.ManagementOnly)
 	assert.Strings(
 		t,
@@ -138,7 +138,7 @@ func TestCreateInterfaceRefusesBadPhysicalAddressBeforeCreating(t *testing.T) {
 	)
 	assert.True(t, validation.Is(e))
 	interfaces, f := s.DeviceInterfaces(t.Context(), "core")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 0, interfaces)
 }
 
@@ -154,7 +154,7 @@ func TestCreateCableResolvesBothEnds(t *testing.T) {
 		"edge",
 		"eno2",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.NotNil(t, created)
 	assert.Strings(t, []string{"CreateCable eno1 eno2"}, c.Calls())
 }

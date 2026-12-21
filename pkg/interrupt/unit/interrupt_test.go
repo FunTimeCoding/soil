@@ -78,7 +78,7 @@ func TestUnsignalledContextStaysLiveUntilStopped(t *testing.T) {
 		time.Hour,
 		func(int) { t.Fatal("exited without a signal") },
 	)
-	assert.FatalOnError(t, x.Err())
+	assert.NoError(t, x.Err())
 	stop()
 	assert.Error(t, x.Err())
 }

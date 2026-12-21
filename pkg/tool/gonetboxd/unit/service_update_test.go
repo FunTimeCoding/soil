@@ -18,7 +18,7 @@ func TestUpdateDeviceAppliesOnlyGivenFields(t *testing.T) {
 	v.Status = new(constant.StatusActive)
 	v.Serial = new("S1")
 	d, e := o.Service().UpdateDevice(t.Context(), "core", v)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "core", d.Name)
 	assert.Strings(
 		t,
@@ -35,7 +35,7 @@ func TestUpdateDeviceRenamesLastAndReturnsRenamed(t *testing.T) {
 	v.Name = new("edge")
 	v.Status = new(constant.StatusOffline)
 	d, e := o.Service().UpdateDevice(t.Context(), "core", v)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "edge", d.Name)
 	assert.Strings(
 		t,
@@ -62,7 +62,7 @@ func TestUpdateVirtualMachineSetsRole(t *testing.T) {
 	v := machine_change.New()
 	v.Role = new("bravo")
 	m, e := o.Service().UpdateVirtualMachine(t.Context(), "alfa", v)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa", m.Name)
 	assert.Strings(t, []string{"SetVirtualMachineRole alfa bravo"}, c.Calls())
 }
@@ -74,7 +74,7 @@ func TestUpdateDeviceSetsManagementAddress(t *testing.T) {
 	v := device_change.New()
 	v.ManagementAddress = new("192.0.2.18/24")
 	_, e := o.Service().UpdateDevice(t.Context(), "core", v)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(
 		t,
 		[]string{"SetDeviceManagementAddress core 192.0.2.18/24"},

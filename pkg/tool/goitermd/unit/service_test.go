@@ -12,14 +12,14 @@ func TestReadHistoryDefaultsCount(t *testing.T) {
 	o := service_tester.New(t)
 	o.AddSession("alfa")
 	v, e := o.Service().ReadHistory(t.Context(), "alfa", 0)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 50, v.TotalScrollback)
 }
 
 func TestSendKeysSendsEveryKeyInOrder(t *testing.T) {
 	o := service_tester.New(t)
 	o.AddSession("alfa")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Service().SendKeys(
 			t.Context(),
@@ -49,10 +49,7 @@ func TestSendKeysRequiresKeys(t *testing.T) {
 func TestSendTextFollowsWithEnterWhenAsked(t *testing.T) {
 	o := service_tester.New(t)
 	o.AddSession("alfa")
-	assert.FatalOnError(
-		t,
-		o.Service().SendText(t.Context(), "alfa", "ls -la", true),
-	)
+	assert.NoError(t, o.Service().SendText(t.Context(), "alfa", "ls -la", true))
 	assert.Strings(t, []string{"enter"}, o.Source.Keys("alfa"))
 }
 

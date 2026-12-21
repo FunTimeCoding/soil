@@ -21,7 +21,7 @@ func TestRootValidityRunsOnServiceClock(t *testing.T) {
 	).
 		Chain().
 		Authority(constant.RootAuthority)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(
 		t,
 		root.Start.Equal(clock_tester.Window().Add(-constant.ClockSkew)),
@@ -34,7 +34,7 @@ func TestIntermediateValidityRunsOnServiceClock(t *testing.T) {
 	f := certificate_filter.New()
 	f.Kind(string(constant.KindIntermediate))
 	intermediate, e := v.Certificates(f)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, intermediate)
 	assert.True(
 		t,
@@ -53,7 +53,7 @@ func TestIssuedValidityRunsOnServiceClock(t *testing.T) {
 			[]string{constant.FixtureHost},
 		),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(
 		t,
 		r.Start.Equal(clock_tester.Window().Add(-constant.ClockSkew)),
@@ -72,7 +72,7 @@ func TestSignedValidityRunsOnServiceClock(t *testing.T) {
 			),
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(
 		t,
 		r.Start.Equal(clock_tester.Window().Add(-constant.ClockSkew)),
@@ -88,9 +88,9 @@ func TestRevokeStampRunsOnServiceClock(t *testing.T) {
 			[]string{constant.FixtureHost},
 		),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	revoked, f := v.Revoke(r.Serial)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.FatalNotNil(t, revoked.Revoked)
 	assert.True(t, revoked.Revoked.Equal(clock_tester.Window()))
 }
@@ -99,10 +99,10 @@ func TestRevocationListRunsOnServiceClock(t *testing.T) {
 	v := service_tester.New(t, service_tester.WithClock(clock_tester.Window)).
 		Chain()
 	b, e := v.RevocationList(constant.FixtureClusterAuthority)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	block, _ := pem.Decode(b)
 	list, f := x509.ParseRevocationList(block.Bytes)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.True(t, list.ThisUpdate.Equal(clock_tester.Window()))
 }
 
@@ -110,9 +110,9 @@ func TestPublishStampRunsOnServiceClock(t *testing.T) {
 	v := service_tester.New(t, service_tester.WithClock(clock_tester.Window)).
 		Chain()
 	_, _, e := v.Publish(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	published, f := v.Certificates(certificate_filter.New())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 2, published)
 
 	for _, r := range published {

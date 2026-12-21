@@ -3,11 +3,10 @@ package service
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goflightd/parse"
 )
 
 func (s *Service) SampleWireless(x context.Context) []error {
-	output, e := s.wireless(x)
+	readings, e := s.wireless.Readings(x)
 
 	if e != nil {
 		s.logger.Structured("wdutil failed", "error", e.Error())
@@ -15,10 +14,7 @@ func (s *Service) SampleWireless(x context.Context) []error {
 		return nil
 	}
 
-	if f := s.recordChanges(
-		constant.WirelessKind,
-		parse.Wireless(output),
-	); f != nil {
+	if f := s.recordChanges(constant.WirelessKind, readings); f != nil {
 		return []error{f}
 	}
 

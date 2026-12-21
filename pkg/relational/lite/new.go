@@ -16,7 +16,7 @@ func New(
 		&sqlite.Dialector{Conn: connection.New(l, path)},
 		&gorm.Config{},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return m
 }

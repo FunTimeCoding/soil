@@ -15,7 +15,7 @@ func TestDeletingAbsentDocumentIsNoError(t *testing.T) {
 		"notes",
 		"alfa.md",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, deleted)
 }
 

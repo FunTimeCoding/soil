@@ -17,7 +17,7 @@ func (c *Client) MustUpdateInterface(
 	h net.HardwareAddr,
 ) *network.Interface {
 	result, e := c.UpdateInterface(x, d, name, t, h)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

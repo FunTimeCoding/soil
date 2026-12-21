@@ -10,5 +10,5 @@ func AutoMigratePause(
 	d *gorm.DB,
 	tableName string,
 ) {
-	errors.PanicOnError(d.Table(tableName).AutoMigrate(pause.Stub()))
+	errors.Panic(d.Table(tableName).AutoMigrate(pause.Stub()))
 }

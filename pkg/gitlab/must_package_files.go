@@ -12,7 +12,7 @@ func (c *Client) MustPackageFiles(
 	packageIdentifier int64,
 ) []*gitlab.PackageFile {
 	result, e := c.PackageFiles(x, project, packageIdentifier)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

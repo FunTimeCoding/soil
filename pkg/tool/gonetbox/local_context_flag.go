@@ -21,7 +21,7 @@ func localContextFlag(c *cobra.Command) func() *map[string]any {
 		}
 
 		result := map[string]any{}
-		errors.PanicOnError(notation.Decode(payload, &result))
+		errors.Panic(notation.Decode(payload, &result))
 
 		return &result
 	}

@@ -19,14 +19,11 @@ func TestReadThenWriteTransactionKeepsItsWrite(t *testing.T) {
 	)
 	defer errors.PanicClose(d)
 	_, e := d.Exec(constant.FixtureCreateEvent)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	first, e := d.BeginTx(t.Context(), nil)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	var count int
-	assert.FatalOnError(
-		t,
-		first.QueryRow(constant.FixtureEventCount).Scan(&count),
-	)
+	assert.NoError(t, first.QueryRow(constant.FixtureEventCount).Scan(&count))
 	other := make(chan error, 1)
 	go func() {
 		_, f := d.Exec(
@@ -42,16 +39,16 @@ func TestReadThenWriteTransactionKeepsItsWrite(t *testing.T) {
 		stringsConstant.LowerAlfa,
 		time.Now(),
 	)
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(t, first.Commit())
+	assert.NoError(t, e)
+	assert.NoError(t, first.Commit())
 
 	select {
 	case f := <-other:
-		assert.FatalOnError(t, f)
+		assert.NoError(t, f)
 	case <-time.After(constant.FixtureOtherWriterWait):
 		t.Fatal("the other writer never finished")
 	}
 
-	assert.FatalOnError(t, d.QueryRow(constant.FixtureEventCount).Scan(&count))
+	assert.NoError(t, d.QueryRow(constant.FixtureEventCount).Scan(&count))
 	assert.Integer(t, 2, count)
 }

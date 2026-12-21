@@ -3,7 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/save_option"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/save_option"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/unit/base"
 	"testing"
 	"time"
@@ -17,7 +17,7 @@ func TestDashboardCountsSitInSummaryStrip(t *testing.T) {
 	o.Type = "feedback"
 	o.Tags = []string{"shared"}
 	_, e := s.Store().CreateMemory(o, time.Now())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	page := s.ContextServer.Body(t, constant.DashboardPath)
 	assert.StringContains(t, "1 active · 0 relations", page)
 	assert.StringContains(

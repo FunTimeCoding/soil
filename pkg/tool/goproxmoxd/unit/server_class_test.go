@@ -21,7 +21,7 @@ func TestRefusedPermissionAnswersForbidden(t *testing.T) {
 		t.Context(),
 		&client.ListNodesParams{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 403, r.StatusCode())
 	assert.StringContains(t, "Permission check failed", r.JSON403.Error)
 }
@@ -34,7 +34,7 @@ func TestLockedGuestAnswersConflict(t *testing.T) {
 		101,
 		&client.StartMachineParams{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 409, r.StatusCode())
 }
 
@@ -52,7 +52,7 @@ func TestUnreachableHypervisorAnswersUnavailable(t *testing.T) {
 		t.Context(),
 		&client.ListNodesParams{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 503, r.StatusCode())
 }
 
@@ -63,7 +63,7 @@ func TestUnexpectedFailureIsCapturedWithItsEvent(t *testing.T) {
 		t.Context(),
 		&client.ListNodesParams{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 500, r.StatusCode())
 	assert.StringContains(t, "cfs lock timeout", r.JSON500.Error)
 }

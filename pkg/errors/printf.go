@@ -10,7 +10,7 @@ func Printf(
 	a ...any,
 ) int {
 	result, e := fmt.Fprintf(os.Stderr, format, a...)
-	PanicOnError(e)
+	Panic(e)
 
 	return result
 }

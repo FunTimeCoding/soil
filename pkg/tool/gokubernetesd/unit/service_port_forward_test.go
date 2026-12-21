@@ -54,7 +54,7 @@ func TestStoppingPortForwardEndsItAndForgetsIt(t *testing.T) {
 	)
 	r.Launch(f, func() { <-f.Stopping() })
 	assert.Count(t, 1, r.All())
-	assert.FatalOnError(t, r.StopOne(f.Identifier))
+	assert.NoError(t, r.StopOne(f.Identifier))
 	assert.True(t, service_tester.Stopped(f))
 	assert.Count(t, 0, r.All())
 }
@@ -109,5 +109,5 @@ func TestPortForwardThatFailsBeforeReadyAnswersAtOnce(t *testing.T) {
 func TestReadyPortForwardAnswersWithoutError(t *testing.T) {
 	ready := make(chan struct{})
 	close(ready)
-	assert.FatalOnError(t, port_forward.AwaitReady(ready, make(chan error)))
+	assert.NoError(t, port_forward.AwaitReady(ready, make(chan error)))
 }

@@ -52,7 +52,7 @@ func TestUpdateFollowsDeletedPackage(t *testing.T) {
 	g := module_graph_tester.New(t).Updated(
 		user,
 		func() {
-			assert.FatalOnError(t, os.RemoveAll(filepath.Join(user, "user")))
+			assert.NoError(t, os.RemoveAll(filepath.Join(user, "user")))
 		},
 	)
 	assert.Nil(t, g.Nodes["example/user"])
@@ -86,10 +86,7 @@ func TestUpdateRebuildsWhenTagsChange(t *testing.T) {
 	module_graph_tester.New(t).Updated(
 		user,
 		func() {
-			assert.FatalOnError(
-				t,
-				os.Remove(filepath.Join(user, "user/tagged.go")),
-			)
+			assert.NoError(t, os.Remove(filepath.Join(user, "user/tagged.go")))
 		},
 	)
 }
@@ -197,7 +194,7 @@ func TestUpdateReadsThroughForest(t *testing.T) {
 	)
 	f.Refresh()
 	_, e := f.Tree(user).ReadFile("user/user.go")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	system_tester.New(t).Write(
 		user,
 		"user/user.go",

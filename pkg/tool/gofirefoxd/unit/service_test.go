@@ -30,8 +30,8 @@ func TestMissingArgumentsAreRefusedBeforeBrowser(t *testing.T) {
 	}
 
 	assert.Count(t, 0, s.Reporter.Events())
-	tabs, e := s.Source.Tabs()
-	assert.FatalOnError(t, e)
+	tabs, e := s.Source.Tabs(t.Context())
+	assert.NoError(t, e)
 	assert.Count(t, 0, tabs)
 }
 
@@ -47,6 +47,6 @@ func TestScreenshotIsSavedToDownloadDirectory(t *testing.T) {
 		s.Tools().MustCallTool(constant.Screenshot, map[string]any{"tab_id": 3}),
 	)
 	content, e := os.ReadFile(filepath.Join(s.Directory, "firefox_3.png"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "mock image", string(content))
 }

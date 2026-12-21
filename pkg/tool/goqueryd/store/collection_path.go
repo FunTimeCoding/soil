@@ -9,7 +9,7 @@ func (s *Store) collectionPath(name string) (string, string) {
 	)
 	var path, pattern string
 	e := row.Scan(&path, &pattern)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return path, pattern
 }

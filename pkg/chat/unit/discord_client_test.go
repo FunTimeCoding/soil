@@ -21,7 +21,7 @@ func TestDiscordMe(t *testing.T) {
 		upstream_server.WithAnswer(`{"id":"7","username":"bravo"}`),
 	)
 	c := discord_client_tester.New(t).Client(s.URL)
-	assert.String(t, "bravo", c.MustMe().Username)
+	assert.String(t, "bravo", c.MustMe(t.Context()).Username)
 	assert.String(t, "/api/v10/users/@me", s.Last().URL.Path)
 	assert.String(t, "Bot test-token", s.Last().Header.Get("Authorization"))
 	assert.Prefix(t, "DiscordBot (", s.Last().Header.Get("User-Agent"))
@@ -34,7 +34,7 @@ func TestDiscordMissingChannelNotFound(t *testing.T) {
 		upstream_server.WithStatus(http.StatusNotFound),
 		upstream_server.WithAnswer(`{"message":"Unknown Channel","code":10003}`),
 	)
-	_, e := discord_client_tester.New(t).Client(s.URL).Channel(1)
+	_, e := discord_client_tester.New(t).Client(s.URL).Channel(t.Context(), 1)
 	assert.String(t, "not_found", classify.Class(e))
 	assert.String(t, "10003: Unknown Channel", e.Error())
 }
@@ -67,7 +67,7 @@ func TestDiscordGuildsPaging(t *testing.T) {
 	}
 
 	c := discord_client_tester.New(t).Client(s.URL)
-	assert.Count(t, 201, c.MustGuilds())
+	assert.Count(t, 201, c.MustGuilds(t.Context()))
 	assert.Any(t, []string{"", "200"}, s.Afters())
 }
 
@@ -78,14 +78,18 @@ func TestDiscordClearDeletesEveryMessage(t *testing.T) {
 	s.AddMessage(5, 3, "third")
 	s.AddMessage(6, 4, "elsewhere")
 	c := discord_client_tester.New(t).Client(s.URL)
-	assert.Integer(t, 3, c.MustClear(5))
+	assert.Integer(t, 3, c.MustClear(t.Context(), 5))
 	assert.Any(t, []snowflake.ID{3, 2, 1}, s.Deleted())
-	assert.Integer(t, 0, c.MustClear(5))
+	assert.Integer(t, 0, c.MustClear(t.Context(), 5))
 }
 
 func TestDiscordMissingMessageNotFound(t *testing.T) {
 	s := discord_server.New(t)
-	e := discord_client_tester.New(t).Client(s.URL).DeleteMessage(5, 9)
+	e := discord_client_tester.New(t).Client(s.URL).DeleteMessage(
+		t.Context(),
+		5,
+		9,
+	)
 	assert.String(t, "not_found", classify.Class(e))
 }
 
@@ -102,14 +106,14 @@ func TestDiscordMockClearDeletesEveryMessage(t *testing.T) {
 	c := mock_client.New(7, "bravo")
 	c.AddMessage(5, 1, "first")
 	c.AddMessage(5, 2, "second")
-	assert.Integer(t, 2, c.MustClear(5))
+	assert.Integer(t, 2, c.MustClear(t.Context(), 5))
 	assert.Any(t, []snowflake.ID{1, 2}, c.Deleted)
 }
 
 func TestDiscordMockChannelLookup(t *testing.T) {
 	c := mock_client.New(7, "bravo")
 	c.AddChannel(3, 4, "general")
-	assert.String(t, "general", c.MustChannel(4).Name())
-	_, e := c.Channel(9)
+	assert.String(t, "general", c.MustChannel(t.Context(), 4).Name())
+	_, e := c.Channel(t.Context(), 9)
 	assert.String(t, "not_found", classify.Class(e))
 }

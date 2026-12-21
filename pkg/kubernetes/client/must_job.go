@@ -12,7 +12,7 @@ func (c *Client) MustJob(
 	name string,
 ) *job.Job {
 	result, e := c.Job(x, namespace, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

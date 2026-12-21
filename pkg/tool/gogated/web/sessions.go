@@ -14,7 +14,7 @@ func (s *Server) sessions(
 	r *http.Request,
 ) {
 	rows, e := s.service.AuthenticationSessions()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	current := currentSessionIdentifier(r)
 	s.view.RenderPage(
 		w,

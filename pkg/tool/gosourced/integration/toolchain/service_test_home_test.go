@@ -19,7 +19,7 @@ func TestRenamePackageTestHome(t *testing.T) {
 		systemConstant.UnitPath,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	_, e = os.Stat(filepath.Join(o.Directory, "pkg/alfa/unit_test"))
 	assert.True(t, os.IsNotExist(e))
@@ -33,7 +33,7 @@ func TestRenamePackageTestHome(t *testing.T) {
 func TestMovePackageTestFacet(t *testing.T) {
 	o := service_tester.New(t, service_tester.WithFixture("test-home/src"))
 	e := os.MkdirAll(filepath.Join(o.Directory, "pkg/alfa/integration"), 0755)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	r, f := o.Packages.MovePackage(
 		t.Context(),
 		o.Directory,
@@ -41,7 +41,7 @@ func TestMovePackageTestFacet(t *testing.T) {
 		"example/pkg/alfa/integration/client",
 		false,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	testutil.AssertBlocked(t, r, 0)
 	_, f = os.Stat(
 		filepath.Join(o.Directory, "pkg/alfa/integration_test/client"),

@@ -8,7 +8,7 @@ func (o *Tester) Complete(
 	topic string,
 	message string,
 ) {
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		o.Event.Complete(o.t.Context(), sessionIdentifier, name, topic, message),
 	)

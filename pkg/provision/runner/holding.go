@@ -1,11 +1,12 @@
 package runner
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/provision/constant"
 )
 
-func (r *Runner) holding(source string) bool {
+func (r *Runner) holding(x context.Context, source string) bool {
 	r.expirePause()
 	p := r.Paused()
 
@@ -18,7 +19,7 @@ func (r *Runner) holding(source string) bool {
 		record.TriggerSource = source
 		record.Status = constant.StoreStatusPaused
 		record.Output = fmt.Sprintf(constant.RunnerPausedFormat, p.Reason)
-		record.GitHead = r.CurrentHead()
+		record.GitHead = r.CurrentHead(x)
 		r.runs.Create(record)
 	}
 

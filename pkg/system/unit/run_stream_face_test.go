@@ -10,7 +10,7 @@ import (
 
 func TestStreamAndItsMockShareFace(t *testing.T) {
 	s := run.New().Stream(t.Context(), "true")
-	assert.FatalOnError(t, s.Wait())
+	assert.NoError(t, s.Wait())
 	m := mock_stream.New(nil, false, nil)
 	defer m.Close()
 	faces := []face.Stream{s, m}

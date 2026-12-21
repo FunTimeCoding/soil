@@ -22,7 +22,7 @@ func TestPushWhileAnotherWriterHoldsStoreAnswers503Reported(t *testing.T) {
 			Body:       "# Alfa\n\nzulu.\n",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusServiceUnavailable, answer.StatusCode())
 	assert.FatalNotNil(t, answer.JSON503)
 	assert.StringContains(t, "store busy", answer.JSON503.Error)

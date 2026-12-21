@@ -7,10 +7,10 @@ import (
 
 func (o *Tester) ReadOnly(directory string) {
 	o.t.Helper()
-	assert.FatalOnError(o.t, os.Chmod(directory, 0o500))
+	assert.NoError(o.t, os.Chmod(directory, 0o500))
 	o.t.Cleanup(
 		func() {
-			assert.FatalOnError(o.t, os.Chmod(directory, 0o700))
+			assert.NoError(o.t, os.Chmod(directory, 0o700))
 		},
 	)
 }

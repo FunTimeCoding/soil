@@ -18,7 +18,7 @@ func (x *Index) position(session string) (int64, string) {
 		return 0, ""
 	}
 
-	soilErrors.PanicOnError(e)
+	soilErrors.Panic(e)
 
 	return consumed, turn
 }

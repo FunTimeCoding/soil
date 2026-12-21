@@ -15,7 +15,12 @@ func builds(
 	e ast.Expr,
 	seen map[*types.Var]bool,
 ) bool {
-	if !s.obligates(p.TypesInfo.TypeOf(e)) || builtHere(e) {
+	if builtHere(e) {
+		return true
+	}
+
+	if _, produced := p.TypesInfo.TypeOf(e).(*types.Tuple); !produced &&
+		!s.obligates(p.TypesInfo.TypeOf(e)) {
 		return true
 	}
 
@@ -30,9 +35,9 @@ func builds(
 		}
 
 		seen[o] = true
-		values := assignedValues(p, body, o)
+		values, complete := assignedValues(p, body, o)
 
-		if len(values) == 0 {
+		if !complete || len(values) == 0 {
 			return false
 		}
 

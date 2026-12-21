@@ -3,7 +3,7 @@ package store
 import (
 	"database/sql"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 	"strings"
 )
 
@@ -24,10 +24,10 @@ func rewriteCitations(
 		return nil, e
 	}
 
-	var citing []*record.Version
+	var citing []*memory_record.Version
 
 	for rows.Next() {
-		v := record.NewVersion()
+		v := memory_record.NewVersion()
 
 		if f := rows.Scan(
 			&v.MemoryIdentifier,

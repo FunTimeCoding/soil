@@ -11,7 +11,7 @@ func (l *Layer) MoveDirectory(
 ) {
 	for _, path := range l.filesBeneath(from) {
 		relative, e := filepath.Rel(from, path)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 		l.Move(path, filepath.Join(to, relative))
 	}
 

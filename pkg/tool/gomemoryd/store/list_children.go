@@ -1,7 +1,7 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 
-func (s *Store) ListChildren(parentIdentifier int64) ([]record.MemorySummary, error) {
+func (s *Store) ListChildren(parentIdentifier int64) ([]memory_record.MemorySummary, error) {
 	return s.listChildMemories(parentIdentifier)
 }

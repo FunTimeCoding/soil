@@ -14,7 +14,7 @@ func (c *Client) MustPosts(
 	since time.Time,
 ) []*post.Post {
 	result, e := c.Posts(x, h, since)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

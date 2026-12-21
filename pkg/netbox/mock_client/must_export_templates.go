@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustExportTemplates(x context.Context) []*export_template.Template {
 	result, e := c.ExportTemplates(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

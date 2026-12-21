@@ -48,7 +48,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 
 func TestWatcherSyncsWhatItFindsAtStart(t *testing.T) {
 	directory := t.TempDir()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.WriteFile(
 			filepath.Join(directory, "alfa.md"),

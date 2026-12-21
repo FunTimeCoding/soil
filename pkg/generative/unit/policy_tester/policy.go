@@ -11,7 +11,7 @@ import (
 func (o *Tester) Policy() *policy.Walk {
 	o.t.Helper()
 	rules, e := allowlist.Read(settingPath(o.Root))
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return policy.New(
 		rules,

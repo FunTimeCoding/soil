@@ -19,7 +19,7 @@ func (o *Tester) PublicClient(
 			nil,
 		).WithPublic(),
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

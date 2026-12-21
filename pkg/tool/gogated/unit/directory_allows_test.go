@@ -19,7 +19,7 @@ func TestAllowsLocalUser(t *testing.T) {
 	d := mock_client.New("")
 	b := base.New(t, base.WithDirectory(d))
 	row, e := b.Store().User(user_query.New().Mail(constant.FixtureMail))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, b.Allows(row.Identifier))
 }
 
@@ -33,7 +33,7 @@ func TestAllowsDirectoryMember(t *testing.T) {
 		"secret",
 		constant.SourceDirectory,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, b.Allows(row.Identifier))
 }
 
@@ -47,7 +47,7 @@ func TestRevokesAfterGroupRemoval(t *testing.T) {
 		"secret",
 		constant.SourceDirectory,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	d.SetMember("member", false)
 	assert.False(t, b.Allows(row.Identifier))
 }
@@ -62,7 +62,7 @@ func TestUnreachableDirectoryCannotConfirmMembership(t *testing.T) {
 		"secret",
 		constant.SourceDirectory,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	d.Failure = directory_tester.Down()
 	allowed, f := b.Service().DirectoryAllows(t.Context(), row.Identifier)
 	assert.False(t, allowed)

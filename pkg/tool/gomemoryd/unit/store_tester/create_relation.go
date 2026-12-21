@@ -10,7 +10,7 @@ func (o *Tester) CreateRelation(
 	targetIdentifier int64,
 ) {
 	o.t.Helper()
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		o.Store.CreateRelation(
 			sourceIdentifier,

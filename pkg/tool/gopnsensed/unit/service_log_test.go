@@ -10,13 +10,13 @@ import (
 func TestAbsentLogLimitReadsOneHundred(t *testing.T) {
 	c := mock_client.New()
 	_, e := service_tester.New(t, c).Service().Log(t.Context(), 0)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"Log 100"}, c.Calls())
 }
 
 func TestGivenLogLimitIsKept(t *testing.T) {
 	c := mock_client.New()
 	_, e := service_tester.New(t, c).Service().Log(t.Context(), 7)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"Log 7"}, c.Calls())
 }

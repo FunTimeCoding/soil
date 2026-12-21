@@ -13,7 +13,10 @@ func (c *Client) ensureProvider(x context.Context) error {
 		return nil
 	}
 
-	p, e := oidc.NewProvider(oidc.ClientContext(x, c.pool.Client()), c.issuer)
+	p, e := oidc.NewProvider(
+		oidc.ClientContext(x, c.pool.ExchangeClient()),
+		c.issuer,
+	)
 
 	if e != nil {
 		return e

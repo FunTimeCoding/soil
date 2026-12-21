@@ -8,7 +8,7 @@ import (
 
 func (p *Packager) calculateInstalledSize() int64 {
 	var result int64
-	errors.PanicOnError(
+	errors.Panic(
 		filepath.Walk(
 			p.ArchiveDirectory,
 			func(

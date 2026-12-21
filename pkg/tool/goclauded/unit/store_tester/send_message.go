@@ -11,7 +11,7 @@ func (o *Tester) SendMessage(
 	body string,
 ) *message.Message {
 	result, e := o.Store.SendMessage(fromName, toName, body)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

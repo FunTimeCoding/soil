@@ -4,7 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	browserConstant "github.com/funtimecoding/soil/pkg/browser/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/navigation"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/external/navigation_tracker"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/unit/service_tester"
 	"testing"
 	"time"
@@ -26,7 +26,7 @@ func TestClickWaitsForNavigationLoad(t *testing.T) {
 		),
 	)
 	v, e := o.Service().Click(t.Context(), "", "e1", true)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "https://alfa.example/next", v.Landed)
 	assert.False(t, v.Loading)
 }
@@ -38,7 +38,7 @@ func TestClickWithoutNavigationLandsNowhere(t *testing.T) {
 		"e1",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "", v.Landed)
 	assert.False(t, v.Loading)
 }
@@ -54,7 +54,7 @@ func TestClickNavigationStillOpenLoading(t *testing.T) {
 		),
 	)
 	v, e := o.Service().Click(t.Context(), "", "e1", false)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, v.Loading)
 }
 
@@ -69,7 +69,7 @@ func TestClickHistoryUpdateLanded(t *testing.T) {
 		),
 	)
 	v, e := o.Service().Click(t.Context(), "", "e1", false)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "https://alfa.example/routed", v.Landed)
 	assert.False(t, v.Loading)
 }
@@ -90,7 +90,7 @@ func TestClickFailedNavigationSettled(t *testing.T) {
 		),
 	)
 	v, e := o.Service().Click(t.Context(), "", "e1", false)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, v.Loading)
 }
 
@@ -104,7 +104,7 @@ func TestSnapshotWaitsOutOpenNavigation(t *testing.T) {
 		),
 	)
 	v, e := o.Service().Snapshot(t.Context(), "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, v.Loading)
 }
 
@@ -119,7 +119,7 @@ func TestScreenshotWaitsOutOpenNavigation(t *testing.T) {
 	)
 	start := time.Now()
 	_, e := o.Service().Screenshot(t.Context(), "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.GreaterEqual(t, 300*time.Millisecond, time.Since(start))
 }
 
@@ -134,13 +134,13 @@ func TestEvaluateWaitsOutOpenNavigation(t *testing.T) {
 	)
 	start := time.Now()
 	_, e := o.Service().Evaluate(t.Context(), "", "1+2")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.GreaterEqual(t, 300*time.Millisecond, time.Since(start))
 }
 
-func TestWatcherKeepsTabsApart(t *testing.T) {
+func TestNavigationTrackerKeepsTabsApart(t *testing.T) {
 	o := service_tester.New(t)
-	w := navigation.New(50*time.Millisecond, 50*time.Millisecond)
+	w := navigation_tracker.New(50*time.Millisecond, 50*time.Millisecond)
 	mark := w.Mark("alfa")
 	w.Observe(
 		o.Event(
@@ -153,9 +153,9 @@ func TestWatcherKeepsTabsApart(t *testing.T) {
 	assert.True(t, w.HasNavigated("bravo", 0))
 }
 
-func TestWatcherWakesOnLateStart(t *testing.T) {
+func TestNavigationTrackerWakesOnLateStart(t *testing.T) {
 	o := service_tester.New(t)
-	w := navigation.New(time.Second, time.Second)
+	w := navigation_tracker.New(time.Second, time.Second)
 	mark := w.Mark("alfa")
 	go func() {
 		time.Sleep(20 * time.Millisecond)

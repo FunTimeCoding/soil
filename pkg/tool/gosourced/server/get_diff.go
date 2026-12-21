@@ -25,7 +25,7 @@ func (s *Server) GetDiff(
 		return server.GetDiff500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	withText := r.Params.Text != nil && *r.Params.Text
+	includeText := r.Params.Text != nil && *r.Params.Text
 
-	return server.GetDiff200JSONResponse(diffResponse(result, withText)), nil
+	return server.GetDiff200JSONResponse(diffResponse(result, includeText)), nil
 }

@@ -42,7 +42,7 @@ func TestModelContextServerSecureAnswersOverVerifiedConnection(t *testing.T) {
 		t.Context(),
 		s.Target(webConstant.VersionPath),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	errors.PanicClose(r.Body)
 	assert.Integer(t, http.StatusOK, r.StatusCode)
 }

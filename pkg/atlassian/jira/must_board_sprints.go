@@ -11,7 +11,7 @@ func (c *Client) MustBoardSprints(
 	identifier int,
 ) []*jira.Sprint {
 	result, e := c.BoardSprints(x, identifier)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

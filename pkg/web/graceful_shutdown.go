@@ -26,7 +26,7 @@ func GracefulShutdown(
 		log.Println("shutdown timed out, forcing close")
 		errors.LogClose(s)
 	} else {
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 
 	if verbose {

@@ -17,6 +17,9 @@ type Client struct {
 	Roster         []client.RosterEntry
 	Matches        []client.ResolveMatch
 	Messages       []client.SessionMessage
+	SessionDetails []client.SessionDetail
+	ToolCalls      map[string][]client.ToolCallEntry
+	WindowBlocks   []client.WindowBlock
 	ToolContext    []client.ToolContextResult
 	UsageMissing   bool
 	Failure        error

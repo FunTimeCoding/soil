@@ -27,7 +27,7 @@ func TestPeerIsAwaitedUntilItAnswers(t *testing.T) {
 			return nil
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 2, calls)
 }
 

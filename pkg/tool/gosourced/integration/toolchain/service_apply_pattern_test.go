@@ -23,7 +23,7 @@ func TestApplyPatternDryRun(t *testing.T) {
 		true,
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.FatalNotNil(t, apply)
 	assert.Integer(t, 3, apply.Total)
@@ -48,7 +48,7 @@ func TestApplyPatternPartial(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.FatalNotNil(t, apply)
 	assert.Integer(t, 2, apply.Rewritten)
@@ -72,7 +72,7 @@ func TestApplyPatternAllOrNothing(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.FatalNotNil(t, apply)
 	assert.True(t, !apply.Applied)
@@ -96,12 +96,12 @@ func TestApplyPatternImport(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.FatalNotNil(t, apply)
 	assert.Integer(t, 2, apply.Rewritten)
 	b, f := os.ReadFile(filepath.Join(o.Directory, "pkg/monitor/run.go"))
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	content := string(b)
 	assert.StringContains(t, "console.Emit(\"ready\")", content)
 	assert.StringContains(t, "example/pkg/console", content)

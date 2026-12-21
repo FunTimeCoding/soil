@@ -64,7 +64,7 @@ func TestCheckTimeout(t *testing.T) {
 	callsign := c.Register("session-1")
 	s.Announce(callsign, "working")
 	c.Check("session-1")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Store.PushQueue(
 			"session-1",
@@ -145,7 +145,7 @@ func TestStatusLineRecordsFableFromModelScope(t *testing.T) {
 		[]byte(fixture.Read(systemConstant.ClaudePath, "status-line.json")),
 	)
 	snapshot, e := s.Store.Store.LatestFableSnapshot()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.FatalNotNil(t, snapshot)
 	assert.Integer(t, 34, snapshot.Percent)
 	assert.String(t, "", snapshot.Reset)
@@ -168,7 +168,7 @@ func TestStatusLineWithoutModelScopeRecordsNoFable(t *testing.T) {
 	)
 	c.StatusLine([]byte(body))
 	snapshot, e := s.Store.Store.LatestFableSnapshot()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Nil(t, snapshot)
 }
 
@@ -183,7 +183,7 @@ func TestStatusLineLeavesMissingResetZero(t *testing.T) {
 	)
 	c.StatusLine([]byte(body))
 	snapshot, e := s.Store.Store.LatestRateSnapshot()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.FatalNotNil(t, snapshot)
 	assert.True(t, snapshot.FiveHourReset.IsZero())
 	assert.False(t, snapshot.SevenDayReset.IsZero())
@@ -204,7 +204,7 @@ func TestStatusLineRecordsWeekWithoutFiveHour(t *testing.T) {
 	assert.StringNotContains(t, "five_hour", body)
 	c.StatusLine([]byte(body))
 	snapshot, e := s.Store.Store.LatestRateSnapshot()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.FatalNotNil(t, snapshot)
 	assert.Integer(t, 1, snapshot.SevenDayPercent)
 	assert.Integer(t, 0, snapshot.FiveHourPercent)
@@ -226,7 +226,7 @@ func TestStatusLineSkipsSnapshotWithoutSevenDay(t *testing.T) {
 	assert.StringNotContains(t, "seven_day", body)
 	c.StatusLine([]byte(body))
 	snapshot, e := s.Store.Store.LatestRateSnapshot()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Nil(t, snapshot)
 }
 
@@ -237,13 +237,13 @@ func TestStatusLineRateSnapshotDedupe(t *testing.T) {
 	body := []byte(fixture.Read(systemConstant.ClaudePath, "status-line.json"))
 	c.StatusLine(body)
 	first, e := s.Store.Store.LatestRateSnapshot()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.FatalNotNil(t, first)
 	assert.Integer(t, 31, first.FiveHourPercent)
 	assert.Integer(t, 1, first.SevenDayPercent)
 	c.StatusLine(body)
 	second, f := s.Store.Store.LatestRateSnapshot()
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, int(first.Identifier), int(second.Identifier))
 }
 

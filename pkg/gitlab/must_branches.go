@@ -11,7 +11,7 @@ func (c *Client) MustBranches(
 	project int64,
 ) []*branch.Branch {
 	result, e := c.Branches(x, project)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -9,6 +9,10 @@ func (d *Daemon) Workers() []face.Worker {
 		result = append(result, d.rosterGuard, d.watcher)
 	}
 
+	if d.topics != nil {
+		result = append(result, d.topics)
+	}
+
 	for _, c := range d.clocks {
 		result = append(result, c)
 	}

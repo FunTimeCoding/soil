@@ -11,7 +11,7 @@ func TestPollGuestLabelSet(t *testing.T) {
 	o := observer_tester.New(t)
 	o.Populate()
 	w := o.Observer()
-	w.Poll()
+	w.Poll(t.Context())
 
 	if e := testutil.GatherAndCompare(
 		o.Registry,

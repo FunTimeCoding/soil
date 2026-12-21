@@ -9,7 +9,7 @@ import (
 
 func Document(f io.Reader) *goquery.Document {
 	result, e := goquery.NewDocumentFromReader(bufio.NewReader(f))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

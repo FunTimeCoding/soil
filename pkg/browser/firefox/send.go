@@ -12,9 +12,14 @@ import (
 )
 
 func (c *Client) send(
+	x context.Context,
 	method string,
 	parameters any,
 ) (*message.Reply, error) {
+	if e := x.Err(); e != nil {
+		return message.NewReply(), fmt.Errorf("%s: %w", method, e)
+	}
+
 	c.mutex.Lock()
 	connection := c.connection
 	c.mutex.Unlock()
@@ -36,8 +41,13 @@ func (c *Client) send(
 		delete(c.pending, identifier)
 		c.mutex.Unlock()
 	}()
+	w, cancel := context.WithTimeout(
+		context.WithoutCancel(x),
+		constant.FirefoxSendTimeout,
+	)
+	defer cancel()
 	e := wsjson.Write(
-		context.Background(),
+		w,
 		connection,
 		message.NewRequest(method, parameters, identifier),
 	)
@@ -53,6 +63,8 @@ func (c *Client) send(
 		}
 
 		return r, nil
+	case <-x.Done():
+		return message.NewReply(), fmt.Errorf("%s: %w", method, x.Err())
 	case <-time.After(constant.FirefoxSendTimeout):
 		return message.NewReply(), timeout.Format(
 			"%s: timeout waiting for reply",

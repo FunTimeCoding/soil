@@ -1,43 +1,44 @@
 package raid_log_watcher
 
 import (
+	"context"
 	"github.com/fsnotify/fsnotify"
 	"github.com/funtimecoding/soil/pkg/errors"
 )
 
-func (w *Watcher) run() {
+func (w *Watcher) run(y context.Context) {
 	for _, p := range w.prepare {
-		if w.context.Err() != nil {
+		if y.Err() != nil {
 			return
 		}
 
-		w.recovery.Run(func() { w.report(p(w.context)) })
+		w.recovery.RunContext(y, func() { w.report(p(y)) })
 	}
 
 	v, e := fsnotify.NewWatcher()
-	errors.PanicOnError(e)
-	defer func() { errors.PanicOnError(v.Close()) }()
+	errors.Panic(e)
+	defer func() { errors.Panic(v.Close()) }()
 
-	if w.context.Err() != nil {
+	if y.Err() != nil {
 		return
 	}
 
 	for _, p := range w.paths {
-		errors.PanicOnError(v.Add(p))
+		errors.Panic(v.Add(p))
 	}
 
 	w.logger.Structured("watcher_start", "paths", w.paths)
 
 	for {
 		select {
-		case <-w.context.Done():
+		case <-y.Done():
 			return
 		case event, okay := <-v.Events:
 			if !okay {
 				return
 			}
 
-			w.recovery.Run(func() { w.report(w.handle(w.context, event)) })
+			w.recovery.RunContext(y, func() { w.report(w.handle(y, event)) })
 		case f, okay := <-v.Errors:
 			if !okay {
 				return

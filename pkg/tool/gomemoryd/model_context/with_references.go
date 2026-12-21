@@ -4,14 +4,14 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/reference"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/domain/memory_reference"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
 func (s *Server) withReferences(
 	x context.Context,
 	text string,
-	m *record.Memory,
+	m *memory_record.Memory,
 ) string {
 	findings := s.service.References(x, m)
 
@@ -22,7 +22,7 @@ func (s *Server) withReferences(
 	return join.NewLine(
 		append(
 			[]string{text, constant.ReferenceHeader},
-			reference.Lines(findings)...,
+			memory_reference.Lines(findings)...,
 		),
 	)
 }

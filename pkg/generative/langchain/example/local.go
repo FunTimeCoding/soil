@@ -11,7 +11,7 @@ import (
 
 func Local(x context.Context) {
 	c, newFail := ollama.New(ollama.WithModel(constant.Llama31))
-	errors.PanicOnError(newFail)
+	errors.Panic(newFail)
 	query := "very briefly, tell me the difference between a comet and a meteor"
 
 	if false {
@@ -30,7 +30,7 @@ func Local(x context.Context) {
 				},
 			),
 		)
-		errors.PanicOnError(streamFail)
+		errors.Panic(streamFail)
 	}
 
 	response, generateFail := llms.GenerateFromSinglePrompt(
@@ -39,6 +39,6 @@ func Local(x context.Context) {
 		query,
 		llms.WithTemperature(0.0),
 	)
-	errors.PanicOnError(generateFail)
+	errors.Panic(generateFail)
 	console.Format("Response: %s\n", response)
 }

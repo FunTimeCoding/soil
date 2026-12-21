@@ -3,7 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/flag"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/flag"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/unit/security_tester"
 	vulnerabilityConstant "github.com/funtimecoding/soil/pkg/vulnerability/constant"
 	"testing"
@@ -13,7 +13,7 @@ func TestCreatingFlaggedVulnerabilityAgainIsConflict(t *testing.T) {
 	s := security_tester.New(t).Store()
 	first := flag.Stub()
 	first.Subject = vulnerabilityConstant.FixtureIdentifier
-	assert.FatalOnError(t, s.Create(first))
+	assert.NoError(t, s.Create(first))
 	second := flag.Stub()
 	second.Subject = vulnerabilityConstant.FixtureIdentifier
 	e := s.Create(second)
@@ -27,7 +27,7 @@ func TestFlagRacingAnotherSubmitIsConflict(t *testing.T) {
 		func() {
 			competing := flag.Stub()
 			competing.Subject = vulnerabilityConstant.FixtureIdentifier
-			assert.FatalOnError(t, o.Store().Create(competing))
+			assert.NoError(t, o.Store().Create(competing))
 		},
 	)
 	_, e := o.Flag().Flag(

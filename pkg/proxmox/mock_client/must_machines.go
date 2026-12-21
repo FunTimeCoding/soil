@@ -11,7 +11,7 @@ func (c *Client) MustMachines(
 	n *proxmox.Node,
 ) proxmox.VirtualMachines {
 	result, e := c.Machines(x, n)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

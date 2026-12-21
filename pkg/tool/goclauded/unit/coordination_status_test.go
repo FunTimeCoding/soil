@@ -23,13 +23,13 @@ func TestStatusReportsNothingWhenSound(t *testing.T) {
 	)
 	c := s.RESTClient()
 	response, e := c.GetStatusWithResponse(context.Background())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, response.JSON200.Findings)
 }
 
 func TestStatusReportsFindingsAcrossSurfaces(t *testing.T) {
 	s := base.New(t)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Store.PushQueue(
 			"",
@@ -45,7 +45,7 @@ func TestStatusReportsFindingsAcrossSurfaces(t *testing.T) {
 	assert.StringContains(t, "Nobody", result)
 	c := s.RESTClient()
 	response, e := c.GetStatusWithResponse(context.Background())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	var unowned []client.FindingEntry
 
 	for _, f := range response.JSON200.Findings {
@@ -60,11 +60,11 @@ func TestStatusReportsFindingsAcrossSurfaces(t *testing.T) {
 		t.Context(),
 		s.ContextServer.Target(constant.StatusPath),
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 
 	defer errors.PanicClose(page.Body)
 	body, g := io.ReadAll(page.Body)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.StringContains(t, "unowned_queue", string(body))
 	assert.StringContains(t, "Nobody", string(body))
 }
@@ -73,7 +73,7 @@ func TestStatusFindsNoMissingTranscriptForSessionWithOne(t *testing.T) {
 	s := base.New(t, base.WithSessionFile("doomed", "some-slug"))
 	s.Store.Advance(constant.CompleteTimeoutWindow + time.Minute)
 	response, e := s.RESTClient().GetStatusWithResponse(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	var missing []client.FindingEntry
 
 	for _, f := range response.JSON200.Findings {

@@ -11,6 +11,6 @@ func TestGuard(t *testing.T) {
 	v.VerifyBase(t)
 	v.VerifyModelContext(t)
 	v.VerifySession(t, "/")
-	v.VerifySignIn(t)
+	v.VerifyLogin(t)
 	v.VerifyFavicon(t)
 }

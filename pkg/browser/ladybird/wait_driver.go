@@ -7,12 +7,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer/retry"
 )
 
-func (c *Client) waitDriver() {
+func (c *Client) waitDriver(x context.Context) {
 	_, e := retry.Poll(
-		context.Background(),
+		x,
 		constant.LadybirdDriverWait,
 		constant.LadybirdDriverPoll,
 		c.Reachable,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

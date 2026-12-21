@@ -5,17 +5,17 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/provision/pause_store"
 	"github.com/funtimecoding/soil/pkg/provision/runner"
-	"github.com/funtimecoding/soil/pkg/provision/store"
+	provisionStore "github.com/funtimecoding/soil/pkg/provision/store"
 	"github.com/funtimecoding/soil/pkg/provision/types/runner_option"
-	"github.com/funtimecoding/soil/pkg/tool/goansibled/event_store"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/option"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/store"
 )
 
 func New(
 	o *option.Ansible,
-	s *store.Store,
+	s *provisionStore.Store,
 	p *pause_store.Store,
-	v *event_store.Store,
+	v *store.Store,
 	l *logger.Logger,
 	r face.Reporter,
 	registry face.ProcessRegistry,

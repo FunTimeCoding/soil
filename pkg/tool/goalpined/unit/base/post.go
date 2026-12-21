@@ -20,7 +20,7 @@ func (s *Server) Post(
 			WithBody(webConstant.Octets, body).
 			HaltRedirects(),
 	)
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 	defer errors.LogClose(r.Body)
 
 	return r.StatusCode

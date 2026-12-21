@@ -14,11 +14,11 @@ func (d *Database) Databases() []string {
 
 	for r.Next() {
 		var dbname string
-		errors.PanicOnError(r.Scan(&dbname))
+		errors.Panic(r.Scan(&dbname))
 		result = append(result, dbname)
 	}
 
-	errors.PanicOnError(r.Err())
+	errors.Panic(r.Err())
 
 	return result
 }

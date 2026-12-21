@@ -7,7 +7,7 @@ import (
 
 func New(token string) *tgbotapi.BotAPI {
 	result, e := tgbotapi.NewBotAPI(token)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

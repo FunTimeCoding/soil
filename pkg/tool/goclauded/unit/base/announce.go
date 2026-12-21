@@ -10,7 +10,7 @@ func (s *Server) Announce(
 	topic string,
 ) {
 	s.t.Helper()
-	assert.FatalOnError(
+	assert.NoError(
 		s.t,
 		s.Client().PostAnnounce(
 			s.t.Context(),

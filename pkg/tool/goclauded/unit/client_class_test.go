@@ -24,5 +24,5 @@ func TestClientClassifiesUnknownCallsign(t *testing.T) {
 func TestClientReadsStatus(t *testing.T) {
 	s := base.New(t)
 	_, e := s.Client().GetStatus(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 }

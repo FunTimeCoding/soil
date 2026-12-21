@@ -10,7 +10,7 @@ func New(
 	t string,
 ) *template.Template {
 	result, e := template.New(name).Parse(t)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

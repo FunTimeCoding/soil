@@ -23,7 +23,7 @@ func Run(x context.Context, o *option.Build) error {
 		p.Name = n
 		p.BuildTags = o.Tags
 		p.Native = o.Native
-		p.CopyToBin = o.Install
+		p.CopyBinary = o.Install
 		p.Targets = o.Targets
 		p.Directory = o.Directory
 		p.WorkDirectory = o.Directory

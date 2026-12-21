@@ -40,11 +40,11 @@ func TestClockGaugesOwnersLatestRuns(t *testing.T) {
 
 	for _, v := range s.Daemon().Workers() {
 		if w, okay := v.(*workflow_observer.Observer); okay {
-			w.Poll()
+			w.Poll(t.Context())
 		}
 	}
 
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			s.Metric.Registry(),

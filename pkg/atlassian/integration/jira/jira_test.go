@@ -20,7 +20,7 @@ func TestSearchReadsThroughRequester(t *testing.T) {
 		"project = %s ORDER BY created DESC",
 		environment.Required(constant.JiraDefaultProjectKeyEnvironment),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, result)
 }
 
@@ -36,6 +36,6 @@ func TestLibraryClientsStillAnswer(t *testing.T) {
 	owned := jira.NewEnvironment()
 	defer owned.Close()
 	u, e := owned.User(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.NotNil(t, u)
 }

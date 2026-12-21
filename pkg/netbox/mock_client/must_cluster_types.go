@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustClusterTypes(x context.Context) []*cluster_type.Type {
 	result, e := c.ClusterTypes(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

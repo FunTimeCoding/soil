@@ -22,11 +22,11 @@ func (s *Server) hostDetail(
 	}
 
 	placements, e := s.service.HostWorkloads(kind, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	sightings, f := s.service.HostLeases(kind, name)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 	dialed, g := s.service.HostDependencies(kind, name)
-	errors.PanicOnError(g)
+	errors.Panic(g)
 	s.view.RenderSummaryPage(
 		w,
 		name,

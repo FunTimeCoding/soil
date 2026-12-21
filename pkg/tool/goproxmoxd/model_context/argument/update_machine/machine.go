@@ -5,7 +5,7 @@ type Machine struct {
 	Node        string `json:"node"`
 	Name        string `json:"name"`
 	Tags        string `json:"tags"`
-	OnBoot      *bool  `json:"onboot"`
+	AutoStart   *bool  `json:"auto_start"`
 	Cores       int    `json:"cores"`
 	Memory      int    `json:"memory"`
 	Description string `json:"description"`

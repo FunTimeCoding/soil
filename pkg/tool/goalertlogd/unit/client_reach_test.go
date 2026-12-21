@@ -13,7 +13,7 @@ import (
 func TestClientReachesGoalertlogd(t *testing.T) {
 	s := base.New(t)
 	s.SeedAlerts()
-	assert.FatalOnError(t, s.AlertClient().Reachable(t.Context()))
+	assert.NoError(t, s.AlertClient().Reachable(t.Context()))
 }
 
 func TestRefusedTokenIsNotReachable(t *testing.T) {

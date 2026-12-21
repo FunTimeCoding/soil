@@ -4,7 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/navigation"
+	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/external/navigation_tracker"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/service/browser"
 	"time"
 )
@@ -21,7 +21,7 @@ func (o *Tester) Service() *browser.Service {
 			o.Reporter,
 		)
 		o.t.Cleanup(g.Close)
-		w := navigation.New(50*time.Millisecond, 300*time.Millisecond)
+		w := navigation_tracker.New(50*time.Millisecond, 300*time.Millisecond)
 		o.Client.Listen(w.Observe)
 		k := peer.New(
 			constant.CredentialPeer,

@@ -8,7 +8,7 @@ import (
 
 func TagsIterator(r *git.Repository) storer.ReferenceIter {
 	result, e := r.Tags()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

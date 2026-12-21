@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustVirtualDeviceContexts(x context.Context) []*virtual_device_context.Context {
 	result, e := c.VirtualDeviceContexts(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

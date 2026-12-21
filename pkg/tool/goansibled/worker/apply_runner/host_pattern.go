@@ -10,6 +10,7 @@ import (
 )
 
 func (r *Runner) hostPattern(
+	x context.Context,
 	d *host_command.HostCommand,
 	host string,
 	directory string,
@@ -23,7 +24,7 @@ func (r *Runner) hostPattern(
 	list := r.newRun().NoPanic()
 	list.Directory = directory
 	list.Start(
-		context.Background(),
+		x,
 		adHoc(inventoryDirectory, pattern, constant.ListHostsFlag)...)
 
 	if list.Error != nil {

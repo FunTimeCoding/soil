@@ -6,12 +6,12 @@ func New(
 	subcommand string,
 	readable bool,
 	arguments []*syntax.Word,
-	fromInput bool,
+	argumentsHidden bool,
 ) *Call {
 	return &Call{
-		subcommand: subcommand,
-		readable:   readable,
-		arguments:  arguments,
-		fromInput:  fromInput,
+		subcommand:      subcommand,
+		readable:        readable,
+		arguments:       arguments,
+		argumentsHidden: argumentsHidden,
 	}
 }

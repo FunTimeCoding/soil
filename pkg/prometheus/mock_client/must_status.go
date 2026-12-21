@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustStatus(x context.Context) v1.RuntimeinfoResult {
 	result, e := c.Status(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

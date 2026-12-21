@@ -13,6 +13,6 @@ func InputDialog(
 ) {
 	timeout := "5"
 	response, e := mack.Dialog(body, subject, suggestion, timeout)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	fmt.Printf("%#v", response)
 }

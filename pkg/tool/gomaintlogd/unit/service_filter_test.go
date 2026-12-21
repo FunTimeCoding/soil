@@ -14,12 +14,12 @@ func TestEntriesFilterOnSystem(t *testing.T) {
 	f := entry_filter.New()
 	f.System("worker1")
 	entries, e := o.Service.Entries(f)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, entries)
 	assert.String(t, "restart", entries[0].Action)
 	f.System("worker2")
 	entries, e = o.Service.Entries(f)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, entries)
 }
 
@@ -29,11 +29,11 @@ func TestEntriesFilterOnActor(t *testing.T) {
 	f := entry_filter.New()
 	f.Actor("alice")
 	entries, e := o.Service.Entries(f)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, entries)
 	f.Actor("bob")
 	entries, e = o.Service.Entries(f)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, entries)
 	assert.String(t, "backup", entries[0].Action)
 }
@@ -44,11 +44,11 @@ func TestEntriesFilterOnService(t *testing.T) {
 	f := entry_filter.New()
 	f.Service("nginx")
 	entries, e := o.Service.Entries(f)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, entries)
 	f.Service("postgres")
 	entries, e = o.Service.Entries(f)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, entries)
 }
 
@@ -59,7 +59,7 @@ func TestEntriesFilterOnActorAndSystem(t *testing.T) {
 	f.Actor("alice")
 	f.System("worker2")
 	entries, e := o.Service.Entries(f)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, entries)
 	assert.String(t, "deploy", entries[0].Action)
 }
@@ -70,7 +70,7 @@ func TestEntriesFilterOnUnknownActor(t *testing.T) {
 	f := entry_filter.New()
 	f.Actor("nobody")
 	entries, e := o.Service.Entries(f)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, entries)
 }
 
@@ -85,6 +85,6 @@ func TestEntriesFilterCapsAtLimit(t *testing.T) {
 	o := service_tester.New(t)
 	o.SeedEntries()
 	entries, e := o.Service.Entries(entry_filter.New().Limit(2))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, entries)
 }

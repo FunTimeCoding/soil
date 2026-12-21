@@ -21,7 +21,7 @@ func icon() []byte {
 	}
 
 	var b bytes.Buffer
-	errors.PanicOnError(png.Encode(&b, m))
+	errors.Panic(png.Encode(&b, m))
 
 	return b.Bytes()
 }

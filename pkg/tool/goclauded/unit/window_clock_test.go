@@ -32,7 +32,7 @@ func TestCostWindowRunsOnServiceClock(t *testing.T) {
 		context.Background(),
 		&client.GetCostParams{Days: &days},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 200, r.StatusCode())
 	assert.FatalNotNil(t, r.JSON200.Models)
 	assert.Count(t, 1, *r.JSON200.Models)
@@ -66,6 +66,6 @@ func TestPermissionWindowRunsOnServiceClock(t *testing.T) {
 		t.Context(),
 		&client.GetPermissionsParams{},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 1, r.Prompts)
 }

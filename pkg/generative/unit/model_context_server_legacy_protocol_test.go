@@ -31,13 +31,13 @@ func TestModelContextServerLegacyProtocol(t *testing.T) {
 		done <- s.Listen(context.Background(), inputReader, outputWriter)
 	}()
 	_, e := fmt.Fprintln(inputWriter, constant.ModernDiscoverRequest)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	line, e := bufio.NewReader(outputReader).ReadString('\n')
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	var r model_context_tester.DiscoverResponse
 	notation.MustDecode(line, &r, true)
 	errors.PanicClose(inputWriter)
-	assert.FatalOnError(t, <-done)
+	assert.NoError(t, <-done)
 	assert.Strings(
 		t,
 		[]string{"2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"},

@@ -18,7 +18,7 @@ func TestForgeOutageAnswersUnavailableQuietly(t *testing.T) {
 	server_tester.New(t).PostAuthority(c, server_tester.RootBody())
 	s.Forge.Failure = outage_tester.RefusedDial()
 	r, e := c.PostPublicationWithResponse(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusServiceUnavailable, r.StatusCode())
 	assert.Count(t, 0, s.Reporter.Events())
 }
@@ -30,7 +30,7 @@ func TestForgeOutageLeavesIssuingServing(t *testing.T) {
 	server_tester.New(t).PostAuthority(c, server_tester.ClusterBody())
 	s.Forge.Failure = outage_tester.RefusedDial()
 	_, e := c.PostPublicationWithResponse(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	r := server_tester.New(t).PostCertificate(c)
 	assert.Integer(t, http.StatusOK, r.StatusCode())
 }
@@ -41,7 +41,7 @@ func TestForgeFaultIsCaptured(t *testing.T) {
 	server_tester.New(t).PostAuthority(c, server_tester.RootBody())
 	s.Forge.Failure = errors.Format("commit rejected", constant.PublishBranch)
 	r, e := c.PostPublicationWithResponse(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusInternalServerError, r.StatusCode())
 	assert.Count(t, 1, s.Reporter.Events())
 }

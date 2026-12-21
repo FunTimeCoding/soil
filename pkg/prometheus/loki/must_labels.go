@@ -12,7 +12,7 @@ func (c *Client) MustLabels(
 	end time.Time,
 ) []string {
 	result, e := c.Labels(x, start, end)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

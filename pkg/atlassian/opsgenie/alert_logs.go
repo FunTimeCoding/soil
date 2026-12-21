@@ -14,7 +14,7 @@ func (c *Client) AlertLogs(x context.Context, identifier string) []alert.AlertLo
 			IdentifierValue: identifier,
 		},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return r.AlertLog
 }

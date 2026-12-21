@@ -26,7 +26,7 @@ func TestQuietRefusalLeavesGuardOpen(t *testing.T) {
 	e := s.React(t.Context(), 5, 9, "👍")
 	assert.True(t, not_found.Is(e))
 	m, f := s.Post(t.Context(), 5, "hello")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "hello", m.Content)
 	assert.Count(t, 0, o.Reporter.Events())
 }

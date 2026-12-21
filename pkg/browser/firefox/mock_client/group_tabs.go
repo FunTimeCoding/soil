@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/browser/firefox/tab_group"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/browser/firefox/tab_group"
+)
 
 func (c *Client) GroupTabs(
+	x context.Context,
 	tabIdentifiers []int,
 	groupIdentifier int,
 	title string,

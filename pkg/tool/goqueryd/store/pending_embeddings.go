@@ -16,17 +16,17 @@ func (s *Store) PendingEmbeddings() []record.PendingDocument {
 		GROUP BY d.hash
 	`,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer errors.PanicClose(rows)
 	var result []record.PendingDocument
 
 	for rows.Next() {
 		var p record.PendingDocument
-		errors.PanicOnError(rows.Scan(&p.Hash, &p.Body, &p.Path))
+		errors.Panic(rows.Scan(&p.Hash, &p.Body, &p.Path))
 		result = append(result, p)
 	}
 
-	errors.PanicOnError(rows.Err())
+	errors.Panic(rows.Err())
 
 	return result
 }

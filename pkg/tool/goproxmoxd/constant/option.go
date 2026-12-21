@@ -13,7 +13,7 @@ const (
 	InternetConfigurationOption = "ipconfig0"
 	MemoryOption                = "memory"
 	NameOption                  = "name"
-	OnBootOption                = "onboot"
+	AutoStartOption             = "onboot"
 	OperatingSystemOption       = "ostype"
 	PrimaryDiskOption           = "virtio0"
 	PrimaryNetworkOption        = "net0"

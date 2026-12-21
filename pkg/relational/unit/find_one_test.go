@@ -15,7 +15,7 @@ func TestFindOneFillsRow(t *testing.T) {
 		relational_tester.Notes(t).Where("identifier = ?", 1),
 		&row,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, found)
 	assert.Any(t, "kept", row[constant.FixtureOldColumn])
 }
@@ -26,7 +26,7 @@ func TestFindOneMissIsNoError(t *testing.T) {
 		relational_tester.Notes(t).Where("identifier = ?", 2),
 		&row,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, found)
 }
 
@@ -41,7 +41,7 @@ func TestFindOneAnswersQueryError(t *testing.T) {
 
 func TestFetchOneFillsRow(t *testing.T) {
 	row := map[string]any{}
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		relational.FetchOne(
 			relational_tester.Notes(t).Where("identifier = ?", 1),

@@ -10,5 +10,5 @@ func respond(
 	payload string,
 ) {
 	_, e := w.Write([]byte(payload))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

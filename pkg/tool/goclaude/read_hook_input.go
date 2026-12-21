@@ -8,7 +8,7 @@ import (
 
 func readHookInput() *HookInput {
 	var input HookInput
-	errors.PanicOnError(json.NewDecoder(os.Stdin).Decode(&input))
+	errors.Panic(json.NewDecoder(os.Stdin).Decode(&input))
 
 	return &input
 }

@@ -16,9 +16,9 @@ func TestClientReadsDiff(t *testing.T) {
 	c := base.New(t, base.WithModule("echo", r.Clone)).DaemonClient(
 		generativeConstant.ModelContextTestToken,
 	)
-	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
 	d, e := c.GetDiff(t.Context(), &client.GetDiffParams{Module: "echo"})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, len(d.Entries))
 	assert.String(t, "body", d.Entries[0].Class)
 	assert.String(t, ". alfa Bravo", d.Entries[0].Target.Key)
@@ -38,7 +38,7 @@ func TestClientReadsTextOfChange(t *testing.T) {
 		t.Context(),
 		&client.GetDiffParams{Module: "echo", Text: new(true)},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.FatalNotNil(t, d.Entries[0].Text)
 	assert.Strings(
 		t,

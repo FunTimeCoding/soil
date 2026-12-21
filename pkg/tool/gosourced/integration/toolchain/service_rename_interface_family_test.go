@@ -23,7 +23,7 @@ func TestRenameOfInterfaceMethodRenamesItsFamily(t *testing.T) {
 		"Sizer",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(
 		t,
@@ -58,7 +58,7 @@ func TestRenameOfInterfaceMethodListsFamilyBeforeWriting(t *testing.T) {
 		"Sizer",
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(
 		t,
 		[]string{
@@ -87,7 +87,7 @@ func TestRenameOfInterfaceMethodRefusesStandardLibraryFamily(t *testing.T) {
 		"Labeler",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(
 		t,
 		r,
@@ -116,7 +116,7 @@ func TestRenameOfInterfaceMethodRefusesCollisionAnywhereInFamily(t *testing.T) {
 		"Sizer",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(
 		t,
 		r,
@@ -139,7 +139,7 @@ func TestRenameOfEmbeddedInterfaceMethodNamesItsDeclarer(t *testing.T) {
 		"Solid",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(
 		t,
 		r,
@@ -161,7 +161,7 @@ func TestRenameOfImplementationPointsToItsInterface(t *testing.T) {
 		"Box",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(
 		t,
 		r,
@@ -183,7 +183,7 @@ func TestRenameOfInterfaceMethodRenamesWideStructuralFamily(t *testing.T) {
 		"Sizer",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.Count(t, 6, rewrite_tester.FamilyMembers(r))
 	assert.StringContains(
@@ -218,7 +218,7 @@ func TestRenameOfInterfaceMethodRefusesMarkedGeneratedMember(t *testing.T) {
 		"Sizer",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(
 		t,
 		r,
@@ -248,7 +248,7 @@ func TestRenameOfInterfaceMethodRenamesUnmarkedMemberInGeneratedDirectory(
 		"Sizer",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(
 		t,

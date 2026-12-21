@@ -16,7 +16,7 @@ func (s *Server) user(
 	r *http.Request,
 ) {
 	found, e := s.service.Users(r.Context())
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	values := r.URL.Query()
 	s.view.RenderPage(
 		w,

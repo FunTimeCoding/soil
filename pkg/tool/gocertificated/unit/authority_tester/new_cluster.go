@@ -19,7 +19,7 @@ func NewCluster(root *certificate_authority.Authority) *certificate_authority.Au
 	r.Start = time.Now()
 	r.ValidYear = constant.IntermediateValidityYear
 	m, e := root.Issue(r)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return certificate_authority.New(m)
 }

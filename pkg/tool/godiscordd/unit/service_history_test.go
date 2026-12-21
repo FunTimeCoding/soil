@@ -16,7 +16,7 @@ func TestHistoryWithoutSinceNewest(t *testing.T) {
 	}
 
 	result, truncated, e := o.Service().History(t.Context(), 5, time.Time{}, 3)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 0, truncated)
 	assert.Count(t, 3, result)
 	assert.Any(t, snowflake.ID(3), result[0].Identifier)
@@ -40,7 +40,7 @@ func TestHistorySinceTruncatedToNewest(t *testing.T) {
 		start.Add(time.Minute),
 		2,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 2, truncated)
 	assert.Count(t, 2, result)
 	assert.Any(t, snowflake.New(start.Add(3*time.Minute)), result[0].Identifier)

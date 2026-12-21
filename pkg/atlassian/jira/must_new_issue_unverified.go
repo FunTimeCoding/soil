@@ -20,7 +20,7 @@ func (c *Client) MustNewIssueUnverified(
 		summary,
 		description,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

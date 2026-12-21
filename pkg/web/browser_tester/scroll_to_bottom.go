@@ -8,7 +8,7 @@ import (
 
 func (b *Browser) ScrollToBottom(selector string) {
 	b.T.Helper()
-	errors.PanicOnError(
+	errors.Panic(
 		chromedp.Do(
 			b.Context,
 			chromedp.Evaluate[chromedp.Void](

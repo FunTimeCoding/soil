@@ -7,7 +7,7 @@ import (
 
 func (o *Tester) Register(sessionIdentifier string) *ensure_result.Result {
 	result, e := o.Roster.Register(sessionIdentifier)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

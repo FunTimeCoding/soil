@@ -27,7 +27,7 @@ func TestStreamRecordsEachMessage(t *testing.T) {
 	)
 	assert.Count(t, 0, s.Service().CaptureStream(context.Background()))
 	v, e := s.Service().Status()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 2, v.Events)
 }
 
@@ -72,7 +72,7 @@ func TestFailingStoreStopsStream(t *testing.T) {
 	case result := <-done:
 		assert.Count(t, 1, result)
 	case <-time.After(5 * time.Second):
-		assert.FatalOnError(t, m.Kill())
+		assert.NoError(t, m.Kill())
 		t.Fatal("capture kept reading past a failing store")
 	}
 

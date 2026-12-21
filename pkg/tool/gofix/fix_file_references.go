@@ -76,6 +76,6 @@ func (r *run) fixFileReferences(
 	)
 
 	if offset != 0 {
-		errors.PanicOnError(r.workspace.Write(path, modified))
+		errors.Panic(r.workspace.Write(path, modified))
 	}
 }

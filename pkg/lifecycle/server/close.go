@@ -7,7 +7,14 @@ import (
 )
 
 func (s *Server) Close() {
-	web.GracefulShutdown(context.Background(), s.http, s.shutdown, s.verbose)
+	if s.http != nil {
+		web.GracefulShutdown(
+			context.WithoutCancel(s.started),
+			s.http,
+			s.shutdown,
+			s.verbose,
+		)
+	}
 
 	if s.listener != nil {
 		errors.LogReclose(s.listener)

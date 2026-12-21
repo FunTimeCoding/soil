@@ -29,7 +29,7 @@ func TestPublicClientSignsInOnAnyLoopbackPortAndNamesDaemon(t *testing.T) {
 	)
 	assert.Integer(t, http.StatusOK, status)
 	_, e := o.VerifyAccessToken(bravo.AccessToken, "bravo")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 }
 
 func TestPublicClientRefreshOpensDaemonAsUser(t *testing.T) {
@@ -55,7 +55,7 @@ func TestPublicClientRegisteredWithoutSecret(t *testing.T) {
 	answer, e := json.Marshal(
 		credential.New(c.ClientIdentifier, c.ClientSecret),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, `{"identifier":"alfa"}`, string(answer))
 }
 
@@ -77,7 +77,7 @@ func TestConfidentialClientPlainRedirectRefused(t *testing.T) {
 	)
 	defer errors.PanicClose(response.Body)
 	var refusal failure.Failure
-	assert.FatalOnError(t, json.NewDecoder(response.Body).Decode(&refusal))
+	assert.NoError(t, json.NewDecoder(response.Body).Decode(&refusal))
 	assert.Integer(t, http.StatusBadRequest, response.StatusCode)
 	assert.String(t, "invalid_request", refusal.Error)
 }

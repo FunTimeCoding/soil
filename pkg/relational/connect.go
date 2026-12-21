@@ -8,10 +8,10 @@ import (
 
 func (d *Database) connect(locator string) {
 	configuration, e := pgxpool.ParseConfig(locator)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	configuration.ConnConfig.DefaultQueryExecMode = pgx.QueryExecModeExec
 	client, f := pgxpool.NewWithConfig(d.context, configuration)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 	d.client = client
 	d.mapper = openMapper(locator)
 }

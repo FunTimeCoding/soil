@@ -13,11 +13,11 @@ import (
 
 func NewSignerRequest(common string) string {
 	k, e := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	t := &x509.CertificateRequest{}
 	t.Subject = pkix.Name{CommonName: common}
 	b, f := x509.CreateCertificateRequest(rand.Reader, t, k)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	return string(
 		pem.EncodeToMemory(

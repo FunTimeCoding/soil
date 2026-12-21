@@ -36,7 +36,7 @@ func TestClientQueryRoundTripsRows(t *testing.T) {
 		t.Context(),
 		client.QueryJSONRequestBody{Sql: "SELECT name FROM owner"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(t, "alfa", v.Rows[0][0])
 	assert.False(t, v.Truncated)
 }

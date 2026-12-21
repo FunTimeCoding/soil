@@ -2,7 +2,7 @@ package impression_page
 
 import (
 	soilTime "github.com/funtimecoding/soil/pkg/time"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 	"github.com/funtimecoding/soil/pkg/web/component/table"
 	"github.com/funtimecoding/soil/pkg/web/layout"
 	"maragu.dev/gomponents"
@@ -10,7 +10,7 @@ import (
 	"time"
 )
 
-func listTable(impressions []record.Impression) gomponents.Node {
+func listTable(impressions []memory_record.Impression) gomponents.Node {
 	rows := make([]gomponents.Node, 0, len(impressions))
 
 	for _, i := range impressions {

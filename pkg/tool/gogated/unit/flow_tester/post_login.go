@@ -34,7 +34,7 @@ func (o *Tester) PostLogin(
 	)
 	defer errors.PanicClose(response.Body)
 	body, e := io.ReadAll(response.Body)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return response.StatusCode, string(body)
 }

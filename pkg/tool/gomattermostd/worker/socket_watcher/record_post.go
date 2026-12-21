@@ -17,7 +17,7 @@ func (w *Watcher) recordPost(
 ) {
 	p := post.Decode(v)
 
-	if p.UserId == w.selfIdentifier() {
+	if p.UserId == w.selfIdentifier(x) {
 		return
 	}
 

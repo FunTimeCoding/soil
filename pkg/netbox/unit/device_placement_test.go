@@ -20,7 +20,7 @@ func TestDeviceTypePatchCarriesTypeIdentifier(t *testing.T) {
 	)
 	defer c.Close()
 	_, e := c.SetDeviceType(t.Context(), "bravo", "november")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, r.Unmatched)
 	assert.MapValue(t, 9.0, r.Patched, "device_type")
 }
@@ -36,7 +36,7 @@ func TestDeviceRolePatchCarriesRoleIdentifier(t *testing.T) {
 	)
 	defer c.Close()
 	_, e := c.SetDeviceRole(t.Context(), "bravo", "oscar")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, r.Unmatched)
 	assert.MapValue(t, 10.0, r.Patched, "role")
 }
@@ -52,7 +52,7 @@ func TestDeviceRoleRenameCarriesDerivedSlug(t *testing.T) {
 	)
 	defer c.Close()
 	result, e := c.RenameDeviceRole(t.Context(), "oscar", "Quebec Romeo")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, r.Unmatched)
 	assert.MapValue(t, "Quebec Romeo", r.Patched, constant.NameField)
 	assert.MapValue(t, "quebec-romeo", r.Patched, "slug")
@@ -70,7 +70,7 @@ func TestDeviceSitePatchCarriesSiteIdentifier(t *testing.T) {
 	)
 	defer c.Close()
 	_, e := c.SetDeviceSite(t.Context(), "bravo", "papa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, r.Unmatched)
 	assert.MapValue(t, 11.0, r.Patched, constant.SiteField)
 }

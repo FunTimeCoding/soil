@@ -26,7 +26,7 @@ func TestGuardedHandsBackCallValue(t *testing.T) {
 		g,
 		func(context.Context) (string, error) { return "foxtrot", nil },
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "foxtrot", result)
 }
 

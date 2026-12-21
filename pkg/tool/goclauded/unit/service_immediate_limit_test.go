@@ -21,7 +21,7 @@ func TestImmediateIsRateLimitedToSlowPath(t *testing.T) {
 			"burst",
 			constant.DeliveryImmediate,
 		)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		assert.Count(t, 0, result.Held)
 	}
 
@@ -31,10 +31,10 @@ func TestImmediateIsRateLimitedToSlowPath(t *testing.T) {
 		"over",
 		constant.DeliveryImmediate,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, result.Held)
 	drained, f := s.Message.DrainImmediateQueue("session-1", r1.Callsign)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 6, drained)
 	remaining := s.Check("session-1")
 	assert.Count(
@@ -56,7 +56,7 @@ func TestImmediateRecoversAfterWindow(t *testing.T) {
 			"burst",
 			constant.DeliveryImmediate,
 		)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 	}
 
 	blocked, e := s.Message.Send(
@@ -65,7 +65,7 @@ func TestImmediateRecoversAfterWindow(t *testing.T) {
 		"over",
 		constant.DeliveryImmediate,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, blocked.Held)
 	s.Store.Advance(constant.ImmediateWindow + time.Minute)
 	allowed, f := s.Message.Send(
@@ -74,6 +74,6 @@ func TestImmediateRecoversAfterWindow(t *testing.T) {
 		"later",
 		constant.DeliveryImmediate,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 0, allowed.Held)
 }

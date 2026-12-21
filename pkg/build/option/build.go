@@ -10,7 +10,7 @@ type Build struct {
 	Directory       string
 	WorkDirectory   string
 	Home            string
-	CopyToBin       bool
+	CopyBinary      bool
 	Native          bool
 	OperatingSystem string
 	Architecture    string

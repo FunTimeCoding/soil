@@ -38,7 +38,7 @@ func TestTimelineSaysWhenMemoryIsDown(t *testing.T) {
 	s := service_tester.New(t)
 	s.MemoryPeer.Failure = outage_tester.RefusedDial()
 	entries, e := s.Event.Timeline(t.Context(), argument.Timeline{Limit: 10})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, entries)
 	assert.String(t, "memory_unreachable", entries[0].Kind)
 }
@@ -50,10 +50,10 @@ func TestMomentWhileMemoryIsDownIsDeliveredLaterWithItsTime(t *testing.T) {
 	s.Moment("moment-session", "kilo", "the light through the blinds")
 	assert.Count(t, 0, s.MemoryPeer.Impressions)
 	pending, e := s.Store.Store.PendingImpressions()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, pending)
 	s.MemoryPeer.Failure = nil
-	assert.FatalOnError(t, s.MemoryGuard().Wait(t.Context()))
+	assert.NoError(t, s.MemoryGuard().Wait(t.Context()))
 	assert.Count(t, 0, s.Memory.DeliverImpressions(t.Context()))
 	assert.Count(t, 1, s.MemoryPeer.Impressions)
 	assert.String(
@@ -66,7 +66,7 @@ func TestMomentWhileMemoryIsDownIsDeliveredLaterWithItsTime(t *testing.T) {
 		s.MemoryPeer.Impressions[0].CaptureTime.Equal(pending[0].CaptureTime),
 	)
 	left, f := s.Store.Store.PendingImpressions()
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 0, left)
 	assert.Count(t, 0, s.Reporter.Events())
 }
@@ -78,11 +78,11 @@ func TestRefusedImpressionGoesToSentryAndLeavesOutbox(t *testing.T) {
 	s.Moment("refused-session", "lima", "first")
 	s.Moment("refused-session", "lima", "second")
 	s.MemoryPeer.Failure = nil
-	assert.FatalOnError(t, s.MemoryGuard().Wait(t.Context()))
+	assert.NoError(t, s.MemoryGuard().Wait(t.Context()))
 	s.MemoryPeer.Failure = errors.New("save impression status: 400: too long")
 	assert.Count(t, 0, s.Memory.DeliverImpressions(t.Context()))
 	left, e := s.Store.Store.PendingImpressions()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, left)
 	reported := s.Reporter.Events()
 	assert.Count(t, 2, reported)

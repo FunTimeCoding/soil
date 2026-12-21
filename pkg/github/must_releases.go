@@ -12,7 +12,7 @@ func (c *Client) MustReleases(
 	repository string,
 ) []*release.Release {
 	result, e := c.Releases(x, namespace, repository)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

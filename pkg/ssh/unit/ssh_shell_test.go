@@ -13,9 +13,9 @@ func TestShell(t *testing.T) {
 	c := ssh_server.New(t).Dial()
 	s := screen.New(constant.TerminalHeight, constant.TerminalWidth)
 	h, e := c.Shell(s)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	defer h.Close()
-	assert.FatalOnError(t, h.Send([]byte("alfa\r\n")))
+	assert.NoError(t, h.Send([]byte("alfa\r\n")))
 	assert.Eventually(t, func() bool { return s.Lines()[0] == "alfa" })
 }
 
@@ -25,10 +25,10 @@ func TestKeyExchanges(t *testing.T) {
 		WithPort(s.Port).
 		WithKeyExchanges("diffie-hellman-group14-sha256")
 	defer refused.Close()
-	assert.Error(t, refused.Dial())
+	assert.Error(t, refused.Dial(t.Context()))
 	accepted := ssh.NewWithPassword("alfa", "127.0.0.1", s.Password, false).
 		WithPort(s.Port).
 		WithKeyExchanges("diffie-hellman-group14-sha1")
-	assert.FatalOnError(t, accepted.Dial())
+	assert.NoError(t, accepted.Dial(t.Context()))
 	accepted.Close()
 }

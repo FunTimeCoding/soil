@@ -49,15 +49,15 @@ func TestServerTakesItsAddressAndTokensFromWebOption(t *testing.T) {
 	defer o.Close()
 	assert.Listen(t, p)
 	target := fmt.Sprintf("http://localhost:%d/alfa", p)
-	r := requester.New(locator.NewOrigin(target)).WithClient(o.Client())
+	r := requester.New(locator.NewOrigin(target)).WithClient(o.ExchangeClient())
 	defer r.Close()
 	bare, e := r.Exchange(t.Context(), request.Absolute(target))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	defer errors.PanicClose(bare.Body)
 	assert.Integer(t, http.StatusUnauthorized, bare.StatusCode)
 	signed, f := r.WithAuthorizer(bearer.New("token")).
 		Exchange(t.Context(), request.Absolute(target))
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	defer errors.PanicClose(signed.Body)
 	assert.Integer(t, http.StatusNoContent, signed.StatusCode)
 }

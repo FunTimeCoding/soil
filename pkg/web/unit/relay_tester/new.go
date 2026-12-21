@@ -17,7 +17,7 @@ func New(
 		systemConstant.Transmission,
 		net.JoinHostPort(constant.Loopback, "0"),
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	result := &Relay{listener: l, target: target}
 	go result.accept()
 	t.Cleanup(result.Close)

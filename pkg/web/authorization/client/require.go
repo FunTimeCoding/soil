@@ -21,7 +21,7 @@ func (c *Client) Require(next http.HandlerFunc) http.HandlerFunc {
 				w,
 				r,
 				join.Empty(
-					c.signInPath,
+					c.loginPath,
 					stringsConstant.Question,
 					url.Values{
 						constant.ReturnParameter: {r.URL.RequestURI()},

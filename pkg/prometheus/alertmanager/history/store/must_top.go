@@ -11,7 +11,7 @@ func (s *Store) MustTop(
 	w *window.Window,
 ) []top.Record {
 	result, e := s.Top(n, w)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -19,7 +19,7 @@ func TestNetBoxOutageIsAnsweredUnavailableWithoutCaptureOverRest(t *testing.T) {
 
 	for range 2 {
 		answer, e := c.ListDevicesWithResponse(t.Context(), nil)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		assert.Integer(t, http.StatusServiceUnavailable, answer.StatusCode())
 		assert.FatalNotNil(t, answer.JSON503)
 	}
@@ -46,7 +46,7 @@ func TestNetBoxOutageAnswersBookmarkPageUnavailable(t *testing.T) {
 		t.Context(),
 		v.Target(constant.BookmarkPath),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	defer errors.PanicClose(answer.Body)
 	assert.Integer(t, http.StatusServiceUnavailable, answer.StatusCode)
 	assert.Count(t, 0, s.Reporter.Events())
@@ -59,5 +59,5 @@ func TestDaemonHandsOutNetBoxGuardFirst(t *testing.T) {
 }
 
 func TestWaitAnswersOnceNetBoxAnswers(t *testing.T) {
-	assert.FatalOnError(t, service_tester.New(t).Daemon().Wait(t.Context()))
+	assert.NoError(t, service_tester.New(t).Daemon().Wait(t.Context()))
 }

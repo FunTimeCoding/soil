@@ -11,7 +11,7 @@ func (s *Server) Moment(
 	line string,
 ) {
 	s.t.Helper()
-	assert.FatalOnError(
+	assert.NoError(
 		s.t,
 		s.Store.Store.LogEvent(
 			sessionIdentifier,

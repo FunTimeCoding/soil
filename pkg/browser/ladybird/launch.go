@@ -10,11 +10,11 @@ import (
 	"strconv"
 )
 
-func (c *Client) launch() {
+func (c *Client) launch(x context.Context) {
 	port, l := system.ClaimPort()
 	errors.PanicClose(l)
 	c.address = net.JoinHostPort(webConstant.Loopback, strconv.Itoa(port))
 	r := run.New()
 	r.ProcessGroup()
-	c.driver = r.Open(context.Background(), c.arguments(port)...)
+	c.driver = r.Open(context.WithoutCancel(x), c.arguments(port)...)
 }

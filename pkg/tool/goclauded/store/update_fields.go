@@ -9,7 +9,7 @@ func (s *Store) UpdateFields(
 	identifier string,
 	updates map[string]any,
 ) {
-	errors.PanicOnError(
+	errors.Panic(
 		s.database.Model(session.Stub()).
 			Where("identifier = ?", identifier).
 			Updates(updates).Error,

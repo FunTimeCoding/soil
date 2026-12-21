@@ -8,6 +8,6 @@ import (
 
 func release(c io.Closer) {
 	if e := c.Close(); !errors.Is(e, io.EOF) {
-		soilErrors.LogOnError(e)
+		soilErrors.Log(e)
 	}
 }

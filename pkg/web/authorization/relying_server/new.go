@@ -38,7 +38,7 @@ func New(
 		callback,
 		client.DeriveKey("relying-party"),
 	).WithReporter(result.Reporter).
-		WithSignedIn(result.record).
+		WithAuthenticated(result.record).
 		WithTrust(certificate.Roots())
 	t.Cleanup(c.Close)
 	result.client = c

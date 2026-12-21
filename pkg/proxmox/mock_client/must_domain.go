@@ -11,7 +11,7 @@ func (c *Client) MustDomain(
 	name string,
 ) *proxmox.Domain {
 	result, e := c.Domain(x, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

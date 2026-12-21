@@ -21,5 +21,5 @@ func (s *Store) AddCollection(
 		path,
 		pattern,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

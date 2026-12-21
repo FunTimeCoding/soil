@@ -3,12 +3,12 @@ package gogate
 import (
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gogate/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gogate/sign_in"
+	"github.com/funtimecoding/soil/pkg/tool/gogate/login"
 	"github.com/spf13/cobra"
 )
 
 func New(
-	s *sign_in.SignIn,
+	s *login.Client,
 	t *terminal.Terminal,
 ) *cobra.Command {
 	result := &cobra.Command{

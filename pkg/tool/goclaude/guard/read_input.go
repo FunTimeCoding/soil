@@ -9,7 +9,7 @@ import (
 
 func readInput() *request.Input {
 	var result request.Input
-	errors.PanicOnError(json.NewDecoder(os.Stdin).Decode(&result))
+	errors.Panic(json.NewDecoder(os.Stdin).Decode(&result))
 
 	return &result
 }

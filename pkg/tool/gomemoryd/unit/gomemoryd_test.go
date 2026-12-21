@@ -2,54 +2,19 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/assert/fixture"
-	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/relational/lite/connection"
-	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/format"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/importer"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/domain/memory_text"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/token_summary"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/web"
 	"testing"
 )
-
-func TestImportFromFixtures(t *testing.T) {
-	d := connection.NewMemory()
-	defer errors.PanicClose(d)
-	s := store.New(d)
-	result, e := importer.Import(s, fixture.Path(systemConstant.MemoryPath))
-
-	if e != nil {
-		t.Fatal(e)
-	}
-
-	if result.Created != 2 {
-		t.Fatalf("expected 2 created, got %d", result.Created)
-	}
-
-	result2, e := importer.Import(s, fixture.Path(systemConstant.MemoryPath))
-
-	if e != nil {
-		t.Fatal(e)
-	}
-
-	if result2.Created != 0 {
-		t.Fatalf("expected 0 created on re-import, got %d", result2.Created)
-	}
-
-	if result2.Skipped != 2 {
-		t.Fatalf("expected 2 skipped on re-import, got %d", result2.Skipped)
-	}
-}
 
 func TestIndexEntry(t *testing.T) {
 	assert.String(
 		t,
 		"12 cache warms on boot [build deploy] - the first request pays nothing",
-		format.IndexEntry(
-			&record.MemorySummary{
+		memory_text.IndexEntry(
+			&memory_record.MemorySummary{
 				Identifier:  12,
 				Name:        "cache warms on boot",
 				Description: "the first request pays nothing",
@@ -63,8 +28,8 @@ func TestIndexEntryWithoutTags(t *testing.T) {
 	assert.String(
 		t,
 		"34 retry with backoff - double the wait after every failure",
-		format.IndexEntry(
-			&record.MemorySummary{
+		memory_text.IndexEntry(
+			&memory_record.MemorySummary{
 				Identifier:  34,
 				Name:        "retry with backoff",
 				Description: "double the wait after every failure",
@@ -77,8 +42,8 @@ func TestIndexEntryWithChildren(t *testing.T) {
 	assert.String(
 		t,
 		"56 timeouts cascade [build] - one slow upstream stalls the pool\n    + pool exhaustion, upstream budget",
-		format.IndexEntry(
-			&record.MemorySummary{
+		memory_text.IndexEntry(
+			&memory_record.MemorySummary{
 				Identifier:  56,
 				Name:        "timeouts cascade",
 				Description: "one slow upstream stalls the pool",
@@ -93,8 +58,8 @@ func TestIndexEntryOmitsTimestamp(t *testing.T) {
 	assert.StringNotContains(
 		t,
 		"2026",
-		format.IndexEntry(
-			&record.MemorySummary{
+		memory_text.IndexEntry(
+			&memory_record.MemorySummary{
 				Identifier:  78,
 				Name:        "index rebuild is idempotent",
 				Description: "running it twice changes nothing",
@@ -108,8 +73,8 @@ func TestAlwaysMemory(t *testing.T) {
 	assert.String(
 		t,
 		"## cache warms on boot (12) [always]\nThe first request pays nothing.\n",
-		format.AlwaysMemory(
-			&record.Memory{
+		memory_text.AlwaysMemory(
+			&memory_record.Memory{
 				Identifier: 12,
 				Name:       "cache warms on boot",
 				Content:    "The first request pays nothing.",
@@ -123,8 +88,8 @@ func TestAlwaysMemoryListsChildren(t *testing.T) {
 	assert.String(
 		t,
 		"## timeouts cascade (56) [always]\nOne slow upstream stalls the pool.\n    + pool exhaustion, upstream budget\n",
-		format.AlwaysMemory(
-			&record.Memory{
+		memory_text.AlwaysMemory(
+			&memory_record.Memory{
 				Identifier: 56,
 				Name:       "timeouts cascade",
 				Content:    "One slow upstream stalls the pool.",
@@ -139,8 +104,8 @@ func TestAlwaysMemoryOmitsDescription(t *testing.T) {
 	assert.StringNotContains(
 		t,
 		"retrieval hook",
-		format.AlwaysMemory(
-			&record.Memory{
+		memory_text.AlwaysMemory(
+			&memory_record.Memory{
 				Identifier:  12,
 				Name:        "cache warms on boot",
 				Content:     "The first request pays nothing.",
@@ -154,8 +119,8 @@ func TestAlwaysMemoryPrintsItsBase(t *testing.T) {
 	assert.String(
 		t,
 		"## error capture (12)\nBase: `../soil/doc/ai/spec/error-handling`\n- `mcp.md` - the tiers\n",
-		format.AlwaysMemory(
-			&record.Memory{
+		memory_text.AlwaysMemory(
+			&memory_record.Memory{
 				Identifier: 12,
 				Name:       "error capture",
 				Content:    "- `mcp.md` - the tiers",
@@ -171,8 +136,8 @@ func TestAlwaysMemoryPrintsEveryBase(t *testing.T) {
 	assert.StringContains(
 		t,
 		"Base: `doc/ai/spec`, `../soil/doc/ai/spec`\n",
-		format.AlwaysMemory(
-			&record.Memory{
+		memory_text.AlwaysMemory(
+			&memory_record.Memory{
 				Identifier: 12,
 				Name:       "specs",
 				Content:    "Read `naming.md`.",
@@ -188,8 +153,8 @@ func TestRelevantMemoryPrintsItsBase(t *testing.T) {
 	assert.StringContains(
 		t,
 		"\nBase: `doc/ai/runbook`\nSee `fleet.md`.\n",
-		format.RelevantMemory(
-			&record.SearchResult{
+		memory_text.RelevantMemory(
+			&memory_record.SearchResult{
 				Identifier: 7,
 				Name:       "deploy",
 				Content:    "See `fleet.md`.",

@@ -14,7 +14,7 @@ import (
 func TestBrokenAnalyzedPackageAnswersThatItDoesNotLoad(t *testing.T) {
 	if o := scope_tester.ChildOptions("./caller/..."); o != nil {
 		_, e := goanalyze.Analyze(o)
-		resolve.ExitOnLoadFailure(e)
+		resolve.ExitLoadFail(e)
 
 		return
 	}

@@ -31,7 +31,7 @@ func TestApplyRunsAgainstStaticAndNetboxInventory(t *testing.T) {
 				}
 
 				_, e := w.Write([]byte(constant.FixtureMarkup))
-				errors.PanicOnError(e)
+				errors.Panic(e)
 			},
 		),
 	)
@@ -81,7 +81,7 @@ func TestApplyAsksInventoryForItsSite(t *testing.T) {
 				}
 
 				_, e := w.Write([]byte(constant.FixtureMarkup))
-				errors.PanicOnError(e)
+				errors.Panic(e)
 			},
 		),
 		service_tester.WithSite("kilo"),

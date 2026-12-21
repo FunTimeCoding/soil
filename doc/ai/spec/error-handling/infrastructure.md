@@ -7,9 +7,9 @@ from a daemon, holding a connection open, or writing a worker.
 ## Stores, workers and web handlers
 
 Store methods return `error`, and each caller handles it by its context: a web
-handler with `PanicOnError` under recovery, MCP and REST by class
+handler with `errors.Panic` under recovery, MCP and REST by class
 (`README.md`, Answering an error). A store method that only a worker calls may
-`PanicOnError` inside, under the worker's recovery.
+`errors.Panic` inside, under the worker's recovery.
 
 A worker runs each iteration through `recovery.Recovery` from
 `pkg/errors/sentry/recovery`, built in its constructor; `w.recovery.Run(w.poll)`
@@ -25,7 +25,7 @@ shown without being reported. A daemon without a web package uses
 reaching it means an operation is missing its branch.
 
 Rendering a page and pushing an event write the response last, through
-`web.PanicOnWriteError`, which turns a connection the caller dropped into
+`web.PanicWriteError`, which turns a connection the caller dropped into
 `caller_left` - an expected class that stays out of Sentry, since nobody is
 left to read the failure. Render
 and push functions return nothing. A guarded call whose own context ended
@@ -101,7 +101,9 @@ m.Peers(d.Workers())
 `peer_calls_total{peer, class}` over every guard and connection supervisor
 among them, read at
 scrape time. goaudit's `unmeasured_peers` holds the line. A guard built with an
-address also reports `peer_host{peer, host}` at 1: the host alone, without
+address, and a supervisor whose connection has one
+(`TestPeerHostNamesSupervisedLineHost`), also reports `peer_host{peer, host}`
+at 1: the host alone, without
 scheme, credentials, path or port, so a peer's place can be found from it
 without the series carrying anything a caller configured beside the host
 (`TestPeerHostNamesHostAlone`). Whether the peer's absence is expected is not
@@ -155,7 +157,11 @@ cancellation reaches the transport only through it. A guarded call that reads
 and then writes keeps `Attempt` and wraps only its write. Work no caller started
 runs under its worker's context, which descends from the process root. Work a
 caller and a tick both start takes the caller's context under `WithoutCancel`
-when a caller starts it and the tick's own otherwise.
+when a caller starts it and the tick's own otherwise. A failure that follows its
+own context's end is the shutdown, not an error: a tick reports nothing once its
+context is done, and `go:pkg/errors/sentry/recovery.Recovery.RunContext`
+reports a panic only while its context lives
+(`TestRunContextStaysSilentOncePanicFollowsCancellation`).
 
 A command writing across systems with no transaction between them - files on
 disk, an index, a daemon's queue - cannot promise to finish once begun: a

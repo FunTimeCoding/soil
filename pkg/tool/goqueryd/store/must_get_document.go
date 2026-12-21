@@ -9,7 +9,7 @@ import (
 
 func (s *Store) MustGetDocument(reference string) *result.Document {
 	result, found, e := s.FindDocument(reference)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	if !found {
 		panic(not_found.New(constant.DocumentKind, reference))

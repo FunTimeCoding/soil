@@ -16,7 +16,7 @@ func (c *Client) MustCommit(
 	update bool,
 ) *commit.Commit {
 	result, e := c.Commit(x, project, branch, text, path, content, update)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

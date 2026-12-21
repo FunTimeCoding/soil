@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustLabeled(x context.Context) []*page.Page {
 	result, e := c.Labeled(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

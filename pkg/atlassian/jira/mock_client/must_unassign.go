@@ -9,5 +9,5 @@ func (c *Client) MustUnassign(
 	x context.Context,
 	key string,
 ) {
-	errors.PanicOnError(c.Unassign(x, key))
+	errors.Panic(c.Unassign(x, key))
 }

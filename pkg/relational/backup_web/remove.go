@@ -11,7 +11,7 @@ func (s *Server) remove(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	errors.PanicOnError(r.ParseForm())
+	errors.Panic(r.ParseForm())
 	instance := r.FormValue(constant.InstanceField)
 	name := r.FormValue(constant.BackupField)
 	s.answerAction(

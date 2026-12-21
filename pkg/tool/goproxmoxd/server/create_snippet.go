@@ -28,7 +28,12 @@ func (s *Server) CreateSnippet(
 		return server.CreateSnippet500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	volume, e := s.service.CreateSnippet(instance, r.Body.Name, r.Body.Content)
+	volume, e := s.service.CreateSnippet(
+		x,
+		instance,
+		r.Body.Name,
+		r.Body.Content,
+	)
 
 	switch {
 	case validation.Is(e):

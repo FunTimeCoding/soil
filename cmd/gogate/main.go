@@ -11,7 +11,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gogate"
 	gogateConstant "github.com/funtimecoding/soil/pkg/tool/gogate/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gogate/sign_in"
+	"github.com/funtimecoding/soil/pkg/tool/gogate/login"
 	"github.com/funtimecoding/soil/pkg/web/authorization/keychain_store"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/refresh_token"
@@ -24,8 +24,8 @@ func main() {
 			defer func() { s.Flush(recover()) }()
 			t := terminal.New(s)
 			directory, e := refresh_token.Directory()
-			errors.PanicOnError(e)
-			n := sign_in.New(
+			errors.Panic(e)
+			n := login.New(
 				t.Required(webConstant.AuthorizationIssuerEnvironment),
 				webConstant.LoginClient,
 				directory,

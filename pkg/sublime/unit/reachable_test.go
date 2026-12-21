@@ -11,7 +11,7 @@ import (
 
 func TestAnsweringPluginIsReachable(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer(`{"views":[]}`))
-	assert.FatalOnError(t, sublime_tester.New(t, s.URL).Reachable(t.Context()))
+	assert.NoError(t, sublime_tester.New(t, s.URL).Reachable(t.Context()))
 }
 
 func TestRestartingPluginIsUnavailable(t *testing.T) {

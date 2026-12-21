@@ -56,7 +56,7 @@ func TestUpdatePersistsAcrossReopen(t *testing.T) {
 	path := database_tester.New(t).Write()
 	s := service_tester.New(t, path).Service()
 	identifier := s.Search("forge")[0].Identifier
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Update(
 			identifier,
@@ -68,7 +68,7 @@ func TestUpdatePersistsAcrossReopen(t *testing.T) {
 	assert.True(t, found)
 	assert.String(t, "changed", password)
 	backups, e := filepath.Glob(join.Empty(path, ".*.bak"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, backups)
 }
 
@@ -83,9 +83,9 @@ func TestCreateAndDelete(t *testing.T) {
 			constant.PasswordKey:        "p",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 4, s.List())
-	assert.FatalOnError(t, s.Delete(identifier))
+	assert.NoError(t, s.Delete(identifier))
 	assert.Count(t, 3, s.List())
 }
 
@@ -93,7 +93,7 @@ func TestMove(t *testing.T) {
 	path := database_tester.New(t).Write()
 	s := service_tester.New(t, path).Service()
 	identifier := s.Search("forge")[0].Identifier
-	assert.FatalOnError(t, s.Move(identifier, "Root/Environment"))
+	assert.NoError(t, s.Move(identifier, "Root/Environment"))
 	assert.String(t, "Root/Environment", s.Search("forge")[0].Path)
 }
 
@@ -111,7 +111,7 @@ func TestHostEntriesMatchExactHost(t *testing.T) {
 	v.Entry("Parent", "example")
 	v.Entry("Other", "https://other.example")
 	entries, e := v.Service().HostEntries("GATE.example")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, entries)
 	assert.String(t, "Gate", entries[0].Title)
 	assert.String(t, "Bare", entries[1].Title)
@@ -120,7 +120,7 @@ func TestHostEntriesMatchExactHost(t *testing.T) {
 func TestHostEntriesWithoutMatchEmpty(t *testing.T) {
 	s := service_tester.New(t, database_tester.New(t).Write()).Service()
 	entries, e := s.HostEntries("nothing.example")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.NotNil(t, entries)
 	assert.Count(t, 0, entries)
 }

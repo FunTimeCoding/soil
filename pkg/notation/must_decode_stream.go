@@ -12,7 +12,7 @@ func MustDecodeStream[T any](value string) []*T {
 
 	for d.More() {
 		v := new(T)
-		errors.PanicOnError(d.Decode(v))
+		errors.Panic(d.Decode(v))
 		result = append(result, v)
 	}
 

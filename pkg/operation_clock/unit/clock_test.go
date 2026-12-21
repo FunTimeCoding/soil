@@ -9,7 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/operation_clock"
-	"github.com/funtimecoding/soil/pkg/time/time_of_day"
+	"github.com/funtimecoding/soil/pkg/time/daily_time"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -102,7 +102,7 @@ func TestDailyWaitsForItsTimeInsteadOfTickingAtStart(t *testing.T) {
 		},
 		logger.New(t.Context()),
 		memory.New(),
-		time_of_day.New(now.Hour(), now.Minute(), time.UTC),
+		daily_time.New(now.Hour(), now.Minute(), time.UTC),
 	)
 	w.Start(t.Context())
 	time.Sleep(50 * time.Millisecond)
@@ -110,10 +110,10 @@ func TestDailyWaitsForItsTimeInsteadOfTickingAtStart(t *testing.T) {
 	assert.Integer(t, int64(0), ticks.Load())
 }
 
-func TestDailyTickIsCancelledByClose(t *testing.T) {
+func TestTickInFlightIsCancelledByClose(t *testing.T) {
 	entered := make(chan struct{})
 	seen := make(chan error, 1)
-	w := operation_clock.NewDaily(
+	w := operation_clock.New(
 		func(x context.Context) []error {
 			close(entered)
 
@@ -128,18 +128,43 @@ func TestDailyTickIsCancelledByClose(t *testing.T) {
 		},
 		logger.New(t.Context()),
 		memory.New(),
-		time_of_day.New(9, 0, time.UTC),
+		time.Hour,
 	)
-	go w.Poll()
+	w.Start(t.Context())
 	<-entered
 	w.Close()
 	assert.True(t, errors.Is(<-seen, context.Canceled))
 }
 
-func TestCancelledDailyTickReportsNothing(t *testing.T) {
+func TestTickContextEndsWithStartContext(t *testing.T) {
+	received := make(chan context.Context, 1)
+	w := operation_clock.New(
+		func(x context.Context) []error {
+			received <- x
+
+			return nil
+		},
+		logger.New(t.Context()),
+		memory.New(),
+		time.Hour,
+	)
+	defer w.Close()
+	x, cancel := context.WithCancel(t.Context())
+	w.Start(x)
+	y := <-received
+	cancel()
+
+	select {
+	case <-y.Done():
+	case <-time.After(time.Second):
+		t.Fatal("the tick's context outlived the context Start received")
+	}
+}
+
+func TestCancelledTickReportsNothing(t *testing.T) {
 	entered := make(chan struct{})
 	r := memory.New()
-	w := operation_clock.NewDaily(
+	w := operation_clock.New(
 		func(x context.Context) []error {
 			close(entered)
 
@@ -152,15 +177,17 @@ func TestCancelledDailyTickReportsNothing(t *testing.T) {
 		},
 		logger.New(t.Context()),
 		r,
-		time_of_day.New(9, 0, time.UTC),
+		time.Hour,
 	)
+	defer w.Close()
+	x, cancel := context.WithCancel(t.Context())
 	polled := make(chan struct{})
 	go func() {
-		w.Poll()
+		w.Poll(x)
 		close(polled)
 	}()
 	<-entered
-	w.Close()
+	cancel()
 	<-polled
 	assert.Count(t, 0, r.Events())
 }
@@ -170,7 +197,7 @@ func TestDailyDelayReachesItsNextTime(t *testing.T) {
 		func(context.Context) []error { return nil },
 		logger.New(t.Context()),
 		memory.New(),
-		time_of_day.New(9, 0, time.UTC),
+		daily_time.New(9, 0, time.UTC),
 	)
 	defer w.Close()
 	assert.Any(
@@ -206,7 +233,7 @@ func TestReportableFailureIsCapturedAndQuietOneIsNot(t *testing.T) {
 		time.Hour,
 	)
 	defer owned.Close()
-	owned.Poll()
+	owned.Poll(t.Context())
 	assert.Count(t, 1, r.Events())
 }
 

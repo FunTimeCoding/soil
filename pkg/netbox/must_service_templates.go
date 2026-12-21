@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustServiceTemplates(x context.Context) []*service_template.Template {
 	result, e := c.ServiceTemplates(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

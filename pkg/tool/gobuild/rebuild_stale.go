@@ -34,7 +34,7 @@ func rebuildStale(
 		o.Directory = b.Directory
 		o.WorkDirectory = b.Directory
 		o.Home = home
-		o.CopyToBin = true
+		o.CopyBinary = true
 		o.OperatingSystem = runtime.GOOS
 		o.Architecture = runtime.GOARCH
 		build.Go(x, o)

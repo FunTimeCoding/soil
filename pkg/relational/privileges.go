@@ -18,7 +18,7 @@ func (d *Database) Privileges(
 	}
 
 	var connect, create, temporary bool
-	errors.PanicOnError(
+	errors.Panic(
 		d.QueryRow(
 			`SELECT 
                 has_database_privilege($1, $2, 'CONNECT'),

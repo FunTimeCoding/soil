@@ -20,7 +20,7 @@ func TestDigestAnswersChallenge(t *testing.T) {
 			request.New(http.MethodPost, "/control?item=1").
 				WithBody("text/xml", []byte("<envelope/>")),
 		)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "answered", string(body))
 	assert.Integer(t, 1, s.Challenges())
 	assert.Integer(t, 2, s.Count())
@@ -31,9 +31,9 @@ func TestDigestReusesChallenge(t *testing.T) {
 	r := requester_tester.New(t, s.URL).
 		WithAuthorizer(digest.New("alfa", "bravo"))
 	_, e := r.Bytes(t.Context(), request.Get("/items"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, e = r.Bytes(t.Context(), request.Get("/items"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, s.Challenges())
 	assert.Integer(t, 3, s.Count())
 }
@@ -43,10 +43,10 @@ func TestDigestAnswersStaleNonce(t *testing.T) {
 	r := requester_tester.New(t, s.URL).
 		WithAuthorizer(digest.New("alfa", "bravo"))
 	_, e := r.Bytes(t.Context(), request.Get("/items"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	s.Rotate()
 	_, e = r.Bytes(t.Context(), request.Get("/items"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 2, s.Challenges())
 	assert.Integer(t, 4, s.Count())
 }

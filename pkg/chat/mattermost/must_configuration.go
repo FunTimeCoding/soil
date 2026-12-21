@@ -7,7 +7,7 @@ import (
 
 func (c *Client) MustConfiguration(x context.Context) map[string]string {
 	result, e := c.Configuration(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

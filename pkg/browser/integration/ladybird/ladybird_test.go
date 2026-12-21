@@ -21,7 +21,7 @@ import (
 
 func TestLadybirdCloseStopsBrowserOfStalledDriver(t *testing.T) {
 	c := ladybird.New(ladybird_option.New())
-	c.Open()
+	c.Start(t.Context())
 	p := process_tester.New(t)
 	driver := p.Driver(c.Address())
 	browser := p.Browser(driver)
@@ -35,17 +35,17 @@ func TestLadybirdCleanerTabDeletesUnseen(t *testing.T) {
 	site := cookie_server.New(t)
 	o := intercept_tester.New(t)
 	first := o.FirstTab()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Client.Navigate(t.Context(), first, site.Locator("/set")),
 	)
 	cleaner := o.CleanerTab()
-	assert.FatalOnError(t, o.Client.CloseTab(t.Context(), first))
+	assert.NoError(t, o.Client.CloseTab(t.Context(), first))
 	mark := len(site.Seen())
 	o.DeleteSiteCookies(cleaner, site.Locator("/"))
 	o.Release()
 	assert.Strings(t, []string{}, site.Seen()[mark:])
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Client.Navigate(t.Context(), cleaner, site.Locator("/check")),
 	)
@@ -57,21 +57,21 @@ func TestLadybirdCleanerTabDeletesPathCookieAtItsPath(t *testing.T) {
 	site := cookie_server.New(t)
 	o := intercept_tester.New(t)
 	first := o.FirstTab()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Client.Navigate(t.Context(), first, site.Locator("/deep/set")),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Client.Navigate(t.Context(), first, site.Locator("/deep/check")),
 	)
 	seen := site.Seen()
 	assert.String(t, "/deep/check cookie=[deep=3]", seen[len(seen)-1])
 	cleaner := o.CleanerTab()
-	assert.FatalOnError(t, o.Client.CloseTab(t.Context(), first))
+	assert.NoError(t, o.Client.CloseTab(t.Context(), first))
 	o.DeleteSiteCookies(cleaner, site.Locator("/deep"))
 	o.Release()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Client.Navigate(t.Context(), cleaner, site.Locator("/deep/check")),
 	)
@@ -84,7 +84,7 @@ func TestLadybirdFailedOpenStopsDriver(t *testing.T) {
 	o.ProfilePath = "/dev/null/profile"
 	c := ladybird.New(o)
 	defer c.Close()
-	assert.Panic(t, c.Open)
+	assert.Panic(t, func() { c.Start(t.Context()) })
 	assert.True(t, process_tester.New(t).Absent(c.Address()))
 }
 
@@ -92,7 +92,7 @@ func TestLadybirdProfilePathHoldsDatabase(t *testing.T) {
 	o := ladybird_option.New()
 	o.ProfilePath = filepath.Join(t.TempDir(), "profile")
 	c := ladybird.New(o)
-	c.Open()
+	c.Start(t.Context())
 	c.Close()
 	assert.True(
 		t,
@@ -108,10 +108,10 @@ func TestLadybirdProfilePathHoldsDatabase(t *testing.T) {
 
 func TestLadybirdUnresolvableHostNotFound(t *testing.T) {
 	c := ladybird.New(ladybird_option.New())
-	c.Open()
+	c.Start(t.Context())
 	t.Cleanup(c.Close)
 	contexts, e := c.Tree(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	e = c.Navigate(t.Context(), contexts[0].Identifier, "https://host.invalid/")
 	assert.True(t, not_found.Is(e))
 	assert.String(
@@ -126,13 +126,13 @@ func TestLadybirdDrivesPage(t *testing.T) {
 	o := ladybird_option.New()
 	o.Event = func(r *message.Reply) { events <- r }
 	c := ladybird.New(o)
-	c.Open()
+	c.Start(t.Context())
 	t.Cleanup(c.Close)
 	contexts, e := c.Tree(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	context := contexts[0].Identifier
-	assert.FatalOnError(t, c.Subscribe(t.Context(), "log.entryAdded"))
-	assert.FatalOnError(
+	assert.NoError(t, c.Subscribe(t.Context(), "log.entryAdded"))
+	assert.NoError(
 		t,
 		c.Navigate(
 			t.Context(),
@@ -145,7 +145,7 @@ func TestLadybirdDrivesPage(t *testing.T) {
 		context,
 		"console.log('from test'); document.title",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, `{"type":"string","value":"probe"}`, string(result))
 
 	select {
@@ -157,7 +157,7 @@ func TestLadybirdDrivesPage(t *testing.T) {
 	}
 
 	image, e := c.Screenshot(t.Context(), context)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "\x89PNG", string(image[:4]))
 	_, e = c.Evaluate(t.Context(), context, "missing.property")
 	assert.True(t, validation.Is(e))

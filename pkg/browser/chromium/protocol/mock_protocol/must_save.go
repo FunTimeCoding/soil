@@ -10,5 +10,5 @@ func (p *Protocol) MustSave(
 	locator string,
 	filename string,
 ) {
-	errors.PanicOnError(p.Save(x, locator, filename))
+	errors.Panic(p.Save(x, locator, filename))
 }

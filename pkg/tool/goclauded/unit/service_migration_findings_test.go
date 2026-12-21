@@ -9,7 +9,7 @@ import (
 
 func TestFindingsReportUnkeyedRows(t *testing.T) {
 	s := service_tester.New(t)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Store.Database().Exec(
 			`INSERT INTO queue (callsign, kind, body, consumed, create_time)
@@ -32,6 +32,6 @@ func TestFindingsAreSilentWhenEveryRowCarriesItsSession(t *testing.T) {
 		"hello",
 		constant.DeliveryQueued,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, s.KindFindings(constant.MigrationIncomplete))
 }

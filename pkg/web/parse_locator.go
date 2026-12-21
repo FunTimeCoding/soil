@@ -14,7 +14,7 @@ func ParseLocator(s string) *url.URL {
 	}
 
 	result, e := url.Parse(s)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

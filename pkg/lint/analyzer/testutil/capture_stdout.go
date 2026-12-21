@@ -9,14 +9,14 @@ import (
 func CaptureStdout(f func()) string {
 	original := os.Stdout
 	reader, writer, e := os.Pipe()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer errors.PanicClose(reader)
 	os.Stdout = writer
 	f()
 	errors.PanicClose(writer)
 	os.Stdout = original
 	captured, e := io.ReadAll(reader)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return string(captured)
 }

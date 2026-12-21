@@ -41,7 +41,7 @@ func (o *Tester) Serving(
 				}
 
 				_, e := w.Write([]byte(payload))
-				errors.PanicOnError(e)
+				errors.Panic(e)
 			},
 		),
 	)

@@ -30,8 +30,8 @@ func TestExpiryObserverFollowsRenewal(t *testing.T) {
 		[]string{constant.FixtureHost},
 	)
 	predecessor, _, e := v.IssueCertificate(b)
-	assert.FatalOnError(t, e)
-	g.Poll()
+	assert.NoError(t, e)
+	g.Poll(t.Context())
 	m := metric_tester.New(t)
 	label := func(serial string) map[string]string {
 		return map[string]string{
@@ -48,8 +48,8 @@ func TestExpiryObserverFollowsRenewal(t *testing.T) {
 	)
 	b.Replaces = &predecessor.Serial
 	successor, _, f := v.IssueCertificate(b)
-	assert.FatalOnError(t, f)
-	g.Poll()
+	assert.NoError(t, f)
+	g.Poll(t.Context())
 	assert.Float(
 		t,
 		-1,

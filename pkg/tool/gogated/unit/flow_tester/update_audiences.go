@@ -16,5 +16,5 @@ func (o *Tester) UpdateAudiences(
 		"",
 		audiences,
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 }

@@ -37,7 +37,7 @@ func listIndexes(x *command_context.Context) *cobra.Command {
 		"",
 		"Schema name (default: public)",
 	)
-	errors.PanicOnError(result.MarkFlagRequired("table"))
+	errors.Panic(result.MarkFlagRequired("table"))
 
 	return result
 }

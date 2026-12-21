@@ -17,7 +17,7 @@ func TestMigrationKeepsWorkloadsUnderHostNames(t *testing.T) {
 	migrate.AutoMigrate(d)
 	migrate.AutoMigrate(d)
 	var v []*workload.Workload
-	assert.FatalOnError(t, d.Find(&v).Error)
+	assert.NoError(t, d.Find(&v).Error)
 	assert.Count(t, 1, v)
 	assert.String(t, "alfa", v[0].Name)
 	assert.String(t, "delta", v[0].HostName)
@@ -33,11 +33,11 @@ func TestMigrationKeepsLeasesAndPowerStates(t *testing.T) {
 	d := schema_tester.Old(t)
 	migrate.AutoMigrate(d)
 	var leases []*lease.Lease
-	assert.FatalOnError(t, d.Find(&leases).Error)
+	assert.NoError(t, d.Find(&leases).Error)
 	assert.Count(t, 1, leases)
 	assert.String(t, "delta", leases[0].HostName)
 	var states []*power_state.PowerState
-	assert.FatalOnError(t, d.Find(&states).Error)
+	assert.NoError(t, d.Find(&states).Error)
 	assert.Count(t, 1, states)
 	assert.String(t, "asleep", states[0].State)
 	assert.String(t, "delta", states[0].HostName)
@@ -49,7 +49,7 @@ func TestMigrationMovesDependencyHostToTarget(t *testing.T) {
 	d := schema_tester.Old(t)
 	migrate.AutoMigrate(d)
 	var v []*dependency.Dependency
-	assert.FatalOnError(t, d.Find(&v).Error)
+	assert.NoError(t, d.Find(&v).Error)
 	assert.Count(t, 1, v)
 	assert.String(t, "echo.internal", v[0].Target)
 	assert.String(t, "delta", v[0].HostName)

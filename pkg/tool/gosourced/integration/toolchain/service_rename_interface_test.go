@@ -25,7 +25,7 @@ func TestRenameRefusesMethodSatisfyingInterface(t *testing.T) {
 		"Box",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(
 		t,
@@ -49,7 +49,7 @@ func TestRenameRefusesMethodSatisfyingStandardInterface(t *testing.T) {
 		"Box",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(t, r, "String satisfies fmt.Stringer")
 }
 
@@ -67,7 +67,7 @@ func TestRenameOfInterfaceMethodRenamesItsImplementation(t *testing.T) {
 		"Sizer",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(
 		t,
@@ -91,7 +91,7 @@ func TestRenameAllowsMethodNoInterfaceNames(t *testing.T) {
 		"Box",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(t, "b.Mass()", o.Read("pkg/use/use.go"))
 }
@@ -118,7 +118,7 @@ func TestRenameRefusesMethodSatisfyingReplacingModuleInterface(t *testing.T) {
 		"Meter",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(
 		t,

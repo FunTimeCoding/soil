@@ -11,5 +11,5 @@ func (d *Database) Transact(
 	a ...any,
 ) {
 	_, e := t.Exec(d.context, sql, a...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

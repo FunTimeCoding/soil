@@ -16,14 +16,14 @@ func TestShellOutputCompleteAfterClose(t *testing.T) {
 		WithShell(
 			func(c ssh.Channel) {
 				_, e := c.Write([]byte("bravo"))
-				errors.LogOnError(e)
+				errors.Log(e)
 			},
 		).
 		Dial()
 	s := screen.New(1, 10)
 	w := held_writer.New(s, 100*time.Millisecond)
 	h, e := c.Shell(w)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	select {
 	case <-w.Started():

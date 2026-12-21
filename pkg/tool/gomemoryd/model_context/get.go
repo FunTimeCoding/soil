@@ -7,7 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/convert"
 	memoryResponse "github.com/funtimecoding/soil/pkg/tool/gomemoryd/model_context/response"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 
@@ -37,7 +37,7 @@ func (s *Server) get(
 		return s.answerMessage(x, f, "load relations")
 	}
 
-	var history []record.Version
+	var history []memory_record.Version
 
 	if q.GetBool(constant.IncludeHistory, false) {
 		history, e = s.service.GetMemoryHistory(identifier)

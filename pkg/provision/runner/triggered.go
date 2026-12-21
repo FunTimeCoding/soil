@@ -1,15 +1,16 @@
 package runner
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/provision/constant"
 	"github.com/funtimecoding/soil/pkg/provision/types/trigger"
 )
 
-func (r *Runner) triggered(request trigger.Request) {
+func (r *Runner) triggered(x context.Context, request trigger.Request) {
 	if request.Update {
-		r.recovery.Run(func() { r.gitSync() })
+		r.recovery.RunContext(x, func() { r.gitSync(x) })
 	}
 
 	source := constant.RunnerTriggerManual
@@ -17,7 +18,7 @@ func (r *Runner) triggered(request trigger.Request) {
 	if request.Downstream {
 		source = constant.RunnerTriggerDownstream
 		held := false
-		r.recovery.Run(func() { held = r.holding(source) })
+		r.recovery.RunContext(x, func() { held = r.holding(x, source) })
 
 		if held {
 			r.respond(
@@ -33,14 +34,12 @@ func (r *Runner) triggered(request trigger.Request) {
 		}
 	}
 
-	if r.initFunction != nil {
-		r.recovery.Run(r.initFunction)
-	}
-
+	r.initialize(x)
 	var value any
-	r.recovery.Run(
+	r.recovery.RunContext(
+		x,
 		func() {
-			value = r.apply(request.Parameters, source)
+			value = r.apply(x, request.Parameters, source)
 		},
 	)
 

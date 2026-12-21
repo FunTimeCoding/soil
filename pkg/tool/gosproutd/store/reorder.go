@@ -7,7 +7,7 @@ import (
 
 func (s *Store) Reorder(identifiers []uint) {
 	for i, v := range identifiers {
-		errors.PanicOnError(
+		errors.Panic(
 			s.mapper.Model(seed.Stub()).
 				Where("identifier = ?", v).
 				Update("position", i+1).Error,

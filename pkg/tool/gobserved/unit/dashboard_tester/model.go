@@ -5,12 +5,12 @@ import (
 	grafanaConstant "github.com/funtimecoding/soil/pkg/grafana/constant"
 	"github.com/funtimecoding/soil/pkg/grafana/request"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/expansion"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/external/grafana_dashboard"
 )
 
 func (o *Tester) Model(identifier string) *request.Dashboard {
 	o.t.Helper()
-	result, e := expansion.New(
+	result, e := grafana_dashboard.Expand(
 		o.Dashboard(identifier),
 		map[string]*request.Datasource{
 			grafanaConstant.PrometheusType: request.NewDatasource(
@@ -23,7 +23,7 @@ func (o *Tester) Model(identifier string) *request.Dashboard {
 			),
 		},
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

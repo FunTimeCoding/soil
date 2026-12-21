@@ -2,11 +2,11 @@ package memory_page
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 	"slices"
 )
 
-func reachText(m *record.Memory) string {
+func reachText(m *memory_record.Memory) string {
 	if slices.Contains(m.Tags, constant.AlwaysTag) {
 		return "always - in context every session"
 	}

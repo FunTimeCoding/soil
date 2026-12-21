@@ -14,7 +14,7 @@ func (s *Server) messagePage(
 ) {
 	channel := snowflake.MustParse(q.PathValue("channel"))
 	limit, e := strconv.Atoi(q.URL.Query().Get("limit"))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	after := q.URL.Query().Get("after")
 	s.mutex.Lock()
 	stored := slices.Clone(s.messages[channel])

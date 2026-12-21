@@ -14,7 +14,7 @@ func TestUserResolvedByExactNameBeforePrefix(t *testing.T) {
 	o := service_tester.New(t)
 	o.SeedPeople()
 	u, e := o.Service().UserProfile(t.Context(), "juliett")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "user-9", u.Identifier)
 }
 
@@ -22,7 +22,7 @@ func TestUserResolvedByMail(t *testing.T) {
 	o := service_tester.New(t)
 	o.SeedPeople()
 	u, e := o.Service().UserProfile(t.Context(), "Juliett.Romeo@example.com")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "user-8", u.Identifier)
 }
 
@@ -49,16 +49,16 @@ func TestDirectMessageOpensChatOnce(t *testing.T) {
 		"hi",
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	sent, f := o.Service().SendDirectMessage(t.Context(), "Kilo", "again", nil)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "again", sent.Text)
 	chats, g := o.Service().Chats(t.Context(), 0)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 1, chats)
 	assert.String(t, "oneOnOne", chats[0].Kind)
 	messages, h := o.Service().ChatHistory(t.Context(), chats[0].Identifier, 0)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.Count(t, 2, messages)
 }
 
@@ -71,7 +71,7 @@ func TestDirectMessageTagsMemberOfNewChat(t *testing.T) {
 		"@kilo busy?",
 		[]string{"kilo"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, o.Source.Mentioned)
 	assert.String(t, "user-7", o.Source.Mentioned[0].User)
 }
@@ -84,7 +84,7 @@ func TestGroupChatWithTopic(t *testing.T) {
 		[]string{"Juliett", "Kilo"},
 		"Lunch",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "group", h.Kind)
 	assert.String(t, "Lunch", h.Topic)
 }

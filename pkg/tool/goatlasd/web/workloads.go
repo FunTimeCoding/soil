@@ -16,7 +16,7 @@ func (s *Server) workloads(
 ) {
 	name := r.URL.Query().Get(constant.SearchParameter)
 	v, e := s.searchResult(name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	s.view.RenderSummaryPage(
 		w,
 		constant.WorkloadsTitle,

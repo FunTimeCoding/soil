@@ -31,7 +31,7 @@ func TestMockAnswersUnknownSecretAsDaemonDoes(t *testing.T) {
 				Values: map[string]string{"CHARLIE": "delta-value"},
 			},
 		)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		_, g := f.ShowSecret(
 			x,
 			&generated.ShowSecretParams{Path: "alfa/missing"},

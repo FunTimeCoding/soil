@@ -16,9 +16,9 @@ func TestUnsubscribeForgetsRootOnlyWhenItsLastSubscriberLeaves(t *testing.T) {
 	o.Subscribe("alfa", "lima", "")
 	assert.True(t, s.Watching("alfa"))
 	_, e := s.Unsubscribe("kilo", "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, s.Watching("alfa"))
 	_, f := s.Unsubscribe("lima", "alfa")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.False(t, s.Watching("alfa"))
 }

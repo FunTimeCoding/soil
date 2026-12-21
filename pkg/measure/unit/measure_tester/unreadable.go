@@ -14,5 +14,5 @@ func Unreadable(
 		t.Skip("root reads everything")
 	}
 
-	errors.PanicOnError(os.Chmod(path, 0o000))
+	errors.Panic(os.Chmod(path, 0o000))
 }

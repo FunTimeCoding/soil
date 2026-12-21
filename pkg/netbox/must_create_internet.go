@@ -15,7 +15,7 @@ func (c *Client) MustCreateInternet(
 	m net.IPMask,
 ) *netbox.IPAddress {
 	result, e := c.CreateInternet(x, objectType, objectIdentifier, i, m)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

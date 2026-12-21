@@ -17,7 +17,7 @@ func TestServedSignOnHandsTestUserToSessionRoute(t *testing.T) {
 	s := model_context_server.New(
 		t,
 		option.New(""),
-		model_context_server.WithSignOn(),
+		model_context_server.WithAuthentication(),
 	)
 	s.Serve(
 		func(g *guard.Mux) {
@@ -28,7 +28,7 @@ func TestServedSignOnHandsTestUserToSessionRoute(t *testing.T) {
 					r *http.Request,
 				) {
 					_, e := io.WriteString(w, guard.User(r).Name)
-					errors.PanicOnError(e)
+					errors.Panic(e)
 				},
 			)
 		},
@@ -37,10 +37,10 @@ func TestServedSignOnHandsTestUserToSessionRoute(t *testing.T) {
 		t.Context(),
 		s.SignedTarget(t, "/who"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	defer errors.PanicClose(r.Body)
 	b, f := io.ReadAll(r.Body)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, http.StatusOK, r.StatusCode)
 	assert.String(t, "Kilo Lima", string(b))
 }
@@ -50,11 +50,11 @@ func TestServedSignInReachesMountedHook(t *testing.T) {
 	s := model_context_server.New(
 		t,
 		option.New(""),
-		model_context_server.WithSignOn(),
+		model_context_server.WithAuthentication(),
 	)
 	s.Serve(
 		func(g *guard.Mux) {
-			g.SignedIn(
+			g.Authenticated(
 				func(u *signed_user.User) error {
 					signed = append(signed, u)
 
@@ -68,22 +68,22 @@ func TestServedSignInReachesMountedHook(t *testing.T) {
 					r *http.Request,
 				) {
 					_, e := io.WriteString(w, guard.User(r).Name)
-					errors.PanicOnError(e)
+					errors.Panic(e)
 				},
 			)
 		},
 	)
-	c := s.SignIn(t)
+	c := s.Authenticate(t)
 	assert.Count(t, 1, signed)
 	assert.String(t, "Alfa Bravo", signed[0].Name)
 	r, e := s.UnsignedRequester(t).Exchange(
 		t.Context(),
 		s.Target("/who").WithCookie(c),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	defer errors.PanicClose(r.Body)
 	b, f := io.ReadAll(r.Body)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, http.StatusOK, r.StatusCode)
 	assert.String(t, "Alfa Bravo", string(b))
 }

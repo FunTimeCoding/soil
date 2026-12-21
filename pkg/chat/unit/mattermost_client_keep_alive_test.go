@@ -15,7 +15,7 @@ func TestSocketPingsServerWhileIdle(t *testing.T) {
 		func(_ *http.ServeMux) {},
 		mattermost.WithKeepAlive(20*time.Millisecond),
 	)
-	w := r.Client().WebSocket()
+	w := r.Connected().WebSocket()
 	w.Listen()
 	defer w.Close()
 	deadline := time.Now().Add(2 * time.Second)
@@ -33,7 +33,7 @@ func TestRefreshSocketMovesKeepAlive(t *testing.T) {
 		func(_ *http.ServeMux) {},
 		mattermost.WithKeepAlive(20*time.Millisecond),
 	)
-	before := r.Client().WebSocket()
+	before := r.Connected().WebSocket()
 	defer before.Close()
 	before.Listen()
 	deadline := time.Now().Add(2 * time.Second)
@@ -43,8 +43,8 @@ func TestRefreshSocketMovesKeepAlive(t *testing.T) {
 	}
 
 	assert.True(t, r.Pings() >= 2)
-	assert.FatalOnError(t, r.Client().RefreshSocket(t.Context()))
-	after := r.Client().WebSocket()
+	assert.NoError(t, r.Client().RefreshSocket(t.Context()))
+	after := r.Connected().WebSocket()
 	after.Listen()
 	defer after.Close()
 	assert.Integer(t, 2, r.Accepted())

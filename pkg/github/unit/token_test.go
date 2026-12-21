@@ -23,7 +23,7 @@ func TestTokenStaysWithGitHubAcrossRedirect(t *testing.T) {
 		),
 	)
 	_, e := client_tester.New(t, s.URL).User(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		"Bearer token",

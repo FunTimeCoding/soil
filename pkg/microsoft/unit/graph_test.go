@@ -25,7 +25,7 @@ func TestRequestCarriesStoredAccessToken(t *testing.T) {
 		s,
 		mock_token_store.New(graph_tester.Valid()),
 	)
-	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
 	x := s.Exchanges(constant.ProfilePath)
 	assert.Count(t, 1, x)
 	assert.String(t, "Bearer stored-access", x[0].Authorization)
@@ -37,7 +37,7 @@ func TestExpiredTokenRefreshedAndSaved(t *testing.T) {
 		Route(constant.ProfilePath, http.StatusOK, graph_tester.Profile()).
 		Route(graph_tester.TokenPath(), http.StatusOK, graph_tester.Refreshed())
 	store := mock_token_store.New(graph_tester.Expired())
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		graph_tester.New(t).Client(s, store).Reachable(t.Context()),
 	)
@@ -64,8 +64,8 @@ func TestRefreshedTokenServesNextCall(t *testing.T) {
 		s,
 		mock_token_store.New(graph_tester.Expired()),
 	)
-	assert.FatalOnError(t, c.Reachable(t.Context()))
-	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
 	assert.Count(t, 1, s.Exchanges(graph_tester.TokenPath()))
 	x := s.Exchanges(constant.ProfilePath)
 	assert.Count(t, 2, x)
@@ -79,15 +79,15 @@ func TestNewerSignInInStoreReplacesTokenInMemory(t *testing.T) {
 		Route(graph_tester.TokenPath(), http.StatusOK, graph_tester.Refreshed())
 	store := mock_token_store.New(graph_tester.Valid())
 	c := graph_tester.New(t).Client(s, store)
-	assert.FatalOnError(t, c.Reachable(t.Context()))
-	assert.FatalOnError(
+	assert.NoError(t, c.Reachable(t.Context()))
+	assert.NoError(
 		t,
 		store.SaveToken(
 			t.Context(),
 			&oauth2.Token{RefreshToken: "login-refresh"},
 		),
 	)
-	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
 	refresh := s.Exchanges(graph_tester.TokenPath())
 	assert.Count(t, 1, refresh)
 	assert.String(t, "login-refresh", refresh[0].Form.Get("refresh_token"))
@@ -107,7 +107,11 @@ func TestMissingTokenNotConfigured(t *testing.T) {
 		t.Context(),
 	)
 	assert.True(t, not_configured.Is(e))
-	assert.String(t, "graph sign-in required: run gograph login", e.Error())
+	assert.String(
+		t,
+		"graph authentication required: run gograph login",
+		e.Error(),
+	)
 	assert.Count(t, 0, s.Exchanges(constant.ProfilePath))
 }
 
@@ -119,7 +123,7 @@ func TestExpiredGrantNotConfigured(t *testing.T) {
 	assert.True(t, not_configured.Is(e))
 	assert.String(
 		t,
-		"graph sign-in expired: run gograph login: invalid_grant AADSTS700082",
+		"graph authentication expired: run gograph login: invalid_grant AADSTS700082",
 		e.Error(),
 	)
 }
@@ -132,7 +136,7 @@ func TestRequiredInteractionNotConfigured(t *testing.T) {
 	assert.True(t, not_configured.Is(e))
 	assert.String(
 		t,
-		"graph sign-in expired: run gograph login: interaction_required AADSTS50076",
+		"graph authentication expired: run gograph login: interaction_required AADSTS50076",
 		e.Error(),
 	)
 }
@@ -145,7 +149,7 @@ func TestInvalidClientNotConfigured(t *testing.T) {
 	assert.True(t, not_configured.Is(e))
 	assert.String(
 		t,
-		"graph app registration refused the sign-in: invalid_client AADSTS7000215",
+		"graph app registration refused the authentication: invalid_client AADSTS7000215",
 		e.Error(),
 	)
 }
@@ -158,7 +162,7 @@ func TestUnauthorizedClientNotConfigured(t *testing.T) {
 	assert.True(t, not_configured.Is(e))
 	assert.String(
 		t,
-		"graph app registration refused the sign-in: unauthorized_client AADSTS700016",
+		"graph app registration refused the authentication: unauthorized_client AADSTS700016",
 		e.Error(),
 	)
 }
@@ -172,7 +176,7 @@ func TestFailedSaveKeepsFreshToken(t *testing.T) {
 	c := graph_tester.New(t).Client(s, store)
 	e := c.Reachable(t.Context())
 	assert.String(t, "save graph token: keychain locked", fmt.Sprint(e))
-	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
 	assert.Count(t, 1, s.Exchanges(graph_tester.TokenPath()))
 	x := s.Exchanges(constant.ProfilePath)
 	assert.Count(t, 1, x)
@@ -188,7 +192,7 @@ func TestRefusedTokenRenewedOnce(t *testing.T) {
 		).
 		Route(constant.ProfilePath, http.StatusOK, graph_tester.Profile()).
 		Route(graph_tester.TokenPath(), http.StatusOK, graph_tester.Refreshed())
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		graph_tester.New(t).Client(
 			s,

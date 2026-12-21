@@ -81,7 +81,7 @@ func TestBrokenPackageOutsideReachDoesNotBlock(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(
 		t,
@@ -110,7 +110,7 @@ func TestBrokenPackageOutsideReachDoesNotBlockWholeLoad(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(
 		t,
@@ -135,7 +135,7 @@ func TestBrokenPackageOutsideReachInReplacingModuleDoesNotBlock(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(t, "lib.Write(\"a\")", o.Read("pkg/user/user.go"))
 }

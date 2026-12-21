@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustCurrentUser(x context.Context) *gitlab.User {
 	result, e := c.CurrentUser(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

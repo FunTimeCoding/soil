@@ -16,10 +16,10 @@ func (m *Model) toggleClaim() tea.Cmd {
 	c := m.monitor
 	owner := m.owner
 	identifier := i.Identifier
+	x := context.WithoutCancel(m.context)
 	held := slices.Contains(m.claims[identifier], owner)
 
 	return func() tea.Msg {
-		x := context.Background()
 		var e error
 
 		if held {

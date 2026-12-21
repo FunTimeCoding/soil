@@ -20,7 +20,7 @@ func (o *Tester) PasskeyEnrolment(page *http.Cookie) (string, *http.Cookie) {
 	defer errors.PanicClose(response.Body)
 	assert.Integer(o.t, http.StatusOK, response.StatusCode)
 	b, e := io.ReadAll(response.Body)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	var result protocol.CredentialCreation
 	notation.MustDecodeBytes(b, &result, false)
 	enrolment := findCookie(response, constant.PasskeyEnrolmentCookie)

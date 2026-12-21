@@ -39,7 +39,7 @@ func (r *Runner) execute(
 				code = int(c)
 			}
 		}()
-		assert.FatalOnError(r.t, o.ExecuteContext(x))
+		assert.NoError(r.t, o.ExecuteContext(x))
 	}()
 
 	return output.String(), failure.String(), code

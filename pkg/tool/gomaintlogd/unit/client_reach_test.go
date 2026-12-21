@@ -11,10 +11,7 @@ import (
 )
 
 func TestClientReachesGomaintlogd(t *testing.T) {
-	assert.FatalOnError(
-		t,
-		base.New(t).MaintenanceClient().Reachable(t.Context()),
-	)
+	assert.NoError(t, base.New(t).MaintenanceClient().Reachable(t.Context()))
 }
 
 func TestRefusedTokenIsNotReachable(t *testing.T) {

@@ -1,6 +1,7 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/disgoorg/disgo/discord"
 	"github.com/disgoorg/snowflake/v2"
 	"github.com/funtimecoding/soil/pkg/chat/discord/message"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) SearchMessages(
+	x context.Context,
 	guild snowflake.ID,
 	query string,
 	limit int,

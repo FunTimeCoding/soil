@@ -60,7 +60,7 @@ func (t *Tester) AddPod(p *pod.Pod) {
 		},
 		meta.CreateOptions{},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	_, f := t.Clientset.CoreV1().Pods(p.Namespace).Create(
 		t.context(),
 		&core.Pod{
@@ -71,5 +71,5 @@ func (t *Tester) AddPod(p *pod.Pod) {
 		},
 		meta.CreateOptions{},
 	)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 }

@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustPlatforms(x context.Context) []*platform.Platform {
 	result, e := c.Platforms(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

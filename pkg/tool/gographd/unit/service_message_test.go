@@ -20,7 +20,7 @@ func TestChannelHistoryByNames(t *testing.T) {
 		"lunch",
 		0,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, messages)
 	assert.String(t, "lunch at noon?", messages[0].Text)
 }
@@ -43,7 +43,7 @@ func TestThreadRepliesByIdentifier(t *testing.T) {
 		"100",
 		0,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, replies)
 	assert.String(t, "yes", replies[0].Text)
 }
@@ -65,7 +65,7 @@ func TestChatHistoryByIdentifier(t *testing.T) {
 	o := service_tester.New(t)
 	o.Seed()
 	messages, e := o.Service().ChatHistory(t.Context(), "19:alpha@thread.v2", 0)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, messages)
 	assert.String(t, "Kilo", messages[0].Author)
 }
@@ -90,10 +90,10 @@ func TestChatMessageSent(t *testing.T) {
 		"on it",
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "on it", sent.Text)
 	messages, f := o.Service().ChatHistory(t.Context(), "19:alpha@thread.v2", 0)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 2, messages)
 }
 
@@ -134,7 +134,7 @@ func TestChatMessageMentionResolvedByName(t *testing.T) {
 		"@juliett lima busy?",
 		[]string{"juliett lima"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "@Juliett Lima busy?", sent.Text)
 	assert.Count(t, 1, o.Source.Mentioned)
 	assert.String(t, "user-9", o.Source.Mentioned[0].User)
@@ -158,6 +158,6 @@ func TestChatsLimited(t *testing.T) {
 	o.Seed()
 	o.Source.AddChat(chat.New("19:beta@thread.v2", "oneOnOne"))
 	chats, e := o.Service().Chats(t.Context(), 1)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, chats)
 }

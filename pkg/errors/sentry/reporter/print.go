@@ -26,7 +26,7 @@ func (r *Reporter) print(
 			k,
 			context[k],
 		)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 
 	all := frames(2)
@@ -50,7 +50,7 @@ func (r *Reporter) print(
 			r.location(f),
 			r.paint(color.FgYellow, functionName(f.Function)),
 		)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 
 	if rest := all[shown:]; len(rest) > 0 {
@@ -58,5 +58,5 @@ func (r *Reporter) print(
 	}
 
 	_, e := r.output.Write([]byte(b.String()))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

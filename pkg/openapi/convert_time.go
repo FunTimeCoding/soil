@@ -8,7 +8,7 @@ import (
 
 func ConvertTime(t *strfmt.DateTime) *time.Time {
 	result, e := time.Parse(time.RFC3339, t.String())
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return &result
 }

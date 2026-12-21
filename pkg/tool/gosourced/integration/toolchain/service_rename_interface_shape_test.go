@@ -24,7 +24,7 @@ func TestRenameOfInterfaceMethodDropsShapeOnlySatisfaction(t *testing.T) {
 		"Closer",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(
 		t,
@@ -68,7 +68,7 @@ func TestRenameOfInterfaceMethodBlockedWhereHolderReachesInterface(t *testing.T)
 		"Closer",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(
 		t,
 		r,

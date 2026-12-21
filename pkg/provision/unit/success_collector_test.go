@@ -61,7 +61,7 @@ func TestSuccessCollectorReadsLoopScopes(t *testing.T) {
 	)
 }
 
-func TestRecentWithStatusKeepsOnlyThatStatus(t *testing.T) {
+func TestRecentKeepsOnlyGivenStatus(t *testing.T) {
 	m := lite.NewMemory()
 	t.Cleanup(func() { relational.CloseMapper(m) })
 	migrate.AutoMigrate(m, "runs")
@@ -77,8 +77,11 @@ func TestRecentWithStatusKeepsOnlyThatStatus(t *testing.T) {
 		s.Create(r)
 	}
 
-	failed, e := s.RecentWithStatus(10, constant.StoreStatusError)
-	assert.FatalOnError(t, e)
+	failed, e := s.Recent(10, constant.StoreStatusError)
+	assert.NoError(t, e)
 	assert.Count(t, 1, failed)
 	assert.String(t, "error", failed[0].Status)
+	every, f := s.Recent(10, "")
+	assert.NoError(t, f)
+	assert.Count(t, 3, every)
 }

@@ -15,9 +15,9 @@ func Watcher() {
 	system.MakeDirectory(directory)
 	console.Format("watching: %s\n", directory)
 	w, e := fsnotify.NewWatcher()
-	errors.PanicOnError(e)
-	defer func() { errors.PanicOnError(w.Close()) }()
-	errors.PanicOnError(w.Add(directory))
+	errors.Panic(e)
+	defer func() { errors.Panic(w.Close()) }()
+	errors.Panic(w.Add(directory))
 	console.Format(
 		"ready - create, modify, rename, or delete files in the directory\n\n",
 	)

@@ -7,7 +7,7 @@ import (
 
 func (d *Database) RowValues(r pgx.Rows) []any {
 	result, e := r.Values()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

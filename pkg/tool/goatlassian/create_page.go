@@ -39,8 +39,8 @@ func createPage(
 		"",
 		"parent page identifier (required)",
 	)
-	errors.PanicOnError(result.MarkFlagRequired("space"))
-	errors.PanicOnError(result.MarkFlagRequired("parent"))
+	errors.Panic(result.MarkFlagRequired("space"))
+	errors.Panic(result.MarkFlagRequired("parent"))
 
 	return result
 }

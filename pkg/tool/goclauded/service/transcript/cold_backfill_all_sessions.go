@@ -9,7 +9,7 @@ import (
 func (s *Service) ColdBackfillAllSessions() *backfill_result.Result {
 	r := backfill_result.New()
 	sessions, e := s.store.AllSessions(0, 0)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	for _, entry := range sessions {
 		if !system.FileExists(s.transcriptPath(entry.Identifier)) {

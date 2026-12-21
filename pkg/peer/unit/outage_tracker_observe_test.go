@@ -39,10 +39,10 @@ func TestTriageHandsBackWhatIsNotOutage(t *testing.T) {
 	r := outage_tracker.New(memory.New())
 	down, real := r.Triage("sentry", syscall.ECONNREFUSED)
 	assert.NotNil(t, down)
-	assert.FatalOnError(t, real)
+	assert.NoError(t, real)
 	again, quiet := r.Triage("sentry", syscall.ECONNREFUSED)
 	assert.Nil(t, again)
-	assert.FatalOnError(t, quiet)
+	assert.NoError(t, quiet)
 	refused := not_found.New("issue", "GO-1")
 	none, back := r.Triage("sentry", refused)
 	assert.Nil(t, none)
@@ -50,7 +50,7 @@ func TestTriageHandsBackWhatIsNotOutage(t *testing.T) {
 	up, clean := r.Triage("sentry", nil)
 	assert.FatalNotNil(t, up)
 	assert.False(t, up.Down)
-	assert.FatalOnError(t, clean)
+	assert.NoError(t, clean)
 }
 
 func TestTriageHandsBackRemediableOverItsConnectionCause(t *testing.T) {

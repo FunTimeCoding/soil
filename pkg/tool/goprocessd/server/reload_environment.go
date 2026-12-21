@@ -9,7 +9,7 @@ func (s *Server) ReloadEnvironment(
 	x context.Context,
 	_ server.ReloadEnvironmentRequestObject,
 ) (server.ReloadEnvironmentResponseObject, error) {
-	if e := s.service.ReloadEnvironment(); e != nil {
+	if e := s.service.ReloadEnvironment(x); e != nil {
 		return server.ReloadEnvironment500JSONResponse(*s.answer(x, e)), nil
 	}
 

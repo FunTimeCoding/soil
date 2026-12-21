@@ -32,9 +32,9 @@ func (s *Service) CheckRefresh(
 		return oauth2.ErrServerError.WithWrap(e)
 	}
 
-	signedIn := session.IDTokenClaims().GetAuthTimeSafe()
+	authenticationTime := session.IDTokenClaims().GetAuthTimeSafe()
 
-	if u != nil && s.clock().Sub(signedIn) <= constant.AuthenticationAbsoluteTimeToLive {
+	if u != nil && s.clock().Sub(authenticationTime) <= constant.AuthenticationAbsoluteTimeToLive {
 		return nil
 	}
 
@@ -43,6 +43,6 @@ func (s *Service) CheckRefresh(
 	}
 
 	return oauth2.ErrInvalidGrant.WithHint(
-		"the sign-in behind this refresh token has ended",
+		"the authentication behind this refresh token has ended",
 	)
 }

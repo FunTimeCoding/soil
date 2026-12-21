@@ -6,5 +6,5 @@ import (
 )
 
 func (s *Store) Create(r *run.Run) {
-	errors.PanicOnError(s.mapper.Table(s.tableName).Create(r).Error)
+	errors.Panic(s.mapper.Table(s.tableName).Create(r).Error)
 }

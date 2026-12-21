@@ -22,7 +22,7 @@ func TestGridPreservesEveryCard(t *testing.T) {
 		[]string{"narrow", "wide"},
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	page := web_tester.New(t).Render(
 		session_page.Grid(s.Service.Decisions(stringsConstant.LowerAlfa)),
 	)
@@ -49,7 +49,7 @@ func TestOpenedCardKeepsItsFormsOutsideLiveRegions(t *testing.T) {
 		[]string{"narrow", "wide"},
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	page := web_tester.New(t).Render(decision_page.Hero(d, "", ""))
 	markup_tester.New(t).AssertCount(2, page, `input[type="text"]`)
 	markup_tester.New(t).AssertCount(0, page, `[sse-swap] input[type="text"]`)

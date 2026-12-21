@@ -15,7 +15,7 @@ func PrepareNetBoot(
 	temporaryDirectory string,
 ) {
 	system.ExtractTarZip(inputArchive, temporaryDirectory)
-	errors.PanicOnError(
+	errors.Panic(
 		os.Rename(
 			configurationPath,
 			join.Absolute(temporaryDirectory, constant.PreseedConfiguration),

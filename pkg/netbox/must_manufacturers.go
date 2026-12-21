@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustManufacturers(x context.Context) []*manufacturer.Manufacturer {
 	result, e := c.Manufacturers(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

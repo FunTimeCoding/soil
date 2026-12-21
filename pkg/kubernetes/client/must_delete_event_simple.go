@@ -7,5 +7,5 @@ import (
 )
 
 func (c *Client) MustDeleteEventSimple(x context.Context, v *event.Event) {
-	errors.PanicOnError(c.DeleteEventSimple(x, v))
+	errors.Panic(c.DeleteEventSimple(x, v))
 }

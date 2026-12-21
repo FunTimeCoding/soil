@@ -48,8 +48,5 @@ func TestDaemonHandsOutOpnsenseGuard(t *testing.T) {
 }
 
 func TestWaitAnswersOnceOpnsenseAnswers(t *testing.T) {
-	assert.FatalOnError(
-		t,
-		base.New(t, mock_client.New()).Daemon().Wait(t.Context()),
-	)
+	assert.NoError(t, base.New(t, mock_client.New()).Daemon().Wait(t.Context()))
 }

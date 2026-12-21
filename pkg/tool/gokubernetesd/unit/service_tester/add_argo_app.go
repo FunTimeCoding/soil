@@ -41,5 +41,5 @@ func (t *Tester) AddArgoApp(
 		},
 		v1.CreateOptions{},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

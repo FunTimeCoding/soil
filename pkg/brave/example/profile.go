@@ -11,7 +11,7 @@ import (
 func Profile(x context.Context) {
 	s := settings()
 	profiles, e := brave.Profiles(s)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	for _, p := range profiles {
 		console.Format("Profile: %+v\n", p)

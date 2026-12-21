@@ -12,7 +12,7 @@ func TestDeviceRoleReadsNamedRow(t *testing.T) {
 	s := fixture.NewServer(fixture.NewRecorder())
 	defer s.Close()
 	r, e := netbox_tester.New(t, s.URL).DeviceRole(t.Context(), "oscar")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 10, int(r.Identifier))
 }
 
@@ -28,8 +28,8 @@ func TestDeviceInterfaceReadsWithinDevice(t *testing.T) {
 	defer s.Close()
 	c := netbox_tester.New(t, s.URL)
 	d, e := c.Device(t.Context(), "bravo")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	i, f := c.DeviceInterface(t.Context(), d, "lima")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 8, int(i.Identifier))
 }

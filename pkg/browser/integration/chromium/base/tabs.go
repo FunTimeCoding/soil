@@ -13,13 +13,13 @@ import (
 
 func (s *Stack) tabs() []*tab.Tab {
 	r := requester.New(locator.New("localhost").Port(s.Port).Insecure()).
-		WithClient(s.pool.Client())
+		WithClient(s.pool.ExchangeClient())
 	defer r.Close()
 	b, e := r.Bytes(
 		context.Background(),
 		request.Get(constant.ChromiumNotationPath),
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	var result []*tab.Tab
 	notation.MustDecode(string(b), &result, true)
 

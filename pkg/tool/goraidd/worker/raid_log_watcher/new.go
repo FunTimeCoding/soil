@@ -5,6 +5,7 @@ import (
 	"github.com/fsnotify/fsnotify"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/recovery"
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/lifecycle/cancel_scope"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 )
 
@@ -18,8 +19,6 @@ func New(
 	r face.Reporter,
 	prepare ...func(context.Context) []error,
 ) *Watcher {
-	x, cancel := context.WithCancel(context.Background())
-
 	return &Watcher{
 		handle:   handle,
 		paths:    paths,
@@ -27,7 +26,6 @@ func New(
 		logger:   l,
 		reporter: r,
 		recovery: recovery.New(l, r),
-		context:  x,
-		cancel:   cancel,
+		scope:    cancel_scope.New(),
 	}
 }

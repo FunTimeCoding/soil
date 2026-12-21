@@ -8,7 +8,7 @@ import (
 
 func (c *Client) Account(x context.Context) *account.GetResult {
 	result, e := c.userClient.Account.Get(x, &account.GetRequest{})
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

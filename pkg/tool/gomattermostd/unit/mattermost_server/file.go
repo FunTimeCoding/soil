@@ -24,7 +24,7 @@ func File(m *http.ServeMux) {
 			_ *http.Request,
 		) {
 			_, e := w.Write([]byte("alfa"))
-			errors.PanicOnError(e)
+			errors.Panic(e)
 		},
 	)
 }

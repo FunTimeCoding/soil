@@ -7,6 +7,6 @@ import (
 
 func CloseMapper(m *gorm.DB) {
 	d, e := m.DB()
-	errors.PanicOnError(e)
-	errors.PanicOnError(d.Close())
+	errors.Panic(e)
+	errors.Panic(d.Close())
 }

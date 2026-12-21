@@ -23,7 +23,7 @@ func TestScoresShowOnPagesRestAndTools(t *testing.T) {
 	c := s.SecurityClient()
 	x := t.Context()
 	candidate := "8.6.1-1"
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.PutSystem(
 			x,
@@ -53,14 +53,14 @@ func TestScoresShowOnPagesRestAndTools(t *testing.T) {
 		},
 	)
 	d, e := c.GetSystemFindings(x, "romeo")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Float(t, 10.0, *d.Findings[0].Score)
 	assert.String(t, "CRITICAL", *d.Findings[0].Severity)
 	u, f := c.ListUpgrades(x, nil)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Float(t, 10.0, u.Groups[0].TopScore)
 	a, g := c.GetAffectedSystems(x, vulnerabilityConstant.FixtureIdentifier)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Float(t, 10.0, *a.Score)
 	status := s.Tools().MustCallToolNotation(
 		constant.GetScoreStatus,

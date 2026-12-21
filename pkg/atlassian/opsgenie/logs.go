@@ -11,7 +11,7 @@ func (c *Client) Logs(x context.Context, marker string) []logs.Log {
 		x,
 		&logs.ListLogFilesRequest{Marker: marker},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return r.Logs
 }

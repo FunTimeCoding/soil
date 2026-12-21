@@ -13,16 +13,16 @@ func (c *Client) stopDriver() {
 	}
 
 	group := -1 * c.driver.Pid()
-	errors.LogOnError(unix.Kill(group, unix.SIGTERM))
+	errors.Log(unix.Kill(group, unix.SIGTERM))
 	exited := make(chan error, 1)
 	go func() { exited <- c.driver.Wait() }()
 
 	select {
 	case e := <-exited:
-		errors.LogOnError(signaledExit(e))
+		errors.Log(signaledExit(e))
 	case <-time.After(constant.LadybirdDriverStop):
-		errors.LogOnError(unix.Kill(group, unix.SIGKILL))
-		errors.LogOnError(signaledExit(<-exited))
+		errors.Log(unix.Kill(group, unix.SIGKILL))
+		errors.Log(signaledExit(<-exited))
 	}
 
 	c.driver = nil

@@ -16,7 +16,7 @@ func (r *Relay) accept() {
 		}
 
 		u, f := net.Dial(systemConstant.Transmission, r.target)
-		errors.PanicOnError(f)
+		errors.Panic(f)
 		frozen := &atomic.Bool{}
 		r.mutex.Lock()
 		r.frozen = append(r.frozen, frozen)

@@ -30,9 +30,9 @@ func (r *Repository) Routes(directory string) ([]string, bool) {
 	}
 
 	b, e := os.ReadFile(p)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	var s repository_specification.Specification
-	errors.PanicOnError(yaml.Unmarshal(b, &s))
+	errors.Panic(yaml.Unmarshal(b, &s))
 	paths := slices.Sorted(maps.Keys(s.Paths))
 	r.routes[directory] = paths
 

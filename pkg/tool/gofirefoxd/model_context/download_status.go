@@ -12,7 +12,7 @@ func (s *Server) DownloadStatus(
 	_ mcp.CallToolRequest,
 	a argument.DownloadStatus,
 ) (*mcp.CallToolResult, error) {
-	v, e := s.service.DownloadStatus(int(a.DownloadIdentifier))
+	v, e := s.service.DownloadStatus(x, int(a.DownloadIdentifier))
 
 	if e != nil {
 		return s.answer(x, e)

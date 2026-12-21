@@ -7,7 +7,7 @@ import (
 
 func (s *Store) ListSummaries() []summary.Summary {
 	var result []summary.Summary
-	errors.PanicOnError(s.database.Find(&result).Error)
+	errors.Panic(s.database.Find(&result).Error)
 
 	return result
 }

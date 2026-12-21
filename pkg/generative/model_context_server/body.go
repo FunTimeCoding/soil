@@ -15,7 +15,7 @@ func (s *Server) Body(
 	r := s.exchange(t, s.UnsignedRequester(t), s.Target(target))
 	defer errors.PanicClose(r.Body)
 	b, f := io.ReadAll(r.Body)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 
 	return string(b)
 }

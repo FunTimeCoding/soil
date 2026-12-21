@@ -11,7 +11,7 @@ func literal(
 	document ast.Node,
 ) []bool {
 	result := make([]bool, len(source))
-	errors.PanicOnError(
+	errors.Panic(
 		ast.Walk(
 			document,
 			func(

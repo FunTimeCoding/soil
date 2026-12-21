@@ -31,7 +31,7 @@ func TestCredentialFillHandsPassword(t *testing.T) {
 		constant.CredentialReceive,
 		`{"type":"string","value":"filled"}`,
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Service().Credential(
 			t.Context(),
@@ -59,7 +59,7 @@ func TestCredentialUntrustedFillValidation(t *testing.T) {
 
 func TestCredentialFillAfterHostChangeValidation(t *testing.T) {
 	o := service_tester.New(t).Offers()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Client.Navigate(t.Context(), "alfa", "https://other.example/"),
 	)
@@ -99,6 +99,6 @@ func TestCredentialOtherChannelIgnored(t *testing.T) {
 	r.Parameters = []byte(
 		`{"channel":"other","data":{"type":"string","value":"{}"},"source":{"context":"alfa"}}`,
 	)
-	assert.FatalOnError(t, o.Service().Credential(t.Context(), r))
+	assert.NoError(t, o.Service().Credential(t.Context(), r))
 	assert.Count(t, 0, o.Client.Calls())
 }

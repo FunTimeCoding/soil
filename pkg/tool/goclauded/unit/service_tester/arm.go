@@ -6,5 +6,5 @@ func (o *Tester) Arm(
 	sessionIdentifier string,
 	grace string,
 ) {
-	assert.FatalOnError(o.t, o.Cruise.Set(sessionIdentifier, grace))
+	assert.NoError(o.t, o.Cruise.Set(sessionIdentifier, grace))
 }

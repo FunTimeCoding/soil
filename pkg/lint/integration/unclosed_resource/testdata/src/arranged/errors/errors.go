@@ -7,3 +7,9 @@ func PanicClose(c io.Closer) {
 		panic(e)
 	}
 }
+
+func Panic(e error) {
+	if e != nil {
+		panic(e)
+	}
+}

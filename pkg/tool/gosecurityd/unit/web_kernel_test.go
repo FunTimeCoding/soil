@@ -27,7 +27,7 @@ func TestKernelShowsOnPages(t *testing.T) {
 	kernel := "9.12.38+deb12-amd64"
 	candidate := "9.12.95-1~bpo12+1"
 	lists := time.Date(2026, time.November, 19, 6, 0, 0, 0, time.UTC)
-	offers := []client.KernelOffer{
+	versions := []client.PolicyVersion{
 		{
 			Version:  "9.12.95-1~bpo12+1",
 			Priority: 100,
@@ -36,16 +36,16 @@ func TestKernelShowsOnPages(t *testing.T) {
 			},
 		},
 	}
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.PutSystem(
 			x,
 			"quebec",
 			client.SystemSnapshot{
-				Release:      "bookworm",
-				Kernel:       &kernel,
-				ListsUpdated: &lists,
-				KernelOffers: &offers,
+				Release:        "bookworm",
+				Kernel:         &kernel,
+				ListsUpdated:   &lists,
+				KernelVersions: &versions,
 				Packages: []*client.InstalledPackage{
 					{
 						Name:          "linux-image-9.12.38+deb12-amd64",
@@ -73,11 +73,11 @@ func TestKernelShowsOnPages(t *testing.T) {
 		},
 	)
 	d, e := c.GetSystemFindings(x, "quebec")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "upgrade and reboot", d.Summary.KernelState)
 	assert.Integer(t, 1, d.Summary.KernelWithFix)
 	assert.Time(t, lists, *d.Summary.ListsUpdated)
-	assert.Count(t, 1, *d.Summary.KernelOffers)
+	assert.Count(t, 1, *d.Summary.KernelVersions)
 	v := s.Served()
 	detail := v.Body(t, "/system?name=quebec")
 	assert.StringContains(t, "9.12.38-1~bpo12+1", detail)

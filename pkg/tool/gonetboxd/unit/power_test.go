@@ -20,14 +20,14 @@ func TestPowerCableShowsOnOutletList(t *testing.T) {
 		"alfa",
 		client.CreatePowerOutletRequest{Name: "charlie"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusCreated, outlet.StatusCode())
 	port, e := c.CreatePowerPortWithResponse(
 		x,
 		"bravo",
 		client.CreatePowerPortRequest{Name: "delta"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusCreated, port.StatusCode())
 	cable, e := c.CreatePowerCableWithResponse(
 		x,
@@ -38,10 +38,10 @@ func TestPowerCableShowsOnOutletList(t *testing.T) {
 			Port:         "delta",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusCreated, cable.StatusCode())
 	listed, e := c.ListPowerOutletsWithResponse(x, "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, listed.StatusCode())
 	assert.Count(t, 1, *listed.JSON200)
 	o := (*listed.JSON200)[0]
@@ -61,9 +61,9 @@ func TestUnpluggedOutletListedWithoutConnection(t *testing.T) {
 		"alfa",
 		client.CreatePowerOutletRequest{Name: "charlie"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	listed, e := c.ListPowerOutletsWithResponse(x, "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, *listed.JSON200)
 	assert.Nil(t, (*listed.JSON200)[0].ConnectedDevice)
 }
@@ -79,7 +79,7 @@ func TestPowerCableToMissingPortNotFound(t *testing.T) {
 		"alfa",
 		client.CreatePowerOutletRequest{Name: "charlie"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	cable, e := c.CreatePowerCableWithResponse(
 		x,
 		client.CreatePowerCableRequest{
@@ -89,7 +89,7 @@ func TestPowerCableToMissingPortNotFound(t *testing.T) {
 			Port:         "delta",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, cable.StatusCode())
 	assert.Count(t, 0, s.Reporter.Events())
 }

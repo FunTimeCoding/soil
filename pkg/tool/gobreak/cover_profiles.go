@@ -12,7 +12,7 @@ func coverProfiles(path string) []*cover.Profile {
 	}
 
 	result, e := cover.ParseProfiles(path)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

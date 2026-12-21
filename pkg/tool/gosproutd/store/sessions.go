@@ -9,7 +9,7 @@ import (
 
 func (s *Store) Sessions() []*session.Session {
 	var decisions []*decision.Decision
-	errors.PanicOnError(
+	errors.Panic(
 		s.mapper.Order(constant.IdentifierColumn).Find(&decisions).Error,
 	)
 	index := map[string]*session.Session{}

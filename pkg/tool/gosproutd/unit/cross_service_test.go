@@ -80,17 +80,17 @@ func TestSproutReachesCoordinator(t *testing.T) {
 	s := cross_service_tester.New(t)
 	s.Goclauded.NewSession()
 	targets, e := s.Coordinator.RecentSessions(t.Context(), 10)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, len(targets) > 0)
 }
 
 func TestCoordinatorSeesOnlyItsOwnSessions(t *testing.T) {
 	s := cross_service_tester.New(t)
 	before, e := s.Coordinator.RecentSessions(t.Context(), 10)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	s.Goclauded.NewSession()
 	after, f := s.Coordinator.RecentSessions(t.Context(), 10)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, len(before)+1, len(after))
 }
 
@@ -104,7 +104,7 @@ func TestQueueAndCoordinatorKeepSeparateClocks(t *testing.T) {
 		nil,
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	s.Advance(time.Hour)
 	s.Service.Decide(d.Identifier, constant.InputKindChoice, "narrow")
 	decided := s.Service.Decisions(stringsConstant.LowerAlfa)[0].InputTime

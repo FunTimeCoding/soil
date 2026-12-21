@@ -26,6 +26,7 @@ const (
 const (
 	ProcessKind        = "managed process"
 	WaveAlreadyRunning = "restart wave already running"
+	NotRunning         = "the supervisor is not running"
 	ProcfileScope      = "procfile"
 	EnvironmentScope   = "environment"
 )

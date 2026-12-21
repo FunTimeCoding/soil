@@ -24,7 +24,7 @@ func TestWebService(t *testing.T) {
 			Outcome: "success",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, post.StatusCode())
 	assert.NotNil(t, post.JSON200)
 	_, e = c.PostEventWithResponse(
@@ -36,19 +36,19 @@ func TestWebService(t *testing.T) {
 			Outcome: "success",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	events, e := c.GetEventsWithResponse(x, &client.GetEventsParams{})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, events.StatusCode())
 	assert.Count(t, 2, *events.JSON200)
 	filtered, e := c.GetEventsWithResponse(
 		x,
 		&client.GetEventsParams{Tool: new("save_memory")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, *filtered.JSON200)
 	summary, e := c.GetSummaryWithResponse(x, &client.GetSummaryParams{})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, summary.StatusCode())
 	assert.NotEmpty(t, *summary.JSON200)
 }
@@ -66,18 +66,18 @@ func TestIngestOperationNotRecorded(t *testing.T) {
 			Outcome: "success",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	summary, e := c.GetSummaryWithResponse(x, &client.GetSummaryParams{})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, summary.StatusCode())
 	ingest := query_option.New()
 	ingest.Tool = constant.IngestOperation
 	ingested, f := o.Store().Recent(ingest)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 0, ingested)
 	summaries := query_option.New()
 	summaries.Tool = "GetSummary"
 	recorded, g := o.Store().Recent(summaries)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 1, recorded)
 }

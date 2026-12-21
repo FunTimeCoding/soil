@@ -23,7 +23,7 @@ func (s *Server) retry(
 	requested := queryInteger(r, argumentConstant.Job)
 	x := r.Context()
 	replacement, e := s.service.Retry(x, instance, project, requested)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	s.view.RenderFragment(
 		w,
 		s.detailRegion(x, instance, project, pipeline, replacement.Identifier),

@@ -8,7 +8,7 @@ import (
 func parseHex(hex string) (int, int, int) {
 	var r, g, b int
 	_, e := fmt.Sscanf(hex, "#%02x%02x%02x", &r, &g, &b)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return r, g, b
 }

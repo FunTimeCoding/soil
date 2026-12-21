@@ -16,7 +16,7 @@ func (s *Server) AddOffersActor() bool {
 		}
 
 		schema, e := json.Marshal(tool.InputSchema)
-		assert.FatalOnError(s.t, e)
+		assert.NoError(s.t, e)
 
 		return strings.Contains(string(schema), `"actor"`)
 	}

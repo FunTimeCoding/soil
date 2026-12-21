@@ -12,4 +12,4 @@ func FatalNotNil(t *testing.T, actual any) {}
 
 func Error(t *testing.T, actual error) {}
 
-func FatalOnError(t *testing.T, e error) {}
+func NoError(t *testing.T, e error) {}

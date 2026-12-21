@@ -25,7 +25,7 @@ func TestRefreshLoadsTracker(t *testing.T) {
 	s := o.Debian()
 	assert.Count(t, 0, s.Refresh(t.Context()))
 	r, e := s.Status(vulnerabilityConstant.FixtureIdentifier, "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "CVE-2099-00001", r.Identifier)
 	assert.Count(t, 2, r.Statuses)
 }
@@ -36,7 +36,7 @@ func TestReleaseNarrowsStatuses(t *testing.T) {
 	s := o.Debian()
 	assert.Count(t, 0, s.Refresh(t.Context()))
 	r, e := s.Status(vulnerabilityConstant.FixtureIdentifier, "trixie")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, r.Statuses)
 	assert.String(t, "trixie", r.Statuses[0].Release)
 }
@@ -54,7 +54,7 @@ func TestListedReleaseWithoutEntryAnswersEmpty(t *testing.T) {
 	s := o.Debian()
 	assert.Count(t, 0, s.Refresh(t.Context()))
 	r, e := s.Status(vulnerabilityConstant.FixtureIdentifier, "sid")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, r.Statuses)
 }
 
@@ -87,7 +87,7 @@ func TestRefreshSwapsInNewTracker(t *testing.T) {
 	o.SecurityTracker.SeedKnown()
 	assert.Count(t, 0, s.Refresh(t.Context()))
 	r, e := s.Status(vulnerabilityConstant.FixtureIdentifier, "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, r.Statuses)
 }
 
@@ -99,7 +99,7 @@ func TestFailedRefreshKeepsPreviousTracker(t *testing.T) {
 	o.SecurityTracker.Fail(errors.New("charlie"))
 	assert.Count(t, 1, s.Refresh(t.Context()))
 	r, e := s.Status(vulnerabilityConstant.FixtureIdentifier, "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, r.Statuses)
 }
 

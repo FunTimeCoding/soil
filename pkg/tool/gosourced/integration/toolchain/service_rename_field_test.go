@@ -18,7 +18,7 @@ func TestRenameField(t *testing.T) {
 		"Store",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	store := o.Read("pkg/target/store.go")
 	assert.StringContains(t, "requester string", store)
@@ -40,7 +40,7 @@ func TestRenameExportedFieldAcrossPackages(t *testing.T) {
 		"Store",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	describe := o.Read("pkg/target/describe.go")
 	assert.StringContains(t, "s.api + s.Title", describe)
@@ -60,7 +60,7 @@ func TestRenameFieldCollidesWithField(t *testing.T) {
 		"Store",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "field Name already exists")
 }
@@ -76,7 +76,7 @@ func TestRenameFieldCollidesWithMethod(t *testing.T) {
 		"Store",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "method Describe already exists")
 }
@@ -92,7 +92,7 @@ func TestRenameEmbeddedFieldRefused(t *testing.T) {
 		"Store",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "embedded field")
 	store := o.Read("pkg/target/store.go")
@@ -110,7 +110,7 @@ func TestRenameFieldToUnexportedBlockedByCrossPackage(t *testing.T) {
 		"Store",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(t, r, "would lose access")
 }
 
@@ -122,7 +122,7 @@ func TestFindReferencesField(t *testing.T) {
 		"api",
 		"Store",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.Integer(t, 2, references.Total)
 	assert.String(t, "pkg/target/describe.go", references.Locations[0].File)
@@ -139,7 +139,7 @@ func TestChangeVisibilityField(t *testing.T) {
 		"Store",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	constructor := o.Read("pkg/target/new.go")
 	assert.StringContains(t, "&Store{Api: api}", constructor)

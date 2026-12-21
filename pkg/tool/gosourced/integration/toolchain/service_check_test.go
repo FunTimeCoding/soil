@@ -38,7 +38,7 @@ func TestCheckSeesChangeAnotherCallRefreshed(t *testing.T) {
 		return testutil.CaptureStdout(
 			func() {
 				r, e := s.Check.Check(t.Context(), o)
-				assert.FatalOnError(t, e)
+				assert.NoError(t, e)
 				gocheck.Print(r, false)
 			},
 		)

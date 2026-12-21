@@ -15,7 +15,7 @@ func Search(
 ) []*conversation.Conversation {
 	t.Helper()
 	result, e := x.Search(query, kinds, 20)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	return result
 }

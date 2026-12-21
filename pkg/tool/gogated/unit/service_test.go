@@ -17,7 +17,7 @@ import (
 func TestOnlySuperUserIsAdministrator(t *testing.T) {
 	b := base.New(t)
 	row, e := b.Store().User(user_query.New().Mail(constant.FixtureMail))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, b.Administrator(row.Identifier))
 	other, f := b.Store().CreateDirectoryUser(
 		"unique-9",
@@ -25,7 +25,7 @@ func TestOnlySuperUserIsAdministrator(t *testing.T) {
 		"other@example.test",
 		"Other",
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.False(t, b.Administrator(other.Identifier))
 	assert.False(t, b.Administrator("missing"))
 	assert.False(t, b.Administrator(""))
@@ -42,10 +42,10 @@ func TestFailingStoreIsNotAnswerAboutAdministrator(t *testing.T) {
 func TestCleanDropsOnlyExpiredLoginSessions(t *testing.T) {
 	b := base.New(t)
 	stale, e := b.Service().CreateLoginSession("stale")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	fresh, f := b.Service().CreateLoginSession("fresh")
-	assert.FatalOnError(t, f)
-	assert.FatalOnError(
+	assert.NoError(t, f)
+	assert.NoError(
 		t,
 		b.Database().Model(login_session.Stub()).
 			Where("identifier = ?", stale).
@@ -56,7 +56,7 @@ func TestCleanDropsOnlyExpiredLoginSessions(t *testing.T) {
 	)
 	assert.Count(t, 0, b.Service().Clean(t.Context()))
 	var rows []login_session.LoginSession
-	assert.FatalOnError(t, b.Database().Find(&rows).Error)
+	assert.NoError(t, b.Database().Find(&rows).Error)
 	assert.Count(t, 1, rows)
 	assert.String(t, fresh, rows[0].Identifier)
 }
@@ -68,6 +68,6 @@ func TestCleanTickReportsEachFailure(t *testing.T) {
 	r := memory.New()
 	owned := operation_clock.New(v.Clean, logger.New(t.Context()), r, time.Hour)
 	defer owned.Close()
-	owned.Poll()
+	owned.Poll(t.Context())
 	assert.Count(t, 5, r.Events())
 }

@@ -32,7 +32,7 @@ func (o *Tester) ArchiveTar(
 			break
 		}
 
-		errors.PanicOnError(e)
+		errors.Panic(e)
 
 		if h.Name == "usr/bin/hello" {
 			foundBinary = true

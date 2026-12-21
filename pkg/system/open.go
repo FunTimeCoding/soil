@@ -7,7 +7,7 @@ import (
 
 func Open(path string) *os.File {
 	result, e := os.Open(path)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

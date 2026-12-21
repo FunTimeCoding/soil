@@ -42,8 +42,8 @@ func edit(x *Context) *cobra.Command {
 	result.Flags().StringVar(&old, "old", "", "text to replace")
 	result.Flags().StringVar(&replacement, "new", "", "replacement text")
 	result.Flags().BoolVar(&all, "all", false, "replace all occurrences")
-	errors.PanicOnError(result.MarkFlagRequired("old"))
-	errors.PanicOnError(result.MarkFlagRequired("new"))
+	errors.Panic(result.MarkFlagRequired("old"))
+	errors.Panic(result.MarkFlagRequired("new"))
 
 	return result
 }

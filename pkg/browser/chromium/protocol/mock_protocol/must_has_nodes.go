@@ -10,7 +10,7 @@ func (p *Protocol) MustHasNodes(
 	s string,
 ) bool {
 	result, e := p.HasNodes(x, s)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

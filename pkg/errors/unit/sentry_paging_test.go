@@ -24,7 +24,7 @@ func TestIssuesFollowsCursorToLastPage(t *testing.T) {
 		"1",
 		constant.PeriodFortnight,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	var identifiers []string
 
 	for _, i := range issues {
@@ -45,7 +45,7 @@ func TestOrganizationsFollowCursorToLastPage(t *testing.T) {
 	organizations, e := sentry_tester.New(t).Client(s.URL).Organizations(
 		t.Context(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	var slugs []string
 
 	for _, o := range organizations {
@@ -59,11 +59,11 @@ func TestSearchIssuesHandsOutNextCursor(t *testing.T) {
 	s := page_server.New(t, `[{"id":"7"}]`, `[{"id":"8"}]`)
 	c := sentry_tester.New(t).Client(s.URL)
 	first, e := c.SearchIssues(t.Context(), "alfa", "", "", 0, "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "7", first.Items[0].Identifier)
 	assert.String(t, "0:1:0", first.Next)
 	second, f := c.SearchIssues(t.Context(), "alfa", "", "", 0, first.Next)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "8", second.Items[0].Identifier)
 	assert.String(t, "", second.Next)
 	assert.Strings(t, []string{"", "0:1:0"}, s.Cursors())
@@ -77,10 +77,10 @@ func TestSearchEventsReadsRowsFromEnvelope(t *testing.T) {
 	)
 	c := sentry_tester.New(t).Client(s.URL)
 	first, e := c.SearchEvents(t.Context(), "alfa", "", "", 0, "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa", first.Items[0].Identifier)
 	second, f := c.SearchEvents(t.Context(), "alfa", "", "", 0, first.Next)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "bravo", second.Items[0].Identifier)
 	assert.String(t, "", second.Next)
 }

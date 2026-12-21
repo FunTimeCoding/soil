@@ -14,7 +14,7 @@ func (c *Client) MustNewIssue(
 	description string,
 ) *jira.Issue {
 	result, e := c.NewIssue(x, projectKey, issueType, summary, description)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

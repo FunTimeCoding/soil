@@ -10,7 +10,7 @@ import (
 func TestUsageListsEveryMethodOfType(t *testing.T) {
 	o := usage_tester.New(t).Prepare()
 	c, e := o.Usage.Usage(o.Directory, "example/pkg/service", "Service")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"store", "clock"}, c.Fields)
 	var names []string
 
@@ -32,7 +32,7 @@ func TestUsageListsEveryMethodOfType(t *testing.T) {
 func TestUsageCountsCallersByKind(t *testing.T) {
 	o := usage_tester.New(t).Prepare()
 	c, e := o.Usage.Usage(o.Directory, "example/pkg/service", "Service")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	place := usage_tester.New(t).Method(c, "Place").Callers
 	assert.Count(t, 3, place)
 	assert.String(
@@ -69,7 +69,7 @@ func TestUsageCountsCallersByKind(t *testing.T) {
 func TestUsageReadsReceiverThroughFreeFunctions(t *testing.T) {
 	o := usage_tester.New(t).Prepare()
 	c, e := o.Usage.Usage(o.Directory, "example/pkg/service", "Service")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	place := usage_tester.New(t).Method(c, "Place")
 	assert.Strings(t, []string{"store"}, place.Fields)
 	assert.Strings(t, []string{"record"}, place.Calls)
@@ -84,7 +84,7 @@ func TestUsageReadsReceiverThroughFreeFunctions(t *testing.T) {
 func TestUsageDerivesTablesFromGormCalls(t *testing.T) {
 	o := usage_tester.New(t).Prepare()
 	c, e := o.Usage.Usage(o.Directory, "example/pkg/service", "Service")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	place := usage_tester.New(t).Method(c, "Place")
 	assert.Strings(t, []string{"orders"}, place.Tables.Read)
 	assert.Count(t, 0, place.Tables.Written)
@@ -104,7 +104,7 @@ func TestUsageDerivesTablesFromGormCalls(t *testing.T) {
 func TestUsageMarksTransaction(t *testing.T) {
 	o := usage_tester.New(t).Prepare()
 	c, e := o.Usage.Usage(o.Directory, "example/pkg/service", "Service")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	settle := usage_tester.New(t).Method(c, "Settle")
 	assert.True(t, settle.Atomically)
 	assert.False(t, settle.TransactionStep)

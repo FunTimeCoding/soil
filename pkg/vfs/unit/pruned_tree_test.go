@@ -36,7 +36,7 @@ func TestPrunedTreeSpeaksFileSystem(t *testing.T) {
 			return e == nil
 		},
 	)
-	assert.FatalOnError(t, fstest.TestFS(tree, "alfa/bravo.go", "echo.md"))
+	assert.NoError(t, fstest.TestFS(tree, "alfa/bravo.go", "echo.md"))
 
 	for _, hidden := range []string{"tmp", "tmp/delta.go", "alfa/nested", "alfa/nested/charlie.go"} {
 		_, e := tree.Stat(hidden)
@@ -44,7 +44,7 @@ func TestPrunedTreeSpeaksFileSystem(t *testing.T) {
 	}
 
 	root, e := tree.ReadDir(soil.CurrentDirectory)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	var names []string
 
 	for _, entry := range root {
@@ -66,7 +66,7 @@ func TestPrunedTreeStacksOverLayerTree(t *testing.T) {
 		},
 	)
 	_, e := tree.Stat("golf/hotel.go")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := tree.Stat("tmp/foxtrot.go")
 	assert.True(t, errors.Is(f, fs.ErrNotExist))
 }

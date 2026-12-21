@@ -10,7 +10,7 @@ import (
 
 func Driver() driver.Driver {
 	d, e := sql.Open(constant.LiteDriverName, "")
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer errors.PanicClose(d)
 
 	return d.Driver()

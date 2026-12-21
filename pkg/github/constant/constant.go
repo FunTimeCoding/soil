@@ -30,6 +30,8 @@ const (
 	Closed = "closed"
 )
 
+const Host = "github.com"
+
 var (
 	Format         = consoleConstant.ExtendedColorFormat.Copy()
 	NotationFormat = option.New()

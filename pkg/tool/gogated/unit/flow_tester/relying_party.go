@@ -25,7 +25,7 @@ func (o *Tester) relyingParty() *relying_server.Server {
 					nil,
 				),
 			)
-			assert.FatalOnError(o.t, e)
+			assert.NoError(o.t, e)
 
 			return r.ClientIdentifier, r.ClientSecret
 		},

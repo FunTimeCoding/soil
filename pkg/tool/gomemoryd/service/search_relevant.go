@@ -3,7 +3,7 @@ package service
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 	goquerydConstant "github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/generated/client"
 )
@@ -13,7 +13,7 @@ func (s *Service) SearchRelevant(
 	query string,
 	limit int,
 	exclude []string,
-) ([]record.SearchResult, error) {
+) ([]memory_record.SearchResult, error) {
 	p := &client.GetSearchParams{
 		Query:      query,
 		Collection: new(constant.DefaultCollection),
@@ -39,7 +39,7 @@ func (s *Service) SearchRelevant(
 	); e != nil {
 		return nil, e
 	}
-	var matches []record.SearchResult
+	var matches []memory_record.SearchResult
 
 	for _, r := range outcome.Results {
 		identifier, f := extractIdentifier(r.Path)
@@ -56,7 +56,7 @@ func (s *Service) SearchRelevant(
 
 		matches = append(
 			matches,
-			record.SearchResult{
+			memory_record.SearchResult{
 				Identifier:  m.Identifier,
 				Name:        m.Name,
 				Content:     m.Content,

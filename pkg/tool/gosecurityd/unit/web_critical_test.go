@@ -39,7 +39,7 @@ func TestScoreFilterOnPagesRestAndTools(t *testing.T) {
 		"romeo":  "8.4.0-1",
 		"sierra": "8.6.0-1",
 	} {
-		assert.FatalOnError(
+		assert.NoError(
 			t,
 			c.PutSystem(
 				x,
@@ -71,24 +71,24 @@ func TestScoreFilterOnPagesRestAndTools(t *testing.T) {
 	)
 	critical := 9.0
 	narrowed, e := c.ListSystems(x, &client.ListSystemsParams{Score: &critical})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, narrowed)
 	assert.String(t, "romeo", narrowed[0].Name)
 	assert.Integer(t, 1, narrowed[0].Critical)
 	assert.Float(t, 9.8, narrowed[0].TopScore)
 	groups, f := c.ListFindings(x, &client.ListFindingsParams{Score: &critical})
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, groups)
 	assert.Float(t, 9.8, *groups[0].Score)
 	assert.Integer(t, 1, groups[0].Count.Upgrade)
 	all, g := c.ListFindings(x, nil)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 2, all)
 	upgrades, h := c.ListUpgrades(
 		x,
 		&client.ListUpgradesParams{Score: &critical},
 	)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.Strings(
 		t,
 		[]string{"CVE-2099-20002"},

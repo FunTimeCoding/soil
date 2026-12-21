@@ -34,7 +34,7 @@ func TestClientTriggerQueuesRunWithChanges(t *testing.T) {
 		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.PostTrigger(
 			t.Context(),
@@ -73,7 +73,7 @@ func TestClientTriggerReachingNoHostSendsEmptyHosts(t *testing.T) {
 		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.PostTrigger(t.Context(), change.New([]string{"alfa"}, nil)),
 	)
@@ -94,12 +94,12 @@ func TestTriggerWithoutHostsFieldCarriesNoHosts(t *testing.T) {
 			web.BearerEditor(generativeConstant.ModelContextTestToken),
 		),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	v, f := c.PostTriggerWithResponse(
 		context.Background(),
 		client.TriggerRequest{Update: true, Changes: []string{"alfa"}},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 202, v.StatusCode())
 	_, present := n.Requests()[0].Parameters[constant.DownstreamHosts]
 	assert.False(t, present)

@@ -34,7 +34,7 @@ func TestProbeToolResolveDefaultsToAddress(t *testing.T) {
 		mcp.CallToolRequest{},
 		argument.Resolve{Name: constant.FixtureDomainName, Server: s.Address()},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, r.IsError)
 	text := r.Content[0].(mcp.TextContent).Text
 	assert.StringContains(t, `"kind": "A"`, text)
@@ -51,7 +51,7 @@ func TestProbeToolConnectTakesPortNumber(t *testing.T) {
 			Port: float64(probe.OpenPort()),
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(
 		t,
 		`"state": "open"`,
@@ -66,7 +66,7 @@ func TestProbeToolPingCountRefusedAsToolError(t *testing.T) {
 		mcp.CallToolRequest{},
 		argument.Ping{Host: constant.LocalhostAddressString, Count: &count},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, r.IsError)
 	assert.StringContains(t, "count 11", r.Content[0].(mcp.TextContent).Text)
 }

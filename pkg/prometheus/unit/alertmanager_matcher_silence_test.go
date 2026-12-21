@@ -16,7 +16,7 @@ func TestMatcherSilencePostsRuleAndMatchers(t *testing.T) {
 	s := silence_server.New(t, "[]")
 	hotel := alertmanager_tester.Rules("Hotel")
 	narrow, e := parse.Matchers(`instance="quebec"`)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := alertmanager_tester.New(t, s.URL).
 		SetMatcherSilence(
 			t.Context(),
@@ -27,7 +27,7 @@ func TestMatcherSilencePostsRuleAndMatchers(t *testing.T) {
 			time.Hour,
 			hotel,
 		)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	posted := s.Posted()
 	assert.Count(t, 1, posted)
 	assert.StringContains(t, `"value":"Hotel"`, posted[0])
@@ -40,7 +40,7 @@ func TestMatcherSilenceExtendsSameSet(t *testing.T) {
 	s := silence_server.New(t, constant.FixtureNarrowedSilences)
 	hotel := alertmanager_tester.Rules("Hotel")
 	narrow, e := parse.Matchers(`instance="quebec"`)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := alertmanager_tester.New(t, s.URL).
 		SetMatcherSilence(
 			t.Context(),
@@ -51,7 +51,7 @@ func TestMatcherSilenceExtendsSameSet(t *testing.T) {
 			time.Hour,
 			hotel,
 		)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.StringContains(t, `"id":"India"`, s.Posted()[0])
 }
 
@@ -59,7 +59,7 @@ func TestMatcherSilenceLeavesOtherInstance(t *testing.T) {
 	s := silence_server.New(t, constant.FixtureNarrowedSilences)
 	hotel := alertmanager_tester.Rules("Hotel")
 	narrow, e := parse.Matchers(`instance="papa"`)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := alertmanager_tester.New(t, s.URL).
 		SetMatcherSilence(
 			t.Context(),
@@ -70,7 +70,7 @@ func TestMatcherSilenceLeavesOtherInstance(t *testing.T) {
 			time.Hour,
 			hotel,
 		)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.StringNotContains(t, `"id"`, s.Posted()[0])
 }
 
@@ -79,7 +79,7 @@ func TestRuleSilenceLeavesNarrowedSilence(t *testing.T) {
 	hotel := alertmanager_tester.Rules("Hotel")
 	_, e := alertmanager_tester.New(t, s.URL, alertmanager.WithAuthor("lima")).
 		SetSilence(t.Context(), "Hotel", "", time.Hour, hotel)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	posted := s.Posted()[0]
 	assert.StringNotContains(t, `"id"`, posted)
 	assert.StringNotContains(t, `"instance"`, posted)
@@ -89,7 +89,7 @@ func TestMatcherSilenceRegexAndNegation(t *testing.T) {
 	s := silence_server.New(t, "[]")
 	hotel := alertmanager_tester.Rules("Hotel")
 	narrow, e := parse.Matchers(`namespace=~"tango|uniform", job!="mike"`)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := alertmanager_tester.New(t, s.URL).
 		SetMatcherSilence(
 			t.Context(),
@@ -100,7 +100,7 @@ func TestMatcherSilenceRegexAndNegation(t *testing.T) {
 			time.Hour,
 			hotel,
 		)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	posted := s.Posted()[0]
 	assert.StringContains(
 		t,
@@ -118,7 +118,7 @@ func TestMatcherSilenceRefusesAlertnameMatcher(t *testing.T) {
 	s := silence_server.New(t, "[]")
 	hotel := alertmanager_tester.Rules("Hotel")
 	narrow, e := parse.Matchers(`alertname="November"`)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := alertmanager_tester.New(t, s.URL).
 		SetMatcherSilence(
 			t.Context(),
@@ -146,7 +146,7 @@ func TestMatcherSilenceNamesAuthorGiven(t *testing.T) {
 			time.Hour,
 			hotel,
 		)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, `"createdBy":"lima"`, s.Posted()[0])
 }
 

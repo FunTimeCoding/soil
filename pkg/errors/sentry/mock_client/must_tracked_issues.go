@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustTrackedIssues(x context.Context) []*issue.Issue {
 	result, e := c.TrackedIssues(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

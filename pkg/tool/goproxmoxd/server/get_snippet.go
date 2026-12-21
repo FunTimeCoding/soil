@@ -28,7 +28,7 @@ func (s *Server) GetSnippet(
 		return server.GetSnippet500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	b, e := s.service.GetSnippet(instance, r.Name)
+	b, e := s.service.GetSnippet(x, instance, r.Name)
 
 	switch {
 	case validation.Is(e):

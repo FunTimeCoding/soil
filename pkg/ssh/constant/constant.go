@@ -4,13 +4,10 @@ const (
 	SocketEnvironment = "SSH_AUTH_SOCK"
 	Port              = 22
 
-	Command                  = "ssh"
-	LocalPortForwardArgument = "-L"
-	NoRemoteCommandArgument  = "-N"
-	BackgroundArgument       = "-f"
-	NoPTYArgument            = "-T"
-	ForcePTYArgument         = "-tt"
-	VerboseArgument          = "-v"
+	Command          = "ssh"
+	NoPTYArgument    = "-T"
+	ForcePTYArgument = "-tt"
+	VerboseArgument  = "-v"
 
 	TerminalType     = "xterm"
 	TerminalHeight   = 25

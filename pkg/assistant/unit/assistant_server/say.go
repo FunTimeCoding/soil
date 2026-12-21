@@ -1,10 +1,14 @@
 package assistant_server
 
-import "github.com/gorilla/websocket"
+import (
+	"context"
+	"github.com/coder/websocket"
+)
 
 func say(
+	x context.Context,
 	c *websocket.Conn,
 	notation string,
 ) error {
-	return c.WriteMessage(websocket.TextMessage, []byte(notation))
+	return c.Write(x, websocket.MessageText, []byte(notation))
 }

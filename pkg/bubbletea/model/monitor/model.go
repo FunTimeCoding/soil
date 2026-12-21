@@ -2,6 +2,7 @@ package monitor
 
 import (
 	"charm.land/bubbles/v2/table"
+	"context"
 	"github.com/funtimecoding/soil/pkg/bubbletea/model/monitor/claim/message"
 	"github.com/funtimecoding/soil/pkg/bubbletea/model/monitor/toast"
 	"github.com/funtimecoding/soil/pkg/bubbletea/types/modal"
@@ -36,4 +37,5 @@ type Model struct {
 	initialResized bool
 	modal          *modal.Modal
 	lastFetch      time.Time
+	context        context.Context
 }

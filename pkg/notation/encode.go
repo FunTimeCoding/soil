@@ -17,7 +17,7 @@ func Encode(
 	}
 
 	b, e := json.Marshal(a, options...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return string(b)
 }

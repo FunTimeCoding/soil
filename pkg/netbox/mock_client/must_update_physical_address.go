@@ -13,7 +13,7 @@ func (c *Client) MustUpdatePhysicalAddress(
 	i *network.Interface,
 ) *physical_address.Address {
 	result, e := c.UpdatePhysicalAddress(x, a, i)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

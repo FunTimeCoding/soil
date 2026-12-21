@@ -19,7 +19,7 @@ func TestItemIsFoundByItsIdentifier(t *testing.T) {
 		t.Context(),
 		"A1B2C3D4-E5F6-0718-293A-4B5C6D7E8F90",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "bravo", i.Name)
 }
 

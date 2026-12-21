@@ -9,7 +9,7 @@ keeps its name.
 
 When letters run out, use a short `<verb>Fail` such as `saveFail`. Needing a
 descriptive error name usually means the function wants splitting, and better
-still is no variable at all: `errors.PanicOnError(call())`.
+still is no variable at all: `errors.Panic(call())`.
 
 On `*Server` methods the receiver is `s` and the `*http.Request` is `q`.
 

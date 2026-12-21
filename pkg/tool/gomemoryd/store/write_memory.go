@@ -2,7 +2,7 @@ package store
 
 import (
 	"database/sql"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/save_option"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/save_option"
 )
 
 func writeMemory(

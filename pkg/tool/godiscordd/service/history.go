@@ -18,8 +18,8 @@ func (s *Service) History(
 		result, e := peer.Guarded(
 			x,
 			s.guard,
-			func(context.Context) ([]*message.Message, error) {
-				return s.discord.RecentMessages(channel, limit)
+			func(y context.Context) ([]*message.Message, error) {
+				return s.discord.RecentMessages(y, channel, limit)
 			},
 		)
 
@@ -29,8 +29,8 @@ func (s *Service) History(
 	result, e := peer.Guarded(
 		x,
 		s.guard,
-		func(context.Context) ([]*message.Message, error) {
-			return s.discord.Messages(channel, since)
+		func(y context.Context) ([]*message.Message, error) {
+			return s.discord.Messages(y, channel, since)
 		},
 	)
 

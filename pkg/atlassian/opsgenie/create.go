@@ -15,7 +15,7 @@ func (c *Client) Create(
 		x,
 		&alert.CreateAlertRequest{User: email, Message: text},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

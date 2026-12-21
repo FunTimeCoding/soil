@@ -9,11 +9,11 @@ import (
 	"net/http"
 )
 
-func (c *Client) createSession() *new_session.Response {
+func (c *Client) createSession(x context.Context) *new_session.Response {
 	result := new_session.NewResponse()
-	errors.PanicOnError(
+	errors.Panic(
 		c.driverRequester().Notation(
-			context.Background(),
+			x,
 			request.New(http.MethodPost, constant.LadybirdSessionRoute).
 				WithNotation(
 					map[string]any{

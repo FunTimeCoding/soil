@@ -2,8 +2,8 @@ package security_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/installed"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/installed_package"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
 )
 
 func (o *Tester) PutFixturePackage(
@@ -13,12 +13,12 @@ func (o *Tester) PutFixturePackage(
 	candidate string,
 ) {
 	o.t.Helper()
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		o.System().Put(
 			system.New(name, release, 0),
-			[]installed.Installed{
-				*installed.New(
+			[]installed_package.Package{
+				*installed_package.New(
 					"libtango5",
 					sourceVersion,
 					"tango-utils",

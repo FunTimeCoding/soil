@@ -9,7 +9,7 @@ import (
 func (s *Server) List(f *merge_request_filter.Filter) []*merge_request.Request {
 	s.t.Helper()
 	result, e := s.client.MergeRequests(s.t.Context(), f)
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 
 	return result
 }

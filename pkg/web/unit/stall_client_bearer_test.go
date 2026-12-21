@@ -16,18 +16,18 @@ func TestStallClientBearerAuthReachesBothViews(t *testing.T) {
 	p := stall_client.New().BearerAuth("alfa").Build()
 	defer p.Close()
 	_, e := requester_tester.New(t, s.URL).
-		WithClient(p.Client()).
+		WithClient(p.ExchangeClient()).
 		Bytes(t.Context(), request.Get(constant.RootPath))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		"Bearer alfa",
 		s.Last().Header.Get(constant.AuthorizationHeader),
 	)
 	_, f := requester_tester.New(t, s.URL).
-		WithClient(p.Halting()).
+		WithClient(p.ManualRedirectClient()).
 		Bytes(t.Context(), request.Get(constant.RootPath))
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 2, s.Count())
 	assert.String(
 		t,
@@ -42,9 +42,9 @@ func TestStallClientVerboseNeverLogsBearer(t *testing.T) {
 	p := stall_client.New().Verbose().BearerAuth("alfa").Build()
 	defer p.Close()
 	_, e := requester_tester.New(t, s.URL).
-		WithClient(p.Client()).
+		WithClient(p.ExchangeClient()).
 		Bytes(t.Context(), request.Get(constant.RootPath))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		"Bearer alfa",

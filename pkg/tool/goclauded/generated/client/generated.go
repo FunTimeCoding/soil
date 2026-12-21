@@ -586,8 +586,11 @@ type TimelineEntry struct {
 type ToolCallEntry struct {
 	Detail     *string `json:"detail,omitempty"`
 	Identifier *string `json:"identifier,omitempty"`
-	Name       string  `json:"name"`
-	Timestamp  string  `json:"timestamp"`
+
+	// Input The call's input as the transcript recorded it, JSON.
+	Input     *string `json:"input,omitempty"`
+	Name      string  `json:"name"`
+	Timestamp string  `json:"timestamp"`
 }
 
 // ToolContextResponse defines model for ToolContextResponse.

@@ -8,7 +8,7 @@ func (o *Tester) PendingQueue(
 ) int64 {
 	o.t.Helper()
 	var result int64
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		o.Store.Database().Raw(
 			`SELECT COUNT(*) FROM queue

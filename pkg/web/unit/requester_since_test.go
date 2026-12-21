@@ -23,7 +23,7 @@ func TestSinceSendsModifiedHeaderAndAcceptsNotModified(t *testing.T) {
 		t.Context(),
 		request.Get("/document").WithConditionalTime(since),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	defer errors.LogClose(r.Body)
 	assert.Integer(t, http.StatusNotModified, r.StatusCode)
 	assert.String(

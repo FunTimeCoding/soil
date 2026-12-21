@@ -16,10 +16,10 @@ func TestWhoamiAndOrganizationsRead(t *testing.T) {
 	c := sentry.NewEnvironment()
 	defer c.Close()
 	u, e := c.Whoami(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, u.Identifier != "")
 	organizations, f := c.Organizations(t.Context())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.NotEmpty(t, organizations)
 }
 

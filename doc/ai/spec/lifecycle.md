@@ -31,20 +31,29 @@ a named field. `unclosed_resource` holds it.
 
 ## Workers
 
-A worker is a `face.Worker`: `Start()` and `Close()`. `Close` ends what the
-worker started - goroutines, tickers, stop channels - and what it built. A
-service or client it was given belongs to whoever built it, and stays open.
+A worker is a `face.Worker`: `Start(x)` and `Close()`. `lifecycle.Run(x)` hands
+every worker the process root, and a worker runs its goroutines on a
+`go:pkg/lifecycle/cancel_scope.Scope` opened on that context in `Start`, so a
+stop reaches them before the lifecycle gets to `Close`
+(`TestTickContextEndsWithStartContext`, `TestCancelledStartEndsRunnerLoop`).
+`Close` ends what the worker started - goroutines, tickers, stop channels - and
+what it built, cancelling the scope itself: tests and starters outside the
+lifecycle close workers whose context is still live. A worker that takes work
+from callers runs it on the scope's `Context`, which answers only between
+`Start` and `Close`, and refuses work outside that window. A service or client
+it was given belongs to whoever built it, and stays open.
 
 `Close` has to be safe on a worker that never started, because the lifecycle
 closes everything registered and tests close workers they only called into. So
-whatever `Close` uses is built in the constructor, not in `Start`. It also has
-to be safe twice: the lifecycle closes a daemon's worker, and the daemon closes
-it again (`service-tool/daemon.md`, Workers). `pkg/operation_clock` builds its
-cancel and its `finished` channel in `New`, so its `Close` holds both:
+whatever `Close` uses is built in the constructor, not in `Start`; a scope
+cancelled before it opens ends the moment it does. It also has to be safe twice:
+the lifecycle closes a daemon's worker, and the daemon closes it again
+(`service-tool/daemon.md`, Workers). `pkg/operation_clock` builds its scope and
+its `finished` channel in `New`, so its `Close` holds both:
 
 ```go
 func (c *Clock) Close() {
-	c.cancel()
+	c.scope.Cancel()
 	c.started.Do(func() { close(c.finished) })
 	<-c.finished
 }
@@ -87,9 +96,9 @@ stay outside any authentication a daemon adds.
 ## Adapting a type
 
 A type becomes a lifecycle worker in three moves. Runtime parameters move into
-the constructor, so `Start()` takes none. A callback passed to `Start` becomes
-an option, such as `WithSubscriber(fn)`, that `Start` reads from the struct. A
-type that owns its own `*http.Server` becomes a route registrar with a
+the constructor, so `Start` takes only the context. A callback passed to `Start`
+becomes an option, such as `WithSubscriber(fn)`, that `Start` reads from the
+struct. A type that owns its own `*http.Server` becomes a route registrar with a
 `Mount(g *guard.Mux)` method, and the lifecycle does the serving.
 
 ## Soil workers

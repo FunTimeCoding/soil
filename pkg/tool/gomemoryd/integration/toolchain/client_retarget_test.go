@@ -23,7 +23,7 @@ func TestClientRoundTripsRetarget(t *testing.T) {
 			Description: "plain",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	reports, f := c.PostReferencesRetarget(
 		t.Context(),
 		move_set.New(
@@ -32,7 +32,7 @@ func TestClientRoundTripsRetarget(t *testing.T) {
 		),
 		true,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, reports)
 	assert.String(t, "plain", reports[0].Name)
 	assert.String(t, "pkg/bravo/run.go", reports[0].Changes[0].New)

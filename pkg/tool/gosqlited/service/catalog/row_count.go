@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/identifier"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/domain/sqlite_identifier"
 )
 
 func (s *Service) rowCount(
@@ -15,7 +15,7 @@ func (s *Service) rowCount(
 	v, e := s.read(
 		x,
 		instance,
-		fmt.Sprintf(constant.RowCountQuery, identifier.Quote(table)),
+		fmt.Sprintf(constant.RowCountQuery, sqlite_identifier.Quote(table)),
 	)
 
 	if e != nil {

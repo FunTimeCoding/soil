@@ -7,7 +7,7 @@ func (o *Tester) Moment(
 	name string,
 	line string,
 ) {
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		o.Event.Moment(o.t.Context(), sessionIdentifier, name, line),
 	)

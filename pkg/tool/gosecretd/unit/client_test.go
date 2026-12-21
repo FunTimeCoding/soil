@@ -22,7 +22,7 @@ import (
 
 func TestClientCoversEveryOperation(t *testing.T) {
 	s, e := server.GetSpec()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	methods := reflect.TypeFor[face.Client]()
 	var missing []string
 
@@ -60,7 +60,7 @@ func TestClientRoundTripsThroughDaemon(t *testing.T) {
 	)
 	defer c.Close()
 	x := t.Context()
-	assert.FatalOnError(t, c.Reachable(x))
+	assert.NoError(t, c.Reachable(x))
 	put, e := c.PutSecret(
 		x,
 		&generated.PutSecretParams{Path: "alfa/bravo"},
@@ -68,13 +68,13 @@ func TestClientRoundTripsThroughDaemon(t *testing.T) {
 			Values: map[string]string{"CHARLIE": "delta-value"},
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"CHARLIE"}, put.Keys)
 	revealed, f := c.RevealSecret(
 		x,
 		&generated.RevealSecretParams{Path: "alfa/bravo", Key: "CHARLIE"},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "delta-value", revealed.Value)
 	_, g := c.ShowSecret(x, &generated.ShowSecretParams{Path: "alfa/missing"})
 	assert.True(t, not_found.Is(g))

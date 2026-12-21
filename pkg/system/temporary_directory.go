@@ -7,7 +7,7 @@ import (
 
 func TemporaryDirectory(pattern string) string {
 	result, e := os.MkdirTemp("", pattern)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

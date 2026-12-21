@@ -13,7 +13,7 @@ func (c *Client) MustFileExists(
 	file string,
 ) bool {
 	result, e := c.FileExists(x, p, branch, file)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

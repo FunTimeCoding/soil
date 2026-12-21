@@ -7,7 +7,7 @@ import (
 
 func unmarshalForm(s string) url.Values {
 	v, e := url.ParseQuery(s)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return v
 }

@@ -10,7 +10,7 @@ import (
 
 func TestCodenameOutputReadsPackagesAndCandidates(t *testing.T) {
 	s, e := probe_snapshot.Parse(security_tester.ProbeFixture("codename"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "trixie", s.Release)
 	assert.String(t, "9.12.48+deb13-amd64", *s.Kernel)
 	assert.Count(t, 4, s.Packages)
@@ -31,27 +31,27 @@ func TestCodenameOutputReadsPackagesAndCandidates(t *testing.T) {
 	assert.False(t, upgradable)
 }
 
-func TestListsDateAndKernelOffersAreRead(t *testing.T) {
+func TestListsDateAndKernelVersionsAreRead(t *testing.T) {
 	s, e := probe_snapshot.Parse(security_tester.ProbeFixture("codename"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Time(t, time.Unix(1763538000, 0).UTC(), *s.ListsUpdated)
-	offers := *s.KernelOffers
-	assert.Count(t, 2, offers)
-	assert.String(t, "9.12.57-1", offers[0].Version)
-	assert.Integer(t, 500, offers[0].Priority)
+	versions := *s.KernelVersions
+	assert.Count(t, 2, versions)
+	assert.String(t, "9.12.57-1", versions[0].Version)
+	assert.Integer(t, 500, versions[0].Priority)
 	assert.Strings(
 		t,
 		[]string{"http://deb.debian.org/debian-security trixie-security/main"},
-		offers[0].Origins,
+		versions[0].Origins,
 	)
-	assert.String(t, "9.12.48-1", offers[1].Version)
+	assert.String(t, "9.12.48-1", versions[1].Version)
 	assert.Strings(
 		t,
 		[]string{
 			"http://deb.debian.org/debian trixie/main",
 			"/var/lib/dpkg/status",
 		},
-		offers[1].Origins,
+		versions[1].Origins,
 	)
 }
 
@@ -59,20 +59,20 @@ func TestMetapackageStateComesFromInstalledLine(t *testing.T) {
 	missing, e := probe_snapshot.Parse(
 		security_tester.ProbeFixture("metapackage-removed"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, *missing.KernelMetapackageInstalled)
 	assert.Strings(
 		t,
 		[]string{"/var/lib/dpkg/status"},
-		(*missing.KernelOffers)[1].Origins,
+		(*missing.KernelVersions)[1].Origins,
 	)
 	present, f := probe_snapshot.Parse(security_tester.ProbeFixture("codename"))
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.True(t, *present.KernelMetapackageInstalled)
 	unreported, g := probe_snapshot.Parse(
 		security_tester.ProbeFixture("red-hat-release"),
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Nil(t, unreported.KernelMetapackageInstalled)
 }
 
@@ -80,26 +80,26 @@ func TestMissingListsAndPolicyLeaveFieldsEmpty(t *testing.T) {
 	s, e := probe_snapshot.Parse(
 		security_tester.ProbeFixture("red-hat-release"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Nil(t, s.ListsUpdated)
-	assert.Nil(t, s.KernelOffers)
+	assert.Nil(t, s.KernelVersions)
 	junk, f := probe_snapshot.Parse(
 		"##release\nID=debian\nVERSION_CODENAME=trixie\n##lists\nsierra\n",
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Nil(t, junk.ListsUpdated)
 	stray, g := probe_snapshot.Parse(
 		"##release\nID=debian\nVERSION_CODENAME=trixie\n##kernel-policy\n        500 http://deb.debian.org/debian trixie/main amd64 Packages\n",
 	)
-	assert.FatalOnError(t, g)
-	assert.Nil(t, stray.KernelOffers)
+	assert.NoError(t, g)
+	assert.Nil(t, stray.KernelVersions)
 }
 
 func TestReleaseWithoutCodenameComesFromVersion(t *testing.T) {
 	s, e := probe_snapshot.Parse(
 		security_tester.ProbeFixture("without-codename"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "kilo", s.Release)
 	assert.Count(t, 1, s.Packages)
 }
@@ -108,7 +108,7 @@ func TestOtherReleaseComesFromIdentifierAndMajor(t *testing.T) {
 	s, e := probe_snapshot.Parse(
 		security_tester.ProbeFixture("other-identifier"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "november7", s.Release)
 	assert.Count(t, 0, s.Packages)
 }
@@ -117,7 +117,7 @@ func TestReleaseWithoutOperatingSystemReleaseReadsRedHatRelease(t *testing.T) {
 	s, e := probe_snapshot.Parse(
 		security_tester.ProbeFixture("red-hat-release"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "mike6", s.Release)
 	assert.String(t, "9.6.0-1.mike6.x86_64", *s.Kernel)
 }

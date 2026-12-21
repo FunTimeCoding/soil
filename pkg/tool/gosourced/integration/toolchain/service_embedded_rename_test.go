@@ -23,7 +23,7 @@ func TestRenameEmbeddedTypeRenamesItsField(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	reported := 0
 
@@ -61,7 +61,7 @@ func TestRenameEmbeddedTypeRefusesCapture(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "Holder already reaches Budget")
 	assert.StringContains(t, "\talfa.Reserve\n", o.Read("pkg/bravo/holder.go"))
@@ -82,7 +82,7 @@ func TestMoveExportingEmbeddedTypeRenamesItsField(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	source := o.Read("pkg/alfa/reserve.go")
 	assert.StringContains(
@@ -109,7 +109,7 @@ func TestExtractTypeExportingEmbeddedTypeRenamesItsField(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	source := o.Read("pkg/alfa/reserve.go")
 	assert.StringContains(
@@ -135,7 +135,7 @@ func TestBackReferenceExportingEmbeddedTypeRenamesItsField(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	source := o.Read("pkg/alfa/reserve.go")
 	assert.StringContains(t, "Holder{Reserve: Reserve{Amount: 1}}", source)

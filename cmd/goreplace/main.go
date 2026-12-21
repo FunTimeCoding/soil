@@ -29,7 +29,7 @@ func main() {
 			a.Parse()
 			path := a.RequiredPositional(0, "FILE")
 			input, e := io.ReadAll(os.Stdin)
-			errors.PanicOnError(e)
+			errors.Panic(e)
 			f := goreplace.Run(
 				path,
 				string(input),

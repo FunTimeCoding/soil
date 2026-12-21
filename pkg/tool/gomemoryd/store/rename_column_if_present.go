@@ -19,5 +19,5 @@ func renameColumnIfPresent(
 	_, e := d.Exec(
 		fmt.Sprintf("ALTER TABLE %s RENAME COLUMN %s TO %s", table, from, to),
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

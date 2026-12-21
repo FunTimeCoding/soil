@@ -35,7 +35,7 @@ func TestPermissionsHoldReportUntilRefresh(t *testing.T) {
 	)
 	x.Store.SetClock(permission_tester.Now())
 	r, e := x.Transcript.Permissions(7)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, r.Prompts)
 	x.Client.AddToolCall(
 		"session-a",
@@ -48,14 +48,14 @@ func TestPermissionsHoldReportUntilRefresh(t *testing.T) {
 		),
 	)
 	r, e = x.Transcript.Permissions(7)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, r.Prompts)
 	r, e = x.Transcript.Permissions(8)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 2, r.Prompts)
 	assert.Count(t, 0, x.Transcript.RefreshReports(t.Context()))
 	r, e = x.Transcript.Permissions(7)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 2, r.Prompts)
 }
 

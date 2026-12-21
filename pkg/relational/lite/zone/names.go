@@ -11,17 +11,17 @@ func names(
 	v ...any,
 ) []string {
 	r, e := t.Query(query, v...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer errors.PanicClose(r)
 	var result []string
 
 	for r.Next() {
 		var name string
-		errors.PanicOnError(r.Scan(&name))
+		errors.Panic(r.Scan(&name))
 		result = append(result, name)
 	}
 
-	errors.PanicOnError(r.Err())
+	errors.Panic(r.Err())
 
 	return result
 }

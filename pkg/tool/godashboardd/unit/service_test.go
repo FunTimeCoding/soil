@@ -16,10 +16,10 @@ import (
 
 func TestClickOnBoardLabelIsCounted(t *testing.T) {
 	v := service_tester.New(t).Service()
-	assert.FatalOnError(t, v.Click("Grafana"))
+	assert.NoError(t, v.Click("Grafana"))
 	assert.True(t, validation.Is(v.Click("Invented")))
 	summaries, e := v.Summaries()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, summaries)
 	assert.String(t, "Grafana", summaries[0].Label)
 }
@@ -27,9 +27,9 @@ func TestClickOnBoardLabelIsCounted(t *testing.T) {
 func TestClickSummaryCarriesClickTime(t *testing.T) {
 	v := service_tester.New(t).Service()
 	before := time.Now().Add(-time.Second)
-	assert.FatalOnError(t, v.Click("Grafana"))
+	assert.NoError(t, v.Click("Grafana"))
 	summaries, e := v.Summaries()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, summaries)
 	assert.True(t, summaries[0].Last.After(before))
 }
@@ -76,7 +76,7 @@ func TestFailingPanelIsReportedAndShownPending(t *testing.T) {
 		time.Hour,
 	)
 	defer owned.Close()
-	owned.Poll()
+	owned.Poll(t.Context())
 	assert.Count(t, 1, s.Reporter.Events())
 	assert.StringContains(
 		t,

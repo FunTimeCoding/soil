@@ -11,7 +11,7 @@ func (x *Extension) Answer(
 	result any,
 ) {
 	b, e := json.Marshal(result)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	x.mutex.Lock()
 	defer x.mutex.Unlock()
 	x.replies[method] = message.NewResultReply(b)

@@ -17,7 +17,7 @@ func migrateModelContextBinding(d *gorm.DB) {
 		return
 	}
 
-	errors.PanicOnError(
+	errors.Panic(
 		d.Exec(
 			fmt.Sprintf(
 				"ALTER TABLE %s DROP COLUMN %s",

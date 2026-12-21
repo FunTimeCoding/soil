@@ -19,12 +19,12 @@ func Message(t *testing.T) string {
 		"INSERT INTO message (from_name, to_name, body, read, created_at) VALUES ('Ash', 'Cedar', 'an answer', 1, '2026-01-01 12:00:00+00:00')",
 		"INSERT INTO queue (callsign, kind, body, consumed, created_at, session_identifier, immediate) VALUES ('Cedar', 'message', 'Ash: an answer', 0, '2026-01-01 12:00:00+00:00', 'session-1', 0)",
 	} {
-		assert.FatalOnError(t, d.Exec(statement).Error)
+		assert.NoError(t, d.Exec(statement).Error)
 	}
 
 	b, e := d.DB()
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(t, b.Close())
+	assert.NoError(t, e)
+	assert.NoError(t, b.Close())
 
 	return path
 }

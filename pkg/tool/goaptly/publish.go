@@ -37,7 +37,7 @@ func publish(
 		"",
 		"Signing passphrase file, as a path on the aptly server",
 	)
-	errors.PanicOnError(result.MarkFlagRequired(constant.PassphraseFileFlag))
+	errors.Panic(result.MarkFlagRequired(constant.PassphraseFileFlag))
 
 	return result
 }

@@ -18,7 +18,7 @@ func (r *run) finish() {
 	}
 
 	changed, e := r.workspace.Commit()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	if len(changed) == 0 {
 		return

@@ -9,13 +9,13 @@ import (
 
 func (d *Transport) RoundTrip(r *http.Request) (*http.Response, error) {
 	request, requestFail := httputil.DumpRequestOut(r, true)
-	errors.PanicOnError(requestFail)
+	errors.Panic(requestFail)
 	log.Printf("REQUEST:\n%s\n", string(request))
 	s, e := d.base.RoundTrip(r)
 
 	if s != nil {
 		response, responseFail := httputil.DumpResponse(s, true)
-		errors.PanicOnError(responseFail)
+		errors.Panic(responseFail)
 		log.Printf("RESPONSE:\n%s\n", string(response))
 	}
 

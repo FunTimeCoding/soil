@@ -40,7 +40,7 @@ func (o *Tester) DirectoryTree(directory string) string {
 			return nil
 		},
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result.String()
 }

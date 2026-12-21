@@ -17,7 +17,7 @@ func FallbackBoolean(
 	}
 
 	v, e := strconv.ParseBool(result)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return v
 }

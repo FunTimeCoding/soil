@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustBoards(x context.Context) []*jira.Board {
 	result, e := c.Boards(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

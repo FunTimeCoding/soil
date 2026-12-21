@@ -2,17 +2,24 @@ package store
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gosproutd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosproutd/store/decision"
 	"github.com/funtimecoding/soil/pkg/tool/gosproutd/store/session_statistic"
+	"gorm.io/gorm"
 )
 
 func (s *Store) SessionStatistics() []*session_statistic.Statistic {
 	var decisions []*decision.Decision
-	errors.PanicOnError(
-		s.mapper.Preload(
-			"Turns",
-		).Order(constant.IdentifierColumn).Find(&decisions).Error,
+	errors.Panic(
+		relational.ReadSnapshot(
+			s.mapper,
+			func(x *gorm.DB) error {
+				return x.Preload(
+					"Turns",
+				).Order(constant.IdentifierColumn).Find(&decisions).Error
+			},
+		),
 	)
 	index := map[string]*session_statistic.Statistic{}
 	var result []*session_statistic.Statistic

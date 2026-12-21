@@ -10,5 +10,5 @@ func (c *Client) MustPush(
 	labels map[string]string,
 	lines ...string,
 ) {
-	errors.PanicOnError(c.Push(x, labels, lines...))
+	errors.Panic(c.Push(x, labels, lines...))
 }

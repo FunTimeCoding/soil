@@ -9,7 +9,7 @@ import (
 
 func (c *Client) Processes() []*process_entry.Entry {
 	list, e := process.Processes()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	var result []*process_entry.Entry
 
 	for _, p := range list {

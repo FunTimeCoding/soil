@@ -14,14 +14,14 @@ func (o *Tester) IdentityClaims(
 		oidc.ClientContext(o.t.Context(), o.server.Served().Client()),
 		o.server.Issuer(),
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	verified, e := p.Verifier(&oidc.Config{ClientID: clientIdentifier}).Verify(
 		o.t.Context(),
 		token,
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	var result Claims
-	assert.FatalOnError(o.t, verified.Claims(&result))
+	assert.NoError(o.t, verified.Claims(&result))
 
 	return &result
 }

@@ -1,9 +1,9 @@
 package response
 
-import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 
 type MemoryDetail struct {
-	record.Memory
-	Related []record.Related `json:"related,omitempty"`
-	History []record.Version `json:"history,omitempty"`
+	memory_record.Memory
+	Related []memory_record.Related `json:"related,omitempty"`
+	History []memory_record.Version `json:"history,omitempty"`
 }

@@ -11,7 +11,7 @@ func (o *Tester) TokenKeyIdentifier(token string) string {
 		token,
 		[]jose.SignatureAlgorithm{jose.RS256},
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return signed.Signatures[0].Header.KeyID
 }

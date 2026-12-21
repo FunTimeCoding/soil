@@ -22,7 +22,7 @@ func TestExtractFunction(t *testing.T) {
 		"FormatName",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	extracted := o.Read("pkg/target/format_name.go")
 	assert.StringContains(t, "func FormatName(", extracted)
@@ -47,7 +47,7 @@ func TestExtractFunctionRemovesUnusedImport(t *testing.T) {
 		"TrimName",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	extracted := o.Read("pkg/target/trim_name.go")
 	assert.StringContains(t, "func TrimName(", extracted)
@@ -69,7 +69,7 @@ func TestExtractFunctionNoImports(t *testing.T) {
 		"PlainName",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	extracted := o.Read("pkg/target/plain_name.go")
 	assert.StringContains(t, "func PlainName(", extracted)
@@ -88,7 +88,7 @@ func TestExtractRenamesSourceWhenOneRemains(t *testing.T) {
 		"FormatName",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.True(t, len(r.Entries) >= 2)
 	extracted := o.Read("pkg/target/format_name.go")
@@ -111,7 +111,7 @@ func TestExtractTypeToFile(t *testing.T) {
 		"Widget",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	extracted := o.Read("pkg/target/widget.go")
 	assert.StringContains(t, "type Widget struct", extracted)
@@ -134,7 +134,7 @@ func TestExtractLeavesTypeWithoutRename(t *testing.T) {
 		"NewWidget",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	source := o.Read("pkg/target/combined.go")
 	assert.StringContains(t, "type Widget struct", source)
@@ -153,7 +153,7 @@ func TestExtractFromTestFileKeepsItsName(t *testing.T) {
 		"newWidget",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	source := o.Read("pkg/target/target_test.go")
 	assert.StringContains(t, "func TestWidgetName(", source)
@@ -172,7 +172,7 @@ func TestExtractFromTestFileCarriesRenamedImport(t *testing.T) {
 		"newWidget",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	extracted := o.Read("pkg/target/new_widget.go")
 	assert.StringContains(t, "func newWidget(", extracted)
@@ -191,7 +191,7 @@ func TestExtractFromTestFileCarriesBuildConstraint(t *testing.T) {
 		"newWidget",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	extracted := o.Read("pkg/target/new_widget.go")
 	assert.Prefix(t, "//go:build ci", extracted)
@@ -209,7 +209,7 @@ func TestExtractResolvesTagGatedDependency(t *testing.T) {
 		"Describe",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	extracted := o.Read("pkg/target/describe.go")
 	assert.StringContains(t, "func Describe(", extracted)

@@ -16,7 +16,7 @@ func TestAptlyAddAcceptsWhatAptlyAdded(t *testing.T) {
 			`{"FailedFiles":[],"Report":{"Warnings":[],"Added":["alfa_1.0.0_amd64 added"],"Removed":[]}}`,
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		aptly_tester.New(t, s.URL).AddToRepository(
 			t.Context(),
@@ -56,7 +56,7 @@ func TestAptlyAddForcesReplacement(t *testing.T) {
 			`{"FailedFiles":[],"Report":{"Warnings":[],"Added":["alfa_1.0.0_amd64 added"],"Removed":["alfa_1.0.0_amd64 removed"]}}`,
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		aptly_tester.New(t, s.URL).AddToRepository(
 			t.Context(),

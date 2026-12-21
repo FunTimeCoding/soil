@@ -11,7 +11,7 @@ func ExtractZipFile(
 	directory string,
 ) {
 	r, e := f.Open()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer errors.PanicClose(r)
 	o := Create(filepath.Join(directory, f.Name))
 	defer errors.PanicClose(o)

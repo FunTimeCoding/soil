@@ -19,7 +19,7 @@ func TestClientListsHypervisorsMachines(t *testing.T) {
 		t.Context(),
 		&client.ListMachinesParams{Instance: new("alfa")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 	assert.String(t, "alfa", v[0].Name)
 }

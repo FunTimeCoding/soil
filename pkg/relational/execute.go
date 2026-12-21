@@ -7,5 +7,5 @@ func (d *Database) Execute(
 	a ...any,
 ) {
 	_, e := d.client.Exec(d.context, sql, a...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

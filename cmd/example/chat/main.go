@@ -11,25 +11,25 @@ import (
 func main() {
 	interrupt.RunDaemon(
 		func(x context.Context) {
-			example.Status()
+			example.Status(x)
 
 			if false {
-				example.Post()
-				example.Latest()
+				example.Post(x)
+				example.Latest(x)
 				mattermost.Posts(x)
 				mattermost.DeleteTwice(x)
 				mattermost.Paging(x)
 				mattermost.Latest(x)
-				example.DeleteLoop()
+				example.DeleteLoop(x)
 				mattermost.Team(x)
 				mattermost.Dialog(x)
 				mattermost.Support(x)
 				mattermost.Post(x)
 				telegram.OllamaSession(x)
 				telegram.OllamaReply(x)
-				telegram.Update()
-				telegram.Echo()
-				telegram.User()
+				telegram.Update(x)
+				telegram.Echo(x)
+				telegram.User(x)
 			}
 		},
 	)

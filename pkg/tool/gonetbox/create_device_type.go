@@ -31,7 +31,7 @@ func createDeviceType(
 		"",
 		"manufacturer name (required)",
 	)
-	errors.PanicOnError(result.MarkFlagRequired("manufacturer"))
+	errors.Panic(result.MarkFlagRequired("manufacturer"))
 
 	return result
 }

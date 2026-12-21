@@ -113,13 +113,13 @@ func TestUtilizationClockReadsOptionsCredential(t *testing.T) {
 
 	for _, w := range d.Workers() {
 		if c, okay := w.(*operation_clock.Clock); okay {
-			c.Poll()
+			c.Poll(t.Context())
 		}
 	}
 
 	assert.Integer(t, 1, u.Reads)
 	r, e := store_tester.New(t, store_tester.WithFile(o.LitePath)).Store.LatestRateSnapshot()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.FatalNotNil(t, r)
 	assert.Integer(t, 22, r.SevenDayPercent)
 }

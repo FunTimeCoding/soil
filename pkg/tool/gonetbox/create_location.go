@@ -24,7 +24,7 @@ func createLocation(
 		},
 	}
 	result.Flags().StringVar(&site, "site", "", "site name (required)")
-	errors.PanicOnError(result.MarkFlagRequired("site"))
+	errors.Panic(result.MarkFlagRequired("site"))
 
 	return result
 }

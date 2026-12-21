@@ -7,7 +7,7 @@ import (
 
 func Stat(name string) os.FileInfo {
 	result, e := os.Stat(name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

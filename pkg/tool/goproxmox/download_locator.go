@@ -40,7 +40,7 @@ func downloadLocator(c *command_context.Context) *cobra.Command {
 		"content type: import, iso, or vztmpl",
 	)
 	result.Flags().StringVar(&filename, "filename", "", "filename to save as")
-	errors.PanicOnError(result.MarkFlagRequired("filename"))
+	errors.Panic(result.MarkFlagRequired("filename"))
 
 	return result
 }

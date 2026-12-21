@@ -13,7 +13,7 @@ func ModelEnvironment() string {
 	}
 
 	u, e := url.Parse(environment.Required(constant.EmbedTargetEnvironment))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return DefaultModel(u.Scheme)
 }

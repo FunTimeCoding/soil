@@ -9,7 +9,7 @@ import (
 
 func (s *Store) SweepCompleteTimeout(cutoff time.Time) []session.Session {
 	var sessions []session.Session
-	errors.PanicOnError(
+	errors.Panic(
 		s.database.
 			Where(
 				"callsign IS NOT NULL AND callsign != '' AND last_seen < ? AND (last_activity_time IS NULL OR last_activity_time < ?) AND topic = '' AND timed_out = ''",
@@ -20,7 +20,7 @@ func (s *Store) SweepCompleteTimeout(cutoff time.Time) []session.Session {
 	)
 
 	for _, e := range sessions {
-		errors.PanicOnError(
+		errors.Panic(
 			s.database.Model(session.Stub()).
 				Where("callsign = ?", e.CallsignValue()).
 				Update("timed_out", constant.CompleteTimeout).Error,

@@ -24,7 +24,7 @@ func (r *run) remembered(
 	o.Strict = true
 	o.Source = load_source.New(o.Overlay)
 	result, set, e := resolve.Load(o, patterns...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	r.workspace.Remember(key, result, set, o.Source)
 
 	return result, set

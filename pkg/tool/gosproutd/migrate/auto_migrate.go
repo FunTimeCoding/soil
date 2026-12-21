@@ -12,7 +12,7 @@ import (
 
 func AutoMigrate(d *gorm.DB) {
 	renameColumns(d)
-	errors.PanicOnError(
+	errors.Panic(
 		d.AutoMigrate(
 			seed.Stub(),
 			frame.Stub(),

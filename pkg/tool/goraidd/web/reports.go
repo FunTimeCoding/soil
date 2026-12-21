@@ -14,7 +14,7 @@ func (s *Server) reports(
 	r *http.Request,
 ) {
 	reports, e := s.service.Reports()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	if s.view.IsExtendedRequest(r) {
 		s.view.RenderFragment(w, report_page.Table(reports))

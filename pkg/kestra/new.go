@@ -35,7 +35,7 @@ func New(
 	}
 
 	result.pool = b.Build()
-	c.HTTPClient = result.pool.Client()
+	c.HTTPClient = result.pool.ExchangeClient()
 	result.client = kestra_api_client.NewAPIClient(c)
 
 	return result

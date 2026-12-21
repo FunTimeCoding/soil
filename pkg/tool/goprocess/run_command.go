@@ -41,7 +41,7 @@ Commands:
 			arguments []string,
 		) {
 			procfilePath, e := m.Flags().GetString("file")
-			errors.PanicOnError(e)
+			errors.Panic(e)
 			c := open(system.ResolvePath(work, procfilePath))
 			defer c.Close()
 			Dispatch(m.Context(), c, t, arguments[0], arguments[1:])

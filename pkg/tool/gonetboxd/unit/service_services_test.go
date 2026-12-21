@@ -23,7 +23,7 @@ func TestCreateServiceResolvesParentAndAddress(t *testing.T) {
 	c.Addresses = []string{"192.0.2.7"}
 	c.DomainNameOverride = "delta.example.org"
 	v, e := o.Service().CreateService(t.Context(), c)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa", v.Parent)
 	assert.String(t, "dcim.device", v.ParentType)
 	assert.Strings(t, []string{"192.0.2.7"}, v.Addresses)
@@ -36,7 +36,7 @@ func TestCreateServiceOnVirtualMachine(t *testing.T) {
 	c := service_tester.Delta("")
 	c.VirtualMachine = "bravo"
 	v, e := o.Service().CreateService(t.Context(), c)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "bravo", v.Parent)
 	assert.String(t, "virtualization.virtualmachine", v.ParentType)
 }
@@ -75,12 +75,12 @@ func TestUpdateServiceResolvesAddressesAgainstItsParent(t *testing.T) {
 	c := service_tester.Delta("alfa")
 	c.DomainNameOverride = "delta.example.org"
 	created, e := o.Service().CreateService(t.Context(), c)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	change := service_change.New()
 	change.Addresses = &[]string{"192.0.2.7"}
 	change.DomainNameOverride = new("")
 	v, f := o.Service().UpdateService(t.Context(), created.Identifier, change)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Strings(t, []string{"192.0.2.7"}, v.Addresses)
 	assert.String(t, "", v.DomainNameOverride)
 	assert.Count(t, 1, v.Ports)
@@ -92,13 +92,13 @@ func TestServicesFilterByParent(t *testing.T) {
 	o.Source.SeedDevice("alfa")
 	o.Source.SeedVirtualMachine("bravo")
 	_, e := o.Service().CreateService(t.Context(), service_tester.Delta("alfa"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	c := service_tester.Delta("")
 	c.VirtualMachine = "bravo"
 	_, f := o.Service().CreateService(t.Context(), c)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	device, g := o.Service().Services(t.Context(), "alfa", "")
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 1, device)
 	assert.String(t, "alfa", device[0].Parent)
 	_, h := o.Service().Services(t.Context(), "alfa", "bravo")

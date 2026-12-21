@@ -7,7 +7,7 @@ import (
 
 func (s *Store) PlayerDetail(account string) []record.PlayerRaid {
 	var rows []record.PlayerRaid
-	errors.PanicOnError(
+	errors.Panic(
 		s.mapper.
 			Table("player_fight_statistics").
 			Select(

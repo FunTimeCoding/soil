@@ -9,7 +9,7 @@ func (o *Tester) Update(
 	message string,
 	files string,
 ) {
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		o.Roster.Update(sessionIdentifier, name, topic, message, files),
 	)

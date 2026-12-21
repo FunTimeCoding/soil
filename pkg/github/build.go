@@ -14,13 +14,13 @@ func build(
 	c, e := github.NewClient(
 		append(
 			[]github.ClientOptionsFunc{
-				github.WithTransport(result.pool.Client().Transport),
+				github.WithTransport(result.pool.ExchangeClient().Transport),
 				github.WithAuthToken(token),
 			},
 			options...,
 		)...,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	result.client = c
 
 	return result

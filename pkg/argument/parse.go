@@ -17,9 +17,9 @@ func (i *Instance) Parse() {
 		i.flags.Bool(constant.Notation, false, constant.NotationUsage)
 	}
 
-	i.exitOnParseError(i.ParseArguments(os.Args[1:]))
+	i.exitParseError(i.ParseArguments(os.Args[1:]))
 	v, f := i.flags.GetBool(constant.Version)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	if !v {
 		return

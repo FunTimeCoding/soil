@@ -10,13 +10,13 @@ import (
 
 func TestDrainStampsWhenEntryWasDelivered(t *testing.T) {
 	s := store_tester.New(t)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.PushQueue("holder", "Jade", constant.QueueMessage, "delivered"),
 	)
 	assert.String(t, "", s.ConsumptionTime("delivered"))
 	drained, e := s.Store.DrainQueue("holder", "Jade")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, drained)
 	assert.String(
 		t,
@@ -27,23 +27,23 @@ func TestDrainStampsWhenEntryWasDelivered(t *testing.T) {
 
 func TestPeekLeavesDeliveryStampUnset(t *testing.T) {
 	s := store_tester.New(t)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.PushQueue("holder", "Jade", constant.QueueMessage, "pending"),
 	)
 	peeked, e := s.Store.PeekQueue("holder", "Jade")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, peeked)
 	assert.String(t, "", s.ConsumptionTime("pending"))
 }
 
 func TestDeliveryStampIsUniversal(t *testing.T) {
 	s := store_tester.New(t, store_tester.WithZone(time.FixedZone("", 2*60*60)))
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.PushQueue("holder", "Jade", constant.QueueMessage, "delivered"),
 	)
 	_, e := s.Store.DrainQueue("holder", "Jade")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, "+00:00", s.ConsumptionTime("delivered"))
 }

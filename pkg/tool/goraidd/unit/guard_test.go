@@ -9,5 +9,5 @@ func TestGuard(t *testing.T) {
 	v := base.New(t).Served()
 	v.VerifyBase(t)
 	v.VerifyFavicon(t)
-	v.VerifySignIn(t)
+	v.VerifyLogin(t)
 }

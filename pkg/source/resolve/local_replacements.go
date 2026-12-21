@@ -17,9 +17,9 @@ func LocalReplacements(directory string) []string {
 	}
 
 	b, e := os.ReadFile(p)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	f, e := modfile.Parse(p, b, nil)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	var result []string
 
 	for _, r := range f.Replace {

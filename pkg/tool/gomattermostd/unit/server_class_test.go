@@ -17,7 +17,7 @@ func TestMissingPostIsAnsweredNotFound(t *testing.T) {
 	m := mock_client.New("kilo")
 	c, r := base.GeneratedClient(t, m)
 	result, e := c.GetThreadWithResponse(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, result.StatusCode())
 	assert.FatalNotNil(t, result.JSON404)
 	assert.String(t, "post not found: alfa", result.JSON404.Error)
@@ -29,7 +29,7 @@ func TestRefusedPostIsAnsweredForbidden(t *testing.T) {
 	m.Failure = forbidden.Format("no access to alfa")
 	c, r := base.GeneratedClient(t, m)
 	result, e := c.GetPostReactionsWithResponse(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusForbidden, result.StatusCode())
 	assert.FatalNotNil(t, result.JSON403)
 	assert.String(t, "no access to alfa", result.JSON403.Error)
@@ -45,7 +45,7 @@ func TestUnavailableMattermostIsAnsweredUnavailable(t *testing.T) {
 		"alfa",
 		&client.GetChannelPostsParams{Since: time.Now().Add(-time.Hour)},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusServiceUnavailable, result.StatusCode())
 	assert.Count(t, 0, r.Events())
 }
@@ -55,7 +55,7 @@ func TestMattermostFaultIsCaptured(t *testing.T) {
 	m.Failure = service_tester.Fault()
 	c, r := base.GeneratedClient(t, m)
 	result, e := c.GetThreadWithResponse(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusInternalServerError, result.StatusCode())
 	assert.FatalNotNil(t, result.JSON500)
 	assert.Count(t, 1, r.Events())

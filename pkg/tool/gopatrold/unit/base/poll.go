@@ -10,5 +10,5 @@ func (s *Server) Poll() {
 	w := s.Daemon().Workers()
 	clock, okay := w[len(w)-1].(*inspection_observer.Observer)
 	assert.True(s.t, okay)
-	clock.Poll()
+	clock.Poll(s.t.Context())
 }

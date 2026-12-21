@@ -27,7 +27,7 @@ func (s *Server) ListSnippets(
 		return server.ListSnippets500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	entries, e := s.service.ListSnippets(instance)
+	entries, e := s.service.ListSnippets(x, instance)
 
 	switch {
 	case not_found.Is(e):

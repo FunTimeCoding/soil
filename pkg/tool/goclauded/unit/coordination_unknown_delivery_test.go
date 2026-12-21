@@ -24,7 +24,7 @@ func TestRestSendRefusesUnknownDelivery(t *testing.T) {
 			Delivery: new(client.Delivery(constant.FixtureUnknownDelivery)),
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 400, r.StatusCode())
 	assert.Count(
 		t,
@@ -50,7 +50,7 @@ func TestRestNotifyRefusesUnknownDelivery(t *testing.T) {
 			Delivery: new(client.Delivery(constant.FixtureUnknownDelivery)),
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 400, r.StatusCode())
 	assert.Count(
 		t,
@@ -75,7 +75,7 @@ func TestRestPulseRefusesUnknownDelivery(t *testing.T) {
 			Delivery: new(client.Delivery(constant.FixtureUnknownDelivery)),
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 400, r.StatusCode())
 	assert.Count(
 		t,

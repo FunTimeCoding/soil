@@ -7,6 +7,6 @@ import (
 
 func ServeAsynchronous(s *http.Server) {
 	go func() {
-		errors.PanicOnUnclean(s.ListenAndServe())
+		errors.PanicServeFail(s.ListenAndServe())
 	}()
 }

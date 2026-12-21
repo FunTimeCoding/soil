@@ -13,7 +13,7 @@ func (c *Client) MustFile(
 	name string,
 ) *file.File {
 	result, e := c.File(x, project, branch, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

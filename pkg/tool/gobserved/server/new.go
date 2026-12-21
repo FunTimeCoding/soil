@@ -3,9 +3,9 @@ package server
 import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/reader"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/dashboard_set"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/dashboard_set"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/log"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/overview"

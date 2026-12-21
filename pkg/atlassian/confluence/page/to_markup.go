@@ -10,7 +10,7 @@ import (
 func ToMarkup(markdown string) string {
 	s := []byte(markdown)
 	var b bytes.Buffer
-	errors.PanicOnError(html.New().Render(&b, s, parser.New().Parse(s)))
+	errors.Panic(html.New().Render(&b, s, parser.New().Parse(s)))
 
 	return b.String()
 }

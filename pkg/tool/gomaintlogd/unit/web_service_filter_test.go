@@ -44,11 +44,11 @@ func TestEntriesFilterOverRest(t *testing.T) {
 		},
 	} {
 		_, e := c.PostEntryWithResponse(x, b)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 	}
 
 	all, e := c.GetEntriesWithResponse(x, &client.GetEntriesParams{})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 3, *all.JSON200)
 	entries, e := c.GetEntriesWithResponse(
 		x,
@@ -58,14 +58,14 @@ func TestEntriesFilterOverRest(t *testing.T) {
 			Service: &service1,
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, *entries.JSON200)
 	assert.String(t, "deploy", (*entries.JSON200)[0].Action)
 	none, e := c.GetEntriesWithResponse(
 		x,
 		&client.GetEntriesParams{Actor: new("nobody")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, none.StatusCode())
 	assert.Count(t, 0, *none.JSON200)
 }
@@ -76,6 +76,6 @@ func TestEntriesRefuseLimitOfZeroOverRest(t *testing.T) {
 		context.Background(),
 		&client.GetEntriesParams{Limit: new(0)},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusBadRequest, r.StatusCode())
 }

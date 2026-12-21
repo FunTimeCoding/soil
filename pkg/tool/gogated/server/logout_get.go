@@ -37,10 +37,10 @@ func (s *Server) logoutGet(
 			return
 		}
 
-		s.renderSignedOut(w, "You are already signed out.")
+		s.renderLoggedOut(w, "You are already logged out.")
 
 		return
 	}
 
-	s.renderLogoutForm(w, "Sign out of every service?", clientIdentifier, back)
+	s.renderLogoutForm(w, "Log out of every service?", clientIdentifier, back)
 }

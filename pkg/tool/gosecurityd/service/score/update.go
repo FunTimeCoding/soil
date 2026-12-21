@@ -3,14 +3,14 @@ package score
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/mirror"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/score_mirror"
 	vulnerabilityConstant "github.com/funtimecoding/soil/pkg/vulnerability/constant"
 	"time"
 )
 
 func (s *Service) update(
 	x context.Context,
-	m *mirror.Mirror,
+	m *score_mirror.Mirror,
 	now time.Time,
 ) error {
 	for from := m.Synced.Add(-constant.ScoreOverlap); from.Before(now); {

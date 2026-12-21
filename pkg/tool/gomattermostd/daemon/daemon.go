@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/server"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/worker/socket_watcher"
+	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/worker/topic_runner"
 	"gorm.io/gorm"
 	"sync"
 )
@@ -20,6 +21,7 @@ type Daemon struct {
 	connector    goclauded.Client
 	rosterGuard  *peer.Guard
 	watcher      *socket_watcher.Watcher
+	topics       *topic_runner.Runner
 	service      *service.Service
 	modelContext *model_context.Server
 	clocks       []*operation_clock.Clock

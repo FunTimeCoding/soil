@@ -19,7 +19,7 @@ func editNote(c *command_context.Context) *cobra.Command {
 			arguments []string,
 		) {
 			identifier, e := strconv.Atoi(arguments[0])
-			errors.PanicOnError(e)
+			errors.Panic(e)
 			c.Terminal().EmitValue(
 				c.Client().EditNote(
 					o.Context(),
@@ -30,7 +30,7 @@ func editNote(c *command_context.Context) *cobra.Command {
 		},
 	}
 	result.Flags().StringVar(&message, "message", "", "note text")
-	errors.PanicOnError(result.MarkFlagRequired("message"))
+	errors.Panic(result.MarkFlagRequired("message"))
 
 	return result
 }

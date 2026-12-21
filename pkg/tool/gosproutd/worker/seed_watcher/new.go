@@ -3,6 +3,7 @@ package seed_watcher
 import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/recovery"
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/lifecycle/cancel_scope"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/gosproutd/types/discovered_file"
 )
@@ -18,6 +19,6 @@ func New(
 		recovery:      recovery.New(l, r),
 		reporter:      r,
 		seedDirectory: seedDirectory,
-		stop:          make(chan struct{}),
+		scope:         cancel_scope.New(),
 	}
 }

@@ -19,7 +19,7 @@ func TestExternalPulseReachesSessionViaQueue(t *testing.T) {
 		a.UUID,
 		client.PulseRequest{Body: "deploy complete"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 200, r.StatusCode())
 	check := a.CheckLive()
 	pulses := delivery_tester.ClientKindEntries(
@@ -57,7 +57,7 @@ func TestExternalPulseConsumedOnDrain(t *testing.T) {
 		a.UUID,
 		client.PulseRequest{Body: "first pulse"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 200, r.StatusCode())
 	first := a.CheckLive()
 	pulses := delivery_tester.ClientKindEntries(

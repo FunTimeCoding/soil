@@ -12,7 +12,7 @@ func (c *Client) MustRemoveTag(
 	tag string,
 ) *device.Device {
 	result, e := c.RemoveTag(x, deviceName, tag)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

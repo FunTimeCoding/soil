@@ -11,7 +11,7 @@ func (c *Client) MustSearchDevices(
 	s string,
 ) []*device.Device {
 	result, e := c.SearchDevices(x, s)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

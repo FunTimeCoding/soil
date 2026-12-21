@@ -20,7 +20,7 @@ func (o *Tester) DaemonClient(
 	result, e := o.server.Service().RegisterClient(
 		register_client.NewFleetRequest(name, redirectLocators, audiences, nil),
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

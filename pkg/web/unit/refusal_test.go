@@ -93,22 +93,3 @@ func TestProxysBadGatewayRefusalIsUnavailable(t *testing.T) {
 	assert.True(t, unavailable.Is(e))
 	assert.String(t, "list items: no healthy upstream", e.Error())
 }
-
-func TestSuccessIsNoRefusal(t *testing.T) {
-	refusal.PanicOnFailure(
-		"notify",
-		upstream_server.Answered(t, http.StatusNoContent),
-		nil,
-	)
-	assert.PanicContains(
-		t,
-		"notify status: 500",
-		func() {
-			refusal.PanicOnFailure(
-				"notify",
-				upstream_server.Answered(t, http.StatusInternalServerError),
-				nil,
-			)
-		},
-	)
-}

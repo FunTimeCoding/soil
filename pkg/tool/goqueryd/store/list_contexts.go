@@ -9,19 +9,17 @@ func (s *Store) ListContexts() []result.ContextEntry {
 	rows, e := s.database.Query(
 		"SELECT collection, path_prefix, description FROM context ORDER BY collection, path_prefix",
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer errors.PanicClose(rows)
 	var r []result.ContextEntry
 
 	for rows.Next() {
 		var c result.ContextEntry
-		errors.PanicOnError(
-			rows.Scan(&c.Collection, &c.PathPrefix, &c.Description),
-		)
+		errors.Panic(rows.Scan(&c.Collection, &c.PathPrefix, &c.Description))
 		r = append(r, c)
 	}
 
-	errors.PanicOnError(rows.Err())
+	errors.Panic(rows.Err())
 
 	return r
 }

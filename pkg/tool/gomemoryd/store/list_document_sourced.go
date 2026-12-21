@@ -2,10 +2,10 @@ package store
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
-func (s *Store) ListDocumentSourced(scope string) ([]record.SourcedMemory, error) {
+func (s *Store) ListDocumentSourced(scope string) ([]memory_record.SourcedMemory, error) {
 	rows, e := s.database.Query(
 		`SELECT identifier, name, parent_identifier, provenance_file, provenance_anchor, provenance_hash, ordinal
 		FROM memory
@@ -19,10 +19,10 @@ func (s *Store) ListDocumentSourced(scope string) ([]record.SourcedMemory, error
 	}
 
 	defer errors.LogClose(rows)
-	var result []record.SourcedMemory
+	var result []memory_record.SourcedMemory
 
 	for rows.Next() {
-		var m record.SourcedMemory
+		var m memory_record.SourcedMemory
 		e := rows.Scan(
 			&m.Identifier,
 			&m.Name,

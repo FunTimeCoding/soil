@@ -19,7 +19,7 @@ func (d *Database) CreateUserGrant(
 	}
 
 	t := d.Begin()
-	defer errors.PanicOnError(t.Rollback(d.context))
+	defer errors.Panic(t.Rollback(d.context))
 	d.Transact(
 		t,
 		fmt.Sprintf(

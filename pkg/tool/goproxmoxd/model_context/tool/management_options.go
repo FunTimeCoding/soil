@@ -12,7 +12,7 @@ func managementOptions() []mcp.ToolOption {
 			mcp.Description("Enable QEMU guest agent (default true)"),
 		),
 		mcp.WithBoolean(
-			constant.OnBootOption,
+			constant.AutoStartParameter,
 			mcp.Description("Start VM automatically on host boot"),
 		),
 		mcp.WithBoolean(

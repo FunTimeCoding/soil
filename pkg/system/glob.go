@@ -7,7 +7,7 @@ import (
 
 func Glob(p string) []string {
 	result, e := filepath.Glob(p)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

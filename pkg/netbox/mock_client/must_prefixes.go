@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustPrefixes(x context.Context) []*prefix.Prefix {
 	result, e := c.Prefixes(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

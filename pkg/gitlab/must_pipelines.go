@@ -11,7 +11,7 @@ func (c *Client) MustPipelines(
 	project int64,
 ) []*pipeline.Pipeline {
 	result, e := c.Pipelines(x, project, "", "", 0)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

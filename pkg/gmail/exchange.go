@@ -12,7 +12,7 @@ func (c *Client) exchange(
 	code string,
 ) *oauth2.Token {
 	result, e := o.Exchange(x, code)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

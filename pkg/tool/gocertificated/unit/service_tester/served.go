@@ -18,14 +18,14 @@ func (o *Tester) Served() (*service.Service, tls.Certificate) {
 			[]string{constant.FixtureLocalHost},
 		),
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	cluster, f := v.Authority(constant.FixtureClusterAuthority)
-	assert.FatalOnError(o.t, f)
+	assert.NoError(o.t, f)
 	pair, g := tls.X509KeyPair(
 		[]byte(join.Empty(r.Certificate, cluster.Certificate)),
 		[]byte(key),
 	)
-	assert.FatalOnError(o.t, g)
+	assert.NoError(o.t, g)
 
 	return v, pair
 }

@@ -23,7 +23,7 @@ func TestAwaitImmediateQueueReleasesAfterHold(t *testing.T) {
 		r1.Callsign,
 		20*time.Millisecond,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, drained)
 }
 
@@ -35,6 +35,6 @@ func TestAwaitCallsignReleasesAfterHold(t *testing.T) {
 		s.Store.Clock()(),
 		20*time.Millisecond,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "", callsign)
 }

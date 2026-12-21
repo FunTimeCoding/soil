@@ -20,8 +20,8 @@ func AutoMigrate(d *gorm.DB) {
 		},
 	)
 	schema.DropColumns(d, constant.EntryTable, constant.DroppedUpdateColumn)
-	errors.PanicOnError(d.AutoMigrate(entry.Stub()))
-	errors.PanicOnError(
+	errors.Panic(d.AutoMigrate(entry.Stub()))
+	errors.Panic(
 		d.Model(entry.Stub()).
 			Where("actor_kind = '' AND actor <> ''").
 			Update(constant.ActorKindColumn, webConstant.ActorKindSession).Error,

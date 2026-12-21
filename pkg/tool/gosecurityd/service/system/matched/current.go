@@ -1,7 +1,7 @@
 package matched
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
 	"github.com/funtimecoding/soil/pkg/vulnerability/debian/tracker"
 	"slices"
 )

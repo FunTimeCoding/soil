@@ -15,7 +15,7 @@ func TestFindingsCleanState(t *testing.T) {
 	s.Transcript.PopulateCache()
 	s.Transcript.CheckConsistency()
 	result, e := s.Roster.Findings()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, result)
 }
 
@@ -66,7 +66,7 @@ func TestFindingsOrphanTrackerState(t *testing.T) {
 	s.Transcript.PopulateCache()
 	s.Transcript.CheckConsistency()
 	assert.Count(t, 0, s.KindFindings(constant.OrphanTrackerState))
-	assert.FatalOnError(t, s.Store.Store.DeleteSession("vanished"))
+	assert.NoError(t, s.Store.Store.DeleteSession("vanished"))
 	result := s.KindFindings(constant.OrphanTrackerState)
 	assert.Count(t, 1, result)
 	assert.String(t, "vanished", result[0].Subject)
@@ -74,7 +74,7 @@ func TestFindingsOrphanTrackerState(t *testing.T) {
 
 func TestFindingsUnownedQueue(t *testing.T) {
 	s := service_tester.New(t)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Store.PushQueue(
 			"",
@@ -92,7 +92,7 @@ func TestFindingsUnownedQueue(t *testing.T) {
 
 func TestFindingsUnownedNotification(t *testing.T) {
 	s := service_tester.New(t)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Store.SendNotification("", "Nobody", "Dale", "orphaned"),
 	)

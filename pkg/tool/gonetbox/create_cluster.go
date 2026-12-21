@@ -33,8 +33,8 @@ func createCluster(
 		"cluster type name (required)",
 	)
 	result.Flags().StringVar(&site, "site", "", "site name (required)")
-	errors.PanicOnError(result.MarkFlagRequired("type"))
-	errors.PanicOnError(result.MarkFlagRequired("site"))
+	errors.Panic(result.MarkFlagRequired("type"))
+	errors.Panic(result.MarkFlagRequired("site"))
 
 	return result
 }

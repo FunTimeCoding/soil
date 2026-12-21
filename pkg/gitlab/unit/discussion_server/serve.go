@@ -14,7 +14,7 @@ func (s *Server) serve(
 	q *http.Request,
 ) {
 	body, e := io.ReadAll(q.Body)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	s.lock.Lock()
 	s.requests = append(
 		s.requests,

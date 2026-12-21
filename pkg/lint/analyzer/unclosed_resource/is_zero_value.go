@@ -24,7 +24,11 @@ func isZeroValue(
 
 	o, okay := p.TypesInfo.Uses[i].(*types.Var)
 
-	if !okay || len(assignedValues(p, body, o)) > 0 {
+	if !okay {
+		return false
+	}
+
+	if values, complete := assignedValues(p, body, o); len(values) > 0 || !complete {
 		return false
 	}
 

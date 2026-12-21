@@ -16,6 +16,6 @@ func (o *Tester) CreateBulky() {
 			o.t.Context(),
 			save_tester.Scoped(name, ""),
 		)
-		assert.FatalOnError(o.t, e)
+		assert.NoError(o.t, e)
 	}
 }

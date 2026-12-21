@@ -7,7 +7,7 @@ import (
 
 func Accept(l net.Listener) net.Conn {
 	result, e := l.Accept()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -19,7 +19,7 @@ func TestRecompletionMovesCompletionTime(t *testing.T) {
 		"search index",
 		"first pass",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	s.Advance(time.Hour)
 	second, f := s.Store.UpsertCompletion(
 		"session-1",
@@ -28,7 +28,7 @@ func TestRecompletionMovesCompletionTime(t *testing.T) {
 		"search index",
 		"second pass",
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Duration(t, time.Hour, second.CompleteTime.Sub(first.CompleteTime))
 	stored := s.SessionCompletions("session-1")
 	assert.Count(t, 1, stored)
@@ -40,7 +40,7 @@ func TestCompletionWithoutStampTakesCreationTime(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "goclauded.db")
 	s := store_tester.New(t, store_tester.WithFile(path))
 	s.AddSession("session-1", "Ash", "Ash", "2026-09-01 10:00:00+00:00")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Database().Exec(
 			`INSERT INTO completion

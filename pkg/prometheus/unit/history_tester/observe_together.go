@@ -30,6 +30,6 @@ func (o *Tester) ObserveTogether(
 	close(failures)
 
 	for e := range failures {
-		assert.FatalOnError(o.t, e)
+		assert.NoError(o.t, e)
 	}
 }

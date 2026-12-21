@@ -27,12 +27,12 @@ func TestMockListsSeededRemediationLikeDaemon(t *testing.T) {
 		},
 	)
 	critical, e := m.ListRemediation(x, nil)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 3, critical.Items)
 	assert.Integer(t, 2, critical.Open)
 	assert.Integer(t, 1, critical.Addressed)
 	high := 7.0
 	all, f := m.ListRemediation(x, &client.ListRemediationParams{Score: &high})
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 4, all.Items)
 }

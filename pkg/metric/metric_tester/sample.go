@@ -13,7 +13,7 @@ func (o *Tester) Sample(
 ) float64 {
 	o.t.Helper()
 	families, e := r.Gather()
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	for _, f := range families {
 		if f.GetName() != name {

@@ -6,5 +6,5 @@ import (
 )
 
 func DeleteFile(name string) {
-	errors.PanicOnError(os.Remove(name))
+	errors.Panic(os.Remove(name))
 }

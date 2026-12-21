@@ -60,7 +60,7 @@ func TestNotDialed(t *testing.T) {
 func TestDialUnreachable(t *testing.T) {
 	c := ssh.NewWithPassword("alfa", "unknown.invalid", "", false)
 	defer c.Close()
-	e := c.Dial()
+	e := c.Dial(t.Context())
 	assert.True(t, unreachable.Is(e))
 	assert.String(t, "unknown.invalid: unknown host", e.Error())
 }

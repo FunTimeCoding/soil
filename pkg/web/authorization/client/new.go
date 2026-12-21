@@ -12,14 +12,14 @@ func New(
 	issuer string,
 	identifier string,
 	secret string,
-	signInPath string,
+	loginPath string,
 	callbackLocator string,
 	encryptionKey []byte,
 ) *Client {
 	block, e := aes.NewCipher(encryptionKey)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	seal, e := newSeal(block)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	p := stall_client.New().Build()
 	secure := strings.HasPrefix(callbackLocator, constant.SecurePrefix)
 
@@ -27,12 +27,12 @@ func New(
 		issuer:          issuer,
 		identifier:      identifier,
 		secret:          secret,
-		signInPath:      signInPath,
+		loginPath:       loginPath,
 		callbackLocator: callbackLocator,
 		scope:           constant.AuthorizationDefaultScope,
 		secure:          secure,
 		seal:            seal,
-		requester:       newRequester(issuer).WithClient(p.Client()),
+		requester:       newRequester(issuer).WithClient(p.ExchangeClient()),
 		pool:            p,
 	}
 }

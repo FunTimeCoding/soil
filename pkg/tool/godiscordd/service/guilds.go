@@ -10,8 +10,8 @@ func (s *Service) Guilds(x context.Context) ([]discord.OAuth2Guild, error) {
 	return peer.Guarded(
 		x,
 		s.guard,
-		func(context.Context) ([]discord.OAuth2Guild, error) {
-			return s.discord.Guilds()
+		func(y context.Context) ([]discord.OAuth2Guild, error) {
+			return s.discord.Guilds(y)
 		},
 	)
 }

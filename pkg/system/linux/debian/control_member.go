@@ -12,7 +12,7 @@ import (
 func controlMember(r io.Reader) (string, []byte) {
 	magic := make([]byte, len(constant.DebianArchiveMagic))
 	_, e := io.ReadFull(r, magic)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	if string(magic) != constant.DebianArchiveMagic {
 		panic("not a Debian package: missing archive magic")
@@ -38,14 +38,14 @@ func controlMember(r io.Reader) (string, []byte) {
 				),
 			),
 		)
-		errors.PanicOnError(g)
+		errors.Panic(g)
 		content := make([]byte, size)
 		_, h := io.ReadFull(r, content)
-		errors.PanicOnError(h)
+		errors.Panic(h)
 
 		if size%2 == 1 {
 			_, i := io.ReadFull(r, make([]byte, 1))
-			errors.PanicOnError(i)
+			errors.Panic(i)
 		}
 
 		if strings.HasPrefix(name, constant.DebianControlMemberPrefix) {

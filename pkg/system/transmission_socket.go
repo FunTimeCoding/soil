@@ -8,7 +8,7 @@ import (
 
 func TransmissionSocket(address string) net.Conn {
 	result, e := net.Dial(constant.Transmission, address)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

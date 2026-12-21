@@ -2,7 +2,7 @@ package server
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/goflightd/store/mark"
+	"github.com/funtimecoding/soil/pkg/tool/goflightd/model/mark"
 )
 
 func toMarks(v []mark.Mark) []server.MarkResponse {

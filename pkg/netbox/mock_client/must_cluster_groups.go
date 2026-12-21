@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustClusterGroups(x context.Context) []*cluster_group.Group {
 	result, e := c.ClusterGroups(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

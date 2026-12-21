@@ -4,7 +4,7 @@ import "github.com/funtimecoding/soil/pkg/assert"
 
 func (o *Tester) CompleteTask(name string) string {
 	result, e := o.Store.CompleteTask(name)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

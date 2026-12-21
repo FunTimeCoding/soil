@@ -42,7 +42,7 @@ func TestMockFailsOnlyMethodItIsToldTo(t *testing.T) {
 	client_tester.SeedMock(m)
 	m.Fail(m.GetItem, errors.New("item refused"))
 	_, e := m.ListSessions(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := m.GetItem(t.Context(), "movie-1")
 	assert.String(t, "item refused", f.Error())
 }

@@ -11,12 +11,12 @@ func copyFile(
 	destination string,
 ) {
 	sourceFile, e := os.Open(source)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer errors.PanicClose(sourceFile)
 	destinationFile, f := os.Create(destination)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 	defer errors.PanicClose(destinationFile)
 	_, g := io.Copy(destinationFile, sourceFile)
-	errors.PanicOnError(g)
-	errors.PanicOnError(destinationFile.Sync())
+	errors.Panic(g)
+	errors.Panic(destinationFile.Sync())
 }

@@ -22,7 +22,7 @@ func (d *Database) HasAllPrivileges(
 	}
 
 	var result bool
-	errors.PanicOnError(
+	errors.Panic(
 		d.QueryRow(
 			`SELECT 
                 CASE 

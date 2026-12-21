@@ -28,7 +28,7 @@ func Run(
 		return fmt.Errorf("firefox relay: dial %s: %w", o.Host, e)
 	}
 
-	defer func() { errors.LogOnError(c.CloseNow()) }()
+	defer func() { errors.Log(c.CloseNow()) }()
 	c.SetReadLimit(constant.FrameLimit)
 	log.Printf("firefox relay: connected to %s", o.Host)
 	closed := make(chan struct{}, 2)

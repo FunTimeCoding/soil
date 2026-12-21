@@ -10,5 +10,5 @@ func (d *Download) MustWrite(
 	base string,
 	name string,
 ) {
-	errors.PanicOnError(d.Write(x, base, name))
+	errors.Panic(d.Write(x, base, name))
 }

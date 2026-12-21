@@ -18,7 +18,7 @@ func TestRequestWithCloseAsksServerToClose(t *testing.T) {
 		t.Context(),
 		request.Get("/alfa").WithClose(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	errors.LogClose(r.Body)
 	assert.True(t, s.Last().Close)
 }
@@ -31,7 +31,7 @@ func TestRequestCarriesItsCookies(t *testing.T) {
 			WithCookie(&http.Cookie{Name: "bravo", Value: "charlie"}).
 			WithCookie(&http.Cookie{Name: "delta", Value: "echo"}),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	errors.LogClose(r.Body)
 	assert.String(
 		t,
@@ -46,7 +46,7 @@ func TestRequestKeepsConnectionByDefault(t *testing.T) {
 		t.Context(),
 		request.Get("/alfa"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	errors.LogClose(r.Body)
 	assert.False(t, s.Last().Close)
 }

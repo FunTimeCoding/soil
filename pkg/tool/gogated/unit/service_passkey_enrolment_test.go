@@ -19,11 +19,11 @@ func TestPasskeyEnrolledThenSignsIn(t *testing.T) {
 	administrator, e := b.Store().User(
 		user_query.New().Mail(constant.FixtureMail),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	creation, enrolment, f := b.Service().BeginPasskeyEnrolment(
 		administrator.Identifier,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	added, g := b.Service().FinishPasskeyEnrolment(
 		administrator.Identifier,
 		enrolment,
@@ -34,20 +34,20 @@ func TestPasskeyEnrolledThenSignsIn(t *testing.T) {
 			b.Issuer(),
 		),
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.String(t, "laptop", added.Name)
 	handle, h := b.Store().EnsurePasskeyHandle(
 		administrator.Identifier,
 		"localhost",
 	)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	session, challenge := key.Begin(b)
-	u, i := b.Service().FinishPasskeySignIn(
+	u, i := b.Service().FinishPasskeyAuthentication(
 		t.Context(),
 		session,
 		key.Sign("laptop-key", handle, challenge, b.Issuer(), 1),
 	)
-	assert.FatalOnError(t, i)
+	assert.NoError(t, i)
 	assert.FatalNotNil(t, u)
 	assert.String(t, administrator.Identifier, u.Identifier)
 }
@@ -57,11 +57,11 @@ func TestPasskeyEnrolmentAsksResidentKeyAndVerification(t *testing.T) {
 	administrator, e := b.Store().User(
 		user_query.New().Mail(constant.FixtureMail),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	creation, _, f := b.Service().BeginPasskeyEnrolment(
 		administrator.Identifier,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	selection := creation.Response.AuthenticatorSelection
 	assert.String(t, "required", string(selection.ResidentKey))
 	assert.String(t, "required", string(selection.UserVerification))
@@ -72,12 +72,12 @@ func TestPasskeyEnrolmentExcludesEnrolledKey(t *testing.T) {
 	administrator, e := b.Store().User(
 		user_query.New().Mail(constant.FixtureMail),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	passkey_tester.New(t).Enrol(b, administrator.Identifier, "laptop")
 	creation, _, f := b.Service().BeginPasskeyEnrolment(
 		administrator.Identifier,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, creation.Response.CredentialExcludeList)
 }
 
@@ -87,11 +87,11 @@ func TestPasskeyEnrolmentUsedOnce(t *testing.T) {
 	administrator, e := b.Store().User(
 		user_query.New().Mail(constant.FixtureMail),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	creation, enrolment, f := b.Service().BeginPasskeyEnrolment(
 		administrator.Identifier,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	response := key.Register(
 		"laptop-key",
 		creation.Response.Challenge.String(),
@@ -103,7 +103,7 @@ func TestPasskeyEnrolmentUsedOnce(t *testing.T) {
 		"laptop",
 		response,
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	_, h := b.Service().FinishPasskeyEnrolment(
 		administrator.Identifier,
 		enrolment,
@@ -119,18 +119,18 @@ func TestPasskeyEnrolmentOfOtherUserRefused(t *testing.T) {
 	administrator, e := b.Store().User(
 		user_query.New().Mail(constant.FixtureMail),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	other, f := b.Store().CreateDirectoryUser(
 		"unique-9",
 		"other",
 		"other@example.test",
 		"Other",
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	creation, enrolment, g := b.Service().BeginPasskeyEnrolment(
 		administrator.Identifier,
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	response := key.Register(
 		"laptop-key",
 		creation.Response.Challenge.String(),
@@ -144,7 +144,7 @@ func TestPasskeyEnrolmentOfOtherUserRefused(t *testing.T) {
 	)
 	assert.True(t, validation.Is(h))
 	rows, i := b.Service().UserPasskeys(other.Identifier)
-	assert.FatalOnError(t, i)
+	assert.NoError(t, i)
 	assert.Count(t, 0, rows)
 	_, j := b.Service().FinishPasskeyEnrolment(
 		administrator.Identifier,
@@ -152,7 +152,7 @@ func TestPasskeyEnrolmentOfOtherUserRefused(t *testing.T) {
 		"laptop",
 		response,
 	)
-	assert.FatalOnError(t, j)
+	assert.NoError(t, j)
 }
 
 func TestPasskeyEnrolmentExpiredRefused(t *testing.T) {
@@ -161,12 +161,12 @@ func TestPasskeyEnrolmentExpiredRefused(t *testing.T) {
 	administrator, e := b.Store().User(
 		user_query.New().Mail(constant.FixtureMail),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	creation, enrolment, f := b.Service().BeginPasskeyEnrolment(
 		administrator.Identifier,
 	)
-	assert.FatalOnError(t, f)
-	assert.FatalOnError(
+	assert.NoError(t, f)
+	assert.NoError(
 		t,
 		b.Database().Model(passkey_enrolment.Stub()).
 			Where("identifier = ?", enrolment).
@@ -193,11 +193,11 @@ func TestPasskeyEnrolmentMalformedResponseRejected(t *testing.T) {
 	administrator, e := b.Store().User(
 		user_query.New().Mail(constant.FixtureMail),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, enrolment, f := b.Service().BeginPasskeyEnrolment(
 		administrator.Identifier,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	_, g := b.Service().FinishPasskeyEnrolment(
 		administrator.Identifier,
 		enrolment,
@@ -213,11 +213,11 @@ func TestPasskeyEnrolmentBlankNameDefaulted(t *testing.T) {
 	administrator, e := b.Store().User(
 		user_query.New().Mail(constant.FixtureMail),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	creation, enrolment, f := b.Service().BeginPasskeyEnrolment(
 		administrator.Identifier,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	added, g := b.Service().FinishPasskeyEnrolment(
 		administrator.Identifier,
 		enrolment,
@@ -228,7 +228,7 @@ func TestPasskeyEnrolmentBlankNameDefaulted(t *testing.T) {
 			b.Issuer(),
 		),
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.String(t, "Passkey", added.Name)
 }
 
@@ -237,21 +237,21 @@ func TestPasskeyRenameOnlyOwn(t *testing.T) {
 	administrator, e := b.Store().User(
 		user_query.New().Mail(constant.FixtureMail),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	passkey_tester.New(t).Enrol(b, administrator.Identifier, "laptop")
 	rows, f := b.Service().UserPasskeys(administrator.Identifier)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	identifier := rows[0].Identifier
 	assert.True(
 		t,
 		not_found.Is(b.Service().RenamePasskey("other", identifier, "mine")),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		b.Service().RenamePasskey(administrator.Identifier, identifier, "desk"),
 	)
 	renamed, g := b.Service().UserPasskeys(administrator.Identifier)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.String(t, "desk", renamed[0].Name)
 }
 
@@ -260,17 +260,17 @@ func TestPasskeyDeleteOnlyOwn(t *testing.T) {
 	administrator, e := b.Store().User(
 		user_query.New().Mail(constant.FixtureMail),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	passkey_tester.New(t).Enrol(b, administrator.Identifier, "laptop")
 	rows, f := b.Service().UserPasskeys(administrator.Identifier)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	identifier := rows[0].Identifier
 	assert.True(t, not_found.Is(b.Service().DeletePasskey("other", identifier)))
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		b.Service().DeletePasskey(administrator.Identifier, identifier),
 	)
 	left, g := b.Service().UserPasskeys(administrator.Identifier)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 0, left)
 }

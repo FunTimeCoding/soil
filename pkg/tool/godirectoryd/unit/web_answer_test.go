@@ -26,7 +26,7 @@ func TestFormFaultShowsErrorPageAndIsCaptured(t *testing.T) {
 			).
 			HaltRedirects(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	errors.PanicClose(r.Body)
 	assert.Integer(t, http.StatusInternalServerError, r.StatusCode)
 	assert.Count(t, 1, b.Reporter.Events())
@@ -47,7 +47,7 @@ func TestFormRefusalGoesBackToFormQuietly(t *testing.T) {
 				).
 				HaltRedirects(),
 		)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		errors.PanicClose(r.Body)
 		assert.Integer(t, http.StatusSeeOther, r.StatusCode)
 	}

@@ -7,7 +7,7 @@ import (
 
 func (c *Client) Account() gw2api.Account {
 	result, e := c.client.Account()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -20,7 +20,7 @@ func deleteContainerSnapshot(c *command_context.Context) *cobra.Command {
 			a []string,
 		) {
 			identifier, e := strconv.ParseInt(a[0], 10, 64)
-			errors.PanicOnError(e)
+			errors.Panic(e)
 			var n *string
 
 			if node != "" {
@@ -42,7 +42,7 @@ func deleteContainerSnapshot(c *command_context.Context) *cobra.Command {
 	}
 	result.Flags().StringVar(&node, "node", "", "node name")
 	result.Flags().StringVar(&name, "name", "", "snapshot name")
-	errors.PanicOnError(result.MarkFlagRequired("name"))
+	errors.Panic(result.MarkFlagRequired("name"))
 
 	return result
 }

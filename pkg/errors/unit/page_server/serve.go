@@ -47,5 +47,5 @@ func (s *Server) serve(
 	)
 	w.Header().Set(webConstant.ContentTypeHeader, webConstant.Object)
 	_, e := w.Write([]byte(s.pages[index]))
-	errors.LogOnError(e)
+	errors.Log(e)
 }

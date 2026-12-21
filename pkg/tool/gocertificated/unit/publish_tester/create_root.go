@@ -21,5 +21,5 @@ func (o *Tester) CreateRoot() {
 			Organization: &organization,
 		},
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 }

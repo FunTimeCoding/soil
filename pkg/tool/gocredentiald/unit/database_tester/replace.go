@@ -12,6 +12,6 @@ func (o *Tester) replace(
 	at time.Time,
 ) {
 	o.t.Helper()
-	assert.FatalOnError(o.t, os.WriteFile(path, content, 0o600))
-	assert.FatalOnError(o.t, os.Chtimes(path, at, at))
+	assert.NoError(o.t, os.WriteFile(path, content, 0o600))
+	assert.NoError(o.t, os.Chtimes(path, at, at))
 }

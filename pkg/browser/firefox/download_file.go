@@ -1,12 +1,14 @@
 package firefox
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/browser/firefox/download"
 )
 
 func (c *Client) DownloadFile(
+	x context.Context,
 	l string,
 	path string,
 ) (*download.Download, error) {
@@ -16,7 +18,7 @@ func (c *Client) DownloadFile(
 		parameters["filename"] = path
 	}
 
-	r, e := c.send("download_file", parameters)
+	r, e := c.send(x, "download_file", parameters)
 
 	if e != nil {
 		return download.Stub(), fmt.Errorf("download file: %w", e)

@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustCronJobs(x context.Context, namespace string) []*cron_job.Job {
 	result, e := c.CronJobs(x, namespace)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

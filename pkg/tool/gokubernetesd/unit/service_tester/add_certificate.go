@@ -54,5 +54,5 @@ func (t *Tester) AddCertificate(
 		},
 		v1.CreateOptions{},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

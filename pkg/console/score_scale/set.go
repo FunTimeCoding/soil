@@ -3,7 +3,6 @@ package score_scale
 import (
 	"github.com/funtimecoding/soil/pkg/console/constant"
 	"github.com/funtimecoding/soil/pkg/face"
-	"github.com/funtimecoding/soil/pkg/math/in_range"
 )
 
 func (c *Scale) Set(i face.ScoreColorable) {
@@ -16,7 +15,7 @@ func (c *Scale) Set(i face.ScoreColorable) {
 	value := i.Score() / c.largest
 
 	for _, m := range c.mapping {
-		if in_range.LeftOpen(value, m.Range) {
+		if m.Range.ContainsLeftOpen(value) {
 			if f, okay := c.assignments[m.Value]; okay {
 				i.SetScoreColor(f)
 			}

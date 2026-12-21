@@ -34,8 +34,8 @@ func TestFromConfiguration(t *testing.T) {
 		&rest.Config{Host: "https://127.0.0.1:1"},
 		"test",
 	)
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(t, c.Validate())
+	assert.NoError(t, e)
+	assert.NoError(t, c.Validate())
 	assert.String(t, "test", c.Cluster())
 }
 

@@ -18,7 +18,7 @@ func (w *Watcher) recordReaction(
 ) {
 	r := reaction.Decode(v)
 
-	if r.UserId == w.selfIdentifier() {
+	if r.UserId == w.selfIdentifier(x) {
 		return
 	}
 

@@ -26,5 +26,5 @@ func (s *Server) serve(c net.Conn) {
 		c,
 		&tls.Config{Certificates: []tls.Certificate{s.certificate}},
 	)
-	errors.LogOnError(t.Handshake())
+	errors.Log(t.Handshake())
 }

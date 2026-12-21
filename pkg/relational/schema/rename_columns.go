@@ -14,7 +14,7 @@ func RenameColumns(
 
 	for from, to := range renames {
 		if m.HasColumn(model, from) {
-			errors.PanicOnError(m.RenameColumn(model, from, to))
+			errors.Panic(m.RenameColumn(model, from, to))
 		}
 	}
 }

@@ -9,6 +9,7 @@ import (
 func New(t *testing.T) *Server {
 	t.Helper()
 	result := &Server{
+		t:          t,
 		dialed:     make(chan struct{}, 64),
 		subscribed: make(chan struct{}, 64),
 	}

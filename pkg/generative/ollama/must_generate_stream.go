@@ -12,5 +12,5 @@ func (c *Client) MustGenerateStream(
 	output chan<- string,
 	response *api.GenerateResponse,
 ) {
-	errors.PanicOnError(c.GenerateStream(x, r, output, response))
+	errors.Panic(c.GenerateStream(x, r, output, response))
 }

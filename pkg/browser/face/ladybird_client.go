@@ -69,5 +69,6 @@ type LadybirdClient interface {
 		x context.Context,
 		events ...string,
 	) error
+	Start(x context.Context)
 	Close()
 }

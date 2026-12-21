@@ -21,7 +21,7 @@ func TestRenamePackageClause(t *testing.T) {
 		"depot",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	reported := rewrite_tester.JoinedConcerns(r)
 	assert.StringContains(
@@ -35,7 +35,7 @@ func TestRenamePackageClause(t *testing.T) {
 		reported,
 	)
 	_, e = os.Stat(filepath.Join(o.Directory, "pkg/outer/store"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	clause := o.Read("pkg/outer/store/store.go")
 	rewrite_tester.New(t).Formatted(clause)
 	assert.StringContains(t, "package depot", clause)
@@ -67,7 +67,7 @@ func TestRenamePackageClauseShadowed(t *testing.T) {
 		"depot",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "taken")
 }
@@ -81,7 +81,7 @@ func TestRenamePackageClauseSameName(t *testing.T) {
 		"store",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "already named")
 }
@@ -101,7 +101,7 @@ func TestRenamePackageClauseReportsTestOnlyPackage(t *testing.T) {
 		systemConstant.UnitPath,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(
 		t,

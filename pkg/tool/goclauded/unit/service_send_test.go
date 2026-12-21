@@ -50,7 +50,7 @@ func TestSendReachesEveryNamedRecipient(t *testing.T) {
 		"alfa",
 		constant.DeliveryQueued,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	for _, session := range []string{"session-2", "session-3"} {
 		assert.Count(
@@ -97,7 +97,7 @@ func TestBroadcastSkipsItsSenderAndQuietSessions(t *testing.T) {
 		constant.BroadcastLabel,
 		constant.BroadcastOff,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	s.Send(r1.Callsign, "", "charlie")
 	count := func(session string) int {
 		return len(
@@ -123,7 +123,7 @@ func TestNamedQuietSessionIsStillReached(t *testing.T) {
 		constant.BroadcastLabel,
 		constant.BroadcastOff,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	s.Send(r1.Callsign, r2.Callsign, "delta")
 	assert.Count(
 		t,
@@ -146,13 +146,13 @@ func TestImmediateWakesEveryNamedRecipient(t *testing.T) {
 		"echo",
 		constant.DeliveryImmediate,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, result.Held)
 	two, f := s.Message.DrainImmediateQueue("session-2", r2.Callsign)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, two)
 	three, g := s.Message.DrainImmediateQueue("session-3", r3.Callsign)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 1, three)
 }
 

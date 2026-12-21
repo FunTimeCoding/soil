@@ -7,7 +7,7 @@ import (
 
 func ReadLine(r *bufio.Reader) string {
 	result, e := r.ReadString('\n')
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -10,7 +10,7 @@ func (s *Server) cookieKeepSubmit(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	errors.PanicOnError(r.ParseForm())
+	errors.Panic(r.ParseForm())
 	e := s.whitelist.Keep(r.FormValue(constant.DomainField))
 
 	if e != nil {

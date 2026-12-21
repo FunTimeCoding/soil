@@ -17,7 +17,7 @@ func deleteList(c *command_context.Context) *cobra.Command {
 			arguments []string,
 		) {
 			identifier, e := strconv.Atoi(arguments[0])
-			errors.PanicOnError(e)
+			errors.Panic(e)
 			c.Terminal().EmitDone(
 				c.Client().DeleteList(o.Context(), int32(identifier)),
 			)

@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/recovery"
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/lifecycle/cancel_scope"
 	"github.com/funtimecoding/soil/pkg/tool/goagentd/constant"
 	"io"
 	"sync"
@@ -27,4 +28,5 @@ type Runner struct {
 	interrupted bool
 	finished    chan struct{}
 	ending      sync.Once
+	scope       *cancel_scope.Scope
 }

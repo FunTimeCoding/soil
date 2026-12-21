@@ -11,7 +11,7 @@ func (c *Client) MustTenant(
 	n string,
 ) *tenant.Tenant {
 	result, e := c.Tenant(x, n)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

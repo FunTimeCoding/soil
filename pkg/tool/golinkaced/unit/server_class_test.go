@@ -19,7 +19,7 @@ func TestOutageIsAnsweredAsUnavailableWithoutCapture(t *testing.T) {
 
 	for range 2 {
 		r, e := c.GetListsWithResponse(context.Background(), nil)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		assert.NotNil(t, r.JSON503)
 	}
 
@@ -30,7 +30,7 @@ func TestRefusedTokenIsAnsweredAsForbiddenWithoutCapture(t *testing.T) {
 	s := base.New(t)
 	s.Source.Failure = forbidden.Format("linkace: %s", "Unauthenticated.")
 	r, e := s.GeneratedClient().GetTagsWithResponse(context.Background(), nil)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.NotNil(t, r.JSON403)
 	assert.Count(t, 0, s.Reporter.Events())
 }
@@ -45,7 +45,7 @@ func TestRejectedLinkIsAnsweredAsBadRequestWithoutCapture(t *testing.T) {
 		context.Background(),
 		client.AddLinkJSONRequestBody{Link: "not a url"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.NotNil(t, r.JSON400)
 	assert.Count(t, 0, s.Reporter.Events())
 }
@@ -57,7 +57,7 @@ func TestTakenTagNameIsAnsweredAsConflictWithoutCapture(t *testing.T) {
 		context.Background(),
 		client.CreateTagJSONRequestBody{Name: "deploy"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.NotNil(t, r.JSON409)
 	assert.Count(t, 0, s.Reporter.Events())
 }

@@ -10,7 +10,7 @@ func (s *Server) record(u *signed_user.User) error {
 		return s.failure
 	}
 
-	s.signedIn = append(s.signedIn, u)
+	s.authenticated = append(s.authenticated, u)
 
 	return nil
 }

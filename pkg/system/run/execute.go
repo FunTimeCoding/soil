@@ -18,6 +18,6 @@ func (r *Run) Execute(
 	r.Error = e
 
 	if r.Panic {
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 }

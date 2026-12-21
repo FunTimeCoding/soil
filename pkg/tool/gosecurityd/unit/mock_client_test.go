@@ -23,7 +23,7 @@ func TestMockAnswersVulnerabilityLikeDaemon(t *testing.T) {
 		t.Context(),
 		vulnerabilityConstant.FixtureIdentifier,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "CRITICAL", v.Severity)
 	_, f := m.GetVulnerability(t.Context(), "CVE-2099-99999")
 	assert.True(t, not_found.Is(f))
@@ -48,14 +48,14 @@ func TestMockNarrowsDebianStatusByRelease(t *testing.T) {
 		vulnerabilityConstant.FixtureIdentifier,
 		&client.GetDebianStatusParams{Release: &release},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, r.Statuses)
 	all, f := m.GetDebianStatus(
 		t.Context(),
 		vulnerabilityConstant.FixtureIdentifier,
 		nil,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 2, all.Statuses)
 }
 
@@ -64,7 +64,7 @@ func TestMockFlagsLikeDaemon(t *testing.T) {
 	x := t.Context()
 	b := client.FlagRequest{Identifier: vulnerabilityConstant.FixtureIdentifier}
 	_, e := m.FlagVulnerability(x, b)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := m.FlagVulnerability(x, b)
 	assert.True(t, conflict.Is(f))
 	_, g := m.MitigateFlag(x, "CVE-2099-99999", client.MitigationRequest{})
@@ -74,7 +74,7 @@ func TestMockFlagsLikeDaemon(t *testing.T) {
 		vulnerabilityConstant.FixtureIdentifier,
 		client.MitigationRequest{},
 	)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	_, i := m.MitigateFlag(
 		x,
 		vulnerabilityConstant.FixtureIdentifier,
@@ -82,12 +82,12 @@ func TestMockFlagsLikeDaemon(t *testing.T) {
 	)
 	assert.True(t, conflict.Is(i))
 	open, j := m.ListFlags(x, nil)
-	assert.FatalOnError(t, j)
+	assert.NoError(t, j)
 	assert.Count(t, 0, open)
 	reopened, k := m.FlagVulnerability(x, b)
-	assert.FatalOnError(t, k)
+	assert.NoError(t, k)
 	assert.False(t, reopened.Mitigated)
 	every, l := m.ListFlags(x, nil)
-	assert.FatalOnError(t, l)
+	assert.NoError(t, l)
 	assert.Count(t, 1, every)
 }

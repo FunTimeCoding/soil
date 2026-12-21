@@ -11,12 +11,12 @@ import (
 )
 
 type Server struct {
-	Reporter *memory.Memory
-	client   *client.Client
-	listener net.Listener
-	served   *model_context_server.Server
-	lock     sync.Mutex
-	signedIn []*signed_user.User
-	failure  error
-	t        *testing.T
+	Reporter      *memory.Memory
+	client        *client.Client
+	listener      net.Listener
+	served        *model_context_server.Server
+	lock          sync.Mutex
+	authenticated []*signed_user.User
+	failure       error
+	t             *testing.T
 }

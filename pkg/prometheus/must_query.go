@@ -13,7 +13,7 @@ func (c *Client) MustQuery(
 	t time.Time,
 ) *query_result.Result {
 	result, e := c.Query(x, q, t)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

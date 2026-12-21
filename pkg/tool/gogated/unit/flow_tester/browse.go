@@ -39,7 +39,7 @@ func (o *Tester) Browse(locator string) string {
 
 	if result == "" {
 		o.t.Fatalf(
-			"no callback after signing in, status: %d",
+			"no callback after logging in, status: %d",
 			signed.StatusCode,
 		)
 	}

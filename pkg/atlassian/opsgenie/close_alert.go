@@ -14,7 +14,7 @@ func (c *Client) CloseAlert(x context.Context, identifier string) *alert.AsyncAl
 			IdentifierValue: identifier,
 		},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

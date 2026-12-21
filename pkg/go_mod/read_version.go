@@ -20,7 +20,7 @@ func ReadVersion(mod string) string {
 		}
 	}
 
-	errors.PanicOnError(s.Err())
+	errors.Panic(s.Err())
 
 	return ""
 }

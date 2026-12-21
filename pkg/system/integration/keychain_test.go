@@ -11,7 +11,7 @@ import (
 
 func TestKeychainSaveKeepsSecretOffArguments(t *testing.T) {
 	k := keychain_tester.New(t, "")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		keychain.Save(t.Context(), "gographd", "client", "s3cret"),
 	)
@@ -44,7 +44,7 @@ func TestKeychainSaveRefusesLineSecurityCuts(t *testing.T) {
 
 func TestKeychainSaveTakesLongestLineSecurityReads(t *testing.T) {
 	k := keychain_tester.New(t, "")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		keychain.Save(
 			t.Context(),
@@ -59,7 +59,7 @@ func TestKeychainSaveTakesLongestLineSecurityReads(t *testing.T) {
 func TestKeychainFindReadsSecret(t *testing.T) {
 	k := keychain_tester.New(t, "")
 	secret, found, e := keychain.Find(t.Context(), "gographd", "client")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, found)
 	assert.String(t, "stored-secret", secret)
 	assert.String(
@@ -72,7 +72,7 @@ func TestKeychainFindReadsSecret(t *testing.T) {
 func TestKeychainFindMissingNotFound(t *testing.T) {
 	keychain_tester.New(t, "44")
 	secret, found, e := keychain.Find(t.Context(), "gographd", "client")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, found)
 	assert.String(t, "", secret)
 }
@@ -87,7 +87,7 @@ func TestKeychainFindFailure(t *testing.T) {
 func TestKeychainDeleteRemovesEntry(t *testing.T) {
 	k := keychain_tester.New(t, "")
 	found, e := keychain.Delete(t.Context(), "gographd", "client")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, found)
 	assert.String(
 		t,
@@ -99,6 +99,6 @@ func TestKeychainDeleteRemovesEntry(t *testing.T) {
 func TestKeychainDeleteMissingNotFound(t *testing.T) {
 	keychain_tester.New(t, "44")
 	found, e := keychain.Delete(t.Context(), "gographd", "client")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, found)
 }

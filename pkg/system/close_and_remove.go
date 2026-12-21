@@ -11,5 +11,5 @@ func closeAndRemove(
 	path string,
 ) {
 	errors.PanicClose(c)
-	errors.PanicOnError(os.Remove(path))
+	errors.Panic(os.Remove(path))
 }

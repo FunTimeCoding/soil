@@ -13,7 +13,7 @@ func (c *Client) MustBranchRequest(
 	branch string,
 ) *pull_request.Request {
 	result, e := c.BranchRequest(x, owner, repository, branch)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

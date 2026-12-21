@@ -1,12 +1,14 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/disgoorg/disgo/discord"
 	"github.com/disgoorg/snowflake/v2"
 	"strings"
 )
 
 func (c *Client) SearchUsers(
+	x context.Context,
 	guild snowflake.ID,
 	query string,
 	limit int,

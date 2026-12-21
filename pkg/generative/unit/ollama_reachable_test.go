@@ -14,7 +14,7 @@ func TestOllamaThatAnswersItsHeartbeatIsReachable(t *testing.T) {
 	host, port := upstream_server.HostPort(t, s.URL)
 	c := ollama.New(ollama.WithHost(host), ollama.WithPort(port))
 	defer c.Close()
-	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
 	assert.String(t, "/", s.Last().URL.Path)
 }
 

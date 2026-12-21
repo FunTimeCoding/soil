@@ -10,7 +10,5 @@ func (b *Browser) Fill(
 	value string,
 ) {
 	b.T.Helper()
-	errors.PanicOnError(
-		chromedp.Do(b.Context, chromedp.SendKeys(selector, value)),
-	)
+	errors.Panic(chromedp.Do(b.Context, chromedp.SendKeys(selector, value)))
 }

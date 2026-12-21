@@ -14,10 +14,10 @@ func TestDaemonClientCallingKeepsItsName(t *testing.T) {
 	r, e := b.Service().RegisterClient(
 		register_client.NewFleetRequest("alfa", nil, []string{"bravo"}, nil),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa", r.ClientIdentifier)
 	row, f := b.Store().ClientRow("alfa")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "client_credentials", row.GrantTypes)
 	assert.String(t, "bravo", row.Audiences)
 	assert.String(t, "", row.RedirectLocators)
@@ -33,9 +33,9 @@ func TestDaemonClientSignsInAndCalls(t *testing.T) {
 			nil,
 		),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	row, f := b.Store().ClientRow("alfa")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(
 		t,
 		"authorization_code refresh_token client_credentials",
@@ -51,7 +51,7 @@ func TestDaemonClientNameTakenRefused(t *testing.T) {
 	_, e := b.Service().RegisterClient(
 		register_client.NewFleetRequest("alfa", nil, []string{"bravo"}, nil),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := b.Service().RegisterClient(
 		register_client.NewFleetRequest("alfa", nil, []string{"charlie"}, nil),
 	)
@@ -84,7 +84,7 @@ func TestUpdateAudienceGivesSignInClientCredentials(t *testing.T) {
 			nil,
 		),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	row, f := b.Service().UpdateClient(
 		"alfa",
 		nil,
@@ -94,7 +94,7 @@ func TestUpdateAudienceGivesSignInClientCredentials(t *testing.T) {
 		"",
 		[]string{"bravo"},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(
 		t,
 		"authorization_code refresh_token client_credentials",
@@ -108,7 +108,7 @@ func TestUpdateAudienceReplacesList(t *testing.T) {
 	_, e := b.Service().RegisterClient(
 		register_client.NewFleetRequest("alfa", nil, []string{"bravo"}, nil),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	row, f := b.Service().UpdateClient(
 		"alfa",
 		nil,
@@ -118,7 +118,7 @@ func TestUpdateAudienceReplacesList(t *testing.T) {
 		"",
 		[]string{"charlie", "delta"},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "client_credentials", row.GrantTypes)
 	assert.String(t, "charlie delta", row.Audiences)
 }
@@ -133,7 +133,7 @@ func TestUpdateAudienceKeepsPublicClientWithoutClientCredentials(t *testing.T) {
 			nil,
 		).WithPublic(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	row, f := b.Service().UpdateClient(
 		"alfa",
 		nil,
@@ -143,7 +143,7 @@ func TestUpdateAudienceKeepsPublicClientWithoutClientCredentials(t *testing.T) {
 		"",
 		[]string{"bravo", "charlie"},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "authorization_code refresh_token", row.GrantTypes)
 	assert.String(t, "bravo charlie", row.Audiences)
 }

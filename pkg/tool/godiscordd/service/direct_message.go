@@ -15,8 +15,8 @@ func (s *Service) DirectMessage(
 	return peer.GuardedWrite(
 		x,
 		s.guard,
-		func(context.Context) (*message.Message, error) {
-			return s.discord.DirectMessage(user, text)
+		func(y context.Context) (*message.Message, error) {
+			return s.discord.DirectMessage(y, user, text)
 		},
 	)
 }

@@ -7,7 +7,7 @@ import (
 
 func ParsePrivateKey(pemBytes []byte) ssh.Signer {
 	result, e := ssh.ParsePrivateKey(pemBytes)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

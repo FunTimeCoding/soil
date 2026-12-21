@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustRoles(x context.Context) []*proxmox.Role {
 	result, e := c.Roles(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -29,6 +29,7 @@ func (s *Server) resolveCaller(
 	}
 
 	s.telemetry.Record(
+		x,
 		record.NewDomain(
 			tool,
 			telemetryConstant.ModelContext,

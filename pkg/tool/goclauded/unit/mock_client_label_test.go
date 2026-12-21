@@ -18,7 +18,7 @@ func TestMockLeavesHeldLabelAloneAsClientDoes(t *testing.T) {
 		"bravo",
 		"operator",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, claimed)
 	again, f := c.ClaimLabel(
 		t.Context(),
@@ -27,6 +27,6 @@ func TestMockLeavesHeldLabelAloneAsClientDoes(t *testing.T) {
 		"watch",
 		"reconciler",
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.False(t, again)
 }

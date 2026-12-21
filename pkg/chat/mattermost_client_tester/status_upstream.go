@@ -51,7 +51,7 @@ func StatusUpstream(m *http.ServeMux) {
 			)
 			w.WriteHeader(http.StatusServiceUnavailable)
 			_, e := w.Write([]byte("<html>maintenance</html>"))
-			errors.PanicOnError(e)
+			errors.Panic(e)
 		},
 	)
 	m.HandleFunc(
@@ -73,7 +73,7 @@ func StatusUpstream(m *http.ServeMux) {
 			w.Header().Set("Content-Length", "64")
 			w.WriteHeader(http.StatusOK)
 			_, e := w.Write([]byte("{"))
-			errors.PanicOnError(e)
+			errors.Panic(e)
 		},
 	)
 }

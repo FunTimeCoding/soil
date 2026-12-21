@@ -140,7 +140,7 @@ func TestServerShutdownCountsAgainstGrace(t *testing.T) {
 	defer o.Close()
 	assert.Listen(t, p)
 	target := fmt.Sprintf("http://localhost:%d/hold", p)
-	r := requester.New(locator.NewOrigin(target)).WithClient(o.Client())
+	r := requester.New(locator.NewOrigin(target)).WithClient(o.ExchangeClient())
 	defer r.Close()
 	go func() {
 		response, e := r.Exchange(t.Context(), request.Absolute(target))

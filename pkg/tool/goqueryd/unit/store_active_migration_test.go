@@ -60,12 +60,12 @@ func TestMigrationDropsActiveColumnAndItsRemovedRows(t *testing.T) {
 			('test', 'bravo.md', 'Bravo', 'b', 'now', 'now', 0)`,
 	} {
 		_, e := database.Exec(s)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 
 	store.New(database, constant.FixtureEmbedModel)
 	var columns int
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		database.QueryRow(
 			`SELECT COUNT(*) FROM pragma_table_info('document')
@@ -74,13 +74,13 @@ func TestMigrationDropsActiveColumnAndItsRemovedRows(t *testing.T) {
 	)
 	assert.Integer(t, 0, columns)
 	var documents int
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		database.QueryRow("SELECT COUNT(*) FROM document").Scan(&documents),
 	)
 	assert.Integer(t, 1, documents)
 	var triggers int
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		database.QueryRow(
 			`SELECT COUNT(*) FROM sqlite_master

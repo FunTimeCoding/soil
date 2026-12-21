@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustList(x context.Context) []api.ListModelResponse {
 	result, e := c.List(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

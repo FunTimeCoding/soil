@@ -11,7 +11,7 @@ func (c *Client) ListResources() []*mcp.Resource {
 		c.t.Context(),
 		&mcp.ListResourcesParams{},
 	)
-	assert.FatalOnError(c.t, e)
+	assert.NoError(c.t, e)
 
 	return result.Resources
 }

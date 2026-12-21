@@ -11,7 +11,7 @@ func (c *Client) Get(
 	path string,
 ) string {
 	result, e := c.requester.Bytes(x, request.Get(path))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return string(result)
 }

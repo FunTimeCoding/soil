@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustRunning(x context.Context) []api.ProcessModelResponse {
 	result, e := c.Running(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

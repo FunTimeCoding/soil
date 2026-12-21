@@ -13,7 +13,7 @@ func (s *Server) issueCertificateSubmit(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	errors.PanicOnError(r.ParseForm())
+	errors.Panic(r.ParseForm())
 	b := &server.CertificateBody{
 		Authority:  r.PostFormValue(constant.AuthorityParameter),
 		Kind:       server.LeafKind(r.PostFormValue(constant.KindParameter)),

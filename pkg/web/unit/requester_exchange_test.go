@@ -22,7 +22,7 @@ func TestExchangeAnswersRefusalAsResponse(t *testing.T) {
 		t.Context(),
 		request.Get("/alfa"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	errors.LogClose(r.Body)
 	assert.Integer(t, http.StatusUnauthorized, r.StatusCode)
 }
@@ -37,7 +37,7 @@ func TestExchangeFollowsRedirect(t *testing.T) {
 		t.Context(),
 		request.Get("/alfa"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	errors.LogClose(r.Body)
 	assert.Integer(t, http.StatusOK, r.StatusCode)
 	assert.Integer(t, 2, s.Count())
@@ -53,7 +53,7 @@ func TestHaltRedirectsAnswersRedirectItself(t *testing.T) {
 		t.Context(),
 		request.Get("/alfa").HaltRedirects(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	errors.LogClose(r.Body)
 	assert.Integer(t, http.StatusFound, r.StatusCode)
 	assert.String(t, "/bravo", r.Header.Get("Location"))
@@ -72,7 +72,7 @@ func TestExchangeSendsOnceWithoutRetry(t *testing.T) {
 		t.Context(),
 		request.Get("/alfa"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	errors.LogClose(r.Body)
 	assert.Integer(t, http.StatusServiceUnavailable, r.StatusCode)
 	assert.Integer(t, 1, s.Count())
@@ -84,7 +84,7 @@ func TestExchangeBuildsLikeSend(t *testing.T) {
 		WithHeader(constant.AcceptHeader, "text/css").
 		WithAuthorizer(basic.New("charlie", "delta")).
 		Exchange(t.Context(), request.Get("/alfa").WithParameter("page", "2"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	errors.LogClose(r.Body)
 	q := s.Last()
 	assert.String(t, "/alfa", q.URL.Path)

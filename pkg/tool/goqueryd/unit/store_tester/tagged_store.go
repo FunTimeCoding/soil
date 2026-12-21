@@ -15,7 +15,7 @@ func (o *Tester) TaggedStore() *store.Store {
 	o.WriteFixture(directory, "charlie.md", "# Charlie\n\nKeyword quasar.\n")
 	s.AddCollection("test", directory, constant.DefaultGlob)
 	s.Index("test")
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		s.SetMetadata(
 			"test",
@@ -26,7 +26,7 @@ func (o *Tester) TaggedStore() *store.Store {
 			},
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		s.SetMetadata(
 			"test",
@@ -37,7 +37,7 @@ func (o *Tester) TaggedStore() *store.Store {
 			},
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		s.SetMetadata(
 			"test",

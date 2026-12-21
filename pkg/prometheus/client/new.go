@@ -12,7 +12,7 @@ func New(
 	r http.RoundTripper,
 ) *refusing.Client {
 	result, e := api.NewClient(api.Config{Address: locator, RoundTripper: r})
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return refusing.New(result)
 }

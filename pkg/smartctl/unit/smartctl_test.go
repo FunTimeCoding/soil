@@ -13,7 +13,7 @@ func TestReportReadsHealthyDrive(t *testing.T) {
 	r, e := smartctl.Report(
 		fixture.Read(systemConstant.DiskPath, "smartctl_nvme_healthy.json"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "/dev/nvme1", r.Device.Name)
 	assert.String(t, "Example NVMe 2TB", r.ModelName)
 	assert.True(t, r.Status.Passed)
@@ -31,7 +31,7 @@ func TestReportKeepsFailingDriveDespiteExitStatus(t *testing.T) {
 			"smartctl_nvme_failing_derived.json",
 		),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 8, r.Run.ExitStatus)
 	assert.False(t, r.Status.Passed)
 	assert.Integer(t, 4, r.Health.CriticalWarning)

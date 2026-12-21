@@ -16,8 +16,8 @@ func (s *Service) SearchUsers(
 	return peer.Guarded(
 		x,
 		s.guard,
-		func(context.Context) ([]discord.Member, error) {
-			return s.discord.SearchUsers(guild, query, limit)
+		func(y context.Context) ([]discord.Member, error) {
+			return s.discord.SearchUsers(y, guild, query, limit)
 		},
 	)
 }

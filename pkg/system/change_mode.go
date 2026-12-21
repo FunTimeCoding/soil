@@ -9,5 +9,5 @@ func ChangeMode(
 	path string,
 	mode os.FileMode,
 ) {
-	errors.PanicOnError(os.Chmod(path, mode))
+	errors.Panic(os.Chmod(path, mode))
 }

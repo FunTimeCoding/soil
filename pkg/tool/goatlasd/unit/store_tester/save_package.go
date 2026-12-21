@@ -15,7 +15,7 @@ func (o *Tester) SavePackage(
 	seenAt time.Time,
 ) {
 	o.t.Helper()
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		o.Store.SaveWorkload(
 			workload.NewPackage(

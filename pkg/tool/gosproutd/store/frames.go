@@ -8,7 +8,7 @@ import (
 
 func (s *Store) Frames(session string) []*frame.Frame {
 	var result []*frame.Frame
-	errors.PanicOnError(
+	errors.Panic(
 		s.mapper.Where(
 			"session = ?",
 			session,

@@ -52,7 +52,7 @@ func TestDirectMessageToolOpensChatAndSends(t *testing.T) {
 		),
 	)
 	chats, e := s.Source.Chats(t.Context(), 0)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, chats)
 }
 
@@ -95,10 +95,12 @@ func TestUnknownTeamAnsweredQuietly(t *testing.T) {
 
 func TestMissingSignInAnsweredAndCaptured(t *testing.T) {
 	s := base.New(t)
-	s.Source.Failure = not_configured.Format(microsoftConstant.SignInMissing)
+	s.Source.Failure = not_configured.Format(
+		microsoftConstant.AuthenticationMissing,
+	)
 	assert.StringContains(
 		t,
-		"graph sign-in required: run gograph login",
+		"graph authentication required: run gograph login",
 		s.Tools().MustCallToolError(constant.ListTeams, map[string]any{}),
 	)
 	assert.Count(t, 1, s.Reporter.Events())

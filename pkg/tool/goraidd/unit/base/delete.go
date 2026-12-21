@@ -18,7 +18,7 @@ func (s *Server) Delete(name string) int {
 			WithMethod(http.MethodPost).
 			HaltRedirects(),
 	)
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 	defer errors.LogClose(r.Body)
 
 	return r.StatusCode

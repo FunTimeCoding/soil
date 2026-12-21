@@ -1,13 +1,13 @@
 package service
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/save_option"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/save_option"
 )
 
 func keepStored(
 	o *save_option.Option,
-	existing *record.Memory,
+	existing *memory_record.Memory,
 ) {
 	if o.Tags == nil {
 		o.Tags = existing.Tags

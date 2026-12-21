@@ -12,7 +12,7 @@ import (
 
 func Tray() {
 	t, e := systray.New(nil)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	menu := systray.NewMenu()
 	menu.Add(system.Hostname(), func() {}).SetDisabled(true)
 	start := time.Now()
@@ -30,5 +30,5 @@ func Tray() {
 	)
 	t.SetIcon(icon()).SetTooltip("soil tray example").SetMenu(menu)
 	t.Show()
-	errors.PanicOnError(t.Run())
+	errors.Panic(t.Run())
 }

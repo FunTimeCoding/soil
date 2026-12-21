@@ -36,7 +36,7 @@ func main() {
 				t.Exitf("%s\n", e)
 			}
 
-			errors.PanicOnError(e)
+			errors.Panic(e)
 		},
 	)
 }

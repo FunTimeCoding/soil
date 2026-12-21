@@ -11,7 +11,7 @@ import (
 func (c *Client) RegistryRepositories(
 	x context.Context,
 	project int64,
-	panicOnForbidden bool,
+	panicForbidden bool,
 ) ([]*registry_repository.Repository, error) {
 	var result []*gitlab.RegistryRepository
 	number := int64(1)
@@ -26,7 +26,7 @@ func (c *Client) RegistryRepositories(
 			gitlab.WithContext(x),
 		)
 
-		if !panicOnForbidden && r != nil && r.StatusCode == 403 {
+		if !panicForbidden && r != nil && r.StatusCode == 403 {
 			errors.Warning("registry repositories 403")
 
 			return registry_repository.NewSlice(result), nil

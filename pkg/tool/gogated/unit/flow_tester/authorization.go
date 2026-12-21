@@ -11,7 +11,7 @@ import (
 func (o *Tester) Authorization(a face.Authorizer) string {
 	o.t.Helper()
 	q := httptest.NewRequest(http.MethodGet, webConstant.RootPath, nil)
-	assert.FatalOnError(o.t, a.Authorize(q))
+	assert.NoError(o.t, a.Authorize(q))
 
 	return q.Header.Get(webConstant.AuthorizationHeader)
 }

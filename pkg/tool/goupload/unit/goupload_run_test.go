@@ -12,7 +12,7 @@ import (
 
 func TestRunPutsArchiveWithHeaders(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithStatus(http.StatusCreated))
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		goupload.Run(
 			t.Context(),
@@ -32,7 +32,7 @@ func TestRunPutsArchiveWithHeaders(t *testing.T) {
 	)
 	assert.String(t, "echo", r.Header.Get("X-Delta"))
 	b, e := io.ReadAll(r.Body)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "bravo", string(b))
 }
 

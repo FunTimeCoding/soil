@@ -7,7 +7,7 @@ import (
 
 func (s *Store) ListCompletions() []completion.Completion {
 	var result []completion.Completion
-	errors.PanicOnError(s.database.Order("create_time ASC").Find(&result).Error)
+	errors.Panic(s.database.Order("create_time ASC").Find(&result).Error)
 
 	return result
 }

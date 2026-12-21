@@ -50,7 +50,7 @@ func TestPausedRunnerHoldsDownstreamTrigger(t *testing.T) {
 func TestResumedRunnerAppliesDownstreamTrigger(t *testing.T) {
 	s := runner_tester.New(t, runner_tester.WithPause("provider jump"))
 	s.AwaitHeld(1)
-	assert.FatalOnError(t, s.Runner.Resume())
+	assert.NoError(t, s.Runner.Resume())
 	assert.Nil(t, s.Runner.Paused())
 	s.AwaitApply(1)
 	s.Trigger(trigger.Request{Downstream: true})
@@ -63,7 +63,7 @@ func TestExpiredPauseLiftsItself(t *testing.T) {
 	s.AwaitHeld(1)
 	soon := time.Now().Add(100 * time.Millisecond)
 	_, e := s.Runner.Pause("provider jump", &soon)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	time.Sleep(200 * time.Millisecond)
 	s.Trigger(trigger.Request{Downstream: true})
 	s.AwaitApply(1)
@@ -91,7 +91,7 @@ func TestRunnerWithoutPauseStoreRefusesPause(t *testing.T) {
 func TestResumeAppliesRightAway(t *testing.T) {
 	s := runner_tester.New(t, runner_tester.WithPause("provider jump"))
 	s.AwaitHeld(1)
-	assert.FatalOnError(t, s.Runner.Resume())
+	assert.NoError(t, s.Runner.Resume())
 	s.AwaitApply(1)
 	assert.String(t, "timer", s.LastApply().TriggerSource)
 }
@@ -119,13 +119,13 @@ func TestPauseCollectorReadsPause(t *testing.T) {
 	assert.Float(t, -1, o.Sample(r, constant.PauseEndMetric, none))
 	end := time.Now().Add(time.Hour)
 	_, e := s.Runner.Pause("provider jump", &end)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Float(
 		t,
 		float64(end.Unix()),
 		o.Sample(r, constant.PauseEndMetric, none),
 	)
-	assert.FatalOnError(t, s.Runner.Resume())
+	assert.NoError(t, s.Runner.Resume())
 	assert.Float(t, 0, o.Sample(r, constant.PausedMetric, none))
 	assert.Float(t, -1, o.Sample(r, constant.PauseStartMetric, none))
 }

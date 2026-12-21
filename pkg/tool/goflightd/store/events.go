@@ -2,7 +2,7 @@ package store
 
 import (
 	"github.com/funtimecoding/soil/pkg/time/window"
-	"github.com/funtimecoding/soil/pkg/tool/goflightd/store/event"
+	"github.com/funtimecoding/soil/pkg/tool/goflightd/model/event"
 )
 
 func (s *Store) Events(

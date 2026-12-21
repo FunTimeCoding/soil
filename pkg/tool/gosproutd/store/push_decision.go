@@ -26,7 +26,7 @@ func (s *Store) PushDecision(
 		choices,
 		s.resolveFrames(session, frames),
 	)
-	errors.PanicOnError(s.mapper.Create(d).Error)
+	errors.Panic(s.mapper.Create(d).Error)
 
 	return d
 }

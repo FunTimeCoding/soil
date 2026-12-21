@@ -11,7 +11,7 @@ func (s *Server) keepSubmit(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	errors.PanicOnError(r.ParseForm())
+	errors.Panic(r.ParseForm())
 	domain := r.FormValue(constant.DomainField)
 	e := s.whitelist.Keep(domain)
 

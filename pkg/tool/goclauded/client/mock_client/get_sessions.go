@@ -9,5 +9,5 @@ func (c *Client) GetSessions(
 	_ context.Context,
 	_ *client.GetSessionsParams,
 ) (*client.SessionListResponse, error) {
-	return &client.SessionListResponse{}, c.Failure
+	return &client.SessionListResponse{Sessions: c.SessionDetails}, c.Failure
 }

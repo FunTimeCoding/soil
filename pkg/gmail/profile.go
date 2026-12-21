@@ -7,7 +7,7 @@ import (
 
 func (c *Client) profile(s *gmail.Service) *gmail.Profile {
 	result, e := s.Users.GetProfile("me").Do()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

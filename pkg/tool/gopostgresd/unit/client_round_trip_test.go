@@ -34,7 +34,7 @@ func TestClientReadsColumnsAndRowsThroughMount(t *testing.T) {
 			Sql:      "SELECT a.id, b.id",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, v.Columns)
 	assert.Any(t, 7.0, v.Rows[0][1])
 }

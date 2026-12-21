@@ -18,7 +18,7 @@ import (
 func New(t *testing.T) *Certificate {
 	t.Helper()
 	key, e := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	template := &x509.Certificate{
 		SerialNumber: big.NewInt(1),
 		Subject:      pkix.Name{CommonName: constant.Localhost},
@@ -41,9 +41,9 @@ func New(t *testing.T) *Certificate {
 		&key.PublicKey,
 		key,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	parsed, g := x509.ParseCertificate(b)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	roots := x509.NewCertPool()
 	roots.AddCert(parsed)
 

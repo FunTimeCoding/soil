@@ -59,7 +59,9 @@ func TestOutgoingRequestCarriesIncomingTrace(t *testing.T) {
 	defer d.Close()
 	o := stall_client.New().Traced().Build()
 	defer o.Close()
-	call := requester.New(locator.NewOrigin(d.URL)).WithClient(o.Client())
+	call := requester.New(locator.NewOrigin(d.URL)).WithClient(
+		o.ExchangeClient(),
+	)
 	defer call.Close()
 	p := trace_tester.New(t).Serve(
 		func(g *guard.Mux) {
@@ -70,7 +72,7 @@ func TestOutgoingRequestCarriesIncomingTrace(t *testing.T) {
 					q *http.Request,
 				) {
 					r, e := call.Exchange(q.Context(), request.Absolute(d.URL))
-					errors.PanicOnError(e)
+					errors.Panic(e)
 					errors.PanicClose(r.Body)
 				},
 			)

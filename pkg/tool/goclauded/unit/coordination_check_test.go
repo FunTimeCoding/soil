@@ -28,7 +28,7 @@ func TestCheckPreviewNoSession(t *testing.T) {
 			Preview: new(true),
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, response.JSON200.Changed)
 	assert.Count(t, 0, response.JSON200.Entries)
 }

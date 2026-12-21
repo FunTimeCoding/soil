@@ -3,7 +3,7 @@ package transcript_watcher
 import "github.com/funtimecoding/soil/pkg/errors"
 
 func (w *Watcher) Close() {
-	w.cancel()
+	w.scope.Cancel()
 	w.started.Do(func() { close(w.done) })
 	<-w.done
 

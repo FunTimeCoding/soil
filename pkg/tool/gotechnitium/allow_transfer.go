@@ -44,8 +44,8 @@ func allowTransfer(
 		"",
 		"Network allowed to transfer the zone, such as 198.51.100.0/24",
 	)
-	errors.PanicOnError(result.MarkFlagRequired(argumentConstant.Key))
-	errors.PanicOnError(result.MarkFlagRequired(argumentConstant.Network))
+	errors.Panic(result.MarkFlagRequired(argumentConstant.Key))
+	errors.Panic(result.MarkFlagRequired(argumentConstant.Network))
 
 	return result
 }

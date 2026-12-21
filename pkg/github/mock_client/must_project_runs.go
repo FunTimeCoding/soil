@@ -12,7 +12,7 @@ func (c *Client) MustProjectRuns(
 	name string,
 ) []*run.Run {
 	result, e := c.ProjectRuns(x, owner, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

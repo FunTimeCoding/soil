@@ -12,5 +12,5 @@ func subjectPage(
 	r *http.Request,
 ) {
 	_, e := io.WriteString(w, guard.Subject(r))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

@@ -1,7 +1,7 @@
 package store
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goflightd/store/event"
+	"github.com/funtimecoding/soil/pkg/tool/goflightd/model/event"
 	"time"
 )
 

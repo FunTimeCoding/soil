@@ -34,9 +34,9 @@ func TestGuardPassesCallsThroughWhilePeerAnswers(t *testing.T) {
 			return nil
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, calls)
-	assert.FatalOnError(t, g.Unavailable())
+	assert.NoError(t, g.Unavailable())
 }
 
 func TestOutageFailsFastWithoutReachingPeer(t *testing.T) {
@@ -78,7 +78,7 @@ func TestRefusalIsReportedOnceAndPeerStaysUp(t *testing.T) {
 	}
 	assert.StringContains(t, "model not found", g.Do(t.Context(), call).Error())
 	assert.StringContains(t, "model not found", g.Do(t.Context(), call).Error())
-	assert.FatalOnError(t, g.Unavailable())
+	assert.NoError(t, g.Unavailable())
 	assert.Count(t, 1, r.Events())
 }
 
@@ -144,7 +144,7 @@ func TestGuardProbesUntilPeerReturns(t *testing.T) {
 		time.Sleep(time.Millisecond)
 	}
 
-	assert.FatalOnError(t, g.Unavailable())
+	assert.NoError(t, g.Unavailable())
 }
 
 func TestCallerThatStopsLeavesPeerUp(t *testing.T) {
@@ -160,7 +160,7 @@ func TestCallerThatStopsLeavesPeerUp(t *testing.T) {
 	cancel()
 	e := g.Do(x, func(y context.Context) error { return y.Err() })
 	assert.True(t, errors.Is(e, context.Canceled))
-	assert.FatalOnError(t, g.Unavailable())
+	assert.NoError(t, g.Unavailable())
 }
 
 func TestCallerThatStopsHearsCallerLeftUnreported(t *testing.T) {
@@ -179,5 +179,5 @@ func TestCallerThatStopsHearsCallerLeftUnreported(t *testing.T) {
 	assert.True(t, caller_left.Is(e))
 	assert.False(t, classify.Reportable(e))
 	assert.Count(t, 0, r.Events())
-	assert.FatalOnError(t, g.Unavailable())
+	assert.NoError(t, g.Unavailable())
 }

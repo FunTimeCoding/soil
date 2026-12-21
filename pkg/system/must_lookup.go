@@ -9,7 +9,7 @@ import (
 
 func MustLookup(address string) []string {
 	result, e := net.LookupAddr(MustCleanAddress(address))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return slice.TrimSuffix(result, stringsConstant.Dot)
 }

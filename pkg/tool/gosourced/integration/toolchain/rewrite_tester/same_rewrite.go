@@ -24,7 +24,7 @@ func (o *Tester) SameRewrite(
 		}
 
 		r, e := run(s.Services, s.Directory)
-		assert.FatalOnError(o.t, e)
+		assert.NoError(o.t, e)
 		testutil.AssertBlocked(o.t, r, 0)
 		trees = append(trees, o.DirectoryTree(s.Directory))
 	}

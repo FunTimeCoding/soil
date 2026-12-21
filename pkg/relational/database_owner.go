@@ -4,7 +4,7 @@ import "github.com/funtimecoding/soil/pkg/errors"
 
 func (d *Database) DatabaseOwner(dbname string) string {
 	var result string
-	errors.PanicOnError(
+	errors.Panic(
 		d.QueryRow(
 			`
         SELECT r.rolname 

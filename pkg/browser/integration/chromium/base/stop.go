@@ -7,6 +7,6 @@ func (s *Stack) Stop() {
 		return
 	}
 
-	errors.LogOnError(s.process.Kill())
+	errors.Log(s.process.Kill())
 	s.process = nil
 }

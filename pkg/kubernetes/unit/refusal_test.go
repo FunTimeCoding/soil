@@ -45,12 +45,12 @@ func TestMissingJobIsNotRunning(t *testing.T) {
 	running, e := refusing_clientset.New(
 		kubernetes.NewNotFound(constant.JobResource, "alfa"),
 	).JobRunning(t.Context(), "default", "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, running)
 }
 
 func TestMissingJobIsAlreadyDeleted(t *testing.T) {
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		refusing_clientset.New(
 			kubernetes.NewNotFound(constant.JobResource, "alfa"),

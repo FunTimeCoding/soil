@@ -1,6 +1,6 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 
 func (s *Service) SearchMemories(
 	query string,
@@ -8,6 +8,6 @@ func (s *Service) SearchMemories(
 	memoryType string,
 	tag string,
 	scope string,
-) ([]record.SearchResult, error) {
+) ([]memory_record.SearchResult, error) {
 	return s.store.SearchMemories(query, limit, memoryType, tag, scope)
 }

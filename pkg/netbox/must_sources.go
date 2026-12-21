@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustSources(x context.Context) []*source.Source {
 	result, e := c.Sources(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

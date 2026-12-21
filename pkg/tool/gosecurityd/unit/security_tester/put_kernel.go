@@ -2,18 +2,18 @@ package security_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/installed"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/installed_package"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
 )
 
 func (o *Tester) putKernel(
 	name string,
 	release string,
 	kernel string,
-	packages ...installed.Installed,
+	packages ...installed_package.Package,
 ) {
 	o.t.Helper()
 	v := system.New(name, release, 0)
 	v.Kernel = kernel
-	assert.FatalOnError(o.t, o.System().Put(v, packages))
+	assert.NoError(o.t, o.System().Put(v, packages))
 }

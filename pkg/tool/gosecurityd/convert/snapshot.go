@@ -2,15 +2,15 @@ package convert
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/installed"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/kernel_offer"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/installed_package"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/policy_version"
 )
 
 func Snapshot(
 	name string,
 	v *server.SystemSnapshot,
-) (*system.System, []installed.Installed) {
+) (*system.System, []installed_package.Package) {
 	priority := 0
 
 	if v.Priority != nil {
@@ -30,16 +30,16 @@ func Snapshot(
 	result.ListsUpdated = v.ListsUpdated
 	result.KernelMetapackageInstalled = v.KernelMetapackageInstalled
 
-	if v.KernelOffers != nil {
-		for _, o := range *v.KernelOffers {
-			result.KernelOffers = append(
-				result.KernelOffers,
-				kernel_offer.New(o.Version, o.Priority, o.Origins),
+	if v.KernelVersions != nil {
+		for _, o := range *v.KernelVersions {
+			result.KernelVersions = append(
+				result.KernelVersions,
+				policy_version.New(o.Version, o.Priority, o.Origins),
 			)
 		}
 	}
 
-	packages := make([]installed.Installed, 0, len(v.Packages))
+	packages := make([]installed_package.Package, 0, len(v.Packages))
 
 	for _, p := range v.Packages {
 		if p == nil {
@@ -54,7 +54,7 @@ func Snapshot(
 
 		packages = append(
 			packages,
-			*installed.New(
+			*installed_package.New(
 				p.Name,
 				p.Version,
 				p.Source,

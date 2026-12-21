@@ -15,6 +15,6 @@ func Read() {
 		gguf_parser.SkipLargeMetadata(),
 		gguf_parser.UseMMap(),
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	console.Format("Parameters: %+v\n", result.Header)
 }

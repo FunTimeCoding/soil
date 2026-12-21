@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustDeviceRoles(x context.Context) []*device_role.Role {
 	result, e := c.DeviceRoles(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

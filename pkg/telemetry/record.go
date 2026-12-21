@@ -1,11 +1,18 @@
 package telemetry
 
-import "github.com/funtimecoding/soil/pkg/telemetry/record"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/telemetry/record"
+)
 
-func (c *Client) Record(r *record.Record) {
+func (c *Client) Record(
+	x context.Context,
+	r *record.Record,
+) {
+	y := context.WithoutCancel(x)
 	c.group.Go(
 		func() {
-			c.send(r)
+			c.send(y, r)
 		},
 	)
 }

@@ -27,7 +27,7 @@ func TestIndexRead(t *testing.T) {
 	directory := t.TempDir()
 	path := index_tester.WriteIndex(directory)
 	entries, e := index.Read(path)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	assert.Count(t, 2, entries)
 	assert.String(t, "gohw", entries[0].Name)
 	assert.String(t, "0.11.96-r1", entries[0].Version)
@@ -46,7 +46,7 @@ func TestIndexes(t *testing.T) {
 		),
 	)
 	listings, e := listing.Indexes(directory)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	assert.Count(t, 1, listings)
 	assert.String(t, "rolling", listings[0].Version)
 	assert.String(t, "main", listings[0].Repository)
@@ -99,7 +99,7 @@ func TestSign(t *testing.T) {
 
 	controlSegment := signedSegments[1]
 	hash := sha1.Sum(controlSegment)
-	errors.PanicOnError(
+	errors.Panic(
 		rsa.VerifyPKCS1v15(
 			&privateKey.PublicKey,
 			crypto.SHA1,

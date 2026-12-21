@@ -24,7 +24,7 @@ func TestDeviceTypeRoleAndSiteUpdated(t *testing.T) {
 			Site: new("delta"),
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, updated.StatusCode())
 	assert.Any(t, new("bravo"), updated.JSON200.Type)
 	assert.Any(t, new("charlie"), updated.JSON200.Role)
@@ -39,7 +39,7 @@ func TestUnknownDeviceTypeNotFound(t *testing.T) {
 		"alfa",
 		client.UpdateDeviceRequest{Type: new("bravo")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, updated.StatusCode())
 	assert.Count(t, 0, s.Reporter.Events())
 }

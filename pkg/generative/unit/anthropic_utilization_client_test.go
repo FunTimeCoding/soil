@@ -27,7 +27,7 @@ func TestUtilizationClientReadsWithBearer(t *testing.T) {
 		),
 	)
 	r, e := utilization_tester.New(t, s.URL).Read(t.Context(), "alfa-token")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 22, r.WeeklyPercent)
 	h := s.Last().Header
 	assert.String(
@@ -56,15 +56,12 @@ func TestRefusedCredentialIsNoOutage(t *testing.T) {
 	_, e := c.Read(t.Context(), "expired")
 	assert.Error(t, e)
 	assert.False(t, unavailable.Is(e))
-	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
 }
 
 func TestAnyAnswerMakesUtilizationHostReachable(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithStatus(http.StatusNotFound))
-	assert.FatalOnError(
-		t,
-		utilization_tester.New(t, s.URL).Reachable(t.Context()),
-	)
+	assert.NoError(t, utilization_tester.New(t, s.URL).Reachable(t.Context()))
 }
 
 func TestGoneUtilizationHostIsUnreachable(t *testing.T) {

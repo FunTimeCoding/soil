@@ -8,7 +8,7 @@ func (c *Client) MustCallToolNotation(
 ) map[string]any {
 	c.t.Helper()
 	result, e := c.CallToolNotation(name, arguments)
-	assert.FatalOnError(c.t, e)
+	assert.NoError(c.t, e)
 
 	return result
 }

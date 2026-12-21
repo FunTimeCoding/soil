@@ -21,5 +21,5 @@ func (v *View) RenderStatusPage(
 		Render()
 	w.Header().Set(constant.ContentTypeHeader, constant.MarkupUnicode)
 	w.WriteHeader(status)
-	web.PanicOnWriteError(page.Render(w))
+	web.PanicWriteError(page.Render(w))
 }

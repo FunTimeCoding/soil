@@ -2,7 +2,6 @@ package monitor
 
 import (
 	"charm.land/bubbletea/v2"
-	"context"
 	"github.com/funtimecoding/soil/pkg/bubbletea/constant"
 	"github.com/funtimecoding/soil/pkg/bubbletea/model/monitor/fetch"
 	"github.com/funtimecoding/soil/pkg/system"
@@ -27,10 +26,10 @@ func (m *Model) keyEvent(g tea.KeyMsg) (tea.Model, tea.Cmd) {
 	case constant.KeyD:
 		return m, viewDetail()
 	case constant.KeyO:
-		system.OpenBrowser(context.Background(), m.selectedItem().Link)
+		system.OpenBrowser(m.context, m.selectedItem().Link)
 	case constant.KeyR:
 		if !m.auto {
-			return m, fetch.Command(context.Background(), m.collectors)
+			return m, fetch.Command(m.context, m.collectors)
 		}
 	case constant.KeyM:
 		if m.auto {

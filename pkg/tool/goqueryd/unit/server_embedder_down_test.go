@@ -18,7 +18,7 @@ func TestSearchWhileEmbedderIsDownAnswers503WithoutReport(t *testing.T) {
 		t.Context(),
 		&client.GetSearchParams{Query: "zulu"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusServiceUnavailable, answer.StatusCode())
 	assert.FatalNotNil(t, answer.JSON503)
 	assert.StringContains(t, "embedder unreachable since", answer.JSON503.Error)
@@ -37,7 +37,7 @@ func TestPushWhileEmbedderIsDownAnswersItsWarning(t *testing.T) {
 			Body:       "# Alfa\n\nzulu.\n",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, answer.StatusCode())
 	assert.FatalNotNil(t, answer.JSON200)
 	assert.FatalNotNil(t, answer.JSON200.Warning)

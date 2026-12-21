@@ -7,7 +7,7 @@ import (
 
 func ReadAll(r io.Reader) []byte {
 	result, e := io.ReadAll(r)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

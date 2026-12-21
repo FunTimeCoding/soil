@@ -24,10 +24,10 @@ func (o *Tester) Get(
 	}
 
 	r, e := c.Exchange(o.t.Context(), q)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	defer errors.PanicClose(r.Body)
 	b, f := io.ReadAll(r.Body)
-	assert.FatalOnError(o.t, f)
+	assert.NoError(o.t, f)
 
 	return string(b)
 }

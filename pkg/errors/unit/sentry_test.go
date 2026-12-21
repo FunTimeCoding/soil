@@ -6,6 +6,6 @@ import (
 	"testing"
 )
 
-func TestCaptureOnError(t *testing.T) {
-	sentry.CaptureOnError(rawSentry.CurrentHub(), nil)
+func TestCapture(t *testing.T) {
+	sentry.Capture(rawSentry.CurrentHub(), nil)
 }

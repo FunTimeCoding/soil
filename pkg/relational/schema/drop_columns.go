@@ -14,7 +14,7 @@ func DropColumns(
 ) {
 	for _, c := range columns {
 		if d.Migrator().HasColumn(table, c) {
-			errors.PanicOnError(
+			errors.Panic(
 				d.Exec(
 					constant.DropColumn,
 					clause.Table{Name: table},

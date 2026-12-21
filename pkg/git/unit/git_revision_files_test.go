@@ -13,27 +13,27 @@ import (
 func TestRevisionFilesReadCommittedTree(t *testing.T) {
 	r := repository_tester.New(t)
 	r.Write("alfa.go", "package alfa\n")
-	r.Commit("alfa")
+	r.Commit(t.Context(), "alfa")
 	r.Write("alfa.go", "package alfa\n\nvar Bravo = 1\n")
-	repository_tester.Command(r.Clone, "add", "alfa.go")
+	repository_tester.Command(t.Context(), r.Clone, "add", "alfa.go")
 	files, e := git.RevisionFiles(
 		r.Clone,
 		constant.HeadReference,
 		system.IsGoFile,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(t, map[string][]byte{"alfa.go": []byte("package alfa\n")}, files)
 }
 
 func TestIndexFilesReadStagedContent(t *testing.T) {
 	r := repository_tester.New(t)
 	r.Write("alfa.go", "package alfa\n")
-	r.Commit("alfa")
+	r.Commit(t.Context(), "alfa")
 	r.Write("alfa.go", "package alfa\n\nvar Bravo = 1\n")
-	repository_tester.Command(r.Clone, "add", "alfa.go")
+	repository_tester.Command(t.Context(), r.Clone, "add", "alfa.go")
 	r.Write("alfa.go", "package alfa\n\nvar Charlie = 2\n")
 	files, e := git.IndexFiles(r.Clone, system.IsGoFile)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(
 		t,
 		map[string][]byte{"alfa.go": []byte("package alfa\n\nvar Bravo = 1\n")},
@@ -45,13 +45,13 @@ func TestRevisionFilesStayInsideTheirDirectory(t *testing.T) {
 	r := repository_tester.New(t)
 	r.Write("alfa.go", "package alfa\n")
 	r.Write("graft/bravo/bravo.go", "package bravo\n")
-	r.Commit("graft")
+	r.Commit(t.Context(), "graft")
 	files, e := git.RevisionFiles(
 		filepath.Join(r.Clone, "graft", "bravo"),
 		constant.HeadReference,
 		system.IsGoFile,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(
 		t,
 		map[string][]byte{"bravo.go": []byte("package bravo\n")},

@@ -12,7 +12,7 @@ func (c *Client) MustSimpleSilence(
 	r *rule_list.List,
 ) string {
 	result, e := c.SimpleSilence(x, alert, r)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

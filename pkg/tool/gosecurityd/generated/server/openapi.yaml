@@ -703,16 +703,17 @@ components:
           type: string
           format: date-time
           description: The date of the newest package index the host holds (its newest Release or InRelease file).
-        kernel_offers:
+        kernel_versions:
           type: array
-          description: The versions the host's sources offer for its kernel metapackage, as apt-cache policy lists them.
+          description: The kernel metapackage's version table, as apt-cache policy lists it - each version with its pin priority and the archives that provide it.
           items:
-            $ref: "#/components/schemas/KernelOffer"
+            $ref: "#/components/schemas/PolicyVersion"
         kernel_metapackage_installed:
           type: boolean
           description: Whether the kernel metapackage is installed, from apt-cache policy's Installed line; absent when not reported. Without it apt never offers a kernel upgrade.
-    KernelOffer:
+    PolicyVersion:
       type: object
+      description: One line of apt-cache policy's version table.
       required:
       - version
       - priority
@@ -836,10 +837,10 @@ components:
           type: string
           format: date-time
           description: The date of the newest package index the host holds.
-        kernel_offers:
+        kernel_versions:
           type: array
           items:
-            $ref: "#/components/schemas/KernelOffer"
+            $ref: "#/components/schemas/PolicyVersion"
         running_kernel:
           type: string
           description: The running kernel image's version.

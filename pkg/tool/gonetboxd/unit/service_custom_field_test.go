@@ -17,7 +17,7 @@ func TestTextFieldOnServices(t *testing.T) {
 		[]string{"service"},
 		"",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "text", v.Kind)
 	assert.Strings(t, []string{"ipam.service"}, v.ObjectTypes)
 }

@@ -27,7 +27,7 @@ func check(c *command_context.Context) *cobra.Command {
 				return
 			}
 
-			errors.PanicOnError(
+			errors.Panic(
 				json.NewEncoder(os.Stdout).Encode(
 					HookOutput{
 						HookSpecificOutput: HookSpecificOutput{

@@ -12,7 +12,7 @@ func main() {
 		func(x context.Context) {
 			p := pushover.NewEnvironment()
 			defer p.Close()
-			errors.PanicOnError(p.Send(x, "test"))
+			errors.Panic(p.Send(x, "test"))
 		},
 	)
 }

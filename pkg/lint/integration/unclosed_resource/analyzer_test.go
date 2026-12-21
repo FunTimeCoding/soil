@@ -9,7 +9,8 @@ import (
 
 func TestFlagged(t *testing.T) {
 	results := lint_tester.New(t).UnclosedResource("testdata/src/flagged")
-	testutil.AssertBlocked(t, results, 23)
+	testutil.AssertBlocked(t, results, 24)
+	testutil.AssertBlockedContains(t, results, "conditional is never closed")
 	testutil.AssertBlockedContains(t, results, "owned is never closed")
 	testutil.AssertBlockedContains(t, results, "fromAny is never closed")
 	testutil.AssertBlockedContains(t, results, "fromSlice is never closed")
@@ -110,7 +111,7 @@ func TestInertTypesCarryNoObligation(t *testing.T) {
 
 func TestFactoryReturnsWhatItBuilds(t *testing.T) {
 	results := lint_tester.New(t).UnclosedResource("testdata/src/factory")
-	testutil.AssertBlocked(t, results, 9)
+	testutil.AssertBlocked(t, results, 11)
 
 	for _, returned := range []string{
 		"returns r,",
@@ -119,6 +120,8 @@ func TestFactoryReturnsWhatItBuilds(t *testing.T) {
 		"returns c,",
 		"returns k,",
 		"returns a,",
+		"returns arrangedValue,",
+		"returns first,",
 	} {
 		testutil.AssertBlockedContains(t, results, returned)
 	}

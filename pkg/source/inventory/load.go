@@ -8,9 +8,7 @@ import (
 
 func Load(path string) *Inventory {
 	result := &Inventory{}
-	errors.PanicOnError(
-		yaml.Unmarshal(system.MustReadBytesUnsafe(path), result),
-	)
+	errors.Panic(yaml.Unmarshal(system.MustReadBytesUnsafe(path), result))
 
 	return result
 }

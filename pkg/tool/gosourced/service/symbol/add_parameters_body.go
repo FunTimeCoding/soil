@@ -48,7 +48,7 @@ func (s *Service) addParametersBody(
 	}
 
 	typing := extendGraph(v, directory, all, sources, imports)
-	index := packageIndex(typing)
+	index := packageIndex(all, typing)
 	explicit, f := importQualifiers(imports, index)
 
 	if f != nil {

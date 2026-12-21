@@ -18,7 +18,7 @@ either works or blows up, so test helpers panic rather than return errors and
 hand back only the values that succeeded.
 
 A nil check goes through its helper, never a comparison inside `assert.True`.
-An error expected nil takes `assert.FatalOnError`, one expected present
+An error expected nil takes `assert.NoError`, one expected present
 `assert.Error`; anything else takes `assert.Nil` or `assert.NotNil`, a concrete
 error type included, since its nil pointer is a non-nil error to the error
 helpers. A value read after its check takes `assert.FatalNotNil`, so a failure
@@ -84,8 +84,10 @@ with `t.TempDir()` only when it needs a real file on disk.
 
 ## Poll cycles
 
-A worker's tick is tested by calling `Poll()` directly, with no goroutine or
-ticker. From `pkg/tool/goatlasd/unit/source_observer_poll_test.go`:
+A worker's tick is tested by calling `Poll(t.Context())` directly, with no
+goroutine or ticker; a tick cut short is tested by polling with a cancelled
+context, not by closing the worker (`TestCancelledTickReportsNothing`). From
+`pkg/tool/goatlasd/unit/source_observer_poll_test.go`:
 
 ```go
 r := memory.New()
@@ -97,6 +99,6 @@ w := source_observer.New(
 	r,
 )
 defer w.Close()
-w.Poll()
+w.Poll(t.Context())
 assert.Count(t, 0, r.Events())
 ```

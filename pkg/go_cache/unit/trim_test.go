@@ -79,8 +79,8 @@ func TestTrimRemovalFailureReported(t *testing.T) {
 	c := cache_tester.New(t)
 	stale := c.Entry("ab", "ab01-a", 48*time.Hour)
 	locked := filepath.Dir(stale)
-	assert.FatalOnError(t, os.Chmod(locked, 0o555))
-	t.Cleanup(func() { assert.FatalOnError(t, os.Chmod(locked, 0o755)) })
+	assert.NoError(t, os.Chmod(locked, 0o555))
+	t.Cleanup(func() { assert.NoError(t, os.Chmod(locked, 0o755)) })
 	assert.Count(t, 1, c.Cache().Trim(t.Context()))
 	c.AssertPresent(stale)
 }

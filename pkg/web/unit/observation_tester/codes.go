@@ -8,7 +8,7 @@ import (
 
 func (o *Observation) Codes() map[string]uint64 {
 	families, e := o.registry.Gather()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	result := map[string]uint64{}
 
 	for _, f := range families {

@@ -2,8 +2,8 @@ package security_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/installed"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/installed_package"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
 	vulnerabilityConstant "github.com/funtimecoding/soil/pkg/vulnerability/constant"
 	"time"
 )
@@ -13,19 +13,19 @@ func (o *Tester) ScoredFleet() *Tester {
 	o.UpgradeFleet()
 	echo := system.New("echo", "trixie", 1)
 	echo.Kernel = "9.12.1-amd64"
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		o.System().Put(
 			echo,
-			[]installed.Installed{
-				*installed.New(
+			[]installed_package.Package{
+				*installed_package.New(
 					"libtango5",
 					"8.4.0-1",
 					"tango-utils",
 					"8.4.0-1",
 					"",
 				),
-				*installed.New(
+				*installed_package.New(
 					"linux-image-9.12.1-amd64",
 					"9.12.1-1",
 					"linux-signed-amd64",

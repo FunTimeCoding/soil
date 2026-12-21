@@ -16,7 +16,7 @@ func TestPlaybookComesFromEnvironment(t *testing.T) {
 	)
 	a := argument.NewInstance(constant.Identity)
 	goansibled.Arguments(a)
-	assert.FatalOnError(t, a.ParseArguments(nil))
+	assert.NoError(t, a.ParseArguments(nil))
 	assert.Strings(
 		t,
 		[]string{"playbooks/a.yaml", "playbooks/b.yaml"},
@@ -28,7 +28,7 @@ func TestPlaybookFlagOverridesEnvironment(t *testing.T) {
 	t.Setenv(constant.AnsiblePlaybookEnvironment, "playbooks/a.yaml")
 	a := argument.NewInstance(constant.Identity)
 	goansibled.Arguments(a)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		a.ParseArguments([]string{"--playbook", "playbooks/c.yaml"}),
 	)

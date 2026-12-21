@@ -7,7 +7,7 @@ import (
 
 func Hostname() string {
 	result, e := os.Hostname()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

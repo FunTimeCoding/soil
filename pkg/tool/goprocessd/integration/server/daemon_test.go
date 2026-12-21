@@ -6,9 +6,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/daemon"
-	"github.com/funtimecoding/soil/pkg/tool/goprocessd/environment"
+	"github.com/funtimecoding/soil/pkg/tool/goprocessd/external/shell_environment"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/option"
-	"github.com/funtimecoding/soil/pkg/tool/goprocessd/procfile"
+	"github.com/funtimecoding/soil/pkg/tool/goprocessd/types/procfile_entry"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/worker/process_supervisor"
 	"go.uber.org/goleak"
 	"os"
@@ -21,7 +21,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 	o := option.New()
 	o.ProcfilePath = filepath.Join(directory, "Procfile")
 	o.EnvrcPath = filepath.Join(directory, ".envrc")
-	errors.PanicOnError(
+	errors.Panic(
 		os.WriteFile(
 			o.ProcfilePath,
 			[]byte("alfa: sleep 60\nbravo: sleep 60\n"),
@@ -52,21 +52,21 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 func TestProcessDroppedOnReloadLeavesNothingRunning(t *testing.T) {
 	directory := t.TempDir()
 	path := filepath.Join(directory, "Procfile")
-	errors.PanicOnError(
+	errors.Panic(
 		os.WriteFile(path, []byte("alfa: sleep 60\nbravo: sleep 60\n"), 0644),
 	)
-	entries, e := procfile.Parse(path)
-	errors.PanicOnError(e)
+	entries, e := procfile_entry.Parse(path)
+	errors.Panic(e)
 	before := goleak.IgnoreCurrent()
 	s := process_supervisor.New(
 		entries,
-		environment.New(os.Environ()),
+		shell_environment.New(os.Environ()),
 		path,
 		filepath.Join(directory, ".envrc"),
 	)
 	s.Start(t.Context())
-	errors.PanicOnError(os.WriteFile(path, []byte("alfa: sleep 60\n"), 0644))
-	errors.PanicOnError(s.ReloadProcfile())
+	errors.Panic(os.WriteFile(path, []byte("alfa: sleep 60\n"), 0644))
+	errors.Panic(s.ReloadProcfile())
 	s.Close()
 	goleak.VerifyNone(t, before)
 }

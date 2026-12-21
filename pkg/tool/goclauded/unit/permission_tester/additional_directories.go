@@ -15,15 +15,12 @@ func (o *Tester) AdditionalDirectories(
 ) {
 	o.t.Helper()
 	directory := filepath.Join(root, generativeConstant.SettingsDirectory)
-	assert.FatalOnError(o.t, os.MkdirAll(directory, 0o755))
+	assert.NoError(o.t, os.MkdirAll(directory, 0o755))
 	b, e := json.Marshal(
 		map[string]any{
 			"permissions": map[string]any{"additionalDirectories": directories},
 		},
 	)
-	assert.FatalOnError(o.t, e)
-	assert.FatalOnError(
-		o.t,
-		os.WriteFile(filepath.Join(directory, file), b, 0o644),
-	)
+	assert.NoError(o.t, e)
+	assert.NoError(o.t, os.WriteFile(filepath.Join(directory, file), b, 0o644))
 }

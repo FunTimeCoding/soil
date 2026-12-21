@@ -4,7 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/prometheus/query_result"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/moment"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/domain/time_bound"
 	"time"
 )
 
@@ -17,7 +17,7 @@ func (s *Service) QueryRange(
 	step time.Duration,
 ) (*query_result.Result, error) {
 	now := s.clock()
-	from, e := moment.Parse(start, now)
+	from, e := time_bound.Parse(start, now)
 
 	if e != nil {
 		return nil, validation.New("invalid start: %s", e)
@@ -26,7 +26,7 @@ func (s *Service) QueryRange(
 	to := now
 
 	if end != "" {
-		if to, e = moment.Parse(end, now); e != nil {
+		if to, e = time_bound.Parse(end, now); e != nil {
 			return nil, validation.New("invalid end: %s", e)
 		}
 	}

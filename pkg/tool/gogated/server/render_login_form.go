@@ -74,11 +74,11 @@ func (s *Server) renderLoginForm(
 		form,
 		html.Div(
 			html.Class("grid"),
-			html.Button(html.Type("submit"), gomponents.Text("Sign in")),
+			html.Button(html.Type("submit"), gomponents.Text("Log in")),
 			passkeyButton(),
 		),
 	)
 	content = append(content, html.Form(form...))
 	content = append(content, passkeyForm()...)
-	s.view.RenderStatusPage(w, status, "Sign in", "/authorize", content...)
+	s.view.RenderStatusPage(w, status, "Log in", "/authorize", content...)
 }

@@ -7,17 +7,17 @@ import (
 	"github.com/funtimecoding/soil/pkg/provision/pause_collector"
 	"github.com/funtimecoding/soil/pkg/provision/pause_store"
 	"github.com/funtimecoding/soil/pkg/provision/server"
-	"github.com/funtimecoding/soil/pkg/provision/store"
+	provisionStore "github.com/funtimecoding/soil/pkg/provision/store"
 	"github.com/funtimecoding/soil/pkg/provision/success_collector"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/system/reaper"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goansibled/event_store"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/option"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/service"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/store"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/worker/apply_runner"
 	"github.com/prometheus/client_golang/prometheus"
 )
@@ -31,10 +31,10 @@ func New(
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
 	migrate.AutoMigrate(d)
-	s := store.New(d, constant.RunsTable)
+	s := provisionStore.New(d, constant.RunsTable)
 	s.AbandonRunning()
 	p := reaper.New(r, y)
-	v := event_store.New(d)
+	v := store.New(d)
 	pauses := pause_store.New(d, constant.PauseTable)
 	result := &Daemon{
 		database: d,

@@ -19,7 +19,7 @@ func TestPrefixAddressesAskNetBoxForParent(t *testing.T) {
 		t.Context(),
 		"192.0.2.0/24",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "192.0.2.0/24", s.Last().URL.Query().Get("parent"))
 	assert.Count(t, 1, v)
 	assert.String(t, "alfa", v[0].Device)

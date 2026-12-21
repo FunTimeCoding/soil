@@ -18,7 +18,7 @@ func TestSaltConstant(t *testing.T) {
 
 func TestLocalReturnSilentMinionDecodesAsBool(t *testing.T) {
 	var r response.Local
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		json.Unmarshal(
 			[]byte(

@@ -13,12 +13,12 @@ func (t *Tester) Extracted(
 ) string {
 	t.t.Helper()
 	result := filepath.Join(t.Directory, escaped)
-	assert.FatalOnError(t.t, os.MkdirAll(result, 0o755))
+	assert.NoError(t.t, os.MkdirAll(result, 0o755))
 	file := filepath.Join(result, "README")
-	assert.FatalOnError(t.t, os.WriteFile(file, []byte(escaped), 0o444))
-	assert.FatalOnError(t.t, os.Chmod(result, 0o555))
+	assert.NoError(t.t, os.WriteFile(file, []byte(escaped), 0o444))
+	assert.NoError(t.t, os.Chmod(result, 0o555))
 	instant := t.Clock.Now().Add(-age)
-	assert.FatalOnError(t.t, os.Chtimes(result, instant, instant))
+	assert.NoError(t.t, os.Chtimes(result, instant, instant))
 
 	return result
 }

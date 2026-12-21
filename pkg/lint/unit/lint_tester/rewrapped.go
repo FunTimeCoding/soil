@@ -9,7 +9,7 @@ import (
 func (o *Tester) Rewrapped(content string) string {
 	o.t.Helper()
 	result, e := reflow.Reflow(content, constant.FixtureReflowWidth)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

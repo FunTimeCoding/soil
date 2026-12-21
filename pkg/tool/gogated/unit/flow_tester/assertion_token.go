@@ -24,12 +24,12 @@ func (o *Tester) AssertionToken(
 ) (int, string) {
 	o.t.Helper()
 	key, e := rsa.GenerateKey(rand.Reader, 2048)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	signer, f := jose.NewSigner(
 		jose.SigningKey{Algorithm: jose.RS256, Key: key},
 		new(jose.SignerOptions).WithType("JWT"),
 	)
-	assert.FatalOnError(o.t, f)
+	assert.NoError(o.t, f)
 	assertion, g := jwt.Signed(signer).Claims(
 		jwt.Claims{
 			Issuer:   clientIdentifier,
@@ -39,7 +39,7 @@ func (o *Tester) AssertionToken(
 			Expiry:   jwt.NewNumericDate(time.Now().Add(time.Minute)),
 		},
 	).Serialize()
-	assert.FatalOnError(o.t, g)
+	assert.NoError(o.t, g)
 	form := url.Values{
 		"grant_type": {constant.GrantClientCredentials},
 		"client_assertion_type": {
@@ -60,7 +60,7 @@ func (o *Tester) AssertionToken(
 	)
 	defer errors.PanicClose(r.Body)
 	var refusal failure.Failure
-	assert.FatalOnError(o.t, json.NewDecoder(r.Body).Decode(&refusal))
+	assert.NoError(o.t, json.NewDecoder(r.Body).Decode(&refusal))
 
 	return r.StatusCode, refusal.Error
 }

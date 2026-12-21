@@ -3,8 +3,8 @@ package migrate
 import (
 	"github.com/funtimecoding/soil/pkg/relational/schema"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/flag"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/flag"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
 	"gorm.io/gorm"
 )
 

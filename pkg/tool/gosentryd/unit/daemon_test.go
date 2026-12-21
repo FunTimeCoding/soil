@@ -48,5 +48,5 @@ func TestCloseClosesSentryClient(t *testing.T) {
 }
 
 func TestWaitAnswersOnceSentryAnswers(t *testing.T) {
-	assert.FatalOnError(t, base.New(t).Daemon().Wait(t.Context()))
+	assert.NoError(t, base.New(t).Daemon().Wait(t.Context()))
 }

@@ -7,7 +7,7 @@ import (
 
 func WorkDirectory() string {
 	d, e := os.Getwd()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return d
 }

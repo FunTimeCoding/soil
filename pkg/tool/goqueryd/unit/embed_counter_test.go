@@ -4,7 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goqueryd/embed_counter"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/external/embed_counter"
 	"path/filepath"
 	"testing"
 )

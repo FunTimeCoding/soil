@@ -21,7 +21,7 @@ func TestGettingMissingPodAnswersWithoutReport(t *testing.T) {
 			"namespace":    "default",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, "hotel", text)
 	assert.Count(t, 0, s.Reporter.Events())
 }
@@ -43,7 +43,7 @@ func TestForbiddenDeleteAnswersWithoutReport(t *testing.T) {
 			"namespace":    "default",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, "forbidden", text)
 	assert.Count(t, 0, s.Reporter.Events())
 }
@@ -61,7 +61,7 @@ func TestInvalidPatchAnswersWithoutReport(t *testing.T) {
 			"type":         "merge",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, "not valid", text)
 	assert.Count(t, 0, s.Reporter.Events())
 }
@@ -73,7 +73,7 @@ func TestUnexpectedClusterFailureIsReported(t *testing.T) {
 		constant.Get,
 		map[string]any{"resourceType": "pod", "namespace": "default"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, "etcd exploded", text)
 	assert.Count(t, 1, s.Reporter.Events())
 }

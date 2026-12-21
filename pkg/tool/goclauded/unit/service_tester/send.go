@@ -11,5 +11,5 @@ func (o *Tester) Send(
 	body string,
 ) {
 	_, e := o.Message.Send(name, addressed(to), body, constant.DeliveryQueued)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 }

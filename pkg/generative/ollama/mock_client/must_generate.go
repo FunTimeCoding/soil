@@ -12,7 +12,7 @@ func (c *Client) MustGenerate(
 	v *generate_request.Request,
 ) *generate_response.Response {
 	result, e := c.Generate(x, v)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

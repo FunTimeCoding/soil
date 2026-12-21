@@ -34,7 +34,7 @@ func (t *Tester) Register(
 			"authData": authenticator,
 		},
 	)
-	assert.FatalOnError(t.t, e)
+	assert.NoError(t.t, e)
 	encode := base64.RawURLEncoding.EncodeToString
 	credential := encode([]byte(identifier))
 

@@ -17,9 +17,9 @@ func TestRevokingTwiceFindsNothingSecondTime(t *testing.T) {
 			[]string{constant.FixtureHost},
 		),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	first, f := v.Revoke(r.Serial)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.NotNil(t, first.Revoked)
 	_, g := v.Revoke(r.Serial)
 	assert.True(t, not_found.Is(g))

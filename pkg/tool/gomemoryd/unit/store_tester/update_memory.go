@@ -2,7 +2,7 @@ package store_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/save_option"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/save_option"
 	"time"
 )
 
@@ -12,5 +12,5 @@ func (o *Tester) UpdateMemory(
 ) {
 	o.t.Helper()
 	_, e := o.Store.UpdateMemory(identifier, option, time.Now())
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 }

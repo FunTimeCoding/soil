@@ -12,9 +12,9 @@ func New(
 	user string,
 	password string,
 ) *Client {
-	errors.FatalOnEmpty(address, "address")
-	errors.FatalOnEmpty(user, "user")
-	errors.FatalOnEmpty(password, "password")
+	errors.ExitMissing(address, "address")
+	errors.ExitMissing(user, "user")
+	errors.ExitMissing(password, "password")
 
 	return &Client{
 		requester: requester.New(locator.NewOrigin(address)).

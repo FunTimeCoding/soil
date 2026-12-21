@@ -10,8 +10,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/smartctl/response"
 )
 
-func (c *Client) Drives(_ context.Context) ([]*response.Report, error) {
-	s, e := c.dial()
+func (c *Client) Drives(x context.Context) ([]*response.Report, error) {
+	s, e := c.dial(x)
 
 	if e != nil {
 		return nil, e

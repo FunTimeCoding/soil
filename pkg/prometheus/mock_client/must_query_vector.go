@@ -7,7 +7,7 @@ import (
 
 func (c *Client) MustQueryVector(x context.Context, q string) float64 {
 	result, e := c.QueryVector(x, q)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

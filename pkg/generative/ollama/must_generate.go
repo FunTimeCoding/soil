@@ -9,7 +9,7 @@ import (
 
 func (c *Client) MustGenerate(x context.Context, v *generate_request.Request) *generate_response.Response {
 	result, e := c.Generate(x, v)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

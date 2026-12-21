@@ -12,7 +12,7 @@ func TestDeleteEmptySessionNeedsNoConfirmation(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("husk")
 	r, e := s.Session.DeleteSession("husk", "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "husk", r.Identifier)
 	assert.Nil(t, s.Store.GetSession("husk"))
 }
@@ -60,7 +60,7 @@ func TestDeleteRejectsForeignConfirmation(t *testing.T) {
 func TestDeletionResultCountsWhatWentAway(t *testing.T) {
 	s := service_tester.New(t)
 	r := s.Store.EnsureSession("rich")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Store.LogEvent(
 			"rich",
@@ -76,8 +76,8 @@ func TestDeletionResultCountsWhatWentAway(t *testing.T) {
 		"counted",
 		"summary body",
 	)
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(
+	assert.NoError(t, e)
+	assert.NoError(
 		t,
 		s.Store.Store.UpsertSummary("rich", r.Callsign, "summary body"),
 	)
@@ -86,13 +86,10 @@ func TestDeletionResultCountsWhatWentAway(t *testing.T) {
 		constant.FixtureLabelKey,
 		[]string{"reviewer"},
 	)
-	assert.FatalOnError(t, f)
-	assert.FatalOnError(
-		t,
-		s.Store.Store.SendPulse("rich", r.Callsign, "a pulse"),
-	)
+	assert.NoError(t, f)
+	assert.NoError(t, s.Store.Store.SendPulse("rich", r.Callsign, "a pulse"))
 	result, g := s.Session.DeleteSession("rich", s.Session.DeleteHash("rich"))
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Integer(t, 1, result.Events)
 	assert.Integer(t, 1, result.EventMetadata)
 	assert.Integer(t, 1, result.Completions)
@@ -105,7 +102,7 @@ func TestDeletionResultCountsWhatWentAway(t *testing.T) {
 func TestDeleteClearsCallsignQueueWindow(t *testing.T) {
 	s := service_tester.New(t)
 	r := s.Store.EnsureSession("husk")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Store.PushQueue(
 			"husk",
@@ -114,13 +111,13 @@ func TestDeleteClearsCallsignQueueWindow(t *testing.T) {
 			"for husk",
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Store.SendNotification("husk", r.Callsign, "Dale", "for husk"),
 	)
 	s.Store.Advance(time.Minute)
 	result, e := s.Session.DeleteSession("husk", "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, result.Queue)
 	assert.Integer(t, 1, result.Notifications)
 }

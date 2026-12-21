@@ -15,8 +15,8 @@ func build(
 	a face.Authorizer,
 	p *pool.Pool,
 ) *Client {
-	options := []client.ClientOption{client.WithHTTPClient(p.Client())}
-	r := requester.New(l).WithClient(p.Client())
+	options := []client.ClientOption{client.WithHTTPClient(p.ExchangeClient())}
+	r := requester.New(l).WithClient(p.ExchangeClient())
 
 	if a != nil {
 		options = append(
@@ -27,7 +27,7 @@ func build(
 	}
 
 	c, e := client.NewClientWithResponses(l.String(), options...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return &Client{
 		client:     c,

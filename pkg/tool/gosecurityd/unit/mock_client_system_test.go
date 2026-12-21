@@ -41,7 +41,7 @@ func TestMockStoresSnapshotsLikeDaemon(t *testing.T) {
 			),
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		m.PutSystem(
 			x,
@@ -63,10 +63,10 @@ func TestMockStoresSnapshotsLikeDaemon(t *testing.T) {
 	assert.True(t, okay)
 	assert.String(t, "trixie", stored.Release)
 	systems, e := m.ListSystems(x, nil)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, systems)
 	assert.False(t, systems[0].Clean)
-	assert.FatalOnError(t, m.DeleteSystem(x, "papa"))
+	assert.NoError(t, m.DeleteSystem(x, "papa"))
 	_, f := m.GetSystemFindings(x, "papa")
 	assert.True(t, not_found.Is(f))
 	assert.True(t, not_found.Is(m.DeleteSystem(x, "papa")))
@@ -81,9 +81,9 @@ func TestMockAnswersSeededDetailAndGroups(t *testing.T) {
 	)
 	m.SeedFindingGroup(&client.FindingGroup{Vulnerability: "CVE-2099-55555"})
 	d, e := m.GetSystemFindings(t.Context(), "quebec")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, d.Summary.Clean)
 	groups, f := m.ListFindings(t.Context(), nil)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, groups)
 }

@@ -11,7 +11,7 @@ func (c *Client) NotificationPolicies(x context.Context, team string) []policy.P
 		x,
 		&policy.ListNotificationPoliciesRequest{TeamId: team},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return r.Policies
 }

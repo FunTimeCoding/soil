@@ -19,7 +19,7 @@ func (o *Tester) code(
 	}
 
 	parsed, e := url.Parse(location)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	result := parsed.Query().Get(constant.ResponseCode)
 
 	if result == "" {

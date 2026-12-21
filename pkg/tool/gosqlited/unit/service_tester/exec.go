@@ -16,6 +16,6 @@ func (o *Tester) Exec(
 
 	for _, s := range statements {
 		_, e := d.Exec(s)
-		assert.FatalOnError(o.t, e)
+		assert.NoError(o.t, e)
 	}
 }

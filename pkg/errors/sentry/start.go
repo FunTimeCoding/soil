@@ -3,7 +3,6 @@ package sentry
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/errors/constant"
-	"github.com/funtimecoding/soil/pkg/strings/join/key_value"
 	"github.com/getsentry/sentry-go"
 	"net/http"
 )
@@ -14,8 +13,8 @@ func Start(
 	version string,
 	c *http.Client,
 ) *sentry.Client {
-	errors.FatalOnEmpty(projectName, "projectName")
-	errors.FatalOnEmpty(locator, "locator")
+	errors.ExitMissing(projectName, "projectName")
+	errors.ExitMissing(locator, "locator")
 
 	if version == "" {
 		version = constant.UndefinedVersion
@@ -26,7 +25,7 @@ func Start(
 		sentry.ClientOptions{
 			Dsn:              locator,
 			Environment:      constant.UndefinedEnvironment,
-			Release:          key_value.At(projectName, version),
+			Release:          release(projectName, version),
 			EnableTracing:    true,
 			TracesSampleRate: 1.0,
 			AttachStacktrace: true,
@@ -35,7 +34,7 @@ func Start(
 			HTTPClient:       c,
 		},
 	)
-	errors.FatalOnError(e)
+	errors.Exit(e)
 	h.BindClient(client)
 
 	return client

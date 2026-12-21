@@ -22,7 +22,7 @@ func TestRenameMovesFunctionsFile(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.False(
 		t,
@@ -42,7 +42,7 @@ func TestRenameMovesTypesFile(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.True(
 		t,
@@ -65,7 +65,7 @@ func TestRenameLeavesFileWithTwoIdentities(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.True(
 		t,
@@ -88,7 +88,7 @@ func TestRenameLeavesFileWhoseNameIsTaken(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.True(
 		t,
@@ -112,7 +112,7 @@ func TestVisibilityFlipLeavesFile(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(t, "func flip()", o.Read("pkg/alfa/flip.go"))
 }
@@ -128,7 +128,7 @@ func TestRenameDryRunLeavesFile(t *testing.T) {
 		"",
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(
 		t,
 		system.FileExists(filepath.Join(o.Directory, "pkg/alfa/old_name.go")),

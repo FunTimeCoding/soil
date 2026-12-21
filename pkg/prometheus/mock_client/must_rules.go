@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustRules(x context.Context) *rule_list.List {
 	result, e := c.Rules(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -23,7 +23,7 @@ func TestConnectionReuse(t *testing.T) {
 				_ *http.Request,
 			) {
 				_, e := w.Write([]byte("connection-reuse-payload"))
-				errors.PanicOnError(e)
+				errors.Panic(e)
 			},
 		),
 	)
@@ -39,11 +39,11 @@ func TestConnectionReuse(t *testing.T) {
 	defer s.Close()
 	p := stall_client.New().Build()
 	defer p.Close()
-	r := requester_tester.New(t, s.URL).WithClient(p.Client())
+	r := requester_tester.New(t, s.URL).WithClient(p.ExchangeClient())
 
 	for range 4 {
 		b, e := r.Bytes(t.Context(), request.Get(constant.RootPath))
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		assert.String(t, "connection-reuse-payload", string(b))
 	}
 

@@ -8,9 +8,9 @@ import (
 func Tags(path string) []string {
 	var result []string
 	tags, e := MustOpen(path).Tags()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer tags.Close()
-	errors.PanicOnError(
+	errors.Panic(
 		tags.ForEach(
 			func(reference *plumbing.Reference) error {
 				name := reference.Name()

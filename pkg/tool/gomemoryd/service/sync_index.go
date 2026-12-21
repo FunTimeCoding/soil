@@ -3,13 +3,13 @@ package service
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/generated/client"
 )
 
 func (s *Service) syncIndex(
 	x context.Context,
-	m *record.Memory,
+	m *memory_record.Memory,
 ) error {
 	if !s.indexable(m) {
 		return s.unindex(x, m.Scope, m.Identifier)

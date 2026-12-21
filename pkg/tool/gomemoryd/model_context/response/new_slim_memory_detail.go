@@ -2,13 +2,13 @@ package response
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/convert"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
 func NewSlimMemoryDetail(
 	slimMemory convert.SlimMemory,
-	related []record.Related,
-	history []record.Version,
+	related []memory_record.Related,
+	history []memory_record.Version,
 ) *SlimMemoryDetail {
 	return &SlimMemoryDetail{
 		SlimMemory: slimMemory,

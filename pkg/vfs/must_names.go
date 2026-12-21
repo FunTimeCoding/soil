@@ -10,7 +10,7 @@ func MustNames(
 	directory string,
 ) []string {
 	entries, e := fs.ReadDir(system, directory)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	result := make([]string, 0, len(entries))
 
 	for _, entry := range entries {

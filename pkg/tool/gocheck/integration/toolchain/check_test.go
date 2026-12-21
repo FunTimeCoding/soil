@@ -13,7 +13,7 @@ import (
 
 func TestAuditReadsConfigurationFromRootNotWorkingDirectory(t *testing.T) {
 	root, e := filepath.EvalSymlinks(t.TempDir())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.WriteModFile(t, root, "example")
 	system_tester.New(t).Write(
 		root,
@@ -36,7 +36,7 @@ func TestAuditReadsConfigurationFromRootNotWorkingDirectory(t *testing.T) {
 
 func TestLaterStagesReportAfterEarlierStageFinds(t *testing.T) {
 	root, e := filepath.EvalSymlinks(t.TempDir())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.WriteModFile(t, root, "example")
 	system_tester.New(t).Write(
 		root,

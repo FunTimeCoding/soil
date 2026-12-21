@@ -20,7 +20,7 @@ func (c *Client) MustCreateCustomerIssue(
 		summary,
 		description,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

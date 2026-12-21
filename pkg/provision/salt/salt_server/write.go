@@ -10,5 +10,5 @@ func write(
 	s string,
 ) {
 	_, e := w.Write([]byte(s))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

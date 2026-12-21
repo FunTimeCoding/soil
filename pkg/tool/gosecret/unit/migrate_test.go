@@ -22,7 +22,7 @@ func TestMigrateStoresManifestValues(t *testing.T) {
 		"alfa",
 		constant.DefaultStore,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa/example-secret", r.Path)
 	assert.Any(
 		t,
@@ -40,7 +40,7 @@ func TestMigrateTurnsManifestIntoExternalSecret(t *testing.T) {
 		"alfa",
 		constant.DefaultStore,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		`---
@@ -60,9 +60,9 @@ spec:
 
 func TestMigrateTakesNamespaceFromDirectory(t *testing.T) {
 	directory := filepath.Join(t.TempDir(), "bravo")
-	errors.PanicOnError(os.Mkdir(directory, 0o755))
+	errors.Panic(os.Mkdir(directory, 0o755))
 	path := filepath.Join(directory, "example-secret.yaml")
-	errors.PanicOnError(os.Rename(secret_tester.New(t).Manifest(), path))
+	errors.Panic(os.Rename(secret_tester.New(t).Manifest(), path))
 	r, e := gosecret.Migrate(
 		t.Context(),
 		secret_tester.New(t).Client(),
@@ -70,7 +70,7 @@ func TestMigrateTakesNamespaceFromDirectory(t *testing.T) {
 		"",
 		constant.DefaultStore,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "bravo/example-secret", r.Path)
 }
 
@@ -85,7 +85,7 @@ func TestMigrateRemovesDecodedFile(t *testing.T) {
 		"alfa",
 		constant.DefaultStore,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, decoded, r.Removed)
 	assert.False(t, system.FileExists(decoded))
 }
@@ -137,7 +137,7 @@ func TestMigrateReportsKeysAlreadyInStore(t *testing.T) {
 		"alfa",
 		constant.DefaultStore,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"DELTA"}, r.Extra)
 }
 

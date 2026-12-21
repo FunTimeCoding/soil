@@ -21,9 +21,9 @@ func (s *Tester) Fired(
 	tokens, e := jinja_lexer.New(
 		fixture.Read(systemConstant.SaltPath, "evaluator", name),
 	).Tokens()
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 	template, f := jinja_parser.New(tokens).Parse()
-	assert.FatalOnError(s.t, f)
+	assert.NoError(s.t, f)
 	edges := state_reader.New().Read(template)
 	result := template_evaluator.New(
 		minion.New(identifier, s.facts),

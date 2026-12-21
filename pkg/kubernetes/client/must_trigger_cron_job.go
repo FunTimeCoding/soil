@@ -13,7 +13,7 @@ func (c *Client) MustTriggerCronJob(
 	name string,
 ) *v1.Job {
 	result, e := c.TriggerCronJob(x, namespace, cron, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -18,7 +18,7 @@ func TestClientRoundTripsSystemSnapshot(t *testing.T) {
 	x := t.Context()
 	candidate := "8.6.1-1"
 	priority := 1
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.PutSystem(
 			x,
@@ -59,14 +59,14 @@ func TestClientRoundTripsSystemSnapshot(t *testing.T) {
 	assert.True(t, d.Findings[0].Upgradable)
 	assert.String(t, "internet", (*d.Summary.Labels)["exposure"])
 	systems, f := c.ListSystems(x, nil)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, systems)
 	assert.Integer(t, 1, systems[0].Findings)
 	groups, g := c.ListFindings(x, nil)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 1, groups)
 	assert.Strings(t, []string{"kilo"}, groups[0].Systems)
-	assert.FatalOnError(t, c.DeleteSystem(x, "kilo"))
+	assert.NoError(t, c.DeleteSystem(x, "kilo"))
 	_, h := c.GetSystemFindings(x, "kilo")
 	assert.True(t, not_found.Is(h))
 	assert.True(t, not_found.Is(c.DeleteSystem(x, "kilo")))
@@ -82,7 +82,7 @@ func TestUntrackedSystemOverRestIsNotClean(t *testing.T) {
 	s := base.New(t)
 	s.Started()
 	c := s.SecurityClient()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.PutSystem(
 			t.Context(),
@@ -91,7 +91,7 @@ func TestUntrackedSystemOverRestIsNotClean(t *testing.T) {
 		),
 	)
 	d, e := c.GetSystemFindings(t.Context(), "mike")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "unsupported, untracked", d.Summary.Coverage)
 	assert.False(t, d.Summary.Checked)
 	assert.False(t, d.Summary.Clean)
@@ -100,7 +100,7 @@ func TestUntrackedSystemOverRestIsNotClean(t *testing.T) {
 func TestSystemToolsAnswer(t *testing.T) {
 	s := base.New(t)
 	s.Started()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.SecurityClient().PutSystem(
 			t.Context(),

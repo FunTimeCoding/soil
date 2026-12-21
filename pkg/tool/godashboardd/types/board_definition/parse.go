@@ -8,7 +8,7 @@ import (
 
 func Parse(document []byte) *Definition {
 	result := &Definition{}
-	errors.PanicOnError(yaml.Unmarshal(document, result))
+	errors.Panic(yaml.Unmarshal(document, result))
 
 	if result.Tail.Columns == 0 {
 		result.Tail.Columns = constant.DefaultTailColumns

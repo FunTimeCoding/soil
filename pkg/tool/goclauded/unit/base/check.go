@@ -11,7 +11,7 @@ func (s *Server) Check(sessionIdentifier string) *client.CheckResponse {
 		s.t.Context(),
 		&client.GetCheckParams{Session: sessionIdentifier},
 	)
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 
 	return result
 }

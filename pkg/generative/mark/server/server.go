@@ -19,7 +19,7 @@ func (b *Builder) Server() *server.MCPServer {
 		r := b.recorder
 		hooks.AddAfterCallTool(
 			func(
-				_ context.Context,
+				x context.Context,
 				_ any,
 				message *mcp.CallToolRequest,
 				result any,
@@ -31,6 +31,7 @@ func (b *Builder) Server() *server.MCPServer {
 				}
 
 				r.Record(
+					x,
 					record.NewBaseline(
 						message.Params.Name,
 						telemetryConstant.ModelContext,

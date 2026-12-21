@@ -7,7 +7,7 @@ import (
 
 func (r *Tester) Light(toggle string) {
 	r.t.Helper()
-	assert.FatalOnError(
+	assert.NoError(
 		r.t,
 		r.Mock.AddLabel(
 			r.t.Context(),

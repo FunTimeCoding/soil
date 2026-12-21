@@ -32,7 +32,7 @@ func (o *Tester) RefreshAttempt(
 	)
 	defer errors.PanicClose(r.Body)
 	var answer Refusal
-	assert.FatalOnError(o.t, json.NewDecoder(r.Body).Decode(&answer))
+	assert.NoError(o.t, json.NewDecoder(r.Body).Decode(&answer))
 
 	return r.StatusCode, answer.Error
 }

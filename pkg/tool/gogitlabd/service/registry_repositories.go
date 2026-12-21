@@ -10,7 +10,7 @@ func (s *Service) RegistryRepositories(
 	x context.Context,
 	instance string,
 	project int64,
-	panicOnForbidden bool,
+	panicForbidden bool,
 ) ([]*registry_repository.Repository, error) {
 	return guarded(
 		x,
@@ -20,7 +20,7 @@ func (s *Service) RegistryRepositories(
 			y context.Context,
 			c face.GitLabClient,
 		) ([]*registry_repository.Repository, error) {
-			return c.RegistryRepositories(y, project, panicOnForbidden)
+			return c.RegistryRepositories(y, project, panicForbidden)
 		},
 	)
 }

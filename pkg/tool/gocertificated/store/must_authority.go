@@ -7,7 +7,7 @@ import (
 
 func (s *Store) MustAuthority(name string) *record.Record {
 	result, e := s.Authority(name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -22,7 +22,7 @@ func main() {
 				example.BuildInformation()
 				c := gitlabClient.NewEnvironment()
 				defer c.Close()
-				errors.PanicOnError(clean_job.Check(x, c, ""))
+				errors.Panic(clean_job.Check(x, c, ""))
 				gitlab.BranchRequest(x)
 				gitlab.CloneAll(x)
 				gitlab.Feature(x)

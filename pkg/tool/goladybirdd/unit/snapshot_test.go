@@ -19,7 +19,7 @@ func TestSnapshotFormatsTree(t *testing.T) {
 	o.Client.AddContext("alfa", "about:blank")
 	o.Page("Probe", "Press", "Name")
 	v, e := o.Service().Snapshot(t.Context(), "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		"[document] Probe\n  uid=e1 [button] Press\n  uid=e2 [button] Name\n  [text] idle\n",
@@ -39,12 +39,12 @@ func TestLargeSnapshotSavedToFile(t *testing.T) {
 		)...,
 	)
 	v, e := o.Service().Snapshot(t.Context(), "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "", v.Text)
 	assert.Suffix(t, "ladybird_alfa_snapshot.txt", v.Path)
 	assert.Integer(t, 403, v.Lines)
 	b, f := os.ReadFile(v.Path)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Prefix(t, "[document] Probe\n  uid=e1 [button] xxx", string(b))
 }
 
@@ -53,9 +53,9 @@ func TestClickUsesSnapshotReference(t *testing.T) {
 	o.Client.AddContext("alfa", "about:blank")
 	o.Page("Probe", "Press", "Name")
 	_, e := o.Service().Snapshot(t.Context(), "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, e = o.Service().Click(t.Context(), "", "e2", false)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	calls := o.Client.Calls()
 	last := calls[len(calls)-1]
 	assert.String(t, "(e) => e.click()", last.Declaration)
@@ -79,7 +79,7 @@ func TestClickGoneElementNotFound(t *testing.T) {
 	o.Client.AddContext("alfa", "about:blank")
 	o.Page("Probe", "Press")
 	_, e := o.Service().Snapshot(t.Context(), "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	o.Client.Refuse(
 		constant.ClickScript,
 		not_found.Format("no such node: Node not found"),
@@ -98,9 +98,9 @@ func TestClickTakesNewSnapshot(t *testing.T) {
 	o.Client.AddContext("alfa", "about:blank")
 	o.Page("Probe", "Press")
 	_, e := o.Service().Snapshot(t.Context(), "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	v, f := o.Service().Click(t.Context(), "", "e1", true)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(
 		t,
 		"[document] Probe\n  uid=e1 [button] Press\n  [text] idle\n",
@@ -113,11 +113,11 @@ func TestFillTypesValue(t *testing.T) {
 	o.Client.AddContext("alfa", "about:blank")
 	o.Page("Probe", "Press", "Name")
 	_, e := o.Service().Snapshot(t.Context(), "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	r := fill.New("", "e2", "Charlie")
 	r.Snapshot = false
 	_, e = o.Service().Fill(t.Context(), r)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	calls := o.Client.Calls()
 	last := calls[len(calls)-1]
 	assert.String(
@@ -133,12 +133,12 @@ func TestFillDirectSetsValue(t *testing.T) {
 	o.Client.AddContext("alfa", "about:blank")
 	o.Page("Probe", "Press", "Name")
 	_, e := o.Service().Snapshot(t.Context(), "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	r := fill.New("", "e2", "Charlie")
 	r.Snapshot = false
 	r.Direct = true
 	_, e = o.Service().Fill(t.Context(), r)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	calls := o.Client.Calls()
 	last := calls[len(calls)-1]
 	assert.String(

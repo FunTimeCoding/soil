@@ -22,8 +22,8 @@ func TestClientListsDependenciesByHost(t *testing.T) {
 		dependency.New("bravo", "lost", "lost.example"),
 	)
 	_, e := s.Service.Collect(t.Context())
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(
+	assert.NoError(t, e)
+	assert.NoError(
 		t,
 		s.Service.Announce(
 			t.Context(),
@@ -35,7 +35,7 @@ func TestClientListsDependenciesByHost(t *testing.T) {
 	assert.Count(t, 0, s.Service.Rest(t.Context()))
 	c := client_tester.New(t, s, generativeConstant.ModelContextTestToken)
 	all, f := c.ListDependencies(t.Context(), dependency_filter.New())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 3, all)
 	assert.String(t, "papa", all[0].Peer)
 	assert.String(t, "delta", *all[0].HostName)
@@ -44,7 +44,7 @@ func TestClientListsDependenciesByHost(t *testing.T) {
 		t.Context(),
 		dependency_filter.New().Host(constant.FixtureDeviceNode),
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 1, at)
 	assert.String(t, "romeo", at[0].Peer)
 	assert.True(t, at[0].Resting)

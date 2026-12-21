@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustDeviceTypes(x context.Context) []*device_type.Type {
 	result, e := c.DeviceTypes(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

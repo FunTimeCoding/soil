@@ -16,9 +16,9 @@ func TestRunWritesReshapedSchema(t *testing.T) {
 	o := option.New()
 	o.Source = fixture.Path(systemConstant.NetBoxSchemaPath, "subset.json")
 	o.Output = filepath.Join(t.TempDir(), "reshaped.json")
-	assert.FatalOnError(t, reshape.Run(o))
+	assert.NoError(t, reshape.Run(o))
 	content, e := os.ReadFile(o.Output)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, strings.Contains(string(content), "/api/dcim/devices/"))
 	assert.False(t, strings.Contains(string(content), "/api/circuits/"))
 }

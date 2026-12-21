@@ -29,7 +29,7 @@ func TestPasskeySignInRedirectsWithCode(t *testing.T) {
 	)
 	assert.Integer(t, http.StatusSeeOther, status)
 	back, e := url.Parse(location)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "localhost", back.Host)
 	assert.String(t, "/callback", back.Path)
 	assert.True(t, back.Query().Get(webConstant.CodeParameter) != "")

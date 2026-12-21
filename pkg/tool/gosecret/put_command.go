@@ -26,7 +26,7 @@ func putCommand(
 			arguments []string,
 		) {
 			b, e := io.ReadAll(os.Stdin)
-			errors.PanicOnError(e)
+			errors.Panic(e)
 			t.EmitValue(
 				c.PutSecret(
 					o.Context(),

@@ -10,5 +10,5 @@ func (c *Client) MustDeletePost(
 	x context.Context,
 	p *model.Post,
 ) {
-	errors.PanicOnError(c.DeletePost(x, p))
+	errors.Panic(c.DeletePost(x, p))
 }

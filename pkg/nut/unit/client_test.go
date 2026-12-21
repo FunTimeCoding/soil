@@ -16,7 +16,7 @@ func TestBatteriesListed(t *testing.T) {
 	)
 	defer s.Close()
 	result, e := nut.New(s.Host(), s.Port()).Batteries(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"alfa", "bravo"}, result)
 }
 
@@ -26,7 +26,7 @@ func TestVariablesUnquoted(t *testing.T) {
 	)
 	defer s.Close()
 	result, e := nut.New(s.Host(), s.Port()).Variables(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "100", result["battery.charge"])
 	assert.String(t, "OL CHRG", result["ups.status"])
 	assert.String(t, `Charlie "Delta" 850 `, result["device.model"])

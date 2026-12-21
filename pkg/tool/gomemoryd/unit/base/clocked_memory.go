@@ -16,7 +16,7 @@ func (s *Server) ClockedMemory() int64 {
 			Type:        new("feedback"),
 		},
 	)
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 
 	return m.Identifier
 }

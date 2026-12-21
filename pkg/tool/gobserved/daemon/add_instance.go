@@ -16,19 +16,19 @@ func (d *Daemon) addInstance(
 ) {
 	if i.Prometheus != nil {
 		p, e := d.prometheus.Client(i.Name)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 		d.pooled = append(d.pooled, p.Guard())
 	}
 
 	if i.Alertmanager != nil {
 		a, e := d.alertmanager.Client(i.Name)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 		d.pooled = append(d.pooled, a.Guard())
 	}
 
 	if i.Loki != nil {
 		k, e := d.loki.Client(i.Name)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 		d.pooled = append(d.pooled, k.Guard())
 	}
 

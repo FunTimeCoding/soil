@@ -19,7 +19,7 @@ func (o *Tester) MoveHeldGreet(s *service_tester.Tester) *output.Results {
 		"",
 		false,
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return r
 }

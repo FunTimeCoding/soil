@@ -8,7 +8,7 @@ import (
 
 func Schedule(c *client.Config) *schedule.Client {
 	result, e := schedule.NewClient(c)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

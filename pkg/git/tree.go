@@ -7,7 +7,7 @@ import (
 
 func Tree(path string) *git.Worktree {
 	t, e := MustOpen(path).Worktree()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return t
 }

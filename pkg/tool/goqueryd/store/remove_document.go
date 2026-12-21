@@ -11,5 +11,5 @@ func (s *Store) removeDocument(
 		collection,
 		path,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

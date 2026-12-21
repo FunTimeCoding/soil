@@ -14,7 +14,7 @@ import (
 
 func TestHistoryKindChipsToggleTheirKind(t *testing.T) {
 	var b bytes.Buffer
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		history_page.Filters([]string{constant.Complete}).Render(&b),
 	)

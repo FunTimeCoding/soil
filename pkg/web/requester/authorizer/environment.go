@@ -21,7 +21,7 @@ func Environment(
 		return client_credentials.NewEnvironment(audience)
 	}
 
-	if a := signedIn(audience); a != nil {
+	if a := refreshToken(audience); a != nil {
 		return attributed(a)
 	}
 

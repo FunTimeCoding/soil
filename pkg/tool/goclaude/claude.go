@@ -39,7 +39,7 @@ func claude(c *command_context.Context) *cobra.Command {
 				writer.Print(os.Stdout, constant.ITermProfileFormat, l.Profile)
 			}
 
-			errors.PanicOnError(
+			errors.Panic(
 				syscall.Exec(
 					l.Program,
 					append([]string{constant.ClaudeProgram}, l.Arguments...),

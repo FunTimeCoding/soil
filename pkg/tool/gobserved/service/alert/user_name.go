@@ -15,7 +15,7 @@ func (s *Service) userName(
 
 		if e == nil && u.Subject == subject && u.Name != "" {
 			if s.known != nil {
-				errors.LogOnError(s.known.Record(u))
+				errors.Log(s.known.Record(u))
 			}
 
 			return u.Name

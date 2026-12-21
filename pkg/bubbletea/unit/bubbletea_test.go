@@ -24,6 +24,7 @@ func TestStyle(t *testing.T) {
 func TestConstructors(t *testing.T) {
 	assert.NotNil(t, fetch.Command(t.Context(), nil))
 	owned := monitor.New(
+		t.Context(),
 		false,
 		true,
 		mock_client.New(),

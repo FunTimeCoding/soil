@@ -18,7 +18,7 @@ func TestResolveAddressAtServer(t *testing.T) {
 		"a",
 		s.Address(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "A", r.Kind)
 	assert.String(t, s.Address(), r.Server)
 	assert.Strings(t, []string{"192.0.2.7"}, r.Records)
@@ -33,7 +33,7 @@ func TestResolveTextAtServer(t *testing.T) {
 		constant.KindText,
 		s.Address(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"bravo text"}, r.Records)
 }
 
@@ -45,7 +45,7 @@ func TestResolveUnknownNameFailure(t *testing.T) {
 		constant.KindAddress,
 		s.Address(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, r.Records)
 	assert.StringContains(t, "no such host", r.Failure)
 }
@@ -67,6 +67,6 @@ func TestResolveDefaultServerSystem(t *testing.T) {
 		constant.KindAddress,
 		"",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "system", r.Server)
 }

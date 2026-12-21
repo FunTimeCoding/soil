@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustTags(x context.Context, image string) []*tag.Tag {
 	result, e := c.Tags(x, image)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

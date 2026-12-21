@@ -15,4 +15,4 @@ rule they apply; a file holding several identities splits with gosourced's
 Beside them: `../naming/` for identifiers, `../comments.md` for comments,
 `../package-design.md` for when a type earns its own package,
 `../stdlib-wrappers.md` for the panicking wrappers, `../error-handling/` for
-the PanicOnError strategy and `../testing/` for tests.
+the `errors.Panic` strategy and `../testing/` for tests.

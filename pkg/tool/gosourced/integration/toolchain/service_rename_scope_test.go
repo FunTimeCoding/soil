@@ -19,7 +19,7 @@ func TestRenameOntoImportedNameRefuses(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "bravo is taken at")
 	testutil.AssertBlockedContains(t, r, "pkg/alfa/show.go:3")
@@ -37,7 +37,7 @@ func TestRenameOntoLocalAtCallSiteRefuses(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "size is taken at")
 	testutil.AssertBlockedContains(t, r, "pkg/alfa/total.go:6")
@@ -55,7 +55,7 @@ func TestRenameOntoUsedBuiltinRefuses(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "len is a built-in name")
 	rewrite_tester.New(t).Compiles(o.Directory)
@@ -72,7 +72,7 @@ func TestRenameBesideUnrelatedLocalBuilds(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	rewrite_tester.New(t).Compiles(o.Directory)
 }

@@ -11,7 +11,7 @@ func helper(
 ) string {
 	if errorValue {
 		if op == token.EQL {
-			return constant.AssertFatalOnError
+			return constant.AssertNoError
 		}
 
 		return constant.AssertError

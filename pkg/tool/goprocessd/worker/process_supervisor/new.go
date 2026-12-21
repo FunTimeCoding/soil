@@ -1,14 +1,15 @@
 package process_supervisor
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goprocessd/environment"
-	"github.com/funtimecoding/soil/pkg/tool/goprocessd/process"
-	"github.com/funtimecoding/soil/pkg/tool/goprocessd/procfile"
+	"github.com/funtimecoding/soil/pkg/lifecycle/cancel_scope"
+	"github.com/funtimecoding/soil/pkg/tool/goprocessd/external/child_process"
+	"github.com/funtimecoding/soil/pkg/tool/goprocessd/external/shell_environment"
+	"github.com/funtimecoding/soil/pkg/tool/goprocessd/types/procfile_entry"
 )
 
 func New(
-	entries []procfile.Entry,
-	env *environment.Environment,
+	entries []procfile_entry.Entry,
+	env *shell_environment.Environment,
 	procfilePath string,
 	envrcPath string,
 ) *Supervisor {
@@ -20,10 +21,15 @@ func New(
 		}
 	}
 
-	processes := make([]*process.Process, len(entries))
+	processes := make([]*child_process.Process, len(entries))
 
 	for i, entry := range entries {
-		processes[i] = process.New(entry.Name, entry.Command, i, maxNameWidth)
+		processes[i] = child_process.New(
+			entry.Name,
+			entry.Command,
+			i,
+			maxNameWidth,
+		)
 	}
 
 	return &Supervisor{
@@ -33,5 +39,6 @@ func New(
 		procfilePath: procfilePath,
 		envrcPath:    envrcPath,
 		allDone:      make(chan struct{}, 1),
+		scope:        cancel_scope.New(),
 	}
 }

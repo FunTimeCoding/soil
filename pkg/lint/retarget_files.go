@@ -31,7 +31,7 @@ func RetargetFiles(
 			continue
 		}
 
-		errors.PanicOnError(e)
+		errors.Panic(e)
 		content := string(b)
 
 		if !retarget.Mentions(path, content, moves) {

@@ -55,7 +55,7 @@ func TestPostMessageFromPage(t *testing.T) {
 		url.Values{"message": {"from the page"}},
 	)
 	assert.StringContains(t, "from the page", body)
-	assert.Count(t, 1, o.Discord.MustRecentMessages(2, 10))
+	assert.Count(t, 1, o.Discord.MustRecentMessages(t.Context(), 2, 10))
 }
 
 func TestBlankMessageNotPosted(t *testing.T) {
@@ -67,7 +67,7 @@ func TestBlankMessageNotPosted(t *testing.T) {
 		"/guilds/1/channels/2/messages",
 		url.Values{"message": {"   "}},
 	)
-	assert.Count(t, 0, o.Discord.MustRecentMessages(2, 10))
+	assert.Count(t, 0, o.Discord.MustRecentMessages(t.Context(), 2, 10))
 }
 
 func TestAnimatedImagesServedStill(t *testing.T) {

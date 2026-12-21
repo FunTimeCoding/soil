@@ -142,7 +142,7 @@ func TestServingSupervisorIsAvailable(t *testing.T) {
 	h.Start(t.Context())
 	defer h.Close()
 	assert.Signalled(t, p.Served())
-	assert.FatalOnError(t, h.Unavailable())
+	assert.NoError(t, h.Unavailable())
 }
 
 func TestAdapterHoldsThreeFunctions(t *testing.T) {

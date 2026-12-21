@@ -13,7 +13,7 @@ func (s *Store) MustSearchKeyword(
 	metadata map[string]string,
 ) []result.Search {
 	result, e := s.SearchKeyword(query, limit, collection, full, metadata)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

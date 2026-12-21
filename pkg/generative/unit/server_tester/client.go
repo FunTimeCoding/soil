@@ -12,11 +12,11 @@ func (o *Tester) client(s *server.MCPServer) *client.Client {
 	o.t.Helper()
 	o.t.Cleanup(func() { errors.PanicClose(s) })
 	result, e := client.NewInProcessClient(s)
-	assert.FatalOnError(o.t, e)
-	o.t.Cleanup(func() { assert.FatalOnError(o.t, result.Close()) })
-	assert.FatalOnError(o.t, result.Start(o.t.Context()))
+	assert.NoError(o.t, e)
+	o.t.Cleanup(func() { assert.NoError(o.t, result.Close()) })
+	assert.NoError(o.t, result.Start(o.t.Context()))
 	_, f := result.Initialize(o.t.Context(), mcp.InitializeRequest{})
-	assert.FatalOnError(o.t, f)
+	assert.NoError(o.t, f)
 
 	return result
 }

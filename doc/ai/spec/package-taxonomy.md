@@ -19,6 +19,7 @@ every package; one is introduced when its criterion is met, not before.
 | `<path>/server/` | the REST surface (`generated-api.md`) |
 | `<path>/model_context/` | the MCP surface (`model-context.md`) |
 | `<path>/web/` | the HTML surface (`service-tool/web.md`) |
+| `<path>/webhook/` | the inbound surface: outside systems calling in, in their own formats - the routing, the signature checks and a handler per source |
 | `<path>/domain/` | rules and calculations over domain data, with no I/O |
 | `<path>/external/` | clients of systems outside the daemon |
 | `<path>/worker/` | the lifecycle workers holding state (`service-tool/daemon.md`) |
@@ -35,6 +36,13 @@ a sign the role is missing, not a place for a new top-level name. Shaping only
 one surface shows lives in that surface; `<path>/convert/` holds what REST and
 MCP share.
 
+The REST surface serves the daemon's own contract, generated from its spec and
+called by its own clients; `<path>/webhook/` serves contracts other systems own,
+whose payloads, signing and retries are theirs. A webhook handler verifies the
+call, decodes the payload through the sender's `<path>/external/` package -
+the sender's records stop there, as any outside system's do - and calls the
+service.
+
 `<path>/constant/` holds data and no logic (`conventions/constants.md`), and
 services and faces are described in `service-tool/daemon.md`, and the shared
 web parts in `service-tool/web.md`.
@@ -46,11 +54,19 @@ domain rules beside it, then the external clients, then stores, then services,
 then the surfaces. A domain rule over types alone sits below the model, which
 may call it - `go:pkg/tool/gocertificated/model/record` encodes its material
 through `go:pkg/tool/gocertificated/domain/text_armor` - and a rule that reads
-models sits above them. Nothing imports upward, or sideways
-between peers on the same level. Surfaces call services rather than stores, and
-the surfaces and the daemon's client are imported only by the daemon's wiring
-and by tests. When two packages need each other's types, the shared types move
-down to `<path>/types/`, or an interface to `<path>/face/`.
+models sits above them. Nothing imports upward, and peer roles - services,
+surfaces, workers, each an entry into its own use case - never import each
+other; what two of them share moves down. Surfaces call services rather than
+stores, and the surfaces and the daemon's client are imported only by the
+daemon's wiring and by tests. When two packages need each other's types, the
+shared types move down to `<path>/types/`, or an interface to `<path>/face/`.
+
+Inside a category folder, a concept may build on a more fundamental one, never
+in a cycle: both of goqueryd's model adapters count through
+`go:pkg/tool/goqueryd/external/count_tokenizer`. Two concepts that want each
+other are one concept, or two that need a different split. An import pointing
+up marks a misclassified package - a type that needs a domain rule is a rule
+itself, or the rule belongs to the type - so the package moves, not the import.
 
 An outside system's records stop at its external package: what it hands inward
 is the daemon's own types, so a domain rule never takes another system's wire
@@ -64,8 +80,12 @@ inventory's records into hosts and builds
 type - `<path>/types/template/`, `<path>/types/image/` - following the
 one-type-with-methods rule (`package-design.md`). `<path>/model/` stays flat
 while it holds one entity, and splits into sub-packages such as
-`<path>/model/machine/` when a second entity with methods appears. The types
-say what the domain looks like; the model says how it is stored.
+`<path>/model/machine/` when a second entity with methods appears. The types say
+what the domain looks like; the model says how it is stored. A store that maps
+rows by hand, with raw SQL, keeps that mapping in the store, and the values it
+assembles and returns are types:
+`go:pkg/tool/gomemoryd/types/memory_record.Memory` gathers a memory with its
+tags and metadata from three tables.
 
 ## No helper packages
 

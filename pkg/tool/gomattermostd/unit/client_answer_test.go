@@ -100,5 +100,5 @@ func TestUnknownPostHasNoReactions(t *testing.T) {
 
 func TestClientReachesDaemon(t *testing.T) {
 	r := client_tester.New(t, func(*http.ServeMux) {})
-	assert.FatalOnError(t, r.Client.Reachable(context.Background()))
+	assert.NoError(t, r.Client.Reachable(context.Background()))
 }

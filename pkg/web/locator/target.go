@@ -11,7 +11,7 @@ func (l *Locator) Target(t string) *Locator {
 	path, query, _ := strings.Cut(t, stringsConstant.Question)
 	l.Path(path)
 	v, e := url.ParseQuery(query)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	for k, values := range v {
 		for _, value := range values {

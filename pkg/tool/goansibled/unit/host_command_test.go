@@ -26,7 +26,7 @@ func TestHostCommandRunsModuleOnGroupMember(t *testing.T) {
 		"charlie",
 		"delta",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "success", result.Record.Status)
 	assert.String(t, "alfa", result.Record.Scope)
 	assert.String(t, "delta", result.Record.TriggerSource)
@@ -48,7 +48,7 @@ func TestHostCommandRunsModuleOnGroupMember(t *testing.T) {
 	assert.True(t, found)
 	assert.String(t, "goansibled_jsonl 1\n", callback)
 	stored, f := o.Service().Find(result.Record.Identifier)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 	assert.String(t, "success", stored.Status)
 }
 
@@ -59,7 +59,7 @@ func TestHostCommandWithoutHostRunsWholeGroup(t *testing.T) {
 	o.DefineHostCommand()
 	o.MatchNoHosts()
 	result, e := o.Service().HostCommand(t.Context(), "alfa", "", "delta")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "error", result.Record.Status)
 	assert.Any(
 		t,
@@ -87,7 +87,7 @@ func TestHostCommandRunsAgainstNetboxInventory(t *testing.T) {
 				_ *http.Request,
 			) {
 				_, e := w.Write([]byte(constant.FixtureMarkup))
-				errors.PanicOnError(e)
+				errors.Panic(e)
 			},
 		),
 	)
@@ -100,7 +100,7 @@ func TestHostCommandRunsAgainstNetboxInventory(t *testing.T) {
 		"charlie",
 		"delta",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "success", result.Record.Status)
 	arguments, okay := o.Captured(constant.FixtureAdHoc)
 	assert.True(t, okay)
@@ -144,8 +144,8 @@ func TestHostCommandOutsideGroupInvalid(t *testing.T) {
 	assert.True(t, validation.Is(e))
 	_, okay := o.Captured(constant.FixtureAdHoc)
 	assert.False(t, okay)
-	recent, f := o.Service().Recent(10)
-	errors.PanicOnError(f)
+	recent, f := o.Service().Recent(10, "")
+	errors.Panic(f)
 	assert.Count(t, 1, recent)
 }
 
@@ -178,7 +178,7 @@ func TestFailedHostCommandRecordedAsError(t *testing.T) {
 		"charlie",
 		"delta",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "error", result.Record.Status)
 	assert.Any(
 		t,

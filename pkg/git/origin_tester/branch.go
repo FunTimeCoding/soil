@@ -9,8 +9,8 @@ import (
 func (o *Origin) Branch(name string) {
 	o.t.Helper()
 	w, e := o.repository.Worktree()
-	assert.FatalOnError(o.t, e)
-	assert.FatalOnError(
+	assert.NoError(o.t, e)
+	assert.NoError(
 		o.t,
 		w.Checkout(
 			&git.CheckoutOptions{

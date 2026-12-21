@@ -17,10 +17,10 @@ func TestCruiseRoundTripsThroughRest(t *testing.T) {
 		a.UUID,
 		client.CruiseRequest{Grace: constant.CruiseEnabled},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 200, r.StatusCode())
 	g, f := a.GeneratedClient.GetSessionCruiseWithResponse(a.Context, a.UUID)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 15, g.JSON200.GraceMinutes)
 	assert.False(t, g.JSON200.Default)
 	assert.Integer(t, 0, g.JSON200.Woken)
@@ -31,7 +31,7 @@ func TestRestReportsDefaultCruise(t *testing.T) {
 	a := s.NewSession()
 	a.Announce("working")
 	g, e := a.GeneratedClient.GetSessionCruiseWithResponse(a.Context, a.UUID)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 15, g.JSON200.GraceMinutes)
 	assert.True(t, g.JSON200.Default)
 }
@@ -45,7 +45,7 @@ func TestRestRefusesMinutes(t *testing.T) {
 		a.UUID,
 		client.CruiseRequest{Grace: "15"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 400, r.StatusCode())
 }
 

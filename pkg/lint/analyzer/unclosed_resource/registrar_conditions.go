@@ -41,8 +41,13 @@ func registrarConditions(
 					result = append(result, *methodCondition(f))
 				}
 			case *ast.FuncLit:
-				if call := singleCall(a); call != nil {
-					result = append(result, callConditions(p, call, flows)...)
+				for _, statement := range a.Body.List {
+					for _, call := range directCalls(statement) {
+						result = append(
+							result,
+							callConditions(p, call, flows)...,
+						)
+					}
 				}
 			}
 

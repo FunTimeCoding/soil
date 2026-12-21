@@ -9,5 +9,5 @@ func (p *Protocol) MustClickSearch(
 	x context.Context,
 	s string,
 ) {
-	errors.PanicOnError(p.ClickSearch(x, s))
+	errors.Panic(p.ClickSearch(x, s))
 }

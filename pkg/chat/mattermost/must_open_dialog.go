@@ -10,5 +10,5 @@ func (c *Client) MustOpenDialog(
 	x context.Context,
 	v model.OpenDialogRequest,
 ) {
-	errors.PanicOnError(c.OpenDialog(x, v))
+	errors.Panic(c.OpenDialog(x, v))
 }

@@ -3,6 +3,7 @@ package seed_watcher
 import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/recovery"
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/lifecycle/cancel_scope"
 	"github.com/funtimecoding/soil/pkg/tool/gosproutd/types/discovered_file"
 	"sync"
 )
@@ -12,7 +13,6 @@ type Watcher struct {
 	recovery      *recovery.Recovery
 	reporter      face.Reporter
 	seedDirectory string
-	stop          chan struct{}
-	closeOnce     sync.Once
+	scope         *cancel_scope.Scope
 	running       sync.WaitGroup
 }

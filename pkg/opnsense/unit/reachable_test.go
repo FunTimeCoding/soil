@@ -14,7 +14,7 @@ func TestProbeAnswersWhenOpnsenseAnswers(t *testing.T) {
 		upstream_server.WithSecure(),
 		upstream_server.WithAnswer("{}"),
 	)
-	assert.FatalOnError(t, opnsense_tester.New(t, s.URL).Reachable(t.Context()))
+	assert.NoError(t, opnsense_tester.New(t, s.URL).Reachable(t.Context()))
 }
 
 func TestDeadKeyFailsProbe(t *testing.T) {

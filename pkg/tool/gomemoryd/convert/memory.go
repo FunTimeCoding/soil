@@ -1,8 +1,8 @@
 package convert
 
-import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 
-func Memory(m *record.Memory) *SlimMemory {
+func Memory(m *memory_record.Memory) *SlimMemory {
 	return &SlimMemory{
 		Identifier:       m.Identifier,
 		Name:             m.Name,

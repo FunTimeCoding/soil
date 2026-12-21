@@ -15,5 +15,5 @@ func answer(
 	w.Header().Set(webConstant.ContentTypeHeader, webConstant.Object)
 	w.WriteHeader(status)
 	_, e := w.Write(notation.Marshal(v))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

@@ -45,13 +45,13 @@ func (s *Store) Index(collection string) *index.Index {
 					r.Unchanged++
 				}
 			} else {
-				errors.PanicOnError(s.InsertContent(hash, content, now))
+				errors.Panic(s.InsertContent(hash, content, now))
 				s.updateDocument(existing.Identifier, title, hash, now)
 				r.Updated++
 			}
 		} else {
-			errors.PanicOnError(s.InsertContent(hash, content, now))
-			errors.PanicOnError(
+			errors.Panic(s.InsertContent(hash, content, now))
+			errors.Panic(
 				s.InsertDocument(collection, relative, title, hash, now),
 			)
 			r.Indexed++

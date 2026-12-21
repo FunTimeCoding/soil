@@ -8,11 +8,11 @@ import (
 
 func TestMarkResponse(t *testing.T) {
 	_, e := response.Fail("")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := response.Success("")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	_, g := response.FailAny("")
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	_, h := response.SuccessAny("")
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 }

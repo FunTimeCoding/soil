@@ -18,7 +18,7 @@ func TestRunStart(t *testing.T) {
 	assert.True(t, r1.Panic)
 	r1.Panic = false
 	r1.Start(t.Context(), "echo", constant.FixtureEchoText)
-	assert.FatalOnError(t, r1.Error)
+	assert.NoError(t, r1.Error)
 	assert.String(t, "test", r1.OutputString)
 	assert.String(t, "", r1.ErrorString)
 	assert.Integer(t, 0, r1.Exit)
@@ -84,7 +84,7 @@ func TestRunPanicMode(t *testing.T) {
 func TestRunDirectory(t *testing.T) {
 	assert.WindowsSkip(t)
 	directory, e := filepath.EvalSymlinks(t.TempDir())
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	r := run.New()
 	r.Directory = directory
 	output := r.Start(t.Context(), constant.Shell, constant.ShellCommand, "pwd")
@@ -122,7 +122,7 @@ func TestRunInput(t *testing.T) {
 	r := run.New()
 	r.Input = strings.NewReader("first\nsecond\n")
 	output := r.Start(t.Context(), "cat")
-	assert.FatalOnError(t, r.Error)
+	assert.NoError(t, r.Error)
 	assert.String(t, "first\nsecond", output)
 	assert.String(t, "first\nsecond", r.OutputString)
 }
@@ -135,7 +135,7 @@ func TestRunInputWithWriters(t *testing.T) {
 	r.Input = strings.NewReader("banana\napple\ncherry\n")
 	r.Writers(nil, &stderr)
 	output := r.Start(t.Context(), "sort")
-	assert.FatalOnError(t, r.Error)
+	assert.NoError(t, r.Error)
 	assert.String(t, "apple\nbanana\ncherry", output)
 	assert.String(t, "", stderr.String())
 }
@@ -184,6 +184,6 @@ func TestRunWritersStderr(t *testing.T) {
 func TestProcessKillIsNotError(t *testing.T) {
 	assert.WindowsSkip(t)
 	p := run.New().Open(t.Context(), "sleep", "30")
-	assert.FatalOnError(t, p.Kill())
+	assert.NoError(t, p.Kill())
 	assert.Integer(t, -1, p.ExitCode())
 }

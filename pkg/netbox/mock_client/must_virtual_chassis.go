@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustVirtualChassis(x context.Context) []*virtual_chassis.Chassis {
 	result, e := c.VirtualChassis(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

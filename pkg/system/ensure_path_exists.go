@@ -7,6 +7,6 @@ import (
 
 func EnsurePathExists(path string) {
 	if _, e := os.Stat(path); os.IsNotExist(e) {
-		errors.LogOnError(os.MkdirAll(path, 0755))
+		errors.Log(os.MkdirAll(path, 0755))
 	}
 }

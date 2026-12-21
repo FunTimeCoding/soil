@@ -20,7 +20,7 @@ func TestCheckCertificateTransportChainVerifiedAndMatched(t *testing.T) {
 		constant.FixtureLocalHost,
 		"",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "", r.Failure)
 	assert.Count(t, 2, r.Chain)
 	assert.Strings(t, []string{"service.local"}, r.Chain[0].Host)
@@ -46,7 +46,7 @@ func TestCheckCertificateMailUpgradeRead(t *testing.T) {
 		constant.FixtureLocalHost,
 		constant.UpgradeMail,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "", r.Failure)
 	assert.True(t, r.InternalVerified)
 	assert.String(t, "smtp", r.Upgrade)
@@ -62,7 +62,7 @@ func TestCheckCertificateDatabaseUpgradeRead(t *testing.T) {
 		constant.FixtureLocalHost,
 		constant.UpgradeDatabase,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "", r.Failure)
 	assert.True(t, r.InternalVerified)
 }
@@ -82,7 +82,7 @@ func TestCheckCertificateMailOfferMissingFailure(t *testing.T) {
 		constant.FixtureLocalHost,
 		constant.UpgradeMail,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "mail server offers no STARTTLS", r.Failure)
 	assert.Count(t, 0, r.Chain)
 }
@@ -102,7 +102,7 @@ func TestCheckCertificateMailUpgradeRefusedFailure(t *testing.T) {
 		constant.FixtureLocalHost,
 		constant.UpgradeMail,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		`mail server answered "454 TLS not available" where 220 was expected`,
@@ -125,7 +125,7 @@ func TestCheckCertificateDatabaseRefusalFailure(t *testing.T) {
 		constant.FixtureLocalHost,
 		constant.UpgradeDatabase,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, `database server refused TLS, answering "N"`, r.Failure)
 }
 
@@ -139,7 +139,7 @@ func TestCheckCertificateForeignNameUnverified(t *testing.T) {
 		constant.FixtureForeignDomain,
 		"",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, r.InternalVerified)
 	assert.StringContains(t, "service.example.net", r.InternalFailure)
 	assert.FatalNotNil(t, r.Record)

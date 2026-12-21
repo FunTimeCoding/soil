@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustCustomLinks(x context.Context) []*custom_link.Link {
 	result, e := c.CustomLinks(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

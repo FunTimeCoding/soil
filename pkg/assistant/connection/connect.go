@@ -3,13 +3,13 @@ package connection
 import (
 	"context"
 	"fmt"
+	"github.com/coder/websocket"
 	"github.com/funtimecoding/soil/pkg/assistant/constant"
 	"github.com/funtimecoding/soil/pkg/errors"
 	errorsConstant "github.com/funtimecoding/soil/pkg/errors/constant"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/refusal"
-	"github.com/gorilla/websocket"
 	"net"
 	"net/http"
 	"net/url"
@@ -25,9 +25,9 @@ func (c *Connection) connect(x context.Context) error {
 	}
 
 	u := &url.URL{Scheme: webConstant.Socket, Host: host, Path: constant.Path}
-	s, r, e := websocket.DefaultDialer.DialContext(x, u.String(), nil)
+	s, r, e := websocket.Dial(x, u.String(), nil)
 
-	if r != nil {
+	if r != nil && r.Body != nil {
 		defer errors.LogClose(r.Body)
 	}
 
@@ -48,9 +48,10 @@ func (c *Connection) connect(x context.Context) error {
 		return e
 	}
 
+	s.SetReadLimit(constant.ReadLimit)
 	c.connection = s
 	c.subscribers = make(map[uint64]Subscriber)
 	c.lastIdentifier = 0
 
-	return c.authenticate()
+	return c.authenticate(x)
 }

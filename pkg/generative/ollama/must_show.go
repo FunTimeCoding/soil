@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustShow(x context.Context, model string) *api.ShowResponse {
 	result, e := c.Show(x, model)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -21,6 +21,6 @@ func (c *Client) Delete(sessionIdentifier string) {
 	)
 
 	if e != nil && !os.IsNotExist(e) {
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 }

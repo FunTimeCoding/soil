@@ -21,6 +21,7 @@ func (s *Server) GetSessionTools(
 				Identifier: &c.Identifier,
 				Timestamp:  c.Timestamp,
 				Detail:     &c.Detail,
+				Input:      &c.Input,
 			},
 		)
 	}

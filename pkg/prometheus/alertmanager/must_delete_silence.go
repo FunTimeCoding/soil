@@ -6,5 +6,5 @@ import (
 )
 
 func (c *Client) MustDeleteSilence(x context.Context, identifier string) {
-	errors.PanicOnError(c.DeleteSilence(x, identifier))
+	errors.Panic(c.DeleteSilence(x, identifier))
 }

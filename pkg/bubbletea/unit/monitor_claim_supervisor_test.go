@@ -25,7 +25,7 @@ func TestWindowReceivesClaimsThroughSupervisor(t *testing.T) {
 		generativeConstant.ModelContextTestToken,
 		memory.New(),
 	)
-	assert.FatalOnError(t, g.Error)
+	assert.NoError(t, g.Error)
 }
 
 func TestClosingWindowReleasesNoticeNobodyReads(t *testing.T) {

@@ -4,12 +4,12 @@ import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
 func withRewritten(
 	text string,
-	rewritten []*record.Memory,
+	rewritten []*memory_record.Memory,
 ) string {
 	if len(rewritten) == 0 {
 		return text

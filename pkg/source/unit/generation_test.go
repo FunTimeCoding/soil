@@ -35,13 +35,13 @@ func TestGenerationOpenRefreshesItsOwnMarker(t *testing.T) {
 	generation_tester.Aged(t, root, "alfa", now.Add(-2*24*time.Hour))
 	generation.Open(root, "alfa", now, generation_tester.EveryName)
 	i, e := os.Stat(filepath.Join(root, "alfa", constant.GenerationMarker))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, now.Sub(i.ModTime()) < time.Minute)
 }
 
 func TestGenerationOpenRemovesLeftoverTrash(t *testing.T) {
 	root := t.TempDir()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.MkdirAll(
 			filepath.Join(

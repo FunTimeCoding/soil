@@ -7,7 +7,7 @@ import (
 
 func Session(c *ssh.Client) *ssh.Session {
 	result, e := c.NewSession()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

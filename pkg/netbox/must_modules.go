@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustModules(x context.Context) []*module.Module {
 	result, e := c.Modules(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

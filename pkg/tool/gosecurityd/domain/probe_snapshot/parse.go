@@ -34,8 +34,8 @@ func Parse(output string) (*client.SystemSnapshot, error) {
 
 	result.ListsUpdated = lists(s[constant.ListsSection])
 
-	if o := offers(s[constant.PolicySection]); len(o) > 0 {
-		result.KernelOffers = &o
+	if o := versions(s[constant.PolicySection]); len(o) > 0 {
+		result.KernelVersions = &o
 	}
 
 	result.KernelMetapackageInstalled = metapackageInstalled(

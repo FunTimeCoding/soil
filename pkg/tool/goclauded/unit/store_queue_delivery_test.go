@@ -10,7 +10,7 @@ import (
 func TestQueueIsNotDeliveredToNextHolderOfName(t *testing.T) {
 	s := store_tester.New(t)
 	s.AddSession("first", "Frost", nil, "2026-09-01 10:00:00+00:00")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.PushQueue(
 			"first",
@@ -21,10 +21,10 @@ func TestQueueIsNotDeliveredToNextHolderOfName(t *testing.T) {
 	)
 	s.AddSession("second", "Frost", "Frost", "2026-09-08 10:00:00+00:00")
 	inherited, e := s.Store.DrainQueue("second", "Frost")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, inherited)
 	own, f := s.Store.DrainQueue("first", "Frost")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, own)
 	assert.String(t, "for the first Frost", own[0].Body)
 }
@@ -32,27 +32,27 @@ func TestQueueIsNotDeliveredToNextHolderOfName(t *testing.T) {
 func TestNotificationIsNotDeliveredToNextHolderOfName(t *testing.T) {
 	s := store_tester.New(t)
 	s.AddSession("first", "Frost", nil, "2026-09-01 10:00:00+00:00")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.SendNotification("first", "Frost", "Dale", "for the first"),
 	)
 	s.AddSession("second", "Frost", "Frost", "2026-09-08 10:00:00+00:00")
 	inherited, e := s.Store.PendingNotifications("second")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, inherited)
 	own, f := s.Store.PendingNotifications("first")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, own)
 }
 
 func TestQueueStillCarriesCallsignForOlderReaders(t *testing.T) {
 	s := store_tester.New(t)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.PushQueue("holder", "Jade", constant.QueueMessage, "a body"),
 	)
 	var stored string
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Database().Raw(
 			"SELECT callsign FROM queue WHERE body = ?",

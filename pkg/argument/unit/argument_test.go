@@ -76,7 +76,7 @@ func TestLiteDefault(t *testing.T) {
 	name := "gotest-lite-probe"
 	a := argument.NewInstance(identity.New(name, "test tool", name))
 	a.Lite()
-	assert.FatalOnError(t, a.ParseArguments(nil))
+	assert.NoError(t, a.ParseArguments(nil))
 	expected := filepath.Join(
 		system.StorageDirectory(system.Home(), name, false),
 		join.Empty(name, soil.LiteExtension),
@@ -94,7 +94,7 @@ func TestLiteEnvironmentOverridesDefault(t *testing.T) {
 	t.Setenv(relationalConstant.LitePathEnvironment, "/somewhere/custom.sqlite")
 	a := argument_tester.New(t).Instance()
 	a.Lite()
-	assert.FatalOnError(t, a.ParseArguments(nil))
+	assert.NoError(t, a.ParseArguments(nil))
 	assert.String(t, "/somewhere/custom.sqlite", a.GetString(constant.Lite))
 }
 
@@ -102,7 +102,7 @@ func TestLiteFlagOverridesEnvironment(t *testing.T) {
 	t.Setenv(relationalConstant.LitePathEnvironment, "/somewhere/custom.sqlite")
 	a := argument_tester.New(t).Instance()
 	a.Lite()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		a.ParseArguments([]string{"--lite", "/explicit/flag.sqlite"}),
 	)
@@ -114,7 +114,7 @@ func TestDatabaseDefaults(t *testing.T) {
 	t.Setenv(relationalConstant.PostgresLocatorEnvironment, "")
 	a := argument_tester.New(t).Instance()
 	a.Database()
-	assert.FatalOnError(t, a.ParseArguments(nil))
+	assert.NoError(t, a.ParseArguments(nil))
 	assert.String(t, "", a.GetString(constant.Postgres))
 }
 
@@ -125,7 +125,7 @@ func TestDatabaseEnvironmentOverridesDefault(t *testing.T) {
 	)
 	a := argument_tester.New(t).Instance()
 	a.Database()
-	assert.FatalOnError(t, a.ParseArguments(nil))
+	assert.NoError(t, a.ParseArguments(nil))
 	assert.String(
 		t,
 		"postgres://env@localhost/env",
@@ -140,7 +140,7 @@ func TestDatabaseFlagOverridesEnvironment(t *testing.T) {
 	)
 	a := argument_tester.New(t).Instance()
 	a.Database()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		a.ParseArguments(
 			[]string{"--postgres", "postgres://flag@localhost/flag"},
@@ -155,14 +155,14 @@ func TestDatabaseFlagOverridesEnvironment(t *testing.T) {
 
 func TestNoPositionalsAccepts(t *testing.T) {
 	a := argument_tester.New(t).Instance()
-	assert.FatalOnError(t, a.ParseArguments(nil))
+	assert.NoError(t, a.ParseArguments(nil))
 	a.NoPositionals("hint")
 }
 
 func TestNoPositionalsAcceptsFlags(t *testing.T) {
 	a := argument_tester.New(t).Instance()
 	a.String(constant.File, "Procfile", constant.Path)
-	assert.FatalOnError(t, a.ParseArguments([]string{"--file", "Other"}))
+	assert.NoError(t, a.ParseArguments([]string{"--file", "Other"}))
 	a.NoPositionals("hint")
 }
 
@@ -175,7 +175,7 @@ func TestWebDefaults(t *testing.T) {
 	t.Setenv(webConstant.BindEnvironment, "")
 	a := argument_tester.New(t).Instance()
 	a.Web()
-	assert.FatalOnError(t, a.ParseArguments(nil))
+	assert.NoError(t, a.ParseArguments(nil))
 	assert.Integer(t, 8080, a.GetInteger(constant.Port))
 	assert.String(t, "127.0.0.1", a.GetString(constant.BindAddress))
 	assert.String(t, "127.0.0.1:8080", a.Address())
@@ -186,7 +186,7 @@ func TestWebEnvironmentOverridesDefault(t *testing.T) {
 	t.Setenv(webConstant.BindEnvironment, "0.0.0.0")
 	a := argument_tester.New(t).Instance()
 	a.Web()
-	assert.FatalOnError(t, a.ParseArguments(nil))
+	assert.NoError(t, a.ParseArguments(nil))
 	assert.Integer(t, 9000, a.GetInteger(constant.Port))
 	assert.String(t, "0.0.0.0", a.GetString(constant.BindAddress))
 	assert.String(t, "0.0.0.0:9000", a.Address())
@@ -197,7 +197,7 @@ func TestWebFlagOverridesEnvironment(t *testing.T) {
 	t.Setenv(webConstant.BindEnvironment, "0.0.0.0")
 	a := argument_tester.New(t).Instance()
 	a.Web()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		a.ParseArguments(
 			[]string{"--port", "7000", "--bind-address", "192.168.0.1"},
@@ -213,7 +213,7 @@ func TestMetricListensOnEveryInterfaceByDefault(t *testing.T) {
 	t.Setenv(metricConstant.BindEnvironment, "")
 	a := argument_tester.New(t).Instance()
 	a.Metric()
-	assert.FatalOnError(t, a.ParseArguments(nil))
+	assert.NoError(t, a.ParseArguments(nil))
 	assert.String(t, ":9090", a.MetricAddress())
 }
 
@@ -222,7 +222,7 @@ func TestMetricBindEnvironmentNarrowsAddress(t *testing.T) {
 	t.Setenv(metricConstant.BindEnvironment, "192.0.2.1")
 	a := argument_tester.New(t).Instance()
 	a.Metric()
-	assert.FatalOnError(t, a.ParseArguments(nil))
+	assert.NoError(t, a.ParseArguments(nil))
 	assert.String(t, "192.0.2.1:9100", a.MetricAddress())
 }
 
@@ -230,7 +230,7 @@ func TestMetricBindFlagOverridesEnvironment(t *testing.T) {
 	t.Setenv(metricConstant.BindEnvironment, "192.0.2.1")
 	a := argument_tester.New(t).Instance()
 	a.Metric()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		a.ParseArguments(
 			[]string{
@@ -248,7 +248,7 @@ func TestInventoryEnvironmentOverridesDefault(t *testing.T) {
 	t.Setenv(inventoryConstant.PathEnvironment, "/etc/gotest/gotestd.yaml")
 	a := argument_tester.New(t).Instance()
 	a.Inventory()
-	assert.FatalOnError(t, a.ParseArguments(nil))
+	assert.NoError(t, a.ParseArguments(nil))
 	assert.String(
 		t,
 		"/etc/gotest/gotestd.yaml",
@@ -260,7 +260,7 @@ func TestInventoryFlagOverridesEnvironment(t *testing.T) {
 	t.Setenv(inventoryConstant.PathEnvironment, "/etc/gotest/gotestd.yaml")
 	a := argument_tester.New(t).Instance()
 	a.Inventory()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		a.ParseArguments([]string{"--inventory", "/explicit.yaml"}),
 	)
@@ -271,7 +271,7 @@ func TestRepositoryEnvironmentOverridesDefault(t *testing.T) {
 	t.Setenv(provisionConstant.RunnerRepositoryEnvironment, "git@host:a/b.git")
 	a := argument_tester.New(t).Instance()
 	a.Repository()
-	assert.FatalOnError(t, a.ParseArguments(nil))
+	assert.NoError(t, a.ParseArguments(nil))
 	assert.String(t, "git@host:a/b.git", a.GetString(constant.Repository))
 }
 
@@ -279,7 +279,7 @@ func TestRepositoryFlagOverridesEnvironment(t *testing.T) {
 	t.Setenv(provisionConstant.RunnerRepositoryEnvironment, "git@host:a/b.git")
 	a := argument_tester.New(t).Instance()
 	a.Repository()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		a.ParseArguments([]string{"--repository", "git@host:c/d.git"}),
 	)
@@ -290,7 +290,7 @@ func TestCloneDirectoryEnvironmentOverridesDefault(t *testing.T) {
 	t.Setenv(provisionConstant.RunnerCloneDirectoryEnvironment, "/srv/clone")
 	a := argument_tester.New(t).Instance()
 	a.CloneDirectory()
-	assert.FatalOnError(t, a.ParseArguments(nil))
+	assert.NoError(t, a.ParseArguments(nil))
 	assert.String(t, "/srv/clone", a.GetString(constant.CloneDirectory))
 }
 
@@ -298,7 +298,7 @@ func TestCloneDirectoryFlagOverridesEnvironment(t *testing.T) {
 	t.Setenv(provisionConstant.RunnerCloneDirectoryEnvironment, "/srv/clone")
 	a := argument_tester.New(t).Instance()
 	a.CloneDirectory()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		a.ParseArguments([]string{"--clone-directory", "/explicit"}),
 	)
@@ -309,7 +309,7 @@ func TestCopyModesDefaultsOff(t *testing.T) {
 	t.Setenv(provisionConstant.RunnerCopyModesEnvironment, "")
 	a := argument_tester.New(t).Instance()
 	a.CopyModes()
-	assert.FatalOnError(t, a.ParseArguments(nil))
+	assert.NoError(t, a.ParseArguments(nil))
 	assert.False(t, a.GetBoolean(constant.CopyModes))
 }
 
@@ -317,7 +317,7 @@ func TestCopyModesEnvironmentTurnsOn(t *testing.T) {
 	t.Setenv(provisionConstant.RunnerCopyModesEnvironment, "1")
 	a := argument_tester.New(t).Instance()
 	a.CopyModes()
-	assert.FatalOnError(t, a.ParseArguments(nil))
+	assert.NoError(t, a.ParseArguments(nil))
 	assert.True(t, a.GetBoolean(constant.CopyModes))
 }
 
@@ -325,6 +325,6 @@ func TestCopyModesFlagOverridesEnvironment(t *testing.T) {
 	t.Setenv(provisionConstant.RunnerCopyModesEnvironment, "1")
 	a := argument_tester.New(t).Instance()
 	a.CopyModes()
-	assert.FatalOnError(t, a.ParseArguments([]string{"--copy-modes=false"}))
+	assert.NoError(t, a.ParseArguments([]string{"--copy-modes=false"}))
 	assert.False(t, a.GetBoolean(constant.CopyModes))
 }

@@ -14,7 +14,7 @@ func TestAlertHistoryReachesThirtyDays(t *testing.T) {
 	a := alert_tester.New(t)
 	s := a.LabelledOverview(map[string]string{"instance": "charlie"})
 	h, e := s.AlertHistory(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, h.Start.Equal(alert_tester.ChartNow().AddDate(0, 0, -30)))
 }
 
@@ -30,7 +30,7 @@ func TestAlertHistoryShortRetentionNarrowsWindowAndStep(t *testing.T) {
 		),
 	)
 	h, e := s.AlertHistory(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, h.Start.Equal(alert_tester.ChartNow().AddDate(0, 0, -7)))
 	assert.Count(t, 1, h.Episodes)
 }
@@ -42,7 +42,7 @@ func TestAlertHistoryRetentionWithSizeRead(t *testing.T) {
 		v1.RuntimeinfoResult{StorageRetention: "15d or 50GiB"},
 	)
 	h, e := s.AlertHistory(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, h.Start.Equal(alert_tester.ChartNow().AddDate(0, 0, -15)))
 }
 
@@ -53,7 +53,7 @@ func TestAlertHistoryLongRetentionKeepsThirtyDays(t *testing.T) {
 		v1.RuntimeinfoResult{StorageRetention: "90d"},
 	)
 	h, e := s.AlertHistory(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, h.Start.Equal(alert_tester.ChartNow().AddDate(0, 0, -30)))
 }
 
@@ -64,7 +64,7 @@ func TestAlertHistorySizeOnlyRetentionKeepsThirtyDays(t *testing.T) {
 		v1.RuntimeinfoResult{StorageRetention: "50GiB"},
 	)
 	h, e := s.AlertHistory(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, h.Start.Equal(alert_tester.ChartNow().AddDate(0, 0, -30)))
 }
 
@@ -84,7 +84,7 @@ func TestAlertHistoryEpisodesSplitAtGaps(t *testing.T) {
 		),
 	)
 	h, e := s.AlertHistory(t.Context(), "alfa", now)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, h.Episodes)
 	assert.True(t, h.Episodes[0].Start.Equal(now.Add(-65*time.Minute)))
 	assert.True(t, h.Episodes[0].End.Equal(now.Add(-55*time.Minute)))
@@ -108,7 +108,7 @@ func TestAlertHistoryEpisodesPerSeriesNewestFirst(t *testing.T) {
 		),
 	)
 	h, e := s.AlertHistory(t.Context(), "alfa", now)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, h.Episodes)
 	assert.String(t, "echo", h.Episodes[0].Labels["instance"])
 	assert.String(t, "delta", h.Episodes[1].Labels["instance"])
@@ -131,7 +131,7 @@ func TestAlertHistoryMarksOwnEpisodes(t *testing.T) {
 		),
 	)
 	h, e := s.AlertHistory(t.Context(), "alfa", now)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, h.Episodes)
 	assert.True(t, h.Episodes[0].Own)
 	assert.False(t, h.Episodes[1].Own)
@@ -154,7 +154,7 @@ func TestAlertHistoryRunningEpisodeFiring(t *testing.T) {
 		),
 	)
 	h, e := s.AlertHistory(t.Context(), "alfa", now)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, h.Episodes)
 	assert.True(t, h.Episodes[0].Firing)
 	assert.False(t, h.Episodes[1].Firing)
@@ -187,6 +187,6 @@ func TestAlertHistoryShortWindowStepRoundsToMinute(t *testing.T) {
 		),
 	)
 	h, e := s.AlertHistory(t.Context(), "alfa", alert_tester.ChartNow())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, h.Episodes)
 }

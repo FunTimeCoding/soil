@@ -7,5 +7,5 @@ import (
 )
 
 func AutoMigrate(d *gorm.DB) {
-	errors.PanicOnError(d.AutoMigrate(label.Stub()))
+	errors.Panic(d.AutoMigrate(label.Stub()))
 }

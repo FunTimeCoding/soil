@@ -23,7 +23,7 @@ func CreateArchive(
 	defer errors.PanicClose(z)
 	t := tar.NewWriter(z)
 	defer errors.PanicClose(t)
-	errors.PanicOnError(
+	errors.Panic(
 		filepath.Walk(
 			archiveDirectory,
 			func(
@@ -31,7 +31,7 @@ func CreateArchive(
 				i os.FileInfo,
 				e error,
 			) error {
-				errors.PanicOnError(e)
+				errors.Panic(e)
 
 				if path == archiveDirectory {
 					return nil

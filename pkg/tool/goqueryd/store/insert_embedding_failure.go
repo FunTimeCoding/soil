@@ -19,5 +19,5 @@ func (s *Store) InsertEmbeddingFailure(
 		reason,
 		now,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

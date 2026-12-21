@@ -11,7 +11,7 @@ func FindExtensionFiles(
 	extension string,
 ) []string {
 	var result []string
-	errors.PanicOnError(
+	errors.Panic(
 		filepath.WalkDir(
 			root,
 			func(

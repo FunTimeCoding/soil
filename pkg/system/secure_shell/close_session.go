@@ -8,6 +8,6 @@ import (
 
 func CloseSession(s *ssh.Session) {
 	if e := s.Close(); e != nil && e.Error() != constant.FileEnd {
-		errors.LogOnError(e)
+		errors.Log(e)
 	}
 }

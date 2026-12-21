@@ -10,7 +10,7 @@ func TarWrite(
 	b []byte,
 ) int {
 	result, e := t.Write(b)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

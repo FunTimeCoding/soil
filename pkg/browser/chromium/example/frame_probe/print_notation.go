@@ -24,6 +24,6 @@ func printNotation(x context.Context) {
 	).WithPool(stall_client.New().Untrusted().Build())
 	defer r.Close()
 	b, e := r.Bytes(x, request.Get(constant.ChromiumNotationPath))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	console.Line(string(b))
 }

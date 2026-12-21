@@ -20,7 +20,7 @@ func (o *Tester) PasskeyChallenge(login *http.Cookie) string {
 	defer errors.PanicClose(response.Body)
 	assert.Integer(o.t, http.StatusOK, response.StatusCode)
 	b, e := io.ReadAll(response.Body)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	var result protocol.CredentialAssertion
 	notation.MustDecodeBytes(b, &result, false)
 

@@ -27,7 +27,7 @@ func New(
 		webConstant.Object,
 		bytes.NewReader(notation.Marshal(server_tester.RootBody())),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	return s.Served(), outage_tester.New(t).Guard(
 		s.Daemon().Workers(),

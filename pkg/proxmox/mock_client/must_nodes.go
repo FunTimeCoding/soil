@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustNodes(x context.Context) proxmox.NodeStatuses {
 	result, e := c.Nodes(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

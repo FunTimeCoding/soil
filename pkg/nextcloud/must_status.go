@@ -6,5 +6,5 @@ import (
 )
 
 func (c *Client) MustStatus(x context.Context) {
-	errors.PanicOnError(c.Status(x))
+	errors.Panic(c.Status(x))
 }

@@ -4,15 +4,15 @@ import (
 	soilFace "github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/provision/runner"
-	"github.com/funtimecoding/soil/pkg/provision/store"
-	"github.com/funtimecoding/soil/pkg/tool/goansibled/event_store"
+	provisionStore "github.com/funtimecoding/soil/pkg/provision/store"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/store"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 )
 
 type Runner struct {
 	provision        *runner.Runner
-	store            *store.Store
-	events           *event_store.Store
+	store            *provisionStore.Store
+	events           *store.Store
 	playbook         []string
 	site             string
 	tenant           string

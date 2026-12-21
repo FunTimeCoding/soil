@@ -17,7 +17,7 @@ func TestLoadSourceReadsOverlayBeforeDisk(t *testing.T) {
 		map[string][]byte{alfa: []byte("package alfa\n\nvar Charlie = 1\n")},
 	)
 	b, e := s.Read(alfa)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "package alfa\n\nvar Charlie = 1\n", string(b))
 	_, f := s.Read(bravo)
 	assert.Error(t, f)

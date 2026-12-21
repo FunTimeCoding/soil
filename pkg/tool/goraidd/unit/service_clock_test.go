@@ -20,9 +20,9 @@ func TestCleanupCutoffRunsOnServiceClock(t *testing.T) {
 		),
 	)
 	recent := filepath.Join(o.Elite, "recent.json")
-	assert.FatalOnError(t, os.WriteFile(recent, nil, 0o600))
+	assert.NoError(t, os.WriteFile(recent, nil, 0o600))
 	day := time.Now().AddDate(0, 0, -1)
-	assert.FatalOnError(t, os.Chtimes(recent, day, day))
+	assert.NoError(t, os.Chtimes(recent, day, day))
 	s := o.Service()
 	assert.Count(t, 0, s.Cleanup(t.Context()))
 	_, e := os.Stat(recent)
@@ -41,7 +41,7 @@ func TestEnrichCutoffRunsOnServiceClock(t *testing.T) {
 		"_clocked",
 		gw2Constant.DetailedWvWKillSuffix,
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.WriteFile(filepath.Join(o.Elite, name), []byte("{"), 0o600),
 	)

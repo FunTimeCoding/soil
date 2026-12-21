@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/relational/lite/connection"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/identifier"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/domain/sqlite_identifier"
 )
 
 func (o *Tester) CountFile(
@@ -17,10 +17,10 @@ func (o *Tester) CountFile(
 	d := connection.NewForeignReading(path)
 	defer errors.LogClose(d)
 	var result int
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		d.QueryRow(
-			fmt.Sprintf(constant.RowCountQuery, identifier.Quote(table)),
+			fmt.Sprintf(constant.RowCountQuery, sqlite_identifier.Quote(table)),
 		).Scan(&result),
 	)
 

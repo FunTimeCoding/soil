@@ -52,7 +52,7 @@ func createInterface(
 		"",
 		"MAC address to create and assign to the interface",
 	)
-	errors.PanicOnError(result.MarkFlagRequired("type"))
+	errors.Panic(result.MarkFlagRequired("type"))
 
 	return result
 }

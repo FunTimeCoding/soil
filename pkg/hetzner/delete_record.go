@@ -19,7 +19,7 @@ func (c *Client) DeleteRecord(
 		name,
 		hcloud.ZoneRRSetType(recordType),
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	_, _, f := c.client.Zone.DeleteRRSet(x, rrset)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 }

@@ -20,7 +20,7 @@ func TestInventoryDialsHostsOffSiteAtTunnelAddress(t *testing.T) {
 		"kilo",
 		"",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		`all:
@@ -48,7 +48,7 @@ func TestInventoryWithoutSiteKeepsPrimaryAddresses(t *testing.T) {
 		"",
 		"",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		`all:
@@ -79,7 +79,7 @@ func TestInventoryOffSiteWithoutTunnelKeepsPrimaryAddress(t *testing.T) {
 		"kilo",
 		"",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		`all:
@@ -101,7 +101,7 @@ func TestInventoryRouteTakesCallerSite(t *testing.T) {
 		context.Background(),
 		&client.GetAnsibleInventoryParams{Site: &site},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		`all:

@@ -13,7 +13,7 @@ func SentBody(
 ) map[string]any {
 	t.Helper()
 	var result map[string]any
-	assert.FatalOnError(t, json.Unmarshal([]byte(s.LastBody()), &result))
+	assert.NoError(t, json.Unmarshal([]byte(s.LastBody()), &result))
 
 	return result
 }

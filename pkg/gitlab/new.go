@@ -22,7 +22,7 @@ func New(
 
 	result.pool = stall_client.New().Build()
 	p := []gitlab.ClientOptionFunc{
-		gitlab.WithHTTPClient(result.pool.Client()),
+		gitlab.WithHTTPClient(result.pool.ExchangeClient()),
 		gitlab.WithOnlyIdempotentRetries(),
 	}
 
@@ -41,7 +41,7 @@ func New(
 	}
 
 	client, e := gitlab.NewClient(token, p...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	result.client = client
 
 	return result

@@ -15,7 +15,7 @@ func TestClientCarriesTokenToItsServer(t *testing.T) {
 		upstream_server.WithObject(),
 	)
 	_, e := netbox_tester.New(t, s.URL).ChoiceSets(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		"Token token",

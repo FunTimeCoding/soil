@@ -9,5 +9,5 @@ import (
 func Reachable(x context.Context) {
 	o := ollama.NewEnvironment()
 	defer o.Close()
-	errors.PanicOnError(o.Reachable(x))
+	errors.Panic(o.Reachable(x))
 }

@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustPackageVersions(x context.Context, packageName string) []*image.Image {
 	result, e := c.PackageVersions(x, packageName)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

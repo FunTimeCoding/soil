@@ -8,7 +8,7 @@ import (
 func (c *Client) WithTrust(roots *x509.CertPool) *Client {
 	c.pool.Close()
 	c.pool = stall_client.New().Trust(roots).Build()
-	c.requester = newRequester(c.issuer).WithClient(c.pool.Client())
+	c.requester = newRequester(c.issuer).WithClient(c.pool.ExchangeClient())
 
 	return c
 }

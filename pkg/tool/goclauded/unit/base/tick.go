@@ -7,7 +7,7 @@ func (s *Server) Tick() {
 
 	for _, w := range s.daemon.Workers() {
 		if c, okay := w.(*operation_clock.Clock); okay {
-			c.Poll()
+			c.Poll(s.t.Context())
 		}
 	}
 }

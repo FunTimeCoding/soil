@@ -1,24 +1,25 @@
 package connection
 
 import (
+	"github.com/coder/websocket"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/gorilla/websocket"
+	"io"
+	"net"
 )
 
 func (c *Connection) Close() {
 	c.Lock()
-	defer c.Unlock()
+	s := c.connection
+	c.connection = nil
+	c.Unlock()
 
-	if c.connection == nil {
+	if s == nil {
 		return
 	}
 
-	errors.LogOnError(
-		c.connection.WriteMessage(
-			websocket.CloseMessage,
-			websocket.FormatCloseMessage(websocket.CloseNormalClosure, ""),
-		),
-	)
-	errors.LogClose(c.connection)
-	c.connection = nil
+	e := s.Close(websocket.StatusNormalClosure, "")
+
+	if !errors.Is(e, io.EOF) && !errors.Is(e, net.ErrClosed) {
+		errors.Log(e)
+	}
 }

@@ -22,7 +22,7 @@ func TestServedHistoryRecordsOverviewRead(t *testing.T) {
 		t.Context(),
 		&client.GetHistoryRecentParams{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 	assert.String(t, "alfa", v[0].Instance)
 	assert.String(t, "bravo", v[0].Fingerprint)
@@ -45,7 +45,7 @@ func TestServedHistoryCursorWalksForward(t *testing.T) {
 	s.ReadAlertmanagers()
 	c := s.DaemonClient()
 	status, e := c.GetHistoryStatus(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 2, status.LatestIdentifier)
 	assert.Integer(t, 2, status.TotalRecords)
 	assert.NotNil(t, status.LastPoll)
@@ -53,14 +53,14 @@ func TestServedHistoryCursorWalksForward(t *testing.T) {
 		t.Context(),
 		&client.GetHistoryParams{After: new(0), Limit: new(1)},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, first)
 	assert.Integer(t, 1, first[0].Identifier)
 	rest, g := c.GetHistory(
 		t.Context(),
 		&client.GetHistoryParams{After: &first[0].Identifier},
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 1, rest)
 	assert.Integer(t, 2, rest[0].Identifier)
 }
@@ -80,12 +80,12 @@ func TestServedHistoryFeedFollowsNextLink(t *testing.T) {
 	s.ReadAlertmanagers()
 	c := s.DaemonClient()
 	first, e := c.HistoryFeed(t.Context(), 0, 1)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, first.Records)
 	assert.Integer(t, 1, int(first.Next))
 	assert.True(t, first.More)
 	last, f := c.HistoryFeed(t.Context(), first.Next, 1)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, last.Records)
 	assert.Integer(t, 2, int(last.Next))
 	assert.False(t, last.More)
@@ -107,7 +107,7 @@ func TestServedHistoryResolvesGoneAlert(t *testing.T) {
 		t.Context(),
 		&client.GetHistoryParams{Name: new("Charlie")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 	assert.String(t, "resolved", string(v[0].Status))
 	assert.NotNil(t, v[0].End)
@@ -127,7 +127,7 @@ func TestServedHistoryByIdentifierSkipsUnknown(t *testing.T) {
 		t.Context(),
 		&client.GetHistoryParams{Identifier: new([]int{1, 99})},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 	assert.Integer(t, 1, v[0].Identifier)
 }
@@ -162,7 +162,7 @@ func TestServedHistoryTopCountsByName(t *testing.T) {
 		t.Context(),
 		&client.GetHistoryTopParams{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 	assert.String(t, "Charlie", v[0].Name)
 	assert.Integer(t, 2, v[0].Count)
@@ -176,7 +176,7 @@ func TestServedHistoryStatusBeforeAnyRead(t *testing.T) {
 		base.WithAlert(alert_tester.WithInstances("alfa")),
 	)
 	v, e := s.DaemonClient().GetHistoryStatus(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 0, v.LatestIdentifier)
 	assert.Nil(t, v.LastPoll)
 }

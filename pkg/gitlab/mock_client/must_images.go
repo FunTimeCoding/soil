@@ -12,7 +12,7 @@ func (c *Client) MustImages(
 	repository int64,
 ) []*image.Image {
 	result, e := c.Images(x, project, repository)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

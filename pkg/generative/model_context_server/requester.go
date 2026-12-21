@@ -8,7 +8,7 @@ import (
 )
 
 func (s *Server) Requester(t *testing.T) *requester.Requester {
-	result := s.bareRequester(s.pool.Client()).WithAuthorizer(
+	result := s.bareRequester(s.pool.ExchangeClient()).WithAuthorizer(
 		bearer.New(constant.ModelContextTestToken),
 	)
 	t.Cleanup(result.Close)

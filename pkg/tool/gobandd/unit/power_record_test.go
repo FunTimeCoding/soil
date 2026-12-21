@@ -58,7 +58,7 @@ func TestShutdownRouteCarriesRecordedStatus(t *testing.T) {
 			Force:     new(true),
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 200, r.StatusCode())
 	assert.String(t, "offline", *r.JSON200.RecordedStatus)
 	assert.Nil(t, r.JSON200.RecordFailure)

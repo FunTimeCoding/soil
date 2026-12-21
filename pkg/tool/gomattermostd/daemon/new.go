@@ -9,12 +9,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/model_context"
-	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/monitor"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/option"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/server"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/store"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/worker/socket_watcher"
+	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/worker/topic_runner"
 	"github.com/funtimecoding/soil/pkg/watch/notifier"
 )
 
@@ -43,7 +43,7 @@ func New(
 		result.watcher = socket_watcher.New(m, g, s, l, r).WithBackoff(
 			o.ReconnectMinimum,
 			o.ReconnectMaximum,
-		)
+		).WithFlush(v.FlushDrained)
 		v.WithSubscription(
 			notifier.New(c, constant.Identity.Name(), result.rosterGuard),
 			result.watcher,
@@ -56,11 +56,8 @@ func New(
 	}
 
 	if o.Monitor.Enabled {
-		v.WithMonitor(monitor.New(m, g, o.Monitor, l))
-		result.clocks = append(
-			result.clocks,
-			operation_clock.New(v.PollMonitor, l, r, o.Monitor.Interval),
-		)
+		result.topics = topic_runner.New(m, g, o.Monitor, l, r)
+		v.WithMonitor(result.topics)
 	}
 
 	result.modelContext = model_context.New(v, r, t, l)

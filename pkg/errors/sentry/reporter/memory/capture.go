@@ -16,9 +16,5 @@ func (m *Memory) Capture(
 		v.Trace = h.GetTraceparent()
 	}
 
-	m.mutex.Lock()
-	defer m.mutex.Unlock()
-	m.events = append(m.events, v)
-
-	return m.identifier()
+	return m.record(v)
 }

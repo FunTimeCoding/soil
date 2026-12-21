@@ -1,9 +1,12 @@
 package ssh
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
-func (c *Client) MustDial() *Client {
-	errors.PanicOnError(c.Dial())
+func (c *Client) MustDial(x context.Context) *Client {
+	errors.Panic(c.Dial(x))
 
 	return c
 }

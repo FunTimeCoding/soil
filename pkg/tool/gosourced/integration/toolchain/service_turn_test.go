@@ -34,7 +34,7 @@ func TestTwoSessionsRenameInOneModuleWithoutRefusing(t *testing.T) {
 	}
 
 	for range 2 {
-		assert.FatalOnError(t, <-failures)
+		assert.NoError(t, <-failures)
 		testutil.AssertBlocked(t, <-results, 0)
 	}
 

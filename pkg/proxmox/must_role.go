@@ -11,7 +11,7 @@ func (c *Client) MustRole(
 	name string,
 ) *proxmox.Permission {
 	result, e := c.Role(x, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

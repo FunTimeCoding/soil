@@ -17,7 +17,13 @@ func (s *Service) MyChannels(x context.Context) ([]*model.Channel, error) {
 				return nil, e
 			}
 
-			return s.mattermost.Channels(y, s.mattermost.DefaultTeam(), me)
+			t, f := s.mattermost.DefaultTeam(y)
+
+			if f != nil {
+				return nil, f
+			}
+
+			return s.mattermost.Channels(y, t, me)
 		},
 	)
 }

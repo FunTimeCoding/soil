@@ -13,9 +13,9 @@ func (o *Tester) ClosedPort() int {
 		constant.StreamNetwork,
 		net.JoinHostPort(constant.LocalhostAddressString, "0"),
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	result := network.SplitPort(l.Addr().String())
-	assert.FatalOnError(o.t, l.Close())
+	assert.NoError(o.t, l.Close())
 
 	return result
 }

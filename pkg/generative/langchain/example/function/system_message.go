@@ -9,7 +9,7 @@ import (
 
 func systemMessage() string {
 	b, e := json.Marshal(constant.LangchainExampleFunctions)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return fmt.Sprintf(
 		`You have access to the following tools:

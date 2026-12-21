@@ -11,7 +11,7 @@ func (c *Client) MustGroup(
 	name string,
 ) *proxmox.Group {
 	result, e := c.Group(x, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -24,8 +24,15 @@ func TestToolsOnChromiumOutage(t *testing.T) {
 }
 
 func TestDaemonHandsOutChromiumGuard(t *testing.T) {
-	_, okay := base.New(t).Daemon().Workers()[0].(*peer.Guard)
-	assert.True(t, okay)
+	guards := 0
+
+	for _, w := range base.New(t).Daemon().Workers() {
+		if _, okay := w.(*peer.Guard); okay {
+			guards++
+		}
+	}
+
+	assert.Integer(t, 1, guards)
 }
 
 func TestDaemonClosesClientItBuilt(t *testing.T) {

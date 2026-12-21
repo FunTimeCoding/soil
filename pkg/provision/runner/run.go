@@ -1,32 +1,25 @@
 package runner
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/provision/constant"
 	"github.com/funtimecoding/soil/pkg/provision/types/update"
 	"time"
 )
 
-func (r *Runner) run() {
+func (r *Runner) run(y context.Context) {
 	defer close(r.finished)
 	defer r.drainChannels()
 
-	if r.setupFunction != nil && !r.setupFunction(r.context) {
+	if r.setupFunction != nil && !r.setupFunction(y) {
 		return
 	}
 
-	r.recovery.Run(r.gitClone)
+	r.recovery.RunContext(y, func() { r.gitClone(y) })
 	r.recovery.Run(r.loadPause)
-
-	if r.initFunction != nil {
-		r.recovery.Run(r.initFunction)
-	}
-
-	r.recovery.Run(
-		func() {
-			r.timed()
-		},
-	)
+	r.initialize(y)
+	r.recovery.RunContext(y, func() { r.timed(y) })
 	syncTicker := time.NewTicker(constant.RunnerSyncInterval)
 	defer syncTicker.Stop()
 	applyTicker := time.NewTicker(constant.RunnerApplyInterval)
@@ -38,50 +31,39 @@ func (r *Runner) run() {
 		select {
 		case <-r.stop:
 			return
+		case <-y.Done():
+			return
 		case <-syncTicker.C:
 			r.recovery.Run(r.expirePause)
 
-			if r.syncTick() {
-				if r.initFunction != nil {
-					r.recovery.Run(r.initFunction)
-				}
-
-				r.recovery.Run(
-					func() {
-						r.timed()
-					},
-				)
+			if r.syncTick(y) {
+				r.initialize(y)
+				r.recovery.RunContext(y, func() { r.timed(y) })
 				applyTicker.Reset(constant.RunnerApplyInterval)
 			}
 		case <-applyTicker.C:
-			if r.initFunction != nil {
-				r.recovery.Run(r.initFunction)
-			}
-
-			r.recovery.Run(func() { r.timed() })
+			r.initialize(y)
+			r.recovery.RunContext(y, func() { r.timed(y) })
 		case <-r.resumed:
-			if r.initFunction != nil {
-				r.recovery.Run(r.initFunction)
-			}
-
-			r.recovery.Run(func() { r.timed() })
+			r.initialize(y)
+			r.recovery.RunContext(y, func() { r.timed(y) })
 			applyTicker.Reset(constant.RunnerApplyInterval)
 		case request := <-r.sync:
 			var result *update.Result
-			r.recovery.Run(func() { result = r.pull() })
+			r.recovery.RunContext(y, func() { result = r.pull(y) })
 
 			if result == nil {
 				result = update.NewResult()
 				result.Error = fmt.Errorf("sync failed")
 				r.syncFailures++
-				r.recovery.Run(r.healRepository)
+				r.recovery.RunContext(y, func() { r.healRepository(y) })
 			} else {
 				r.syncFailures = 0
 			}
 
 			request.Response <- result
 		case request := <-r.trigger:
-			r.triggered(request)
+			r.triggered(y, request)
 		case <-cleanupTicker.C:
 			r.recovery.Run(r.pruneQuarantine)
 

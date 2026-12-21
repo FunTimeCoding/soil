@@ -18,7 +18,7 @@ func Old(t *testing.T) *gorm.DB {
 		constant.FixtureOldSystemTable,
 		constant.FixtureOldSystemRow,
 	} {
-		errors.PanicOnError(d.Exec(s).Error)
+		errors.Panic(d.Exec(s).Error)
 	}
 
 	return d

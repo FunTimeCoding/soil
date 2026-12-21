@@ -15,11 +15,11 @@ func (s *Server) dashboard(
 	_ *http.Request,
 ) {
 	authority, e := s.service.Authorities()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	pending, f := s.service.Pending()
-	errors.PanicOnError(f)
+	errors.Panic(f)
 	expiring, g := s.service.Expiring()
-	errors.PanicOnError(g)
+	errors.Panic(g)
 	s.view.RenderSummaryPage(
 		w,
 		constant.DashboardTitle,

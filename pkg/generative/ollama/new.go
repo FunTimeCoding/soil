@@ -43,7 +43,7 @@ func New(o ...Option) *Client {
 			Scheme: scheme,
 			Host:   fmt.Sprintf("%s:%d", result.host, result.port),
 		},
-		result.pool.Client(),
+		result.pool.ExchangeClient(),
 	)
 
 	return result

@@ -6,7 +6,7 @@ func (c *Connection) Open(x context.Context) error {
 	e := c.connect(x)
 
 	if e == nil {
-		e = c.Subscribe("", c.subscriber)
+		e = c.Subscribe(x, "", c.subscriber)
 	}
 
 	if e != nil {

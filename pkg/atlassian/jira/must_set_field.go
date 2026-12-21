@@ -12,5 +12,5 @@ func (c *Client) MustSetField(
 	name string,
 	value any,
 ) {
-	errors.PanicOnError(c.SetField(x, i, name, value))
+	errors.Panic(c.SetField(x, i, name, value))
 }

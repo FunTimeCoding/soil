@@ -47,7 +47,7 @@ func checkCall(
 			types.ExprString(call),
 			helper(true, operator(name)),
 		)
-	case constant.AssertFatalOnError, constant.AssertError:
+	case constant.AssertNoError, constant.AssertError:
 		v := p.TypesInfo.TypeOf(value)
 
 		if !isConcreteError(v) {

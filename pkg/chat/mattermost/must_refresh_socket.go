@@ -6,5 +6,5 @@ import (
 )
 
 func (c *Client) MustRefreshSocket(x context.Context) {
-	errors.PanicOnError(c.RefreshSocket(x))
+	errors.Panic(c.RefreshSocket(x))
 }

@@ -13,7 +13,7 @@ func (s *Site) OpenChat(
 	name string,
 ) {
 	var names []string
-	errors.PanicOnError(
+	errors.Panic(
 		s.session.Evaluate(
 			x,
 			`Array.from(document.querySelectorAll('a[href^="/c/"] span[dir="auto"]')).map(span => span.textContent.trim())`,

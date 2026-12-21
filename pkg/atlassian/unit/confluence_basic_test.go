@@ -18,7 +18,7 @@ import (
 func TestGetV2PathSendsBasicAuth(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer(`{"results":[]}`))
 	var out map[string]any
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		atlassian_tester.New(t).Confluence(s.URL).GetV2Path(
 			t.Context(),
@@ -38,7 +38,7 @@ func TestGetV2PathSendsBasicAuth(t *testing.T) {
 func TestGetPathUsesOldBase(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer(`{}`))
 	var out map[string]any
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		atlassian_tester.New(t).Confluence(s.URL).GetPath(
 			t.Context(),
@@ -54,7 +54,7 @@ func TestNextFollowsCursorWithCredentials(t *testing.T) {
 	c := atlassian_tester.New(t).Confluence(s.URL)
 	defer c.Close()
 	var out map[string]any
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.Get(t.Context(), c.Next("/wiki/api/v2/spaces?cursor=charlie"), &out),
 	)
@@ -68,7 +68,7 @@ func TestNextFollowsCursorWithCredentials(t *testing.T) {
 func TestPostV2PathSendsBody(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer(`{"id":"7"}`))
 	var out map[string]string
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		atlassian_tester.New(t).Confluence(s.URL).PostV2Path(
 			t.Context(),
@@ -86,14 +86,14 @@ func TestPostV2PathSendsBody(t *testing.T) {
 		r.Header.Get(webConstant.ContentTypeHeader),
 	)
 	b, e := io.ReadAll(r.Body)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, `{"title":"delta"}`, string(b))
 }
 
 func TestPutV2PathUsesItsVerb(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer(`{"id":"7"}`))
 	var out map[string]string
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		atlassian_tester.New(t).Confluence(s.URL).PutV2Path(
 			t.Context(),
@@ -107,7 +107,7 @@ func TestPutV2PathUsesItsVerb(t *testing.T) {
 
 func TestPostOldPathAcceptsEmptyAnswer(t *testing.T) {
 	s := upstream_server.New(t)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		atlassian_tester.New(t).Confluence(s.URL).PostOldPath(
 			t.Context(),
@@ -125,7 +125,7 @@ func TestDeleteAcceptsNoContent(t *testing.T) {
 	)
 	c := atlassian_tester.New(t).Confluence(s.URL)
 	defer c.Close()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.Delete(t.Context(), c.Base().Copy().Path("/pages/7").String()),
 	)

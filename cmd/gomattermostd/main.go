@@ -9,7 +9,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/client"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd"
 	gomattermostdConstant "github.com/funtimecoding/soil/pkg/tool/gomattermostd/constant"
-	monitorOption "github.com/funtimecoding/soil/pkg/tool/gomattermostd/monitor/option"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/option"
 )
 
@@ -29,7 +28,7 @@ func main() {
 			o.LitePath = a.GetString(argumentConstant.Lite)
 			o.PostgresLocator = a.GetString(argumentConstant.Postgres)
 			o.Connector = client.NewOptional
-			o.Monitor = monitorOption.NewEnvironment()
+			o.Monitor = option.NewMonitorEnvironment()
 			gomattermostd.Run(x, o, s)
 		},
 	)

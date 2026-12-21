@@ -13,7 +13,7 @@ func (c *Client) Schedules(x context.Context) []*schedule.Schedule {
 		x,
 		&rawSchedule.ListRequest{Expand: new(true)},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	result := schedule.NewSlice(response.Schedule, c.TeamMap(x))
 	sort.SliceStable(
 		result,

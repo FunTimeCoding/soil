@@ -19,7 +19,7 @@ func TestTokenSummaryCountsWithheldMemories(t *testing.T) {
 			Description: "alfa",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := c.PostMemory(
 		x,
 		client.PostMemoryJSONRequestBody{
@@ -29,9 +29,9 @@ func TestTokenSummaryCountsWithheldMemories(t *testing.T) {
 			Tags:        &[]string{"private"},
 		},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	s, g := c.GetTokens(x, &client.GetTokensParams{})
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 1, s.Statistic)
 	assert.Integer(t, 1, s.Withheld)
 	assert.Integer(t, 2, s.Memories)

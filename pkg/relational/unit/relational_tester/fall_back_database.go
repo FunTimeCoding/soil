@@ -12,21 +12,21 @@ import (
 func FallBackDatabase() *sql.DB {
 	m := lite.NewMemory()
 	d, e := m.DB()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	_, e = d.Exec(constant.FixtureCreateEvent)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	_, e = d.Exec(
 		constant.FixtureInsertEvent,
 		stringsConstant.LowerAlfa,
 		time.Date(2026, 10, 25, 2, 30, 0, 0, time.FixedZone("", 2*60*60)),
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	_, e = d.Exec(
 		constant.FixtureInsertEvent,
 		stringsConstant.LowerCharlie,
 		time.Date(2026, 10, 25, 2, 30, 0, 0, time.FixedZone("", 60*60)),
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return d
 }

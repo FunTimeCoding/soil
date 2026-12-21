@@ -20,7 +20,7 @@ func Function(x context.Context) {
 		ollama.WithModel(constant.Llama31),
 		ollama.WithFormat(constant.OllamaNotationFormat),
 	)
-	errors.PanicOnError(clientFail)
+	errors.Panic(clientFail)
 	var messages []llms.MessageContent
 	messages = append(
 		messages,
@@ -36,7 +36,7 @@ func Function(x context.Context) {
 
 	for retries := 3; retries > 0; retries -= 1 {
 		resp, generateFail := c.GenerateContent(x, messages)
-		errors.PanicOnError(generateFail)
+		errors.Panic(generateFail)
 		choice1 := resp.Choices[0]
 		messages = append(
 			messages,

@@ -25,7 +25,7 @@ func TestProbeAnswersEachHostWithItsOutcome(t *testing.T) {
 		},
 	)
 	outcomes, e := o.Feed(a).Probe(t.Context(), "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 3, outcomes)
 	assert.String(t, "stored", outcomes[0].Result)
 	assert.FatalNotNil(t, outcomes[0].Summary)
@@ -49,7 +49,7 @@ func TestProbeOfOneHostAsksGoansibledForIt(t *testing.T) {
 		},
 	)
 	_, e := o.Feed(a).Probe(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(
 		t,
 		[]client.HostCommandRequest{

@@ -100,7 +100,7 @@ func TestVerifierUserDetailNamesTokenHolder(t *testing.T) {
 	v := access_token.New(o.Issuer(), r.ClientIdentifier).WithTrust(o.Roots())
 	t.Cleanup(v.Close)
 	u, e := v.UserDetail(t.Context(), token.AccessToken)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, o.AdministratorIdentifier(), u.Subject)
 	assert.String(t, "admin@test.internal", u.Name)
 	assert.String(t, "admin@test.internal", u.Mail)

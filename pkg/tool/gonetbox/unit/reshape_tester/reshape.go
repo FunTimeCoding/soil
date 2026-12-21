@@ -13,9 +13,9 @@ func (o *Tester) Reshape(name string) map[string]any {
 	content, e := reshape.Reshape(
 		[]byte(fixture.Read(systemConstant.NetBoxSchemaPath, name)),
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	var result map[string]any
-	assert.FatalOnError(o.t, json.Unmarshal(content, &result))
+	assert.NoError(o.t, json.Unmarshal(content, &result))
 
 	return result
 }

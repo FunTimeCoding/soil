@@ -12,7 +12,7 @@ func (s *Store) SaveRateSnapshot(
 	fiveHourReset time.Time,
 	sevenDayReset time.Time,
 ) {
-	errors.PanicOnError(
+	errors.Panic(
 		s.database.Create(
 			rate_snapshot.New(
 				fiveHourPercent,

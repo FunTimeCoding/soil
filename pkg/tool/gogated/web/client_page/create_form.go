@@ -28,7 +28,7 @@ func CreateForm(
 		Required().
 		TextArea(
 			constant.LocatorsField,
-			"Redirect Locators, to sign people in (one per line)",
+			"Redirect Locators, to authenticate people (one per line)",
 			values.Get(constant.LocatorsField),
 		).
 		Lines("3").

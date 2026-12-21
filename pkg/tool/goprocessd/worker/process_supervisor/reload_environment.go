@@ -1,8 +1,10 @@
 package process_supervisor
 
-func (s *Supervisor) ReloadEnvironment() error {
+import "context"
+
+func (s *Supervisor) ReloadEnvironment(x context.Context) error {
 	s.commandMutex.Lock()
 	defer s.commandMutex.Unlock()
 
-	return s.environment.Load(s.envrcPath)
+	return s.environment.Load(x, s.envrcPath)
 }

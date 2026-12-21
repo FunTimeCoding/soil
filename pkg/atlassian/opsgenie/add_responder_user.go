@@ -23,5 +23,5 @@ func (c *Client) AddResponderUser(
 			},
 		},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

@@ -15,5 +15,12 @@ func (c *Client) RefreshSocket(context.Context) error {
 		return errors.New("mattermost client closed")
 	}
 
-	return unavailable.Format("mattermost mock: no socket")
+	c.mutex.Lock()
+	defer c.mutex.Unlock()
+
+	if c.socket == nil {
+		return unavailable.Format("mattermost mock: no socket")
+	}
+
+	return c.socket.Connect()
 }

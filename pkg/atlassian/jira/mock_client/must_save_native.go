@@ -12,7 +12,7 @@ func (c *Client) MustSaveNative(
 	i *jira.Issue,
 ) *issue.Issue {
 	result, e := c.SaveNative(x, i)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

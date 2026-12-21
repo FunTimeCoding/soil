@@ -2,7 +2,7 @@ package transcript
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/memory_payload"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/profile"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/domain/profile_text"
 	"slices"
 )
 
@@ -11,7 +11,7 @@ func textEntries(
 	lines []string,
 	section string,
 ) ([]memory_payload.Entry, bool) {
-	headings := profile.Headings(body, section)
+	headings := profile_text.Headings(body, section)
 
 	if len(headings) == 0 {
 		return nil, !slices.Contains(lines, section)

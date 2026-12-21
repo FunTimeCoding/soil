@@ -13,7 +13,7 @@ func TestRemovingOneFilterKeepsOthers(t *testing.T) {
 	o.Tool = "alfa"
 	o.Kind = "bravo"
 	var b bytes.Buffer
-	assert.FatalOnError(t, event_page.Filters(o).Render(&b))
+	assert.NoError(t, event_page.Filters(o).Render(&b))
 	assert.StringContains(
 		t,
 		`<a href="/events?kind=bravo&amp;page=1" class="chip">tool: alfa ×</a>`,

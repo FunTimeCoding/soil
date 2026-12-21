@@ -14,10 +14,7 @@ func Write(
 ) string {
 	t.Helper()
 	result := filepath.Join(t.TempDir(), "session.jsonl")
-	assert.FatalOnError(
-		t,
-		os.WriteFile(result, []byte(join.NewLine(lines)), 0o600),
-	)
+	assert.NoError(t, os.WriteFile(result, []byte(join.NewLine(lines)), 0o600))
 
 	return result
 }

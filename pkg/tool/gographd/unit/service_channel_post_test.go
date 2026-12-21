@@ -19,7 +19,7 @@ func TestChannelMessagePostedByNames(t *testing.T) {
 		"status",
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "status", sent.Text)
 	messages, f := o.Service().ChannelHistory(
 		t.Context(),
@@ -27,7 +27,7 @@ func TestChannelMessagePostedByNames(t *testing.T) {
 		"Lunch",
 		0,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 2, messages)
 }
 
@@ -42,7 +42,7 @@ func TestThreadReplyPosted(t *testing.T) {
 		"done",
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	replies, f := o.Service().ThreadReplies(
 		t.Context(),
 		"Kitchen",
@@ -50,7 +50,7 @@ func TestThreadReplyPosted(t *testing.T) {
 		"100",
 		0,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 2, replies)
 }
 
@@ -99,7 +99,7 @@ func TestChannelMentionResolvedAgainstChannelMembers(t *testing.T) {
 		"@kilo done",
 		[]string{"kilo"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, o.Source.Mentioned)
 	assert.String(t, "user-7", o.Source.Mentioned[0].User)
 	_, f := o.Service().ReplyToThread(

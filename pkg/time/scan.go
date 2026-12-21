@@ -8,7 +8,7 @@ import (
 
 func Scan(t time.Time) strfmt.DateTime {
 	result := strfmt.NewDateTime()
-	errors.PanicOnError(result.Scan(t))
+	errors.Panic(result.Scan(t))
 
 	return result
 }

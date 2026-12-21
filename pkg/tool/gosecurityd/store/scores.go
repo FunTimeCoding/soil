@@ -2,7 +2,7 @@ package store
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/score"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/score"
 )
 
 func (s *Store) Scores() ([]score.Score, error) {

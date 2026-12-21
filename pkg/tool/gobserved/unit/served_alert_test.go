@@ -13,7 +13,7 @@ import (
 func TestServedAlertsRoundTrip(t *testing.T) {
 	s := base.New(t, base.SkipGrafana(), base.WithAlert())
 	v, e := s.DaemonClient().GetAlerts(t.Context(), &client.GetAlertsParams{})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 0, v.Total)
 	assert.NotNil(t, v.Alerts)
 }
@@ -31,7 +31,7 @@ func TestServedAlertsNeedInstanceWhereSeveral(t *testing.T) {
 		t.Context(),
 		&client.GetAlertsParams{Instance: new("bravo")},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 0, v.Total)
 }
 
@@ -41,7 +41,7 @@ func TestServedSilencesRoundTrip(t *testing.T) {
 		t.Context(),
 		&client.GetSilencesParams{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 0, v.Total)
 	assert.NotNil(t, v.Silences)
 }
@@ -53,7 +53,7 @@ func TestServedSilencePosted(t *testing.T) {
 		"",
 		client.SilenceRequest{Alert: "Watchdog"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 }
 
 func TestServedSilenceInvalidMatchersRefused(t *testing.T) {
@@ -72,10 +72,7 @@ func TestServedSilenceInvalidMatchersRefused(t *testing.T) {
 
 func TestServedSilenceDeleted(t *testing.T) {
 	s := base.New(t, base.SkipGrafana(), base.WithAlert())
-	assert.FatalOnError(
-		t,
-		s.DaemonClient().DeleteSilence(t.Context(), "", "lima"),
-	)
+	assert.NoError(t, s.DaemonClient().DeleteSilence(t.Context(), "", "lima"))
 }
 
 func TestServedRulesRoundTrip(t *testing.T) {
@@ -85,21 +82,21 @@ func TestServedRulesRoundTrip(t *testing.T) {
 		t.Context(),
 		&client.GetRulesParams{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, alerting.Total)
 	assert.String(t, "Hotel", alerting.Rules[0].Name)
 	every, f := s.DaemonClient().GetRules(
 		t.Context(),
 		&client.GetRulesParams{Type: new("all")},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 2, every.Total)
 }
 
 func TestServedRulesWithoutRulesAnswerEmptyList(t *testing.T) {
 	s := base.New(t, base.SkipGrafana(), base.WithMetric())
 	v, e := s.DaemonClient().GetRules(t.Context(), &client.GetRulesParams{})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 0, v.Total)
 	assert.NotNil(t, v.Rules)
 }
@@ -108,7 +105,7 @@ func TestServedRulesSkipInstancesWithoutPrometheus(t *testing.T) {
 	s := base.New(t, base.WithMetric())
 	s.Metric.SeedDirectory()
 	v, e := s.DaemonClient().GetRules(t.Context(), &client.GetRulesParams{})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, v.Total)
 }
 

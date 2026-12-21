@@ -16,20 +16,20 @@ import (
 func TestEntryQueryNarrowsTitleByUser(t *testing.T) {
 	c := keepass.MustNew(database_tester.New(t).Write(), "secret")
 	titled, _, e := c.Entry(entry_query.New().Title("Forge"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "hunter2", titled.GetPassword())
 	narrowed, _, f := c.Entry(entry_query.New().Title("Forge").User("alfa"))
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "hunter2", narrowed.GetPassword())
 	other, _, g := c.Entry(entry_query.New().Title("Forge").User("bravo"))
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Nil(t, other)
 }
 
 func TestEntryQuerySharedTitleIsAmbiguous(t *testing.T) {
 	c := keepass.MustNew(database_tester.New(t).Write(), "secret")
 	root, e := c.Group(group_query.New().Path("Root"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	twin := gokeepasslib.NewEntry()
 	twin.Values = append(
 		twin.Values,
@@ -43,16 +43,16 @@ func TestEntryQuerySharedTitleIsAmbiguous(t *testing.T) {
 func TestGroupQueryReadsByPathAndName(t *testing.T) {
 	c := keepass.MustNew(database_tester.New(t).Write(), "secret")
 	pathed, e := c.Group(group_query.New().Path("Root/Environment"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	named, f := c.Group(group_query.New().Name(constant.EnvironmentGroup))
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.True(t, pathed == named)
 }
 
 func TestGroupQuerySharedNameIsAmbiguous(t *testing.T) {
 	c := keepass.MustNew(database_tester.New(t).Write(), "secret")
 	root, e := c.Group(group_query.New().Path("Root"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	twin := gokeepasslib.NewGroup()
 	twin.Name = constant.EnvironmentGroup
 	root.Groups = append(root.Groups, twin)

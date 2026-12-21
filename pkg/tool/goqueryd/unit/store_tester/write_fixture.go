@@ -13,6 +13,6 @@ func (o *Tester) WriteFixture(
 ) {
 	o.t.Helper()
 	path := filepath.Join(directory, name)
-	errors.PanicOnError(os.MkdirAll(filepath.Dir(path), 0o755))
-	errors.PanicOnError(os.WriteFile(path, []byte(content), 0o644))
+	errors.Panic(os.MkdirAll(filepath.Dir(path), 0o755))
+	errors.Panic(os.WriteFile(path, []byte(content), 0o644))
 }

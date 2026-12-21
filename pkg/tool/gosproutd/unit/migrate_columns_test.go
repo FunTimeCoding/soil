@@ -17,7 +17,7 @@ func TestMigrationKeepsSeedTimesUnderNewColumns(t *testing.T) {
 	migrate.AutoMigrate(d)
 	migrate.AutoMigrate(d)
 	var v []*seed.Seed
-	assert.FatalOnError(t, d.Find(&v).Error)
+	assert.NoError(t, d.Find(&v).Error)
 	assert.Count(t, 1, v)
 	assert.String(
 		t,
@@ -44,7 +44,7 @@ func TestMigrationKeepsDecisionTimesUnderNewColumns(t *testing.T) {
 	d := schema_tester.Old(t)
 	migrate.AutoMigrate(d)
 	var v []*decision.Decision
-	assert.FatalOnError(t, d.Find(&v).Error)
+	assert.NoError(t, d.Find(&v).Error)
 	assert.Count(t, 1, v)
 	assert.String(
 		t,
@@ -75,7 +75,7 @@ func TestMigrationKeepsDecisionInputUnderNewColumns(t *testing.T) {
 	d := schema_tester.Old(t)
 	migrate.AutoMigrate(d)
 	var v []*decision.Decision
-	assert.FatalOnError(t, d.Find(&v).Error)
+	assert.NoError(t, d.Find(&v).Error)
 	assert.Count(t, 1, v)
 	assert.String(t, "echo", v[0].Prompt)
 	assert.String(t, "golf", v[0].Input)

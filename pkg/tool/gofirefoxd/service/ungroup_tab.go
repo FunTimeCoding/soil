@@ -1,5 +1,7 @@
 package service
 
-func (s *Service) UngroupTab(identifier int) error {
-	return s.client.UngroupTab(identifier)
+import "context"
+
+func (s *Service) UngroupTab(x context.Context, identifier int) error {
+	return s.client.UngroupTab(x, identifier)
 }

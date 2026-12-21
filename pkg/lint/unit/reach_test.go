@@ -35,7 +35,7 @@ func TestReachReadsEditToolPaths(t *testing.T) {
 		),
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(
 		t,
 		[]string{"/repository/alfa/alfa.go", "/repository/doc/bravo.md"},
@@ -64,7 +64,7 @@ func TestReachResolvesSourceResultsAgainstChosenModule(t *testing.T) {
 		),
 		map[string]string{"delta": "/delta"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(
 		t,
 		[]string{"/delta/pkg/echo/echo.go", "/delta/pkg/golf/golf.go"},
@@ -88,7 +88,7 @@ func TestReachSkipsDryRunSourceResults(t *testing.T) {
 		),
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, edits.Files)
 }
 
@@ -109,7 +109,7 @@ func TestReachResolvesAndCountsBashWritesFromLineDirectory(t *testing.T) {
 		),
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(
 		t,
 		[]string{"/repository/alfa.go", "/repository/bravo/alfa.go"},

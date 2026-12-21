@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustFavorites(x context.Context) []*page.Page {
 	result, e := c.Favorites(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

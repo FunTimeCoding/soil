@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustDeviceBayTemplates(x context.Context) []*device_bay_template.Template {
 	result, e := c.DeviceBayTemplates(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

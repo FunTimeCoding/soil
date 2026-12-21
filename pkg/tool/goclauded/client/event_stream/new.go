@@ -16,7 +16,7 @@ func New(
 ) *Stream {
 	return &Stream{
 		requester: requester.New(locator.NewOrigin(target)).
-			WithClient(p.Client()).
+			WithClient(p.StreamClient()).
 			WithAuthorizer(a),
 		locator: target,
 		events:  events,

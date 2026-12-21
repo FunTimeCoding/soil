@@ -12,7 +12,7 @@ func (s *Store) AddTurn(
 	content string,
 ) *turn.Turn {
 	t := turn.New(identifier, author, content)
-	errors.PanicOnError(s.mapper.Create(t).Error)
+	errors.Panic(s.mapper.Create(t).Error)
 
 	return t
 }

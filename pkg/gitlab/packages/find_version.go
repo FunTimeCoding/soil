@@ -14,14 +14,14 @@ func FindVersion(
 		log.Panicf("empty version")
 	}
 
-	errors.PanicOnSemver(version)
+	errors.PanicInvalidSemanticVersion(version)
 
 	if len(v) == 0 {
 		return nil
 	}
 
 	for _, e := range v {
-		errors.PanicOnSemver(e.Version)
+		errors.PanicInvalidSemanticVersion(e.Version)
 
 		if e.Version == version {
 			return e

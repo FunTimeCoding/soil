@@ -24,7 +24,7 @@ func TestRoundGaugesHealthyHost(t *testing.T) {
 	s := base.New(t)
 	s.SeedDisks("alfa", "mdstat_healthy.txt", "smartctl_nvme_healthy.json")
 	s.Poll()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			s.Metric.Registry(),
@@ -64,7 +64,7 @@ func TestRoundGaugesDegradedArrayAndFailingDrive(t *testing.T) {
 		"smartctl_nvme_failing_derived.json",
 	)
 	s.Poll()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			s.Metric.Registry(),
@@ -97,7 +97,7 @@ func TestUnreachedHostKeepsOtherHostsGauged(t *testing.T) {
 	s.Alfa().Failure = errors.New("sudo: a password is required")
 	s.SeedDisks("bravo", "mdstat_healthy.txt")
 	s.Poll()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			s.Metric.Registry(),
@@ -129,7 +129,7 @@ func TestRoundDropsDriveNoLongerScanned(t *testing.T) {
 	s.Poll()
 	s.Alfa().RemoveDrive("/dev/nvme1")
 	s.Poll()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			s.Metric.Registry(),

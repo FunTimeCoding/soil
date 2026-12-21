@@ -12,13 +12,13 @@ import (
 
 func TestMigrationKeepsCreateTimeAndDropsUpdate(t *testing.T) {
 	d := lite.NewMemory()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		d.Exec(
 			"CREATE TABLE maintenance_log_entries (id integer PRIMARY KEY AUTOINCREMENT, timestamp datetime NOT NULL, action text NOT NULL, actor text, actor_kind text, created_at datetime, updated_at datetime)",
 		).Error,
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		d.Exec(
 			"INSERT INTO maintenance_log_entries (timestamp, action, actor, actor_kind, created_at, updated_at) VALUES ('2026-01-01 03:04:05+00:00', 'restart', 'alfa', 'session', '2026-01-02 03:04:05+00:00', '2026-01-03 03:04:05+00:00')",
@@ -27,7 +27,7 @@ func TestMigrationKeepsCreateTimeAndDropsUpdate(t *testing.T) {
 	migrate.AutoMigrate(d)
 	migrate.AutoMigrate(d)
 	var v entry.Entry
-	assert.FatalOnError(t, d.First(&v).Error)
+	assert.NoError(t, d.First(&v).Error)
 	assert.String(
 		t,
 		"2026-01-02 03:04:05",

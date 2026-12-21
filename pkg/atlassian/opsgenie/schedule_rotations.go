@@ -16,7 +16,7 @@ func (c *Client) ScheduleRotations(x context.Context, v *schedule.Schedule) []*r
 			ScheduleIdentifierValue: v.Identifier,
 		},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return rotation.NewSlice(result.Rotations)
 }

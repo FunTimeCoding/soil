@@ -16,7 +16,7 @@ func (o *Tester) Connected(
 	assert.Eventually(
 		o.t,
 		func() bool {
-			_, e := c.Tabs()
+			_, e := c.Tabs(o.t.Context())
 
 			return !unavailable.Is(e)
 		},

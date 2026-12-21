@@ -13,14 +13,14 @@ import (
 func TestRoleRestoreBesideLeavesLiveDatabase(t *testing.T) {
 	s := service_tester.New(t)
 	b, e := s.Backup().Create(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	into, f := backup_role.New(s.Backup(), s.Inventory()).Restore(
 		t.Context(),
 		"alfa",
 		b.Name,
 		relationalConstant.RestoreBeside,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "alfa_restore_2030-01-02T03-04-05", into)
 	assert.Count(t, 1, s.Dump.Restored)
 	assert.String(
@@ -34,14 +34,14 @@ func TestRoleRestoreBesideLeavesLiveDatabase(t *testing.T) {
 func TestRoleRestoreReplaceReplacesLiveDatabase(t *testing.T) {
 	s := service_tester.New(t)
 	b, e := s.Backup().Create(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	into, f := backup_role.New(s.Backup(), s.Inventory()).Restore(
 		t.Context(),
 		"alfa",
 		b.Name,
 		relationalConstant.RestoreReplace,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "alfa", into)
 	assert.Count(t, 1, s.Dump.Restored)
 	assert.String(t, "alfa", s.Dump.Restored[0].Database)
@@ -62,7 +62,7 @@ func TestRoleRestoreReplaceUnknownInstance(t *testing.T) {
 func TestRoleRestoreUnofferedTargetRefused(t *testing.T) {
 	s := service_tester.New(t)
 	b, e := s.Backup().Create(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := backup_role.New(s.Backup(), s.Inventory()).Restore(
 		t.Context(),
 		"alfa",

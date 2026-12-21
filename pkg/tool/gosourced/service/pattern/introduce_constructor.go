@@ -15,7 +15,7 @@ func (s *Service) IntroduceConstructor(
 	packagePath string,
 	name string,
 	parameters []string,
-	fromSites bool,
+	siteParameters bool,
 	assignRest bool,
 	dryRun bool,
 ) (*output.Results, *result.Constructor, error) {
@@ -37,7 +37,7 @@ func (s *Service) IntroduceConstructor(
 				packagePath,
 				name,
 				parameters,
-				fromSites,
+				siteParameters,
 				assignRest,
 				out,
 			)

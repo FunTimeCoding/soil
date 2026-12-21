@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustPowerFeeds(x context.Context) []*power_feed.Feed {
 	result, e := c.PowerFeeds(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

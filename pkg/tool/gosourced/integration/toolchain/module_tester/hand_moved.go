@@ -19,7 +19,7 @@ func (o *Tester) HandMoved() *service_tester.Tester {
 		"doc/note.md",
 		"See `pkg/alfa/old_name.go`.\n",
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		os.Rename(
 			filepath.Join(result.Directory, "pkg/alfa/old_name.go"),

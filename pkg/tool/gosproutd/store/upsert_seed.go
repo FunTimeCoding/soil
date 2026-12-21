@@ -15,14 +15,14 @@ func (s *Store) UpsertSeed(
 ) {
 	var existing seed.Seed
 	result := s.mapper.Where("path = ?", path).Limit(1).Find(&existing)
-	errors.PanicOnError(result.Error)
+	errors.Panic(result.Error)
 
 	if result.RowsAffected == 0 {
 		var maxPosition int
 		s.mapper.Model(seed.Stub()).Select("COALESCE(MAX(position), 0)").Scan(
 			&maxPosition,
 		)
-		errors.PanicOnError(
+		errors.Panic(
 			s.mapper.Create(
 				seed.New(
 					name,
@@ -41,7 +41,7 @@ func (s *Store) UpsertSeed(
 	if existing.ContentHash != contentHash || !existing.ModifyTime.Equal(
 		modifyTime,
 	) {
-		errors.PanicOnError(
+		errors.Panic(
 			s.mapper.Model(&existing).Updates(
 				map[string]any{
 					"name":         name,

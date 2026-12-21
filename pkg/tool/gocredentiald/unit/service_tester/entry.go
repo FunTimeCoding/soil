@@ -15,7 +15,7 @@ func (o *Tester) Entry(
 		title,
 		map[string]string{constant.LocatorKey: locator},
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return identifier
 }

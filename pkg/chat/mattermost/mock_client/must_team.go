@@ -11,7 +11,7 @@ func (c *Client) MustTeam(
 	name string,
 ) *model.Team {
 	result, e := c.Team(x, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

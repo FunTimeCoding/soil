@@ -34,18 +34,18 @@ func TestMockStartsMachineItCreated(t *testing.T) {
 		&client.CreateMachineParams{},
 		client.CreateMachineJSONRequestBody{Name: "bravo", Node: "charlie"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := m.StartMachine(
 		t.Context(),
 		created.Identifier,
 		&client.StartMachineParams{},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	v, g := m.GetMachine(
 		t.Context(),
 		created.Identifier,
 		&client.GetMachineParams{},
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.String(t, "running", *v.Status)
 }

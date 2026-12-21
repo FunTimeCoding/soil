@@ -51,9 +51,9 @@ func (s *Server) identifierToken(g *grant) string {
 		},
 		(&jose.SignerOptions{}).WithType("JWT"),
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	result, e := jwt.Signed(signer).Claims(claims).Serialize()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

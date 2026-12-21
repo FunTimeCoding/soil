@@ -1,8 +1,11 @@
 package patrol
 
-import "github.com/funtimecoding/soil/pkg/ssh"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/ssh"
+)
 
-func (c *Client) dial() (*ssh.Client, error) {
+func (c *Client) dial(x context.Context) (*ssh.Client, error) {
 	result := ssh.NewWithFile(
 		c.user,
 		c.host,
@@ -11,7 +14,7 @@ func (c *Client) dial() (*ssh.Client, error) {
 		true,
 	).WithKnownHosts(c.knownHosts).NoPanic()
 
-	if e := result.Dial(); e != nil {
+	if e := result.Dial(x); e != nil {
 		return nil, e
 	}
 

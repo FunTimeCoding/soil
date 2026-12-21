@@ -18,7 +18,7 @@ func (o *Tester) AwaitCallsign(
 		since,
 		constant.ChannelHold,
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return callsign
 }

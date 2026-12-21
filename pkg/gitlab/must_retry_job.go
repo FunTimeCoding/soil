@@ -11,7 +11,7 @@ func (c *Client) MustRetryJob(
 	j *job.Job,
 ) *job.Job {
 	result, e := c.RetryJob(x, j)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

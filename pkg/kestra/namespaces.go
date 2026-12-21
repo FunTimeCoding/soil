@@ -11,7 +11,7 @@ func (c *Client) Namespaces(x context.Context) []string {
 		x,
 		constant.MainTenant,
 	).Execute()
-	errors.PanicOnWebError(r, e)
+	errors.PanicResponse(r, e)
 
 	return result
 }

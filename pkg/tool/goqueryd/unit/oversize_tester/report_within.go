@@ -30,7 +30,7 @@ func (o *Tester) ReportWithin(
 	s.AddCollection("test", d, constant.DefaultGlob)
 	s.Index("test")
 	result, e := q.Service().Oversize(collection)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

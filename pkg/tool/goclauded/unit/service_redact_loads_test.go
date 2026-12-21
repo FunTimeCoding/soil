@@ -16,7 +16,7 @@ func TestRedactedLoadsHideNameAndReference(t *testing.T) {
 		t.Context(),
 		"redacted-session",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	seen := false
 
 	for _, entry := range loads {
@@ -36,7 +36,7 @@ func TestUnredactedLoadsKeepTheirNames(t *testing.T) {
 	s.WriteContextLoadFile("plain-session")
 	s.Transcript.EnrichSession("plain-session")
 	loads, e := s.Transcript.SessionContextLoads(t.Context(), "plain-session")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	seen := false
 
 	for _, entry := range loads {

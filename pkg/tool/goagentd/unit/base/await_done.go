@@ -16,7 +16,7 @@ func (s *Server) AwaitDone(c *goagentd.Client) client.StatusResponse {
 		s.t,
 		func() bool {
 			r, e := c.GetStatus(s.t.Context())
-			assert.FatalOnError(s.t, e)
+			assert.NoError(s.t, e)
 			result = r
 
 			return r.State == string(constant.RunnerDone)

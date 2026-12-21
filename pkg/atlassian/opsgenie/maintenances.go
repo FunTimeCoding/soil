@@ -11,7 +11,7 @@ func (c *Client) Maintenances(x context.Context) []maintenance.Maintenance {
 		x,
 		&maintenance.ListRequest{Type: maintenance.All},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return r.Maintenances
 }

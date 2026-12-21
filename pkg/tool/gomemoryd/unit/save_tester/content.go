@@ -1,6 +1,6 @@
 package save_tester
 
-import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/save_option"
+import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/save_option"
 
 func Content(
 	name string,

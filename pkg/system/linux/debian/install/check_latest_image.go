@@ -24,7 +24,7 @@ func CheckLatestImage(x context.Context) {
 				String(),
 		),
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	for _, i := range strings.DeleteDuplicates(image.FindNames(string(listing))) {
 		fmt.Printf("Image: %s\n", i)

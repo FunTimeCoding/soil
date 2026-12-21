@@ -11,7 +11,7 @@ func Inventory(x context.Context) {
 	c := fritz.NewEnvironment()
 	defer c.Close()
 	device, e := c.Device(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	fmt.Printf(
 		"%s %s, up %d seconds\n",
 		device.Model,

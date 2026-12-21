@@ -24,7 +24,7 @@ func prepositionCommand(
 			arguments []string,
 		) {
 			o.Root, o.Paths = repository(t, v, arguments)
-			exitOnFailure(t, report.Run(o))
+			exitFail(t, report.Run(o))
 		},
 	}
 	result.Flags().BoolVar(

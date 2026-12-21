@@ -27,5 +27,5 @@ func TestUnreachableInstanceFailsFastWithoutBeingAskedAgain(t *testing.T) {
 	assert.True(t, unavailable.Is(f))
 	assert.StringContains(t, "gitlab:alfa unreachable since", f.Error())
 	_, g := s.Projects(t.Context(), constant.FixtureOtherInstance, "")
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 }

@@ -77,6 +77,7 @@ const (
 	LadybirdUnknownError    = "unknown error"
 
 	LadybirdNavigationFailed = "Navigation failed"
+	LadybirdConnectionLost   = "Browser connection lost"
 
 	LadybirdNotConnected = "browser not connected"
 

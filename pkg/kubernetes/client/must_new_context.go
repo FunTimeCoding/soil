@@ -7,7 +7,7 @@ func MustNewContext(
 	cluster string,
 ) *Client {
 	result, e := NewContext(configurationPath, cluster)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

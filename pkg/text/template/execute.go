@@ -11,7 +11,7 @@ func Execute(
 	a any,
 ) string {
 	var b bytes.Buffer
-	errors.PanicOnError(t.Execute(&b, a))
+	errors.Panic(t.Execute(&b, a))
 
 	return b.String()
 }

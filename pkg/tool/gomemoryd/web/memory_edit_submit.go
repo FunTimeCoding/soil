@@ -7,7 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/forbidden"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/save_option"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/save_option"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/web/memory_page"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"net/http"
@@ -23,7 +23,7 @@ func (s *Server) memoryEditSubmit(
 		return
 	}
 
-	errors.PanicOnError(q.ParseForm())
+	errors.Panic(q.ParseForm())
 	o := save_option.New()
 	o.Name = q.FormValue(constant.MemoryName)
 	o.Description = q.FormValue(constant.Description)

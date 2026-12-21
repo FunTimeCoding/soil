@@ -17,7 +17,7 @@ func TestSummarize(t *testing.T) {
 		"Cedar",
 		"Fixed the auth race condition",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	body := s.Store.SessionSummary("session-1")
 	assert.String(t, "Fixed the auth race condition", body)
 	events := s.Store.Events(
@@ -29,11 +29,11 @@ func TestSummarize(t *testing.T) {
 func TestSummarizeReplace(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("session-1")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Event.Summarize(t.Context(), "session-1", "Cedar", "first summary"),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Event.Summarize(t.Context(), "session-1", "Cedar", "revised summary"),
 	)

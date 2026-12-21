@@ -48,7 +48,7 @@ func TestCheckPreviewRendersWithoutConsuming(t *testing.T) {
 		b.Context,
 		&client.GetCheckParams{Session: b.UUID, Preview: new(true)},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, "look at this", preview.JSON200.Context)
 	assert.StringContains(t, "look at this", b.CheckLive().Context)
 }
@@ -60,7 +60,7 @@ func TestRestReadMessages(t *testing.T) {
 		t.Context(),
 		&client.GetMessagesParams{Identifier: []int{int(m.Identifier), 999}},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 200, r.StatusCode())
 	assert.Count(t, 1, r.JSON200.Messages)
 	assert.String(t, "Ash", r.JSON200.Messages[0].From)
@@ -83,7 +83,7 @@ func TestRestNotifyOverLimitIsRefused(t *testing.T) {
 			Body:     strings.Repeat("b", 501),
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 400, r.StatusCode())
 	assert.String(
 		t,
@@ -102,7 +102,7 @@ func TestRestPulseOverLimitIsRefused(t *testing.T) {
 		a.UUID,
 		client.PulseRequest{Body: strings.Repeat("c", 501)},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 400, r.StatusCode())
 	assert.String(
 		t,

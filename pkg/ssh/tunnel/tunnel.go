@@ -1,13 +1,14 @@
 package tunnel
 
-import "github.com/funtimecoding/soil/pkg/system/run/process"
+import (
+	"github.com/funtimecoding/soil/pkg/lifecycle/cancel_scope"
+	"github.com/funtimecoding/soil/pkg/ssh"
+	"sync"
+)
 
 type Tunnel struct {
-	process   *process.Process
-	started   chan struct{}
-	listening chan struct{}
-	stopped   chan struct{}
-	Verbose   bool
-	NoOutput  bool
-	CleanStop bool
+	client *ssh.Client
+	target string
+	scope  *cancel_scope.Scope
+	group  sync.WaitGroup
 }

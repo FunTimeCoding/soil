@@ -20,6 +20,6 @@ func TestCertificatesCapAtLimit(t *testing.T) {
 	v := service_tester.New(t, service_tester.WithClock(clock_tester.Window)).
 		Chain()
 	result, e := v.Certificates(certificate_filter.New().Limit(1))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, result)
 }

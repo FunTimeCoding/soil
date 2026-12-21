@@ -8,7 +8,7 @@ import (
 
 func Forward(c *client.Config) *forwarding_rule.Client {
 	result, e := forwarding_rule.NewClient(c)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

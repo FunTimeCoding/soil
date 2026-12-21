@@ -1,7 +1,10 @@
 package mock_client
 
-import "github.com/mattermost/mattermost/server/public/model"
+import (
+	"context"
+	"github.com/mattermost/mattermost/server/public/model"
+)
 
-func (c *Client) DefaultTeam() *model.Team {
-	return &model.Team{Id: "team", Name: "team"}
+func (c *Client) DefaultTeam(context.Context) (*model.Team, error) {
+	return &model.Team{Id: "team", Name: "team"}, c.Failure
 }

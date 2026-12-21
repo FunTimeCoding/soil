@@ -11,7 +11,7 @@ func (c *Client) MustHostTab(
 	s string,
 ) *tab.Tab {
 	result, e := c.HostTab(x, s)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

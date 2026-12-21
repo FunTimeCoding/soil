@@ -18,7 +18,7 @@ func TestFinishedCompactionWakesWatcher(t *testing.T) {
 	s.Announce("compacting", compacting, "renaming the store", "")
 	s.Compact("compacting", constant.CompactionFinished, "auto")
 	drained, e := s.Message.DrainImmediateQueue("watcher", "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, drained)
 	assert.String(
 		t,

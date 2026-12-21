@@ -7,7 +7,7 @@ import (
 
 func Encoding(model string) *tiktoken.Encoding {
 	result, e := tiktoken.NewEncodingForModel(model)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -13,7 +13,7 @@ func (o *Tester) AgeTree(
 	touched time.Time,
 ) {
 	o.t.Helper()
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		filepath.WalkDir(
 			directory,

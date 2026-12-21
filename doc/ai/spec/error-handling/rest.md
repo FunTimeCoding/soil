@@ -7,7 +7,7 @@ an error; this leaf is how a handler builds the answer.
 
 The server's recovery middleware stays as the net for an unexpected panic. A
 service over an external API calls non-Must client methods and answers each
-failure; a service over a local store may keep `Must*` and `PanicOnError` and
+failure; a service over a local store may keep `Must*` and `errors.Panic` and
 lean on the net (`service-tool/client.md`).
 
 ## Schemas

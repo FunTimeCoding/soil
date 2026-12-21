@@ -25,6 +25,6 @@ func TestRenameReceiversThroughTool(t *testing.T) {
 	)
 	assert.StringContains(t, "Shelf.Name: y → s, 1 uses", result)
 	source, e := os.ReadFile(filepath.Join(s.Directory, "pkg/target/shelf.go"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, "return s.product.Name", string(source))
 }

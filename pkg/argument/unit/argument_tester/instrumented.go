@@ -15,7 +15,7 @@ func (o *Tester) Instrumented(
 	result := command_recorder.New()
 	argument.CobraInstrument(root, result)
 	root.SetArgs(arguments)
-	assert.FatalOnError(o.t, root.Execute())
+	assert.NoError(o.t, root.Execute())
 
 	return result
 }

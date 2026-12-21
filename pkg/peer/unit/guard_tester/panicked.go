@@ -11,9 +11,7 @@ func Panicked(
 	g *peer.Guard,
 ) (result any) {
 	defer func() { result = recover() }()
-	errors.PanicOnError(
-		g.Attempt(x, func(context.Context) error { panic("trial") }),
-	)
+	errors.Panic(g.Attempt(x, func(context.Context) error { panic("trial") }))
 
 	return nil
 }

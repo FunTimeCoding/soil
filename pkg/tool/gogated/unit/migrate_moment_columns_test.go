@@ -16,7 +16,7 @@ func TestMigrationKeepsAuthenticationSessionTimes(t *testing.T) {
 	migrate.AutoMigrate(d)
 	migrate.AutoMigrate(d)
 	var v authentication_session.AuthenticationSession
-	assert.FatalOnError(t, d.First(&v, "identifier = ?", "alfa").Error)
+	assert.NoError(t, d.First(&v, "identifier = ?", "alfa").Error)
 	assert.String(
 		t,
 		"2026-01-02 03:04:05",
@@ -38,7 +38,7 @@ func TestMigrationMovesNonceExpiryAndItsIndex(t *testing.T) {
 	d := schema_tester.Old(t)
 	migrate.AutoMigrate(d)
 	var v used_nonce.UsedNonce
-	assert.FatalOnError(t, d.First(&v).Error)
+	assert.NoError(t, d.First(&v).Error)
 	assert.String(
 		t,
 		"2026-01-05 03:04:05",

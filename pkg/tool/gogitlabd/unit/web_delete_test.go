@@ -28,7 +28,7 @@ func TestDeleteWhoseRefreshFailsStillAnswersAndReports(t *testing.T) {
 			WithParameter(argumentConstant.Project, "1").
 			WithParameter(argumentConstant.Pipeline, "10"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	soilErrors.PanicClose(o.Body)
 	assert.Integer(t, http.StatusOK, o.StatusCode)
 	assert.String(t, "/", o.Header.Get(webConstant.ExtendedRedirectHeader))

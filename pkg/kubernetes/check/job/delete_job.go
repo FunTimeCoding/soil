@@ -21,7 +21,7 @@ func deleteJob(
 		return
 	}
 
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	console.Format("  %s\n", j.Name)
 	k.MustDeleteJobWatch(x, namespace, j.Name)
 }

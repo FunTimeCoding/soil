@@ -19,7 +19,7 @@ func TestJellyfinOutageIsAnsweredUnavailableWithoutCaptureOverRest(
 
 	for range 2 {
 		answer, e := c.ListLibrariesWithResponse(t.Context())
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		assert.Integer(t, http.StatusServiceUnavailable, answer.StatusCode())
 		assert.FatalNotNil(t, answer.JSON503)
 	}
@@ -45,5 +45,5 @@ func TestDaemonHandsOutJellyfinGuard(t *testing.T) {
 }
 
 func TestWaitAnswersOnceJellyfinAnswers(t *testing.T) {
-	assert.FatalOnError(t, base.New(t).Daemon().Wait(t.Context()))
+	assert.NoError(t, base.New(t).Daemon().Wait(t.Context()))
 }

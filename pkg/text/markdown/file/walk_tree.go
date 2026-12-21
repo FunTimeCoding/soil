@@ -11,7 +11,7 @@ func WalkTree(
 	n ast.Node,
 	l *flat.Flat,
 ) *flat.Flat {
-	errors.PanicOnError(
+	errors.Panic(
 		ast.Walk(
 			n,
 			func(

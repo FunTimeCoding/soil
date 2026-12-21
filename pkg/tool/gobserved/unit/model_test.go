@@ -4,7 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/not_configured"
 	"github.com/funtimecoding/soil/pkg/grafana/request"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/expansion"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/external/grafana_dashboard"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/unit/dashboard_tester"
 	"testing"
 )
@@ -91,7 +91,7 @@ func TestModelLogsReadLoki(t *testing.T) {
 }
 
 func TestModelMissingDatasourceNotConfigured(t *testing.T) {
-	_, e := expansion.New(
+	_, e := grafana_dashboard.Expand(
 		dashboard_tester.New(t).Dashboard("bravo"),
 		map[string]*request.Datasource{},
 	)

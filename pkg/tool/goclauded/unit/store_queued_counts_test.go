@@ -11,7 +11,7 @@ func TestQueuedCountsCountWhatWaitsForEachSession(t *testing.T) {
 	s := store_tester.New(t)
 	first := s.EnsureSession("session-1")
 	s.EnsureSession("session-2")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.PushQueue(
 			"session-1",
@@ -20,7 +20,7 @@ func TestQueuedCountsCountWhatWaitsForEachSession(t *testing.T) {
 			"one",
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.PushQueue(
 			"session-1",
@@ -30,7 +30,7 @@ func TestQueuedCountsCountWhatWaitsForEachSession(t *testing.T) {
 		),
 	)
 	result, e := s.Store.QueuedCounts(s.ListSessions())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, int64(2), result["session-1"])
 	_, found := result["session-2"]
 	assert.False(t, found)
@@ -41,14 +41,14 @@ func TestQueuedCountsCountWhatWasSentBeforeBinding(t *testing.T) {
 	first := s.EnsureSession("session-1")
 	s.AddQueueRow(first.Callsign, "sent to the callsign", "2026-11-08 09:00:00")
 	result, e := s.Store.QueuedCounts(s.ListSessions())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, int64(1), result["session-1"])
 }
 
 func TestQueuedCountsLeaveOutWhatWasConsumed(t *testing.T) {
 	s := store_tester.New(t)
 	first := s.EnsureSession("session-1")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.PushQueue(
 			"session-1",
@@ -58,8 +58,8 @@ func TestQueuedCountsLeaveOutWhatWasConsumed(t *testing.T) {
 		),
 	)
 	_, e := s.Store.DrainQueue("session-1", first.Callsign)
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(
+	assert.NoError(t, e)
+	assert.NoError(
 		t,
 		s.Store.PushQueue(
 			"session-1",
@@ -69,13 +69,13 @@ func TestQueuedCountsLeaveOutWhatWasConsumed(t *testing.T) {
 		),
 	)
 	result, f := s.Store.QueuedCounts(s.ListSessions())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, int64(1), result["session-1"])
 }
 
 func TestQueuedCountsWithoutSessions(t *testing.T) {
 	s := store_tester.New(t)
 	result, e := s.Store.QueuedCounts(nil)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, result)
 }

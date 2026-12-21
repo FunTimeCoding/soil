@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustKeys(x context.Context) []*key.Key {
 	result, e := c.Keys(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

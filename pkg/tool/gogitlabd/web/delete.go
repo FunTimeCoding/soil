@@ -24,9 +24,7 @@ func (s *Server) delete(
 	project := queryInteger(r, argumentConstant.Project)
 	pipeline := queryInteger(r, argumentConstant.Pipeline)
 	x := r.Context()
-	errors.PanicOnError(
-		s.service.DeletePipeline(x, instance, project, pipeline),
-	)
+	errors.Panic(s.service.DeletePipeline(x, instance, project, pipeline))
 
 	for _, f := range s.service.Refresh(x) {
 		if classify.Reportable(f) {

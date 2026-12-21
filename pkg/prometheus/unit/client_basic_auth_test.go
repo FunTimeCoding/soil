@@ -16,7 +16,7 @@ func TestClientSendsBasicAuth(t *testing.T) {
 	c := prometheus.New(host, port, false, "alfa", "bravo")
 	defer c.Close()
 	labels, e := c.AllLabels(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"job"}, labels)
 	user, password, _ := s.Last().BasicAuth()
 	assert.String(t, "alfa", user)

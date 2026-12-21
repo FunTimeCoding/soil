@@ -8,7 +8,7 @@ func (r *Runner) loadPause() {
 	}
 
 	p, e := r.pauses.Current()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	r.pauseMutex.Lock()
 	r.paused = p
 	r.pauseMutex.Unlock()

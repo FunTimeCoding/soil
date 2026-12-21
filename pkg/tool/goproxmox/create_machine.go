@@ -62,8 +62,8 @@ func createMachine(c *command_context.Context) *cobra.Command {
 	result.Flags().StringVar(&f.tags, "tags", "", "semicolon-separated tags")
 	result.Flags().StringVar(&f.extras, "extras", "", "extra key=value pairs")
 	result.Flags().BoolVar(&f.start, "start", false, "start after creation")
-	errors.PanicOnError(result.MarkFlagRequired("node"))
-	errors.PanicOnError(result.MarkFlagRequired("name"))
+	errors.Panic(result.MarkFlagRequired("node"))
+	errors.Panic(result.MarkFlagRequired("name"))
 
 	return result
 }

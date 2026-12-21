@@ -20,7 +20,7 @@ func loadedIndex(
 		return nil, false
 	}
 
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return i, true
 }

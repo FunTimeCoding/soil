@@ -22,6 +22,6 @@ func TestArgocdThatListsItsApplicationsIsReachable(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer(`{"items":[]}`))
 	c := argocd_tester.New(t, s.URL)
 	defer c.Close()
-	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
 	assert.String(t, "/api/v1/applications", s.Last().URL.Path)
 }

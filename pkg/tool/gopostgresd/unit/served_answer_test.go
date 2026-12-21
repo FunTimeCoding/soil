@@ -18,7 +18,7 @@ func TestRestTypoInTheirQueryIsQuiet(t *testing.T) {
 		t.Context(),
 		client.QueryJSONRequestBody{Instance: new("alfa"), Sql: "SELEC 1"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusBadRequest, v.StatusCode())
 	assert.Count(t, 0, b.Reporter.Events())
 }
@@ -31,7 +31,7 @@ func TestRestRefusalOfOurCatalogueIsCaptured(t *testing.T) {
 		t.Context(),
 		&client.ListSchemasParams{Instance: new("alfa")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusInternalServerError, v.StatusCode())
 	assert.Count(t, 1, b.Reporter.Events())
 }

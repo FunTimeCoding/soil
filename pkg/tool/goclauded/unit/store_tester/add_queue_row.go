@@ -8,7 +8,7 @@ func (o *Tester) AddQueueRow(
 	created string,
 ) {
 	o.t.Helper()
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		o.Store.Database().Exec(
 			`INSERT INTO queue (callsign, kind, body, consumed, create_time)

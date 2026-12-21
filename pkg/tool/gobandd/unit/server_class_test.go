@@ -16,7 +16,7 @@ func TestBusyEngineAnswersUnavailable(t *testing.T) {
 		t.Context(),
 		&client.GetStatusParams{Instance: new("alfa")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 503, r.StatusCode())
 	assert.StringContains(t, "the service is busy", r.JSON503.Error)
 }
@@ -31,7 +31,7 @@ func TestEngineRefusingAccountAnswersForbidden(t *testing.T) {
 			Operation: client.PowerRequestOperationShutdown,
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 403, r.StatusCode())
 	assert.StringContains(t, "access denied", r.JSON403.Error)
 }

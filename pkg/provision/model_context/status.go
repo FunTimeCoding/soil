@@ -17,7 +17,7 @@ func Status(
 		x context.Context,
 		_ mcp.CallToolRequest,
 	) (*mcp.CallToolResult, error) {
-		s, e := c.Status()
+		s, e := c.Status(x)
 
 		if e != nil {
 			return response.Answer(x, r, e)

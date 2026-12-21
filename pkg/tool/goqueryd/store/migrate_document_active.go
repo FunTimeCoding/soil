@@ -23,6 +23,6 @@ func migrateDocumentActive(database *sql.DB) {
 		"ALTER TABLE document DROP COLUMN active",
 	} {
 		_, e := database.Exec(s)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 }

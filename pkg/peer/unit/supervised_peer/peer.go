@@ -9,4 +9,5 @@ type Peer struct {
 	closed  int
 	end     chan error
 	served  chan struct{}
+	address string
 }

@@ -21,7 +21,7 @@ func TestMovePackageRetargetsReplacingModule(t *testing.T) {
 		"other.test/lib/geometry/shape",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.True(
 		t,
@@ -58,7 +58,7 @@ func TestRenamePackageRenamesQualifiersInReplacingModule(t *testing.T) {
 		"form",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(
 		t,
@@ -89,7 +89,7 @@ func TestRenamePackageClauseRenamesQualifiersInReplacingModule(t *testing.T) {
 		"form",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	source := o.Read("pkg/user/user.go")
 	rewrite_tester.New(t).Formatted(source)
@@ -116,7 +116,7 @@ func TestRenamePackageRefusedWhenNameIsTakenInReplacingModule(t *testing.T) {
 		"form",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "form is taken")
 	assert.True(t, system.FileExists(filepath.Join(library, "shape/shape.go")))
@@ -129,11 +129,8 @@ func TestRenamePackageRefusedWhenNameIsTakenInReplacingModule(t *testing.T) {
 
 func TestMovePackageReachesReplacingModuleThroughSubpackage(t *testing.T) {
 	library, o := module_tester.New(t).ReplacedLibrary("package-replacer")
-	assert.FatalOnError(t, os.RemoveAll(filepath.Join(o.Directory, "pkg/user")))
-	assert.FatalOnError(
-		t,
-		os.RemoveAll(filepath.Join(o.Directory, "pkg/aliased")),
-	)
+	assert.NoError(t, os.RemoveAll(filepath.Join(o.Directory, "pkg/user")))
+	assert.NoError(t, os.RemoveAll(filepath.Join(o.Directory, "pkg/aliased")))
 	r, e := o.Packages.MovePackage(
 		t.Context(),
 		library,
@@ -141,7 +138,7 @@ func TestMovePackageReachesReplacingModuleThroughSubpackage(t *testing.T) {
 		"other.test/lib/geometry/shape",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(
 		t,
@@ -160,7 +157,7 @@ func TestMovePackageDryRunLeavesReplacingModuleUntouched(t *testing.T) {
 		"other.test/lib/geometry/shape",
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(t, before, rewrite_tester.New(t).DirectoryTree(o.Directory))
 	assert.True(t, system.FileExists(filepath.Join(library, "shape/shape.go")))

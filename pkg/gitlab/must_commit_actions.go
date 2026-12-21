@@ -15,7 +15,7 @@ func (c *Client) MustCommitActions(
 	v []*gitlab.CommitActionOptions,
 ) *commit.Commit {
 	result, e := c.CommitActions(x, project, branch, message, v)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

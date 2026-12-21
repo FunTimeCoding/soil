@@ -17,7 +17,7 @@ func TestMockAnswersStatusItWasGiven(t *testing.T) {
 		context.Background(),
 		&client.GetStatusParams{Instance: new("alfa")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "on", s.Power)
 	_, f := m.GetStatus(
 		context.Background(),
@@ -33,7 +33,7 @@ func TestMockRecordsPowerRequestsUntilTold(t *testing.T) {
 		context.Background(),
 		client.PowerRequest{Instance: new("alfa"), Operation: "shutdown"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa", r.Instance)
 	assert.String(t, "off soft graceful", r.Requested)
 	assert.String(t, "on", r.Power)

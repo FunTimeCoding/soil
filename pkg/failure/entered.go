@@ -12,7 +12,7 @@ func (f *Failure) Entered(method any) <-chan struct{} {
 	result, held := f.held[name]
 
 	if !held {
-		errors.PanicOnError(unexpected.Format("%s is not held", name))
+		errors.Panic(unexpected.Format("%s is not held", name))
 	}
 
 	return result

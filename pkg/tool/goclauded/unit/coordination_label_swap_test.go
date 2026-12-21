@@ -21,7 +21,7 @@ func TestClaimTakesEmptyLabel(t *testing.T) {
 		"watch",
 		"reconciler",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, claimed)
 	assert.String(t, "watch", a.Label(constant.FixtureLabelKey))
 }
@@ -31,7 +31,7 @@ func TestClaimLeavesDeclaredLabelAlone(t *testing.T) {
 	a := s.NewSession()
 	a.Announce("working")
 	c := s.Client()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.SetLabel(
 			t.Context(),
@@ -48,7 +48,7 @@ func TestClaimLeavesDeclaredLabelAlone(t *testing.T) {
 		"watch",
 		"reconciler",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, claimed)
 	assert.String(t, "bravo", a.Label(constant.FixtureLabelKey))
 }
@@ -65,8 +65,8 @@ func TestReleaseLeavesRedeclaredLabelAlone(t *testing.T) {
 		"watch",
 		"reconciler",
 	)
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(
+	assert.NoError(t, e)
+	assert.NoError(
 		t,
 		c.SetLabel(
 			t.Context(),
@@ -83,7 +83,7 @@ func TestReleaseLeavesRedeclaredLabelAlone(t *testing.T) {
 		"watch",
 		"reconciler",
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.False(t, released)
 	assert.String(t, "none", a.Label(constant.FixtureLabelKey))
 }
@@ -100,7 +100,7 @@ func TestReleaseRemovesItsOwnLabel(t *testing.T) {
 		"watch",
 		"reconciler",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	released, f := c.ReleaseLabel(
 		t.Context(),
 		a.UUID,
@@ -108,7 +108,7 @@ func TestReleaseRemovesItsOwnLabel(t *testing.T) {
 		"watch",
 		"reconciler",
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.True(t, released)
 	assert.String(t, "", a.Label(constant.FixtureLabelKey))
 }
@@ -120,7 +120,7 @@ func TestApplyMovesLabelFromIdleHolder(t *testing.T) {
 	b := s.NewSession()
 	b.Announce("working")
 	c := s.Client()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.SetLabel(
 			t.Context(),
@@ -141,7 +141,7 @@ func TestApplyMovesLabelFromIdleHolder(t *testing.T) {
 		label_holder_tester.Rule(),
 		"reconciler",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, a.UUID, holder)
 	assert.String(t, "watch", a.Label(constant.FixtureLabelKey))
 	assert.String(t, "", b.Label(constant.FixtureLabelKey))
@@ -152,7 +152,7 @@ func TestApplyAdoptsBesideCompatibleValue(t *testing.T) {
 	a := s.NewSession()
 	a.Announce("working")
 	c := s.Client()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.SetLabel(
 			t.Context(),
@@ -172,7 +172,7 @@ func TestApplyAdoptsBesideCompatibleValue(t *testing.T) {
 		label_holder_tester.Rule(constant.FixtureCompatible),
 		"reconciler",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, a.UUID, holder)
 	assert.String(t, "lead,watch", a.Label(constant.FixtureLabelKey))
 }

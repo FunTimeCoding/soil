@@ -10,9 +10,6 @@ func (b *Tester) Keys(text string) {
 	}
 
 	contexts, e := b.tree(b.t.Context())
-	assert.FatalOnError(b.t, e)
-	assert.FatalOnError(
-		b.t,
-		b.typing(b.t.Context(), contexts[0].Identifier, text),
-	)
+	assert.NoError(b.t, e)
+	assert.NoError(b.t, b.typing(b.t.Context(), contexts[0].Identifier, text))
 }

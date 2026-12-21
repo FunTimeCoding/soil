@@ -26,5 +26,5 @@ func (o *Tester) PostCompletion(
 			Metadata:   &metadata,
 		},
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 }

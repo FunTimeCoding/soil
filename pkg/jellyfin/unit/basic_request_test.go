@@ -17,7 +17,7 @@ import (
 func TestGetSendsTokenAndParameters(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer(`{"Name":"bravo"}`))
 	var out map[string]string
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		jellyfin_tester.Basic(t, s.URL).Get(
 			t.Context(),
@@ -42,7 +42,7 @@ func TestPostSendsParametersAndNotation(t *testing.T) {
 		t,
 		upstream_server.WithStatus(http.StatusNoContent),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		jellyfin_tester.Basic(t, s.URL).Post(
 			t.Context(),
@@ -55,7 +55,7 @@ func TestPostSendsParametersAndNotation(t *testing.T) {
 	assert.String(t, http.MethodPost, r.Method)
 	assert.String(t, "5", r.URL.Query().Get("seekPositionTicks"))
 	b, e := io.ReadAll(r.Body)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, `{"Name":"SetVolume"}`, string(b))
 }
 
@@ -64,7 +64,7 @@ func TestPostWithoutBodySendsNothing(t *testing.T) {
 		t,
 		upstream_server.WithStatus(http.StatusNoContent),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		jellyfin_tester.Basic(t, s.URL).Post(
 			t.Context(),

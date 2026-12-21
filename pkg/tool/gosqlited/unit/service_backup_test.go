@@ -18,7 +18,7 @@ import (
 func TestCreateBackupWritesCheckedSnapshot(t *testing.T) {
 	s := service_tester.New(t)
 	b, e := s.Backup().Create(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "2030-01-02T03-05-05", b.Name)
 	assert.Integer(t, 3, b.Tables)
 	assert.Integer(t, 64, len(b.Checksum))
@@ -34,11 +34,11 @@ func TestCreateBackupWritesCheckedSnapshot(t *testing.T) {
 func TestListBackupsNewestFirst(t *testing.T) {
 	s := service_tester.New(t)
 	_, e := s.Backup().Create(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := s.Backup().Create(t.Context(), "alfa")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	v, g := s.Backup().List("alfa")
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 2, v)
 	assert.String(t, "2030-01-02T03-06-05", v[0].Name)
 	assert.String(t, "2030-01-02T03-05-05", v[1].Name)
@@ -47,48 +47,48 @@ func TestListBackupsNewestFirst(t *testing.T) {
 func TestDeleteBackupRemovesFileAndChecksum(t *testing.T) {
 	s := service_tester.New(t)
 	b, e := s.Backup().Create(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(t, s.Backup().Delete("alfa", b.Name))
+	assert.NoError(t, e)
+	assert.NoError(t, s.Backup().Delete("alfa", b.Name))
 	v, f := s.Backup().List("alfa")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 0, v)
 	entries, g := os.ReadDir(filepath.Join(s.BackupDirectory, "alfa"))
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 0, entries)
 }
 
 func TestRestoreBringsBackupBack(t *testing.T) {
 	s := service_tester.New(t)
 	b, e := s.Backup().Create(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := s.Query().Query(t.Context(), "alfa", "DELETE FROM pet")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	path, g := s.Backup().Restore(t.Context(), "alfa", b.Name)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.String(t, s.Path("alfa"), path)
 	assert.Integer(t, 2, s.Count("alfa", "pet"))
 	assert.String(t, "wal", s.JournalMode("alfa"))
 	v, h := s.Query().Query(t.Context(), "alfa", "SELECT count(*) FROM pet")
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.Any(t, int64(2), v.Rows[0][0])
 }
 
 func TestRestoreDiscardsStaleLog(t *testing.T) {
 	s := service_tester.New(t)
 	b, e := s.Backup().Create(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	s.LeaveStaleLog("alfa")
 	_, f := s.Backup().Restore(t.Context(), "alfa", b.Name)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 2, s.Count("alfa", "pet"))
 }
 
 func TestRestoreRefusedWhileStoreHeld(t *testing.T) {
 	s := service_tester.New(t)
 	b, e := s.Backup().Create(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := s.Query().Query(t.Context(), "alfa", "DELETE FROM pet")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	s.Held.Hold(4242, "gomemoryd")
 	_, g := s.Backup().Restore(t.Context(), "alfa", b.Name)
 	assert.True(t, conflict.Is(g))
@@ -99,9 +99,9 @@ func TestRestoreRefusedWhileStoreHeld(t *testing.T) {
 func TestRestoreAsksAboutStoreAndItsSidecars(t *testing.T) {
 	s := service_tester.New(t)
 	b, e := s.Backup().Create(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := s.Backup().Restore(t.Context(), "alfa", b.Name)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	path := s.Path("alfa")
 	assert.Count(t, 1, s.Held.Asked)
 
@@ -117,17 +117,17 @@ func TestRestoreAsksAboutStoreAndItsSidecars(t *testing.T) {
 func TestRestoreRefusesBackupFailingChecksum(t *testing.T) {
 	s := service_tester.New(t)
 	b, e := s.Backup().Create(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	path := filepath.Join(
 		s.BackupDirectory,
 		"alfa",
 		join.Empty(b.Name, constant.BackupExtension),
 	)
 	f, g := os.OpenFile(path, os.O_APPEND|os.O_WRONLY, 0)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	_, h := f.Write([]byte("tampered"))
-	assert.FatalOnError(t, h)
-	assert.FatalOnError(t, f.Close())
+	assert.NoError(t, h)
+	assert.NoError(t, f.Close())
 	_, i := s.Backup().Restore(t.Context(), "alfa", b.Name)
 	assert.True(t, unexpected.Is(i))
 	assert.Count(t, 0, s.Held.Asked)

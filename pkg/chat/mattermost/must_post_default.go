@@ -11,7 +11,7 @@ func (c *Client) MustPostDefault(
 	text string,
 ) *model.Post {
 	result, e := c.PostDefault(x, text)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

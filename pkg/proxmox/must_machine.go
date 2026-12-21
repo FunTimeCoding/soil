@@ -12,7 +12,7 @@ func (c *Client) MustMachine(
 	identifier int,
 ) *proxmox.VirtualMachine {
 	result, e := c.Machine(x, n, identifier)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

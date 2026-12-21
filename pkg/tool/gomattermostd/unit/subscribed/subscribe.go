@@ -16,7 +16,7 @@ func (o *Subscribed) Subscribe(
 	o.Mattermost.AddPost(root)
 	o.Mattermost.AddUser("foxtrot", "Foxtrot")
 	p, e := o.Mattermost.FindPost(t.Context(), root)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, _, f := o.Service.Subscribe(t.Context(), p, callsign, "papa", d)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 }

@@ -7,7 +7,7 @@ import (
 
 func (c *Client) MustStatistic(x context.Context, query string) string {
 	result, e := c.Statistic(x, query)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -12,7 +12,7 @@ func (c *Client) MustLease(
 	name string,
 ) *lease.Lease {
 	result, e := c.Lease(x, namespace, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -18,17 +18,17 @@ func TestFileRoundTripsOverSftp(t *testing.T) {
 	c := ssh_server.New(t).Dial()
 	directory := t.TempDir()
 	path := filepath.Join(directory, "alfa.yaml")
-	assert.FatalOnError(t, c.WriteFile(path, []byte("#cloud-config")))
+	assert.NoError(t, c.WriteFile(path, []byte("#cloud-config")))
 	b, e := c.ReadFile(path)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "#cloud-config", string(b))
 	entries, e := c.ListDirectory(directory)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, entries)
 	assert.String(t, "alfa.yaml", entries[0].Name())
-	assert.FatalOnError(t, c.RemoveFile(path))
+	assert.NoError(t, c.RemoveFile(path))
 	empty, e := c.ListDirectory(directory)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, empty)
 }
 
@@ -54,7 +54,7 @@ func TestLostConnectionIsDropped(t *testing.T) {
 	s := ssh_server.New(t)
 	c := s.Dial()
 	path := filepath.Join(t.TempDir(), "alfa.yaml")
-	assert.FatalOnError(t, c.WriteFile(path, []byte("bravo")))
+	assert.NoError(t, c.WriteFile(path, []byte("bravo")))
 	s.Close()
 	_, e := c.ReadFile(path)
 	assert.True(t, dropped.Is(e))
@@ -70,7 +70,7 @@ func TestUndialledClientAnswersError(t *testing.T) {
 func TestConcurrentCallsShareOneSftpSession(t *testing.T) {
 	c := ssh_server.New(t).Dial()
 	path := filepath.Join(t.TempDir(), "alfa.yaml")
-	assert.FatalOnError(t, os.WriteFile(path, []byte("bravo"), 0600))
+	assert.NoError(t, os.WriteFile(path, []byte("bravo"), 0600))
 	var group sync.WaitGroup
 	failures := make(chan error, 8)
 
@@ -87,6 +87,6 @@ func TestConcurrentCallsShareOneSftpSession(t *testing.T) {
 	close(failures)
 
 	for e := range failures {
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 	}
 }

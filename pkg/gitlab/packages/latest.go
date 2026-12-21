@@ -10,7 +10,7 @@ func Latest(v []*gitlab.Package) map[string]*gitlab.Package {
 	result := make(map[string]*gitlab.Package)
 
 	for _, e := range v {
-		errors.PanicOnSemver(e.Version)
+		errors.PanicInvalidSemanticVersion(e.Version)
 		latest := result[e.Name]
 
 		if latest == nil ||

@@ -16,7 +16,7 @@ import (
 func NewEnvironment() face.ReachableEmbedder {
 	target := environment.Required(constant.EmbedTargetEnvironment)
 	u, e := url.Parse(target)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	model := ModelEnvironment()
 
 	switch u.Scheme {

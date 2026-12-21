@@ -12,7 +12,7 @@ func (c *Client) MustPullRequests(
 	name string,
 ) []*github.PullRequest {
 	result, e := c.PullRequests(x, owner, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

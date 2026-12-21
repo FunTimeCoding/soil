@@ -9,11 +9,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/system/environment"
 )
 
-func NewEnvironment() *Client {
+func NewEnvironment(x context.Context) *Client {
 	var s *store.Store
 
 	if path := environment.Optional(constant.TelegramDatabaseEnvironment); path != "" {
-		s = store.New(lite.New(logger.New(context.Background()), path))
+		s = store.New(lite.New(logger.New(x), path))
 	}
 
 	return New(environment.Required(constant.TelegramTokenEnvironment), s)

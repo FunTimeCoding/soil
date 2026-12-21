@@ -11,7 +11,7 @@ func (s *Server) createRaid(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	errors.PanicOnError(r.ParseForm())
+	errors.Panic(r.ParseForm())
 	identifier := s.service.CreateRaid(r.Form[constant.FileNameField])
 	http.Redirect(w, r, component.RaidPath(identifier), http.StatusSeeOther)
 }

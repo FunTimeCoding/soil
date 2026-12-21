@@ -7,7 +7,7 @@ import (
 
 func (c *Client) MustAllLabels(x context.Context) []string {
 	result, e := c.AllLabels(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

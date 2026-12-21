@@ -3,6 +3,7 @@ package example
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/chat/mattermost"
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/system/environment"
 	"github.com/funtimecoding/soil/pkg/tool/common"
 )
@@ -16,7 +17,8 @@ func Support(x context.Context) {
 		mattermost.WithToken(environment.Required("MATTERMOST_TOKEN_USER2")),
 	)
 	defer user2.Close()
-	h := user1.DefaultChannel()
+	h, e := user1.DefaultChannel(x)
+	errors.Panic(e)
 	t := user1.MustPostSimple(
 		x,
 		h,

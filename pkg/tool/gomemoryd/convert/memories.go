@@ -1,8 +1,8 @@
 package convert
 
-import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 
-func Memories(memories []record.Memory) []*SlimMemory {
+func Memories(memories []memory_record.Memory) []*SlimMemory {
 	result := make([]*SlimMemory, 0, len(memories))
 
 	for i := range memories {

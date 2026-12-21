@@ -10,5 +10,5 @@ import (
 func (c *Client) driverRequester() *requester.Requester {
 	return requester.New(
 		locator.NewOrigin(join.Empty(webConstant.InsecurePrefix, c.address)),
-	).WithClient(c.pool.Client()).WithBackoff(0)
+	).WithClient(c.pool.ExchangeClient()).WithBackoff(0)
 }

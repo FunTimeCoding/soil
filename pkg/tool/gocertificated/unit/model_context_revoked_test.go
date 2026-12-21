@@ -21,7 +21,7 @@ func TestListCertificatesToolSeparatesRevokedFromUnrevoked(t *testing.T) {
 		constant.HostParameter:       []any{constant.FixtureHost},
 	}
 	var first server.CertificateResponse
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		json.Unmarshal(
 			[]byte(c.MustCallTool(constant.IssueCertificate, issue)),
@@ -35,7 +35,7 @@ func TestListCertificatesToolSeparatesRevokedFromUnrevoked(t *testing.T) {
 	)
 	kind := string(constant.KindServer)
 	var all []server.CertificateResponse
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		json.Unmarshal(
 			[]byte(
@@ -49,7 +49,7 @@ func TestListCertificatesToolSeparatesRevokedFromUnrevoked(t *testing.T) {
 	)
 	assert.Count(t, 2, all)
 	var revoked []server.CertificateResponse
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		json.Unmarshal(
 			[]byte(
@@ -67,7 +67,7 @@ func TestListCertificatesToolSeparatesRevokedFromUnrevoked(t *testing.T) {
 	assert.Count(t, 1, revoked)
 	assert.String(t, first.Serial, revoked[0].Serial)
 	var unrevoked []server.CertificateResponse
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		json.Unmarshal(
 			[]byte(

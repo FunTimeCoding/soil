@@ -7,7 +7,7 @@ func MustNew(
 	password string,
 ) *Client {
 	result, e := New(database, password)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

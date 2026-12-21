@@ -27,7 +27,7 @@ func TestClearDeletesRootsAndReplies(t *testing.T) {
 		),
 	).Client()
 	n, e := c.Clear(t.Context(), &model.Channel{Id: "echo"})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 2, n)
 	guard.Lock()
 	defer guard.Unlock()
@@ -55,7 +55,7 @@ func TestClearOldKeepsNewestAndRecent(t *testing.T) {
 		cutoff,
 		3,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 2, n)
 	assert.Integer(t, 0, skipped)
 	guard.Lock()

@@ -20,7 +20,7 @@ func CreateControlTar(
 	defer errors.PanicClose(p)
 	segment := system.TarSegment(
 		func(t *tar.Writer) {
-			errors.PanicOnError(
+			errors.Panic(
 				t.WriteHeader(
 					&tar.Header{
 						Name: constant.AlpineMetadataFile,

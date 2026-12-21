@@ -7,7 +7,7 @@ func MustReadBytes(
 	name string,
 ) []byte {
 	result, e := ReadBytes(base, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

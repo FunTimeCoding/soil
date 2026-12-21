@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"encoding/base64"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/gofirefoxd/types/saved_capture"
@@ -8,8 +9,8 @@ import (
 	"path/filepath"
 )
 
-func (s *Service) Screenshot(identifier int) (*saved_capture.Capture, error) {
-	v, e := s.client.Screenshot(identifier)
+func (s *Service) Screenshot(x context.Context, identifier int) (*saved_capture.Capture, error) {
+	v, e := s.client.Screenshot(x, identifier)
 
 	if e != nil {
 		return nil, e

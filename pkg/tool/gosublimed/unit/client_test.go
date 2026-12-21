@@ -22,7 +22,7 @@ import (
 
 func TestClientCoversEveryOperation(t *testing.T) {
 	s, e := server.GetSpec()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	methods := reflect.TypeFor[face.Client]()
 	var missing []string
 
@@ -61,7 +61,7 @@ func TestClientRoundTripsThroughDaemon(t *testing.T) {
 	)
 	defer c.Close()
 	x := t.Context()
-	assert.FatalOnError(t, c.Reachable(x))
+	assert.NoError(t, c.Reachable(x))
 	created, e := c.CreateView(
 		x,
 		generated.CreateViewJSONRequestBody{
@@ -69,9 +69,9 @@ func TestClientRoundTripsThroughDaemon(t *testing.T) {
 			Content: "alfa alfa",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	read, f := c.GetView(x, created.ViewId)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "alfa alfa", *read.Text)
 	_, g := c.EditView(
 		x,

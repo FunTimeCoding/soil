@@ -10,6 +10,8 @@ import (
 )
 
 func (c *Client) Listen(context.Context) (io.ReadCloser, error) {
+	c.Listens++
+
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

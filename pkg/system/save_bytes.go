@@ -12,7 +12,7 @@ func SaveBytes(
 	f := Create(path)
 	w := bufio.NewWriter(f)
 	_, e := w.Write(b)
-	errors.PanicOnError(e)
-	errors.PanicOnError(w.Flush())
+	errors.Panic(e)
+	errors.Panic(w.Flush())
 	errors.PanicClose(f)
 }

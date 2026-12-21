@@ -23,7 +23,7 @@ func (c *Client) AddResponderTeam(
 			},
 		},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

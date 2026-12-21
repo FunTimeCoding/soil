@@ -132,7 +132,7 @@ func addParameters(
 		constant.TypeFlag,
 		constant.ArgumentFlag,
 	} {
-		errors.PanicOnError(result.MarkFlagRequired(name))
+		errors.Panic(result.MarkFlagRequired(name))
 	}
 
 	return result

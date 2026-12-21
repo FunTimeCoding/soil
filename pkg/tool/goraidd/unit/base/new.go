@@ -18,7 +18,7 @@ func New(
 		served: model_context_server.New(
 			t,
 			v.Web(),
-			model_context_server.WithSignOn(),
+			model_context_server.WithAuthentication(),
 		),
 		t: t,
 	}

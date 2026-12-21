@@ -7,7 +7,7 @@ import (
 
 func (c *Client) Guild(identifier string) gw2api.Guild {
 	result, e := c.client.Guild(identifier, true)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

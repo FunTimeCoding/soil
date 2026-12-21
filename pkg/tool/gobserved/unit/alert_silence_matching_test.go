@@ -21,7 +21,7 @@ func TestSilencesCountMatchingAlerts(t *testing.T) {
 		prometheusConstant.FixtureHotelAlerts,
 	)
 	v, e := s.Silences(t.Context(), "alfa", false, "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 	assert.Integer(t, 1, v[0].Matching)
 }
@@ -39,6 +39,6 @@ func TestSilencesOutsideTheirWindowMatchNothing(t *testing.T) {
 		prometheusConstant.FixtureHotelAlerts,
 	)
 	v, e := s.Silences(t.Context(), "alfa", false, "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 0, v[0].Matching)
 }

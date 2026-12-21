@@ -14,7 +14,7 @@ func TestUpgradesGroupByReleaseAndSource(t *testing.T) {
 		UpgradeFleet().
 		System().
 		Upgrades(system_selection.New(), "", false)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, r.Groups)
 	first := r.Groups[0]
 	assert.String(t, "trixie", first.Release)
@@ -41,7 +41,7 @@ func TestUpgradesGroupByReleaseAndSource(t *testing.T) {
 func TestUpgradesFilterByRelease(t *testing.T) {
 	s := security_tester.New(t).UpgradeFleet().System()
 	r, e := s.Upgrades(system_selection.New(), "bullseye", false)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, r.Groups)
 	assert.String(t, "charlie", r.Groups[0].Hosts[0].Name)
 	_, f := s.Upgrades(system_selection.New(), "bogus", false)
@@ -53,14 +53,14 @@ func TestKernelSidePackagesCarryNoUpgrade(t *testing.T) {
 		UpgradeFleet().
 		System().
 		Upgrades(system_selection.New(), "", true)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, r.Groups)
 }
 
 func TestUpgradeListsBinariesPerHost(t *testing.T) {
 	s := security_tester.New(t).UpgradeFleet().System()
 	g, e := s.Upgrade("trixie", "tango-utils")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"libtango5"}, g.Hosts[0].Binaries)
 	assert.Strings(t, []string{"libtango5", "tango-utils"}, g.Hosts[1].Binaries)
 	_, h := s.Upgrade("trixie", "romeo")

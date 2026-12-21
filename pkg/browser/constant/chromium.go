@@ -22,6 +22,7 @@ const (
 	ChromiumNoCodeSignClone = "--disable-features=MacAppCodeSignClone"
 
 	ChromiumTabNotFound = "tab not found"
+	ChromiumNotRunning  = "chromium client is not running"
 	ChromiumBrowserTab  = "browser tab"
 	ChromiumTimedOut    = "did not answer within %s"
 	ChromiumAsleep      = "a sleeping tab answers once activated"

@@ -11,7 +11,7 @@ func (c *Client) MustDeviceRole(
 	n string,
 ) *device_role.Role {
 	result, e := c.DeviceRole(x, n)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

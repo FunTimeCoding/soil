@@ -14,5 +14,5 @@ func (t *Tester) IndexFixtures() {
 		constant.DefaultGlob,
 	)
 	_, e := t.Service.IndexCollections("test")
-	assert.FatalOnError(t.t, e)
+	assert.NoError(t.t, e)
 }

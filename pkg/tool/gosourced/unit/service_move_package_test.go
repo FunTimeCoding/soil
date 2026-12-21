@@ -16,7 +16,7 @@ func TestMovePackageBaseMismatch(t *testing.T) {
 		"example/pkg/depot",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "name would change")
 }
@@ -30,7 +30,7 @@ func TestMovePackageIntoItself(t *testing.T) {
 		"example/pkg/outer/store/inner/store",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "into itself")
 }

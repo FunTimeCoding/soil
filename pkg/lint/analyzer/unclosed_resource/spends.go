@@ -40,6 +40,10 @@ func spends(
 					return false
 				}
 
+				if failureReturn(p, results, v) {
+					return true
+				}
+
 				for i, e := range v.Results {
 					if !mayCarry(results.At(i).Type()) || isZeroValue(
 						p,
@@ -51,7 +55,7 @@ func spends(
 
 					found = true
 
-					if !spentValue(p, f.Body, e) {
+					if !spentValue(p, f.Body, v, e) {
 						spent = false
 					}
 				}

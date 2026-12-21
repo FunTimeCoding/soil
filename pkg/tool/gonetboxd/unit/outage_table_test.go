@@ -13,7 +13,7 @@ import (
 
 func TestOperationsOnNetBoxOutage(t *testing.T) {
 	spec, e := server.GetSpec()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	address := `{"address":"00:00:5e:00:53:01"}`
 	outage_tester.New(t).Operations(
 		func(r *memory.Memory) (*model_context_server.Server, func() error) {

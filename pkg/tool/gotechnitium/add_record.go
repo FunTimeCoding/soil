@@ -34,7 +34,7 @@ func addRecord(c *technitium.Client) *cobra.Command {
 		"",
 		"record value (IP address, domain name, or text)",
 	)
-	errors.PanicOnError(result.MarkFlagRequired("value"))
+	errors.Panic(result.MarkFlagRequired("value"))
 
 	return result
 }

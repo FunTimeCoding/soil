@@ -13,7 +13,7 @@ func (c *Client) MustReply(
 	text string,
 ) *model.Post {
 	result, e := c.Reply(x, h, m, text)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

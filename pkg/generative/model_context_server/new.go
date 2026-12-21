@@ -32,7 +32,7 @@ func New(
 	w.ServiceTokens = []string{constant.ModelContextTestToken}
 	w.Authorization = nil
 
-	if result.signOn {
+	if result.authentication {
 		var port int
 		port, result.listener = result.claim()
 		t.Cleanup(result.release)

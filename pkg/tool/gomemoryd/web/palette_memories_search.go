@@ -24,7 +24,7 @@ func (s *Server) paletteMemoriesSearch(
 			"",
 			constant.AllScope,
 		)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 
 		for _, m := range results {
 			items = append(
@@ -41,5 +41,5 @@ func (s *Server) paletteMemoriesSearch(
 
 	fragment := palette.SearchResultList(items)
 	w.Header().Set(webConstant.ContentTypeHeader, webConstant.MarkupUnicode)
-	errors.PanicOnError(fragment.Render(w))
+	errors.Panic(fragment.Render(w))
 }

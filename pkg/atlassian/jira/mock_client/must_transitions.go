@@ -11,7 +11,7 @@ func (c *Client) MustTransitions(
 	key string,
 ) []jira.Transition {
 	result, e := c.Transitions(x, key)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

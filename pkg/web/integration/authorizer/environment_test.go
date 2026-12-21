@@ -23,13 +23,10 @@ func TestEnvironmentWithNoCredentialNamesToken(t *testing.T) {
 			constant.AuthorizationClientIdentifierEnvironment,
 			constant.AuthorizationClientSecretEnvironment,
 		} {
-			assert.FatalOnError(t, os.Unsetenv(name))
+			assert.NoError(t, os.Unsetenv(name))
 		}
 
-		assert.FatalOnError(
-			t,
-			os.Unsetenv(constant.AuthorizationIssuerEnvironment),
-		)
+		assert.NoError(t, os.Unsetenv(constant.AuthorizationIssuerEnvironment))
 		authorizer.Environment("ALFA_TOKEN", "bravo")
 
 		return
@@ -48,7 +45,7 @@ func TestEnvironmentWithNoCredentialNamesToken(t *testing.T) {
 		join.Empty(
 			"ALFA_TOKEN not set, nor AUTHORIZATION_ISSUER,",
 			" AUTHORIZATION_CLIENT_IDENTIFIER and AUTHORIZATION_CLIENT_SECRET",
-			" for gate, nor a sign-in: run gogate login",
+			" for gate, nor a login: run gogate login",
 		),
 		r.ErrorString,
 	)
@@ -65,7 +62,7 @@ func TestEnvironmentTakesKeptSignInAfterToken(t *testing.T) {
 		constant.ClaudeSessionEnvironment,
 	} {
 		t.Setenv(name, "")
-		assert.FatalOnError(t, os.Unsetenv(name))
+		assert.NoError(t, os.Unsetenv(name))
 	}
 
 	signed, okay := authorizer.Environment("ALFA_TOKEN", "bravo").(*refresh_token.Authorizer)
@@ -89,7 +86,7 @@ func TestSignedOutClientSaysSoBeforeAnyNetworkCall(t *testing.T) {
 		constant.ClaudeSessionEnvironment,
 	} {
 		t.Setenv(name, "")
-		assert.FatalOnError(t, os.Unsetenv(name))
+		assert.NoError(t, os.Unsetenv(name))
 	}
 
 	a, okay := authorizer.Environment("ALFA_TOKEN", "bravo").(*refresh_token.Authorizer)
@@ -100,7 +97,7 @@ func TestSignedOutClientSaysSoBeforeAnyNetworkCall(t *testing.T) {
 	)
 	assert.String(
 		t,
-		"not signed in at http://127.0.0.1:9: run gogate login",
+		"not authenticated at http://127.0.0.1:9: run gogate login",
 		e.Error(),
 	)
 }

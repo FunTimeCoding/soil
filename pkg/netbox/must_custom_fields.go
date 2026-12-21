@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustCustomFields(x context.Context) []*custom_field.Field {
 	result, e := c.CustomFields(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

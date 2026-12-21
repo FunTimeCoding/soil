@@ -21,9 +21,9 @@ func TestPoolBuildsOncePerInstance(t *testing.T) {
 	)
 	defer p.Close()
 	first, e := p.Client("alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	second, f := p.Client("alfa")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "alfa.example", first)
 	assert.String(t, "alfa.example", second)
 	assert.Integer(t, 1, builds)
@@ -59,6 +59,6 @@ func TestPoolRetriesFailedBuild(t *testing.T) {
 	assert.String(t, "unreachable", e.Error())
 	fail = false
 	c, f := p.Client("alfa")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "alfa.example", c)
 }

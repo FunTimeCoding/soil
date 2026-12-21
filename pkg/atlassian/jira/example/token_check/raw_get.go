@@ -21,10 +21,10 @@ func rawGet(
 		WithAuthorizer(basic.New(user, token))
 	defer r.Close()
 	response, e := r.Exchange(x, request.Absolute(target))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer errors.PanicClose(response.Body)
 	body, f := io.ReadAll(response.Body)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 	console.Format("  Status: %d\n", response.StatusCode)
 	console.Format("  Body (first 500): %.500s\n", body)
 }

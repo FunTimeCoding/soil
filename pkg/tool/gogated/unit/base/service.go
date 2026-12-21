@@ -22,12 +22,12 @@ func (s *Server) Service() *service.Service {
 	migrate.AutoMigrate(m)
 	s.store = store.New(m)
 	signingKey, keyIdentifier, e := s.store.EnsureSigningKey()
-	assert.FatalOnError(s.t, e)
-	assert.FatalOnError(
+	assert.NoError(s.t, e)
+	assert.NoError(
 		s.t,
 		s.store.SeedAdministrator(o.SuperUserMail, o.SuperUserPassword),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		s.t,
 		s.store.SeedAdminClient(
 			o.AdminClientIdentifier,

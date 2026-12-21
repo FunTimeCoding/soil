@@ -22,7 +22,7 @@ func TestOversizedLineDoesNotStopExtraction(t *testing.T) {
 		transcript_tester.OversizedLine(),
 		"\n",
 	)
-	errors.PanicOnError(
+	errors.Panic(
 		os.WriteFile(
 			filepath.Join(
 				s.Harbor,
@@ -37,6 +37,6 @@ func TestOversizedLineDoesNotStopExtraction(t *testing.T) {
 		t.Context(),
 		"oversized-session",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 11, len(loads))
 }

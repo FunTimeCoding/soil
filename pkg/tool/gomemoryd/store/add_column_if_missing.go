@@ -24,5 +24,5 @@ func addColumnIfMissing(
 			definition,
 		),
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

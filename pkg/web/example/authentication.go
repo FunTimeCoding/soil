@@ -22,7 +22,7 @@ func Authentication() {
 			c.SetLastLocation()
 			l := multi_line.New()
 
-			if a.LoggedIn(c) {
+			if a.Authenticated(c) {
 				l.Add("logged in")
 			} else {
 				l.Add("not logged in")

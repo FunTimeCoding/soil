@@ -30,7 +30,7 @@ func (s *Server) events(
 	o.Limit = constant.EventPageSize + 1
 	o.Offset = (page - 1) * constant.EventPageSize
 	events, e := s.service.Query(o)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	more := len(events) > constant.EventPageSize
 
 	if more {

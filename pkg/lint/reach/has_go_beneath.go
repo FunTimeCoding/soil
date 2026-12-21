@@ -35,7 +35,7 @@ func hasGoBeneath(directory string) bool {
 			return nil
 		},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return found
 }

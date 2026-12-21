@@ -32,7 +32,7 @@ func TestMockAnswersDeleteAsDaemonDoes(t *testing.T) {
 				Values: map[string]string{"CHARLIE": "delta-value"},
 			},
 		)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		_, g := f.DeleteSecret(
 			x,
 			&generated.DeleteSecretParams{Path: "alfa/bravo"},
@@ -51,12 +51,12 @@ func TestMockAnswersDeleteAsDaemonDoes(t *testing.T) {
 				Key:  "CHARLIE",
 			},
 		)
-		assert.FatalOnError(t, i)
+		assert.NoError(t, i)
 		v, j := f.DeleteSecret(
 			x,
 			&generated.DeleteSecretParams{Path: "alfa/bravo"},
 		)
-		assert.FatalOnError(t, j)
+		assert.NoError(t, j)
 		assert.String(t, "alfa/bravo", v.Path)
 		_, k := f.ShowSecret(x, &generated.ShowSecretParams{Path: "alfa/bravo"})
 		assert.True(t, not_found.Is(k))

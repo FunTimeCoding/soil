@@ -92,11 +92,12 @@ Where a helper lives follows who uses it. One domain's helpers live in its
 (`go:pkg/tool/goqueryd/integration/store_tester`). Helpers other domains use
 live beside the package they stand for, such as `pkg/web/upstream_server` or
 `pkg/web/authorization/authorization_tester`. A mock likewise lives beside the
-implementation it stands in for (`go:pkg/tool/goqueryd/rerank/mock_reranker`),
-or in `<path>/unit/` when its face is the consumer's own slice of another's
-client; never under `<path>/face/`, which holds contracts only. Setup
-constructors compile untagged and only test files carry tags, unless the package
-under test itself builds only under the tag.
+implementation it stands in for
+(`go:pkg/tool/goqueryd/external/cross_encoder/mock_reranker`), or in
+`<path>/unit/` when its face is the consumer's own slice of another's client;
+never under `<path>/face/`, which holds contracts only. Setup constructors
+compile untagged and only test files carry tags, unless the package under test
+itself builds only under the tag.
 
 ## The tester object
 

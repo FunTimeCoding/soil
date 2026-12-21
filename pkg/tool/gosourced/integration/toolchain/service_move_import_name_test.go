@@ -20,7 +20,7 @@ func TestMoveIntoOwnConstantDropsOrphan(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(
 		t,
@@ -44,7 +44,7 @@ func TestMoveIntoForeignConstantCarriesItsDomain(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	caller := o.Read("pkg/charlie/run.go")
 	assert.StringContains(
@@ -70,7 +70,7 @@ func TestMoveIntoNewFileNamesCarriedConstants(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(
 		t,
@@ -94,7 +94,7 @@ func TestMoveIntoExistingFileNamesCarriedConstants(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(
 		t,
@@ -115,7 +115,7 @@ func TestMoveKeepsOneImportBlock(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(
 		t,

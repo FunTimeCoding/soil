@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustLocations(x context.Context) []*location.Location {
 	result, e := c.Locations(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

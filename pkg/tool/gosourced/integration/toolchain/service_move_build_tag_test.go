@@ -22,7 +22,7 @@ func TestMoveBuildTagCarry(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	moved := o.Read("pkg/tagged/hold/hold.go")
 	rewrite_tester.New(t).Formatted(moved)
@@ -43,7 +43,7 @@ func TestMoveBuildTagMismatchBlocked(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(t, r, "build constraint mismatch")
 }
 
@@ -60,7 +60,7 @@ func TestMoveBuildTagMixedSourcesBlocked(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(t, r, "different build constraints")
 }
 
@@ -77,7 +77,7 @@ func TestMoveBuildTagSameTagAppend(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	moved := o.Read("pkg/home/tagged.go")
 	rewrite_tester.New(t).Formatted(moved)
@@ -100,7 +100,7 @@ func TestMoveBuildTagAbsentUnchanged(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	moved := o.Read("pkg/tagged/hold/hold.go")
 	rewrite_tester.New(t).Formatted(moved)

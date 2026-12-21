@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustQuery(x context.Context, query string) *query_result.Result {
 	result, e := c.Query(x, query)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

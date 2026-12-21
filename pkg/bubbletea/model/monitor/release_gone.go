@@ -31,14 +31,11 @@ func (m *Model) releaseGone() tea.Cmd {
 
 	c := m.monitor
 	owner := m.owner
+	x := context.WithoutCancel(m.context)
 
 	return func() tea.Msg {
 		for _, identifier := range gone {
-			if e := c.DeleteClaim(
-				context.Background(),
-				identifier,
-				owner,
-			); e != nil {
+			if e := c.DeleteClaim(x, identifier, owner); e != nil {
 				return addToastMessage(e.Error())
 			}
 		}

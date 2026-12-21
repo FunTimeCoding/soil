@@ -12,14 +12,14 @@ import (
 func TestWaitForRepaintDrawn(t *testing.T) {
 	s := screen.New(3, 4)
 	_, e := s.Write([]byte("\x1b[2J\x1b[1;1Halfa\x1b[2;1H    \x1b[3;1Hxy"))
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(t, screen_tester.New(t).Repaint(s, time.Second))
+	assert.NoError(t, e)
+	assert.NoError(t, screen_tester.New(t).Repaint(s, time.Second))
 }
 
 func TestWaitForRepaintPartial(t *testing.T) {
 	s := screen.New(3, 4)
 	_, e := s.Write([]byte("\x1b[2J\x1b[1;1Halfa\x1b[2;1Hbrav"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	f := screen_tester.New(t).Repaint(s, 20*time.Millisecond)
 	assert.FatalNotNil(t, f)
 	assert.True(t, timeout.Is(f))
@@ -33,7 +33,7 @@ func TestWaitForRepaintPartial(t *testing.T) {
 func TestWaitForRepaintAfterClear(t *testing.T) {
 	s := screen.New(3, 4)
 	_, e := s.Write([]byte("\x1b[1;1Halfa\x1b[2;1Hbrav\x1b[3;1Hchar\x1b[2J"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	f := screen_tester.New(t).Repaint(s, 20*time.Millisecond)
 	assert.FatalNotNil(t, f)
 	assert.String(
@@ -46,7 +46,7 @@ func TestWaitForRepaintAfterClear(t *testing.T) {
 func TestWaitForRepaintAfterScroll(t *testing.T) {
 	s := screen.New(3, 4)
 	_, e := s.Write([]byte("\x1b[1;1Halfa\x1b[2;1Hbrav\x1b[3;1Hxy\r\n"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	f := screen_tester.New(t).Repaint(s, 20*time.Millisecond)
 	assert.FatalNotNil(t, f)
 	assert.String(

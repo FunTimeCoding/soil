@@ -3,7 +3,7 @@ package security_tester
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/installed"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/installed_package"
 	vulnerabilityConstant "github.com/funtimecoding/soil/pkg/vulnerability/constant"
 	"time"
 )
@@ -56,28 +56,28 @@ func (o *Tester) KernelFleet() *Tester {
 		"kilo",
 		"bookworm",
 		"9.1.0-35-amd64",
-		*installed.New(
+		*installed_package.New(
 			"linux-image-9.1.0-35-amd64",
 			"9.1.137-1",
 			"linux-signed-amd64",
 			"9.1.137+1",
 			"",
 		),
-		*installed.New(
+		*installed_package.New(
 			"linux-image-9.1.0-37-amd64",
 			"9.1.140-1",
 			"linux-signed-amd64",
 			"9.1.140+1",
 			"",
 		),
-		*installed.New(
+		*installed_package.New(
 			"linux-image-amd64",
 			"9.1.140-1",
 			"linux-signed-amd64",
 			"9.1.140+1",
 			"9.1.150-1",
 		),
-		*installed.New(
+		*installed_package.New(
 			"linux-libc-dev",
 			"9.1.100-1",
 			constant.KernelSource,
@@ -89,14 +89,14 @@ func (o *Tester) KernelFleet() *Tester {
 		"lima",
 		"bookworm",
 		"9.12.38+deb12-amd64",
-		*installed.New(
+		*installed_package.New(
 			"linux-image-9.12.38+deb12-amd64",
 			"9.12.38-1~bpo12+1",
 			"linux-signed-amd64",
 			"9.12.38+1~bpo12+1",
 			"",
 		),
-		*installed.New(
+		*installed_package.New(
 			"linux-image-amd64",
 			"9.12.38-1~bpo12+1",
 			"linux-signed-amd64",
@@ -108,14 +108,14 @@ func (o *Tester) KernelFleet() *Tester {
 		"mike",
 		"bookworm",
 		"9.1.0-40-amd64",
-		*installed.New(
+		*installed_package.New(
 			"linux-image-9.1.0-40-amd64",
 			"9.1.150-1",
 			"linux-signed-amd64",
 			"9.1.150+1",
 			"",
 		),
-		*installed.New(
+		*installed_package.New(
 			"linux-libc-dev",
 			"9.1.100-1",
 			constant.KernelSource,
@@ -127,7 +127,7 @@ func (o *Tester) KernelFleet() *Tester {
 		"november",
 		"bookworm",
 		"9.12.48+deb12-amd64",
-		*installed.New(
+		*installed_package.New(
 			"linux-image-9.12.48+deb12-amd64",
 			"9.12.48-1~bpo12+1",
 			"linux-signed-amd64",
@@ -139,7 +139,7 @@ func (o *Tester) KernelFleet() *Tester {
 		"oscar",
 		"bullseye",
 		"9.1.0-0.deb11.21-amd64",
-		*installed.New(
+		*installed_package.New(
 			"linux-image-9.1.0-0.deb11.21-amd64",
 			"9.1.90-1~bpo11+1",
 			"linux-signed-amd64",
@@ -151,7 +151,7 @@ func (o *Tester) KernelFleet() *Tester {
 		"papa",
 		"bookworm",
 		"9.1.0-99-amd64",
-		*installed.New(
+		*installed_package.New(
 			"linux-image-9.1.0-35-amd64",
 			"9.1.137-1",
 			"linux-signed-amd64",

@@ -13,14 +13,16 @@ func New(
 	r face.Reporter,
 	t face.Recorder,
 	l *logger.Logger,
-	signOn bool,
+	authentication bool,
 ) *Server {
 	result := &Server{
-		logger:   l,
-		server:   server.New(constant.Identity, r).WithRecorder(t).WithLogger(l).Server(),
-		service:  v,
-		reporter: r,
-		signOn:   signOn,
+		logger: l,
+		server: server.New(constant.Identity, r).WithRecorder(t).WithLogger(
+			l,
+		).Server(),
+		service:        v,
+		reporter:       r,
+		authentication: authentication,
 	}
 	result.register()
 

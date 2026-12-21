@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/recovery"
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/lifecycle/cancel_scope"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 )
 
@@ -18,11 +19,8 @@ func New(
 	l *logger.Logger,
 	r face.Reporter,
 ) *Watcher {
-	x, cancel := context.WithCancel(context.Background())
-
 	return &Watcher{
-		context:     x,
-		cancel:      cancel,
+		scope:       cancel_scope.New(),
 		rescan:      rescan,
 		sync:        sync,
 		directories: directories,

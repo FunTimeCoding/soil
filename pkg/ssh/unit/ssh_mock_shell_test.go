@@ -13,14 +13,14 @@ func TestMockShellStreamShown(t *testing.T) {
 	m.SetStream([]byte("alfa\r\nbravo"))
 	s := screen.New(3, 10)
 	h, e := m.Shell(s)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"alfa", "bravo", ""}, s.Lines())
-	assert.FatalOnError(t, h.Send([]byte("charlie")))
+	assert.NoError(t, h.Send([]byte("charlie")))
 	h.Close()
 	assert.Count(t, 1, m.Shells)
 	assert.String(t, "charlie", string(m.Shells[0].Sent[0]))
 	assert.Integer(t, 1, m.Shells[0].Closed)
-	assert.FatalOnError(t, m.Shells[0].Output([]byte("\r\ndelta")))
+	assert.NoError(t, m.Shells[0].Output([]byte("\r\ndelta")))
 	assert.Strings(t, []string{"alfa", "bravo", "delta"}, s.Lines())
 }
 

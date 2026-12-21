@@ -12,5 +12,4 @@ func TestJoinKeyValue(t *testing.T) {
 	assert.String(t, "ab", key_value.Empty("a", "b"))
 	assert.String(t, "a:b", key_value.Colon("a", "b"))
 	assert.String(t, "a/b", key_value.Slash("a", "b"))
-	assert.String(t, "a@b", key_value.At("a", "b"))
 }

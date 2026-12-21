@@ -62,7 +62,7 @@ func TestInteger64(t *testing.T) {
 }
 
 func TestNil(t *testing.T) {
-	assert.FatalOnError(t, nil)
+	assert.NoError(t, nil)
 }
 
 func TestNotEmpty(t *testing.T) {
@@ -180,36 +180,36 @@ func TestErrorIs(t *testing.T) {
 }
 
 func TestFatalOnError(t *testing.T) {
-	assert.FatalOnError(t, nil)
+	assert.NoError(t, nil)
 }
 
-func TestSkipOnOutageSkipsTimeout(t *testing.T) {
+func TestSkipOutageSkipsTimeout(t *testing.T) {
 	r := skip_recorder.New(t)
-	assert.SkipOnOutage(r, context.DeadlineExceeded)
+	assert.SkipOutage(r, context.DeadlineExceeded)
 	assert.True(t, r.Skipped())
 }
 
-func TestSkipOnOutageLetsOtherErrorsThrough(t *testing.T) {
+func TestSkipOutageLetsOtherErrorsThrough(t *testing.T) {
 	r := skip_recorder.New(t)
-	assert.SkipOnOutage(r, nil)
-	assert.SkipOnOutage(r, errors.New("unexpected status: 500"))
+	assert.SkipOutage(r, nil)
+	assert.SkipOutage(r, errors.New("unexpected status: 500"))
 	assert.False(t, r.Skipped())
 }
 
 func TestSkipUnlessDialableLetsListeningHostThrough(t *testing.T) {
 	l, e := net.Listen(systemConstant.Transmission, "127.0.0.1:0")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	r := skip_recorder.New(t)
 	assert.SkipUnlessDialable(r, l.Addr().String())
-	assert.FatalOnError(t, l.Close())
+	assert.NoError(t, l.Close())
 	assert.False(t, r.Skipped())
 }
 
 func TestSkipUnlessDialableSkipsClosedPort(t *testing.T) {
 	l, e := net.Listen(systemConstant.Transmission, "127.0.0.1:0")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	address := l.Addr().String()
-	assert.FatalOnError(t, l.Close())
+	assert.NoError(t, l.Close())
 	r := skip_recorder.New(t)
 	assert.SkipUnlessDialable(r, address)
 	assert.True(t, r.Skipped())
@@ -217,10 +217,10 @@ func TestSkipUnlessDialableSkipsClosedPort(t *testing.T) {
 
 func TestSkipUnlessDialableCachesDialResult(t *testing.T) {
 	l, e := net.Listen(systemConstant.Transmission, "127.0.0.1:0")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	address := l.Addr().String()
 	assert.SkipUnlessDialable(t, address)
-	assert.FatalOnError(t, l.Close())
+	assert.NoError(t, l.Close())
 	r := skip_recorder.New(t)
 	assert.SkipUnlessDialable(r, address)
 	assert.False(t, r.Skipped())

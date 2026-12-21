@@ -7,7 +7,7 @@ func (o *Tester) SessionRefusal(identifier string) string {
 	r := o.Store.GetSession(identifier)
 	assert.FatalNotNil(o.t, r)
 	result, e := o.Session.EmptyRefusal(r)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	assert.FatalNotNil(o.t, result)
 
 	return result.Error()

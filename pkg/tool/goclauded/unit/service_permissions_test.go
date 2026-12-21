@@ -122,7 +122,7 @@ func TestPermissionsRankBlockersOfLastWeek(t *testing.T) {
 	)
 	x.Store.SetClock(permission_tester.Now())
 	r, e := x.Transcript.Permissions(7)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 7, r.Days)
 	assert.Integer(t, 2, r.Sessions)
 	assert.Integer(t, 6, r.Prompts)
@@ -179,7 +179,7 @@ func TestPermissionsMergeEverySettingsFile(t *testing.T) {
 	)
 	x.Store.SetClock(permission_tester.Now())
 	r, e := x.Transcript.Permissions(7)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 2, r.Cleared)
 	assert.Count(t, 0, r.Rows)
 }
@@ -189,7 +189,7 @@ func TestPermissionsScratchCoversAdditionalDirectoriesNotSystemTemporary(t *test
 	x := service_tester.New(t)
 	project := t.TempDir()
 	other := t.TempDir()
-	assert.FatalOnError(t, os.MkdirAll(filepath.Join(other, "tmp"), 0o755))
+	assert.NoError(t, os.MkdirAll(filepath.Join(other, "tmp"), 0o755))
 	permission_tester.New(t).Settings(
 		project,
 		"settings.local.json",
@@ -223,7 +223,7 @@ func TestPermissionsScratchCoversAdditionalDirectoriesNotSystemTemporary(t *test
 
 	x.Store.SetClock(permission_tester.Now())
 	r, e := x.Transcript.Permissions(7)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, r.Cleared)
 	assert.Count(t, 1, r.Rows)
 	assert.String(t, "(redirect outside scratch)", r.Rows[0].Blocker)
@@ -274,7 +274,7 @@ func TestPermissionsRowNamesItsNewestDistinctCommands(t *testing.T) {
 
 	x.Store.SetClock(permission_tester.Now())
 	r, e := x.Transcript.Permissions(7)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, r.Rows)
 	assert.Integer(t, 5, r.Rows[0].Prompts)
 	assert.String(t, "bashMiss:too-complex", r.Rows[0].Reason)
@@ -294,7 +294,7 @@ func TestPermissionsRefuseUnreadableSettingsFile(t *testing.T) {
 		"settings.local.json",
 		"Bash(ls:*)",
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.WriteFile(
 			filepath.Join(project, ".claude", "settings.json"),
@@ -354,6 +354,6 @@ func TestPermissionsBreakReasonTieAlphabetically(t *testing.T) {
 	)
 	x.Store.SetClock(permission_tester.Now())
 	r, e := x.Transcript.Permissions(7)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "bashMiss:no-rule-match", r.Rows[0].Reason)
 }

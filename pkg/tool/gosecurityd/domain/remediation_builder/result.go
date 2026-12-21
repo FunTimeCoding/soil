@@ -2,7 +2,7 @@ package remediation_builder
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/flag"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/flag"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/affected_count"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/remediation_result"
 	"slices"

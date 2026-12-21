@@ -17,7 +17,7 @@ func TestMissingAuthorityAnswersNotFoundQuietly(t *testing.T) {
 		t.Context(),
 		constant.FixtureClusterAuthority,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, r.StatusCode())
 	assert.FatalNotNil(t, r.JSON404)
 	assert.StringContains(t, "not found", r.JSON404.Error)
@@ -27,7 +27,7 @@ func TestMissingAuthorityAnswersNotFoundQuietly(t *testing.T) {
 func TestRootBeforeCreationAnswersNotFoundQuietly(t *testing.T) {
 	s := base.New(t)
 	r, e := s.GeneratedClient().GetRootWithResponse(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, r.StatusCode())
 	assert.NotNil(t, r.JSON404)
 	assert.Count(t, 0, s.Reporter.Events())
@@ -38,7 +38,7 @@ func TestRootFaultIsCapturedAsServerError(t *testing.T) {
 	c := s.GeneratedClient()
 	s.Daemon().Close()
 	r, e := c.GetRootWithResponse(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusInternalServerError, r.StatusCode())
 	assert.Count(t, 1, s.Reporter.Events())
 }
@@ -105,9 +105,9 @@ func TestRevokingTwiceAnswersNotFoundQuietly(t *testing.T) {
 	assert.FatalNotNil(t, issued.JSON200)
 	serial := issued.JSON200.Serial
 	_, e := c.PostRevocationWithResponse(t.Context(), serial)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	r, f := c.PostRevocationWithResponse(t.Context(), serial)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, http.StatusNotFound, r.StatusCode())
 	assert.Count(t, 0, s.Reporter.Events())
 }

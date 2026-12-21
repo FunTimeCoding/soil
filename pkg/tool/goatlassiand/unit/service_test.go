@@ -8,7 +8,7 @@ import (
 
 func TestReplaceUniqueSingleMatch(t *testing.T) {
 	result, e := service.ReplaceUnique("Hello world", "world", "there")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "Hello there", result)
 }
 
@@ -44,7 +44,7 @@ func TestReplaceUniqueMatchAtStart(t *testing.T) {
 		"## Heading",
 		"## New Heading",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "## New Heading\n\nBody text", result)
 }
 
@@ -54,7 +54,7 @@ func TestReplaceUniqueMatchAtEnd(t *testing.T) {
 		"Last line",
 		"Final line",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "First paragraph\n\nFinal line", result)
 }
 
@@ -64,7 +64,7 @@ func TestReplaceUniqueMultilineOldText(t *testing.T) {
 		"- Alfa\n- Bravo",
 		"- Charlie\n- Delta\n- Echo",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "# Title\n\n- Charlie\n- Delta\n- Echo\n\nEnd", result)
 }
 
@@ -74,7 +74,7 @@ func TestReplaceUniqueWithEmpty(t *testing.T) {
 		" Remove this.",
 		"",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "Keep this. Keep that.", result)
 }
 
@@ -84,7 +84,7 @@ func TestReplaceUniqueSectionWithContent(t *testing.T) {
 		"Before\n\nAfter",
 		"Before\n\nNew middle section\n\nAfter",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "Before\n\nNew middle section\n\nAfter", result)
 }
 
@@ -94,6 +94,6 @@ func TestReplaceUniqueByContext(t *testing.T) {
 		"the cat",
 		"a dog",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "a dog sat on the mat", result)
 }

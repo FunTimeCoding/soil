@@ -12,7 +12,7 @@ func (c *Client) MustIssue(
 	q *issue_query.Query,
 ) *issue.Issue {
 	result, e := c.Issue(x, q)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -1,14 +1,16 @@
 package reply_consumer
 
-func (c *Consumer) loop() {
+import "context"
+
+func (c *Consumer) loop(y context.Context) {
 	defer close(c.done)
 
 	for {
 		select {
-		case <-c.stop:
+		case <-y.Done():
 			return
 		case r := <-c.queue:
-			c.recovery.Run(func() { c.settle(c.handle(c.context, r)) })
+			c.recovery.RunContext(y, func() { c.settle(c.handle(y, r)) })
 		}
 	}
 }

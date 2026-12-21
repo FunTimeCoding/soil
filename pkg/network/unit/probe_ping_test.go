@@ -24,7 +24,7 @@ func TestPingUnresolvableHostFailure(t *testing.T) {
 		"nonexistent.invalid",
 		1,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 0, r.Sent)
 	assert.StringContains(t, "nonexistent.invalid", r.Failure)
 }

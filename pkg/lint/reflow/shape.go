@@ -8,7 +8,7 @@ import (
 
 func shape(document ast.Node) []string {
 	var result []string
-	errors.PanicOnError(
+	errors.Panic(
 		ast.Walk(
 			document,
 			func(

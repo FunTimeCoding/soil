@@ -12,7 +12,7 @@ func (c *Client) Query(
 	o ...v2.CollectionQueryOption,
 ) v2.QueryResult {
 	result, e := l.Query(x, o...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

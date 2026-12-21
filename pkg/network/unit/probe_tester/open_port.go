@@ -14,7 +14,7 @@ func (o *Tester) OpenPort() int {
 		constant.StreamNetwork,
 		net.JoinHostPort(constant.LocalhostAddressString, "0"),
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	o.t.Cleanup(func() { errors.LogClose(l) })
 
 	return network.SplitPort(l.Addr().String())

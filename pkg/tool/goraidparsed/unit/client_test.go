@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/reported"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
-	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/parser/mock_parser"
+	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/external/top_stats_program/mock_parser"
 	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/unit/service_tester"
 	"path/filepath"
@@ -21,10 +21,10 @@ func TestGenerateReturnsReport(t *testing.T) {
 		[]string{service_tester.Input(t, "charlie.zevtc")},
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, strings.HasPrefix(filepath.Base(result.Path), "ONYX Log "))
 	assert.Integer(t, 2, result.TidCount)
-	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
 }
 
 func TestMissingInputFileIsNotFound(t *testing.T) {

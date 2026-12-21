@@ -52,12 +52,12 @@ func TestLightAddsAndClearsToggle(t *testing.T) {
 	s := service_tester.New(t)
 	s.Check("session-1")
 	_, e := s.Label.Light("session-1", "curl", true)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := s.Label.Light("session-1", constant.GitWriteToggle, true)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "curl,git-write", s.Labelled(constant.AllowLabel))
 	_, g := s.Label.Light("session-1", "curl", false)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.String(t, "git-write", s.Labelled(constant.AllowLabel))
 }
 

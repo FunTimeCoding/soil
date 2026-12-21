@@ -11,7 +11,7 @@ func (s *Store) UpdateCompletionSummary(
 	topic string,
 	message string,
 ) {
-	errors.PanicOnError(
+	errors.Panic(
 		s.database.Model(completion.Stub()).
 			Where(
 				"session_identifier = ? AND topic = ?",

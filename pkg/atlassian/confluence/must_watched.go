@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustWatched(x context.Context) []*page.Page {
 	result, e := c.Watched(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

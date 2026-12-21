@@ -8,7 +8,7 @@ import (
 
 func Heartbeat(c *client.Config) *heartbeat.Client {
 	result, e := heartbeat.NewClient(c)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

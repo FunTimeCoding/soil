@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustSeries(x context.Context) v1.TSDBResult {
 	result, e := c.Series(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

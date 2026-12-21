@@ -63,6 +63,29 @@ only through `pkg/relational` - `pkg/postgres` is the client for databases a
 daemon inspects. There is one store per consistency boundary, and a
 transaction stays within one store (`service-tool/daemon.md`, Stores).
 
+A read that spans statements - a `Preload`, which reads each relation in its
+own query, or several queries whose answers must agree - runs through
+`go:pkg/relational.ReadSnapshot`, so a write committing between its statements
+cannot pair a row with a relation that is gone. It is one read-only
+transaction: `REPEATABLE READ` on Postgres, a deferred transaction under WAL on
+SQLite, which the driver opens without the write lock
+(`TestReadSnapshotMissesWriteBetweenItsStatements`).
+
+A write transaction runs through `go:pkg/relational.WriteSerializable`, once,
+at `SERIALIZABLE`: Postgres refuses a write that would have acted on a state a
+concurrent write changed, and the refusal - a serialization failure or a
+deadlock - comes back as `conflict`, which the surfaces answer as 409
+(`TestWriteSerializableAnswersSerializationFailureAsConflict`). The store does
+not retry: its closure is not the whole unit, the call that built its inputs
+is, so a caller repeats the call. SQLite's immediate transactions already
+serialize writes.
+
+A write reads its arguments and never writes into them: it builds its rows from
+copies inside the transaction and returns what it stored, so a rolled-back
+write leaves the caller holding exactly what it passed in, never a key of a row
+that was never committed (`TestPutSystemLeavesArgumentsUntouched`). A check
+that guards a write - a name not yet taken - runs inside the same transaction.
+
 The daemon's `<path>/migrate/` package has a single `AutoMigrate(d *gorm.DB)`
 that runs before the stores are built, so schema history stays out of the
 store. Tests build the same way on `lite.NewMemory()` (`testing/README.md`).

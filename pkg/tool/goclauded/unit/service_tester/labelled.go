@@ -5,7 +5,7 @@ import "github.com/funtimecoding/soil/pkg/assert"
 func (o *Tester) Labelled(key string) string {
 	o.t.Helper()
 	value, e := o.Label.GetLabel("session-1", key)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return value
 }

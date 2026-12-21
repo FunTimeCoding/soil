@@ -33,8 +33,8 @@ func TestPollCountsFailuresPerSource(t *testing.T) {
 		r,
 	)
 	defer w.Close()
-	w.Poll()
-	assert.FatalOnError(
+	w.Poll(t.Context())
+	assert.NoError(
 		t,
 		testutil.GatherAndCompare(
 			y,
@@ -71,6 +71,6 @@ func TestPollReportsNothingForAwayPeer(t *testing.T) {
 		r,
 	)
 	defer w.Close()
-	w.Poll()
+	w.Poll(t.Context())
 	assert.Count(t, 0, r.Events())
 }

@@ -42,7 +42,7 @@ func finishStack(
 			},
 		),
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	if len(refused) == 0 {
 		return

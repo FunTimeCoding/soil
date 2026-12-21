@@ -16,7 +16,7 @@ type alfa interface {
 func TestFailureReachesOnlyMethodItNames(t *testing.T) {
 	f := failure_tester.New()
 	f.Fail(f.Bravo, errors.New("bravo refused"))
-	assert.FatalOnError(t, f.Alfa())
+	assert.NoError(t, f.Alfa())
 	assert.String(t, "bravo refused", f.Bravo().Error())
 }
 
@@ -24,7 +24,7 @@ func TestFailureSetOnOneMockReachesNoOther(t *testing.T) {
 	f := failure_tester.New()
 	g := failure_tester.New()
 	f.Fail(f.Alfa, errors.New("alfa refused"))
-	assert.FatalOnError(t, g.Alfa())
+	assert.NoError(t, g.Alfa())
 }
 
 func TestMethodThroughInterfaceIsRefused(t *testing.T) {
@@ -35,7 +35,7 @@ func TestMethodThroughInterfaceIsRefused(t *testing.T) {
 
 func TestUnheldWaitAnswersItsFailure(t *testing.T) {
 	f := failure_tester.New()
-	assert.FatalOnError(t, f.Charlie(t.Context()))
+	assert.NoError(t, f.Charlie(t.Context()))
 	f.Fail(f.Charlie, errors.New("charlie refused"))
 	assert.String(t, "charlie refused", f.Charlie(t.Context()).Error())
 }
@@ -79,7 +79,7 @@ func TestReleasedMethodContinues(t *testing.T) {
 
 	select {
 	case e := <-answered:
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 	case <-time.After(time.Second):
 		t.Fatal("a released method did not answer")
 	}

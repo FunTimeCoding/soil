@@ -9,14 +9,16 @@ import (
 func spentValue(
 	p *packages.Package,
 	body *ast.BlockStmt,
+	r *ast.ReturnStmt,
 	e ast.Expr,
 ) bool {
 	switch v := ast.Unparen(e).(type) {
 	case *ast.Ident:
 		o, okay := p.TypesInfo.Uses[v].(*types.Var)
+		var s *Summaries
 
 		return okay && assignedOnce(p, body, o) &&
-			closes(p, body, o, nil)
+			s.closedBefore(p, body, r, o)
 	case *ast.CallExpr:
 		return callee(p, v) != nil
 	}

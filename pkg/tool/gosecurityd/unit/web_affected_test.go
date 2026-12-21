@@ -19,7 +19,7 @@ func TestAffectedSystemsAnswerOnPagesRestAndTools(t *testing.T) {
 	c := s.SecurityClient()
 	x := t.Context()
 	candidate := "8.6.1-1"
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.PutSystem(
 			x,
@@ -47,7 +47,7 @@ func TestAffectedSystemsAnswerOnPagesRestAndTools(t *testing.T) {
 		},
 	)
 	a, e := c.GetAffectedSystems(x, vulnerabilityConstant.FixtureIdentifier)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, a.Count.Upgrade)
 	assert.String(t, "hotel", a.Systems[0].System)
 	_, f := c.GetAffectedSystems(x, "bogus")

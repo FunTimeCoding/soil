@@ -8,7 +8,7 @@ import (
 
 func (o *Tester) Slowed(pause time.Duration) *Tester {
 	o.t.Helper()
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		o.database.Callback().Query().After("gorm:query").Register(
 			"history_tester:pause",

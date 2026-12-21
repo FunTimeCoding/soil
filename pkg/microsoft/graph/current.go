@@ -22,7 +22,7 @@ func (c *Client) current(
 	}
 
 	if !found {
-		return nil, not_configured.Format(constant.SignInMissing)
+		return nil, not_configured.Format(constant.AuthenticationMissing)
 	}
 
 	if c.token == nil || stored.RefreshToken != c.stored {

@@ -13,7 +13,7 @@ func (c *Client) Flows(x context.Context, namespace string) []kestra_api_client.
 		namespace,
 		constant.MainTenant,
 	).Execute()
-	errors.PanicOnWebError(r, e)
+	errors.PanicResponse(r, e)
 
 	return result
 }

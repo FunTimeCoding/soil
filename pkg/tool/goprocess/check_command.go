@@ -4,7 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/terminal"
-	"github.com/funtimecoding/soil/pkg/tool/goprocessd/procfile"
+	"github.com/funtimecoding/soil/pkg/tool/goprocessd/types/procfile_entry"
 	"github.com/spf13/cobra"
 	"sort"
 )
@@ -21,8 +21,10 @@ func checkCommand(
 			_ []string,
 		) {
 			procfilePath, e := m.Flags().GetString("file")
-			errors.PanicOnError(e)
-			entries, f := procfile.Parse(system.ResolvePath(work, procfilePath))
+			errors.Panic(e)
+			entries, f := procfile_entry.Parse(
+				system.ResolvePath(work, procfilePath),
+			)
 
 			if f != nil {
 				t.EmitDone(f)

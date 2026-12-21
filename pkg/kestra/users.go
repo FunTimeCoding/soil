@@ -8,7 +8,7 @@ import (
 
 func (c *Client) Users(x context.Context) []kestra_api_client.IAMUserControllerApiUserSummary {
 	result, r, e := c.client.UsersAPI.ListUsers(x).Page(0).Size(10).Execute()
-	errors.PanicOnWebError(r, e)
+	errors.PanicResponse(r, e)
 
 	return result.Results
 }

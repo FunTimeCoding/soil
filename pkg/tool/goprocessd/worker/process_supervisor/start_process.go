@@ -9,7 +9,5 @@ func (s *Supervisor) StartProcess(name string) error {
 		return e
 	}
 
-	s.spawn(p)
-
-	return nil
+	return s.spawn(p)
 }

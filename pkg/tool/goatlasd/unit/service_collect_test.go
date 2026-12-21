@@ -17,15 +17,15 @@ func TestCollectKeepsSourcesAfterFailingOne(t *testing.T) {
 	v.Kubernetes.Failure = errors.New("pod list refused")
 	collector_tester.AddProcess(v.Process, constant.FixtureService, true)
 	outcomes, e := v.Service.Collect(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 4, outcomes)
 	assert.Error(t, outcomes[0].Error)
-	assert.FatalOnError(t, outcomes[2].Error)
+	assert.NoError(t, outcomes[2].Error)
 	assert.Integer(t, 1, outcomes[2].Count)
 	workloads, f := v.Service.Workloads(
 		workload_filter.New().Source(constant.SourceProcess),
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, workloads)
 	assert.String(t, "echo", workloads[0].HostName)
 }
@@ -35,15 +35,15 @@ func TestCollectKeepsFailingSourceWorkloads(t *testing.T) {
 	v.SeedInventory()
 	collector_tester.AddProcess(v.Process, constant.FixtureService, true)
 	_, e := v.Service.Collect(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	v.Process.Failure = errors.New("process list refused")
 	outcomes, f := v.Service.Collect(t.Context())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Error(t, outcomes[2].Error)
 	workloads, g := v.Service.Workloads(
 		workload_filter.New().Source(constant.SourceProcess),
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 1, workloads)
 }
 
@@ -65,12 +65,12 @@ func TestCollectSightsLeases(t *testing.T) {
 		true,
 	)
 	outcomes, e := v.Service.Collect(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	last := outcomes[len(outcomes)-1]
 	assert.String(t, "gopnsensed", last.Source)
 	assert.True(t, last.Leases)
 	assert.Integer(t, 1, last.Count)
 	leases, f := v.Service.Leases(lease_filter.New().Host("delta"))
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, leases)
 }

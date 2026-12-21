@@ -6,8 +6,8 @@ import (
 	"time"
 )
 
-func (w *Watcher) gitTimes() (map[string]time.Time, map[string]bool) {
-	times, e := git.CommitTimes(context.Background(), w.seedDirectory)
+func (w *Watcher) gitTimes(y context.Context) (map[string]time.Time, map[string]bool) {
+	times, e := git.CommitTimes(y, w.seedDirectory)
 
 	if e != nil {
 		return nil, nil

@@ -18,13 +18,13 @@ func TestPostLogoutLocatorOnlyAtRegisteredOrigin(t *testing.T) {
 			nil,
 		),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	back := func(
 		client string,
 		locator string,
 	) string {
 		result, f := b.Service().PostLogoutLocator(client, locator)
-		assert.FatalOnError(t, f)
+		assert.NoError(t, f)
 
 		return result
 	}

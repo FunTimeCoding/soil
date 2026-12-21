@@ -2,7 +2,6 @@ package mattermost
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/errors/not_configured"
 	"github.com/mattermost/mattermost/server/public/model"
 )
 
@@ -10,9 +9,11 @@ func (c *Client) PostDefault(
 	x context.Context,
 	text string,
 ) (*model.Post, error) {
-	if c.channel == nil {
-		return nil, not_configured.Format("no default channel configured")
+	h, e := c.DefaultChannel(x)
+
+	if e != nil {
+		return nil, e
 	}
 
-	return c.PostSimple(x, c.channel, text)
+	return c.PostSimple(x, h, text)
 }

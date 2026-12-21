@@ -9,7 +9,7 @@ func WriteBytes(
 ) int {
 	w.WriteHeader(code)
 	result, e := w.Write(b)
-	PanicOnWriteError(e)
+	PanicWriteError(e)
 
 	return result
 }

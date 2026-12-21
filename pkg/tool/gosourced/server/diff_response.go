@@ -8,7 +8,7 @@ import (
 
 func diffResponse(
 	r *report.Report,
-	withText bool,
+	includeText bool,
 ) server.DiffResponse {
 	result := server.DiffResponse{
 		Counts:         []server.ClassCount{},
@@ -43,7 +43,7 @@ func diffResponse(
 			Target: location(e.Target),
 		}
 
-		if withText {
+		if includeText {
 			v.Text = entryText(e)
 		}
 

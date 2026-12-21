@@ -13,7 +13,7 @@ func (c *Client) MustRecentPosts(
 	limit int,
 ) []*post.Post {
 	result, e := c.RecentPosts(x, h, limit)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

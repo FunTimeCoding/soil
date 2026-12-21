@@ -24,17 +24,17 @@ func TestClientReadsCollectedWorkloads(t *testing.T) {
 		map[string]string{"app": "alloy"},
 	)
 	_, e := s.Service.Collect(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	c := client_tester.New(t, s, generativeConstant.ModelContextTestToken)
 	workloads, f := c.ListWorkloads(
 		t.Context(),
 		workload_filter.New().Host(constant.FixtureVirtualMachineNode),
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, workloads)
 	assert.String(t, "relay", workloads[0].Name)
 	places, g := c.ListHosts(t.Context())
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 2, places)
 }
 
@@ -56,13 +56,13 @@ func TestClientFiltersLeases(t *testing.T) {
 		false,
 	)
 	_, e := s.Service.Collect(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	c := client_tester.New(t, s, generativeConstant.ModelContextTestToken)
 	all, f := c.ListLeases(t.Context(), lease_filter.New())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 2, all)
 	unclaimed, g := c.ListLeases(t.Context(), lease_filter.New().Unclaimed())
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 1, unclaimed)
 	assert.String(t, "198.51.100.233", unclaimed[0].Address)
 }
@@ -73,7 +73,7 @@ func TestClientReachesDaemon(t *testing.T) {
 		base.New(t),
 		generativeConstant.ModelContextTestToken,
 	)
-	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
 }
 
 func TestClientRefusesWrongToken(t *testing.T) {

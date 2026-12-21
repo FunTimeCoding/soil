@@ -23,9 +23,9 @@ func TestEveryToolIsRegistered(t *testing.T) {
 
 func TestCheckCertificateThroughToolsReportsFailure(t *testing.T) {
 	l, e := net.Listen("tcp", "127.0.0.1:0")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	port := l.Addr().(*net.TCPAddr).Port
-	assert.FatalOnError(t, l.Close())
+	assert.NoError(t, l.Close())
 	answer := base.New(t).Tools().MustCallTool(
 		constant.CheckCertificate,
 		map[string]any{
@@ -90,7 +90,7 @@ func TestRenewalThroughToolsNamesPredecessor(t *testing.T) {
 		constant.HostParameter:       []any{constant.FixtureHost},
 	}
 	var predecessor server.CertificateResponse
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		json.Unmarshal(
 			[]byte(c.MustCallTool(constant.IssueCertificate, issue)),
@@ -270,7 +270,7 @@ func TestDeliveredPairSatisfiesGosecret(t *testing.T) {
 		),
 	)
 	result, e := gosecret.EncodeSecret(manifest)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, result.InSync)
 }
 
@@ -331,7 +331,7 @@ func TestRenewalThroughFormNamesPredecessor(t *testing.T) {
 	s.Submit(constant.CreateAuthorityPath, base.ClusterValues())
 	s.Submit(constant.IssueCertificatePath, base.LeafValues())
 	var issued []server.CertificateResponse
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		json.Unmarshal(
 			[]byte(
@@ -360,7 +360,7 @@ func TestRenewalThroughFormNamesPredecessor(t *testing.T) {
 		s.Submit(constant.IssueCertificatePath, renewal),
 	)
 	var both []server.CertificateResponse
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		json.Unmarshal(
 			[]byte(

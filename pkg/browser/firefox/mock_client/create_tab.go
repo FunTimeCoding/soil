@@ -1,8 +1,11 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/browser/firefox/tab"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/browser/firefox/tab"
+)
 
-func (c *Client) CreateTab(l string) (*tab.Tab, error) {
+func (c *Client) CreateTab(x context.Context, l string) (*tab.Tab, error) {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

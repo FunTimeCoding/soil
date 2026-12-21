@@ -9,6 +9,6 @@ import (
 
 func TestMain(m *testing.M) {
 	code := m.Run()
-	errors.PanicOnError(os.RemoveAll(service_tester.IndexDirectory()))
+	errors.Panic(os.RemoveAll(service_tester.IndexDirectory()))
 	os.Exit(code)
 }

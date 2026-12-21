@@ -10,5 +10,5 @@ func (c *Client) MustDeleteTag(
 	project int64,
 	name string,
 ) {
-	errors.PanicOnError(c.DeleteTag(x, project, name))
+	errors.Panic(c.DeleteTag(x, project, name))
 }

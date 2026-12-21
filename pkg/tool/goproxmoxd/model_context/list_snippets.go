@@ -19,7 +19,7 @@ func (s *Server) ListSnippets(
 		return s.answer(x, e)
 	}
 
-	entries, e := s.service.ListSnippets(instance)
+	entries, e := s.service.ListSnippets(x, instance)
 
 	if e != nil {
 		return s.answer(x, e)

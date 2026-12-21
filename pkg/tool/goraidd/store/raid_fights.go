@@ -7,7 +7,7 @@ import (
 
 func (s *Store) RaidFights(raidIdentifier int) []fight.Fight {
 	var fights []fight.Fight
-	errors.PanicOnError(
+	errors.Panic(
 		s.mapper.
 			Where("raid_id = ?", raidIdentifier).
 			Order("timestamp ASC").

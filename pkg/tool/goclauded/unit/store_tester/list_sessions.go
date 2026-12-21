@@ -7,7 +7,7 @@ import (
 
 func (o *Tester) ListSessions() []session.Session {
 	result, e := o.Store.ListSessions()
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

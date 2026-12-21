@@ -13,7 +13,7 @@ import (
 
 func TestClientCoversEveryOperation(t *testing.T) {
 	s, e := server.GetSpec()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	methods := reflect.TypeFor[face.Client]()
 	var missing []string
 

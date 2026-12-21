@@ -34,7 +34,7 @@ func TestCostCarriesItsWindowAndFlagsUnknownModel(t *testing.T) {
 		context.Background(),
 		&client.GetCostParams{Days: &days},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 200, r.StatusCode())
 	assert.Integer(t, 2, r.JSON200.Days)
 	assert.FatalNotNil(t, r.JSON200.Models)
@@ -73,7 +73,7 @@ func TestSessionDetailFlagsUnknownModel(t *testing.T) {
 		context.Background(),
 		"echo",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 200, r.StatusCode())
 	assert.FatalNotNil(t, r.JSON200.Usage)
 	unknown := map[string]bool{}
@@ -94,6 +94,6 @@ func TestEmptyCostStillCarriesItsWindow(t *testing.T) {
 		context.Background(),
 		&client.GetCostParams{Days: &days},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 3, r.JSON200.Days)
 }

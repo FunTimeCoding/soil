@@ -30,7 +30,7 @@ func TestPostMessageOverModelContext(t *testing.T) {
 			map[string]any{"channel_id": "5", "message": "hello"},
 		),
 	)
-	assert.Count(t, 1, o.Discord.MustRecentMessages(5, 10))
+	assert.Count(t, 1, o.Discord.MustRecentMessages(t.Context(), 5, 10))
 }
 
 func TestReplyToMissingMessageAnsweredQuietly(t *testing.T) {

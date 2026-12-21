@@ -10,13 +10,13 @@ func ConcatenateFiles(
 	files ...string,
 ) {
 	f, e := os.Create(output)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer errors.PanicClose(f)
 
 	for _, i := range files {
 		b, g := os.ReadFile(i)
-		errors.PanicOnError(g)
+		errors.Panic(g)
 		_, h := f.Write(b)
-		errors.PanicOnError(h)
+		errors.Panic(h)
 	}
 }

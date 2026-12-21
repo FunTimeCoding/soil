@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustPowerOutlets(x context.Context) []*power_outlet.Outlet {
 	result, e := c.PowerOutlets(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

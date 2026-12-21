@@ -16,7 +16,7 @@ func TestWhyChainPerTopEntry(t *testing.T) {
 		[]string{fixture.Path(systemConstant.SaltPath, "state")},
 		constant.DefaultEnvironments,
 	).Why("required")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "reached", r.Status)
 	assert.Any(
 		t,
@@ -43,7 +43,7 @@ func TestWhyDeadEntryChain(t *testing.T) {
 		[]string{fixture.Path(systemConstant.SaltPath, "state")},
 		constant.DefaultEnvironments,
 	).Why("stagingonly")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "unreached", r.Status)
 	assert.Any(
 		t,
@@ -64,7 +64,7 @@ func TestWhyPossible(t *testing.T) {
 		[]string{fixture.Path(systemConstant.SaltPath, "state")},
 		constant.DefaultEnvironments,
 	).Why("service.beta")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "possible", r.Status)
 	assert.Count(t, 0, r.Chains)
 }
@@ -74,7 +74,7 @@ func TestWhyOrphan(t *testing.T) {
 		[]string{fixture.Path(systemConstant.SaltPath, "state")},
 		constant.DefaultEnvironments,
 	).Why("orphan")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "unreached", r.Status)
 	assert.Count(t, 0, r.Chains)
 }

@@ -22,7 +22,7 @@ func TestRestSendWithoutDeliveryWakesNamedSession(t *testing.T) {
 			To:       &[]string{b.Name()},
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, r.JSON200.Immediate)
 }
 
@@ -39,7 +39,7 @@ func TestRestNotifyWithoutDeliveryStaysQueued(t *testing.T) {
 			Body:     "lima",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, r.JSON200.Immediate)
 }
 
@@ -53,7 +53,7 @@ func TestRestPulseWithoutDeliveryStaysQueued(t *testing.T) {
 		a.UUID,
 		client.PulseRequest{Body: "mike"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.False(t, r.JSON200.Immediate)
 }
 
@@ -75,7 +75,7 @@ func TestModelContextSendWithoutDeliveryWakesNamedSession(t *testing.T) {
 		b.Context,
 		&client.GetChannelParams{Callsign: b.Name()},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, r.JSON200.Entries)
 }
 

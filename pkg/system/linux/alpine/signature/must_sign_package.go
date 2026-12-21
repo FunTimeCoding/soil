@@ -10,5 +10,5 @@ func MustSignPackage(
 	privateKey *rsa.PrivateKey,
 	keyName string,
 ) {
-	errors.PanicOnError(SignPackage(apkPath, privateKey, keyName))
+	errors.Panic(SignPackage(apkPath, privateKey, keyName))
 }

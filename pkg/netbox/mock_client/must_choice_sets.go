@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustChoiceSets(x context.Context) []*choice_set.Set {
 	result, e := c.ChoiceSets(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

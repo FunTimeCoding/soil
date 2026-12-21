@@ -34,7 +34,7 @@ func GeneratedClient(
 			web.BearerEditor(generativeConstant.ModelContextTestToken),
 		),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	return c, v.Reporter
 }

@@ -13,6 +13,6 @@ func (r *Run) Launch(
 	e := c.Start()
 
 	if r.Panic {
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 }

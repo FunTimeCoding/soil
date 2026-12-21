@@ -13,7 +13,7 @@ func Capture(
 	t.Helper()
 	original := os.Stdout
 	reader, writer, e := os.Pipe()
-	FatalOnError(t, e)
+	NoError(t, e)
 	os.Stdout = writer
 	done := make(chan string)
 	go func() {
@@ -21,9 +21,9 @@ func Capture(
 	}()
 	f()
 	os.Stdout = original
-	FatalOnError(t, writer.Close())
+	NoError(t, writer.Close())
 	result := <-done
-	FatalOnError(t, reader.Close())
+	NoError(t, reader.Close())
 
 	return result
 }

@@ -9,12 +9,12 @@ import (
 func (o *Tester) Unreadable(directory string) {
 	o.t.Helper()
 	aside := join.Empty(directory, ".aside")
-	assert.FatalOnError(o.t, os.Rename(directory, aside))
-	assert.FatalOnError(o.t, os.WriteFile(directory, nil, 0o644))
+	assert.NoError(o.t, os.Rename(directory, aside))
+	assert.NoError(o.t, os.WriteFile(directory, nil, 0o644))
 	o.t.Cleanup(
 		func() {
-			assert.FatalOnError(o.t, os.Remove(directory))
-			assert.FatalOnError(o.t, os.Rename(aside, directory))
+			assert.NoError(o.t, os.Remove(directory))
+			assert.NoError(o.t, os.Rename(aside, directory))
 		},
 	)
 }

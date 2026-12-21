@@ -31,7 +31,7 @@ func (c *Client) Search(
 				Query:  query,
 			},
 		)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 		result = append(result, alert.NewSlice(page.Alerts, p, c.Verbose)...)
 
 		if len(page.Alerts) < constant.OpsgeniePageLimit {

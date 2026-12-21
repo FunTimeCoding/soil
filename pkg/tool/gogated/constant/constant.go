@@ -44,7 +44,7 @@ const (
 	AccountLabel             = "Mail or account"
 	LocalRejectedMessage     = "No local account with those credentials"
 	DirectoryRejectedMessage = "The directory rejected those credentials"
-	DirectoryAwayMessage     = "The directory can't be reached right now. Try again shortly, or sign in with a local account."
+	DirectoryAwayMessage     = "The directory can't be reached right now. Try again shortly, or log in with a local account."
 
 	LoginSessionTimeToLive     = 5 * time.Minute
 	CleanInterval              = time.Minute
@@ -124,7 +124,7 @@ const (
 	PasskeyHandleLength = 64
 	PasskeyHandleKind   = "passkey_handle"
 	UserKind            = "user"
-	LoginSessionGone    = "the sign-in expired - start again from the service"
+	LoginSessionGone    = "the login expired - start again from the service"
 
 	PasskeyBeginPath       = "/authorize/passkey/begin"
 	PasskeyFinishPath      = "/authorize/passkey/finish"
@@ -136,7 +136,7 @@ const (
 	PasskeyFailureIdentifier = "passkey-failure"
 	MediationParameter       = "mediation"
 	PasskeyAutocomplete      = "username webauthn"
-	PasskeyButtonLabel       = "Sign in with a passkey"
+	PasskeyButtonLabel       = "Log in with a passkey"
 
 	PasskeyKind                       = "passkey"
 	PasskeysTitle                     = "Passkeys"

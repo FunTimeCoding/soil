@@ -13,7 +13,7 @@ func hasGoFiles(
 	relative string,
 ) bool {
 	entries, e := os.ReadDir(filepath.Join(directory, relative))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	for _, entry := range entries {
 		if !entry.IsDir() &&

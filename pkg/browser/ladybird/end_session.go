@@ -10,9 +10,12 @@ import (
 	"net/http"
 )
 
-func (c *Client) endSession(session string) error {
+func (c *Client) endSession(
+	x context.Context,
+	session string,
+) error {
 	r, e := c.driverRequester().Send(
-		context.Background(),
+		x,
 		request.New(
 			http.MethodDelete,
 			join.Slash([]string{constant.LadybirdSessionRoute, session}),

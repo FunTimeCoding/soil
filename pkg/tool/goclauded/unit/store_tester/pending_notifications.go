@@ -9,7 +9,7 @@ func (o *Tester) PendingNotifications(
 	sessionIdentifier string,
 ) []notification.Notification {
 	result, e := o.Store.PendingNotifications(sessionIdentifier)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

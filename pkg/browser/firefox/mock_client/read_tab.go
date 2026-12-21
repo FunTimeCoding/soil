@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/browser/firefox/content"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/browser/firefox/content"
+)
 
 func (c *Client) ReadTab(
+	x context.Context,
 	identifier int,
 	_ bool,
 ) (*content.Content, error) {

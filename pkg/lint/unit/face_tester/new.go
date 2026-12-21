@@ -21,7 +21,7 @@ func New(t *testing.T) *Tester {
 	o := option.New(directory, build_tag.Discover(os.DirFS(directory)))
 	o.Strict = true
 	result, _, e := resolve.Load(o, goModConstant.AllPackages)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	loaded := resolve.PreferTestVariants(result)
 	var model *types.Named
 

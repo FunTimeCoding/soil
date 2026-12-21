@@ -7,7 +7,7 @@ import (
 )
 
 func New(d *gorm.DB) *Store {
-	errors.PanicOnError(d.AutoMigrate(record.Stub()))
+	errors.Panic(d.AutoMigrate(record.Stub()))
 
 	return &Store{database: d}
 }

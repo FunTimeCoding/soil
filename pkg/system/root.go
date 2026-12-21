@@ -7,7 +7,7 @@ import (
 
 func Root(name string) *os.Root {
 	result, e := os.OpenRoot(name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -2,11 +2,11 @@ package service
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
-func (s *Service) reindexRewritten(x context.Context, identifiers []int64) ([]*record.Memory, error) {
-	var result []*record.Memory
+func (s *Service) reindexRewritten(x context.Context, identifiers []int64) ([]*memory_record.Memory, error) {
+	var result []*memory_record.Memory
 
 	for _, identifier := range identifiers {
 		m, e := s.store.GetMemory(identifier)

@@ -16,8 +16,8 @@ func Load(root string) *Configuration {
 		return result
 	}
 
-	errors.PanicOnError(e)
-	errors.PanicOnError(yaml.Unmarshal(b, result))
+	errors.Panic(e)
+	errors.Panic(yaml.Unmarshal(b, result))
 
 	return result
 }

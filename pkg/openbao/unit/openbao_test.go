@@ -12,7 +12,7 @@ import (
 func TestHealthNeedsNoLogin(t *testing.T) {
 	r := openbao_server.New(t)
 	s, e := openbao_tester.New(t, r, "alfa-jwt").Health(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, s.Initialized)
 	assert.False(t, s.Sealed)
 	assert.String(t, "2.7.1", s.Version)
@@ -34,9 +34,9 @@ func TestLoginHappensOnceAndCarriesToken(t *testing.T) {
 	c := openbao_tester.New(t, s, "alfa-jwt")
 	defer c.Close()
 	_, e := c.List(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := c.Read(t.Context(), "alfa/bravo")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 1, s.Logins())
 	assert.Strings(t, []string{"", "alfa-token", "alfa-token"}, s.Tokens())
 }
@@ -54,7 +54,7 @@ func TestListSortsKeys(t *testing.T) {
 		t.Context(),
 		"alfa",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"bravo", "charlie/"}, keys)
 }
 
@@ -63,7 +63,7 @@ func TestListOfMissingPathIsEmpty(t *testing.T) {
 		t.Context(),
 		"missing",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, keys)
 }
 
@@ -72,7 +72,7 @@ func TestReadReturnsEveryKey(t *testing.T) {
 		t.Context(),
 		"alfa/bravo",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(t, map[string]string{"DELTA": "echo", "FOXTROT": "golf"}, values)
 }
 
@@ -86,7 +86,7 @@ func TestReadOfMissingSecretIsNotFound(t *testing.T) {
 
 func TestPutSendsValuesAsSecretBody(t *testing.T) {
 	s := openbao_server.New(t)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		openbao_tester.New(t, s, "alfa-jwt").Put(
 			t.Context(),

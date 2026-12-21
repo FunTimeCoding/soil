@@ -12,7 +12,7 @@ func TestBackupDirectoryComesFromEnvironment(t *testing.T) {
 	t.Setenv(constant.BackupDirectoryEnvironment, "/environment/backup")
 	a := argument.NewInstance(constant.Identity)
 	gopostgresd.Arguments(a)
-	assert.FatalOnError(t, a.ParseArguments(nil))
+	assert.NoError(t, a.ParseArguments(nil))
 	assert.String(
 		t,
 		"/environment/backup",
@@ -24,7 +24,7 @@ func TestBackupDirectoryFlagOverridesEnvironment(t *testing.T) {
 	t.Setenv(constant.BackupDirectoryEnvironment, "/environment/backup")
 	a := argument.NewInstance(constant.Identity)
 	gopostgresd.Arguments(a)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		a.ParseArguments([]string{"--backup-directory", "/flag/backup"}),
 	)

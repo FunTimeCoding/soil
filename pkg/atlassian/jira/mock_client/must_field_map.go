@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustFieldMap(x context.Context) *field_map.Map {
 	result, e := c.FieldMap(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

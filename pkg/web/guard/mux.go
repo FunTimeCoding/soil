@@ -8,10 +8,10 @@ import (
 )
 
 type Mux struct {
-	mux      *http.ServeMux
-	tokens   []string
-	verifier face.TokenVerifier
-	session  func(http.HandlerFunc) http.HandlerFunc
-	fresh    func(time.Duration, http.HandlerFunc) http.HandlerFunc
-	signedIn func(func(*signed_user.User) error)
+	mux           *http.ServeMux
+	tokens        []string
+	verifier      face.TokenVerifier
+	session       func(http.HandlerFunc) http.HandlerFunc
+	fresh         func(time.Duration, http.HandlerFunc) http.HandlerFunc
+	authenticated func(func(*signed_user.User) error)
 }

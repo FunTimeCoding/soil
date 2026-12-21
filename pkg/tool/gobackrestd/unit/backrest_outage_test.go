@@ -18,7 +18,7 @@ func TestCommandOutageStaysQuietAndStopsAsking(t *testing.T) {
 	assert.True(t, okay)
 
 	for range 3 {
-		w.Poll()
+		w.Poll(t.Context())
 	}
 
 	assert.Count(t, 0, s.Reporter.Events())
@@ -30,7 +30,7 @@ func TestPgbackrestFaultIsCapturedEachPoll(t *testing.T) {
 	s.Source.Failure = errors.New("pgbackrest info: exit status 31")
 	w, okay := s.Daemon().Workers()[1].(*backup_observer.Observer)
 	assert.True(t, okay)
-	w.Poll()
-	w.Poll()
+	w.Poll(t.Context())
+	w.Poll(t.Context())
 	assert.Count(t, 2, s.Reporter.Events())
 }

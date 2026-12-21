@@ -12,7 +12,7 @@ func (s *Server) CloseTab(
 	_ mcp.CallToolRequest,
 	a argument.CloseTab,
 ) (*mcp.CallToolResult, error) {
-	if e := s.service.CloseTab(int(a.TabIdentifier)); e != nil {
+	if e := s.service.CloseTab(x, int(a.TabIdentifier)); e != nil {
 		return s.answer(x, e)
 	}
 

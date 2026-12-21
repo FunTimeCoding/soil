@@ -17,5 +17,5 @@ func (o *Tester) IssueLeaf() {
 			Host:       &host,
 		},
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 }

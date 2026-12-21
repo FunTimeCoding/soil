@@ -8,7 +8,7 @@ import (
 
 func Contact(c *client.Config) *contact.Client {
 	result, e := contact.NewClient(c)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

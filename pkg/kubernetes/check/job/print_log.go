@@ -24,7 +24,7 @@ func printLog(
 		return
 	}
 
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	if len(j.Raw.Status.Conditions) > 0 {
 		for _, p := range j.Raw.Status.Conditions {

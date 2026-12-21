@@ -23,5 +23,5 @@ func (c *Client) CreateRecord(
 			Records: []hcloud.ZoneRRSetRecord{{Value: value}},
 		},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

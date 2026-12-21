@@ -8,6 +8,6 @@ import (
 
 func (o *Tester) seed(name string) {
 	o.t.Helper()
-	assert.FatalOnError(o.t, os.WriteFile(o.Path(name), nil, 0o600))
+	assert.NoError(o.t, os.WriteFile(o.Path(name), nil, 0o600))
 	o.Exec(name, constant.FixtureSchema...)
 }

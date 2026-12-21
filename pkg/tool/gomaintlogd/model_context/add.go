@@ -24,7 +24,7 @@ func (s *Server) add(
 
 	declared := ""
 
-	if !s.signOn {
+	if !s.authentication {
 		named, g := r.RequireString(constant.Actor)
 
 		if g != nil {

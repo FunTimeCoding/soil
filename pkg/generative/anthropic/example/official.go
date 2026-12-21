@@ -32,6 +32,6 @@ func Official(x context.Context) {
 			Model: anthropic.ModelClaudeSonnet5_5,
 		},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	console.Format("%+v\n", r.Content)
 }

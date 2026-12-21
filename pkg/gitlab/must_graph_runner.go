@@ -11,7 +11,7 @@ func (c *Client) MustGraphRunner(
 	identifier int64,
 ) *response.Runner {
 	result, e := c.GraphRunner(x, identifier)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

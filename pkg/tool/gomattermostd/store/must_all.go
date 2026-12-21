@@ -7,7 +7,7 @@ import (
 
 func (s *Store) MustAll() []subscription.Subscription {
 	result, e := s.All()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

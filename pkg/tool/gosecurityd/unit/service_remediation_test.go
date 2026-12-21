@@ -4,9 +4,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/installed"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/kernel_offer"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/installed_package"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/policy_version"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/remediation_item"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/system_selection"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/unit/security_tester"
@@ -16,7 +16,7 @@ import (
 func TestRemediationSortsEachCriticalFindingIntoOneItem(t *testing.T) {
 	o := security_tester.New(t).RemediationFleet()
 	r, e := o.Remediation().List(system_selection.New().WithMinimum(9))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(
 		t,
 		[]string{
@@ -70,7 +70,7 @@ func TestRemediationSortsEachCriticalFindingIntoOneItem(t *testing.T) {
 func TestRemediationKernelItemsCarryReason(t *testing.T) {
 	o := security_tester.New(t).RemediationFleet()
 	r, e := o.Remediation().List(system_selection.New().WithMinimum(9))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	items := map[string]*remediation_item.Item{}
 
 	for _, i := range r.Items {
@@ -105,7 +105,7 @@ func TestRemediationKernelItemsCarryReason(t *testing.T) {
 	assert.Strings(t, []string{"echo", "foxtrot", "hotel"}, unfixed.Hosts)
 	assert.Integer(t, 3, unfixed.Count.Open)
 	d, f := o.System().Detail("hotel")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "upgrade and reboot", d.Summary.KernelState)
 	assert.String(t, "sources offer up to 9.12.2-1", d.Summary.KernelReason)
 }
@@ -115,20 +115,20 @@ func TestMissingMetapackageNamesKernelReason(t *testing.T) {
 	s := o.System()
 	missing := false
 
-	for name, offers := range map[string][]*kernel_offer.Offer{
-		"india":   {kernel_offer.New("9.12.9-1", 500, []string{"trixie-security"})},
+	for name, versions := range map[string][]*policy_version.Version{
+		"india":   {policy_version.New("9.12.9-1", 500, []string{"trixie-security"})},
 		"juliett": nil,
 	} {
 		v := system.New(name, "trixie", 0)
 		v.Kernel = "9.12.1-amd64"
-		v.KernelOffers = offers
+		v.KernelVersions = versions
 		v.KernelMetapackageInstalled = &missing
-		assert.FatalOnError(
+		assert.NoError(
 			t,
 			s.Put(
 				v,
-				[]installed.Installed{
-					*installed.New(
+				[]installed_package.Package{
+					*installed_package.New(
 						"linux-image-9.12.1-amd64",
 						"9.12.1-1",
 						"linux-signed-amd64",
@@ -141,21 +141,21 @@ func TestMissingMetapackageNamesKernelReason(t *testing.T) {
 	}
 
 	india, e := s.Detail("india")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		"kernel metapackage not installed (sources offer up to 9.12.9-1)",
 		india.Summary.KernelReason,
 	)
 	juliett, f := s.Detail("juliett")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(
 		t,
 		"kernel metapackage not installed",
 		juliett.Summary.KernelReason,
 	)
 	r, g := o.Remediation().List(system_selection.New().WithMinimum(9))
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 
 	for _, i := range r.Items {
 		if i.Subject == "kernel:india" {
@@ -171,7 +171,7 @@ func TestMissingMetapackageNamesKernelReason(t *testing.T) {
 func TestRemediationRanksByHostsTimesVulnerabilities(t *testing.T) {
 	o := security_tester.New(t).RemediationFleet()
 	r, e := o.Remediation().List(system_selection.New().WithMinimum(7))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(
 		t,
 		[]string{
@@ -203,13 +203,13 @@ func TestRemediationJoinsDecisions(t *testing.T) {
 	o := security_tester.New(t).RemediationFleet()
 	x := t.Context()
 	_, e := o.Flag().Flag(x, "upgrade:trixie:tango-utils", "rolling out")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := o.Flag().Flag(x, "reboot:foxtrot", "")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	_, g := o.Flag().Mitigate("reboot:foxtrot", "accepted: replaced next week")
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	r, h := o.Remediation().List(system_selection.New().WithMinimum(9))
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.Integer(t, 8, r.Open)
 	assert.Integer(t, 1, r.Addressed)
 	assert.Integer(t, 0, r.Kinds[constant.RemediationReboot])
@@ -231,7 +231,7 @@ func TestRemediationItemLeavesWhenNoHostNeedsIt(t *testing.T) {
 	o.PutFixturePackage("delta", "trixie", "8.6.1-1", "")
 	o.PutFixturePackage("echo", "trixie", "8.6.1-1", "")
 	r, e := o.Remediation().List(system_selection.New().WithMinimum(9))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	for _, i := range r.Items {
 		assert.True(t, i.Subject != "CVE-2099-20002")
@@ -247,7 +247,7 @@ func TestRemediationScoreOutsideRangeIsValidation(t *testing.T) {
 
 func TestGroupsMarkUnimportant(t *testing.T) {
 	groups, e := security_tester.New(t).RemediationFleet().System().Groups(9)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	for _, g := range groups {
 		assert.Boolean(t, g.Vulnerability == "CVE-2099-20005", g.Unimportant)

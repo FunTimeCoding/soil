@@ -13,7 +13,7 @@ func TestRouteLoopbackSourceAndInterface(t *testing.T) {
 		context.Background(),
 		constant.LocalhostAddressString,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "127.0.0.1", r.Address)
 	assert.String(t, "127.0.0.1", r.Source)
 	assert.True(t, r.Interface != "")

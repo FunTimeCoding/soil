@@ -23,7 +23,7 @@ func (o *Tester) Register(redirectLocators []string) *register.Response {
 			"token_endpoint_auth_method": "client_secret_post",
 		},
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	r := o.Exchange(
 		o.Target("/register").
 			WithMethod(http.MethodPost).
@@ -32,7 +32,7 @@ func (o *Tester) Register(redirectLocators []string) *register.Response {
 	defer errors.PanicClose(r.Body)
 	assert.Integer(o.t, 201, r.StatusCode)
 	var result register.Response
-	assert.FatalOnError(o.t, json.NewDecoder(r.Body).Decode(&result))
+	assert.NoError(o.t, json.NewDecoder(r.Body).Decode(&result))
 
 	return &result
 }

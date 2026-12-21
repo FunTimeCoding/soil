@@ -11,7 +11,7 @@ func (c *Client) MustDeviceModuleBays(
 	device string,
 ) []*module_bay.Bay {
 	result, e := c.DeviceModuleBays(x, device)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -13,9 +13,9 @@ import (
 
 func TestClientReadsHostEntryPassword(t *testing.T) {
 	c := client_tester.New(t, base.New(t, database_tester.New(t).Write()))
-	assert.FatalOnError(t, c.Reachable(context.Background()))
+	assert.NoError(t, c.Reachable(context.Background()))
 	entries, e := c.ListHostEntries(context.Background(), "forge.example")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, entries)
 	assert.String(t, "Forge", entries[0].Title)
 	assert.String(t, "alfa", entries[0].User)
@@ -23,7 +23,7 @@ func TestClientReadsHostEntryPassword(t *testing.T) {
 		context.Background(),
 		entries[0].Identifier,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "hunter2", password)
 }
 

@@ -1,8 +1,8 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 
-func (s *Service) VisibleRelations() ([]record.RelationOverview, error) {
+func (s *Service) VisibleRelations() ([]memory_record.RelationOverview, error) {
 	relations, e := s.store.ListRelations()
 
 	if e != nil {
@@ -15,7 +15,7 @@ func (s *Service) VisibleRelations() ([]record.RelationOverview, error) {
 		return nil, f
 	}
 
-	result := make([]record.RelationOverview, 0, len(relations))
+	result := make([]memory_record.RelationOverview, 0, len(relations))
 
 	for _, v := range relations {
 		if hidden[v.SourceIdentifier] || hidden[v.TargetIdentifier] {

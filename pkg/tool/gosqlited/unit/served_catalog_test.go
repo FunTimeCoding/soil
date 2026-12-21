@@ -55,7 +55,7 @@ func TestClientReadsTableSizesThroughMount(t *testing.T) {
 		t.Context(),
 		&client.TableSizesParams{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(t, "pet", v.Rows[0][0])
 	assert.Any(t, 2.0, v.Rows[0][1])
 }
@@ -63,7 +63,7 @@ func TestClientReadsTableSizesThroughMount(t *testing.T) {
 func TestClientListsInstancesWithPaths(t *testing.T) {
 	b := base.New(t, service_tester.WithInstances("alfa", "bravo"))
 	v, e := b.Client().ListInstances(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, v)
 	assert.String(t, "bravo", v[1].Name)
 	assert.String(t, b.Path("bravo"), v[1].Path)

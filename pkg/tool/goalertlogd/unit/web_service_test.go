@@ -15,7 +15,7 @@ func TestWebService(t *testing.T) {
 	c := s.GeneratedClient()
 	x := context.Background()
 	status, e := c.GetStatusWithResponse(x)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, status.StatusCode())
 	assert.FatalNotNil(t, status.JSON200)
 	assert.Integer(t, 2, status.JSON200.TotalRecords)
@@ -24,7 +24,7 @@ func TestWebService(t *testing.T) {
 		x,
 		&client.GetAlertsParams{Name: new("HighMemory")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, alerts.StatusCode())
 	assert.FatalNotNil(t, alerts.JSON200)
 	assert.Count(t, 1, *alerts.JSON200)
@@ -34,11 +34,11 @@ func TestWebService(t *testing.T) {
 		x,
 		&client.GetRecentAlertsParams{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, recent.StatusCode())
 	assert.Count(t, 2, *recent.JSON200)
 	top, e := c.GetTopAlertsWithResponse(x, &client.GetTopAlertsParams{})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, top.StatusCode())
 	assert.Count(t, 2, *top.JSON200)
 	assert.Integer(t, 1, (*top.JSON200)[0].Count)
@@ -50,16 +50,16 @@ func TestWebServiceResolve(t *testing.T) {
 	c := s.GeneratedClient()
 	x := context.Background()
 	s.Alertmanager.Remove("fp1")
-	s.Observer().Poll()
+	s.Observer().Poll(x)
 	alerts, e := c.GetAlertsWithResponse(
 		x,
 		&client.GetAlertsParams{Name: new("HighMemory")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, *alerts.JSON200)
 	assert.String(t, "resolved", string((*alerts.JSON200)[0].Status))
 	assert.NotNil(t, (*alerts.JSON200)[0].End)
 	status, e := c.GetStatusWithResponse(x)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 2, status.JSON200.TotalRecords)
 }

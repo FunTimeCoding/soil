@@ -15,10 +15,10 @@ func TestBoardQueryReadsByIdentifierAndExactName(t *testing.T) {
 	m.SeedBoard(7, "Alfa")
 	m.SeedBoard(8, "Alfa Bravo")
 	identified, e := m.Board(t.Context(), board_query.New().Identifier(7))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "Alfa", identified.Name)
 	named, f := m.Board(t.Context(), board_query.New().Name("Alfa"))
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 7, named.ID)
 }
 

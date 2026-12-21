@@ -17,7 +17,7 @@ func (a *Authorizer) current(
 		return a.token, nil
 	}
 
-	y := oidc.ClientContext(x, a.pool.Client())
+	y := oidc.ClientContext(x, a.pool.ExchangeClient())
 
 	if e := a.ensureConfiguration(y); e != nil {
 		return nil, e

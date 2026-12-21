@@ -30,6 +30,7 @@ func TestFlushWaitsForRecordDelivery(t *testing.T) {
 	c := telemetry.New(host, port, true)
 	defer c.Close()
 	c.Record(
+		t.Context(),
 		record.NewDomain(
 			"alfa_list",
 			constant.CommandLine,

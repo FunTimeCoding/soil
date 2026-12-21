@@ -7,7 +7,7 @@ import (
 
 func Println(a ...any) int {
 	result, e := fmt.Fprintln(os.Stderr, a...)
-	PanicOnError(e)
+	Panic(e)
 
 	return result
 }

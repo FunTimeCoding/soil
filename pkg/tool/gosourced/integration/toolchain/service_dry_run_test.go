@@ -24,7 +24,7 @@ func TestDryRunLeavesTreeUntouched(t *testing.T) {
 		false,
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(t, source, o.Read("pkg/target/constant.go"))
 	assert.String(t, run, o.Read("pkg/target/run.go"))
@@ -47,7 +47,7 @@ func TestDryRunReportsWhatRealRunReports(t *testing.T) {
 		false,
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	applied := service_tester.New(
 		t,
 		service_tester.WithFixture("batch-file/src"),
@@ -63,7 +63,7 @@ func TestDryRunReportsWhatRealRunReports(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Strings(
 		t,
 		service_tester.ConcernText(real),
@@ -84,7 +84,7 @@ func TestDryRunMarksConcernsPlanned(t *testing.T) {
 		false,
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Greater(t, 0, len(r.Entries))
 
 	for _, c := range r.Entries {
@@ -105,7 +105,7 @@ func TestDryRunRenameLeavesFilesUntouched(t *testing.T) {
 		"",
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(t, before, o.Read("pkg/target/run.go"))
 	assert.True(t, strings.Contains(before, "func Run()"))

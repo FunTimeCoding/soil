@@ -19,13 +19,13 @@ func TestDeleteResource(t *testing.T) {
 		"nginx",
 		"default",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	result, f := s.Service().ListResources(
 		context.Background(),
 		"test",
 		request.List{ResourceType: "pods", Namespace: "default"},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 0, result)
 }
 

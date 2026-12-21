@@ -14,13 +14,13 @@ import (
 
 func (c *Client) RunCommand(o *command.Command) *result.Result {
 	d, e := c.dialed()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	s := secure_shell.Session(d)
 	defer secure_shell.CloseSession(s)
 	stdout, stderr := secure_shell.SessionBuffers(s)
 
 	if o.RequestTeletype {
-		errors.PanicOnError(
+		errors.Panic(
 			s.RequestPty(
 				constant.TerminalType,
 				constant.TerminalHeight,
@@ -54,7 +54,7 @@ func (c *Client) RunCommand(o *command.Command) *result.Result {
 	}
 
 	if c.Panic {
-		errors.PanicOnError(r.Error)
+		errors.Panic(r.Error)
 	}
 
 	return r

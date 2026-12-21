@@ -20,7 +20,7 @@ import (
 
 func TestClientCoversEveryOperation(t *testing.T) {
 	s, e := server.GetSpec()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	methods := reflect.TypeFor[face.Client]()
 	var missing []string
 
@@ -56,7 +56,7 @@ func TestClientRoundTripsThroughDaemon(t *testing.T) {
 	c := client.New(l, bearer.New(generativeConstant.ModelContextTestToken))
 	defer c.Close()
 	x := t.Context()
-	assert.FatalOnError(t, c.Reachable(x))
+	assert.NoError(t, c.Reachable(x))
 	_, e := c.PostEvent(
 		x,
 		generated.PostEventJSONRequestBody{
@@ -66,9 +66,9 @@ func TestClientRoundTripsThroughDaemon(t *testing.T) {
 			Outcome: "success",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	events, f := c.GetEvents(x, &generated.GetEventsParams{})
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, events)
 	anonymous := client.New(l, bearer.New(""))
 	defer anonymous.Close()

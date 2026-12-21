@@ -22,7 +22,7 @@ func TestGetSendsKeyAndQuery(t *testing.T) {
 		upstream_server.WithAnswer(`[{"action":"pass"}]`),
 	)
 	var out []map[string]string
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		opnsense_tester.Basic(t, s.URL, false).Get(
 			t.Context(),
@@ -48,7 +48,7 @@ func TestPostSendsNotation(t *testing.T) {
 		upstream_server.WithAnswer(`{"result":"saved"}`),
 	)
 	var out map[string]string
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		opnsense_tester.Basic(t, s.URL, false).Post(
 			t.Context(),
@@ -66,7 +66,7 @@ func TestPostSendsNotation(t *testing.T) {
 		r.Header.Get(webConstant.ContentTypeHeader),
 	)
 	b, e := io.ReadAll(r.Body)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, `{"host":"charlie"}`, string(b))
 }
 
@@ -109,13 +109,13 @@ func TestUntrustedReachesSelfSignedFirewall(t *testing.T) {
 				_ *http.Request,
 			) {
 				_, e := w.Write([]byte(`{"status":"ok"}`))
-				errors.PanicOnError(e)
+				errors.Panic(e)
 			},
 		),
 	)
 	t.Cleanup(s.Close)
 	var out map[string]string
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		opnsense_tester.Basic(t, s.URL, true).Get(
 			t.Context(),

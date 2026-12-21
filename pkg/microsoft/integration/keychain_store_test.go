@@ -11,7 +11,7 @@ import (
 
 func TestKeychainStoreSavesOnlyRefreshToken(t *testing.T) {
 	k := keychain_tester.New(t, "")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		keychain_store.New("charlie", "client").SaveToken(
 			t.Context(),
@@ -40,7 +40,7 @@ func TestKeychainStoreLoadsRefreshTokenForRenewal(t *testing.T) {
 	token, found, e := keychain_store.New("charlie", "client").FindToken(
 		t.Context(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, found)
 	assert.String(t, "stored-secret", token.RefreshToken)
 	assert.False(t, token.Valid())

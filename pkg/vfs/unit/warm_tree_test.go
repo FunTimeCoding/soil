@@ -24,14 +24,14 @@ func TestWarmTreeHoldsEntriesButGit(t *testing.T) {
 	system_tester.New(t).Write(root, "charlie/delta.go", "package charlie\n")
 	system_tester.New(t).Write(root, ".git/config", "echo\n")
 	system.MakeDirectory(filepath.Join(root, "empty"))
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.Symlink(
 			filepath.Join(root, "charlie"),
 			filepath.Join(root, "linked"),
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.Symlink(
 			filepath.Join(root, "alfa.txt"),
@@ -58,10 +58,10 @@ func TestWarmTreeReadsOnceThenFromMemory(t *testing.T) {
 	system_tester.New(t).Write(root, "alfa.txt", "bravo\n")
 	tree := warm_tree.New(root)
 	first, e := tree.ReadFile("alfa.txt")
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(t, os.Remove(filepath.Join(root, "alfa.txt")))
+	assert.NoError(t, e)
+	assert.NoError(t, os.Remove(filepath.Join(root, "alfa.txt")))
 	second, f := tree.ReadFile("alfa.txt")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "bravo\n", string(first))
 	assert.String(t, "bravo\n", string(second))
 }
@@ -73,10 +73,10 @@ func TestWarmTreeRefreshNamesWhatChanged(t *testing.T) {
 	system_tester.New(t).Write(root, "echo/foxtrot.go", "package echo\n")
 	tree := warm_tree.New(root)
 	_, e := tree.ReadFile("alfa.txt")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	system_tester.New(t).Write(root, "alfa.txt", "golf hotel\n")
 	system_tester.New(t).Write(root, "charlie/india.go", "package charlie\n")
-	assert.FatalOnError(t, os.Remove(filepath.Join(root, "echo/foxtrot.go")))
+	assert.NoError(t, os.Remove(filepath.Join(root, "echo/foxtrot.go")))
 	changed := tree.Refresh()
 	assert.Strings(
 		t,
@@ -90,7 +90,7 @@ func TestWarmTreeRefreshNamesWhatChanged(t *testing.T) {
 		changed,
 	)
 	b, f := tree.ReadFile("alfa.txt")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "golf hotel\n", string(b))
 	assert.Strings(t, nil, tree.Refresh())
 }
@@ -107,10 +107,10 @@ func TestWarmTreeReadOfMovedFileInstallsItsVersion(t *testing.T) {
 	)
 	system_tester.New(t).Write(root, "alfa.txt", "charlie delta\n")
 	b, e := tree.ReadFile("alfa.txt")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "charlie delta\n", string(b))
 	stat, f := tree.Stat("alfa.txt")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, int64(len("charlie delta\n")), stat.Size())
 	assert.Strings(t, []string{"alfa.txt"}, observed)
 	assert.Strings(t, nil, tree.Refresh())
@@ -127,7 +127,7 @@ func TestWarmTreeReadOfUnmovedFileReportsNothing(t *testing.T) {
 		},
 	)
 	_, e := tree.ReadFile("alfa.txt")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, nil, observed)
 }
 
@@ -142,9 +142,9 @@ func TestWarmTreeReadOfGoneFileDropsIt(t *testing.T) {
 			observed = append(observed, relative)
 		},
 	)
-	assert.FatalOnError(t, os.Remove(filepath.Join(root, "alfa", "bravo.txt")))
+	assert.NoError(t, os.Remove(filepath.Join(root, "alfa", "bravo.txt")))
 	_, e := tree.Stat("alfa/bravo.txt")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := tree.ReadFile("alfa/bravo.txt")
 	assert.True(t, errors.Is(f, fs.ErrNotExist))
 	_, g := tree.Stat("alfa/bravo.txt")
@@ -160,7 +160,7 @@ func TestWarmTreeWalkKeepsItsListingWhileReadDrops(t *testing.T) {
 	system_tester.New(t).Write(root, "alfa/delta.txt", "echo\n")
 	system_tester.New(t).Write(root, "alfa/foxtrot.txt", "golf\n")
 	tree := warm_tree.New(root)
-	assert.FatalOnError(t, os.Remove(filepath.Join(root, "alfa", "delta.txt")))
+	assert.NoError(t, os.Remove(filepath.Join(root, "alfa", "delta.txt")))
 	var visited []string
 	tree.Visit(
 		func(
@@ -227,7 +227,7 @@ func TestWarmTreeIgnoreMatcherAgreesWithGit(t *testing.T) {
 		"local/secret.txt",
 	}
 	patterns, e := gitignore.ReadPatterns(osfs.New(root), nil)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	disk := git.PatternMatcher(patterns)
 	warm := warm_tree.New(root).IgnoreMatcher()
 	var expected []string
@@ -262,7 +262,7 @@ func TestWarmTreeSpeaksFileSystem(t *testing.T) {
 	system_tester.New(t).Write(root, "charlie/delta.go", "package charlie\n")
 	system.MakeDirectory(filepath.Join(root, "echo"))
 	tree := warm_tree.New(root)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		fstest.TestFS(tree, "alfa.txt", "charlie", "charlie/delta.go", "echo"),
 	)

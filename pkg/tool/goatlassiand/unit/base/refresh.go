@@ -11,7 +11,7 @@ func (s *Server) Refresh(issues ...*issue.Issue) {
 
 	for _, w := range s.Daemon.Workers() {
 		if c, okay := w.(*operation_clock.Clock); okay {
-			c.Poll()
+			c.Poll(s.t.Context())
 
 			return
 		}

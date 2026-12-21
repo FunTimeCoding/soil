@@ -43,9 +43,9 @@ func TestServiceRecordsItsOwnUse(t *testing.T) {
 	)
 	e.Detail = map[string]string{"operation": "GetSummary"}
 	before := time.Now().Add(-time.Second)
-	v.Record(e)
+	v.Record(t.Context(), e)
 	events, f := v.Query(query_option.New())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, events)
 	assert.String(t, "GetSummary", events[0].Tool)
 	assert.NotNil(t, events[0].Detail)
@@ -60,7 +60,7 @@ func TestFailingStoreIsAnsweredAndReported(t *testing.T) {
 		context.Background(),
 		&client.GetSummaryParams{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusInternalServerError, r.StatusCode())
 	assert.NotNil(t, r.JSON500)
 	assert.Count(t, 2, o.Reporter.Events())

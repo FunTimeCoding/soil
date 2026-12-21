@@ -19,7 +19,7 @@ func (o *Tester) PostSigningRequest(
 		webConstant.Object,
 		bytes.NewReader(notation.Marshal(b)),
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

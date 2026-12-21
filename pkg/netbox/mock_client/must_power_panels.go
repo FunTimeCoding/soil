@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustPowerPanels(x context.Context) []*power_panel.Panel {
 	result, e := c.PowerPanels(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

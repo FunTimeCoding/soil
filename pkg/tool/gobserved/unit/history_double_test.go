@@ -36,9 +36,9 @@ func TestHistoryDoubleAnswersWhatServerAnswers(t *testing.T) {
 	c := s.DaemonClient()
 	m := history_tester.Mirror(t, c)
 	served, e := c.GetHistoryStatus(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	mocked, f := m.GetHistoryStatus(t.Context())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 30, served.LatestIdentifier)
 	assert.Integer(t, served.LatestIdentifier, mocked.LatestIdentifier)
 	assert.Integer(t, served.TotalRecords, mocked.TotalRecords)
@@ -54,9 +54,9 @@ func TestHistoryDoubleAnswersWhatServerAnswers(t *testing.T) {
 		{After: new(30)},
 	} {
 		want, g := c.GetHistory(t.Context(), p)
-		assert.FatalOnError(t, g)
+		assert.NoError(t, g)
 		got, h := m.GetHistory(t.Context(), p)
-		assert.FatalOnError(t, h)
+		assert.NoError(t, h)
 		assert.String(
 			t,
 			history_tester.RecordLines(want),
@@ -77,9 +77,9 @@ func TestHistoryDoubleAnswersWhatServerAnswers(t *testing.T) {
 		{Identifier: new([]int{999})},
 	} {
 		want, g := c.GetHistory(t.Context(), p)
-		assert.FatalOnError(t, g)
+		assert.NoError(t, g)
 		got, h := m.GetHistory(t.Context(), p)
-		assert.FatalOnError(t, h)
+		assert.NoError(t, h)
 		assert.String(
 			t,
 			history_tester.RecordLines(want),
@@ -95,6 +95,6 @@ func TestHistoryDoubleFailsOneMethodByItsValue(t *testing.T) {
 	_, e := m.GetHistory(t.Context(), &client.GetHistoryParams{After: new(0)})
 	assert.StringContains(t, "page refused", e.Error())
 	status, f := m.GetHistoryStatus(t.Context())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 1, status.LatestIdentifier)
 }

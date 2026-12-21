@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustPowerPorts(x context.Context) []*power_port.Port {
 	result, e := c.PowerPorts(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

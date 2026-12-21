@@ -40,7 +40,7 @@ func Old(t *testing.T) *gorm.DB {
 		constant.FixtureOldSessionRow,
 		constant.FixtureOldCompletionRow,
 	} {
-		errors.PanicOnError(d.Exec(s).Error)
+		errors.Panic(d.Exec(s).Error)
 	}
 
 	return d

@@ -3,7 +3,7 @@ package system
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
 	"strings"
 	"time"
 )
@@ -15,7 +15,7 @@ func kernelReason(
 ) string {
 	top := ""
 
-	for _, o := range v.KernelOffers {
+	for _, o := range v.KernelVersions {
 		base, _ := backports(o.Version)
 		top = highest(top, base)
 	}
@@ -31,14 +31,14 @@ func kernelReason(
 	if _, number := backports(running); number > 0 {
 		offered := false
 
-		for _, o := range v.KernelOffers {
+		for _, o := range v.KernelVersions {
 			for _, origin := range o.Origins {
 				offered = offered ||
 					strings.Contains(origin, constant.BackportsOrigin)
 			}
 		}
 
-		if len(v.KernelOffers) > 0 && !offered {
+		if len(v.KernelVersions) > 0 && !offered {
 			return constant.ReasonNoBackports
 		}
 	}
@@ -50,7 +50,7 @@ func kernelReason(
 		)
 	}
 
-	if len(v.KernelOffers) == 0 {
+	if len(v.KernelVersions) == 0 {
 		return constant.ReasonUnknown
 	}
 

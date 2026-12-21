@@ -18,16 +18,16 @@ never collide.
 ## Routes and guarding
 
 `Mount()` registers every route through the `guard.Mux` verbs with method
-values: `g.Open(route.Get("/alerts"), s.alerts)`. Protected pages register
-with `g.Session`, which puts the signed-in user on the request (`guard.User`,
-its `sub` as `guard.Subject`).
+values: `g.Open(route.Get("/alerts"), s.alerts)`. Protected pages register with
+`g.Session`, which puts the authenticated user on the request (`guard.User`, its
+`sub` as `guard.Subject`).
 
-Sign-on is in the guard before `Mount` runs: with `Authorization` set,
+Authentication is in the guard before `Mount` runs: with `Authorization` set,
 `o.Web.Guard` installs the session check of `pkg/web/authorization/client` and
-opens the sign-on routes. A service whose session check differs, like
+opens the login routes. A service whose session check differs, like
 gogated's admin check, calls `g.WithSession` itself. A daemon that keeps who
-signed in registers the hook in its own `Mount`, beside its surfaces:
-`g.SignedIn(d.knownUsers.Record)` over `pkg/web/authorization/known_user`'s
+authenticated registers the hook in its own `Mount`, beside its surfaces:
+`g.Authenticated(d.knownUsers.Record)` over `pkg/web/authorization/known_user`'s
 store, which the daemon owns, so no surface touches a store.
 
 A session route also accepts a bearer, in the `Authorization` header only and
@@ -78,19 +78,24 @@ navigation item.
 The layout writes the shared component style ahead of the daemon's own. Its
 command palette lists the navigation items, `WithCommands` adds the rest, and a
 signed session also gets Log out; a layout with neither, like gogated's
-sign-in pages, has no palette. `s.view.Mount(g)` serves the favicon open and
-the palette behind sign-on when the guard has a session.
+login pages, has no palette. `s.view.Mount(g)` serves the favicon open and
+the palette behind authentication when the guard has a session.
 
 `WithSummary` adds a dot-separated status strip, and `WithLiveEndpoint`
 connects `main` to a server-sent events route through which the strip
 updates (`layout.SummaryStripContent`, event `constant.LayoutSummaryStrip`).
 A stream never goes idle, so the lifecycle server tells it the server is
 stopping (`go:pkg/web/stopping`, fired by `RegisterOnShutdown`) and
-`layout.HandleRequestServerSideEvent` ends on it: shutdown waits for the
-stream to return rather than forcing it closed after its timeout, and the
-daemon closes its store only once nothing renders from it
-(`TestShutdownEndsOpenStreamBeforeReturning`). A long-lived handler of its own
-watches `stopping.Done(r.Context())` the same way, or is wrapped in
+`layout.HandleServerSideEvent` and `layout.HandleRequestServerSideEvent` end on
+it: shutdown waits for the stream to return rather than forcing it closed after
+its timeout, and the daemon closes its store only once nothing renders from it
+(`TestShutdownEndsOpenPlainStreamBeforeReturning`,
+`TestShutdownEndsOpenStreamBeforeReturning`). A request's context descends from
+the context the server started under, without its cancellation: it carries the
+process root's values, and cancelling the root does not cut a request short -
+graceful shutdown still lets it finish
+(`TestRequestCarriesServerStartContextWithoutItsCancel`). A long-lived handler
+of its own watches `stopping.Done(r.Context())` the same way, or is wrapped in
 `stopping.Cancel`, which cancels its request context once the server stops.
 The model context server wraps its streams that way: the GET a client holds
 open on the streamable endpoint, and the SSE endpoint

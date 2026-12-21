@@ -12,5 +12,5 @@ func answer(
 ) {
 	w.WriteHeader(status)
 	_, e := w.Write([]byte(body))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

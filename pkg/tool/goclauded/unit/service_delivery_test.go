@@ -81,7 +81,7 @@ func TestDeliveryTrimsMemoryActivity(t *testing.T) {
 	r2 := s.Store.EnsureSession("session-2")
 
 	for i := range 70 {
-		assert.FatalOnError(
+		assert.NoError(
 			t,
 			s.Store.Store.PushQueue(
 				"session-1",
@@ -108,7 +108,7 @@ func TestDeliveryOverLimitCountedNotCaptured(t *testing.T) {
 	r1 := s.Check("session-1")
 
 	for i := range 30 {
-		assert.FatalOnError(
+		assert.NoError(
 			t,
 			s.Store.Store.PushQueue(
 				"session-1",
@@ -152,7 +152,7 @@ func TestChannelCutsLongMessage(t *testing.T) {
 	r2 := s.Store.EnsureSession("session-2")
 	s.SendImmediate(r2.Callsign, r1.Callsign, strings.Repeat("e", 5000))
 	drained, e := s.Message.DrainImmediateQueue("session-1", r1.Callsign)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, drained)
 	assert.StringContains(t, "…cut here - ", drained[0].Body)
 	assert.True(t, utf8.RuneCountInString(drained[0].Body) <= 2000)
@@ -196,5 +196,5 @@ func TestOutboundPulseIsNotCapped(t *testing.T) {
 		strings.Repeat("h", 501),
 		constant.DeliveryQueued,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 }

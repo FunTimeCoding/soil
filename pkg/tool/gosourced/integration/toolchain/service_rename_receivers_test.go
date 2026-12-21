@@ -21,7 +21,7 @@ func TestRenameReceiversRenamesEveryMethodOfType(t *testing.T) {
 		[]*receiver_rename.Rename{receiver_rename.New("Shelf", "s")},
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	rewrite_tester.New(t).Compiles(o.Directory)
 	shelf := o.Read("pkg/target/shelf.go")
@@ -75,7 +75,7 @@ func TestRenameReceiversRefusesLocalOfName(t *testing.T) {
 		},
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "Busy.Value: s is taken in the method")
 	local := o.Read("pkg/local/local.go")
@@ -94,7 +94,7 @@ func TestRenameReceiversRefusesParameterOfName(t *testing.T) {
 		[]*receiver_rename.Rename{receiver_rename.New("Busy", "s")},
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "Busy.Scale: s is taken in the method")
 }
@@ -111,7 +111,7 @@ func TestRenameReceiversRefusesOuterNameReceiverWouldShadow(t *testing.T) {
 		[]*receiver_rename.Rename{receiver_rename.New("Busy", "s")},
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "Busy.Plus: s is taken in the method")
 	outer := o.Read("pkg/outer/outer.go")
@@ -130,7 +130,7 @@ func TestRenameReceiversLeavesReceiversAlreadyNamed(t *testing.T) {
 		[]*receiver_rename.Rename{receiver_rename.New("Other", "y")},
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.Count(t, 0, r.Entries)
 }
@@ -147,7 +147,7 @@ func TestRenameReceiversRefusesBuiltInName(t *testing.T) {
 		[]*receiver_rename.Rename{receiver_rename.New("Shelf", "len")},
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "len is a built-in name")
 }
@@ -164,7 +164,7 @@ func TestRenameReceiversRefusesTypeWithoutMethods(t *testing.T) {
 		[]*receiver_rename.Rename{receiver_rename.New("Product", "s")},
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "Product has no methods")
 }
@@ -181,7 +181,7 @@ func TestRenameReceiversDryRunWritesNothing(t *testing.T) {
 		[]*receiver_rename.Rename{receiver_rename.New("Shelf", "s")},
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.Count(t, 5, r.Entries)
 	shelf := o.Read("pkg/target/shelf.go")

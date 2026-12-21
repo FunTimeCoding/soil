@@ -32,7 +32,7 @@ func TestRefusedDocumentDoesNotHoldBackPendingOnes(t *testing.T) {
 	v := q.Service()
 	v.AddCollection("limit", fixture.Path(systemConstant.LimitPath), "**/*")
 	_, e := v.IndexCollections("limit")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 2, v.MustStatus().PendingEmbeddings)
 	_, f := v.Embed(t.Context())
 	assert.True(t, validation.Is(f))
@@ -59,7 +59,7 @@ func TestChunkOverEmbedderWindowNeverReachesEmbedder(t *testing.T) {
 	assert.Integer(t, 1, s.TotalEmbeddings)
 	assert.Integer(t, 2, s.FailedEmbeddings)
 	failed, e := v.Failed("")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, "over the embedder's window", failed[0].Reason)
 	assert.StringContains(t, "tokens against 300", failed[0].Reason)
 }
@@ -78,7 +78,7 @@ func TestRecordedRefusalIsNotRetried(t *testing.T) {
 	)
 	calls := m.Calls()
 	_, e := v.Embed(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, calls, m.Calls())
 	assert.Integer(t, 1, v.MustStatus().FailedEmbeddings)
 }
@@ -96,7 +96,7 @@ func TestRechunkLeavesRefusedDocumentAlone(t *testing.T) {
 		nil,
 	)
 	changed, e := v.Rechunk()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, changed)
 	assert.Integer(t, 1, v.MustStatus().FailedEmbeddings)
 }
@@ -114,7 +114,7 @@ func TestFailedListsRefusedChunk(t *testing.T) {
 		nil,
 	)
 	failed, e := v.Failed("")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, failed)
 	assert.String(t, "manual", failed[0].Collection)
 	assert.String(t, "manual.txt", failed[0].Path)
@@ -123,7 +123,7 @@ func TestFailedListsRefusedChunk(t *testing.T) {
 	assert.Integer(t, 99, failed[0].LastLine)
 	assert.StringContains(t, "context length", failed[0].Reason)
 	other, f := v.Failed("other")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 0, other)
 }
 
@@ -148,7 +148,7 @@ func TestPruneRemovesOldVersionOfPushedDocument(t *testing.T) {
 	assert.Integer(t, 0, int(v.Prune()))
 	assert.Integer(t, 1, v.MustStatus().TotalEmbeddings)
 	found, _, e := v.GetDocument("notes/alfa.md")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, "yankee", found.Body)
 }
 
@@ -182,7 +182,7 @@ func TestDeletingDocumentClearsItsFailures(t *testing.T) {
 	)
 	assert.Integer(t, 1, v.MustStatus().FailedEmbeddings)
 	deleted, e := v.DeleteDocument("manual", "manual.txt")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, deleted)
 	assert.Integer(t, 0, v.MustStatus().FailedEmbeddings)
 }

@@ -8,7 +8,7 @@ import (
 
 func KnownHosts(path string) ssh.HostKeyCallback {
 	result, e := knownhosts.New(path)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

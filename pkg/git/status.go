@@ -7,7 +7,7 @@ import (
 
 func Status(path string) git.Status {
 	status, e := Tree(path).Status()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return status
 }

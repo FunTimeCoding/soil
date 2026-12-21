@@ -8,7 +8,7 @@ func (o *Tester) SetLabel(
 	value string,
 ) string {
 	result, e := o.Label.SetLabel(sessionIdentifier, "", "", key, value)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

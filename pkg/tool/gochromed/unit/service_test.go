@@ -18,10 +18,10 @@ func TestCloseTabResolvesByTitle(t *testing.T) {
 		t.Context(),
 		selector.New("", "Bravo", ""),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "bravo", result.Identifier)
 	tabs, f := o.Chromium.Tabs(t.Context())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 1, len(tabs))
 }
 
@@ -56,7 +56,7 @@ func TestScreenshotSavesToDownloadDirectory(t *testing.T) {
 	o := service_tester.New(t)
 	o.Chromium.AddTab("alfa", "Alfa Portal", "https://alfa.example")
 	result, e := o.Service().Screenshot(t.Context(), selector.New("", "", ""))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.FileExists(t, result.Path)
 	assert.String(t, "Alfa Portal", result.Title)
 }

@@ -1,11 +1,13 @@
 package firefox
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/browser/firefox/response"
 )
 
 func (c *Client) GroupTabs(
+	x context.Context,
 	tabIdentifiers []int,
 	groupIdentifier int,
 	title string,
@@ -25,7 +27,7 @@ func (c *Client) GroupTabs(
 		parameters["color"] = color
 	}
 
-	r, e := c.send("group_tabs", parameters)
+	r, e := c.send(x, "group_tabs", parameters)
 
 	if e != nil {
 		return 0, fmt.Errorf("group tabs: %w", e)

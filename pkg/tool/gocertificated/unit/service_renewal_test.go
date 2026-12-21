@@ -19,13 +19,13 @@ func TestRenewalNamesItsPredecessorAndLeavesItUnrevoked(t *testing.T) {
 		[]string{constant.FixtureHost},
 	)
 	predecessor, _, e := v.IssueCertificate(b)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	b.Replaces = &predecessor.Serial
 	successor, _, f := v.IssueCertificate(b)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, predecessor.Serial, successor.Replaces)
 	kept, g := v.Certificate(predecessor.Serial)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Nil(t, kept.Revoked)
 }
 
@@ -39,10 +39,10 @@ func TestSignedRenewalNamesItsPredecessor(t *testing.T) {
 		),
 	}
 	predecessor, e := v.SignRequest(b)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	b.Replaces = &predecessor.Serial
 	successor, f := v.SignRequest(b)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, predecessor.Serial, successor.Replaces)
 }
 
@@ -60,7 +60,7 @@ func TestRenewalOfUnknownSerialRefused(t *testing.T) {
 func TestRenewalOfAuthorityRefused(t *testing.T) {
 	v := service_tester.New(t).Chain()
 	cluster, e := v.Authority(constant.FixtureClusterAuthority)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	b := server_tester.LeafBody(
 		constant.FixtureCommonName,
 		[]string{constant.FixtureHost},
@@ -77,10 +77,10 @@ func TestSecondRenewalOfOneCertificateRefused(t *testing.T) {
 		[]string{constant.FixtureHost},
 	)
 	predecessor, _, e := v.IssueCertificate(b)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	b.Replaces = &predecessor.Serial
 	_, _, f := v.IssueCertificate(b)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	_, _, g := v.IssueCertificate(b)
 	assert.True(t, validation.Is(g))
 }
@@ -92,16 +92,16 @@ func TestLiveLeavesOutReplacedAndRevoked(t *testing.T) {
 		[]string{constant.FixtureHost},
 	)
 	predecessor, _, e := v.IssueCertificate(b)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	revoked, _, f := v.IssueCertificate(b)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	_, g := v.Revoke(revoked.Serial)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	b.Replaces = &predecessor.Serial
 	successor, _, h := v.IssueCertificate(b)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	live, i := v.Live()
-	assert.FatalOnError(t, i)
+	assert.NoError(t, i)
 	var serial []string
 
 	for _, r := range live {

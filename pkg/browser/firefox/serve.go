@@ -29,7 +29,7 @@ func (c *Client) ServeHTTP(
 
 	if c.closed {
 		c.mutex.Unlock()
-		errors.LogOnError(connection.CloseNow())
+		errors.Log(connection.CloseNow())
 
 		return
 	}
@@ -49,10 +49,10 @@ func (c *Client) ServeHTTP(
 		c.mutex.Unlock()
 
 		if !closed {
-			errors.LogOnError(connection.CloseNow())
+			errors.Log(connection.CloseNow())
 		}
 
 		log.Printf("firefox bridge: extension disconnected")
 	}()
-	c.readLoop(connection)
+	c.readLoop(r.Context(), connection)
 }

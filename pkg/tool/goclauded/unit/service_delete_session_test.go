@@ -14,7 +14,7 @@ func TestDeleteSessionClearsTrackerState(t *testing.T) {
 	s.Transcript.CheckConsistency()
 	assert.NotNil(t, s.Store.GetSession("doomed"))
 	_, e := s.Session.DeleteSession("doomed", s.Session.DeleteHash("doomed"))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	_, tracked := s.Store.Store.TrackerStates()["doomed"]
 	assert.False(t, tracked)
 	s.Transcript.PopulateCache()

@@ -11,7 +11,7 @@ func (c *Client) MustSubmitDialog(
 	v model.SubmitDialogRequest,
 ) *model.SubmitDialogResponse {
 	result, e := c.SubmitDialog(x, v)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

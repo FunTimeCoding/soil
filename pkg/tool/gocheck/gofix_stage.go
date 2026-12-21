@@ -60,7 +60,7 @@ func gofixStage(
 	failure, okay := load_failure.As(e)
 
 	if !okay {
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 
 	r.AddConcern(

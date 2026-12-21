@@ -21,7 +21,7 @@ func TestConfigurationContextReadsPayload(t *testing.T) {
 	)
 	defer c.Close()
 	v, e := c.ConfigurationContext(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(t, map[string]any{"bravo": "charlie"}, v.Payload)
 	assert.Integer(t, 1000, v.Weight)
 }
@@ -41,7 +41,7 @@ func TestClearedAssignmentSendsEveryListEmpty(t *testing.T) {
 		"alfa",
 		configuration_assignment.New(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, r.Unmatched)
 
 	for _, k := range []string{
@@ -71,7 +71,7 @@ func TestPayloadUpdateLeavesAssignmentAlone(t *testing.T) {
 		"alfa",
 		map[string]any{"delta": "echo"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(
 		t,
 		map[string]any{"data": map[string]any{"delta": "echo"}},

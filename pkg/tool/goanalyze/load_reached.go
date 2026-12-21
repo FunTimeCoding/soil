@@ -24,7 +24,7 @@ func loadReached(
 	}
 
 	result, _, e := resolve.Load(option.New(directory, tags), paths...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return resolve.PreferTestVariants(dropBroken(result, notice))
 }

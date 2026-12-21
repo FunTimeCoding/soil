@@ -10,9 +10,9 @@ import (
 func freePort(t *testing.T) int {
 	t.Helper()
 	l, e := net.Listen(systemConstant.Transmission, "localhost:0")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	port := l.Addr().(*net.TCPAddr).Port
-	assert.FatalOnError(t, l.Close())
+	assert.NoError(t, l.Close())
 
 	return port
 }

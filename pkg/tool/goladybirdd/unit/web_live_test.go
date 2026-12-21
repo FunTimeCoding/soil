@@ -19,7 +19,7 @@ func TestLiveStreamCarriesBothTablesAndHearsKeep(t *testing.T) {
 	x, cancel := context.WithTimeout(t.Context(), 10*time.Second)
 	defer cancel()
 	r, f := v.UnsignedRequester(t).Exchange(x, v.Target(webConstant.LivePath))
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	defer errors.PanicClose(r.Body)
 	stream := bufio.NewReader(r.Body)
 	s.AwaitLine(stream, "event: whitelist")

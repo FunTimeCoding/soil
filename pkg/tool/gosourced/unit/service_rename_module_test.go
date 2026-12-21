@@ -17,6 +17,6 @@ func TestRenameModuleSamePath(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(t, r, "same")
 }

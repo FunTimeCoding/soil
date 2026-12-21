@@ -1,7 +1,7 @@
 package assistant_server
 
 import (
-	"github.com/gorilla/websocket"
+	"github.com/coder/websocket"
 	"net/http"
 )
 
@@ -22,12 +22,11 @@ func (s *Server) accept(
 
 	invalid := s.invalid
 	s.mutex.Unlock()
-	u := websocket.Upgrader{}
-	c, e := u.Upgrade(w, q, nil)
+	c, e := websocket.Accept(w, q, nil)
 
 	if e != nil {
 		return
 	}
 
-	s.converse(c, invalid)
+	s.converse(q.Context(), c, invalid)
 }

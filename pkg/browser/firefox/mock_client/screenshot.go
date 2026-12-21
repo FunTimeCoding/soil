@@ -1,11 +1,12 @@
 package mock_client
 
 import (
+	"context"
 	"encoding/base64"
 	"github.com/funtimecoding/soil/pkg/browser/firefox/capture"
 )
 
-func (c *Client) Screenshot(identifier int) (*capture.Capture, error) {
+func (c *Client) Screenshot(x context.Context, identifier int) (*capture.Capture, error) {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
 

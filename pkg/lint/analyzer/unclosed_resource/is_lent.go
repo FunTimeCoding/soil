@@ -45,14 +45,14 @@ func isLent(
 			return true
 		}
 
-		values := assignedValues(p, body, o)
+		values, complete := assignedValues(p, body, o)
 
-		if len(values) == 0 {
+		if !complete || len(values) == 0 {
 			return false
 		}
 
 		for _, a := range values {
-			if a == nil || !isLent(p, body, a, indices, visited, via) {
+			if !isLent(p, body, a, indices, visited, via) {
 				return false
 			}
 		}

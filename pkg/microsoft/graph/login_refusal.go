@@ -13,7 +13,7 @@ func loginRefusal(e error) error {
 	if errors.Is(e, context.DeadlineExceeded) {
 		return validation.New(
 			"%s: %s",
-			constant.SignInUnfinished,
+			constant.AuthenticationUnfinished,
 			constant.ExpiredDeviceCode,
 		)
 	}
@@ -21,7 +21,7 @@ func loginRefusal(e error) error {
 	r, okay := errors.AsType[*oauth2.RetrieveError](e)
 
 	if !okay {
-		return fmt.Errorf("wait for sign-in: %w", e)
+		return fmt.Errorf("wait for login: %w", e)
 	}
 
 	switch r.ErrorCode {
@@ -31,10 +31,10 @@ func loginRefusal(e error) error {
 
 		return validation.New(
 			"%s: %s",
-			constant.SignInUnfinished,
+			constant.AuthenticationUnfinished,
 			refusalCode(r),
 		)
 	default:
-		return fmt.Errorf("wait for sign-in: %w", e)
+		return fmt.Errorf("wait for login: %w", e)
 	}
 }

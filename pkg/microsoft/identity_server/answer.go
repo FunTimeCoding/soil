@@ -14,5 +14,5 @@ func answer(
 ) {
 	w.Header().Set(webConstant.ContentTypeHeader, webConstant.Object)
 	w.WriteHeader(status)
-	errors.PanicOnError(json.NewEncoder(w).Encode(body))
+	errors.Panic(json.NewEncoder(w).Encode(body))
 }

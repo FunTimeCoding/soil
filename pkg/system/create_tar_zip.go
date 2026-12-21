@@ -19,7 +19,7 @@ func CreateTarZip(
 	defer errors.LogClose(z)
 	w := tar.NewWriter(z)
 	defer errors.LogClose(w)
-	errors.PanicOnError(
+	errors.Panic(
 		filepath.Walk(
 			sourceDirectory,
 			func(
@@ -27,7 +27,7 @@ func CreateTarZip(
 				i os.FileInfo,
 				e error,
 			) error {
-				errors.PanicOnError(e)
+				errors.Panic(e)
 				h := TarHeader(i, i.Name())
 				h.Name = filepath.ToSlash(join.Absolute(sourceDirectory, path))
 				TarWriteHeader(w, h)

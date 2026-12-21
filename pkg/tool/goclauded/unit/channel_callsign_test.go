@@ -19,7 +19,7 @@ func TestChannelCallsignReturnsAfterPromptChannelMissed(t *testing.T) {
 		t.Context(),
 		&client.GetChannelCallsignParams{Session: "session-1", Since: since},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, response.StatusCode())
 	assert.String(t, r.Callsign, response.JSON200.Callsign)
 }

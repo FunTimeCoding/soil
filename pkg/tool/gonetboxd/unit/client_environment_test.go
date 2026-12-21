@@ -31,7 +31,7 @@ func TestEnvironmentTokenWinsOverGateClient(t *testing.T) {
 	t.Setenv(webConstant.AuthorizationClientSecretEnvironment, "charlie")
 	c := client.NewEnvironment()
 	t.Cleanup(c.Close)
-	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
 	assert.String(
 		t,
 		"Bearer alfa",
@@ -53,7 +53,7 @@ func TestEnvironmentWithoutTokenCallsThroughGate(t *testing.T) {
 	t.Setenv(constant.PortEnvironment, strconv.Itoa(port))
 	t.Setenv(constant.InsecureEnvironment, "1")
 	t.Setenv(constant.TokenEnvironment, "")
-	assert.FatalOnError(t, os.Unsetenv(constant.TokenEnvironment))
+	assert.NoError(t, os.Unsetenv(constant.TokenEnvironment))
 	t.Setenv(webConstant.AuthorizationIssuerEnvironment, gate.Issuer())
 	t.Setenv(webConstant.AuthorizationTrustFileEnvironment, gate.TrustPath())
 	t.Setenv(
@@ -64,7 +64,7 @@ func TestEnvironmentWithoutTokenCallsThroughGate(t *testing.T) {
 	t.Setenv(webConstant.ClaudeSessionEnvironment, "Kilo")
 	c := client.NewEnvironment()
 	t.Cleanup(c.Close)
-	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
 	token, found := strings.CutPrefix(
 		s.Last().Header.Get(webConstant.AuthorizationHeader),
 		key_value.Space(webConstant.Bearer, ""),
@@ -72,10 +72,10 @@ func TestEnvironmentWithoutTokenCallsThroughGate(t *testing.T) {
 	assert.True(t, found)
 	assert.String(t, "at+jwt", access_token.TokenType(token))
 	verified, e := gate.VerifyAccessToken(token, "gonetboxd")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "bravo", verified.Subject)
 	_, f := c.ListSites(t.Context())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	listed, _ := strings.CutPrefix(
 		s.Last().Header.Get(webConstant.AuthorizationHeader),
 		key_value.Space(webConstant.Bearer, ""),
@@ -99,14 +99,14 @@ func TestEnvironmentTokenNamesSession(t *testing.T) {
 	t.Setenv(webConstant.ClaudeSessionEnvironment, "Kilo")
 	c := client.NewEnvironment()
 	t.Cleanup(c.Close)
-	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
 	assert.String(
 		t,
 		"Kilo",
 		s.Last().Header.Get(webConstant.ClaudeSessionHeader),
 	)
 	_, e := c.ListSites(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		"Kilo",

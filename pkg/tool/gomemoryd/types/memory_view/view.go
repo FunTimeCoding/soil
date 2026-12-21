@@ -1,9 +1,9 @@
 package memory_view
 
-import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 
 type View struct {
-	Memory  *record.Memory
-	History []record.Version
-	Related []record.Related
+	Memory  *memory_record.Memory
+	History []memory_record.Version
+	Related []memory_record.Related
 }

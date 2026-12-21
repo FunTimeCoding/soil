@@ -14,7 +14,7 @@ func TestFindLiteralsGroupsOutsideSitesByShape(t *testing.T) {
 		"example/pkg/target",
 		"Shape",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.String(t, "Shape", literals.Type)
 	assert.Integer(t, 10, literals.Total)
@@ -52,7 +52,7 @@ func TestFindLiteralsCollapsesMultilineExemplar(t *testing.T) {
 		"example/pkg/target",
 		"Shape",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		"&target.Shape{Draw: 1, Label: fmt.Sprintf(\"%s-%d\", \"alfa\", 2)}",
@@ -67,7 +67,7 @@ func TestFindLiteralsRefusesMissingType(t *testing.T) {
 		"example/pkg/target",
 		"Missing",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Nil(t, literals)
 	testutil.AssertBlockedContains(t, r, "not found")
 }
@@ -79,7 +79,7 @@ func TestFindLiteralsRefusesNonStruct(t *testing.T) {
 		"example/pkg/target",
 		"DefaultShape",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Nil(t, literals)
 	testutil.AssertBlockedContains(t, r, "not a struct type")
 }

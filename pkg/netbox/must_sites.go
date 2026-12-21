@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustSites(x context.Context) []*site.Site {
 	result, e := c.Sites(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

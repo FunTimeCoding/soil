@@ -7,7 +7,7 @@ import (
 
 func (o *Tester) RecentCompletions() []completion.Completion {
 	result, e := o.Store.RecentCompletions()
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

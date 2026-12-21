@@ -9,7 +9,7 @@ import (
 
 func (c *Client) Users(x context.Context) []*user.User {
 	result, e := c.userClient.User.List(x, &rawUser.ListRequest{})
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return user.NewSlice(result.Users)
 }

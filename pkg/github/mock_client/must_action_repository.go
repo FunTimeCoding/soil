@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustActionRepository(x context.Context) []*repository.Repository {
 	result, e := c.ActionRepository(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

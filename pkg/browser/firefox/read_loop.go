@@ -7,11 +7,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/browser/firefox/types/message"
 )
 
-func (c *Client) readLoop(connection *websocket.Conn) {
+func (c *Client) readLoop(
+	x context.Context,
+	connection *websocket.Conn,
+) {
 	for {
 		var r *message.Reply
 
-		if e := wsjson.Read(context.Background(), connection, &r); e != nil {
+		if e := wsjson.Read(x, connection, &r); e != nil {
 			return
 		}
 

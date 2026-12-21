@@ -13,9 +13,9 @@ func frameTree(
 	identifier string,
 ) *page.FrameTree {
 	x, e := c.AcquireTarget(identifier)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	result, f := chromedp.Call(x, page.GetFrameTree, cdp.Empty{})
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	return result.FrameTree
 }

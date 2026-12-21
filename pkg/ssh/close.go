@@ -11,7 +11,7 @@ func (c *Client) Close() {
 
 	if c.sftp != nil {
 		if e := c.sftp.Close(); !errors.Is(e, io.EOF) {
-			errors.LogOnError(e)
+			errors.Log(e)
 		}
 
 		c.sftp = nil

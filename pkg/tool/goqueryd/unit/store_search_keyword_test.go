@@ -94,7 +94,7 @@ func TestSearchKeywordMetadataFilter(t *testing.T) {
 	)
 	s.AddCollection("test", directory, constant.DefaultGlob)
 	s.Index("test")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.SetMetadata(
 			"test",
@@ -130,7 +130,7 @@ func TestSearchKeywordMetadataNarrowsCandidates(t *testing.T) {
 	)
 	s.AddCollection("test", directory, constant.DefaultGlob)
 	s.Index("test")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.SetMetadata(
 			"test",
@@ -167,7 +167,7 @@ func TestSearchKeywordSourceTypeFilterDeferred(t *testing.T) {
 	)
 	s.AddCollection("test", directory, constant.DefaultGlob)
 	s.Index("test")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.SetMetadata(
 			"test",

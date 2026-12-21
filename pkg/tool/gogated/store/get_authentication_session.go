@@ -28,7 +28,7 @@ func (s *Store) GetAuthenticationSession(
 		constant.AuthenticationAbsoluteTimeToLive
 
 	if idle || absolute {
-		errors.PanicOnError(s.DeleteAuthenticationSession(identifier))
+		errors.Panic(s.DeleteAuthenticationSession(identifier))
 
 		return nil, nil
 	}

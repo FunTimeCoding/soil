@@ -1,9 +1,12 @@
 package transcript_watcher
 
-import "github.com/funtimecoding/soil/pkg/errors/classify"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/classify"
+)
 
-func (w *Watcher) scan() {
-	for _, e := range w.rescan(w.context) {
+func (w *Watcher) scan(y context.Context) {
+	for _, e := range w.rescan(y) {
 		if classify.Reportable(e) {
 			w.reporter.CaptureException(e)
 		}

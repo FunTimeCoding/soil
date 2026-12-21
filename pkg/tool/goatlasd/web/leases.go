@@ -24,7 +24,7 @@ func (s *Server) leases(
 	}
 
 	v, e := s.service.Leases(f)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	s.view.RenderSummaryPage(
 		w,
 		constant.LeasesTitle,

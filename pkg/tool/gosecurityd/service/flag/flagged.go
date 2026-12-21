@@ -1,7 +1,7 @@
 package flag
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/flag"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/flag"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/remediation_subject"
 )
 

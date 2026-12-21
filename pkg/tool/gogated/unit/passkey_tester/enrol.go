@@ -16,8 +16,8 @@ func (t *Tester) Enrol(
 	t.t.Helper()
 	domain := web.ParseLocator(b.Issuer()).Hostname()
 	handle, e := b.Store().EnsurePasskeyHandle(userIdentifier, domain)
-	assert.FatalOnError(t.t, e)
-	assert.FatalOnError(
+	assert.NoError(t.t, e)
+	assert.NoError(
 		t.t,
 		b.Store().CreatePasskey(
 			passkey.New(

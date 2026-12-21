@@ -18,7 +18,7 @@ func TestOpenAIServerListingModelsReachable(t *testing.T) {
 	)
 	c := openai.NewBase(join.Empty(s.URL, "/v1"), constant.OpenAIEmbedModel)
 	defer c.Close()
-	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
 	assert.String(t, "/v1/models", s.Last().URL.Path)
 }
 
@@ -31,7 +31,7 @@ func TestBaseClientRequestWithoutEnvironmentKey(t *testing.T) {
 	)
 	c := openai.NewBase(join.Empty(s.URL, "/v1"), constant.OpenAIEmbedModel)
 	defer c.Close()
-	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
 	assert.String(t, "", s.Last().Header.Get("Authorization"))
 }
 

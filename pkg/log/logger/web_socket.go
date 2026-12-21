@@ -15,7 +15,7 @@ func (l *Logger) WebSocket(v *message.Message) {
 	}
 
 	t, e := time.Parse(time.RFC3339Nano, v.Event.Time)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	result := []slog.Attr{
 		slog.String(constant.MessagingSystem, "homeassistant"),
 		slog.String(constant.OperationName, "receive"),

@@ -28,7 +28,7 @@ func TestServedLogsRoundTrip(t *testing.T) {
 		t.Context(),
 		&client.GetLogsParams{Query: `{container="bravo"}`},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, v.Entries)
 	assert.String(t, "charlie", *v.Entries[0].Line)
 	assert.String(t, "bravo", v.Entries[0].Labels["container"])
@@ -43,12 +43,12 @@ func TestServedLogsLimitDefaultsAndHeldToLokiMaximum(t *testing.T) {
 		t.Context(),
 		&client.GetLogsParams{Query: `{container="delta"}`},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := s.DaemonClient().GetLogs(
 		t.Context(),
 		&client.GetLogsParams{Query: `{container="delta"}`, Limit: new(9000)},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integers(t, []int{100, 5000}, s.Log.Alfa().Limits)
 }
 
@@ -61,7 +61,7 @@ func TestServedLogsSaysLimitCutAnswer(t *testing.T) {
 		t.Context(),
 		&client.GetLogsParams{Query: `{container="echo"}`, Limit: new(1)},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, *v.Limited)
 }
 
@@ -101,7 +101,7 @@ func TestServedLogMetricRoundTrip(t *testing.T) {
 			Query: `count_over_time({container="hotel"}[1h])`,
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, v.Total)
 	assert.String(t, "vector", v.Type)
 	assert.String(t, "7", v.Samples[0].Value)
@@ -123,7 +123,7 @@ func TestServedLogsSkipInstancesWithoutLoki(t *testing.T) {
 		t.Context(),
 		&client.GetLogsParams{Query: `{container="juliett"}`},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.NotNil(t, v.Entries)
 	assert.Strings(t, []string{`{container="juliett"}`}, s.Log.Alfa().Asked)
 }

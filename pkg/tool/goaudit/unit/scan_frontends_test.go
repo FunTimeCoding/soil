@@ -67,7 +67,7 @@ func TestOnlyViewsMountServesIconAndPalette(t *testing.T) {
 		Data: []byte(constant.FixtureFrontendNewSample),
 	}
 	v["pkg/tool/gotestd/web/mount.go"] = &fstest.MapFile{
-		Data: []byte(constant.FixtureFrontendSignOnMount),
+		Data: []byte(constant.FixtureFrontendAuthorizationMount),
 	}
 	f := scan_tester.Frontends(v)
 	assert.Boolean(t, false, f[0].PaletteRoute)

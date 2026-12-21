@@ -23,5 +23,5 @@ func (o *Tester) CreateCluster() {
 			PermittedAddress: &address,
 		},
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 }

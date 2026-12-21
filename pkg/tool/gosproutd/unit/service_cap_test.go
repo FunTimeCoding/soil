@@ -32,7 +32,7 @@ func TestPushAcceptsPromptAtLimit(t *testing.T) {
 		nil,
 		nil,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.NotNil(t, d)
 }
 
@@ -70,7 +70,7 @@ func TestTurnRejectsContentOverLimit(t *testing.T) {
 		nil,
 		nil,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	_, e := s.Service.AddTurn(
 		d.Identifier,
 		constant.AuthorSession,
@@ -88,7 +88,7 @@ func TestSessionTurnsStopAtLimit(t *testing.T) {
 		nil,
 		nil,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 
 	for range constant.MaximumTurnCount {
 		_, e := s.Service.AddTurn(
@@ -96,7 +96,7 @@ func TestSessionTurnsStopAtLimit(t *testing.T) {
 			constant.AuthorSession,
 			"narrowing",
 		)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 	}
 
 	_, e := s.Service.AddTurn(d.Identifier, constant.AuthorSession, "one more")
@@ -112,11 +112,11 @@ func TestUserTurnsAreNotCapped(t *testing.T) {
 		nil,
 		nil,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 
 	for range constant.MaximumTurnCount + 2 {
 		_, e := s.Service.AddTurn(d.Identifier, constant.AuthorUser, "go on")
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 	}
 
 	assert.Count(t, 5, s.Service.Decisions(stringsConstant.LowerAlfa)[0].Turns)

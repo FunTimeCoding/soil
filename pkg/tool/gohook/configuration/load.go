@@ -30,7 +30,7 @@ func Load(root string) *Configuration {
 	}
 
 	relative, e := filepath.Rel(root, path)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	result := New(root, path)
 	markup.MustDecode(system.MustReadFile(root, relative), &result.Hooks)
 

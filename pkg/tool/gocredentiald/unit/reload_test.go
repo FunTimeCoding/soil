@@ -57,7 +57,7 @@ func TestReadableChangeAfterUnreadableOneIsLoaded(t *testing.T) {
 		"Fresh",
 		map[string]string{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	database_tester.New(t).Copy(replacement, path, time.Now().Add(2*time.Hour))
 	assert.Count(t, 4, s.List())
 }
@@ -96,12 +96,12 @@ func TestMissingFileIsReportedEachTimeItGoes(t *testing.T) {
 	kept := join.Empty(path, ".kept")
 	o := service_tester.New(t, path)
 	s := o.Service()
-	assert.FatalOnError(t, os.Rename(path, kept))
+	assert.NoError(t, os.Rename(path, kept))
 	assert.Count(t, 3, s.List())
 	assert.Count(t, 1, o.Reporter.Events())
 	database_tester.New(t).Copy(kept, path, time.Now().Add(time.Hour))
 	assert.Count(t, 3, s.List())
-	assert.FatalOnError(t, os.Remove(path))
+	assert.NoError(t, os.Remove(path))
 	assert.Count(t, 3, s.List())
 	assert.Count(t, 2, o.Reporter.Events())
 }

@@ -20,7 +20,7 @@ func Directory(t *testing.T) string {
 			systemConstant.LinuxAMD64,
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.WriteFile(
 			filepath.Join(

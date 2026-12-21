@@ -33,7 +33,7 @@ func (s *Server) recent(
 	start, _ := bounded.Start()
 	end, _ := bounded.End()
 	records, e := s.service.RecentAlerts(bounded)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	table := alert_page.Recent(records)
 
 	if s.view.IsExtendedRequest(r) {

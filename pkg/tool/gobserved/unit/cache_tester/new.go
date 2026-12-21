@@ -3,7 +3,7 @@ package cache_tester
 import (
 	"github.com/funtimecoding/soil/pkg/time/clock_tester"
 	timeConstant "github.com/funtimecoding/soil/pkg/time/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/lifetime_cache"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric/lifetime_cache"
 	"testing"
 	"time"
 )

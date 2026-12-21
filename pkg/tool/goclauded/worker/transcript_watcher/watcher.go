@@ -5,14 +5,14 @@ import (
 	"github.com/fsnotify/fsnotify"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/recovery"
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/lifecycle/cancel_scope"
 	"sync"
 )
 
 type Watcher struct {
-	context context.Context
-	cancel  context.CancelFunc
-	rescan  func(context.Context) []error
-	sync    func(
+	scope  *cancel_scope.Scope
+	rescan func(context.Context) []error
+	sync   func(
 		string,
 		string,
 	)

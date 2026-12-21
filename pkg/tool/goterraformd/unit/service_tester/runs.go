@@ -12,7 +12,7 @@ import (
 func (o *Tester) runs() []run.Run {
 	d := lite.New(logger.New(o.t.Context()), o.litePath)
 	defer relational.CloseMapper(d)
-	result, e := store.New(d, constant.RunsTable).Recent(10)
+	result, e := store.New(d, constant.RunsTable).Recent(10, "")
 
 	if e != nil {
 		return nil

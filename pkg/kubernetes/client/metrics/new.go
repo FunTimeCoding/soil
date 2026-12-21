@@ -8,7 +8,7 @@ import (
 
 func New(c *rest.Config) *versioned.Clientset {
 	result, e := versioned.NewForConfig(c)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -13,7 +13,7 @@ func (c *Client) MustIssues(
 	period string,
 ) []*issue.Issue {
 	result, e := c.Issues(x, organization, projectIdentifier, period)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

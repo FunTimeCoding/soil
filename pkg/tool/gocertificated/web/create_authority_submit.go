@@ -12,7 +12,7 @@ func (s *Server) createAuthoritySubmit(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	errors.PanicOnError(r.ParseForm())
+	errors.Panic(r.ParseForm())
 	b := &server.AuthorityBody{
 		Name: r.PostFormValue("name"),
 		Kind: server.AuthorityKind(

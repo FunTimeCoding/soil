@@ -12,7 +12,7 @@ func (c *Client) MustBranchRequest(
 	branch string,
 ) *merge_request.Request {
 	result, e := c.BranchRequest(x, project, branch)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

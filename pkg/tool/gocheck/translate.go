@@ -24,9 +24,9 @@ func translate(
 		}
 
 		destination, e := filepath.Rel(root, c.Destination)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 		path, f := filepath.Rel(root, c.Path)
-		errors.PanicOnError(f)
+		errors.Panic(f)
 		anchors[destination] = line_diff.Anchors(
 			string(c.Original),
 			string(c.Current),

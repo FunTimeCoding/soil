@@ -37,14 +37,14 @@ func (s *Store) allEmbeddings(
 	}
 
 	rows, e := s.database.Query(sql, arguments...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer errors.PanicClose(rows)
 	var result []record.EmbeddingCandidate
 
 	for rows.Next() {
 		var c record.EmbeddingCandidate
 		var blob []byte
-		errors.PanicOnError(
+		errors.Panic(
 			rows.Scan(
 				&c.FilePath,
 				&c.Collection,
@@ -60,7 +60,7 @@ func (s *Store) allEmbeddings(
 		result = append(result, c)
 	}
 
-	errors.PanicOnError(rows.Err())
+	errors.Panic(rows.Err())
 
 	return result
 }

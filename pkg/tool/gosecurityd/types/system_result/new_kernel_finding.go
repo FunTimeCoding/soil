@@ -2,13 +2,13 @@ package system_result
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/installed"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/installed_package"
 	"github.com/funtimecoding/soil/pkg/vulnerability/debian/status"
 )
 
 func NewKernelFinding(
 	s *status.Status,
-	running *installed.Installed,
+	running *installed_package.Package,
 	backports bool,
 ) *Finding {
 	return &Finding{

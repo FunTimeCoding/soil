@@ -18,7 +18,7 @@ func ParallelTests(
 	o := option.New(root, build_tag.Discover(os.DirFS(root)))
 	o.Strict = true
 	loaded, _, e := resolve.Load(o, patterns...)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	var result []string
 
 	for _, p := range loaded {

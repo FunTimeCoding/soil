@@ -7,7 +7,7 @@ import (
 )
 
 func (s *Store) Bump(identifier uint) {
-	errors.PanicOnError(
+	errors.Panic(
 		s.mapper.Model(decision.Stub()).Where(
 			"identifier = ?",
 			identifier,

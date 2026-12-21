@@ -6,7 +6,7 @@ import (
 )
 
 func (s *Store) AbandonRunning() {
-	errors.PanicOnError(
+	errors.Panic(
 		s.mapper.
 			Table(s.tableName).
 			Where("status = ?", constant.StoreStatusRunning).

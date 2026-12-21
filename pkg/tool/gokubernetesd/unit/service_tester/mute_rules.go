@@ -7,7 +7,7 @@ import (
 
 func (t *Tester) MuteRules() []mute_rule.MuteRule {
 	result, e := t.Service().MuteRules()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

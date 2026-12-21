@@ -13,8 +13,8 @@ func Notes(t *testing.T) *gorm.DB {
 	t.Helper()
 	d := lite.NewMemory()
 	t.Cleanup(func() { relational.CloseMapper(d) })
-	errors.PanicOnError(d.Exec(constant.FixtureCreateNotes).Error)
-	errors.PanicOnError(d.Exec(constant.FixtureNoteRow).Error)
+	errors.Panic(d.Exec(constant.FixtureCreateNotes).Error)
+	errors.Panic(d.Exec(constant.FixtureNoteRow).Error)
 
 	return d.Table(constant.FixtureOldTable)
 }

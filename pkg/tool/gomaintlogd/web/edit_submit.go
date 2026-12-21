@@ -23,7 +23,7 @@ func (s *Server) editSubmit(
 		return
 	}
 
-	errors.PanicOnError(r.ParseForm())
+	errors.Panic(r.ParseForm())
 	action := r.FormValue(constant.Action)
 	system := r.FormValue(constant.System)
 	service := r.FormValue(constant.Service)

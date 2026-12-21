@@ -12,6 +12,6 @@ func (b *Browser) Evaluate(
 ) {
 	b.T.Helper()
 	value, e := chromedp.Run(b.Context, chromedp.Evaluate[[]byte](expression))
-	errors.PanicOnError(e)
-	errors.PanicOnError(protocol.Decode(value, result))
+	errors.Panic(e)
+	errors.Panic(protocol.Decode(value, result))
 }

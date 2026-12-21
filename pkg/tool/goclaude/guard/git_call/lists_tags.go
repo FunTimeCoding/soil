@@ -8,7 +8,7 @@ import (
 )
 
 func (c *Call) listsTags() bool {
-	if c.subcommand != constant.GitTagSubcommand || c.fromInput {
+	if c.subcommand != constant.GitTagSubcommand || c.argumentsHidden {
 		return false
 	}
 

@@ -23,7 +23,7 @@ func TestAddParametersLetsForeignMemberLeaveFamily(t *testing.T) {
 		nil,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(
 		t,
@@ -52,7 +52,7 @@ func TestAddParametersRefusesRewriteThatWouldNotCompile(t *testing.T) {
 		nil,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(t, r, "the rewrite would not compile")
 	assert.StringContains(
 		t,

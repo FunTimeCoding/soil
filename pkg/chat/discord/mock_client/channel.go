@@ -1,12 +1,13 @@
 package mock_client
 
 import (
+	"context"
 	"github.com/disgoorg/disgo/discord"
 	"github.com/disgoorg/snowflake/v2"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 )
 
-func (c *Client) Channel(identifier snowflake.ID) (discord.Channel, error) {
+func (c *Client) Channel(x context.Context, identifier snowflake.ID) (discord.Channel, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
 	}

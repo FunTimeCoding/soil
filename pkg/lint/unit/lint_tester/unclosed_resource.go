@@ -19,7 +19,7 @@ func (o *Tester) UnclosedResource(source string) *output.Results {
 	l := option.New(directory, build_tag.Discover(os.DirFS(directory)))
 	l.Strict = true
 	all, _, e := resolve.Load(l, goModConstant.AllPackages)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	unclosed_resource.Check(p, results, unclosed_resource.NewSummaries(all))
 
 	return results

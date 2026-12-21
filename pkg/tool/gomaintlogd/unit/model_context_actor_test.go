@@ -14,7 +14,7 @@ func TestOpenAddAsksForActor(t *testing.T) {
 }
 
 func TestSignedOnAddTakesSessionFromHeader(t *testing.T) {
-	s := base.New(t, model_context_server.WithSignOn())
+	s := base.New(t, model_context_server.WithAuthentication())
 	assert.False(t, s.AddOffersActor())
 	s.ContextServer.ConnectSession(t, "Kilo").MustCallTool(
 		constant.AddEntry,
@@ -24,13 +24,13 @@ func TestSignedOnAddTakesSessionFromHeader(t *testing.T) {
 		t.Context(),
 		entry_filter.New(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "session", listed[0].ActorKind)
 	assert.String(t, "Kilo", listed[0].ActorName)
 }
 
 func TestSignedOnAddWithoutHeaderRefused(t *testing.T) {
-	s := base.New(t, model_context_server.WithSignOn())
+	s := base.New(t, model_context_server.WithAuthentication())
 	assert.StringContains(
 		t,
 		"sent no X-Claude-Session",
@@ -43,6 +43,6 @@ func TestSignedOnAddWithoutHeaderRefused(t *testing.T) {
 		t.Context(),
 		entry_filter.New(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, listed)
 }

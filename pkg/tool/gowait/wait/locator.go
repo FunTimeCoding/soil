@@ -29,7 +29,9 @@ func Locator(
 	defer cancel()
 	p := stall_client.New().Timeout(constant.RequestTimeout).Build()
 	defer p.Close()
-	c := requester.New(locator.NewOrigin(o.Locator)).WithClient(p.Client())
+	c := requester.New(locator.NewOrigin(o.Locator)).WithClient(
+		p.ExchangeClient(),
+	)
 	defer c.Close()
 	attempt := 0
 

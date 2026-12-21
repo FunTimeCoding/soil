@@ -1,6 +1,6 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goflightd/store/mark"
+import "github.com/funtimecoding/soil/pkg/tool/goflightd/model/mark"
 
 func (s *Store) MarkCount() (int64, error) {
 	var result int64

@@ -77,7 +77,7 @@ func TestDrainChannelsOnStop(t *testing.T) {
 	r.Start(t.Context())
 	response := make(chan *trigger.Result, 1)
 	e := r.Trigger(trigger.Request{Response: response})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	close(gate)
 
 	select {
@@ -110,7 +110,7 @@ func TestSynchronousTrigger(t *testing.T) {
 	response := make(chan *trigger.Result, 1)
 	s.Trigger(trigger.Request{Response: response})
 	result := <-response
-	assert.FatalOnError(t, result.Error)
+	assert.NoError(t, result.Error)
 	assert.NotNil(t, result.Value)
 }
 
@@ -146,7 +146,7 @@ func TestSyncNoChanges(t *testing.T) {
 	s.AwaitApply(1)
 	result := s.Sync()
 	assert.False(t, result.Changed)
-	assert.FatalOnError(t, result.Error)
+	assert.NoError(t, result.Error)
 }
 
 func TestSyncRemovesStaleIndexLock(t *testing.T) {
@@ -157,7 +157,7 @@ func TestSyncRemovesStaleIndexLock(t *testing.T) {
 	s.PushCommit("tracked.txt", "after lock")
 	result := s.Sync()
 	assert.True(t, result.Changed)
-	assert.FatalOnError(t, result.Error)
+	assert.NoError(t, result.Error)
 	assert.False(t, system.FileExists(lock))
 	assert.String(
 		t,
@@ -172,7 +172,7 @@ func TestSyncHealsLocalDrift(t *testing.T) {
 	s.PushCommit("tracked.txt", "first")
 	result := s.Sync()
 	assert.True(t, result.Changed)
-	assert.FatalOnError(t, result.Error)
+	assert.NoError(t, result.Error)
 	system.WriteFile(
 		filepath.Join(s.CloneDirectory, "tracked.txt"),
 		[]byte("drift"),
@@ -181,7 +181,7 @@ func TestSyncHealsLocalDrift(t *testing.T) {
 	s.PushCommit("tracked.txt", "second")
 	result = s.Sync()
 	assert.True(t, result.Changed)
-	assert.FatalOnError(t, result.Error)
+	assert.NoError(t, result.Error)
 	assert.String(
 		t,
 		"second",
@@ -192,19 +192,16 @@ func TestSyncHealsLocalDrift(t *testing.T) {
 func TestSyncHealsCorruptRepository(t *testing.T) {
 	s := runner_tester.New(t)
 	s.AwaitApply(1)
-	assert.FatalOnError(
-		t,
-		os.RemoveAll(filepath.Join(s.CloneDirectory, ".git")),
-	)
+	assert.NoError(t, os.RemoveAll(filepath.Join(s.CloneDirectory, ".git")))
 	first := s.Sync()
 	assert.Error(t, first.Error)
 	quarantined, e := filepath.Glob(
 		join.Empty(s.CloneDirectory, ".quarantine.*"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, quarantined)
 	second := s.Sync()
-	assert.FatalOnError(t, second.Error)
+	assert.NoError(t, second.Error)
 }
 
 func TestRepeatedFetchFailureForcesCloneOnValidRepository(t *testing.T) {
@@ -219,9 +216,9 @@ func TestRepeatedFetchFailureForcesCloneOnValidRepository(t *testing.T) {
 	quarantined, e := filepath.Glob(
 		join.Empty(s.CloneDirectory, ".quarantine.*"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, quarantined)
-	assert.FatalOnError(t, s.Sync().Error)
+	assert.NoError(t, s.Sync().Error)
 }
 
 func TestQuarantinePrunesThoseOlderThanItsRetention(t *testing.T) {
@@ -252,7 +249,7 @@ func TestQuarantinePrunesThoseOlderThanItsRetention(t *testing.T) {
 	quarantined, e := filepath.Glob(
 		join.Empty(s.CloneDirectory, ".quarantine.*"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, quarantined)
 	assert.False(t, system.DirectoryExists(expired))
 	assert.True(t, system.DirectoryExists(recent))
@@ -266,6 +263,6 @@ func TestFetchFailureBelowThresholdKeepsRepository(t *testing.T) {
 	quarantined, e := filepath.Glob(
 		join.Empty(s.CloneDirectory, ".quarantine.*"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, quarantined)
 }

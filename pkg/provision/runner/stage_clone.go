@@ -7,16 +7,16 @@ import (
 	"os"
 )
 
-func (r *Runner) stageClone() string {
+func (r *Runner) stageClone(x context.Context) string {
 	stage, e := os.MkdirTemp("", constant.RunnerStagePattern)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	r.logger.Structured("stage_clone", constant.RunnerPath, stage)
 	c := r.newRun().NoPanic()
-	c.Start(context.Background(), "git", "clone", r.repository, stage)
+	c.Start(x, "git", "clone", r.repository, stage)
 
 	if c.Error != nil {
 		r.removeStage(stage)
-		errors.PanicOnError(c.Error)
+		errors.Panic(c.Error)
 	}
 
 	return stage

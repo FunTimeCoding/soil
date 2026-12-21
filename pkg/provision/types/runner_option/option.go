@@ -20,7 +20,7 @@ type Option struct {
 		parameters map[string]any,
 		triggerSource string,
 	) any
-	InitFunction        func()
+	InitFunction        func(context.Context)
 	SetupFunction       func(context.Context) bool
 	CleanupFunction     func()
 	ChangeFunction      func(value any) *change.Change

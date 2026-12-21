@@ -22,7 +22,7 @@ func TestAddParametersToInterfaceMethodChangesItsFamily(t *testing.T) {
 		nil,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(
 		t,
@@ -64,7 +64,7 @@ func TestAddParametersToInterfaceMethodListsFamilyBeforeWriting(t *testing.T) {
 		nil,
 		true,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(
 		t,
 		[]string{
@@ -91,7 +91,7 @@ func TestAddParametersRefusesCallWhereNoAlternativeResolves(t *testing.T) {
 		nil,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(
 		t,
 		r,
@@ -113,7 +113,7 @@ func TestAddParametersRefusesGeneratedFamilyMember(t *testing.T) {
 		nil,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(t, r, "generated")
 	assert.String(t, before, rewrite_tester.New(t).DirectoryTree(o.Directory))
 }

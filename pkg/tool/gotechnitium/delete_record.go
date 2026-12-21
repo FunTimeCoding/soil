@@ -34,7 +34,7 @@ func deleteRecord(c *technitium.Client) *cobra.Command {
 		"record type (A, AAAA, CNAME, PTR, TXT)",
 	)
 	result.Flags().StringVar(&value, "value", "", "record value to delete")
-	errors.PanicOnError(result.MarkFlagRequired("value"))
+	errors.Panic(result.MarkFlagRequired("value"))
 
 	return result
 }

@@ -11,7 +11,7 @@ func (o *Tester) Content(
 ) string {
 	o.t.Helper()
 	b, e := l.Read(path)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return string(b)
 }

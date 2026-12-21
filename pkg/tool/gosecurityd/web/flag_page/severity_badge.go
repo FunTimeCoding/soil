@@ -3,7 +3,7 @@ package flag_page
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/flag"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/flag"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/remediation_subject"
 	"github.com/funtimecoding/soil/pkg/web/component/badge"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"

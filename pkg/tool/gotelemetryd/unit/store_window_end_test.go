@@ -14,7 +14,7 @@ import (
 func TestStoreWindowsKeepStartAndExcludeEnd(t *testing.T) {
 	at := time.Date(2026, 10, 25, 0, 30, 0, 0, time.UTC)
 	s := base.New(t).Store()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Create(
 			&usage_event.Event{
@@ -34,24 +34,24 @@ func TestStoreWindowsKeepStartAndExcludeEnd(t *testing.T) {
 	recentEnding.Start = earlier
 	recentEnding.End = start
 	endingRecent, e := s.Recent(recentEnding)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, endingRecent)
 	recentStarting := query_option.New()
 	recentStarting.Start = start
 	recentStarting.End = later
 	startingRecent, f := s.Recent(recentStarting)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, startingRecent)
 	summaryEnding := summary_option.New()
 	summaryEnding.Start = earlier
 	summaryEnding.End = start
 	endingSummary, g := s.Summary(summaryEnding)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 0, endingSummary)
 	summaryStarting := summary_option.New()
 	summaryStarting.Start = start
 	summaryStarting.End = later
 	startingSummary, h := s.Summary(summaryStarting)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.Count(t, 1, startingSummary)
 }

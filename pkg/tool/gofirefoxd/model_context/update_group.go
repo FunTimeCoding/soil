@@ -13,6 +13,7 @@ func (s *Server) UpdateGroup(
 	a argument.UpdateGroup,
 ) (*mcp.CallToolResult, error) {
 	if e := s.service.UpdateGroup(
+		x,
 		int(a.GroupIdentifier),
 		a.Title,
 		a.Color,

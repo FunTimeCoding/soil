@@ -18,7 +18,7 @@ func Reflow(
 	r io.Reader,
 ) *file_report.Report {
 	b, e := io.ReadAll(r)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	content := string(b)
 	s := file_report.New(path, strings.NewReader(content))
 	rewrapped, f := reflow.Reflow(content, constant.ReflowWidth)

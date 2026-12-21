@@ -22,7 +22,7 @@ func TestRenameFunction(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.True(t, len(r.Entries) >= 3)
 	declaration := o.Read("pkg/target/is_generated.go")
@@ -47,7 +47,7 @@ func TestRenameFunctionSamePackage(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	declaration := o.Read("pkg/target/was_generated.go")
 	assert.StringContains(t, "func WasGenerated(", declaration)
@@ -66,7 +66,7 @@ func TestRenameMethod(t *testing.T) {
 		"Store",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.True(t, len(r.Entries) >= 3)
 	method := o.Read("pkg/target/lookup_by_name.go")
@@ -91,7 +91,7 @@ func TestRenameToUnexportedBlockedByCrossPackage(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "would lose access")
 	source := o.Read("pkg/target/validate.go")
@@ -112,7 +112,7 @@ func TestRenameToUnexportedAllowedWithinPackage(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	declaration := o.Read("pkg/target/was_generated.go")
 	assert.StringContains(t, "func wasGenerated(", declaration)
@@ -132,7 +132,7 @@ func TestRenameCollision(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "already exists")
 }
@@ -151,7 +151,7 @@ func TestRenameSymbolNotFound(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "not found")
 }
@@ -170,7 +170,7 @@ func TestRenamePackageNotFound(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "not found")
 }
@@ -186,7 +186,7 @@ func TestRenameReceiverNotFound(t *testing.T) {
 		"Missing",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "not found")
 }
@@ -202,7 +202,7 @@ func TestRenameMethodNotFound(t *testing.T) {
 		"Store",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "not found")
 }
@@ -221,7 +221,7 @@ func TestRenameMethodCollision(t *testing.T) {
 		"Store",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "already exists")
 }
@@ -240,7 +240,7 @@ func TestRenameSameName(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "already exists")
 }
@@ -256,7 +256,7 @@ func TestRenameLongerKeepsComments(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	source := o.Read("pkg/target/constant/constant.go")
 	rewrite_tester.New(t).Formatted(source)

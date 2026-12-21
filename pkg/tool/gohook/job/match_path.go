@@ -17,7 +17,7 @@ func matchPath(
 
 	if strings.ContainsAny(pattern, "*?[") {
 		result, e := doublestar.Match(pattern, path)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 
 		return result
 	}

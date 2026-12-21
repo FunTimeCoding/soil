@@ -11,7 +11,7 @@ import (
 
 func TestPackagesLoadsOverlay(t *testing.T) {
 	root, e := filepath.EvalSymlinks(t.TempDir())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.WriteModFile(t, root, "example")
 	system_tester.New(t).Write(
 		root,
@@ -28,7 +28,7 @@ func TestPackagesLoadsOverlay(t *testing.T) {
 		},
 		"./alfa",
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.NotNil(t, all[0].Types.Scope().Lookup("Bravo"))
 	assert.Nil(t, all[0].Types.Scope().Lookup("Alfa"))
 }

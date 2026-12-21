@@ -23,7 +23,7 @@ func (o *Tester) Code(
 	)
 	assert.Integer(o.t, http.StatusFound, status)
 	u, e := url.Parse(location)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	assert.String(o.t, "state-alfa", u.Query().Get("state"))
 
 	return u.Query().Get("code")

@@ -12,7 +12,7 @@ func (s *Server) Exchange(q *request.Request) *http.Response {
 		s.t.Context(),
 		q.HaltRedirects(),
 	)
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 
 	return result
 }

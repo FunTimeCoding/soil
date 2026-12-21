@@ -3,7 +3,7 @@ package service
 import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goflightd/store/mark"
+	"github.com/funtimecoding/soil/pkg/tool/goflightd/model/mark"
 )
 
 func (s *Service) CreateMark(

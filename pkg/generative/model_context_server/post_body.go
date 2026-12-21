@@ -25,7 +25,7 @@ func (s *Server) PostBody(
 	)
 	defer errors.PanicClose(r.Body)
 	b, f := io.ReadAll(r.Body)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 
 	return string(b)
 }

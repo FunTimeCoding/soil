@@ -52,7 +52,7 @@ func createVirtualAddress(
 		"",
 		"address status (active, dhcp, reserved)",
 	)
-	errors.PanicOnError(result.MarkFlagRequired("interface"))
+	errors.Panic(result.MarkFlagRequired("interface"))
 
 	return result
 }

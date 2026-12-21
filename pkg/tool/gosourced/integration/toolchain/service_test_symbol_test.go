@@ -18,7 +18,7 @@ func TestRenameTestFunctionInTestOnlyPackage(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	renamed := o.Read("pkg/flow/flow_test.go")
 	assert.StringContains(t, "func TestFlowBegin(", renamed)
@@ -35,7 +35,7 @@ func TestRenameTestFunctionBesideProduction(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	renamed := o.Read("pkg/target/compute_test.go")
 	assert.StringContains(t, "func TestComputeValue(", renamed)
@@ -48,7 +48,7 @@ func TestListCallsCountsTestVariantPackageOnce(t *testing.T) {
 		"example/pkg/measure",
 		0,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	count := 0
 
@@ -72,7 +72,7 @@ func TestRenameProductionSymbolRewritesTestFile(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	declaration := o.Read("pkg/target/calculate.go")
 	assert.StringContains(t, "func Calculate(", declaration)

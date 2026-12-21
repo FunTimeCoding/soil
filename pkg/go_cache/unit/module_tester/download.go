@@ -19,10 +19,10 @@ func (t *Tester) Download(
 		constant.DownloadFolder,
 		relative,
 	)
-	assert.FatalOnError(t.t, os.MkdirAll(filepath.Dir(result), 0o755))
-	assert.FatalOnError(t.t, os.WriteFile(result, []byte(relative), 0o644))
+	assert.NoError(t.t, os.MkdirAll(filepath.Dir(result), 0o755))
+	assert.NoError(t.t, os.WriteFile(result, []byte(relative), 0o644))
 	instant := t.Clock.Now().Add(-age)
-	assert.FatalOnError(t.t, os.Chtimes(result, instant, instant))
+	assert.NoError(t.t, os.Chtimes(result, instant, instant))
 
 	return result
 }

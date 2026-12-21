@@ -7,7 +7,7 @@ import (
 
 func Address() net.IP {
 	addresses, e := net.InterfaceAddrs()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	for _, address := range addresses {
 		if cast, success := address.(*net.IPNet); success &&

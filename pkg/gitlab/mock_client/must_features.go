@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustFeatures(x context.Context) []*gitlab.Feature {
 	result, e := c.Features(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

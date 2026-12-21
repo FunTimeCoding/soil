@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustTargets(x context.Context) v1.TargetsResult {
 	result, e := c.Targets(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

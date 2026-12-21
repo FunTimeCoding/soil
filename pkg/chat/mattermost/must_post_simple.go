@@ -12,7 +12,7 @@ func (c *Client) MustPostSimple(
 	text string,
 ) *model.Post {
 	result, e := c.PostSimple(x, h, text)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -45,7 +45,7 @@ func (s *Server) entries(
 	}
 
 	entries, e := s.service.Entries(f)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	table := entry_page.Table(entries)
 
 	if s.view.IsExtendedRequest(r) {

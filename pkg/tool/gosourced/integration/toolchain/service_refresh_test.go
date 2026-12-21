@@ -20,7 +20,7 @@ func TestFindReferencesSeesPackageAddedSinceLastCall(t *testing.T) {
 		"Used",
 		"",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, before.Total)
 	module_tester.New(t).UsedCaller(o.Directory)
 	_, after, f := o.Reference.FindReferences(
@@ -29,7 +29,7 @@ func TestFindReferencesSeesPackageAddedSinceLastCall(t *testing.T) {
 		"Used",
 		"",
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 2, after.Total)
 }
 
@@ -44,7 +44,7 @@ func TestMatchPatternSeesPackageAddedSinceLastCall(t *testing.T) {
 		"Client",
 		pattern,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 4, before.Total)
 	system_tester.New(t).Write(
 		o.Directory,
@@ -58,7 +58,7 @@ func TestMatchPatternSeesPackageAddedSinceLastCall(t *testing.T) {
 		"Client",
 		pattern,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 5, after.Total)
 }
 
@@ -74,7 +74,7 @@ func TestRenameSeesPackageAddedSinceLastCall(t *testing.T) {
 		"Used",
 		"",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	module_tester.New(t).UsedCaller(o.Directory)
 	r, f := o.Symbol.Rename(
 		t.Context(),
@@ -85,7 +85,7 @@ func TestRenameSeesPackageAddedSinceLastCall(t *testing.T) {
 		"",
 		false,
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	testutil.AssertBlocked(t, r, 0)
 	assert.StringContains(
 		t,

@@ -6,9 +6,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/format"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/domain/memory_text"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/domain/profile_text"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/service/byte_limit"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/profile"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/profile/completion"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/profile/detail"
@@ -45,7 +46,7 @@ func (s *Service) Profile(
 		return nil, nil, fmt.Errorf("list memories: %w", f)
 	}
 
-	childSummaries := map[int64][]record.MemorySummary{}
+	childSummaries := map[int64][]memory_record.MemorySummary{}
 
 	for _, m := range allMemories {
 		if m.ParentIdentifier != nil {
@@ -62,8 +63,8 @@ func (s *Service) Profile(
 		slices.SortStableFunc(
 			children,
 			func(
-				a record.MemorySummary,
-				b record.MemorySummary,
+				a memory_record.MemorySummary,
+				b memory_record.MemorySummary,
 			) int {
 				return a.Ordinal - b.Ordinal
 			},
@@ -90,7 +91,7 @@ func (s *Service) Profile(
 		}
 	}
 
-	var matched []record.SearchResult
+	var matched []memory_record.SearchResult
 
 	if topic != "" && scope == "" {
 		exclude := make([]string, len(always))
@@ -115,21 +116,21 @@ func (s *Service) Profile(
 	}
 
 	mark := b.Used()
-	b.Open(profile.Opening(constant.AlwaysSectionHeading))
+	b.Open(profile_text.Opening(constant.AlwaysSectionHeading))
 
 	for i := range always {
 		if children, found := parentChildren[always[i].Identifier]; found {
 			always[i].Children = children
 		}
 
-		b.Add(format.AlwaysMemory(&always[i]))
+		b.Add(memory_text.AlwaysMemory(&always[i]))
 	}
 
 	alwaysBytes := b.Used() - mark
 	mark = b.Used()
-	b.Open(profile.Opening(constant.IndexSectionHeading))
+	b.Open(profile_text.Opening(constant.IndexSectionHeading))
 	indexTrimmed := 0
-	var index []record.MemorySummary
+	var index []memory_record.MemorySummary
 
 	for _, m := range allMemories {
 		if alwaysIDs[m.Identifier] {
@@ -148,7 +149,7 @@ func (s *Service) Profile(
 			m.Children = children
 		}
 
-		if !b.Fit(format.IndexEntry(&m)) {
+		if !b.Fit(memory_text.IndexEntry(&m)) {
 			indexTrimmed++
 
 			continue
@@ -159,7 +160,7 @@ func (s *Service) Profile(
 
 	indexBytes := b.Used() - mark
 	mark = b.Used()
-	b.Open(profile.Opening(constant.CompletionSectionHeading))
+	b.Open(profile_text.Opening(constant.CompletionSectionHeading))
 	completionsTrimmed := 0
 	var completions []*completion.Completion
 
@@ -176,7 +177,7 @@ func (s *Service) Profile(
 			body = *r.Body
 		}
 
-		if !b.Fit(format.Completion(name, body)) {
+		if !b.Fit(memory_text.Completion(name, body)) {
 			completionsTrimmed++
 
 			continue
@@ -187,16 +188,16 @@ func (s *Service) Profile(
 
 	completionBytes := b.Used() - mark
 	mark = b.Used()
-	b.Open(profile.Opening(constant.ImpressionSectionHeading))
+	b.Open(profile_text.Opening(constant.ImpressionSectionHeading))
 	impressionsTrimmed := 0
-	var impressions []record.Impression
+	var impressions []memory_record.Impression
 
 	if scope == "" {
 		latest, g := s.LatestImpressions(10)
 
 		if g == nil {
 			for i := range latest {
-				if !b.Fit(format.Impression(&latest[i])) {
+				if !b.Fit(memory_text.Impression(&latest[i])) {
 					impressionsTrimmed++
 
 					continue
@@ -209,12 +210,12 @@ func (s *Service) Profile(
 
 	impressionBytes := b.Used() - mark
 	mark = b.Used()
-	b.Open(profile.Opening(constant.RelevantSectionHeading))
+	b.Open(profile_text.Opening(constant.RelevantSectionHeading))
 	relevantTrimmed := 0
-	var relevant []record.SearchResult
+	var relevant []memory_record.SearchResult
 
 	for i := range matched {
-		if !b.Fit(format.RelevantMemory(&matched[i])) {
+		if !b.Fit(memory_text.RelevantMemory(&matched[i])) {
 			relevantTrimmed++
 
 			continue
@@ -231,6 +232,7 @@ func (s *Service) Profile(
 		impressions,
 		completions,
 	).WithNotice(notice)
+	result.Text = profile_text.Render(result)
 
 	if !t {
 		return result, nil, nil

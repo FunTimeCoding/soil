@@ -11,7 +11,7 @@ func (s *Server) setPasswordSubmit(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	errors.PanicOnError(r.ParseForm())
+	errors.Panic(r.ParseForm())
 	account := r.FormValue(constant.AccountField)
 	e := s.service.SetPassword(
 		r.Context(),

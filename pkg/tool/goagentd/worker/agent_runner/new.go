@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/recovery"
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/lifecycle/cancel_scope"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/goagentd/constant"
 	"io"
@@ -27,5 +28,6 @@ func New(
 		reporter:  r,
 		recovery:  recovery.New(l, r),
 		finished:  make(chan struct{}),
+		scope:     cancel_scope.New(),
 	}
 }

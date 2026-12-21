@@ -26,7 +26,7 @@ func TestPostSilenceSendsItsAuthor(t *testing.T) {
 		assert.NewMinute(0),
 		assert.NewMinute(10),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa", identifier)
 	assert.StringContains(t, `"createdBy":"bravo"`, s.LastBody())
 }

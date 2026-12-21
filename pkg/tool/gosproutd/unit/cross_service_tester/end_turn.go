@@ -12,6 +12,6 @@ func (o *Tester) EndTurn(identifier string) {
 		context.Background(),
 		client.PostTurnEndJSONRequestBody{Session: identifier},
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	assert.Integer(o.t, 200, response.StatusCode())
 }

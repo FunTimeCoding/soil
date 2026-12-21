@@ -12,7 +12,7 @@ func (s *Store) SetPosition(
 ) {
 	var current seed.Seed
 	r := s.mapper.Limit(1).Find(&current, identifier)
-	errors.PanicOnError(r.Error)
+	errors.Panic(r.Error)
 
 	if r.RowsAffected == 0 {
 		return
@@ -25,20 +25,18 @@ func (s *Store) SetPosition(
 	}
 
 	if target < origin {
-		errors.PanicOnError(
+		errors.Panic(
 			s.mapper.Model(seed.Stub()).
 				Where("position >= ? AND position < ?", target, origin).
 				Update("position", gorm.Expr("position + 1")).Error,
 		)
 	} else {
-		errors.PanicOnError(
+		errors.Panic(
 			s.mapper.Model(seed.Stub()).
 				Where("position > ? AND position <= ?", origin, target).
 				Update("position", gorm.Expr("position - 1")).Error,
 		)
 	}
 
-	errors.PanicOnError(
-		s.mapper.Model(&current).Update("position", target).Error,
-	)
+	errors.Panic(s.mapper.Model(&current).Update("position", target).Error)
 }

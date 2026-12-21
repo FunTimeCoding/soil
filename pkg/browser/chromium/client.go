@@ -2,6 +2,7 @@ package chromium
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/lifecycle/cancel_scope"
 	"github.com/funtimecoding/soil/pkg/web/requester"
 	"sync"
 )
@@ -9,7 +10,9 @@ import (
 type Client struct {
 	host            string
 	port            int
+	locator         string
 	requester       *requester.Requester
+	scope           *cancel_scope.Scope
 	allocator       context.Context
 	allocatorCancel context.CancelFunc
 	context         context.Context

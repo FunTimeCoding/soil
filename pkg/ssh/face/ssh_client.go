@@ -1,6 +1,7 @@
 package face
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/ssh/command"
 	"github.com/funtimecoding/soil/pkg/system/result"
 	"io"
@@ -8,7 +9,7 @@ import (
 )
 
 type SSHClient interface {
-	Dial() error
+	Dial(x context.Context) error
 	Run(s string) *result.Result
 	RunCommand(o *command.Command) *result.Result
 	WriteFile(

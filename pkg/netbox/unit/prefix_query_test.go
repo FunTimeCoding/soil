@@ -23,13 +23,13 @@ func TestPrefixQueryReadsByNetworkAndDescription(t *testing.T) {
 		t.Context(),
 		prefix_query.New().Network("10.0.1.0/24"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 2, int(networked.Identifier))
 	described, f := c.Prefix(
 		t.Context(),
 		prefix_query.New().Description("Alfa"),
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "10.0.0.0/24", described.Network)
 }
 

@@ -27,12 +27,12 @@ func (s *Server) registerConstructors() {
 			mcp.WithArray(
 				"parameters",
 				mcp.Description(
-					"Field names to take as parameters; they appear in declaration order. Excludes parameters_from_sites.",
+					"Field names to take as parameters; they appear in declaration order. Excludes site_parameters.",
 				),
 				mcp.Items(map[string]any{"type": "string"}),
 			),
 			mcp.WithBoolean(
-				"parameters_from_sites",
+				"site_parameters",
 				mcp.Description(
 					"Take as parameters the fields every outside site sets.",
 				),

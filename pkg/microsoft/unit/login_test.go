@@ -22,7 +22,7 @@ func TestLoginSavesDeviceToken(t *testing.T) {
 		Route(graph_tester.TokenPath(), http.StatusOK, graph_tester.Refreshed())
 	store := mock_token_store.New(nil)
 	var shown string
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		graph_tester.New(t).Client(s, store).Login(
 			t.Context(),
@@ -43,7 +43,7 @@ func TestDeclinedLoginInvalid(t *testing.T) {
 	assert.True(t, validation.Is(e))
 	assert.String(
 		t,
-		"graph sign-in not finished: authorization_declined AADSTS70000",
+		"graph authentication not finished: authorization_declined AADSTS70000",
 		e.Error(),
 	)
 	assert.Count(t, 0, store.Saved())
@@ -54,7 +54,7 @@ func TestDeniedLoginInvalid(t *testing.T) {
 	assert.True(t, validation.Is(e))
 	assert.String(
 		t,
-		"graph sign-in not finished: access_denied AADSTS70000",
+		"graph authentication not finished: access_denied AADSTS70000",
 		e.Error(),
 	)
 	assert.Count(t, 0, store.Saved())
@@ -65,7 +65,7 @@ func TestExpiredLoginCodeInvalid(t *testing.T) {
 	assert.True(t, validation.Is(e))
 	assert.String(
 		t,
-		"graph sign-in not finished: expired_token AADSTS70000",
+		"graph authentication not finished: expired_token AADSTS70000",
 		e.Error(),
 	)
 	assert.Count(t, 0, store.Saved())
@@ -88,5 +88,9 @@ func TestExpiredDeviceCodeInvalid(t *testing.T) {
 		func(*oauth2.DeviceAuthResponse) {},
 	)
 	assert.True(t, validation.Is(e))
-	assert.String(t, "graph sign-in not finished: expired_token", e.Error())
+	assert.String(
+		t,
+		"graph authentication not finished: expired_token",
+		e.Error(),
+	)
 }

@@ -16,20 +16,36 @@ func (x *Extension) serve(t *testing.T) {
 		}
 
 		x.mutex.Lock()
+		x.received++
 		reply, okay := x.replies[r.Method]
+		withheld := x.withheld[r.Method]
 		x.mutex.Unlock()
 
-		if !okay {
-			reply = message.NewFailedReply(
-				join.Empty("unknown method: ", r.Method),
-			)
+		if !withheld {
+			if !okay {
+				reply = message.NewFailedReply(
+					join.Empty("unknown method: ", r.Method),
+				)
+			}
+
+			answer := *reply
+			answer.Identifier = r.Identifier
+
+			if wsjson.Write(t.Context(), x.connection, answer) != nil {
+				return
+			}
 		}
 
-		answer := *reply
-		answer.Identifier = r.Identifier
+		x.mutex.Lock()
+		gate := x.gate
+		x.mutex.Unlock()
 
-		if wsjson.Write(t.Context(), x.connection, answer) != nil {
-			return
+		if gate != nil {
+			select {
+			case <-gate:
+			case <-t.Context().Done():
+				return
+			}
 		}
 	}
 }

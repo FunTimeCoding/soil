@@ -5,11 +5,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goansibled/event_writer"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/model/event_line"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/model/task_result"
-	"github.com/funtimecoding/soil/pkg/tool/goansibled/unit/event_store_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/unit/service_tester"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/unit/store_tester"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/worker/apply_runner/event_writer"
 	"testing"
 )
 
@@ -60,7 +60,7 @@ func TestPlaybookRunUsesEventCallback(t *testing.T) {
 }
 
 func TestEventWriterJoinsLineSplitAcrossWrites(t *testing.T) {
-	o := event_store_tester.New(t)
+	o := store_tester.New(t)
 	run := o.Run()
 	w := event_writer.New(o.Events, memory.New(), run)
 
@@ -70,7 +70,7 @@ func TestEventWriterJoinsLineSplitAcrossWrites(t *testing.T) {
 		"vo",
 	} {
 		_, e := w.Write([]byte(chunk))
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 	}
 
 	w.Flush()
@@ -85,12 +85,12 @@ func TestEventWriterJoinsLineSplitAcrossWrites(t *testing.T) {
 }
 
 func TestEventCleanupDropsLinesOfDeletedRun(t *testing.T) {
-	o := event_store_tester.New(t)
+	o := store_tester.New(t)
 	kept := o.Run()
 	gone := o.Run()
 
 	for _, r := range []uint{kept, gone} {
-		assert.FatalOnError(
+		assert.NoError(
 			t,
 			o.Events.Append(
 				event_line.New(r, 1, "alfa"),
@@ -102,7 +102,7 @@ func TestEventCleanupDropsLinesOfDeletedRun(t *testing.T) {
 	o.DeleteRun(gone)
 	o.Events.Cleanup()
 	goneTasks, e := o.Events.Tasks(gone)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"alfa"}, o.Contents(kept))
 	assert.Strings(t, nil, o.Contents(gone))
 	assert.Count(t, 0, goneTasks)

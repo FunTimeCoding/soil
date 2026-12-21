@@ -70,7 +70,7 @@ func TestThread(t *testing.T) {
 		},
 	)
 	replies, e := r.Client.GetThread(context.Background(), "bravo")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Any(t, 2, len(replies))
 	assert.Any(t, "charlie", replies[0].Identifier)
 	assert.Any(t, "foxtrot", replies[1].Identifier)

@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustWhoami(x context.Context) *response.User {
 	result, e := c.Whoami(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

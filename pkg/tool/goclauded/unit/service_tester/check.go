@@ -7,7 +7,7 @@ import (
 
 func (o *Tester) Check(sessionIdentifier string) *check_result.Result {
 	result, e := o.Message.Check(sessionIdentifier)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

@@ -18,11 +18,11 @@ func (r *Run) Pipe(
 	c.Stdout = &stdout
 	c.Stderr = &stderr
 	pipe, e := c.StdinPipe()
-	errors.PanicOnError(e)
-	errors.PanicOnError(c.Start())
+	errors.Panic(e)
+	errors.Panic(c.Start())
 	written, e := pipe.Write([]byte(input))
-	errors.PanicOnError(e)
-	errors.PanicOnError(pipe.Close())
+	errors.Panic(e)
+	errors.Panic(pipe.Close())
 
 	if f := c.Wait(); f != nil {
 		r.Error = f

@@ -11,7 +11,7 @@ func (c *Client) MustPost(
 	p *model.Post,
 ) *model.Post {
 	result, e := c.Post(x, p)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

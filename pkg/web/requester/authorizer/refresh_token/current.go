@@ -39,7 +39,7 @@ func (a *Authorizer) current(
 
 	t, f := Refresh(
 		context.WithoutCancel(x),
-		a.pool.Client(),
+		a.pool.ExchangeClient(),
 		a.issuer,
 		a.tokenLocator,
 		a.client,

@@ -18,7 +18,7 @@ func TestTurnEndRecordsBoundary(t *testing.T) {
 		context.Background(),
 		client.PostTurnEndJSONRequestBody{Session: a.UUID},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 200, response.StatusCode())
 	assert.NotNil(t, s.Store.GetSession(a.UUID).LastTurnEndTime)
 }
@@ -32,7 +32,7 @@ func TestTurnEndAfterPromptReadsIdle(t *testing.T) {
 		context.Background(),
 		client.PostTurnEndJSONRequestBody{Session: a.UUID},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 200, response.StatusCode())
 	r := s.Store.GetSession(a.UUID)
 	assert.True(t, r.LastTurnEndTime.After(*r.LastPromptTime))
@@ -45,7 +45,7 @@ func TestPromptAfterTurnEndReadsWorking(t *testing.T) {
 		context.Background(),
 		client.PostTurnEndJSONRequestBody{Session: a.UUID},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 200, response.StatusCode())
 	s.Store.Advance(time.Minute)
 	a.CheckLive()
@@ -60,6 +60,6 @@ func TestTurnEndForUnknownSessionSucceeds(t *testing.T) {
 		context.Background(),
 		client.PostTurnEndJSONRequestBody{Session: uuid.New().String()},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 200, response.StatusCode())
 }

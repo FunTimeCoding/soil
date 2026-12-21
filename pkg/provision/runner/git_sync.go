@@ -1,12 +1,15 @@
 package runner
 
-import "github.com/funtimecoding/soil/pkg/provision/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/provision/constant"
+)
 
-func (r *Runner) gitSync() bool {
+func (r *Runner) gitSync(x context.Context) bool {
 	r.gitClean()
-	r.gitFetch()
-	local := r.gitRevision("HEAD")
-	remote := r.gitRevision(constant.RunnerRemoteBranch)
+	r.gitFetch(x)
+	local := r.gitRevision(x, "HEAD")
+	remote := r.gitRevision(x, constant.RunnerRemoteBranch)
 
 	if local == remote {
 		r.logger.Structured("git_sync", constant.RunnerStatus, "unchanged")
@@ -23,7 +26,7 @@ func (r *Runner) gitSync() bool {
 		constant.RunnerRemote,
 		remote,
 	)
-	r.gitReset()
+	r.gitReset(x)
 
 	return true
 }

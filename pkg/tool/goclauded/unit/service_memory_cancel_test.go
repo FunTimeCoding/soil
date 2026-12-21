@@ -15,13 +15,13 @@ func TestImpressionOfCancelledTickStillDelivered(t *testing.T) {
 	s.MemoryPeer.Failure = outage_tester.RefusedDial()
 	s.Moment("tick-session", "kilo", "the light through the blinds")
 	s.MemoryPeer.Failure = nil
-	assert.FatalOnError(t, s.MemoryGuard().Wait(t.Context()))
+	assert.NoError(t, s.MemoryGuard().Wait(t.Context()))
 	x, cancel := context.WithCancel(t.Context())
 	cancel()
 	assert.Count(t, 0, s.Memory.DeliverImpressions(x))
 	assert.Count(t, 1, s.MemoryPeer.Impressions)
 	left, e := s.Store.Store.PendingImpressions()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, left)
 	assert.Count(t, 0, s.Reporter.Events())
 }

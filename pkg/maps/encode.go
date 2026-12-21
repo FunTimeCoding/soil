@@ -7,7 +7,7 @@ import (
 
 func Encode(m map[string]string) []byte {
 	result, e := json.Marshal(m)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

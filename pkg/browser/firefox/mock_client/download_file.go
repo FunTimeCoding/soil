@@ -1,8 +1,12 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/browser/firefox/download"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/browser/firefox/download"
+)
 
 func (c *Client) DownloadFile(
+	x context.Context,
 	l string,
 	path string,
 ) (*download.Download, error) {

@@ -11,7 +11,7 @@ func (s *Server) createGroupSubmit(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	errors.PanicOnError(r.ParseForm())
+	errors.Panic(r.ParseForm())
 	_, e := s.service.CreateGroup(r.Context(), r.FormValue(constant.NameField))
 
 	if e != nil {

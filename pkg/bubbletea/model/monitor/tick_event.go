@@ -2,7 +2,6 @@ package monitor
 
 import (
 	"charm.land/bubbletea/v2"
-	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/bubbletea/model/monitor/fetch"
 	"github.com/funtimecoding/soil/pkg/bubbletea/model/monitor/tick"
@@ -15,10 +14,7 @@ func (m *Model) tickEvent(_ tick.Message) (*Model, tea.Cmd) {
 	var result tea.BatchMsg
 
 	if m.second%60 == 0 && (m.second == 0 || m.auto) {
-		result = append(
-			result,
-			fetch.Command(context.Background(), m.collectors),
-		)
+		result = append(result, fetch.Command(m.context, m.collectors))
 	}
 
 	f := consoleConstant.ExtendedColorFormat.Copy()

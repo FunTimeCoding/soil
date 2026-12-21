@@ -19,9 +19,7 @@ func (s *Store) ListSourceTypes() []record.SourceTypeTag {
 
 	for rows.Next() {
 		var t record.SourceTypeTag
-		errors.PanicOnError(
-			rows.Scan(&t.Collection, &t.PathPrefix, &t.SourceType),
-		)
+		errors.Panic(rows.Scan(&t.Collection, &t.PathPrefix, &t.SourceType))
 		result = append(result, t)
 	}
 

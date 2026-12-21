@@ -9,7 +9,7 @@ import (
 
 func (s *Server) Reached() bool {
 	s.t.Helper()
-	assert.FatalOnError(
+	assert.NoError(
 		s.t,
 		s.listener.SetDeadline(time.Now().Add(100*time.Millisecond)),
 	)

@@ -27,7 +27,7 @@ func TestFailedFormKeepsItsAlertAndValuesAtForm(t *testing.T) {
 				).
 				HaltRedirects(),
 		)
-		assert.FatalOnError(t, f)
+		assert.NoError(t, f)
 		errors.PanicClose(r.Body)
 		assert.Integer(t, http.StatusSeeOther, r.StatusCode)
 		location = r.Header.Get("Location")
@@ -37,10 +37,10 @@ func TestFailedFormKeepsItsAlertAndValuesAtForm(t *testing.T) {
 		t.Context(),
 		s.Target(location).HaltRedirects(),
 	)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	defer errors.PanicClose(g.Body)
 	b, i := io.ReadAll(g.Body)
-	assert.FatalOnError(t, i)
+	assert.NoError(t, i)
 	body := string(b)
 	assert.StringContains(
 		t,

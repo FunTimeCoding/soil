@@ -12,7 +12,7 @@ func migrateSummarySession(d *gorm.DB) {
 			SELECT MAX(identifier) FROM summary GROUP BY session_identifier
 		)`,
 	)
-	errors.PanicOnError(superseded.Error)
+	errors.Panic(superseded.Error)
 
 	if superseded.RowsAffected > 0 {
 		log.Printf(
@@ -21,7 +21,7 @@ func migrateSummarySession(d *gorm.DB) {
 		)
 	}
 
-	errors.PanicOnError(
+	errors.Panic(
 		d.Exec(
 			"CREATE UNIQUE INDEX IF NOT EXISTS summary_session ON summary (session_identifier)",
 		).Error,

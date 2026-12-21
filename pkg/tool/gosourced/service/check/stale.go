@@ -17,7 +17,7 @@ func (s *Service) stale() string {
 	var result string
 
 	for _, d := range constant.LintSources {
-		errors.PanicOnError(
+		errors.Panic(
 			filepath.WalkDir(
 				filepath.Join(s.source, d),
 				func(
@@ -35,7 +35,7 @@ func (s *Service) stale() string {
 
 					if g == nil && i.ModTime().After(s.started) {
 						relative, h := filepath.Rel(s.source, p)
-						errors.PanicOnError(h)
+						errors.Panic(h)
 						result = relative
 
 						return fs.SkipAll

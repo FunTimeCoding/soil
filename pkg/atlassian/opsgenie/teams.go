@@ -9,7 +9,7 @@ import (
 
 func (c *Client) Teams(x context.Context) []*team.Team {
 	result, e := c.userClient.Team.List(x, &rawTeam.ListTeamRequest{})
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return team.NewSlice(result.Teams)
 }

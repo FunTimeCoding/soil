@@ -12,7 +12,7 @@ func LatestTag(path string) string {
 	var latest time.Time
 	i := TagsIterator(r)
 	defer i.Close()
-	errors.PanicOnError(
+	errors.Panic(
 		i.ForEach(
 			func(f *plumbing.Reference) error {
 				c := Commit(r, f.Hash())

@@ -11,7 +11,7 @@ func TestInstrumentedParseBeginsToolCommand(t *testing.T) {
 	a := argument_tester.New(t).Instance()
 	r := command_recorder.New()
 	a.Instrument(r)
-	assert.FatalOnError(t, a.ParseArguments(nil))
+	assert.NoError(t, a.ParseArguments(nil))
 	assert.Strings(t, []string{"begin gotest"}, r.Entries)
 }
 

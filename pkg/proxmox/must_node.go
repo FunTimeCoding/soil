@@ -11,7 +11,7 @@ func (c *Client) MustNode(
 	name string,
 ) *proxmox.Node {
 	result, e := c.Node(x, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

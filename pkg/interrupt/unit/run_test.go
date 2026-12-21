@@ -11,7 +11,7 @@ func TestRunHandsLiveRootAndStopsItAfter(t *testing.T) {
 	var root context.Context
 	interrupt.Run(
 		func(x context.Context) {
-			assert.FatalOnError(t, x.Err())
+			assert.NoError(t, x.Err())
 			root = x
 		},
 	)
@@ -22,7 +22,7 @@ func TestRunDaemonHandsLiveRootAndStopsItAfter(t *testing.T) {
 	var root context.Context
 	interrupt.RunDaemon(
 		func(x context.Context) {
-			assert.FatalOnError(t, x.Err())
+			assert.NoError(t, x.Err())
 			root = x
 		},
 	)

@@ -13,7 +13,7 @@ func TestDashboardsListBothSides(t *testing.T) {
 	assert.Count(t, 0, s.Apply())
 	s.Client.Add("delta", "Delta")
 	l, e := s.Service().Dashboards(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 4, l)
 	assert.String(t, "alfa", l[0].Identifier)
 	assert.True(t, l[0].InGit)
@@ -28,7 +28,7 @@ func TestDashboardsListBothSides(t *testing.T) {
 
 func TestDashboardsBeforeApplyOnlyInGit(t *testing.T) {
 	l, e := service_tester.New(t).Service().Dashboards(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 3, l)
 	assert.True(t, l[0].InGit)
 	assert.False(t, l[0].InGrafana)
@@ -40,7 +40,7 @@ func TestDashboardEditedInBrowserOutside(t *testing.T) {
 	assert.Count(t, 0, s.Apply())
 	s.Client.Add("alfa", "Alfa")
 	l, e := s.Service().Dashboards(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, l[0].EditedOutside)
 	assert.String(t, "charlie", l[0].Editor)
 }
@@ -49,7 +49,7 @@ func TestDashboardPairBothSides(t *testing.T) {
 	s := service_tester.New(t)
 	assert.Count(t, 0, s.Apply())
 	p, e := s.Service().Dashboard(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.FatalNotNil(t, p.Git)
 	assert.String(t, "Alfa", p.Git.Title)
 	assert.Any(t, "Alfa", p.Grafana[grafanaConstant.TitleKey])
@@ -57,7 +57,7 @@ func TestDashboardPairBothSides(t *testing.T) {
 
 func TestDashboardOnlyInGitWithoutGrafana(t *testing.T) {
 	p, e := service_tester.New(t).Service().Dashboard(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.NotNil(t, p.Git)
 	assert.Nil(t, p.Grafana)
 }
@@ -66,7 +66,7 @@ func TestDashboardOnlyInGrafanaWithoutGit(t *testing.T) {
 	s := service_tester.New(t)
 	s.Client.Add("delta", "Delta")
 	p, e := s.Service().Dashboard(t.Context(), "delta")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Nil(t, p.Git)
 	assert.Any(t, "Delta", p.Grafana[grafanaConstant.TitleKey])
 }
@@ -80,7 +80,7 @@ func TestQueriesFromGrafanaModel(t *testing.T) {
 	s := service_tester.New(t)
 	assert.Count(t, 0, s.Apply())
 	q, e := s.Service().Queries(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 5, q)
 	assert.String(t, "Bravo Count", q[0].Title)
 	assert.String(t, "stat", q[0].Kind)
@@ -96,7 +96,7 @@ func TestQueriesWalkCollapsedRows(t *testing.T) {
 			"targets":[{"expr":"sierra"}]}]}]}`,
 	)
 	q, e := s.Service().Queries(t.Context(), "papa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, q)
 	assert.String(t, "Romeo", q[0].Title)
 	assert.String(t, "sierra", q[0].Query)

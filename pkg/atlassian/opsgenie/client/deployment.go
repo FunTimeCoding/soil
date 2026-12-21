@@ -8,7 +8,7 @@ import (
 
 func Deployment(c *client.Config) *deployment.Client {
 	result, e := deployment.NewClient(c)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

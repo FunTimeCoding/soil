@@ -7,7 +7,7 @@ import (
 
 func (s *Store) MustChannels() []*channel.Channel {
 	result, e := s.Channels()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -1,7 +1,7 @@
 package system
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/installed"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/installed_package"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/system_result"
 	"github.com/funtimecoding/soil/pkg/vulnerability/debian/tracker"
 )
@@ -9,7 +9,7 @@ import (
 func matchAll(
 	t *tracker.Tracker,
 	release string,
-	packages []installed.Installed,
+	packages []installed_package.Package,
 	supported bool,
 ) []*system_result.Finding {
 	var result []*system_result.Finding

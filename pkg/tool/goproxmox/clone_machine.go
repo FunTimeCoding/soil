@@ -23,7 +23,7 @@ func cloneMachine(c *command_context.Context) *cobra.Command {
 			a []string,
 		) {
 			identifier, e := strconv.ParseInt(a[0], 10, 64)
-			errors.PanicOnError(e)
+			errors.Panic(e)
 			var n *string
 
 			if node != "" {
@@ -59,7 +59,7 @@ func cloneMachine(c *command_context.Context) *cobra.Command {
 	result.Flags().BoolVar(&full, "full", false, "full clone")
 	result.Flags().StringVar(&storage, "storage", "", "target storage")
 	result.Flags().StringVar(&snapshot, "snapshot", "", "clone from snapshot")
-	errors.PanicOnError(result.MarkFlagRequired("name"))
+	errors.Panic(result.MarkFlagRequired("name"))
 
 	return result
 }

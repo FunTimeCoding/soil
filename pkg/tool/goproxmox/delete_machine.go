@@ -20,7 +20,7 @@ func deleteMachine(c *command_context.Context) *cobra.Command {
 			a []string,
 		) {
 			identifier, e := strconv.ParseInt(a[0], 10, 64)
-			errors.PanicOnError(e)
+			errors.Panic(e)
 			var n *string
 
 			if node != "" {

@@ -24,7 +24,7 @@ func TestIndexStoresEverythingUnderOneGeneration(t *testing.T) {
 		alfa,
 	)
 	entries, e := os.ReadDir(store)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, entries)
 	assert.True(t, strings.HasPrefix(entries[0].Name(), runtime.Version()))
 }
@@ -47,7 +47,7 @@ func TestIndexKeepsEachBuildApartInsideItsGeneration(t *testing.T) {
 		alfa,
 	)
 	generations, e := os.ReadDir(store)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, generations)
 	root := filepath.Join(
 		store,
@@ -55,7 +55,7 @@ func TestIndexKeepsEachBuildApartInsideItsGeneration(t *testing.T) {
 		constant.IndexBuildDirectory,
 	)
 	builds, f := os.ReadDir(root)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	holding := 0
 
 	for _, b := range builds {
@@ -75,16 +75,16 @@ func TestIndexLeavesForeignFileInItsRoot(t *testing.T) {
 	var extracted, external int
 	alfa := kind_tester.Counting("alfa", &extracted, &external)
 	foreign := filepath.Join(store, "gosourced.yaml")
-	assert.FatalOnError(t, os.WriteFile(foreign, nil, 0644))
+	assert.NoError(t, os.WriteFile(foreign, nil, 0644))
 	old := time.Now().Add(-30 * 24 * time.Hour)
-	assert.FatalOnError(t, os.Chtimes(foreign, old, old))
+	assert.NoError(t, os.Chtimes(foreign, old, old))
 	index.Facts[*string](
 		index.New(store, warm_forest.New(), directory, alfa),
 		alfa,
 	)
 	index.Prune(store)
 	_, e := os.Stat(foreign)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 }
 
 func TestIndexRemovesFlatLayoutPastRetention(t *testing.T) {
@@ -93,9 +93,9 @@ func TestIndexRemovesFlatLayoutPastRetention(t *testing.T) {
 	var extracted, external int
 	alfa := kind_tester.Counting("alfa", &extracted, &external)
 	flat := filepath.Join(store, constant.IndexPackageKind)
-	assert.FatalOnError(t, os.MkdirAll(flat, 0755))
+	assert.NoError(t, os.MkdirAll(flat, 0755))
 	old := time.Now().Add(-4 * 24 * time.Hour)
-	assert.FatalOnError(t, os.Chtimes(flat, old, old))
+	assert.NoError(t, os.Chtimes(flat, old, old))
 	index.Facts[*string](
 		index.New(store, warm_forest.New(), directory, alfa),
 		alfa,
@@ -109,7 +109,7 @@ func TestIndexPruneLeavesOnlyCurrentGeneration(t *testing.T) {
 	store := t.TempDir()
 	var extracted, external int
 	alfa := kind_tester.Counting("alfa", &extracted, &external)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.MkdirAll(filepath.Join(store, "go1.0-0123456789ab"), 0755),
 	)
@@ -119,7 +119,7 @@ func TestIndexPruneLeavesOnlyCurrentGeneration(t *testing.T) {
 	)
 	assert.Any(t, []string{"go1.0-0123456789ab"}, index.Prune(store))
 	entries, e := os.ReadDir(store)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, entries)
 	assert.True(t, strings.HasPrefix(entries[0].Name(), runtime.Version()))
 }

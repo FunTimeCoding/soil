@@ -9,7 +9,7 @@ import (
 func (o *Tester) Exchange(q *request.Request) *http.Response {
 	o.t.Helper()
 	result, e := o.requester.Exchange(o.t.Context(), q.HaltRedirects())
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

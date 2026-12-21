@@ -12,7 +12,7 @@ func (c *Client) saveToken(
 	path string,
 ) {
 	f, e := os.OpenFile(path, os.O_RDWR|os.O_CREATE|os.O_TRUNC, 0600)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer errors.PanicClose(f)
-	errors.PanicOnError(json.NewEncoder(f).Encode(t))
+	errors.Panic(json.NewEncoder(f).Encode(t))
 }

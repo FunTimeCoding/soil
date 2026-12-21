@@ -9,5 +9,5 @@ func (p *Protocol) MustClickQuery(
 	x context.Context,
 	s string,
 ) {
-	errors.PanicOnError(p.ClickQuery(x, s))
+	errors.Panic(p.ClickQuery(x, s))
 }

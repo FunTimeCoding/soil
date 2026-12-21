@@ -49,6 +49,51 @@ func TestClosingRunnerEndsItsSetup(t *testing.T) {
 	}
 }
 
+func TestCancelledStartEndsRunnerSetup(t *testing.T) {
+	r := runner.New(
+		runner_option.Option{
+			SetupFunction: func(x context.Context) bool {
+				<-x.Done()
+
+				return false
+			},
+		},
+		logger.New(t.Context()),
+		memory.New(),
+	)
+	defer r.Close()
+	x, cancel := context.WithCancel(t.Context())
+	r.Start(x)
+	cancel()
+
+	select {
+	case <-r.Finished():
+	case <-time.After(time.Second):
+		t.Fatal("setup kept running after its start context ended")
+	}
+}
+
+func TestCancelledStartEndsRunnerLoop(t *testing.T) {
+	r := runner.New(
+		runner_option.Option{
+			CloneDirectory: t.TempDir(),
+			SetupFunction:  func(context.Context) bool { return true },
+		},
+		logger.New(t.Context()),
+		memory.New(),
+	)
+	defer r.Close()
+	x, cancel := context.WithCancel(t.Context())
+	r.Start(x)
+	cancel()
+
+	select {
+	case <-r.Finished():
+	case <-time.After(5 * time.Second):
+		t.Fatal("the runner's loop kept running after its start context ended")
+	}
+}
+
 func TestTriggerAfterCloseIsRefused(t *testing.T) {
 	var setup atomic.Bool
 	r := runner_tester.SetupProbe(t.Context(), &setup)
@@ -82,7 +127,7 @@ func TestTriggerQueuedBeforeStartIsAnsweredOnClose(t *testing.T) {
 	var setup atomic.Bool
 	r := runner_tester.SetupProbe(t.Context(), &setup)
 	response := make(chan *trigger.Result, 1)
-	assert.FatalOnError(t, r.Trigger(trigger.Request{Response: response}))
+	assert.NoError(t, r.Trigger(trigger.Request{Response: response}))
 	r.Close()
 
 	select {

@@ -13,7 +13,7 @@ func callReason(
 		return ""
 	}
 
-	if c.FromInput || configured {
+	if c.ArgumentsHidden || configured {
 		return constant.RipgrepUnreadableReason
 	}
 

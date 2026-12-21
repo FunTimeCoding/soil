@@ -22,12 +22,18 @@ func (c *Client) Channel(
 	case constant.MattermostChannelNameCriterion:
 		t := s.Team
 
-		if t == nil {
-			t = c.team
+		if t == nil && c.teamName == "" {
+			return nil, validation.New(constant.MattermostChannelTeamless)
 		}
 
 		if t == nil {
-			return nil, validation.New(constant.MattermostChannelTeamless)
+			d, e := c.DefaultTeam(x)
+
+			if e != nil {
+				return nil, e
+			}
+
+			t = d
 		}
 
 		result, r, e := c.client.GetChannelByName(

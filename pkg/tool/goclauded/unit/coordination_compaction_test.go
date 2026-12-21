@@ -26,11 +26,11 @@ func TestCompactionThroughClientReachesWatcher(t *testing.T) {
 			watcher.Name(),
 		),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	compacting := s.NewSession()
 	compacting.Announce("building")
 	compacting.CheckLive()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Client().PostCompaction(
 			compacting.Context,

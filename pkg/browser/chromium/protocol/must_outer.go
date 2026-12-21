@@ -10,7 +10,7 @@ func (p *Protocol) MustOuter(
 	s string,
 ) string {
 	result, e := p.Outer(x, s)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

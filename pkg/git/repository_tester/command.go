@@ -7,6 +7,7 @@ import (
 )
 
 func Command(
+	x context.Context,
 	directory string,
 	arguments ...string,
 ) string {
@@ -14,6 +15,6 @@ func Command(
 	r.Directory = directory
 
 	return r.Start(
-		context.Background(),
+		x,
 		append([]string{constant.Command}, arguments...)...)
 }

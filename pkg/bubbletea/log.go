@@ -8,7 +8,7 @@ import (
 
 func Log(path string) *os.File {
 	result, e := tea.LogToFile(path, "")
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

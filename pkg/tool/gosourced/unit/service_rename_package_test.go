@@ -16,7 +16,7 @@ func TestRenamePackageInvalidName(t *testing.T) {
 		"9depot",
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 1)
 	testutil.AssertBlockedContains(t, r, "not a valid")
 }

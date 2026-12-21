@@ -17,7 +17,7 @@ import (
 func OllamaSession(x context.Context) {
 	o := ollama.NewEnvironment()
 	defer o.Close()
-	t := telegram.NewEnvironment()
+	t := telegram.NewEnvironment(x)
 	defer t.Close()
 	t.PrintDatabase()
 	f := constant.TelegramFormat

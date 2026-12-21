@@ -1,9 +1,9 @@
 package response
 
-import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 
 func GroupRelations(
-	edges []record.RelationOverview,
+	edges []memory_record.RelationOverview,
 	members map[int64]bool,
 ) []GroupRelation {
 	var outward []GroupRelation

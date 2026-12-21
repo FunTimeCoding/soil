@@ -25,13 +25,13 @@ func New(
 			web.BearerEditor(generativeConstant.ModelContextTestToken),
 		),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	identifier := uuid.New().String()
 	response, f := restClient.GetCheckWithResponse(
 		x,
 		&client.GetCheckParams{Session: identifier},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	result := &Session{
 		Client:          s.ConnectSession(t, response.JSON200.Callsign),
 		t:               t,

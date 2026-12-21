@@ -13,6 +13,7 @@ func (s *Server) Fill(
 	a argument.Fill,
 ) (*mcp.CallToolResult, error) {
 	v, e := s.service.Fill(
+		x,
 		int(a.TabIdentifier),
 		a.Selector,
 		a.Value,

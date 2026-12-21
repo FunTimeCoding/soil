@@ -20,10 +20,8 @@ func statusLine(c *command_context.Context) *cobra.Command {
 			_ []string,
 		) {
 			body, e := io.ReadAll(os.Stdin)
-			errors.PanicOnError(e)
-			errors.LogOnError(
-				os.WriteFile(constant.StatusLineDumpFile, body, 0o644),
-			)
+			errors.Panic(e)
+			errors.Log(os.WriteFile(constant.StatusLineDumpFile, body, 0o644))
 			console.Line(RunStatusLine(o.Context(), c.Client(), body))
 		},
 	}

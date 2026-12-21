@@ -22,7 +22,7 @@ func (o *Tester) Version(arguments ...string) string {
 	var b bytes.Buffer
 	c.SetOut(&b)
 	c.SetArgs(arguments)
-	assert.FatalOnError(o.t, c.Execute())
+	assert.NoError(o.t, c.Execute())
 
 	return b.String()
 }

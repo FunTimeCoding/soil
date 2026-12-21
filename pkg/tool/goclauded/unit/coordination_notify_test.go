@@ -22,7 +22,7 @@ func TestNotifyReachesSessionViaQueue(t *testing.T) {
 			Body:     "build complete: main@abc123",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 200, r.StatusCode())
 	check := a.CheckLive()
 	notifications := delivery_tester.ClientKindEntries(
@@ -47,7 +47,7 @@ func TestNotifyConsumedOnDrain(t *testing.T) {
 			Body:     "job finished",
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 200, r.StatusCode())
 	first := a.CheckLive()
 	notifications := delivery_tester.ClientKindEntries(

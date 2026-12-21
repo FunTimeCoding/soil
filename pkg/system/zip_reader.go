@@ -7,7 +7,7 @@ import (
 
 func ZipReader(path string) *zip.ReadCloser {
 	result, e := zip.OpenReader(path)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

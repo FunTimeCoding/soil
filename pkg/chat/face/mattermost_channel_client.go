@@ -25,8 +25,8 @@ type MattermostChannelClient interface {
 		t *model.Team,
 		u *model.User,
 	) ([]*model.Channel, error)
-	DefaultChannel() *model.Channel
-	DefaultTeam() *model.Team
+	DefaultChannel(x context.Context) (*model.Channel, error)
+	DefaultTeam(x context.Context) (*model.Team, error)
 	DirectMessage(
 		x context.Context,
 		u *model.User,

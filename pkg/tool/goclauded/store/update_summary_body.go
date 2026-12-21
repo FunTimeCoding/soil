@@ -10,7 +10,7 @@ func (s *Store) UpdateSummaryBody(
 	sessionIdentifier string,
 	body string,
 ) {
-	errors.PanicOnError(
+	errors.Panic(
 		s.database.Model(summary.Stub()).
 			Where("session_identifier = ?", sessionIdentifier).
 			Update(constant.Body, body).Error,

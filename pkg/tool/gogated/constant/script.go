@@ -67,7 +67,7 @@ const PasskeyScript = `
 				if (r.ok) return r.json();
 				var plain = (r.headers.get('Content-Type') || '').indexOf('text/plain') === 0;
 				return (plain ? r.text() : Promise.resolve('')).then(function(t) {
-					throw new Error(t.trim() || 'Passkey sign-in failed (' + r.status + ')');
+					throw new Error(t.trim() || 'Passkey login failed (' + r.status + ')');
 				});
 			})
 			.then(function(o) {

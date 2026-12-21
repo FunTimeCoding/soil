@@ -29,7 +29,7 @@ func createConfigurationContext(
 			Name:       arguments[0],
 			Assignment: assignment(),
 		}
-		errors.PanicOnError(notation.Decode(payload, &body.Payload))
+		errors.Panic(notation.Decode(payload, &body.Payload))
 
 		if weight != 0 {
 			body.Weight = &weight

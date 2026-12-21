@@ -10,7 +10,7 @@ func Match(
 	name string,
 ) bool {
 	result, e := filepath.Match(pattern, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

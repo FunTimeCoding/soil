@@ -14,7 +14,7 @@ func TestEmbeddingRecordsStoreModel(t *testing.T) {
 	s := store.New(d, "nomic-embed-text-v1.5.f16")
 	s.InsertEmbedding("alfa", 0, 0, []float32{1, 0}, "2024-01-01T00:00:00Z")
 	var model string
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		d.QueryRow(`SELECT model FROM embedding WHERE hash = 'alfa'`).Scan(
 			&model,

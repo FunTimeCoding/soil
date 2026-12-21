@@ -19,12 +19,12 @@ func TestAbsoluteRequesterSendsAnywhere(t *testing.T) {
 		t.Context(),
 		request.Absolute(join.Empty(alfa.URL, "/items")),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	second, e := r.Bytes(
 		t.Context(),
 		request.Absolute(join.Empty(bravo.URL, "/items")),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa", string(first))
 	assert.String(t, "bravo", string(second))
 }
@@ -44,7 +44,7 @@ func TestAbsoluteQueryGoesOutAsGiven(t *testing.T) {
 			t.Context(),
 			request.Absolute(join.Empty(s.URL, "/items?", raw)),
 		)
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		assert.String(t, raw, s.Last().URL.RawQuery)
 	}
 }
@@ -58,7 +58,7 @@ func TestAbsoluteParametersFollowQuery(t *testing.T) {
 		request.Absolute(join.Empty(s.URL, "/items?zulu=1&alfa=2")).
 			WithParameter("sid", "bravo"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "zulu=1&alfa=2&sid=bravo", s.Last().URL.RawQuery)
 }
 

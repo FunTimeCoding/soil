@@ -9,7 +9,7 @@ import (
 func (s *Tester) Template(name string) *node.Node {
 	s.t.Helper()
 	result, e := jinja_parser.New(s.Tokens(name)).Parse()
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 
 	return result
 }

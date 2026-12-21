@@ -17,6 +17,6 @@ func New(
 	holder := connection.New(logger.New(t.Context()), path)
 	t.Cleanup(func() { errors.PanicClose(holder) })
 	held, e := holder.BeginTx(context.WithoutCancel(t.Context()), nil)
-	assert.FatalOnError(t, e)
-	t.Cleanup(func() { assert.FatalOnError(t, held.Rollback()) })
+	assert.NoError(t, e)
+	t.Cleanup(func() { assert.NoError(t, held.Rollback()) })
 }

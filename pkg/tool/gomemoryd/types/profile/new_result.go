@@ -1,15 +1,15 @@
 package profile
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/profile/completion"
 )
 
 func NewResult(
-	always []record.Memory,
-	index []record.MemorySummary,
-	relevant []record.SearchResult,
-	impressions []record.Impression,
+	always []memory_record.Memory,
+	index []memory_record.MemorySummary,
+	relevant []memory_record.SearchResult,
+	impressions []memory_record.Impression,
 	completions []*completion.Completion,
 ) *Result {
 	result := &Result{
@@ -19,7 +19,6 @@ func NewResult(
 		Impressions: impressions,
 		Completions: completions,
 	}
-	result.Text = Text(result)
 
 	return result
 }

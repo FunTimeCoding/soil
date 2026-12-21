@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	soil "github.com/funtimecoding/soil/pkg/constant"
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/system/run"
 )
 
@@ -12,7 +13,7 @@ func Update(
 	directory string,
 	name string,
 	skipProxy bool,
-	continueOnError bool,
+	tolerateError bool,
 ) {
 	console.Format("%s\n", name)
 	r := run.New()
@@ -39,7 +40,7 @@ func Update(
 
 	r.Print()
 
-	if !continueOnError {
-		r.PanicOnError()
+	if !tolerateError {
+		errors.Panic(r.Error)
 	}
 }

@@ -7,5 +7,5 @@ import (
 )
 
 func AutoMigrate(d *gorm.DB) {
-	errors.PanicOnError(d.AutoMigrate(whitelist_entry.Stub()))
+	errors.Panic(d.AutoMigrate(whitelist_entry.Stub()))
 }

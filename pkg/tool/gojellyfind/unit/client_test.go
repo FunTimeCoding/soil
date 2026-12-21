@@ -22,7 +22,7 @@ import (
 
 func TestClientCoversEveryOperation(t *testing.T) {
 	s, e := server.GetSpec()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	methods := reflect.TypeFor[face.Client]()
 	var missing []string
 
@@ -61,9 +61,9 @@ func TestClientRoundTripsThroughDaemon(t *testing.T) {
 	)
 	defer c.Close()
 	x := t.Context()
-	assert.FatalOnError(t, c.Reachable(x))
+	assert.NoError(t, c.Reachable(x))
 	_, e := c.ListSessions(x)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := c.GetItem(x, "charlie")
 	assert.True(t, not_found.Is(f))
 	g := c.SetVolume(x, "delta", generated.SetVolumeJSONRequestBody{Level: 101})

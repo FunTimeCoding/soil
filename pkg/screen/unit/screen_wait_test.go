@@ -11,8 +11,8 @@ import (
 func TestWaitForShownMatch(t *testing.T) {
 	s := screen.New(1, 10)
 	_, e := s.Write([]byte("login:"))
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(
+	assert.NoError(t, e)
+	assert.NoError(
 		t,
 		s.Await(func(l []string) bool { return l[0] == "login:" }, time.Second),
 	)
@@ -29,11 +29,11 @@ func TestWaitForLaterOutput(t *testing.T) {
 	}()
 	time.Sleep(20 * time.Millisecond)
 	_, e := s.Write([]byte("login:"))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	select {
 	case f := <-waited:
-		assert.FatalOnError(t, f)
+		assert.NoError(t, f)
 	case <-time.After(5 * time.Second):
 		t.Fatal("output did not end the wait")
 	}

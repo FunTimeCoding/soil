@@ -30,7 +30,7 @@ func Parse(r io.Reader) []*Category {
 		}
 	}
 
-	errors.PanicOnError(s.Err())
+	errors.Panic(s.Err())
 
 	if c != nil {
 		result = append(result, c)

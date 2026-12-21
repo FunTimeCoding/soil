@@ -46,7 +46,7 @@ func usage(
 		"",
 		"only this method",
 	)
-	errors.PanicOnError(result.MarkFlagRequired(constant.ModuleFlag))
+	errors.Panic(result.MarkFlagRequired(constant.ModuleFlag))
 
 	return result
 }

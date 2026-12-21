@@ -22,7 +22,7 @@ func getCurrentWeather(
 	}
 
 	b, e := json.Marshal(weather)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return string(b)
 }

@@ -21,7 +21,7 @@ func TestPollReportsRefusalBesideInstanceThatIsAway(t *testing.T) {
 		o.Bravo().Projects,
 		errors.New("refused for no known reason"),
 	)
-	w.Poll()
+	w.Poll(t.Context())
 	events := o.Reporter.Events()
 	assert.Count(t, 1, events)
 	assert.String(t, "refused for no known reason", events[0].Error.Error())
@@ -35,12 +35,12 @@ func TestPollKeepsRowsOfFailingInstance(t *testing.T) {
 	bravo := o.Bravo()
 	service_tester.SeedForge(alfa, 1, "app")
 	service_tester.SeedForge(bravo, 2, "web")
-	w.Poll()
+	w.Poll(t.Context())
 	assert.Count(t, 2, s.Entries())
 	alfa.Fail(alfa.Projects, errors.New("unreachable"))
 	bravo.SeedBranch("feature", "bbb")
 	bravo.SeedPipeline(11, "feature", "bbb", "running")
-	w.Poll()
+	w.Poll(t.Context())
 	var instances []string
 
 	for _, e := range s.Entries() {
@@ -69,7 +69,7 @@ func TestRequestsCarryTheirInstance(t *testing.T) {
 			gitlab_tester.Request(2, 1, "bravo change", 2),
 		},
 	)
-	w.Poll()
+	w.Poll(t.Context())
 	requests := s.Requests()
 	assert.Count(t, 2, requests)
 	assert.String(t, "alfa", requests[0].Instance)

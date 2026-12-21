@@ -10,7 +10,7 @@ import (
 func (o *Tester) Module() string {
 	o.t.Helper()
 	root, e := filepath.EvalSymlinks(o.t.TempDir())
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	testutil.WriteModFile(o.t, root, "example")
 	system_tester.New(o.t).Write(root, "alfa/alfa.go", "package alfa\n")
 	system_tester.New(o.t).Write(

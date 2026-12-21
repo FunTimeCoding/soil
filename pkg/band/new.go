@@ -13,15 +13,15 @@ func New(
 	user string,
 	password string,
 ) *Client {
-	errors.FatalOnEmpty(address, "address")
-	errors.FatalOnEmpty(user, "user")
-	errors.FatalOnEmpty(password, "password")
+	errors.ExitMissing(address, "address")
+	errors.ExitMissing(user, "user")
+	errors.ExitMissing(password, "password")
 	p := stall_client.New().Untrusted().Build()
 
 	return &Client{
 		base: address,
 		requester: requester.New(locator.NewOrigin(address)).
-			WithClient(p.Client()).
+			WithClient(p.ExchangeClient()).
 			WithAuthorizer(digest.New(user, password)),
 		pool: p,
 	}

@@ -7,5 +7,10 @@ import (
 
 func RunProgram(p *tea.Program) {
 	_, e := p.Run()
-	errors.PanicOnError(e)
+
+	if errors.Is(e, tea.ErrProgramKilled) && !errors.Is(e, tea.ErrProgramPanic) {
+		return
+	}
+
+	errors.Panic(e)
 }

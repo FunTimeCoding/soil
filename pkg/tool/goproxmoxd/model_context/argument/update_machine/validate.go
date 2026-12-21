@@ -17,8 +17,8 @@ func (m *Machine) Validate() error {
 		setNames[constant.TagsOption] = true
 	}
 
-	if m.OnBoot != nil {
-		setNames[constant.OnBootOption] = true
+	if m.AutoStart != nil {
+		setNames[constant.AutoStartOption] = true
 	}
 
 	if m.Cores > 0 {

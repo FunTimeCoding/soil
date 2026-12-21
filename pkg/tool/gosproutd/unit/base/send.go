@@ -23,10 +23,10 @@ func (s *Server) Send(
 	}
 
 	r, e := v.Requester(s.t).Exchange(s.t.Context(), q)
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 	defer errors.PanicClose(r.Body)
 	b, f := io.ReadAll(r.Body)
-	assert.FatalOnError(s.t, f)
+	assert.NoError(s.t, f)
 
 	return r.StatusCode, string(b)
 }

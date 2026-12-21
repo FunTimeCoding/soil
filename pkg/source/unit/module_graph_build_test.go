@@ -56,7 +56,7 @@ func TestBuildForestReadsTreeNotDisk(t *testing.T) {
 	system_tester.New(t).Write(root, "charlie/charlie.go", "package charlie\n")
 	f := warm_forest.New()
 	_, e := f.Tree(root).ReadFile("bravo/bravo.go")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	system_tester.New(t).Write(
 		root,
 		"bravo/bravo.go",

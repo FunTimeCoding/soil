@@ -13,6 +13,8 @@ const (
 
 	JiraWatchedIssuesEnvironment = "JIRA_WATCHED_ISSUES"
 
+	JiraSignatureHeader = "X-Hub-Signature"
+
 	JiraTestIssueEnvironment = "JIRA_TEST_ISSUE"
 	JiraTestFieldEnvironment = "JIRA_TEST_FIELD"
 

@@ -15,7 +15,7 @@ func TestShowOfMissingSecretIsNotFound(t *testing.T) {
 		context.Background(),
 		&client.ShowSecretParams{Path: "alfa/missing"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, r.StatusCode())
 	assert.Count(t, 0, s.Reporter.Events())
 }
@@ -30,13 +30,13 @@ func TestPutAndRevealOverInterface(t *testing.T) {
 			Values: map[string]string{"CHARLIE": "delta-value"},
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"CHARLIE"}, p.JSON200.Keys)
 	r, f := c.RevealSecretWithResponse(
 		context.Background(),
 		&client.RevealSecretParams{Path: "alfa/bravo", Key: "CHARLIE"},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "delta-value", r.JSON200.Value)
 }
 
@@ -51,13 +51,13 @@ func TestRemoveOverInterfaceLeavesKeyUnrevealable(t *testing.T) {
 		context.Background(),
 		&client.DeleteSecretValueParams{Path: "alfa/bravo", Key: "ECHO"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"CHARLIE"}, d.JSON200.Keys)
 	r, f := c.RevealSecretWithResponse(
 		context.Background(),
 		&client.RevealSecretParams{Path: "alfa/bravo", Key: "ECHO"},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, http.StatusNotFound, r.StatusCode())
 }
 
@@ -67,7 +67,7 @@ func TestRemoveFromMissingSecretIsNotFound(t *testing.T) {
 		context.Background(),
 		&client.DeleteSecretValueParams{Path: "alfa/missing", Key: "ECHO"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, r.StatusCode())
 }
 
@@ -78,6 +78,6 @@ func TestPutWithoutValuesIsRefused(t *testing.T) {
 		&client.PutSecretParams{Path: "alfa/bravo"},
 		client.PutSecretJSONRequestBody{Values: map[string]string{}},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusBadRequest, r.StatusCode())
 }

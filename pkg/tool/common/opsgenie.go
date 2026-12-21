@@ -5,12 +5,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/atlassian/opsgenie"
 	"github.com/funtimecoding/soil/pkg/atlassian/opsgenie/alert/alert_enricher"
 	"github.com/funtimecoding/soil/pkg/atlassian/opsgenie/alert/detail"
+	"github.com/funtimecoding/soil/pkg/mail_address"
 	prometheusConstant "github.com/funtimecoding/soil/pkg/prometheus/constant"
-	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
 	"github.com/funtimecoding/soil/pkg/strings/split"
 	"github.com/funtimecoding/soil/pkg/strings/split/key_value"
 	"github.com/funtimecoding/soil/pkg/system/environment"
-	"strings"
 )
 
 func Opsgenie() *opsgenie.Client {
@@ -40,17 +39,7 @@ func Opsgenie() *opsgenie.Client {
 		result.TeamKey("Infinite Loopsies", "INF")
 	}
 
-	result.ShortUser(
-		func(s string) string {
-			if strings.Contains(s, stringsConstant.At) {
-				k, _ := key_value.At(s)
-
-				return k
-			}
-
-			return s
-		},
-	)
+	result.ShortUser(mail_address.LocalPart)
 	result.DescriptionToName(
 		func(s string) string {
 			return s

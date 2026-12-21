@@ -8,6 +8,7 @@ const (
 	Refused        = "connection refused"
 	UnknownHost    = "unknown host"
 	NoRoute        = "no route to host"
+	NetworkDown    = "network is down"
 	Untrusted      = "untrusted certificate"
 	TimedOut       = "timed out"
 	Broken         = "connection dropped"

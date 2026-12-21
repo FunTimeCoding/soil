@@ -19,8 +19,8 @@ func (o *Tester) Shop() *repository.Repository {
 		"pkg/stock/unit/stock_test.go": "package unit\n\nimport \"testing\"\n\nfunc TestShopKeepsStock(t *testing.T) {}\n\nfunc TestStockCounts(t *testing.T) {}\n",
 	} {
 		full := filepath.Join(directory, path)
-		assert.FatalOnError(o.t, os.MkdirAll(filepath.Dir(full), 0o755))
-		assert.FatalOnError(o.t, os.WriteFile(full, []byte(content), 0o644))
+		assert.NoError(o.t, os.MkdirAll(filepath.Dir(full), 0o755))
+		assert.NoError(o.t, os.WriteFile(full, []byte(content), 0o644))
 		v[path] = &fstest.MapFile{Data: []byte(content)}
 	}
 

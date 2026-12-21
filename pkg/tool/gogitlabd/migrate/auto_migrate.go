@@ -9,5 +9,5 @@ import (
 
 func AutoMigrate(d *gorm.DB) {
 	dropCreateColumn(d)
-	errors.PanicOnError(d.AutoMigrate(subscription.Stub(), snapshot.Stub()))
+	errors.Panic(d.AutoMigrate(subscription.Stub(), snapshot.Stub()))
 }

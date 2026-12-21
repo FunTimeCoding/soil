@@ -10,7 +10,7 @@ func (s *Service) summaryDocuments() []*stored_document.Document {
 
 	for _, m := range s.store.ListSummaries() {
 		name, metadata, e := s.SessionMetadata(m.SessionIdentifier)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 
 		if name == "" {
 			continue

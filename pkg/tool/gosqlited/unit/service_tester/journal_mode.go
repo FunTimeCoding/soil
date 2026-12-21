@@ -12,10 +12,7 @@ func (o *Tester) JournalMode(name string) string {
 	d := connection.NewForeignReading(o.Path(name))
 	defer errors.LogClose(d)
 	var result string
-	assert.FatalOnError(
-		o.t,
-		d.QueryRow(constant.JournalModeQuery).Scan(&result),
-	)
+	assert.NoError(o.t, d.QueryRow(constant.JournalModeQuery).Scan(&result))
 
 	return result
 }

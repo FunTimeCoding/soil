@@ -2,7 +2,7 @@ package store
 
 import (
 	"errors"
-	"github.com/funtimecoding/soil/pkg/tool/goflightd/store/event"
+	"github.com/funtimecoding/soil/pkg/tool/goflightd/model/event"
 	"gorm.io/gorm"
 	"time"
 )

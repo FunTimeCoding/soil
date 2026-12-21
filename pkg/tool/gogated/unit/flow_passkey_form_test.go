@@ -22,7 +22,7 @@ func TestLoginPageOffersPasskey(t *testing.T) {
 	assert.StringContains(t, `'/authorize/passkey/begin'`, body)
 	assert.StringContains(
 		t,
-		`<div class="grid"><button type="submit">Sign in</button><button id="passkey-button" type="button" class="secondary">Sign in with a passkey</button></div>`,
+		`<div class="grid"><button type="submit">Log in</button><button id="passkey-button" type="button" class="secondary">Log in with a passkey</button></div>`,
 		body,
 	)
 	assert.StringContains(t, `autocomplete="username webauthn"`, body)

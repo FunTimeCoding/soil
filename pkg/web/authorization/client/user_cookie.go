@@ -10,9 +10,9 @@ import (
 
 func (c *Client) UserCookie(u *signed_user.User) *http.Cookie {
 	b, e := json.Marshal(u)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	encrypted, e := c.encrypt(b)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return &http.Cookie{
 		Name:     constant.AuthorizationUserCookie,

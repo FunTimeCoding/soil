@@ -15,6 +15,7 @@ import (
 )
 
 func New(
+	x context.Context,
 	connect bool,
 	auto bool,
 	m gomonitordFace.Client,
@@ -31,6 +32,7 @@ func New(
 		hostname:   hostname,
 		auto:       auto,
 		collectors: collectors,
+		context:    x,
 	}
 	result.owner = fmt.Sprintf(
 		monitorConstant.OwnerFormat,
@@ -57,7 +59,7 @@ func New(
 	result.supervisor = connection_supervisor.New(
 		gomonitordConstant.Identity.Name(),
 		c,
-		logger.New(context.Background()),
+		logger.New(x),
 		r,
 	).WithReport(c.Crossed, c.Refused)
 

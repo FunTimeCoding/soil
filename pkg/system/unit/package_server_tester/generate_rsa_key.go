@@ -8,7 +8,7 @@ import (
 
 func GenerateRSAKey(bits int) *rsa.PrivateKey {
 	result, e := rsa.GenerateKey(rand.Reader, bits)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

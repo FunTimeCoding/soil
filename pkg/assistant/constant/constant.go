@@ -27,4 +27,5 @@ const (
 const (
 	ConnectOperation = "connect"
 	PingInterval     = 30 * time.Second
+	ReadLimit        = 16 << 20
 )

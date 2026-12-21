@@ -26,7 +26,7 @@ func TestModelContext(t *testing.T) {
 		t.Context(),
 		entry_filter.New(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "session", listed[0].ActorKind)
 	assert.StringContains(
 		t,

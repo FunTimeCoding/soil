@@ -19,7 +19,7 @@ func (s *Server) runs(
 		return s.answer(x, e)
 	}
 
-	current, f := s.service.Status()
+	current, f := s.service.Status(x)
 
 	if f != nil {
 		return s.answer(x, f)

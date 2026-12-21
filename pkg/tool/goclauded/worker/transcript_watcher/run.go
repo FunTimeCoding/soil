@@ -1,11 +1,12 @@
 package transcript_watcher
 
 import (
+	"context"
 	"github.com/fsnotify/fsnotify"
 	"time"
 )
 
-func (w *Watcher) run() {
+func (w *Watcher) run(y context.Context) {
 	defer close(w.done)
 	ticker := time.NewTicker(10 * time.Minute)
 	defer ticker.Stop()
@@ -14,13 +15,14 @@ func (w *Watcher) run() {
 
 	for {
 		select {
-		case <-w.context.Done():
+		case <-y.Done():
 			return
 		case <-ticker.C:
-			w.recovery.Run(
+			w.recovery.RunContext(
+				y,
 				func() {
 					w.addDirectories()
-					w.scan()
+					w.scan(y)
 				},
 			)
 		case v, okay := <-w.notifier.Events:
@@ -36,7 +38,7 @@ func (w *Watcher) run() {
 			debounce.Reset(1 * time.Second)
 		case <-debounce.C:
 			if len(w.changed) > 0 {
-				w.recovery.Run(w.scanChanged)
+				w.recovery.RunContext(y, w.scanChanged)
 			}
 		case f, okay := <-w.notifier.Errors:
 			if !okay {

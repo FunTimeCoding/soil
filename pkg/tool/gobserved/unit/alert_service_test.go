@@ -16,7 +16,7 @@ import (
 func TestAlertsAnswerFromNamedInstance(t *testing.T) {
 	s := alert_tester.New(t, alert_tester.WithRefusingBravo()).Service()
 	_, _, e := s.Alerts(t.Context(), "alfa", alert_filter.New())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, _, f := s.Alerts(t.Context(), "bravo", alert_filter.New())
 	assert.True(t, validation.Is(f))
 }
@@ -24,7 +24,7 @@ func TestAlertsAnswerFromNamedInstance(t *testing.T) {
 func TestSilencesAnswerFromNamedInstance(t *testing.T) {
 	s := alert_tester.New(t, alert_tester.WithRefusingBravo()).Service()
 	_, e := s.Silences(t.Context(), "alfa", false, "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := s.Silences(t.Context(), "bravo", false, "")
 	assert.True(t, validation.Is(f))
 }
@@ -32,7 +32,7 @@ func TestSilencesAnswerFromNamedInstance(t *testing.T) {
 func TestCreateSilenceAnswersFromNamedInstance(t *testing.T) {
 	s := alert_tester.New(t, alert_tester.WithRefusingBravo()).Service()
 	_, e := s.CreateSilence(t.Context(), "alfa", "Watchdog", nil, "", time.Hour)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := s.CreateSilence(
 		t.Context(),
 		"bravo",
@@ -46,7 +46,7 @@ func TestCreateSilenceAnswersFromNamedInstance(t *testing.T) {
 
 func TestDeleteSilenceAnswersFromNamedInstance(t *testing.T) {
 	s := alert_tester.New(t, alert_tester.WithRefusingBravo()).Service()
-	assert.FatalOnError(t, s.DeleteSilence(t.Context(), "alfa", "silence-1"))
+	assert.NoError(t, s.DeleteSilence(t.Context(), "alfa", "silence-1"))
 	assert.True(
 		t,
 		validation.Is(s.DeleteSilence(t.Context(), "bravo", "silence-1")),
@@ -56,7 +56,7 @@ func TestDeleteSilenceAnswersFromNamedInstance(t *testing.T) {
 func TestStatusAnswersFromNamedInstance(t *testing.T) {
 	s := alert_tester.New(t, alert_tester.WithRefusingBravo()).Service()
 	_, e := s.Status(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := s.Status(t.Context(), "bravo")
 	assert.True(t, validation.Is(f))
 }
@@ -85,7 +85,7 @@ func TestPrometheusOutageLeavesAlertmanagerAnswering(t *testing.T) {
 	assert.True(t, unavailable.Is(e))
 	assert.StringContains(t, "prometheus:alfa unreachable since", e.Error())
 	_, f := s.Silences(t.Context(), "alfa", false, "")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 }
 
 func TestUnreachableAlertmanagerFailsFastWithoutBeingAskedAgain(t *testing.T) {
@@ -106,7 +106,7 @@ func TestSilencesFilterOnRuleName(t *testing.T) {
 		"[]",
 	)
 	silences, e := s.Silences(t.Context(), "alfa", false, "Hotel")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, silences)
 }
 
@@ -116,7 +116,7 @@ func TestSilencesFilterOnMatcher(t *testing.T) {
 		"[]",
 	)
 	silences, e := s.Silences(t.Context(), "alfa", false, "quebec")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, silences)
 }
 
@@ -126,7 +126,7 @@ func TestSilencesFilterWithoutMatch(t *testing.T) {
 		"[]",
 	)
 	silences, e := s.Silences(t.Context(), "alfa", false, "zulu")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, silences)
 }
 

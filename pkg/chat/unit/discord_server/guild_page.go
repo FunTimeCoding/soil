@@ -13,7 +13,7 @@ func (s *Server) guildPage(
 ) {
 	after := q.URL.Query().Get("after")
 	limit, e := strconv.Atoi(q.URL.Query().Get("limit"))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	var cursor snowflake.ID
 
 	if after != "" {

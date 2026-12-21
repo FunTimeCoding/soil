@@ -17,7 +17,7 @@ func (o *Tester) Mock() *mock_client.Client {
 			Body:       "lima",
 		},
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	result.ContextsAdded = append(
 		result.ContextsAdded,
 		client.PostContextJSONRequestBody{

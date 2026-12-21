@@ -16,7 +16,7 @@ func PushedTime(
 	value := (*pushed.Metadata)[constant.CompletionTimeMetadata]
 	assert.Count(t, 1, value)
 	at, e := time.Parse(time.RFC3339, value[0])
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	return at
 }

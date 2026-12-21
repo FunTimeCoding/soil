@@ -10,7 +10,7 @@ func (o *Tester) Compact(
 	phase constant.CompactionPhase,
 	trigger string,
 ) {
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		o.Roster.RecordCompaction(sessionIdentifier, phase, trigger),
 	)

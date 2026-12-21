@@ -13,14 +13,14 @@ func (s *Service) React(
 ) error {
 	return s.guard.Write(
 		x,
-		func(context.Context) error {
-			m, e := s.discord.Message(channel, identifier)
+		func(y context.Context) error {
+			m, e := s.discord.Message(y, channel, identifier)
 
 			if e != nil {
 				return e
 			}
 
-			return s.discord.React(m, emoji)
+			return s.discord.React(y, m, emoji)
 		},
 	)
 }

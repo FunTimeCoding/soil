@@ -50,9 +50,9 @@ func createDevice(
 	)
 	result.Flags().StringVar(&site, "site", "", "site name (required)")
 	result.Flags().StringVar(&tenant, "tenant", "", "tenant name (optional)")
-	errors.PanicOnError(result.MarkFlagRequired("role"))
-	errors.PanicOnError(result.MarkFlagRequired("type"))
-	errors.PanicOnError(result.MarkFlagRequired("site"))
+	errors.Panic(result.MarkFlagRequired("role"))
+	errors.Panic(result.MarkFlagRequired("type"))
+	errors.Panic(result.MarkFlagRequired("site"))
 
 	return result
 }

@@ -56,7 +56,7 @@ func TestFlagRefusalsReachClientByClass(t *testing.T) {
 	assert.True(t, not_found.Is(e))
 	b := client.FlagRequest{Identifier: vulnerabilityConstant.FixtureIdentifier}
 	_, f := c.FlagVulnerability(x, b)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	_, g := c.FlagVulnerability(x, b)
 	assert.True(t, conflict.Is(g))
 	_, h := c.MitigateFlag(
@@ -64,7 +64,7 @@ func TestFlagRefusalsReachClientByClass(t *testing.T) {
 		vulnerabilityConstant.FixtureIdentifier,
 		client.MitigationRequest{},
 	)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	_, i := c.MitigateFlag(
 		x,
 		vulnerabilityConstant.FixtureIdentifier,

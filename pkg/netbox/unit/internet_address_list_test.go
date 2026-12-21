@@ -13,7 +13,7 @@ import (
 
 func TestInternetAddressListAddress(t *testing.T) {
 	ip, _, e := net.ParseCIDR(constant.FixtureAddress)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	a := netbox_tester.Address()
 	assert.Any(t, a, internet_address_list.List{a}.Address(ip))
 }
@@ -31,7 +31,7 @@ func TestInternetAddressListAddressMissesUnknown(t *testing.T) {
 
 func TestInternetAddressListFirstUnused(t *testing.T) {
 	_, n, e := net.ParseCIDR(constant.FixtureAddress)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(
 		t,
 		"192.168.0.2",
@@ -42,7 +42,7 @@ func TestInternetAddressListFirstUnused(t *testing.T) {
 
 func TestInternetAddressListFilterSubnet(t *testing.T) {
 	_, n, e := net.ParseCIDR(constant.FixtureAddress)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	inside := netbox_tester.Address()
 	outside := internet_address.New(&netbox.IPAddress{Display: "10.0.0.1/8"})
 	assert.Any(

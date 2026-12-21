@@ -105,7 +105,7 @@ func TestErrorFromElsewherePassesThrough(t *testing.T) {
 
 func TestRefusedDialStaysConnectionFailure(t *testing.T) {
 	c, e := postgres.New("postgres://alfa:bravo@127.0.0.1:1/charlie")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	t.Cleanup(c.Close)
 	_, f := c.Query(t.Context(), "SELECT 1")
 	assert.NotNil(t, connection.Classify(f))

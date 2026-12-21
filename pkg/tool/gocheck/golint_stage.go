@@ -24,7 +24,7 @@ func golintStage(
 	l.Documents = o.Documents
 	l.Resolved = o.Resolved
 	resolved, e := lint.Scopes(o.Root, o.Root, scopes)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	l.Scopes = resolved
 
 	return lint.Report(x, golintConstant.Identity.Name(), o.Root, l)

@@ -11,6 +11,6 @@ func (s *Server) Serve() {
 		s.server,
 		server.WithStdioContextFunc(generative.LegacyProtocol),
 	); !errors.Canceled(e) {
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 }

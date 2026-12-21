@@ -11,7 +11,7 @@ import (
 
 func TestResolveExplicit(t *testing.T) {
 	name, e := inventory.Resolve("second", []string{"first", "second"})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "second", name)
 }
 
@@ -23,7 +23,7 @@ func TestResolveUnknownIsNotFound(t *testing.T) {
 
 func TestResolveSingleAutoSelects(t *testing.T) {
 	name, e := inventory.Resolve("", []string{"only"})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "only", name)
 }
 

@@ -16,7 +16,7 @@ func TestFlagged(t *testing.T) {
 	assert.True(t, f == nil)
 	assert.Nil(t, e)
 	assert.NotNil(t, e)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Error(t, f)
 	assert.NotNil(t, p)
 	assert.True(t, p.Name == "")

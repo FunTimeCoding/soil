@@ -14,7 +14,7 @@ func RenameIndexes(
 
 	for from, to := range renames {
 		if m.HasIndex(model, from) {
-			errors.PanicOnError(m.RenameIndex(model, from, to))
+			errors.Panic(m.RenameIndex(model, from, to))
 		}
 	}
 }

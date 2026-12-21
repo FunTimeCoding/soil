@@ -2,10 +2,10 @@ package store
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
-func (s *Store) ListTags() ([]record.TagCount, error) {
+func (s *Store) ListTags() ([]memory_record.TagCount, error) {
 	rows, e := s.database.Query(
 		`SELECT t.tag, COUNT(*) as count
 		FROM memory_tag t
@@ -19,10 +19,10 @@ func (s *Store) ListTags() ([]record.TagCount, error) {
 	}
 
 	defer errors.LogClose(rows)
-	var result []record.TagCount
+	var result []memory_record.TagCount
 
 	for rows.Next() {
-		var tc record.TagCount
+		var tc memory_record.TagCount
 		e := rows.Scan(&tc.Tag, &tc.Count)
 
 		if e != nil {

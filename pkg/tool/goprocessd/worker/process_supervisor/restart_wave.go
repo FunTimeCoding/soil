@@ -35,7 +35,7 @@ func (s *Supervisor) RestartWave() (int, error) {
 				continue
 			}
 
-			s.spawn(p)
+			errors.Log(s.spawn(p))
 			s.commandMutex.Unlock()
 		}
 	}()

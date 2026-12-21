@@ -1,6 +1,9 @@
 package service
 
+import "context"
+
 func (s *Service) DeleteSnippet(
+	x context.Context,
 	instance string,
 	name string,
 ) error {
@@ -10,7 +13,7 @@ func (s *Service) DeleteSnippet(
 		return e
 	}
 
-	c, e := s.shells.Client(instance)
+	c, e := s.shell(x, instance)
 
 	if e != nil {
 		return e

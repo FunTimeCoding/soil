@@ -16,8 +16,8 @@ func (o *Tester) CrossService() *service_tester.Tester {
 		"charlie/charlie.go",
 		"package charlie\n\nfunc Delta() int {\n\treturn 4\n}\n",
 	)
-	l.Commit("delta")
-	repository_tester.Command(l.Clone, gitConstant.Tag, "v0.1.0")
+	l.Commit(o.t.Context(), "delta")
+	repository_tester.Command(o.t.Context(), l.Clone, gitConstant.Tag, "v0.1.0")
 	l.Write(
 		"charlie/bravo.go",
 		"package charlie\n\nfunc Bravo() int {\n\treturn 2\n}\n",
@@ -26,8 +26,8 @@ func (o *Tester) CrossService() *service_tester.Tester {
 		"charlie/charlie.go",
 		"package charlie\n\nfunc Delta() int {\n\treturn 5\n}\n",
 	)
-	l.Commit("bravo")
-	repository_tester.Command(l.Clone, gitConstant.Tag, "v0.2.0")
+	l.Commit(o.t.Context(), "bravo")
+	repository_tester.Command(o.t.Context(), l.Clone, gitConstant.Tag, "v0.2.0")
 	u := repository_tester.New(o.t)
 	u.Write(
 		"go.mod",
@@ -41,8 +41,14 @@ func (o *Tester) CrossService() *service_tester.Tester {
 		"echo/echo.go",
 		"package echo\n\nimport \"example.org/user/alfa\"\n\nfunc Echo() int {\n\treturn alfa.Bravo()\n}\n",
 	)
-	u.Commit("alfa")
-	repository_tester.Command(u.Clone, "rm", "-q", "alfa/alfa.go")
+	u.Commit(o.t.Context(), "alfa")
+	repository_tester.Command(
+		o.t.Context(),
+		u.Clone,
+		"rm",
+		"-q",
+		"alfa/alfa.go",
+	)
 	u.Write(
 		"go.mod",
 		"module example.org/user\n\nrequire example.org/lib v0.2.0\n",
@@ -51,7 +57,7 @@ func (o *Tester) CrossService() *service_tester.Tester {
 		"echo/echo.go",
 		"package echo\n\nimport \"example.org/lib/charlie\"\n\nfunc Echo() int {\n\treturn charlie.Bravo()\n}\n",
 	)
-	u.Commit("promote")
+	u.Commit(o.t.Context(), "promote")
 	i := inventory.New()
 	i.Modules = []module.Module{
 		{Name: "user", Directory: u.Clone},

@@ -14,7 +14,7 @@ func TestContextLoadsRecordMemoriesAndModes(t *testing.T) {
 	s.WriteContextLoadFile("context-session")
 	s.Transcript.EnrichSession("context-session")
 	loads, e := s.Transcript.SessionContextLoads(t.Context(), "context-session")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 11, len(loads))
 	mode := context_load_tester.Load(t, loads, 0)
 	assert.String(t, "mode", mode.Kind)
@@ -51,7 +51,7 @@ func TestContextLoadsSkipIndexTier(t *testing.T) {
 	s.WriteContextLoadFile("index-session")
 	s.Transcript.EnrichSession("index-session")
 	loads, e := s.Transcript.SessionContextLoads(t.Context(), "index-session")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	for _, entry := range loads {
 		assert.True(t, entry.Reference != "201")
@@ -66,12 +66,12 @@ func TestContextLoadsSurviveColdReplay(t *testing.T) {
 	s.WriteContextLoadFile("replay-session")
 	s.Transcript.EnrichSession("replay-session")
 	first, e := s.Transcript.SessionContextLoads(t.Context(), "replay-session")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 11, len(first))
 	result := s.Transcript.ColdBackfillAllSessions()
 	assert.Integer(t, 1, result.Enriched)
 	second, f := s.Transcript.SessionContextLoads(t.Context(), "replay-session")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, len(first), len(second))
 }
 
@@ -81,7 +81,7 @@ func TestContextLoadsRecordTextProfileTiers(t *testing.T) {
 	s.WriteTranscript("text-session", "context-loads-text.jsonl")
 	s.Transcript.EnrichSession("text-session")
 	loads, e := s.Transcript.SessionContextLoads(t.Context(), "text-session")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 11, len(loads))
 	always := context_load_tester.Load(t, loads, 1)
 	assert.String(t, "102", always.Reference)
@@ -111,7 +111,7 @@ func TestContextLoadsFollowWholeReadOfPersistedProfile(t *testing.T) {
 		t.Context(),
 		"persisted-session",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 11, len(loads))
 	always := context_load_tester.Load(t, loads, 1)
 	assert.String(t, "102", always.Reference)

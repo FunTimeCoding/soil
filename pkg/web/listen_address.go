@@ -11,5 +11,5 @@ func ListenAddress(
 ) {
 	s := Server(m, address)
 	defer errors.PanicClose(s)
-	errors.PanicOnError(s.ListenAndServe())
+	errors.Panic(s.ListenAndServe())
 }

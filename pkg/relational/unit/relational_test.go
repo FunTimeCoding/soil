@@ -33,34 +33,32 @@ func TestConstant(t *testing.T) {
 func TestNewCreatesParentAndAppliesParameters(t *testing.T) {
 	p := filepath.Join(t.TempDir(), "nested", soil.TestDatabase)
 	d := connection.New(logger.New(context.Background()), p)
-	defer func() { soilErrors.PanicOnError(d.Close()) }()
+	defer func() { soilErrors.Panic(d.Close()) }()
 	var enabled int
-	soilErrors.PanicOnError(d.QueryRow("PRAGMA foreign_keys").Scan(&enabled))
+	soilErrors.Panic(d.QueryRow("PRAGMA foreign_keys").Scan(&enabled))
 	assert.Integer(t, 1, enabled)
 	var journal string
-	soilErrors.PanicOnError(d.QueryRow("PRAGMA journal_mode").Scan(&journal))
+	soilErrors.Panic(d.QueryRow("PRAGMA journal_mode").Scan(&journal))
 	assert.String(t, "wal", journal)
 	assert.True(t, system.FileExists(p))
 }
 
 func TestNewMemoryIsolatesCalls(t *testing.T) {
 	first := connection.NewMemory()
-	defer func() { soilErrors.PanicOnError(first.Close()) }()
+	defer func() { soilErrors.Panic(first.Close()) }()
 	second := connection.NewMemory()
-	defer func() { soilErrors.PanicOnError(second.Close()) }()
+	defer func() { soilErrors.Panic(second.Close()) }()
 	_, e := first.Exec("CREATE TABLE probe (identifier INTEGER)")
-	soilErrors.PanicOnError(e)
+	soilErrors.Panic(e)
 	var count int
-	soilErrors.PanicOnError(
+	soilErrors.Panic(
 		second.QueryRow(
 			"SELECT count(*) FROM sqlite_master WHERE name = 'probe'",
 		).Scan(&count),
 	)
 	assert.Integer(t, 0, count)
 	var enabled int
-	soilErrors.PanicOnError(
-		first.QueryRow("PRAGMA foreign_keys").Scan(&enabled),
-	)
+	soilErrors.Panic(first.QueryRow("PRAGMA foreign_keys").Scan(&enabled))
 	assert.Integer(t, 1, enabled)
 }
 
@@ -81,7 +79,7 @@ func TestNewMemoryEnforcesForeignKeys(t *testing.T) {
 	m := lite.NewMemory()
 	defer relational.CloseMapper(m)
 	var enabled int
-	soilErrors.PanicOnError(m.Raw("PRAGMA foreign_keys").Scan(&enabled).Error)
+	soilErrors.Panic(m.Raw("PRAGMA foreign_keys").Scan(&enabled).Error)
 	assert.Integer(t, 1, enabled)
 }
 

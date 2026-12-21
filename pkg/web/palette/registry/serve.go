@@ -16,6 +16,6 @@ func (r *Registry) Serve() http.HandlerFunc {
 		results := r.Search(query)
 		fragment := palette.ResultList(results)
 		w.Header().Set(constant.ContentTypeHeader, constant.MarkupUnicode)
-		web.PanicOnWriteError(fragment.Render(w))
+		web.PanicWriteError(fragment.Render(w))
 	}
 }

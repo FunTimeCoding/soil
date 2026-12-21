@@ -1,7 +1,13 @@
 package face
 
-import "github.com/funtimecoding/soil/pkg/telemetry/record"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/telemetry/record"
+)
 
 type Recorder interface {
-	Record(r *record.Record)
+	Record(
+		x context.Context,
+		r *record.Record,
+	)
 }

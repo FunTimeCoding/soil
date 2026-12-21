@@ -14,7 +14,7 @@ import (
 
 func TestClientUploadsToDaemon(t *testing.T) {
 	s := base.New(t)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Client().PostPackage(
 			t.Context(),
@@ -50,11 +50,11 @@ func TestClientSeesRefusedUploadAsValidation(t *testing.T) {
 func TestClientListsWhatDaemonIndexed(t *testing.T) {
 	c := base.New(t).Client()
 	result, e := c.GetPackages(t.Context(), &client.GetPackagesParams{})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, result)
 }
 
 func TestClientReachesGoalpined(t *testing.T) {
 	c := base.New(t).Client()
-	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
 }

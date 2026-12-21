@@ -13,6 +13,7 @@ func (s *Server) AwaitLoad(
 	a argument.AwaitLoad,
 ) (*mcp.CallToolResult, error) {
 	v, e := s.service.AwaitLoad(
+		x,
 		int(a.TabIdentifier),
 		a.Selector,
 		int(a.Timeout),

@@ -10,7 +10,7 @@ import (
 
 func (s *Store) CreateRaid(filenames []string) uint {
 	var firstFight fight.Fight
-	errors.PanicOnError(
+	errors.Panic(
 		s.mapper.
 			Where("filename IN ?", filenames).
 			Order("timestamp ASC").
@@ -22,8 +22,8 @@ func (s *Store) CreateRaid(filenames []string) uint {
 		firstFight.Timestamp.Format(timeConstant.DateYear),
 	)
 	r.Date = firstFight.Timestamp
-	errors.PanicOnError(s.mapper.Create(r).Error)
-	errors.PanicOnError(
+	errors.Panic(s.mapper.Create(r).Error)
+	errors.Panic(
 		s.mapper.Model(fight.Stub()).
 			Where("filename IN ?", filenames).
 			Update("raid_id", r.Identifier).Error,

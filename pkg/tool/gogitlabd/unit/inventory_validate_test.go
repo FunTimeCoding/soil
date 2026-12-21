@@ -21,7 +21,7 @@ func TestInventoryRefusesUnscopedPublicHost(t *testing.T) {
 }
 
 func TestInventoryAllowsScopedPublicHost(t *testing.T) {
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		inventory.New[instance.Instance](
 			instance.Instance{
@@ -34,7 +34,7 @@ func TestInventoryAllowsScopedPublicHost(t *testing.T) {
 }
 
 func TestInventoryAllowsUnscopedSelfHostedInstance(t *testing.T) {
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		inventory.New[instance.Instance](
 			instance.Instance{Name: "alfa", Host: "gitlab.example"},

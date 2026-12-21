@@ -16,7 +16,7 @@ func (c *Client) MustQueryRange(
 	limit int,
 ) ([]*message.Message, *message_meta.Meta) {
 	result, meta, e := c.QueryRange(x, query, start, end, limit)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result, meta
 }

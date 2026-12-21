@@ -170,16 +170,16 @@ func TestPostsIncludesRepliesAndAttachmentOnlyPosts(t *testing.T) {
 
 func TestRefreshSocketReturnsDialError(t *testing.T) {
 	r := mattermost_client_tester.New(t, func(_ *http.ServeMux) {})
-	before := r.Client().WebSocket()
+	before := r.Connected().WebSocket()
 	defer before.Close()
 	r.Refuse(1)
 	e := r.Client().RefreshSocket(t.Context())
 	assert.Error(t, e)
 	assert.StringContains(t, "bad handshake", e.Error())
-	assert.True(t, before == r.Client().WebSocket())
+	assert.True(t, before == r.Connected().WebSocket())
 	assert.Integer(t, 1, r.Accepted())
-	assert.FatalOnError(t, r.Client().RefreshSocket(t.Context()))
-	after := r.Client().WebSocket()
+	assert.NoError(t, r.Client().RefreshSocket(t.Context()))
+	after := r.Connected().WebSocket()
 	defer after.Close()
 	assert.True(t, before != after)
 	assert.Integer(t, 2, r.Accepted())
@@ -187,7 +187,7 @@ func TestRefreshSocketReturnsDialError(t *testing.T) {
 
 func TestSocketDeliversPushedEvent(t *testing.T) {
 	r := mattermost_client_tester.New(t, func(_ *http.ServeMux) {})
-	w := r.Client().WebSocket()
+	w := r.Connected().WebSocket()
 	w.Listen()
 	defer w.Close()
 	v := &model.WebSocketEvent{}

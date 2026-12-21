@@ -11,7 +11,7 @@ import (
 func TestEditEventSummaryCascade(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("session-1")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Event.Summarize(t.Context(), "session-1", "Cedar", "original summary"),
 	)
@@ -24,7 +24,7 @@ func TestEditEventSummaryCascade(t *testing.T) {
 		events[0].Identifier,
 		"revised summary",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	body := s.Store.SessionSummary("session-1")
 	assert.String(t, "revised summary", body)
 }
@@ -44,7 +44,7 @@ func TestEditEventCompletionCascade(t *testing.T) {
 		events[0].Identifier,
 		"corrected message",
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	completions := s.Store.SessionCompletions("session-1")
 	assert.Count(t, 1, completions)
 	assert.String(t, "corrected message", completions[0].Summary)

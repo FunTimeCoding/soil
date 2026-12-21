@@ -17,7 +17,7 @@ func TestOutageIsAnsweredAsUnavailableWithoutCapture(t *testing.T) {
 
 	for range 2 {
 		r, e := c.GetStatsWithResponse(context.Background())
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		assert.NotNil(t, r.JSON503)
 	}
 
@@ -28,7 +28,7 @@ func TestExpiredTokenIsAnsweredAsForbiddenWithoutCapture(t *testing.T) {
 	s := base.New(t)
 	s.Source.Failure = forbidden.Format("habitica: %s", "token expired")
 	r, e := s.GeneratedClient().GetTasksWithResponse(context.Background(), nil)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.NotNil(t, r.JSON403)
 	assert.Count(t, 0, s.Reporter.Events())
 }
@@ -37,7 +37,7 @@ func TestConflictingCronIsAnsweredAsConflict(t *testing.T) {
 	s := base.New(t)
 	s.Source.Failure = conflict.Format("habitica: %s", "cron already run")
 	r, e := s.GeneratedClient().RunCronWithResponse(context.Background())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.NotNil(t, r.JSON409)
 	assert.Count(t, 0, s.Reporter.Events())
 }

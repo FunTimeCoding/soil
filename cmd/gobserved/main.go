@@ -9,9 +9,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/inventory"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/catalog"
 	gobservedConstant "github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/option"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/dashboard"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
 )
 
@@ -38,7 +38,7 @@ func main() {
 
 			for _, i := range o.Inventory.Instances {
 				if i.Grafana != nil && i.Grafana.Writes() {
-					o.Dashboards[i.Name] = catalog.Load(
+					o.Dashboards[i.Name] = dashboard.Load(
 						system.ResolvePath(
 							system.WorkDirectory(),
 							i.Grafana.Dashboards,

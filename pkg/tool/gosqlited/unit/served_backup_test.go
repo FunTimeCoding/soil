@@ -12,25 +12,25 @@ import (
 func TestClientBackupRoundTrip(t *testing.T) {
 	c := base.New(t).Client()
 	b, e := c.CreateBackup(t.Context(), client.CreateBackupJSONRequestBody{})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.FatalNotNil(t, b.Tables)
 	assert.Integer(t, 3, *b.Tables)
 	listed, f := c.ListBackups(t.Context(), &client.ListBackupsParams{})
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, listed.Backups)
 	r, g := c.RestoreBackup(
 		t.Context(),
 		b.Name,
 		client.RestoreBackupJSONRequestBody{},
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.String(t, "alfa", r.Instance)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.DeleteBackup(t.Context(), b.Name, &client.DeleteBackupParams{}),
 	)
 	empty, h := c.ListBackups(t.Context(), &client.ListBackupsParams{})
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.Count(t, 0, empty.Backups)
 }
 
@@ -38,7 +38,7 @@ func TestClientRestoreRefusalNamesHolder(t *testing.T) {
 	s := base.New(t)
 	c := s.Client()
 	b, e := c.CreateBackup(t.Context(), client.CreateBackupJSONRequestBody{})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	s.Held.Hold(4242, "gomemoryd")
 	_, f := c.RestoreBackup(
 		t.Context(),
@@ -54,7 +54,7 @@ func TestModelContextRestoreRefusalNamesHolder(t *testing.T) {
 	s := base.New(t)
 	c := s.Tools()
 	b, e := s.Backup().Create(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	s.Held.Hold(4242, "gomemoryd")
 	assert.StringContains(
 		t,

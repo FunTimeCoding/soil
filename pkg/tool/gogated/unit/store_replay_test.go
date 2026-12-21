@@ -13,7 +13,7 @@ import (
 func TestPKCEChallengeReuseRefused(t *testing.T) {
 	s := base.New(t).Store()
 	later := time.Now().Add(time.Hour)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.SetPKCEChallengeUsed(t.Context(), "alfa", "challenge", later),
 	)
@@ -27,11 +27,11 @@ func TestPKCEChallengeReuseRefused(t *testing.T) {
 func TestPKCEChallengeOfOtherClientAccepted(t *testing.T) {
 	s := base.New(t).Store()
 	later := time.Now().Add(time.Hour)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.SetPKCEChallengeUsed(t.Context(), "alfa", "challenge", later),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.SetPKCEChallengeUsed(t.Context(), "bravo", "challenge", later),
 	)
@@ -39,7 +39,7 @@ func TestPKCEChallengeOfOtherClientAccepted(t *testing.T) {
 
 func TestPKCEChallengeExpiredAccepted(t *testing.T) {
 	s := base.New(t).Store()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.SetPKCEChallengeUsed(
 			t.Context(),
@@ -49,7 +49,7 @@ func TestPKCEChallengeExpiredAccepted(t *testing.T) {
 		),
 	)
 	later := time.Now().Add(time.Hour)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.SetPKCEChallengeUsed(t.Context(), "alfa", "challenge", later),
 	)
@@ -63,7 +63,7 @@ func TestPKCEChallengeExpiredAccepted(t *testing.T) {
 func TestNonceReuseRefused(t *testing.T) {
 	s := base.New(t).Store()
 	later := time.Now().Add(time.Hour)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.SetOpenIDConnectNonceUsed(t.Context(), "alfa", "nonce", later),
 	)
@@ -77,11 +77,11 @@ func TestNonceReuseRefused(t *testing.T) {
 func TestNonceAndChallengeKeptApart(t *testing.T) {
 	s := base.New(t).Store()
 	later := time.Now().Add(time.Hour)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.SetPKCEChallengeUsed(t.Context(), "alfa", "value", later),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.SetOpenIDConnectNonceUsed(t.Context(), "alfa", "value", later),
 	)
@@ -90,7 +90,7 @@ func TestNonceAndChallengeKeptApart(t *testing.T) {
 func TestCleanExpiredUsedChallengesKeepsFresh(t *testing.T) {
 	b := base.New(t)
 	s := b.Store()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.SetPKCEChallengeUsed(
 			t.Context(),
@@ -99,7 +99,7 @@ func TestCleanExpiredUsedChallengesKeepsFresh(t *testing.T) {
 			time.Now().Add(-time.Minute),
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.SetPKCEChallengeUsed(
 			t.Context(),
@@ -108,9 +108,9 @@ func TestCleanExpiredUsedChallengesKeepsFresh(t *testing.T) {
 			time.Now().Add(time.Hour),
 		),
 	)
-	assert.FatalOnError(t, s.CleanExpiredUsedChallenges())
+	assert.NoError(t, s.CleanExpiredUsedChallenges())
 	var rows []used_challenge.UsedChallenge
-	assert.FatalOnError(t, b.Database().Find(&rows).Error)
+	assert.NoError(t, b.Database().Find(&rows).Error)
 	assert.Count(t, 1, rows)
 	assert.String(t, "fresh", rows[0].Value)
 }
@@ -118,7 +118,7 @@ func TestCleanExpiredUsedChallengesKeepsFresh(t *testing.T) {
 func TestCleanExpiredUsedNoncesKeepsFresh(t *testing.T) {
 	b := base.New(t)
 	s := b.Store()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.SetOpenIDConnectNonceUsed(
 			t.Context(),
@@ -127,7 +127,7 @@ func TestCleanExpiredUsedNoncesKeepsFresh(t *testing.T) {
 			time.Now().Add(-time.Minute),
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.SetOpenIDConnectNonceUsed(
 			t.Context(),
@@ -136,9 +136,9 @@ func TestCleanExpiredUsedNoncesKeepsFresh(t *testing.T) {
 			time.Now().Add(time.Hour),
 		),
 	)
-	assert.FatalOnError(t, s.CleanExpiredUsedNonces())
+	assert.NoError(t, s.CleanExpiredUsedNonces())
 	var rows []used_nonce.UsedNonce
-	assert.FatalOnError(t, b.Database().Find(&rows).Error)
+	assert.NoError(t, b.Database().Find(&rows).Error)
 	assert.Count(t, 1, rows)
 	assert.String(t, "fresh", rows[0].Value)
 }

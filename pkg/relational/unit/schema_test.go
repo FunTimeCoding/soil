@@ -11,17 +11,15 @@ import (
 
 func TestRenamedColumnKeepsItsValues(t *testing.T) {
 	d := lite.NewMemory()
-	errors.PanicOnError(d.Exec(constant.FixtureCreateNotes).Error)
-	errors.PanicOnError(d.Exec(constant.FixtureNoteRow).Error)
+	errors.Panic(d.Exec(constant.FixtureCreateNotes).Error)
+	errors.Panic(d.Exec(constant.FixtureNoteRow).Error)
 	renames := map[string]string{
 		constant.FixtureOldColumn: constant.FixtureNewColumn,
 	}
 	schema.RenameColumns(d, constant.FixtureOldTable, renames)
 	schema.RenameColumns(d, constant.FixtureOldTable, renames)
 	var content string
-	errors.PanicOnError(
-		d.Raw(constant.FixtureRenamedContent).Scan(&content).Error,
-	)
+	errors.Panic(d.Raw(constant.FixtureRenamedContent).Scan(&content).Error)
 	assert.String(t, "kept", content)
 	assert.False(
 		t,
@@ -34,7 +32,7 @@ func TestRenamedColumnKeepsItsValues(t *testing.T) {
 
 func TestRenameOntoExistingColumnFails(t *testing.T) {
 	d := lite.NewMemory()
-	errors.PanicOnError(d.Exec(constant.FixtureCreateBoth).Error)
+	errors.Panic(d.Exec(constant.FixtureCreateBoth).Error)
 	assert.Panic(
 		t,
 		func() {
@@ -51,21 +49,21 @@ func TestRenameOntoExistingColumnFails(t *testing.T) {
 
 func TestRenamedTableKeepsItsRows(t *testing.T) {
 	d := lite.NewMemory()
-	errors.PanicOnError(d.Exec(constant.FixtureCreateNotes).Error)
-	errors.PanicOnError(d.Exec(constant.FixtureNoteRow).Error)
+	errors.Panic(d.Exec(constant.FixtureCreateNotes).Error)
+	errors.Panic(d.Exec(constant.FixtureNoteRow).Error)
 	schema.RenameTable(d, constant.FixtureOldTable, constant.FixtureNewTable)
 	schema.RenameTable(d, constant.FixtureOldTable, constant.FixtureNewTable)
 	var body string
-	errors.PanicOnError(d.Raw(constant.FixtureMovedBody).Scan(&body).Error)
+	errors.Panic(d.Raw(constant.FixtureMovedBody).Scan(&body).Error)
 	assert.String(t, "kept", body)
 	assert.False(t, d.Migrator().HasTable(constant.FixtureOldTable))
 }
 
 func TestRenamedIndexFollowsItsTable(t *testing.T) {
 	d := lite.NewMemory()
-	errors.PanicOnError(d.Exec(constant.FixtureCreateNotes).Error)
-	errors.PanicOnError(d.Exec(constant.FixtureCreateIndex).Error)
-	errors.PanicOnError(d.Exec(constant.FixtureNoteRow).Error)
+	errors.Panic(d.Exec(constant.FixtureCreateNotes).Error)
+	errors.Panic(d.Exec(constant.FixtureCreateIndex).Error)
+	errors.Panic(d.Exec(constant.FixtureNoteRow).Error)
 	schema.RenameTable(d, constant.FixtureOldTable, constant.FixtureNewTable)
 	renames := map[string]string{
 		constant.FixtureOldIndex: constant.FixtureNewIndex,
@@ -82,15 +80,15 @@ func TestRenamedIndexFollowsItsTable(t *testing.T) {
 		m.HasIndex(constant.FixtureNewTable, constant.FixtureOldIndex),
 	)
 	var body string
-	errors.PanicOnError(d.Raw(constant.FixtureMovedBody).Scan(&body).Error)
+	errors.Panic(d.Raw(constant.FixtureMovedBody).Scan(&body).Error)
 	assert.String(t, "kept", body)
 }
 
 func TestIndexRenameOntoExistingIndexFails(t *testing.T) {
 	d := lite.NewMemory()
-	errors.PanicOnError(d.Exec(constant.FixtureCreateNotes).Error)
-	errors.PanicOnError(d.Exec(constant.FixtureCreateIndex).Error)
-	errors.PanicOnError(d.Exec(constant.FixtureCreateNewIndex).Error)
+	errors.Panic(d.Exec(constant.FixtureCreateNotes).Error)
+	errors.Panic(d.Exec(constant.FixtureCreateIndex).Error)
+	errors.Panic(d.Exec(constant.FixtureCreateNewIndex).Error)
 	assert.Panic(
 		t,
 		func() {
@@ -107,7 +105,7 @@ func TestIndexRenameOntoExistingIndexFails(t *testing.T) {
 
 func TestDroppedColumnAndTableAreGone(t *testing.T) {
 	d := lite.NewMemory()
-	errors.PanicOnError(d.Exec(constant.FixtureCreateNotes).Error)
+	errors.Panic(d.Exec(constant.FixtureCreateNotes).Error)
 	schema.DropColumns(d, constant.FixtureOldTable, constant.FixtureStaleColumn)
 	schema.DropColumns(d, constant.FixtureOldTable, constant.FixtureStaleColumn)
 	assert.False(
@@ -131,7 +129,7 @@ func TestDroppedColumnAndTableAreGone(t *testing.T) {
 
 func TestSequenceRenamePassesOverStoreWithoutSequences(t *testing.T) {
 	d := lite.NewMemory()
-	errors.PanicOnError(d.Exec(constant.FixtureCreateNotes).Error)
+	errors.Panic(d.Exec(constant.FixtureCreateNotes).Error)
 	schema.RenameSequences(
 		d,
 		map[string]string{

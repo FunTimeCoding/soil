@@ -62,9 +62,9 @@ func Go(x context.Context, o *option.Build) {
 		console.Format("Output:\n%s", t)
 	}
 
-	errors.PanicOnError(r.Error)
+	errors.Panic(r.Error)
 
-	if p.CopyToBin &&
+	if p.CopyBinary &&
 		runtime.GOOS == p.OperatingSystem &&
 		runtime.GOARCH == p.Architecture {
 		destination := system.HomePath(p.Home, systemConstant.Binary, p.Name)

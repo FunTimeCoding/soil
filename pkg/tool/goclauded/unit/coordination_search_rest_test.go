@@ -19,7 +19,7 @@ func TestRestSearchConversations(t *testing.T) {
 		context.Background(),
 		&client.GetSessionsSearchParams{Query: "login bug"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 200, r.StatusCode())
 	assert.Integer(t, 1, r.JSON200.Indexed)
 	assert.Integer(t, 1, r.JSON200.Total)
@@ -50,7 +50,7 @@ func TestRestSessionWindow(t *testing.T) {
 		"charlie",
 		&client.GetSessionWindowParams{Around: "c2"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 200, r.StatusCode())
 	assert.Integer(t, 2, len(r.JSON200.Blocks))
 	assert.String(t, "user", r.JSON200.Blocks[0].Role)
@@ -60,7 +60,7 @@ func TestRestSessionWindow(t *testing.T) {
 		"charlie",
 		&client.GetSessionWindowParams{Around: "nope"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 404, missing.StatusCode())
 	assert.String(
 		t,
@@ -75,7 +75,7 @@ func TestRestSearchEmptyIsArray(t *testing.T) {
 		context.Background(),
 		&client.GetSessionsSearchParams{Query: "nothing indexed"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 200, r.StatusCode())
 	assert.StringContains(t, `"conversations":[]`, string(r.Body))
 }

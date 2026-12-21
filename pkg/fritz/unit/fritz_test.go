@@ -20,7 +20,7 @@ func TestDeviceReadsInformation(t *testing.T) {
 	)
 	t.Cleanup(c.Close)
 	d, e := c.Device(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "FRITZ!Box 7590", d.Model)
 	assert.String(t, "154.08.01", d.Software)
 	assert.Integer(t, 86400, d.UpTimeSeconds)

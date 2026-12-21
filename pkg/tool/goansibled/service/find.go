@@ -2,7 +2,7 @@ package service
 
 import (
 	"github.com/funtimecoding/soil/pkg/provision/model/run"
-	"github.com/funtimecoding/soil/pkg/tool/goansibled/run_view"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/external/playbook_text"
 )
 
 func (s *Service) Find(identifier uint) (*run.Run, error) {
@@ -22,7 +22,7 @@ func (s *Service) Find(identifier uint) (*run.Run, error) {
 		return result, nil
 	}
 
-	result.Output = run_view.Render(events)
+	result.Output = playbook_text.Render(events)
 
 	return result, nil
 }

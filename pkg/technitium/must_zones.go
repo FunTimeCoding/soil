@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustZones(x context.Context) []*zone.Zone {
 	result, e := c.Zones(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

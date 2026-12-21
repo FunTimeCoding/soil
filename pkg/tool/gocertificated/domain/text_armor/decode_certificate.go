@@ -8,7 +8,7 @@ import (
 
 func DecodeCertificate(b []byte) *x509.Certificate {
 	c, e := x509.ParseCertificate(decodeBlock(b, constant.CertificateBlock))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return c
 }

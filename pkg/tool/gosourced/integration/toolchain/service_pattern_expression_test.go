@@ -24,7 +24,7 @@ func TestApplyPatternRewritesCallWhereverItSits(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.Integer(t, 4, apply.Total)
 	assert.Integer(t, 4, apply.Matched)
@@ -53,7 +53,7 @@ func TestApplyPatternRefusesNestedCalls(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.Integer(t, 3, apply.Matched)
 	assert.Integer(t, 1, apply.Rewritten)
@@ -86,6 +86,6 @@ func TestApplyPatternCallNeedsExpressionReplacement(t *testing.T) {
 		false,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlockedContains(t, r, "replacement must be an expression")
 }

@@ -16,7 +16,7 @@ func TestLabelAllowanceFindsAllowLists(t *testing.T) {
 	local := filepath.Join(project, ".claude/settings.local.json")
 	shared := filepath.Join(project, ".claude/settings.json")
 	system.MakeDirectory(filepath.Dir(local))
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.WriteFile(
 			user,
@@ -24,7 +24,7 @@ func TestLabelAllowanceFindsAllowLists(t *testing.T) {
 			0600,
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.WriteFile(
 			local,
@@ -34,7 +34,7 @@ func TestLabelAllowanceFindsAllowLists(t *testing.T) {
 			0600,
 		),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.WriteFile(
 			shared,
@@ -54,7 +54,7 @@ func TestLabelAllowanceFindsAllowLists(t *testing.T) {
 func TestLabelAllowanceServerWide(t *testing.T) {
 	configuration := t.TempDir()
 	user := filepath.Join(configuration, "settings.local.json")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.WriteFile(
 			user,

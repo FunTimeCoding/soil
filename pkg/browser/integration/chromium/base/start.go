@@ -22,5 +22,5 @@ func (s *Stack) Start(x context.Context) {
 		constant.ChromiumNoCodeSignClone,
 		constant.ChromiumFixtureStartPage,
 	)
-	waitReady(s.T, s.pool.Client(), s.Port)
+	waitReady(s.T, s.pool.ExchangeClient(), s.Port)
 }

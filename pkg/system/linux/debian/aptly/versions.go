@@ -2,7 +2,7 @@ package aptly
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/semver"
+	"github.com/funtimecoding/soil/pkg/semantic_version"
 )
 
 func (c *Client) Versions(
@@ -17,7 +17,7 @@ func (c *Client) Versions(
 	}
 
 	result := PackageVersions(packages, name)
-	semver.SortDescending(result)
+	semantic_version.SortDescending(result)
 
 	return result, nil
 }

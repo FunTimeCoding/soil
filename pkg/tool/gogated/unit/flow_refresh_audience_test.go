@@ -30,7 +30,7 @@ func TestRefreshNamesOneListedDaemon(t *testing.T) {
 	)
 	assert.Integer(t, http.StatusOK, status)
 	_, f := o.VerifyAccessToken(bravo.AccessToken, "bravo")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	_, g := o.VerifyAccessToken(bravo.AccessToken, "charlie")
 	assert.Error(t, g)
 	status, charlie := o.Refresh(
@@ -41,7 +41,7 @@ func TestRefreshNamesOneListedDaemon(t *testing.T) {
 	)
 	assert.Integer(t, http.StatusOK, status)
 	_, h := o.VerifyAccessToken(charlie.AccessToken, "charlie")
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 }
 
 func TestRefreshRefusesUnlistedDaemon(t *testing.T) {
@@ -96,7 +96,7 @@ func TestSignInGrantsCurrentListing(t *testing.T) {
 	)
 	assert.Integer(t, http.StatusOK, status)
 	_, e := o.VerifyAccessToken(charlie.AccessToken, "charlie")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 }
 
 func TestSignInTokenNamesGateOnly(t *testing.T) {
@@ -108,7 +108,7 @@ func TestSignInTokenNamesGateOnly(t *testing.T) {
 		o.Authorize(c.ClientIdentifier, "https://localhost/callback"),
 	)
 	_, e := o.VerifyAccessToken(signed.AccessToken, o.Issuer())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := o.VerifyAccessToken(signed.AccessToken, "bravo")
 	assert.Error(t, f)
 }
@@ -127,7 +127,7 @@ func TestRefreshNamingNothingNamesGateOnly(t *testing.T) {
 		signed.RefreshToken,
 	)
 	_, e := o.VerifyAccessToken(refreshed.AccessToken, o.Issuer())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := o.VerifyAccessToken(refreshed.AccessToken, "bravo")
 	assert.Error(t, f)
 }

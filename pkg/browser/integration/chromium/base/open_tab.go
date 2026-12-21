@@ -10,7 +10,7 @@ import (
 func (s *Stack) OpenTab(route string) string {
 	s.T.Helper()
 	identifier, e := s.Client.CreateTab(s.T.Context(), s.Locator(route))
-	assert.FatalOnError(s.T, e)
+	assert.NoError(s.T, e)
 	title := strings.TrimPrefix(route, "/")
 	wait_tester.Await(
 		s.T,

@@ -1,7 +1,7 @@
 package system_result
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/kernel_offer"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/policy_version"
 	"time"
 )
 
@@ -15,7 +15,7 @@ type Summary struct {
 	KernelReason          string
 	KernelFindings        int
 	KernelFixableFindings int
-	KernelOffers          []*kernel_offer.Offer
+	KernelVersions        []*policy_version.Version
 	ListsUpdated          *time.Time
 	Priority              int
 	Labels                map[string]string

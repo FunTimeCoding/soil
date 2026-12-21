@@ -1,7 +1,7 @@
 # Stdlib Wrappers
 
 Common stdlib calls have panicking wrappers in soil, so failures go through
-`errors.PanicOnError` without an error check at every call site. Read it when
+`errors.Panic` without an error check at every call site. Read it when
 reaching for a filesystem, JSON, time, web or process call. Only `exec.Command`
 is enforced by a lint; for the rest, this list is where the wrappers are found.
 

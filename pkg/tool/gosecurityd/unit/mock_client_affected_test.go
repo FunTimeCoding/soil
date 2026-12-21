@@ -19,10 +19,10 @@ func TestMockAnswersAffectedSystemsLikeDaemon(t *testing.T) {
 		},
 	)
 	seeded, e := m.GetAffectedSystems(x, "CVE-2099-50001")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "india", seeded.Systems[0].System)
 	empty, f := m.GetAffectedSystems(x, "CVE-2099-50002")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 0, empty.Systems)
 	_, g := m.GetAffectedSystems(x, "bogus")
 	assert.True(t, validation.Is(g))

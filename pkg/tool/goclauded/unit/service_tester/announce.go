@@ -8,7 +8,7 @@ func (o *Tester) Announce(
 	topic string,
 	files string,
 ) {
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		o.Roster.Announce(sessionIdentifier, name, topic, files),
 	)

@@ -18,7 +18,7 @@ func ServedView(
 		context.Background(),
 		client.CreateViewJSONRequestBody{Title: "notes", Content: content},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	return result
 }

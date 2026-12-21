@@ -18,14 +18,16 @@ func New(
 	p := stall_client.New().Traced().Apply(o...).Build()
 	c, e := client.NewClientWithResponses(
 		l.String(),
-		client.WithHTTPClient(p.Client()),
+		client.WithHTTPClient(p.ExchangeClient()),
 		client.WithRequestEditorFn(web.AuthorizerEditor(a)),
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return &Client{
-		client:     c,
-		requester:  requester.New(l).WithClient(p.Client()).WithAuthorizer(a),
+		client: c,
+		requester: requester.New(l).WithClient(p.ExchangeClient()).WithAuthorizer(
+			a,
+		),
 		authorizer: a,
 		base:       l,
 		pool:       p,

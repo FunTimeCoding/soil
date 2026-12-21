@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustFrontPorts(x context.Context) []*front_port.Port {
 	result, e := c.FrontPorts(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

@@ -1,6 +1,7 @@
 package seed_watcher
 
 import (
+	"context"
 	"crypto/sha256"
 	"fmt"
 	soil "github.com/funtimecoding/soil/pkg/constant"
@@ -11,10 +12,10 @@ import (
 	"strings"
 )
 
-func (w *Watcher) walkDirectory() []scanned_file.File {
-	times, dirty := w.gitTimes()
+func (w *Watcher) walkDirectory(y context.Context) []scanned_file.File {
+	times, dirty := w.gitTimes(y)
 	var result []scanned_file.File
-	errors.PanicOnError(
+	errors.Panic(
 		filepath.Walk(
 			w.seedDirectory,
 			func(

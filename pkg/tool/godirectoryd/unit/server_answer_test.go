@@ -16,7 +16,7 @@ func TestOutageIsAnsweredAsUnavailableWithoutCapture(t *testing.T) {
 
 	for range 2 {
 		r, e := c.GetUserWithResponse(t.Context())
-		assert.FatalOnError(t, e)
+		assert.NoError(t, e)
 		assert.Integer(t, http.StatusServiceUnavailable, r.StatusCode())
 		assert.NotNil(t, r.JSON503)
 	}
@@ -31,7 +31,7 @@ func TestRefusedServiceAccountIsAnsweredAsForbidden(t *testing.T) {
 		"invalid credentials",
 	)
 	r, e := s.GeneratedClient().GetGroupWithResponse(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusForbidden, r.StatusCode())
 	assert.NotNil(t, r.JSON403)
 	assert.Count(t, 0, s.Reporter.Events())

@@ -14,7 +14,7 @@ func TestChannelsByTeamNameIgnoreCase(t *testing.T) {
 	o := service_tester.New(t)
 	o.Seed()
 	channels, e := o.Service().Channels(t.Context(), "kitchen")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, channels)
 	assert.String(t, "channel-1", channels[0].Identifier)
 }
@@ -23,7 +23,7 @@ func TestChannelsByTeamIdentifier(t *testing.T) {
 	o := service_tester.New(t)
 	o.Seed()
 	channels, e := o.Service().Channels(t.Context(), "team-1")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, channels)
 }
 

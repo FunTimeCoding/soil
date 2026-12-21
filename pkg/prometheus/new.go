@@ -16,7 +16,7 @@ func New(
 	password string,
 	o ...Option,
 ) *Client {
-	errors.FatalOnEmpty(host, "host")
+	errors.ExitMissing(host, "host")
 	b := stall_client.New()
 
 	if user != "" || password != "" {
@@ -25,7 +25,7 @@ func New(
 
 	p := b.Build()
 	connection := locator.NewEndpoint(host, port, secure)
-	raw := client.New(connection.String(), p.Client().Transport)
+	raw := client.New(connection.String(), p.ExchangeClient().Transport)
 	result := &Client{
 		client: v1.NewAPI(raw),
 		raw:    raw,

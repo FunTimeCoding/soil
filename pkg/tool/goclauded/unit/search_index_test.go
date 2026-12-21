@@ -100,14 +100,14 @@ func TestSearchIndexAppendCompleteLinesOnly(t *testing.T) {
 		`[{"type":"text","text":"appended legacy note"}]`,
 	)
 	f, e := os.OpenFile(path, os.O_APPEND|os.O_WRONLY, 0644)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, e = f.WriteString(full[:20])
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	x.Append("s1", path)
 	assert.Integer(t, 0, len(search_tester.Search(t, x, "appended")))
 	_, e = f.WriteString(full[20:])
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(t, f.Close())
+	assert.NoError(t, e)
+	assert.NoError(t, f.Close())
 	x.Append("s1", path)
 	assert.Integer(t, 1, len(search_tester.Search(t, x, "appended")))
 	assert.Integer(t, 3, search_tester.Search(t, x, "legacy")[0].Count)
@@ -116,7 +116,7 @@ func TestSearchIndexAppendCompleteLinesOnly(t *testing.T) {
 func TestSearchIndexDeleteSession(t *testing.T) {
 	x, _ := search_tester.New(t)
 	count, e := x.DeleteSession("s1")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 4, count)
 	assert.Integer(t, 0, len(search_tester.Search(t, x, "legacy")))
 }
@@ -165,7 +165,7 @@ func TestSearchIndexMissingFile(t *testing.T) {
 	x, path := search_tester.New(t)
 	x.Append("s9", filepath.Join(filepath.Dir(path), "absent.jsonl"))
 	sessions, e := x.Sessions()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"s1"}, sessions)
 }
 
@@ -179,14 +179,14 @@ func TestSearchIndexRole(t *testing.T) {
 func TestSearchIndexWindow(t *testing.T) {
 	x, _ := search_tester.New(t)
 	blocks, e := x.Window("s1", "a2", 1)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 3, len(blocks))
 	assert.String(t, "a1", blocks[0].Identifier)
 	assert.String(t, "a2", blocks[1].Identifier)
 	assert.String(t, "edit", blocks[1].Kind)
 	assert.String(t, "a3", blocks[2].Identifier)
 	empty, e := x.Window("s1", "absent", 1)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 0, len(empty))
 }
 
@@ -197,9 +197,9 @@ func TestSearchIndexVersionRebuild(t *testing.T) {
 	system.WriteFile(path, []byte(search_tester.Transcript()), 0644)
 	search_index.New(d).Append("s1", path)
 	_, e := d.Exec("PRAGMA user_version = 1")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	sessions, e := search_index.New(d).Sessions()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 0, len(sessions))
 }
 

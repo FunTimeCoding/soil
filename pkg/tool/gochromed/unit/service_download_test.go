@@ -26,12 +26,12 @@ func TestDownloadWritesResourceUnderGivenName(t *testing.T) {
 		selector.New("alfa", "", ""),
 		"arousal habituation.pdf",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "arousal habituation.pdf", filepath.Base(v.Path))
 	assert.Integer(t, 13, v.Size)
 	assert.String(t, "application/pdf", v.MediaType)
 	b, f := os.ReadFile(v.Path)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Bytes(t, []byte("%PDF-1.3\nbody"), b)
 }
 
@@ -46,7 +46,7 @@ func TestDownloadWithoutNameTakesLastLocatorSegment(t *testing.T) {
 	p.SetResource([]byte("%PDF-1.4\n"))
 	o.Chromium.SetPage("alfa", p)
 	v, e := o.Service().Download(t.Context(), selector.New("alfa", "", ""), "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "waldinger2005.pdf", filepath.Base(v.Path))
 }
 
@@ -61,7 +61,7 @@ func TestDownloadWithoutNameDecodesLocatorEscape(t *testing.T) {
 	p.SetResource([]byte("%PDF-1.3\n"))
 	o.Chromium.SetPage("alfa", p)
 	v, e := o.Service().Download(t.Context(), selector.New("alfa", "", ""), "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "arousal habituation.pdf", filepath.Base(v.Path))
 }
 
@@ -82,7 +82,7 @@ func TestDownloadReportsBlockPageMediaTypeUnderPdfName(t *testing.T) {
 		selector.New("alfa", "", ""),
 		"arousal habituation.pdf",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "text/html; charset=utf-8", v.MediaType)
 }
 
@@ -109,7 +109,7 @@ func TestDownloadTakesPageOverIframeSharingLocator(t *testing.T) {
 		selector.New("", "", "laan1995.pdf"),
 		"arousal habituation.pdf",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "application/pdf", v.MediaType)
 }
 

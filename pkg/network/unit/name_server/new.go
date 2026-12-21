@@ -14,7 +14,7 @@ func New(t *testing.T) *Server {
 		constant.DatagramNetwork,
 		net.JoinHostPort(constant.LocalhostAddressString, "0"),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	result := &Server{t: t, connection: c}
 	t.Cleanup(func() { errors.LogClose(c) })
 	go result.serve()

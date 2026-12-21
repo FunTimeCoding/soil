@@ -12,7 +12,7 @@ func (f *Failure) Release(method any) {
 	released, held := f.released[name]
 
 	if !held {
-		errors.PanicOnError(unexpected.Format("%s is not held", name))
+		errors.Panic(unexpected.Format("%s is not held", name))
 	}
 
 	select {

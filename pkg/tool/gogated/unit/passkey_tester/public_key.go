@@ -9,7 +9,7 @@ import (
 func (t *Tester) publicKey() []byte {
 	t.t.Helper()
 	public, e := t.key.PublicKey.ECDH()
-	assert.FatalOnError(t.t, e)
+	assert.NoError(t.t, e)
 	point := public.Bytes()
 	result, f := webauthncbor.Marshal(
 		map[int64]any{
@@ -20,7 +20,7 @@ func (t *Tester) publicKey() []byte {
 			-3: point[33:],
 		},
 	)
-	assert.FatalOnError(t.t, f)
+	assert.NoError(t.t, f)
 
 	return result
 }

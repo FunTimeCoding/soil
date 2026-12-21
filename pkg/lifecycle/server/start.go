@@ -9,6 +9,7 @@ import (
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/route"
 	"github.com/funtimecoding/soil/pkg/web/stopping"
+	"net"
 	"net/http"
 	"net/http/pprof"
 )
@@ -54,6 +55,10 @@ func (s *Server) Start(x context.Context) {
 		s.Address,
 	)
 	s.http.RegisterOnShutdown(s.stop)
+	s.started = x
+	s.http.BaseContext = func(net.Listener) context.Context {
+		return context.WithoutCancel(x)
+	}
 
 	if s.protected {
 		s.http.ReadTimeout = constant.ReadWriteTimeout

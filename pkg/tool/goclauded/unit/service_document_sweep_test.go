@@ -41,7 +41,7 @@ func TestReconcileSweepsSummaryUnderFormerName(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.AddSession("session-1", "Ash", "Ash", "2026-09-01 10:00:00+00:00")
 	s.Store.EditAlias("session-1", "ash-night")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Store.UpsertSummary("session-1", "Ash", "indexed the corpus"),
 	)
@@ -68,7 +68,7 @@ func TestReconcileLeavesDocumentOfUnknownSession(t *testing.T) {
 			Metadata:   &stranger,
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, s.Document.ReconcileCompletions(t.Context()))
 	assert.Count(t, 0, s.Query.Deleted)
 }

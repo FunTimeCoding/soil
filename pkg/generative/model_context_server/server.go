@@ -15,18 +15,18 @@ import (
 )
 
 type Server struct {
-	Port        int
-	Lifecycle   *lifecycle.Lifecycle
-	User        *signed_user.User
-	t           *testing.T
-	web         *option.Web
-	pool        *pool.Pool
-	signOn      bool
-	callback    string
-	signer      *client.Client
-	listener    net.Listener
-	certificate *certificate_tester.Certificate
-	mounted     face.Mountable
-	closed      sync.Once
-	shutdown    time.Duration
+	Port           int
+	Lifecycle      *lifecycle.Lifecycle
+	User           *signed_user.User
+	t              *testing.T
+	web            *option.Web
+	pool           *pool.Pool
+	authentication bool
+	callback       string
+	signer         *client.Client
+	listener       net.Listener
+	certificate    *certificate_tester.Certificate
+	mounted        face.Mountable
+	closed         sync.Once
+	shutdown       time.Duration
 }

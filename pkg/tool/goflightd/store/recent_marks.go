@@ -1,6 +1,6 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goflightd/store/mark"
+import "github.com/funtimecoding/soil/pkg/tool/goflightd/model/mark"
 
 func (s *Store) RecentMarks(limit int) ([]mark.Mark, error) {
 	var result []mark.Mark

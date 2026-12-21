@@ -13,7 +13,7 @@ func (c *Client) MustQueryRange(
 	r v1.Range,
 ) *query_result.Result {
 	result, e := c.QueryRange(x, q, r)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

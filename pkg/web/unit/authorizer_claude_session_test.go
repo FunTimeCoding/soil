@@ -16,7 +16,7 @@ import (
 
 func TestClaudeSessionNamesSessionBesideCredential(t *testing.T) {
 	q := httptest.NewRequest(http.MethodGet, "/target", nil)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		claude_session.New("Kilo", bearer.New("alfa")).Authorize(q),
 	)

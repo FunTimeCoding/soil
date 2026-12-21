@@ -7,7 +7,7 @@ import (
 
 func (s *Store) MustStatus() *status.Status {
 	r, e := s.Status()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return r
 }

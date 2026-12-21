@@ -12,7 +12,7 @@ func (s *Server) Click(
 	_ mcp.CallToolRequest,
 	a argument.Click,
 ) (*mcp.CallToolResult, error) {
-	v, e := s.service.Click(int(a.TabIdentifier), a.Selector)
+	v, e := s.service.Click(x, int(a.TabIdentifier), a.Selector)
 
 	if e != nil {
 		return s.answer(x, e)

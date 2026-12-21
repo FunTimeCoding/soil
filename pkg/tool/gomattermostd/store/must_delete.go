@@ -7,7 +7,7 @@ func (s *Store) MustDelete(
 	root string,
 ) int {
 	result, e := s.Delete(callsign, root)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

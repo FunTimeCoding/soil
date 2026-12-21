@@ -11,7 +11,7 @@ import (
 func TestDeleteOfUnknownEntryIsAnsweredNotFound(t *testing.T) {
 	s := base.New(t)
 	r, e := s.GeneratedClient().DeleteEntryWithResponse(t.Context(), 9999)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, r.StatusCode())
 	assert.FatalNotNil(t, r.JSON404)
 	assert.String(t, "entry not found: 9999", r.JSON404.Error)
@@ -24,7 +24,7 @@ func TestEntryWithoutActionIsAnsweredBadRequest(t *testing.T) {
 		t.Context(),
 		client.PostEntryJSONRequestBody{Actor: "alice"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusBadRequest, r.StatusCode())
 	assert.FatalNotNil(t, r.JSON400)
 	assert.String(t, "action is required", r.JSON400.Error)
@@ -35,7 +35,7 @@ func TestStatusFaultIsCaptured(t *testing.T) {
 	s := base.New(t)
 	s.Execute("ALTER TABLE maintenance_log_entries RENAME TO entries_gone")
 	r, e := s.GeneratedClient().GetStatusWithResponse(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusInternalServerError, r.StatusCode())
 	assert.FatalNotNil(t, r.JSON500)
 	assert.Count(t, 1, s.Reporter.Events())

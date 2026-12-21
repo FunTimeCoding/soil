@@ -3,7 +3,7 @@ package store
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 	"strings"
 )
 
@@ -11,7 +11,7 @@ func (s *Store) relationOverviews(
 	conditions []string,
 	order string,
 	arguments ...any,
-) ([]record.RelationOverview, error) {
+) ([]memory_record.RelationOverview, error) {
 	where := append(
 		[]string{"s.is_active = 1", "t.is_active = 1"},
 		conditions...,
@@ -37,10 +37,10 @@ func (s *Store) relationOverviews(
 	}
 
 	defer errors.LogClose(rows)
-	var result []record.RelationOverview
+	var result []memory_record.RelationOverview
 
 	for rows.Next() {
-		var r record.RelationOverview
+		var r memory_record.RelationOverview
 		f := rows.Scan(
 			&r.SourceIdentifier,
 			&r.SourceName,

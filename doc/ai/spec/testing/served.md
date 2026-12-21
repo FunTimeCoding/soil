@@ -10,15 +10,15 @@ the daemon's generated REST client on `s.Client()`, which parses typed
 responses, so no test hand-rolls JSON getters.
 
 The harness serves the daemon's own web option, as `Run` serves `&o.Web`.
-`New(t, &o.Web, ...)` only configures: it writes the test token into the
-option, and sign-on with `WithSignOn()`, before the daemon is built from it, so
-a daemon reading its configuration in `New` sees what the mux serves
-(`go:pkg/tool/gomaintlogd/unit/base.New`). `Mount(d)` then serves the daemon
-on that option, and `Serve(setup)` serves a bare setup; anything that runs,
-the listener's server and the sign-on fake, starts there. A test without a
-daemon hands `New` a fresh `option.New("")`. The harness closes a mounted
-daemon after its own server, as `Run` defers the daemon's `Close` past the
-lifecycle's, so no handler still serving reaches a closed store
+`New(t, &o.Web, ...)` only configures: it writes the test token into the option,
+and authentication with `WithAuthentication()`, before the daemon is built from
+it, so a daemon reading its configuration in `New` sees what the mux serves
+(`go:pkg/tool/gomaintlogd/unit/base.New`). `Mount(d)` then serves the daemon on
+that option, and `Serve(setup)` serves a bare setup; anything that runs, the
+listener's server and the authentication fake, starts there. A test without a
+daemon hands `New` a fresh `option.New("")`. The harness closes a mounted daemon
+after its own server, as `Run` defers the daemon's `Close` past the lifecycle's,
+so no handler still serving reaches a closed store
 (`TestModelContextServerClosesMountedDaemonAfterItself`); a base registers no
 `Close` of its own for a daemon it mounts.
 
@@ -88,39 +88,39 @@ and `Target(path)` builds a request for a path on the server.
 
 Every guarded daemon has `<path>/unit/guard_test.go`, in package `unit`. It
 starts the production `Mount` on a dynamic port through
-`generative/model_context_server` - with `WithSignOn()` for a
-daemon that signs on, against an Entra fake started per test - and asserts the
-whole authorization contract with the battery's methods, mirroring what the
-mount serves:
+`generative/model_context_server` - with `WithAuthentication()` for a daemon
+that authenticates its users, against an Entra fake started per test - and
+asserts the whole authorization contract with the battery's methods, mirroring
+what the mount serves:
 
 | Method | Asserts |
 |--------|---------|
 | `VerifyBase` | health and version open; `route:/api/reachable` 401, then 204 |
 | `VerifyGuarded(path)` | 401 bare, anything but 401 with the test token |
-| `VerifyOpen(path)`, `VerifyOpenPost(path)` | an open route needs no sign-on |
+| `VerifyOpen(path)`, `VerifyOpenPost(path)` | an open route needs no authentication |
 | `VerifyStatus(path, status)` | the exact status of a bare request |
 | `VerifySession(path)` | a session page: 302 bare, 200 with the test token |
-| `VerifyFreshSession(path)` | a page needing a recent sign-in: 302 bare and with the test token, which never opens it |
-| `VerifySignIn(t)` | sign-on redirects and sets the authorization flow cookie |
+| `VerifyFreshSession(path)` | a page needing a recent authentication: 302 bare and with the test token, which never opens it |
+| `VerifyLogin(t)` | the login route redirects and sets the authorization flow cookie |
 | `VerifyModelContext` | 401 bare; with the token, tools are listed |
 | `VerifyFavicon` | the favicon answers 200 with `media:image/png` |
 
-`VerifyBase` covers what every daemon serves: the token guard and the peer
-probe route (`error-handling/infrastructure.md`, Peers), and
-`VerifyModelContext` covers `route:/mcp` and `route:/sse`. There is one
-`VerifyGuarded` or `VerifyOpen` per guarded route worth naming and per open
-mount, including the dashboard root and live path of a web-carrying daemon.
-The other verbs accept any status but 401, so a dead route passes them; where a
-route's existence needs pinning, `VerifyStatus` does it. Every web surface
-asserts its favicon, since `VerifyOpen` only shows a route needs no sign-on.
-Session surfaces assert their dashboard with `VerifySession`; a page whose
-handler reaches an external client the battery can't serve, or a live stream
-that holds its headers, isn't worth the wait.
+`VerifyBase` covers what every daemon serves: the token guard and the peer probe
+route (`error-handling/infrastructure.md`, Peers), and `VerifyModelContext`
+covers `route:/mcp` and `route:/sse`. There is one `VerifyGuarded` or
+`VerifyOpen` per guarded route worth naming and per open mount, including the
+dashboard root and live path of a web-carrying daemon. The other verbs accept
+any status but 401, so a dead route passes them; where a route's existence needs
+pinning, `VerifyStatus` does it. Every web surface asserts its favicon, since
+`VerifyOpen` only shows a route needs no authentication. Session surfaces assert
+their dashboard with `VerifySession`; a page whose handler reaches an external
+client the battery can't serve, or a live stream that holds its headers, isn't
+worth the wait.
 
-For a session page whose answer depends on who is signed in,
-`SignedTarget(t, path)` builds a request as the test user (the server's
-`User`). `SignIn(t)` signs in for real through the Entra fake and returns the
-user cookie, for a daemon whose `Mount` registers a sign-in hook.
+For a session page whose answer depends on who is authenticated,
+`SignedTarget(t, path)` builds a request as the test user (the server's `User`).
+`Authenticate(t)` authenticates for real through the Entra fake and returns the
+user cookie, for a daemon whose `Mount` registers an authentication hook.
 
 The battery never calls a tool or REST handler, but every dependency still
 enters as something callable: external API clients as their full mocks through

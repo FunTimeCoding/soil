@@ -50,5 +50,5 @@ func TestClientSeesOutageAsNeitherNotFoundNorEmpty(t *testing.T) {
 
 func TestClientReachesGoatlassiand(t *testing.T) {
 	c := client_tester.New(t).Client(mock_client.New())
-	assert.FatalOnError(t, c.Reachable(context.Background()))
+	assert.NoError(t, c.Reachable(context.Background()))
 }

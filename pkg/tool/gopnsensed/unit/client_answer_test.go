@@ -15,8 +15,8 @@ import (
 func TestClientReadsDaemon(t *testing.T) {
 	c := client_tester.New(t, mock_client.New())
 	_, e := c.ListLeases(context.Background(), "")
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(t, c.Reachable(context.Background()))
+	assert.NoError(t, e)
+	assert.NoError(t, c.Reachable(context.Background()))
 }
 
 func TestClientAnswersRejectedHostAsValidation(t *testing.T) {
@@ -41,9 +41,9 @@ func TestClientAnswersUnknownHostAsNotFound(t *testing.T) {
 
 func TestClientAcceptsNoContentWrite(t *testing.T) {
 	c := client_tester.New(t, mock_client.New())
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.SetHost(context.Background(), "alfa", client.HostRequest{}, false),
 	)
-	assert.FatalOnError(t, c.ReconfigureDnsmasq(context.Background()))
+	assert.NoError(t, c.ReconfigureDnsmasq(context.Background()))
 }

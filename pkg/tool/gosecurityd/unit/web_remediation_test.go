@@ -62,7 +62,7 @@ func TestRemediationOnPageRestAndTools(t *testing.T) {
 		"romeo":  &candidate,
 		"sierra": nil,
 	} {
-		assert.FatalOnError(
+		assert.NoError(
 			t,
 			c.PutSystem(
 				x,
@@ -83,13 +83,13 @@ func TestRemediationOnPageRestAndTools(t *testing.T) {
 		)
 	}
 
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.PutSystem(x, "tango", client.SystemSnapshot{Release: "kilo"}),
 	)
 	running := "9.12.1-amd64"
 	missing := false
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.PutSystem(
 			x,
@@ -126,21 +126,21 @@ func TestRemediationOnPageRestAndTools(t *testing.T) {
 			Note:       &note,
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := c.FlagVulnerability(
 		x,
 		client.FlagRequest{Identifier: vulnerabilityConstant.FixtureIdentifier},
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	mitigation := "accepted risk: sierra retires"
 	_, g := c.MitigateFlag(
 		x,
 		vulnerabilityConstant.FixtureIdentifier,
 		client.MitigationRequest{Mitigation: &mitigation},
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	list, h := c.ListRemediation(x, nil)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	order := make([]string, 0, len(list.Items))
 
 	for _, i := range list.Items {
@@ -166,7 +166,7 @@ func TestRemediationOnPageRestAndTools(t *testing.T) {
 	assert.True(t, list.Items[3].Addressed)
 	high := 7.0
 	wide, i := c.ListRemediation(x, &client.ListRemediationParams{Score: &high})
-	assert.FatalOnError(t, i)
+	assert.NoError(t, i)
 	assert.String(t, "CVE-2099-20002", wide.Items[1].Subject)
 	assert.Integer(t, 1, wide.Items[1].Count.Pending)
 	outside := 11.0

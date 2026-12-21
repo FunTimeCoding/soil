@@ -34,7 +34,7 @@ func reportCommand(
 				root,
 				lint.PatternDetail(patterns),
 			)
-			exitOnFailure(t, gofix.RunReport(root, patterns))
+			exitFail(t, gofix.RunReport(root, patterns))
 		},
 	}
 }

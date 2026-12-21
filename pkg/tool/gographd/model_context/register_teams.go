@@ -10,7 +10,7 @@ func (s *Server) registerTeams() {
 		mcp.NewTool(
 			constant.ListTeams,
 			mcp.WithDescription(
-				"List the Teams teams the signed-in user belongs to",
+				"List the Teams teams the authenticated user belongs to",
 			),
 		),
 		mcp.NewTypedToolHandler(s.ListTeams),
@@ -80,7 +80,7 @@ func (s *Server) registerTeams() {
 		mcp.NewTool(
 			constant.PostMessage,
 			mcp.WithDescription(
-				"Post a new top-level message to a channel as the signed-in user; line breaks are kept",
+				"Post a new top-level message to a channel as the authenticated user; line breaks are kept",
 			),
 			mcp.WithString(
 				"team",
@@ -112,7 +112,7 @@ func (s *Server) registerTeams() {
 		mcp.NewTool(
 			constant.ReplyToThread,
 			mcp.WithDescription(
-				"Reply to a channel message as the signed-in user; line breaks are kept",
+				"Reply to a channel message as the authenticated user; line breaks are kept",
 			),
 			mcp.WithString(
 				"team",

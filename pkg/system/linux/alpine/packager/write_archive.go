@@ -16,7 +16,7 @@ func (p *Packager) writeArchive(path string) {
 	defer errors.PanicClose(z)
 	t := tar.NewWriter(z)
 	defer errors.PanicClose(t)
-	errors.PanicOnError(
+	errors.Panic(
 		filepath.Walk(
 			p.ArchiveDirectory,
 			func(

@@ -7,7 +7,7 @@ import (
 
 func PhysicalAddress(s string) net.HardwareAddr {
 	result, e := net.ParseMAC(s)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

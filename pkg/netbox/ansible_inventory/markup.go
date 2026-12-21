@@ -20,7 +20,7 @@ func (i *Inventory) Markup() string {
 			},
 		},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return string(m)
 }

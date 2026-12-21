@@ -13,9 +13,9 @@ func TestAppliedWriteReconfiguresDnsmasq(t *testing.T) {
 	c := mock_client.New()
 	s := service_tester.New(t, c).Service()
 	_, e := s.AddHost(t.Context(), request.New(), true)
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(t, s.SetHost(t.Context(), "alfa", request.New(), true))
-	assert.FatalOnError(t, s.DeleteHost(t.Context(), "alfa", true))
+	assert.NoError(t, e)
+	assert.NoError(t, s.SetHost(t.Context(), "alfa", request.New(), true))
+	assert.NoError(t, s.DeleteHost(t.Context(), "alfa", true))
 	assert.Strings(
 		t,
 		[]string{
@@ -32,9 +32,9 @@ func TestDeferredWriteLeavesDnsmasqAlone(t *testing.T) {
 	c := mock_client.New()
 	s := service_tester.New(t, c).Service()
 	_, e := s.AddHost(t.Context(), request.New(), false)
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(t, s.SetHost(t.Context(), "alfa", request.New(), false))
-	assert.FatalOnError(t, s.DeleteHost(t.Context(), "alfa", false))
+	assert.NoError(t, e)
+	assert.NoError(t, s.SetHost(t.Context(), "alfa", request.New(), false))
+	assert.NoError(t, s.DeleteHost(t.Context(), "alfa", false))
 	assert.Strings(t, []string{"DeleteHost alfa"}, c.Calls())
 }
 

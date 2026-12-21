@@ -23,7 +23,7 @@ func TestEmptyFilterSendsNoQuery(t *testing.T) {
 		alert_filter.New(),
 		rule_list.New(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 1, s.Count())
 	assert.String(t, "", s.Last().URL.RawQuery)
 }
@@ -42,7 +42,7 @@ func TestOptionForAllKeepsEveryAlert(t *testing.T) {
 		alert_filter.New(),
 		rule_list.New(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, v)
 }
 
@@ -58,6 +58,6 @@ func TestEmptyOptionDropsSuppressedAndUnratedAlerts(t *testing.T) {
 		alert_filter.New(),
 		rule_list.New(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, v)
 }

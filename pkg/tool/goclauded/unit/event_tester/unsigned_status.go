@@ -14,7 +14,7 @@ func (o *Tester) UnsignedStatus(s *base.Server) int {
 		s.ContextServer.Target(constant.EventStreamPath).
 			WithParameter(constant.Subscriber, "consumer"),
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	defer errors.PanicClose(r.Body)
 
 	return r.StatusCode

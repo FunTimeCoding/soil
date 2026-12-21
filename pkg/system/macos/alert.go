@@ -13,6 +13,6 @@ func Alert(
 	icon := "informational"
 	timeout := "5"
 	response, e := mack.Alert(subject, body, icon, timeout)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	fmt.Printf("%#v", response)
 }

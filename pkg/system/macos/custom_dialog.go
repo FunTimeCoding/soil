@@ -19,6 +19,6 @@ func CustomDialog(
 			Duration: timeout,
 		},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	fmt.Printf("%#v", response)
 }

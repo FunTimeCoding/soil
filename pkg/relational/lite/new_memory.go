@@ -20,7 +20,7 @@ func NewMemory() *gorm.DB {
 	)
 	d.SetMaxOpenConns(1)
 	m, e := gorm.Open(&sqlite.Dialector{Conn: d}, &gorm.Config{})
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return m
 }

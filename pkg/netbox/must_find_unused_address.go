@@ -11,7 +11,7 @@ func (c *Client) MustFindUnusedAddress(
 	sub *net.IPNet,
 ) net.IP {
 	result, e := c.FindUnusedAddress(x, sub)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

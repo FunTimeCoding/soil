@@ -11,7 +11,7 @@ func (c *Client) MustSpace(
 	name string,
 ) *space.Space {
 	result, e := c.Space(x, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

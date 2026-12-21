@@ -15,7 +15,7 @@ func Value(
 	}
 
 	var b strings.Builder
-	errors.PanicOnError(
+	errors.Panic(
 		ast.Walk(
 			n,
 			func(

@@ -41,7 +41,7 @@ func (s *Server) addOptions() []mcp.ToolOption {
 		),
 	}
 
-	if !s.signOn {
+	if !s.authentication {
 		result = append(
 			result,
 			mcp.WithString(

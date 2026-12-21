@@ -10,7 +10,7 @@ import (
 
 func Files(system fs.FS) map[string][]string {
 	result := make(map[string][]string)
-	errors.PanicOnError(
+	errors.Panic(
 		fs.WalkDir(
 			system,
 			soil.CurrentDirectory,

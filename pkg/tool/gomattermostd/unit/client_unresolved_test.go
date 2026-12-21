@@ -17,7 +17,7 @@ func TestClientListsUnresolvedThreads(t *testing.T) {
 		"alfa",
 		&client.GetUnresolvedThreadsParams{Since: time.UnixMilli(1000)},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, threads)
 	assert.String(t, "kilo", threads[0].Root.Identifier)
 	assert.String(t, "echo", threads[0].Root.Username)

@@ -19,13 +19,13 @@ func insert(
 		n.Kind,
 		n.TurnTime,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	row, e := r.LastInsertId()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	_, e = t.Exec(
 		"INSERT INTO block_text (rowid, body) VALUES (?, ?)",
 		row,
 		n.Body,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 }

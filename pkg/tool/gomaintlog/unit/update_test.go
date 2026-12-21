@@ -27,7 +27,7 @@ func TestUpdateClearsSystemPassedEmpty(t *testing.T) {
 			System: &system,
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	var output bytes.Buffer
 	command := gomaintlog.New(
 		c,
@@ -43,9 +43,9 @@ func TestUpdateClearsSystemPassedEmpty(t *testing.T) {
 			"",
 		},
 	)
-	assert.FatalOnError(t, command.ExecuteContext(x))
+	assert.NoError(t, command.ExecuteContext(x))
 	listed, f := c.GetEntries(x, entry_filter.New().System(system))
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 0, listed)
 }
 
@@ -61,7 +61,7 @@ func TestUpdateKeepsSystemNotPassed(t *testing.T) {
 			System: &system,
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	var output bytes.Buffer
 	command := gomaintlog.New(
 		c,
@@ -75,8 +75,8 @@ func TestUpdateKeepsSystemNotPassed(t *testing.T) {
 			"reboot",
 		},
 	)
-	assert.FatalOnError(t, command.ExecuteContext(x))
+	assert.NoError(t, command.ExecuteContext(x))
 	listed, f := c.GetEntries(x, entry_filter.New().System(system))
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, listed)
 }

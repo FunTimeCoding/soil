@@ -18,10 +18,10 @@ func TestApplyGuestWritesIntoFolder(t *testing.T) {
 func TestApplyGuestFolderReused(t *testing.T) {
 	s := service_tester.New(t).Guest()
 	_, e := s.Client.CreateFolder(t.Context(), constant.FixtureFolder)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, s.Apply())
 	f, g := s.Client.Folders(t.Context())
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 1, f)
 }
 
@@ -44,7 +44,7 @@ func TestApplyGuestHomeUnset(t *testing.T) {
 	s := service_tester.New(t).Guest()
 	assert.Count(t, 0, s.Apply())
 	home, e := s.Client.HomeDashboard(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "", home)
 }
 

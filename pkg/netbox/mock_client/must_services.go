@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustServices(x context.Context) []*service.Service {
 	result, e := c.Services(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

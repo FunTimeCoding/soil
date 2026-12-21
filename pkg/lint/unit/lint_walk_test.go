@@ -28,7 +28,7 @@ func TestWalkSkippedTreeKnownNotRead(t *testing.T) {
 	assert.False(t, slices.Contains(repo.Scope, "tmp/note.txt"))
 	assert.True(t, slices.Contains(repo.Scope, "doc/a.md"))
 	note, e := fs.Stat(repo.Files, "tmp/note.txt")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 6, int(note.Size()))
 	assert.Boolean(t, false, vfs.Exists(repo.Files, ".git/HEAD"))
 	assert.String(
@@ -70,7 +70,7 @@ func TestWalkDirectoryHoldingOnlyLinkIsNotEmpty(t *testing.T) {
 	root := t.TempDir()
 	system_tester.New(t).Write(root, "doc/a.md", "# A\n")
 	system.MakeDirectory(filepath.Join(root, "linked"))
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.Symlink(
 			filepath.Join(root, "doc", "a.md"),
@@ -85,7 +85,7 @@ func TestWalkLinkToEmptyDirectoryIsNotEmpty(t *testing.T) {
 	root := t.TempDir()
 	system_tester.New(t).Write(root, "doc/a.md", "# A\n")
 	system.MakeDirectory(filepath.Join(root, "doc", "empty"))
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.Symlink(
 			filepath.Join(root, "doc", "empty"),
@@ -101,7 +101,7 @@ func TestWalkReadsForestTreeNotDisk(t *testing.T) {
 	system_tester.New(t).Write(root, "alfa.md", "bravo\n")
 	o := option.New("", false)
 	_, e := o.Trees.Tree(root).ReadFile("alfa.md")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	system_tester.New(t).Write(root, "alfa.md", "charlie\n")
 	repo, _ := lint.Walk(root, o)
 	assert.String(t, "bravo\n", vfs.ReadString(repo.Files, "alfa.md"))
@@ -113,7 +113,7 @@ func TestWalkVanishedFileListedUntilRead(t *testing.T) {
 	system_tester.New(t).Write(root, "doc/bravo.md", "# Bravo\n")
 	o := option.New("", false)
 	o.Trees.Tree(root)
-	assert.FatalOnError(t, os.Remove(filepath.Join(root, "doc", "bravo.md")))
+	assert.NoError(t, os.Remove(filepath.Join(root, "doc", "bravo.md")))
 	repo, _ := lint.Walk(root, o)
 	assert.String(t, "# Alfa\n", vfs.ReadString(repo.Files, "doc/alfa.md"))
 	assert.True(t, vfs.Exists(repo.Files, "doc/bravo.md"))

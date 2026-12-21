@@ -14,7 +14,7 @@ func Link(
 ) string {
 	t.Helper()
 	v, e := c.Silences(x, true)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 
 	return v[0].Link

@@ -13,12 +13,12 @@ import (
 
 func TestReadBytesReturnsContent(t *testing.T) {
 	base := t.TempDir()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.WriteFile(filepath.Join(base, "alfa"), []byte("bravo"), 0o600),
 	)
 	b, e := system.ReadBytes(base, "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "bravo", string(b))
 }
 
@@ -34,12 +34,12 @@ func TestReadBytesMissingBaseIsNotExist(t *testing.T) {
 
 func TestReadBytesRefusesEscapingName(t *testing.T) {
 	parent := t.TempDir()
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.WriteFile(filepath.Join(parent, "outside"), []byte("bravo"), 0o600),
 	)
 	base := filepath.Join(parent, "base")
-	assert.FatalOnError(t, os.Mkdir(base, 0o700))
+	assert.NoError(t, os.Mkdir(base, 0o700))
 	_, e := system.ReadBytes(
 		base,
 		filepath.Join(soil.ParentDirectory, "outside"),

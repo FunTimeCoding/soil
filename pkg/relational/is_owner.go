@@ -18,7 +18,7 @@ func (d *Database) IsOwner(
 	}
 
 	var result bool
-	errors.PanicOnError(
+	errors.Panic(
 		d.QueryRow(
 			`SELECT EXISTS(
                 SELECT 1 FROM pg_database d 

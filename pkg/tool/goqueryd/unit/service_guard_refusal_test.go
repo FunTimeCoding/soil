@@ -29,7 +29,7 @@ func TestRefusedSearchEmbeddingIsReportedOnceBySurface(t *testing.T) {
 		t.Context(),
 		&client.GetSearchParams{Query: "zulu"},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusInternalServerError, answer.StatusCode())
 	assert.Count(t, 1, r.Events())
 }

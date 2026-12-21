@@ -41,9 +41,9 @@ func TestModifiedFilesOutsideRepository(t *testing.T) {
 func TestModifiedFilesInLinkedWorktree(t *testing.T) {
 	r := repository_tester.New(t)
 	r.Write("seed.md", "# Seed\n")
-	r.Commit("seed")
+	r.Commit(t.Context(), "seed")
 	linked := filepath.Join(filepath.Dir(r.Clone), "linked")
-	repository_tester.Command(r.Clone, "worktree", "add", linked)
+	repository_tester.Command(t.Context(), r.Clone, "worktree", "add", linked)
 	l := repository_tester.Open(linked)
 	l.Write("seed.md", "# Changed\n")
 	assert.Strings(t, []string{"seed.md"}, git.MustModifiedFiles(linked))

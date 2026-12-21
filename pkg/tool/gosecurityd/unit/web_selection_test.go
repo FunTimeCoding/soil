@@ -21,7 +21,7 @@ func TestSystemsPageSelectsAndKeepsSelection(t *testing.T) {
 		"bravo":   {"exposure": "internet", "tenant": "two"},
 		"charlie": {"exposure": "internal", "tenant": "one"},
 	} {
-		assert.FatalOnError(
+		assert.NoError(
 			t,
 			c.PutSystem(
 				x,

@@ -7,17 +7,17 @@ func (s *Store) activeDocumentPaths(collection string) []string {
 		"SELECT path FROM document WHERE collection = ?",
 		collection,
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer errors.PanicClose(rows)
 	var result []string
 
 	for rows.Next() {
 		var path string
-		errors.PanicOnError(rows.Scan(&path))
+		errors.Panic(rows.Scan(&path))
 		result = append(result, path)
 	}
 
-	errors.PanicOnError(rows.Err())
+	errors.Panic(rows.Err())
 
 	return result
 }

@@ -30,7 +30,7 @@ func TestQueryIsEmbeddedWithItsModelsQueryPrompt(t *testing.T) {
 	m := q.Embedder
 	v := q.Service()
 	_, e := v.Search(t.Context(), search_option.New("zulu", 10))
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Strings(t, []string{"search_query: zulu"}, m.Inputs())
 }
 

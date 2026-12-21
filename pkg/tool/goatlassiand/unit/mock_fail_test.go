@@ -16,6 +16,6 @@ func TestMockIssueFailsOnItsOwn(t *testing.T) {
 	_, e := m.GetIssue(context.Background(), "ALFA-1", true)
 	assert.True(t, unavailable.Is(e))
 	found, f := m.SearchIssues(context.Background(), "", nil)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 1, found)
 }

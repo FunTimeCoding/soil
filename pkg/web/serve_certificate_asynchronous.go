@@ -11,6 +11,6 @@ func ServeCertificateAsynchronous(
 	key string,
 ) {
 	go func() {
-		errors.PanicOnUnclean(s.ListenAndServeTLS(certificate, key))
+		errors.PanicServeFail(s.ListenAndServeTLS(certificate, key))
 	}()
 }

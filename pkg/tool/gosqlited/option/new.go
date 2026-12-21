@@ -1,7 +1,7 @@
 package option
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/holder_list"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/external/holder_list"
 	"time"
 )
 

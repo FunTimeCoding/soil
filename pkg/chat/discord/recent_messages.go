@@ -1,6 +1,7 @@
 package discord
 
 import (
+	"context"
 	"github.com/disgoorg/disgo/rest"
 	"github.com/disgoorg/snowflake/v2"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
@@ -8,6 +9,7 @@ import (
 )
 
 func (c *Client) RecentMessages(
+	x context.Context,
 	channel snowflake.ID,
 	limit int,
 ) ([]*message.Message, error) {
@@ -15,14 +17,7 @@ func (c *Client) RecentMessages(
 		limit = constant.DiscordMessageMaxPerPage
 	}
 
-	page, e := c.client.GetMessages(
-		channel,
-		0,
-		0,
-		0,
-		limit,
-		rest.WithCtx(c.context),
-	)
+	page, e := c.client.GetMessages(channel, 0, 0, 0, limit, rest.WithCtx(x))
 
 	if e != nil {
 		return nil, wrapError(e)

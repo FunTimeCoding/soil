@@ -41,7 +41,7 @@ func (o *Tester) ExchangeCode(
 	}
 
 	var result result.Token
-	assert.FatalOnError(o.t, json.NewDecoder(r.Body).Decode(&result))
+	assert.NoError(o.t, json.NewDecoder(r.Body).Decode(&result))
 
 	return &result
 }

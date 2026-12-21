@@ -21,13 +21,13 @@ func TestMirrorExportsCommitFiles(t *testing.T) {
 		constant.MainBranch,
 		filepath.Join(t.TempDir(), "checkout"),
 	)
-	assert.FatalOnError(t, m.Sync(t.Context()))
+	assert.NoError(t, m.Sync(t.Context()))
 	target := t.TempDir()
 	revision, e := m.Export(commit, target)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, commit, revision)
 	b, f := os.ReadFile(filepath.Join(target, "roles/alfa/tasks/main.yml"))
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "---\n", string(b))
 	_, g := m.Export("0123456", target)
 	assert.True(t, not_found.Is(g))
@@ -41,14 +41,14 @@ func TestMirrorFetchesOtherBranches(t *testing.T) {
 		constant.MainBranch,
 		filepath.Join(t.TempDir(), "checkout"),
 	)
-	assert.FatalOnError(t, m.Sync(t.Context()))
+	assert.NoError(t, m.Sync(t.Context()))
 	o.Branch("bravo")
 	commit := o.Commit("bravo.yml", "---\n")
 	_, e := m.Export(commit, t.TempDir())
 	assert.True(t, not_found.Is(e))
-	assert.FatalOnError(t, m.Fetch(t.Context()))
+	assert.NoError(t, m.Fetch(t.Context()))
 	_, f := m.Export(commit, t.TempDir())
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 }
 
 func TestMirrorMergeBaseOfBranch(t *testing.T) {
@@ -64,10 +64,10 @@ func TestMirrorMergeBaseOfBranch(t *testing.T) {
 		constant.MainBranch,
 		filepath.Join(t.TempDir(), "checkout"),
 	)
-	assert.FatalOnError(t, m.Sync(t.Context()))
-	assert.FatalOnError(t, m.Fetch(t.Context()))
+	assert.NoError(t, m.Sync(t.Context()))
+	assert.NoError(t, m.Fetch(t.Context()))
 	base, e := m.MergeBase(commit)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.True(t, strings.HasPrefix(base, fork))
 	_, f := m.MergeBase("0123456")
 	assert.True(t, not_found.Is(f))

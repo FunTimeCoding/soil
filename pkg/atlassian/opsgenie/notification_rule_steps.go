@@ -18,7 +18,7 @@ func (c *Client) NotificationRuleSteps(
 			RuleId:         rule,
 		},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return r.RuleSteps
 }

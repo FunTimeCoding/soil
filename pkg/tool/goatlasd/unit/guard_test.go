@@ -14,5 +14,5 @@ func TestGuard(t *testing.T) {
 	v.VerifyGuarded(t, "/api/leases")
 	v.VerifyGuarded(t, "/api/dependencies")
 	v.VerifyFavicon(t)
-	v.VerifySignIn(t)
+	v.VerifyLogin(t)
 }

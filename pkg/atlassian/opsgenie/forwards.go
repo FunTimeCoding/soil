@@ -8,7 +8,7 @@ import (
 
 func (c *Client) Forwards(x context.Context) []forwarding_rule.ForwardingRule {
 	r, e := c.userClient.Forward.List(x, &forwarding_rule.ListRequest{})
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return r.ForwardingRule
 }

@@ -9,6 +9,6 @@ import (
 
 func discard(path string) {
 	if e := os.Remove(path); !errors.Is(e, fs.ErrNotExist) {
-		soilErrors.LogOnError(e)
+		soilErrors.Log(e)
 	}
 }

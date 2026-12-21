@@ -18,5 +18,5 @@ func (s *Server) SeedUnreachable(count int) {
 		)
 	}
 
-	s.Observer().Poll()
+	s.Observer().Poll(s.t.Context())
 }

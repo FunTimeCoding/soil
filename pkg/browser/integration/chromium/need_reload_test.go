@@ -63,7 +63,7 @@ func TestNeedReloadForBusyRendererWithinBound(t *testing.T) {
 	)
 	assert.True(t, time.Since(start) < constant.ChromiumReloadCheck+time.Second)
 	var sum int
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		p.WithTimeout(constant.ChromiumFixtureEventTimeout).Evaluate(
 			t.Context(),
@@ -77,7 +77,7 @@ func TestNeedReloadForBusyRendererWithinBound(t *testing.T) {
 func TestNeedReloadForClosedTab(t *testing.T) {
 	s := base.New(t)
 	identifier := s.OpenTab(constant.ChromiumFixtureQuietRoute)
-	assert.FatalOnError(t, s.Client.CloseTab(t.Context(), identifier))
+	assert.NoError(t, s.Client.CloseTab(t.Context(), identifier))
 	s.AssertTabGone(identifier)
 	p := protocol.NewIdentifier(s.Client, identifier)
 	assert.True(

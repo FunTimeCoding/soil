@@ -13,7 +13,7 @@ func (d *Database) CreateUserOwner(
 ) {
 	d.validateInputs(user, password, dbname)
 	t := d.Begin()
-	defer errors.PanicOnError(t.Rollback(d.context))
+	defer errors.Panic(t.Rollback(d.context))
 	d.Transact(
 		t,
 		fmt.Sprintf(

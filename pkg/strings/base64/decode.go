@@ -7,7 +7,7 @@ import (
 
 func Decode(s string) string {
 	result, e := base64.StdEncoding.DecodeString(s)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return string(result)
 }

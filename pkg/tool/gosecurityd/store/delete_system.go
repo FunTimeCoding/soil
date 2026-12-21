@@ -2,17 +2,19 @@ package store
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/installed"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/system"
+	"github.com/funtimecoding/soil/pkg/relational"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/installed_package"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
 	"gorm.io/gorm"
 )
 
 func (s *Store) DeleteSystem(v *system.System) error {
-	return s.database.Transaction(
+	return relational.WriteSerializable(
+		s.database,
 		func(t *gorm.DB) error {
 			if e := t.Where(
 				map[string]any{"system_identifier": v.Identifier},
-			).Delete(installed.Stub()).Error; e != nil {
+			).Delete(installed_package.Stub()).Error; e != nil {
 				return fmt.Errorf("delete packages: %w", e)
 			}
 

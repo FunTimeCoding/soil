@@ -1,0 +1,25 @@
+package dashboard
+
+import (
+	"fmt"
+	"strings"
+)
+
+func singleHome(dashboards []*Dashboard) error {
+	var home []string
+
+	for _, d := range dashboards {
+		if d.Home {
+			home = append(home, d.Identifier)
+		}
+	}
+
+	if len(home) > 1 {
+		return fmt.Errorf(
+			"several home dashboards: %s",
+			strings.Join(home, ", "),
+		)
+	}
+
+	return nil
+}

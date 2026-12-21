@@ -122,7 +122,7 @@ func TestListBySourceType(t *testing.T) {
 		"# Completion\n\nA session completion.\n",
 		map[string]string{"source_type": "session-completion"},
 	)
-	filtered := s.ListWithFilter("notes", "session-summary", 0, true)
+	filtered := s.List("notes", "session-summary", 0, true)
 	assert.StringContains(t, "summary.md", filtered)
 	assert.StringNotContains(t, "completion.md", filtered)
 	all := s.ListDocuments("notes")
@@ -136,7 +136,7 @@ func TestListWithLimit(t *testing.T) {
 	s.Push("notes", "a.md", "# A\n\nFirst.\n", nil)
 	s.Push("notes", "b.md", "# B\n\nSecond.\n", nil)
 	s.Push("notes", "c.md", "# C\n\nThird.\n", nil)
-	result := s.ListWithFilter("notes", "", 2, false)
+	result := s.List("notes", "", 2, false)
 	assert.Integer(t, 2, strings.Count(result, "qmd://notes/"))
 }
 

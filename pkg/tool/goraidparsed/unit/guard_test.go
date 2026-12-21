@@ -1,7 +1,7 @@
 package unit
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/parser/mock_parser"
+	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/external/top_stats_program/mock_parser"
 	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/unit/base"
 	"testing"
 )

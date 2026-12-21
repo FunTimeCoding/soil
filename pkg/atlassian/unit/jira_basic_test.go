@@ -18,7 +18,7 @@ func TestGetSendsBasicAuthToLocator(t *testing.T) {
 	c := atlassian_tester.New(t).Jira(s.URL)
 	defer c.Close()
 	var out map[string]int
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		c.Get(
 			t.Context(),
@@ -46,7 +46,7 @@ func TestGetPathJoinsHost(t *testing.T) {
 		upstream_server.WithAnswer(`{"issueLinkTypes":[]}`),
 	)
 	var out map[string]any
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		atlassian_tester.New(t).Jira(s.URL).GetPath(
 			t.Context(),
@@ -121,6 +121,6 @@ func TestBytesReturnsRawAnswer(t *testing.T) {
 		t.Context(),
 		c.Base().Copy().Path("rest/api/3/issue/ALFA-1").String(),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, `{"key":"ALFA-1"}`, string(b))
 }

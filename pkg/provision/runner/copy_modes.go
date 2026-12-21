@@ -11,7 +11,7 @@ func copyModes(
 	source string,
 	destination string,
 ) {
-	errors.PanicOnError(
+	errors.Panic(
 		filepath.WalkDir(
 			source,
 			func(

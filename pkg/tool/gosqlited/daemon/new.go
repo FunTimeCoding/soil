@@ -30,7 +30,7 @@ func New(
 
 	for _, i := range o.Inventory.Instances {
 		_, e := p.Client(i.Name)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 	}
 
 	b := backup.New(

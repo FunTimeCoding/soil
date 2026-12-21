@@ -12,7 +12,7 @@ func TestMigrationKeepsMemoryTimesUnderNewColumns(t *testing.T) {
 	store.New(d)
 	store.New(d)
 	var create, update string
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		d.QueryRow("SELECT create_time, update_time FROM memory").
 			Scan(&create, &update),
@@ -27,12 +27,12 @@ func TestMigrationKeepsVersionAndImpressionTimes(t *testing.T) {
 	d := schema_tester.Old(t)
 	store.New(d)
 	var change, impression string
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		d.QueryRow("SELECT change_time FROM memory_version").Scan(&change),
 	)
 	assert.String(t, "2026-01-04T03:04:05Z", change)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		d.QueryRow("SELECT create_time FROM impression").Scan(&impression),
 	)

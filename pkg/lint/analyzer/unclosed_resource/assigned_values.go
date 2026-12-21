@@ -10,8 +10,9 @@ func assignedValues(
 	p *packages.Package,
 	body *ast.BlockStmt,
 	o *types.Var,
-) []ast.Expr {
+) ([]ast.Expr, bool) {
 	var result []ast.Expr
+	complete := true
 	ast.Inspect(
 		body,
 		func(n ast.Node) bool {
@@ -28,18 +29,22 @@ func assignedValues(
 					continue
 				}
 
-				if len(a.Lhs) != len(a.Rhs) {
-					result = append(result, checkedValue(a, i))
+				if len(a.Lhs) == len(a.Rhs) {
+					result = append(result, a.Rhs[i])
 
 					continue
 				}
 
-				result = append(result, a.Rhs[i])
+				if v := producer(a, i); v != nil {
+					result = append(result, v)
+				} else {
+					complete = false
+				}
 			}
 
 			return true
 		},
 	)
 
-	return result
+	return result, complete
 }

@@ -1,12 +1,16 @@
 package service
 
 import (
+	"context"
 	"encoding/json"
 	"github.com/funtimecoding/soil/pkg/telemetry/record"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/model/usage_event"
 )
 
-func (s *Service) Record(e *record.Record) {
+func (s *Service) Record(
+	_ context.Context,
+	e *record.Record,
+) {
 	u := usage_event.Stub()
 	u.Tool = e.Tool
 	u.Surface = e.Surface

@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustLabels(x context.Context) []*response.LabelResult {
 	result, e := c.Labels(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

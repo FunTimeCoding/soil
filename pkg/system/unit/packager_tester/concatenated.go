@@ -48,7 +48,7 @@ func (o *Tester) Concatenated(
 			break
 		}
 
-		errors.PanicOnError(e)
+		errors.Panic(e)
 
 		if h.Name == "usr/bin/hello" {
 			content := string(system.ReadAll(archive))

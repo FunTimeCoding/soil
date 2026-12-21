@@ -49,7 +49,7 @@ func TestNextCarriesFactsOfUnchangedPackages(t *testing.T) {
 	previous := index.New(store, warm_forest.New(), directory, alfa)
 	index.Facts[*string](previous, alfa)
 	assert.Integer(t, 2, extracted)
-	assert.FatalOnError(t, os.RemoveAll(store))
+	assert.NoError(t, os.RemoveAll(store))
 	changed := module_graph_tester.New(t).Changed(
 		directory,
 		func() {

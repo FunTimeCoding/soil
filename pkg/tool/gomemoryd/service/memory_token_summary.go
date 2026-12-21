@@ -3,7 +3,7 @@ package service
 import (
 	"context"
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/format"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/domain/memory_text"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/token_summary"
 	"slices"
 )
@@ -29,7 +29,7 @@ func (s *Service) MemoryTokenSummary(
 	withheld := 0
 
 	for i := range memories {
-		block := s.tokenizer.Count(format.AlwaysMemory(&memories[i]))
+		block := s.tokenizer.Count(memory_text.AlwaysMemory(&memories[i]))
 		description := s.tokenizer.Count(memories[i].Description)
 		hidden := hiddenTag != "" &&
 			slices.Contains(memories[i].Tags, hiddenTag)

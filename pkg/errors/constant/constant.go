@@ -7,6 +7,7 @@ const (
 
 	UndefinedEnvironment = "undefined"
 	UndefinedVersion     = "undefined"
+	ReleaseFormat        = "%s@%s"
 
 	HostEnvironment         = "SENTRY_HOST"
 	TokenEnvironment        = "SENTRY_TOKEN"

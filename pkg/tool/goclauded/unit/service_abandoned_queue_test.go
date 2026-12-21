@@ -12,7 +12,7 @@ func TestSweepDropsPendingEntryOfSessionClosedPastWeek(t *testing.T) {
 	s := service_tester.New(t)
 	r := s.Check("session-1")
 	s.Store.EditAlias("session-1", "alfa-night")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Store.PushQueue(
 			"session-1",
@@ -21,7 +21,7 @@ func TestSweepDropsPendingEntryOfSessionClosedPastWeek(t *testing.T) {
 			"stale",
 		),
 	)
-	assert.FatalOnError(t, s.Store.Store.MarkClosed("session-1", "exit"))
+	assert.NoError(t, s.Store.Store.MarkClosed("session-1", "exit"))
 	s.Store.Advance(8 * 24 * time.Hour)
 	s.Roster.RunTimeoutSweep(t.Context())
 	assert.Integer(t, 0, s.Store.PendingQueue("session-1", "stale"))
@@ -31,7 +31,7 @@ func TestSweepKeepsPendingEntryOfSessionClosedWithinWeek(t *testing.T) {
 	s := service_tester.New(t)
 	r := s.Check("session-1")
 	s.Store.EditAlias("session-1", "alfa-night")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Store.PushQueue(
 			"session-1",
@@ -40,7 +40,7 @@ func TestSweepKeepsPendingEntryOfSessionClosedWithinWeek(t *testing.T) {
 			"recent",
 		),
 	)
-	assert.FatalOnError(t, s.Store.Store.MarkClosed("session-1", "exit"))
+	assert.NoError(t, s.Store.Store.MarkClosed("session-1", "exit"))
 	s.Store.Advance(6 * 24 * time.Hour)
 	s.Roster.RunTimeoutSweep(t.Context())
 	assert.Integer(t, 1, s.Store.PendingQueue("session-1", "recent"))
@@ -50,7 +50,7 @@ func TestSweepDropsPendingEntryOfSessionReleasedAndUnseenPastWeek(t *testing.T) 
 	s := service_tester.New(t)
 	r := s.Check("session-1")
 	s.Store.EditAlias("session-1", "alfa-night")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Store.PushQueue(
 			"session-1",
@@ -67,7 +67,7 @@ func TestSweepDropsPendingEntryOfSessionReleasedAndUnseenPastWeek(t *testing.T) 
 
 func TestSweepDropsPendingEntryOfDeletedSession(t *testing.T) {
 	s := service_tester.New(t)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		s.Store.Store.PushQueue(
 			"session-gone",

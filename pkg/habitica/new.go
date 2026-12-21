@@ -12,9 +12,9 @@ func New(
 	userIdentifier string,
 	token string,
 ) *Client {
-	errors.FatalOnEmpty(host, "host")
-	errors.FatalOnEmpty(userIdentifier, "user")
-	errors.FatalOnEmpty(token, "token")
+	errors.ExitMissing(host, "host")
+	errors.ExitMissing(userIdentifier, "user")
+	errors.ExitMissing(token, "token")
 
 	return &Client{
 		basic: basic.New(

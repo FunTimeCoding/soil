@@ -7,7 +7,7 @@ import (
 
 func (c *Client) Worlds() []*gw2api.World {
 	result, e := c.client.Worlds()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

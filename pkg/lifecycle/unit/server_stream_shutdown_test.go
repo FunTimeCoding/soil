@@ -64,8 +64,10 @@ func TestShutdownEndsOpenStreamBeforeReturning(t *testing.T) {
 	assert.Listen(t, p)
 	o := stall_client.New().Build()
 	defer o.Close()
-	response, e := o.Client().Get(fmt.Sprintf("http://127.0.0.1:%d/stream", p))
-	assert.FatalOnError(t, e)
+	response, e := o.ExchangeClient().Get(
+		fmt.Sprintf("http://127.0.0.1:%d/stream", p),
+	)
+	assert.NoError(t, e)
 	defer errors.PanicClose(response.Body)
 	copied := make(chan error, 1)
 	go func() {

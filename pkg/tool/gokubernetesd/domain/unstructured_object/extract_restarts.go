@@ -11,7 +11,7 @@ func ExtractRestarts(u *unstructured.Unstructured) *int64 {
 		"status",
 		"containerStatuses",
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	if !okay {
 		return nil

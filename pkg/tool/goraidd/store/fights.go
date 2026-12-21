@@ -7,7 +7,7 @@ import (
 
 func (s *Store) Fights() []fight.Fight {
 	var fights []fight.Fight
-	errors.PanicOnError(s.mapper.Order("timestamp desc").Find(&fights).Error)
+	errors.Panic(s.mapper.Order("timestamp desc").Find(&fights).Error)
 
 	return fights
 }

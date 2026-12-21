@@ -18,7 +18,7 @@ func (v *Verifier) UserDetail(
 	}
 
 	i, e := v.provider.UserInfo(
-		oidc.ClientContext(x, v.pool.Client()),
+		oidc.ClientContext(x, v.pool.ExchangeClient()),
 		oauth2.StaticTokenSource(&oauth2.Token{AccessToken: token}),
 	)
 

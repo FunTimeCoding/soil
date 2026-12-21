@@ -7,7 +7,7 @@ import (
 
 func MustOpen(path string) *git.Repository {
 	r, e := Open(path)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return r
 }

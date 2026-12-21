@@ -16,7 +16,7 @@ func TestStatusSaysWhyGracefulShutdownWouldBeRefused(t *testing.T) {
 		t.Context(),
 		&client.GetStatusParams{Instance: new("alfa")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 5, r.JSON200.Operations)
 
 	for _, o := range r.JSON200.Operations {
@@ -37,7 +37,7 @@ func TestStatusLeavesAcceptedForcedShutdownWithoutRefusal(t *testing.T) {
 		t.Context(),
 		&client.GetStatusParams{Instance: new("alfa")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 
 	for _, o := range r.JSON200.Operations {
 		if string(o.Name) == "shutdown" && o.Force {

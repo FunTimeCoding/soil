@@ -8,7 +8,7 @@ import (
 
 func (c *Client) Collections(x context.Context) []v2.Collection {
 	result, e := c.client.ListCollections(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

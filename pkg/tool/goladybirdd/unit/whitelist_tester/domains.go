@@ -8,7 +8,7 @@ import (
 func (o *Tester) Domains() []string {
 	o.t.Helper()
 	domains, e := o.Service().ProfileDomains()
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	result := []string{}
 
 	for _, v := range domains {

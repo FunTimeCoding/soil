@@ -1,10 +1,13 @@
 package tunnel
 
-func New() *Tunnel {
-	return &Tunnel{
-		started:   make(chan struct{}),
-		listening: make(chan struct{}),
-		stopped:   make(chan struct{}),
-		CleanStop: true,
-	}
+import (
+	"github.com/funtimecoding/soil/pkg/lifecycle/cancel_scope"
+	"github.com/funtimecoding/soil/pkg/ssh"
+)
+
+func New(
+	c *ssh.Client,
+	target string,
+) *Tunnel {
+	return &Tunnel{client: c, target: target, scope: cancel_scope.New()}
 }

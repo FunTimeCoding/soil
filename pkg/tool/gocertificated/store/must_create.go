@@ -6,5 +6,5 @@ import (
 )
 
 func (s *Store) MustCreate(r record.Record) {
-	errors.PanicOnError(s.Create(r))
+	errors.Panic(s.Create(r))
 }

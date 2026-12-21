@@ -16,9 +16,9 @@ func (s *Server) serveNotes(
 	s.queries = append(s.queries, q.URL.Query())
 	s.lock.Unlock()
 	page, e := strconv.Atoi(q.URL.Query().Get("page"))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	size, e := strconv.Atoi(q.URL.Query().Get("per_page"))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	list := []map[string]any{}
 
 	for i := s.total - (page-1)*size; i > max(s.total-page*size, 0); i-- {

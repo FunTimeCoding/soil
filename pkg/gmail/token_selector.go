@@ -19,7 +19,7 @@ func tokenSelector(m map[string]*oauth2.Token) *oauth2.Token {
 
 	var choice int
 	_, e := fmt.Scanf("%d", &choice)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	if choice < 1 || choice > len(m) {
 		log.Panicf("invalid: %d", choice)

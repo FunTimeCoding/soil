@@ -19,7 +19,7 @@ import (
 
 func TestDownstreamInventoryLoadsInstances(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "downstream.yaml")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		os.WriteFile(
 			path,
@@ -55,7 +55,7 @@ func TestDownstreamTokenSendsBearer(t *testing.T) {
 	i.Token = "alfa"
 	c := client.New(i.Locator(), i.Authorizer())
 	t.Cleanup(c.Close)
-	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
 	assert.String(
 		t,
 		"Bearer alfa",
@@ -83,7 +83,7 @@ func TestDownstreamWithoutTokenCallsThroughGate(t *testing.T) {
 	i.Insecure = true
 	c := client.New(i.Locator(), i.Authorizer())
 	t.Cleanup(c.Close)
-	assert.FatalOnError(t, c.Reachable(t.Context()))
+	assert.NoError(t, c.Reachable(t.Context()))
 	token, found := strings.CutPrefix(
 		s.Last().Header.Get(webConstant.AuthorizationHeader),
 		key_value.Space(webConstant.Bearer, ""),
@@ -91,6 +91,6 @@ func TestDownstreamWithoutTokenCallsThroughGate(t *testing.T) {
 	assert.True(t, found)
 	assert.String(t, "at+jwt", access_token.TokenType(token))
 	verified, e := gate.VerifyAccessToken(token, "goansibled")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "bravo", verified.Subject)
 }

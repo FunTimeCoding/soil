@@ -27,9 +27,9 @@ func New(t *testing.T) *Tester {
 		}
 	}
 	result.Client = ladybird.New(o)
-	result.Client.Open()
+	result.Client.Start(t.Context())
 	t.Cleanup(result.Client.Close)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		result.Client.Subscribe(t.Context(), constant.LadybirdRequestEvent),
 	)

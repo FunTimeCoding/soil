@@ -9,7 +9,7 @@ import (
 
 func (c *Client) MustPods(x context.Context, f *filter.Filter) []*pod.Pod {
 	result, e := c.Pods(x, f)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

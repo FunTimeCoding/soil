@@ -23,12 +23,12 @@ func TestFlagKeepsDatabaseSnapshot(t *testing.T) {
 		vulnerabilityConstant.FixtureIdentifier,
 		"alfa",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "CRITICAL", f.Severity)
 	assert.Float(t, 10.0, f.Score)
 	assert.String(t, "alfa", f.Note)
 	flags, g := o.Flag().Flags(false)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 1, flags)
 	assert.String(t, "CVE-2099-00001", flags[0].Subject)
 }
@@ -36,7 +36,7 @@ func TestFlagKeepsDatabaseSnapshot(t *testing.T) {
 func TestFlagWithoutDatabaseRecordStillFlags(t *testing.T) {
 	o := security_tester.New(t)
 	f, e := o.Flag().Flag(t.Context(), "CVE-2099-99999", "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "", f.Severity)
 }
 
@@ -50,7 +50,7 @@ func TestFlagRefusesWhenDatabaseFails(t *testing.T) {
 	)
 	assert.Error(t, e)
 	flags, f := o.Flag().Flags(true)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 0, flags)
 }
 
@@ -58,10 +58,10 @@ func TestFlagRemediationItemWithoutDatabase(t *testing.T) {
 	o := security_tester.New(t)
 	o.NationalDatabase.Fail(errors.New("bravo"))
 	f, e := o.Flag().Flag(t.Context(), "upgrade:bookworm:victor", "hold")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "", f.Severity)
 	m, g := o.Flag().Mitigate("upgrade:bookworm:victor", "rolled out")
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.True(t, m.Mitigated)
 	_, h := o.Flag().Flag(t.Context(), "upgrade:bookworm", "")
 	assert.True(t, validation.Is(h))
@@ -74,7 +74,7 @@ func TestFlaggingOpenFlagAgainIsConflict(t *testing.T) {
 		vulnerabilityConstant.FixtureIdentifier,
 		"",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := o.Flag().Flag(
 		t.Context(),
 		vulnerabilityConstant.FixtureIdentifier,
@@ -90,19 +90,19 @@ func TestMitigatedFlagLeavesOpenList(t *testing.T) {
 		vulnerabilityConstant.FixtureIdentifier,
 		"",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	m, f := o.Flag().Mitigate(
 		vulnerabilityConstant.FixtureIdentifier,
 		"charlie",
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.True(t, m.Mitigated)
 	assert.String(t, "charlie", m.Mitigation)
 	open, g := o.Flag().Flags(false)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 0, open)
 	all, h := o.Flag().Flags(true)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.Count(t, 1, all)
 }
 
@@ -113,9 +113,9 @@ func TestMitigatingTwiceIsConflict(t *testing.T) {
 		vulnerabilityConstant.FixtureIdentifier,
 		"",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := o.Flag().Mitigate(vulnerabilityConstant.FixtureIdentifier, "")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	_, g := o.Flag().Mitigate(vulnerabilityConstant.FixtureIdentifier, "")
 	assert.True(t, conflict.Is(g))
 }
@@ -135,20 +135,20 @@ func TestFlaggingMitigatedReopens(t *testing.T) {
 		vulnerabilityConstant.FixtureIdentifier,
 		"",
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := o.Flag().Mitigate(vulnerabilityConstant.FixtureIdentifier, "delta")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	r, g := o.Flag().Flag(
 		t.Context(),
 		vulnerabilityConstant.FixtureIdentifier,
 		"echo",
 	)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.False(t, r.Mitigated)
 	assert.String(t, "", r.Mitigation)
 	assert.String(t, "echo", r.Note)
 	all, h := o.Flag().Flags(true)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.Count(t, 1, all)
 }
 

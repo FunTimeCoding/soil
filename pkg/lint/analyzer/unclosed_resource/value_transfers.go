@@ -28,8 +28,9 @@ func valueTransfers(
 		}
 
 		var result []resource_transfer.Transfer
+		values, _ := assignedValues(p, body, o)
 
-		for _, a := range assignedValues(p, body, o) {
+		for _, a := range values {
 			if l := literal(a); l != nil {
 				result = append(result, literalTransfers(p, l)...)
 			}

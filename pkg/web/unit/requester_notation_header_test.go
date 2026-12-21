@@ -27,7 +27,7 @@ func TestNotationHeaderDecodesAndKeepsHeader(t *testing.T) {
 		request.Get("/items"),
 		&out,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "alfa", out.Name)
 	assert.String(
 		t,

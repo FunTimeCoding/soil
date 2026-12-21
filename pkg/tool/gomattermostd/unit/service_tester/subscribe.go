@@ -9,7 +9,7 @@ func (o *Tester) Subscribe(
 ) {
 	o.t.Helper()
 	p, e := o.Mattermost.FindPost(o.t.Context(), root)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 	_, _, f := o.Service().Subscribe(o.t.Context(), p, callsign, alias, "")
-	assert.FatalOnError(o.t, f)
+	assert.NoError(o.t, f)
 }

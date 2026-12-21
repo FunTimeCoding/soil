@@ -15,7 +15,7 @@ func ExtractStatus(u *unstructured.Unstructured) string {
 	}
 
 	status, _, e := unstructured.NestedMap(u.Object, "status")
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	if status == nil {
 		return ""
@@ -26,7 +26,7 @@ func ExtractStatus(u *unstructured.Unstructured) string {
 		"status",
 		"readyReplicas",
 	)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	if okay {
 		replicas, _, g := unstructured.NestedInt64(
@@ -34,13 +34,13 @@ func ExtractStatus(u *unstructured.Unstructured) string {
 			"status",
 			"replicas",
 		)
-		errors.PanicOnError(g)
+		errors.Panic(g)
 
 		return fmt.Sprintf("%d/%d ready", readyReplicas, replicas)
 	}
 
 	phase, okay, f := unstructured.NestedString(u.Object, "status", "phase")
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	if okay {
 		return phase
@@ -51,7 +51,7 @@ func ExtractStatus(u *unstructured.Unstructured) string {
 		"status",
 		"conditions",
 	)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	if okay {
 		for _, raw := range conditions {
@@ -72,7 +72,7 @@ func ExtractStatus(u *unstructured.Unstructured) string {
 	}
 
 	specType, okay, f := unstructured.NestedString(u.Object, "spec", "type")
-	errors.PanicOnError(f)
+	errors.Panic(f)
 
 	if okay {
 		return specType

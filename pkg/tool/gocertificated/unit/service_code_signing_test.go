@@ -26,13 +26,13 @@ func TestCodeSigningRequestVerifiesForCodeSigning(t *testing.T) {
 			),
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	root, f := v.Authority(constant.RootAuthority)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	code, g := v.Authority(constant.FixtureCodeAuthority)
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	leaf := text_armor.DecodeCertificate([]byte(r.Certificate))
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		authority_tester.VerifyCodeSigning(
 			certificate_authority.New(root.Material()),
@@ -72,7 +72,7 @@ func TestCodeSigningRequestNamingHostRefused(t *testing.T) {
 func TestCodeAuthorityPermittedKindRoundTrip(t *testing.T) {
 	v := service_tester.New(t).CodeChain()
 	r, e := v.Authority(constant.FixtureCodeAuthority)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	k := convert.Authority(r).PermittedKind
 	assert.FatalNotNil(t, k)
 	assert.Count(t, 1, *k)

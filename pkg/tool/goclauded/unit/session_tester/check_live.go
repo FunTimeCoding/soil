@@ -11,7 +11,7 @@ func (s *Session) CheckLive() *client.CheckResponse {
 		s.Context,
 		&client.GetCheckParams{Session: s.UUID},
 	)
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 
 	return response.JSON200
 }

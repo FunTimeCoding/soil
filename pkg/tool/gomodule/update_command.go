@@ -12,7 +12,7 @@ func updateCommand(
 	directory string,
 	t *terminal.Terminal,
 ) *cobra.Command {
-	var continueOnError bool
+	var tolerateError bool
 	var exclusives []string
 	var downgrades []string
 	result := &cobra.Command{
@@ -29,17 +29,17 @@ func updateCommand(
 				directory,
 				exclusives,
 				downgrades,
-				continueOnError,
+				tolerateError,
 				t.Required(githubConstant.TokenEnvironment),
 			)
 		},
 	}
 	f := result.Flags()
 	f.BoolVar(
-		&continueOnError,
+		&tolerateError,
 		argumentConstant.Continue,
 		false,
-		"Continue on error",
+		"Keep going after an error",
 	)
 	f.StringSliceVar(
 		&exclusives,

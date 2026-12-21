@@ -2,17 +2,19 @@ package store
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/mirror"
-	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store/score"
+	"github.com/funtimecoding/soil/pkg/relational"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/score"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/score_mirror"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 )
 
 func (s *Store) PutScores(
 	scores []*score.Score,
-	m *mirror.Mirror,
+	m *score_mirror.Mirror,
 ) error {
-	return s.database.Transaction(
+	return relational.WriteSerializable(
+		s.database,
 		func(t *gorm.DB) error {
 			if len(scores) > 0 {
 				if e := t.Clauses(clause.OnConflict{UpdateAll: true}).

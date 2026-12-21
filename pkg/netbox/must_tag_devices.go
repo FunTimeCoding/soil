@@ -11,7 +11,7 @@ func (c *Client) MustTagDevices(
 	s string,
 ) []*device.Device {
 	result, e := c.TagDevices(x, s)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

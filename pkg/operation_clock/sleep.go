@@ -1,10 +1,13 @@
 package operation_clock
 
-import "time"
+import (
+	"context"
+	"time"
+)
 
-func (c *Clock) sleep() bool {
+func (c *Clock) sleep(y context.Context) bool {
 	select {
-	case <-c.context.Done():
+	case <-y.Done():
 		return false
 	case <-time.After(c.Delay(time.Now())):
 		return true

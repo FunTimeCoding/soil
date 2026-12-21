@@ -4,10 +4,11 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/lint"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/reference"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/domain/memory_reference"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/base_directory"
 )
 
-func (s *Service) ReferenceReports(x context.Context) ([]*reference.Report, error) {
+func (s *Service) ReferenceReports(x context.Context) ([]*memory_reference.Report, error) {
 	if s.referenceRoot == "" {
 		return nil, unrooted()
 	}
@@ -19,16 +20,16 @@ func (s *Service) ReferenceReports(x context.Context) ([]*reference.Report, erro
 	}
 
 	r := lint.ReferenceResolver(x, s.referenceRoot)
-	var result []*reference.Report
+	var result []*memory_reference.Report
 
 	for _, m := range memories {
 		if m.ProvenanceFile != "" {
 			continue
 		}
 
-		f := reference.Check(
+		f := memory_reference.Check(
 			m.Content,
-			reference.Bases(m.Metadata[constant.BaseKey]),
+			base_directory.Parse(m.Metadata[constant.BaseKey]),
 			r,
 			s.named,
 		)
@@ -36,7 +37,7 @@ func (s *Service) ReferenceReports(x context.Context) ([]*reference.Report, erro
 		if len(f) > 0 {
 			result = append(
 				result,
-				reference.NewReport(m.Identifier, m.Name, f),
+				memory_reference.NewReport(m.Identifier, m.Name, f),
 			)
 		}
 	}

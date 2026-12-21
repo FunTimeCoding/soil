@@ -29,7 +29,7 @@ func TestPostSendsNotationWithToken(t *testing.T) {
 		map[string]string{"url": "https://bravo.example"},
 		&out,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 7, out["id"])
 	r := s.Last()
 	assert.String(t, http.MethodPost, r.Method)
@@ -41,7 +41,7 @@ func TestPostSendsNotationWithToken(t *testing.T) {
 	)
 	assert.String(t, "application/json", r.Header.Get(webConstant.AcceptHeader))
 	b, f := io.ReadAll(r.Body)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, `{"url":"https://bravo.example"}`, string(b))
 }
 
@@ -54,7 +54,7 @@ func TestPatchUsesItsVerb(t *testing.T) {
 		map[string]string{"title": "charlie"},
 		&out,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, http.MethodPatch, s.Last().Method)
 }
 
@@ -63,7 +63,7 @@ func TestDeleteAcceptsNoContent(t *testing.T) {
 		t,
 		upstream_server.WithStatus(http.StatusNoContent),
 	)
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		linkace_tester.New(t, s.URL).Delete(t.Context(), "links/7"),
 	)

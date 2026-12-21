@@ -12,7 +12,7 @@ import (
 func TestTurnIsImmediateWhenIdle(t *testing.T) {
 	s := turn.New(time.Second)
 	g, e := s.Take(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, 0, g.Ahead)
 	g.Release()
 }
@@ -20,7 +20,7 @@ func TestTurnIsImmediateWhenIdle(t *testing.T) {
 func TestTurnsRotateBetweenSessions(t *testing.T) {
 	s := turn.New(time.Minute)
 	holder, e := s.Take(t.Context(), "charlie")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	granted := make(chan string, 3)
 	turn_tester.New(t).Queue(s, "alfa", "alfa one", granted)
 	turn_tester.New(t).Queue(s, "alfa", "alfa two", granted)
@@ -38,7 +38,7 @@ func TestTurnsRotateBetweenSessions(t *testing.T) {
 func TestBoundedWaitAnswersBusy(t *testing.T) {
 	s := turn.New(10 * time.Millisecond)
 	holder, e := s.Take(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	defer holder.Release()
 	_, f := s.Take(t.Context(), "bravo")
 	assert.String(t, "busy, 1 calls ahead", f.Error())
@@ -48,7 +48,7 @@ func TestBoundedWaitAnswersBusy(t *testing.T) {
 func TestCancelledWaiterLeavesQueue(t *testing.T) {
 	s := turn.New(time.Minute)
 	holder, e := s.Take(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	x, cancel := context.WithCancel(t.Context())
 	done := make(chan error, 1)
 	go func() {
@@ -61,7 +61,7 @@ func TestCancelledWaiterLeavesQueue(t *testing.T) {
 	assert.Integer(t, 0, s.Waiting())
 	holder.Release()
 	g, f := s.Take(t.Context(), "charlie")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Integer(t, 0, g.Ahead)
 	g.Release()
 }

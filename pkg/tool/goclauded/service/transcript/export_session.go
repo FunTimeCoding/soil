@@ -15,7 +15,7 @@ import (
 
 func (s *Service) ExportSession(i *session.Session) string {
 	o, found, f := s.store.FindSession(i.Identifier)
-	errors.PanicOnError(f)
+	errors.Panic(f)
 	alias := ""
 
 	if found {

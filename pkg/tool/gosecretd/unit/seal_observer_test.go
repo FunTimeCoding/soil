@@ -87,7 +87,7 @@ func TestSealObserverReportsSealedStoreWhileGuardIsOpen(t *testing.T) {
 		t.Context(),
 		&client.ListSecretsParams{},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Integer(t, http.StatusServiceUnavailable, answer.StatusCode())
 	s.Source.Failure = nil
 	s.Source.Seal()

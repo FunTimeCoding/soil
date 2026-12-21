@@ -18,11 +18,11 @@ func (d *Database) UserDatabases(u string) []string {
 
 	for r.Next() {
 		var name string
-		errors.PanicOnError(r.Scan(&name))
+		errors.Panic(r.Scan(&name))
 		result = append(result, name)
 	}
 
-	errors.PanicOnError(r.Err())
+	errors.Panic(r.Err())
 
 	return result
 }

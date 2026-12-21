@@ -8,7 +8,7 @@ import (
 
 func FromUnixNanoString(nsStr string) time.Time {
 	result, e := strconv.ParseInt(nsStr, 10, 64)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return time.Unix(0, result)
 }

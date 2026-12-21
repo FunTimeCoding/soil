@@ -2,13 +2,13 @@ package impression_page
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store/record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 	"maragu.dev/gomponents"
 	"maragu.dev/gomponents/html"
 )
 
 func List(
-	impressions []record.Impression,
+	impressions []memory_record.Impression,
 	days int,
 ) gomponents.Node {
 	return gomponents.Group(

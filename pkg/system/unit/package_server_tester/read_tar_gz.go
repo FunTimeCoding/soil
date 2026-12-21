@@ -10,7 +10,7 @@ import (
 
 func ReadTarGz(payload []byte) map[string][]byte {
 	gzr, e := gzip.NewReader(strings.NewReader(string(payload)))
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	defer errors.PanicClose(gzr)
 	t := tar.NewReader(gzr)
 	result := make(map[string][]byte)
@@ -22,11 +22,11 @@ func ReadTarGz(payload []byte) map[string][]byte {
 			break
 		}
 
-		errors.PanicOnError(f)
+		errors.Panic(f)
 
 		if header.Typeflag == tar.TypeReg {
 			content, g := io.ReadAll(t)
-			errors.PanicOnError(g)
+			errors.Panic(g)
 			result[header.Name] = content
 		}
 	}

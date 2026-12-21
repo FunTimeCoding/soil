@@ -16,7 +16,7 @@ func TestGuestMissingFromNetboxIsNamed(t *testing.T) {
 	o.Alfa().Hypervisor.AddMachine("alfa", 101, "alfa")
 	o.Netbox.Failure = not_found.New("virtual machine", "alfa")
 	p, e := o.Service().StopMachine(t.Context(), "alfa", 101, "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "", p.Recorded)
 	assert.String(t, "not in netbox", p.RecordFailure)
 }
@@ -26,7 +26,7 @@ func TestUnreachableNetboxNeverHoldsGuestPowerBack(t *testing.T) {
 	o.Alfa().Hypervisor.AddMachine("alfa", 101, "alfa")
 	o.Netbox.Failure = unavailable.Format("netbox restarting")
 	p, e := o.Service().StartMachine(t.Context(), "alfa", 101, "")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.StringContains(t, "start", p.Identifier)
 	assert.String(t, "netbox unreachable", p.RecordFailure)
 }
@@ -50,7 +50,7 @@ func TestStartRouteCarriesRecordedStatus(t *testing.T) {
 		101,
 		&client.StartMachineParams{Instance: new("alfa"), Node: new("alfa")},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "active", *r.RecordedStatus)
 	assert.Nil(t, r.RecordFailure)
 }

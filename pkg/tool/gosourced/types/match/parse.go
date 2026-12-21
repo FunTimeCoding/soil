@@ -63,7 +63,7 @@ func Parse(source string) (*Pattern, error) {
 		if declaration.Type.Params != nil {
 			for _, field := range declaration.Type.Params.List {
 				var b strings.Builder
-				errors.PanicOnError(printer.Fprint(&b, set, field.Type))
+				errors.Panic(printer.Fprint(&b, set, field.Type))
 
 				for _, name := range field.Names {
 					holes[name.Name] = b.String()

@@ -14,6 +14,7 @@ import (
 
 func TestNewClientNeverDialsBrowser(t *testing.T) {
 	c := chromium.New("localhost", chromium_tester.ClosedPort(t))
+	c.Start(t.Context())
 	defer c.Close()
 	_, e := c.Targets(t.Context())
 	assert.String(t, "unreachable", classify.Class(e))
@@ -21,6 +22,7 @@ func TestNewClientNeverDialsBrowser(t *testing.T) {
 
 func TestPageAnswersBrowserThatIsDown(t *testing.T) {
 	c := chromium.New("localhost", chromium_tester.ClosedPort(t))
+	c.Start(t.Context())
 	defer c.Close()
 	_, e := protocol.NewIdentifier(c, "alfa").Body(t.Context())
 	assert.String(t, "unreachable", classify.Class(e))
@@ -41,11 +43,11 @@ func TestWithinEndsWithCaller(t *testing.T) {
 	x, cancel := context.WithCancel(t.Context())
 	y, done := scope.Within(x, t.Context())
 	defer done()
-	assert.FatalOnError(t, y.Err())
+	assert.NoError(t, y.Err())
 	cancel()
 	<-y.Done()
 	assert.ErrorIs(t, y.Err(), context.Canceled)
-	assert.FatalOnError(t, t.Context().Err())
+	assert.NoError(t, t.Context().Err())
 }
 
 func TestWithinOfCancelledCallerIsDone(t *testing.T) {

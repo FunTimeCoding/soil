@@ -1,5 +1,7 @@
 package finding_observer
 
-func (o *Observer) Poll() {
-	o.clock.Poll()
+import "context"
+
+func (o *Observer) Poll(x context.Context) {
+	o.clock.Poll(x)
 }

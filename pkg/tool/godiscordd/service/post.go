@@ -15,8 +15,8 @@ func (s *Service) Post(
 	return peer.GuardedWrite(
 		x,
 		s.guard,
-		func(context.Context) (*message.Message, error) {
-			return s.discord.PostSimple(channel, text)
+		func(y context.Context) (*message.Message, error) {
+			return s.discord.PostSimple(y, channel, text)
 		},
 	)
 }

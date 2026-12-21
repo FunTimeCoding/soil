@@ -1,12 +1,14 @@
 package mock_client
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/browser/firefox/evaluation"
 )
 
 func (c *Client) Evaluate(
+	x context.Context,
 	identifier int,
 	expression string,
 ) (*evaluation.Evaluation, error) {

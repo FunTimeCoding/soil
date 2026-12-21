@@ -1,12 +1,14 @@
 package firefox
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/browser/firefox/tab"
 )
 
 func (c *Client) AwaitLoad(
+	x context.Context,
 	identifier int,
 	selector string,
 	timeout int,
@@ -21,7 +23,7 @@ func (c *Client) AwaitLoad(
 		parameters["timeout"] = timeout
 	}
 
-	r, e := c.send("await_load", parameters)
+	r, e := c.send(x, "await_load", parameters)
 
 	if e != nil {
 		return tab.Stub(), fmt.Errorf("await load: %w", e)

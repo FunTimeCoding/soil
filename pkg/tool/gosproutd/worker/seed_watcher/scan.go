@@ -1,9 +1,12 @@
 package seed_watcher
 
-import "github.com/funtimecoding/soil/pkg/tool/gosproutd/types/discovered_file"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gosproutd/types/discovered_file"
+)
 
-func (w *Watcher) scan() {
-	walked := w.walkDirectory()
+func (w *Watcher) scan(y context.Context) {
+	walked := w.walkDirectory(y)
 	var files []discovered_file.File
 
 	for _, f := range walked {

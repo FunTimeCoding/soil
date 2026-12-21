@@ -13,6 +13,6 @@ func (o *Tester) Write(
 ) {
 	o.t.Helper()
 	full := filepath.Join(base, path)
-	assert.FatalOnError(o.t, os.MkdirAll(filepath.Dir(full), 0755))
-	assert.FatalOnError(o.t, os.WriteFile(full, []byte(content), 0644))
+	assert.NoError(o.t, os.MkdirAll(filepath.Dir(full), 0755))
+	assert.NoError(o.t, os.WriteFile(full, []byte(content), 0644))
 }

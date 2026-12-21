@@ -16,7 +16,7 @@ func (c *Client) ScheduleOverrides(x context.Context, v *schedule.Schedule) []*o
 			ScheduleIdentifier:     v.Identifier,
 		},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return override.NewSlice(response.ScheduleOverride)
 }

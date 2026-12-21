@@ -22,5 +22,5 @@ func (r *Runner) installClone(stage string) {
 		r.quarantine()
 	}
 
-	errors.PanicOnError(os.Rename(next, r.cloneDirectory))
+	errors.Panic(os.Rename(next, r.cloneDirectory))
 }

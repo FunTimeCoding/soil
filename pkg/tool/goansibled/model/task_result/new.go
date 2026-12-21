@@ -1,29 +1,21 @@
 package task_result
 
-import "github.com/funtimecoding/soil/pkg/tool/goansibled/types/run_event"
-
 func New(
 	play string,
+	task string,
+	taskIdentifier string,
 	notified bool,
-	kind string,
-	task *run_event.Unit,
 	host string,
-	o *run_event.Outcome,
+	status string,
+	changed bool,
 ) *Result {
-	result := &Result{
+	return &Result{
 		Play:           play,
-		Task:           task.Name,
-		TaskIdentifier: task.Identifier,
+		Task:           task,
+		TaskIdentifier: taskIdentifier,
 		Notified:       notified,
 		Host:           host,
-		Status:         status(kind, o),
-		Changed:        o.Changed,
+		Status:         status,
+		Changed:        changed,
 	}
-
-	if task.Span != nil {
-		result.Start = task.Span.Start
-		result.End = task.Span.End
-	}
-
-	return result
 }

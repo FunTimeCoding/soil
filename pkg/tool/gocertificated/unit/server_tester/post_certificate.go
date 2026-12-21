@@ -25,7 +25,7 @@ func (o *Tester) PostCertificate(
 			),
 		),
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

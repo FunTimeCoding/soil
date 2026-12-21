@@ -18,9 +18,9 @@ func TestWriteSavesWhileGoquerydIsAway(t *testing.T) {
 		t.Context(),
 		save_tester.Scoped("retry policy", ""),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	stored, f := o.Service().GetMemory(m.Identifier)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(t, "retry policy", stored.Name)
 	assert.Count(t, 0, o.Reporter.Events())
 }
@@ -32,13 +32,13 @@ func TestGuardHoldsCallsOffAfterOutage(t *testing.T) {
 		t.Context(),
 		save_tester.Scoped("first", ""),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	o.Indexer.Failure = nil
 	_, f := o.Service().CreateMemory(
 		t.Context(),
 		save_tester.Scoped("second", ""),
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.Count(t, 0, o.Indexer.Pushed)
 }
 
@@ -49,7 +49,7 @@ func TestReconcileIndexesWhatWriteMissed(t *testing.T) {
 		t.Context(),
 		save_tester.Scoped("retry policy", ""),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, o.Indexer.Pushed)
 	o.Indexer.Failure = nil
 	assert.Count(t, 0, o.Service().Reconcile(t.Context()))
@@ -67,9 +67,9 @@ func TestReconcileUnindexesForgottenMemory(t *testing.T) {
 		t.Context(),
 		save_tester.Scoped("retry policy", ""),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	o.Indexer.Failure = validation.New("refused")
-	assert.FatalOnError(
+	assert.NoError(
 		t,
 		o.Service().ForgetMemory(t.Context(), m.Identifier, "test"),
 	)
@@ -90,12 +90,12 @@ func TestReconcileStopsAtOutage(t *testing.T) {
 		t.Context(),
 		save_tester.Scoped("first", ""),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := o.Service().CreateMemory(
 		t.Context(),
 		save_tester.Scoped("second", ""),
 	)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	o.Indexer.Failure = unavailable.Format("goqueryd down")
 	failed := o.Service().Reconcile(t.Context())
 	assert.Count(t, 1, failed)
@@ -108,8 +108,8 @@ func TestWriteThatIndexesReportsNothing(t *testing.T) {
 		t.Context(),
 		save_tester.Scoped("retry policy", ""),
 	)
-	assert.FatalOnError(t, e)
-	assert.FatalOnError(
+	assert.NoError(t, e)
+	assert.NoError(
 		t,
 		o.Service().ForgetMemory(t.Context(), m.Identifier, "test"),
 	)
@@ -123,7 +123,7 @@ func TestWriteReportsFailureNobodyElseReports(t *testing.T) {
 		t.Context(),
 		save_tester.Scoped("retry policy", ""),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, o.Reporter.Events())
 }
 
@@ -133,10 +133,10 @@ func TestProfileLeavesTopicOutWhileGoquerydIsAway(t *testing.T) {
 		t.Context(),
 		save_tester.Scoped("retry policy", ""),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	o.Indexer.Failure = unavailable.Format("goqueryd down")
 	result, _, f := o.Service().Profile(t.Context(), "retry", "", false)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	notice := "goqueryd is away - topic-matched memories and completions left out"
 	assert.String(t, notice, result.Notice)
 	assert.True(t, strings.HasPrefix(result.Text, notice))
@@ -150,10 +150,10 @@ func TestProfileReportsFailureThatIsNoOutageAndStillAnswers(t *testing.T) {
 		t.Context(),
 		save_tester.Scoped("retry policy", ""),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	o.Indexer.Failure = fmt.Errorf("goqueryd answered nonsense")
 	result, _, f := o.Service().Profile(t.Context(), "retry", "", false)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.String(
 		t,
 		"goqueryd failed - topic-matched memories and completions left out",

@@ -29,5 +29,5 @@ func TestStoppingCancelLeavesRequestOutsideServer(t *testing.T) {
 		httptest.NewRecorder(),
 		httptest.NewRequest(http.MethodGet, constant.RootPath, nil),
 	)
-	assert.FatalOnError(t, <-seen)
+	assert.NoError(t, <-seen)
 }

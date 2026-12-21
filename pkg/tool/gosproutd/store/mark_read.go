@@ -7,7 +7,7 @@ import (
 )
 
 func (s *Store) MarkRead(session string) {
-	errors.PanicOnError(
+	errors.Panic(
 		s.mapper.Model(decision.Stub()).Where(
 			"session = ? AND input_time IS NOT NULL AND read_time IS NULL",
 			session,

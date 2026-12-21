@@ -27,7 +27,7 @@ func New(
 					one,
 					one,
 				)
-				errors.PanicOnError(e)
+				errors.Panic(e)
 			},
 		),
 	)

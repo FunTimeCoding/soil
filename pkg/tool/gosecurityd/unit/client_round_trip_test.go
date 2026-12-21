@@ -19,7 +19,7 @@ func TestClientReadsVulnerability(t *testing.T) {
 		t.Context(),
 		vulnerabilityConstant.FixtureIdentifier,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "CVE-2099-00001", v.Identifier)
 	assert.String(t, "CRITICAL", v.Severity)
 	assert.Float(t, 10.0, v.Score)
@@ -67,12 +67,12 @@ func TestClientRoundTripsFlag(t *testing.T) {
 			Note:       &note,
 		},
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "CVE-2099-00001", f.Identifier)
 	assert.String(t, "CRITICAL", *f.Severity)
 	assert.String(t, "lima", *f.Note)
 	open, g := c.ListFlags(x, &client.ListFlagsParams{})
-	assert.FatalOnError(t, g)
+	assert.NoError(t, g)
 	assert.Count(t, 1, open)
 	how := "mike"
 	m, h := c.MitigateFlag(
@@ -80,18 +80,18 @@ func TestClientRoundTripsFlag(t *testing.T) {
 		vulnerabilityConstant.FixtureIdentifier,
 		client.MitigationRequest{Mitigation: &how},
 	)
-	assert.FatalOnError(t, h)
+	assert.NoError(t, h)
 	assert.True(t, m.Mitigated)
 	assert.String(t, "mike", *m.Mitigation)
 	after, i := c.ListFlags(x, &client.ListFlagsParams{})
-	assert.FatalOnError(t, i)
+	assert.NoError(t, i)
 	assert.Count(t, 0, after)
 	all := true
 	every, j := c.ListFlags(x, &client.ListFlagsParams{IncludeMitigated: &all})
-	assert.FatalOnError(t, j)
+	assert.NoError(t, j)
 	assert.Count(t, 1, every)
 }
 
 func TestClientReachesDaemon(t *testing.T) {
-	assert.FatalOnError(t, base.New(t).SecurityClient().Reachable(t.Context()))
+	assert.NoError(t, base.New(t).SecurityClient().Reachable(t.Context()))
 }

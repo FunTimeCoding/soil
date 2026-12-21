@@ -24,7 +24,7 @@ func controlArchive(
 		return system.ReadAll(z)
 	case constant.DebianXzExtension:
 		x, e := xz.NewReader(r)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 
 		return system.ReadAll(x)
 	}

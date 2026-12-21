@@ -9,13 +9,13 @@ import (
 func Exact[T any](
 	rows []T,
 	name string,
-	nameOf func(T) string,
+	rowName func(T) string,
 	kind string,
 ) (T, error) {
 	var result []T
 
 	for _, r := range rows {
-		if nameOf(r) == name {
+		if rowName(r) == name {
 			result = append(result, r)
 		}
 	}

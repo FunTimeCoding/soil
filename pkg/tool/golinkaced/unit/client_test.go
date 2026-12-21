@@ -21,7 +21,7 @@ import (
 
 func TestClientCoversEveryOperation(t *testing.T) {
 	s, e := server.GetSpec()
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	methods := reflect.TypeFor[face.Client]()
 	var missing []string
 
@@ -60,9 +60,9 @@ func TestClientRoundTripsThroughDaemon(t *testing.T) {
 	)
 	defer c.Close()
 	x := t.Context()
-	assert.FatalOnError(t, c.Reachable(x))
+	assert.NoError(t, c.Reachable(x))
 	_, e := c.GetLists(x, &generated.GetListsParams{})
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	s.Source.Failure = not_found.Format("resource not found: links/%d", 12)
 	assert.True(t, not_found.Is(c.DeleteLink(x, 12)))
 }
@@ -74,9 +74,9 @@ func TestClientReadsEveryDeleteAnsweredAsDone(t *testing.T) {
 	)
 	defer c.Close()
 	x := t.Context()
-	assert.FatalOnError(t, c.DeleteLink(x, 12))
-	assert.FatalOnError(t, c.DeleteList(x, 12))
-	assert.FatalOnError(t, c.DeleteBranch(x, 12))
-	assert.FatalOnError(t, c.DeleteTag(x, 12))
-	assert.FatalOnError(t, c.DeleteNote(x, 12))
+	assert.NoError(t, c.DeleteLink(x, 12))
+	assert.NoError(t, c.DeleteList(x, 12))
+	assert.NoError(t, c.DeleteBranch(x, 12))
+	assert.NoError(t, c.DeleteTag(x, 12))
+	assert.NoError(t, c.DeleteNote(x, 12))
 }

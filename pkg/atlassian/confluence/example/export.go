@@ -17,7 +17,7 @@ func Export(x context.Context) {
 
 	for _, child := range c.MustChildPages(x, parent.Identifier) {
 		p, e := c.Page(x, child.Identifier)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 		console.Line(p.Format(f))
 		c.Export(p, fmt.Sprintf("fixture/wiki/example/%s.json", p.Name))
 	}

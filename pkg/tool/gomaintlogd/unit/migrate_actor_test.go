@@ -19,13 +19,13 @@ func TestTypedUserBecomesSession(t *testing.T) {
 		"CREATE TABLE maintenance_log_entries (id integer PRIMARY KEY AUTOINCREMENT, timestamp datetime NOT NULL, action text NOT NULL, user text NOT NULL, system text, service text, description text, created_at datetime, updated_at datetime)",
 		"INSERT INTO maintenance_log_entries (timestamp, action, user) VALUES (CURRENT_TIMESTAMP, 'restart', 'alfa')",
 	} {
-		assert.FatalOnError(t, m.Exec(statement).Error)
+		assert.NoError(t, m.Exec(statement).Error)
 	}
 
 	migrate.AutoMigrate(m)
 	migrate.AutoMigrate(m)
 	var rows []*entry.Entry
-	assert.FatalOnError(t, m.Find(&rows).Error)
+	assert.NoError(t, m.Find(&rows).Error)
 	assert.Count(t, 1, rows)
 	assert.Any(t, *actor.NewSession("alfa"), rows[0].Actor)
 	assert.False(t, m.Migrator().HasColumn(entry.Stub(), constant.UserColumn))

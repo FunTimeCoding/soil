@@ -12,7 +12,7 @@ func newSerial() *big.Int {
 		rand.Reader,
 		new(big.Int).Lsh(big.NewInt(1), constant.SerialBit),
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return s
 }

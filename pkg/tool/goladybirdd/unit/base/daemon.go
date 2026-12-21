@@ -17,6 +17,7 @@ func (s *Server) Daemon() *daemon.Daemon {
 			mock_recorder.New(),
 		)
 		s.t.Cleanup(s.daemon.Close)
+		s.Client.Start(s.t.Context())
 	}
 
 	return s.daemon

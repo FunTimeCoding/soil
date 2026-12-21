@@ -20,7 +20,7 @@ func TestApplyPatternRewritesSelectorChainBeforeAnchor(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.Integer(t, 1, apply.Rewritten)
 	assert.True(t, apply.Applied)
@@ -44,7 +44,7 @@ func TestApplyPatternClaimsNoRewriteThatChangesNothing(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	assert.Integer(t, 1, apply.Matched)
 	assert.Integer(t, 0, apply.Rewritten)

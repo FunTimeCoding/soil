@@ -14,11 +14,11 @@ func (s *Store) Write(
 ) {
 	p := s.path(kind, key)
 	directory := filepath.Dir(p)
-	errors.PanicOnError(os.MkdirAll(directory, 0755))
+	errors.Panic(os.MkdirAll(directory, 0755))
 	f, e := os.CreateTemp(directory, "write-*")
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	_, e = f.Write(notation.Marshal(value))
-	errors.PanicOnError(e)
-	errors.PanicOnError(f.Close())
-	errors.PanicOnError(os.Rename(f.Name(), p))
+	errors.Panic(e)
+	errors.Panic(f.Close())
+	errors.Panic(os.Rename(f.Name(), p))
 }

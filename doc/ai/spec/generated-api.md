@@ -51,7 +51,7 @@ options bound or trust the transport (`http-client.md`, Building), which
 goaudit's `closed_client_options` holds - and `NewEnvironment(o...)` reads
 `GO<TOOL>_HOST`, `_PORT` and `_INSECURE` through `locator.Environment` and hands
 it `authorizer.Environment(<_TOKEN variable>, <tool identity name>)`: the token
-when set, else the caller's own gate client, else a sign-in kept by
+when set, else the caller's own gate client, else a login kept by
 `gogate login`, so a deployment chooses by the credential it carries and one
 without gate keeps its token (`go:pkg/tool/gonetboxd/client.NewEnvironment`);
 with none, it exits naming the token first. A caller holding an optional client

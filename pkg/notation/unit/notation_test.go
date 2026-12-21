@@ -85,7 +85,7 @@ func TestDecodeAny(t *testing.T) {
 
 func TestDecode(t *testing.T) {
 	var actual []int
-	assert.FatalOnError(t, notation.Decode("[1]", &actual))
+	assert.NoError(t, notation.Decode("[1]", &actual))
 	assert.Any(t, []int{1}, actual)
 }
 
@@ -103,7 +103,7 @@ func TestUnknown(t *testing.T) {
 		"skills": ["Go", "Kubernetes"]
 	}`
 	var u user.User
-	errors.PanicOnError(json.Unmarshal([]byte(raw), &u))
+	errors.Panic(json.Unmarshal([]byte(raw), &u))
 	assert.String(t, "jdoe", u.Name)
 	assert.Any(t, "Development", u.Unknown["department"])
 	assert.Any(t, "Earth", u.Unknown["location"])

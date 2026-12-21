@@ -8,7 +8,7 @@ import (
 
 func Head(r *git.Repository) *plumbing.Reference {
 	result, e := r.Head()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

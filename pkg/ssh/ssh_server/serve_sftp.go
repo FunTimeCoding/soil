@@ -16,5 +16,5 @@ func serveSftp(c ssh.Channel) {
 	}
 
 	defer release(v)
-	errors.LogOnError(v.Serve())
+	errors.Log(v.Serve())
 }

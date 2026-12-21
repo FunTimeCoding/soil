@@ -9,6 +9,6 @@ import (
 func TestEquipAnswersEquippedGear(t *testing.T) {
 	v := service_tester.New(t).Service()
 	g, e := v.Equip(t.Context(), "weapon_warrior_1")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "weapon_warrior_1", g.Equipped["weapon"])
 }

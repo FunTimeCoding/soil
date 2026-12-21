@@ -1,13 +1,14 @@
 package example
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/chat/constant"
 	"github.com/funtimecoding/soil/pkg/chat/telegram"
 	"github.com/funtimecoding/soil/pkg/console"
 )
 
-func Update() {
-	c := telegram.NewEnvironment()
+func Update(x context.Context) {
+	c := telegram.NewEnvironment(x)
 	defer c.Close()
 	f := constant.TelegramFormat
 

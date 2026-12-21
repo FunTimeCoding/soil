@@ -17,12 +17,10 @@ func RenameSequences(
 
 	for from, to := range renames {
 		var held int64
-		errors.PanicOnError(
-			d.Raw(constant.SequenceHeld, from).Scan(&held).Error,
-		)
+		errors.Panic(d.Raw(constant.SequenceHeld, from).Scan(&held).Error)
 
 		if held > 0 {
-			errors.PanicOnError(
+			errors.Panic(
 				d.Exec(
 					constant.RenameSequence,
 					clause.Table{Name: from},

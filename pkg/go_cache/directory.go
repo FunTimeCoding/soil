@@ -14,7 +14,7 @@ func Directory() string {
 	}
 
 	d, e := os.UserCacheDir()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return filepath.Join(d, constant.CacheDirectory)
 }

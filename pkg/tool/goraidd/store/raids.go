@@ -7,7 +7,7 @@ import (
 
 func (s *Store) Raids() []record.Raid {
 	var rows []record.Raid
-	errors.PanicOnError(
+	errors.Panic(
 		s.mapper.
 			Table("raids").
 			Select(

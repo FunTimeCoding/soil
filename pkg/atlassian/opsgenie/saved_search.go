@@ -11,7 +11,7 @@ func (c *Client) SavedSearch(x context.Context) *alert.SavedSearchResult {
 		x,
 		&alert.ListSavedSearchRequest{},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

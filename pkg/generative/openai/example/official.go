@@ -22,6 +22,6 @@ func Official(x context.Context) {
 			Model: openai.ChatModelGPT5_5,
 		},
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	println(r.Choices[0].Message.Content)
 }

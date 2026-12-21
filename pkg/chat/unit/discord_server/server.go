@@ -19,4 +19,6 @@ type Server struct {
 	afters    []string
 	created   []string
 	reactions []string
+	asked     chan<- struct{}
+	release   <-chan struct{}
 }

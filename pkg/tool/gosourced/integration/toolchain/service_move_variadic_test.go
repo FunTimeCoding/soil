@@ -21,7 +21,7 @@ func TestMoveKeepsVariadicSpread(t *testing.T) {
 		true,
 		false,
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	testutil.AssertBlocked(t, r, 0)
 	user := o.Read("pkg/user/use.go")
 	rewrite_tester.New(t).Formatted(user)

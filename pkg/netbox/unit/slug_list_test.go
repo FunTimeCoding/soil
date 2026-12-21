@@ -19,7 +19,7 @@ func TestDeviceTypeListCarriesSlug(t *testing.T) {
 	)
 	defer c.Close()
 	result, e := c.DeviceTypes(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, result)
 	assert.String(t, "november", result[0].Slug)
 }
@@ -35,7 +35,7 @@ func TestSiteListCarriesSlug(t *testing.T) {
 	)
 	defer c.Close()
 	result, e := c.Sites(t.Context())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 1, result)
 	assert.String(t, "papa", result[0].Slug)
 }

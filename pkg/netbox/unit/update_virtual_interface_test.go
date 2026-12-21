@@ -27,7 +27,7 @@ func TestUpdateVirtualInterfaceSetsPrimaryAddress(t *testing.T) {
 		"ens3",
 		network.PhysicalAddress(constant.FixturePhysicalAddress),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 0, r.Unmatched)
 	assert.String(t, "set", r.Primary)
 }
@@ -48,6 +48,6 @@ func TestUpdateVirtualInterfaceAssignsToVirtualInterface(t *testing.T) {
 		"ens3",
 		network.PhysicalAddress(constant.FixturePhysicalAddress),
 	)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.String(t, "virtualization.vminterface", r.Assigned)
 }

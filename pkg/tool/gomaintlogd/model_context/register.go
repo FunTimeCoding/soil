@@ -25,7 +25,7 @@ func (s *Server) register() {
 			mcp.WithString(
 				constant.Actor,
 				mcp.Description(
-					"Filter by who acted - a session name or a sign-on subject",
+					"Filter by who acted - a session name or an authenticated subject",
 				),
 			),
 			mcp.WithString(

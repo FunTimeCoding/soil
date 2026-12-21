@@ -25,7 +25,7 @@ func Posts(x context.Context) {
 		since,
 		time.Now().Location(),
 	)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	posts := m.MustPosts(x, c, t)
 	roots := 0
 	replies := 0

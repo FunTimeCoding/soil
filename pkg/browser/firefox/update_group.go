@@ -1,8 +1,12 @@
 package firefox
 
-import "fmt"
+import (
+	"context"
+	"fmt"
+)
 
 func (c *Client) UpdateGroup(
+	x context.Context,
 	groupIdentifier int,
 	title string,
 	color string,
@@ -22,7 +26,7 @@ func (c *Client) UpdateGroup(
 		parameters["collapsed"] = *collapsed
 	}
 
-	_, e := c.send("update_group", parameters)
+	_, e := c.send(x, "update_group", parameters)
 
 	if e != nil {
 		return fmt.Errorf("update group: %w", e)

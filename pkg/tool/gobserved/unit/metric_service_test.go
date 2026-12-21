@@ -14,7 +14,7 @@ import (
 func TestQueryAnswersFromNamedInstance(t *testing.T) {
 	s := metric_tester.RefusingBravo(t)
 	_, e := s.Query(t.Context(), "alfa", "up")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := s.Query(t.Context(), "bravo", "up")
 	assert.True(t, validation.Is(f))
 }
@@ -22,7 +22,7 @@ func TestQueryAnswersFromNamedInstance(t *testing.T) {
 func TestQueryRangeAnswersFromNamedInstance(t *testing.T) {
 	s := metric_tester.RefusingBravo(t)
 	_, e := s.QueryRange(t.Context(), "alfa", "up", "1h", "", time.Minute)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := s.QueryRange(t.Context(), "bravo", "up", "1h", "", time.Minute)
 	assert.True(t, validation.Is(f))
 }
@@ -30,7 +30,7 @@ func TestQueryRangeAnswersFromNamedInstance(t *testing.T) {
 func TestLabelNamesAnswersFromNamedInstance(t *testing.T) {
 	s := metric_tester.RefusingBravo(t)
 	_, e := s.LabelNames(t.Context(), "alfa", nil, time.Hour)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := s.LabelNames(t.Context(), "bravo", nil, time.Hour)
 	assert.True(t, validation.Is(f))
 }
@@ -39,7 +39,7 @@ func TestLabelValuesAnswersFromNamedInstance(t *testing.T) {
 	s := metric_tester.RefusingBravo(t)
 	job := string(prometheusConstant.JobLabel)
 	_, e := s.LabelValues(t.Context(), "alfa", job, nil, time.Hour)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := s.LabelValues(t.Context(), "bravo", job, nil, time.Hour)
 	assert.True(t, validation.Is(f))
 }
@@ -47,7 +47,7 @@ func TestLabelValuesAnswersFromNamedInstance(t *testing.T) {
 func TestRulesAnswersFromNamedInstance(t *testing.T) {
 	s := metric_tester.RefusingBravo(t)
 	_, e := s.Rules(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := s.Rules(t.Context(), "bravo")
 	assert.True(t, validation.Is(f))
 }
@@ -55,7 +55,7 @@ func TestRulesAnswersFromNamedInstance(t *testing.T) {
 func TestSeriesAnswersFromNamedInstance(t *testing.T) {
 	s := metric_tester.RefusingBravo(t)
 	_, e := s.Series(t.Context(), "alfa")
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	_, f := s.Series(t.Context(), "bravo")
 	assert.True(t, validation.Is(f))
 }
@@ -79,5 +79,5 @@ func TestOneUnreachableInstanceLeavesOthersAnswering(t *testing.T) {
 	_, e := s.Query(t.Context(), "alfa", "up")
 	assert.True(t, unavailable.Is(e))
 	_, f := s.Query(t.Context(), "bravo", "up")
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 }

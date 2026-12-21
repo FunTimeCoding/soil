@@ -6,12 +6,20 @@ import (
 	"time"
 )
 
-func (s *Store) Recent(limit int) ([]run.Run, error) {
+func (s *Store) Recent(
+	limit int,
+	status string,
+) ([]run.Run, error) {
 	var result []run.Run
-
-	return result, s.mapper.
+	q := s.mapper.
 		Table(s.tableName).
-		Where("created_at > ?", time.Now().Add(-constant.StoreRetentionAge)).
+		Where("created_at > ?", time.Now().Add(-constant.StoreRetentionAge))
+
+	if status != "" {
+		q = q.Where("status = ?", status)
+	}
+
+	return result, q.
 		Order("created_at desc").
 		Limit(limit).
 		Find(&result).Error

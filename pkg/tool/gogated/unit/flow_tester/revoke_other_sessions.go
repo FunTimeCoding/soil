@@ -7,7 +7,7 @@ import (
 
 func (o *Tester) RevokeOtherSessions(authenticationCookie *http.Cookie) {
 	o.t.Helper()
-	assert.FatalOnError(
+	assert.NoError(
 		o.t,
 		o.server.Service().DeleteOtherAuthenticationSessions(
 			authenticationCookie.Value,

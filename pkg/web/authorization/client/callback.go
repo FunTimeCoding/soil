@@ -30,7 +30,7 @@ func (c *Client) Callback(
 	}
 
 	var flow flow_state.State
-	errors.PanicOnError(json.Unmarshal(b, &flow))
+	errors.Panic(json.Unmarshal(b, &flow))
 	state := r.URL.Query().Get("state")
 
 	if state != flow.State {
@@ -102,17 +102,17 @@ func (c *Client) Callback(
 	}
 
 	if flow.MaximumAge > 0 && !u.Fresh(
-		time.Duration(flow.MaximumAge)*time.Second+constant.FreshSignInSkew,
+		time.Duration(flow.MaximumAge)*time.Second+constant.FreshAuthenticationSkew,
 		now,
 	) {
-		http.Error(w, constant.SignInNotRecent, http.StatusUnauthorized)
+		http.Error(w, constant.AuthenticationNotRecent, http.StatusUnauthorized)
 
 		return
 	}
 
-	if c.signedIn != nil {
-		if f := c.signedIn(u); f != nil {
-			c.refuseSignIn(w, f)
+	if c.authenticated != nil {
+		if f := c.authenticated(u); f != nil {
+			c.refuseAuthentication(w, f)
 
 			return
 		}

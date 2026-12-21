@@ -11,7 +11,7 @@ func (c *Client) MustRackDevices(
 	i int64,
 ) []*device.Device {
 	result, e := c.RackDevices(x, i)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

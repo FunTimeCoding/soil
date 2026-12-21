@@ -11,7 +11,7 @@ func (c *Client) MustUser(
 	name string,
 ) *proxmox.User {
 	result, e := c.User(x, name)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

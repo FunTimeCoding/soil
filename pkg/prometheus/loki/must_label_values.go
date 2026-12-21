@@ -13,7 +13,7 @@ func (c *Client) MustLabelValues(
 	label string,
 ) []string {
 	result, e := c.LabelValues(x, start, end, label)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

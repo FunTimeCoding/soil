@@ -16,5 +16,5 @@ func AutoMigrate(d *gorm.DB) {
 			constant.OldKnownUserLastVisitColumn: constant.KnownUserLastVisitColumn,
 		},
 	)
-	errors.PanicOnError(d.AutoMigrate(user.Stub()))
+	errors.Panic(d.AutoMigrate(user.Stub()))
 }

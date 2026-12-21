@@ -16,7 +16,7 @@ func commitFixes(
 ) {
 	fixes.CommitHook(o.CommitHook)
 	refused, e := fixes.Commit()
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	if len(refused) == 0 {
 		return

@@ -21,7 +21,7 @@ func TestModuleBuildsEverySelectedArchitecture(t *testing.T) {
 	o.Version = "v0.11.190"
 	o.Targets = []string{"linux-amd64", "darwin-arm64"}
 	o.WorkDirectory = d
-	assert.FatalOnError(t, build.Module(t.Context(), o))
+	assert.NoError(t, build.Module(t.Context(), o))
 	assert.True(
 		t,
 		system.FileExists(

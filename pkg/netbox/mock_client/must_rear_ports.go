@@ -8,7 +8,7 @@ import (
 
 func (c *Client) MustRearPorts(x context.Context) []*rear_port.Port {
 	result, e := c.RearPorts(x)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	return result
 }

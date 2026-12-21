@@ -16,7 +16,7 @@ func (o *Tester) LeaveStaleLog(name string) {
 
 	for _, s := range constant.FixtureStaleLog {
 		_, e := d.Exec(s)
-		assert.FatalOnError(o.t, e)
+		assert.NoError(o.t, e)
 	}
 
 	saved := map[string][]byte{}
@@ -26,16 +26,13 @@ func (o *Tester) LeaveStaleLog(name string) {
 		constant.SharedMemorySuffix,
 	} {
 		b, f := os.ReadFile(join.Empty(path, suffix))
-		assert.FatalOnError(o.t, f)
+		assert.NoError(o.t, f)
 		saved[suffix] = b
 	}
 
-	assert.FatalOnError(o.t, d.Close())
+	assert.NoError(o.t, d.Close())
 
 	for suffix, b := range saved {
-		assert.FatalOnError(
-			o.t,
-			os.WriteFile(join.Empty(path, suffix), b, 0o600),
-		)
+		assert.NoError(o.t, os.WriteFile(join.Empty(path, suffix), b, 0o600))
 	}
 }

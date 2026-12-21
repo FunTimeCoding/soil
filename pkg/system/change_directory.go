@@ -6,5 +6,5 @@ import (
 )
 
 func ChangeDirectory(path string) {
-	errors.PanicOnError(os.Chdir(path))
+	errors.Panic(os.Chdir(path))
 }

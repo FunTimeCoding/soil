@@ -16,12 +16,12 @@ func TestGitHubOutageStaysQuietAndFaultIsCapturedOnce(t *testing.T) {
 	s.Source.Failure = errors.New("github answered nonsense")
 	w, okay := s.Daemon().Workers()[1].(*workflow_observer.Observer)
 	assert.True(t, okay)
-	w.Poll()
+	w.Poll(t.Context())
 	assert.Count(t, 1, s.Reporter.Events())
 	s.Source.Failure = outage_tester.RefusedDial()
 
 	for range 2 {
-		w.Poll()
+		w.Poll(t.Context())
 	}
 
 	assert.Count(t, 1, s.Reporter.Events())
@@ -32,7 +32,7 @@ func TestMissingOwnerIsCaptured(t *testing.T) {
 	s.Source.Failure = not_found.Format("Not Found")
 	w, okay := s.Daemon().Workers()[1].(*workflow_observer.Observer)
 	assert.True(t, okay)
-	w.Poll()
+	w.Poll(t.Context())
 	assert.Count(t, 1, s.Reporter.Events())
 }
 

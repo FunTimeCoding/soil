@@ -178,13 +178,13 @@ func TestDelegatedPathsMatchLocalRun(t *testing.T) {
 	local.Index = t.TempDir()
 	local.Paths = []string{"pkg/response/note.go"}
 	expected, e := gocheck.Run(t.Context(), local)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	remote := option.New()
 	remote.Root = root
 	remote.Paths = []string{"pkg/response/note.go"}
 	remote.SourceDaemon = c.SourceDaemon()
 	actual, delegated, f := gocheck.Delegate(t.Context(), remote)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.True(t, delegated)
 	assert.Exported(t, expected, actual)
 }
@@ -199,14 +199,14 @@ func TestDelegatedCommentMatchesLocalRun(t *testing.T) {
 	local.Paths = []string{"pkg/echo"}
 	local.Comment = true
 	expected, e := gocheck.Run(t.Context(), local)
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	remote := option.New()
 	remote.Root = root
 	remote.Paths = []string{"pkg/echo"}
 	remote.Comment = true
 	remote.SourceDaemon = c.SourceDaemon()
 	actual, delegated, f := gocheck.Delegate(t.Context(), remote)
-	assert.FatalOnError(t, f)
+	assert.NoError(t, f)
 	assert.True(t, delegated)
 	assert.Exported(t, expected, actual)
 }

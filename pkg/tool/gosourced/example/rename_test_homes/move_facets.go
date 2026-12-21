@@ -25,9 +25,9 @@ func moveFacets(
 		filepath.Dir(source),
 		systemConstant.IntegrationPath,
 	)
-	errors.PanicOnError(os.MkdirAll(target, 0750))
+	errors.Panic(os.MkdirAll(target, 0750))
 	entries, e := os.ReadDir(source)
-	errors.PanicOnError(e)
+	errors.Panic(e)
 
 	for _, entry := range entries {
 		if !entry.IsDir() {
@@ -46,7 +46,7 @@ func moveFacets(
 			1,
 		)
 		_, f := s.MovePackage(x, directory, packagePath, targetPath, false)
-		errors.PanicOnError(f)
+		errors.Panic(f)
 
 		if _, g := os.Stat(filepath.Join(source, entry.Name())); g == nil {
 			log.Panicf("refused: %s", packagePath)
@@ -55,5 +55,5 @@ func moveFacets(
 		fmt.Printf("moved %s\n", packagePath)
 	}
 
-	errors.PanicOnError(os.Remove(source))
+	errors.Panic(os.Remove(source))
 }

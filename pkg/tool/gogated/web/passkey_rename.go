@@ -11,7 +11,7 @@ func (s *Server) passkeyRename(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	errors.PanicOnError(r.ParseForm())
+	errors.Panic(r.ParseForm())
 
 	if e := s.service.RenamePasskey(
 		guard.Subject(r),

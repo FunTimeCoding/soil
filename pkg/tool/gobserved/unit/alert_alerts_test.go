@@ -14,6 +14,6 @@ func TestAlertsListSuppressedAndUnratedAlerts(t *testing.T) {
 		prometheusConstant.FixtureSuppressedAndUnratedAlerts,
 	)
 	v, _, e := s.Alerts(t.Context(), "alfa", alert_filter.New())
-	assert.FatalOnError(t, e)
+	assert.NoError(t, e)
 	assert.Count(t, 2, v)
 }

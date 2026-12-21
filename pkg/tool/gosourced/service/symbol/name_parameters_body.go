@@ -52,7 +52,7 @@ func (s *Service) nameParametersBody(
 		[]string{request.Type},
 		request.Imports,
 	)
-	index := packageIndex(typing)
+	index := packageIndex(all, typing)
 	explicit, f := importQualifiers(request.Imports, index)
 
 	if f != nil {

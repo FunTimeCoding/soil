@@ -8,7 +8,7 @@ import (
 
 func NewServer(answers map[string]string) *Server {
 	l, e := net.Listen(constant.Network, "127.0.0.1:0")
-	errors.PanicOnError(e)
+	errors.Panic(e)
 	result := &Server{listener: l, answers: answers}
 	go result.serve()
 

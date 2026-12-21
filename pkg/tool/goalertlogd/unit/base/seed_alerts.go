@@ -23,5 +23,5 @@ func (s *Server) SeedAlerts() {
 			"Disk usage above 85%",
 		),
 	)
-	s.Observer().Poll()
+	s.Observer().Poll(s.t.Context())
 }

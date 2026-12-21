@@ -16,7 +16,7 @@ func (o *Tester) CollectLeases(f *mock_client.Client) []*lease.Lease {
 		context.Background(),
 		host_index_tester.NewIndex(),
 	)
-	assert.FatalOnError(o.t, e)
+	assert.NoError(o.t, e)
 
 	return result
 }

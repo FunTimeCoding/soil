@@ -11,7 +11,7 @@ func (s *Service) completionDocuments() []*stored_document.Document {
 
 	for _, c := range s.store.ListCompletions() {
 		slug, metadata, e := s.SessionMetadata(c.SessionIdentifier)
-		errors.PanicOnError(e)
+		errors.Panic(e)
 
 		if slug == "" {
 			continue

@@ -12,7 +12,7 @@ func (s *Session) Check() *client.CheckResponse {
 		s.Context,
 		&client.GetCheckParams{Session: s.UUID, Preview: &preview},
 	)
-	assert.FatalOnError(s.t, e)
+	assert.NoError(s.t, e)
 
 	return response.JSON200
 }
