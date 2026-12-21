@@ -8,7 +8,7 @@ require (
 	charm.land/bubbles/v2 v2.2.2
 	charm.land/bubbletea/v2 v2.4.1
 	charm.land/lipgloss/v2 v2.1.1
-	github.com/JohannesKaufmann/html-to-markdown/v2 v2.5.2
+	github.com/JohannesKaufmann/html-to-markdown/v2 v2.5.3
 	github.com/MrGunflame/gw2api v1.0.5
 	github.com/PuerkitoBio/goquery v1.14.0
 	github.com/amikos-tech/chroma-go v0.4.1
@@ -17,18 +17,18 @@ require (
 	github.com/andybalholm/cascadia v1.3.5
 	github.com/andybrewer/mack v0.0.0-20251024001139-afd410b36447
 	github.com/andygrunwald/go-jira v1.17.0
-	github.com/anthropics/anthropic-sdk-go/v2 v2.24.0
+	github.com/anthropics/anthropic-sdk-go/v2 v2.26.0
 	github.com/apenella/go-ansible/v2 v2.5.0
 	github.com/bmatcuk/doublestar/v4 v4.10.7
-	github.com/chromedp/cdproto v0.162.1
+	github.com/chromedp/cdproto v0.162.4
 	github.com/chromedp/chromedp v0.24.8
-	github.com/coder/websocket v1.8.16
+	github.com/coder/websocket v1.8.17
 	github.com/coreos/go-oidc/v3 v3.22.0
 	github.com/coreos/go-semver v0.3.1
 	github.com/ctreminiom/go-atlassian/v2 v2.12.0
 	github.com/dave/dst v0.28.0
 	github.com/dimchansky/utfbom v1.2.0
-	github.com/disgoorg/disgo v0.20.0
+	github.com/disgoorg/disgo v0.21.0
 	github.com/disgoorg/snowflake/v2 v2.0.3
 	github.com/docker/go-units v0.5.0
 	github.com/dustin/go-humanize v1.1.0
@@ -47,14 +47,14 @@ require (
 	github.com/go-telegram-bot-api/telegram-bot-api/v5 v5.5.1
 	github.com/go-test/deep v1.2.0
 	github.com/go-webauthn/webauthn v0.18.2
-	github.com/gogpu/systray v0.4.2
+	github.com/gogpu/systray v0.4.3
 	github.com/google/go-cmp v0.7.0
 	github.com/google/go-github/v93 v93.0.0
 	github.com/google/licensecheck v0.3.1
 	github.com/google/uuid v1.6.0
 	github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674
 	github.com/gpustack/gguf-parser-go v0.31.1
-	github.com/grafana/grafana-openapi-client-go v0.0.0-20261214112838-780461d5d123
+	github.com/grafana/grafana-openapi-client-go v0.0.0-20261218130331-7b8a66d1106c
 	github.com/hetznercloud/hcloud-go/v2 v2.54.0
 	github.com/hupe1980/go-tiktoken v0.0.10
 	github.com/jackc/pgx/v5 v5.13.0
@@ -68,8 +68,8 @@ require (
 	github.com/muesli/termenv v0.16.0
 	github.com/nwaples/rardecode/v2 v2.4.6
 	github.com/oapi-codegen/runtime v1.10.0
-	github.com/ollama/ollama v0.40.23
-	github.com/openai/openai-go/v4 v4.12.0
+	github.com/ollama/ollama v0.40.25
+	github.com/openai/openai-go/v4 v4.15.0
 	github.com/openbao/openbao/api/auth/kubernetes/v2 v2.7.0
 	github.com/openbao/openbao/api/v2 v2.7.1
 	github.com/openvex/go-vex v0.2.10
@@ -89,12 +89,12 @@ require (
 	github.com/spf13/pflag v1.1.0
 	github.com/studio-b12/gowebdav v0.13.0
 	github.com/tmc/langchaingo v0.1.18
-	github.com/tobischo/gokeepasslib/v3 v3.7.1
+	github.com/tobischo/gokeepasslib/v3 v3.7.2
 	github.com/trivago/tgo v1.0.7
 	github.com/ulikunitz/xz v0.5.18
 	github.com/whilp/git-urls v1.0.0
-	github.com/yuin/goldmark/v2 v2.2.0
-	gitlab.com/gitlab-org/api/client-go/v3 v3.69.0
+	github.com/yuin/goldmark/v2 v2.2.1
+	gitlab.com/gitlab-org/api/client-go/v3 v3.70.0
 	go.uber.org/goleak v1.3.0
 	go.yaml.in/yaml/v4 v4.0.0
 	golang.org/x/crypto v0.62.0
@@ -104,7 +104,7 @@ require (
 	golang.org/x/sys v0.51.0
 	golang.org/x/time v0.16.0
 	golang.org/x/tools v0.54.0
-	gonum.org/v1/gonum v0.17.0
+	gonum.org/v1/gonum v0.18.0
 	google.golang.org/api v0.319.0
 	google.golang.org/protobuf v1.36.12
 	gorm.io/driver/postgres v1.6.3
@@ -126,7 +126,7 @@ require (
 	cloud.google.com/go/compute/metadata v0.10.0 // indirect
 	dario.cat/mergo v1.0.2 // indirect
 	github.com/Azure/go-ntlmssp v0.1.1 // indirect
-	github.com/JohannesKaufmann/dom v0.3.1 // indirect
+	github.com/JohannesKaufmann/dom v0.3.2 // indirect
 	github.com/Masterminds/semver/v3 v3.5.0 // indirect
 	github.com/Microsoft/go-winio v0.6.4 // indirect
 	github.com/ProtonMail/go-crypto v1.1.6 // indirect
@@ -186,14 +186,14 @@ require (
 	github.com/go-openapi/loads v0.26.1 // indirect
 	github.com/go-openapi/runtime/server-middleware v0.34.1 // indirect
 	github.com/go-openapi/spec v1.0.4 // indirect
-	github.com/go-openapi/swag v0.29.2 // indirect
-	github.com/go-openapi/swag/cmdutils v0.29.2 // indirect
+	github.com/go-openapi/swag v0.30.0 // indirect
+	github.com/go-openapi/swag/cmdutils v0.30.0 // indirect
 	github.com/go-openapi/swag/conv v0.30.1 // indirect
 	github.com/go-openapi/swag/fileutils v0.30.1 // indirect
 	github.com/go-openapi/swag/jsonutils v0.30.1 // indirect
 	github.com/go-openapi/swag/loading v0.30.1 // indirect
 	github.com/go-openapi/swag/mangling v0.30.1 // indirect
-	github.com/go-openapi/swag/netutils v0.29.2 // indirect
+	github.com/go-openapi/swag/netutils v0.30.0 // indirect
 	github.com/go-openapi/swag/pools v0.30.1 // indirect
 	github.com/go-openapi/swag/stringutils v0.30.1 // indirect
 	github.com/go-openapi/swag/typeutils v0.30.1 // indirect
@@ -310,7 +310,6 @@ require (
 	github.com/xanzy/ssh-agent v0.3.3 // indirect
 	github.com/xo/terminfo v1.0.0 // indirect
 	github.com/yosida95/uritemplate/v3 v3.0.2 // indirect
-	github.com/yuin/goldmark v1.8.6 // indirect
 	github.com/yusufpapurcu/wmi v1.2.4 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.2 // indirect
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0 // indirect
